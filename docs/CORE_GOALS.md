@@ -52,6 +52,7 @@ Current results deliberately remain visible:
 | First joint M3 fit, capacity 64, 128 updates | Training probes **0/9 exact boards**, **12/18 exact roles** (ghost 9/9, active 3/9), **0/9 exact readable components**; geometry 19.82 → 4.04 cells and loss 29.97 → 7.74; development **0/18 boards**, **0/36 roles** | Geometry and role structure train, but queue tokens (0/54) and hold identity (0/9) never leave their collapse while EOS/slot-status/presence are exact; the predeclared fit criterion fails. |
 | Declared 4x identity-loss scale, same 128 updates, capacity 64 | Exact queue piece tokens **0/54 → 3/54** training and **0/90 → 9/90** development, hold **0/12 → 3/12** development, slot status still exact; fit gate still **0/9 boards**, **12/18 roles**, **0/9 components**, 3.83 cells; development EOS 15/15 → 3/15 | Identity learning is gradient-starved at the published scale, but the scale buys it at a measurable structural cost and still yields no readable component; the coefficient question is closed. |
 | Shared identity read-out (cell-type classifier plus learned EOS), same 128 updates, capacity 64 | Exact queue piece tokens **0/54 → 9/54** training and **0/90 → 6/90** development, hold **0/12 → 3/12** development; but training presence falls 63/63 → 54/63, development EOS 15/15 → 13/15 and training roles 12/18 → **0/18**; fit gate still 0/9 and 0/18 boards, 0/9 and 0/18 components, 3.32 and 2.55 cells | Tying identity supervision into the cell classifier moves the sparse identity targets but buys no readable component and costs the role head, so this lever is a measured negative; the next lever is the input representation or the component targets. |
+| EXP-005 render-and-compare geometry refinement, 32 held-out cases, no training | The residual ranks the true quad below the declared `2.5`-cell perturbation in **32/32** cases (AUC `1.000`; `0.016661` vs `0.087291`), but the declared descent ends `2.364` cells mean / `5.141` p95 with `0/32` inside `0.25`, at `0.960` s per capture | Geometry is the *easy* variable for the renderer's residual - a five-fold separation - but that residual's landscape is too rugged for the declared local search, so registration is still unsolved and the next step is a stiffer optimizer over a low-dimensional geometry family, not a learned renderer. |
 | EXP-003 render-and-compare with the exact renderer, 32 held-out cases, no training | `42/42` perturbation sites recovered (`32/32` cases), ranking AUC `1.000`, whole-board agreement `0.9934375` -> `1.0000000`, `0.857` s mean per capture (`59` renders) | The cheap instrument passes: the existing renderer's residual ranks the true state above a perturbed one on every held-out case and a blind search restores one-cell edits in about a second, so render-and-compare is admitted as the refiner and abstention instrument. It is oracle-start on the generator's own lattice, so it moves no registration number, and the one-cell signal is a few per cent of the renderer's own noise floor on the aliased clients. |
 | EXP-001b canonical-frame residual refinement, 4,096 updates, two seeds | P1 corner error **`2.055838`** / **`2.609540`** cells mean and **`6.348762`** / **`7.430264`** p95 over the 326 fully visible cases; pooled mean `2.494094` → `2.332689`, best iteration `2.300585` | Both of Candidate B's mechanisms miss the `0.25`-cell registration bar, so learned canonicalization is retired and EXP-002 stays unstarted. Training-sample error roughly halves and the pooled held-out mean falls `0.161` cells, so the failure is transfer to unseen clients, not a mechanism that does nothing. |
 
@@ -83,9 +84,14 @@ not the plan. The program is:
    learned canonicalizer is retired; EXP-003's exact-renderer instrument then **passed**
    (`42/42` sites, AUC `1.000`, `0.857` s per capture,
    [EXP003_ORACLE_RECOVERY.md](EXP003_ORACLE_RECOVERY.md)), so render-and-compare is admitted as the
-   refiner and abstention instrument from an oracle start. The live stage targets are the two it
-   does not touch: geometry refinement from a perturbed quad, and a renderer that generalizes
-   beyond its own draw. The coverage product stays the declared fallback.
+   refiner and abstention instrument from an oracle start, while EXP-005 then measured the other
+   half of the stage (`geometry-identifies-search-stalls`,
+   [EXP005_QUAD_REFINE.md](EXP005_QUAD_REFINE.md)): the residual separates a `2.5`-cell
+   misregistration in `32/32` cases (`0.016661` vs `0.087291`) but the declared local descent
+   leaves `2.364` cells of error, so registration is unsolved by search, not by information. The
+   live stage targets are now a stiffer geometry search over a low-dimensional family, a renderer
+   that generalizes beyond its own draw, and then the reader. The coverage product stays the
+   declared fallback.
 4. **P3 Real transfer** - a neural re-renderer and photometric/cycle consistency on the 166
    unlabeled captures; abstention from the reconstruction residual.
 5. **P4 Release measurement** - exact image-supported state, coverage and calibration, reported

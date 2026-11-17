@@ -1,5 +1,35 @@
 # Contributor handoff — 2026-11-17
 
+## The residual sees registration; local search cannot take it (EXP-005, 2026-11-17)
+
+EXP-005 asked the question that connects EXP-003 to Candidate B's failure: with the state given,
+does the renderer's residual find the board? It ran on the same 32-case draw and answered in two
+parts, which the pre-run amendment kept separate.
+
+- **Information: yes.** The true quad's residual is `0.016661` mean against `0.087291` at the
+declared `2.5`-cell perturbation, and ranks below it in **32/32** cases (AUC `1.000`) - a factor of
+  `5.2`, far larger than the one-cell state signal EXP-003 had to resolve.
+- **Optimizer: no.** The declared blind descent (translation grid, then a `2.0`-to-`0.03125`-cell
+  corner ladder, `324.5` warps, `0.960` s per capture) ends `2.364` cells mean / `5.141` p95 /
+  `7.226` max against a `2.508` / `2.551` start: `0/32` cases inside `0.25`, `21/32` improved at
+  all, and the p95 is *worse* than the start because the walk accepts appearance improvements that
+  are not steps toward the truth. Reading `geometry-identifies-search-stalls`. Receipt
+  [exp005-quad-refine.json](exp005-quad-refine.json), narrative
+  [EXP005_QUAD_REFINE.md](EXP005_QUAD_REFINE.md), instrument `src/tetris_vision/quad_refine.py`,
+  contracts `tests/test_quad_refine.py` and `tests/test_exp005_receipt.py`.
+
+What follows from it:
+
+- **Registration is an optimizer problem with a known-good objective.** The next instrument is a
+  stiffer search over a low-dimensional geometry family (translation, scale, rotation) before any
+  per-corner refinement. No learned renderer should be commissioned on the strength of EXP-003 or
+  EXP-005: neither generalizes beyond its own draw or its own appearance.
+- **EXP-002 stays unstarted** and the coverage product stays the declared fallback.
+- **V-200 is closed** (new entry): the card as first written scored only the descent while claiming
+  to measure registration, which the pre-run probe showed would publish an optimizer number as an
+  information verdict. The amendment adds the search-free ranking reading, and the two are now
+  reported and tested separately.
+
 ## Render-and-compare passes its cheap instrument, so C is the live candidate (EXP-003, 2026-11-17)
 
 EXP-003 ran the pre-registered oracle-start instrument on the exact corpus-v3 renderer, with no

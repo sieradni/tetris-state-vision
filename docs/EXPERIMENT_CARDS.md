@@ -118,6 +118,80 @@ than global, the retype half exists only for the 10 cases whose palette names a 
 learned component was trained. Receipt [exp003-oracle-recovery.json](exp003-oracle-recovery.json);
 narrative [EXP003_ORACLE_RECOVERY.md](EXP003_ORACLE_RECOVERY.md).
 
+## EXP-005 - render-and-compare geometry refinement from a perturbed quad
+
+- Population: P1, the same 326 corner-visible cases and the same **32-case stride draw** over
+the 301 visible non-empty cases that EXP-003 scored (`index(i) = round(i * 300 / 31)`), imported
+from EXP-003's own builder and draw function so case identity cannot drift. Every corner error is
+reported in each case's `appearance.effective_cell`, as in EXP-001 and EXP-001b.
+- Admission: Candidate C's exact renderer, no training and no learned component. Per case the
+state is the generator's own board (oracle state, so the card measures geometry alone) rendered
+**once** with EXP-003's declared independent re-render seed and sampled onto the canonical cell
+frame of the true lattice; that raster is the fixed appearance template. The capture is sampled
+with the candidate frame, the objective is EXP-003's declared residual (mean absolute RGB
+difference over the board interior), and the search is a coordinate descent over the four corners'
+eight parameters in cell units: start from the true quad offset per corner by
+`(+2.0,+1.5), (-1.5,+2.0), (+1.5,-2.0), (-2.0,-1.5)` cells - a `2.5`-cell displacement per corner
+with the centroid preserved, the order of the retired canonicalizer's `2.33` (the run reports its
+own measured start error, which follows each client's aspect). The search has two declared stages:
+a uniform-translation grid over `{-2, -1, 0, 1, 2}` cells in both axes (all four corners move
+together, 25 warps) to take out a translation-like error, then one improving sweep at each rung of
+the declared ladder `1.0, 0.5, 0.25, 0.125, 0.0625, 0.03125` cells over the eight corner
+parameters, accepting a `+/-` move only when it strictly lowers the residual by `1e-6`. No threshold, edge detector or anchor rule
+enters the objective; the ladder is a declared search schedule, not a tuned constant.
+- Metric: per-case four corner errors in effective cells after the search (128 values over the 32
+cases), summarized as mean and 95th percentile, beside the same two statistics at the declared
+start and the per-case residual trace.
+- Kill: fail if the final mean corner error is **> 0.25** cell or the 95th percentile is
+**> 0.40** cell; pass if the mean is **<= 0.10** cell and the 95th percentile **<= 0.25** cell
+(DIRECTION section 1's registration condition); the band `0.10`-`0.25` mean is "one more mechanism",
+not a pass. Latency kill: mean **> 2.0** s per capture. A pass makes C the registration mechanism
+that B could not supply and unblocks EXP-002 at C-refined corners; a fail leaves registration
+walled and sends the effort to the coverage product.
+- Cheapest instrument: it is the instrument - one render per case for the template, then warps
+only, so the geometry question costs no training and no renderer in the loop.
+- Cost: 32 cases, `~100` warps per case, `<= 1 GiB` peak commit, `<= 15 min` wall, CPU only.
+- Disk: `<= 0.1 GiB` retained (one report and its log, no weights).
+- Decision: pass unblocks EXP-002; the `0.10`-`0.25` band requires one more mechanism before any
+registration claim; fail confirms the wall and retires C's registration role.
+
+**Pre-run amendment (2026-11-17, before any EXP-005 receipt exists).** A pre-run probe on four
+drawn cases (`runs/exp005-dbg.py`) measured the truth as the objective's minimum (`0.0265` on
+`heldout_custom_same` against `0.0719` at the declared start) while the declared descent ended
+`0.4`-`7.2` cells out with only `0.02`-`0.03` of residual improvement - the search, not the
+information, was the wall. Running the card as written would therefore have published a number
+about the optimizer and called it a registration verdict, so the card's primary criterion is
+fixed here, before any receipt exists:
+
+1. **Primary, the information question.** The residual ranks the true quad below the declared
+   `2.5`-cell perturbation on at least `90%` of the 32 cases (EXP-003's ranking form: `1`, `0.5`
+   or `0` per case, AUC = the mean). This needs no search, so it cannot be confounded by one.
+   Reading: `geometry-identifies` at AUC `>= 0.90`, `geometry-fails` below.
+2. **Secondary, the optimizer question.** The declared two-stage descent's final corner error,
+   with the bars above: `descent-recovers` at mean `<= 0.10` and p95 `<= 0.25` cell,
+   `descent-partial` at mean `<= 0.25` and p95 `<= 0.40`, `descent-stalls` above either. The
+   latency bar applies to it.
+
+The card passes only if both readings pass, and its kill is unchanged in effect: a geometry that
+neither ranks nor recovers is walled. A pass on ranking with a stall on recovery is the
+interesting mixed result - it says the residual carries the answer and the declared search cannot
+exploit it - and it sends the effort to a better optimizer, not to a learned renderer.
+
+**Result (2026-11-17, `geometry-identifies-search-stalls`).** The 32 cases ran in `69.6` s at
+`368,558,080` B peak job commit. **Primary: the residual identifies the geometry.** The true quad's
+residual is `0.016661` mean against `0.087291` at the declared `2.5`-cell perturbation, and it ranks
+below it in **32/32** cases (AUC `1.000`) - a factor of `5.2`, far larger than the one-cell *state*
+signal EXP-003 had to resolve. **Secondary: the declared descent does not exploit it.** Final corner
+error is `2.364` cells mean, `5.141` p95, `7.226` max against a `2.508` / `2.551` start: `0/32` cases
+reach the `0.25` bar, `21/32` improve at all, and the p95 is worse than the start because the walk
+accepts appearance improvements that are not steps toward the truth. Latency `0.960` s mean
+(`1.278` s p95) at `324.5` warps. Reading `descent-stalls`: the card does not pass, EXP-002 stays
+unstarted, and registration is not solved by this mechanism. The measured cause is the optimizer and
+the objective's landscape, not missing information - so the next instrument is a stiffer search over
+a low-dimensional geometry family (translation, scale, rotation) before any per-corner refinement,
+not a learned renderer. Receipt [exp005-quad-refine.json](exp005-quad-refine.json); narrative
+[EXP005_QUAD_REFINE.md](EXP005_QUAD_REFINE.md).
+
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
 - Population: the 166 unlabelled captures for adaptation; P1 for the before/after negative-transfer check. No real accuracy is claimed because no real labels exist.

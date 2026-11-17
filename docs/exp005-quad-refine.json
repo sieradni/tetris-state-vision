@@ -1,0 +1,5515 @@
+{
+  "format": "exp005-quad-refine-receipt/1",
+  "status": "complete",
+  "experiment": "EXP-005",
+  "date": "2026-11-17",
+  "mechanism": "render-and-compare geometry refinement from a perturbed quad",
+  "population": {
+    "name": "P1 audited corner-visible, non-empty; EXP-003's draw",
+    "p1_total_cases": 328,
+    "visible_nonempty_cases": 301,
+    "drawn_cases": 32,
+    "draw_rule": "index(i) = round(i * (n - 1) / 31) over the canonical order, i = 0..31",
+    "draw_indices": [
+      0,
+      10,
+      19,
+      29,
+      39,
+      48,
+      58,
+      68,
+      77,
+      87,
+      97,
+      106,
+      116,
+      126,
+      135,
+      145,
+      155,
+      165,
+      174,
+      184,
+      194,
+      203,
+      213,
+      223,
+      232,
+      242,
+      252,
+      261,
+      271,
+      281,
+      290,
+      300
+    ],
+    "clients": [
+      "heldout_custom_same",
+      "heldout_handheld_1bit",
+      "heldout_mobile_dark"
+    ],
+    "split_counts": {
+      "development": 28,
+      "audit": 4
+    },
+    "coverage_failures": [
+      "development-30261065-v1-heldout_custom_same",
+      "development-30261080-v1-heldout_custom_same"
+    ],
+    "skipped_audit_cases": 248
+  },
+  "declaration": {
+    "state": "the generator's own board (oracle state); the card measures geometry alone",
+    "template": "one render of the true state per case with EXP-003's independent re-render seed, sampled onto the true lattice's canonical frame",
+    "objective": "EXP-003's residual: mean absolute RGB difference over the board interior of the candidate frame",
+    "search": {
+      "ladder_cells": [
+        1.0,
+        0.5,
+        0.25,
+        0.125,
+        0.0625,
+        0.03125
+      ],
+      "start_offsets_cells": [
+        [
+          2.0,
+          1.5
+        ],
+        [
+          -1.5,
+          2.0
+        ],
+        [
+          1.5,
+          -2.0
+        ],
+        [
+          -2.0,
+          -1.5
+        ]
+      ],
+      "improvement_eps": 1e-06,
+      "parameters": "four corners, u and v, in cell units of the start quad"
+    },
+    "readings": {
+      "primary": "geometry-identifies at ranking AUC >= 0.90 over the true quad against the declared 2.5-cell perturbation (no search) ",
+      "secondary": "descent-recovers at mean <= 0.10 and p95 <= 0.25 cell, descent-partial in (0.10, 0.25], descent-stalls above; mean latency <= 2.0 s",
+      "pass": "both readings pass"
+    }
+  },
+  "bounded_job": {
+    "memory_ceiling_bytes": 1610612736,
+    "supervisor": "scripts/run_bounded.py"
+  },
+  "sources": {
+    "render_v3.py": "0612bf4cf273916778473e1102968fc96aabe3f437cef8727125575d4f87fbd7",
+    "render_compare.py": "2d4a215c3b87ec96f746bfc3930fb8a73fa647f2dabf2d117fa8c69d651b8d9c",
+    "quad_refine.py": "a14592b45b26c5b72feb61a5c4b56cbf3426cb8f8992b27a03d5d0e64c4b4512",
+    "refine.py": "592bf463463a6af9186c00f03b4e06c4e75cbfac9a63ddc48df2083a9cd9f36f",
+    "exp005_quad_refine.py": "9c44b85f2f4172a8f0b16f4d87d2e1692091c8533751c2fbaf3a2e19836aa68a",
+    "exp003_oracle_recovery.py": "24f6e8fc7ab5e1c5c3f8667625be0aa602e64948e5365fabcbefb2138f663d51"
+  },
+  "cases": [
+    {
+      "sample_id": "development-30261026-v1-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 0,
+      "view": 1,
+      "archetype": "sparse",
+      "cell_px": 14,
+      "effective_cell_px": 14.0,
+      "image_size": [
+        160,
+        426
+      ],
+      "rerender_seed_offset": 0,
+      "start_errors_cells": [
+        2.5311367512,
+        2.476252079,
+        2.4762527943,
+        2.5311348438
+      ],
+      "final_errors_cells": [
+        0.7499119639,
+        0.3871269226,
+        4.3580574989,
+        3.5585193634
+      ],
+      "truth_residual": 0.027774546295,
+      "start_residual": 0.078813612461,
+      "final_residual": 0.051192581654,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.07224857062101364
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.0709717646241188
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.061886418610811234
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.06096530333161354
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.05858228728175163
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.05836794525384903
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.056644439697265625
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.055192749947309494
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.05450902134180069
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.05418567731976509
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.05325942113995552
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.05322858318686485
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.05259428918361664
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.0519733764231205
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.05186258256435394
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.051556505262851715
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.051451608538627625
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.05138440802693367
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.05131978914141655
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.051276251673698425
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.05119258165359497
+        }
+      ],
+      "warps": 362,
+      "latency_seconds": 1.071127,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261029-v2-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "development",
+      "group_index": 3,
+      "view": 2,
+      "archetype": "overhang",
+      "cell_px": 13,
+      "effective_cell_px": 13.0,
+      "image_size": [
+        165,
+        403
+      ],
+      "rerender_seed_offset": 3,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000009537
+      ],
+      "final_errors_cells": [
+        0.8500919342,
+        2.4860930443,
+        0.5153880715,
+        3.9051244259
+      ],
+      "truth_residual": 0.001411028672,
+      "start_residual": 0.126328483224,
+      "final_residual": 0.083116889,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.11261668801307678
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.09990078210830688
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.0979091227054596
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.09621787071228027
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.0944494903087616
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.09234802424907684
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.0910998061299324
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.08719679713249207
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08646369725465775
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.08622749894857407
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08614975959062576
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.08481663465499878
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.08456853032112122
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.0839545726776123
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.0835898369550705
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08327360451221466
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08311688899993896
+        }
+      ],
+      "warps": 314,
+      "latency_seconds": 0.920505,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261033-v0-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 7,
+      "view": 0,
+      "archetype": "parity",
+      "cell_px": 14,
+      "effective_cell_px": 14.0,
+      "image_size": [
+        160,
+        452
+      ],
+      "rerender_seed_offset": 0,
+      "start_errors_cells": [
+        2.5311353207,
+        2.476252079,
+        2.4762523174,
+        2.5311367512
+      ],
+      "final_errors_cells": [
+        0.3002865911,
+        0.3574991822,
+        3.6188790798,
+        4.3754715919
+      ],
+      "truth_residual": 0.026192389429,
+      "start_residual": 0.066752187908,
+      "final_residual": 0.045425541699,
+      "ranking": 1.0,
+      "translation": [
+        1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            1.0,
+            -1.0
+          ],
+          "residual": 0.06303305178880692
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.06267111748456955
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.05940787494182587
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "u",
+          "delta": -1.0,
+          "residual": 0.05744237080216408
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "u",
+          "delta": -1.0,
+          "residual": 0.05545871704816818
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.05281854048371315
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.05160955712199211
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.05004102364182472
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.04908745363354683
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.04814571142196655
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.04754478484392166
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.046825725585222244
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.046302638947963715
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.04611484706401825
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.04591712728142738
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.04577355831861496
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.04555940255522728
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.04552525654435158
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.04545440524816513
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.04542554169893265
+        }
+      ],
+      "warps": 346,
+      "latency_seconds": 1.044932,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261036-v2-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 10,
+      "view": 2,
+      "archetype": "tower",
+      "cell_px": 10,
+      "effective_cell_px": 10.0,
+      "image_size": [
+        184,
+        277
+      ],
+      "rerender_seed_offset": 1,
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "final_errors_cells": [
+        1.035030961,
+        2.6313152313,
+        3.0233488083,
+        2.6925833225
+      ],
+      "truth_residual": 0.021967202425,
+      "start_residual": 0.109285190701,
+      "final_residual": 0.093854017556,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.10463988035917282
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.10120473802089691
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.09931211173534393
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.09716707468032837
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.0962299183011055
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.09602322429418564
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.09510869532823563
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.09451857954263687
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.09402626007795334
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.09391552954912186
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.09385401755571365
+        }
+      ],
+      "warps": 266,
+      "latency_seconds": 0.70502,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261040-v1-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 14,
+      "view": 1,
+      "archetype": "sparse",
+      "cell_px": 10,
+      "effective_cell_px": 10.0,
+      "image_size": [
+        184,
+        277
+      ],
+      "rerender_seed_offset": 1,
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "final_errors_cells": [
+        4.1156373024,
+        2.6811335087,
+        3.0317320824,
+        4.1627063751
+      ],
+      "truth_residual": 0.022660695016,
+      "start_residual": 0.110504046082,
+      "final_residual": 0.09575612098,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.10589484125375748
+        },
+        {
+          "rung": 2.0,
+          "corner": 0,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.10054086148738861
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.09985197335481644
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.09771543741226196
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.09768638759851456
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.09648928046226501
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.09638877213001251
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.09617048501968384
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.09606926888227463
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.09582530707120895
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.09575612097978592
+        }
+      ],
+      "warps": 282,
+      "latency_seconds": 0.756579,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261043-v1-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 17,
+      "view": 1,
+      "archetype": "combo",
+      "cell_px": 12,
+      "effective_cell_px": 12.0,
+      "image_size": [
+        204,
+        317
+      ],
+      "rerender_seed_offset": 3,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "final_errors_cells": [
+        0.5970304012,
+        2.5495109558,
+        1.035030365,
+        3.8457815647
+      ],
+      "truth_residual": 0.018176315352,
+      "start_residual": 0.093662001193,
+      "final_residual": 0.080273345113,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.08736653625965118
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.08642622083425522
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.08609435707330704
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "u",
+          "delta": -1.0,
+          "residual": 0.08277084678411484
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.08129633218050003
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.08105437457561493
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08100758492946625
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.08093374222517014
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08089572191238403
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.08039918541908264
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08028814941644669
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.08028458058834076
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.0802733451128006
+        }
+      ],
+      "warps": 298,
+      "latency_seconds": 0.855095,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261047-v0-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 21,
+      "view": 0,
+      "archetype": "parity",
+      "cell_px": 12,
+      "effective_cell_px": 12.0,
+      "image_size": [
+        204,
+        317
+      ],
+      "rerender_seed_offset": 0,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "final_errors_cells": [
+        2.0155644417,
+        1.8288598061,
+        5.0389080048,
+        3.6055498123
+      ],
+      "truth_residual": 0.018787324429,
+      "start_residual": 0.102804549038,
+      "final_residual": 0.087044589221,
+      "ranking": 1.0,
+      "translation": [
+        0.0,
+        -2.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            0.0,
+            -2.0
+          ],
+          "residual": 0.09897591918706894
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.09466193616390228
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.09305436164140701
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.0928908959031105
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.09264840185642242
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.09219182282686234
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.09162405133247375
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.09059569984674454
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.08914467692375183
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08867096155881882
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08826856315135956
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08804838359355927
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.08768966794013977
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.08752099424600601
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.08728849142789841
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.08719267696142197
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08712014555931091
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.08704458922147751
+        }
+      ],
+      "warps": 330,
+      "latency_seconds": 0.923664,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261050-v2-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "development",
+      "group_index": 24,
+      "view": 2,
+      "archetype": "tower",
+      "cell_px": 11,
+      "effective_cell_px": 11.0,
+      "image_size": [
+        128,
+        363
+      ],
+      "rerender_seed_offset": 7,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "final_errors_cells": [
+        0.375,
+        2.8597e-06,
+        0.6562507153,
+        1.0624992847
+      ],
+      "truth_residual": 0.001743362751,
+      "start_residual": 0.079172298312,
+      "final_residual": 0.023516187444,
+      "ranking": 1.0,
+      "translation": [
+        0.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            0.0,
+            -1.0
+          ],
+          "residual": 0.07277009636163712
+        },
+        {
+          "rung": 2.0,
+          "corner": 0,
+          "axis": "u",
+          "delta": -2.0,
+          "residual": 0.0677831768989563
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.06199048459529877
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.057143040001392365
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "u",
+          "delta": -1.0,
+          "residual": 0.05639788880944252
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.04720354825258255
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.04277101159095764
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.04138689488172531
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.03732912242412567
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.032251160591840744
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.02946053259074688
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.02782016061246395
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.027674051001667976
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.026610104367136955
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.025790346786379814
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.02540176920592785
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.024891147390007973
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.024510841816663742
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.024203579872846603
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.023960331454873085
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.023759759962558746
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.023516187444329262
+        }
+      ],
+      "warps": 362,
+      "latency_seconds": 0.94328,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261053-v2-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "development",
+      "group_index": 27,
+      "view": 2,
+      "archetype": "messy",
+      "cell_px": 10,
+      "effective_cell_px": 10.0,
+      "image_size": [
+        128,
+        343
+      ],
+      "rerender_seed_offset": 1,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5000004768,
+        2.5
+      ],
+      "final_errors_cells": [
+        0.8125,
+        1.470080018,
+        0.3749984801,
+        3.9051239491
+      ],
+      "truth_residual": 0.001587489503,
+      "start_residual": 0.073495753109,
+      "final_residual": 0.049062371254,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.06546106934547424
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.06374926120042801
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.06323758512735367
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.05991695448756218
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.05399824678897858
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.05307108163833618
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.05300986394286156
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.05139683932065964
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.05133230984210968
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.051313649863004684
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.05114759877324104
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.050568290054798126
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.050160255283117294
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.04974581301212311
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.04960240423679352
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.049363553524017334
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.049249839037656784
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.049062371253967285
+        }
+      ],
+      "warps": 330,
+      "latency_seconds": 0.842451,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261057-v1-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "development",
+      "group_index": 31,
+      "view": 1,
+      "archetype": "combo",
+      "cell_px": 11,
+      "effective_cell_px": 11.0,
+      "image_size": [
+        165,
+        363
+      ],
+      "rerender_seed_offset": 8,
+      "start_errors_cells": [
+        2.4999997616,
+        2.5000009537,
+        2.4999997616,
+        2.5000009537
+      ],
+      "final_errors_cells": [
+        0.9380207062,
+        0.3814570308,
+        3.0162336826,
+        3.1673707962
+      ],
+      "truth_residual": 0.001741249347,
+      "start_residual": 0.062238488346,
+      "final_residual": 0.035952609032,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.053960639983415604
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.05329301580786705
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.04419075325131416
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.04381909221410751
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.04027637466788292
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.03982105851173401
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.039215367287397385
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.03755280748009682
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.03735075518488884
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.037331029772758484
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.036782361567020416
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.03668932244181633
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.03657878562808037
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.03646518662571907
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.03628912568092346
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.03618257865309715
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.03610242158174515
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.0359526090323925
+        }
+      ],
+      "warps": 330,
+      "latency_seconds": 0.910996,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261061-v0-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "development",
+      "group_index": 35,
+      "view": 0,
+      "archetype": "parity",
+      "cell_px": 11,
+      "effective_cell_px": 11.0,
+      "image_size": [
+        128,
+        363
+      ],
+      "rerender_seed_offset": 3,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "final_errors_cells": [
+        0.75,
+        0.2096313834,
+        3.0000014305,
+        3.7165176868
+      ],
+      "truth_residual": 0.001701083733,
+      "start_residual": 0.050391204655,
+      "final_residual": 0.029529472813,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.046563901007175446
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.04372210055589676
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.037186767905950546
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.035785891115665436
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.034754589200019836
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.034318022429943085
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.03344207629561424
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.03231325000524521
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.03138158470392227
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.030772952362895012
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.030754003673791885
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.030412327498197556
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.030027147382497787
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.029898647218942642
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.0297336857765913
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.029655812308192253
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.029588375240564346
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.029529472813010216
+        }
+      ],
+      "warps": 330,
+      "latency_seconds": 0.853782,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261064-v1-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 38,
+      "view": 1,
+      "archetype": "dense",
+      "cell_px": 11,
+      "effective_cell_px": 11.0,
+      "image_size": [
+        194,
+        297
+      ],
+      "rerender_seed_offset": 1,
+      "start_errors_cells": [
+        2.4999995232,
+        2.5,
+        2.5,
+        2.4999992847
+      ],
+      "final_errors_cells": [
+        2.0615520477,
+        3.5318055153,
+        4.0311303139,
+        3.4323842525
+      ],
+      "truth_residual": 0.019465006888,
+      "start_residual": 0.099407598376,
+      "final_residual": 0.080889351666,
+      "ranking": 1.0,
+      "translation": [
+        0.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            0.0,
+            -1.0
+          ],
+          "residual": 0.09476469457149506
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": -2.0,
+          "residual": 0.09303232282400131
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.09296442568302155
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.09189999848604202
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.0900968536734581
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.08912133425474167
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.08783324807882309
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.08734128624200821
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.08542697876691818
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.08453395962715149
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08430123329162598
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08414807915687561
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.08380819112062454
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.08294123411178589
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.08244720101356506
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.08133833855390549
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.0811537429690361
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08100726455450058
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08088935166597366
+        }
+      ],
+      "warps": 346,
+      "latency_seconds": 0.959572,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261068-v1-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 42,
+      "view": 1,
+      "archetype": "sparse",
+      "cell_px": 18,
+      "effective_cell_px": 17.86046511627907,
+      "image_size": [
+        203,
+        516
+      ],
+      "rerender_seed_offset": 15,
+      "start_errors_cells": [
+        2.550911665,
+        2.4955978394,
+        2.4955983162,
+        2.5509104729
+      ],
+      "final_errors_cells": [
+        1.0401834249,
+        2.2934119701,
+        3.6763517857,
+        5.5744600296
+      ],
+      "truth_residual": 0.027507485822,
+      "start_residual": 0.078284688294,
+      "final_residual": 0.061543870717,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.06563050299882889
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.06419777870178223
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.0640818327665329
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.06387792527675629
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.06374606490135193
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.06368964910507202
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.0627494752407074
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.06240079179406166
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.062349047511816025
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.062296587973833084
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.062028203159570694
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.061958134174346924
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.061915550380945206
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.06187564879655838
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.061628054827451706
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.06156235933303833
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.061543870717287064
+        }
+      ],
+      "warps": 330,
+      "latency_seconds": 1.263865,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261071-v2-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "development",
+      "group_index": 45,
+      "view": 2,
+      "archetype": "overhang",
+      "cell_px": 11,
+      "effective_cell_px": 11.0,
+      "image_size": [
+        128,
+        363
+      ],
+      "rerender_seed_offset": 9,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "final_errors_cells": [
+        1.0279302597,
+        2.6287176609,
+        0.589623034,
+        3.3402440548
+      ],
+      "truth_residual": 0.001644335338,
+      "start_residual": 0.110860593617,
+      "final_residual": 0.075521752238,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.10520171374082565
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.09073479473590851
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.08780975639820099
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.08327001333236694
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.08029040694236755
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.08020470291376114
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.07903044670820236
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.07815786451101303
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.07746896147727966
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.07652929425239563
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.07635871320962906
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.07612912356853485
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.07599975913763046
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.07596350461244583
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.0756877139210701
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.07557053864002228
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.07552175223827362
+        }
+      ],
+      "warps": 330,
+      "latency_seconds": 0.866528,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261075-v0-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 49,
+      "view": 0,
+      "archetype": "parity",
+      "cell_px": 15,
+      "effective_cell_px": 15.0,
+      "image_size": [
+        170,
+        446
+      ],
+      "rerender_seed_offset": 4,
+      "start_errors_cells": [
+        2.5311365128,
+        2.4762508869,
+        2.4762530327,
+        2.5311367512
+      ],
+      "final_errors_cells": [
+        0.878526628,
+        2.8349001408,
+        1.6946277618,
+        1.3377088308
+      ],
+      "truth_residual": 0.027578731999,
+      "start_residual": 0.079768672585,
+      "final_residual": 0.053496804088,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.06042313948273659
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.06007572263479233
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.0592813603579998
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.05871342867612839
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.058341171592473984
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.05736679583787918
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.0564749650657177
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.05626103654503822
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.05566355958580971
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.05539309233427048
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.055036257952451706
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.054747212678194046
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.054439689964056015
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.054184690117836
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.0539376400411129
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.053836625069379807
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.053683407604694366
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.05357949435710907
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.053512997925281525
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.05349680408835411
+        }
+      ],
+      "warps": 346,
+      "latency_seconds": 1.025545,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261078-v2-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 52,
+      "view": 2,
+      "archetype": "tower",
+      "cell_px": 11,
+      "effective_cell_px": 11.0,
+      "image_size": [
+        194,
+        297
+      ],
+      "rerender_seed_offset": 0,
+      "start_errors_cells": [
+        2.4999995232,
+        2.5,
+        2.5,
+        2.4999992847
+      ],
+      "final_errors_cells": [
+        1.1528661251,
+        2.5070214272,
+        2.9416527748,
+        2.7216227055
+      ],
+      "truth_residual": 0.021387174726,
+      "start_residual": 0.106494359672,
+      "final_residual": 0.089672788978,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.09954824298620224
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.0962299332022667
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.09594196826219559
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.0938626155257225
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.09311453998088837
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.09144473075866699
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.09089270234107971
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.09075908362865448
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.09056241810321808
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.0903204008936882
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.09009659290313721
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.09003887325525284
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.08973493427038193
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.08967278897762299
+        }
+      ],
+      "warps": 298,
+      "latency_seconds": 0.816367,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261082-v2-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 56,
+      "view": 2,
+      "archetype": "flat",
+      "cell_px": 18,
+      "effective_cell_px": 16.848263254113345,
+      "image_size": [
+        203,
+        547
+      ],
+      "rerender_seed_offset": 6,
+      "start_errors_cells": [
+        2.7041642666,
+        2.6455280781,
+        2.6455273628,
+        2.7041642666
+      ],
+      "final_errors_cells": [
+        0.0963080078,
+        0.173606053,
+        2.9533956051,
+        2.87093997
+      ],
+      "truth_residual": 0.025951111689,
+      "start_residual": 0.063508294523,
+      "final_residual": 0.038628324866,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.0628717839717865
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.05813422054052353
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.05481449142098427
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.05399465560913086
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.051369357854127884
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.05125684291124344
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.04960672929883003
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.04686647653579712
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.046326640993356705
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.04524791240692139
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.04336396977305412
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.04153335466980934
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.04024960845708847
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.03932680934667587
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.03897221013903618
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.03887529671192169
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.03881083428859711
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.03875913843512535
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.03871941566467285
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.03862832486629486
+        }
+      ],
+      "warps": 362,
+      "latency_seconds": 1.357079,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261086-v0-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 60,
+      "view": 0,
+      "archetype": "tspin",
+      "cell_px": 10,
+      "effective_cell_px": 10.0,
+      "image_size": [
+        184,
+        277
+      ],
+      "rerender_seed_offset": 0,
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "final_errors_cells": [
+        0.6187184453,
+        2.7414627075,
+        0.6643840671,
+        4.5929012299
+      ],
+      "truth_residual": 0.021809149534,
+      "start_residual": 0.110251262784,
+      "final_residual": 0.093689657748,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.10412281006574631
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.10096568614244461
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.10048938542604446
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.0997730940580368
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "u",
+          "delta": -1.0,
+          "residual": 0.09802541881799698
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.0967772975564003
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.09545814245939255
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.09444573521614075
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.09417860954999924
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.0940869152545929
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.09393534064292908
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.09385237842798233
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.09374699741601944
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.09371387213468552
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.09368965774774551
+        }
+      ],
+      "warps": 330,
+      "latency_seconds": 0.892834,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261089-v1-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 63,
+      "view": 1,
+      "archetype": "cheese",
+      "cell_px": 14,
+      "effective_cell_px": 14.0,
+      "image_size": [
+        160,
+        426
+      ],
+      "rerender_seed_offset": 5,
+      "start_errors_cells": [
+        2.5311367512,
+        2.476252079,
+        2.4762527943,
+        2.5311348438
+      ],
+      "final_errors_cells": [
+        1.5142029524,
+        0.5277568102,
+        5.0544538498,
+        3.1788153648
+      ],
+      "truth_residual": 0.026057066396,
+      "start_residual": 0.073961958289,
+      "final_residual": 0.054187063128,
+      "ranking": 1.0,
+      "translation": [
+        0.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            0.0,
+            -1.0
+          ],
+          "residual": 0.06427673250436783
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.0635620653629303
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.0624396950006485
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.06048072874546051
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.059731341898441315
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.05856360122561455
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.057581666857004166
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.05682343244552612
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.05644064024090767
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.05591416731476784
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.05540914461016655
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.05510407313704491
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.054833997040987015
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.05458318814635277
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.05441270023584366
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.05428623780608177
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.05418706312775612
+        }
+      ],
+      "warps": 314,
+      "latency_seconds": 0.904613,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261093-v0-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 67,
+      "view": 0,
+      "archetype": "well",
+      "cell_px": 16,
+      "effective_cell_px": 16.0,
+      "image_size": [
+        181,
+        498
+      ],
+      "rerender_seed_offset": 5,
+      "start_errors_cells": [
+        2.5311369896,
+        2.4762527943,
+        2.4762518406,
+        2.5311355591
+      ],
+      "final_errors_cells": [
+        0.4894166887,
+        2.7063457966,
+        0.7537737489,
+        4.1288957596
+      ],
+      "truth_residual": 0.03122051619,
+      "start_residual": 0.115074045956,
+      "final_residual": 0.081076614559,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.09478799253702164
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.08705611526966095
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.08580350130796432
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.08294245600700378
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.08294033259153366
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.0828060582280159
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.08256376534700394
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.08232417702674866
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08194855600595474
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.08175106346607208
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.08162505179643631
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.08138203620910645
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.08122196048498154
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.08112110942602158
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08109860122203827
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08107661455869675
+        }
+      ],
+      "warps": 314,
+      "latency_seconds": 1.120021,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261096-v2-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 70,
+      "view": 2,
+      "archetype": "flat",
+      "cell_px": 10,
+      "effective_cell_px": 10.0,
+      "image_size": [
+        184,
+        277
+      ],
+      "rerender_seed_offset": 3,
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "final_errors_cells": [
+        4.0004873276,
+        0.7525996566,
+        7.2257814407,
+        4.2444810867
+      ],
+      "truth_residual": 0.020080175251,
+      "start_residual": 0.108721122146,
+      "final_residual": 0.092086859047,
+      "ranking": 1.0,
+      "translation": [
+        1.0,
+        -2.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            1.0,
+            -2.0
+          ],
+          "residual": 0.1041334792971611
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.1010693684220314
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.10065307468175888
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.0996248796582222
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.09774478524923325
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.09737832099199295
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.09715959429740906
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.09591557085514069
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.09548170119524002
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.09457994997501373
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.09382450580596924
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.09324698150157928
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.0931384339928627
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.09281747788190842
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.09262620657682419
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.09255993366241455
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.09234040975570679
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.09222184121608734
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.09208685904741287
+        }
+      ],
+      "warps": 346,
+      "latency_seconds": 0.913953,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261099-v2-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 73,
+      "view": 2,
+      "archetype": "overhang",
+      "cell_px": 12,
+      "effective_cell_px": 12.0,
+      "image_size": [
+        204,
+        317
+      ],
+      "rerender_seed_offset": 0,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "final_errors_cells": [
+        2.0009763241,
+        3.5537149906,
+        4.472135067,
+        5.3561615944
+      ],
+      "truth_residual": 0.018856367096,
+      "start_residual": 0.091913342476,
+      "final_residual": 0.079957619309,
+      "ranking": 1.0,
+      "translation": [
+        0.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            0.0,
+            -1.0
+          ],
+          "residual": 0.0862639769911766
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.08604863286018372
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.08592285960912704
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.08522584289312363
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.08502064645290375
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.08474098145961761
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.08395954221487045
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.08291632682085037
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": -0.25,
+          "residual": 0.08005174994468689
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.08002087473869324
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.07999251782894135
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.07995761930942535
+        }
+      ],
+      "warps": 298,
+      "latency_seconds": 0.841762,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261103-v1-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 77,
+      "view": 1,
+      "archetype": "cheese",
+      "cell_px": 10,
+      "effective_cell_px": 10.0,
+      "image_size": [
+        184,
+        277
+      ],
+      "rerender_seed_offset": 1,
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "final_errors_cells": [
+        4.0393562317,
+        2.6287162304,
+        2.8588190079,
+        2.7300419807
+      ],
+      "truth_residual": 0.022148931399,
+      "start_residual": 0.111659251153,
+      "final_residual": 0.094301722944,
+      "ranking": 1.0,
+      "translation": [
+        1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            1.0,
+            -1.0
+          ],
+          "residual": 0.10600578039884567
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": -2.0,
+          "residual": 0.09985382109880447
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "u",
+          "delta": -2.0,
+          "residual": 0.09862954914569855
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.09790141880512238
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.09735985100269318
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.09618668258190155
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.09615496546030045
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.0958683118224144
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.0956270843744278
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.09511169791221619
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.09477708488702774
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.09463924914598465
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.0944783166050911
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.09441310167312622
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.0943017229437828
+        }
+      ],
+      "warps": 314,
+      "latency_seconds": 0.835176,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261107-v0-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 81,
+      "view": 0,
+      "archetype": "well",
+      "cell_px": 11,
+      "effective_cell_px": 11.0,
+      "image_size": [
+        194,
+        297
+      ],
+      "rerender_seed_offset": 8,
+      "start_errors_cells": [
+        2.4999995232,
+        2.5,
+        2.5,
+        2.4999992847
+      ],
+      "final_errors_cells": [
+        6.0879764557,
+        1.1180340052,
+        3.1256258488,
+        4.2426409721
+      ],
+      "truth_residual": 0.02158831805,
+      "start_residual": 0.103857934475,
+      "final_residual": 0.088242478669,
+      "ranking": 1.0,
+      "translation": [
+        1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            1.0,
+            -1.0
+          ],
+          "residual": 0.0983227863907814
+        },
+        {
+          "rung": 2.0,
+          "corner": 0,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.09564945101737976
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "u",
+          "delta": -2.0,
+          "residual": 0.09556052833795547
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": -2.0,
+          "residual": 0.09476273506879807
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.09317269921302795
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.09244740754365921
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.09180363267660141
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.09046624600887299
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.09045347571372986
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.09014011919498444
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.09013059735298157
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.08883684873580933
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.08839471638202667
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.08824247866868973
+        }
+      ],
+      "warps": 314,
+      "latency_seconds": 0.864221,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261110-v1-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 84,
+      "view": 1,
+      "archetype": "sparse",
+      "cell_px": 15,
+      "effective_cell_px": 15.0,
+      "image_size": [
+        170,
+        471
+      ],
+      "rerender_seed_offset": 6,
+      "start_errors_cells": [
+        2.5311365128,
+        2.4762530327,
+        2.4762525558,
+        2.5311367512
+      ],
+      "final_errors_cells": [
+        0.4894170165,
+        2.4864032269,
+        1.3095895052,
+        5.4324250221
+      ],
+      "truth_residual": 0.028465839103,
+      "start_residual": 0.084754578769,
+      "final_residual": 0.058920230716,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.06575138121843338
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.06524564325809479
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.06471402943134308
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.06450221687555313
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.06194138899445534
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.06181973218917847
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.06117119640111923
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.060986582189798355
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.060915399342775345
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.06070343777537346
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.05987371504306793
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.05970266833901405
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.059608910232782364
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.05939389392733574
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.05909271165728569
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.05902225524187088
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.058977656066417694
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.058920230716466904
+        }
+      ],
+      "warps": 330,
+      "latency_seconds": 1.006455,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261113-v2-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "development",
+      "group_index": 87,
+      "view": 2,
+      "archetype": "overhang",
+      "cell_px": 13,
+      "effective_cell_px": 13.0,
+      "image_size": [
+        142,
+        403
+      ],
+      "rerender_seed_offset": 3,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "final_errors_cells": [
+        2.0348525047,
+        1.0203016996,
+        2.5,
+        1.96875
+      ],
+      "truth_residual": 0.001212656964,
+      "start_residual": 0.111231103539,
+      "final_residual": 0.079052582383,
+      "ranking": 1.0,
+      "translation": [
+        0.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            0.0,
+            -1.0
+          ],
+          "residual": 0.11110588163137436
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.1023755595088005
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.10077065974473953
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.09944214671850204
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.08415035158395767
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.08296842873096466
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.08240354061126709
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.08037944883108139
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.08010542392730713
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.0800212174654007
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.07961955666542053
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.07950768619775772
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.07921631634235382
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.07905258238315582
+        }
+      ],
+      "warps": 282,
+      "latency_seconds": 0.80175,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261117-v1-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "development",
+      "group_index": 91,
+      "view": 1,
+      "archetype": "cheese",
+      "cell_px": 13,
+      "effective_cell_px": 13.0,
+      "image_size": [
+        165,
+        403
+      ],
+      "rerender_seed_offset": 7,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000009537
+      ],
+      "final_errors_cells": [
+        0.5590170026,
+        1.1879111528,
+        1.3538856506,
+        3.9252040386
+      ],
+      "truth_residual": 0.001203801134,
+      "start_residual": 0.048420809209,
+      "final_residual": 0.028915626928,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.04348741099238396
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.04125719517469406
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.03775271773338318
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.03641917183995247
+        },
+        {
+          "rung": 1.0,
+          "corner": 0,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.033486995846033096
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.03283361718058586
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.03224874660372734
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.03207824379205704
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.031002070754766464
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.030704183503985405
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.030440866947174072
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.03017258271574974
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.029749060049653053
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.029574079439044
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.029409488663077354
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.029274260625243187
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.03125,
+          "residual": 0.029112059623003006
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.028949301689863205
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.02891562692821026
+        }
+      ],
+      "warps": 346,
+      "latency_seconds": 0.981431,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "development-30261120-v2-heldout_handheld_1bit",
+      "client": "heldout_handheld_1bit",
+      "split": "development",
+      "group_index": 94,
+      "view": 2,
+      "archetype": "tower",
+      "cell_px": 12,
+      "effective_cell_px": 12.0,
+      "image_size": [
+        204,
+        317
+      ],
+      "rerender_seed_offset": 1,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "final_errors_cells": [
+        1.1473474503,
+        4.5350213051,
+        2.6108222008,
+        3.9454269409
+      ],
+      "truth_residual": 0.01836707443,
+      "start_residual": 0.098210319877,
+      "final_residual": 0.083737775683,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.0910298153758049
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": -2.0,
+          "residual": 0.08683863282203674
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": 0.5,
+          "residual": 0.08676295727491379
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.08488241583108902
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.0847933292388916
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.08427239954471588
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": 0.0625,
+          "residual": 0.08418942242860794
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08387202024459839
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.08373777568340302
+        }
+      ],
+      "warps": 250,
+      "latency_seconds": 0.693062,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "audit-40261042-v2-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "audit",
+      "group_index": 16,
+      "view": 2,
+      "archetype": "cheese",
+      "cell_px": 13,
+      "effective_cell_px": 13.0,
+      "image_size": [
+        142,
+        495
+      ],
+      "rerender_seed_offset": 1,
+      "start_errors_cells": [
+        2.5,
+        2.5000016689,
+        2.4999990463,
+        2.4999995232
+      ],
+      "final_errors_cells": [
+        0.5312500596,
+        1.1375180483,
+        0.6411988139,
+        1.1180329323
+      ],
+      "truth_residual": 0.000756099354,
+      "start_residual": 0.045521944761,
+      "final_residual": 0.022285979241,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.04121304675936699
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.038903456181287766
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.03887857869267464
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": 2.0,
+          "residual": 0.03878352791070938
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.03475674241781235
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.031647127121686935
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.03026099130511284
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.028207415714859962
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.027227776125073433
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.026801032945513725
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.02559082768857479
+        },
+        {
+          "rung": 0.25,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.025178516283631325
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.024507129564881325
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.02377949468791485
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.023637093603610992
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.023267095908522606
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.02297108992934227
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.022797808051109314
+        },
+        {
+          "rung": 0.0625,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.022677309811115265
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.022525837644934654
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.022394126281142235
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.022285979241132736
+        }
+      ],
+      "warps": 362,
+      "latency_seconds": 1.053072,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "audit-40261065-v0-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "audit",
+      "group_index": 39,
+      "view": 0,
+      "archetype": "well",
+      "cell_px": 17,
+      "effective_cell_px": 17.0,
+      "image_size": [
+        230,
+        414
+      ],
+      "rerender_seed_offset": 0,
+      "start_errors_cells": [
+        2.5311357975,
+        2.4762525558,
+        2.4762532711,
+        2.5311374664
+      ],
+      "final_errors_cells": [
+        1.4905921221,
+        0.2461644411,
+        5.3985762596,
+        1.7781604528
+      ],
+      "truth_residual": 0.026463873684,
+      "start_residual": 0.070085205138,
+      "final_residual": 0.046225782484,
+      "ranking": 1.0,
+      "translation": [
+        0.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            0.0,
+            -1.0
+          ],
+          "residual": 0.05972735583782196
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.05879324674606323
+        },
+        {
+          "rung": 2.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.058792196214199066
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.055031731724739075
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "u",
+          "delta": 1.0,
+          "residual": 0.0511893592774868
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.050614070147275925
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.05050652101635933
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.04998073726892471
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.04923972487449646
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.0484500378370285
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.0482763946056366
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.04810139536857605
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.04746133089065552
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.0472811684012413
+        },
+        {
+          "rung": 0.125,
+          "corner": 2,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.046972356736660004
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.046909913420677185
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.0625,
+          "residual": 0.0466618612408638
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.046494364738464355
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.0463484525680542
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.046305667608976364
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.04622578248381615
+        }
+      ],
+      "warps": 362,
+      "latency_seconds": 1.294136,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "audit-40261088-v0-heldout_mobile_dark",
+      "client": "heldout_mobile_dark",
+      "split": "audit",
+      "group_index": 62,
+      "view": 0,
+      "archetype": "tower",
+      "cell_px": 12,
+      "effective_cell_px": 12.0,
+      "image_size": [
+        293,
+        317
+      ],
+      "rerender_seed_offset": 0,
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999988079,
+        2.4999992847
+      ],
+      "final_errors_cells": [
+        0.3140573502,
+        2.0039050579,
+        1.0121324062,
+        3.3843905926
+      ],
+      "truth_residual": 0.001118445536,
+      "start_residual": 0.055922131985,
+      "final_residual": 0.026881482452,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.046441078186035156
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.04412921518087387
+        },
+        {
+          "rung": 2.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": -2.0,
+          "residual": 0.044119130820035934
+        },
+        {
+          "rung": 2.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": 2.0,
+          "residual": 0.04229564219713211
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "u",
+          "delta": -1.0,
+          "residual": 0.04146650806069374
+        },
+        {
+          "rung": 1.0,
+          "corner": 1,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.03864998742938042
+        },
+        {
+          "rung": 0.5,
+          "corner": 1,
+          "axis": "u",
+          "delta": 0.5,
+          "residual": 0.03835345432162285
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.036891866475343704
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.03438818082213402
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.032322000712156296
+        },
+        {
+          "rung": 0.25,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.031254712492227554
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.25,
+          "residual": 0.02989591285586357
+        },
+        {
+          "rung": 0.125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.029289359226822853
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.125,
+          "residual": 0.028693756088614464
+        },
+        {
+          "rung": 0.125,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.125,
+          "residual": 0.028214363381266594
+        },
+        {
+          "rung": 0.0625,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.02797716110944748
+        },
+        {
+          "rung": 0.0625,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.0625,
+          "residual": 0.02771139144897461
+        },
+        {
+          "rung": 0.0625,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.0625,
+          "residual": 0.027518030256032944
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.027243010699748993
+        },
+        {
+          "rung": 0.03125,
+          "corner": 2,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.027032766491174698
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "u",
+          "delta": 0.03125,
+          "residual": 0.02688148245215416
+        }
+      ],
+      "warps": 362,
+      "latency_seconds": 1.265295,
+      "capture_warp_identity": true
+    },
+    {
+      "sample_id": "audit-40261119-v2-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "audit",
+      "group_index": 93,
+      "view": 2,
+      "archetype": "sparse",
+      "cell_px": 18,
+      "effective_cell_px": 17.86046511627907,
+      "image_size": [
+        203,
+        516
+      ],
+      "rerender_seed_offset": 0,
+      "start_errors_cells": [
+        2.5509104729,
+        2.4955978394,
+        2.4955983162,
+        2.5509109497
+      ],
+      "final_errors_cells": [
+        1.0153712034,
+        2.9165117741,
+        3.8762028217,
+        5.1876163483
+      ],
+      "truth_residual": 0.026544274762,
+      "start_residual": 0.071964904666,
+      "final_residual": 0.05891367048,
+      "ranking": 1.0,
+      "translation": [
+        -1.0,
+        -1.0
+      ],
+      "trace": [
+        {
+          "rung": "translation",
+          "corner": null,
+          "axis": "uv",
+          "delta": [
+            -1.0,
+            -1.0
+          ],
+          "residual": 0.06206093356013298
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "v",
+          "delta": 1.0,
+          "residual": 0.06163954362273216
+        },
+        {
+          "rung": 1.0,
+          "corner": 2,
+          "axis": "v",
+          "delta": -1.0,
+          "residual": 0.0615907683968544
+        },
+        {
+          "rung": 1.0,
+          "corner": 3,
+          "axis": "u",
+          "delta": -1.0,
+          "residual": 0.06142961606383324
+        },
+        {
+          "rung": 0.5,
+          "corner": 0,
+          "axis": "v",
+          "delta": -0.5,
+          "residual": 0.06049909070134163
+        },
+        {
+          "rung": 0.5,
+          "corner": 3,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.060106053948402405
+        },
+        {
+          "rung": 0.5,
+          "corner": 2,
+          "axis": "u",
+          "delta": -0.5,
+          "residual": 0.05986069515347481
+        },
+        {
+          "rung": 0.25,
+          "corner": 1,
+          "axis": "v",
+          "delta": 0.25,
+          "residual": 0.05939612165093422
+        },
+        {
+          "rung": 0.25,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.25,
+          "residual": 0.05935869365930557
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "u",
+          "delta": -0.125,
+          "residual": 0.059118278324604034
+        },
+        {
+          "rung": 0.125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.125,
+          "residual": 0.058998189866542816
+        },
+        {
+          "rung": 0.03125,
+          "corner": 1,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.05898548290133476
+        },
+        {
+          "rung": 0.03125,
+          "corner": 0,
+          "axis": "u",
+          "delta": -0.03125,
+          "residual": 0.05893780291080475
+        },
+        {
+          "rung": 0.03125,
+          "corner": 3,
+          "axis": "v",
+          "delta": -0.03125,
+          "residual": 0.05891367048025131
+        }
+      ],
+      "warps": 298,
+      "latency_seconds": 1.125247,
+      "capture_warp_identity": true
+    }
+  ],
+  "summary": {
+    "cases": 32,
+    "corner_count": 128,
+    "corner_mean_cells": 2.363637203571875,
+    "corner_p95_cells": 5.141009473825001,
+    "corner_max_cells": 7.2257814407,
+    "start_corner_mean_cells": 2.5077253654640623,
+    "start_corner_p95_cells": 2.5509104729,
+    "case_mean_cells": 2.363637203571875,
+    "cases_under_bar": 0,
+    "ranking_auc": 1.0,
+    "cases_ranked": 32,
+    "truth_residual_mean": 0.01666153507178125,
+    "start_residual_mean": 0.08729131054121875,
+    "latency_seconds": {
+      "mean": 0.959669,
+      "median": 0.917229,
+      "p95": 1.278273,
+      "max": 1.357079
+    },
+    "warps": {
+      "mean": 324.5,
+      "max": 362
+    },
+    "accepted_moves": {
+      "mean": 16.875,
+      "max": 22
+    },
+    "per_client": {
+      "heldout_custom_same": {
+        "cases": 10,
+        "errors": [
+          0.7499119639,
+          0.3871269226,
+          4.3580574989,
+          3.5585193634,
+          0.3002865911,
+          0.3574991822,
+          3.6188790798,
+          4.3754715919,
+          1.0401834249,
+          2.2934119701,
+          3.6763517857,
+          5.5744600296,
+          0.878526628,
+          2.8349001408,
+          1.6946277618,
+          1.3377088308,
+          0.0963080078,
+          0.173606053,
+          2.9533956051,
+          2.87093997,
+          1.5142029524,
+          0.5277568102,
+          5.0544538498,
+          3.1788153648,
+          0.4894166887,
+          2.7063457966,
+          0.7537737489,
+          4.1288957596,
+          0.4894170165,
+          2.4864032269,
+          1.3095895052,
+          5.4324250221,
+          1.4905921221,
+          0.2461644411,
+          5.3985762596,
+          1.7781604528,
+          1.0153712034,
+          2.9165117741,
+          3.8762028217,
+          5.1876163483
+        ],
+        "latency": [
+          1.071127,
+          1.044932,
+          1.263865,
+          1.025545,
+          1.357079,
+          0.904613,
+          1.120021,
+          1.006455,
+          1.294136,
+          1.125247
+        ],
+        "corner_mean_cells": 2.3277715891549997,
+        "corner_p95_cells": 5.400268697725,
+        "mean_latency_seconds": 1.121302
+      },
+      "heldout_mobile_dark": {
+        "cases": 10,
+        "errors": [
+          0.8500919342,
+          2.4860930443,
+          0.5153880715,
+          3.9051244259,
+          0.375,
+          2.8597e-06,
+          0.6562507153,
+          1.0624992847,
+          0.8125,
+          1.470080018,
+          0.3749984801,
+          3.9051239491,
+          0.9380207062,
+          0.3814570308,
+          3.0162336826,
+          3.1673707962,
+          0.75,
+          0.2096313834,
+          3.0000014305,
+          3.7165176868,
+          1.0279302597,
+          2.6287176609,
+          0.589623034,
+          3.3402440548,
+          2.0348525047,
+          1.0203016996,
+          2.5,
+          1.96875,
+          0.5590170026,
+          1.1879111528,
+          1.3538856506,
+          3.9252040386,
+          0.5312500596,
+          1.1375180483,
+          0.6411988139,
+          1.1180329323,
+          0.3140573502,
+          2.0039050579,
+          1.0121324062,
+          3.3843905926
+        ],
+        "latency": [
+          0.920505,
+          0.94328,
+          0.842451,
+          0.910996,
+          0.853782,
+          0.866528,
+          0.80175,
+          0.981431,
+          1.053072,
+          1.265295
+        ],
+        "corner_mean_cells": 1.596782695465,
+        "corner_p95_cells": 3.9051239729400002,
+        "mean_latency_seconds": 0.943909
+      },
+      "heldout_handheld_1bit": {
+        "cases": 12,
+        "errors": [
+          1.035030961,
+          2.6313152313,
+          3.0233488083,
+          2.6925833225,
+          4.1156373024,
+          2.6811335087,
+          3.0317320824,
+          4.1627063751,
+          0.5970304012,
+          2.5495109558,
+          1.035030365,
+          3.8457815647,
+          2.0155644417,
+          1.8288598061,
+          5.0389080048,
+          3.6055498123,
+          2.0615520477,
+          3.5318055153,
+          4.0311303139,
+          3.4323842525,
+          1.1528661251,
+          2.5070214272,
+          2.9416527748,
+          2.7216227055,
+          0.6187184453,
+          2.7414627075,
+          0.6643840671,
+          4.5929012299,
+          4.0004873276,
+          0.7525996566,
+          7.2257814407,
+          4.2444810867,
+          2.0009763241,
+          3.5537149906,
+          4.472135067,
+          5.3561615944,
+          4.0393562317,
+          2.6287162304,
+          2.8588190079,
+          2.7300419807,
+          6.0879764557,
+          1.1180340052,
+          3.1256258488,
+          4.2426409721,
+          1.1473474503,
+          4.5350213051,
+          2.6108222008,
+          3.9454269409
+        ],
+        "latency": [
+          0.70502,
+          0.756579,
+          0.855095,
+          0.923664,
+          0.959572,
+          0.816367,
+          0.892834,
+          0.913953,
+          0.841762,
+          0.835176,
+          0.864221,
+          0.693062
+        ],
+        "corner_mean_cells": 3.0325706390083336,
+        "corner_p95_cells": 5.2451228380399995,
+        "mean_latency_seconds": 0.838109
+      }
+    }
+  },
+  "verdict": {
+    "mechanism": "render-and-compare geometry refinement from a perturbed quad",
+    "reading": "geometry-identifies-search-stalls",
+    "identifies": "geometry-identifies",
+    "descent": "descent-stalls",
+    "ranking_auc_bar": 0.9,
+    "pass_mean_cells": 0.1,
+    "pass_p95_cells": 0.25,
+    "bar_mean_cells": 0.25,
+    "bar_p95_cells": 0.4,
+    "latency_bar_seconds": 2.0,
+    "corner_mean_cells": 2.363637203571875,
+    "corner_p95_cells": 5.141009473825001,
+    "ranking_auc": 1.0,
+    "mean_latency_seconds": 0.959669,
+    "registration_mechanism": false,
+    "exp002_unblocked": false,
+    "wall_confirmed": false,
+    "reason": "see the two readings: the residual's ranking and the declared descent's corner error are decided separately"
+  },
+  "elapsed_seconds": 69.628,
+  "finished_at": "2026-11-17T14:39:17"
+}

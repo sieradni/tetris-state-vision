@@ -269,6 +269,19 @@ only for the 10 cases whose palette names a type. Receipt
 [exp003-oracle-recovery.json](exp003-oracle-recovery.json); narrative
 [EXP003_ORACLE_RECOVERY.md](EXP003_ORACLE_RECOVERY.md).
 
+**EXP-005 result (2026-11-17, C's second instrument, mixed).** The obvious follow-up - can that
+residual find the board? - has two answers. The residual **does** identify the geometry: from the
+declared `2.5`-cell corner perturbation the true quad's residual is `0.016661` against `0.087291`
+and ranks below it in **32/32** cases (AUC `1.000`), a factor of five and the largest separation any
+instrument in this programme has measured. But the declared blind descent, with `324.5` warps and
+`0.960` s per capture, ends `2.364` cells mean and `5.141` p95 with `0/32` cases inside `0.25`: it
+accepts appearance improvements that are not steps toward the truth, and its p95 is worse than the
+start's. Reading `geometry-identifies-search-stalls`. Registration is therefore still unsolved, and
+the measured cause is the optimizer and the objective's landscape, not missing information - so the
+next instrument is a stiffer search over a low-dimensional geometry family, not a learned renderer.
+Receipt [exp005-quad-refine.json](exp005-quad-refine.json); narrative
+[EXP005_QUAD_REFINE.md](EXP005_QUAD_REFINE.md).
+
 ### Candidate D — test-time adaptation on the 166 unlabelled captures
 
 **Mechanism.** Adapt a synthetic-trained reader at test time with entropy minimization (Wang et
@@ -304,7 +317,7 @@ worth adapting.
 | measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training | none yet |
 | cost | medium | medium | high at inference | low |
 | first kill signal | held-out exact boards | corner error on P1 | oracle-start recovery | synthetic forgetting |
-| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: instrument passed | defer until a reader exists |
+| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`) but local search stalls | defer until a reader exists |
 
 ## 5. Verdict
 
@@ -316,6 +329,12 @@ worth adapting.
   refinement roughly halves the error on training samples and the deterministic raster instrument
   reaches `0.329` cells on a different population. The next admissible work is EXP-003's cheap
   renderer instrument and, if that fails, the coverage product with its declared abstention.
+- **C's geometry instrument is the next bottleneck.** EXP-005 measured the residual separating a
+  `2.5`-cell misregistration in `32/32` cases (`0.016661` vs `0.087291`) while the declared descent
+  ends `2.364` cells out, so registration is now an optimizer problem with a known-good objective,
+  and a stiffer search over a low-dimensional geometry family is the cheapest decisive next step.
+  Do not commission a learned renderer on the strength of either instrument; neither generalizes
+  beyond the renderer's own draw or its own appearance.
 - **C's cheap instrument passed, so pursue C as a component, not as the reader.** EXP-003 restored
   `42/42` perturbed sites with AUC `1.000` at `0.857` s per capture from an oracle start, so the
   exact renderer can rank and recover discrete state on unseen clients and C becomes the refiner and

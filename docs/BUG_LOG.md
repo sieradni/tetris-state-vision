@@ -33,7 +33,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
 | tooling-harness | V-060, V-064, V-067, V-115 (4) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
-| pre-registration-metric | V-199 (1) | A kill criterion is stated in the unit of the thing that changes: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, the pooled denominator is derived from identifiability, and the receipt test recomputes both (`tests/test_exp003_receipt.py`) |
+| pre-registration-metric | V-199, V-200 (2) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
 ## V-124 — CLOSED: the diagnostic recorder compared a run name against a sweep name
 
@@ -3981,3 +3981,27 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - Change: no production source changed; the amendment and its reason are part of the card.
 - Green run: `runs/exp003-r2-job.json` passed - 32 cases, `42/42` sites, `recover-passes` - with the
   instrument and receipt contracts passing beside it.
+
+## V-200 - CLOSED: EXP-005's kill would have reported an optimizer result as a registration verdict
+
+- Symptom: the pre-registered EXP-005 card scored registration only through its own search (the
+  final corner error of a declared blind descent). A pre-run probe on four drawn cases
+  (`runs/exp005-dbg.py`) measured the truth as the objective's clear minimum - `0.0265` against
+  `0.0719` at the declared start on `heldout_custom_same` - while the same descent ended `0.4`-`7.2`
+  cells out for `0.02`-`0.03` of residual improvement. Run as written, the card would have published
+  "the renderer cannot find the board" when what it had measured was "this descent cannot".
+- Root cause: one metric (corner error after a search) was asked to answer two different questions
+  (does the residual carry the geometry, and can the declared search exploit it), so the search's
+  strength was silently part of a verdict about information. Same family as V-199: the card's
+  number did not isolate its claim, and the pre-run probe is what exposed it.
+- Detection class: pre-registration metric that measures the instrument instead of the claim -
+  second occurrence; instrument: implementation-time comparison of the card's metric against its
+  own admission text, plus `tests/test_exp005_receipt.py` which now recomputes both readings.
+- Prevention: the EXP-005 card carries a pre-run amendment splitting the readings - a search-free
+  ranking AUC of the true quad against the declared perturbation (the information question) and the
+  declared descent's corner error (the optimizer question) - with the card passing only if both
+  pass, and the mixed `geometry-identifies-search-stalls` reading named in advance.
+- Change: no production source changed; the amendment is part of the card, and the harness reports
+  `identifies` and `descent` as separate fields that the receipt test checks against their rules.
+- Green run: `runs/exp005-r1-job.json` passed - 32 cases, AUC `1.000`, `descent-stalls`, receipt
+  `docs/exp005-quad-refine.json` - with 14 instrument and receipt contracts passing beside it.
