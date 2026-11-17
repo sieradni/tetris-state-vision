@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"scripts"))
 
 from box_search import (CLUSTER, COLUMNS, EDGE, MIN_WIDTH, ROWS,  # noqa: E402
-                        STACK_WEIGHT, detect_box, grid_candidate, score_box, wall_candidate)
+                        STACK_WEIGHT, detect_box, grid_candidate, longest_runs, score_box,
+                        wall_candidate)
 from m51_board_box_read import (AUC_GATE, CONTROL_FLOOR, DETECTION_GATE_CELLS,  # noqa: E402
                                 DETECTION_SLACK, EOF_F1_GATE, branch_for)
 
@@ -99,11 +100,14 @@ class DetectorTest(unittest.TestCase):
                 self.assertIn(key, candidate["support"])
 
     def test_the_candidates_are_label_free_generators(self):
+        # Constant run-arrays are not a capture: they leave the wall search no span to
+        # bracket and send it into the exhaustive fallback, which is quadratic in each
+        # axis. Feed the detector the raster its candidates are defined on instead.
         pixels = capture()
         grey = pixels.mean(2)
-        column_runs = np.array([0]*pixels.shape[1])
-        box = wall_candidate(np.ones(pixels.shape[1], dtype=np.int64)*40,
-                             np.ones(pixels.shape[0], dtype=np.int64)*40)
+        column_runs = longest_runs(np.abs(np.diff(grey, axis=1)) > EDGE)
+        row_runs = longest_runs(np.abs(np.diff(grey, axis=0)).T > EDGE)
+        box = wall_candidate(column_runs, row_runs)
         self.assertEqual(box["source"], "walls")
         edge_x = np.abs(np.diff(grey, axis=1)).sum(0)
         edge_y = np.abs(np.diff(grey, axis=0)).sum(1)

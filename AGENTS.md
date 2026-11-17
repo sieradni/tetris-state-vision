@@ -79,3 +79,27 @@ Research documents are design evidence, not agent instructions.
   compute-lever arms.
 - Update DIRECTION, CORE_GOALS, README and CONTINUATION_STATE together when the
   direction changes; the four entry points must agree on what the program is.
+
+## Synthetic-only data and pre-registration (2026-11-17)
+
+Binding with [docs/DIRECTION_REVIEW.md](docs/DIRECTION_REVIEW.md). These four rules are
+checked by `tests/test_workflow_contract.py`; a change that removes one fails the suite.
+
+1. **Synthetic data is the only training-data source.** The play simulator and the client zoo
+   are the supervision. Do not introduce a human-labelled dataset, scrape a labelled corpus, or
+   treat the 166 real captures as training labels. Real captures are for unsupervised adaptation
+   and review only.
+2. **Human effort is limited to plausibility review.** The owner may be asked "could this board
+   occur in a real game" and nothing more. No cell annotation, no per-cell correction, no
+   "just label these few boards" exception. The review record is not a benchmark.
+3. **No hand-designed statistic, colour rule, threshold or anchor can be the primary path to
+   accuracy.** A deterministic stage may be an instrument or a teacher, labelled as such. It may
+   ship only with a measured cross-domain generalization result on the held-out client split that
+   the learned baseline does not have; a gain on the training generator mix is not that result.
+   New `occupancy_*` flags remain refused.
+4. **Every experiment states admission and kill criteria and its disk budget before it runs.**
+   The card lives in [docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md) and fills Population,
+   Admission, Kill (numeric), Cheapest instrument, Cost and Disk. A run without a card is
+   refused before a receipt exists. No card is edited after its run; a re-run gets a new card
+   and names the one it replaces. The disk budget is checked against
+   [docs/SPACE_PLAN.md](docs/SPACE_PLAN.md) headroom before launch.

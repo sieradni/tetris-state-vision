@@ -28,10 +28,13 @@ P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next
    `--corpus v3`; `runs/corpus-v3-smoke-r4` is a clean two-step admission-bound run. The
    committed `docs/corpus-v3-audit.json` counts every gate axis per case (`named_axes`), and
    `tests/test_corpus_audit.py` fails if any of them is zero.
-2. Price and pilot the learned canonicalizer on the held-out client split; target `<= 0.10`
-   cell mean corner error.
-3. Teacher-KL arm: the converged 30-statistic read as a teacher for a 10x20 query decoder at
-   the same lattice, measured on the held-out split, never on the 28 training-fit boards.
+2. **Direction decided 2026-11-17.** [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) ranks the
+   remaining problem: learned canonicalization is primary, dense reading gets one fair trial on
+   corpus v3, render-and-compare is the refiner/abstention instrument, and test-time adaptation
+   waits for a checkpoint that survives the held-out client split. EXP-001 (corner probe) is the
+   first attack; its pre-registered kill is a mean corner error above `0.25` cell.
+3. The real 95% gate is unmeasurable without labels: certify 95% on the 328 held-out synthetic
+   cases, record plausibility and coverage on the 166 captures, and never claim the real figure.
 4. Extend the paired-raster equivalence test to type and visibility: two renders that are
    pixel-identical must carry identical type labels. This is the main unclosed corpus contract.
 

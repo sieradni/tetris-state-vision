@@ -3901,3 +3901,23 @@ directories are preserved under `runs/attempts/` as `-attempt1` and `-attempt2`.
 - Detection class: accounting drifting from the operation it reports - first occurrence;
   instrument: `tests/test_space_audit.py`.
 - Green run: `tests.test_space_audit` (2 tests, OK).
+## V-197 - the full suite hung because a test fed constant run arrays to the wall search
+
+- Symptom: `unittest discover -s tests` reached 1,036 tests and then stalled for more than ten
+  minutes at `test_the_candidates_are_label_free_generators` (`runs/full-suite-r1.log`, last line
+  with no result); the bounded job was still alive and its log had stopped changing.
+- Root cause: the test passed `np.ones(...)*40` as both run-length arrays. With no span
+  candidate, `wall_candidate` falls through to the exhaustive fallback, whose loops are quadratic
+  in each axis; on 320x460 constant arrays that is on the order of 10^10 candidate pairs and it
+  never returns. The production script is frozen evidence (M51/M52 source digest
+  `246de277dee9c8c3985a1b39443866b71ca1ef114478528714642e5c7b8d4a94`), so the defect is exercised
+  only by that test's out-of-contract input: a real capture always has span candidates.
+- Change: the test now derives both run-length arrays from the synthetic `capture()` raster,
+  which is what its name and docstring claim (label-free generators), and completes in 0.09 s.
+  No production source, threshold or frozen evidence changed.
+- Prevention: `tests/test_m51_board_box.py` keeps the label-free assertion on a structured
+  capture; the full suite is now run in full before a milestone commit, so a hang in a legacy
+  test cannot hide behind a subset run.
+- Detection class: test input outside the instrument's contract - first occurrence; instrument:
+  the full-suite run itself.
+- Green run: `runs/full-suite-r2-job.json` passed, 2,127 tests OK, 289 s, peak 716 MB.

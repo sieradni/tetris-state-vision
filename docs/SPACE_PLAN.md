@@ -1,0 +1,73 @@
+# Space plan: 34 G measured, 36 GiB ceiling, 2 GiB headroom
+
+Status: **binding, 2026-11-17.** This is the disk plan required by the direction review and the
+AGENTS space rule. The ceiling is **36 GiB = 38,654,705,664 bytes**; the tree must never exceed
+it. Numbers below are from commands run in this pass.
+
+## 1. Measured before
+
+```
+du -sb .   -> 36,276,931,289 bytes  (33.79 GiB apparent)
+du -sh .   -> 35G                   (allocated)
+du -sh runs .venv .venv-cuda docs
+           -> 30G, 637M, 4.1G, 155M
+```
+
+`runs/` is the only large mutable area. Its weight files are reproducible artifacts; its
+receipts, logs, scope/diagnosis JSON and frozen sources are evidence and are never deleted.
+
+## 2. What was reclaimed
+
+Ran the sanctioned operation, never a deletion:
+
+```
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 1024 --wall-seconds 1800 \
+  --work-items 1 --receipt runs/space-audit-v3-r1-job.json -- \
+  '.venv\Scripts\python.exe' tools/space_audit.py --root runs --apply \
+  --output runs/space-audit-v3-r1.json
+```
+
+Result (`runs/space-audit-v3-r1.json`): 1,019 files considered, **9 duplicate files linked**,
+**139,088,241 bytes (0.13 GiB)** reclaimed, 0 failures. Every path, byte and digest is
+unchanged; only the inode is shared. Earlier phases had already reclaimed the large duplicate
+checkpoint groups, so this pass found little left above the 8 MiB floor.
+
+## 3. Measured after
+
+```
+du -sb .   -> 36,138,014,763 bytes  (33.66 GiB apparent)
+du -sh .   -> 34G                   (allocated)
+```
+
+Headroom: **2,516,690,901 bytes (2.34 GiB) apparent**, and **2 GiB by `du -sh`** against the
+36 GiB ceiling. The tree is under the ceiling on both measures.
+
+## 4. How the next experiments fit
+
+| card | retained budget | RAM / wall | fits? |
+|---|---|---|---|
+| EXP-001 corner probe | 0.6 GiB | <= 6 GiB, <= 2 h | yes, leaves >= 1.4 GiB |
+| EXP-002 reader at GT corners | 1.0 GiB | <= 6 GiB, <= 4 h | yes, if EXP-001 is retired first (three snapshots each, no optimizer state) |
+| EXP-003 procedural recovery | 0.2 GiB | <= 1 GiB, <= 30 min | yes, no weights |
+
+Cards run sequentially, one heavy job at a time, and each retires its predecessor's snapshots or
+keeps at most three. The live budget is therefore the largest single card (1.0 GiB), not the sum.
+With 2 GiB allocated headroom the next experiment fits without further pruning and leaves at
+least 1 GiB of safety.
+
+If a future card cannot fit, the order of sacrifice is: (1) retire the previous card's
+snapshots, keeping its receipts and logs; (2) hard-link any remaining duplicates at a lower
+floor; (3) ask the owner before removing `.venv-cuda` (4.1 GiB, unused by this program), which is
+an environment, not evidence. Deleting `docs/evidence/`, receipts, logs or the read-path
+artifacts is never an option.
+
+## 5. What must survive
+
+- `docs/evidence/` (frozen evidence and its manifest) and every receipt, log, scope and
+  diagnosis JSON under `runs/`.
+- The corpus gate artifact (`docs/corpus-v3-audit.json`) and the source needed to reproduce it.
+- The inference/read path and the client zoo: they are the product and the generator of record.
+- `.venv` (reused; no second environment is created).
+
+Weights and optimizer states are reproducible artifacts, not evidence. They are the only thing a
+future space emergency may retire, and only after the run's receipts and identity are retained.

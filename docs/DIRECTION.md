@@ -206,6 +206,13 @@ are never treated as a labelled benchmark.
 P1 and P2 are not sequential in people-time — the simulator and the canonicalizer can be built in
 parallel — but P2's first measurement is only admissible once P1's held-out split exists.
 
+**The ranking decision is made.** [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) is binding from
+2026-11-17: learned canonicalization is the primary direction, the dense reader gets one fair
+pre-registered trial on corpus v3, render-and-compare is the refiner and abstention instrument,
+and test-time adaptation is deferred. The review carries the numeric kill criteria and the
+honest feasibility verdict: near-perfect is plausible on held-out synthetic clients and
+unmeasurable on real clients without labels.
+
 ## 10. What this document does not claim
 
 It does not claim the new architecture will pass. It claims that (a) the present path cannot, for

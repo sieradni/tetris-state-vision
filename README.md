@@ -12,7 +12,9 @@ optional joint queue/hold heads.
 **Direction (2026-11-17):** the reader is being rebuilt as an inverse-graphics model (learned
 canonicalization, dense 10x20 cell queries, a learned re-renderer) trained on a play-simulated,
 multi-client synthetic corpus. Hand-designed read-outs are teachers and instruments only, never
-the shipped reader. Read [docs/DIRECTION.md](docs/DIRECTION.md), then
+the shipped reader. The direction ranking, numeric kill criteria and the honest real-domain
+verdict are in [docs/DIRECTION_REVIEW.md](docs/DIRECTION_REVIEW.md); the 95% real-population
+gate is unmeasurable without labels and is not claimed. Read [docs/DIRECTION.md](docs/DIRECTION.md), then
 [docs/MODEL_DESIGN.md](docs/MODEL_DESIGN.md) and
 [docs/SYNTHETIC_CORPUS.md](docs/SYNTHETIC_CORPUS.md). The milestone history below is evidence,
 not the current plan.
