@@ -17,6 +17,10 @@ numeric. Cards are not edited after a run; a re-run gets a new card and names th
 - Disk: <= 0.6 GiB retained (two final weight snapshots, no optimizer state; logs); declared against the headroom in [SPACE_PLAN.md](SPACE_PLAN.md).
 - Decision: pass unblocks EXP-002; fail means mechanism 1 failed and a second mechanism is required; no retirement from this card alone.
 
+**Result (2026-11-17, fail, mechanism 1).** Both seeds ran 4,096 updates on the 288 synthetic training cases and scored exactly the 326 fully corner-visible P1 cases (1,304 corner values per seed; the 2 cropped custom-skin cases remain separate coverage failures). Seed `20261026`: mean **2.672281 cells**, p95 **6.573999**; seed `20261027`: mean **3.391933**, p95 **7.573947**. Pooled: mean **3.032107**, p95 **7.218401**, max 16.211193. Both seeds miss both bars. All three held-out clients miss the mean bar on both seeds; the 1-bit handheld client is worst (5.2740/6.7049 mean), while the custom-skin client is closest (0.7606/0.8171). The audit-held-out split does not rescue it (2.6003/3.7951 mean).
+
+The mechanism is therefore **failed**, not retired: the pre-registered consequence is the render-and-compare second mechanism (new EXP-001b card) before any final B verdict. **EXP-002 has not been started** and remains blocked. The result is not comparable to the occupancy F1 references (true lattice `0.974763`, predicted lattice `0.037152`, learned head `0.439024`) or to M55 hand geometry (`0.329300` mean, `2/28` over threshold); those measure different quantities and populations. Receipt: [exp001-corner-probe.json](exp001-corner-probe.json); narrative: [EXP001_CORNER_PROBE.md](EXP001_CORNER_PROBE.md).
+
 ## EXP-002 - cell reader at ground-truth corners
 
 - Population: P1, same 328 cases; the corners come from the generator, so the card measures the reader alone. The 326 fully visible cases are scored; the 2 cropped cases are coverage failures and, if non-empty, count as exact failures against the full P1 denominator. The exact success band therefore has to be met on the scored subset with enough margin to absorb them.

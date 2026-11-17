@@ -28,7 +28,7 @@ P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next
    `--corpus v3`; `runs/corpus-v3-smoke-r4` is a clean two-step admission-bound run. The
    committed `docs/corpus-v3-audit.json` counts every gate axis per case (`named_axes`), and
    `tests/test_corpus_audit.py` fails if any of them is zero.
-2. **Direction decided 2026-11-17, population preflighted 2026-11-17.**
+2. **Direction decided 2026-11-17; EXP-001 mechanism 1 failed 2026-11-17.**
    [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) ranks the remaining problem: learned
    canonicalization is primary, dense reading gets one fair trial on corpus v3, render-and-compare
    is the refiner/abstention instrument, and test-time adaptation waits for a checkpoint that
@@ -37,8 +37,15 @@ P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next
    now enumerates the actual P1: **328 affine cases from the 3 development clients** (288
    development + 40 audit-held-out), not a 3-development-plus-5-review population. **326/328** have all four
    corners in frame; the 2 cropped `heldout_custom_same` cases are coverage failures. The 5 review
-   configs are audit-only and unadmitted, so they cannot carry a model claim. No EXP-001 training
-   has run yet.
+   configs are audit-only and unadmitted, so they cannot carry a model claim. EXP-001 mechanism 1
+   has now run (two seeds, 326 scored cases) and **failed**: mean 2.672281/3.391933 cells and p95
+   6.573999/7.573947 against the 0.25/0.40 bars. Every held-out client misses the mean bar, worst
+   the 1-bit handheld at 5.2740/6.7049 cells; the custom-skin client is closest at
+   0.7606/0.8171 and still three times the bar. The 2 cropped cases remain coverage failures. Per
+   the card, the next step is a newly pre-registered EXP-001b render-and-compare second mechanism;
+   B is not retired and **EXP-002 has not been started**. Receipt
+   [exp001-corner-probe.json](exp001-corner-probe.json), narrative
+   [EXP001_CORNER_PROBE.md](EXP001_CORNER_PROBE.md).
 3. The real 95% gate is unmeasurable without labels: certify 95% on the 328 held-out synthetic
    cases (326 corner-scored; 2 cropped custom-skin coverage failures), record plausibility and
    coverage on the 166 captures, and never claim the real figure.

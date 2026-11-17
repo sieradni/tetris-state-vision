@@ -39,7 +39,9 @@ training read, not the predicted-lattice same-cell read).
 4. **Pursue learned canonicalization (B) as the primary direction, use render-and-compare (C) as
    the refiner and abstention instrument, and test-time adaptation (D) only after B survives its
    kill criteria.** Abandon (A) as a research direction after its single fair trial, and abandon
-   scalar post-transforms entirely. The first real attack is B's corner probe (EXP-001).
+   scalar post-transforms entirely. The first real attack is B's corner probe (EXP-001); its
+   mechanism 1 failed on 2026-11-17, so the next step is the pre-registered second mechanism, not
+   EXP-002.
 
 ## 1. The goal as measurable conditions
 
@@ -185,6 +187,15 @@ refinement. Kill if mean corner error on P1 **> 0.25 cell** after both, or if th
 the exact non-empty board rate at ground-truth corners is **< 0.70**. The intermediate band 0.10–0.25 is
 "iterate one more mechanism", not a pass.
 
+**Mechanism 1 result (2026-11-17).** Direct quad regression was run on both seeds and **failed**:
+mean corner error **2.672281** and **3.391933** cells, p95 **6.573999** and **7.573947**, on the
+audited 326 cases. Every held-out client misses the mean bar on both seeds (the 1-bit handheld is
+worst at 5.2740/6.7049 mean; the custom-skin client is closest at 0.7606/0.8171). This is the
+mechanism-1 fail, not the final B kill: the render-and-compare mechanism is required before B can
+be retired, and **EXP-002 has not been started**. Receipt
+[exp001-corner-probe.json](exp001-corner-probe.json), narrative
+[EXP001_CORNER_PROBE.md](EXP001_CORNER_PROBE.md).
+
 **Cheapest distinguishing experiment.** EXP-001: corner head only, trained on the 12 training
 clients, tested on the 3 held-out development clients (the 5 review configs are audit-only and
 unadmitted). The corner metric scores the 326 fully visible cases; the 2 cropped custom-skin
@@ -254,16 +265,19 @@ worth adapting.
 |---|---|---|---|---|
 | information added | appearance coverage only | geometry factored out; per-cell sampling | pixel-level verification of a discrete state | unlabelled real-domain statistics |
 | generalization argument | weak: inside the randomized support only | **strong: corners are a client invariant** | medium: renderer must generalize to the client | weak alone, useful as a transfer layer |
-| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | none yet; this is the unoccupied cell | none yet | none yet |
+| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **mechanism 1 fail**: 2.672281/3.391933 mean, 6.573999/7.573947 p95 cells; second mechanism pending | none yet | none yet |
 | cost | medium | medium | high at inference | low |
 | first kill signal | held-out exact boards | corner error on P1 | oracle-start recovery | synthetic forgetting |
 | verdict | one fair trial, then baseline | **pursue as primary** | pursue as refiner/abstention | defer until B/C |
 
 ## 5. Verdict
 
-- **Pursue B.** The first attack is EXP-001 (corner probe), then EXP-002 (cell reader at
-  ground-truth corners). If both pass their success bands, the full reader is built; if either
-  hits its kill, B is retired after a second mechanism, per DIRECTION section 5.
+- **Pursue B's second mechanism, not EXP-002.** EXP-001 mechanism 1 (direct quad regression) has
+  failed its pre-registered 0.25/0.40-cell bars on both seeds; the next admissible work is a new
+  EXP-001b card for the render-and-compare residual refinement on the same population. B is not
+  retired by mechanism 1 alone, and EXP-002 (cell reader at ground-truth corners) stays blocked
+  until a canonicalization mechanism passes. If both mechanisms eventually fail, B is retired per
+  DIRECTION section 5; if they pass, the full reader is built.
 - **Pursue C as a component, not as the reader.** EXP-003 is cheap and decides whether the
   renderer can rank states at all. If it passes, C becomes B's refinement and the abstention
   signal; if it fails, no learned renderer is commissioned.
