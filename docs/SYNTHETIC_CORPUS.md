@@ -204,7 +204,7 @@ its AUC is noisy, so it is reported with an interval and never used to select a 
 ## 8. Corpus v3 gate: measured
 
 `scripts/corpus_audit.py --groups 96 --corpus v3` sampled the real streaming sampler
-(`runs/corpus-audit-v3-r4.json`, receipt `runs/corpus-audit-v3-r4-job.json`; 96 groups x 3 views x
+(`runs/corpus-audit-v3-r6.json`, receipt `runs/corpus-audit-v3-r6-job.json`; 96 groups x 3 views x
 3 splits = **864 cases**, 29,120 occupied cells) and reported **`corpus-valid` with zero defects**.
 The committed summary is `docs/corpus-v3-audit.json`.
 

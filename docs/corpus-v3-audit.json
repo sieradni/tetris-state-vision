@@ -566,7 +566,7 @@
     "admitted_cases_readable": true,
     "alias_label_integrity": true
   },
-  "source_report": "runs/corpus-audit-v3-r4.json",
+  "source_report": "runs/corpus-audit-v3-r6.json",
   "source_report_sha256": "00f778ec47e1da6320db7bc9380a72b495f5920414633d1c03025ed87f5b7075",
-  "source_receipt": "runs/corpus-audit-v3-r4-job.json"
+  "source_receipt": "runs/corpus-audit-v3-r6-job.json"
 }
