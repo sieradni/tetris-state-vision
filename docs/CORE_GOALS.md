@@ -71,6 +71,8 @@ not the plan. The program is:
    clears, garbage, reachable stacks, ghost = hard drop) and build the client zoo with monochrome,
    custom-skin, mobile, console and overlay archetypes, plus per-cell identifiability labels.
    `scripts/corpus_audit.py` must report `corpus-valid` before any model number selects anything.
+   **Done 2026-11-17:** `corpus-valid`, zero defects over 864 cases, and the trainer streams it
+   with `--corpus v3`. See [SYNTHETIC_CORPUS.md](SYNTHETIC_CORPUS.md) section 8.
 3. **P2 Reader v2** - learned canonicalization by render-and-compare, a 10x20 query decoder, a
    visibility head, set heads for active/ghost, a sequence head for queue/hold, and a learned
    validity prior. Architecture and kill criteria: [MODEL_DESIGN.md](MODEL_DESIGN.md).

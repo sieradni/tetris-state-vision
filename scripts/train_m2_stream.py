@@ -247,6 +247,8 @@ def arguments(argv=None):
                              "placement probe measures")
     parser.add_argument("--layer-evidence", action="store_true", help="optional independent visible-cell layer supervision/readout")
     parser.add_argument("--curriculum", choices=("stream-v1", "all-class-fit-v1", "all-class-interleaved-v1"), default="stream-v1")
+    parser.add_argument("--corpus", choices=("v3", "v2"), default="v3",
+                        help="v3 streams played boards through the client zoo; v2 is the retired authored sampler")
     parser.add_argument("--capture-max-side", type=int, default=512,
                         help="model capture side;512 reproduces the published representation")
     parser.add_argument("--trunk-dimension", type=int, default=192,
@@ -1154,7 +1156,7 @@ def main(argv=None, *, _archive=None, _started=None):
     def sample(group, view, split, *, profile_square=False):
         return sample_for(group, view, split, args.seed, profile_square=profile_square,
                           curriculum=args.curriculum, component_capacity=args.component_capacity,
-                          max_side=args.capture_max_side)
+                          max_side=args.capture_max_side, corpus=args.corpus)
 
     def prepare(case):
         nonlocal maximum_pixels
@@ -1344,11 +1346,13 @@ occupancy_mass=args.occupancy_mass)
         if args.accumulation_policy is not None:
             def recipe_for(image, index, view):
                 return training_case(image, args.seed, curriculum=args.curriculum,
-                                     component_capacity=args.component_capacity).record
+                                     component_capacity=args.component_capacity,
+                                     corpus=args.corpus).record
 
             def loss_for(recipe):
                 case = replay_case(recipe, split="training", curriculum=args.curriculum,
-                                   component_capacity=args.component_capacity)
+                                   component_capacity=args.component_capacity,
+                                   corpus=args.corpus)
                 prepared, target = prepare(case)
                 model.train()
                 output = model(prepared.pixels[None], prepared.valid[None])
@@ -1416,7 +1420,7 @@ occupancy_mass=args.occupancy_mass)
                 break
             # Both characterization steps must use the maximum shape. Step two
             # includes Adam's moment tensors, allocated lazily by the first step.
-            case = training_case(step, args.seed, curriculum=args.curriculum, component_capacity=args.component_capacity, profile_square=args.profile_square)
+            case = training_case(step, args.seed, curriculum=args.curriculum, component_capacity=args.component_capacity, profile_square=args.profile_square, corpus=args.corpus)
             prepared, target = prepare(case)
             model.train()
             optimizer.zero_grad(set_to_none=True)

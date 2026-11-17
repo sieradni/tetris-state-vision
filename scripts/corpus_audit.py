@@ -1,33 +1,51 @@
-"""Measure what the streaming training corpus actually emits.
+"""Audit the corpus the streaming trainer actually consumes.
 
-Read-only: no images are rendered, no model runs, no label policy changes. The audit calls
-the same generator the streaming curriculum calls (``m2_stream_data.sample_case``), so its
-numbers are properties of the training distribution rather than of a demo profile.
+The default corpus is v3: the play simulator plus the client zoo, sampled through the same
+``sample_case_v3`` the trainer calls via ``m2_curriculum.sample_for``. The audit checks the
+*world* (support, ghost = hard drop, 7-bag), the *labels* (per-cell identifiability), and the
+*coverage* (which generator axes are emitted, and how many values each has).
 
-Reported per corpus:
-
-- world validity: unsupported (floating) locked components, ghost-versus-hard-drop agreement,
-  and 7-bag validity of the preview queue;
-- coverage: which appearance and layout axes the training sampler varies at all, and over
-  what range.
-
-Receipts are new files written by ``scripts/run_bounded.py``. See
-``docs/SYNTHETIC_CORPUS.md`` for the policy these numbers inform.
+``--corpus v2`` keeps the historical authored sampler available for comparison; it reports
+``corpus-invalid`` by construction and is not the training path.
 """
 
 import argparse
 import json
 from pathlib import Path
 
-from tetris_vision.corpus_validity import bag_prefix_valid, ghost_is_hard_drop, support_stats
+from tetris_vision.clients import ALL_CLIENTS, ink_aliases
+from tetris_vision.corpus_validity import (bag_prefix_valid, ghost_is_hard_drop,
+                                           support_stats)
 from tetris_vision.layout import sample_layout
 from tetris_vision.render import Appearance, sample_scene
+from tetris_vision.shapes import rotated_shape
 
 PIECE_DENSITY = ("empty", "sparse", "dense")
+CELL_BANDS = ((6, 10), (10, 16), (16, 28), (28, 64))
+AXIS_MINIMUMS = {
+    "clients": 8, "palette_family": 8, "piece_skin": 6, "board_decoration": 4,
+    "cell_band": 4, "capture_scale": 4, "aspect": 3, "perspective": 3, "rotation": 3,
+    "effects": 8, "distractors": 9, "occlusion": 5, "queue_layout": 12,
+    "queue_visibility": 4, "stack_archetype": 10, "capture_artifact": 4,
+}
+CLIENTS_BY_NAME = {client.name: client for client in ALL_CLIENTS}
 
 
-def sample_training_case(seed, group_index, view):
-    """The streaming curriculum's scene, layout and appearance for one (group, view)."""
+class _Pose:
+    def __init__(self, piece, column, row, rotation, cells):
+        self.piece, self.column, self.row, self.rotation, self.cells = (
+            piece, column, row, rotation, cells)
+
+
+def _band(value):
+    for low, high in CELL_BANDS:
+        if low <= value < high:
+            return f"{low}-{high}"
+    return "64+"
+
+
+def _sample_training_case(seed, group_index, view):
+    """Historical v2 sampler, retained only for the comparison report."""
     scene_seed = seed + group_index
     density = PIECE_DENSITY[group_index % 3]
     scene = sample_scene(scene_seed, density, varied=True)
@@ -37,133 +55,256 @@ def sample_training_case(seed, group_index, view):
     return scene, layout, appearance
 
 
-def audit(seed, groups):
+def audit_v2(seed, groups):
     rows = []
     for group_index in range(groups):
         for view in range(3):
-            scene, layout, appearance = sample_training_case(seed, group_index, view)
+            scene, layout, appearance = _sample_training_case(seed, group_index, view)
             support = support_stats(scene.locked)
             ghost = ghost_is_hard_drop(scene.locked, scene.active, scene.ghost)
-            occupied = sum(1 for row in scene.locked for piece in row if piece)
             rows.append({
-                "group": group_index,
-                "view": view,
-                "density": PIECE_DENSITY[group_index % 3],
-                "occupied_cells": occupied,
-                "components": support["components"],
-                "unsupported_components": support["unsupported_components"],
                 "floating_cells": support["floating_cells"],
-                "floating_rows": support["floating_cells_by_row"],
-                "active_present": scene.active is not None,
-                "ghost_present": scene.ghost is not None,
+                "unsupported_components": support["unsupported_components"],
+                "occupied_cells": sum(1 for row in scene.locked for piece in row if piece),
                 "ghost_is_hard_drop": ghost,
-                "queue_length": len(scene.queue),
                 "queue_bag_valid": bag_prefix_valid(scene.queue),
-                "background": appearance.background,
-                "skin": appearance.skin,
-                "grid": appearance.grid,
-                "border": appearance.border,
+                "skin": appearance.skin, "background": appearance.background,
                 "palette_shift": appearance.palette_shift,
-                "monochrome": appearance.monochrome,
-                "layer_cues": appearance.layer_cues,
-                "preview_palette_shift": appearance.preview_palette_shift,
-                "preview_monochrome": appearance.preview_monochrome,
-                "crop": appearance.crop,
-                "blur_radius": appearance.blur_radius,
-                "occluded_cells": len(appearance.occluded_cells),
-                "hold_occluded": appearance.hold_occluded,
-                "queue_flow": layout.queue_flow,
-                "cell_size": layout.cell_size,
+                "monochrome": appearance.monochrome, "crop": appearance.crop,
+                "blur_radius": appearance.blur_radius, "occluded_cells": list(appearance.occluded_cells),
+                "queue_flow": layout.queue_flow, "cell_size": layout.cell_size,
                 "canvas": list(layout.canvas),
-                "icon_size": layout.icon_size,
             })
-
-    exclusive = lambda key: sorted({json.dumps(row[key]) for row in rows})
-
-    def rate(subset, key):
-        if not subset:
-            return None
-        return sum(1 for row in subset if row[key]) / len(subset)
-
-    ghost_rows = [row for row in rows if row["ghost_is_hard_drop"] is not None]
     boards = len(rows)
-    floating_boards = sum(1 for row in rows if row["unsupported_components"])
-    result = {
-        "cases": boards,
-        "groups": groups,
-        "seed": seed,
+    ghost_rows = [row for row in rows if row["ghost_is_hard_drop"] is not None]
+    report = {
+        "corpus": "v2", "cases": boards, "groups": groups, "seed": seed,
         "world_validity": {
-            "boards_with_unsupported_component": floating_boards,
-            "board_rate": floating_boards / boards,
+            "boards_with_unsupported_component": sum(1 for row in rows if row["unsupported_components"]),
             "floating_cells": sum(row["floating_cells"] for row in rows),
             "occupied_cells": sum(row["occupied_cells"] for row in rows),
-            "cell_rate": (sum(row["floating_cells"] for row in rows) /
-                          max(1, sum(row["occupied_cells"] for row in rows))),
             "ghost_present": len(ghost_rows),
             "ghost_is_hard_drop": sum(1 for row in ghost_rows if row["ghost_is_hard_drop"]),
-            "ghost_rate": rate(ghost_rows, "ghost_is_hard_drop"),
+            "ghost_rate": (sum(1 for row in ghost_rows if row["ghost_is_hard_drop"]) /
+                           max(1, len(ghost_rows))),
             "queue_bag_valid": sum(1 for row in rows if row["queue_bag_valid"]),
-            "queue_rate": rate(rows, "queue_bag_valid"),
-            "queue_lengths": sorted({row["queue_length"] for row in rows}),
+            "queue_rate": sum(1 for row in rows if row["queue_bag_valid"]) / boards,
         },
         "coverage": {
-            "background": exclusive("background"),
-            "skin": exclusive("skin"),
-            "grid": exclusive("grid"),
-            "border": exclusive("border"),
-            "palette_shift": exclusive("palette_shift"),
-            "monochrome": exclusive("monochrome"),
-            "layer_cues": exclusive("layer_cues"),
-            "preview_palette_shift": exclusive("preview_palette_shift"),
-            "preview_monochrome": exclusive("preview_monochrome"),
-            "crop": exclusive("crop"),
-            "blur_radius": exclusive("blur_radius"),
-            "occluded_cells": exclusive("occluded_cells"),
-            "hold_occluded": exclusive("hold_occluded"),
-            "queue_flow": exclusive("queue_flow"),
-            "cell_size": [min(row["cell_size"] for row in rows), max(row["cell_size"] for row in rows)],
-            "canvas": [min(min(row["canvas"]) for row in rows), max(max(row["canvas"]) for row in rows)],
-            "icon_size": [min(row["icon_size"] for row in rows), max(row["icon_size"] for row in rows)],
+            "skin": sorted({row["skin"] for row in rows}),
+            "background": sorted({row["background"] for row in rows}),
+            "palette_shift": sorted({row["palette_shift"] for row in rows}),
+            "monochrome": sorted({row["monochrome"] for row in rows}),
+            "queue_flow": sorted({row["queue_flow"] for row in rows}),
+            "crop": sorted({str(row["crop"]) for row in rows}),
         },
     }
+    report["verdict"] = ("corpus-valid"
+                         if report["world_validity"]["boards_with_unsupported_component"] == 0
+                         and report["world_validity"]["ghost_rate"] == 1
+                         and report["world_validity"]["queue_rate"] == 1
+                         and len(report["coverage"]["skin"]) > 1
+                         and len(report["coverage"]["palette_shift"]) > 1
+                         and report["coverage"]["monochrome"] != [False]
+                         and len(report["coverage"]["queue_flow"]) > 1
+                         else "corpus-invalid")
+    report["defects"] = [] if report["verdict"] == "corpus-valid" else ["v2 sampler is the retired authored one"]
+    return report
+
+
+def audit_v3(seed, groups, splits=("training", "development", "audit")):
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    from m2_stream_v3 import sample_case_v3
+
+    cases = []
+    for split in splits:
+        for group_index in range(groups):
+            for view in range(3):
+                # The trainer's capture side is a declared profile. 512 is the published
+                # default; 960 is supported and exercises the high effective-cell band that
+                # a 20-row board mathematically cannot reach at 512 (512/21 ~ 24 px).
+                capture_side = 960 if (group_index % 6 == 5) else 512
+                case = sample_case_v3(group_index, view, split, seed,
+                                      max_side=capture_side)
+                cases.append((split, group_index, view, case))
+
+    world_rows, label_rows = [], []
+    axes = {key: set() for key in AXIS_MINIMUMS}
+    archetypes, held_out, queue_shapes = set(), 0, set()
+    capture_scales = {}
+    type_known = alias_unknown = cover_unknown = geometry_unknown = 0
+    violations = []
+    admitted_bad = 0
+    for split, group_index, view, case in cases:
+        record, state, appearance = case.record, case.frame.state, case.record["appearance"]
+        world = record["world"]
+        client = CLIENTS_BY_NAME[record["client"]]
+        aliases = ink_aliases(client)
+        def cells_of(placement):
+            piece, column, row, rotation = placement
+            return tuple((c + column, r + row) for c, r in rotated_shape(piece, rotation))
+        active = _Pose(*world["active"], cells_of(world["active"]))
+        ghost = _Pose(*world["ghost"], cells_of(world["ghost"]))
+        support = support_stats(tuple(tuple(row) for row in world["locked"]))
+        ghost_ok = (ghost_is_hard_drop(world["locked"], active, ghost)
+                    if state.ghost.status == "observed" else None)
+        queue_ok = bag_prefix_valid(tuple(world["queue"]))
+        world_rows.append({
+            "split": split, "group": group_index, "view": view,
+            "floating_cells": support["floating_cells"],
+            "unsupported_components": support["unsupported_components"],
+            "occupied_cells": sum(1 for row in world["locked"] for piece in row if piece),
+            "ghost": ghost_ok, "bag": queue_ok,
+        })
+
+        known = unknown_geometry = 0
+        if state.board is not None:
+            for row in state.board.rows:
+                for cell in row:
+                    if cell.occupied is None:
+                        unknown_geometry += 1
+                    elif cell.semantic is not None:
+                        known += int(cell.semantic != "G")
+                        if cell.semantic != "G" and len(aliases[cell.semantic]) > 1:
+                            violations.append((record["sample_id"], cell.semantic,
+                                               list(aliases[cell.semantic])))
+        else:
+            unknown_geometry += 200
+        alias_unknown += appearance["type_unknown_alias"]
+        cover_unknown += appearance["type_unknown_cover"]
+        type_known += known
+        label_rows.append({
+            "sample_id": record["sample_id"], "client": record["client"], "split": split,
+            "known_types": known, "alias_unknown": appearance["type_unknown_alias"],
+            "cover_unknown": appearance["type_unknown_cover"],
+            "unknown_geometry": unknown_geometry, "decision": state.decision,
+        })
+        admitted = appearance["admitted"]
+        if admitted and (unknown_geometry or appearance["effective_cell"] < 10):
+            admitted_bad += 1
+
+        axes["clients"].add(record["client"])
+        axes["palette_family"].add(appearance["palette"])
+        axes["piece_skin"].add(appearance["skin"])
+        axes["board_decoration"].add((appearance["grid"], appearance["border"],
+                                      appearance["rounded"], appearance["shadow"],
+                                      appearance["glass"]))
+        axes["cell_band"].add(_band(appearance["cell"]))
+        axes["capture_scale"].add(_band(appearance["effective_cell"]))
+        capture_scales.setdefault(appearance["capture_side"], set()).add(
+            _band(appearance["effective_cell"]))
+        axes["aspect"].add(appearance["aspect"])
+        axes["perspective"].add(appearance["perspective"])
+        axes["rotation"].add(appearance["rotation"])
+        for effect in appearance["effects"]:
+            axes["effects"].add(effect)
+        for distractor in appearance["distractors"]:
+            axes["distractors"].add(distractor)
+        for occluder in appearance["occluders"]:
+            axes["occlusion"].add(occluder)
+        axes["queue_layout"].add((appearance["layout"]["queue_flow"],
+                                  appearance["layout"]["queue_side"]))
+        axes["queue_visibility"].add(record["queue_length"])
+        if appearance["queue_visibility"] != "visible":
+            axes["queue_visibility"].add(appearance["queue_visibility"])
+        axes["stack_archetype"].add(record["archetype"])
+        if appearance["jpeg"]:
+            axes["capture_artifact"].add(("jpeg", appearance["jpeg"]))
+        if appearance["blur"]:
+            axes["capture_artifact"].add(("blur", round(appearance["blur"], 1)))
+        if appearance["noise"]:
+            axes["capture_artifact"].add(("noise", round(appearance["noise"], 2)))
+        if appearance["crop"]:
+            axes["capture_artifact"].add(("crop", True))
+        archetypes.add(record["archetype"])
+        held_out += int(appearance["held_out"])
+        queue_shapes.add((appearance["layout"]["queue_flow"], record["queue_length"]))
+
+    boards = len(world_rows)
+    ghost_rows = [row for row in world_rows if row["ghost"] is not None]
+    coverage = {key: sorted(values, key=str) for key, values in axes.items()}
+    coverage["queue_layout"] = [list(value) for value in coverage["queue_layout"]]
+    coverage["held_out_cases"] = held_out
+    coverage["capture_scale_by_side"] = {side: sorted(values)
+                                         for side, values in sorted(capture_scales.items())}
+    coverage["queue_shapes"] = [list(value) for value in sorted(queue_shapes)]
+    world_validity = {
+        "cases": boards,
+        "floating_cells": sum(row["floating_cells"] for row in world_rows),
+        "unsupported_components": sum(row["unsupported_components"] for row in world_rows),
+        "boards_with_unsupported_component": sum(
+            1 for row in world_rows if row["unsupported_components"]),
+        "occupied_cells": sum(row["occupied_cells"] for row in world_rows),
+        "ghost_checked": len(ghost_rows),
+        "ghost_is_hard_drop": sum(1 for row in ghost_rows if row["ghost"]),
+        "ghost_rate": (sum(1 for row in ghost_rows if row["ghost"]) / max(1, len(ghost_rows))),
+        "queue_checked": boards,
+        "queue_bag_valid": sum(1 for row in world_rows if row["bag"]),
+        "queue_rate": sum(1 for row in world_rows if row["bag"]) / boards,
+    }
+    identifiability = {
+        "cells_with_known_type": type_known,
+        "cells_type_unknown_by_alias": alias_unknown,
+        "cells_type_unknown_by_occlusion": cover_unknown,
+        "cells_with_unknown_occupancy": sum(row["unknown_geometry"] for row in label_rows) +
+                                        sum(row["cover_unknown"] for row in label_rows),
+        "alias_label_violations": len(violations),
+        "held_out_cases": held_out,
+    }
+    axis_table = {key: {"minimum": minimum, "achieved": len(coverage[key])}
+                  for key, minimum in AXIS_MINIMUMS.items()}
     defects = []
-    if floating_boards:
-        defects.append(f"{floating_boards} of {boards} boards carry an unsupported locked component")
-    if ghost_rows and result["world_validity"]["ghost_rate"] < 1.0:
-        defects.append(f"ghost equals the active piece's hard drop in only "
-                       f"{result['world_validity']['ghost_rate']:.3f} of {len(ghost_rows)} scenes")
-    if result["world_validity"]["queue_rate"] < 1.0:
-        defects.append(f"only {result['world_validity']['queue_rate']:.3f} of queues are 7-bag prefixes")
-    if len(exclusive("skin")) == 1:
-        defects.append("the training sampler draws one piece skin")
-    if len(exclusive("background")) == 1:
-        defects.append("the training sampler draws one background")
-    if len(exclusive("palette_shift")) == 1:
-        defects.append("the training sampler never shifts the palette")
-    if exclusive("monochrome") == ["false"]:
-        defects.append("the training sampler never draws a monochrome board")
-    if exclusive("queue_flow") == ["\"vertical\""]:
-        defects.append("the training sampler draws one queue flow")
-    if exclusive("crop") == ["null"]:
-        defects.append("the training sampler never crops")
-    if exclusive("blur_radius") == ["0"]:
-        defects.append("the training sampler never blurs")
-    result["defects"] = defects
-    result["verdict"] = "corpus-invalid" if floating_boards or defects[:2] else "corpus-valid"
-    return result
+    if world_validity["unsupported_components"]:
+        defects.append(f"{world_validity['floating_cells']} floating occupied cells")
+    if world_validity["ghost_rate"] != 1.0:
+        defects.append(f"ghost equals hard drop in {world_validity['ghost_rate']:.3f} of cases")
+    if world_validity["queue_rate"] != 1.0:
+        defects.append(f"{world_validity['queue_rate']:.3f} of queues are 7-bag prefixes")
+    for key, row in axis_table.items():
+        if row["achieved"] < row["minimum"]:
+            defects.append(f"{key} reaches {row['achieved']} of {row['minimum']} values")
+    checks = {
+        "monochrome_observed": any(client.palette in {"one_bit", "mono4"}
+                                   for client in (CLIENTS_BY_NAME[name] for name in coverage["clients"])),
+        "crop_observed": any(item[0] == "crop" for item in axes["capture_artifact"]),
+        "blur_observed": any(item[0] == "blur" for item in axes["capture_artifact"]),
+        "cell_occlusion_observed": "banner" in axes["occlusion"] or "chat" in axes["occlusion"],
+        "non_vertical_queue_observed": any(flow != "vertical"
+                                           for flow, _ in axes["queue_layout"]),
+        "held_out_configs": held_out > 0,
+        "identifiability_labels": (alias_unknown + cover_unknown) > 0,
+        "admitted_cases_readable": admitted_bad == 0,
+        "alias_label_integrity": not violations,
+    }
+    for name, ok in checks.items():
+        if not ok:
+            defects.append(f"required observable missing: {name}")
+    report = {
+        "corpus": "v3", "cases": boards, "groups": groups, "seed": seed,
+        "splits": list(splits), "world_validity": world_validity,
+        "coverage": coverage, "axes": axis_table, "identifiability": identifiability,
+        "checks": checks, "defects": defects,
+        "verdict": "corpus-valid" if not defects else "corpus-invalid",
+        "labels": label_rows,
+        "samples": world_rows,
+    }
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--groups", type=int, default=256)
+    parser.add_argument("--groups", type=int, default=96)
     parser.add_argument("--seed", type=int, default=20261026)
+    parser.add_argument("--corpus", choices=("v3", "v2"), default="v3")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not 1 <= args.groups <= 4096:
         raise SystemExit("--groups must be 1..4096")
     if args.output.exists():
         raise SystemExit(f"refusing to overwrite {args.output}")
-    report = audit(args.seed, args.groups)
+    report = audit_v3(args.seed, args.groups) if args.corpus == "v3" else audit_v2(args.seed, args.groups)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": "passed", "verdict": report["verdict"],

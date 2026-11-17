@@ -21,12 +21,17 @@ The program is P0 consolidate, P1 corpus v3 (play simulator + client zoo + ident
 P2 reader v2 (learned canonicalization, dense queries, neural re-renderer, learned validity),
 P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next three tasks:
 
-1. Build the play simulator and the identifiability audit; `corpus_audit` must reach
-   `corpus-valid` with every coverage axis at its declared minimum.
+1. **Done 2026-11-17.** The play simulator, client zoo and identifiability labels are live in
+   `play.py`, `clients.py`, `render_v3.py` and `scripts/m2_stream_v3.py`. `corpus_audit` on the
+   real sampler reports `corpus-valid`, zero defects, 864 cases: 0 floating cells, ghost 1.000,
+   7-bag 1.000, every axis at minimum, 0 alias-label violations. The trainer streams it with
+   `--corpus v3`; `runs/corpus-v3-smoke-r3` is a clean two-step admission-bound run.
 2. Price and pilot the learned canonicalizer on the held-out client split; target `<= 0.10`
    cell mean corner error.
 3. Teacher-KL arm: the converged 30-statistic read as a teacher for a 10x20 query decoder at
    the same lattice, measured on the held-out split, never on the 28 training-fit boards.
+4. Extend the paired-raster equivalence test to type and visibility: two renders that are
+   pixel-identical must carry identical type labels. This is the main unclosed corpus contract.
 
 Human input is plausibility review only; there is no cell annotation. Space ceiling: `runs/`
 does not grow past 40 GiB without replacing an older artifact set.

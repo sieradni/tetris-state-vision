@@ -1,10 +1,15 @@
 # The synthetic corpus is the research artifact
 
-Status: **binding corpus policy from 2026-11-17.** This document replaces the authored-sampler
-assumption. It is admitted under [DIRECTION.md](DIRECTION.md); the model that consumes it is
-[MODEL_DESIGN.md](MODEL_DESIGN.md). No human cell annotation exists or will be commissioned.
-Synthetic supervision is the supervision, and the corpus is therefore held to the same evidential
-standard as a model.
+Status: **binding corpus policy from 2026-11-17; corpus v3 implemented.** This document replaces
+the authored-sampler assumption. It is admitted under [DIRECTION.md](DIRECTION.md); the model that
+consumes it is [MODEL_DESIGN.md](MODEL_DESIGN.md). No human cell annotation exists or will be
+commissioned. Synthetic supervision is the supervision, and the corpus is therefore held to the
+same evidential standard as a model.
+
+Corpus v3 lives in `src/tetris_vision/play.py` (play simulator), `src/tetris_vision/clients.py`
+(the zoo and palette identifiability), `src/tetris_vision/render_v3.py` (rendering and labels) and
+`scripts/m2_stream_v3.py` (the streaming sampler the trainer consumes). §8 records what the gate
+measured.
 
 ## 1. What the current corpus actually is (measured)
 
@@ -59,6 +64,23 @@ both.
 A separate `reachability` check may still reject a state whose generating policy is ambiguous; the
 audit's `corpus-valid` verdict is the gate.
 
+**What exists, and what is simplified.** The simulator implements the mechanics above and was
+measured at 840/840 valid boards. Declared simplifications, all of which change *which* stacks are
+reachable, never whether a stack is physically valid:
+
+- the spawn row is the top visible row (not a hidden row above the board);
+- rotation is a pure four-state rotation without a full SRS kick table;
+- after a line clear, the standard row shift runs, and then **only components that lost their
+  support** are dropped. This is a declared gravity variant: it removes the lone hovering cell a
+  split piece can leave, without erasing holes or garbage in ordinary stacks;
+- garbage holes may be wider than one cell; the T-spin archetype builds a three-wide bottom gap
+  with a one-wide roof over it, so the T must be rotated in (three-corner test);
+- the emitted queue always starts at a bag boundary, because the recording stops at one. A real
+  preview may start mid-bag; the sampler does not reorder pieces to fake a boundary.
+
+The T-spin and combo mechanics are detected, not authored: 58 T-spins and 1,213 combo clears
+across the 840-case simulator sweep.
+
 ### 3.2 The client zoo
 
 A client archetype fixes a *visual grammar*: palette model, skin, board decoration, panel layout,
@@ -75,6 +97,17 @@ that holding two out still leaves a meaningful training set.
 | spectator / streaming overlay | webcam, chat, scoreboard, stream effects, re-encoded video | occlusion, compression, distractors |
 | accessibility / high contrast | colourblind palettes, outline-only, inverted, large grid | invariance to palette |
 | modified / non-standard | transparent board, no border, non-standard row height, non-guideline rotation | geometry and layout |
+
+Implemented clients (`src/tetris_vision/clients.py`): `web_clean`, `web_bevel`, `console_glow`,
+`handheld_mono4`, `mobile_portrait`, `custom_tile`, `overlay_stream`, `accessibility_hc`,
+`modified_transparent`, `handheld_dmg`, `arena_bright`, `retro_crt` in training;
+`heldout_handheld_1bit`, `heldout_custom_same`, `heldout_mobile_dark` held out for development;
+and `review_lowres_8px`, `review_perspective_4/6/8`, `review_occluded` for audit only. Full
+fidelity: board, active, ghost, queue, hold, HUD, effects and compression are all drawn from the
+same latent world. Simplified: skins are procedural (flat, bevel, outline, glossy, noise tile,
+stripe tile) rather than sampled bitmap assets; CRT curvature and screen shake are not emitted;
+perspective is a declared projective warp used only in review cases, where the state declines to
+claim an affine lattice.
 
 ### 3.3 Coverage matrix (minimums, declared before generation)
 
@@ -129,10 +162,12 @@ The current splits divide *scenes* (`split_group` hashes a group id) while every
 appearance and one layout family. That cannot measure transfer. Corpus v3 splits by **generator
 config**:
 
-- **train clients**: six archetypes, all axes represented;
-- **development clients**: one archetype, used for selection;
-- **test clients**: one archetype plus one held-out axis (for example monochrome-only, or
-  perspective-only), never used for any decision;
+- **train clients**: twelve configs, all axes represented, never used for scoring the holdout;
+- **development clients**: three held-out configs (`heldout_handheld_1bit`,
+  `heldout_custom_same`, `heldout_mobile_dark`) that the training split never draws; the sampler
+  keeps their own layout rather than re-rolling it, so development is a new generator config;
+- **audit clients**: review-only configs (8 px cells, 4/6/8 degree perspective, heavy occlusion)
+  that the trainer never consumes; these are where labels legitimately decline to claim geometry;
 - **real captures**: never a training or selection population; used for unsupervised adaptation
   and plausibility review only.
 
@@ -143,10 +178,11 @@ does not survive the second is a training-fit diagnostic.
 
 | instrument | what it enforces | status |
 |---|---|---|
-| `scripts/corpus_audit.py` | world validity and coverage cardinality | implemented; `corpus-invalid` on the current sampler |
+| `scripts/corpus_audit.py` | world validity, coverage cardinality and alias-label integrity | implemented for v3; verdict in §8 |
 | `tests/test_corpus_validity.py` | support, hard drop and 7-bag instruments | 11 tests passing |
-| paired-raster equivalence | identical pixels from different hidden states give the same image-supported uncertainty | existing; must be extended to type and visibility |
-| identifiability audit | per-cell type determined/unknown under a palette | new, required by §3.4 |
+| `tests/test_corpus_v3.py` | simulator, zoo, identifiability, determinism, training path | 19 tests passing |
+| paired-raster equivalence | identical pixels from different hidden states give the same image-supported uncertainty | inherited instrument; type/visibility extension still open |
+| identifiability audit | per-cell type determined/unknown under a palette | implemented as `ink_aliases` + per-client `identifiability`; audit checks every label |
 | domain classifier | held-out AUC of synthetic vs the 166 real captures, reported as a diagnostic | new, diagnostic only |
 | plausibility review | owner says "possible / not possible" for 100 sampled boards | human input; no cell labels |
 
@@ -165,17 +201,48 @@ its AUC is noisy, so it is reported with an interval and never used to select a 
    regenerated, not adjusted.
 5. **Occlusion curriculum**: none, then single-cell, then panel/banner, then full-layer overlap.
 
-## 8. Definition of done for corpus v3
+## 8. Corpus v3 gate: measured
 
-`scripts/corpus_audit.py` reports `corpus-valid`, and:
+`scripts/corpus_audit.py --groups 96 --corpus v3` sampled the real streaming sampler
+(`runs/corpus-audit-v3-r2.json`, receipt `runs/corpus-audit-v3-r2-job.json`; 96 groups x 3 views x
+3 splits = **864 cases**, 29,120 occupied cells) and reported **`corpus-valid` with zero defects**.
+The committed summary is `docs/corpus-v3-audit.json`.
 
-- 0 boards with an unsupported component;
-- ghost rate `1.000`;
-- 7-bag rate `1.000`;
-- every coverage axis at or above its §3.3 minimum;
-- the identifiability audit reports a non-zero `unknown` rate under monochrome and zero under
-  distinct palettes;
-- the paired-raster tests pass for occupancy, type and visibility;
-- the held-out client split is fixed and recorded in the manifest.
+| gate | measured |
+|---|---|
+| boards with an unsupported component | **0 / 864** |
+| floating occupied cells | **0 / 29,120** |
+| ghost equals the active piece's hard drop | **817 / 817 = 1.000** |
+| queue is a 7-bag prefix | **864 / 864 = 1.000** |
+| cells with a known type | 12,529 |
+| cells type-unknown because their ink is shared | 11,602 |
+| cells type-unknown because an occluder covers the fill | 137 |
+| alias-label violations (a claimed type whose ink is shared) | **0** |
+| held-out client cases | 328 |
 
-Until then, model numbers are training-fit diagnostics and cannot decide a direction.
+Coverage, achieved / minimum: clients 20/8, palette families 8/8, piece skins 6/6, board
+decoration 12/4, cell bands 4/4, capture scale 4/4, aspect 5/3, perspective 4/3, rotation 3/3,
+effects 8/8, distractors 10/9, occlusion 5/5, queue layouts 12/12, queue visibility 6/4, stack
+archetypes 14/10, capture artifacts 20/4.
+
+Three honest limits, none of them a lowered minimum:
+
+- **The 28-64 px effective-cell band needs the 960 capture profile.** At the published 512 side a
+  20-row board cannot exceed `512 / (20 + margins) ~ 25 px`; the audit samples both sides and
+  reports `capture_scale_by_side`. At 512 the band is 10-16 / 16-28 / 6-10.
+- **6-10 px cells are review-only.** The target contract refuses cells below 10 px after capture
+  (`readable_scale`), so an 8 px case is emitted, labelled and counted, but the supervised path
+  masks all 200 cells. It exists to prove the abstention boundary, not to train on.
+- **Perspective is review-only.** The labelled target contract is one affine `Lattice`; a
+  projective capture would put cell labels on the wrong pixels. Review cases carry a projective
+  warp and a state with `board=None`, so no geometry is claimed.
+
+Training path evidence: `runs/corpus-v3-profile-r2` (two-step square admission, 512 x 512, peak
+commit 680 MB) and `runs/corpus-v3-smoke-r3` (the real entrypoint: `--corpus v3`, steps on
+`web_clean` and `web_bevel`, geometry/occupancy/semantic/visibility/registration/layers/pose terms
+all present, checkpoint round-trip exact).
+
+Open from the earlier definition: the paired-raster equivalence test has not yet been extended to
+type and visibility (it is inherited for occupancy only), and the 166 real captures are still only
+a plausibility and domain-gap population, not a benchmark. Model numbers remain training-fit
+diagnostics until they are reported on the held-out clients as well.

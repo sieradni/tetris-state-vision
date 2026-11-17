@@ -9,6 +9,7 @@ from m2_interleaved_order import POLICY as INTERLEAVED, distinct_groups as inter
 from m2_positive_control_data import sample_control
 from m2_stream_data import StreamCase, sample_case
 
+CORPORA = ("v3", "v2")
 STREAM = "stream-v1"
 ALL_CLASS = "all-class-fit-v1"
 FIT_POLICIES = (ALL_CLASS, INTERLEAVED)
@@ -45,22 +46,29 @@ def probe_specs(split, groups, curriculum=STREAM):
                  for view in range(2 if split == "training" and curriculum in FIT_POLICIES else 3))
 
 
-def sample_for(group, view, split, seed, *, curriculum=STREAM, component_capacity=0, profile_square=False, max_side=512):
+def sample_for(group, view, split, seed, *, curriculum=STREAM, component_capacity=0, profile_square=False, max_side=512, corpus="v2"):
     validate_curriculum(curriculum, component_capacity)
     if split not in ("training", "development") or type(seed) is not int or not 0 <= seed <= 2**31 - 1 or type(profile_square) is not bool:
         raise ValueError("explicit split, finite seed and boolean profile flag required")
+    if corpus not in CORPORA:
+        raise ValueError("explicit corpus v3/v2 required")
     if curriculum in FIT_POLICIES and split == "training":
         if profile_square and (group, view) != (0, 0):
             raise ValueError("fit resource profile must use its first full-square drawing")
         case = sample_control(group, view)
         return StreamCase(case.frame, {**case.record, "curriculum": curriculum, "profile_square": profile_square})
+    if corpus == "v3":
+        from m2_stream_v3 import sample_case_v3
+        return sample_case_v3(group, view, split, seed, profile_square=profile_square,
+                              final_capture=bool(component_capacity), max_side=max_side)
     return sample_case(group, view, split, seed, profile_square=profile_square, final_capture=bool(component_capacity), max_side=max_side)
 
 
-def training_case(step, seed, *, curriculum=STREAM, component_capacity=0, profile_square=False, max_side=512):
+def training_case(step, seed, *, curriculum=STREAM, component_capacity=0, profile_square=False, max_side=512, corpus="v2"):
     group, view = training_spec(step, curriculum, profile_square=profile_square)
     return sample_for(group, view, "training", seed, curriculum=curriculum,
-                      component_capacity=component_capacity, profile_square=profile_square, max_side=max_side)
+                      component_capacity=component_capacity, profile_square=profile_square,
+                      max_side=max_side, corpus=corpus)
 
 
 def distinct_training_groups(completed, curriculum=STREAM, *, profile_square=False):
@@ -76,9 +84,11 @@ def distinct_training_groups(completed, curriculum=STREAM, *, profile_square=Fal
     return min(16, (completed + 1) // 2) if curriculum == ALL_CLASS else (completed + 2) // 3
 
 
-def replay_case(record, *, split, curriculum=STREAM, component_capacity=0, max_side=512):
+def replay_case(record, *, split, curriculum=STREAM, component_capacity=0, max_side=512, corpus="v2"):
     """Verify a complete serialized recipe; callers separately bind global order."""
     validate_curriculum(curriculum, component_capacity)
+    if corpus not in CORPORA:
+        raise ValueError("explicit corpus v3/v2 required")
     if type(record) is not dict:
         raise ValueError("serialized recipe object required")
     try:
@@ -86,12 +96,14 @@ def replay_case(record, *, split, curriculum=STREAM, component_capacity=0, max_s
             if record.get("curriculum") != curriculum or record.get("split") != "fit":
                 raise ValueError("fit recipe identity differs")
             case = sample_for(record["index"], record["view"], split, 0, curriculum=curriculum,
-                              component_capacity=component_capacity, profile_square=record["profile_square"], max_side=max_side)
+                              component_capacity=component_capacity, profile_square=record["profile_square"], max_side=max_side, corpus=corpus)
         else:
             if record.get("split") != split or "curriculum" in record:
                 raise ValueError("stream recipe identity differs")
+            if (record.get("corpus", "v2") != corpus):
+                raise ValueError("stream recipe corpus differs")
             case = sample_for(record["group_index"], record["view"], split, record["base_seed"], curriculum=curriculum,
-                              component_capacity=component_capacity, profile_square=record["profile_square"], max_side=max_side)
+                              component_capacity=component_capacity, profile_square=record["profile_square"], max_side=max_side, corpus=corpus)
     except (KeyError, TypeError, IndexError) as error:
         raise ValueError("invalid serialized curriculum recipe") from error
     if json.loads(json.dumps(case.record)) != record:

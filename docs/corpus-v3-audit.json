@@ -1,0 +1,534 @@
+{
+  "format": "corpus-audit-summary/1",
+  "corpus": "v3",
+  "verdict": "corpus-valid",
+  "defects": [],
+  "cases": 864,
+  "groups": 96,
+  "seed": 20261026,
+  "splits": [
+    "training",
+    "development",
+    "audit"
+  ],
+  "world_validity": {
+    "cases": 864,
+    "floating_cells": 0,
+    "unsupported_components": 0,
+    "boards_with_unsupported_component": 0,
+    "occupied_cells": 29120,
+    "ghost_checked": 817,
+    "ghost_is_hard_drop": 817,
+    "ghost_rate": 1.0,
+    "queue_checked": 864,
+    "queue_bag_valid": 864,
+    "queue_rate": 1.0
+  },
+  "axes": {
+    "clients": {
+      "minimum": 8,
+      "achieved": 20
+    },
+    "palette_family": {
+      "minimum": 8,
+      "achieved": 8
+    },
+    "piece_skin": {
+      "minimum": 6,
+      "achieved": 6
+    },
+    "board_decoration": {
+      "minimum": 4,
+      "achieved": 12
+    },
+    "cell_band": {
+      "minimum": 4,
+      "achieved": 4
+    },
+    "capture_scale": {
+      "minimum": 4,
+      "achieved": 4
+    },
+    "aspect": {
+      "minimum": 3,
+      "achieved": 5
+    },
+    "perspective": {
+      "minimum": 3,
+      "achieved": 4
+    },
+    "rotation": {
+      "minimum": 3,
+      "achieved": 3
+    },
+    "effects": {
+      "minimum": 8,
+      "achieved": 8
+    },
+    "distractors": {
+      "minimum": 9,
+      "achieved": 10
+    },
+    "occlusion": {
+      "minimum": 5,
+      "achieved": 5
+    },
+    "queue_layout": {
+      "minimum": 12,
+      "achieved": 12
+    },
+    "queue_visibility": {
+      "minimum": 4,
+      "achieved": 6
+    },
+    "stack_archetype": {
+      "minimum": 10,
+      "achieved": 14
+    },
+    "capture_artifact": {
+      "minimum": 4,
+      "achieved": 20
+    }
+  },
+  "coverage": {
+    "clients": [
+      "accessibility_hc",
+      "arena_bright",
+      "console_glow",
+      "custom_tile",
+      "handheld_dmg",
+      "handheld_mono4",
+      "heldout_custom_same",
+      "heldout_handheld_1bit",
+      "heldout_mobile_dark",
+      "mobile_portrait",
+      "modified_transparent",
+      "overlay_stream",
+      "retro_crt",
+      "review_lowres_8px",
+      "review_occluded",
+      "review_perspective_4",
+      "review_perspective_6",
+      "review_perspective_8",
+      "web_bevel",
+      "web_clean"
+    ],
+    "palette_family": [
+      "distinct",
+      "garbage_distinct",
+      "hue_rotated",
+      "inverted",
+      "mono4",
+      "one_bit",
+      "same_pair",
+      "two_colour"
+    ],
+    "piece_skin": [
+      "bevel",
+      "flat",
+      "glossy",
+      "noise",
+      "outline",
+      "tile"
+    ],
+    "board_decoration": [
+      [
+        false,
+        false,
+        false,
+        true,
+        0.88
+      ],
+      [
+        false,
+        false,
+        true,
+        false,
+        0.55
+      ],
+      [
+        false,
+        true,
+        true,
+        false,
+        0.88
+      ],
+      [
+        false,
+        true,
+        true,
+        false,
+        0.92
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        0.86
+      ],
+      [
+        false,
+        true,
+        true,
+        true,
+        0.9
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        0.9
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        0.95
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        0.96
+      ],
+      [
+        true,
+        true,
+        false,
+        false,
+        1.0
+      ],
+      [
+        true,
+        true,
+        false,
+        true,
+        0.94
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        0.9
+      ]
+    ],
+    "cell_band": [
+      "10-16",
+      "16-28",
+      "28-64",
+      "6-10"
+    ],
+    "capture_scale": [
+      "10-16",
+      "16-28",
+      "28-64",
+      "6-10"
+    ],
+    "aspect": [
+      0.92,
+      1.0,
+      1.04,
+      1.06,
+      1.12
+    ],
+    "perspective": [
+      0.0,
+      4.0,
+      6.0,
+      8.0
+    ],
+    "rotation": [
+      -1.0,
+      0.0,
+      1.5
+    ],
+    "effects": [
+      "aberration",
+      "bloom",
+      "glow",
+      "grain",
+      "motion_blur",
+      "particles",
+      "scanlines",
+      "vignette"
+    ],
+    "distractors": [
+      "ad",
+      "chat",
+      "combo",
+      "cursor",
+      "garbage_meter",
+      "level",
+      "score",
+      "timer",
+      "tutorial_arrow",
+      "webcam"
+    ],
+    "occlusion": [
+      "banner",
+      "chat",
+      "cursor",
+      "panel_overlap",
+      "piece_overlay"
+    ],
+    "queue_layout": [
+      [
+        "horizontal",
+        "bottom"
+      ],
+      [
+        "horizontal",
+        "left"
+      ],
+      [
+        "horizontal",
+        "right"
+      ],
+      [
+        "horizontal",
+        "top"
+      ],
+      [
+        "vertical",
+        "bottom"
+      ],
+      [
+        "vertical",
+        "left"
+      ],
+      [
+        "vertical",
+        "right"
+      ],
+      [
+        "vertical",
+        "top"
+      ],
+      [
+        "wrapped",
+        "bottom"
+      ],
+      [
+        "wrapped",
+        "left"
+      ],
+      [
+        "wrapped",
+        "right"
+      ],
+      [
+        "wrapped",
+        "top"
+      ]
+    ],
+    "queue_visibility": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      "occluded"
+    ],
+    "stack_archetype": [
+      "cheese",
+      "combo",
+      "dense",
+      "empty",
+      "flat",
+      "four_wide",
+      "garbage",
+      "messy",
+      "overhang",
+      "parity",
+      "sparse",
+      "tower",
+      "tspin",
+      "well"
+    ],
+    "capture_artifact": [
+      [
+        "blur",
+        0.2
+      ],
+      [
+        "blur",
+        0.3
+      ],
+      [
+        "blur",
+        0.4
+      ],
+      [
+        "blur",
+        0.5
+      ],
+      [
+        "blur",
+        0.6
+      ],
+      [
+        "blur",
+        0.7
+      ],
+      [
+        "blur",
+        0.8
+      ],
+      [
+        "blur",
+        1.4
+      ],
+      [
+        "crop",
+        true
+      ],
+      [
+        "jpeg",
+        30
+      ],
+      [
+        "jpeg",
+        50
+      ],
+      [
+        "jpeg",
+        55
+      ],
+      [
+        "jpeg",
+        62
+      ],
+      [
+        "jpeg",
+        66
+      ],
+      [
+        "jpeg",
+        70
+      ],
+      [
+        "jpeg",
+        74
+      ],
+      [
+        "noise",
+        0.01
+      ],
+      [
+        "noise",
+        0.02
+      ],
+      [
+        "noise",
+        0.03
+      ],
+      [
+        "noise",
+        0.05
+      ]
+    ],
+    "held_out_cases": 328,
+    "capture_scale_by_side": {
+      "512": [
+        "10-16",
+        "16-28",
+        "6-10"
+      ],
+      "960": [
+        "10-16",
+        "16-28",
+        "28-64",
+        "6-10"
+      ]
+    },
+    "queue_shapes": [
+      [
+        "horizontal",
+        0
+      ],
+      [
+        "horizontal",
+        1
+      ],
+      [
+        "horizontal",
+        2
+      ],
+      [
+        "horizontal",
+        3
+      ],
+      [
+        "horizontal",
+        5
+      ],
+      [
+        "vertical",
+        0
+      ],
+      [
+        "vertical",
+        1
+      ],
+      [
+        "vertical",
+        2
+      ],
+      [
+        "vertical",
+        3
+      ],
+      [
+        "vertical",
+        5
+      ],
+      [
+        "wrapped",
+        0
+      ],
+      [
+        "wrapped",
+        1
+      ],
+      [
+        "wrapped",
+        2
+      ],
+      [
+        "wrapped",
+        3
+      ],
+      [
+        "wrapped",
+        5
+      ]
+    ]
+  },
+  "identifiability": {
+    "cells_with_known_type": 12529,
+    "cells_type_unknown_by_alias": 11602,
+    "cells_type_unknown_by_occlusion": 137,
+    "cells_with_unknown_occupancy": 9200,
+    "alias_label_violations": 0,
+    "held_out_cases": 328
+  },
+  "checks": {
+    "monochrome_observed": true,
+    "crop_observed": true,
+    "blur_observed": true,
+    "cell_occlusion_observed": true,
+    "non_vertical_queue_observed": true,
+    "held_out_configs": true,
+    "identifiability_labels": true,
+    "admitted_cases_readable": true,
+    "alias_label_integrity": true
+  },
+  "source_report": "runs/corpus-audit-v3-r2.json",
+  "source_report_sha256": "8e08ab6d70126db5691fe90c07d87042793b8713f91ba475e9051b984929496b",
+  "source_receipt": "runs/corpus-audit-v3-r2-job.json"
+}
