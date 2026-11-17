@@ -9,12 +9,13 @@ numeric. Cards are not edited after a run; a re-run gets a new card and names th
 ## EXP-001 - learned corner probe on held-out clients
 
 - Population: P1, the 328 affine cases the committed sampler actually labels held out: 288 development + 40 audit-held-out, all from the 3 development clients (`heldout_handheld_1bit`, `heldout_custom_same`, `heldout_mobile_dark`), seed 20261026, three views per group. The 5 review configs are audit-only and unadmitted; they are not model-claim cases. The corner metric is scored on the 326 cases with all four corners in frame; the 2 cropped `heldout_custom_same` cases are coverage failures and are never dropped silently ([CORNER_AUDIT.md](CORNER_AUDIT.md)). Population amended 2026-11-17 before any EXP-001 run; P0 is a diagnostic only.
-- Admission: a quad head on the existing stem, synthetic corner ground truth from the generator, photometric and warp-back cycle terms, no hand-written edge/anchor/inset rule, no new flag; the read path keeps the DIRECTION section 3 prohibition. No audit-only case enters the score.
-- Kill: mean corner error **> 0.25 cell** on P1 after two independent mechanisms (direct regression, then render-and-compare refinement); the 0.10-0.25 band buys exactly one more mechanism, not a pass. Secondary kill: 95th-percentile error **> 0.40 cell**.
+- Admission: the existing `ImageEncoder` stem in its declared pilot configuration (`widths=(16,32,64,96)`, `dimension=64`, 4 heads, 2 residual stages; 434,272 encoder parameters), plus a new 8-number linear corner head on the board token, trained from scratch on synthetic corner targets only. The head bias is initialized to the mean visible training corner (data-derived; no P1). No occupancy/type heads, no detector, no hand threshold/edge/inset rule, no new flag; the read path keeps the DIRECTION section 3 prohibition. No audit-only case enters the score. Pre-run amendment 2026-11-17: the pilot stem is the existing declared stem chosen to fit the card's CPU cost; no EXP-001 result existed when this was fixed.
+- Metric: per-case four corner errors in cells, each Euclidean pixel error divided by the case's `appearance.effective_cell` (the audit's scale); the primary summary is mean and 95th percentile over the 1,304 corner errors of the 326 scored cases; per-case means and per-client/split summaries are reported.
+- Kill: mechanism 1 (direct quad regression) fails if, on **either** seed (`20261026`, `20261027`), mean corner error **> 0.25 cell** or 95th-percentile error **> 0.40 cell**. Pass requires **both** seeds to meet both bars. This card runs mechanism 1 only: a fail requires the render-and-compare second mechanism (a new EXP-001b card) before learned canonicalization is retired; a pass unblocks EXP-002. EXP-002 is not started in the fail case.
 - Cheapest instrument: this card is the instrument - corner error needs no reader and no state labels beyond the generator's own geometry.
-- Cost: 4,096 updates, two seeds, <= 6 GiB peak, <= 2 h wall each, CPU only.
-- Disk: <= 0.6 GiB retained (three snapshots, no optimizer state); declared against the headroom in [SPACE_PLAN.md](SPACE_PLAN.md).
-- Decision: pass starts EXP-002; kill retires learned canonicalization after a second mechanism.
+- Cost: 4,096 optimizer updates per seed, two seeds, batch 1, <= 2 GiB peak, <= 1 h wall each, CPU only.
+- Disk: <= 0.6 GiB retained (two final weight snapshots, no optimizer state; logs); declared against the headroom in [SPACE_PLAN.md](SPACE_PLAN.md).
+- Decision: pass unblocks EXP-002; fail means mechanism 1 failed and a second mechanism is required; no retirement from this card alone.
 
 ## EXP-002 - cell reader at ground-truth corners
 
