@@ -8,8 +8,8 @@ numeric. Cards are not edited after a run; a re-run gets a new card and names th
 
 ## EXP-001 - learned corner probe on held-out clients
 
-- Population: P1, the 328 held-out-client cases from the corpus-v3 audit sampler (3 development + 5 review configs), seed 20261026, three views per group. P0 is a diagnostic only.
-- Admission: a quad head on the existing stem, synthetic corner ground truth from the generator, photometric and warp-back cycle terms, no hand-written edge/anchor/inset rule, no new flag; the read path keeps the DIRECTION section 3 prohibition.
+- Population: P1, the 328 affine cases the committed sampler actually labels held out: 288 development + 40 audit-held-out, all from the 3 development clients (`heldout_handheld_1bit`, `heldout_custom_same`, `heldout_mobile_dark`), seed 20261026, three views per group. The 5 review configs are audit-only and unadmitted; they are not model-claim cases. The corner metric is scored on the 326 cases with all four corners in frame; the 2 cropped `heldout_custom_same` cases are coverage failures and are never dropped silently ([CORNER_AUDIT.md](CORNER_AUDIT.md)). Population amended 2026-11-17 before any EXP-001 run; P0 is a diagnostic only.
+- Admission: a quad head on the existing stem, synthetic corner ground truth from the generator, photometric and warp-back cycle terms, no hand-written edge/anchor/inset rule, no new flag; the read path keeps the DIRECTION section 3 prohibition. No audit-only case enters the score.
 - Kill: mean corner error **> 0.25 cell** on P1 after two independent mechanisms (direct regression, then render-and-compare refinement); the 0.10-0.25 band buys exactly one more mechanism, not a pass. Secondary kill: 95th-percentile error **> 0.40 cell**.
 - Cheapest instrument: this card is the instrument - corner error needs no reader and no state labels beyond the generator's own geometry.
 - Cost: 4,096 updates, two seeds, <= 6 GiB peak, <= 2 h wall each, CPU only.
@@ -18,7 +18,7 @@ numeric. Cards are not edited after a run; a re-run gets a new card and names th
 
 ## EXP-002 - cell reader at ground-truth corners
 
-- Population: P1, same 328 cases; the corners come from the generator, so the card measures the reader alone.
+- Population: P1, same 328 cases; the corners come from the generator, so the card measures the reader alone. The 326 fully visible cases are scored; the 2 cropped cases are coverage failures and, if non-empty, count as exact failures against the full P1 denominator. The exact success band therefore has to be met on the scored subset with enough margin to absorb them.
 - Admission: 10x20 coordinate queries over the canonical raster, occupancy/type/visibility heads, `unknown` as a class, the standing paired-raster equivalence test in the suite.
 - Kill: cell occupancy F1 **< 0.90** on P1, or exact non-empty board rate **< 0.70** at ground-truth corners. Success band: F1 >= 0.95 and exact rate >= 0.95.
 - Cheapest instrument: ground-truth corners isolate the reader; no canonicalizer training is charged to this card.

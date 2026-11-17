@@ -53,9 +53,17 @@ per-cell average.
 | id | population | size | role |
 |---|---|---|---|
 | P0 | corpus v3 training split, 12 client configs | 288 cases | diagnostic only; never a verdict |
-| P1 | held-out client configs (3 development + 5 review), audit sampler | **328 cases** | decides every model claim |
+| P1 | held-out **development** clients (3 configs); the 5 review configs are audit-only and unadmitted | **328 affine cases** (288 development + 40 audit-held-out) | decides every model claim; 326 fully corner-visible, 2 cropped custom-skin coverage failures ([CORNER_AUDIT.md](CORNER_AUDIT.md)) |
 | P2 | owner's real captures, unlabelled | **166 images** | plausibility review and unsupervised adaptation only |
 | P3 | real readable population with cell labels | **0** | does not exist; no annotation is permitted |
+
+The 328 are enumerated from the committed sampler, not from a client count: 288 development +
+40 audit-held-out cases, all from the 3 development clients (`heldout_handheld_1bit`,
+`heldout_custom_same`, `heldout_mobile_dark`). The 5 review configs are audit-only,
+`admitted=False`, and not held out; they cannot carry a model claim. The read-only corner
+preflight in [CORNER_AUDIT.md](CORNER_AUDIT.md) finds 326/328 cases with all four corners in
+frame; the two cropped custom-skin cases are coverage failures, not silent exclusions. This
+narrows the synthetic generalization claim to 3 held-out development clients.
 
 **Conditions on P1 (measurable now).**
 
@@ -93,7 +101,7 @@ asserting an unmeasured number.
 | ghost = hard drop | 817/817 = 1.000 | same |
 | 7-bag prefix | 864/864 = 1.000 | same |
 | alias-label violations | 0 | same |
-| held-out client cases | 328 | same |
+| held-out client cases | **328 affine cases from 3 development clients** (288 development + 40 audit-held-out); 326 fully corner-visible | `docs/corner-audit-v3.json`, [CORNER_AUDIT.md](CORNER_AUDIT.md) |
 | learned exact development boards | **0/7 non-empty; 2/9 total, both empty** | `docs/evidence/conditional-pixel-interleaved-r1/{scope,result,intervention}.json`; re-derived in REVIEW_NUMBERS section 3.1 |
 | learned head at its own lattice, same 2,986 cells | **0.439024** F1 at `0.0` (207/522/7) | `docs/evidence/m27-three-factor-r3/scope.json`; re-derived from counts |
 | fixed read at true lattice, same cells | **0.974763** F1 (309/16/0); **0.999195** AUC stored, not recomputable | `docs/evidence/m48-geometry-read-r2/scope.json`, `m27-three-factor-r3/scope.json`; REVIEW_NUMBERS section 3.3 |
@@ -161,6 +169,10 @@ factor the measurements say is broken.
 corner labels transfer to unseen skins; after warping, cell appearance is simple enough for a
 per-cell query; the refinement residual is informative when the initial quad is wrong.
 
+The P1 preflight supports the first premise for 326/328 cases; the two cropped custom-skin cases
+are coverage failures ([CORNER_AUDIT.md](CORNER_AUDIT.md)). It does not establish that a corner
+is salient under every effect; that is what EXP-001 tests.
+
 **Why it can generalize where A cannot.** The corner is a geometric property of the client's own
 well, not a palette constant. A style the corner head has never seen changes colours and effects,
 not the fact that four edges bound a 10x20 grid. The refinement stage corrects a coarse prediction
@@ -174,9 +186,10 @@ the exact non-empty board rate at ground-truth corners is **< 0.70**. The interm
 "iterate one more mechanism", not a pass.
 
 **Cheapest distinguishing experiment.** EXP-001: corner head only, trained on the 12 training
-clients, tested on the 8 held-out configs. One run, ≤0.6 GiB retained, ≤2 h. It answers the
-binding question — can a learned network find the well on a client it has never seen — without
-training a reader.
+clients, tested on the 3 held-out development clients (the 5 review configs are audit-only and
+unadmitted). The corner metric scores the 326 fully visible cases; the 2 cropped custom-skin
+cases are coverage failures. One run, ≤0.6 GiB retained, ≤2 h. It answers the binding question —
+can a learned network find the well on a client it has never seen — without training a reader.
 
 ### Candidate C — analysis-by-synthesis as the reader
 

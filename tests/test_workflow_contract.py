@@ -52,9 +52,12 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_review_figures_are_recomputed_or_labelled(self):
         rules = " ".join(read("AGENTS.md").lower().split())
-        for phrase in ("exact command", "stored, not recomputable", "share a population"):
+        for phrase in ("exact command", "stored, not recomputable", "share a population",
+                       "enumerated from the committed sampler"):
             self.assertIn(phrase, rules)
-        self.assertIn("REVIEW_NUMBERS.md", read("docs/DIRECTION_REVIEW.md"))
+        review = read("docs/DIRECTION_REVIEW.md")
+        self.assertIn("REVIEW_NUMBERS.md", review)
+        self.assertIn("CORNER_AUDIT.md", review)
 
 
 if __name__ == "__main__":

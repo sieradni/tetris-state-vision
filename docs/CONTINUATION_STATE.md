@@ -28,13 +28,20 @@ P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next
    `--corpus v3`; `runs/corpus-v3-smoke-r4` is a clean two-step admission-bound run. The
    committed `docs/corpus-v3-audit.json` counts every gate axis per case (`named_axes`), and
    `tests/test_corpus_audit.py` fails if any of them is zero.
-2. **Direction decided 2026-11-17.** [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) ranks the
-   remaining problem: learned canonicalization is primary, dense reading gets one fair trial on
-   corpus v3, render-and-compare is the refiner/abstention instrument, and test-time adaptation
-   waits for a checkpoint that survives the held-out client split. EXP-001 (corner probe) is the
-   first attack; its pre-registered kill is a mean corner error above `0.25` cell.
+2. **Direction decided 2026-11-17, population preflighted 2026-11-17.**
+   [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) ranks the remaining problem: learned
+   canonicalization is primary, dense reading gets one fair trial on corpus v3, render-and-compare
+   is the refiner/abstention instrument, and test-time adaptation waits for a checkpoint that
+   survives the held-out client split. EXP-001 (corner probe) is the first attack; its
+   pre-registered kill is a mean corner error above `0.25` cell. [CORNER_AUDIT.md](CORNER_AUDIT.md)
+   now enumerates the actual P1: **328 affine cases from the 3 development clients** (288
+   development + 40 audit-held-out), not a 3-development-plus-5-review population. **326/328** have all four
+   corners in frame; the 2 cropped `heldout_custom_same` cases are coverage failures. The 5 review
+   configs are audit-only and unadmitted, so they cannot carry a model claim. No EXP-001 training
+   has run yet.
 3. The real 95% gate is unmeasurable without labels: certify 95% on the 328 held-out synthetic
-   cases, record plausibility and coverage on the 166 captures, and never claim the real figure.
+   cases (326 corner-scored; 2 cropped custom-skin coverage failures), record plausibility and
+   coverage on the 166 captures, and never claim the real figure.
 4. Extend the paired-raster equivalence test to type and visibility: two renders that are
    pixel-identical must carry identical type labels. This is the main unclosed corpus contract.
 

@@ -1,0 +1,174 @@
+{
+  "format": "corner-audit-summary/1",
+  "corpus": "v3",
+  "status": "corner-population-valid",
+  "source_report": "runs/corner-audit-v3-r2.json",
+  "source_report_sha256": "63711ea1cfb15456490934974afba6fcdaa67c5e81730a49d2f172d90f694c8a",
+  "source_job": "runs/corner-audit-v3-r2-job.json",
+  "seed": 20261026,
+  "groups": 96,
+  "capture_side": 512,
+  "p1_definition": "development split (all cases) plus audit split cases whose client is flagged held_out; audit-only unadmitted review configs are excluded",
+  "held_out_clients": [
+    "heldout_custom_same",
+    "heldout_handheld_1bit",
+    "heldout_mobile_dark"
+  ],
+  "summary": {
+    "status": "passed",
+    "seed": 20261026,
+    "groups": 96,
+    "capture_side": 512,
+    "p1_definition": "development split (all cases) plus audit split cases whose client is flagged held_out; audit-only unadmitted review configs are excluded",
+    "cases": 328,
+    "skipped_audit_cases": 248,
+    "held_out_clients": [
+      "heldout_custom_same",
+      "heldout_handheld_1bit",
+      "heldout_mobile_dark"
+    ],
+    "affine_cases": 328,
+    "all_four_corners_in_frame": 326,
+    "all_four_corners_rate": 0.9939024390243902,
+    "occluder_cases": 109,
+    "corner_occluder_overlap_cases": 0,
+    "corner_occluder_unmeasured_cases": 0,
+    "effective_cell_px": {
+      "min": 10.0,
+      "median": 12.0,
+      "max": 18.0
+    },
+    "pixel_size_of_025_cell": {
+      "min": 2.5,
+      "median": 3.0,
+      "max": 4.5
+    },
+    "min_margin_cells": {
+      "min": -0.083089,
+      "median": 0.416667
+    },
+    "by_split": {
+      "development": {
+        "cases": 288,
+        "affine": 288,
+        "all_in_frame": 286
+      },
+      "audit": {
+        "cases": 40,
+        "affine": 40,
+        "all_in_frame": 40
+      }
+    },
+    "by_client": {
+      "heldout_handheld_1bit": {
+        "cases": 110,
+        "affine": 110,
+        "all_in_frame": 110,
+        "held_out": true
+      },
+      "heldout_custom_same": {
+        "cases": 109,
+        "affine": 109,
+        "all_in_frame": 107,
+        "held_out": true
+      },
+      "heldout_mobile_dark": {
+        "cases": 109,
+        "affine": 109,
+        "all_in_frame": 109,
+        "held_out": true
+      }
+    },
+    "verdict": "corner-population-valid"
+  },
+  "not_all_in_frame": [
+    {
+      "sample_id": "development-30261065-v1-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 39,
+      "view": 1,
+      "corners_px": [
+        [
+          14.625788,
+          441.197043
+        ],
+        [
+          191.39886,
+          438.111457
+        ],
+        [
+          8.920193,
+          114.323758
+        ],
+        [
+          185.693266,
+          111.238172
+        ]
+      ],
+      "inside": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "min_margin_px": -1.39886,
+      "min_margin_cells": -0.083089,
+      "effective_cell_px": 16.83559,
+      "crop": [
+        0,
+        0,
+        191,
+        517
+      ],
+      "image_size": [
+        191,
+        517
+      ]
+    },
+    {
+      "sample_id": "development-30261080-v1-heldout_custom_same",
+      "client": "heldout_custom_same",
+      "split": "development",
+      "group_index": 54,
+      "view": 1,
+      "corners_px": [
+        [
+          14.625788,
+          441.197043
+        ],
+        [
+          191.39886,
+          438.111457
+        ],
+        [
+          8.920193,
+          114.323758
+        ],
+        [
+          185.693266,
+          111.238172
+        ]
+      ],
+      "inside": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "min_margin_px": -1.39886,
+      "min_margin_cells": -0.083089,
+      "effective_cell_px": 16.83559,
+      "crop": [
+        0,
+        0,
+        191,
+        517
+      ],
+      "image_size": [
+        191,
+        517
+      ]
+    }
+  ]
+}

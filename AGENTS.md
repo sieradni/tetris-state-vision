@@ -116,3 +116,6 @@ an older document is not verification.
 - Figures compared side by side must share a population and a lattice; if they do not, state the
   difference instead of implying a like-for-like comparison. This is the V-036 denominator
   lesson applied to review prose.
+- A pre-registered population is enumerated from the committed sampler, not inferred from a
+  client count. Audit-only or unadmitted clients are not model-claim cases; the actual
+  split/client flags define the population, and the count is recomputed before the run.
