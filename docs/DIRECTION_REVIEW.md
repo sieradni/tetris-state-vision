@@ -202,6 +202,17 @@ unadmitted). The corner metric scores the 326 fully visible cases; the 2 cropped
 cases are coverage failures. One run, ≤0.6 GiB retained, ≤2 h. It answers the binding question —
 can a learned network find the well on a client it has never seen — without training a reader.
 
+**Mechanism 2, pre-registered (2026-11-17).** EXP-001b in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md)
+is the canonical-frame residual refinement: after the coarse quad, the capture is warped by that
+quad's own cell frame (margin 6 cells, 8 px/cell), a second copy of the pilot stem reads the
+canonical raster, and a zero-initialized head predicts a corner residual in cell units that is
+composed as a homography and re-warped four times. It reuses EXP-001's exact 326-case population
+and effective-cell scale, and carries the same bars — mean `<= 0.25` cell and p95 `<= 0.40` cell on
+the same two seeds — with `refine-moves-without-clearing` and `refine-fails` defined numerically in
+the card. The mechanism is the one mechanism 1 lacked: its output is a correction expressed in the
+board's own frame, so a fixed image-space location (mechanism 1's measured failure) cannot be the
+solution.
+
 ### Candidate C — analysis-by-synthesis as the reader
 
 **Mechanism.** Treat state estimation as inference: render candidate states through a learned
@@ -273,8 +284,9 @@ worth adapting.
 ## 5. Verdict
 
 - **Pursue B's second mechanism, not EXP-002.** EXP-001 mechanism 1 (direct quad regression) has
-  failed its pre-registered 0.25/0.40-cell bars on both seeds; the next admissible work is a new
-  EXP-001b card for the render-and-compare residual refinement on the same population. B is not
+  failed its pre-registered 0.25/0.40-cell bars on both seeds; the next admissible work is
+  EXP-001b, the canonical-frame residual refinement now pre-registered in
+  [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md), on the same population and the same bars. B is not
   retired by mechanism 1 alone, and EXP-002 (cell reader at ground-truth corners) stays blocked
   until a canonicalization mechanism passes. If both mechanisms eventually fail, B is retired per
   DIRECTION section 5; if they pass, the full reader is built.

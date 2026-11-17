@@ -42,8 +42,10 @@ P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next
    6.573999/7.573947 against the 0.25/0.40 bars. Every held-out client misses the mean bar, worst
    the 1-bit handheld at 5.2740/6.7049 cells; the custom-skin client is closest at
    0.7606/0.8171 and still three times the bar. The 2 cropped cases remain coverage failures. Per
-   the card, the next step is a newly pre-registered EXP-001b render-and-compare second mechanism;
-   B is not retired and **EXP-002 has not been started**. Receipt
+   the card, the next step is a second mechanism; it is now **pre-registered** as EXP-001b
+   (canonical-frame residual refinement) in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) with the same
+   328/326-case population, the same 0.25/0.40-cell bars and a numeric reading rule, declared before
+   any EXP-001b run. B is not retired and **EXP-002 has not been started**. Receipt
    [exp001-corner-probe.json](exp001-corner-probe.json), narrative
    [EXP001_CORNER_PROBE.md](EXP001_CORNER_PROBE.md).
 3. The real 95% gate is unmeasurable without labels: certify 95% on the 328 held-out synthetic
