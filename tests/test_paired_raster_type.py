@@ -188,6 +188,9 @@ class PairedRasterTypeTests(unittest.TestCase):
                             if rendered.state.board.rows[row][column].occupied is None]
             unnamed = sum(1 for row in rendered.state.board.rows for cell in row
                           if cell.occupied and cell.semantic is None)
+            # V-198's standing check: the published occupancy-unknown total is the labels' own
+            # count, so a counter merged back with the type-cover branch fails here.
+            self.assertEqual(rendered.meta["occupancy_unknown"], len(hidden_cells), client.name)
             if not client.admitted:
                 # Review configs are audit-only by construction: their occluders may be
                 # opaque enough to hide occupancy, which is one reason they carry no model

@@ -269,8 +269,9 @@ def audit_v3(seed, groups, splits=("training", "development", "audit")):
         "cells_with_known_type": type_known,
         "cells_type_unknown_by_alias": alias_unknown,
         "cells_type_unknown_by_occlusion": cover_unknown,
-        "cells_with_unknown_occupancy": sum(row["unknown_geometry"] for row in label_rows) +
-                                        sum(row["cover_unknown"] for row in label_rows),
+        # V-198: occupancy-unknown is the labels' own count. A cell whose fill is covered keeps
+        # its occupancy observable and is reported separately as type-unknown by occlusion.
+        "cells_with_unknown_occupancy": sum(row["unknown_geometry"] for row in label_rows),
         "alias_label_violations": len(violations),
         "held_out_cases": held_out,
     }

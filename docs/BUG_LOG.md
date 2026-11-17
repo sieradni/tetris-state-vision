@@ -3922,7 +3922,7 @@ directories are preserved under `runs/attempts/` as `-attempt1` and `-attempt2`.
   the full-suite run itself.
 - Green run: `runs/full-suite-r2-job.json` passed, 2,127 tests OK, 289 s, peak 716 MB.
 
-## V-198 - the occupancy-unknown counter counted cells whose type was covered
+## V-198 - CLOSED: the occupancy-unknown counter counted cells whose type was covered
 
 - Symptom: the new paired-raster type contract found `review_occluded` rendering
   `meta["occupancy_unknown"] = 7` while only 2 cells carry `occupied is None`, and the committed
@@ -3943,6 +3943,17 @@ directories are preserved under `runs/attempts/` as `-attempt1` and `-attempt2`.
   occupancy branch), re-run `scripts/corpus_audit.py` to a new receipt, update the committed audit
   summary and make the paired-raster test compare `meta["occupancy_unknown"]` against the count of
   `occupied is None` cells for every client, so a re-merged counter fails.
-- Green run: **OPEN**. The gate is `tests/test_paired_raster_type.py` plus
-  `tests/test_corpus_audit.py` against the re-run audit receipt; no audit run has been made since
-  the defect was found.
+- Change: `render_v3` now keeps three counters - occupancy-hidden (`unknown_cover`), type-covered
+  (`unknown_type_cover`) and geometry-unknown (`unknown_geometry`) - with
+  `meta["type_unknown_cover"]` reporting only the type branch and
+  `meta["occupancy_unknown"] = unknown_cover + unknown_geometry`. `scripts/corpus_audit.py` no
+  longer adds `cover_unknown` to `cells_with_unknown_occupancy`; that figure is the labels' own
+  count. Re-measured, the corrected totals are 12,382 known-type / 11,602 alias-unknown / **221**
+type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously published 9,347 and
+  284: that figure carried the whole `type_unknown_cover` block (221 type-covered cells presented as
+  occupancy-unknown, plus 63 occupancy-hidden cells counted twice).
+- Green run: `runs/corpus-audit-v3-r7-job.json` passed - 864 cases, **`corpus-valid`**, zero
+  defects, 29,120 occupied cells - and 41 corpus contracts pass with the fix, including the new
+  equality `meta["occupancy_unknown"] == count(occupied is None)` asserted for every client in
+  `tests/test_paired_raster_type.py`. The r6 report and its summary stay in `runs/` as the
+  pre-fix evidence.

@@ -26,8 +26,7 @@ Consequences, in order:
   commissioned, and it needs no training.
 - If EXP-003 fails, the program reports the **coverage product** with its declared abstention, per
   [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) section 5.
-- **V-198 is open** on the corpus side (a summary counter, not the labels); its fix and audit re-run
-  are the next corpus task.
+- **V-198 is closed** on the corpus side: the counter split and the audit re-run (`runs/corpus-audit-v3-r7-job.json`, `corpus-valid`, zero defects) publish 9,063 occupancy-unknown cells instead of the over-counted 9,347.
 
 ## The direction changed: corpus first, inverse graphics second (2026-11-17)
 
@@ -87,11 +86,12 @@ P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next
    palette, and an unobservable (perspective) board is `None`, not empty. The visibility half is
    structural rather than open: v3's admitted occluders stay below `OCCUPANCY_COVER_LIMIT` by
    construction, so they never hide a cell (pinned in the same file). Finding that fact exposed
-   **V-198 (OPEN)**: `render_v3`'s `unknown_cover` counter is incremented by both the occupancy and
-   the type branch, so `meta["occupancy_unknown"]` and the audit's `cells_with_unknown_occupancy`
-   overstate hidden occupancy. The labels are correct; the summary is not. Next corpus task: split
-   the counter, re-run `scripts/corpus_audit.py` to a new receipt, update
-   `docs/corpus-v3-audit.json`, and close V-198 with the named green run.
+   **V-198**, now **closed**: `render_v3`'s `unknown_cover` counter was incremented by both the
+   occupancy and the type branch, so `meta["occupancy_unknown"]` and the audit's
+   `cells_with_unknown_occupancy` overstated hidden occupancy. The labels were always correct; the
+   counters are now split, the audit was re-run to `runs/corpus-audit-v3-r7-job.json`
+   (`corpus-valid`, zero defects, 864 cases), and `docs/corpus-v3-audit.json` publishes 9,063
+   occupancy-unknown cells, 221 type-unknown-by-occlusion and 11,602 alias-unknown.
 
 Human input is plausibility review only; there is no cell annotation. Space ceiling: `runs/`
 does not grow past 40 GiB without replacing an older artifact set.

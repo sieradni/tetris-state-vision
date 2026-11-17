@@ -562,7 +562,11 @@ def render_case(world, client, seed, *, queue_length=5):
                             hits += 1
                 cover[row][column] = hits / 25
 
-    unknown_alias = unknown_cover = unknown_geometry = 0
+    # Three different unknowns, three counters (V-198): a cell's occupancy can be hidden by a
+    # fully covering occluder, its type can be hidden by a partially covering one while the
+    # occupancy stays observable, and a perspective client has no affine board at all. Merging
+    # the first two made `occupancy_unknown` overstate hidden occupancy.
+    unknown_alias = unknown_cover = unknown_type_cover = unknown_geometry = 0
     rows = []
     for row in range(20):
         cells = []
@@ -587,7 +591,7 @@ def render_case(world, client, seed, *, queue_length=5):
                     if aliased:
                         unknown_alias += 1
                     else:
-                        unknown_cover += 1
+                        unknown_type_cover += 1
             cells.append(Cell(True, semantic))
         rows.append(tuple(cells))
     board = None if client.perspective else Board(tuple(rows), final_lattice)
@@ -641,7 +645,7 @@ def render_case(world, client, seed, *, queue_length=5):
         "effective_cell": cell,
         "type_known_cells": sum(1 for row in rows for cell_value in row
                                 if cell_value.occupied and cell_value.semantic not in (None, "G")),
-        "type_unknown_alias": unknown_alias, "type_unknown_cover": unknown_cover,
+        "type_unknown_alias": unknown_alias, "type_unknown_cover": unknown_type_cover,
         "occupancy_unknown": unknown_cover + unknown_geometry,
         "cells_occluded": sum(1 for row_cover in cover for value in row_cover if value > 0),
         "max_cell_cover": max((max(row_cover) for row_cover in cover), default=0.0),

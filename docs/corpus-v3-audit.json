@@ -512,8 +512,8 @@
   "identifiability": {
     "cells_with_known_type": 12382,
     "cells_type_unknown_by_alias": 11602,
-    "cells_type_unknown_by_occlusion": 284,
-    "cells_with_unknown_occupancy": 9347,
+    "cells_type_unknown_by_occlusion": 221,
+    "cells_with_unknown_occupancy": 9063,
     "alias_label_violations": 0,
     "held_out_cases": 328
   },
@@ -566,7 +566,7 @@
     "admitted_cases_readable": true,
     "alias_label_integrity": true
   },
-  "source_report": "runs/corpus-audit-v3-r6.json",
-  "source_report_sha256": "00f778ec47e1da6320db7bc9380a72b495f5920414633d1c03025ed87f5b7075",
-  "source_receipt": "runs/corpus-audit-v3-r6-job.json"
+  "source_report": "runs/corpus-audit-v3-r7.json",
+  "source_report_sha256": "03ba7b6552d56a063bed2ba2370ed16f809150e2d0998961b15f930632d3db62",
+  "source_receipt": "runs/corpus-audit-v3-r7-job.json"
 }
