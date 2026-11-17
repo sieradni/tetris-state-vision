@@ -181,7 +181,7 @@ does not survive the second is a training-fit diagnostic.
 | `scripts/corpus_audit.py` | world validity, coverage cardinality and alias-label integrity | implemented for v3; verdict in §8 |
 | `tests/test_corpus_validity.py` | support, hard drop and 7-bag instruments | 11 tests passing |
 | `tests/test_corpus_v3.py` | simulator, zoo, identifiability, determinism, training path | 19 tests passing |
-| paired-raster equivalence | identical pixels from different hidden states give the same image-supported uncertainty | inherited instrument; type/visibility extension still open |
+| paired-raster equivalence | identical pixels from different hidden states give the same image-supported uncertainty | occupancy inherited from the earlier definition; **type closed 2026-11-17** by `tests/test_paired_raster_type.py` - an alias-pair swap renders byte-identically and carries identical labels, a distinct-ink swap changes both pixels and labels as its control, and the admitted zoo's occluders cannot hide a cell's occupancy at all |
 | identifiability audit | per-cell type determined/unknown under a palette | implemented as `ink_aliases` + per-client `identifiability`; audit checks every label |
 | domain classifier | held-out AUC of synthetic vs the 166 real captures, reported as a diagnostic | new, diagnostic only |
 | plausibility review | owner says "possible / not possible" for 100 sampled boards | human input; no cell labels |
@@ -249,7 +249,9 @@ Training path evidence: `runs/corpus-v3-profile-r3` (two-step square admission, 
 `web_clean` and `web_bevel`, geometry/occupancy/semantic/visibility/registration/layers/pose terms
 all present, checkpoint round-trip exact).
 
-Open from the earlier definition: the paired-raster equivalence test has not yet been extended to
-type and visibility (it is inherited for occupancy only), and the 166 real captures are still only
-a plausibility and domain-gap population, not a benchmark. Model numbers remain training-fit
-diagnostics until they are reported on the held-out clients as well.
+Closed from the earlier definition (2026-11-17): the paired-raster equivalence test now covers type
+through the palette's ink aliases, and pins what the visibility axis can reach in v3 - an admitted
+occluder hides part of a cell's fill and never a cell's occupancy (V-198 records the counter that
+mislabelled those two, which is a reporting defect and not a labelling one). The 166 real captures
+are still only a plausibility and domain-gap population, not a benchmark, and model numbers remain
+training-fit diagnostics until they are reported on the held-out clients as well.

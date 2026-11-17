@@ -18,7 +18,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 
 | Detection class | Entries | Standing instrument |
 |---|---|---|
-| visibility-contract | V-001, V-002, V-005, V-006, V-016 (5) | Paired-raster equivalence required for every hidden-component policy; AGENTS.md, test_layout.py and M3 prepared-source admission tripwire |
+| visibility-contract | V-001, V-002, V-005, V-006, V-016, V-198 (6) | Paired-raster equivalence required for every hidden-component policy; AGENTS.md, test_layout.py and M3 prepared-source admission tripwire; a count of what the image does not determine is derived from the labels themselves, never from a summary key (`tests/test_paired_raster_type.py`) |
 | provenance | V-003, V-014, V-018, V-020, V-021, V-022, V-024, V-026, V-027, V-028, V-034, V-035, V-104, V-107, V-112 (15) | Standing artifact-derived identity rule in AGENTS; computed hashes/byte comparison, frozen execution, immutable controller origin, unwrapped callable origin, actual receipt status and checkpoint architecture/config/aggregate tripwire; saved text identities checked against actual wire bytes and JSON roundtrip; profile ancestry must match actual profile recipes; a staged start must be an exact sibling run re-read from source bytes and a staged resume must restate that contract; a selectable arm that adds no tensors must save exactly its parent's initial bytes, while distinct parameter sets must each save their own |
 | test-instrument | V-004, V-011, V-012, V-017, V-019, V-023, V-025, V-037, V-049, V-057, V-058, V-061, V-069, V-070, V-072, V-092, V-097, V-098, V-100, V-101, V-102, V-105, V-108, V-109, V-117, V-118, V-123 (27) | Native admission/raw counters; warm backward; standing pre-import CPU-library policy/live child tripwire; observer-validated fixtures before model gates; named queue anchor flags; raw versus normalized evidence-copy tripwire; a fixture must derive archived supervisor identity from the bytes it copies; a new read-only instrument must reproduce a published number from another receipt before its own verdict is written (cross-receipt join); a matched start compares the function, not the objective's value, so the objective's own fields are stripped before step-0 probes are compared; a convention shared by a read and its provenance join lives in one helper, because a fix applied to one copy leaves the defect standing; a component read is recomputed on the population its verdict reads, through one helper, and a reported interval is asserted against the statistic printed beside it; a reproduction join reads the block the curator derived, never a raw sweep block that omits the re-derived numbers; a stage output added beside the detail tap must hold for every tap variant, including the stencil's several-samples-per-cell read, so the existing step-zero and paired-raster suite runs against each |
 | claim-versus-receipt | V-167 (1) | `tests/test_m40_receipt.py::ClosureConsistencyTest` rebuilds the arm families, the overlap set and the strength axis from the receipts, and a source guard refuses a maintained document that asserts a separation the receipts do not show |
@@ -3921,3 +3921,28 @@ directories are preserved under `runs/attempts/` as `-attempt1` and `-attempt2`.
 - Detection class: test input outside the instrument's contract - first occurrence; instrument:
   the full-suite run itself.
 - Green run: `runs/full-suite-r2-job.json` passed, 2,127 tests OK, 289 s, peak 716 MB.
+
+## V-198 - the occupancy-unknown counter counted cells whose type was covered
+
+- Symptom: the new paired-raster type contract found `review_occluded` rendering
+  `meta["occupancy_unknown"] = 7` while only 2 cells carry `occupied is None`, and the committed
+  `docs/corpus-v3-audit.json` publishes `cells_with_unknown_occupancy = 9347`, which therefore
+  overstates unknown occupancy by the type-covered cells.
+- Root cause: one variable, `unknown_cover`, is incremented in two different branches of
+  `render_v3.render_case`'s label loop - occupancy hidden (`cover >= OCCUPANCY_COVER_LIMIT`) and
+  type hidden (`cover > TYPE_COVER_LIMIT` on a non-aliased piece) - and two keys read it:
+  `meta["type_unknown_cover"]` and `meta["occupancy_unknown"] = unknown_cover + unknown_geometry`.
+  `scripts/corpus_audit.py` then sums `cover_unknown` into `cells_with_unknown_occupancy`. The
+  per-cell labels are not affected: a covered cell is still `Cell(True, None)` or
+  `Cell(None, "hidden")` and nothing is silently filled, so this is a reporting defect, not a
+  labelling one.
+- Detection class: visibility-contract (what the image does not determine is misreported by a
+  summary), first occurrence; instrument: the paired-raster label test added with this entry, which
+  derives every count from the cells rather than from the key.
+- Prevention: split the counter (`type_unknown_cover` for the type branch, `unknown_cover` for the
+  occupancy branch), re-run `scripts/corpus_audit.py` to a new receipt, update the committed audit
+  summary and make the paired-raster test compare `meta["occupancy_unknown"]` against the count of
+  `occupied is None` cells for every client, so a re-merged counter fails.
+- Green run: **OPEN**. The gate is `tests/test_paired_raster_type.py` plus
+  `tests/test_corpus_audit.py` against the re-run audit receipt; no audit run has been made since
+  the defect was found.

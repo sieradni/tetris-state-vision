@@ -51,8 +51,18 @@ P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next
 3. The real 95% gate is unmeasurable without labels: certify 95% on the 328 held-out synthetic
    cases (326 corner-scored; 2 cropped custom-skin coverage failures), record plausibility and
    coverage on the 166 captures, and never claim the real figure.
-4. Extend the paired-raster equivalence test to type and visibility: two renders that are
-   pixel-identical must carry identical type labels. This is the main unclosed corpus contract.
+4. **Done 2026-11-17 for type.** `tests/test_paired_raster_type.py` closes the type half of the
+   paired-raster contract: swapping a locked piece for another in the same ink class renders
+   byte-identically and carries an identical `(occupied, semantic, visibility)` label, with a
+   distinct-ink swap as the non-vacuous control; every client's labels are checked against its own
+   palette, and an unobservable (perspective) board is `None`, not empty. The visibility half is
+   structural rather than open: v3's admitted occluders stay below `OCCUPANCY_COVER_LIMIT` by
+   construction, so they never hide a cell (pinned in the same file). Finding that fact exposed
+   **V-198 (OPEN)**: `render_v3`'s `unknown_cover` counter is incremented by both the occupancy and
+   the type branch, so `meta["occupancy_unknown"]` and the audit's `cells_with_unknown_occupancy`
+   overstate hidden occupancy. The labels are correct; the summary is not. Next corpus task: split
+   the counter, re-run `scripts/corpus_audit.py` to a new receipt, update
+   `docs/corpus-v3-audit.json`, and close V-198 with the named green run.
 
 Human input is plausibility review only; there is no cell annotation. Space ceiling: `runs/`
 does not grow past 40 GiB without replacing an older artifact set.
