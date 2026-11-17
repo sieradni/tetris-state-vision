@@ -33,6 +33,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
 | tooling-harness | V-060, V-064, V-067, V-115 (4) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
+| pre-registration-metric | V-199 (1) | A kill criterion is stated in the unit of the thing that changes: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, the pooled denominator is derived from identifiability, and the receipt test recomputes both (`tests/test_exp003_receipt.py`) |
 
 ## V-124 — CLOSED: the diagnostic recorder compared a run name against a sweep name
 
@@ -3957,3 +3958,26 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   equality `meta["occupancy_unknown"] == count(occupied is None)` asserted for every client in
   `tests/test_paired_raster_type.py`. The r6 report and its summary stay in `runs/` as the
   pre-fix evidence.
+
+## V-199 - CLOSED: the EXP-003 kill metric was satisfied by doing nothing
+
+- Symptom: the pre-registered EXP-003 card scored recovery as "the fraction of cells restored" with
+  a `90%` kill. Its declared perturbation is one cell plus one wrong piece, so the untouched
+  perturbed start already agrees with the truth on `198/200` = `99%` of cells: the bar measured the
+  perturbation's size, not the recovery's success. Found by arithmetic while implementing the
+  instrument, before any EXP-003 receipt existed.
+- Root cause: the card stated the perturbation (`one cell and one wrong piece`) and the metric
+  (`recovery < 90% of cells`) in different units - sites versus cells - so the metric's floor was
+  the perturbation's own sparsity. A cell-fraction metric can only decide a recovery claim when the
+  start is far from the truth, which an oracle-start instrument deliberately is not.
+- Detection class: pre-registration metric that cannot fail - first occurrence; instrument:
+  implementation review of the card's kill against its own declared perturbation, plus the receipt
+  contract that recomputes recovery over sites and refuses a site whose label was unobservable.
+- Prevention: the EXP-003 card carries a pre-run amendment fixing the metric to the fraction of
+  applied perturbation sites restored, with the pooled denominator derived from identifiability
+  (`32` cases plus the `10` whose palette names a type), and the 200-cell agreement is reported as
+  a diagnostic only. `tests/test_exp003_receipt.py` asserts the start scores zero on the sites, the
+  final state scores all of them, and the reading follows the numeric rule.
+- Change: no production source changed; the amendment and its reason are part of the card.
+- Green run: `runs/exp003-r2-job.json` passed - 32 cases, `42/42` sites, `recover-passes` - with the
+  instrument and receipt contracts passing beside it.

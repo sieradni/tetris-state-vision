@@ -1,5 +1,41 @@
 # Contributor handoff — 2026-11-17
 
+## Render-and-compare passes its cheap instrument, so C is the live candidate (EXP-003, 2026-11-17)
+
+EXP-003 ran the pre-registered oracle-start instrument on the exact corpus-v3 renderer, with no
+training: 32 cases from the declared stride draw over P1's 301 visible non-empty cases, one removed
+cell plus (where the client's ink names a type) one retyped cell, and a blind residual-guided search
+in the board's own canonical cell frame. It **passes**: `42/42` perturbation sites restored
+(`32/32` cases, the perturbed start scores `0/42`), whole-board agreement `0.9934375` -> `1.0000000`,
+the true state's residual below the perturbed state's in `32/32` cases (AUC `1.000`), `0.857` s mean
+per capture (`0.724` median, `1.421` p95, `1.456` max, `59` renders) against the `2.0` s mean bar,
+`66.8` s wall and `375,201,792` B peak commit. Receipt
+[exp003-oracle-recovery.json](exp003-oracle-recovery.json), narrative
+[EXP003_ORACLE_RECOVERY.md](EXP003_ORACLE_RECOVERY.md), instrument
+`src/tetris_vision/render_compare.py`, contracts `tests/test_render_compare.py` and
+`tests/test_exp003_receipt.py`.
+
+What it changes, and what it does not:
+
+- **C is admitted as the refiner and abstention instrument.** The exact renderer ranks and recovers
+  discrete state on clients it was never tuned for, which is the property a learned re-renderer would
+  have to inherit. The coverage product remains the declared fallback and is not triggered.
+- **Registration is untouched.** The geometry is the generator's own lattice, so this says nothing
+  about the `2.3`-cell failure that retired B. The next admissible instrument is geometry refinement
+  from a *perturbed* quad under the same residual.
+- **The gap is the number to carry forward.** A one-cell change moves the residual `60.2%` on
+  `heldout_mobile_dark` but only `2.8%`/`5.3%` on the two clients that alias every piece, and those
+  cases rank correctly only because both hypotheses share one render draw. A second mechanism that
+  redraws independently per hypothesis is required before any latency or accuracy claim rests on
+  this instrument.
+- **V-199 is closed** (new entry): the card's original kill was "`90%` of cells", which a no-op
+  passes because the declared perturbation leaves `198/200` cells correct. The pre-run amendment
+  scores recovery over the perturbation sites instead, and the receipt test recomputes it.
+- **The receipt is the re-run**, after the direction guard refused the instrument's
+  `from .clients import`; the superseded run is preserved in
+  `runs/exp003-oracle-recovery-superseded-r2.json` (same verdict, slower host), and the committed
+  source hashes are the committed files'.
+
 ## Both canonicalization mechanisms miss, so B is retired (EXP-001b, 2026-11-17)
 
 EXP-001b, the pre-registered canonical-frame residual refinement, ran on both seeds (4,096 updates

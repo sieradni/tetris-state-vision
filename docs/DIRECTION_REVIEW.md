@@ -254,6 +254,21 @@ capture on the declared CPU.
 held-out cases. No training, ≤0.2 GiB. If the exact renderer cannot identify state under client
 variation, a learned one will not either.
 
+**EXP-003 result (2026-11-17, mechanism 1 of C, pass).** The exact renderer **does** identify the
+discrete state on clients it was never tuned for: on the 32-case stride draw over P1's 301 visible
+non-empty cases, `42/42` perturbation sites were restored by blind residual-guided search
+(`32/32` cases, `0` untouched), the true state's residual ranked below the perturbed state's in
+`32/32` cases (AUC `1.000`), whole-board agreement moved `0.9934375` -> `1.0000000`, and the loop
+cost `0.857` s mean per capture (`1.421` s p95, `59` renders) at `375,201,792` B peak commit. The
+gap is the load-bearing number: a one-cell change moves the residual `60.2%` on
+`heldout_mobile_dark` but only `2.8%` and `5.3%` on the two clients that alias every piece, where
+the signal is a few per cent of the renderer's own noise floor and ranks correctly only because
+both hypotheses share one seed. The geometry was the generator's own lattice, so this says nothing
+about registration - the failure that retired B - and the retype half of the perturbation exists
+only for the 10 cases whose palette names a type. Receipt
+[exp003-oracle-recovery.json](exp003-oracle-recovery.json); narrative
+[EXP003_ORACLE_RECOVERY.md](EXP003_ORACLE_RECOVERY.md).
+
 ### Candidate D — test-time adaptation on the 166 unlabelled captures
 
 **Mechanism.** Adapt a synthetic-trained reader at test time with entropy minimization (Wang et
@@ -286,10 +301,10 @@ worth adapting.
 |---|---|---|---|---|
 | information added | appearance coverage only | geometry factored out; per-cell sampling | pixel-level verification of a discrete state | unlabelled real-domain statistics |
 | generalization argument | weak: inside the randomized support only | **strong: corners are a client invariant** | medium: renderer must generalize to the client | weak alone, useful as a transfer layer |
-| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **mechanism 1 fail**: 2.672281/3.391933 mean, 6.573999/7.573947 p95 cells; second mechanism pending | none yet | none yet |
+| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training | none yet |
 | cost | medium | medium | high at inference | low |
 | first kill signal | held-out exact boards | corner error on P1 | oracle-start recovery | synthetic forgetting |
-| verdict | one fair trial, then baseline | **pursue as primary** | pursue as refiner/abstention | defer until B/C |
+| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: instrument passed | defer until a reader exists |
 
 ## 5. Verdict
 
@@ -301,9 +316,14 @@ worth adapting.
   refinement roughly halves the error on training samples and the deterministic raster instrument
   reaches `0.329` cells on a different population. The next admissible work is EXP-003's cheap
   renderer instrument and, if that fails, the coverage product with its declared abstention.
-- **Pursue C as a component, not as the reader.** EXP-003 is cheap and decides whether the
-  renderer can rank states at all. If it passes, C becomes B's refinement and the abstention
-  signal; if it fails, no learned renderer is commissioned.
+- **C's cheap instrument passed, so pursue C as a component, not as the reader.** EXP-003 restored
+  `42/42` perturbed sites with AUC `1.000` at `0.857` s per capture from an oracle start, so the
+  exact renderer can rank and recover discrete state on unseen clients and C becomes the refiner and
+  the abstention signal. What it did not test is the failure that retired B: registration. The next
+  admissible instrument is therefore geometry refinement from a *perturbed* quad under the same
+  residual, and a second mechanism that redraws the renderer independently per hypothesis, because
+  the one-cell signal is only `2.8`-`5.3%` of the noise floor on the aliased clients under a shared
+  draw. No learned re-renderer is commissioned until both exist.
 - **Run A exactly once**, with the kill above, as the fair baseline the old corpus never allowed.
   A result that misses the kill ends A as a research direction; further scalar levers are refused
   by DIRECTION section 3, and more client configs are coverage, not accuracy.

@@ -50,9 +50,73 @@ The mechanism is therefore **failed**, not retired: the pre-registered consequen
 - Admission: the existing procedural corpus-v3 renderer only; the true state is perturbed by one cell and one wrong piece; no training and no learned renderer.
 - Kill: recovery **< 90%** of cells, or residual ranking of the true state against a wrong state **AUC < 0.90**, or more than **2 s** per capture on the declared CPU. Success: recovery >= 95% and AUC >= 0.90.
 - Cheapest instrument: no learned component is trained; this is the cheapest possible read of whether render-and-compare can identify a discrete state under client variation.
-- Cost: one bounded diagnostic, <= 1 GiB peak, <= 30 min.
+- Cost: one bounded diagnostic, <= 1 GiB peak, <= 30 min. Pre-run preflight (2026-11-17, `runs/exp003-smoke-r4`, three declared cases, no verdict): `61.2` s total, `375,488,512` B peak job commit, `59` renders per capture and `1.10`-`2.04` s per capture (mean `1.558` s) at the declared `2` scans x `4` proposed cells; the 32-case run is about `45` s of population construction plus `2` min of scoring, inside the cap.
 - Disk: <= 0.2 GiB retained (report, logs, no weights).
 - Decision: pass makes render-and-compare the refiner and abstention signal for B; kill ends the learned-renderer plan before it is commissioned.
+
+**Pre-run amendment (2026-11-17, before any EXP-003 receipt exists).** The card fixed the
+population, the renderer and the bars, but left five things a run cannot be scored without, and one
+of them was a defect in the card's own metric. All five are pinned here with no receipt in
+existence; the only EXP-003 artifact so far is a diagnostic smoke with no verdict.
+
+1. **Draw.** P1 is enumerated in its canonical order (`development` then `audit`, group `0..95`,
+   view `0..2`), the 2 cropped `heldout_custom_same` cases stay coverage failures, and the 32 cases
+   are the stride draw over the 301 visible cases with a non-empty locked board:
+   `index(i) = round(i * 300 / 31)` for `i = 0..31`. The draw is a function of the population
+   alone, spans its whole order, and keeps the three held-out clients and the archetype rotation
+   represented; the receipt carries the per-client, per-split and per-archetype row counts.
+2. **Perturbation.** Both edits are applied to the *latent* board and scored against the
+   *image-supported* labels, so a client that aliases a type cannot be charged for it. The removal
+   site is an occupied cell whose type the client names (or whose piece is aliased) and is never a
+   `G` cell; the retyped site is a cell whose own label names one piece, retyped to another named
+   piece. `heldout_handheld_1bit` aliases every piece, so its cases carry the removal site only and
+   the pooled site denominator is `32 +` (the number of cases with a named type), not `64`.
+3. **Re-render.** A candidate state is drawn by the same client from the case's own render seed
+   XORed with a declared constant, taking the smallest offset whose `randint(*client.cells)` draw
+   equals the capture's cell size. Geometry (cell size, layout, canvas, lattice) is then identical
+   to the capture and only the renderer's stochastic detail - background bleed through the panel,
+   mino texture, effects, occluder placement - is redrawn. Re-using the capture's own seed would
+   reproduce its bytes exactly and prove nothing; a different cell size would charge a geometric
+   mismatch to the state.
+4. **Residual and loop.** The residual is the mean absolute RGB difference over the board interior
+   of the canonical cell-frame raster the refinement already declares (margin `6.0` cells, `8` px
+   per cell, `176x256`, the same homography and `grid_sample` convention), so the metric is per cell
+   and resolution-independent. The loop is a blind residual-guided hill-climb: at each scan the `4`
+   highest-residual cells are proposed, each is tried with all `8` cell values (`empty` and the 7
+   pieces), the best strictly improving single-cell move is accepted, and the loop runs at most `2`
+   scans - the number of declared perturbation sites - for at most `1 + 2*4*7 = 57` renders per
+   capture. No proposal reads the truth.
+5. **Recovery is scored over perturbation sites, not over all 200 cells.** As written, "recovery of
+   90% of cells" was satisfied by doing nothing: a two-site perturbation already leaves `198/200`
+   = `99%` of cells correct, so the published bar measured the perturbation, not the recovery. The
+   metric is the fraction of applied perturbation sites whose image-supported label is restored
+   (`2` per case with a named type, `1` for the aliased client), pooled over the 32 cases; the
+   200-cell agreement is reported beside it as a diagnostic and is not the bar.
+
+**Reading rule (numeric, fixed before the run).** `recover-passes` if pooled site recovery
+`>= 0.95`, ranking AUC `>= 0.90` and mean wall per capture `<= 2.0` s; `recover-one-more-mechanism`
+if `0.90 <=` recovery `< 0.95` with AUC `>= 0.90` and latency met; `recover-fails` if recovery
+`< 0.90`, or AUC `< 0.90`, or mean latency `> 2.0` s. AUC is the fraction of the 32 cases whose
+true-state residual is below the perturbed state's (ties `0.5`), each rendered from the same
+candidate seed. The mean is the deciding latency statistic; median, p95 and max are reported beside
+it. All three readings leave the coverage product of [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md)
+section 5 as the fallback; a pass makes render-and-compare the refiner and abstention signal.
+
+**Result (2026-11-17, pass).** The 32-case stride draw over P1's 301 visible non-empty cases ran
+in `66.8` s with `375,201,792` B peak job commit: `42/42` perturbation sites restored (`1.000`
+pooled; the perturbed start scores `0/42`), `32/32` cases fully recovered, whole-board agreement
+`0.9934375` -> `1.0000000`, ranking AUC `1.000` (the true state's residual is below the perturbed
+state's in every case), and `0.857` s mean per capture
+at `59` renders each (`0.724` median, `1.421` p95, `1.456` max), against the `2.0` s mean bar. Reading **`recover-passes`**: render-and-compare
+is admitted as the refiner and the abstention instrument, and the coverage-product fallback is not
+triggered. The residual gap is the number to carry forward - a one-cell change moves the residual
+`60.2%` on `heldout_mobile_dark` but only `2.8%` and `5.3%` on the two aliased clients, where the
+signal is a few per cent of the renderer's own noise floor and still orders correctly only because
+both hypotheses are drawn with the same seed. Limits, stated in the narrative: the geometry is the
+generator's own lattice so this says nothing about finding the board, the recovery is local rather
+than global, the retype half exists only for the 10 cases whose palette names a type, and no
+learned component was trained. Receipt [exp003-oracle-recovery.json](exp003-oracle-recovery.json);
+narrative [EXP003_ORACLE_RECOVERY.md](EXP003_ORACLE_RECOVERY.md).
 
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
