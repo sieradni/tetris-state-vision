@@ -133,9 +133,9 @@ chance**.
 |---|---|---|
 | true positives | `309` | `6` |
 | false negatives | `0` | `303` |
-| false positives | `41` | `8` |
-| true negatives | `2,636` | `2,669` |
-| precision | `0.882857` | `0.428571` |
+| false positives | `16` | `8` |
+| true negatives | `2,661` | `2,669` |
+| precision | `0.950769` | `0.428571` |
 | recall | `1.000000` | `0.019417` |
 
 The predicted lattice does not over-fire - it under-fires catastrophically: `303` of `309` occupied cells are called

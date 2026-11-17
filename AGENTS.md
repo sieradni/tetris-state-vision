@@ -103,3 +103,16 @@ checked by `tests/test_workflow_contract.py`; a change that removes one fails th
    refused before a receipt exists. No card is edited after its run; a re-run gets a new card
    and names the one it replaces. The disk budget is checked against
    [docs/SPACE_PLAN.md](docs/SPACE_PLAN.md) headroom before launch.
+
+## Quantitative claims in reviews (2026-11-17)
+
+A figure is not evidence by repetition. Every headline number in a direction or review document
+is re-derived in the pass that publishes it from the committed artifact, with the exact command,
+artifact path and output recorded in the document or a cited evidence note. A figure copied from
+an older document is not verification.
+
+- If the per-cell or per-board inputs are not committed, label the figure **stored, not
+  recomputable**, name the missing input, and never present the aggregate as recomputed.
+- Figures compared side by side must share a population and a lattice; if they do not, state the
+  difference instead of implying a like-for-like comparison. This is the V-036 denominator
+  lesson applied to review prose.

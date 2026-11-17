@@ -50,6 +50,12 @@ class WorkflowContractTests(unittest.TestCase):
         for phrase in ("36 GiB", "du -sb", "Headroom", "139,088,241"):
             self.assertIn(phrase, text)
 
+    def test_review_figures_are_recomputed_or_labelled(self):
+        rules = " ".join(read("AGENTS.md").lower().split())
+        for phrase in ("exact command", "stored, not recomputable", "share a population"):
+            self.assertIn(phrase, rules)
+        self.assertIn("REVIEW_NUMBERS.md", read("docs/DIRECTION_REVIEW.md"))
+
 
 if __name__ == "__main__":
     unittest.main()

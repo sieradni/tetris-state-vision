@@ -3,19 +3,27 @@
 Status: **binding decision, 2026-11-17.** This resolves the question DIRECTION.md deferred: which
 of the remaining directions is worth attacking, which is not, and whether the strict goal is
 reachable at all. [DIRECTION.md](DIRECTION.md) continues to govern admissibility; where this
-document ranks candidates it supersedes DIRECTION section 9's unranked list. The measured numbers
-below are re-derived in section 7 from committed receipts and from commands run in this pass.
+document ranks candidates it supersedes DIRECTION section 9's unranked list. The four headline
+numbers are re-derived from committed bytes in [REVIEW_NUMBERS.md](REVIEW_NUMBERS.md), with the
+exact command, artifact and output. Two figures in the previous draft were corrected there: the
+development denominator (2/9, not 2/18) and the 0.480776 attribution (M22's fixed-lattice
+training read, not the predicted-lattice same-cell read).
 
 ## 0. Decision
 
 1. **The current approach cannot meet the goal as it stands, and the reason is measured, not
    rhetorical.** The learned reader has produced **0 of 7 non-empty development boards** exactly
-   right (2/18 in total, both empty), and the best measured read on its occupancy tensor is
-   **0.480776** F1 at the gate's fixed `0.0`
-   crossing (M22, a post-transform of that tensor), with a predicted lattice **2.48 cells** from
-   the true one. On the same 2,986 cells, a fixed logistic read at the true lattice
-   reaches **0.999195** AUC. The pixels contain the answer; the learned reader does not extract
-   it. More tuning of the same occupancy tensor cannot close a geometry error of two cells.
+   right (**2/9 in total, both empty**; the 18-image canonical set is a different population, see
+   [REVIEW_NUMBERS.md](REVIEW_NUMBERS.md) section 3.1). On the same 2,986 matched cells, a fixed
+   logistic read at the true lattice reaches **0.974763 F1** at the gate's fixed `0.0` crossing,
+   while the same read at the model's predicted lattice collapses to **0.037152 F1**; the learned
+   head at its own lattice is **0.439024**. The scope records **0.999195 AUC** for the true-lattice
+   read, but its per-cell inputs are not committed, so the F1 comparison, not the AUC, is the
+   load-bearing number. The stored mean lattice displacement is **2.479843 cells** (per-board rows
+   not committed; REVIEW_NUMBERS section 3.4). The pixels contain the answer where the grid is; the learned reader
+   does not extract it. The previous draft's 0.480776 was M22's training-population stencil arm
+   (whose local stencil reads the fixed lattice, never the decoded one), not this same-cell
+   predicted-lattice read, and is not used here.
 2. **But the current architecture has never been trained on a valid corpus.** Until `3feddef`
    the sampler drew one skin and physically impossible boards; every "the model cannot" result
    was confounded. The review therefore orders **one** fair, pre-registered trial of the dense
@@ -86,16 +94,19 @@ asserting an unmeasured number.
 | 7-bag prefix | 864/864 = 1.000 | same |
 | alias-label violations | 0 | same |
 | held-out client cases | 328 | same |
-| learned exact development boards | **0/7 non-empty** (2/18 total, both empty) | `docs/evidence/conditional-pixel-interleaved-r1/scope.json`, `totals.development.locked_populations.nonempty.exact_boards = 0` |
-| learned F1 at the gate's `0.0` | **0.480776** | `docs/evidence/m22-stencil-r1/scope.json` |
-| fixed logistic read at true lattice | **0.999195** AUC | `docs/evidence/m27-three-factor-r3/scope.json` |
-| predicted lattice displacement | **2.48 cells** | `docs/M48_GEOMETRY_READ.md`, DIRECTION section 1 |
+| learned exact development boards | **0/7 non-empty; 2/9 total, both empty** | `docs/evidence/conditional-pixel-interleaved-r1/{scope,result,intervention}.json`; re-derived in REVIEW_NUMBERS section 3.1 |
+| learned head at its own lattice, same 2,986 cells | **0.439024** F1 at `0.0` (207/522/7) | `docs/evidence/m27-three-factor-r3/scope.json`; re-derived from counts |
+| fixed read at true lattice, same cells | **0.974763** F1 (309/16/0); **0.999195** AUC stored, not recomputable | `docs/evidence/m48-geometry-read-r2/scope.json`, `m27-three-factor-r3/scope.json`; REVIEW_NUMBERS section 3.3 |
+| fixed read at predicted lattice, same cells | **0.037152** F1 (6/8/303); **0.442341** AUC stored | `docs/evidence/m48-geometry-read-r2/scope.json`; re-derived from counts |
+| M22 training stencil arm (local stencil at fixed lattice) | **0.480776** F1 aggregate, 0/28 exact; no per-cell counts committed | `docs/evidence/m22-stencil-r1/scope.json`, `docs/M22_STENCIL_READ.md`; not the same-cell predicted-lattice read |
+| predicted lattice displacement | **2.479843 cells** stored aggregate; per-board rows not committed | `docs/evidence/m48-lattice-displacement/scope.json`; REVIEW_NUMBERS section 3.4 |
 | real captures | 166 | `data/real-pilot-drafts/manifest.jsonl` (167 lines including the header) |
-| full test suite | recorded in the commit message | `runs/full-suite-r2.log` |
+| full test suite | recorded in the final commit message and run receipt | the discovered suite, run at this commit |
 
-The two numbers side by side are the whole argument: **0.9992 AUC is reachable at the true
-lattice on the same cells where the learned system is at 0.4808 F1 and two cells off.** The
-bottleneck is the read and the registration, not the information.
+The same-cell F1 triple is the whole argument: **0.974763 at the true lattice, 0.439024 for the
+learned head at its own lattice, 0.037152 for the same fixed read at the predicted lattice.** The
+bottleneck is the read and the registration, not the information. The 0.999195 AUC is consistent
+across three committed scopes but is stored-only; the F1 triple is recomputed.
 
 ## 3. Candidates
 
@@ -230,7 +241,7 @@ worth adapting.
 |---|---|---|---|---|
 | information added | appearance coverage only | geometry factored out; per-cell sampling | pixel-level verification of a discrete state | unlabelled real-domain statistics |
 | generalization argument | weak: inside the randomized support only | **strong: corners are a client invariant** | medium: renderer must generalize to the client | weak alone, useful as a transfer layer |
-| measured support | 0/7 non-empty exact, 0.48 F1 on the old corpus | none yet; this is the unoccupied cell | none yet | none yet |
+| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | none yet; this is the unoccupied cell | none yet | none yet |
 | cost | medium | medium | high at inference | low |
 | first kill signal | held-out exact boards | corner error on P1 | oracle-start recovery | synthetic forgetting |
 | verdict | one fair trial, then baseline | **pursue as primary** | pursue as refiner/abstention | defer until B/C |
@@ -250,7 +261,8 @@ worth adapting.
   consistency, never real accuracy.
 - **Abandon**: every occupancy post-transform family, hand-written colour statistics, thresholds,
   anchors and `occupancy_*` flags as product mechanisms. They cannot add information and the
-  record already shows the family bounded at 0.40–0.48 F1.
+  record already shows the M22 training-population family (local stencil at the fixed lattice)
+  bounded at 0.40–0.48 F1 on its 5,600-cell population (aggregate-only).
 - **The honest end state.** If B and C fail their kill criteria after two mechanisms each, the
   program ships a **coverage-scoped reader**: exact state where the generator-audited image
   determines it, `unknown`/`needs_review` elsewhere, with a synthetic held-out guarantee and a
@@ -264,32 +276,27 @@ The cards, with admission fields, cost and disk budgets, are in
 a card is refused, and `tests/test_workflow_contract.py` fails if a card is missing a field or a
 numeric kill.
 
-## 7. Measurement log (commands run in this pass)
+## 7. Measurement log
+
+The four headline figures are re-derived from committed bytes in
+[REVIEW_NUMBERS.md](REVIEW_NUMBERS.md). That note records the exact command
 
 ```
-$ .venv/Scripts/python.exe -c "import json; s=json.load(open('docs/corpus-v3-audit.json')); ..."
-verdict: corpus-valid | defects: []
-floating: 0 | unsupported components: 0 | occupied cells: 29120
-ghost: 1.0 (817/817) | 7-bag: 1.0 (864/864)
-alias-label violations: 0
-held-out cases: 328
-
-$ grep -n "0.999195" docs/evidence/m27-three-factor-r3/scope.json
-123:      "auc": 0.9991954719152604,
-
-$ grep -n "0.480776" docs/evidence/m22-stencil-r1/scope.json
-284:      "f1_at_zero": 0.480776,
-
-$ python - <<'PY'  # exact-board walk over docs/evidence/*/scope.json
-conditional-pixel-interleaved-r1 /totals/development/locked_populations/nonempty {'exact_boards': 0}
-
-$ wc -l data/real-pilot-drafts/manifest.jsonl
-167   # one header line + 166 captures
-
-$ grep -n "2.48" docs/DIRECTION.md
-48:| **1. Registration below ~0.1 cell** | ... the model's own predicted lattice is `2.48` cells out ...
+$ .venv/Scripts/python.exe scripts/review_numbers.py
 ```
 
-The full-suite result and the space measurement are recorded in
-[SPACE_PLAN.md](SPACE_PLAN.md) and in the commit message; both were produced by commands in this
-pass.
+the committed artifact path and SHA-256 for each figure, the actual output, the two corrections,
+and the kill-criteria audit. The load-bearing lines are:
+
+```
+recomputed development: 2/9 exact; 0/7 non-empty exact
+M27 learned head at its own lattice, same 2986 cells: ... F1@0 0.439024390244
+M48 target lattice: ... F1@0 0.974763406940
+M48 predicted lattice: ... F1@0 0.037151702786
+```
+
+The 0.999195 AUC and the 2.479843-cell displacement are stored aggregates whose per-cell or
+per-board inputs are not committed; REVIEW_NUMBERS sections 3.3 and 3.4 name the missing input and
+why neither is load-bearing. The corpus-gate numbers in section 2 are unchanged from the committed
+audit summary and were not re-run in this pass. The full-suite result and the space measurement
+are recorded in [SPACE_PLAN.md](SPACE_PLAN.md) and in the commit message.
