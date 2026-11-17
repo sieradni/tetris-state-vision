@@ -52,6 +52,7 @@ Current results deliberately remain visible:
 | First joint M3 fit, capacity 64, 128 updates | Training probes **0/9 exact boards**, **12/18 exact roles** (ghost 9/9, active 3/9), **0/9 exact readable components**; geometry 19.82 → 4.04 cells and loss 29.97 → 7.74; development **0/18 boards**, **0/36 roles** | Geometry and role structure train, but queue tokens (0/54) and hold identity (0/9) never leave their collapse while EOS/slot-status/presence are exact; the predeclared fit criterion fails. |
 | Declared 4x identity-loss scale, same 128 updates, capacity 64 | Exact queue piece tokens **0/54 → 3/54** training and **0/90 → 9/90** development, hold **0/12 → 3/12** development, slot status still exact; fit gate still **0/9 boards**, **12/18 roles**, **0/9 components**, 3.83 cells; development EOS 15/15 → 3/15 | Identity learning is gradient-starved at the published scale, but the scale buys it at a measurable structural cost and still yields no readable component; the coefficient question is closed. |
 | Shared identity read-out (cell-type classifier plus learned EOS), same 128 updates, capacity 64 | Exact queue piece tokens **0/54 → 9/54** training and **0/90 → 6/90** development, hold **0/12 → 3/12** development; but training presence falls 63/63 → 54/63, development EOS 15/15 → 13/15 and training roles 12/18 → **0/18**; fit gate still 0/9 and 0/18 boards, 0/9 and 0/18 components, 3.32 and 2.55 cells | Tying identity supervision into the cell classifier moves the sparse identity targets but buys no readable component and costs the role head, so this lever is a measured negative; the next lever is the input representation or the component targets. |
+| EXP-001b canonical-frame residual refinement, 4,096 updates, two seeds | P1 corner error **`2.055838`** / **`2.609540`** cells mean and **`6.348762`** / **`7.430264`** p95 over the 326 fully visible cases; pooled mean `2.494094` → `2.332689`, best iteration `2.300585` | Both of Candidate B's mechanisms miss the `0.25`-cell registration bar, so learned canonicalization is retired and EXP-002 stays unstarted. Training-sample error roughly halves and the pooled held-out mean falls `0.161` cells, so the failure is transfer to unseen clients, not a mechanism that does nothing. |
 
 The controlled fit criterion is 32/32 exact boards, 64/64 known role labels,
 128/128 supported semantic cells and mean geometry error below .25 cells.
@@ -75,7 +76,11 @@ not the plan. The program is:
    with `--corpus v3`. See [SYNTHETIC_CORPUS.md](SYNTHETIC_CORPUS.md) section 8.
 3. **P2 Reader v2** - learned canonicalization by render-and-compare, a 10x20 query decoder, a
    visibility head, set heads for active/ghost, a sequence head for queue/hold, and a learned
-   validity prior. Architecture and kill criteria: [MODEL_DESIGN.md](MODEL_DESIGN.md).
+   validity prior. Architecture and kill criteria: [MODEL_DESIGN.md](MODEL_DESIGN.md). **Measured
+   2026-11-17:** both canonicalization mechanisms miss the `0.25`-cell corner bar (`3.032` and
+   `2.333` pooled mean cells, [EXP001B_RENDER_COMPARE.md](EXP001B_RENDER_COMPARE.md)), so this phase
+   is blocked at its first stage; the next admissible steps are EXP-003's procedural-renderer
+   instrument and then the coverage product.
 4. **P3 Real transfer** - a neural re-renderer and photometric/cycle consistency on the 166
    unlabeled captures; abstention from the reconstruction residual.
 5. **P4 Release measurement** - exact image-supported state, coverage and calibration, reported

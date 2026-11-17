@@ -1,5 +1,34 @@
 # Contributor handoff — 2026-11-17
 
+## Both canonicalization mechanisms miss, so B is retired (EXP-001b, 2026-11-17)
+
+EXP-001b, the pre-registered canonical-frame residual refinement, ran on both seeds (4,096 updates
+each, `2,908.365` s and `1,736.865` s, peaks `1,357,107,200` B and `1,393,983,488` B of a
+`1,610,612,736` B job ceiling, `16,673,645` B retained across both). It **fails**: seed `20261026` final
+`2.055838` / `6.348762` cells and seed `20261027` final `2.609540` / `7.430264`, pooled `2.332689` /
+`6.685279`, against the `0.25` / `0.40` bars. Both seeds read `refine-fails`.
+
+The result is not a null. The refiner halves the corner error on training samples and pulls the
+pooled held-out mean from `2.494094` to `2.332689` (best iteration `2.300585`), so the mechanism
+computes; what fails is transfer to a client it never saw, where the 1-bit handheld dominates at
+`4.3303` / `5.3479` cells mean. Both seeds also leave their minimum before the declared fourth
+iteration, so the declared step count is not contractive. Receipt
+[exp001b-render-compare.json](exp001b-render-compare.json), narrative
+[EXP001B_RENDER_COMPARE.md](EXP001B_RENDER_COMPARE.md), tests `tests/test_exp001b_receipt.py`.
+
+Consequences, in order:
+
+- **Candidate B is retired** (two independent mechanisms, DIRECTION section 5) and **EXP-002 stays
+  unstarted**. Its reader-at-ground-truth-corners trial is not admitted while the corners are
+  `2.3` cells out.
+- The next admissible work is **EXP-003**, the procedural-renderer oracle-start instrument: it
+  decides whether render-and-compare can rank states at all before a learned renderer is
+  commissioned, and it needs no training.
+- If EXP-003 fails, the program reports the **coverage product** with its declared abstention, per
+  [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) section 5.
+- **V-198 is open** on the corpus side (a summary counter, not the labels); its fix and audit re-run
+  are the next corpus task.
+
 ## The direction changed: corpus first, inverse graphics second (2026-11-17)
 
 [docs/DIRECTION.md](DIRECTION.md) now governs what is worked on. The meta-analysis behind it is
@@ -42,11 +71,11 @@ P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next
    6.573999/7.573947 against the 0.25/0.40 bars. Every held-out client misses the mean bar, worst
    the 1-bit handheld at 5.2740/6.7049 cells; the custom-skin client is closest at
    0.7606/0.8171 and still three times the bar. The 2 cropped cases remain coverage failures. Per
-   the card, the next step is a second mechanism; it is now **pre-registered** as EXP-001b
+   the card, the next step was a second mechanism; it was pre-registered as EXP-001b
    (canonical-frame residual refinement) in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) with the same
    328/326-case population, the same 0.25/0.40-cell bars and a numeric reading rule, declared before
-   any EXP-001b run. B is not retired and **EXP-002 has not been started**. Receipt
-   [exp001-corner-probe.json](exp001-corner-probe.json), narrative
+   any EXP-001b run - and it has now **failed too**, retiring B (see the section above). **EXP-002
+   has not been started.** Receipt [exp001-corner-probe.json](exp001-corner-probe.json), narrative
    [EXP001_CORNER_PROBE.md](EXP001_CORNER_PROBE.md).
 3. The real 95% gate is unmeasurable without labels: certify 95% on the 328 held-out synthetic
    cases (326 corner-scored; 2 cropped custom-skin coverage failures), record plausibility and

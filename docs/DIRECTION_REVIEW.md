@@ -213,6 +213,16 @@ the card. The mechanism is the one mechanism 1 lacked: its output is a correctio
 board's own frame, so a fixed image-space location (mechanism 1's measured failure) cannot be the
 solution.
 
+**Mechanism 2 result (2026-11-17).** It ran on both seeds and **failed**: final mean **`2.055838`**
+and **`2.609540`** cells, p95 **`6.348762`** and **`7.430264`**, pooled `2.332689` / `6.685279`
+against the `0.25` / `0.40` bars. It is not inert - the pooled mean improves `0.161` cells over its
+own coarse stage and training-sample error roughly halves - but the correction does not transfer to
+the unseen clients, and both seeds leave their minimum before the declared fourth iteration. Both of
+B's mechanisms therefore miss the same bar, which is DIRECTION section 5's two-independent-
+mechanism condition: **B is retired**, EXP-002 stays unstarted, and the program falls to EXP-003 and
+the coverage product. Receipt [exp001b-render-compare.json](exp001b-render-compare.json); narrative
+[EXP001B_RENDER_COMPARE.md](EXP001B_RENDER_COMPARE.md).
+
 ### Candidate C — analysis-by-synthesis as the reader
 
 **Mechanism.** Treat state estimation as inference: render candidate states through a learned
@@ -283,13 +293,14 @@ worth adapting.
 
 ## 5. Verdict
 
-- **Pursue B's second mechanism, not EXP-002.** EXP-001 mechanism 1 (direct quad regression) has
-  failed its pre-registered 0.25/0.40-cell bars on both seeds; the next admissible work is
-  EXP-001b, the canonical-frame residual refinement now pre-registered in
-  [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md), on the same population and the same bars. B is not
-  retired by mechanism 1 alone, and EXP-002 (cell reader at ground-truth corners) stays blocked
-  until a canonicalization mechanism passes. If both mechanisms eventually fail, B is retired per
-  DIRECTION section 5; if they pass, the full reader is built.
+- **B is retired; do not start EXP-002.** Both of B's mechanisms missed the `0.25`/`0.40`-cell bars:
+  direct quad regression at `2.672281`/`3.391933` mean and canonical-frame residual refinement at
+  `2.055838`/`2.609540`. That is the two-independent-mechanism condition of DIRECTION section 5, so
+  learned canonicalization is retired for this program and EXP-002 (cell reader at ground-truth
+  corners) stays unstarted. The measured cause is a read-transfer failure, not missing information:
+  refinement roughly halves the error on training samples and the deterministic raster instrument
+  reaches `0.329` cells on a different population. The next admissible work is EXP-003's cheap
+  renderer instrument and, if that fails, the coverage product with its declared abstention.
 - **Pursue C as a component, not as the reader.** EXP-003 is cheap and decides whether the
   renderer can rank states at all. If it passes, C becomes B's refinement and the abstention
   signal; if it fails, no learned renderer is commissioned.
