@@ -274,25 +274,30 @@ def _occluders(canvas, layout, client, rng, queue_origin):
     cell = layout["cell_size"]
     left, bottom = layout["board_left"], layout["board_bottom"]
     board = (left, bottom - layout["board_height"], left + layout["board_width"], bottom)
-    alpha = 185 if client.admitted else 238
+    # An admitted case may hide part of a cell's fill (type becomes unknown) but never a
+    # cell's occupancy: the banner and cursor stay below OCCUPANCY_COVER_LIMIT by geometry.
+    alpha = 238 if not client.admitted else 215
+    translucent = 185 if client.admitted else 238
     rects = []
     for kind in client.occluders:
         if kind == "banner":
-            y = board[1] + int(9.1 * cell)
-            box = (board[0] + cell, y, board[2] - cell, y + max(6, int(cell * 0.7)))
+            # Low over the playfield, where stacks actually are: the banner hides part of a
+            # cell's fill, so its type becomes unknown while its occupancy stays observable.
+            y = board[3] - int(5.1 * cell)
+            box = (board[0] + cell, y, board[2] - cell, y + max(6, int(cell * 0.8)))
             draw.rounded_rectangle(box, radius=3, fill=(12, 12, 18, alpha))
             draw.text((box[0] + 6, box[1] + 4), "TOURNAMENT", fill=(240, 220, 120, 255),
                       font=PIECE_FONT)
             rects.append((*box, alpha))
         elif kind == "chat":
             box = (board[0] + 2, board[3] - int(3.2 * cell), board[0] + int(4.5 * cell), board[3] - 2)
-            draw.rounded_rectangle(box, radius=3, fill=(14, 14, 22, alpha))
-            rects.append((*box, alpha))
+            draw.rounded_rectangle(box, radius=3, fill=(14, 14, 22, translucent))
+            rects.append((*box, translucent))
         elif kind == "ad":
             box = (board[2] - int(3.6 * cell), board[1] + 2, board[2] - 4, board[1] + int(2.4 * cell))
-            draw.rectangle(box, fill=(245, 200, 40, alpha))
+            draw.rectangle(box, fill=(245, 200, 40, translucent))
             draw.text((box[0] + 3, box[1] + 6), "AD", fill=(20, 16, 0, 255), font=PIECE_FONT)
-            rects.append((*box, alpha))
+            rects.append((*box, translucent))
         elif kind == "cursor":
             point = (board[0] + int(6.4 * cell), board[1] + int(13.2 * cell))
             draw.polygon([point, (point[0] + 10, point[1] + 14), (point[0] + 4, point[1] + 14)],
@@ -309,9 +314,9 @@ def _occluders(canvas, layout, client, rng, queue_origin):
         elif kind == "panel_overlap":
             x, y = queue_origin
             box = (x, y, x + 3 * cell, y + 4 * cell)
-            draw.rounded_rectangle(box, radius=3, fill=(20, 22, 30, alpha))
+            draw.rounded_rectangle(box, radius=3, fill=(20, 22, 30, translucent))
             draw.text((box[0] + 4, box[1] + 4), "NEXT", fill=(220, 220, 235, 255), font=PIECE_FONT)
-            rects.append((*box, alpha))
+            rects.append((*box, translucent))
     return rects
 
 
@@ -638,6 +643,8 @@ def render_case(world, client, seed, *, queue_length=5):
                                 if cell_value.occupied and cell_value.semantic not in (None, "G")),
         "type_unknown_alias": unknown_alias, "type_unknown_cover": unknown_cover,
         "occupancy_unknown": unknown_cover + unknown_geometry,
+        "cells_occluded": sum(1 for row_cover in cover for value in row_cover if value > 0),
+        "max_cell_cover": max((max(row_cover) for row_cover in cover), default=0.0),
         "identifiability": {"known_types": [piece for piece in PIECES if len(aliases[piece]) == 1],
                             "ambiguous": {piece: aliases[piece] for piece in PIECES
                                           if len(aliases[piece]) > 1}},

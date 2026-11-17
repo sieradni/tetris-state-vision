@@ -204,7 +204,7 @@ its AUC is noisy, so it is reported with an interval and never used to select a 
 ## 8. Corpus v3 gate: measured
 
 `scripts/corpus_audit.py --groups 96 --corpus v3` sampled the real streaming sampler
-(`runs/corpus-audit-v3-r2.json`, receipt `runs/corpus-audit-v3-r2-job.json`; 96 groups x 3 views x
+(`runs/corpus-audit-v3-r4.json`, receipt `runs/corpus-audit-v3-r4-job.json`; 96 groups x 3 views x
 3 splits = **864 cases**, 29,120 occupied cells) and reported **`corpus-valid` with zero defects**.
 The committed summary is `docs/corpus-v3-audit.json`.
 
@@ -214,9 +214,9 @@ The committed summary is `docs/corpus-v3-audit.json`.
 | floating occupied cells | **0 / 29,120** |
 | ghost equals the active piece's hard drop | **817 / 817 = 1.000** |
 | queue is a 7-bag prefix | **864 / 864 = 1.000** |
-| cells with a known type | 12,529 |
+| cells with a known type | 12,382 |
 | cells type-unknown because their ink is shared | 11,602 |
-| cells type-unknown because an occluder covers the fill | 137 |
+| cells type-unknown because an occluder covers the fill | 284 |
 | alias-label violations (a claimed type whose ink is shared) | **0** |
 | held-out client cases | 328 |
 
@@ -224,6 +224,13 @@ Coverage, achieved / minimum: clients 20/8, palette families 8/8, piece skins 6/
 decoration 12/4, cell bands 4/4, capture scale 4/4, aspect 5/3, perspective 4/3, rotation 3/3,
 effects 8/8, distractors 10/9, occlusion 5/5, queue layouts 12/12, queue visibility 6/4, stack
 archetypes 14/10, capture artifacts 20/4.
+
+The gate's named axes are now counted per case in `named_axes`, not inherited from another
+axis: monochrome 202, crop 186, blur 589, cell occlusion 162 cases with 1,276 occluded cells
+(284 occupied cells whose type becomes unknown), non-vertical queue 576, perspective 45,
+rotation 147, JPEG compression 497, noise 349, and effects 706 across eight effect kinds
+(aberration, bloom, glow, grain, motion blur, particles, scanlines, vignette). Every one of
+those counts is a defect if it is zero; none is.
 
 Three honest limits, none of them a lowered minimum:
 
@@ -237,8 +244,8 @@ Three honest limits, none of them a lowered minimum:
   projective capture would put cell labels on the wrong pixels. Review cases carry a projective
   warp and a state with `board=None`, so no geometry is claimed.
 
-Training path evidence: `runs/corpus-v3-profile-r2` (two-step square admission, 512 x 512, peak
-commit 680 MB) and `runs/corpus-v3-smoke-r3` (the real entrypoint: `--corpus v3`, steps on
+Training path evidence: `runs/corpus-v3-profile-r3` (two-step square admission, 512 x 512) and
+`runs/corpus-v3-smoke-r4` (the real entrypoint: `--corpus v3`, steps on
 `web_clean` and `web_bevel`, geometry/occupancy/semantic/visibility/registration/layers/pose terms
 all present, checkpoint round-trip exact).
 

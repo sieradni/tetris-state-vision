@@ -25,7 +25,9 @@ P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next
    `play.py`, `clients.py`, `render_v3.py` and `scripts/m2_stream_v3.py`. `corpus_audit` on the
    real sampler reports `corpus-valid`, zero defects, 864 cases: 0 floating cells, ghost 1.000,
    7-bag 1.000, every axis at minimum, 0 alias-label violations. The trainer streams it with
-   `--corpus v3`; `runs/corpus-v3-smoke-r3` is a clean two-step admission-bound run.
+   `--corpus v3`; `runs/corpus-v3-smoke-r4` is a clean two-step admission-bound run. The
+   committed `docs/corpus-v3-audit.json` counts every gate axis per case (`named_axes`), and
+   `tests/test_corpus_audit.py` fails if any of them is zero.
 2. Price and pilot the learned canonicalizer on the held-out client split; target `<= 0.10`
    cell mean corner error.
 3. Teacher-KL arm: the converged 30-statistic read as a teacher for a 10x20 query decoder at

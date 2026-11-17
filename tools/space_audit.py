@@ -64,15 +64,25 @@ def audit(root, minimum, apply):
         for file_hash, same in by_hash.items():
             if len(same) < 2:
                 continue
-            duplicate_files += len(same) - 1
-            duplicate_bytes += size * (len(same) - 1)
+            # A group that is already one inode is no longer reclaimable; count distinct
+            # inodes, so a second report after --apply says zero instead of repeating itself.
+            distinct = []
+            for path in same:
+                try:
+                    if any(os.path.samefile(path, keeper) for keeper in distinct):
+                        continue
+                except OSError:
+                    pass
+                distinct.append(path)
+            if len(distinct) < 2:
+                continue
+            duplicate_files += len(distinct) - 1
+            duplicate_bytes += size * (len(distinct) - 1)
             if not apply:
                 continue
-            keeper = same[0]
-            for path in same[1:]:
+            keeper = distinct[0]
+            for path in distinct[1:]:
                 try:
-                    if os.path.samefile(keeper, path):
-                        continue
                     # Link under a new name first, then replace atomically: a failed link
                     # never leaves the target missing.
                     temporary = path.with_name(path.name + ".dedupe-link")

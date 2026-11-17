@@ -3864,3 +3864,40 @@ directories are preserved under `runs/attempts/` as `-attempt1` and `-attempt2`.
 - Detection class: an estimator trusted outside the support its inputs can justify - second occurrence of the
   "sparse-evidence" shape (V-193 was coordinate sense), and the first where the defect sat in an earlier arm's shipped
   instrument rather than in the current build.
+## V-195 - the audit certified cell occlusion from an occluder's name, not from a covered cell
+
+- Symptom: the committed `docs/corpus-v3-audit.json` reported `cell_occlusion_observed: true`
+  while every admitted case had zero cells whose type became unknown under an occluder; the
+  first re-run with the stricter accounting returned `corpus-invalid` with
+  `required observable missing: admitted_cases_readable`.
+- Root cause: three compounding choices. Admitted occluders were drawn at alpha 185, below the
+  200 cover threshold, so they covered no cell as far as labels were concerned; the check was
+  `"banner" in axes["occlusion"]`, a name in a list rather than a property of the pixels; and the
+  banner sat 9.1 cells from the top where stacks rarely reach. Separately, the chat and ad
+  rectangles were recorded at alpha 215 while drawn at 185, so `overlay_stream` cases lost
+  occupancy and the admitted-readability check failed on the first honest run.
+- Change: the banner and cursor draw at alpha 215 with geometry capped at 0.8 of a cell (type
+  becomes unknown, occupancy stays known), the banner sits 5.1 cells above the floor, and every
+  occluder rectangle records the alpha it was drawn with. The audit now counts `named_axes` per
+  case and defects when any named axis is zero; it no longer infers an axis from another.
+- Prevention: `tests/test_corpus_audit.py` fails if the committed summary is not `corpus-valid`,
+  if any named axis is zero, or if any axis is below its minimum.
+- Detection class: an instrument asserting a property it never measured - first occurrence;
+  instrument: the audit's named-axis counts plus the committed-summary test.
+- Green run: `runs/corpus-audit-v3-r4.json` (`corpus-valid`, 0 defects): occlusion 162 cases,
+  1,276 occluded cells, 284 cells with type unknown under an occluder.
+
+## V-196 - space_audit counted its own hard links as reclaimable bytes
+
+- Symptom: after `tools/space_audit.py --apply` linked a duplicate group, a second read-only
+  report still reported the same `duplicate_files` and `duplicate_bytes`, so the reclaim number
+  never reached zero.
+- Root cause: `duplicate_files += len(same) - 1` ran on hash groups before any same-inode check;
+  the link path skipped files already sharing the keeper's inode, the accounting did not.
+- Change: each hash group is collapsed to distinct inodes first, and only those are counted and
+  linked.
+- Prevention: `tests/test_space_audit.py` asserts the first report counts the pair, `--apply`
+  links it in place without changing either path's bytes, and the next report counts zero.
+- Detection class: accounting drifting from the operation it reports - first occurrence;
+  instrument: `tests/test_space_audit.py`.
+- Green run: `tests.test_space_audit` (2 tests, OK).

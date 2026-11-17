@@ -137,6 +137,12 @@ def audit_v3(seed, groups, splits=("training", "development", "audit")):
     type_known = alias_unknown = cover_unknown = geometry_unknown = 0
     violations = []
     admitted_bad = 0
+    named = {key: 0 for key in ("monochrome_cases", "crop_cases", "blur_cases",
+                                "cell_occlusion_cases", "cells_occluded",
+                                "non_vertical_queue_cases", "perspective_cases",
+                                "rotation_cases", "compression_cases", "noise_cases",
+                                "effect_cases")}
+    effect_cases = {}
     for split, group_index, view, case in cases:
         record, state, appearance = case.record, case.frame.state, case.record["appearance"]
         world = record["world"]
@@ -184,6 +190,21 @@ def audit_v3(seed, groups, splits=("training", "development", "audit")):
         admitted = appearance["admitted"]
         if admitted and (unknown_geometry or appearance["effective_cell"] < 10):
             admitted_bad += 1
+        layout = appearance["layout"]
+        named["monochrome_cases"] += int(appearance["palette"] in ("mono4", "one_bit"))
+        named["crop_cases"] += int(bool(appearance["crop"]))
+        named["blur_cases"] += int(appearance["blur"] > 0)
+        named["cell_occlusion_cases"] += int(appearance["cells_occluded"] > 0)
+        named["cells_occluded"] += appearance["cells_occluded"]
+        named["non_vertical_queue_cases"] += int(layout["queue_flow"] != "vertical")
+        named["perspective_cases"] += int(bool(appearance["perspective"]))
+        named["rotation_cases"] += int(bool(appearance["rotation"]))
+        named["compression_cases"] += int(bool(appearance["jpeg"]))
+        named["noise_cases"] += int(appearance["noise"] > 0)
+        if appearance["effects"]:
+            named["effect_cases"] += 1
+            for effect in appearance["effects"]:
+                effect_cases[effect] = effect_cases.get(effect, 0) + 1
 
         axes["clients"].add(record["client"])
         axes["palette_family"].add(appearance["palette"])
@@ -265,14 +286,20 @@ def audit_v3(seed, groups, splits=("training", "development", "audit")):
     for key, row in axis_table.items():
         if row["achieved"] < row["minimum"]:
             defects.append(f"{key} reaches {row['achieved']} of {row['minimum']} values")
+    for key, value in named.items():
+        if value < 1:
+            defects.append(f"named axis {key} never observed")
     checks = {
-        "monochrome_observed": any(client.palette in {"one_bit", "mono4"}
-                                   for client in (CLIENTS_BY_NAME[name] for name in coverage["clients"])),
-        "crop_observed": any(item[0] == "crop" for item in axes["capture_artifact"]),
-        "blur_observed": any(item[0] == "blur" for item in axes["capture_artifact"]),
-        "cell_occlusion_observed": "banner" in axes["occlusion"] or "chat" in axes["occlusion"],
-        "non_vertical_queue_observed": any(flow != "vertical"
-                                           for flow, _ in axes["queue_layout"]),
+        "monochrome_observed": named["monochrome_cases"] > 0,
+        "crop_observed": named["crop_cases"] > 0,
+        "blur_observed": named["blur_cases"] > 0,
+        "cell_occlusion_observed": named["cells_occluded"] > 0,
+        "non_vertical_queue_observed": named["non_vertical_queue_cases"] > 0,
+        "perspective_observed": named["perspective_cases"] > 0,
+        "rotation_observed": named["rotation_cases"] > 0,
+        "compression_observed": named["compression_cases"] > 0,
+        "noise_observed": named["noise_cases"] > 0,
+        "effects_observed": named["effect_cases"] > 0,
         "held_out_configs": held_out > 0,
         "identifiability_labels": (alias_unknown + cover_unknown) > 0,
         "admitted_cases_readable": admitted_bad == 0,
@@ -285,6 +312,8 @@ def audit_v3(seed, groups, splits=("training", "development", "audit")):
         "corpus": "v3", "cases": boards, "groups": groups, "seed": seed,
         "splits": list(splits), "world_validity": world_validity,
         "coverage": coverage, "axes": axis_table, "identifiability": identifiability,
+        "named_axes": {**named, "effect_names": sorted(effect_cases),
+                       "effect_cases_by_name": dict(sorted(effect_cases.items()))},
         "checks": checks, "defects": defects,
         "verdict": "corpus-valid" if not defects else "corpus-invalid",
         "labels": label_rows,
@@ -293,12 +322,33 @@ def audit_v3(seed, groups, splits=("training", "development", "audit")):
     return report
 
 
+def summarize(report, source_report, source_receipt=None):
+    """The trimmed projection that is committed; the full report stays in runs/."""
+    import hashlib
+    return {
+        "format": "corpus-audit-summary/1",
+        "corpus": report["corpus"], "verdict": report["verdict"],
+        "defects": report["defects"], "cases": report["cases"],
+        "groups": report["groups"], "seed": report["seed"],
+        "splits": report["splits"], "world_validity": report["world_validity"],
+        "axes": report["axes"], "coverage": report["coverage"],
+        "identifiability": report["identifiability"],
+        "named_axes": report["named_axes"], "checks": report["checks"],
+        "source_report": Path(source_report).as_posix(),
+        "source_report_sha256": hashlib.sha256(Path(source_report).read_bytes()).hexdigest(),
+        "source_receipt": Path(source_receipt).as_posix() if source_receipt else None,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--groups", type=int, default=96)
     parser.add_argument("--seed", type=int, default=20261026)
     parser.add_argument("--corpus", choices=("v3", "v2"), default="v3")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--summary", type=Path,
+                        help="write the trimmed, committed projection of the report")
+    parser.add_argument("--receipt", type=Path, help="bounded-run receipt to name in the summary")
     args = parser.parse_args()
     if not 1 <= args.groups <= 4096:
         raise SystemExit("--groups must be 1..4096")
@@ -307,6 +357,12 @@ def main():
     report = audit_v3(args.seed, args.groups) if args.corpus == "v3" else audit_v2(args.seed, args.groups)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if args.summary:
+        args.summary.parent.mkdir(parents=True, exist_ok=True)
+        args.summary.write_text(
+            json.dumps(summarize(report, args.output, args.receipt), indent=2) + "\n",
+            encoding="utf-8")
+        print(json.dumps({"summary": str(args.summary)}))
     print(json.dumps({"status": "passed", "verdict": report["verdict"],
                       "defects": report["defects"], "output": str(args.output)}))
 

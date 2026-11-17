@@ -510,12 +510,45 @@
     ]
   },
   "identifiability": {
-    "cells_with_known_type": 12529,
+    "cells_with_known_type": 12382,
     "cells_type_unknown_by_alias": 11602,
-    "cells_type_unknown_by_occlusion": 137,
-    "cells_with_unknown_occupancy": 9200,
+    "cells_type_unknown_by_occlusion": 284,
+    "cells_with_unknown_occupancy": 9347,
     "alias_label_violations": 0,
     "held_out_cases": 328
+  },
+  "named_axes": {
+    "monochrome_cases": 202,
+    "crop_cases": 186,
+    "blur_cases": 589,
+    "cell_occlusion_cases": 162,
+    "cells_occluded": 1276,
+    "non_vertical_queue_cases": 576,
+    "perspective_cases": 45,
+    "rotation_cases": 147,
+    "compression_cases": 497,
+    "noise_cases": 349,
+    "effect_cases": 706,
+    "effect_names": [
+      "aberration",
+      "bloom",
+      "glow",
+      "grain",
+      "motion_blur",
+      "particles",
+      "scanlines",
+      "vignette"
+    ],
+    "effect_cases_by_name": {
+      "aberration": 38,
+      "bloom": 163,
+      "glow": 155,
+      "grain": 188,
+      "motion_blur": 39,
+      "particles": 39,
+      "scanlines": 279,
+      "vignette": 186
+    }
   },
   "checks": {
     "monochrome_observed": true,
@@ -523,12 +556,17 @@
     "blur_observed": true,
     "cell_occlusion_observed": true,
     "non_vertical_queue_observed": true,
+    "perspective_observed": true,
+    "rotation_observed": true,
+    "compression_observed": true,
+    "noise_observed": true,
+    "effects_observed": true,
     "held_out_configs": true,
     "identifiability_labels": true,
     "admitted_cases_readable": true,
     "alias_label_integrity": true
   },
-  "source_report": "runs/corpus-audit-v3-r2.json",
-  "source_report_sha256": "8e08ab6d70126db5691fe90c07d87042793b8713f91ba475e9051b984929496b",
-  "source_receipt": "runs/corpus-audit-v3-r2-job.json"
+  "source_report": "runs/corpus-audit-v3-r4.json",
+  "source_report_sha256": "00f778ec47e1da6320db7bc9380a72b495f5920414633d1c03025ed87f5b7075",
+  "source_receipt": "runs/corpus-audit-v3-r4-job.json"
 }
