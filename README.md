@@ -9,6 +9,14 @@ exact-state scoring, synthetic scenes and a scratch lattice-query model with
 optional joint queue/hold heads.
 **There is no released complete screenshot parser or validated model yet.**
 
+**Direction (2026-11-17):** the reader is being rebuilt as an inverse-graphics model (learned
+canonicalization, dense 10x20 cell queries, a learned re-renderer) trained on a play-simulated,
+multi-client synthetic corpus. Hand-designed read-outs are teachers and instruments only, never
+the shipped reader. Read [docs/DIRECTION.md](docs/DIRECTION.md), then
+[docs/MODEL_DESIGN.md](docs/MODEL_DESIGN.md) and
+[docs/SYNTHETIC_CORPUS.md](docs/SYNTHETIC_CORPUS.md). The milestone history below is evidence,
+not the current plan.
+
 The [latest matched learning pilot](docs/LAYER_LEARNING_PILOT.md) completed two
 768-update studies and a192-image disjoint-ancestry diagnostic. The optional
 layer-evidence mechanism did not pass the joint learning gate and remains off
@@ -114,7 +122,8 @@ report checks. An ancestry-excluded centroid readout provides no obvious fix;
 this does not prove that the features lack class information.
 The [isolated linear-head fits](docs/TYPE_HEAD_FIT.md) now reach62/64 and64/64
 training type labels on those saved features,while both remain0/18 on development.
-Original image models are preserved;conditional pixel replay is still pending.
+Original image models are preserved; the conditional pixel replay is complete
+([docs/CONDITIONAL_PIXEL_REPLAY.md](docs/CONDITIONAL_PIXEL_REPLAY.md)).
 
 Optional joint queue/hold heads are available with `component_capacity=1..64`;
 zero retains the board-only model. Shared role/index queries and masked losses

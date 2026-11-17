@@ -1,4 +1,35 @@
-# Contributor handoff — 2026-10-30
+# Contributor handoff — 2026-11-17
+
+## The direction changed: corpus first, inverse graphics second (2026-11-17)
+
+[docs/DIRECTION.md](DIRECTION.md) now governs what is worked on. The meta-analysis behind it is
+measured, not editorial:
+
+- `scripts/corpus_audit.py` on the streaming sampler (`runs/corpus-audit-r2.json`, 576 cases):
+  **56.25%** of training boards carry an unsupported component, **7.3%** of occupied cells float,
+  the ghost is the active piece's hard drop in **0/342** scenes, **63.0%** of queues are not
+  7-bag prefixes, and training draws **one** skin, **one** background, **one** palette, **no**
+  monochrome, **one** queue flow, **no** crop and **no** blur.
+- `tools/space_audit.py`: `runs/` holds 65.07 GB in 1,001 files above 8 MiB, of which
+  **35.67 GB (33.22 GiB) is byte-identical duplication**; the tree is 67 GiB in total. The
+  duplication is reclaimed by verified hard link, preserving every path and digest.
+- The occupancy lever family is closed (more than twenty post-transform arms; record-best F1 at
+  `0.0` is `0.480776`, M22), capacity at step parity is `capacity_null`, and the compute levers
+  are `unconfirmed` at three seeds. No further occupancy flag will be added.
+
+The program is P0 consolidate, P1 corpus v3 (play simulator + client zoo + identifiability),
+P2 reader v2 (learned canonicalization, dense queries, neural re-renderer, learned validity),
+P3 real transfer on the 166 unlabeled captures, P4 release measurement. The next three tasks:
+
+1. Build the play simulator and the identifiability audit; `corpus_audit` must reach
+   `corpus-valid` with every coverage axis at its declared minimum.
+2. Price and pilot the learned canonicalizer on the held-out client split; target `<= 0.10`
+   cell mean corner error.
+3. Teacher-KL arm: the converged 30-statistic read as a teacher for a 10x20 query decoder at
+   the same lattice, measured on the held-out split, never on the 28 training-fit boards.
+
+Human input is plausibility review only; there is no cell annotation. Space ceiling: `runs/`
+does not grow past 40 GiB without replacing an older artifact set.
 
 ## The columns are certified, not placed, and the 0.25 gate is two boards wide (M55, 2026-11-16)
 

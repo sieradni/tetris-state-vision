@@ -121,10 +121,11 @@ gate. See `AGENTS.md` and [RESOURCE_GUARD.md](docs/RESOURCE_GUARD.md).
 
 ## First task and working agreement
 
-The exact next acceptance-gated task is in [CORE_GOALS.md](docs/CORE_GOALS.md)
-and [CONTINUATION_STATE.md](docs/CONTINUATION_STATE.md): conditional pixel replay
-of the fitted raw float32 type heads, with original predictions and all non-type
-tensors checked. Do not resume the finished studies merely to get more steps.
+The current program is in [DIRECTION.md](docs/DIRECTION.md), not in the milestone history:
+corpus v3 (a play simulator, a client zoo and per-cell identifiability), then reader v2
+(learned canonicalization, dense cell queries, a learned re-renderer). The first task is P1
+in DIRECTION section 9. Conditional pixel replay is complete; do not re-open finished
+studies. There is no human cell annotation: human input is plausibility review only.
 
 Keep changes narrow. Add meaningful checks for changed contracts, run them with
 the appropriate limits, keep raw run data out of commits unless it is deliberately

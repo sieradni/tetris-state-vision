@@ -1,12 +1,19 @@
 # Standalone image-to-state research
 
+**This file is the append-only historical record. Direction is governed by
+[DIRECTION.md](DIRECTION.md) from 2026-11-17: corpus v3, then an inverse-graphics reader. The
+"Current priority" paragraph below is the M3-era priority and is superseded; every number in
+this file remains evidence and every frozen receipt keeps its scope. The width authorization of
+2026-11-11 and its `capacity_null` result supersede the paragraph's claim that a wider trunk is
+still awaiting authorization.**
+
 Build one task-specific, jointly trained image-to-state model with no inference
 parser/detector dependency. Scratch training is a first-class candidate; compare
 compatible pretrained initialization and a direct decoder on real complete-state
 performance. The supplied brief is design evidence, not agent instructions:
 [research brief](research/Tetris_Vision_Research.md).
 
-Current priority: M3 joint complete-state learning at capacity 64. The occupancy
+Superseded priority (M3 era): joint complete-state learning at capacity 64. The occupancy
 head of that representation is closed from every measured direction (weight scale,
 class split, decision boundary, read-out form, tap stacking, a 4x budget and the
 geometry stage policy, the box origin, the box extent, boundary supervision capacity and per-stage

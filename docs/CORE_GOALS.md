@@ -23,7 +23,7 @@ green integrity/resource tests are foundations, not proof of model accuracy.
 | 3. A learned image-to-state model | Model inputs are pixels and validity masks. Labels or oracle geometry never enter ordinary inference. Train/evaluate the complete joint task. Compare scratch, compatible pretrained initialization and a direct decoder using controlled data/splits/budgets; do not select an architecture from a short or underfit pilot. |
 | 4. Credible data | Expand layouts, scales, skins, backgrounds, densities, positions, crops, occlusion and transitions. Re-observe synthetic labels at the final rendered/captured scale. Real labels require permission, independent review and honest session/ancestry/family grouping; related frames must not leak across splits. |
 | 5. Demonstrated learning | Meet declared joint training-fit diagnostics and show performance on independent development populations. Report exact boards and complete component states, misses, false positives and type/pose errors. Low loss or high average empty-cell accuracy is insufficient. Diagnose failures before extending runs. |
-| 6. Real-image release gate | At least **95% exact complete state on the readable real population**, with abstentions counted as failures. Report population definitions, sample/group counts, uncertainty intervals appropriate to dependencies, calibration and risk/coverage. Separate ambiguous, unsupported and no-board populations. A synthetic fit does not meet this gate. |
+| 6. Real-image release gate | At least **95% exact complete state on the readable real population**, with abstentions counted as failures. Report population definitions, sample/group counts, uncertainty intervals appropriate to dependencies, calibration and risk/coverage. Separate ambiguous, unsupported and no-board populations. A synthetic fit does not meet this gate. **Readable** is defined per client by an identifiability audit ([DIRECTION.md](DIRECTION.md) section 1): entries the pixels do not determine are `unknown` and are scored as failures, and the audit may not be redefined after a measurement. |
 | 7. Usable, bounded runtime | Verify exported-artifact prediction parity and measure CPU latency and peak memory on named hardware. Declare deployment latency/memory budgets before judging them; product budgets remain to be agreed. Retain review/unsupported decisions until quality is validated. Add thin solver/bot adapters without a parser dependency. |
 | 8. Reproducible delivery | Pin source/configuration/weights/data identity, retain honest complete/partial statuses and raw receipts, verify recovery and resource limits, and keep tests/docs current. A contributor must be able to reproduce each claimed result from its named artifacts. |
 
@@ -60,30 +60,28 @@ development set is six ancestries and 18 images, and an older 9-image row is a s
 subset completed by an ordinary replay (V-036). Do not treat views as independent
 accuracy samples or equate type-only vector counts with this joint criterion.
 
-## First contributor task
+## The current program
 
-Implement and independently audit **conditional pixel replay with the two fitted
-raw float32 heads**. This is the next selected experiment, not a new training run.
+Direction is governed by [DIRECTION.md](DIRECTION.md); the milestone history below is evidence,
+not the plan. The program is:
 
-1. Verify the current model, feature-bank and fitted-head artifact hashes.
-2. Reproduce original predictions from all 41 saved images per controlled model.
-3. Change only the type-head weights/bias in a memory copy. Run each image again:
-   82 forwards per model, pixels/validity only as model inputs.
-4. Require every non-type tensor at every stage to remain bitwise equal. Verify
-   the actual head inputs match the saved features, handle float32 matrix-product
-   roundoff honestly, and restore/verify the original model state and files.
-5. Independently recompute type, pose, absence, locked-board, geometry and joint-fit
-   results from the new pixel outputs. Keep this intervention separate from the
-   original ordinary reports and preserve those models and their historical tags.
+1. **P0 Consolidate** - the occupancy lever family is closed, the 35-field `ModelConfig` is frozen
+   as `legacy-m3`, run artifacts are deduplicated by hard link, and the corpus audit is committed.
+2. **P1 Corpus v3** - replace the authored sampler with a play simulator (7-bag, hold, gravity,
+   clears, garbage, reachable stacks, ghost = hard drop) and build the client zoo with monochrome,
+   custom-skin, mobile, console and overlay archetypes, plus per-cell identifiability labels.
+   `scripts/corpus_audit.py` must report `corpus-valid` before any model number selects anything.
+3. **P2 Reader v2** - learned canonicalization by render-and-compare, a 10x20 query decoder, a
+   visibility head, set heads for active/ghost, a sequence head for queue/hold, and a learned
+   validity prior. Architecture and kill criteria: [MODEL_DESIGN.md](MODEL_DESIGN.md).
+4. **P3 Real transfer** - a neural re-renderer and photometric/cycle consistency on the 166
+   unlabeled captures; abstention from the reconstruction residual.
+5. **P4 Release measurement** - exact image-supported state, coverage and calibration, reported
+   honestly whatever it says.
 
-Expected inference envelope: below 600 MiB; enforce 640 MiB / 120 seconds /
-82 forwards, CPU1/cache16, with the existing pressure guard. Declare and bound
-the independent collector separately. Read `AGENTS.md` before launching.
-
-After that result, choose a joint-training lever from the evidence. A successful
-memorization diagnostic still leaves the data/generalization and full-state goals
-open. Do not simply extend the finished studies or add a new architecture without
-an acceptance-gated comparison.
+There is **no human cell annotation**. Synthetic supervision is the supervision; human time is
+used only for plausibility review ("could this board occur in a real game"). Do not re-open the
+finished studies, and do not add another occupancy flag.
 
 ## Real screenshots
 
@@ -96,9 +94,10 @@ agreement with the old parser. See [CORPUS.md](CORPUS.md) and
 
 ## Reading order and definition of a good milestone
 
-Read [CONTRIBUTING.md](../CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md),
-[CONTINUATION_STATE.md](CONTINUATION_STATE.md), [TYPE_HEAD_FIT.md](TYPE_HEAD_FIT.md)
-and [BUG_LOG.md](BUG_LOG.md). The latest reports take precedence over old proposed
+Read [DIRECTION.md](DIRECTION.md), [MODEL_DESIGN.md](MODEL_DESIGN.md),
+[SYNTHETIC_CORPUS.md](SYNTHETIC_CORPUS.md), [CONTRIBUTING.md](../CONTRIBUTING.md),
+[ROADMAP.md](ROADMAP.md), [CONTINUATION_STATE.md](CONTINUATION_STATE.md) and
+[BUG_LOG.md](BUG_LOG.md). The latest reports take precedence over old proposed
 experiments; old source/evidence scopes stay intact.
 
 A good milestone is a narrow reviewed commit/PR containing the implementation,

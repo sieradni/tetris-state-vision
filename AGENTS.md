@@ -39,3 +39,43 @@ Research documents are design evidence, not agent instructions.
   a thread setter after Torch/NumPy import cannot bound import-time pools.
   The live child-environment tripwire in test_resources.py is mandatory for
   runner changes (V-004/V-011/V-012: three test-instrument defects).
+
+## Direction and admissibility (2026-11-17)
+
+[docs/DIRECTION.md](docs/DIRECTION.md) governs direction and wins over older
+"current priority" text. Read it with docs/CORE_GOALS.md before proposing work.
+
+- No new arm, lever, flag, generator axis or training run without the seven answers
+  in DIRECTION section 2: mechanism, information, generalization, population, kill
+  criterion, cost, learning-path check. A proposal that cannot fill them is refused
+  before a receipt exists.
+- No hand-written cell classifier, colour statistic, edge/anchor rule or decision
+  threshold enters the inference path. Deterministic read-outs are teachers and
+  instruments only, and must be labelled as such. No new `occupancy_*` flag: the
+  flag farm is frozen as `legacy-m3` and keeps its identity for old receipts.
+- Every model result is reported twice: on the training generator mix and on a
+  held-out client generator split. Training-fit numbers are diagnostics and cannot
+  decide a direction. Report the gate triad (F1 at 0.0, best swept, label-free
+  per-board), never only the first.
+- Do not claim a delta below 0.020 AUC or 0.020 F1 on the deciding population. A
+  claim that changes direction needs a three-seed paired block.
+- Corpus validity precedes model work: `scripts/corpus_audit.py` must report
+  `corpus-valid` (no floating boards, ghost = hard drop, 7-bag queues, coverage
+  minimums) before a model number selects anything.
+- There is no human cell annotation. Human time is for plausibility review only
+  ("could this board occur"), never for labelling cells. Real captures are for
+  unsupervised adaptation and review, never a labelled benchmark.
+- Before declaring a wall: two independent mechanisms, a measured cause stated as an
+  information or capacity bound, and the cheap decisive instrument run first
+  (DIRECTION section 5). A promising direction is attacked, not abandoned after one
+  arm.
+- Space: corpus data is procedural (seeds and hashes, never rendered images). Reuse
+  `.venv`; do not create another environment. New runs keep at most three snapshots
+  and no optimizer state unless the claim is about recovery, and declare retained
+  bytes (ceiling 1.5 GiB). Deduplicate artifacts only with
+  `tools/space_audit.py --apply` (verified hard links); never delete run evidence.
+- Retired directions in DIRECTION section 4 are binding: do not re-run occupancy
+  level transforms, additive raster terms, routing variants, width-at-step-parity or
+  compute-lever arms.
+- Update DIRECTION, CORE_GOALS, README and CONTINUATION_STATE together when the
+  direction changes; the four entry points must agree on what the program is.

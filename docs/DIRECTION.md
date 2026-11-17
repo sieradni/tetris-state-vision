@@ -1,0 +1,215 @@
+# Direction: from lever-tuning to inverse graphics
+
+Status: **binding from 2026-11-17.** This document governs what the project works on and how a
+proposal is admitted. It supersedes the "Current priority" paragraph at the top of
+[ROADMAP.md](ROADMAP.md); ROADMAP, CONTINUATION_STATE and BUG_LOG remain the append-only
+historical record. Model design is in [MODEL_DESIGN.md](MODEL_DESIGN.md); the corpus is in
+[SYNTHETIC_CORPUS.md](SYNTHETIC_CORPUS.md). Where this document and an older milestone
+disagree about *direction*, this document wins. Where they disagree about a *measured number*,
+the frozen receipt wins.
+
+## 0. The verdict in one page
+
+1. The task is not information-limited. On the same 2,986 cells, thirty deterministic colour
+   statistics at the true lattice reach AUC `0.999195` and F1 at `0.0` of `0.974763`
+   ([M27](M27_THREE_FACTOR.md), [M48](M48_GEOMETRY_READ.md)). A `0.95`-exact release target is
+   therefore not a gamble on whether the pixels contain the answer. It is a gamble on whether a
+   *learned* system can be made to read what a fixed statistic can.
+2. The learned path has been stuck because it was asked to learn from a corpus that is **single
+   appearance and physically impossible**, and because every "lever" was a one-line
+   post-transform of one existing logit tensor. Neither can add the information the task needs.
+3. The measured corpus defects are not a matter of taste. `scripts/corpus_audit.py` on the exact
+   streaming sampler, 576 cases (`runs/corpus-audit-r2.json`): **56.25%** of training boards carry
+   an unlocked, unsupported component; **7.3%** of all occupied cells float; the ghost is the
+   active piece's hard drop in **0 of 342** scenes; only **37.0%** of queues are 7-bag prefixes;
+   and the sampler draws **one** skin, **one** background, **one** palette, **no** monochrome,
+   **one** queue flow, **no** crop and **no** blur.
+4. Every conclusion of the form "the representation cannot do this" drawn from that corpus is
+   confounded. So is every conclusion drawn from 64-step continuations of an 8M-parameter model
+   on 28 training boards with 12 ancestry groups, where the project's own power analysis
+   resolves only `+/-0.020` AUC and where a three-seed replicate block reversed both compute
+   levers ([M3_COMPUTE_REPLICATION](M3_COMPUTE_REPLICATION.md)).
+5. The direction is therefore: **build a corpus a real game could have produced; learn an
+   inverse-graphics reader on it; close the real-domain gap without labels; measure exact
+   image-supported state on generators and clients held out by construction.** Hand-designed
+   read-outs and decision rules are teachers and instruments, never the product.
+6. If that program cannot reach the bar, the honest fallback is a *declared coverage* product
+   (abstain where the image does not determine the answer), not more scalar levers on the same
+   tensor.
+
+## 1. Is near-perfect even possible?
+
+The release gate is 95% exact complete state on the readable real population, abstentions
+counted as failures. That is achievable only under four conditions. Each is checkable, and each
+is the reason for a phase below.
+
+| Condition | Why it is necessary | Current status |
+|---|---|---|
+| **1. Registration below ~0.1 cell** | A per-cell colour read with a `+/-0.3`-cell footprint loses `0.938` F1 when moved 2.48 cells ([M48](M48_GEOMETRY_READ.md)). No read survives a two-cell error. | Raster geometry is at `0.329` cells, 26/28 boards inside `0.25` ([M55](M55_COLUMN_CONSENSUS.md)); the model's own predicted lattice is `2.48` cells out and has never been re-measured. |
+| **2. A calibrated per-cell read at that lattice** | The gate charges a global `0.0` crossing. The winner's best global threshold is `0.690` F1, its fixed `0.0` is `0.373`, and its label-fitted per-board bound is `0.764` ([M30](M30_OPERATING_POINT.md), [M31](M31_DECISION_RULE.md)). | Exists as a fixed logistic read at the true lattice (`0.975`); does not exist as a learned read at its own lattice. |
+| **3. Identifiability respected** | Under a monochrome or custom skin, piece *type* is not recoverable from pixels; under occlusion, cells are not recoverable. A gate that demands them is unsatisfiable by construction. | Schema supports `unknown`, the observer implements it, but the gate and the model's losses do not yet separate "error" from "not determined". |
+| **4. Real-domain transfer without labels** | Synthetic fit is not a release claim. There is no human annotation and there will be none. | 166 real captures exist and are unused; the training corpus has never seen a second skin, so transfer is currently untestable. |
+
+Near-perfection **is** possible for image-supported state on readable captures, because condition
+2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does
+not determine. The goal is therefore restated, without weakening it: *95% exact on the readable
+population, where "readable" is defined per client by an identifiability audit, and every
+undetermined entry is `unknown` and counts as a failure unless the client's audit says it cannot
+be determined.* A per-client audit is a gate input, not an excuse.
+
+## 2. The admissibility gate
+
+No new arm, lever, flag, generator axis or training run starts without a committed statement
+answering all seven. A predeclaration that omits one is refused before any receipt exists.
+
+1. **Mechanism.** What computation is added? "A constant, a threshold, a post-transform of the
+   existing logits, or a per-board statistic" is not a mechanism. If the change is a constant,
+   it is tuning and is not admitted as research.
+2. **Information.** What evidence does the model see that it did not see before, or what
+   function class does it gain? State it in bits, features, or a named capacity.
+3. **Generalization.** Why should this transfer to a client, skin, scale or layout that is not
+   in the training set? Name the invariance and the held-out generator split that will test it.
+4. **Population.** Which population decides it, and is that population *selection-free*? A
+   number measured on the 28 training-fit boards is a diagnostic, never a verdict.
+5. **Kill criterion.** What result retires the mechanism, stated numerically before the run, and
+   what would a *promising but walled* result look like? See the wall protocol in §5.
+6. **Cost.** Steps, peak memory, wall time, artifact bytes, and the disk ceiling under §6. A
+   proposal that needs a new virtual environment or more than 1.5 GiB of retained artifacts is
+   refused unless it replaces something.
+7. **Learning-path check.** If this succeeds, which of the four conditions in §1 does it move? If
+   none, it is a side quest and is not ranked.
+
+## 3. The anti-hand-design rule
+
+More than twenty arms in the record are deterministic transforms or hand-built summaries of the
+same occupancy tensor: level shifts, centring, standardising, envelopes, Otsu crossings, skyline
+dynamic programming, monotone projections, pair hinges, contrast stencils, two-path sums. The
+best of them reaches F1 `0.480776` at `0.0` (M22) and the whole family sits between `0.40` and
+`0.48`. They were well-measured and they are all closed. They are also **not a template**. From
+this date:
+
+- **No new hand-written cell classifier, colour statistic, edge detector, anchor rule or
+  decision threshold enters the inference path.** Deterministic geometry may be a *measurement
+  instrument* or a *teacher*, and must be labelled as one.
+- **No new `occupancy_*`-style boolean flag.** New capability is a module with parameters and a
+  training signal, or it does not exist. The 35-field `ModelConfig` flag farm is frozen as the
+  legacy identity (see MODEL_DESIGN §2); it is not extended.
+- **A hand-built component may be used to measure a ceiling or to supervise a student.** That is
+  how the existing 30-statistic read is used from now on: as a teacher and an instrument, never
+  as the shipped reader.
+- **Any hand-built stage that survives must be justified by a generalization argument**, not by
+  a delta on the 28-board population. "It gains 0.02 on these boards" is not an argument.
+
+The reason is not aesthetic. A hand-tuned read cannot generalize to a skin nobody wrote a
+constant for, and the release population is other people's clients.
+
+## 4. What is retired, and must not be re-run
+
+Retired as *research directions* (their receipts remain evidence):
+
+- every occupancy post-transform family: level, centring, normalisation, monotone envelope,
+  crossing rules, skyline, pair order, pair gap, contrast stencils, two-path sums, free channel
+  (M9-M26, M42-M43);
+- additive raster features and routing variants (M44-M47);
+- capacity-as-width at step parity (`capacity_null`, dimension 240) and the compute levers
+  (`unconfirmed` at three seeds);
+- box detection by wall-run constants (M50-M55) as a *product* stage; it remains a measurement
+  instrument until the learned canonicalizer beats it;
+- any "record" claim below the population's resolution (§7).
+
+## 5. The wall protocol
+
+A promising direction is not abandoned after one arm. The record's most expensive mistake was
+treating a single 64-step delta as a verdict: the whole occupancy campaign moved `+0.079` in its
+best-measured lever and then spent twenty arms refining a tensor that could not carry the
+information.
+
+Before a direction is declared walled, all of the following must hold:
+
+1. **Two independent mechanisms have been tried**, not two parameter values of one mechanism.
+2. **The failure has a measured cause**, from a receipt, not a narrative. "The input cannot
+   express it", "the loss cannot see it", "the budget cannot train it" and "the population cannot
+   resolve it" are different walls and require different evidence.
+3. **The wall is stated as an information or capacity bound**, with the measurement that shows
+   it. A wall that only says "our current code did not work" is not a wall.
+4. **A cheap decisive instrument has been run first.** M48 cost one read and settled a question
+   that a training run would have confused. Always buy the measurement before the run.
+
+Conversely, a direction that clears the admissibility gate and has a feasibility argument is
+*attacked* — more seeds, more budget, more than one mechanism — before it is retired. The
+inverse-graphics reader in MODEL_DESIGN is such a direction. Its kill criteria are per stage, not
+per arm.
+
+## 6. Space policy (strict)
+
+Measured 2026-11-17: the working tree is **67 GiB**, of which `runs/` is **63 GiB**, `.venv-cuda`
+4.1 GiB and `.venv` 637 MiB. Inside `runs/`, **1,001 files above 8 MiB hold 60.6 GiB**, in heavily
+repeated size groups, and sampled digests show byte-identical copies of the same checkpoint
+across arms. The directory cannot grow substantially, so:
+
+- **Evidence of record is receipts, logs, manifests, scope/diagnosis JSON and frozen sources.**
+  These are small and are never deleted. `docs/` (155 MB) and `runs/` JSON stay.
+- **Weights and optimizer states are artifacts, not evidence.** They are reproducible from a
+  seed and a source snapshot, and they are the entire space problem.
+- **Deduplicate by content, never by deletion.** `tools/space_audit.py` reports duplicate bytes
+  and, with `--apply`, replaces byte-identical copies with verified hard links. Every path,
+  digest and receipt stays valid; the volume stores one copy.
+- **New runs keep at most three snapshots** (initial, one mid, final) and no optimizer state
+  unless the claim is about recovery. Every new arm declares retained bytes; ceiling 1.5 GiB.
+- **Data is procedural.** The corpus stores seeds, generator identity and manifests, never
+  rendered images. A milestone may keep one bounded montage (<= 64 images) for human review.
+- **One environment.** Reuse `.venv`; do not create a second virtual environment. `.venv-cuda` is
+  retained as-is but not duplicated or enlarged.
+- **The check runs.** `tools/space_audit.py --root runs` is part of the periodic verification and
+  reports `duplicate_bytes`; a milestone that adds more than 5 GiB of unique artifacts is refused
+  unless it replaces an older artifact set.
+
+## 7. Measurement doctrine
+
+- **Resolution.** The deciding population is 36 images, 12 ancestry groups, 7,200 known cells
+  (2,986 in the matched occupancy subset); pooled AUC resolves `+/-0.020` at 95%, ICC `0.049`,
+  design effect `30.4`
+  ([M3_TRUNK_WIDTH_LEVER](M3_TRUNK_WIDTH_LEVER.md)). No delta below `0.020` AUC or `0.020` F1 is a
+  result. A directional claim that changes the program needs a three-seed paired block.
+- **Gate triad.** Every read reports F1 at the fixed `0.0`, best-swept F1, and the label-free
+  per-board figure. The first is the gate, the second is separation, the third is what a
+  deployable rule can actually reach. Reporting only `0.0` conflates a `0.32` placement deficit
+  with a `0.01` separation deficit.
+- **Held-out generators.** Every model result is reported twice: on the training generator mix
+  and on a *held-out client* split that no arm was selected on. Training-fit numbers are
+  diagnostics and cannot decide a direction.
+- **Identifiability.** A per-client audit declares which entries the pixels determine. The gate
+  is scored on that audited population; `unknown` outside it is correct behaviour, not an error,
+  and inside it is a failure.
+- **Power honesty.** Report intervals and cluster counts; do not compare third decimals across
+  single trajectories.
+
+## 8. Human input and annotation
+
+There is **no human cell annotation** and none will be commissioned. Synthetic supervision is
+the supervision. Human time is used for exactly one thing: **plausibility review** — showing a
+rendered or predicted board and asking "could this occur in a real game, yes or no". That is
+cheap, it needs no cell-level labelling, and it is a real-domain check the generator cannot give
+us. The 166 real captures are used for unsupervised adaptation and for plausibility review; they
+are never treated as a labelled benchmark.
+
+## 9. The program
+
+| Phase | What | Exit criterion |
+|---|---|---|
+| **P0 Consolidate** (now) | Freeze the lever farm and the closed families; dedupe `runs/`; add the corpus audit to the routine; fix the four entry-point documents. | `space_audit` reports the duplication reclaimed; `corpus_audit` is a committed instrument; AGENTS/CORE_GOALS/README/ROADMAP agree on the direction. |
+| **P1 Corpus v3** | A play simulator instead of an authored sampler: 7-bag, hold, gravity, clears, garbage, reachable stacks; ghost = hard drop; a client zoo with monochrome, custom, perspective and distractor axes; identifiability labels. | `corpus_audit`: `corpus-valid`, 0 floating boards, ghost rate `1.0`, bag rate `1.0`, every coverage axis at its declared minimum, held-out client split defined. |
+| **P2 Reader v2** | Learned canonicalization (render-and-compare), dense 10x20 query decoder, visibility head, set heads for active/ghost, sequence head for queue/hold, learned validity prior. | Stage targets in MODEL_DESIGN §6: corner error `<= 0.1` cell, cell F1 `>= 0.95` at the canonical lattice, exact boards `>= 20/28` on held-out generators. |
+| **P3 Real transfer** | Neural re-renderer + photometric/cycle consistency on the 166 unlabeled captures; style encoder; abstention from residual. | Reconstruction beats the corpus mean by a declared margin; plausibility review `>= 99%` on 100 reviewed boards; invariance tests pass. |
+| **P4 Release measurement** | Exact image-supported state on a held-out generator population and on real captures with owner review; coverage, calibration, latency. | The release gate in CORE_GOALS, reported honestly, whatever it says. |
+
+P1 and P2 are not sequential in people-time — the simulator and the canonicalizer can be built in
+parallel — but P2's first measurement is only admissible once P1's held-out split exists.
+
+## 10. What this document does not claim
+
+It does not claim the new architecture will pass. It claims that (a) the present path cannot, for
+reasons now measured; (b) the information needed is present, for reasons already measured; and
+(c) the proposed mechanisms are the ones with a generalization argument rather than a constant.
+If P2's stage targets fail after two mechanisms each, the program reports a coverage product and
+stops, rather than returning to scalar levers.
