@@ -482,6 +482,24 @@ The declared start is `2.5` cells, so no reading can be satisfied by doing nothi
   what it was built to cross and the client still failed); `continuation-stalls` with P1 unmet
   retires the roughness explanation before a search is blamed for it.
 
+### Pre-run amendment (2026-11-18, before the declared run)
+
+Recorded before the 32-case run; it moves no bar, no predictor, no case and no schedule.
+
+1. **Preflight disclosed.** The harness was run once end to end on **population index 1**
+   (`development-30261026-v2-heldout_mobile_dark`, cell `10` px), a case **outside the draw**. It
+   returned a `0.0060`-cell mean, `0` interior minima, barrier `1.0`, `0/1` control cases under the
+   bar, `6.84` control cells and `4.15` s, which confirmed the path reading and the continuation
+   end to end. Nothing was changed in response to it, and it is in no receipt, summary or verdict.
+2. **The barrier's undefined case** is `null` with `gap_positive: false` (above), so a case whose
+   path does not descend is counted, not silently dropped.
+3. **`truth_is_path_minimum`'s `1%` tolerance** (above) applies to every case and client; the
+   preflight's smooth case reports `0` minima and a path minimum at the truth end, which is what the
+   tolerance is for.
+4. **What the path reading is and is not.** It is defined through the truth's parameters, so it
+   measures the objective and says nothing about whether a search could localise the board; no
+   search, seed, bar or predictor reads it.
+
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
 - Population: the 166 unlabelled captures for adaptation; P1 for the before/after negative-transfer check. No real accuracy is claimed because no real labels exist.

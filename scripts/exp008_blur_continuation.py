@@ -401,6 +401,7 @@ def _run(args):
             "sigma_schedule_cells": [float(value) for value in _sigmas()],
             "photometric_fit": "per-channel gain (clamped 0.5-2.0) and bias, least squares",
             "path_reading": {"samples": _path_samples(), "minimum_epsilon": 1e-9,
+                             "truth_tolerance": _truth_tolerance(),
                              "barrier_rule": "(max r - r[truth]) / (r[start] - r[truth]); "
                                              "null when r[start] <= r[truth]"},
             "template": "one render of the generator's board with EXP-003's independent re-render "
@@ -469,6 +470,11 @@ def _sigmas():
 def _path_samples():
     from tetris_vision.blur_continuation import PATH_SAMPLES
     return PATH_SAMPLES
+
+
+def _truth_tolerance():
+    from tetris_vision.blur_continuation import PATH_TRUTH_TOLERANCE
+    return PATH_TRUTH_TOLERANCE
 
 
 def _seeds():
