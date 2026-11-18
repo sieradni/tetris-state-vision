@@ -31,7 +31,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
 | evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124, V-201, V-204 (23) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
-| tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208 (6) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
+| tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208, V-209 (7) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200 (2) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
@@ -4189,3 +4189,25 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   before the fix.
 - Green run: `tests/test_basin_escape.py`, 12 tests OK; the relaunched declared run
   `runs/exp010-r2-job.json` is the one reported in the EXP-010 receipt.
+
+## V-209 - CLOSED: the harness passed a point where the reading took a quad
+
+- Symptom: the second launch of EXP-010's declared run died after `105.5` s with
+  `RuntimeError: shape '[4, 2]' is invalid for input of size 2` from `implied_parameters`, called by
+  `objective_profile.offset_cells` - the harness had passed the truth's *centre* (a 2-vector) where
+  the function takes a *quad*. No case was measured and no receipt was written.
+- Root cause: two readings need "where is this point in that board's cells", and the harness called
+  `offset_cells(quad, quad)` for one of them by mistake. Both arguments are tensors of floats, so the
+  mistake could only fail at the shape check inside the callee, and the harness had no contract of its
+  own: its unit tests exercised `basin_escape`, not the call shapes the harness uses.
+- Detection class: tooling-harness. Instrument: the declared run's own failure, then
+  `tests/test_basin_escape.py::OffsetOfTests`, which pins the point-in-a-lattice helper's two
+  contracts (its own centre reads zero, and a declared translation round-trips to `1e-4` cell).
+- Prevention: `basin_escape.offset_of(point_px, quad_px)` is now the single way to read a point's
+  offset in a board's lattice, its name and signature state which argument is which, and the harness
+  uses it for both offsets instead of calling the quad-to-quad helper directly.
+- Change: `src/tetris_vision/basin_escape.py` (new helper), `scripts/exp010_basin_escape.py` (both
+  call sites), `tests/test_basin_escape.py`, card pre-run amendment 2. No bar, predictor, grid, seed
+  or committed answer changed; no case was measured before the fix.
+- Green run: `tests/test_basin_escape.py`, 14 tests OK; the third launch
+  `runs/exp010-r3-job.json` is the one reported in the EXP-010 receipt.

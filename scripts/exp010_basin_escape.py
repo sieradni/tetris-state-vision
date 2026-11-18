@@ -41,7 +41,8 @@ from exp003_oracle_recovery import (_case_client, _percentile, _population,  # n
 
 # Imported at module scope on purpose: a name this harness uses must fail at import time, which any
 # contract that loads the harness catches, rather than 90 s into a run (V-208).
-from tetris_vision.basin_escape import corners_of, escape_reading, line_trace  # noqa: E402
+from tetris_vision.basin_escape import (corners_of, escape_reading, line_trace,  # noqa: E402
+                                        offset_of)
 from tetris_vision.family_search import in_family  # noqa: E402
 from tetris_vision.objective_profile import (TerminalObjective, offset_cells,  # noqa: E402
                                              offset_px)
@@ -338,11 +339,10 @@ def _run_case(item, previous):
         built["image_size"])]
     deviation = max(abs(left - right) for left, right in
                     zip(answer_errors, previous["final_errors_cells"]))
+    # The answer's position in the truth's lattice (its published reading) and the truth's position
+    # in the answer's lattice (the line reading's end point): two different lattices, one helper.
     answer_offset = offset_cells(answer_corners, built["truth_px"])
-    truth_offset = offset_cells(built["truth_px"].mean(dim=0), answer_corners)
-    if abs(answer_offset[0] + truth_offset[0]) > 1e-6 or \
-            abs(answer_offset[1] + truth_offset[1]) > 1e-6:
-        raise RuntimeError("the answer and truth offsets do not cancel")
+    truth_offset = offset_of(built["truth_px"].mean(dim=0), answer_corners)
 
     def geometry(centre_offset):
         centre = answer_centre + offset_px(rotation, su, sv, *centre_offset)

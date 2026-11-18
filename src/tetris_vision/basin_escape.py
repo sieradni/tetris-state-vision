@@ -52,6 +52,21 @@ def corners_of(parameters, dtype=torch.float32):
                                    torch.tensor(float(parameters["pixels_per_cell_v"]), dtype=dtype))
 
 
+def offset_of(point_px, quad_px):
+    """A pixel point's `(du, dv)` in the lattice of `quad_px` (V-209: one signature, one meaning).
+
+The reading repeatedly needs "where is this point in *that* board's cells", and mixing a point with
+a quad is a silent shape error; this helper takes the point and the quad explicitly.
+    """
+    from .family_search import implied_parameters
+
+    centre, rotation, su, sv = implied_parameters(quad_px, dtype=torch.float64)
+    delta = torch.as_tensor(point_px, dtype=torch.float64) - centre
+    cos, sin = torch.cos(rotation), torch.sin(rotation)
+    return (float((cos * delta[0] + sin * delta[1]) / su),
+            float((-sin * delta[0] + cos * delta[1]) / (-sv)))
+
+
 def line_trace(reader, centre, rotation, su, sv, answer, truth, *, samples=LINE_SAMPLES):
     """The terminal objective along the straight translation line from the answer to the truth.
 

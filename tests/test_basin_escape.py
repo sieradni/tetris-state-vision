@@ -26,7 +26,8 @@ from tests.test_quad_refine import SIZE, base_frame, capture_from  # noqa: E402
 from tetris_vision.basin_escape import (ESCAPE_BOX_CELLS, ESCAPE_RADII_CELLS,  # noqa: E402
                                         ESCAPE_STEPS_CELLS, ESCAPE_SWEEPS, LINE_SAMPLES,
                                         corners_of, descend, escape_reading, escape_seeds,
-                                        line_trace)
+                                        line_trace, offset_of)
+from tetris_vision.objective_profile import offset_px as _offset_px  # noqa: E402
 from tetris_vision.family_search import implied_parameters  # noqa: E402
 from tetris_vision.objective_profile import TerminalObjective  # noqa: E402
 from tetris_vision.refine import frame_from_corners  # noqa: E402
@@ -153,6 +154,27 @@ class ImageReadingTests(unittest.TestCase):
         self.assertTrue(reading["gap_positive"])
         self.assertLessEqual(reading["barrier_ratio"], 1.05)
         self.assertTrue(reading["truth_is_line_minimum"])
+
+
+class OffsetOfTests(unittest.TestCase):
+    """`offset_of` is the point-in-a-lattice helper the harness reads its two offsets with (V-209)."""
+
+    def test_a_points_offset_in_its_own_lattice_is_zero(self):
+        quad = corners(base_frame())
+        centre = quad.mean(dim=0)
+        du, dv = offset_of(centre, quad)
+        # The quad comes from a float32 homography, so a residual of ~1e-6 cell is the fixture's own
+        # precision, not the helper's.
+        self.assertAlmostEqual(du, 0.0, delta=1e-4)
+        self.assertAlmostEqual(dv, 0.0, delta=1e-4)
+
+    def test_it_inverts_the_declared_translation(self):
+        quad = corners(base_frame())
+        centre, rotation, su, sv = implied_parameters(quad, dtype=torch.float32)
+        moved = centre + _offset_px(rotation, su, sv, 0.6, -0.4)
+        du, dv = offset_of(moved, quad)
+        self.assertAlmostEqual(du, 0.6, places=4)
+        self.assertAlmostEqual(dv, -0.4, places=4)
 
 
 class HarnessImportTests(unittest.TestCase):

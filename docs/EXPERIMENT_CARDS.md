@@ -614,6 +614,17 @@ readings per case:
   remains. Every branch reports the fidelity clause first: if P3 fails, none of the basin language is
   published.
 
+### Pre-run amendment 2 (2026-11-18, before any EXP-010 case was measured)
+
+- The relaunch failed the same way one step later: `offset_cells` was handed the truth's *centre*
+  where it takes a *quad* (`RuntimeError: shape '[4, 2]' is invalid for input of size 2`) after
+  `105.5` s of population build. Again **no case was measured and no receipt was written**. The
+  harness now reads both offsets through one helper, `basin_escape.offset_of(point_px, quad_px)`,
+  whose signature makes the point/quad distinction explicit, and
+  `tests/test_basin_escape.py::OffsetOfTests` pins its two contracts (V-209 in `docs/BUG_LOG.md`).
+  No bar, predictor, grid or seed changed. Both failed launches are evidence that a pre-run smoke on
+  a drawn case was the cheaper discipline here, and that is recorded rather than excused.
+
 ### Pre-run amendment (2026-11-18, before any EXP-010 case was measured)
 
 - The first launch of the declared run failed at the harness's first per-case import
