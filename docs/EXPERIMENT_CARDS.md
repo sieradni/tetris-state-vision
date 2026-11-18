@@ -615,6 +615,30 @@ answers are local minima of it, i.e. the descent is lost between basins and the 
 a search-side one; `explanation-inconclusive` says the profile does not explain the pattern, and
 that reading is published as such rather than replaced by a new hypothesis after the fact.
 
+### Pre-run amendment (2026-11-18, before the declared EXP-009 run)
+
+Disclosed before any drawn case was measured:
+
+- The pre-run smoke ran population index `1`, `development-30261026-v2-heldout_mobile_dark` - a case
+  outside the 32-case draw, exactly as EXP-008's smoke did - through the full harness: `139.1` s
+  wall, peak commit `460,816,384` B, `passed`, exit `0`. Its readings are scratch evidence
+  (`runs/exp009-smoke.json`), never a receipt.
+- Two harness defects were fixed between the card's commit and this one, with no bar, predictor,
+  grid, tolerance or client changed: `predictions()` raised `KeyError` when a summary lacked a
+  declared client and now raises `ValueError` naming it (V-207 in `docs/BUG_LOG.md`), and each case
+  now records its search, truth-profile, answer-profile and control latencies separately so the
+  card's cost line can be read per phase instead of as one number.
+- The smoke's timings are disclosed here because they are the only cost evidence available before
+  the declared run: search `12.378` s, truth profile `2.392` s, answer profile `1.197` s, control
+  `9.586` s on that one case. That search is slower than EXP-008's `3.46` s mean, so if the
+  declared run's mean latency exceeds `5.0` s the card reads `partial` with `cost_bound: true` and
+  cost is reported beside the accuracy, not instead of it. Nothing here changes the bars.
+- Dip fractions are undefined on a case whose matched truth residual is not better than its start
+  residual. Such a case publishes `null` with `matched_gap_positive: false`, counts as **not**
+  satisfying P2 (the predictor claims an improvement is unavailable, and here the objective's own
+  gap is the unsettled thing), and is excluded from the dip-fraction means with its count published
+  as `dip_fraction_undefined_cases` - the same rule EXP-008 used for an undefined barrier.
+
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
 - Population: the 166 unlabelled captures for adaptation; P1 for the before/after negative-transfer check. No real accuracy is claimed because no real labels exist.

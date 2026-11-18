@@ -108,6 +108,11 @@ def _displaced(case):
 
 def predictions(summary):
     """The two pre-registered predictors, each decided by its own declared numbers."""
+    missing = [client for client in (ALIASED_CLIENT, RESOLVING_CLIENT)
+               if client not in summary["per_client"]]
+    if missing:
+        raise ValueError(f"the summary does not contain the declared client(s) {missing}; the "
+                         "predictors are defined on the shared draw, not on a subset")
     aliased = summary["per_client"][ALIASED_CLIENT]
     displaced = aliased["P1_cases"]
     local = aliased["P2_cases"]
@@ -176,6 +181,12 @@ def verdict(summary):
     }
 
 
+def _mean_defined(cases, key):
+    """The mean over the cases where the reading is defined, `None` when none are."""
+    values = [case[key] for case in cases if case[key] is not None]
+    return statistics.fmean(values) if values else None
+
+
 def _summarize(cases):
     final = [value for case in cases for value in case["final_errors_cells"]]
     start = [value for case in cases for value in case["start_errors_cells"]]
@@ -198,7 +209,10 @@ def _summarize(cases):
         entry["answer_magnitude"].append(displaced["answer_magnitude"])
         entry["edge"] += int(bool(case["truth_profile"]["edge"]))
         entry["P1_cases"] += int(displaced["condition"])
-        entry["P2_cases"] += int(case["answer_dip_fraction"] < ANSWER_DIP_FRACTION_MAX)
+        # An undefined dip is published as null and never satisfies P2: the predictor claims no
+        # cheap improvement exists, and a case whose own gap is unsettled cannot show that.
+        fraction = case["answer_dip_fraction"]
+        entry["P2_cases"] += int(fraction is not None and fraction < ANSWER_DIP_FRACTION_MAX)
         entry["plain_truth"].append(case["plain_truth_residual"])
         entry["matched_truth"].append(case["matched_truth_residual"])
     for client, entry in per_client.items():
@@ -208,8 +222,14 @@ def _summarize(cases):
                                        if case["client"] == client and
                                        statistics.fmean(case["final_errors_cells"]) <= BAR_MEAN)
         entry["mean_latency_seconds"] = round(statistics.fmean(entry["latency"]), 6)
-        entry["truth_dip_fraction_mean"] = statistics.fmean(entry["truth_dip_fraction"])
-        entry["answer_dip_fraction_mean"] = statistics.fmean(entry["answer_dip_fraction"])
+        truth_fractions = [value for value in entry["truth_dip_fraction"] if value is not None]
+        answer_fractions = [value for value in entry["answer_dip_fraction"] if value is not None]
+        entry["dip_fraction_undefined_cases"] = (len(entry["truth_dip_fraction"]) -
+                                                 len(truth_fractions))
+        entry["truth_dip_fraction_mean"] = (statistics.fmean(truth_fractions)
+                                            if truth_fractions else None)
+        entry["answer_dip_fraction_mean"] = (statistics.fmean(answer_fractions)
+                                            if answer_fractions else None)
         entry["cosine_mean"] = statistics.fmean(entry["cosine"])
         entry["profile_magnitude_mean"] = statistics.fmean(entry["profile_magnitude"])
         entry["answer_magnitude_mean"] = statistics.fmean(entry["answer_magnitude"])
@@ -217,7 +237,7 @@ def _summarize(cases):
         entry["matched_truth_residual"] = statistics.fmean(entry["matched_truth"])
         for name in ("errors", "latency", "truth_dip_fraction", "answer_dip_fraction", "cosine",
                      "profile_magnitude", "answer_magnitude", "plain_truth", "matched_truth"):
-            entry[name] = [round(value, 10) for value in entry[name]]
+            entry[name] = [None if value is None else round(value, 10) for value in entry[name]]
     blind = [case["control_errors_cells"] for case in cases]
     return {
         "cases": len(cases),
@@ -260,6 +280,9 @@ def _summarize(cases):
             "mean": round(statistics.fmean(case["search_latency_seconds"] for case in cases), 6),
             "max": round(max(case["search_latency_seconds"] for case in cases), 6),
         },
+        "phase_seconds": {
+            name: round(statistics.fmean(case[f"{name}_latency_seconds"] for case in cases), 6)
+            for name in ("search", "truth_profile", "answer_profile", "control")},
         "warps": {"search": cases[0]["warps"], "profile_mean":
                   round(statistics.fmean(case["profile_evaluations"] for case in cases), 2),
                   "total_mean": round(statistics.fmean(case["warps"] + case["profile_evaluations"]
@@ -273,10 +296,10 @@ def _summarize(cases):
             "answer_extent_cells": cases[0]["answer_profile"]["extent_cells"],
             "truth_edge_cases": sum(1 for case in cases if case["truth_profile"]["edge"]),
             "answer_edge_cases": sum(1 for case in cases if case["answer_profile"]["edge"]),
-            "truth_dip_fraction_mean": statistics.fmean(case["truth_dip_fraction"]
-                                                        for case in cases),
-            "answer_dip_fraction_mean": statistics.fmean(case["answer_dip_fraction"]
-                                                         for case in cases),
+            "truth_dip_fraction_mean": _mean_defined(cases, "truth_dip_fraction"),
+            "answer_dip_fraction_mean": _mean_defined(cases, "answer_dip_fraction"),
+            "dip_fraction_undefined_cases": sum(1 for case in cases
+                                                if case["truth_dip_fraction"] is None),
         },
         "control": {
             "cases_under_bar": sum(1 for case in cases
@@ -335,19 +358,25 @@ def _run_case(item):
 
     reader = TerminalObjective(case.frame.image, template)
     truth_params = implied_parameters(truth_px, dtype=torch.float32)
+    truth_started = time.perf_counter()
     truth_profile = profile(reader, *truth_params, **TRUTH_PROFILE)
+    truth_latency = time.perf_counter() - truth_started
     answer_params = result["parameters"]
     answer_centre = torch.tensor(answer_params["centre"], dtype=torch.float32)
+    answer_started = time.perf_counter()
     answer_profile = profile(reader, answer_centre,
                              torch.tensor(float(answer_params["rotation_radians"])),
                              torch.tensor(float(answer_params["pixels_per_cell_u"])),
                              torch.tensor(float(answer_params["pixels_per_cell_v"])),
                              **ANSWER_PROFILE)
+    answer_latency = time.perf_counter() - answer_started
     latency = time.perf_counter() - started
     profile_evaluations = reader.evaluations
 
+    blind_started = time.perf_counter()
     blind_template = template.mean(dim=(2, 3), keepdim=True).expand_as(template).contiguous()
     blind = search(case.frame.image, start_px, blind_template)
+    control_latency = time.perf_counter() - blind_started
 
     matched_truth, gain, bias = matched_residual(case.frame.image, template, truth_px)
     matched_start, _, _ = matched_residual(case.frame.image, template, start_px)
@@ -402,6 +431,9 @@ def _run_case(item):
         "control_warps": blind["warps"],
         "profile_evaluations": profile_evaluations,
         "search_latency_seconds": round(search_latency, 6),
+        "truth_profile_latency_seconds": round(truth_latency, 6),
+        "answer_profile_latency_seconds": round(answer_latency, 6),
+        "control_latency_seconds": round(control_latency, 6),
         "latency_seconds": round(latency, 6),
     }
 
