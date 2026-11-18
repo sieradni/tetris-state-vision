@@ -1,5 +1,57 @@
 # Contributor handoff — 2026-11-18
 
+## The roughness reading is not the wall either (EXP-008, 2026-11-18)
+
+EXP-008 ran the instrument EXP-007 named, in two parts kept apart: a **search-free path reading**
+(the residual along `41` declared samples from the start's implied parameters to the truth's) and a
+**blur-continuation search** (the same family, seeds, sieve, pyramid, box, template rule and start,
+with the softening now a declared per-level schedule `1.0, 0.5, 0.25, 0.125` cell whose finest level
+is exactly EXP-007's fixed `1.0` canonical pixel, so the terminal objective is unchanged). Both
+predictors were pre-registered and both are unmet.
+
+- **`continuation-stalls`.** Mean `0.507` cell, p95 `1.576`, max `1.709`, `19/32` cases inside
+  `0.25` (`17/32` inside `0.10`), `32/32` improving on the `2.508` start, geometry-blind control
+  clean (`0/32`, `5.244` cells mean), truth in the family `32/32`, no case on a box wall. Per client:
+  `mobile_dark` `0.027` (`10/10`), `custom_same` `0.060` (`9/10`, against EXP-006's `0.242` and
+  EXP-007's `0.073`), `handheld_1bit` `1.281` (`0/12`, against `1.750` and `1.974`). Receipt
+  [exp008-blur-continuation.json](exp008-blur-continuation.json), narrative
+  [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md), instrument
+  `src/tetris_vision/blur_continuation.py`, contracts `tests/test_blur_continuation.py` and
+  `tests/test_exp008_receipt.py`.
+- **P1 is unmet: the failing client's path to the truth is monotone.** Its mean interior minima are
+  `2.42` (bar `3`), its mean barrier is `1.0032` (bar `1.05`, i.e. `0.3%` of the gap), and the truth
+  is the path minimum in `12/12` cases (bar: at most half). The straight line to the answer is not
+  rough on the client that fails, so roughness is **retired as the explanation** before a search is
+  blamed for it - the decision branch the card named in advance.
+- **P2 is unmet: the continuation does not move the client.** `0/12` inside `0.25` against the
+  predicted `>= 8`, every case `1.03`-`1.36` cells out; the mean improves `1.750` -> `1.281` (`27%`),
+  which is real and still nowhere near the bar.
+- **It is a genuine improvement elsewhere:** pooled mean `0.769` -> `0.507`, p95 `3.688` -> `1.576`,
+  `custom_same` `0.073` -> `0.060` with p95 `0.200`, no client made worse.
+- **Cost, reported separately, does not bind on this run:** `1,140` warps per case, latency mean
+  `3.460` s (`3.410` median, `3.654` p95, `4.310` max) against the `5.0` s bar, `264.8` s wall,
+  `466,403,328` B peak commit (`445` MiB against `1.5` GiB). The card expected more per-step cost
+  than EXP-006; measured, this is cheaper (`3.460` s against `5.201` s and EXP-007's `6.968` s), so
+  no cheaper comparison is proposed and no bar moved.
+- **Post-hoc, outside the verdict:** all `32/32` cases end with a worse objective value than the
+  truth's (`1-bit` `5.13x`, mobile `2.51x`, custom-skin `1.25x`), and the `1-bit` answers are
+  consistent (`1.03`-`1.36` cells, within-case corner spread `0.65`) - a displaced answer, not a
+  scattered one. The descent does not reach a better point the objective demonstrably contains.
+
+What follows from it:
+
+- **Registration is still unsolved and EXP-002 stays unstarted;** three mechanisms have now failed on
+  this client and four candidate causes are excluded by measurement (the family's width, the template
+  mismatch, path roughness - and the objective's global separation from EXP-007). No learned
+  renderer is commissioned.
+- **The next declared question is the terminal objective's own minimum, not the search's path:** a
+  declared sub-cell profile of the terminal objective around the *found* answer and around the truth
+  on this draw, stated before the run and reported outside the verdict, separates "the descent is
+  lost" from "this objective's minimum is not at the truth". Named here and not started.
+- **Defects closed in this pass:** V-204 (the receipt's per-client blocks omitted the roughness means
+  its predictors read; the declared run was re-executed and its `32/32` per-case geometry is
+  identical) and V-205 (a contract compared an unrounded median to its six-decimal publication).
+
 ## The template mismatch is not the 1-bit wall (EXP-007, 2026-11-18)
 
 EXP-007 ran the instrument EXP-006 named: the same five-parameter family, nine declared seeds,

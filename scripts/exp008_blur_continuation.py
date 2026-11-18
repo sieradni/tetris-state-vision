@@ -196,6 +196,13 @@ def _summarize(cases):
                                        if case["client"] == client and
                                        statistics.fmean(case["final_errors_cells"]) <= BAR_MEAN)
         entry["mean_latency_seconds"] = round(statistics.fmean(entry["latency"]), 6)
+        # The declared roughness statistics, per client, so the predictors recompute from the
+        # receipt's own per-client blocks (V-204: they were only computed for the predictors).
+        barriers = [value for value in entry["barriers"] if value is not None]
+        entry["minima_mean"] = statistics.fmean(entry["minima"])
+        entry["barrier_cases"] = len(barriers)
+        entry["barrier_mean"] = statistics.fmean(barriers) if barriers else None
+        entry["truth_minimum_fraction"] = sum(entry["truth_minimum"]) / entry["cases"]
         entry["plain_truth_residual"] = statistics.fmean(entry["plain_truth"])
         entry["matched_truth_residual"] = statistics.fmean(entry["matched_truth"])
         entry["errors"] = [round(value, 10) for value in entry["errors"]]

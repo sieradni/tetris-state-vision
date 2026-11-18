@@ -321,6 +321,28 @@ and the next admissible instrument is a declared roughness/barrier reading plus 
 on the same draw. Receipt [exp007-template-mismatch.json](exp007-template-mismatch.json); narrative
 [EXP007_TEMPLATE_MISMATCH.md](EXP007_TEMPLATE_MISMATCH.md).
 
+**EXP-008 result (2026-11-18, the roughness explanation excluded).** The instrument EXP-007 named was
+run in two parts: a search-free path reading (`41` declared samples from the start's implied
+parameters to the truth's) and a blur-continuation search on the same family, seeds, sieve, pyramid,
+box and start, with the softening declared per level (`1.0, 0.5, 0.25, 0.125` cell) and its finest
+level exactly EXP-007's fixed sigma, so the terminal objective is unchanged. Both pre-registered
+predictors are unmet. The aliased client's path to the truth is **monotone**: mean barrier `1.0032`
+(bar `1.05`), interior minima `2.42` (bar `3`), truth the path minimum `12/12` (bar: at most half),
+against mobile's `0` minima and `1.000` - so the straight line to the answer is not rough on the
+client that fails, and roughness is retired as the explanation before a search is blamed for it. The
+continuation still leaves that client `0/12` inside `0.25`, its mean improving `1.974` -> `1.281`,
+while it genuinely helps elsewhere: pooled mean `0.769` -> `0.507`, p95 `3.688` -> `1.576`,
+`custom_same` `0.073` -> `0.060` (`9/10`) and mobile `10/10`. The reading is
+`continuation-stalls` (mean `0.507` cell, p95 `1.576`, `19/32` inside `0.25`, control clean `0/32`).
+Cost is reported separately and does **not** bind on this run - `3.460` s mean latency against the
+`5.0` s bar, `264.8` s wall, `445` MiB against `1.5` GiB, `1,140` warps per case - which is cheaper
+than EXP-006's `5.201` s, so no cheaper comparison is proposed. Post-hoc and outside the verdict,
+all `32/32` cases end at a worse objective value than the truth's (`1-bit` `5.13x`) and the `1-bit`
+answers are a consistent displacement (`1.03`-`1.36` cells, corner spread `0.65`), so the next
+admissible instrument is a declared sub-cell profile of the terminal objective around the *found*
+answer and around the truth on this draw. Receipt [exp008-blur-continuation.json](exp008-blur-continuation.json);
+narrative [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
+
 ### Candidate D — test-time adaptation on the 166 unlabelled captures
 
 **Mechanism.** Adapt a synthetic-trained reader at test time with entropy minimization (Wang et
@@ -353,10 +375,10 @@ worth adapting.
 |---|---|---|---|---|
 | information added | appearance coverage only | geometry factored out; per-cell sampling | pixel-level verification of a discrete state | unlabelled real-domain statistics |
 | generalization argument | weak: inside the randomized support only | **strong: corners are a client invariant** | medium: renderer must generalize to the client | weak alone, useful as a transfer layer |
-| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training; family search `0.735` mean cells, `18/32` inside `0.25`, `mobile_dark` `10/10` but `1-bit` `0/12`; matched-appearance `0.769` mean, `19/32` inside, `1-bit` still `0/12` with the mismatch excluded | none yet |
+| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training; family search `0.735` mean cells, `18/32` inside `0.25`, `mobile_dark` `10/10` but `1-bit` `0/12`; matched-appearance `0.769` mean, `19/32` inside, `1-bit` still `0/12` with the mismatch excluded; blur-continuation `0.507` mean, `19/32` inside, `1-bit` `1.281`/`0/12` with the path to the truth monotone (`1.0032` barrier) | none yet |
 | cost | medium | medium | high at inference | low |
 | first kill signal | held-out exact boards | corner error on P1 | oracle-start recovery | synthetic forgetting |
-| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`); the five-parameter family beats eight corners but misses on the aliased client (`0/12`), whose template-mismatch explanation is now excluded | defer until a reader exists |
+| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`); the five-parameter family beats eight corners but misses on the aliased client (`0/12`), whose template-mismatch explanation is now excluded, and whose path-roughness explanation is excluded too (`0/12` at `1.281` mean under a declared blur-continuation whose path to the truth is monotone) | defer until a reader exists |
 
 ## 5. Verdict
 
@@ -390,6 +412,20 @@ worth adapting.
   compensation stays as a per-client appearance component (`custom_same` `0.242` -> `0.073`), and
   the next admissible instrument is a declared roughness/barrier reading plus a blur-continuation
   on the same draw, not another search schedule.
+- **Path roughness is not the wall either, and the objective's own minimum is the next question.**
+  EXP-008 mustered the continuation EXP-007 named and both predictors failed: on the client that
+  fails, the straight line from the start to the truth descends everywhere (mean barrier `1.0032`,
+  minima `2.42`, truth the path minimum `12/12`), while the blur-continued objective still leaves
+  `0/12` cases inside the bar (`1.281` mean against `1.750` and `1.974`). The continuation is kept as
+  the family search's descent schedule - pooled `0.769` -> `0.507` mean, p95 `3.688` -> `1.576`, no
+  client worse, `3.460` s per case and so cheaper than EXP-006's `5.201` s - but it changes no
+  verdict. With the family's width, the template mismatch, the objective's global separation and now
+  path roughness all excluded by measurement, the next admissible instrument is a declared sub-cell
+  profile of the terminal objective around the *found* answer and around the truth on this draw: it
+  separates "the descent is lost" from "this objective's minimum is not at the truth", which is the
+  last explanation standing before the objective itself is the wall. It is named here and not
+  started; registration stays unsolved, EXP-002 stays unstarted and no learned renderer is
+  commissioned.
 - **C's cheap instrument passed, so pursue C as a component, not as the reader.** EXP-003 restored
   `42/42` perturbed sites with AUC `1.000` at `0.857` s per capture from an oracle start, so the
   exact renderer can rank and recover discrete state on unseen clients and C becomes the refiner and

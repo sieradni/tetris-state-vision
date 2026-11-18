@@ -408,6 +408,15 @@ blur-continuation, named here and not started. Receipt
 [exp007-template-mismatch.json](exp007-template-mismatch.json); narrative
 [EXP007_TEMPLATE_MISMATCH.md](EXP007_TEMPLATE_MISMATCH.md).
 
+**Post-result pointer (2026-11-18, added after EXP-008's receipt; no bar, metric or reading above
+changed).** That question has now been measured, and the answer is negative: EXP-008 reads
+`continuation-stalls` with **both** of its roughness predictors unmet - the 1-bit start-to-truth path
+is monotone to three thousandths (mean barrier `1.0032`, interior minima `2.42`, truth its path
+minimum `12/12`) and the blur-continued objective still leaves that client `0/12` inside `0.25`, its
+mean improving only `1.974` -> `1.281`. The roughness this card named as the surviving explanation is
+**not** what blocks the client either. Receipt [exp008-blur-continuation.json](exp008-blur-continuation.json);
+narrative [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
+
 ## EXP-008 - objective roughness and blur-continuation on the aliased client
 
 - Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
@@ -499,6 +508,42 @@ Recorded before the 32-case run; it moves no bar, no predictor, no case and no s
 4. **What the path reading is and is not.** It is defined through the truth's parameters, so it
    measures the objective and says nothing about whether a search could localise the board; no
    search, seed, bar or predictor reads it.
+
+### Result (2026-11-18, `continuation-stalls`)
+
+Read on the same 32-case draw at the declared bars; latency and memory are reported separately.
+
+| Client | Cases | Mean | p95 | Inside `0.25` | Path minima | Path barrier | Truth is path min | EXP-006 / EXP-007 mean |
+|---|---|---|---|---|---|---|---|---|
+| `heldout_mobile_dark` | 10 | 0.027 | 0.081 | 10/10 | 0.0 | 1.000 | 10/10 | 0.011 / 0.020 |
+| `heldout_custom_same` | 10 | 0.060 | 0.200 | 9/10 | 0.1 | 1.002 | 10/10 | 0.242 / 0.073 |
+| `heldout_handheld_1bit` | 12 | **1.281** | 1.633 | **0/12** | 2.42 | **1.003** | **12/12** | 1.750 / 1.974 |
+| **pooled** | **32** | **0.507** | **1.576** | **19/32** | 0.94 | 1.001 | **32/32** | 0.735 / 0.769 |
+
+- The card does not pass: mean `0.507` against the `0.25` bar, p95 `1.576` against `0.40`, `19/32`
+  inside `0.25` against the required `29` (`17/32` inside `0.10`), max `1.709`. `32/32` improve on the
+  `2.508` start, the truth is in the family `32/32`, no case ends on a box wall, and the
+  geometry-blind control is clean (`0/32`, `5.244` cells mean).
+- **P1 not met.** The aliased client's path is nearly monotone: minima `2.42` (bar `3`), barrier
+  **`1.0032`** (bar `1.05`), truth the path's minimum `12/12` (bar: at most half). Mobile reads `0`
+  minima and `1.000`. The straight line to the truth is not rough on the client that fails.
+- **P2 not met.** `0/12` inside `0.25` against the predicted `>= 8`; mean `1.281` against `1.750`
+  (EXP-006) and `1.974` (EXP-007) - a real `27%` gain, every case still `1.03`-`1.36` cells out.
+- The continuation does help elsewhere: `custom_same` `0.073` -> `0.060` (`9/10`, p95 `0.200`),
+  pooled mean `0.769` -> `0.507` and p95 `3.688` -> `1.576`, no client made worse.
+- Cost, reported separately and **not binding on this run**: `1,140` warps per case, latency mean
+  `3.460` s (`3.410` median, `3.654` p95, `4.310` max) against the `5.0` s bar, `264.8` s wall,
+  `466,403,328` B peak commit (`445` MiB against `1.5` GiB). The declared expectation that this
+  instrument would cost more per step than EXP-006's was wrong on the measured run (`3.460` s against
+  `5.201` s), so no cheaper comparison is proposed and no bar is re-scored.
+- **Next instrument (2026-11-18): the terminal objective's own minimum, not the search's path.** All
+  `32/32` cases end with a worse objective value than the truth's (`1-bit` `5.13x`, mobile `2.51x`,
+  custom-skin `1.25x`; post-hoc, outside the verdict), so the separating measurement is a declared
+  sub-cell profile of the terminal objective around the found answer and around the truth on this
+  draw. Registration stays unsolved, EXP-002 stays unstarted, no learned renderer is commissioned,
+  and that instrument is named here and not started. Receipt
+  [exp008-blur-continuation.json](exp008-blur-continuation.json); narrative
+  [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
