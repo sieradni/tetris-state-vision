@@ -201,7 +201,7 @@ def _summarize(cases):
         entry = per_client.setdefault(case["client"], {
             "cases": 0, "escaped": [], "baseline": [], "latency": [], "barrier_ratio": [],
             "separation": [], "escape_distance": [], "answer_distance": [], "improved": 0,
-            "towards": 0, "crossed": 0, "escape_cases_at_bar": 0, "barrier_cases": 0,
+            "towards": 0, "crossed_cases": 0, "escape_cases_at_bar": 0, "barrier_cases": 0,
             "control": []})
         entry["cases"] += 1
         entry["escaped"].extend(case["escaped_errors_cells"])
@@ -210,7 +210,7 @@ def _summarize(cases):
         entry["control"].extend(case["control_errors_cells"])
         entry["improved"] += int(case["escape"]["improved"])
         entry["towards"] += int(case["escape"]["towards_truth"])
-        entry["crossed"] += int(bool(case["escape"]["crossed_crest"]))
+        entry["crossed_cases"] += int(bool(case["escape"]["crossed_crest"]))
         entry["escape_cases_at_bar"] += int(
             statistics.fmean(case["escaped_errors_cells"]) <= BAR_MEAN and
             case["escape"]["improved"])

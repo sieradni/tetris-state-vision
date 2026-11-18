@@ -79,6 +79,26 @@ class CrossingTests(unittest.TestCase):
         self.assertGreaterEqual(reading["evaluations"], 17)
 
 
+def _row(client, escaped, *, crossed=False, improved=True, ratio=1.0):
+    """A case row with exactly the fields the summary and the predictors read (V-210)."""
+    return {
+        "client": client,
+        "escaped_errors_cells": [escaped] * 4,
+        "answer_errors_cells": [1.0] * 4,
+        "control_errors_cells": [2.0] * 4,
+        "latency_seconds": 2.0,
+        "line_latency_seconds": 0.5,
+        "escape_latency_seconds": 0.5,
+        "control_latency_seconds": 0.5,
+        "evaluations": 100,
+        "fidelity_deviation_cells": 0.0,
+        "escape": {"improved": improved, "towards_truth": True, "crossed_crest": crossed,
+                    "escaped_distance_cells": 0.5, "answer_distance_cells": 1.0},
+        "line": {"barrier_ratio": ratio, "boundary_separation_cells": 1.0,
+                  "interior_minima": 1, "truth_is_line_minimum": True},
+    }
+
+
 class HarnessTests(unittest.TestCase):
     def test_the_harness_imports_the_names_it_uses(self):
         import importlib
@@ -135,6 +155,25 @@ class HarnessTests(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             harness.predictions({"per_client": {}, "fidelity": {"max_deviation_cells": 0.0}})
+
+    def test_the_summary_block_carries_every_key_the_predictors_read(self):
+        # V-210: the per-client block published `crossed` while the predictor read `crossed_cases`,
+        # so the mismatch only surfaced when the receipt was written. This builds the summary the
+        # harness builds and requires the predictor to consume it unchanged.
+        import exp011_stronger_escape as harness
+
+        cases = [_row(harness.ALIASED_CLIENT, 0.2, crossed=True) for _ in range(8)]
+        cases.append(_row(harness.RESOLVING_CLIENT, 0.02))
+        summary = harness._summarize(cases)
+        alias = summary["per_client"][harness.ALIASED_CLIENT]
+        self.assertEqual(alias["crossed_cases"], 8)
+        self.assertEqual(alias["escape_cases_at_bar"], 8)
+        predicted = harness.predictions(summary)
+        self.assertEqual(predicted["crest_cases"], alias["crossed_cases"])
+        self.assertEqual(predicted["explanation"], "ridge-crossing-supported")
+        self.assertIn(harness.verdict(summary)["reading"],
+                      {"basin-escape2-recovers", "basin-escape2-crosses-short",
+                       "basin-escape2-stalls", "basin-escape2-overshoots"})
 
 
 if __name__ == "__main__":

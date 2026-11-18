@@ -611,6 +611,19 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   proxy** for a ridge, and this is **one draw and one escape family** - so a miss bounds this budget
   and this ring, not the space of escapes.
 
+### Pre-run amendment (2026-11-18, before any EXP-011 receipt existed)
+
+- The first launch (`runs/exp011-r1-job.json`) completed all `32` cases in `163.7` s and then died
+  writing the receipt: `KeyError: 'crossed_cases'`, because the per-client block published the crest
+  count as `crossed` while `predictions` read `crossed_cases`. **No receipt exists from it**, so this
+  card's receipt is a fresh run - and the re-run is compared case by case against the first launch's
+  log lines (answer, escaped, control, crest, fidelity deviation) to prove the fix changed no
+  measurement.
+- The fix is the key itself plus the contract that would have caught it:
+  `tests/test_stronger_escape.py::test_the_summary_block_carries_every_key_the_predictors_read`
+  runs the harness's own summary through `predictions` and `verdict` (V-210 in `docs/BUG_LOG.md`). No
+  bar, predictor, ring, seed or committed answer changed.
+
 ## EXP-010 - does a modest escape from the committed answer reach the truth's basin?
 
 - Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,

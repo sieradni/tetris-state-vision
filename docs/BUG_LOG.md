@@ -31,7 +31,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
 | evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124, V-201, V-204 (23) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
-| tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208, V-209 (7) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
+| tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208, V-209, V-210 (8) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200 (2) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
@@ -4211,3 +4211,27 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   or committed answer changed; no case was measured before the fix.
 - Green run: `tests/test_basin_escape.py`, 14 tests OK; the third launch
   `runs/exp010-r3-job.json` is the one reported in the EXP-010 receipt.
+
+## V-210 - CLOSED: the EXP-011 summary published `crossed` while its predictor read `crossed_cases`
+
+- Symptom: the first EXP-011 launch computed all `32` cases in `163.7` s and then died writing the
+  receipt with `KeyError: 'crossed_cases'` inside `predictions`. The log holds the per-case lines and
+  the job receipt records `failed` / exit `1`; no receipt was written.
+- Root cause: `_summarize` initialised and incremented the per-client crest count as `crossed`, while
+  `predictions` read `alias["crossed_cases"]`. Both names described the same number, the top-level
+  summary used `crossed_cases`, and nothing checked that the per-client block carried the key the
+  predictor consumed - so the mismatch surfaced only at publication, after the whole measurement.
+- Detection class: tooling-harness. Instrument: the run's own failure, then
+  `tests/test_stronger_escape.py::test_the_summary_block_carries_every_key_the_predictors_read`,
+  which builds a summary through the harness's own `_summarize` and requires `predictions` and
+  `verdict` to consume it unchanged.
+- Prevention: the per-client key is `crossed_cases`, the same name the predictor and the top-level
+  summary use, and the new contract runs the harness's summary-to-predictor path in the suite. A
+  second contract in `tests/test_exp011_receipt.py` re-derives that key from the raw rows, so the
+  receipt cannot publish a number the predictor does not read.
+- Change: `scripts/exp011_stronger_escape.py` (one key, two sites), `tests/test_stronger_escape.py`
+  (new contract), `tests/test_exp011_receipt.py`, card pre-run amendment. No bar, predictor, ring,
+  seed or committed answer changed. The declared run was relaunched as `runs/exp011-r2-job.json` and
+  its per-case answer, escaped and fidelity readings are identical to the first launch's log lines.
+- Green run: `tests/test_stronger_escape.py`, 11 tests OK; `runs/exp011-r2-job.json` `passed` is the
+  run the EXP-011 receipt reports.
