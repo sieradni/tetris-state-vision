@@ -1,4 +1,47 @@
-# Contributor handoff — 2026-11-17
+# Contributor handoff — 2026-11-18
+
+## The family search solves the easy client and fails the aliased one (EXP-006, 2026-11-18)
+
+EXP-006 ran the stiffer search EXP-005 asked for: five numbers (centre, rotation, pixels per cell in
+`u` and in `v`) instead of eight free corners, sieved from nine declared seeds and descended on
+declared `16 -> 8 -> 4 -> 1` pyramid levels under EXP-003's residual, on the same 32-case draw.
+
+- **The truth is in the family (`32/32`), the geometry-blind control is clean (`0/32`), and the
+  search still misses the bar:** mean `0.735` cell, p95 `2.797`, max `4.788`, `18/32` cases inside
+  `0.25`, `16/32` inside `0.10`, `30/32` improving on the `2.508` start, no case on a declared box
+  wall. Reading `family-stalls`. Receipt [exp006-family-search.json](exp006-family-search.json),
+  narrative [EXP006_FAMILY_SEARCH.md](EXP006_FAMILY_SEARCH.md), instrument
+  `src/tetris_vision/family_search.py`, contracts `tests/test_family_search.py` and
+  `tests/test_exp006_receipt.py`.
+- **Five parameters beat eight free corners on every statistic** (`2.364` -> `0.735` cells mean,
+  `0/32` -> `18/32` cases inside the bar), so the family's width was not the problem - and the pooled
+  mean hides a per-client split: `heldout_mobile_dark` is effectively exact (`0.011`, `10/10`),
+  `heldout_custom_same` reaches `8/10`, `heldout_handheld_1bit` fails `0/12` (`0.905`-`3.49` cells
+  out) even though the objective improves on the start by a factor of two.
+- **The measured cause is the aliased client's template mismatch, not the information.** A post-hoc
+  diagnostic (no verdict; `runs/exp006-diag-curvature.py` -> `runs/exp006-curvature.json`) puts the
+  `1-bit` client's residual at the *correct* geometry at `0.020441` against `mobile_dark`'s
+  `0.001412` (`14.5x`), so a `0.1`-cell step is worth `0.78` of that client's own independent-template
+  mismatch where it is worth `8.9` on mobile. The residual is not flat at the truth on any client.
+- **Cost is at its declared edge:** `443.1` s wall, `448,278,528` B peak commit (`428` MiB against the
+  `1.5` GiB ceiling), `1,140` warps per case, `5.201` s mean latency against the `5.0` s bar -
+  reported separately as `cost_bound: false` rather than folded into the accuracy reading.
+
+What follows from it:
+
+- **Registration is still unsolved and EXP-002 stays unstarted.** No learned renderer is commissioned:
+  the renderer's own residual separates the truth by a factor of five and its failure here is
+  per-client and measured.
+- **The next declared question is the template mismatch on the aliased clients** - a multi-scale or
+  smoothed residual, or an independent redraw per hypothesis (which EXP-003 already required before
+  any claim rests on those clients) - re-read on this 32-case draw with these bars. It is named here
+  and not started.
+- **V-201 is closed:** the first EXP-006 receipt published `bounded_job.elapsed_seconds` as
+  `-1794941523.4` because the harness mixed `time.time()` with `time.monotonic()`; the harness now
+  records one clock and the receipt contract asserts the duration is positive and under its wall cap.
+  **V-202 is closed:** the new family fixture measured geometry through its own float32 homography
+  and called `1.5e-5` px of construction noise a family violation; it now builds the truth from the
+  five exact parameters and tests the raster path's agreement separately.
 
 ## The residual sees registration; local search cannot take it (EXP-005, 2026-11-17)
 

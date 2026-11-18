@@ -1,0 +1,5711 @@
+{
+  "bounded_job": {
+    "elapsed_seconds": 438.470437,
+    "memory_ceiling_bytes": 1610612736,
+    "receipt": "docs/exp006-family-search.json",
+    "wall_ceiling_seconds": 1500.0,
+    "work_items": 32
+  },
+  "cases": [
+    {
+      "archetype": "sparse",
+      "blind_residual": 0.01639055647,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 14,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        7.9292321205,
+        8.3484830856,
+        3.8329741955,
+        4.7390599251
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 14.0,
+      "final_errors_cells": [
+        0.0274987761,
+        0.0054891072,
+        0.1049036756,
+        0.1075893268
+      ],
+      "final_residual": 0.031553976238,
+      "group_index": 0,
+      "image_size": [
+        160,
+        426
+      ],
+      "latency_seconds": 10.072332,
+      "parameters": {
+        "centre": [
+          83.39339447021484,
+          217.4268035888672
+        ],
+        "pixels_per_cell_u": 14.59245777130127,
+        "pixels_per_cell_v": 13.383013725280762,
+        "rotation_radians": -0.017051158472895622,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261026-v1-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.0341867432,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.035397522151,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.035399194807,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.03545229882,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.035697679967,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036100756377,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036283310503,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040464773774,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.049500465393,
+          "scale_factor": 1.0
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311367512,
+        2.476252079,
+        2.4762527943,
+        2.5311348438
+      ],
+      "start_residual": 0.078813612461,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.048322558403,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.043065559119,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.042108543217,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.0395591259,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.034077294171,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.032486438751,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.048214469105,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.043141957372,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.042036026716,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.039382152259,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.034173522145,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.031656622887,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.027774546295,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "overhang",
+      "blind_residual": 0.022533334792,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 13,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        10.0059366226,
+        9.1139631271,
+        6.1462831497,
+        3.6144218445
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 13.0,
+      "final_errors_cells": [
+        0.0049128607,
+        0.0170128755,
+        0.0231456831,
+        0.0223054755
+      ],
+      "final_residual": 0.005406793673,
+      "group_index": 3,
+      "image_size": [
+        165,
+        403
+      ],
+      "latency_seconds": 5.763302,
+      "parameters": {
+        "centre": [
+          70.91939544677734,
+          201.91331481933594
+        ],
+        "pixels_per_cell_u": 13.007681846618652,
+        "pixels_per_cell_v": 13.00063419342041,
+        "rotation_radians": -0.0013994539622217417,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261029-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.043746415526,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.049944803119,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.050414606929,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.050677910447,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.051598206162,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.05258949846,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.055899169296,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.05973264575,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.060792565346,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000009537
+      ],
+      "start_residual": 0.126328483224,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.05485765636,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.047331992537,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.03210740909,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.019166242331,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.007748231292,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.005591106601,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.054990995675,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.047668606043,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.033747997135,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.017194880173,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.006617404055,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.005686658435,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.001411028672,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "parity",
+      "blind_residual": 0.020397473127,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 14,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        5.5192527771,
+        7.0551714897,
+        4.6906962395,
+        5.5823488235
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 14.0,
+      "final_errors_cells": [
+        0.0206988119,
+        0.022023838,
+        0.0163697246,
+        0.0101211695
+      ],
+      "final_residual": 0.026771675795,
+      "group_index": 7,
+      "image_size": [
+        160,
+        452
+      ],
+      "latency_seconds": 5.161461,
+      "parameters": {
+        "centre": [
+          83.83441162109375,
+          242.12095642089844
+        ],
+        "pixels_per_cell_u": 14.565279960632324,
+        "pixels_per_cell_v": 13.481104850769043,
+        "rotation_radians": -0.01694449409842491,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261033-v0-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.03064410761,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.030862867832,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.030896257609,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.031310569495,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.031451817602,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.032231703401,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.052733939141,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.052761089057,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.053160902113,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311353207,
+        2.476252079,
+        2.4762523174,
+        2.5311367512
+      ],
+      "start_residual": 0.066752187908,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.044121220708,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.040590591729,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.039528202266,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.035837911069,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.029472280294,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.026849556714,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.044214043766,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.040646221489,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.039588678628,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.036165904254,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.029852638021,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.026831919327,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.026192389429,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "blind_residual": 0.30857437849,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        3.4317295551,
+        3.3718333244,
+        4.2145643234,
+        8.4991779327
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        1.3335971832,
+        1.9499101639,
+        1.3239228725,
+        1.9595768452
+      ],
+      "final_residual": 0.062448013574,
+      "group_index": 10,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 5.637032,
+      "parameters": {
+        "centre": [
+          124.87007904052734,
+          170.98289489746094
+        ],
+        "pixels_per_cell_u": 6.716500282287598,
+        "pixels_per_cell_v": 9.997847557067871,
+        "rotation_radians": -0.0004838583117816597,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261036-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.044502507895,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.04582510516,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.045905664563,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.046250626445,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.046524591744,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.048462446779,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.051059626043,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.051267765462,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.051588904113,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "start_residual": 0.109285190701,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.069936089218,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.067903600633,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.067545294762,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.064589560032,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.062798753381,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.062477894127,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.097183831036,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.093482635915,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.091563597322,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.088229224086,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.08527007699,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.085007824004,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.021967202425,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "sparse",
+      "blind_residual": 0.328376859426,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        3.5439505577,
+        2.7486300468,
+        8.8530073166,
+        6.4524674416
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        4.7633252144,
+        2.1951642036,
+        4.7882204056,
+        2.2058742046
+      ],
+      "final_residual": 0.08474893868,
+      "group_index": 14,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 5.486303,
+      "parameters": {
+        "centre": [
+          141.48605346679688,
+          180.5298309326172
+        ],
+        "pixels_per_cell_u": 3.3374087810516357,
+        "pixels_per_cell_v": 9.972766876220703,
+        "rotation_radians": 0.000718328170478344,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261040-v1-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.042406331748,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.042792655528,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.043855458498,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.044192537665,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.044197201729,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.044362328947,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.048876434565,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.049645449966,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.054089233279,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "start_residual": 0.110504046082,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.099900051951,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.09953314811,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.099029369652,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.098759323359,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.098272435367,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.097143873572,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.096785277128,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.091426230967,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.089253462851,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.08628462255,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.084989354014,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.084784738719,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.022660695016,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "combo",
+      "blind_residual": 0.306392431259,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        3.2287683487,
+        5.0731253624,
+        4.9798612595,
+        6.3378491402
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        0.9735782146,
+        0.6937513351,
+        1.4893494844,
+        1.3031170368
+      ],
+      "final_residual": 0.086062662303,
+      "group_index": 17,
+      "image_size": [
+        204,
+        317
+      ],
+      "latency_seconds": 5.932085,
+      "parameters": {
+        "centre": [
+          146.46034240722656,
+          200.95835876464844
+        ],
+        "pixels_per_cell_u": 11.459981918334961,
+        "pixels_per_cell_v": 11.639362335205078,
+        "rotation_radians": 0.008945113979279995,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261043-v1-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.032058659941,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.034105114639,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.03560283035,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.035998985171,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036011219025,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.036221712828,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.045150905848,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.046793997288,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.047940675169,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "start_residual": 0.093662001193,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.101108267903,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.093631900847,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.089623816311,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.089058980346,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.087961874902,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.086278654635,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.104185186327,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.096575908363,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.091888070107,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.089668191969,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.088808491826,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.08726156503,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.018176315352,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "parity",
+      "blind_residual": 0.312742471695,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        1.2937568426,
+        5.5610156059,
+        5.8636660576,
+        9.3263883591
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        2.0695648193,
+        0.7563512921,
+        2.3387751579,
+        1.3233882189
+      ],
+      "final_residual": 0.089986473322,
+      "group_index": 21,
+      "image_size": [
+        204,
+        317
+      ],
+      "latency_seconds": 6.344398,
+      "parameters": {
+        "centre": [
+          153.16183471679688,
+          201.52720642089844
+        ],
+        "pixels_per_cell_u": 10.234771728515625,
+        "pixels_per_cell_v": 11.59818172454834,
+        "rotation_radians": 0.00016440336185041815,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261047-v0-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.038961060345,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040287364274,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.040879786015,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.049681738019,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.049918431789,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.052658077329,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.053377620876,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.053729481995,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.05391189456,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "start_residual": 0.102804549038,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.091745838523,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.09072380513,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.090202316642,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.090159460902,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.090008489788,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.089985258877,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.090923830867,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.090611957014,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.090560555458,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.090553499758,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.090538226068,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.090535633266,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.018787324429,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "blind_residual": 0.009322938509,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        7.7796940804,
+        7.5154390335,
+        6.0438904762,
+        5.8786716461
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.0099058859,
+        0.0056404797,
+        0.0168244857,
+        0.0068458687
+      ],
+      "final_residual": 0.003106934717,
+      "group_index": 24,
+      "image_size": [
+        128,
+        363
+      ],
+      "latency_seconds": 6.163906,
+      "parameters": {
+        "centre": [
+          60.950523376464844,
+          182.03787231445312
+        ],
+        "pixels_per_cell_u": 11.016666412353516,
+        "pixels_per_cell_v": 10.995128631591797,
+        "rotation_radians": -0.00021689676214009523,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 7,
+      "sample_id": "development-30261050-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.031397223473,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.031773198396,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.032183475792,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.032440599054,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.032565116882,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.054925665259,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.055713456124,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.060222599655,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.064745493233,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "start_residual": 0.079172298312,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.033158034086,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.0268782489,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.021571259946,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.004718712531,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.004781593103,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.003407046432,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.032634850591,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.02642721124,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.019576579332,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.006283322815,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.004783471115,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.003107601311,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.001743362751,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "messy",
+      "blind_residual": 0.011366891675,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        8.1444654465,
+        7.4462823868,
+        6.31549263,
+        5.4123425484
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        0.0115285479,
+        0.0070184479,
+        0.001698932,
+        0.0132419793
+      ],
+      "final_residual": 0.002462524222,
+      "group_index": 27,
+      "image_size": [
+        128,
+        343
+      ],
+      "latency_seconds": 6.052323,
+      "parameters": {
+        "centre": [
+          56.005489349365234,
+          172.02635192871094
+        ],
+        "pixels_per_cell_u": 10.012372016906738,
+        "pixels_per_cell_v": 10.001401901245117,
+        "rotation_radians": 0.0005837506614625454,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261053-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.025855915621,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.026916952804,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.027344752103,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.027407038957,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.027745425701,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.027828514576,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.035499993712,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.058145154268,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.0596450679,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5000004768,
+        2.5
+      ],
+      "start_residual": 0.073495753109,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.030835991725,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.025151140988,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.016018971801,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.005855232943,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.003312186105,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.002592190634,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.030669135973,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.025180142373,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.014661720954,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.006169900298,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.00422812812,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.003083114279,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.001587489503,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "combo",
+      "blind_residual": 0.015664288774,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        9.3142347336,
+        7.499671936,
+        7.1296372414,
+        5.7441048622
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.0024865291,
+        0.0012993835,
+        0.0099778846,
+        0.0097404458
+      ],
+      "final_residual": 0.002216150984,
+      "group_index": 31,
+      "image_size": [
+        165,
+        363
+      ],
+      "latency_seconds": 6.171916,
+      "parameters": {
+        "centre": [
+          61.006248474121094,
+          182.0515899658203
+        ],
+        "pixels_per_cell_u": 10.995891571044922,
+        "pixels_per_cell_v": 10.994525909423828,
+        "rotation_radians": -3.638924681581557e-06,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 8,
+      "sample_id": "development-30261057-v1-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.024221645668,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.024415444583,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.024706481025,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.024869196117,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.025101331994,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.025737024844,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.0516772829,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.052276838571,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.053075324744,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.4999997616,
+        2.5000009537,
+        2.4999997616,
+        2.5000009537
+      ],
+      "start_residual": 0.062238488346,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.022825282067,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.017513204366,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.009817136452,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.003903332632,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.00333664543,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.002383800689,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.022978227586,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.017507916316,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.009786061011,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.004076372832,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.003305572085,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.002327828435,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.001741249347,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "parity",
+      "blind_residual": 0.013870405965,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        5.7730197906,
+        3.8520712852,
+        3.7422995567,
+        3.368720293
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.0124230497,
+        0.0066649141,
+        0.0033687614,
+        0.0116878217
+      ],
+      "final_residual": 0.002220694209,
+      "group_index": 35,
+      "image_size": [
+        128,
+        363
+      ],
+      "latency_seconds": 6.223692,
+      "parameters": {
+        "centre": [
+          61.02175521850586,
+          181.9743194580078
+        ],
+        "pixels_per_cell_u": 11.007800102233887,
+        "pixels_per_cell_v": 10.992950439453125,
+        "rotation_radians": 0.00043543981155380607,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261061-v0-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.016799978912,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.017073543742,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.017283184454,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.017746115103,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.01782370545,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.018342897296,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.040736880153,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040869876742,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.041086096317,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "start_residual": 0.050391204655,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.020578324795,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.013686701655,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.01147687342,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.006790902466,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.002528530778,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.002437959658,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.020426923409,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.013566145673,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.01126645878,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.00637220405,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.00279583456,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.002225781558,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.001701083733,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "dense",
+      "blind_residual": 0.319625258446,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        3.4593954086,
+        5.7158727646,
+        5.153690815,
+        6.8745985031
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        2.2876727581,
+        0.667724371,
+        2.5292758942,
+        1.174447298
+      ],
+      "final_residual": 0.083189286292,
+      "group_index": 38,
+      "image_size": [
+        194,
+        297
+      ],
+      "latency_seconds": 6.210418,
+      "parameters": {
+        "centre": [
+          143.8186492919922,
+          190.50106811523438
+        ],
+        "pixels_per_cell_u": 8.239666938781738,
+        "pixels_per_cell_v": 10.697556495666504,
+        "rotation_radians": 0.0025769383646547794,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261064-v1-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.036893121898,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.0369114317,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.039106227458,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.039317440242,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.039555467665,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040087625384,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.040997840464,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.041349247098,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.042187456042,
+          "scale_factor": 1.4
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.4999995232,
+        2.5,
+        2.5,
+        2.4999992847
+      ],
+      "start_residual": 0.099407598376,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.087763786316,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.087410226464,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.087277844548,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.086883872747,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.08561129868,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.083304308355,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.087741039693,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.087377235293,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.08711630106,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.085846118629,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.083330743015,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.083248205483,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.019465006888,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "sparse",
+      "blind_residual": 0.018421871588,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 18,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        6.4306087494,
+        6.4319248199,
+        3.9223713875,
+        3.7960104942
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 17.86046511627907,
+      "final_errors_cells": [
+        0.3577927649,
+        0.2953779995,
+        2.1169893742,
+        2.1816744804
+      ],
+      "final_residual": 0.04769391194,
+      "group_index": 42,
+      "image_size": [
+        203,
+        516
+      ],
+      "latency_seconds": 5.432096,
+      "parameters": {
+        "centre": [
+          106.16268920898438,
+          278.9459533691406
+        ],
+        "pixels_per_cell_u": 18.461030960083008,
+        "pixels_per_cell_v": 15.108379364013672,
+        "rotation_radians": -0.010523012839257717,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 0.7
+      },
+      "rerender_seed_offset": 15,
+      "sample_id": "development-30261068-v1-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.03640608117,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.038524761796,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.03866847977,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.039571367204,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040518634021,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.041104696691,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.044742062688,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.050224754959,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.056996911764,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.550911665,
+        2.4955978394,
+        2.4955983162,
+        2.5509104729
+      ],
+      "start_residual": 0.078284688294,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.057522136718,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.054693564773,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.054110284895,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.054066475481,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.05385633558,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.053448595107,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.051190890372,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.048574864864,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.048274498433,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.048209849745,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.04801928252,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.047739863396,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.027507485822,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "overhang",
+      "blind_residual": 0.019475419074,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        10.4978780746,
+        9.6715869904,
+        5.1494383812,
+        4.91746521
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.0094288699,
+        0.0110724922,
+        0.0094328718,
+        0.0139036747
+      ],
+      "final_residual": 0.003392697545,
+      "group_index": 45,
+      "image_size": [
+        128,
+        363
+      ],
+      "latency_seconds": 5.295144,
+      "parameters": {
+        "centre": [
+          61.049766540527344,
+          181.9578857421875
+        ],
+        "pixels_per_cell_u": 11.00416374206543,
+        "pixels_per_cell_v": 11.008448600769043,
+        "rotation_radians": -0.00045372030581347644,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 0.7
+      },
+      "rerender_seed_offset": 9,
+      "sample_id": "development-30261071-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.038114972413,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.038364417851,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.039292927831,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.039394497871,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.040425274521,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.040507491678,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.041645426303,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.041762538254,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.083215512335,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "start_residual": 0.110860593617,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.05013967678,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.040017377585,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.029992161319,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.01091788616,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.008239031769,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.00362133584,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.049518458545,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.044910669327,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.034931924194,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.014855148271,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.007991348393,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.004396655131,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.001644335338,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "parity",
+      "blind_residual": 0.019096314907,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 15,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        7.0499053001,
+        8.214266777,
+        5.0993804932,
+        6.4497785568
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 15.0,
+      "final_errors_cells": [
+        0.0419110097,
+        0.0259302519,
+        0.0796092078,
+        0.063665241
+      ],
+      "final_residual": 0.030565850437,
+      "group_index": 49,
+      "image_size": [
+        170,
+        446
+      ],
+      "latency_seconds": 5.467438,
+      "parameters": {
+        "centre": [
+          89.16254425048828,
+          227.00613403320312
+        ],
+        "pixels_per_cell_u": 15.582386016845703,
+        "pixels_per_cell_v": 14.377821922302246,
+        "rotation_radians": -0.018947076052427292,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 4,
+      "sample_id": "development-30261075-v0-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.034396354109,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.035310298204,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.035480283201,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.035900298506,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.03593852371,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.036407738924,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037029173225,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.037229865789,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.040359884501,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311365128,
+        2.4762508869,
+        2.4762530327,
+        2.5311367512
+      ],
+      "start_residual": 0.079768672585,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.04571435228,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.041677810252,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.039991371334,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.039380773902,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.037553202361,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.033020943403,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.044664181769,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.041129793972,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.040055453777,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.038956575096,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.036833785474,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.031148927286,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.027578731999,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "blind_residual": 0.305743157864,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        6.2977924347,
+        9.0163583755,
+        2.282835722,
+        3.4830169678
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.702165246,
+        0.7071835399,
+        1.1031377316,
+        1.1083151102
+      ],
+      "final_residual": 0.062912255526,
+      "group_index": 52,
+      "image_size": [
+        194,
+        297
+      ],
+      "latency_seconds": 6.081717,
+      "parameters": {
+        "centre": [
+          132.96913146972656,
+          190.9567108154297
+        ],
+        "pixels_per_cell_u": 11.013147354125977,
+        "pixels_per_cell_v": 10.77939510345459,
+        "rotation_radians": 0.0005146620678715408,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261078-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.033838238567,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.034062247723,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.034179005772,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.038472041488,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.04099297151,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.044118799269,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.046697799116,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.046803809702,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.047001797706,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.4999995232,
+        2.5,
+        2.5,
+        2.4999992847
+      ],
+      "start_residual": 0.106494359672,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.072012975812,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.067104838789,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.064165875316,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.063007704914,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.063003517687,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.062929481268,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.072126194835,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.067260183394,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.064146399498,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.062997989357,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.063026994467,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.062932804227,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.021387174726,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "flat",
+      "blind_residual": 0.024081720039,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 18,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        6.8709945679,
+        7.5063695908,
+        4.4790272713,
+        6.1105313301
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 16.848263254113345,
+      "final_errors_cells": [
+        0.2563249469,
+        0.2199162543,
+        0.522756815,
+        0.98041749
+      ],
+      "final_residual": 0.048060584813,
+      "group_index": 56,
+      "image_size": [
+        203,
+        547
+      ],
+      "latency_seconds": 5.854758,
+      "parameters": {
+        "centre": [
+          110.8477554321289,
+          297.2027893066406
+        ],
+        "pixels_per_cell_u": 19.290847778320312,
+        "pixels_per_cell_v": 16.859594345092773,
+        "rotation_radians": 0.00994792114943266,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 6,
+      "sample_id": "development-30261082-v2-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.029153060168,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.029556805268,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.0295658838,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.029627447948,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.030804930255,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.039013590664,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.045401379466,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.046215031296,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.046449072659,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.7041642666,
+        2.6455280781,
+        2.6455273628,
+        2.7041642666
+      ],
+      "start_residual": 0.063508294523,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.054878309369,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.052998084575,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.052102696151,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.051182746887,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.051094152033,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.050345014781,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.054865848273,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.052895374596,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.052366741002,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.051219806075,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.050459276885,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.048060622066,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.025951111689,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "tspin",
+      "blind_residual": 0.286656558514,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        2.4567182064,
+        2.1324949265,
+        8.2869873047,
+        9.052192688
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        1.1021139622,
+        0.6434460282,
+        1.7296397686,
+        1.4783941507
+      ],
+      "final_residual": 0.093556545675,
+      "group_index": 60,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 5.394229,
+      "parameters": {
+        "centre": [
+          136.64077758789062,
+          177.9893341064453
+        ],
+        "pixels_per_cell_u": 9.540797233581543,
+        "pixels_per_cell_v": 9.356900215148926,
+        "rotation_radians": -0.000730628555174917,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261086-v0-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.039977222681,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.042156390846,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.04244459793,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.044894564897,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.046727318317,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.048392869532,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.048995226622,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.049158744514,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.04934586212,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "start_residual": 0.110251262784,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.099375724792,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.097068719566,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.095785453916,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.094130344689,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.093588024378,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.093544706702,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.099420875311,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.097307659686,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.096192330122,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.094002753496,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.093763314188,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.09360704571,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.021809149534,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "cheese",
+      "blind_residual": 0.017999103293,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 14,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        8.5329275131,
+        6.3602967262,
+        6.3486533165,
+        4.4661130905
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 14.0,
+      "final_errors_cells": [
+        0.0284365881,
+        0.0308808777,
+        0.0059608603,
+        0.0141355768
+      ],
+      "final_residual": 0.026949526742,
+      "group_index": 63,
+      "image_size": [
+        160,
+        426
+      ],
+      "latency_seconds": 5.685377,
+      "parameters": {
+        "centre": [
+          83.35445404052734,
+          216.54490661621094
+        ],
+        "pixels_per_cell_u": 14.545506477355957,
+        "pixels_per_cell_v": 13.446266174316406,
+        "rotation_radians": -0.017105162143707275,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 5,
+      "sample_id": "development-30261089-v1-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.032306101173,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.034258592874,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.034288808703,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.034461226314,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.034605968744,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.034824050963,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.035119030625,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.039404392242,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.040387943387,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311367512,
+        2.476252079,
+        2.4762527943,
+        2.5311348438
+      ],
+      "start_residual": 0.073961958289,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.045633066446,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.041044298559,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.039287798107,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.034255430102,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.027058934793,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.027031481266,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.045923177153,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.041463080794,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.039526164532,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.035081084818,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.027522370219,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.027160311118,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.026057066396,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "well",
+      "blind_residual": 0.019993696362,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 16,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        8.5509777069,
+        8.2717990875,
+        3.4518685341,
+        3.4871249199
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 16.0,
+      "final_errors_cells": [
+        0.0677514076,
+        0.0410460904,
+        0.2341191024,
+        0.2607898414
+      ],
+      "final_residual": 0.038561169058,
+      "group_index": 67,
+      "image_size": [
+        181,
+        498
+      ],
+      "latency_seconds": 6.272758,
+      "parameters": {
+        "centre": [
+          95.05366516113281,
+          268.4482116699219
+        ],
+        "pixels_per_cell_u": 16.65066909790039,
+        "pixels_per_cell_v": 15.146169662475586,
+        "rotation_radians": -0.014958635903894901,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 0.7
+      },
+      "rerender_seed_offset": 5,
+      "sample_id": "development-30261093-v0-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.042184893042,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.043871704489,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.044280454516,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.057935073972,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.058089885861,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.058129940182,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.05860023573,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.058824144304,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.092974223197,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311369896,
+        2.4762527943,
+        2.4762518406,
+        2.5311355591
+      ],
+      "start_residual": 0.115074045956,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.054945934564,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.04826778546,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.045503430068,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.044731773436,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.042564045638,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.039163921028,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.055102616549,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.048206556588,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.046005073935,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.044970039278,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.042477373034,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.039001353085,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.03122051619,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "flat",
+      "blind_residual": 0.320732653141,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        3.6537685394,
+        6.2615742683,
+        7.2289938927,
+        8.8356246948
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        4.1294760704,
+        1.0865911245,
+        4.145409584,
+        1.1783239841
+      ],
+      "final_residual": 0.086607821286,
+      "group_index": 70,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 2.178812,
+      "parameters": {
+        "centre": [
+          151.19857788085938,
+          180.52545166015625
+        ],
+        "pixels_per_cell_u": 6.588835716247559,
+        "pixels_per_cell_v": 9.941729545593262,
+        "rotation_radians": -0.0005661127506755292,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261096-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.044487718493,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.046405114233,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.047910977155,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.048676408827,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.048735454679,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.049411159009,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.051514383405,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.051740463823,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.05195017159,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "start_residual": 0.108721122146,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.096616886556,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.09584633261,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.095120735466,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.095087379217,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.095067791641,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.09503865242,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.094068348408,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.090538792312,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.087963141501,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.087185777724,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.086837247014,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.08663713932,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.020080175251,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "overhang",
+      "blind_residual": 0.306014418602,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        5.757932663,
+        3.0937621593,
+        9.5767307281,
+        8.0946521759
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        0.5518061519,
+        0.2823320329,
+        1.5917983055,
+        1.5742678642
+      ],
+      "final_residual": 0.078449688852,
+      "group_index": 73,
+      "image_size": [
+        204,
+        317
+      ],
+      "latency_seconds": 2.027153,
+      "parameters": {
+        "centre": [
+          143.5712890625,
+          197.25717163085938
+        ],
+        "pixels_per_cell_u": 11.2481050491333,
+        "pixels_per_cell_v": 11.138018608093262,
+        "rotation_radians": 0.04614696651697159,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261099-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.036558803171,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.037104588002,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.037228565663,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037269894034,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.042886372656,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.045458175242,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.047995962203,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.053510442376,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.053608093411,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "start_residual": 0.091913342476,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.084257796407,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.082113131881,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.08082023263,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.079194694757,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.078802764416,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.078479766846,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.085927501321,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.083787932992,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.081017516553,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.079295031726,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.07875943929,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.078489542007,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.018856367096,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "cheese",
+      "blind_residual": 0.308733254671,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        2.9818303585,
+        5.9021673203,
+        1.0936777592,
+        5.2017087936
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        1.9956588745,
+        1.3401157856,
+        2.0342411995,
+        1.3015365601
+      ],
+      "final_residual": 0.062228698283,
+      "group_index": 77,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 1.974621,
+      "parameters": {
+        "centre": [
+          131.47064208984375,
+          171.00030517578125
+        ],
+        "pixels_per_cell_u": 6.6642608642578125,
+        "pixels_per_cell_v": 9.999025344848633,
+        "rotation_radians": 0.0019296797690913081,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261103-v1-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.046638283879,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.04925815016,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.049838468432,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.053166642785,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.054527141154,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.054549966007,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.055672969669,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.058923244476,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.063950486481,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "start_residual": 0.111659251153,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.101196661592,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.099590010941,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.096196137369,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.096099153161,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.095955424011,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.095843225718,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.071043170989,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.069602034986,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.066529780626,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.064094744623,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.062472999096,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.062248110771,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.022148931399,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "well",
+      "blind_residual": 0.311645507812,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        2.1181795597,
+        5.5354962349,
+        6.3546495438,
+        9.7278757095
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        3.0304939747,
+        0.785415411,
+        3.2367620468,
+        1.3754911423
+      ],
+      "final_residual": 0.089058659971,
+      "group_index": 81,
+      "image_size": [
+        194,
+        297
+      ],
+      "latency_seconds": 1.954413,
+      "parameters": {
+        "centre": [
+          152.2471466064453,
+          191.20907592773438
+        ],
+        "pixels_per_cell_u": 8.30341625213623,
+        "pixels_per_cell_v": 10.623756408691406,
+        "rotation_radians": 0.00020902761025354266,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 8,
+      "sample_id": "development-30261107-v0-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.037471521646,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.037612762302,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037642996758,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.038521636277,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.039776336402,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.041082330048,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.042077176273,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.043168485165,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.044866681099,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.4999995232,
+        2.5,
+        2.5,
+        2.4999992847
+      ],
+      "start_residual": 0.103857934475,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.089555025101,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.089487589896,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.0894241184,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.089413121343,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.089414007962,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.089413054287,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.090909764171,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.089620061219,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.089288257062,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.089123770595,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.089087583125,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.089059852064,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.02158831805,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "sparse",
+      "blind_residual": 0.019054079428,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 15,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        6.6461644173,
+        5.4077391624,
+        6.7504649162,
+        4.6991510391
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 15.0,
+      "final_errors_cells": [
+        0.0597458258,
+        0.3754104674,
+        0.0510215871,
+        0.4847759604
+      ],
+      "final_residual": 0.045651480556,
+      "group_index": 84,
+      "image_size": [
+        170,
+        471
+      ],
+      "latency_seconds": 2.097007,
+      "parameters": {
+        "centre": [
+          92.4823226928711,
+          251.855224609375
+        ],
+        "pixels_per_cell_u": 16.246732711791992,
+        "pixels_per_cell_v": 14.401713371276855,
+        "rotation_radians": -0.011919671669602394,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 6,
+      "sample_id": "development-30261110-v1-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.038315460086,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.040808178484,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.041007485241,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.041329450905,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.046523693949,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.049699179828,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.050514481962,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.05057220906,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.050742853433,
+          "scale_factor": 1.4
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311365128,
+        2.4762530327,
+        2.4762525558,
+        2.5311367512
+      ],
+      "start_residual": 0.084754578769,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.053692709655,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.050553485751,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.049980606884,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.04841914773,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.047800365835,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.045883383602,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.063018523157,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.060940887779,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.060172170401,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.058637969196,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.05845361203,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.057794228196,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.028465839103,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "overhang",
+      "blind_residual": 0.018226159737,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 13,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        9.5433082581,
+        10.0624732971,
+        4.5904231071,
+        4.6819424629
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 13.0,
+      "final_errors_cells": [
+        0.0077509363,
+        0.0154287955,
+        0.0188640412,
+        0.010915936
+      ],
+      "final_residual": 0.003518651705,
+      "group_index": 87,
+      "image_size": [
+        142,
+        403
+      ],
+      "latency_seconds": 1.934645,
+      "parameters": {
+        "centre": [
+          71.02259063720703,
+          202.01744079589844
+        ],
+        "pixels_per_cell_u": 12.979716300964355,
+        "pixels_per_cell_v": 12.994222640991211,
+        "rotation_radians": 0.0009291455498896539,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261113-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.041146799922,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.041355658323,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.042069401592,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.042173653841,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.04232301563,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.0424602516,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.0424968265,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.044546235353,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.100091785192,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "start_residual": 0.111231103539,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.051844518632,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.046596925706,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.032815266401,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.020588589832,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.012152417563,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.003955606837,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.052227836102,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.047335721552,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.036433618516,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.020139273256,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.013553806581,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.004289797973,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.001212656964,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "cheese",
+      "blind_residual": 0.013024127111,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 13,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        6.2656755447,
+        3.4376890659,
+        4.592581749,
+        3.6453213692
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 13.0,
+      "final_errors_cells": [
+        0.0059864977,
+        0.0059863729,
+        0.0128415693,
+        0.0106771905
+      ],
+      "final_residual": 0.002268708777,
+      "group_index": 91,
+      "image_size": [
+        165,
+        403
+      ],
+      "latency_seconds": 2.27516,
+      "parameters": {
+        "centre": [
+          70.98863220214844,
+          201.89244079589844
+        ],
+        "pixels_per_cell_u": 12.995614051818848,
+        "pixels_per_cell_v": 13.004332542419434,
+        "rotation_radians": 0.00018957993597723544,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 7,
+      "sample_id": "development-30261117-v1-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.018790470436,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.019647462294,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.019679790363,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.019900063053,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.020079707727,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.020627107471,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.039179816842,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.039189260453,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.0404490605,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000009537
+      ],
+      "start_residual": 0.048420809209,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.021627439186,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.014773621224,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.013018327765,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.009316366166,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.007388512138,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.006099717226,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.021699922159,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.017668155953,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.01579003036,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.008952219971,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.003932006657,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.002275039442,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.001203801134,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "blind_residual": 0.296571224928,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        3.3371133804,
+        6.7124476433,
+        5.9988117218,
+        8.3633270264
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        0.8269014955,
+        2.6921555996,
+        1.2808958292,
+        2.8533375263
+      ],
+      "final_residual": 0.080550044775,
+      "group_index": 94,
+      "image_size": [
+        204,
+        317
+      ],
+      "latency_seconds": 5.989893,
+      "parameters": {
+        "centre": [
+          125.99638366699219,
+          200.9364471435547
+        ],
+        "pixels_per_cell_u": 8.085295677185059,
+        "pixels_per_cell_v": 11.657269477844238,
+        "rotation_radians": 0.0005299450713209808,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261120-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.041145075113,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.042317919433,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.042460460216,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.042943004519,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.044205609709,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.045366261154,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.04732536152,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.047402776778,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.055240280926,
+          "scale_factor": 1.4
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "start_residual": 0.098210319877,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.084647841752,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.083416722715,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.083170779049,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.081916570663,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.081303961575,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.080554842949,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.110932081938,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.0994534567,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.095565490425,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.094162687659,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.093192107975,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.092778079212,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.01836707443,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "cheese",
+      "blind_residual": 0.008331655525,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 13,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        7.1641469002,
+        7.1060538292,
+        2.5359995365,
+        2.3180172443
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 13.0,
+      "final_errors_cells": [
+        0.0129347844,
+        0.0079622362,
+        0.0228238143,
+        0.0256157219
+      ],
+      "final_residual": 0.002333979122,
+      "group_index": 16,
+      "image_size": [
+        142,
+        495
+      ],
+      "latency_seconds": 6.270931,
+      "parameters": {
+        "centre": [
+          70.9344711303711,
+          293.9288024902344
+        ],
+        "pixels_per_cell_u": 13.00875186920166,
+        "pixels_per_cell_v": 13.018956184387207,
+        "rotation_radians": -0.000761471688747406,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 1,
+      "sample_id": "audit-40261042-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.016501702368,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.016649035737,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.018540838733,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.019738690928,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.020029535517,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.030062017962,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.03385033831,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.03510966152,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.0360891819,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "audit",
+      "start_errors_cells": [
+        2.5,
+        2.5000016689,
+        2.4999990463,
+        2.4999995232
+      ],
+      "start_residual": 0.045521944761,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.019847365096,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.015283492394,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.013493178412,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.008672596887,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.00357313198,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.002679247176,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.020123418421,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.014792278409,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.01242533233,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.009916548617,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.006627216935,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.003009672277,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.000756099354,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "well",
+      "blind_residual": 0.019646253437,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 17,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        5.265027523,
+        5.4169502258,
+        4.7017264366,
+        4.7071766853
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 17.0,
+      "final_errors_cells": [
+        0.0223255083,
+        0.0045683943,
+        0.094627291,
+        0.0952260867
+      ],
+      "final_residual": 0.030058033764,
+      "group_index": 39,
+      "image_size": [
+        230,
+        414
+      ],
+      "latency_seconds": 6.199409,
+      "parameters": {
+        "centre": [
+          99.43098449707031,
+          243.37136840820312
+        ],
+        "pixels_per_cell_u": 17.722618103027344,
+        "pixels_per_cell_v": 16.268489837646484,
+        "rotation_radians": -0.017246849834918976,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 0,
+      "sample_id": "audit-40261065-v0-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.030598981306,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036753661931,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.036763332784,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.03759150207,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.038251198828,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.039622601122,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.039940584451,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.058298937976,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.058514606208,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "audit",
+      "start_errors_cells": [
+        2.5311357975,
+        2.4762525558,
+        2.4762532711,
+        2.5311374664
+      ],
+      "start_residual": 0.070085205138,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.043576557189,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.040357623249,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.039235178381,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.037834834307,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.034165382385,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.030214976519,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.054650992155,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.053256899118,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.051249668002,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.049742795527,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.048909325153,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.048465825617,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.026463873684,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "blind_residual": 0.026777623221,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        7.7883019447,
+        9.7414121628,
+        4.2053904533,
+        7.5780377388
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        0.0025725937,
+        0.0049968548,
+        0.0098114964,
+        0.0100444695
+      ],
+      "final_residual": 0.001836230746,
+      "group_index": 62,
+      "image_size": [
+        293,
+        317
+      ],
+      "latency_seconds": 6.228986,
+      "parameters": {
+        "centre": [
+          227.0156707763672,
+          191.0687255859375
+        ],
+        "pixels_per_cell_u": 12.007152557373047,
+        "pixels_per_cell_v": 11.995563507080078,
+        "rotation_radians": -3.556572482921183e-05,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.0
+      },
+      "rerender_seed_offset": 0,
+      "sample_id": "audit-40261088-v0-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.021178262308,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.021282041445,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.021681159735,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.022036515176,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.022282460704,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.022593125701,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.04438976571,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.044400852174,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.044420443475,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "audit",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999988079,
+        2.4999992847
+      ],
+      "start_residual": 0.055922131985,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.019661165774,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.015707043931,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.011231802404,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.006716198288,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.004528342746,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.002080752281,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.019685707986,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.015851965174,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.011516033672,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.00676128082,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.004704089835,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.002180135343,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.001118445536,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "sparse",
+      "blind_residual": 0.022829879075,
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 18,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        6.7323851585,
+        6.2068061829,
+        6.923842907,
+        7.0123839378
+      ],
+      "control_warps": 1140,
+      "effective_cell_px": 17.86046511627907,
+      "final_errors_cells": [
+        0.0150535917,
+        0.0234276913,
+        0.1699186265,
+        0.1542915553
+      ],
+      "final_residual": 0.030114503577,
+      "group_index": 93,
+      "image_size": [
+        203,
+        516
+      ],
+      "latency_seconds": 6.588783,
+      "parameters": {
+        "centre": [
+          105.0661392211914,
+          256.2278137207031
+        ],
+        "pixels_per_cell_u": 18.741594314575195,
+        "pixels_per_cell_v": 17.16594123840332,
+        "rotation_radians": -0.01887284405529499,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.4
+      },
+      "rerender_seed_offset": 0,
+      "sample_id": "audit-40261119-v2-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.026655059308,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.028462046757,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.02964296937,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.031359005719,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.033714286983,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.035201236606,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.04344689846,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.044026646763,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.044240549207,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "audit",
+      "start_errors_cells": [
+        2.5509104729,
+        2.4955978394,
+        2.4955983162,
+        2.5509109497
+      ],
+      "start_residual": 0.071964904666,
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.046753525734,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.041155222803,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.039340075105,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.037771865726,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.034035999328,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.030276006088,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.04577884078,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.04056719318,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.039076510817,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.037708405405,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.034330800176,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.030106004328,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "truth_residual": 0.026544274762,
+      "view": 2,
+      "warps": 1140
+    }
+  ],
+  "declaration": {
+    "bar_mean_cells": 0.25,
+    "bar_p95_cells": 0.4,
+    "box": {
+      "centre_cells": 4.0,
+      "rotation_degrees": 20.0,
+      "scale_factor": 2.0
+    },
+    "cases_under_bar_bar": 29,
+    "control": "geometry-blind template (constant raster at the template's mean colour)",
+    "control_cases_bar": 3,
+    "family": "affine rectangle: centre (2), rotation (1), pixels per cell in u and in v (2)",
+    "family_parameters": 5,
+    "latency_bar_seconds": 5.0,
+    "levels": [
+      [
+        16,
+        40,
+        2.0
+      ],
+      [
+        8,
+        60,
+        0.6
+      ],
+      [
+        4,
+        60,
+        0.2
+      ],
+      [
+        1,
+        60,
+        0.05
+      ]
+    ],
+    "mechanism": "low-dimensional (5-parameter affine rectangle) family registration search",
+    "objective": "EXP-003's residual: mean absolute RGB difference over the board interior",
+    "pass_mean_cells": 0.1,
+    "pass_p95_cells": 0.25,
+    "seeds": [
+      [
+        -8.0,
+        0.7
+      ],
+      [
+        -8.0,
+        1.0
+      ],
+      [
+        -8.0,
+        1.4
+      ],
+      [
+        0.0,
+        0.7
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.4
+      ],
+      [
+        8.0,
+        0.7
+      ],
+      [
+        8.0,
+        1.0
+      ],
+      [
+        8.0,
+        1.4
+      ]
+    ],
+    "sieve_portions": 2,
+    "start": "EXP-005's declared 2.5-cell per-corner perturbation",
+    "template": "one render of the generator's board with EXP-003's independent re-render seed"
+  },
+  "experiment": "EXP-006",
+  "format": "exp006-family-search-receipt/1",
+  "generated": "2026-11-18T11:27:01Z",
+  "population": {
+    "capture_side": 512,
+    "draw_indices": [
+      0,
+      10,
+      19,
+      29,
+      39,
+      48,
+      58,
+      68,
+      77,
+      87,
+      97,
+      106,
+      116,
+      126,
+      135,
+      145,
+      155,
+      165,
+      174,
+      184,
+      194,
+      203,
+      213,
+      223,
+      232,
+      242,
+      252,
+      261,
+      271,
+      281,
+      290,
+      300
+    ],
+    "drawn_cases": 32,
+    "p1_total_cases": 326,
+    "seed": 20261026,
+    "source": "EXP-001 P1 corner-visible corpus-v3 captures",
+    "visible_nonempty_cases": 301
+  },
+  "sources": {
+    "exp003_oracle_recovery.py": "24f6e8fc7ab5e1c5c3f8667625be0aa602e64948e5365fabcbefb2138f663d51",
+    "exp006_family_search.py": "eebc5d68ab0e8e69e21b831afdc04584b6e2f410ee35a32ad5ed5a5ad7b71dfd",
+    "family_search.py": "b39e1683017f3b01a27f227a1af2b340707787c87dcf97fdbf2dc2a8d8f172ff",
+    "refine.py": "592bf463463a6af9186c00f03b4e06c4e75cbfac9a63ddc48df2083a9cd9f36f",
+    "render_compare.py": "2d4a215c3b87ec96f746bfc3930fb8a73fa647f2dabf2d117fa8c69d651b8d9c",
+    "render_v3.py": "0612bf4cf273916778473e1102968fc96aabe3f437cef8727125575d4f87fbd7"
+  },
+  "status": "complete",
+  "summary": {
+    "blind_residual_mean": 0.12713474896740626,
+    "box_bindings": {
+      "centre": 0,
+      "rotation": 0,
+      "scale": 0
+    },
+    "case_mean_cells": 0.7352449046890625,
+    "cases": 32,
+    "cases_under_bar": 18,
+    "control": {
+      "case_mean_cells": 5.9230767441867185,
+      "cases_under_bar": 0,
+      "corner_mean_cells": 5.9230767441867185
+    },
+    "corner_count": 128,
+    "corner_max_cells": 4.7882204056,
+    "corner_mean_cells": 0.7352449046890625,
+    "corner_p95_cells": 2.796923851955001,
+    "family_membership": 32,
+    "final_residual_mean": 0.04201697397371875,
+    "latency_seconds": {
+      "max": 10.072332,
+      "mean": 5.200703,
+      "median": 5.80903,
+      "p95": 6.454371
+    },
+    "per_client": {
+      "heldout_custom_same": {
+        "cases": 10,
+        "cases_under_bar": 8,
+        "corner_mean_cells": 0.24226432989500002,
+        "corner_p95_cells": 1.0372460842099969,
+        "errors": [
+          0.0274987761,
+          0.0054891072,
+          0.1049036756,
+          0.1075893268,
+          0.0206988119,
+          0.022023838,
+          0.0163697246,
+          0.0101211695,
+          0.3577927649,
+          0.2953779995,
+          2.1169893742,
+          2.1816744804,
+          0.0419110097,
+          0.0259302519,
+          0.0796092078,
+          0.063665241,
+          0.2563249469,
+          0.2199162543,
+          0.522756815,
+          0.98041749,
+          0.0284365881,
+          0.0308808777,
+          0.0059608603,
+          0.0141355768,
+          0.0677514076,
+          0.0410460904,
+          0.2341191024,
+          0.2607898414,
+          0.0597458258,
+          0.3754104674,
+          0.0510215871,
+          0.4847759604,
+          0.0223255083,
+          0.0045683943,
+          0.094627291,
+          0.0952260867,
+          0.0150535917,
+          0.0234276913,
+          0.1699186265,
+          0.1542915553
+        ],
+        "latency": [
+          10.072332,
+          5.161461,
+          5.432096,
+          5.467438,
+          5.854758,
+          5.685377,
+          6.272758,
+          2.097007,
+          6.199409,
+          6.588783
+        ],
+        "mean_latency_seconds": 5.883142
+      },
+      "heldout_handheld_1bit": {
+        "cases": 12,
+        "cases_under_bar": 0,
+        "corner_mean_cells": 1.7498748556958335,
+        "corner_p95_cells": 4.13983285424,
+        "errors": [
+          1.3335971832,
+          1.9499101639,
+          1.3239228725,
+          1.9595768452,
+          4.7633252144,
+          2.1951642036,
+          4.7882204056,
+          2.2058742046,
+          0.9735782146,
+          0.6937513351,
+          1.4893494844,
+          1.3031170368,
+          2.0695648193,
+          0.7563512921,
+          2.3387751579,
+          1.3233882189,
+          2.2876727581,
+          0.667724371,
+          2.5292758942,
+          1.174447298,
+          0.702165246,
+          0.7071835399,
+          1.1031377316,
+          1.1083151102,
+          1.1021139622,
+          0.6434460282,
+          1.7296397686,
+          1.4783941507,
+          4.1294760704,
+          1.0865911245,
+          4.145409584,
+          1.1783239841,
+          0.5518061519,
+          0.2823320329,
+          1.5917983055,
+          1.5742678642,
+          1.9956588745,
+          1.3401157856,
+          2.0342411995,
+          1.3015365601,
+          3.0304939747,
+          0.785415411,
+          3.2367620468,
+          1.3754911423,
+          0.8269014955,
+          2.6921555996,
+          1.2808958292,
+          2.8533375263
+        ],
+        "latency": [
+          5.637032,
+          5.486303,
+          5.932085,
+          6.344398,
+          6.210418,
+          6.081717,
+          5.394229,
+          2.178812,
+          2.027153,
+          1.974621,
+          1.954413,
+          5.989893
+        ],
+        "mean_latency_seconds": 4.600923
+      },
+      "heldout_mobile_dark": {
+        "cases": 10,
+        "cases_under_bar": 10,
+        "corner_mean_cells": 0.010669538275,
+        "corner_p95_cells": 0.02283990774,
+        "errors": [
+          0.0049128607,
+          0.0170128755,
+          0.0231456831,
+          0.0223054755,
+          0.0099058859,
+          0.0056404797,
+          0.0168244857,
+          0.0068458687,
+          0.0115285479,
+          0.0070184479,
+          0.001698932,
+          0.0132419793,
+          0.0024865291,
+          0.0012993835,
+          0.0099778846,
+          0.0097404458,
+          0.0124230497,
+          0.0066649141,
+          0.0033687614,
+          0.0116878217,
+          0.0094288699,
+          0.0110724922,
+          0.0094328718,
+          0.0139036747,
+          0.0077509363,
+          0.0154287955,
+          0.0188640412,
+          0.010915936,
+          0.0059864977,
+          0.0059863729,
+          0.0128415693,
+          0.0106771905,
+          0.0129347844,
+          0.0079622362,
+          0.0228238143,
+          0.0256157219,
+          0.0025725937,
+          0.0049968548,
+          0.0098114964,
+          0.0100444695
+        ],
+        "latency": [
+          5.763302,
+          6.163906,
+          6.052323,
+          6.171916,
+          6.223692,
+          5.295144,
+          1.934645,
+          2.27516,
+          6.270931,
+          6.228986
+        ],
+        "mean_latency_seconds": 5.238001
+      }
+    },
+    "start_corner_mean_cells": 2.5077253654640623,
+    "start_corner_p95_cells": 2.5509104729,
+    "start_residual_mean": 0.08729131054121875,
+    "truth_residual_mean": 0.01666153507178125,
+    "warps": {
+      "max": 1140,
+      "mean": 1140.0
+    }
+  },
+  "verdict": {
+    "bar_mean_cells": 0.25,
+    "bar_p95_cells": 0.4,
+    "cases_under_bar": 18,
+    "cases_under_bar_bar": 29,
+    "control_cases_bar": 3,
+    "control_holds": true,
+    "corner_mean_cells": 0.7352449046890625,
+    "corner_p95_cells": 2.796923851955001,
+    "cost_bound": false,
+    "exp002_unblocked": false,
+    "latency_bar_seconds": 5.0,
+    "mean_latency_seconds": 5.200703,
+    "mechanism": "low-dimensional (5-parameter affine rectangle) family registration search",
+    "pass_mean_cells": 0.1,
+    "pass_p95_cells": 0.25,
+    "reading": "family-stalls",
+    "reason": "see the corner-error statistics against the declared bars, the budget and the geometry-blind control",
+    "registration_mechanism": false,
+    "wall_confirmed": true
+  }
+}

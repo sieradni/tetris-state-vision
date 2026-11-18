@@ -282,6 +282,25 @@ next instrument is a stiffer search over a low-dimensional geometry family, not 
 Receipt [exp005-quad-refine.json](exp005-quad-refine.json); narrative
 [EXP005_QUAD_REFINE.md](EXP005_QUAD_REFINE.md).
 
+**EXP-006 result (2026-11-18, C's third instrument, per-client miss).** The stiffer search EXP-005
+asked for - a five-parameter affine rectangle (centre, rotation, pixels per cell in `u` and in `v`)
+instead of eight free corners - ran on the same 32-case draw with nine declared seeds and a declared
+`16 -> 8 -> 4 -> 1` pyramid. It beats the corner walk on every statistic: mean `2.364` -> **`0.735`**
+cells, p95 `5.141` -> `2.797`, cases inside `0.25` `0/32` -> **`18/32`** (`16/32` inside `0.10`),
+`30/32` improving on the `2.508` start, no case finishing on a declared box wall, the truth in the
+family `32/32` and the geometry-blind control clean (`0/32`, `5.923` cells mean). It still misses the
+bar, and the pooled mean hides why: `heldout_mobile_dark` is effectively exact (`0.011`, `10/10`
+inside), `heldout_custom_same` reaches `8/10`, and `heldout_handheld_1bit` fails `0/12` (`0.905`-`3.49`
+cells out) while the objective improves on the start by a factor of two. A post-hoc diagnostic (no
+verdict) measures the `1-bit` client's residual at the *correct* geometry at `0.020441`, `14.5x`
+`mobile_dark`'s `0.001412`, so a `0.1`-cell step is worth `0.78` of that client's own
+independent-template mismatch where it is worth `8.9` on mobile. Reading `family-stalls`; the measured
+wall is the aliased client's template appearance, not the family's width and not missing geometry
+information. EXP-002 stays unstarted, no learned renderer is commissioned, and the next declared
+question is that template mismatch, re-read on this draw with these bars. Receipt
+[exp006-family-search.json](exp006-family-search.json); narrative
+[EXP006_FAMILY_SEARCH.md](EXP006_FAMILY_SEARCH.md).
+
 ### Candidate D — test-time adaptation on the 166 unlabelled captures
 
 **Mechanism.** Adapt a synthetic-trained reader at test time with entropy minimization (Wang et
@@ -314,10 +333,10 @@ worth adapting.
 |---|---|---|---|---|
 | information added | appearance coverage only | geometry factored out; per-cell sampling | pixel-level verification of a discrete state | unlabelled real-domain statistics |
 | generalization argument | weak: inside the randomized support only | **strong: corners are a client invariant** | medium: renderer must generalize to the client | weak alone, useful as a transfer layer |
-| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training | none yet |
+| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training; family search `0.735` mean cells, `18/32` inside `0.25`, `mobile_dark` `10/10` but `1-bit` `0/12` | none yet |
 | cost | medium | medium | high at inference | low |
 | first kill signal | held-out exact boards | corner error on P1 | oracle-start recovery | synthetic forgetting |
-| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`) but local search stalls | defer until a reader exists |
+| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`); the five-parameter family beats eight corners but misses on the aliased client (`0/12`) | defer until a reader exists |
 
 ## 5. Verdict
 
@@ -333,8 +352,14 @@ worth adapting.
   `2.5`-cell misregistration in `32/32` cases (`0.016661` vs `0.087291`) while the declared descent
   ends `2.364` cells out, so registration is now an optimizer problem with a known-good objective,
   and a stiffer search over a low-dimensional geometry family is the cheapest decisive next step.
-  Do not commission a learned renderer on the strength of either instrument; neither generalizes
-  beyond the renderer's own draw or its own appearance.
+- **That stiffer search is now measured, and it fails per client, not generally.** EXP-006's
+  five-parameter family reaches `0.735` cells mean with `18/32` cases inside `0.25` - `10/10` on
+  `mobile_dark`, `0/12` on `handheld_1bit` - and the `1-bit` client's residual at the correct
+  geometry is `14.5x` the mobile client's, so the wall is that client's independent-template
+  appearance mismatch. The next admissible instrument is aimed there (a multi-scale or smoothed
+  residual, or an independent redraw per hypothesis) and re-reads the same draw with the same bars.
+  Do not commission a learned renderer on the strength of these instruments; none of them
+  generalizes beyond the renderer's own draw or its own appearance.
 - **C's cheap instrument passed, so pursue C as a component, not as the reader.** EXP-003 restored
   `42/42` perturbed sites with AUC `1.000` at `0.857` s per capture from an oracle start, so the
   exact renderer can rank and recover discrete state on unseen clients and C becomes the refiner and

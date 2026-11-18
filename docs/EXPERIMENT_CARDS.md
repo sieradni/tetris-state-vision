@@ -192,6 +192,105 @@ a low-dimensional geometry family (translation, scale, rotation) before any per-
 not a learned renderer. Receipt [exp005-quad-refine.json](exp005-quad-refine.json); narrative
 [EXP005_QUAD_REFINE.md](EXP005_QUAD_REFINE.md).
 
+## EXP-006 - low-dimensional family registration search
+
+- Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003 and
+EXP-005 used (`index(i) = round(i * 300 / 31)`), imported from their builder so case identity cannot
+drift. Every corner error is in the case's `appearance.effective_cell`.
+- Admission: Candidate C's exact renderer, oracle state (the generator's own board rendered once with
+EXP-003's declared independent re-render seed = the fixed appearance template), and EXP-003's
+residual (mean absolute RGB difference over the board interior of the candidate frame). The family
+is the **affine rectangle**: every admitted P1 client renders an affine board (`Lattice` with
+orthogonal `u`, `v`; the perspective configs are audit-only), so the true quad is exactly a rotated,
+anisotropically scaled rectangle and the family is `centre (2) + rotation (1) + pixels per cell in
+`u` and in `v` (2)` = **5 parameters**. The receipt checks per case that the truth's own five
+parameters reproduce its quad to `1e-6` pixels, so `true quad is in the family` is measured, not
+assumed. Search: Adam on the residual through the differentiable canonical warp, declared learning
+rates (`0.20` px centre, `0.01` rad rotation, `0.02` log-scale), `300` steps, **three declared
+starts** - the coarse estimate's own implied parameters and the same with rotation `+/-8` degrees -
+keeping the lowest-residual result; the search box is tied to the coarse estimate (centre `+/-2.5`
+cells, rotation `+/-15` degrees, each axis scale within `0.85`-`1.15` of its implied edge length), so
+nothing is searched outside a plausible coarse estimate's reach. No threshold, edge detector, anchor
+rule or hand statistic enters the objective.
+- Metric: per-case four corner errors in effective cells at the best of the three starts (128
+values), with mean, p95, max, the count of cases with a per-case mean `<= 0.25` cell, and the same
+statistics at the declared start (EXP-005's `2.5`-cell projective perturbation). Three controls are
+reported beside them, never as the verdict: the search-free separation of the true quad's residual
+against the start's (EXP-005's reading), the search-free separation against a **geometry-blind
+template** (a constant raster at the template's mean colour), and a **negative control** in which the
+same search runs against that geometry-blind template: its recovered quad must be farther than
+`0.25` cells from the truth in at least `29` of `32` cases, otherwise the card reads
+`control-invalid` and makes no registration claim.
+- Kill: **fail** if the final mean is `> 0.25` cell, or p95 `> 0.40` cell, or fewer than `29` of
+`32` cases are inside `0.25`; **partial** if mean `<= 0.25` and p95 `<= 0.40` but the pass band is
+missed; **pass** if mean `<= 0.10`, p95 `<= 0.25`, at least `29/32` cases inside `0.25`, the negative
+control holds and the mean latency is `<= 5.0` s. The declared start is `2.5` cells, so no reading
+can be satisfied by doing nothing, and the verdict is a corner-error statement about registration -
+the residual separations are context, never the verdict.
+- Cheapest instrument: one template render per case, then differentiable warps only; the family is
+five numbers wide, so the search cannot trade appearance against geometry the way EXP-005's eight
+per-corner parameters could.
+- Cost: 32 cases, `3 x 300` Adam steps per case, `<= 1.5 GiB` peak commit, `<= 20 min` wall, CPU only.
+- Disk: `<= 0.1 GiB` retained (one report, its log, no weights).
+- Decision: pass makes the low-dimensional family the registration mechanism and unblocks EXP-002;
+`partial` requires one more declared mechanism before any registration claim; fail states the wall as
+an optimizer/liveness bound with the controls reported, keeps EXP-002 unstarted and leaves the
+coverage product as the declared fallback.
+
+**Pre-run amendment (2026-11-17, before any EXP-006 receipt exists).** Seven of the drawn cases
+(indices `0, 1, 2, 8, 9, 16, 17`) were used as a preflight, so those seven are not out-of-sample for
+the *schedule's* design; the receipt reports all 32 and the narrative says so. The preflight changed
+the declared search four times, each for a measured reason rather than for an outcome:
+
+1. **A single-scale Adam descent is not enough.** `0.5` px/step, `240` steps, seeded at the coarse
+estimate's implied parameters recovered 5/7 cases to `<= 0.02` cells but stalled two cases `2.37`
+and `0.72` cells out, because the declared shear start biases the implied edge lengths by up to
+`1.53x` on one axis and the residual's cell-period barriers trap a one-scale walk.
+2. **The centre box clamps the truth out at 2.5 cells.** The declared start is exactly `2.5` cells
+out, so a `+/-2.5`-cell box holds the answer on its own wall; the box is `+/-4` cells, which is the
+retired canonicalizer's `3.032`-cell coarse estimate plus a corner region.
+3. **A `+/-25%` scale box makes the answer unreachable.** The same shear biases the implied scales
+by up to `1.53x`, and the box held `su` at `8.96` px per cell against a true `11.0`; the box is a
+declared **factor of two** on each axis, and every binding of a box is recorded per case so a result
+sitting on a wall cannot pass for one that found the interior.
+4. **A squared loss settles on a wrong geometry.** On `heldout_custom_same` it reached a residual of
+`0.0056` at `0.31` cells where the truth's own L1 residual is `0.0196`, so L2 is not a stand-in for
+the declared objective: the search optimises EXP-003's L1 residual and nothing else.
+
+The declared search is therefore: **nine seeds** (rotation `-8, 0, +8` degrees crossed with edge
+length factors `0.7, 1.0, 1.4` of the coarse estimate's implied edges), each sieved for `40` steps at
+the coarsest level (`16` canonical pixels per sampled point), the best **two** continuing down a
+`16 -> 8 -> 4 -> 1` pyramid at declared per-level rates (`2.0, 0.6, 0.2, 0.05` px per step, `40`,
+`60`, `60`, `60` steps). The fine-level trace is recorded. The latency bar stays `5.0` s and is not
+moved after a measurement: if the budget binds, the card reads `family-stalls` and the receipt
+reports the cost, because a registration instrument that needs more time than it was given has not
+shown what this card asks.
+
+**Result (2026-11-18, `family-stalls`).** The 32 cases ran in `443.1` s wall (`438.5` s in the
+receipt) at `448,278,528` B peak job commit (`428` MiB against the `1.5` GiB ceiling), `1,140` warps
+in every case and `5.201` s mean latency (`5.809` median, `6.454` p95, `10.072` max). The family
+contains the truth on `32/32` cases and the geometry-blind control leaves `0/32` cases inside `0.25`
+(`5.923` cells mean), so the reading is admissible. **The search misses the bar: mean `0.735` cell,
+p95 `2.797`, max `4.788`, `18/32` cases inside `0.25` and `16/32` inside `0.10`, against a `2.508` /
+`2.551` start with `30/32` cases improving.** The pooled mean hides a per-client split:
+`heldout_mobile_dark` is effectively exact (`0.011` mean, `10/10` inside `0.25`), `heldout_custom_same`
+reaches `8/10`, and `heldout_handheld_1bit` fails `0/12` (finals `0.905`-`3.49` cells). Pooled
+residuals are `0.016662` at the truth, `0.087291` at the start, `0.042017` at the answer and
+`0.127135` under the blind template, so the search improves on the start by a factor of two and still
+prefers a geometry the objective scores worse than the truth; no case finished on a declared box wall
+(`0` centre, `0` rotation, `0` scale bindings). The mean latency also exceeds the `5.0` s bar, which
+the receipt reports separately as `cost_bound: false` rather than folding into the accuracy reading.
+Reading `family-stalls`: the card does not pass, EXP-002 stays unstarted and no learned renderer is
+commissioned. The family is the right width - five parameters beat EXP-005's eight free corners on
+every statistic (`2.364` -> `0.735` mean, `0/32` -> `18/32` inside the bar) - so the measured cause is
+per-client, not general: a post-hoc diagnostic (no verdict, not an instrument in this card) puts the
+`1-bit` client's residual at the *correct* geometry at `0.020441`, `14.5` times `mobile_dark`'s
+`0.001412`, so a `0.1`-cell step is worth `0.78` of that client's own independent-template mismatch
+where it is worth `8.9` on `mobile_dark`. The next declared question is that template mismatch on the
+aliased clients, re-read on this draw with these bars. Receipt
+[exp006-family-search.json](exp006-family-search.json); narrative
+[EXP006_FAMILY_SEARCH.md](EXP006_FAMILY_SEARCH.md).
+
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
 - Population: the 166 unlabelled captures for adaptation; P1 for the before/after negative-transfer check. No real accuracy is claimed because no real labels exist.

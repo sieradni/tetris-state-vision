@@ -20,7 +20,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 |---|---|---|
 | visibility-contract | V-001, V-002, V-005, V-006, V-016, V-198 (6) | Paired-raster equivalence required for every hidden-component policy; AGENTS.md, test_layout.py and M3 prepared-source admission tripwire; a count of what the image does not determine is derived from the labels themselves, never from a summary key (`tests/test_paired_raster_type.py`) |
 | provenance | V-003, V-014, V-018, V-020, V-021, V-022, V-024, V-026, V-027, V-028, V-034, V-035, V-104, V-107, V-112 (15) | Standing artifact-derived identity rule in AGENTS; computed hashes/byte comparison, frozen execution, immutable controller origin, unwrapped callable origin, actual receipt status and checkpoint architecture/config/aggregate tripwire; saved text identities checked against actual wire bytes and JSON roundtrip; profile ancestry must match actual profile recipes; a staged start must be an exact sibling run re-read from source bytes and a staged resume must restate that contract; a selectable arm that adds no tensors must save exactly its parent's initial bytes, while distinct parameter sets must each save their own |
-| test-instrument | V-004, V-011, V-012, V-017, V-019, V-023, V-025, V-037, V-049, V-057, V-058, V-061, V-069, V-070, V-072, V-092, V-097, V-098, V-100, V-101, V-102, V-105, V-108, V-109, V-117, V-118, V-123 (27) | Native admission/raw counters; warm backward; standing pre-import CPU-library policy/live child tripwire; observer-validated fixtures before model gates; named queue anchor flags; raw versus normalized evidence-copy tripwire; a fixture must derive archived supervisor identity from the bytes it copies; a new read-only instrument must reproduce a published number from another receipt before its own verdict is written (cross-receipt join); a matched start compares the function, not the objective's value, so the objective's own fields are stripped before step-0 probes are compared; a convention shared by a read and its provenance join lives in one helper, because a fix applied to one copy leaves the defect standing; a component read is recomputed on the population its verdict reads, through one helper, and a reported interval is asserted against the statistic printed beside it; a reproduction join reads the block the curator derived, never a raw sweep block that omits the re-derived numbers; a stage output added beside the detail tap must hold for every tap variant, including the stencil's several-samples-per-cell read, so the existing step-zero and paired-raster suite runs against each |
+| test-instrument | V-004, V-011, V-012, V-017, V-019, V-023, V-025, V-037, V-049, V-057, V-058, V-061, V-069, V-070, V-072, V-092, V-097, V-098, V-100, V-101, V-102, V-105, V-108, V-109, V-117, V-118, V-123, V-202 (28) | Native admission/raw counters; warm backward; standing pre-import CPU-library policy/live child tripwire; observer-validated fixtures before model gates; named queue anchor flags; raw versus normalized evidence-copy tripwire; a fixture must derive archived supervisor identity from the bytes it copies; a new read-only instrument must reproduce a published number from another receipt before its own verdict is written (cross-receipt join); a matched start compares the function, not the objective's value, so the objective's own fields are stripped before step-0 probes are compared; a convention shared by a read and its provenance join lives in one helper, because a fix applied to one copy leaves the defect standing; a component read is recomputed on the population its verdict reads, through one helper, and a reported interval is asserted against the statistic printed beside it; a reproduction join reads the block the curator derived, never a raw sweep block that omits the re-derived numbers; a stage output added beside the detail tap must hold for every tap variant, including the stencil's several-samples-per-cell read, so the existing step-zero and paired-raster suite runs against each |
 | claim-versus-receipt | V-167 (1) | `tests/test_m40_receipt.py::ClosureConsistencyTest` rebuilds the arm families, the overlap set and the strength axis from the receipts, and a source guard refuses a maintained document that asserts a separation the receipts do not show |
 | resource-identity | V-007 (1) | Exact named Job plus kernel membership/readback |
 | corpus-admission | V-008, V-009 (2) | Malformed/duplicate records and off-image known-cell fixtures |
@@ -29,7 +29,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | windows-persistence | V-015 (1) | Bounded sharing-error retry, prior-pointer preservation and fail-closed launch |
 | objective-provenance | V-051, V-055 (2) | The probe and curator bind the objective from `arguments` and reproduce saved losses; a regression test asserts the objective's branches are charged and refuse a mismatched join |
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
-| evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124 (21) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
+| evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124, V-201 (22) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
 | tooling-harness | V-060, V-064, V-067, V-115 (4) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
@@ -4005,3 +4005,51 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   `identifies` and `descent` as separate fields that the receipt test checks against their rules.
 - Green run: `runs/exp005-r1-job.json` passed - 32 cases, AUC `1.000`, `descent-stalls`, receipt
   `docs/exp005-quad-refine.json` - with 14 instrument and receipt contracts passing beside it.
+
+## V-201 - CLOSED: the receipt's own elapsed time was a negative number
+
+- Symptom: the first EXP-006 receipt reported `bounded_job.elapsed_seconds` as
+  `-1794941523.4` for a run the supervisor's job receipt recorded as `532.7` s and `passed`. The
+  supervisor's field was right and the harness's was nonsense, in a receipt that otherwise re-derived
+  cleanly. Found while reading the receipt before committing it.
+- Root cause: the harness stamped its start and its end from different clocks - a wall-clock
+  `time.time()` against a `time.monotonic()` (whose origin is boot time) - so the difference was an
+  offset between two epochs, not a duration. Nothing in the code path rejected a negative duration,
+  so the field published.
+- Detection class: evidence-reporting - a published number that the declared computation cannot
+  produce. Instrument: reading the receipt's `bounded_job` block against the supervisor's own job
+  receipt before publishing, now standing as an assertion.
+- Prevention: the harness records both stamps from `time.monotonic()`, and
+  `tests/test_exp006_receipt.py` asserts the committed duration is positive and below its own
+  declared wall cap, so a mixed-clock field fails a contract instead of being noticed by eye.
+- Change: `scripts/exp006_family_search.py` elapsed computation only; the superseded receipt is
+  preserved as `runs/exp006-family-search-superseded-r2.json` with its job copy
+  `runs/exp006-r2-job-superseded.json`.
+- Green run: `runs/exp006-r4-job.json` passed - 32 cases, `443.076` s supervisor elapsed,
+  `438.470437` s in the receipt, reading `family-stalls` - with 16 instrument and receipt contracts
+  passing beside it.
+
+## V-202 - CLOSED: a new test fixture measured geometry through its own float32 raster path
+
+- Symptom: the first run of the EXP-006 family contracts failed two parameterisation tests while the
+  committed receipt's per-case truth check passed `32/32`: the fixture's truth quad rebuilt from its
+  five numbers to `2.5e-5` px against a `1e-9` assertion, and `in_family` reported the fixture's own
+  truth as **outside** the five-parameter family.
+- Root cause: the fixture built its truth quad by pushing `canonical_corners` through
+  `homography_from_quad` in float32. That map is not exactly affine - its recovered `u . v` is
+  `2.1e-3` px^2 and its perspective entry is `7.3e-9` - so the quad carried about `1.5e-5` px of the
+  fixture's own construction noise. A run's truth is `board_corners(lattice)`, exact in float64, which
+  is why the receipt passed. The failing numbers were the fixture's precision, not a family
+  violation: a geometry property was being measured through the raster path.
+- Detection class: test-instrument - a fixture asserted a geometry property through a lossy
+  construction. Instrument: the failing contract itself plus `runs/exp006-probe-family.py`, which
+  printed the per-corner error, `u . v` and the base homography's perspective term.
+- Prevention: the fixture's truth is now written as its five exact family parameters
+  (`family_truth()`), membership is asserted on that, and a separate test requires the raster path to
+  agree with it only to the fixture's own `1e-4` px construction precision **and** requires that gap
+  to be non-zero - so the two precisions cannot be confused again. The same pass corrected the
+  receipt contract's population total to the committed `326` from `328`.
+- Change: `tests/test_family_search.py` and `tests/test_exp006_receipt.py`; no instrument source
+  changed.
+- Green run: `tests/test_family_search.py` + `tests/test_exp006_receipt.py`, 16 tests OK, in the
+  full suite run that accompanies this milestone.
