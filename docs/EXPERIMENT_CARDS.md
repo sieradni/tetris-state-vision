@@ -290,6 +290,85 @@ where it is worth `8.9` on `mobile_dark`. The next declared question is that tem
 aliased clients, re-read on this draw with these bars. Receipt
 [exp006-family-search.json](exp006-family-search.json); narrative
 [EXP006_FAMILY_SEARCH.md](EXP006_FAMILY_SEARCH.md).
+## EXP-007 - matched-appearance family search on the aliased client
+
+- Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
+EXP-005 and EXP-006 used (`index(i) = round(i * 300 / 31)`), imported from EXP-003's builder so
+case identity cannot drift. Every corner error is in the case's `appearance.effective_cell`.
+- Admission: EXP-006's instrument unchanged except for the declared appearance nuisance - the same
+eight-parameter-free family (`centre`, `rotation`, `pixels per cell in u` and `in v`), the same
+differentiable canonical warp, the same nine-seed sieve and `16 -> 8 -> 4 -> 1` pyramid, the same
+`+/-4`-cell / `+/-20`-degree / factor-two box, the same EXP-003 re-render seed and the same oracle
+state, so the confound this card measures is exactly the one EXP-006 measured. What changes is how
+two rasters are compared, and it changes **without reading the truth**:
+  1. **Softening.** One separable Gaussian pass on the sampled capture and on the template alike,
+     `sigma = 1.0` canonical pixel (`1/8` cell), applied in canonical-pixel units at every pyramid
+     level (`sigma / decimation` samples), so the fine level is softened by a fraction of a cell
+     and coarse levels are already averaged. It softens the client's own pixel-scale rendering
+     pattern on both sides; it cannot move a cell edge by more than the sigma itself.
+  2. **Photometric fit.** At every step the sampled hypothesis is mapped onto the template by a
+     per-channel affine fit (`a * x + b`, gain clamped to `[0.5, 2.0]`, bias free) by least squares
+     over the board interior, and the loss is the mean absolute difference of the **fitted** sample.
+     This absorbs a client's tone/contrast mismatch and nothing about its geometry.
+  No threshold, colour rule, edge detector or anchor enters the objective, and no constant here is
+  fitted per case: the sigma and the gain clamp are declared once, for every case and every client.
+- Metric: per-case four corner errors in effective cells after the compensated search (128 values),
+mean, p95, max, the count of cases with a per-case mean `<= 0.25`, the same statistics at EXP-005's
+declared `2.5`-cell start, and the **per-client split** in EXP-005's and EXP-006's form so the three
+read side by side. Cost is reported separately: latency mean/median/p95/max against the `5.0` s bar
+and the job's peak commit against the `1.5` GiB ceiling, never folded into the accuracy reading. The
+geometry-blind control is the same compensated search against a constant raster at the template's
+mean colour; it must leave at least `29/32` cases farther than `0.25` cells, otherwise the card
+reads `control-invalid` and makes no claim.
+- Kill: **fail** (`compensation-stalls`) if the final mean is `> 0.25` cell, or p95 `> 0.40` cell,
+or fewer than `29` of `32` cases are inside `0.25`; **partial** (`matched-appearance-partial`) if
+mean `<= 0.25` and p95 `<= 0.40` but the pass band is missed; **pass**
+(`matched-appearance-recovers`) if mean `<= 0.10`, p95 `<= 0.25`, at least `29/32` inside `0.25`, the
+control holds and the mean latency is `<= 5.0` s. The declared start is `2.5` cells, so no reading
+can be satisfied by doing nothing.
+- Pre-registered predictors (reported beside the reading, never folded into it): EXP-006's post-hoc
+diagnostic measured the `heldout_handheld_1bit` residual at the *correct* geometry at `0.020441`,
+`14.5x` `heldout_mobile_dark`'s `0.001412`. If that floor is the independently drawn template, then
+  - **P1 - the floor is the mismatch:** under compensation the 1-bit client's truth residual falls
+to **`<= 4.8x`** the mobile client's in the same run (a third of the measured `14.5x`), and
+  - **P2 - the mismatch is the search's cause:** the compensated search puts at least **`8` of the
+`12`** 1-bit cases inside `0.25` cells (EXP-006: `0/12`).
+  Both are stated here, before any EXP-007 measurement exists, and each is recorded as a boolean.
+The card's *verdict* is the corner error against the bars; the predictors say which of two
+unflattering outcomes the run produced, and a run where P1 fails is the complete negative result
+"the 14.5x floor is not the independent template draw".
+- Cheapest instrument: one template render per case, one compensated search per case, warps only -
+no training, no learned renderer, no second render draw, no per-client calibration pass that could
+smuggle the truth in.
+- Cost: 32 cases, EXP-006's `1,140` warps per case plus one softening convolution and one
+least-squares photometric fit per step, `<= 1.5 GiB` peak commit, `<= 20 min` wall, CPU only.
+- Disk: `<= 0.1 GiB` retained (one report, its log, no weights).
+- Decision: `matched-appearance-recovers` makes the matched-appearance residual the registration
+mechanism and would unblock EXP-002 subject to DIRECTION's three-seed paired block;
+`matched-appearance-partial` needs one more declared mechanism before any registration claim;
+`compensation-stalls` with P1 met states the wall as the optimizer and retires the template-mismatch
+explanation of the search failure while keeping the floor result; `compensation-stalls` with P1 unmet
+retires the mismatch explanation altogether, which is a result this campaign keeps.
+
+**Pre-run amendment (2026-11-18, before any EXP-007 receipt exists).** One preflight case was run on
+population index `3`, which is **not** in the declared draw (`round(i * 300 / 31)`), so the 32 scored
+cases are untouched by the schedule's design. It reported start `2.500` -> final corners
+`0.004`-`0.018` cells, geometry-blind control `5.2`-`8.2` cells, matched floor at the truth `0.00055`
+against `0.00111` under the EXP-003 objective, fitted gains `1.0000` on all three channels, and
+`1,140` warps. Two consequences, neither of which moves a bar:
+
+1. **The template's softening is computed once per pyramid level.** The template is fixed for a
+   whole search, so the same declared pass is applied to it once per level instead of at every
+   step; the loss is arithmetically identical and the preflight measured the difference.
+2. **The preflight's search latency was `14.2` s, so the `5.0` s ceiling in this card will bind.**
+   It is **not** moved. The pass band includes the cost ceiling as written, the receipt reports the
+   measured latency and `cost_bound` beside the accuracy band, and a run that meets the accuracy
+   band but not the ceiling reads `matched-appearance-partial` - accurate-but-slow is a finding, not
+   a capability verdict, and the declared next step from it is a cheaper comparison, not a re-scored
+   bar.
+
+The declared mechanism, sigma, gain clamp, bars and both predictors are unchanged by this
+amendment.
 
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
