@@ -545,6 +545,72 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   [exp008-blur-continuation.json](exp008-blur-continuation.json); narrative
   [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+## EXP-011 - can a stronger escape cross the ridge EXP-010 measured?
+
+- Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
+  EXP-005 through EXP-010 used (`index(i) = round(i * 300 / 31)`), imported from EXP-003's builder.
+  The **answers are EXP-008's committed ones**, re-read from that receipt - no search, no render draw
+  beyond the template, no new objective and no learned head.
+- Admission: EXP-010's readings with one declared change - the escape ring is **eight directions at
+  `2.0` and `2.5` cell** (its `0.75`/`1.5` ring is retired for this card only, and `basin_escape.py`
+  keeps its own defaults unchanged) inside a `3.5`-cell box, the same halving descent ladder
+  `0.5 -> 0.25 -> 0.125 -> 0.0625` with two sweeps per step, the same `41`-point answer-to-truth line
+  for the crest and barrier, the same blind-template control, and the same terminal objective used as
+  an instrument only. Why this budget: EXP-010 measured a barrier ratio of `2.274` and a boundary
+  separation of `1.20` cell on the aliased client, and its escape travelled `0.199` cell of a
+  `1.254`-cell gap, so the card's declared branch is a ring whose radius straddles that gap.
+- Metric: every escaped point priced in the campaign's own unit - four corner errors in the case's
+  effective cell - with mean, p95, max, counts inside `0.25` and inside `0.10`, pooled and per
+  client, against the same `0.25` fail bar; plus the escape travel, `crossed_crest` (the escaped
+  point is nearer the truth than the ridge crest measured on the same line - the declared reading
+  for "reached the far side"), the barrier ratio and the boundary separation. The **fidelity
+  clause** is kept from EXP-010: the committed answers are re-derived from the receipt and compared
+  with EXP-008's published per-case corner errors and per-client means, so the shortcut is proven to
+  still reproduce the search-run picture rather than diverging from it.
+- Kill: **fail** (`basin-escape2-stalls`) if the escaped mean is `> 0.25` cell, or p95 `> 0.40`, or
+  fewer than `29` of `32` escaped cases are inside `0.25`; **partial** (`basin-escape2-crosses-short`)
+  if mean `<= 0.25` and p95 `<= 0.40` but the pass band is missed; **pass**
+  (`basin-escape2-recovers`) if mean `<= 0.10`, p95 `<= 0.25`, at least `29/32` inside `0.25`, the
+  blind control holds (at most `3/32` inside `0.25`) and the mean latency is `<= 5.0` s. Two clauses
+  override every reading: `control-invalid` if the blind control passes the bar, and
+  `shortcut-diverges` if the fidelity clause fails. `basin-escape2-overshoots` overrides the accuracy
+  reading when the wide ring makes the client **worse than its committed answers** (aliased escaped
+  mean `>=` the committed mean) **and** helps fewer than `6` of its `12` cases - a wide ring that
+  moves away from truth must not be read as progress by inertia.
+- Pre-registered predictors, reported beside the reading and never folded into it:
+  - **P1 - the wider escape reaches the bar.** On `heldout_handheld_1bit` at least **`8` of `12`**
+    cases escape to `<= 0.25` cell with a strictly lower objective than the committed answer's.
+  - **P2 - the escape passes the crest.** On the same client at least **`8` of `12`** escaped points
+    are nearer the truth than that case's measured crest. This is the mechanism claim, separate from
+    the accuracy claim: a ring can improve the corner error without crossing the ridge.
+  - **P3 - the shortcut stays faithful.** All `32` re-derived answer corner errors equal EXP-008's
+    published per-case numbers within `1e-6` cell, and the per-client means equal its published ones.
+  A met predictor never makes the card pass: the verdict is the escaped corner error against the bars.
+- Pre-declared branches, fixed before any measurement:
+  - **crosses and lands inside the bar** (`recovers`): ridge crossing is a cheap fix; the next step is
+    a fresh draw plus folding the escape into the registration path, with EXP-002 still gated behind
+    its own DIRECTION admission.
+  - **crosses short** (`crosses-short`): the ridge is crossable but this budget is not enough; the
+    next instrument is an adaptive or two-sided ring over the same answers, still profile-only.
+  - **overshoots** (`overshoots`): the wide ring is captured by the wrong basin and the answer gets
+    worse; the next instrument is a narrower ring with an acceptance test, never a wider one.
+  - **stalls again** (`stalls`): ridge crossing is not a cheap escape-side fix, so the next instrument
+    must change the search itself (a multi-start or a coarse global sweep over the geometry family)
+    rather than the escape budget. Registration stays unsolved and EXP-002 stays unstarted.
+  - **fidelity fails** (`shortcut-diverges`): no basin, crest or escape claim is published; the
+    shortcut itself is the finding.
+- Cheapest instrument: one template render per case, no search, `41` line points plus `16` wide-ring
+  seeds plus at most `32` descent points, plus the same budget for the blind control - about `139`
+  terminal-objective evaluations per case, i.e. about EXP-010's `1.95` s.
+- Cost: 32 cases, `<= 1.5 GiB` peak commit, `<= 20 min` wall, CPU only; the `5.0` s latency bar
+  applies as in EXP-006 through EXP-010 and the run is declared as
+  `runs/exp011-r1-job.json` with the receipt at `docs/exp011-stronger-escape.json`.
+- Disk: `<= 0.1 GiB` retained (one report, its log, no weights).
+- Declared limits, stated before the run rather than after: the reading is **translation-only**
+  (rotation and scale held at the answer's own values), the boundary separation is a **1-D line
+  proxy** for a ridge, and this is **one draw and one escape family** - so a miss bounds this budget
+  and this ring, not the space of escapes.
+
 ## EXP-010 - does a modest escape from the committed answer reach the truth's basin?
 
 - Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
