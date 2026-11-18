@@ -343,6 +343,29 @@ admissible instrument is a declared sub-cell profile of the terminal objective a
 answer and around the truth on this draw. Receipt [exp008-blur-continuation.json](exp008-blur-continuation.json);
 narrative [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+**EXP-009 result (2026-11-18, the displaced-minimum explanation excluded).** The instrument EXP-008
+named was run with its own search re-used unchanged on the same draw, plus two declared sub-cell
+translation profiles of the terminal objective (`13x13` over `+/-1.5` cell at `0.25` around the
+truth, `9x9` over `+/-0.5` cell at `0.125` around the answer, four ternary steps per axis, `286`
+evaluations per case). The reading is `objective-profile-stalls` (mean `0.507` cell, p95 `1.576`,
+`19/32` inside `0.25`, control clean `0/32`, `1-bit` `1.281`/`0/12`), and the explanation is
+`descent-lost`. **P1 missed in its strongest form:** the truth profile's minimiser is exactly `(0, 0)`
+with a dip of exactly `0.0` in `32/32` cases on all three clients, so the objective's minimum *is* the
+truth and the answers' `1.09`-`1.34`-cell displacement is not mirrored by the loss - a displaced
+terminal-objective minimum is excluded rather than merely unmeasured. **P2 met:** the answers are
+local minima of that same objective in `12/12` aliased and `32/32` pooled cases (answer dip below
+`0.05` of the case's gap; mean fraction `0.0062`). The instrument's limit is stated and respected: it
+holds rotation and scale fixed, so it excludes displaced *translation* only - and the mobile client,
+which fits inside `0.027` cell with every box free, is what makes the answers' error a translation
+question. Cost is reported separately and **binds** on this run: `12.988` s mean latency against the
+`5.0` s bar, of which the profile is `3.3` s and the search `9.662` s - `2.8x` EXP-008's `3.460` s on
+identical code and the same `1,140` warps, so the host's commit load is part of the number - `844.9` s
+wall, `445` MiB against `1.5` GiB. The cheaper comparison is therefore the next step: a basin-escape
+reading over the answers already committed in EXP-008's receipt, profiling only (`3.3` s per case),
+with no search re-run and no new render draw. Receipt
+[exp009-objective-profile.json](exp009-objective-profile.json); narrative
+[EXP009_OBJECTIVE_PROFILE.md](EXP009_OBJECTIVE_PROFILE.md).
+
 ### Candidate D — test-time adaptation on the 166 unlabelled captures
 
 **Mechanism.** Adapt a synthetic-trained reader at test time with entropy minimization (Wang et
@@ -375,10 +398,10 @@ worth adapting.
 |---|---|---|---|---|
 | information added | appearance coverage only | geometry factored out; per-cell sampling | pixel-level verification of a discrete state | unlabelled real-domain statistics |
 | generalization argument | weak: inside the randomized support only | **strong: corners are a client invariant** | medium: renderer must generalize to the client | weak alone, useful as a transfer layer |
-| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training; family search `0.735` mean cells, `18/32` inside `0.25`, `mobile_dark` `10/10` but `1-bit` `0/12`; matched-appearance `0.769` mean, `19/32` inside, `1-bit` still `0/12` with the mismatch excluded; blur-continuation `0.507` mean, `19/32` inside, `1-bit` `1.281`/`0/12` with the path to the truth monotone (`1.0032` barrier) | none yet |
+| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training; family search `0.735` mean cells, `18/32` inside `0.25`, `mobile_dark` `10/10` but `1-bit` `0/12`; matched-appearance `0.769` mean, `19/32` inside, `1-bit` still `0/12` with the mismatch excluded; blur-continuation `0.507` mean, `19/32` inside, `1-bit` `1.281`/`0/12` with the path to the truth monotone (`1.0032` barrier); terminal-objective profile `0.507`/`19/32` with the objective's minimum exactly the truth `32/32` and the answers local minima `32/32`, so the search stops in a basin of a sound loss | none yet |
 | cost | medium | medium | high at inference | low |
 | first kill signal | held-out exact boards | corner error on P1 | oracle-start recovery | synthetic forgetting |
-| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`); the five-parameter family beats eight corners but misses on the aliased client (`0/12`), whose template-mismatch explanation is now excluded, and whose path-roughness explanation is excluded too (`0/12` at `1.281` mean under a declared blur-continuation whose path to the truth is monotone) | defer until a reader exists |
+| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`); the five-parameter family beats eight corners but misses on the aliased client (`0/12`), whose template-mismatch explanation is now excluded, and whose path-roughness explanation is excluded too (`0/12` at `1.281` mean under a declared blur-continuation whose path to the truth is monotone), and whose displaced-objective-minimum explanation is excluded by EXP-009: the terminal objective's minimum is the truth in `32/32` cases while the answers are local minima of it in `32/32` (`descent-lost`), so what remains is the search's basin selection | defer until a reader exists |
 
 ## 5. Verdict
 
@@ -426,6 +449,19 @@ worth adapting.
   last explanation standing before the objective itself is the wall. It is named here and not
   started; registration stays unsolved, EXP-002 stays unstarted and no learned renderer is
   commissioned.
+- **The objective is sound and the descent is what fails, so the next instrument is search-side.**
+  EXP-009 profiled the terminal objective around the truth and around the found answer on the same
+  draw and the answer is unambiguous: its minimum is exactly the truth in `32/32` cases (dip `0.0`,
+  every client), while the answers are local minima of it in `32/32` (`12/12` aliased), so a
+  displaced objective cannot explain the `4.24x`-`6.37x` residual excess the aliased answers end at.
+  With the family's width, the template mismatch, the global separation, path roughness and now a
+  displaced minimum all excluded by measurement, the surviving cause is the search's basin
+  selection. The next admissible instrument is a **basin-escape reading over the answers already
+  committed** in EXP-008's receipt - profiling only at `3.3` s per case instead of `13.0` s, no
+  search re-run and no new render draw - and this card's own cost is the reason to reuse those
+  answers rather than re-search: `12.988` s mean latency against the `5.0` s bar, with the profile
+  `3.3` s of it and the search `2.8x` EXP-008's on identical code. It is named here and not started;
+  registration stays unsolved, EXP-002 stays unstarted and no learned renderer is commissioned.
 - **C's cheap instrument passed, so pursue C as a component, not as the reader.** EXP-003 restored
   `42/42` perturbed sites with AUC `1.000` at `0.857` s per capture from an oracle start, so the
   exact renderer can rank and recover discrete state on unseen clients and C becomes the refiner and

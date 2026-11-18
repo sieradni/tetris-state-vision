@@ -639,6 +639,38 @@ Disclosed before any drawn case was measured:
   gap is the unsettled thing), and is excluded from the dip-fraction means with its count published
   as `dip_fraction_undefined_cases` - the same rule EXP-008 used for an undefined barrier.
 
+### Result (2026-11-18)
+
+**`objective-profile-stalls`, explanation `descent-lost`.** Mean **`0.507`** cell against the `0.25`
+fail bar, p95 **`1.576`** against `0.40`, **`19/32`** cases inside `0.25` against the required `29`
+(`17/32` inside `0.10`), max `1.709`; `32/32` improve on the `2.508` start, truth in the family
+`32/32`, no box bindings, gains `0.987`-`0.990`, geometry-blind control clean (`0/32`, `5.244`
+cells). Per client: `mobile_dark` `0.027` (`10/10`), `custom_same` `0.060` (`9/10`, p95 `0.200`),
+`handheld_1bit` **`1.281`** (`0/12`, against EXP-006's `1.750`, EXP-007's `1.974` and EXP-008's
+`1.281`).
+
+- **Bars: mean missed, p95 missed, count missed, control met, latency missed.** Cost is published
+  separately: mean `12.988` s (`13.377` median, `14.508` p95, `16.610` max) against the `5.0` s bar,
+  phases search `9.662` / control `9.624` / truth profile `2.175` / answer profile `1.143` s, job
+  `844.9` s wall, peak commit `466,825,216` B (`445` MiB against `1.5` GiB), `cost_bound: false`
+  because the accuracy band is missed rather than the clock. The search's own `9.662` s is `2.8x`
+  EXP-008's `3.460` s on identical code and the same `1,140` warps, so part of the clock is the host.
+- **P1 missed, in its strongest form (`0/12` against `8/12`):** the truth profile's minimiser is
+  exactly `(0, 0)` and its dip exactly `0.0` in **`32/32`** cases, so the terminal objective's minimum
+  **is** the truth and the answers' `1.09`-`1.34`-cell displacement is not mirrored by the loss. The
+  objective-as-the-wall branch is refuted by this card's own instrument.
+- **P2 met (`12/12` against `10/12`):** every aliased answer is a local minimum of that same
+  objective - answer-profile dip below `0.05` of the start-to-truth gap in `12/12` (pooled `32/32`,
+  mean fraction `0.0062`, largest case `0.0423`).
+- **The decision branch the card named in advance applies verbatim:** accuracy missed, P1 missed, P2
+  met - the loss is sound and the descent stops at minima of it, so the next instrument is
+  search-side, not objective-side. No bar, predictor, grid, tolerance or client was changed after the
+  run, and no case was re-drawn.
+- **Next instrument (declared, not started):** a **basin-escape reading over the answers already
+  committed** in EXP-008's receipt - a declared multi-start or coarse-grid probe around each answer's
+  basin, profiling only, `3.3` s per case instead of `13.0` s, with no search re-run and no new render
+  draw. That is the cheaper comparison this result names as the next step; no bar is re-scored.
+
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
 - Population: the 166 unlabelled captures for adaptation; P1 for the before/after negative-transfer check. No real accuracy is claimed because no real labels exist.

@@ -20,7 +20,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 |---|---|---|
 | visibility-contract | V-001, V-002, V-005, V-006, V-016, V-198 (6) | Paired-raster equivalence required for every hidden-component policy; AGENTS.md, test_layout.py and M3 prepared-source admission tripwire; a count of what the image does not determine is derived from the labels themselves, never from a summary key (`tests/test_paired_raster_type.py`) |
 | provenance | V-003, V-014, V-018, V-020, V-021, V-022, V-024, V-026, V-027, V-028, V-034, V-035, V-104, V-107, V-112 (15) | Standing artifact-derived identity rule in AGENTS; computed hashes/byte comparison, frozen execution, immutable controller origin, unwrapped callable origin, actual receipt status and checkpoint architecture/config/aggregate tripwire; saved text identities checked against actual wire bytes and JSON roundtrip; profile ancestry must match actual profile recipes; a staged start must be an exact sibling run re-read from source bytes and a staged resume must restate that contract; a selectable arm that adds no tensors must save exactly its parent's initial bytes, while distinct parameter sets must each save their own |
-| test-instrument | V-004, V-011, V-012, V-017, V-019, V-023, V-025, V-037, V-049, V-057, V-058, V-061, V-069, V-070, V-072, V-092, V-097, V-098, V-100, V-101, V-102, V-105, V-108, V-109, V-117, V-118, V-123, V-202, V-203, V-205 (30) | Native admission/raw counters; warm backward; standing pre-import CPU-library policy/live child tripwire; observer-validated fixtures before model gates; named queue anchor flags; raw versus normalized evidence-copy tripwire; a fixture must derive archived supervisor identity from the bytes it copies; a new read-only instrument must reproduce a published number from another receipt before its own verdict is written (cross-receipt join); a matched start compares the function, not the objective's value, so the objective's own fields are stripped before step-0 probes are compared; a convention shared by a read and its provenance join lives in one helper, because a fix applied to one copy leaves the defect standing; a component read is recomputed on the population its verdict reads, through one helper, and a reported interval is asserted against the statistic printed beside it; a reproduction join reads the block the curator derived, never a raw sweep block that omits the re-derived numbers; a stage output added beside the detail tap must hold for every tap variant, including the stencil's several-samples-per-cell read, so the existing step-zero and paired-raster suite runs against each |
+| test-instrument | V-004, V-011, V-012, V-017, V-019, V-023, V-025, V-037, V-049, V-057, V-058, V-061, V-069, V-070, V-072, V-092, V-097, V-098, V-100, V-101, V-102, V-105, V-108, V-109, V-117, V-118, V-123, V-202, V-203, V-205, V-206 (31) | Native admission/raw counters; warm backward; standing pre-import CPU-library policy/live child tripwire; observer-validated fixtures before model gates; named queue anchor flags; raw versus normalized evidence-copy tripwire; a fixture must derive archived supervisor identity from the bytes it copies; a new read-only instrument must reproduce a published number from another receipt before its own verdict is written (cross-receipt join); a matched start compares the function, not the objective's value, so the objective's own fields are stripped before step-0 probes are compared; a convention shared by a read and its provenance join lives in one helper, because a fix applied to one copy leaves the defect standing; a component read is recomputed on the population its verdict reads, through one helper, and a reported interval is asserted against the statistic printed beside it; a reproduction join reads the block the curator derived, never a raw sweep block that omits the re-derived numbers; a stage output added beside the detail tap must hold for every tap variant, including the stencil's several-samples-per-cell read, so the existing step-zero and paired-raster suite runs against each |
 | claim-versus-receipt | V-167 (1) | `tests/test_m40_receipt.py::ClosureConsistencyTest` rebuilds the arm families, the overlap set and the strength axis from the receipts, and a source guard refuses a maintained document that asserts a separation the receipts do not show |
 | resource-identity | V-007 (1) | Exact named Job plus kernel membership/readback |
 | corpus-admission | V-008, V-009 (2) | Malformed/duplicate records and off-image known-cell fixtures |
@@ -31,7 +31,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
 | evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124, V-201, V-204 (23) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
-| tooling-harness | V-060, V-064, V-067, V-115 (4) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
+| tooling-harness | V-060, V-064, V-067, V-115, V-207 (5) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200 (2) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
@@ -4118,3 +4118,50 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   so a rounding convention can no longer decide the contract, while an edited median still fails.
 - Change: `tests/test_exp008_receipt.py` only; no instrument source or published number changed.
 - Green run: `tests/test_exp008_receipt.py`, 10 tests OK.
+
+## V-206 - CLOSED: the profile mapped a v-axis offset through the wrong sign
+
+- Symptom: `tests/test_objective_profile.py::test_offset_cells_inverts_the_parameterisation` failed
+  with `-0.2499 != 0.25`: a declared offset of `+0.25` cell along the board's `v` axis was measured
+  back as `-0.25`, and `test_the_profile_recovers_a_known_displacement` failed with `1.173 != 0.75`
+  on a capture whose board had been shifted exactly `0.75` cell. Both failed before the EXP-009 card
+  was committed, so no measurement was published from the defect.
+- Root cause: `objective_profile.offset_px` built the lattice-to-image matrix with `+sv` in the `v`
+  column, while the family's own map is `R @ diag(su, -sv)` (`corners_from_parameters` carries the
+  flip because image rows grow downward while `v` points up the board). A `v` offset therefore moved
+  the board along a mirrored axis, and every displacement reading would have been measured in a
+  frame the truth never lived in.
+- Detection class: test-instrument - the round trip from a lattice offset to
+  `corners_from_parameters` and back. Instrument: `test_offset_cells_inverts_the_parameterisation`
+  and `test_the_profile_recovers_a_known_displacement`, which compare against displacements the
+  fixture knows by construction rather than against the instrument's own output.
+- Prevention: `offset_px` is built as the family's `R @ diag(su, -sv)` with a comment naming the
+  flip; the contracts assert that an offset's magnitude equals the lattice length of the pair for
+  three offsets under a rotated, anisotropic fixture, and that a `0.75`-cell shifted capture is
+  recovered as `0.75 +/- 0.12` with a positive dip.
+- Change: `src/tetris_vision/objective_profile.py` (`offset_px`) and
+  `tests/test_objective_profile.py`. The card's grid, predictors, bars and tolerances are untouched,
+  and the declared run was executed only after the fix.
+- Green run: `tests/test_objective_profile.py`, 7 tests OK; `docs/exp009-objective-profile.json`
+  passes all 14 of `tests/test_exp009_receipt.py`.
+
+## V-207 - CLOSED: the predictors raised KeyError instead of naming a missing client
+
+- Symptom: the EXP-009 pre-run smoke - one undrawn case, exercised end to end - ended with
+  `KeyError: 'heldout_handheld_1bit'` inside `predictions()`, after the case, its two profiles and
+  their timings had all been computed correctly.
+- Root cause: `predictions()` indexed `summary["per_client"][ALIASED_CLIENT]` directly. The
+  pre-registered predictors are defined on the shared draw, and a summary covering one client has no
+  aliased block, so an inadmissible reading surfaced as a dict key rather than as the statement that
+  the summary cannot decide these predictors.
+- Detection class: tooling-harness. Instrument: the pre-run smoke, which is deliberately run on a
+  case outside the draw and must be able to report its own readings on a one-client summary.
+- Prevention: `predictions()` checks both declared clients first and raises `ValueError` naming the
+  missing ones and stating that the predictors are defined on the shared draw, not on a subset;
+  `tests/test_exp009_receipt.py::test_predictions_refuse_a_subset` asserts the refusal and the named
+  client, so a zero-filled or partial summary can never read as a decided predictor.
+- Change: `scripts/exp009_objective_profile.py`; the smoke writes its readings to
+  `runs/exp009-smoke.json` instead of calling the predictors on a one-case summary. No drawn case was
+  measured before this fix and no bar or predictor changed.
+- Green run: `runs/exp009-smoke-job.json` passed (`139.1` s, `460,816,384` B peak) after the fix;
+  `tests/test_exp009_receipt.py`, 14 tests OK.

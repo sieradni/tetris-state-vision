@@ -1,5 +1,51 @@
 # Contributor handoff — 2026-11-18
 
+## The objective's minimum is the truth, so the descent is what fails (EXP-009, 2026-11-18)
+
+EXP-009 ran the instrument EXP-008 named: EXP-008's continuation search re-run unchanged on the same
+32-case draw (so the answers and corner errors are the ones the question is about), plus two
+declared **sub-cell translation profiles of the terminal objective** - `13x13` over `+/-1.5` cell at
+`0.25` around the truth and `9x9` over `+/-0.5` cell at `0.125` around the found answer, each refined
+by four ternary steps per axis (`286` evaluations per case). The card states before the run that the
+profile is translation-only: it holds rotation and scale at the centre's own values and can say
+whether the objective prefers the same *place*, not whether the geometry is displaced. Both
+predictors were pre-registered; one is missed outright and one is met.
+
+- **`objective-profile-stalls`.** Mean `0.507` cell (EXP-008's own number, since the search is),
+  p95 `1.576`, max `1.709`, `19/32` inside `0.25` (`17/32` inside `0.10`), `32/32` improving on the
+  `2.508` start, geometry-blind control clean (`0/32`, `5.244` cells mean), truth in the family
+  `32/32`, no box bindings. Per client: `mobile_dark` `0.027` (`10/10`), `custom_same` `0.060`
+  (`9/10`), `handheld_1bit` `1.281` (`0/12`, against `1.750` / `1.974` / `1.281` for EXP-006 / 007 /
+  008). Receipt [exp009-objective-profile.json](exp009-objective-profile.json), narrative
+  [EXP009_OBJECTIVE_PROFILE.md](EXP009_OBJECTIVE_PROFILE.md), instrument
+  `src/tetris_vision/objective_profile.py`, contracts `tests/test_objective_profile.py` and
+  `tests/test_exp009_receipt.py`.
+- **P1 is missed in its strongest form: the objective's minimum is the truth.** `0/12` aliased cases
+  against the required `8/12` - and not narrowly: the truth profile's minimiser is exactly `(0, 0)`
+  with a dip of exactly `0.0` in **`32/32`** cases, all three clients. The answers' `1.09`-`1.34`-cell
+  displacement is not mirrored by the loss, so a displaced terminal-objective minimum is **retired as
+  the explanation**.
+- **P2 is met: the answers are local minima of that same objective.** `12/12` aliased cases (bar
+  `10/12`), `32/32` pooled, have an answer-profile dip below `0.05` of the start-to-truth gap (mean
+  fraction `0.0062`, largest case `0.0423`).
+- **So the card's declared branch applies verbatim: `descent-lost`.** The loss is sound and the
+  descent stops in a basin of it - the failure is search-side, and with EXP-008's monotone path
+  reading the trap is now bounded to basin selection between the start and the truth.
+- **Cost, reported separately, binds on this run.** Latency mean `12.988` s (`13.377` median, `14.508`
+  p95, `16.610` max) against the `5.0` s bar; phases search `9.662` / control `9.624` / truth profile
+  `2.175` / answer profile `1.143` s; job `844.9` s wall, peak commit `466,825,216` B (`445` MiB
+  against `1.5` GiB). The profile is `3.3` s of that, and the search itself measured `2.8x` EXP-008's
+  `3.460` s on identical code, so the host's `24` GB commit load is part of the number. `cost_bound:
+  false` because the accuracy band is missed, not the clock; no bar moved either way.
+- **The cheaper comparison is the next step, not a re-score.** A basin-escape reading over the answers
+  already committed in EXP-008's receipt - profiling only, `3.3` s per case instead of `13.0` s, no
+  search re-run and no new render draw - is what the next card should use. It is named here and not
+  started; registration stays unsolved, EXP-002 stays unstarted and no learned renderer is
+  commissioned.
+- **Defects closed in this pass:** V-206 (`offset_px` mapped the `v` offset through the wrong sign of
+  the lattice flip, caught by the round-trip contract before the card's commit) and V-207
+  (`predictions()` raised `KeyError` instead of naming a missing client, caught by the pre-run smoke).
+
 ## The roughness reading is not the wall either (EXP-008, 2026-11-18)
 
 EXP-008 ran the instrument EXP-007 named, in two parts kept apart: a **search-free path reading**
