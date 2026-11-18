@@ -155,6 +155,21 @@ class ImageReadingTests(unittest.TestCase):
         self.assertTrue(reading["truth_is_line_minimum"])
 
 
+class HarnessImportTests(unittest.TestCase):
+    """The harness must load without running a case (V-208: a missing name failed 90 s into a run)."""
+
+    def test_the_harness_imports_the_names_it_uses(self):
+        import importlib
+
+        module = importlib.import_module("exp010_basin_escape")
+        for name in ("corners_of", "escape_reading", "line_trace", "offset_px",
+                     "TerminalObjective", "offset_cells", "corner_errors_cells",
+                     "frame_from_corners", "in_family", "simulate", "board_corners",
+                     "canonical_board", "render_case", "_run_case", "_build", "_summarize",
+                     "predictions", "verdict", "reading_registration"):
+            self.assertTrue(hasattr(module, name), name)
+
+
 class ParameterTests(unittest.TestCase):
     def test_corners_of_rebuilds_the_quad_from_parameters(self):
         from tests.test_objective_profile import offset_px

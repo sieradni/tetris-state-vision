@@ -39,6 +39,18 @@ from exp001_corner_probe import CAPTURE_SIDE, P1_SEED  # noqa: E402
 from exp003_oracle_recovery import (_case_client, _percentile, _population,  # noqa: E402
                                     _render_seed, draw_indices)
 
+# Imported at module scope on purpose: a name this harness uses must fail at import time, which any
+# contract that loads the harness catches, rather than 90 s into a run (V-208).
+from tetris_vision.basin_escape import corners_of, escape_reading, line_trace  # noqa: E402
+from tetris_vision.family_search import in_family  # noqa: E402
+from tetris_vision.objective_profile import (TerminalObjective, offset_cells,  # noqa: E402
+                                             offset_px)
+from tetris_vision.play import simulate  # noqa: E402
+from tetris_vision.quad_refine import corner_errors_cells  # noqa: E402
+from tetris_vision.refine import frame_from_corners  # noqa: E402
+from tetris_vision.render_compare import board_corners, canonical_board  # noqa: E402
+from tetris_vision.render_v3 import render_case  # noqa: E402
+
 MECHANISM = "basin-escape reading over EXP-008's committed answers, translation only"
 FORMAT = "exp010-basin-escape-receipt/1"
 DRAW_CASES = 32
@@ -275,12 +287,6 @@ def _summarize(cases):
 
 def _build(item):
     """The capture, template and truth quad, rebuilt exactly as EXP-008 built them."""
-    from tetris_vision.family_search import in_family
-    from tetris_vision.play import simulate
-    from tetris_vision.refine import frame_from_corners
-    from tetris_vision.render_compare import board_corners, canonical_board
-    from tetris_vision.render_v3 import render_case
-
     row, case, client = item["row"], item["case"], item["client"]
     if client != _case_client(case.record):
         raise RuntimeError("client reconstruction differs from the record")
@@ -310,11 +316,6 @@ def _build(item):
 
 
 def _run_case(item, previous):
-    from tetris_vision.basin_escape import corners_of, escape_reading, line_trace, offset_px
-    from tetris_vision.objective_profile import TerminalObjective, offset_cells
-    from tetris_vision.quad_refine import corner_errors_cells
-    from tetris_vision.refine import frame_from_corners
-
     started = time.perf_counter()
     built = _build(item)
     build_latency = time.perf_counter() - started

@@ -31,7 +31,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
 | evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124, V-201, V-204 (23) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
-| tooling-harness | V-060, V-064, V-067, V-115, V-207 (5) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
+| tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208 (6) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200 (2) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
@@ -4165,3 +4165,27 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   measured before this fix and no bar or predictor changed.
 - Green run: `runs/exp009-smoke-job.json` passed (`139.1` s, `460,816,384` B peak) after the fix;
   `tests/test_exp009_receipt.py`, 14 tests OK.
+
+## V-208 - CLOSED: the EXP-010 harness imported a name from the wrong module inside the run loop
+
+- Symptom: the first launch of EXP-010's declared run printed `population: 301 visible non-empty,
+  draw 32, answers from docs/exp008-blur-continuation.json` and then died with
+  `ImportError: cannot import name 'offset_px' from 'tetris_vision.basin_escape'` after `104.6` s.
+  No case was measured, no receipt was written, and the job receipt records `failed` / exit `1`.
+- Root cause: the harness kept its per-case imports inside `_run_case`, so a wrong module path for
+  `offset_px` (which lives in `tetris_vision.objective_profile`, not in `basin_escape`) was not
+  resolved until the first case started - after the ~90 s population build. The defect was invisible
+  to the harness's own unit tests, which exercised the instrument and not the harness's import
+  surface.
+- Detection class: tooling-harness. Instrument: the declared run's own failure, then
+  `tests/test_basin_escape.py::HarnessImportTests`, which loads the harness and asserts every name it
+  uses.
+- Prevention: all of the harness's library imports are at module scope, with a comment recording
+  why - a missing name now fails when the module loads, which any contract that imports it catches
+  before a job is launched. The import test lists the names explicitly, so dropping or moving one
+  fails the suite rather than a run.
+- Change: `scripts/exp010_basin_escape.py` (imports only), `tests/test_basin_escape.py` (new test),
+  card pre-run amendment. No bar, predictor, grid, seed or answer changed; no case was measured
+  before the fix.
+- Green run: `tests/test_basin_escape.py`, 12 tests OK; the relaunched declared run
+  `runs/exp010-r2-job.json` is the one reported in the EXP-010 receipt.

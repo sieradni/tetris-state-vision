@@ -614,6 +614,17 @@ readings per case:
   remains. Every branch reports the fidelity clause first: if P3 fails, none of the basin language is
   published.
 
+### Pre-run amendment (2026-11-18, before any EXP-010 case was measured)
+
+- The first launch of the declared run failed at the harness's first per-case import
+  (`ImportError: cannot import name 'offset_px' from 'tetris_vision.basin_escape'`) after `104.6` s,
+  almost all of it the population build: **no case was measured and no receipt was written**. The
+  name lives in `tetris_vision.objective_profile`; the harness's per-case imports are now at module
+  scope so this class of defect fails at load time, and
+  `tests/test_basin_escape.py::HarnessImportTests` loads the harness and asserts every name it uses
+  (V-208 in `docs/BUG_LOG.md`). No bar, predictor, grid or seed changed, and the run was relaunched
+  under the same card, draw and answers.
+
 ## EXP-009 - is the terminal objective's minimum displaced from the truth?
 
 - Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
