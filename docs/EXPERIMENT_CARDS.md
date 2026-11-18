@@ -408,6 +408,80 @@ blur-continuation, named here and not started. Receipt
 [exp007-template-mismatch.json](exp007-template-mismatch.json); narrative
 [EXP007_TEMPLATE_MISMATCH.md](EXP007_TEMPLATE_MISMATCH.md).
 
+## EXP-008 - objective roughness and blur-continuation on the aliased client
+
+- Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
+EXP-005, EXP-006 and EXP-007 used (`index(i) = round(i * 300 / 31)`), imported from EXP-003's
+builder so case identity cannot drift. Every corner error is in the case's
+`appearance.effective_cell`.
+- Admission: EXP-007's matched-appearance comparison (the declared `1/8`-cell softening plus a
+per-channel gain/bias fit, gain clamped `[0.5, 2.0]`), the same five-parameter affine family, the
+same nine declared seeds, sieve, box, oracle state, EXP-003 re-render seed and start. What changes
+is that the softening is **continued**: a declared per-level schedule of Gaussian sigmas in **cell**
+units, coarsening the objective where the landscape is flattest and sharpening it as the descent
+approaches the answer - `1.0, 0.5, 0.25, 0.125` cell at pyramid levels `16, 8, 4, 1` (in canonical
+pixels: `8.0, 4.0, 2.0, 1.0`, and in samples `sigma_cells * 8 / decimation`). The finest level's
+sigma is exactly EXP-007's fixed `1.0` canonical pixel, so the **terminal objective is the same
+one EXP-007 used** and any difference in the result is attributable to the continuation, not to a
+different final loss. The schedule is declared once for every case and every client; nothing reads
+the truth and nothing is fitted per client.
+- Metric: per-case four corner errors in effective cells after the continuation search, with mean,
+p95, max, the count of cases inside `0.25` and inside `0.10`, the same statistics at EXP-005's
+declared `2.5`-cell start, and the **per-client split** in EXP-005/EXP-006/EXP-007's form. Cost is
+reported separately - latency mean/median/p95/max against the `5.0` s bar and the job's peak commit
+against the `1.5` GiB ceiling - and never folded into the accuracy reading. The geometry-blind
+control is the same continuation search against a constant raster at the template's mean colour; it
+must leave at least `29/32` cases farther than `0.25` cells, otherwise the card reads
+`control-invalid`.
+- **Pre-registered roughness/barrier reading (no search).** For every case, and before the search
+runs, one straight-line path in the five parameters from the declared start's implied parameters to
+the truth's implied parameters is sampled at `41` declared fractions `k/40`, `k = 0..40`, and the
+EXP-003 residual is measured at each point. Three numbers are reported per case and per client:
+  - `minima`: interior local minima, the indices `1..39` with `r[i] < r[i-1] - 1e-9` and
+    `r[i] < r[i+1] - 1e-9`;
+  - `barrier`: `(max r - r[40]) / (r[0] - r[40])`, which is `1.0` for a monotone path and above
+    `1.0` when the path rises above its own start;
+  - `truth_is_path_minimum`: whether the path's minimum is the truth end within **`1%`** of the
+    start-to-truth gap - a sample that beats the truth by less than a hundredth of that gap is the
+    same basin, not a different one - and `false` when `r[0] <= r[40]`. The tolerance is declared
+    here, before any measurement, and is applied identically to every case and client.
+  The path is defined through the truth, so this is an **instrument reading**, not an inference path:
+  it measures the objective, it does not locate the board, and no search reads it. When
+  `r[0] <= r[40]` the barrier ratio has no denominator: that case reports `barrier: null` with
+  `gap_positive: false`, the client's barrier mean is taken over the cases that do have a gap, and
+  the count of both is reported - a case is never silently dropped and no number is invented for it.
+- Kill: **fail** (`continuation-stalls`) if the final mean is `> 0.25` cell, or p95 `> 0.40` cell, or
+fewer than `29` of `32` cases are inside `0.25`; **partial** (`continuation-partial`) if mean
+`<= 0.25` and p95 `<= 0.40` but the pass band is missed - including the case where the accuracy band
+is met and only the `5.0` s ceiling is not; **pass** (`continuation-recovers`) if mean `<= 0.10`,
+p95 `<= 0.25`, at least `29/32` inside `0.25`, the control holds and the mean latency is `<= 5.0` s.
+The declared start is `2.5` cells, so no reading can be satisfied by doing nothing.
+- Pre-registered predictors (reported beside the reading, never folded into it):
+  - **P1 - the aliased client's landscape is rough.** On `heldout_handheld_1bit` the mean interior
+    minima are `>= 3`, the mean barrier is `>= 1.05`, and at most half the cases have the truth as
+    their path minimum; on `heldout_mobile_dark` the mean interior minima are `<= 1`. This is the
+    roughness the continuation is supposed to cross; if it fails, the search's failure is not path
+    roughness at all and the card says so.
+  - **P2 - the continuation moves the search.** The continuation search puts at least **`8` of the
+    `12`** 1-bit cases inside `0.25` cells (EXP-006 and EXP-007: `0/12`).
+  Each is recorded as a boolean, `roughness_prediction_met` is their conjunction, and a met predictor
+  never makes the card pass: the verdict is the corner error against the bars.
+- Cheapest instrument: one template render per case, `41` declared warps for the path reading and
+  `1,140` warps for the search - no training, no learned renderer, no second render draw, no
+  per-client fitting, and no extra search seeds beyond EXP-006's nine.
+- Cost: 32 cases, the same `1,140` warps per case as EXP-006/EXP-007, `<= 1.5 GiB` peak commit,
+  `<= 20 min` wall, CPU only. **Declared expectation: this instrument's per-step cost is higher than
+  EXP-006's** (EXP-007 measured `6.968` s mean latency against the `5.0` s bar), so a run that meets
+  the accuracy band and misses the ceiling reads `continuation-partial` and the declared next step is
+  a **cheaper comparison**, not a re-scored bar; the ceiling is not moved here in advance or after.
+- Disk: `<= 0.1 GiB` retained (one report, its log, no weights).
+- Decision: `continuation-recovers` makes the continued objective the registration mechanism and
+  would unblock EXP-002 subject to DIRECTION's three-seed paired block; `continuation-partial` needs
+  one more mechanism or a cheaper comparison before any registration claim; `continuation-stalls`
+  with P1 met states the wall as something other than the path's roughness (the continuation crossed
+  what it was built to cross and the client still failed); `continuation-stalls` with P1 unmet
+  retires the roughness explanation before a search is blamed for it.
+
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
 - Population: the 166 unlabelled captures for adaptation; P1 for the before/after negative-transfer check. No real accuracy is claimed because no real labels exist.
