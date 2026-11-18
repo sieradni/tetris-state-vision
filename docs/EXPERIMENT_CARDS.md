@@ -545,6 +545,76 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   [exp008-blur-continuation.json](exp008-blur-continuation.json); narrative
   [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+## EXP-009 - is the terminal objective's minimum displaced from the truth?
+
+- Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
+EXP-005, EXP-006, EXP-007 and EXP-008 used (`index(i) = round(i * 300 / 31)`), imported from
+EXP-003's builder so case identity cannot drift. Every corner error is in the case's
+`appearance.effective_cell`.
+- Admission: EXP-008's continuation search unchanged (same five-parameter family, nine declared
+seeds, sieve, `16 -> 8 -> 4 -> 1` pyramid, box, template rule, start and `1.0/0.5/0.25/0.125`-cell
+schedule), so this experiment's answers come from the same instrument that produced the pattern it
+is asked about, plus two declared **sub-cell profiles of the terminal objective** - the matched
+loss at the finest level's sigma, `0.125` cell, gain and bias fitted at every point:
+  - around the **truth**, `13x13` offsets on `+/-1.5` cell at `0.25`-cell spacing (`169`
+    evaluations), refined by four ternary steps on each axis (`0.5` cell -> `0.031` cell);
+  - around the **found answer**, `9x9` offsets on `+/-0.5` cell at `0.125`-cell spacing (`81`
+    evaluations), refined the same way.
+  Offsets are in the centre's own lattice units and applied along its own `u`/`v` axes, while
+  rotation and scale are held at the centre's values. This is therefore a **translation-only**
+  profile: it can say whether the objective prefers the same *place*, and it cannot attribute an
+  answer's error to rotation or scale. That limit is stated here, before the run, not discovered
+  afterwards - and the card's Conclusion says what such a reading can and cannot settle.
+- Metric: the same four corner errors and the same statistics as EXP-005 through EXP-008 - mean,
+p95, max, counts inside `0.25` and inside `0.10`, the same statistics at the declared `2.5`-cell
+start, and the **per-client split** - plus, per case, the answer's offset from the truth in cells
+`(du, dv)`; the truth profile's minimiser offset and its dip `r(truth) - r(min)` as a fraction of
+that case's matched start-to-truth gap; the answer profile's dip; the cosine between the two
+offsets and their magnitude ratio; and, per profile, whether its minimiser landed on the declared
+extent (`profile_edge`, a lower bound rather than a measurement). Cost is reported separately -
+latency mean/median/p95/max against the `5.0` s bar, and the job's peak commit against the `1.5`
+GiB ceiling - and never folded into the accuracy reading. The geometry-blind control is the same
+continuation search against a constant raster at the template's mean colour; it must leave at
+least `29/32` cases farther than `0.25`, otherwise the card reads `control-invalid`.
+- Kill: **fail** (`objective-profile-stalls`) if the final mean is `> 0.25` cell, or p95 `> 0.40`,
+or fewer than `29` of `32` inside `0.25`; **partial** (`objective-profile-partial`) if mean
+`<= 0.25` and p95 `<= 0.40` but the pass band is missed - including the case where accuracy is met
+and only the `5.0` s ceiling is not; **pass** (`objective-profile-recovers`) if mean `<= 0.10`,
+p95 `<= 0.25`, at least `29/32` inside `0.25`, the control holds and the mean latency is `<= 5.0` s.
+The declared start is `2.5` cells, so no reading is satisfied by doing nothing.
+- Pre-registered predictors, reported beside the reading and never folded into it. The pattern to
+be explained is EXP-008's: every case ended at a worse objective value than the truth's (`1-bit`
+`5.13x`, mobile `2.51x`, custom-skin `1.25x`) and the `1-bit` answers were a consistent
+`1.03`-`1.36`-cell displacement.
+  - **P1 - the objective's minimum is displaced from truth, in the answers' direction and amount.**
+    On `heldout_handheld_1bit`, at least **`8` of `12`** cases satisfy all three: the truth
+    profile's minimiser is at least **`0.5` cell** from truth; `cosine(answer offset, profile
+    offset) >= 0.5`; and `|answer offset| / |profile offset|` within **`[0.5, 2.0]`**. A profile
+    whose minimiser sits on its declared extent counts for the first condition as a lower bound
+    and is reported as such.
+  - **P2 - the answers already sit at a local minimum of the terminal objective.** On the same
+    client, at least **`10` of `12`** answer profiles have a dip below **`0.05`** of the case's
+    matched start-to-truth gap, i.e. no cheap improvement is available by moving the answer.
+  Each is a boolean; `explanation` is decided from them as `objective-displaced` (P1 met, whatever
+  P2 says), `descent-lost` (P1 unmet, P2 met) or `explanation-inconclusive` (neither). A met
+  predictor never makes the card pass: the verdict is the corner error against the bars.
+- Cheapest instrument: one template render per case, EXP-008's `1,140`-warp search for the answers,
+the same search against the geometry-blind template, `250` declared profile evaluations plus their
+refinements - no training, no learned renderer, no second render draw and no per-client fitting.
+- Cost: 32 cases, `<= 1.5 GiB` peak commit, `<= 20 min` wall, CPU only. **Declared expectation:
+this instrument costs more than EXP-006's per case** (EXP-008 measured `3.460` s; the profiles add
+`250` warps), so cost is reported separately and a **cheaper comparison is the declared next step
+whenever the accuracy band is missed for cost reasons** - no bar is re-scored, before or after.
+- Disk: `<= 0.1 GiB` retained (one report, its log, no weights).
+- Decision: `objective-profile-recovers` would make the terminal objective usable for registration
+and unblock EXP-002 subject to DIRECTION's three-seed paired block; `objective-profile-stalls`
+with P1 met states the **objective as the wall** - no search of this loss can pass where its own
+minimum is not the truth - and the next admissible work is to change the objective rather than the
+optimiser; `objective-profile-stalls` with P1 unmet and P2 met says the loss is sound and the
+answers are local minima of it, i.e. the descent is lost between basins and the next instrument is
+a search-side one; `explanation-inconclusive` says the profile does not explain the pattern, and
+that reading is published as such rather than replaced by a new hypothesis after the fact.
+
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 
 - Population: the 166 unlabelled captures for adaptation; P1 for the before/after negative-transfer check. No real accuracy is claimed because no real labels exist.
