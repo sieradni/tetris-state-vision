@@ -290,6 +290,18 @@ where it is worth `8.9` on `mobile_dark`. The next declared question is that tem
 aliased clients, re-read on this draw with these bars. Receipt
 [exp006-family-search.json](exp006-family-search.json); narrative
 [EXP006_FAMILY_SEARCH.md](EXP006_FAMILY_SEARCH.md).
+
+**Post-result pointer (2026-11-18, added after this card's receipt; no bar, metric or reading above
+changes).** EXP-007 ran this card's named next instrument - the same family, seeds, pyramid, box,
+template and start compared under one declared softening pass and a per-channel photometric fit, on
+the same draw with the same bars. It reads `compensation-stalls` with both of its pre-registered
+predictors unmet: the 1-bit floor halved (`0.020441` -> `0.009156`) but stayed `10.7x` the mobile
+client's against a `<= 4.8` target, and the 1-bit search did not move (`0/12` inside `0.25`, mean
+`1.974` against `1.750`). The template mismatch this result named is therefore **excluded** as the
+cause of the 1-bit failure; the campaign now carries the objective's roughness between basins as the
+next declared question. Receipt [exp007-template-mismatch.json](exp007-template-mismatch.json);
+narrative [EXP007_TEMPLATE_MISMATCH.md](EXP007_TEMPLATE_MISMATCH.md).
+
 ## EXP-007 - matched-appearance family search on the aliased client
 
 - Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
@@ -369,6 +381,32 @@ against `0.00111` under the EXP-003 objective, fitted gains `1.0000` on all thre
 
 The declared mechanism, sigma, gain clamp, bars and both predictors are unchanged by this
 amendment.
+
+**Result (2026-11-18, `compensation-stalls`, both predictors unmet).** The 32 cases ran in `561.1` s
+wall (`558.6` s in the receipt) at `465,670,144` B peak job commit (`444` MiB against the `1.5` GiB
+ceiling), `1,140` warps in every case and `6.968` s mean search latency (`6.066` median, `11.175`
+p95, `13.804` max). The truth is in the family `32/32`, the geometry-blind control leaves `0/32`
+inside `0.25` (`5.326` cells mean), and no case finished on a declared box wall. **The card does not
+pass:** mean `0.769` cell, p95 `3.688`, `19/32` cases inside `0.25` (`18/32` inside `0.10`), max
+`5.921`, `28/32` improving on the `2.508` / `2.551` start. Per client: `heldout_mobile_dark` `0.020`
+(`10/10`), `heldout_custom_same` `0.073` (`9/10`, against EXP-006's `0.242` and `8/10`) and
+`heldout_handheld_1bit` `1.974` (`0/12`, against EXP-006's `1.750`). **Both pre-registered
+predictors are unmet.** The compensation does remove a real part of the floor - the 1-bit client's
+residual at the correct geometry falls `0.020441` -> `0.009156` (`-55%`; mobile `-40%`, custom-skin
+`-64%`; pooled `0.016662` -> `0.006802`) - but the pre-registered ratio is **`10.72`** against the
+`<= 4.8` target (plain `14.48`), because the resolving client's floor falls too, and the 1-bit
+search does not move: **`0/12`** inside `0.25` against the predicted `>= 8`, mean slightly *worse*,
+finals `0.708`-`3.521`. The compensated objective separates the truth from the start *better* than
+the plain one (`0.096` against `0.191` contrast) and the client still fails, so the measured cause is
+not the objective's global separation. Reading `compensation-stalls`: EXP-002 stays unstarted and no
+learned renderer is commissioned. The template mismatch is **excluded** as the explanation of the
+1-bit search failure - a complete negative result - while the compensation is kept as a per-client
+appearance component for `custom_same` (`3.3x` better, floor `-64%`). The next declared question is
+the objective's roughness between basins (1-bit pixel flips make membership discrete at the step
+scale the descent uses), and its cheap instrument is a declared roughness/barrier reading plus a
+blur-continuation, named here and not started. Receipt
+[exp007-template-mismatch.json](exp007-template-mismatch.json); narrative
+[EXP007_TEMPLATE_MISMATCH.md](EXP007_TEMPLATE_MISMATCH.md).
 
 ## EXP-004 - TENT-style adaptation on the 166 captures (deferred)
 

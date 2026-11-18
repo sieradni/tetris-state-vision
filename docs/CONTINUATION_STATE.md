@@ -1,5 +1,48 @@
 # Contributor handoff — 2026-11-18
 
+## The template mismatch is not the 1-bit wall (EXP-007, 2026-11-18)
+
+EXP-007 ran the instrument EXP-006 named: the same five-parameter family, nine declared seeds,
+`16 -> 8 -> 4 -> 1` pyramid, box, template rule and start, on the same 32-case draw, with only the
+comparison changed - one declared softening pass (`sigma = 1.0` canonical pixel = `1/8` cell on both
+sides) and a per-channel gain/bias fit (gain clamped `0.5`-`2.0`) at every step, both geometry-blind.
+The card pre-registered two predictors before any measurement, and both are unmet.
+
+- **`compensation-stalls`.** Mean `0.769` cell, p95 `3.688`, `19/32` cases inside `0.25`, `28/32`
+  improving on the `2.508` start, geometry-blind control clean (`0/32`, `5.326` cells mean), truth in
+  the family `32/32`, no case on a declared box wall. Per client: `mobile_dark` `0.020` (`10/10`),
+  `custom_same` `0.073` (`9/10`, against EXP-006's `0.242` and `8/10`), `handheld_1bit` `1.974`
+  (`0/12`, against EXP-006's `1.750`). Receipt
+  [exp007-template-mismatch.json](exp007-template-mismatch.json), narrative
+  [EXP007_TEMPLATE_MISMATCH.md](EXP007_TEMPLATE_MISMATCH.md), instrument
+  `src/tetris_vision/appearance_match.py`, contracts `tests/test_appearance_match.py` and
+  `tests/test_exp007_receipt.py`.
+- **The floor is only half the mismatch.** The 1-bit residual at the *correct* geometry falls
+  `0.020441` -> `0.009156` (`-55%`), but the mobile client's falls `-40%` too, so the pre-registered
+  ratio is `10.72` against the `<= 4.8` target (plain `14.48`) and the search does not move: `0/12`
+  inside `0.25` against the predicted `>= 8`, mean slightly worse, finals `0.708`-`3.521`. The
+  independently drawn template is part of that floor, not the part that breaks the client.
+- **The objective separates better than before and still fails this client.** Compensated
+  truth/start contrast `0.096` against the plain `0.191`, and the 1-bit answer still scores `3.2x`
+  the truth's own matched residual (EXP-006: `2.5x`). The failure is the local landscape the descent
+  traverses, not the objective's global separation.
+- **One per-client win is kept:** the custom-skin client goes `0.242` -> `0.073` mean, `8/10` ->
+  `9/10` inside the bar and `-64%` floor, at `2.8x` the per-step comparison cost. Cost overall binds
+  and is reported separately: `6.968` s mean latency against the `5.0` s bar, `561.1` s wall,
+  `465,670,144` B peak commit (`444` MiB against the `1.5` GiB ceiling), `1,140` warps per case.
+
+What follows from it:
+
+- **Registration is still unsolved and EXP-002 stays unstarted;** no learned renderer is
+  commissioned on the strength of any instrument in this programme.
+- **The next declared question is the objective's roughness between basins** - 1-bit pixel flips make
+  cell membership discrete at the step scale the descent uses - and its cheap instrument is a
+  declared roughness/barrier reading plus a blur-continuation (optimising on a progressively sharper
+  loss rather than one fixed sigma). It is named here and not started.
+- **V-203 is closed:** a new fixture asserted a shortened test schedule against the module's declared
+  schedule, the same authoring slip V-202 caught in another place; the test now asserts the schedule
+  it passed and that it differs from the declared one.
+
 ## The family search solves the easy client and fails the aliased one (EXP-006, 2026-11-18)
 
 EXP-006 ran the stiffer search EXP-005 asked for: five numbers (centre, rotation, pixels per cell in

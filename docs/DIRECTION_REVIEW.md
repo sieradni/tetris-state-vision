@@ -301,6 +301,26 @@ question is that template mismatch, re-read on this draw with these bars. Receip
 [exp006-family-search.json](exp006-family-search.json); narrative
 [EXP006_FAMILY_SEARCH.md](EXP006_FAMILY_SEARCH.md).
 
+**EXP-007 result (2026-11-18, the mismatch explanation excluded).** The instrument EXP-006 named was
+run: the same family, seeds, pyramid, box, template and start on the same draw, compared under one
+declared softening pass (`1/8` cell on both sides) and a per-channel gain/bias fit (gain clamped
+`0.5`-`2.0`), both geometry-blind. The card pre-registered two predictors and both are unmet. The
+compensation does remove part of the floor - the 1-bit residual at the correct geometry falls
+`0.020441` -> `0.009156` (`-55%`; mobile `-40%`, custom-skin `-64%`; pooled `0.016662` -> `0.006802`)
+- but the pre-registered ratio is `10.72` against the `<= 4.8` target, and the 1-bit search does not
+move: `0/12` inside `0.25` against the predicted `>= 8`, mean `1.974` against `1.750`, finals
+`0.708`-`3.521`. The pooled reading is `compensation-stalls` (mean `0.769` cell, p95 `3.688`, `19/32`
+inside `0.25`), the control is clean (`0/32`), and the compensated objective separates the truth
+from the start *better* than the plain one (`0.096` against `0.191`) while the client still fails -
+so the wall is not the objective's global separation and not the independently drawn template. One
+per-client win is kept: the custom-skin client goes `0.242` -> `0.073` mean with `8/10` -> `9/10`
+inside the bar, which is what a photometric compensation should buy. Cost binds and is reported
+separately (`6.968` s mean latency against `5.0` s, `561.1` s wall, `444` MiB against `1.5` GiB).
+The surviving measured difference for the aliased client is the objective's roughness between basins,
+and the next admissible instrument is a declared roughness/barrier reading plus a blur-continuation
+on the same draw. Receipt [exp007-template-mismatch.json](exp007-template-mismatch.json); narrative
+[EXP007_TEMPLATE_MISMATCH.md](EXP007_TEMPLATE_MISMATCH.md).
+
 ### Candidate D — test-time adaptation on the 166 unlabelled captures
 
 **Mechanism.** Adapt a synthetic-trained reader at test time with entropy minimization (Wang et
@@ -333,10 +353,10 @@ worth adapting.
 |---|---|---|---|---|
 | information added | appearance coverage only | geometry factored out; per-cell sampling | pixel-level verification of a discrete state | unlabelled real-domain statistics |
 | generalization argument | weak: inside the randomized support only | **strong: corners are a client invariant** | medium: renderer must generalize to the client | weak alone, useful as a transfer layer |
-| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training; family search `0.735` mean cells, `18/32` inside `0.25`, `mobile_dark` `10/10` but `1-bit` `0/12` | none yet |
+| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training; family search `0.735` mean cells, `18/32` inside `0.25`, `mobile_dark` `10/10` but `1-bit` `0/12`; matched-appearance `0.769` mean, `19/32` inside, `1-bit` still `0/12` with the mismatch excluded | none yet |
 | cost | medium | medium | high at inference | low |
 | first kill signal | held-out exact boards | corner error on P1 | oracle-start recovery | synthetic forgetting |
-| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`); the five-parameter family beats eight corners but misses on the aliased client (`0/12`) | defer until a reader exists |
+| verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`); the five-parameter family beats eight corners but misses on the aliased client (`0/12`), whose template-mismatch explanation is now excluded | defer until a reader exists |
 
 ## 5. Verdict
 
@@ -360,6 +380,16 @@ worth adapting.
   residual, or an independent redraw per hypothesis) and re-reads the same draw with the same bars.
   Do not commission a learned renderer on the strength of these instruments; none of them
   generalizes beyond the renderer's own draw or its own appearance.
+- **The aliased client's failure is not its template mismatch.** EXP-007 removed the independently
+  drawn template as a cause: a declared softening pass plus a per-channel photometric fit halves
+  that client's truth residual (`0.020441` -> `0.009156`) and doubles the truth/start contrast
+  (`0.096` against `0.191`), yet the search still lands `0.7`-`3.5` cells out with `0/12` inside the
+  bar and a mean slightly worse (`1.974` against `1.750`). Both pre-registered predictors are unmet,
+  so the mismatch is excluded and the surviving measured difference is the objective's roughness
+  between basins - 1-bit pixel flips make cell membership discrete at the step scale. The
+  compensation stays as a per-client appearance component (`custom_same` `0.242` -> `0.073`), and
+  the next admissible instrument is a declared roughness/barrier reading plus a blur-continuation
+  on the same draw, not another search schedule.
 - **C's cheap instrument passed, so pursue C as a component, not as the reader.** EXP-003 restored
   `42/42` perturbed sites with AUC `1.000` at `0.857` s per capture from an oracle start, so the
   exact renderer can rank and recover discrete state on unseen clients and C becomes the refiner and

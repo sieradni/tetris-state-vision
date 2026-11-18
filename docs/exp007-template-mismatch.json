@@ -1,0 +1,6247 @@
+{
+  "bounded_job": {
+    "elapsed_seconds": 558.62937,
+    "memory_ceiling_bytes": 1610612736,
+    "receipt": "docs/exp007-template-mismatch.json",
+    "wall_ceiling_seconds": 1500.0,
+    "work_items": 32
+  },
+  "cases": [
+    {
+      "archetype": "sparse",
+      "bias": [
+        -0.000103,
+        0.00038972,
+        5.85e-05
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 14,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        8.8762559891,
+        8.0055932999,
+        5.0103745461,
+        3.36637187
+      ],
+      "control_matched_residual": 0.004211212974,
+      "control_warps": 1140,
+      "effective_cell_px": 14.0,
+      "final_errors_cells": [
+        0.0123440903,
+        0.0125158643,
+        0.0643386096,
+        0.0586958453
+      ],
+      "gain": [
+        1.003993,
+        1.000213,
+        1.002615
+      ],
+      "group_index": 0,
+      "image_size": [
+        160,
+        426
+      ],
+      "latency_seconds": 13.80387,
+      "matched_final_residual": 0.011954283342,
+      "matched_start_residual": 0.079203389585,
+      "matched_truth_residual": 0.010561670177,
+      "parameters": {
+        "centre": [
+          83.62718200683594,
+          217.1402587890625
+        ],
+        "pixels_per_cell_u": 14.558061599731445,
+        "pixels_per_cell_v": 13.416210174560547,
+        "rotation_radians": -0.017993303015828133,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.029971929267,
+      "plain_start_residual": 0.078813612461,
+      "plain_truth_residual": 0.027774546295,
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261026-v1-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.033763770014,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.036337472498,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036653913558,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.037033393979,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037388920784,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.038119267672,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.04503858462,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.048806156963,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.049581602216,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311367512,
+        2.476252079,
+        2.4762527943,
+        2.5311348438
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.025802247226,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.020955862477,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.019812745973,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.017471445724,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.015219425783,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.01219146885,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.02606113255,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.020807232708,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.01987038739,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.017619349062,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.01523381751,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.012200765312,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "overhang",
+      "bias": [
+        -0.00014858,
+        -0.00025228,
+        -0.00019088
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 13,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        9.929397583,
+        8.987610817,
+        5.5205111504,
+        3.769800663
+      ],
+      "control_matched_residual": 0.004897062667,
+      "control_warps": 1140,
+      "effective_cell_px": 13.0,
+      "final_errors_cells": [
+        0.0066506318,
+        0.0146248396,
+        0.0969155654,
+        0.0878678262
+      ],
+      "gain": [
+        0.999951,
+        0.999938,
+        0.999754
+      ],
+      "group_index": 3,
+      "image_size": [
+        165,
+        403
+      ],
+      "latency_seconds": 11.13327,
+      "matched_final_residual": 0.004833478481,
+      "matched_start_residual": 0.106253415346,
+      "matched_truth_residual": 0.00086638669,
+      "parameters": {
+        "centre": [
+          70.91940307617188,
+          202.53268432617188
+        ],
+        "pixels_per_cell_u": 13.013330459594727,
+        "pixels_per_cell_v": 12.934650421142578,
+        "rotation_radians": -0.0007607966545037925,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.010418146849,
+      "plain_start_residual": 0.126328483224,
+      "plain_truth_residual": 0.001411028672,
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261029-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.046206496656,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.048904269934,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.052200097591,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.052482463419,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.052577327937,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.05404593423,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.092894919217,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.100815273821,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.100847549736,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000009537
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.029650580138,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.017918664962,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.013734766282,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.010831838474,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.006714075338,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.005089943297,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.029898261651,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.018226033077,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.014016113244,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.010979626328,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.006888681557,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.005216385704,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "parity",
+      "bias": [
+        0.00046596,
+        0.00214323,
+        0.00276989
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 14,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        4.3785157204,
+        4.1337780952,
+        4.4718790054,
+        4.1686868668
+      ],
+      "control_matched_residual": 0.003592860652,
+      "control_warps": 1140,
+      "effective_cell_px": 14.0,
+      "final_errors_cells": [
+        0.0206046067,
+        0.0212290492,
+        0.0187803712,
+        0.0050963173
+      ],
+      "gain": [
+        0.996893,
+        0.98574,
+        0.983283
+      ],
+      "group_index": 7,
+      "image_size": [
+        160,
+        452
+      ],
+      "latency_seconds": 11.225338,
+      "matched_final_residual": 0.009298359044,
+      "matched_start_residual": 0.070798464119,
+      "matched_truth_residual": 0.009097466245,
+      "parameters": {
+        "centre": [
+          83.87739562988281,
+          241.99276733398438
+        ],
+        "pixels_per_cell_u": 14.553585052490234,
+        "pixels_per_cell_v": 13.464606285095215,
+        "rotation_radians": -0.01613335683941841,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.02655627206,
+      "plain_start_residual": 0.066752187908,
+      "plain_truth_residual": 0.026192389429,
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261033-v0-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.031867127866,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.032274283469,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.032438755035,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.032753661275,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.032762736082,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.032979339361,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.065236948431,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.067231953144,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.072371169925,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311353207,
+        2.476252079,
+        2.4762523174,
+        2.5311367512
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.021579572931,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.017759498209,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.014997393824,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.012128306553,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.010272694752,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.009381488897,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.021798832342,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.018664438277,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.015151449479,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.011616433039,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.010032182559,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.009277608246,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "bias": [
+        0.02296412,
+        0.02363271,
+        0.01929092
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        4.0491738319,
+        3.1732971668,
+        4.8133788109,
+        4.1045103073
+      ],
+      "control_matched_residual": 0.026238370687,
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        3.7529730797,
+        1.6937013865,
+        4.4364757538,
+        1.5266253948
+      ],
+      "gain": [
+        0.968746,
+        0.968053,
+        0.972796
+      ],
+      "group_index": 10,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 10.226199,
+      "matched_final_residual": 0.048772741109,
+      "matched_start_residual": 0.057793375105,
+      "matched_truth_residual": 0.010648773052,
+      "parameters": {
+        "centre": [
+          141.96243286132812,
+          180.22271728515625
+        ],
+        "pixels_per_cell_u": 4.78977108001709,
+        "pixels_per_cell_v": 9.774260520935059,
+        "rotation_radians": 0.0307780671864748,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.092736564577,
+      "plain_start_residual": 0.109285190701,
+      "plain_truth_residual": 0.021967202425,
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261036-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.039021659642,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.04184750095,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.042145114392,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.042163170874,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.042301144451,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.042526941746,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.043602317572,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.045349873602,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.046338032931,
+          "scale_factor": 1.0
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.050249826163,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.049427162856,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.049099713564,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.048976678401,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.048925701529,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.048805531114,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.057654231787,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.057448469102,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.057290218771,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.057083144784,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.056972365826,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.056946925819,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "sparse",
+      "bias": [
+        0.02631754,
+        0.02752501,
+        0.02003473
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        3.4055831432,
+        2.2980120182,
+        4.9784550667,
+        4.2968215942
+      ],
+      "control_matched_residual": 0.02602302283,
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        1.3355252743,
+        1.2154568434,
+        1.4683349133,
+        1.3599551916
+      ],
+      "gain": [
+        0.964252,
+        0.962918,
+        0.971556
+      ],
+      "group_index": 14,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 10.195786,
+      "matched_final_residual": 0.046884145588,
+      "matched_start_residual": 0.057435311377,
+      "matched_truth_residual": 0.010637462139,
+      "parameters": {
+        "centre": [
+          137.38626098632812,
+          180.58958435058594
+        ],
+        "pixels_per_cell_u": 9.83591079711914,
+        "pixels_per_cell_v": 9.90378475189209,
+        "rotation_radians": 8.593600068707019e-05,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.087102651596,
+      "plain_start_residual": 0.110504046082,
+      "plain_truth_residual": 0.022660695016,
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261040-v1-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.033778745681,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.035414870828,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.036789674312,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.038360439241,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.039930399507,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.03994525224,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.04005677253,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.040362592787,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040429994464,
+          "scale_factor": 1.4
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.047067966312,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.046949330717,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.046945348382,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.046918287873,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.046884957701,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.04688609764,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.04919571057,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.04839424789,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.048133317381,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.048110559583,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.04808993265,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.048070758581,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "combo",
+      "bias": [
+        0.00897026,
+        0.01003206,
+        0.00541759
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        5.9373493195,
+        5.060649395,
+        4.4108991623,
+        3.1340789795
+      ],
+      "control_matched_residual": 0.024638019502,
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        1.1131161451,
+        0.8024315238,
+        1.5349186659,
+        1.2978233099
+      ],
+      "gain": [
+        0.988455,
+        0.987207,
+        0.992759
+      ],
+      "group_index": 17,
+      "image_size": [
+        204,
+        317
+      ],
+      "latency_seconds": 10.56372,
+      "matched_final_residual": 0.045078281313,
+      "matched_start_residual": 0.052695155144,
+      "matched_truth_residual": 0.007621847559,
+      "parameters": {
+        "centre": [
+          147.36282348632812,
+          201.3649444580078
+        ],
+        "pixels_per_cell_u": 11.414560317993164,
+        "pixels_per_cell_v": 11.70832347869873,
+        "rotation_radians": 0.007812540978193283,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.084704145789,
+      "plain_start_residual": 0.093662001193,
+      "plain_truth_residual": 0.018176315352,
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261043-v1-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.030276203528,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.031444601715,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.031506635249,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.033547651023,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.034664720297,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.039237476885,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.039343602955,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.039764281362,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.04176114127,
+          "scale_factor": 1.0
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.049390755594,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.047897871584,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.047004133463,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.046321328729,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.04555766657,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.045113660395,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.04970176518,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.048077289015,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.047155190259,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.046437654644,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.045699130744,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.045175604522,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "parity",
+      "bias": [
+        0.01635712,
+        0.01631498,
+        0.01682365
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        2.5312626362,
+        2.1764681339,
+        3.5702688694,
+        3.3271255493
+      ],
+      "control_matched_residual": 0.022751305252,
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        5.920779705,
+        0.5085792542,
+        1.188262701,
+        5.8764300346
+      ],
+      "gain": [
+        0.979013,
+        0.979219,
+        0.977311
+      ],
+      "group_index": 21,
+      "image_size": [
+        204,
+        317
+      ],
+      "latency_seconds": 10.667383,
+      "matched_final_residual": 0.049364417791,
+      "matched_start_residual": 0.053358092904,
+      "matched_truth_residual": 0.00783299841,
+      "parameters": {
+        "centre": [
+          137.7030792236328,
+          195.6482696533203
+        ],
+        "pixels_per_cell_u": 5.743922710418701,
+        "pixels_per_cell_v": 12.568862915039062,
+        "rotation_radians": -0.3031633496284485,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.098661914468,
+      "plain_start_residual": 0.102804549038,
+      "plain_truth_residual": 0.018787324429,
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261047-v0-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.036372974515,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036745123565,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037669193,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.038101572543,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.038728937507,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.039304330945,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.040021464229,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040038771927,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.044983908534,
+          "scale_factor": 1.0
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.049795065075,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.049726814032,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.049594659358,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.049479223788,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.049405291677,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.049369331449,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.051530141383,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.051505222917,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.051496893167,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.051488708705,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.051479890943,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.051478885114,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "bias": [
+        8.262e-05,
+        0.00014462,
+        0.00016197
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        10.1147985458,
+        9.0063657761,
+        5.2340703011,
+        4.4824709892
+      ],
+      "control_matched_residual": 0.001592834946,
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.0081936214,
+        0.0157698914,
+        0.004003678,
+        0.0209787767
+      ],
+      "gain": [
+        0.999413,
+        0.998131,
+        0.998174
+      ],
+      "group_index": 24,
+      "image_size": [
+        128,
+        363
+      ],
+      "latency_seconds": 10.275593,
+      "matched_final_residual": 0.001711953315,
+      "matched_start_residual": 0.080643080175,
+      "matched_truth_residual": 0.001022557495,
+      "parameters": {
+        "centre": [
+          60.92965316772461,
+          182.00265502929688
+        ],
+        "pixels_per_cell_u": 10.973845481872559,
+        "pixels_per_cell_v": 10.998598098754883,
+        "rotation_radians": -0.0002694447466637939,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.002819354879,
+      "plain_start_residual": 0.079172298312,
+      "plain_truth_residual": 0.001743362751,
+      "rerender_seed_offset": 7,
+      "sample_id": "development-30261050-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.029076008126,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.034710410982,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.034796491265,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.03497396782,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.034983977675,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.035033032298,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.03531479463,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.062012877315,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.064485751092,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.02021705918,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.01296465192,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.009973066859,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.006180270109,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.00224046642,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.001983088907,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.020135609433,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.013182904571,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.010061009787,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.006296526175,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.002234445652,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.001670803875,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "messy",
+      "bias": [
+        0.00023713,
+        0.00018025,
+        0.00042699
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        8.348446846,
+        7.6549301147,
+        6.1589007378,
+        5.204059124
+      ],
+      "control_matched_residual": 0.001719218446,
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        0.0030995212,
+        0.001893074,
+        0.0030909332,
+        0.0024634746
+      ],
+      "gain": [
+        0.997846,
+        0.99798,
+        0.997443
+      ],
+      "group_index": 27,
+      "image_size": [
+        128,
+        343
+      ],
+      "latency_seconds": 10.792819,
+      "matched_final_residual": 0.001181599218,
+      "matched_start_residual": 0.076477855444,
+      "matched_truth_residual": 0.001023471123,
+      "parameters": {
+        "centre": [
+          56.00295639038086,
+          172.02430725097656
+        ],
+        "pixels_per_cell_u": 9.999032020568848,
+        "pixels_per_cell_v": 9.99976921081543,
+        "rotation_radians": -8.594044629717246e-05,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.001921979827,
+      "plain_start_residual": 0.073495753109,
+      "plain_truth_residual": 0.001587489503,
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261053-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.026617538184,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.027523584664,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.027573980391,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.028021333739,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.028053421527,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.030090529472,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.030396323651,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.031235132366,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.051371522248,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5000004768,
+        2.5
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.017391599715,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.010254620574,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.006184669677,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.002159838099,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.001929326099,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.001126857824,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.017531104386,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.010369057767,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.006287997589,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.002182082506,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.001915209577,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.001117912936,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "combo",
+      "bias": [
+        -2.95e-05,
+        -3.617e-05,
+        0.00015876
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        8.4381532669,
+        7.4544157982,
+        7.1393370628,
+        5.2680230141
+      ],
+      "control_matched_residual": 0.001807018998,
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.0025474902,
+        0.0078699058,
+        0.0159083549,
+        0.0106154727
+      ],
+      "gain": [
+        0.998044,
+        0.997878,
+        0.995937
+      ],
+      "group_index": 31,
+      "image_size": [
+        165,
+        363
+      ],
+      "latency_seconds": 10.920008,
+      "matched_final_residual": 0.00126005942,
+      "matched_start_residual": 0.068442039192,
+      "matched_truth_residual": 0.000977789285,
+      "parameters": {
+        "centre": [
+          61.05624008178711,
+          182.02940368652344
+        ],
+        "pixels_per_cell_u": 10.991459846496582,
+        "pixels_per_cell_v": 10.999250411987305,
+        "rotation_radians": 0.0006912269745953381,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.002402840881,
+      "plain_start_residual": 0.062238488346,
+      "plain_truth_residual": 0.001741249347,
+      "rerender_seed_offset": 8,
+      "sample_id": "development-30261057-v1-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.023566620424,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.02420049347,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.024347467348,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.027564590797,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.027862319723,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.05564250797,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.062783926725,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.062911957502,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.064338386059,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.4999997616,
+        2.5000009537,
+        2.4999997616,
+        2.5000009537
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.015253143385,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.011106359772,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.00667468179,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.002884285059,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.001795813558,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.001335018896,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.015169608407,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.010985381901,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.006576189771,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.002834330779,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.001753675984,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.001301456126,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "parity",
+      "bias": [
+        0.00013278,
+        0.00023703,
+        0.00059256
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        5.8087863922,
+        4.1440958977,
+        3.7463064194,
+        3.67531991
+      ],
+      "control_matched_residual": 0.005609688815,
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.0042270562,
+        0.0030377521,
+        0.0036219871,
+        0.0098695513
+      ],
+      "gain": [
+        0.999439,
+        0.997874,
+        0.992331
+      ],
+      "group_index": 35,
+      "image_size": [
+        128,
+        363
+      ],
+      "latency_seconds": 10.044816,
+      "matched_final_residual": 0.001051411266,
+      "matched_start_residual": 0.057009726763,
+      "matched_truth_residual": 0.000988031272,
+      "parameters": {
+        "centre": [
+          61.03293991088867,
+          181.99948120117188
+        ],
+        "pixels_per_cell_u": 11.00700569152832,
+        "pixels_per_cell_v": 10.999677658081055,
+        "rotation_radians": 0.00034872215474024415,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.001971191261,
+      "plain_start_residual": 0.050391204655,
+      "plain_truth_residual": 0.001701083733,
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261061-v0-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.017131119967,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.017134491354,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.017143238336,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.017223110422,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.018069192767,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.04211903736,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.048536311835,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.048569761217,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.050840105861,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.013800290413,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.009661613032,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.00634975126,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.002656937577,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.001630971674,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.001145303715,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.013737051748,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.00959476456,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.00622477103,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.002610288793,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.001622735523,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.001121967565,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "dense",
+      "bias": [
+        0.02190715,
+        0.02252448,
+        0.01714218
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        5.2833361626,
+        5.1622972488,
+        3.5964281559,
+        3.4159154892
+      ],
+      "control_matched_residual": 0.024666633457,
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        1.2848368883,
+        0.9217719436,
+        1.5964782238,
+        1.3221685886
+      ],
+      "gain": [
+        0.972036,
+        0.971412,
+        0.977652
+      ],
+      "group_index": 38,
+      "image_size": [
+        194,
+        297
+      ],
+      "latency_seconds": 9.906898,
+      "matched_final_residual": 0.044721126556,
+      "matched_start_residual": 0.053965028375,
+      "matched_truth_residual": 0.008145674132,
+      "parameters": {
+        "centre": [
+          142.90162658691406,
+          190.67909240722656
+        ],
+        "pixels_per_cell_u": 10.511377334594727,
+        "pixels_per_cell_v": 10.718514442443848,
+        "rotation_radians": -7.046454993542284e-05,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.089875392616,
+      "plain_start_residual": 0.099407598376,
+      "plain_truth_residual": 0.019465006888,
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261064-v1-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.029609106481,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.030692327768,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.033095635474,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.03462016955,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.034696441144,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.034719519317,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.036196764559,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037478618324,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.04186392203,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.4999995232,
+        2.5,
+        2.5,
+        2.4999992847
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.045009337366,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.044945869595,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.044938996434,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.044926103204,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.044916048646,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.044913902879,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.045087881386,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.044713273644,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.044728413224,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.044714406133,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.044724103063,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.044724568725,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "sparse",
+      "bias": [
+        -0.00029486,
+        0.00156854,
+        0.00168936
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 18,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        6.066113472,
+        5.8416137695,
+        4.8601689339,
+        4.5385026932
+      ],
+      "control_matched_residual": 0.003332904074,
+      "control_warps": 1140,
+      "effective_cell_px": 17.86046511627907,
+      "final_errors_cells": [
+        0.0095372815,
+        0.0112735368,
+        0.0694035217,
+        0.0769631714
+      ],
+      "gain": [
+        1.005534,
+        0.991231,
+        0.993357
+      ],
+      "group_index": 42,
+      "image_size": [
+        203,
+        516
+      ],
+      "latency_seconds": 10.782659,
+      "matched_final_residual": 0.012095412239,
+      "matched_start_residual": 0.083602048457,
+      "matched_truth_residual": 0.010014164262,
+      "parameters": {
+        "centre": [
+          105.41468811035156,
+          263.28607177734375
+        ],
+        "pixels_per_cell_u": 18.70419692993164,
+        "pixels_per_cell_v": 17.251909255981445,
+        "rotation_radians": -0.016346018761396408,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.031665112823,
+      "plain_start_residual": 0.078284688294,
+      "plain_truth_residual": 0.027507485822,
+      "rerender_seed_offset": 15,
+      "sample_id": "development-30261068-v1-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.035764809698,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040913473815,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.041580222547,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.051529936492,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.064470000565,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.064698122442,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.065123297274,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.068515740335,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.068869352341,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.550911665,
+        2.4955978394,
+        2.4955983162,
+        2.5509104729
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.02476860024,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.020779037848,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.018784718588,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.016193168238,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.014809381217,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.012225371785,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.024530164897,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.020938057452,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.01896000281,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.016244864091,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.014864482917,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.013868796639,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "overhang",
+      "bias": [
+        8.638e-05,
+        0.00016037,
+        0.00034022
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        9.4191894531,
+        10.8653526306,
+        3.5383882523,
+        5.703063488
+      ],
+      "control_matched_residual": 0.003436928382,
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.006329224,
+        0.0124603724,
+        0.0246810727,
+        0.0158918668
+      ],
+      "gain": [
+        0.99891,
+        0.999518,
+        0.998523
+      ],
+      "group_index": 45,
+      "image_size": [
+        128,
+        363
+      ],
+      "latency_seconds": 9.60859,
+      "matched_final_residual": 0.001832560054,
+      "matched_start_residual": 0.096321374178,
+      "matched_truth_residual": 0.001006709062,
+      "parameters": {
+        "centre": [
+          60.926631927490234,
+          181.9934844970703
+        ],
+        "pixels_per_cell_u": 11.011176109313965,
+        "pixels_per_cell_v": 11.000738143920898,
+        "rotation_radians": -0.0012429219204932451,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.003164725611,
+      "plain_start_residual": 0.110860593617,
+      "plain_truth_residual": 0.001644335338,
+      "rerender_seed_offset": 9,
+      "sample_id": "development-30261071-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.040286015719,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040753744543,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.041434794664,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.041718564928,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.041980925947,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.042027905583,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.088173910975,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.089636020362,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.09457936883,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.027746487409,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.016106437892,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.013268167153,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.009138996713,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.004480840638,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.002161002252,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.0267473571,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.015393238515,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.012850441039,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.008760813624,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.004134509247,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.0019985775,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "parity",
+      "bias": [
+        0.00341906,
+        0.00040706,
+        -0.00083321
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 15,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        6.2742972374,
+        6.1458201408,
+        3.6635870934,
+        3.6011123657
+      ],
+      "control_matched_residual": 0.003379843896,
+      "control_warps": 1140,
+      "effective_cell_px": 15.0,
+      "final_errors_cells": [
+        0.0099556046,
+        0.031731911,
+        0.0096541559,
+        0.023448905
+      ],
+      "gain": [
+        0.975701,
+        0.996306,
+        1.005137
+      ],
+      "group_index": 49,
+      "image_size": [
+        170,
+        446
+      ],
+      "latency_seconds": 10.975341,
+      "matched_final_residual": 0.010675292462,
+      "matched_start_residual": 0.086593799293,
+      "matched_truth_residual": 0.010329811834,
+      "parameters": {
+        "centre": [
+          89.08883666992188,
+          226.29879760742188
+        ],
+        "pixels_per_cell_u": 15.633448600769043,
+        "pixels_per_cell_v": 14.432098388671875,
+        "rotation_radians": -0.018195994198322296,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 0.7
+      },
+      "plain_final_residual": 0.028760446236,
+      "plain_start_residual": 0.079768672585,
+      "plain_truth_residual": 0.027578731999,
+      "rerender_seed_offset": 4,
+      "sample_id": "development-30261075-v0-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.030353479087,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.036385260522,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.036416884512,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.036474153399,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036499347538,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036739140749,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.042101621628,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.044411063194,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.057366620749,
+          "scale_factor": 1.4
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311365128,
+        2.4762508869,
+        2.4762530327,
+        2.5311367512
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.022427899763,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.019533768296,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.016674691811,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.012928469107,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.011429221369,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.010791868903,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.037571977824,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.034850560129,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.032307993621,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.0301844161,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.025977469981,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.023805575445,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "bias": [
+        0.04129064,
+        0.0419355,
+        0.03652823
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        5.4037208557,
+        3.7212791443,
+        7.2428479195,
+        6.091606617
+      ],
+      "control_matched_residual": 0.030038557947,
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        0.5749763846,
+        0.5757607818,
+        1.2641268969,
+        1.2651033401
+      ],
+      "gain": [
+        0.946855,
+        0.946312,
+        0.951921
+      ],
+      "group_index": 52,
+      "image_size": [
+        194,
+        297
+      ],
+      "latency_seconds": 8.513609,
+      "matched_final_residual": 0.034035954624,
+      "matched_start_residual": 0.056462191045,
+      "matched_truth_residual": 0.009643798694,
+      "parameters": {
+        "centre": [
+          132.8837432861328,
+          191.11863708496094
+        ],
+        "pixels_per_cell_u": 11.016944885253906,
+        "pixels_per_cell_v": 10.620854377746582,
+        "rotation_radians": 0.00010919824853772298,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.066118806601,
+      "plain_start_residual": 0.106494359672,
+      "plain_truth_residual": 0.021387174726,
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261078-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.030406219885,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.0353407152,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036309495568,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.037353791296,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037638939917,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037657037377,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.038171704859,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.03886885941,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.039352104068,
+          "scale_factor": 1.0
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.4999995232,
+        2.5,
+        2.5,
+        2.4999992847
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.035049535334,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.034169428051,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.034122563899,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.034081794322,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.034049652517,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.034036315978,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.047981187701,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.047669705003,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.047480326146,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.047376073897,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.04729854688,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.04728608951,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "flat",
+      "bias": [
+        0.00180985,
+        0.00045165,
+        -0.00268203
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 18,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        5.3104429245,
+        4.7633929253,
+        5.4982485771,
+        5.3655276299
+      ],
+      "control_matched_residual": 0.002930962481,
+      "control_warps": 1140,
+      "effective_cell_px": 16.848263254113345,
+      "final_errors_cells": [
+        0.1302759945,
+        0.2201530933,
+        0.5047599673,
+        0.7465492487
+      ],
+      "gain": [
+        0.988518,
+        0.998884,
+        1.01971
+      ],
+      "group_index": 56,
+      "image_size": [
+        203,
+        547
+      ],
+      "latency_seconds": 3.618942,
+      "matched_final_residual": 0.025171339512,
+      "matched_start_residual": 0.066240370274,
+      "matched_truth_residual": 0.008244531229,
+      "parameters": {
+        "centre": [
+          110.19486999511719,
+          296.39251708984375
+        ],
+        "pixels_per_cell_u": 18.93153953552246,
+        "pixels_per_cell_v": 17.14002799987793,
+        "rotation_radians": 0.010838624089956284,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.045061700046,
+      "plain_start_residual": 0.063508294523,
+      "plain_truth_residual": 0.025951111689,
+      "rerender_seed_offset": 6,
+      "sample_id": "development-30261082-v2-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.029168350622,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.029317107052,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.031664647162,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.045212477446,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.047686915845,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.050100766122,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.051355525851,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.054679330438,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.059625439346,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.7041642666,
+        2.6455280781,
+        2.6455273628,
+        2.7041642666
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.038492120802,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.035422228277,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.03378815949,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.030603330582,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.028714949265,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.025540608913,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.038500543684,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.035290401429,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.03351155296,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.030526133254,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.028597459197,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.025402529165,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "tspin",
+      "bias": [
+        0.02400661,
+        0.02441329,
+        0.02099431
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        5.8499684334,
+        5.5657734871,
+        6.8416528702,
+        6.2703542709
+      ],
+      "control_matched_residual": 0.031098956242,
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        1.1178305149,
+        0.6289563179,
+        1.721662879,
+        1.4525372982
+      ],
+      "gain": [
+        0.967725,
+        0.967392,
+        0.970905
+      ],
+      "group_index": 60,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 3.304996,
+      "matched_final_residual": 0.053720451891,
+      "matched_start_residual": 0.064905613661,
+      "matched_truth_residual": 0.010481294245,
+      "parameters": {
+        "centre": [
+          136.63710021972656,
+          178.17889404296875
+        ],
+        "pixels_per_cell_u": 9.506133079528809,
+        "pixels_per_cell_v": 9.40213680267334,
+        "rotation_radians": -7.307202758966014e-05,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.095471993089,
+      "plain_start_residual": 0.110251262784,
+      "plain_truth_residual": 0.021809149534,
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261086-v0-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.036359980702,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036562670022,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.036771856248,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036835886538,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.03699369356,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.041020926088,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.046997398138,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.047094263136,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.053421907127,
+          "scale_factor": 1.4
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.054810255766,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.054365478456,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.05395115912,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.053785089403,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.053743768483,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.053725872189,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.054732605815,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.054256528616,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.053965803236,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.053752943873,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.05375553295,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.053723622113,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "cheese",
+      "bias": [
+        0.00360554,
+        0.00173666,
+        0.0004987
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 14,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        5.6433615685,
+        5.3820457458,
+        4.2133369446,
+        3.8374593258
+      ],
+      "control_matched_residual": 0.003819341073,
+      "control_warps": 1140,
+      "effective_cell_px": 14.0,
+      "final_errors_cells": [
+        0.0222185552,
+        0.0276752003,
+        0.0141066555,
+        0.0066899629
+      ],
+      "gain": [
+        0.973087,
+        0.986187,
+        0.995474
+      ],
+      "group_index": 63,
+      "image_size": [
+        160,
+        426
+      ],
+      "latency_seconds": 3.381837,
+      "matched_final_residual": 0.009124957956,
+      "matched_start_residual": 0.077860735357,
+      "matched_truth_residual": 0.008819347247,
+      "parameters": {
+        "centre": [
+          83.42984008789062,
+          216.6239471435547
+        ],
+        "pixels_per_cell_u": 14.535799026489258,
+        "pixels_per_cell_v": 13.452223777770996,
+        "rotation_radians": -0.016354478895664215,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.026610672474,
+      "plain_start_residual": 0.073961958289,
+      "plain_truth_residual": 0.026057066396,
+      "rerender_seed_offset": 5,
+      "sample_id": "development-30261089-v1-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.033507298678,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.03357521072,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.034003380686,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.034728113562,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.034997086972,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.035277821124,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.043610926718,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.054007343948,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.054858695716,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311367512,
+        2.476252079,
+        2.4762527943,
+        2.5311348438
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.022740272805,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.018781607971,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.015585259534,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.012363479473,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.010295756161,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.009150199592,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.022666953504,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.018759058788,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.015566007234,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.01231769193,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.010169530287,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.009141291492,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "well",
+      "bias": [
+        0.00340089,
+        0.00100946,
+        -0.00057283
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 16,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        8.9817905426,
+        7.8698072433,
+        6.0238800049,
+        3.5513265133
+      ],
+      "control_matched_residual": 0.0041229669,
+      "control_warps": 1140,
+      "effective_cell_px": 16.0,
+      "final_errors_cells": [
+        0.0078212414,
+        0.020395169,
+        0.0206406284,
+        0.032961607
+      ],
+      "gain": [
+        0.986739,
+        0.997461,
+        1.006231
+      ],
+      "group_index": 67,
+      "image_size": [
+        181,
+        498
+      ],
+      "latency_seconds": 3.348267,
+      "matched_final_residual": 0.014413938858,
+      "matched_start_residual": 0.116818219423,
+      "matched_truth_residual": 0.013396817259,
+      "parameters": {
+        "centre": [
+          95.06114196777344,
+          267.1003723144531
+        ],
+        "pixels_per_cell_u": 16.655441284179688,
+        "pixels_per_cell_v": 15.384584426879883,
+        "rotation_radians": -0.01663130521774292,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.03292343393,
+      "plain_start_residual": 0.115074045956,
+      "plain_truth_residual": 0.03122051619,
+      "rerender_seed_offset": 5,
+      "sample_id": "development-30261093-v0-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.033071447164,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.038242984563,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.042956609279,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.043946687132,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.047181595117,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.066837862134,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.06687297672,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.096394389868,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.096513092518,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311369896,
+        2.4762527943,
+        2.4762518406,
+        2.5311355591
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.02995197475,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.025081420317,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.022105155513,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.020048219711,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.017342336476,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.014761374332,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.030349519104,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.025303745642,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.022542972118,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.020818077028,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.017844827846,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.015676122159,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "flat",
+      "bias": [
+        0.01886457,
+        0.01885909,
+        0.01835924
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        3.9931378365,
+        3.1012225151,
+        4.7274332047,
+        4.0026502609
+      ],
+      "control_matched_residual": 0.0260778144,
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        2.6020588875,
+        3.8728275299,
+        3.5666022301,
+        3.1622264385
+      ],
+      "gain": [
+        0.974627,
+        0.974753,
+        0.974664
+      ],
+      "group_index": 70,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 3.316858,
+      "matched_final_residual": 0.049579463899,
+      "matched_start_residual": 0.057117711753,
+      "matched_truth_residual": 0.008855861612,
+      "parameters": {
+        "centre": [
+          126.06346130371094,
+          180.28482055664062
+        ],
+        "pixels_per_cell_u": 3.6870577335357666,
+        "pixels_per_cell_v": 9.790262222290039,
+        "rotation_radians": 0.04486469924449921,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.094215475023,
+      "plain_start_residual": 0.108721122146,
+      "plain_truth_residual": 0.020080175251,
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261096-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.036403983831,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.036616507918,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037528123707,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.038394398987,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.038494370878,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.039126221091,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.040795564651,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.041477251798,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.042791418731,
+          "scale_factor": 1.4
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.050591297448,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.049988757819,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.04971280694,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.049627628177,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.0496022515,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.049581073225,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.050663825125,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.050080124289,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.049793101847,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.049727253616,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.049686621875,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.049624886364,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "overhang",
+      "bias": [
+        0.02095598,
+        0.02190846,
+        0.01706868
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        8.7860975266,
+        8.9860982895,
+        3.6121490002,
+        4.0730671883
+      ],
+      "control_matched_residual": 0.029083441943,
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        0.1355414838,
+        0.1400289983,
+        1.2803764343,
+        1.276307106
+      ],
+      "gain": [
+        0.972188,
+        0.971128,
+        0.976232
+      ],
+      "group_index": 73,
+      "image_size": [
+        204,
+        317
+      ],
+      "latency_seconds": 3.291239,
+      "matched_final_residual": 0.03259845823,
+      "matched_start_residual": 0.053647007793,
+      "matched_truth_residual": 0.008381915279,
+      "parameters": {
+        "centre": [
+          138.077392578125,
+          197.84576416015625
+        ],
+        "pixels_per_cell_u": 12.00674819946289,
+        "pixels_per_cell_v": 11.1505708694458,
+        "rotation_radians": -0.000407807354349643,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.054390467703,
+      "plain_start_residual": 0.091913342476,
+      "plain_truth_residual": 0.018856367096,
+      "rerender_seed_offset": 0,
+      "sample_id": "development-30261099-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.034673780203,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.034922052175,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.035083808005,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.035389199853,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.035419136286,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036115258932,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.042606126517,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.042775984854,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.045353043824,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.03718143329,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.034353259951,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.032864633948,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.032740425318,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.032667700201,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.032601721585,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.037180826068,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.034284528345,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.032885253429,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.032707531005,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.032673045993,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.032602127641,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "cheese",
+      "bias": [
+        0.02187949,
+        0.02206177,
+        0.01963937
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 10,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        4.7649374008,
+        4.0501894951,
+        5.2177457809,
+        4.5708031654
+      ],
+      "control_matched_residual": 0.026285642758,
+      "control_warps": 1140,
+      "effective_cell_px": 10.0,
+      "final_errors_cells": [
+        4.2264051437,
+        3.0053691864,
+        4.1255941391,
+        2.7257208824
+      ],
+      "gain": [
+        0.970173,
+        0.970059,
+        0.972607
+      ],
+      "group_index": 77,
+      "image_size": [
+        184,
+        277
+      ],
+      "latency_seconds": 3.270205,
+      "matched_final_residual": 0.053571883589,
+      "matched_start_residual": 0.06203026697,
+      "matched_truth_residual": 0.010512682609,
+      "parameters": {
+        "centre": [
+          134.938232421875,
+          181.97134399414062
+        ],
+        "pixels_per_cell_u": 3.347951889038086,
+        "pixels_per_cell_v": 10.29638957977295,
+        "rotation_radians": 0.002737024798989296,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.112427659333,
+      "plain_start_residual": 0.111659251153,
+      "plain_truth_residual": 0.022148931399,
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261103-v1-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.040190797299,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.040611587465,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.04071579501,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.040941402316,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.042341805995,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.042494345456,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.048909977078,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.049809809774,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.050634808838,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.4999976158,
+        2.5000007153,
+        2.4999997616
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.054709412158,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.053799387068,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.053646337241,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.053596034646,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.053579863161,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.053573064506,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.055803507566,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.055734530091,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.055626999587,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.055589057505,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.055574864149,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.055571082979,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "well",
+      "bias": [
+        0.02680171,
+        0.02764696,
+        0.02147651
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 11,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        4.5945062637,
+        4.4018759727,
+        4.3626666069,
+        4.1591792107
+      ],
+      "control_matched_residual": 0.026233298704,
+      "control_warps": 1140,
+      "effective_cell_px": 11.0,
+      "final_errors_cells": [
+        3.1938459873,
+        0.8640701175,
+        3.3435928822,
+        1.2749034166
+      ],
+      "gain": [
+        0.964815,
+        0.963944,
+        0.971044
+      ],
+      "group_index": 81,
+      "image_size": [
+        194,
+        297
+      ],
+      "latency_seconds": 3.258044,
+      "matched_final_residual": 0.046411100775,
+      "matched_start_residual": 0.055517874658,
+      "matched_truth_residual": 0.009382525459,
+      "parameters": {
+        "centre": [
+          153.13095092773438,
+          191.1061553955078
+        ],
+        "pixels_per_cell_u": 8.139382362365723,
+        "pixels_per_cell_v": 10.744614601135254,
+        "rotation_radians": 0.0010576447239145637,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.093566790223,
+      "plain_start_residual": 0.103857934475,
+      "plain_truth_residual": 0.02158831805,
+      "rerender_seed_offset": 8,
+      "sample_id": "development-30261107-v0-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.031934071332,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.031986478716,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.033626530319,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.033970013261,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.034314788878,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.034988306463,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.036375537515,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.04105507955,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.041078053415,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.4999995232,
+        2.5,
+        2.5,
+        2.4999992847
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.046608839184,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.046528492123,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.04644548893,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.046427153051,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.046415634453,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.046415042132,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.046621233225,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.046526551247,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.046438794583,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.046429339796,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.046415504068,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.046410206705,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "sparse",
+      "bias": [
+        0.00096087,
+        0.00165242,
+        0.00034972
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 15,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        5.4447350502,
+        6.1724119186,
+        4.3380188942,
+        4.1592712402
+      ],
+      "control_matched_residual": 0.003398650559,
+      "control_warps": 1140,
+      "effective_cell_px": 15.0,
+      "final_errors_cells": [
+        0.0144366752,
+        0.0256207604,
+        0.0177019816,
+        0.0166307464
+      ],
+      "gain": [
+        0.996297,
+        0.991005,
+        1.000528
+      ],
+      "group_index": 84,
+      "image_size": [
+        170,
+        471
+      ],
+      "latency_seconds": 3.268384,
+      "matched_final_residual": 0.011142891832,
+      "matched_start_residual": 0.0885643363,
+      "matched_truth_residual": 0.010621371679,
+      "parameters": {
+        "centre": [
+          89.52977752685547,
+          251.49703979492188
+        ],
+        "pixels_per_cell_u": 15.617425918579102,
+        "pixels_per_cell_v": 14.412887573242188,
+        "rotation_radians": -0.01811792701482773,
+        "seed_degrees": 8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.029478985816,
+      "plain_start_residual": 0.084754578769,
+      "plain_truth_residual": 0.028465839103,
+      "rerender_seed_offset": 6,
+      "sample_id": "development-30261110-v1-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.028325818479,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.034189287573,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036284774542,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.03691085428,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.037098418921,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037333719432,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.037769977003,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.047563906759,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.0540452227,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5311365128,
+        2.4762530327,
+        2.4762525558,
+        2.5311367512
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.038970910013,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.034635428339,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.030559653416,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.02766010724,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.02500233613,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.022913338616,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.025054249913,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.020857486874,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.018725134432,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.016216211021,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.013431043364,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.011373140849,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "overhang",
+      "bias": [
+        0.00023051,
+        0.00014278,
+        0.00012815
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 13,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        9.4181804657,
+        10.9275875092,
+        3.4722077847,
+        5.7824053764
+      ],
+      "control_matched_residual": 0.003604336875,
+      "control_warps": 1140,
+      "effective_cell_px": 13.0,
+      "final_errors_cells": [
+        0.022270551,
+        0.0188795887,
+        0.0701197311,
+        0.0744920075
+      ],
+      "gain": [
+        0.998918,
+        0.999008,
+        0.998712
+      ],
+      "group_index": 87,
+      "image_size": [
+        142,
+        403
+      ],
+      "latency_seconds": 3.279189,
+      "matched_final_residual": 0.003555667354,
+      "matched_start_residual": 0.095006845891,
+      "matched_truth_residual": 0.000798441819,
+      "parameters": {
+        "centre": [
+          71.01841735839844,
+          202.33924865722656
+        ],
+        "pixels_per_cell_u": 12.988823890686035,
+        "pixels_per_cell_v": 12.940505027770996,
+        "rotation_radians": 0.000518931308761239,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.006916829851,
+      "plain_start_residual": 0.111231103539,
+      "plain_truth_residual": 0.001212656964,
+      "rerender_seed_offset": 3,
+      "sample_id": "development-30261113-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.040000256151,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.043679002672,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.044717367738,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.045934472233,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.048782486469,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.050910521299,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.054347086698,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.054690688848,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.093561008573,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000002384
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.028083736077,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.017216620967,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.01412340533,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.010734167881,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.006908274256,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.003838177072,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.028163602576,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.01736535877,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.014264297672,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.010952775367,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.007020571735,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.003933144268,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "cheese",
+      "bias": [
+        3.986e-05,
+        -9.833e-05,
+        5.881e-05
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 13,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        6.2403178215,
+        3.7701482773,
+        4.0966625214,
+        3.3764657974
+      ],
+      "control_matched_residual": 0.005100203212,
+      "control_warps": 1140,
+      "effective_cell_px": 13.0,
+      "final_errors_cells": [
+        0.0014354574,
+        0.0031630797,
+        0.0189532936,
+        0.0169843528
+      ],
+      "gain": [
+        0.996858,
+        0.998612,
+        0.997515
+      ],
+      "group_index": 91,
+      "image_size": [
+        165,
+        403
+      ],
+      "latency_seconds": 3.258217,
+      "matched_final_residual": 0.000951214577,
+      "matched_start_residual": 0.05485650897,
+      "matched_truth_residual": 0.000686733634,
+      "parameters": {
+        "centre": [
+          70.97728729248047,
+          202.10009765625
+        ],
+        "pixels_per_cell_u": 13.001514434814453,
+        "pixels_per_cell_v": 12.987112045288086,
+        "rotation_radians": -0.0001776454009814188,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.001956680557,
+      "plain_start_residual": 0.048420809209,
+      "plain_truth_residual": 0.001203801134,
+      "rerender_seed_offset": 7,
+      "sample_id": "development-30261117-v1-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.019667372108,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.020052807406,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.02104066126,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.021092090756,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.021414780989,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.035216890275,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.049066983163,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.049679450691,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.051128283143,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.5,
+        2.5000009537
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.01329794433,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.009953524917,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.00830113329,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.004995629191,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.002724424237,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.001192682772,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.013375729322,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.010087502189,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.008253626525,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.005011891015,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.002774641849,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.001320614479,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 1,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "bias": [
+        0.01957983,
+        0.02128088,
+        0.01245809
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_handheld_1bit",
+      "control_errors_cells": [
+        5.1028594971,
+        5.305709362,
+        5.3828072548,
+        5.5397510529
+      ],
+      "control_matched_residual": 0.027168495581,
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        0.5563307405,
+        2.6622018814,
+        1.3110729456,
+        2.6684970856
+      ],
+      "gain": [
+        0.974694,
+        0.972768,
+        0.983075
+      ],
+      "group_index": 94,
+      "image_size": [
+        204,
+        317
+      ],
+      "latency_seconds": 3.232992,
+      "matched_final_residual": 0.046268239617,
+      "matched_start_residual": 0.054078146815,
+      "matched_truth_residual": 0.007727401331,
+      "parameters": {
+        "centre": [
+          125.75891876220703,
+          201.49127197265625
+        ],
+        "pixels_per_cell_u": 8.51748275756836,
+        "pixels_per_cell_v": 11.570987701416016,
+        "rotation_radians": 0.01351782213896513,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.0848293975,
+      "plain_start_residual": 0.098210319877,
+      "plain_truth_residual": 0.01836707443,
+      "rerender_seed_offset": 1,
+      "sample_id": "development-30261120-v2-heldout_handheld_1bit",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.034988954663,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.035070225596,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.036119472235,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.037617631257,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.038053516299,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.039655484259,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.04013235867,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.044082775712,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.045417949557,
+          "scale_factor": 1.0
+        }
+      ],
+      "split": "development",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999995232,
+        2.4999992847
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.053028073162,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.051816366613,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.050705432892,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.050047103316,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.049546848983,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.049030054361,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.047235500067,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.04691754654,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.046731110662,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.046595863998,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.046452149749,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.046285964549,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "cheese",
+      "bias": [
+        0.00015178,
+        -1.121e-05,
+        6.52e-06
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 13,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        8.6559524536,
+        8.6839752197,
+        3.9221966267,
+        3.9879097939
+      ],
+      "control_matched_residual": 0.001721741748,
+      "control_warps": 1140,
+      "effective_cell_px": 13.0,
+      "final_errors_cells": [
+        0.0094616255,
+        0.0166216791,
+        0.0124205565,
+        0.0182163455
+      ],
+      "gain": [
+        0.997337,
+        1.000447,
+        1.000018
+      ],
+      "group_index": 16,
+      "image_size": [
+        142,
+        495
+      ],
+      "latency_seconds": 3.265604,
+      "matched_final_residual": 0.001114159473,
+      "matched_start_residual": 0.052331127226,
+      "matched_truth_residual": 0.000468026672,
+      "parameters": {
+        "centre": [
+          70.92584991455078,
+          293.9045715332031
+        ],
+        "pixels_per_cell_u": 12.994061470031738,
+        "pixels_per_cell_v": 12.99372386932373,
+        "rotation_radians": -0.000885782006662339,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.002199672395,
+      "plain_start_residual": 0.045521944761,
+      "plain_truth_residual": 0.000756099354,
+      "rerender_seed_offset": 1,
+      "sample_id": "audit-40261042-v2-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.016411002725,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.016479600221,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.016593279317,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.016609782353,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.016795882955,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.020534152165,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.041235391051,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.042707573622,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.043028440326,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "audit",
+      "start_errors_cells": [
+        2.5,
+        2.5000016689,
+        2.4999990463,
+        2.4999995232
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.013730734587,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.010472352616,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.008423051797,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.004848405253,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.001886880724,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.001401055604,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.013564181514,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.01051182393,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.008037120104,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.004184225108,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.001041613054,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.001211427734,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    },
+    {
+      "archetype": "well",
+      "bias": [
+        -0.00013377,
+        -7.267e-05,
+        -0.00062016
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 17,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        4.4508199692,
+        4.3473758698,
+        4.7181510925,
+        5.2601060867
+      ],
+      "control_matched_residual": 0.002973179333,
+      "control_warps": 1140,
+      "effective_cell_px": 17.0,
+      "final_errors_cells": [
+        0.036707323,
+        0.0399591289,
+        0.0132338647,
+        0.0130232498
+      ],
+      "gain": [
+        1.004628,
+        1.003965,
+        1.006883
+      ],
+      "group_index": 39,
+      "image_size": [
+        230,
+        414
+      ],
+      "latency_seconds": 3.432931,
+      "matched_final_residual": 0.009876322933,
+      "matched_start_residual": 0.073740549386,
+      "matched_truth_residual": 0.0090582259,
+      "parameters": {
+        "centre": [
+          99.696044921875,
+          242.83314514160156
+        ],
+        "pixels_per_cell_u": 17.721832275390625,
+        "pixels_per_cell_v": 16.372224807739258,
+        "rotation_radians": -0.01827971078455448,
+        "seed_degrees": -8.0,
+        "seed_scale_factor": 1.0
+      },
+      "plain_final_residual": 0.027825113386,
+      "plain_start_residual": 0.070085205138,
+      "plain_truth_residual": 0.026463873684,
+      "rerender_seed_offset": 0,
+      "sample_id": "audit-40261065-v0-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": -8.0,
+          "residual": 0.033889390528,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.034380502999,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.041891373694,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.04385394603,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.044244829565,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.04452931881,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.045726470649,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.080766431987,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.081315971911,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "audit",
+      "start_errors_cells": [
+        2.5311357975,
+        2.4762525558,
+        2.4762532711,
+        2.5311374664
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.021317645907,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.018557513133,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.016077678651,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.013082724065,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.011475199834,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.010747399181,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.022449679673,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.019705872983,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.017601134256,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.01407672558,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.012753960676,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.010200457647,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "tower",
+      "bias": [
+        3.923e-05,
+        0.00011306,
+        4.079e-05
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 12,
+      "client": "heldout_mobile_dark",
+      "control_errors_cells": [
+        5.9172568321,
+        3.6146268845,
+        4.312942028,
+        2.817574501
+      ],
+      "control_matched_residual": 0.003457573941,
+      "control_warps": 1140,
+      "effective_cell_px": 12.0,
+      "final_errors_cells": [
+        0.0112261986,
+        0.0559509359,
+        0.0050551295,
+        0.0621178709
+      ],
+      "gain": [
+        1.00023,
+        1.000416,
+        0.999251
+      ],
+      "group_index": 62,
+      "image_size": [
+        293,
+        317
+      ],
+      "latency_seconds": 3.461303,
+      "matched_final_residual": 0.001728905132,
+      "matched_start_residual": 0.069104641676,
+      "matched_truth_residual": 0.000699707889,
+      "parameters": {
+        "centre": [
+          227.3059844970703,
+          191.01866149902344
+        ],
+        "pixels_per_cell_u": 12.080215454101562,
+        "pixels_per_cell_v": 12.002034187316895,
+        "rotation_radians": 0.00031792683876119554,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.003220563754,
+      "plain_start_residual": 0.055922131985,
+      "plain_truth_residual": 0.001118445536,
+      "rerender_seed_offset": 0,
+      "sample_id": "audit-40261088-v0-heldout_mobile_dark",
+      "sieve": [
+        {
+          "degrees": 8.0,
+          "residual": 0.023601777852,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.024067409337,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.024074964225,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.025510504842,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.026056647301,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.029529595748,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.049957882613,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.050089966506,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.063570827246,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "audit",
+      "start_errors_cells": [
+        2.5,
+        2.5,
+        2.4999988079,
+        2.4999992847
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.012206401676,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.008592841215,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.005808414426,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.004883721936,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.00412193127,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.002350385534,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.011655909941,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.008146136068,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.005725834984,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.0048012021,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.003554766765,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.001823866856,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 0,
+      "warps": 1140
+    },
+    {
+      "archetype": "sparse",
+      "bias": [
+        -0.00291277,
+        -0.00114504,
+        -0.00065395
+      ],
+      "box_bindings": {
+        "centre": false,
+        "rotation": false,
+        "scale": false
+      },
+      "cell_px": 18,
+      "client": "heldout_custom_same",
+      "control_errors_cells": [
+        5.0619158745,
+        3.9387760162,
+        5.9529747963,
+        5.0363020897
+      ],
+      "control_matched_residual": 0.003245343221,
+      "control_warps": 1140,
+      "effective_cell_px": 17.86046511627907,
+      "final_errors_cells": [
+        0.041655004,
+        0.1165879816,
+        0.160335049,
+        0.1989870816
+      ],
+      "gain": [
+        1.029418,
+        1.016094,
+        1.011774
+      ],
+      "group_index": 93,
+      "image_size": [
+        203,
+        516
+      ],
+      "latency_seconds": 3.33712,
+      "matched_final_residual": 0.013443773612,
+      "matched_start_residual": 0.078554555774,
+      "matched_truth_residual": 0.009105005302,
+      "parameters": {
+        "centre": [
+          105.71409606933594,
+          256.108154296875
+        ],
+        "pixels_per_cell_u": 19.001819610595703,
+        "pixels_per_cell_v": 17.16325569152832,
+        "rotation_radians": -0.017239712178707123,
+        "seed_degrees": 0.0,
+        "seed_scale_factor": 1.4
+      },
+      "plain_final_residual": 0.034663312137,
+      "plain_start_residual": 0.071964904666,
+      "plain_truth_residual": 0.026544274762,
+      "rerender_seed_offset": 0,
+      "sample_id": "audit-40261119-v2-heldout_custom_same",
+      "sieve": [
+        {
+          "degrees": 0.0,
+          "residual": 0.027185352519,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.029083497822,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.029589697719,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.030086101964,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.035556644201,
+          "scale_factor": 1.4
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.053032975644,
+          "scale_factor": 1.0
+        },
+        {
+          "degrees": -8.0,
+          "residual": 0.053330469877,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 0.0,
+          "residual": 0.053622074425,
+          "scale_factor": 0.7
+        },
+        {
+          "degrees": 8.0,
+          "residual": 0.088399194181,
+          "scale_factor": 0.7
+        }
+      ],
+      "split": "audit",
+      "start_errors_cells": [
+        2.5509104729,
+        2.4955978394,
+        2.4955983162,
+        2.5509109497
+      ],
+      "trace": [
+        {
+          "level": 1,
+          "residual": 0.022570885718,
+          "step": 970
+        },
+        {
+          "level": 1,
+          "residual": 0.019019300118,
+          "step": 980
+        },
+        {
+          "level": 1,
+          "residual": 0.016485016793,
+          "step": 990
+        },
+        {
+          "level": 1,
+          "residual": 0.014230511151,
+          "step": 1000
+        },
+        {
+          "level": 1,
+          "residual": 0.013740131631,
+          "step": 1010
+        },
+        {
+          "level": 1,
+          "residual": 0.013510289602,
+          "step": 1020
+        },
+        {
+          "level": 1,
+          "residual": 0.023047966883,
+          "step": 1090
+        },
+        {
+          "level": 1,
+          "residual": 0.019368773326,
+          "step": 1100
+        },
+        {
+          "level": 1,
+          "residual": 0.017160493881,
+          "step": 1110
+        },
+        {
+          "level": 1,
+          "residual": 0.014469717629,
+          "step": 1120
+        },
+        {
+          "level": 1,
+          "residual": 0.01371922344,
+          "step": 1130
+        },
+        {
+          "level": 1,
+          "residual": 0.013479150832,
+          "step": 1140
+        }
+      ],
+      "truth_in_family": true,
+      "view": 2,
+      "warps": 1140
+    }
+  ],
+  "declaration": {
+    "bar_mean_cells": 0.25,
+    "bar_p95_cells": 0.4,
+    "box": {
+      "centre_cells": 4.0,
+      "rotation_degrees": 20.0,
+      "scale_factor": 2.0
+    },
+    "cases_under_bar_bar": 29,
+    "contrast_with_exp006": "same family, seeds, sieve, pyramid, box, template rule and start; only the two-raster comparison changes",
+    "control": "geometry-blind template (constant raster at the template's mean colour)",
+    "control_cases_bar": 3,
+    "family": "affine rectangle: centre (2), rotation (1), pixels per cell in u and in v (2)",
+    "family_parameters": 5,
+    "latency_bar_seconds": 5.0,
+    "levels": [
+      [
+        16,
+        40,
+        2.0
+      ],
+      [
+        8,
+        60,
+        0.6
+      ],
+      [
+        4,
+        60,
+        0.2
+      ],
+      [
+        1,
+        60,
+        0.05
+      ]
+    ],
+    "mechanism": "matched-appearance (softened, photometrically fitted) five-parameter family search",
+    "objective": "mean absolute difference over the board interior of the softened, photometrically fitted hypothesis against the softened template",
+    "pass_mean_cells": 0.1,
+    "pass_p95_cells": 0.25,
+    "photometric_fit": "per-channel gain (clamped 0.5-2.0) and bias, least squares",
+    "predictors": {
+      "aliased_cases_under_bar_predicted": 8,
+      "aliased_client": "heldout_handheld_1bit",
+      "matched_truth_floor_ratio_target": 4.8,
+      "resolving_client": "heldout_mobile_dark"
+    },
+    "seeds": [
+      [
+        -8.0,
+        0.7
+      ],
+      [
+        -8.0,
+        1.0
+      ],
+      [
+        -8.0,
+        1.4
+      ],
+      [
+        0.0,
+        0.7
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.4
+      ],
+      [
+        8.0,
+        0.7
+      ],
+      [
+        8.0,
+        1.0
+      ],
+      [
+        8.0,
+        1.4
+      ]
+    ],
+    "sieve_portions": 2,
+    "soften_sigma_canonical_px": 1.0,
+    "start": "EXP-005's declared 2.5-cell per-corner perturbation",
+    "template": "one render of the generator's board with EXP-003's independent re-render seed"
+  },
+  "experiment": "EXP-007",
+  "format": "exp007-template-mismatch-receipt/1",
+  "generated": "2026-11-18T11:56:51Z",
+  "population": {
+    "capture_side": 512,
+    "draw_indices": [
+      0,
+      10,
+      19,
+      29,
+      39,
+      48,
+      58,
+      68,
+      77,
+      87,
+      97,
+      106,
+      116,
+      126,
+      135,
+      145,
+      155,
+      165,
+      174,
+      184,
+      194,
+      203,
+      213,
+      223,
+      232,
+      242,
+      252,
+      261,
+      271,
+      281,
+      290,
+      300
+    ],
+    "drawn_cases": 32,
+    "p1_total_cases": 326,
+    "seed": 20261026,
+    "source": "EXP-001 P1 corner-visible corpus-v3 captures, EXP-003's draw",
+    "visible_nonempty_cases": 301
+  },
+  "predictions": {
+    "P1_floor_is_the_mismatch": false,
+    "P2_mismatch_is_the_search_cause": false,
+    "aliased_client": "heldout_handheld_1bit",
+    "matched_truth_floor_ratio": 10.724028,
+    "one_bit_cases_under_bar": 0,
+    "one_bit_cases_under_bar_predicted": 8,
+    "plain_truth_floor_ratio": 14.47719,
+    "ratio_target": 4.8,
+    "resolving_client": "heldout_mobile_dark"
+  },
+  "sources": {
+    "appearance_match.py": "4e74ccae01c8e2b94babf9a2a926b35745684cb259be459c413905718f1791ff",
+    "exp003_oracle_recovery.py": "24f6e8fc7ab5e1c5c3f8667625be0aa602e64948e5365fabcbefb2138f663d51",
+    "exp007_template_mismatch.py": "f7d329b43237f4c2971a1a9ab04c3291861fd4556c3cb4a78940aa1d6df68760",
+    "family_search.py": "b39e1683017f3b01a27f227a1af2b340707787c87dcf97fdbf2dc2a8d8f172ff",
+    "refine.py": "592bf463463a6af9186c00f03b4e06c4e75cbfac9a63ddc48df2083a9cd9f36f",
+    "render_compare.py": "2d4a215c3b87ec96f746bfc3930fb8a73fa647f2dabf2d117fa8c69d651b8d9c",
+    "render_v3.py": "0612bf4cf273916778473e1102968fc96aabe3f437cef8727125575d4f87fbd7"
+  },
+  "status": "complete",
+  "summary": {
+    "box_bindings": {
+      "centre": 0,
+      "rotation": 0,
+      "scale": 0
+    },
+    "cases": 32,
+    "cases_under_bar": 19,
+    "cases_under_pass": 18,
+    "control": {
+      "case_mean_cells": 5.326404340567969,
+      "cases_under_bar": 0,
+      "corner_mean_cells": 5.326404340567969
+    },
+    "control_matched_residual_mean": 0.0121330447655,
+    "corner_count": 128,
+    "corner_max_cells": 5.920779705,
+    "corner_mean_cells": 0.7691863445765625,
+    "corner_p95_cells": 3.687743282340001,
+    "family_membership": 32,
+    "gain_mean": [
+      0.987229,
+      0.987252,
+      0.990474
+    ],
+    "latency_seconds": {
+      "max": 13.80387,
+      "mean": 6.967563,
+      "median": 6.066276,
+      "p95": 11.174701
+    },
+    "matched_final_residual_mean": 0.0217944951581875,
+    "matched_start_residual_mean": 0.07054465182590625,
+    "matched_truth_residual_mean": 0.006801828143625,
+    "per_client": {
+      "heldout_custom_same": {
+        "cases": 10,
+        "cases_under_bar": 9,
+        "corner_mean_cells": 0.0726174752875,
+        "corner_p95_cells": 0.23438343699999917,
+        "errors": [
+          0.0123440903,
+          0.0125158643,
+          0.0643386096,
+          0.0586958453,
+          0.0206046067,
+          0.0212290492,
+          0.0187803712,
+          0.0050963173,
+          0.0095372815,
+          0.0112735368,
+          0.0694035217,
+          0.0769631714,
+          0.0099556046,
+          0.031731911,
+          0.0096541559,
+          0.023448905,
+          0.1302759945,
+          0.2201530933,
+          0.5047599673,
+          0.7465492487,
+          0.0222185552,
+          0.0276752003,
+          0.0141066555,
+          0.0066899629,
+          0.0078212414,
+          0.020395169,
+          0.0206406284,
+          0.032961607,
+          0.0144366752,
+          0.0256207604,
+          0.0177019816,
+          0.0166307464,
+          0.036707323,
+          0.0399591289,
+          0.0132338647,
+          0.0130232498,
+          0.041655004,
+          0.1165879816,
+          0.160335049,
+          0.1989870816
+        ],
+        "latency": [
+          13.80387,
+          11.225338,
+          10.782659,
+          10.975341,
+          3.618942,
+          3.381837,
+          3.348267,
+          3.268384,
+          3.432931,
+          3.33712
+        ],
+        "matched_truth": [
+          0.0105616702,
+          0.0090974662,
+          0.0100141643,
+          0.0103298118,
+          0.0082445312,
+          0.0088193472,
+          0.0133968173,
+          0.0106213717,
+          0.0090582259,
+          0.0091050053
+        ],
+        "matched_truth_residual": 0.0099248411134,
+        "mean_latency_seconds": 6.717469,
+        "plain_truth": [
+          0.0277745463,
+          0.0261923894,
+          0.0275074858,
+          0.027578732,
+          0.0259511117,
+          0.0260570664,
+          0.0312205162,
+          0.0284658391,
+          0.0264638737,
+          0.0265442748
+        ],
+        "plain_truth_residual": 0.0273755835369
+      },
+      "heldout_handheld_1bit": {
+        "cases": 12,
+        "cases_under_bar": 0,
+        "corner_mean_cells": 1.9739827656520834,
+        "corner_p95_cells": 4.362951040265,
+        "errors": [
+          3.7529730797,
+          1.6937013865,
+          4.4364757538,
+          1.5266253948,
+          1.3355252743,
+          1.2154568434,
+          1.4683349133,
+          1.3599551916,
+          1.1131161451,
+          0.8024315238,
+          1.5349186659,
+          1.2978233099,
+          5.920779705,
+          0.5085792542,
+          1.188262701,
+          5.8764300346,
+          1.2848368883,
+          0.9217719436,
+          1.5964782238,
+          1.3221685886,
+          0.5749763846,
+          0.5757607818,
+          1.2641268969,
+          1.2651033401,
+          1.1178305149,
+          0.6289563179,
+          1.721662879,
+          1.4525372982,
+          2.6020588875,
+          3.8728275299,
+          3.5666022301,
+          3.1622264385,
+          0.1355414838,
+          0.1400289983,
+          1.2803764343,
+          1.276307106,
+          4.2264051437,
+          3.0053691864,
+          4.1255941391,
+          2.7257208824,
+          3.1938459873,
+          0.8640701175,
+          3.3435928822,
+          1.2749034166,
+          0.5563307405,
+          2.6622018814,
+          1.3110729456,
+          2.6684970856
+        ],
+        "latency": [
+          10.226199,
+          10.195786,
+          10.56372,
+          10.667383,
+          9.906898,
+          8.513609,
+          3.304996,
+          3.316858,
+          3.291239,
+          3.270205,
+          3.258044,
+          3.232992
+        ],
+        "matched_truth": [
+          0.0106487731,
+          0.0106374621,
+          0.0076218476,
+          0.0078329984,
+          0.0081456741,
+          0.0096437987,
+          0.0104812942,
+          0.0088558616,
+          0.0083819153,
+          0.0105126826,
+          0.0093825255,
+          0.0077274013
+        ],
+        "matched_truth_residual": 0.009156019543416667,
+        "mean_latency_seconds": 6.645661,
+        "plain_truth": [
+          0.0219672024,
+          0.022660695,
+          0.0181763154,
+          0.0187873244,
+          0.0194650069,
+          0.0213871747,
+          0.0218091495,
+          0.0200801753,
+          0.0188563671,
+          0.0221489314,
+          0.021588318,
+          0.0183670744
+        ],
+        "plain_truth_residual": 0.020441144549666668
+      },
+      "heldout_mobile_dark": {
+        "cases": 10,
+        "cases_under_bar": 10,
+        "corner_mean_cells": 0.019999508574999998,
+        "corner_p95_cells": 0.07516079843499997,
+        "errors": [
+          0.0066506318,
+          0.0146248396,
+          0.0969155654,
+          0.0878678262,
+          0.0081936214,
+          0.0157698914,
+          0.004003678,
+          0.0209787767,
+          0.0030995212,
+          0.001893074,
+          0.0030909332,
+          0.0024634746,
+          0.0025474902,
+          0.0078699058,
+          0.0159083549,
+          0.0106154727,
+          0.0042270562,
+          0.0030377521,
+          0.0036219871,
+          0.0098695513,
+          0.006329224,
+          0.0124603724,
+          0.0246810727,
+          0.0158918668,
+          0.022270551,
+          0.0188795887,
+          0.0701197311,
+          0.0744920075,
+          0.0014354574,
+          0.0031630797,
+          0.0189532936,
+          0.0169843528,
+          0.0094616255,
+          0.0166216791,
+          0.0124205565,
+          0.0182163455,
+          0.0112261986,
+          0.0559509359,
+          0.0050551295,
+          0.0621178709
+        ],
+        "latency": [
+          11.13327,
+          10.275593,
+          10.792819,
+          10.920008,
+          10.044816,
+          9.60859,
+          3.279189,
+          3.258217,
+          3.265604,
+          3.461303
+        ],
+        "matched_truth": [
+          0.0008663867,
+          0.0010225575,
+          0.0010234711,
+          0.0009777893,
+          0.0009880313,
+          0.0010067091,
+          0.0007984418,
+          0.0006867336,
+          0.0004680267,
+          0.0006997079
+        ],
+        "matched_truth_residual": 0.0008537854941,
+        "mean_latency_seconds": 7.603941,
+        "plain_truth": [
+          0.0014110287,
+          0.0017433628,
+          0.0015874895,
+          0.0017412493,
+          0.0017010837,
+          0.0016443353,
+          0.001212657,
+          0.0012038011,
+          0.0007560994,
+          0.0011184455
+        ],
+        "plain_truth_residual": 0.0014119552332
+      }
+    },
+    "plain_start_residual_mean": 0.08729131054121875,
+    "plain_truth_residual_mean": 0.01666153507178125,
+    "start_corner_mean_cells": 2.5077253654640623,
+    "start_corner_p95_cells": 2.5509104729,
+    "warps": {
+      "max": 1140,
+      "mean": 1140.0
+    }
+  },
+  "verdict": {
+    "P1_floor_is_the_mismatch": false,
+    "P2_mismatch_is_the_search_cause": false,
+    "aliased_client": "heldout_handheld_1bit",
+    "bar_mean_cells": 0.25,
+    "bar_p95_cells": 0.4,
+    "cases_under_bar": 19,
+    "cases_under_bar_bar": 29,
+    "control_cases_bar": 3,
+    "control_holds": true,
+    "corner_mean_cells": 0.7691863445765625,
+    "corner_p95_cells": 3.687743282340001,
+    "cost_bound": false,
+    "exp002_unblocked": false,
+    "latency_bar_seconds": 5.0,
+    "matched_truth_floor_ratio": 10.724028,
+    "mean_latency_seconds": 6.967563,
+    "mechanism": "matched-appearance (softened, photometrically fitted) five-parameter family search",
+    "mismatch_prediction_met": false,
+    "one_bit_cases_under_bar": 0,
+    "one_bit_cases_under_bar_predicted": 8,
+    "pass_mean_cells": 0.1,
+    "pass_p95_cells": 0.25,
+    "plain_truth_floor_ratio": 14.47719,
+    "ratio_target": 4.8,
+    "reading": "compensation-stalls",
+    "reason": "see the corner-error statistics against the declared bars and cost, the geometry-blind control, and the two pre-registered mismatch predictors",
+    "registration_mechanism": false,
+    "resolving_client": "heldout_mobile_dark",
+    "wall_confirmed": true
+  }
+}

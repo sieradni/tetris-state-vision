@@ -20,7 +20,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 |---|---|---|
 | visibility-contract | V-001, V-002, V-005, V-006, V-016, V-198 (6) | Paired-raster equivalence required for every hidden-component policy; AGENTS.md, test_layout.py and M3 prepared-source admission tripwire; a count of what the image does not determine is derived from the labels themselves, never from a summary key (`tests/test_paired_raster_type.py`) |
 | provenance | V-003, V-014, V-018, V-020, V-021, V-022, V-024, V-026, V-027, V-028, V-034, V-035, V-104, V-107, V-112 (15) | Standing artifact-derived identity rule in AGENTS; computed hashes/byte comparison, frozen execution, immutable controller origin, unwrapped callable origin, actual receipt status and checkpoint architecture/config/aggregate tripwire; saved text identities checked against actual wire bytes and JSON roundtrip; profile ancestry must match actual profile recipes; a staged start must be an exact sibling run re-read from source bytes and a staged resume must restate that contract; a selectable arm that adds no tensors must save exactly its parent's initial bytes, while distinct parameter sets must each save their own |
-| test-instrument | V-004, V-011, V-012, V-017, V-019, V-023, V-025, V-037, V-049, V-057, V-058, V-061, V-069, V-070, V-072, V-092, V-097, V-098, V-100, V-101, V-102, V-105, V-108, V-109, V-117, V-118, V-123, V-202 (28) | Native admission/raw counters; warm backward; standing pre-import CPU-library policy/live child tripwire; observer-validated fixtures before model gates; named queue anchor flags; raw versus normalized evidence-copy tripwire; a fixture must derive archived supervisor identity from the bytes it copies; a new read-only instrument must reproduce a published number from another receipt before its own verdict is written (cross-receipt join); a matched start compares the function, not the objective's value, so the objective's own fields are stripped before step-0 probes are compared; a convention shared by a read and its provenance join lives in one helper, because a fix applied to one copy leaves the defect standing; a component read is recomputed on the population its verdict reads, through one helper, and a reported interval is asserted against the statistic printed beside it; a reproduction join reads the block the curator derived, never a raw sweep block that omits the re-derived numbers; a stage output added beside the detail tap must hold for every tap variant, including the stencil's several-samples-per-cell read, so the existing step-zero and paired-raster suite runs against each |
+| test-instrument | V-004, V-011, V-012, V-017, V-019, V-023, V-025, V-037, V-049, V-057, V-058, V-061, V-069, V-070, V-072, V-092, V-097, V-098, V-100, V-101, V-102, V-105, V-108, V-109, V-117, V-118, V-123, V-202, V-203 (29) | Native admission/raw counters; warm backward; standing pre-import CPU-library policy/live child tripwire; observer-validated fixtures before model gates; named queue anchor flags; raw versus normalized evidence-copy tripwire; a fixture must derive archived supervisor identity from the bytes it copies; a new read-only instrument must reproduce a published number from another receipt before its own verdict is written (cross-receipt join); a matched start compares the function, not the objective's value, so the objective's own fields are stripped before step-0 probes are compared; a convention shared by a read and its provenance join lives in one helper, because a fix applied to one copy leaves the defect standing; a component read is recomputed on the population its verdict reads, through one helper, and a reported interval is asserted against the statistic printed beside it; a reproduction join reads the block the curator derived, never a raw sweep block that omits the re-derived numbers; a stage output added beside the detail tap must hold for every tap variant, including the stencil's several-samples-per-cell read, so the existing step-zero and paired-raster suite runs against each |
 | claim-versus-receipt | V-167 (1) | `tests/test_m40_receipt.py::ClosureConsistencyTest` rebuilds the arm families, the overlap set and the strength axis from the receipts, and a source guard refuses a maintained document that asserts a separation the receipts do not show |
 | resource-identity | V-007 (1) | Exact named Job plus kernel membership/readback |
 | corpus-admission | V-008, V-009 (2) | Malformed/duplicate records and off-image known-cell fixtures |
@@ -4052,4 +4052,27 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - Change: `tests/test_family_search.py` and `tests/test_exp006_receipt.py`; no instrument source
   changed.
 - Green run: `tests/test_family_search.py` + `tests/test_exp006_receipt.py`, 16 tests OK, in the
+  full suite run that accompanies this milestone.
+
+## V-203 - CLOSED: a fixture asserted a shortened test schedule against the declared one
+
+- Symptom: the first run of `tests/test_appearance_match.py`, before commit, contained
+  `self.assertEqual(len(result["levels"]), len(LEVELS))` while the search had been called with the
+  two-level `FAST` schedule. The assertion compared the result against the module's four declared
+  levels instead of the schedule it had passed. The same slip had been caught and fixed in
+  `tests/test_family_search.py` earlier in the same pass, and it failed the same way here.
+- Root cause: a test shortens a declared schedule for speed and then checks the result against the
+  module's declared schedule. The check is then about the wrong object, and whether it passes depends
+  only on the two lengths happening to agree - so it can silently certify a shortened schedule as the
+  declared one.
+- Detection class: test-instrument - a fixture measuring the wrong object, second logged occurrence
+  in this pass (V-202 was a fixture measuring geometry through its own lossy raster path).
+  Instrument: the failing assertion itself, now paired with an assertion that the shortened schedule
+  differs from the declared one.
+- Prevention: the EXP-007 fixture asserts `result["levels"] == [[4, 40, 0.5], [1, 40, 0.05]]` (the
+  schedule it passed) *and* that this differs from `LEVELS`; the receipt contract asserts the
+  **published** declaration equals `LEVELS` and EXP-006's published declaration, so a shortened
+  schedule cannot be published as the declared one.
+- Change: `tests/test_appearance_match.py` only; no instrument source changed.
+- Green run: `tests/test_appearance_match.py` + `tests/test_exp007_receipt.py`, 18 tests OK, in the
   full suite run that accompanies this milestone.
