@@ -1,5 +1,52 @@
 # Contributor handoff — 2026-11-18
 
+## A ridge separates the basins, and one modest escape crosses part of it (EXP-010, 2026-11-18)
+
+EXP-010 ran the cheap follow-up EXP-009 named: **no search at all**, EXP-008's committed answers
+re-read from its receipt, and three declared translation readings per case - a `41`-point line from
+the answer to the truth, one escape (eight directions at `0.75` and `1.5` cell, then a bounded
+coordinate descent on the `0.5 -> 0.25 -> 0.125 -> 0.0625` ladder), and the same escape budget
+against a geometry-blind template as the control. The card committed its bars and predictors before
+any case was measured.
+
+- **`basin-escape-stalls`, explanation `ridge-blocked`.** Escaped mean **`0.183`** cell (committed
+  answers `0.507`), p95 **`0.697`** against the `0.40` bar, **`25/32`** inside `0.25` against the
+  required `29` (`18/32` inside `0.10`), max `1.534`; blind control clean (`0/32`, `1.922` cells).
+  Per client escaped: `mobile_dark` `0.025` (`10/10`), `custom_same` `0.055` (`10/10`),
+  `handheld_1bit` **`0.421`** (`5/12`, against `1.281` / `0/12` committed). Receipt
+  [exp010-basin-escape.json](exp010-basin-escape.json), narrative
+  [EXP010_BASIN_ESCAPE.md](EXP010_BASIN_ESCAPE.md), instrument
+  `src/tetris_vision/basin_escape.py`, contracts `tests/test_basin_escape.py` and
+  `tests/test_exp010_receipt.py`.
+- **P3 met - the shortcut is faithful.** The committed answers reproduce EXP-008's published
+  per-case corner errors to a maximum deviation of `4.9e-11` cell, and the re-derived per-client
+  means are EXP-008's exactly (`1.281` / `0.060` / `0.027`). Profile-only reads the search-run
+  picture; it does not diverge.
+- **P2 met - the ridge is real.** `11/12` aliased cases have barrier ratio above `1.05` (mean
+  `2.274`), mean boundary separation `1.20` cell, `0.875` interior minima per pooled line. On the
+  solved clients the barrier is undefined where the answer already sits on the truth.
+- **P1 missed - the escape crosses part of the gap, not the bar.** `5/12` aliased cases escape to
+  `<= 0.25` cell with a lower objective against the pre-registered `8/12`, but `12/12` lower the
+  objective and `12/12` move nearer the truth: the client's mean falls `1.281` -> `0.421` (`3.0x`),
+  p95 `1.633` -> `1.301`, at `0.199` cell of travel from `1.254`.
+- **Cost, separately, and it does not bind:** `1.951` s mean latency (`2.248` max) against the `5.0`
+  s bar, `124.4` evaluations per case, `182.0` s wall, `378,036,224` B peak commit - **`6.7x`
+  cheaper per case than EXP-009's `12.988` s** and cheaper than EXP-006's `5.201` s, because the
+  search is not re-run. The latency win is usable only because P3 shows the reading is faithful.
+- **What follows:** the card's branch applies verbatim - the ridge is real, this escape family
+  cannot cross it - so the next instrument is a **stronger escape** (ring at `2.0`-`2.5` cell, same
+  seed count, so about the same `1.95` s per case) over the same committed answers, not a new
+  objective, renderer or learned registration head. Basin selection is now the measured cause of the
+  registration gap on this client, with the pre-declared clause that no escape has yet reached the
+  bar. Registration stays unsolved and EXP-002 stays unstarted.
+- **Scope limits, stated rather than implied:** the reading is translation-only (rotation and scale
+  held at the answer's), the boundary separation is a 1-D line proxy, and one draw and one escape
+  family bound the claim to "a ridge of about `1.2` cell separates answer from truth here".
+- **Defects closed in this pass:** V-208 (harness imported a name from the wrong module inside the
+  run loop) and V-209 (harness passed a point where the reading takes a quad); both failed launches
+  measured no case, both are disclosed in the card, and the reported run is
+  `runs/exp010-r3-job.json` (`passed`, `184.9` s).
+
 ## The objective's minimum is the truth, so the descent is what fails (EXP-009, 2026-11-18)
 
 EXP-009 ran the instrument EXP-008 named: EXP-008's continuation search re-run unchanged on the same

@@ -343,6 +343,29 @@ admissible instrument is a declared sub-cell profile of the terminal objective a
 answer and around the truth on this draw. Receipt [exp008-blur-continuation.json](exp008-blur-continuation.json);
 narrative [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+**EXP-010 result (2026-11-18, basin selection measured, one escape family short of the bar).** The
+cheap follow-up ran with no search at all: EXP-008's committed answers re-read from its receipt, a
+`41`-point line from each answer to the truth, one declared escape (eight directions at `0.75` and
+`1.5` cell, then a bounded descent on the halving ladder) and a blind control. The reading is
+`basin-escape-stalls` with explanation `ridge-blocked`. **The shortcut is faithful:** the re-derived
+answers reproduce EXP-008's per-case corners to `4.9e-11` cell and its per-client means exactly, so
+the profile-only route reads the search-run picture. **The ridge is real:** `11/12` aliased cases
+show a barrier ratio above `1.05` (mean `2.274`) with `1.20`-cell boundary separation, while the
+solved clients' barriers are undefined because their answers already sit on the truth. **The escape
+is uniformly partial:** `12/12` aliased answers lower the objective and `12/12` move nearer the
+truth, cutting the client's mean `1.281` -> **`0.421`** and its p95 `1.633` -> `1.301`, but only
+`5/12` reach `0.25` against the pre-registered `8/12`, so the pooled reading misses its bar (`0.183`
+mean is inside `0.25`, p95 `0.697` against `0.40`, `25/32` inside against `29`). Control `0/32`,
+latency `1.951` s against `5.0` s, `182.0` s wall, `360` MiB against `1.5` GiB - **`6.7x` cheaper
+per case than EXP-009**, which is the only reason this instrument is worth repeating. The card's
+declared branch applies: the ridge is real and this escape family cannot cross it, so the next
+instrument is a stronger escape over the same committed answers (ring at `2.0`-`2.5` cell, same seed
+count, about the same cost), not a new objective, renderer or learned registration head. The reading
+is translation-only and a 1-D proxy for separation, so it bounds the claim to "a ridge of about
+`1.2` cell separates answer from truth here". Receipt
+[exp010-basin-escape.json](exp010-basin-escape.json); narrative
+[EXP010_BASIN_ESCAPE.md](EXP010_BASIN_ESCAPE.md).
+
 **EXP-009 result (2026-11-18, the displaced-minimum explanation excluded).** The instrument EXP-008
 named was run with its own search re-used unchanged on the same draw, plus two declared sub-cell
 translation profiles of the terminal objective (`13x13` over `+/-1.5` cell at `0.25` around the
@@ -398,7 +421,7 @@ worth adapting.
 |---|---|---|---|---|
 | information added | appearance coverage only | geometry factored out; per-cell sampling | pixel-level verification of a discrete state | unlabelled real-domain statistics |
 | generalization argument | weak: inside the randomized support only | **strong: corners are a client invariant** | medium: renderer must generalize to the client | weak alone, useful as a transfer layer |
-| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training; family search `0.735` mean cells, `18/32` inside `0.25`, `mobile_dark` `10/10` but `1-bit` `0/12`; matched-appearance `0.769` mean, `19/32` inside, `1-bit` still `0/12` with the mismatch excluded; blur-continuation `0.507` mean, `19/32` inside, `1-bit` `1.281`/`0/12` with the path to the truth monotone (`1.0032` barrier); terminal-objective profile `0.507`/`19/32` with the objective's minimum exactly the truth `32/32` and the answers local minima `32/32`, so the search stops in a basin of a sound loss | none yet |
+| measured support | 0/7 non-empty exact; 0.439024 same-cell learned head | **retired**: mechanism 1 `2.672281`/`3.391933` mean cells, mechanism 2 `2.055838`/`2.609540` | **oracle-start pass**: `42/42` sites, AUC `1.000`, `0.857` s per capture, no training; family search `0.735` mean cells, `18/32` inside `0.25`, `mobile_dark` `10/10` but `1-bit` `0/12`; matched-appearance `0.769` mean, `19/32` inside, `1-bit` still `0/12` with the mismatch excluded; blur-continuation `0.507` mean, `19/32` inside, `1-bit` `1.281`/`0/12` with the path to the truth monotone (`1.0032` barrier); terminal-objective profile `0.507`/`19/32` with the objective's minimum exactly the truth `32/32` and the answers local minima `32/32`, so the search stops in a basin of a sound loss; basin-escape over those committed answers `0.183`/`25/32` at `1.95` s per case with a `2.27` barrier ratio in `11/12` aliased cases and `12/12` escapes improving, so basin selection is the cause while one escape family still misses the bar | none yet |
 | cost | medium | medium | high at inference | low |
 | first kill signal | held-out exact boards | corner error on P1 | oracle-start recovery | synthetic forgetting |
 | verdict | one fair trial, then baseline | **retired, do not start EXP-002** | **pursue as refiner/abstention**: state instrument passed; geometry identified (`5.2x`); the five-parameter family beats eight corners but misses on the aliased client (`0/12`), whose template-mismatch explanation is now excluded, and whose path-roughness explanation is excluded too (`0/12` at `1.281` mean under a declared blur-continuation whose path to the truth is monotone), and whose displaced-objective-minimum explanation is excluded by EXP-009: the terminal objective's minimum is the truth in `32/32` cases while the answers are local minima of it in `32/32` (`descent-lost`), so what remains is the search's basin selection | defer until a reader exists |
@@ -462,6 +485,17 @@ worth adapting.
   answers rather than re-search: `12.988` s mean latency against the `5.0` s bar, with the profile
   `3.3` s of it and the search `2.8x` EXP-008's on identical code. It is named here and not started;
   registration stays unsolved, EXP-002 stays unstarted and no learned renderer is commissioned.
+- **Basin selection is now the measured cause, and the remaining work is escape strength.**
+  EXP-010 ran that cheap instrument and the answer is specific: the shortcut reproduces EXP-008's
+  corners to `4.9e-11` cell, a ridge separates the answer from the truth in `11/12` aliased cases
+  (barrier ratio `2.274`, separation `1.20` cell), and one declared escape lowers the objective in
+  `12/12` while moving the client's mean `1.281` -> `0.421` - at `1.95` s per case, `6.7x` cheaper
+  than re-searching. Only `5/12` escapes reach `0.25`, so the pooled bar is still missed (`25/32`
+  against `29`, p95 `0.697` against `0.40`) and the card reads `basin-escape-stalls` with
+  `ridge-blocked`. The next admissible instrument is a **stronger escape over the same committed
+  answers** - a wider ring at the same seed count, so about the same cost - and a check of whether
+  its far side is reachable at all; not a new objective, not a learned renderer, and not EXP-002.
+  Registration stays unsolved and EXP-002 stays unstarted.
 - **C's cheap instrument passed, so pursue C as a component, not as the reader.** EXP-003 restored
   `42/42` perturbed sites with AUC `1.000` at `0.857` s per capture from an oracle start, so the
   exact renderer can rank and recover discrete state on unseen clients and C becomes the refiner and

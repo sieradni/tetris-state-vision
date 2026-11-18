@@ -614,7 +614,43 @@ readings per case:
   remains. Every branch reports the fidelity clause first: if P3 fails, none of the basin language is
   published.
 
-### Pre-run amendment 2 (2026-11-18, before any EXP-010 case was measured)
+### Result (2026-11-18)
+
+**`basin-escape-stalls`, explanation `ridge-blocked`.** The shortcut is faithful and the ridge is
+real; the declared escape crosses part of the gap but not the bar.
+
+- **Bars: mean met, p95 missed, count missed, control met, latency met.** Escaped mean **`0.183`**
+  cell (bar `< 0.25`, against the committed answers' `0.507`), p95 **`0.697`** against `0.40`,
+  **`25/32`** inside `0.25` against the required `29` (`18/32` inside `0.10`), max `1.534`. Blind
+  control clean (`0/32`, `1.922` cells mean). Per client escaped: `mobile_dark` `0.025` (`10/10`),
+  `custom_same` `0.055` (`10/10`, p95 `0.199`), `handheld_1bit` **`0.421`** (`5/12` inside, against
+  the committed answers' `1.281` / `0/12`).
+- **P3 met: the profile-only shortcut reproduces EXP-008 to `4.9e-11` cell** on all `32` cases, with
+  the same per-client means (`1.281` / `0.060` / `0.027`) - the shortcut reads the search-run
+  picture, it does not diverge from it.
+- **P2 met: the ridge is real.** `11/12` aliased cases have a barrier ratio above `1.05` (mean
+  **`2.274`**), mean boundary separation **`1.20`** cell, `0.875` interior minima per pooled line;
+  on the solved clients the barrier is undefined where the answer already sits on the truth
+  (`4/10` and `9/10` defined, all `1.000`).
+- **P1 missed: `5/12` aliased cases escape to `<= 0.25` cell with a lower objective, against the
+  pre-registered `8/12`.** What the escape does do is uniform: `12/12` aliased answers lower the
+  objective and `12/12` move nearer the truth, the client's mean falling `1.281` -> **`0.421`**
+  (`3.0x`) and its p95 `1.633` -> `1.301`, at `0.199` cell of travel from `1.254`.
+- **Cost, separately, and it does not bind:** latency mean `1.951` s (`1.961` median, `2.159` p95,
+  `2.248` max) against `5.0` s, `124.4` evaluations per case, job `182.0` s wall, peak commit
+  `378,036,224` B (`360` MiB against `1.5` GiB) - **`6.7x` cheaper per case than EXP-009** and
+  cheaper than EXP-006's `5.201` s, because no search is re-run.
+- **The card's branch applies verbatim:** `basin-escape-stalls` with P2 met - the ridge is real and
+  this escape family cannot cross it - so the next instrument is a **stronger escape** (more seeds, a
+  wider box or a second ladder) over the same committed answers, not a new objective, renderer or
+  learned registration head. EXP-002 stays unstarted and registration stays unsolved.
+- **Next instrument (declared, not started):** the same profile-only reading with an escape budget
+  sized from this receipt - the crest sits at half the `1.25`-cell gap, so a ring at `2.0`-`2.5`
+  cell plus the same halving ladder keeps the seed count and therefore costs about this run's
+  `1.95` s per case, and it would test whether the ridge's far side is reachable at all. No bar is
+  re-scored.
+
+### Pre-run amendment 2 (2026-11-18, the second launch, before any case was measured)
 
 - The relaunch failed the same way one step later: `offset_cells` was handed the truth's *centre*
   where it takes a *quad* (`RuntimeError: shape '[4, 2]' is invalid for input of size 2`) after
@@ -625,7 +661,7 @@ readings per case:
   No bar, predictor, grid or seed changed. Both failed launches are evidence that a pre-run smoke on
   a drawn case was the cheaper discipline here, and that is recorded rather than excused.
 
-### Pre-run amendment (2026-11-18, before any EXP-010 case was measured)
+### Pre-run amendment 1 (2026-11-18, the first launch, before any case was measured)
 
 - The first launch of the declared run failed at the harness's first per-case import
   (`ImportError: cannot import name 'offset_px' from 'tetris_vision.basin_escape'`) after `104.6` s,
