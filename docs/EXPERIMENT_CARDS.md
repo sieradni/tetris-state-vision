@@ -545,6 +545,75 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   [exp008-blur-continuation.json](exp008-blur-continuation.json); narrative
   [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+## EXP-010 - does a modest escape from the committed answer reach the truth's basin?
+
+- Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
+EXP-005, EXP-006, EXP-007, EXP-008 and EXP-009 used (`index(i) = round(i * 300 / 31)`), imported
+from EXP-003's builder so case identity cannot drift. The **answers are EXP-008's committed ones**,
+rebuilt from that receipt's per-case parameters - no search of any kind is run here.
+- Admission: the terminal objective of EXP-007/EXP-008/EXP-009 (`0.125` cell softening, per-channel
+gain and bias fitted at every point) evaluated as an **instrument only**, on three declared
+readings per case:
+  - a **line reading** of `41` evenly spaced translations from the committed answer to the truth,
+    publishing the crest's distance from the answer, the barrier height
+    `(r(crest) - r(truth)) / (r(answer) - r(truth))` (`null` with `gap_positive: false` when the
+    answer is not above the truth), and `boundary_separation_cells = 2 x crest distance` as the 1-D
+    proxy for how far apart the two basins' edges are;
+  - an **escape reading**: a declared ring of eight directions at `0.75` and `1.5` cell around the
+    answer, the best seed, then a bounded coordinate descent in translation on the ladder
+    `0.5 -> 0.25 -> 0.125 -> 0.0625` cell, two sweeps per step, inside a `2.5`-cell box - one escaped
+    point per case;
+  - a **blind control**: the same escape budget from the same answer against a constant raster at
+    the template's mean colour, so an escape that only follows appearance signal is distinguishable
+    from one that moves on nothing.
+  Every reading holds **rotation and scale at the answer's own values**: this is a translation-only
+  instrument, it can move a basin's centre and cannot rotate or rescale it, and the card says so
+  before the run rather than letting the summary overreach afterwards.
+- Metric: every escaped point is priced in the campaign's own unit - the four corner errors in the
+  case's effective cell - and summarised exactly as EXP-005 through EXP-009 were: mean, p95, max,
+  counts inside `0.25` and inside `0.10`, pooled and **per client**, against the same `0.25` fail bar.
+  The committed answers' corner errors are re-derived from the receipt's parameters and compared with
+  EXP-008's published per-case numbers, which is the **fidelity** reading: the profile-only shortcut
+  is only a shortcut if it reproduces the search-run picture. Cost is reported separately - latency
+  mean/median/p95/max against the `5.0` s bar, peak commit against the `1.5` GiB ceiling.
+- Kill: **fail** (`basin-escape-stalls`) if the escaped mean is `> 0.25` cell, or p95 `> 0.40`, or
+  fewer than `29` of `32` escaped cases are inside `0.25`; **partial** (`basin-escape-moves`) if mean
+  `<= 0.25` and p95 `<= 0.40` but the pass band is missed; **pass** (`basin-escape-recovers`) if mean
+  `<= 0.10`, p95 `<= 0.25`, at least `29/32` inside `0.25`, the blind control holds (at most `3/32`
+  inside `0.25`) and the mean latency is `<= 5.0` s. `control-invalid` overrides all of it if the
+  blind control passes the bar. The baseline is the committed answers themselves, priced on the same
+  rows, so no reading is satisfied by doing nothing.
+- Pre-registered predictors, reported beside the reading and never folded into it:
+  - **P1 - the escape reaches the bar.** On `heldout_handheld_1bit`, at least **`8` of `12`** cases
+    escape to a corner error `<= 0.25` cell **and** a strictly lower objective value than the answer's.
+    This is the claim that the answer's basin is not the only reachable one.
+  - **P2 - a real ridge separates the two basins.** On the same client, at least **`8` of `12`** cases
+    have `barrier_ratio > 1.05` at the declared line resolution, i.e. the objective rises at least
+    `5%` of the answer's own excess above the truth before it can descend to it. Together with
+    EXP-009's local minima this says the descent is captured, not merely slow.
+  - **P3 - the shortcut is faithful.** All **`32`** re-derived answer corner errors equal EXP-008's
+    published per-case numbers within `1e-6` cell. If this fails the plan reads
+    `shortcut-diverges`, no basin claim is published, and the reading is the divergence itself.
+  A met predictor never makes the card pass: the verdict is the escaped corner error against the
+  bars.
+- Cheapest instrument: one template render per case, no search, `41` line points plus `17` escape
+  seeds plus at most `32` descent points plus the same budget for the blind control - roughly `250`
+  terminal-objective evaluations per case, about a third of EXP-009's cost per case because the
+  `9.7` s search is not re-run.
+- Cost: 32 cases, `<= 1.5 GiB` peak commit, `<= 20 min` wall, CPU only. **Declared expectation: this
+  instrument costs materially less per case than EXP-009's** (`12.988` s mean, `9.662` s of it
+  search); if it does not, that is reported as measured and the shortcut is not called cheaper.
+- Disk: `<= 0.1 GiB` retained (one report, its log, no weights).
+- Decision: `basin-escape-recovers` makes basin selection the measured cause **and** gives
+  registration a cheap path - re-profile the committed answers and escape, then re-check on a fresh
+  draw before EXP-002 is reconsidered; `basin-escape-moves` says the escape moves toward the truth
+  but this escape family cannot close the bar, so the next instrument is a stronger escape (more
+  seeds or a second descent ladder) rather than a new objective; `basin-escape-stalls` with P2 met
+  says the ridge is real and this family cannot cross it, and with P2 unmet says the answer is not
+  separated from the truth by a ridge at all, so "basin selection" is the wrong name for what
+  remains. Every branch reports the fidelity clause first: if P3 fails, none of the basin language is
+  published.
+
 ## EXP-009 - is the terminal objective's minimum displaced from the truth?
 
 - Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
