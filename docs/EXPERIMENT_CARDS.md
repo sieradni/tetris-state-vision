@@ -624,6 +624,38 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   runs the harness's own summary through `predictions` and `verdict` (V-210 in `docs/BUG_LOG.md`). No
   bar, predictor, ring, seed or committed answer changed.
 
+### Result (2026-11-18) - `basin-escape2-stalls`, explanation `ridge-not-crossed`
+
+- **The wider ring does not cross the ridge and makes every client worse.** Pooled escaped mean
+  **`0.580`** cell against the `0.25` bar (committed answers `0.507`), p95 **`1.590`** (bar `0.40`),
+  **`20/32`** cases inside `0.25` (required `29`), `1/32` inside `0.10` where EXP-010's narrow ring had
+  `18/32`, max `1.789`. Per client: mobile `0.027` -> **`0.125`**, custom `0.060` -> **`0.142`**,
+  aliased `1.281` -> **`1.325`** (`0/12` inside `0.25`). The blind control is clean (`0/32`,
+  `2.309` cells) and the fidelity clause holds (`4.9e-11` max deviation, per-client means exact), so
+  neither the control nor the shortcut explains it.
+- **Both basin predictors miss.** P1 `0/12` aliased cases at the bar with a lower objective against a
+  predicted `8/12`; P2 `1/12` escaped points nearer the truth than their crest against `8/12`. P3 is
+  met. The mechanism fails with the accuracy claim, so the card is a clean miss rather than a
+  partial.
+- **The declared `stalls` branch applies as written:** ridge crossing is not a cheap escape-side fix,
+  so the next instrument must change the **search** (multi-start or a coarse global sweep over the
+  five-parameter family) rather than the escape budget. Registration stays unsolved, EXP-002 stays
+  unstarted and no learned renderer is commissioned.
+- **The overshoot rule did not fire, and nothing was re-scored.** The rule needed the aliased mean to
+  rise *and* fewer than `6/12` cases to improve; the mean rose but `9/12` cases lowered the objective,
+  so the reading fell through to the accuracy bars. The receipt still shows the shape the rule was
+  written for: the objective fell in `9/12` aliased cases while only `2/12` moved nearer the truth
+  and the mean distance to truth *rose* (`1.254` -> `1.290`) - a post-hoc description, outside the
+  verdict.
+- **Cost never bound and is cheaper than EXP-010:** latency mean `1.775` s (`2.178` max) against
+  `5.0` s, `126.6` evaluations per case, job `164.7` s wall, `377,729,024` B peak commit. Job
+  `runs/exp011-r2-job.json`, receipt [exp011-stronger-escape.json](exp011-stronger-escape.json);
+  narrative [EXP011_STRONGER_ESCAPE.md](EXP011_STRONGER_ESCAPE.md); V-210 closed in
+  [BUG_LOG.md](BUG_LOG.md).
+- **Consequence for the campaign:** the escape budget is now measured at both ends - `0.183` pooled
+  and `5/12` aliased cases at the bar for EXP-010's narrow ring, `0.580` and `0/12` for this one - so
+  the campaign keeps EXP-010's ring as the escape of record and the next admission is search-side.
+
 ## EXP-010 - does a modest escape from the committed answer reach the truth's basin?
 
 - Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,

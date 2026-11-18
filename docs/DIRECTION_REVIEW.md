@@ -343,6 +343,27 @@ admissible instrument is a declared sub-cell profile of the terminal objective a
 answer and around the truth on this draw. Receipt [exp008-blur-continuation.json](exp008-blur-continuation.json);
 narrative [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+**EXP-011 result (2026-11-18, the wider ring is a regression and the escape budget is closed).** The
+card predeclared EXP-010's branch - the same committed answers, the same eight directions at `2.0`
+and `2.5` cell, the same ladder, line and control - and fixed all four outcomes before measuring. The
+reading is `basin-escape2-stalls` with explanation `ridge-not-crossed`: pooled escaped mean **`0.580`**
+cell against the `0.25` bar and *worse than the answers' own* `0.507`, p95 `1.590` against `0.40`,
+`20/32` inside the bar against the required `29`, `1/32` inside `0.10` where EXP-010 had `18/32`. All
+three clients get worse (`0.027` -> `0.125`, `0.060` -> `0.142`, `1.281` -> `1.325`), the aliased
+client has `0/12` cases at the bar and `1/12` past its crest against the predicted `8/12` and `8/12`,
+and the fidelity clause still holds at `4.9e-11` cell with a clean blind control (`0/32`). The
+declared `stalls` branch therefore applies literally: ridge crossing is **not** a cheap escape-side
+fix, so the next admissible instrument changes the **search** - a multi-start or a coarse global
+sweep over the family already declared - rather than the escape budget. One post-hoc reading is worth
+keeping for that instrument: `9/12` aliased cases lowered the objective while only `2/12` moved
+nearer the truth and the mean distance to truth rose (`1.254` -> `1.290`), so outside EXP-009's
+`+/-1.5`-cell profile the loss prefers points that are wrong; a sweep must not simply descend. The
+overshoot rule did not fire (it required fewer than `6/12` improving and observed `9/12`), so nothing
+was re-scored. Cost `1.775` s mean against `5.0` s. Receipt
+[exp011-stronger-escape.json](exp011-stronger-escape.json); narrative
+[EXP011_STRONGER_ESCAPE.md](EXP011_STRONGER_ESCAPE.md). The escape of record stays EXP-010's narrow
+ring.
+
 **EXP-010 result (2026-11-18, basin selection measured, one escape family short of the bar).** The
 cheap follow-up ran with no search at all: EXP-008's committed answers re-read from its receipt, a
 `41`-point line from each answer to the truth, one declared escape (eight directions at `0.75` and
@@ -495,7 +516,9 @@ worth adapting.
   `ridge-blocked`. The next admissible instrument is a **stronger escape over the same committed
   answers** - a wider ring at the same seed count, so about the same cost - and a check of whether
   its far side is reachable at all; not a new objective, not a learned renderer, and not EXP-002.
-  Registration stays unsolved and EXP-002 stays unstarted.
+  **Superseded by EXP-011 (below):** that ring was run and is a regression (`0.580` pooled,
+  `0/12` aliased cases at the bar, every client worse), so the escape budget is closed at both ends
+  and the next admission is search-side. Registration stays unsolved and EXP-002 stays unstarted.
 - **C's cheap instrument passed, so pursue C as a component, not as the reader.** EXP-003 restored
   `42/42` perturbed sites with AUC `1.000` at `0.857` s per capture from an oracle start, so the
   exact renderer can rank and recover discrete state on unseen clients and C becomes the refiner and

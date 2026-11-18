@@ -1,5 +1,45 @@
 # Contributor handoff — 2026-11-18
 
+## The escape budget is measured at both ends, and a wider ring is worse (EXP-011, 2026-11-18)
+
+EXP-011 ran the branch EXP-010 pre-declared: the **same committed answers**, the same eight
+`2.0`-`2.5` cell escape, the same halving descent and line, no search and no new objective. The card
+fixed its claims and all four outcomes before any case was measured.
+
+- **`basin-escape2-stalls`, explanation `ridge-not-crossed`.** Escaped mean **`0.580`** cell against
+  the `0.25` bar - *worse than the committed answers' own* `0.507` - p95 **`1.590`** (bar `0.40`),
+  **`20/32`** inside `0.25` (required `29`), `1/32` inside `0.10` where EXP-010's narrow ring had
+  `18/32`, max `1.789`. Per client: `mobile_dark` `0.027` -> **`0.125`**, `custom_same` `0.060` ->
+  **`0.142`**, `handheld_1bit` `1.281` -> **`1.325`** (`0/12` inside the bar). Blind control clean
+  (`0/32`, `2.309` cells). Receipt [exp011-stronger-escape.json](exp011-stronger-escape.json),
+  narrative [EXP011_STRONGER_ESCAPE.md](EXP011_STRONGER_ESCAPE.md), instrument
+  `src/tetris_vision/stronger_escape.py` (wraps `basin_escape.py`, whose defaults are untouched),
+  contracts `tests/test_stronger_escape.py` and `tests/test_exp011_receipt.py`.
+- **Both basin predictors miss, so the reading is unambiguous.** P1 `0/12` aliased cases at the bar
+  with a lower objective against a predicted `8/12`; P2 `1/12` escaped points nearer the truth than
+  their crest against `8/12`. The mechanism fails with the accuracy claim. P3 is met: the answers
+  still reproduce EXP-008's corners to `4.9e-11` cell and its per-client means exactly.
+- **The wide ring hurts clients that already work.** EXP-010's narrow ring had cut `mobile_dark` to
+  `0.025` and `custom_same` to `0.055`; this ring pushes them back to `0.125` and `0.142`. Widening
+  is not neutral-and-unhelpful - it is a measured regression in the campaign's own unit.
+- **The declared `stalls` branch applies verbatim:** ridge crossing is not a cheap escape-side fix,
+  so the next instrument changes the **search itself** (multi-start or a coarse global sweep over
+  the five-parameter family), not the escape budget. Registration stays unsolved, EXP-002 stays
+  unstarted and no learned renderer is commissioned.
+- **One post-hoc observation, outside the verdict:** the wide ring lowered the objective in `9/12`
+  aliased cases while only `2/12` moved nearer the truth, and the client's mean distance to truth
+  *rose* (`1.254` -> `1.290`). EXP-009's profile covered `+/-1.5` cell around the truth and found the
+  truth minimal there; a `2.0`-`2.5` cell ring from the answer reaches up to `3.7` cell from the
+  truth, where the loss has lower values at wrong geometries. The overshoot rule did not fire (it
+  needed fewer than `6/12` improving and got `9/12`), so the reading stands as `stalls` and nothing
+  was re-scored; the observation is labelled for the search-side instrument that comes next.
+- **Cost:** `1.775` s mean latency (`2.178` max) against `5.0` s, `126.6` evaluations per case,
+  `164.7` s wall, `377,729,024` B peak commit - cheaper than EXP-010's `1.951` s, so the miss is not
+  a cost artefact.
+- **What follows:** the escape of record stays EXP-010's narrow ring (`0.183` pooled, `5/12` aliased
+  at the bar). The next admission is search-side: a coarse global sweep or multi-start over the
+  family the campaign already declares, judged against the same `0.25` bar.
+
 ## A ridge separates the basins, and one modest escape crosses part of it (EXP-010, 2026-11-18)
 
 EXP-010 ran the cheap follow-up EXP-009 named: **no search at all**, EXP-008's committed answers
