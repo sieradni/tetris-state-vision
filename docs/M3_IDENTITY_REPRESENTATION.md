@@ -153,7 +153,7 @@ Receipts, all later than the predeclaration at `b229972`:
   frozen factor-4 recipes replay identically; the capture-side contract tests assert
   record identity, pixel identity at the declared side and refusal of another side).
 - Admission: the predeclared 2,304 MiB ceiling was refused by the engine rather than by
-  pressure — `probe_model.bounded_job_snapshot` caps a bounded job at 2 GiB
+  pressure — `probe_model.bounded_job_snapshot` capped a bounded job at 2 GiB (the worker now takes the policy ceiling; [COMPUTE.md](COMPUTE.md), V-217)
   (`RuntimeError: use run_bounded.py with <=2 GiB aggregate commit and a wall cap`), so
   the ceiling was lowered to the engine's maximum 2,048 MiB (V-045); the capture side
   was not reduced. The first 640 profile then refused at the trainer's own admission

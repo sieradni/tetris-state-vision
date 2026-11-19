@@ -95,7 +95,7 @@ call.
 
 The matched fit run peaked 990,515,200 B with the same model and input shape; this lever is
 a scalar on an existing term, so the expected peak is unchanged. Declared ceiling 1,152 MiB
-under the engine's 2 GiB bounded-job cap. One heavy job at a time, absolute interpreter
+under the engine's then-current 2 GiB bounded-job cap (now the policy ceiling, [COMPUTE.md](COMPUTE.md)). One heavy job at a time, absolute interpreter
 paths (V-030), canonical receipts (V-047), killed stages preserved and re-run to a passing
 canonical receipt (V-050), objective provenance bound by `arguments` (V-051) and declared
 once (V-052), and the curator's sidecar names read from a single declaration (V-053). Any

@@ -129,7 +129,7 @@ calibration or release claim follows.
 The positional read-out peaked 978,120,704 B (933 MiB) with 128 updates at capture 512.
 This lever adds one scalar logit per position and replaces one 8-way term with an
 equivalent 7-way plus binary pair, so the expected peak is the same envelope. Declared
-ceiling 1,152 MiB, under the engine's 2 GiB bounded-job cap (V-045) and under
+ceiling 1,152 MiB, under the engine's then-current 2 GiB bounded-job cap (now the policy ceiling, [COMPUTE.md](COMPUTE.md)) (V-045) and under
 min(physical/3, 8 GiB). If the profile exceeds it the ceiling is raised to the measured
 need and the change is recorded; the lever is never shrunk to fit.
 

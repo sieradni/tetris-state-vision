@@ -77,7 +77,8 @@ call.
 
 The length run peaked 1,011,888,128 B with the same model and input shape; an occupancy
 weight is a scalar on an existing term, so the expected peak is unchanged. Declared ceiling
-1,152 MiB under the engine's 2 GiB bounded-job cap (V-045). One heavy job at a time,
+1,152 MiB under the engine's then-current 2 GiB bounded-job cap (V-045; the cap is now the policy
+ceiling, [COMPUTE.md](COMPUTE.md)). One heavy job at a time,
 absolute interpreter paths (V-030), canonical receipts (V-047), killed stages preserved and
 re-run to a passing canonical receipt (V-050), objective provenance bound by
 `arguments` (V-051) and declared once (V-052). Any defect this pass exposes is fixed at its

@@ -121,7 +121,7 @@ complete-state, calibration or release claim follows.
 The prototype read-out peaked 1,013,481,472 B (967 MiB) with 128 updates at capture 512.
 This lever adds 65 query vectors at dimension 192 — about 12.5 k parameters and one more
 attention sequence of length 65 per stage — so the expected peak is the same envelope.
-Declared ceiling 1,152 MiB, under the engine's 2 GiB bounded-job cap (V-045) and under
+Declared ceiling 1,152 MiB, under the engine's then-current 2 GiB bounded-job cap (now the policy ceiling, [COMPUTE.md](COMPUTE.md)) (V-045) and under
 min(physical/3, 8 GiB). If the profile exceeds it the ceiling is raised to the measured
 need and the change is recorded; the lever is never shrunk to fit.
 

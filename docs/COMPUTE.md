@@ -102,6 +102,11 @@ What the flags do and do not change:
 - Accelerating is therefore a **re-baseline**, not a free speedup: the wall clock falls, and any
   comparison against a published number needs that number re-measured on the new device/thread
   policy first.
+- A harness may declare a budget *tighter* than the engine cap - the M2 trainers take
+  `<= 1,800` s because their lever receipts were priced at that wall - and must record it in its
+  receipt. It may **not** refuse a budget the engine allows: the `3,500` s bound in `exp001` and
+  `exp001b` was an artefact of the old one-hour cap and would have rejected a legitimate six-hour
+  run, so both now bound their own `--wall-seconds` by `run_bounded.MAX_WALL_SECONDS`.
 
 ## 4. What the receipts now carry
 
@@ -112,7 +117,23 @@ receipts carry the same facts about their own execution: `device`, `threads` and
 receipt that cannot say what thread count and device budget produced it is not evidence for a
 timing claim, and a result whose device is missing cannot be compared with a published one.
 
-## 5. Changing this document
+## 5. Where a limit may be stated
+
+Only this file states a limit. Everything else either defers to it or records one specific run:
+
+- `AGENTS.md` states the rules an agent must follow and points here for the numbers.
+- `RESOURCE_GUARD.md` explains the pressure guard; the values it enforces are this table's.
+- `DECISION_AUDIT.md` row 15 summarises the same set for review.
+- `EXPERIMENT_CARDS.md` cost lines (`<= 2 GiB` peak, `<= 1 h` wall) are frozen pre-registrations
+  describing the run they admit. A card is not edited after its run, so a cost line is a record of
+  what that run declared, never the current policy.
+- Receipts and run documents quote the ceiling *their own run declared*. Those are measurements.
+  Mentions of the pre-V-217 `2 GiB` engine cap are dated: they explain why an arm was sized as it
+  was, and `BUG_LOG` V-217 records the fix.
+
+If a document needs a limit, it names this section instead of restating a number.
+
+## 6. Changing this document
 
 The numbers here are checked by `tests/test_resources.py` (`policy_ceiling_bytes`, thread
 declaration, wall cap, and the live child-environment tripwire that V-004/V-011/V-012 require for

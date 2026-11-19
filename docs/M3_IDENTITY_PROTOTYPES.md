@@ -120,7 +120,7 @@ record. It cannot upgrade a NEGATIVE.
 The factor-4 separated read-out peaked 982,077,440 B at capture 512 with 128 updates.
 The prototype read-out adds 12 query vectors (8 class + 4 hold) at dimension 192 and
 four extra cross-attention sequences per stage, so the expected peak is about the same
-1.0 GB. Declared ceiling 1,152 MiB, which is under the engine's 2 GiB bounded-job cap
+1.0 GB. Declared ceiling 1,152 MiB, which is under the engine's then-current 2 GiB bounded-job cap (now the policy ceiling, [COMPUTE.md](COMPUTE.md))
 (V-045) and under min(physical/3, 8 GiB). If the profile exceeds it the ceiling is
 raised to the measured need and the change is recorded; the lever is never shrunk to
 fit.

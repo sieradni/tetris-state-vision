@@ -85,7 +85,7 @@ The sweep needs its own owned name family, so `m3-sweep-*` is declared in
 
 The read-only replay of this same checkpoint peaked 568,070,144 B; this sweep performs the
 same 27 forwards and adds floating-point bookkeeping over at most 5,400 stored logits, so the
-expected peak is unchanged. Declared ceiling 640 MiB under the engine's 2 GiB bounded-job cap.
+expected peak is unchanged. Declared ceiling 640 MiB under the engine's then-current 2 GiB bounded-job cap (now the policy ceiling, [COMPUTE.md](COMPUTE.md)).
 One heavy job at a time, absolute interpreter paths, canonical receipts and sidecar names,
 killed stages preserved and re-run to a passing canonical receipt, and any defect this pass
 exposes fixed at its root with a regression test and recorded in `docs/BUG_LOG.md` - only if

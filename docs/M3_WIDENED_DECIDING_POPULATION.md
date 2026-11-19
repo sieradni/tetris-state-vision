@@ -107,8 +107,7 @@ recorded six groups / eighteen images as a diagnostic.
 
 Both checkpoint replays of twenty-seven forwards peaked between 560 and 569 MB, and a forward
 cost is unchanged: the added cases are twenty-seven more single-image forwards per replay, so
-the expected peak is unchanged and the declared ceiling stays 640 MiB under the engine's 2 GiB
-bounded-job cap. One heavy job at a time, absolute interpreter paths (V-030), canonical
+the expected peak is unchanged and the declared ceiling stays 640 MiB under the engine's then-current 2 GiB bounded-job cap (now the policy ceiling, [COMPUTE.md](COMPUTE.md)). One heavy job at a time, absolute interpreter paths (V-030), canonical
 receipts (V-047), preserved attempts (V-050), objective identity bound by `arguments` (V-051),
 declarations held once (V-052, and `probe_population` here), and curator sidecars read from a
 declaration (V-053). Every prior receipt, evidence byte and manifest entry is preserved

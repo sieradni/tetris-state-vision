@@ -1,5 +1,10 @@
 # Workload memory and time guard
 
+Status: **the pressure guard's record.** The numbers it enforces are stated once in
+[COMPUTE.md](COMPUTE.md) (ceiling `min(physical/3, 8 GiB)`, wall `<= 6 h`, declared work items,
+declared threads, `--gpu-mib` for the accelerator); this page explains why the guard exists and
+what it refuses, and defers to that table for the values.
+
 `scripts/run_bounded.py` keeps the original readback-verified Windows aggregate
 Job commit ceiling and kill-on-close, finite wall budget and exclusive durable
 receipt. The child still enforces the declared work count. No unlimited-memory
@@ -58,7 +63,8 @@ a crash, completed learning run or accuracy gate. Preserve its receipt/logs.
 
 The runner also sets one-thread OMP/MKL/OpenBLAS defaults in the child environment
 before launch, overriding inherited host settings and recording them in the
-receipt. Setting Torch threads after import did not prevent an OpenBLAS import
+receipt. `--threads N` declares a different count: the default of one exists so CPU
+timings stay comparable with published receipts, not to cap throughput. Setting Torch threads after import did not prevent an OpenBLAS import
 allocation failure (V-012). The repaired same512MiB recovery harness passes7
 cases; the live child tripwire verifies host8 becomes child1 before imports.
 Native resources6/pressure5/admission4 also pass on the changed runner, with

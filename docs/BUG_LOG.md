@@ -56,7 +56,10 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   `tests/test_power_evidence.py` points at r5. The EXP-013 receipt is re-run rather than edited -
   its harness refuses a dirty tree - and its superseded copy stays as the historical artifact.
 - Green run: `runs/power-r5-job.json` `passed` (`23.9` s, `41,959,424` bytes peak),
-  `tests.test_power_evidence` 11 tests OK against r5.
+  `tests.test_power_evidence` 11 tests OK against r5; `runs/exp013-v219b-job.json` `passed` with
+  `--expect-head e06d814` recorded in the receipt, `tests.test_exp013_receipt` 24 tests OK against
+  r2. The re-run differs from r1 only in wall-clock latencies (`0.717926` s against `0.227612` s
+  mean), which is why the two receipts carry the same reading.
 
 ## V-218 — CLOSED: an accelerator job dies as `cudaErrorUnknown` when its ceiling ignores the CUDA context
 
