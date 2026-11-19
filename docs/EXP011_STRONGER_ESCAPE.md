@@ -116,6 +116,10 @@ $ .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 1536 --wall-secon
        --receipt docs/exp011-stronger-escape.json --cases 32'
 ```
 
+The suite on this tree: `2321` tests, `OK`, exit `0`, `310.0` s under `scripts/run_bounded.py`
+(`runs/full-suite-r22-job.json`, `685,580,288` B peak commit); the receipt contract is
+`tests/test_exp011_receipt.py`, `13` tests, all green.
+
 The receipt carries the population and draw indices, the answers' source receipt, the declaration
 (the `2.0`/`2.5`-cell ring, its `3.5`-cell box, the halving ladder, the `41`-sample line, the
 translation-only flag, the blind control, the bars, the fidelity tolerance and all three predictors
