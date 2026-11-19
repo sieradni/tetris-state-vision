@@ -27,6 +27,14 @@ was measured in the same pass.
 - **The corpus gate is green.** `corpus_audit` reports `corpus-valid` with no defects
   (`runs/corpus-gate-r1-job.json` at `e16058c`, re-run at the head carrying this entry as
   `runs/corpus-gate-r2-job.json`), so no model number upstream is void while this lands.
+- **The milestone gate is proven, not claimed.** `runs/full-suite-r41-job.json` `passed`
+  (`2445` tests, `OK`, `301.123` s, `757,403,648` B peak) and its head sidecar
+  `runs/full-suite-r41-head.json` names the head it ran at, `84d37bb`; `corpus_audit` reported
+  `corpus-valid` with `defects: []` at that head and the frozen register matched at `308`
+  directories / `3716` files. The doc/plan landing caused no test fallout: the suite that ran
+  covers the amended pages and the new plan contract, so no assertion was weakened, skipped or
+  exempted. This bullet is prose; the gate ran on the tree that carries it, and the doc contracts
+  were re-run after it.
 - **Still the owner's call:** corpus-v4 admission, the `0 -> 2.5`-cell pricing curve, and the
   three-seed GPU re-baseline.
 
