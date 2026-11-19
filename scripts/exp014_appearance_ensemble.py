@@ -228,6 +228,25 @@ def verdict(summary):
     }
 
 
+def progress_line(case):
+    """One progress line per case, with every card-nullable field rendered safely (V-216).
+
+    `barrier_ratio` is `null` when a case's answer is not above its truth, which EXP-010 permits, and
+    the draw-to-draw spread is then undefined too. A report that formats such a value crashes the run
+    after the case is already measured; this helper is the instrument that keeps that class from
+    reaching a launch.
+    """
+    curve = " ".join(f"K{size}={case['ensembles'][str(size)]['barrier_ratio']}"
+                     for size in ENSEMBLE_SIZES)
+    block = case["draw_spread"]["barrier_ratio"]
+    spread_range = "n/a" if block is None else f"{block['range']:.3f}"
+    cv = case["draw_spread"]["truth_value"]["coefficient_of_variation"]
+    return (f"{case['sample_id']:<46} "
+            f"ans={statistics.fmean(case['answer_errors_cells']):.3f} {curve} "
+            f"rng={spread_range} cv={'n/a' if cv is None else cv} "
+            f"t={case['latency_seconds']:.2f}s")
+
+
 def _summarize(cases):
     sizes = [str(size) for size in ENSEMBLE_SIZES]
     per_client = {}
@@ -528,13 +547,7 @@ def _run(args):
             raise RuntimeError(f"{sample} is missing from a source receipt")
         case = _run_case(item, committed[sample], expected[sample])
         cases.append(case)
-        curve = " ".join(f"K{size}={case['ensembles'][str(size)]['barrier_ratio']}"
-                         for size in ENSEMBLE_SIZES)
-        print(f"[{order + 1:02d}/{len(drawn)}] {case['sample_id']:<46} "
-              f"ans={statistics.fmean(case['answer_errors_cells']):.3f} "
-              f"{curve} rng={case['draw_spread']['barrier_ratio']['range']:.3f} "
-              f"cv={case['draw_spread']['truth_value']['coefficient_of_variation']} "
-              f"t={case['latency_seconds']:.2f}s", flush=True)
+        print(f"[{order + 1:02d}/{len(drawn)}] {progress_line(case)}", flush=True)
     summary = _summarize(cases)
     report = {
         "format": FORMAT,

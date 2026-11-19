@@ -641,6 +641,20 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   the ensemble estimator before any search is built on it. Registration stays unsolved, EXP-002 stays
   unstarted and no learned renderer is commissioned by this card.
 
+### Pre-run amendment (2026-11-19, before any EXP-014 receipt exists)
+
+- The first launch measured one drawn case (`01`, `heldout_custom_same`, `6.65` s, its line printed)
+  and then exited `1` on case `02` formatting a **null-allowed** field: `barrier_ratio` is `null` when
+  a case's answer sits at or below its truth, so its draw-to-draw spread is `null` too, and the
+  progress print indexed it unconditionally (**V-216**). **No receipt exists from that launch** - the
+  card's measurement was already computed for case `01` and discarded with the process - and its log
+  is kept at `runs/exp014-r1.log`.
+- The fix is the reporting path only: one `progress_line()` helper renders every card-nullable field,
+  and `tests/test_exp014_receipt.py::test_the_progress_line_survives_a_case_with_no_defined_barrier`
+  runs it against a case whose barrier, spread and coefficient of variation are all null. No bar,
+  predictor, `K`, tolerance, candidate, draw or branch changed. The relaunch runs the same declared
+  card from the fix commit.
+
 ## EXP-013 - does two-raster agreement select better quads than one raster's value?
 
 - Population: P1's corner-visible corpus-v3 cases, on the same **32-case stride draw** EXP-003 and

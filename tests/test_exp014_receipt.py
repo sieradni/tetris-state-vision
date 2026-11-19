@@ -74,6 +74,16 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(self.harness.BARRIER_BAR, 1.05)
         self.assertEqual(set(self.harness.BRANCH_ROWS), set(BRANCH_ROWS))
 
+    def test_the_progress_line_survives_a_case_with_no_defined_barrier(self):
+        """V-216: `barrier_ratio` and its spread are card-nullable, so reporting must not crash."""
+        case = _case(self.harness.ALIASED_CLIENT, {"1": None, "2": None, "4": None, "8": None})
+        case["draw_spread"]["barrier_ratio"] = None
+        case["draws"] = [{"offset": index, "barrier_ratio": None, "truth_value": 0.01}
+                         for index in range(8)]
+        line = self.harness.progress_line(case)
+        self.assertIn("rng=n/a", line)
+        self.assertIn("K8=None", line)
+
     def test_the_predictors_name_a_missing_client(self):
         with self.assertRaises(ValueError):
             self.harness.predictions({"per_client": {},
