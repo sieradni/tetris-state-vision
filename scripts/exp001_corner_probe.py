@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from probe_model import require_bounded_job, select_device  # noqa: E402
+from run_bounded import MAX_WALL_SECONDS  # noqa: E402
 from tetris_vision.clients import sample_client  # noqa: E402
 from m2_stream_v3 import sample_case_v3  # noqa: E402
 
@@ -558,8 +559,10 @@ def main():
         parser.error("capture side 64..1536 required")
     if not 0 <= args.eval_limit <= P1_SCORED:
         parser.error("eval limit 0..326 required")
-    if not math.isfinite(args.wall_seconds) or not 0 < args.wall_seconds <= 3500:
-        parser.error("wall seconds in (0, 3500] required")
+    # The harness accepts any budget the engine's policy cap allows (docs/COMPUTE.md). The old
+    # 3,500 s bound was an artefact of the one-hour wall cap and refused legitimate longer runs.
+    if not math.isfinite(args.wall_seconds) or not 0 < args.wall_seconds <= MAX_WALL_SECONDS:
+        parser.error(f"wall seconds in (0, {MAX_WALL_SECONDS}] required")
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=False)
     _run(args)

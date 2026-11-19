@@ -1,0 +1,75 @@
+"""The limits are stated once and enforced by one number.
+
+`docs/COMPUTE.md` is the single source of truth for the ceilings; `AGENTS.md`, `README.md` and the
+policy notes defer to it. Two devices already failed by restating a number: V-217 had the worker
+enforcing a `2 GiB` literal while the policy said `8 GiB`, and V-218 showed an accelerator ceiling
+that ignored the CUDA context. The narrower kind of failure is quieter - a harness bounding its own
+`--wall-seconds` below the engine cap - so these contracts pin the engine number, the harnesses'
+acceptance of it, and the fact that the other pages point at the one page instead of restating
+their own figure.
+"""
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
+
+GIB = 1024**3
+
+POLICY_PAGE = ROOT / "docs" / "COMPUTE.md"
+DEFERRING_PAGES = ("AGENTS.md", "README.md", "docs/RESOURCE_GUARD.md", "docs/SPACE_PLAN.md",
+                   "docs/DECISION_AUDIT.md")
+# Append-only history keeps its dated numbers: an entry that explains a past decision must not be
+# rewritten to agree with today's policy.
+HISTORY_PAGES = ("docs/BUG_LOG.md", "docs/CONTINUATION_STATE.md", "docs/ROADMAP.md")
+
+
+class EngineLimitTests(unittest.TestCase):
+    def test_the_engine_cap_is_the_policy_ceiling_and_six_hours(self):
+        import run_bounded
+
+        self.assertEqual(run_bounded.MAX_WALL_SECONDS, 6*3600)
+        self.assertEqual(run_bounded.policy_ceiling_bytes(12*GIB), 4*GIB)
+        self.assertEqual(run_bounded.policy_ceiling_bytes(30*GIB), 8*GIB)
+        self.assertEqual(run_bounded.policy_ceiling_bytes(60*GIB), 8*GIB)
+
+    def test_the_training_harnesses_accept_the_full_policy_wall(self):
+        # The 3,500 s bound these two harnesses carried was an artefact of the one-hour cap and
+        # refused a legitimate six-hour run; they now take the engine's own constant.
+        import run_bounded
+        import exp001_corner_probe
+        import exp001b_render_compare
+
+        for module in (exp001_corner_probe, exp001b_render_compare):
+            self.assertEqual(module.MAX_WALL_SECONDS, run_bounded.MAX_WALL_SECONDS,
+                             module.__name__)
+
+
+class StatedOnceTests(unittest.TestCase):
+    def test_the_policy_page_states_the_numbers(self):
+        text = POLICY_PAGE.read_text(encoding="utf-8")
+        for figure in ("min(physical/3, 8 GiB)", "6 h", "--threads", "--gpu-mib"):
+            self.assertIn(figure, text, figure)
+
+    def test_every_other_page_defers_to_the_policy_page(self):
+        for name in DEFERRING_PAGES:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn("COMPUTE.md", text, f"{name} does not point at the source of truth")
+
+    def test_no_policy_page_restates_the_retired_two_gib_cap(self):
+        # Historical wording is fine when it says it is historical; a present-tense claim that the
+        # engine caps a job at 2 GiB is the V-217 defect restated in prose.
+        for name in DEFERRING_PAGES + tuple(
+                str(path.relative_to(ROOT)) for path in sorted(POLICY_PAGE.parent.glob("M3_*.md"))):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            if "then-current" in text:
+                text = text.replace("then-current", "")
+            for claim in ("caps a bounded job at 2 GiB", "2 GiB bounded-job cap."):
+                self.assertNotIn(claim, text, f"{name} still states the retired cap as current")
+
+
+if __name__ == "__main__":
+    unittest.main()
