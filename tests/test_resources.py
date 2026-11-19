@@ -67,15 +67,32 @@ class PressureDecisionTests(unittest.TestCase):
         self.assertEqual(status["reason"], "physical_pressure")
         self.assertEqual(status["minimum_available_physical_bytes"], min(2*GIB, 32*GIB//8))
 
+    def test_the_policy_ceiling_is_physical_thirds_capped_at_eight_gib(self):
+        # V-217: AGENTS.md stated min(physical/3, 8 GiB), the supervisor admitted it, and the
+        # worker refused anything above 2 GiB. One function now owns the number.
+        import run_bounded
+
+        self.assertEqual(run_bounded.policy_ceiling_bytes(12*GIB), 4*GIB)
+        self.assertEqual(run_bounded.policy_ceiling_bytes(30*GIB), 8*GIB)
+        self.assertEqual(run_bounded.policy_ceiling_bytes(60*GIB), 8*GIB)
+        with self.assertRaises(ValueError):
+            run_bounded.policy_ceiling_bytes(0)
+
 
 @unittest.skipUnless(os.name == "nt", "Windows Job Object probes")
 class ResourceGuardTests(unittest.TestCase):
-    def run_child(self, root, source, *, memory=64, wall=5, environment=None):
+    def run_child(self, root, source, *, memory=64, wall=5, threads=None, gpu=None,
+                  environment=None, timeout=12):
         receipt = root / "receipt.json"
         command = [sys.executable, "scripts/run_bounded.py", "--memory-mib", str(memory),
-                   "--wall-seconds", str(wall), "--work-items", "1", "--receipt", str(receipt),
-                   "--", sys.executable, "-c", source]
-        result = subprocess.run(command, capture_output=True, text=True, timeout=12, env=environment)
+                   "--wall-seconds", str(wall), "--work-items", "1", "--receipt", str(receipt)]
+        if threads is not None:
+            command += ["--threads", str(threads)]
+        if gpu is not None:
+            command += ["--gpu-mib", str(gpu)]
+        command += ["--", sys.executable, "-c", source]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout,
+                                env=environment)
         return result, json.loads(receipt.read_text())
 
     def run_command(self, root, executable, source):
@@ -138,6 +155,40 @@ class ResourceGuardTests(unittest.TestCase):
             self.assertEqual(receipt["status"], "passed")
             self.assertEqual(receipt["memory_bytes"], 64*1024**2)
             self.assertGreater(receipt["peak_job_commit_bytes"], 0)
+
+    def test_a_job_above_two_gib_is_admitted_and_read_back(self):
+        # The unblocking claim: the worker's ceiling is the policy ceiling, not the old 2 GiB.
+        source = ("import sys; sys.path.insert(0,'scripts'); "
+                  "from probe_model import require_bounded_job; "
+                  "assert require_bounded_job()==4096*1024**2; print('FOUR_GIB_VERIFIED')")
+        with tempfile.TemporaryDirectory() as scratch:
+            result, receipt = self.run_child(Path(scratch), source, memory=4096)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("FOUR_GIB_VERIFIED", result.stdout)
+            self.assertEqual(receipt["memory_bytes"], 4096*1024**2)
+
+    def test_threads_are_declared_and_larger_thread_counts_are_honoured(self):
+        variables = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+                     "OPENBLAS_DEFAULT_NUM_THREADS", "GOTO_NUM_THREADS")
+        source = ("import os; print('THREADS', os.environ['OMP_NUM_THREADS'], "
+                  "os.environ['MKL_NUM_THREADS'])")
+        with tempfile.TemporaryDirectory() as scratch:
+            environment = {**os.environ, **dict.fromkeys(variables, "8")}
+            result, receipt = self.run_child(Path(scratch), source, threads=3,
+                                             environment=environment)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("THREADS 3 3", result.stdout)
+            self.assertEqual(receipt["thread_policy"], {"threads": 3, "mode": "multi"})
+            self.assertEqual(set(receipt["cpu_library_threads"].values()), {"3"})
+            self.assertIsNone(receipt["accelerator"]["gpu_mib"])
+
+    def test_the_wall_cap_reaches_six_hours_and_records_the_declaration(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            result, receipt = self.run_child(Path(scratch), "print('LONG_WALL_OK')",
+                                             wall=6*3600)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("LONG_WALL_OK", result.stdout)
+            self.assertEqual(receipt["wall_seconds"], 6*3600)
 
     def test_ceiling_above_machine_clamp_is_refused_before_spawn(self):
         with tempfile.TemporaryDirectory() as scratch:

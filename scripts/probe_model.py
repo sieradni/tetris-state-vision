@@ -37,8 +37,18 @@ def bounded_job_snapshot():
         snapshot = Extended()
         if not kernel.QueryInformationJobObject(job, 9, ctypes.byref(snapshot), ctypes.sizeof(snapshot), None):
             raise ctypes.WinError(ctypes.get_last_error())
-        if snapshot.basic.flags & 0x2200 != 0x2200 or not 0 < snapshot.job_memory <= 2*1024**3:
-            raise RuntimeError("use run_bounded.py with <=2 GiB aggregate commit and a wall cap")
+        # One policy, one place: the ceiling is `min(physical/3, 8 GiB)` as AGENTS.md states it,
+        # imported from the supervisor so a worker can never enforce a number no document names
+        # (V-217: this check refused everything above `2 GiB` for the whole campaign while
+        # run_bounded admitted up to `8 GiB`).
+        from run_bounded import policy_ceiling_bytes
+
+        if snapshot.basic.flags & 0x2200 != 0x2200:
+            raise RuntimeError("use run_bounded.py: kernel memory and kill-on-close required")
+        ceiling = policy_ceiling_bytes()
+        if not 0 < snapshot.job_memory <= ceiling:
+            raise RuntimeError(f"job ceiling {snapshot.job_memory} B exceeds the policy ceiling "
+                               f"{ceiling} B (min(physical/3, 8 GiB)); lower --memory-mib")
         return {"memory_bytes": snapshot.job_memory, "peak_job_commit_bytes": snapshot.peak_job}
     finally:
         kernel.CloseHandle(job)
@@ -46,6 +56,29 @@ def bounded_job_snapshot():
 
 def require_bounded_job():
     return bounded_job_snapshot()["memory_bytes"]
+
+
+def apply_accelerator_budget(torch_module=None):
+    """Bound this process's VRAM from ``--gpu-mib`` and report what was enforced.
+
+    A CPU Job Object bounds commit charge and says nothing about accelerator memory, so the
+    accelerator needs its own declared limit (AGENTS.md). The fraction is set before any
+    allocation, which is the only time ``set_per_process_memory_fraction`` is honoured.
+    """
+    torch = torch_module
+    if torch is None:
+        import torch as loaded
+        torch = loaded
+    reported = {"available": False, "device": None, "total_bytes": None,
+                "limit_bytes": None, "declared_mib": int(os.environ.get("TETRIS_VISION_GPU_MIB", "0"))}
+    if not torch.cuda.is_available():
+        return reported
+    total = int(torch.cuda.get_device_properties(0).total_memory)
+    declared = reported["declared_mib"] * 1024**2
+    limit = min(total, declared) if declared else total
+    torch.cuda.set_per_process_memory_fraction(min(1.0, limit / total), 0)
+    return {"available": True, "device": torch.cuda.get_device_name(0), "total_bytes": total,
+            "limit_bytes": limit, "declared_mib": reported["declared_mib"]}
 
 
 def main():

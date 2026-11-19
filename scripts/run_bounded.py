@@ -22,8 +22,15 @@ import time
 import uuid
 from atomic_write import replace_retry
 
-CPU_LIBRARY_THREADS = dict.fromkeys(("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
-                                    "OPENBLAS_DEFAULT_NUM_THREADS", "GOTO_NUM_THREADS"), "1")
+THREAD_VARIABLES = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+                    "OPENBLAS_DEFAULT_NUM_THREADS", "GOTO_NUM_THREADS")
+# The default stays one thread so a CPU measurement is comparable with the receipts already
+# published under that policy. `--threads N` is the declared way to ask for more cores.
+CPU_LIBRARY_THREADS = dict.fromkeys(THREAD_VARIABLES, "1")
+GIB = 1024**3
+# The wall cap is a runaway guard, not a research budget. Six hours still bounds an orphaned
+# job while letting one admitted accelerator run finish a real data epoch inside one receipt.
+MAX_WALL_SECONDS = 6 * 3600
 
 
 class Basic(ctypes.Structure):
@@ -113,6 +120,40 @@ def pressure_status(snapshot, reserved_bytes=0):
             "minimum_available_physical_bytes": reserve, "reserved_job_bytes": reserved_bytes}
 
 
+def machine_physical_bytes():
+    """Physical RAM in bytes, from the same counter the admission guard reads."""
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GlobalMemoryStatusEx.argtypes = [ctypes.POINTER(MemoryStatus)]
+    memory = MemoryStatus()
+    memory.length = ctypes.sizeof(memory)
+    if not kernel.GlobalMemoryStatusEx(ctypes.byref(memory)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    if not memory.physical:
+        raise ValueError("positive physical memory required")
+    return memory.physical
+
+
+def policy_ceiling_bytes(physical=None):
+    """The one memory ceiling: ``min(physical/3, 8 GiB)``.
+
+    Stated in AGENTS.md and enforced here and in ``probe_model``, so the supervisor and the worker
+    cannot disagree about it. V-217 records what the disagreement cost: the worker refused
+    anything above ``2 GiB`` for the whole campaign while this file admitted up to ``8 GiB``, so
+    every training run was sized by a limit no document stated.
+    """
+    physical = machine_physical_bytes() if physical is None else physical
+    if not physical:
+        raise ValueError("positive physical memory required")
+    return min(physical // 3, 8 * GIB)
+
+
+def thread_environment(threads):
+    """Pre-import CPU-library pools for a declared thread count (V-004/V-011/V-012)."""
+    if type(threads) is not int or threads < 1:
+        raise ValueError("positive integer thread count required")
+    return dict.fromkeys(THREAD_VARIABLES, str(threads))
+
+
 def resolve_child_executable(command):
     """Resolve the child executable before the Job is armed (V-030).
 
@@ -147,11 +188,7 @@ def arm_job(memory_bytes: int, name: str | None = None):
         raise RuntimeError("Windows Job Object enforcement required; refusing launch")
     kernel = ctypes.WinDLL("kernel32", use_last_error=True)
     kernel.GlobalMemoryStatusEx.argtypes = [ctypes.POINTER(MemoryStatus)]
-    memory = MemoryStatus()
-    memory.length = ctypes.sizeof(memory)
-    if not kernel.GlobalMemoryStatusEx(ctypes.byref(memory)):
-        raise ctypes.WinError(ctypes.get_last_error())
-    clamp = min(memory.physical // 3, 8 * 1024**3)
+    clamp = policy_ceiling_bytes()
     if not 0 < memory_bytes <= clamp:
         raise ValueError(f"memory ceiling must be positive and <= {clamp} bytes")
     kernel.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
@@ -195,12 +232,20 @@ def main() -> int:
     parser.add_argument("--wall-seconds", type=float, required=True)
     parser.add_argument("--work-items", type=int, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--threads", type=int, default=1,
+                        help="pre-import CPU-library threads; 1 keeps CPU timings comparable")
+    parser.add_argument("--gpu-mib", type=int, default=0,
+                        help="accelerator memory this job may use; 0 declares no accelerator")
     args = parser.parse_args(argv[:boundary])
     command = argv[boundary + 1:]
-    if not command or not math.isfinite(args.wall_seconds) or not 0 < args.wall_seconds <= 3600:
-        parser.error("command and wall cap in (0, 3600] required")
+    if not command or not math.isfinite(args.wall_seconds) or not 0 < args.wall_seconds <= MAX_WALL_SECONDS:
+        parser.error(f"command and wall cap in (0, {MAX_WALL_SECONDS}] required")
     if args.work_items <= 0:
         parser.error("positive child-enforced work budget required")
+    if args.threads < 1:
+        parser.error("--threads must be >= 1")
+    if args.gpu_mib < 0:
+        parser.error("--gpu-mib must be >= 0")
     args.receipt.parent.mkdir(parents=True, exist_ok=True)
     # Exclusive creation prevents accidental reuse of an earlier receipt.
     with args.receipt.open("x", encoding="utf-8") as output:
@@ -209,7 +254,10 @@ def main() -> int:
     state = {"supervisor_pid": os.getpid(), "command": command,
              "memory_bytes": args.memory_mib * 1024**2,
              "wall_seconds": args.wall_seconds, "work_items": args.work_items,
-             "cpu_library_threads": CPU_LIBRARY_THREADS}
+             "cpu_library_threads": thread_environment(args.threads),
+             "thread_policy": {"threads": args.threads,
+                               "mode": "single" if args.threads == 1 else "multi"},
+             "accelerator": {"gpu_mib": args.gpu_mib or None}}
 
     def receipt(status, code=None):
         state.update(status=status, exit_code=code,
@@ -249,7 +297,9 @@ def main() -> int:
         child_environment = dict(os.environ)
         # Libraries initialize pools while importing Torch/NumPy, before tests
         # or workers can call a runtime thread setter. Override inherited values.
-        child_environment.update(CPU_LIBRARY_THREADS)
+        child_environment.update(thread_environment(args.threads))
+        if args.gpu_mib:
+            child_environment["TETRIS_VISION_GPU_MIB"] = str(args.gpu_mib)
         child_environment["TETRIS_VISION_JOB_NAME"] = job_name
         child_environment["TETRIS_VISION_SUPERVISOR_SHA256"] = state["supervisor_script_sha256"]
         child_environment["TETRIS_VISION_SYSTEM_GUARD"] = state["system_pressure_guard"]

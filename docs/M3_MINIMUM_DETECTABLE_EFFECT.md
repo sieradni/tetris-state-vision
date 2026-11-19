@@ -6,7 +6,7 @@ answering by judgement: with the design it actually ran, what is the smallest ef
 resolve, and were the observed deltas even above that floor?
 
 **No figure in this document is typed by hand.** The block between the `power-figures` markers is
-written by `scripts/power_analysis.py --render` from `docs/evidence/m3-power-mde-r3/result.json`, and
+written by `scripts/power_analysis.py --render` from `docs/evidence/m3-power-mde-r4/result.json`, and
 `tests/test_power_evidence.py` recomputes the entire analysis from the nine committed sweep receipts
 and fails if this block, that evidence, or the headline figures quoted in ROADMAP and
 CONTINUATION_STATE disagree with it by one digit. Evidence `-r1` and `-r2` are preserved unedited as

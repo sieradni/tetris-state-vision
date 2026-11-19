@@ -23,7 +23,7 @@ sys.path[:0] = [str(ROOT/"src"), str(ROOT/"scripts")]
 
 import power_analysis as power
 
-EVIDENCE = ROOT/"docs/evidence/m3-power-mde-r3/result.json"
+EVIDENCE = ROOT/"docs/evidence/m3-power-mde-r4/result.json"
 DOC = ROOT/"docs/M3_MINIMUM_DETECTABLE_EFFECT.md"
 REPLICATION = ROOT/"docs/M3_COMPUTE_REPLICATION.md"
 ROADMAP = ROOT/"docs/ROADMAP.md"
