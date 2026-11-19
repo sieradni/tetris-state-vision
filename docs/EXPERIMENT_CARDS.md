@@ -545,6 +545,94 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   [exp008-blur-continuation.json](exp008-blur-continuation.json); narrative
   [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+## EXP-013 - does two-raster agreement select better quads than one raster's value?
+
+- Population: P1's corner-visible corpus-v3 cases, on the same **32-case stride draw** EXP-003 and
+  EXP-005 through EXP-012 used (`index(i) = round(i * 300 / 31)`), imported from EXP-003's builder.
+  The **candidate set is fixed and published**: the quads in EXP-012's receipt for each case - the
+  committed answer, the consensus answer, the five sweep landings, the consensus landing and the value
+  landing, deduplicated in that declared order - so nothing is re-searched, re-descented or re-tuned
+  here. The committed answers are re-read from EXP-008's receipt and re-derived per case.
+- Admission: EXP-012's `search-consensus-stalls` branch names the next instrument as **information**
+  rather than starts, because the sweep that fits `5.0` s cannot beat the committed answers. This card
+  scores each candidate quad under **two declared rasterisations of the same capture** - the terminal
+  matched objective at `0.125` cell (EXP-007/008/009's own level) and a declared **soft** raster at
+  `0.75` cell, wider than one canonical cell so a one-cell aliasing pattern cannot decide the ranking -
+  and applies the declared gate: **publish the fine winner only when the soft raster picks the same
+  geometry within `0.25` cell**; otherwise fall back to the committed answer, which is always in the
+  set. Profile only: no descent, no search, no escape ring, and no published reading is re-scored.
+- Metric: the accepted answer's four corner errors in the case's effective cell - mean, p95, max,
+  counts inside `0.25` and `0.10`, pooled and per client - against the same `0.25` fail bar; plus the
+  **paired disagreement reading** (`how often do the rasters disagree, and which one is nearer the
+  truth when they do`), each accepted answer's centre distance to truth, the accept-all and soft-only
+  comparisons, the **fidelity clause** (per-case and per-client against EXP-008) and the cost block.
+  Three controls run on the same budget: **accept-all** (the fine winner, no gate - it must fail the
+  bar), the **same gate with a permuted template** as its soft raster (`torch.roll` by a declared third
+  of the template on each axis, so geometry correspondence is broken), and the family's **blind
+  constant raster** at both levels.
+- Kill: **fail** (`raster-agreement-stalls`) if the accepted mean is `> 0.25` cell, or p95 `> 0.40`,
+  or fewer than `29` of `32` cases are inside `0.25`; **partial** (`raster-agreement-crosses-short`) if
+  mean `<= 0.25` and p95 `<= 0.40` but the pass band is missed; **pass** (`raster-agreement-recovers`)
+  if mean `<= 0.10`, p95 `<= 0.25`, at least `29/32` inside `0.25`, mean latency `<= 5.0` s **and** P2
+  is met - a pass the agreement did not cause is not a pass for the gate. `raster-agreement-helps`
+  (mean `> 0.25` but P1 and P2 met) says the information is real and the candidate set is the limit;
+  `raster-agreement-inverts` overrides the accuracy reading when the rasters disagree in at least `8`
+  cases and the soft winner is nearer the truth in fewer than half of them; `raster-agreement-stalls`
+  covers the rest. `control-invalid` (blind control passes the bar) and `shortcut-diverges` (fidelity
+  fails) override everything.
+- Pre-registered predictors, reported beside the reading and never folded into it:
+  - **P0 - the candidate set cannot reach the bar.** The accepted mean will be **above `0.25`**: the
+    set is coarse landings plus the committed answers, so its best member per case is bounded well
+    above the bar. A pass would contradict this card's own premise and must be explained.
+  - **P1 - the information exists.** The two rasters disagree on at least **`8` of `32`** cases (so the
+    gate has something to decide on this draw).
+  - **P2 - the direction.** Among the disagreement cases the soft raster's winner is nearer the truth
+    in at least **two thirds** - the hypothesis that a raster wider than one cell suppresses the
+    aliasing that attracts the fine raster (EXP-011's `9/12` post-hoc reading is the reason to expect
+    it).
+  - **P3 - the gate costs nothing.** The accepted mean is at most the committed answers' + `0.02` cell
+    pooled, and at most `1.28` cell on the aliased client: a gate that rejects on disagreement must
+    not be worse than the baseline it falls back to.
+  - **P4 - accept-all fails.** The un-gated fine winner's mean is above `0.25` (the control's own
+    check: if accept-all passed the bar, the gate would have nothing to improve).
+  - **P5 - the baseline is faithful.** All `32` re-derived answer corner errors equal EXP-008's within
+    `1e-6` cell and the per-client means equal its published ones.
+- Pre-declared branches, fixed before any measurement:
+  - **P2 met and the bars met** (`recovers`): two-raster agreement is the missing selection
+    information; the next step is a fresh draw plus folding the gate into the registration path, with
+    EXP-002 still gated behind its own DIRECTION admission.
+  - **P2 met, bars missed** (`helps`): the gate works where it fires but the candidate set is the
+    limit; the next instrument applies the gate to a **denser** candidate set (one descent's
+    intermediate points) rather than to more starts.
+  - **P2 inverted** (`inverts`): a softer raster is not a truth proxy on this client, so agreement as
+    defined adds no information; the next instrument must obtain an **independent draw** (a second
+    appearance hypothesis) instead of a second smoothing of the same one.
+  - **P1 missed** (`stalls`): the terminal raster already prefers the committed answers over every
+    published landing, so the information is not in the raster pair at all; the next instrument must
+    change how candidates are generated.
+  - **fidelity fails** (`shortcut-diverges`): no gate claim is published; the baseline is the finding.
+- Cheapest instrument: one template render per case, `7` candidate quads per case on average, five
+  scorers (fine, soft, permuted, blind at both levels) - about `35` matched-objective evaluations per
+  case. A **design smoke** on three draw cases (one per client) measured `0.60` s and `35` evaluations
+  per case and saw `1` of `3` cases disagree, with that disagreement going against the soft raster;
+  the smoke fixed the cost statement and **nothing else** - the two softenings and the `0.25`-cell
+  threshold were fixed by argument before it, and the smoke is not measurement evidence for any
+  predictor.
+- Cost: 32 cases, `<= 1.5 GiB` peak commit, `<= 20 min` wall, CPU only; the `5.0` s latency bar
+  applies as in EXP-006 through EXP-012 and the run is declared as `runs/exp013-r1-job.json` with the
+  receipt at `docs/exp013-raster-agreement.json`. The harness refuses to run unless the tree is clean
+  and its HEAD equals the pre-registration commit passed as `--expect-head`, and the receipt records
+  that commit, the dirty flag and the per-source hashes, so a stale or orphaned process cannot publish
+  a result (V-212).
+- Disk: `<= 0.1 GiB` retained (one report, its log, no weights).
+- Declared bounds, stated before the run rather than after: the candidate set is **fixed and coarse**,
+  so this card cannot manufacture a bar-quality answer and does not try to (P0); the **translation-only
+  scope does not apply here** - the published quads carry all five family parameters, so the reading is
+  not a translation reading - while EXP-011's **`1.20`-cell 1-D line proxy** for the ridge is not used
+  as a selection signal in this card and stands as a bound on EXP-010/EXP-011 only; the agreement
+  threshold `0.25` cell is a declared proxy for "the same geometry", and one draw, one pair of
+  softenings and one threshold bound the result.
+
 ## EXP-012 - can a search pick the truth-side basin by consensus instead of by value?
 
 - Population: P1's corner-visible corpus-v3 cases, scored on the same **32-case stride draw** EXP-003
