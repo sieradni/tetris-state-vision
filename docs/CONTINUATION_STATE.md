@@ -17,9 +17,10 @@ symptom would have been a milestone.
   full `864`-case gate stays the milestone receipt.
 - **It refuses rather than blesses.** `--pin` will not write a pin when the committed audit's facts
   differ from the run's, and `verify_pin` fails with the source that moved and the exact command
-  that re-issues the pin. Ten tests, five of them negative controls (changed source digest,
+  that re-issues the pin. Eleven tests, five of them negative controls (changed source digest,
   unlisted source, stale artifact bytes, stale probe, and a real refusal to pin an artifact the run
-  does not describe).
+  does not describe), plus a property test that a CRLF checkout and an LF checkout of the same
+  content digest alike.
 - **Two defects in the instrument's first draft were fixed, not narrowed away.** The pin first
   reported a `coverage` drift on an artifact that was in fact identical: `summarize` keeps
   tuple-valued axes as tuples while the committed file stores JSON lists, so an in-memory
@@ -28,9 +29,11 @@ symptom would have been a milestone.
   Windows checkout has CRLF, so a correct pin would have failed on a fresh checkout. Digests now
   normalize CRLF to LF - the rule `tools/check_frozen_evidence.py` already uses - and a test pins
   that property. Neither was a stale corpus, and neither was hidden by relaxing the check.
-- **Gate receipt:** `runs/corpus-gate-r8-job.json` - `corpus-valid`, `0` defects, `864` cases on the
-  clean tree that carries the pin.
-- **Gate receipt:** `runs/full-suite-r45-job.json` - the suite that runs the new drift test.
+- **Gate receipt:** `runs/corpus-gate-r9-job.json` - `corpus-valid`, `0` defects, `864` cases in
+  `49.3` s at head `24b2786` with `git_dirty: false`; it wrote the pin with the committed blob's
+  digest. The `r8` receipt stays as the earlier run this entry superseded.
+- **Gate receipt:** `runs/full-suite-r46-job.json` - the suite that runs the new drift test at the
+  head carrying the pin.
 - **Still the owner's call:** corpus-v4 admission, the `0 -> 2.5`-cell pricing curve and the
   three-seed GPU re-baseline.
 
