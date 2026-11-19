@@ -28,7 +28,9 @@ plumbing rather than a new arm.
   Practical rule: re-baseline on the device and thread count before comparing to a published number.
 - **Frozen evidence re-issued twice** because the plumbing changed two source lists:
   `docs/evidence/m3-power-mde-r5/` (figures identical to r4, one source hash differs) and
-  `docs/exp013-raster-agreement-r2.json` (identical readings, re-run on the committed tree).
+  `docs/exp013-raster-agreement-r2.json`, re-issued again as `-r3` when the delivery-split rewrite
+  made r2's recorded head unreachable (V-220; identical readings both times, superseded revisions
+  preserved).
   `-r4` and `-r1` stay unmodified as historical artifacts.
 - **A GPU job's ceiling must cover the CUDA context** (V-218): a `2 GiB` ceiling died as
   `cudaErrorUnknown` after committing `2,150,248,448` bytes; `6 GiB` passed. `COMPUTE.md` states

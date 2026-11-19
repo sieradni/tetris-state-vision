@@ -56,10 +56,33 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   `tests/test_power_evidence.py` points at r5. The EXP-013 receipt is re-run rather than edited -
   its harness refuses a dirty tree - and its superseded copy stays as the historical artifact.
 - Green run: `runs/power-r5-job.json` `passed` (`23.9` s, `41,959,424` bytes peak),
-  `tests.test_power_evidence` 11 tests OK against r5; `runs/exp013-v219b-job.json` `passed` with
-  `--expect-head e06d814` recorded in the receipt, `tests.test_exp013_receipt` 24 tests OK against
-  r2. The re-run differs from r1 only in wall-clock latencies (`0.717926` s against `0.227612` s
-  mean), which is why the two receipts carry the same reading.
+  `tests.test_power_evidence` 11 tests OK against r5; `runs/exp013-v219b-job.json` `passed` and
+  `tests.test_exp013_receipt` 24 tests OK against the receipt that run produced. The re-run differs
+  from r1 only in wall-clock latencies (`0.717926` s against `0.227612` s mean), which is why the
+  receipts carry the same reading. (That receipt's recorded head was superseded by the later
+  history rewrite; V-220 re-issues it rather than editing the pin.)
+
+## V-220 — CLOSED: the history rewrite left one receipt pinning a commit that no longer exists
+
+- Symptom: an audit that resolves every hex token in the tracked tree against commits reachable
+  from `HEAD` found exactly two dangling references, both to the pre-rewrite head: the `tree.head`
+  and `tree.expect_head` fields of `docs/exp013-raster-agreement-r2.json`, and the same short SHA
+  quoted in V-219's green-run line. Every other commit reference in the tree (525 distinct tokens)
+  resolves to a reachable commit; the rest are file digests.
+- Root cause: the V-219 repair recorded the head it was produced at, correctly, and the delivery
+  split was then corrected by rebuilding history from `51d19f7`. A receipt's head pin is provenance
+  and cannot be edited, so the rewrite dangled it. Nothing had re-checked the pins afterwards.
+- Detection class: `evidence-reporting` - provenance that resolves when written and silently stops
+  resolving when the graph it names is replaced.
+- Prevention: the receipt is re-issued, not edited. `docs/exp013-raster-agreement-r3.json` is a
+  fresh run of the same 32-case instrument on the clean tree at `458e31f` with `--expect-head`
+  recorded; every accuracy, agreement, control and verdict reading is identical to r1 and r2 (only
+  latencies differ), `docs/exp013-raster-agreement-r2.json` stays unmodified as the superseded
+  revision, and `tests/test_exp013_receipt.py` points at r3. V-219's line now names the run receipt
+  instead of a bare SHA, so the log stops carrying a commit reference that history can replace.
+- Green run: `runs/exp013-v220-job.json` `passed`; `runs/sha-audit-before-v220.txt` is the audit
+  that named the two dangling references, and the same audit re-run at the head that carries this
+  entry (`runs/sha-audit-after-v220.txt`) finds none.
 
 ## V-218 — CLOSED: an accelerator job dies as `cudaErrorUnknown` when its ceiling ignores the CUDA context
 
