@@ -1,5 +1,35 @@
 # Contributor handoff — 2026-11-19
 
+## The plan is the sequence now, and the ceiling says proceed (2026-11-19)
+
+The programme had directions, gates and a policy, but no governing statement of *which* question is
+being worked and what would stop it; its next steps lived in review prose and in whichever arm was
+last run. [PLAN.md](PLAN.md) now states that sequence, and the cheapest decisive number it needed
+was measured in the same pass.
+
+- **`docs/PLAN.md` governs sequencing.** It amends [DIRECTION.md](DIRECTION.md) section 9 (the
+  phase table stays the long-run framing; the plan says which phase is current), supersedes
+  [DECISION_AUDIT.md](DECISION_AUDIT.md) section 4 as the *ordering* of the next instruments, and
+  leaves `CORE_GOALS`, `COMPUTE`, `SPACE_PLAN`, `EXPERIMENT_CARDS` and `BUG_LOG` unchanged. It
+  states no limit; [COMPUTE.md](COMPUTE.md) still does.
+- **The registration information ceiling is measured.** `scripts/registration_ceiling.py` grants
+  the reader the true board and asks how far the lattice can move before the pixels change by more
+  than 8-bit quantization; half that displacement is the achievable corner accuracy. Three
+  independent draws of `32` from the `301`-case deciding population: pooled median **`0.004555`**
+  cell, 95% bootstrap interval `[0.0042419, 0.0049591]`, p95 `0.016296`; draws `0.004425`,
+  `0.004524`, `0.004936`. Receipt `docs/registration-ceiling-r1.json`, measured at head `7b3e252`,
+  CPU, one declared thread, sources digested.
+- **Reading: the pivot does not trigger.** The plan's bar is the `0.25`-cell usability bar from
+  EXP-001's card, and the ceiling is two orders of magnitude below it, so Steps 1-2 proceed as
+  designed and the coverage/abstention product is not promoted. The number prices geometry only:
+  it is an upper bound under oracle board knowledge, and it removes "the image is too coarse" as an
+  explanation for a registration failure - not as a claim about what a reader achieves.
+- **The corpus gate is green.** `corpus_audit` reports `corpus-valid` with no defects
+  (`runs/corpus-gate-r1-job.json` at `e16058c`, re-run at the head carrying this entry as
+  `runs/corpus-gate-r2-job.json`), so no model number upstream is void while this lands.
+- **Still the owner's call:** corpus-v4 admission, the `0 -> 2.5`-cell pricing curve, and the
+  three-seed GPU re-baseline.
+
 ## The gates are inventoried, and the evidence register is whole again (V-222, 2026-11-19)
 
 The cost model was only half the job: the repository's automated gates had never been listed, and

@@ -1,0 +1,129 @@
+# Plan: what the programme is doing, and what decides each step
+
+Status: **binding, 2026-11-19.** This is the work plan. It governs *sequencing* - which question is
+worked next, what decides it and what would stop it. [DIRECTION.md](DIRECTION.md) governs
+direction, [CORE_GOALS.md](CORE_GOALS.md) states the gates, and [COMPUTE.md](COMPUTE.md) states the
+hard limits and what each kind of change costs; this page does not restate any of them.
+
+Where this page and an older "current priority" sentence disagree about what is being worked, this
+page is current. Where it disagreed about *direction*, DIRECTION would win - none of the steps
+below changes the direction. A step is finished when its exit condition is measured; a claim that a
+step is done without that measurement is not a plan, it is a wish.
+
+## 1. The question the programme is settling
+
+**Can a learned reader recover exact image-supported state on held-out generator clients at the
+release gate, and if not, what measured bound stops it?**
+
+That splits in two, and the split matters because the halves fail differently:
+
+| Sub-question | A failure looks like | What decides it |
+|---|---|---|
+| **Information** - do the pixels determine the state on readable boards? | A bound above the usability bar; no reader can reach it | The registration information ceiling, measured below |
+| **Generalization** - can a model learn it across clients it has never seen? | Fit passes, held-out client fails | A pre-registered reader trial on a corpus that is big enough to carry the claim |
+
+## 2. The steps
+
+Each step is one question. Do not start a step's spend before its predecessor's exit number exists.
+
+| Step | Question | Exit condition | Where the work goes |
+|---|---|---|---|
+| **0. Measuring stick** | Can any claim-bearing number be reproduced and bounded? | Every claim-bearing receipt names its head and its device/thread basis; the deciding measurements exist | Mostly complete: the policy and gate audit (V-221, V-222) plus the ceiling below |
+| **1. Data** | Is the corpus big and varied enough to carry a generalization claim? | `corpus_audit` reports `corpus-valid` on a scale-up with continuous appearance axes and a board/archetype/resolution holdout | Step 1 partial goals 1a-1c |
+| **2. Reader trial** | Can one fair, pre-registered reader learn it? | The gate triad reported on the training mix and the held-out client split, plus a coverage/abstention curve | Step 2 partial goals 2a-2c |
+| **3. Real honesty** | What does it do on the captures it was never trained on? | Unsupervised adaptation measured by reconstruction/cycle consistency; plausibility review at its declared bar | Step 3 partial goals 3a-3b |
+| **4. Answer** | What is the release verdict? | The gate reported as written, or the coverage/abstention product plus the measured wall | Step 4a-4b |
+
+### 2.1 What each step's partial goals are
+
+- **0a** registration information ceiling - **done**, see section 3.
+- **0b** a replicate block: three independent draws with intervals, so no published registration
+  number is a single draw again.
+- **0c** receipts that name their own head (the ceiling receipt already does; the runner side is
+  the remaining piece).
+- **1a** the held-out-client design: hold out boards, archetypes and resolutions, not only scene
+  seeds.
+- **1b** corpus v4: continuous photometric axes, at least `20,000` training cases and `20`
+  appearance families, still procedural, still `corpus-valid`.
+- **1c** the corpus gate run as routine work rather than a milestone surprise.
+- **2a** predict-then-refine architecture: four-corner parameterization, L1 on coordinates, a few
+  trained refinement steps, replacing the per-image optimizer as the primary path.
+- **2b** the gate triad - F1 at the declared `0.0` crossing, the best swept value and the
+  label-free per-board figure - on both populations at once.
+- **2c** a coverage/abstention curve, so "wrong" and "not determined" stay separate.
+- **3a** unsupervised adaptation on the unlabelled captures, measured by reconstruction and cycle
+  consistency only.
+- **3b** the plausibility review at its declared sample and bar.
+- **4a/4b** the release measurement, or the coverage product and the measured wall.
+
+Steps 1 and 2 are **not** blocked on the owner: their partial goals are ordinary work under the
+existing cards and gates. The two owner decisions that were open - corpus-v4 admission and the
+`0 -> 2.5`-cell pricing curve - remain the owner's; the ceiling below prices the first half of the
+second question and is why the plan can say what it says.
+
+## 3. The deciding measurement, and what it says
+
+The information half of section 1 is now measured on the population EXP-001 and EXP-013 draw from:
+`301` deciding cases, three independent draws of `32`, on the CPU at one declared thread.
+
+- Instrument: `scripts/registration_ceiling.py`. It grants the reader the true board - the most
+  optimistic reader possible - and asks how far the lattice can move before the canonical raster
+  differs from the truth raster by more than 8-bit quantization (`1/255` mean absolute RGB over the
+  board interior, the declared floor). Half the smallest distinguishable displacement is the
+  achievable corner accuracy; displacements inside it produce indistinguishable pixels.
+- Receipt: [registration-ceiling-r1.json](registration-ceiling-r1.json), measured at head
+  `7b3e252`, sources digested in the receipt, `device: cpu`, `threads: 1`.
+- **Result: pooled median `0.004555` cell, 95% bootstrap interval `[0.0042419, 0.0049591]`, p95
+  `0.016296`.** The three draws agree: medians `0.004425`, `0.004524`, `0.004936`.
+- **Reading: the pivot condition does not trigger.** The plan's bar was `0.25` cell - the usability
+  bar declared in EXP-001's card, not a new threshold - and the ceiling sits two orders of
+  magnitude below it. **Steps 1 and 2 proceed as designed**, and the coverage/abstention product is
+  not promoted to the primary path.
+
+Two honest limits of that number, stated so it is not over-read:
+
+1. It is an **upper bound**, not an achievement. Granting the true board means it prices geometry
+   only; a reader must infer the board too, and section 2's `2a` is where that cost is paid.
+2. It says **the pixels can carry the lattice**, not that the corpus can teach a reader to find it.
+   Scale and variety remain Step 1's question; the ceiling removes "the image is too coarse" as the
+   explanation for a registration failure.
+
+## 4. What stops
+
+- New read-side arms on the old corpus. The `0` of `28` exact-board result across sixteen arms is a
+  data statement; another arm on `288` cases answers nothing.
+- Candidate re-ranking as a road to registration. EXP-013's own verdict is `control-invalid`, and
+  the instrument prefers the committed answer in most cases.
+- More policy, contract and documentation work. The policy is coherent; effort there is motion.
+- Treating a full suite run as the unit of diligence. The unit is a receipt at a declared head
+  ([COMPUTE.md](COMPUTE.md) section 4 says which change needs which gate).
+
+## 5. How progress is counted
+
+Five numbers, not arm counts: questions closed with a committed measurement; share of
+claim-bearing runs on a declared fast basis; corpus cases and appearance families; days from
+question to decisive instrument; and the milestone gate's cost.
+
+## 6. What would change the plan
+
+- **If a later ceiling measurement puts the interval's lower bound above the usability bar**, this
+  page's section 3 reading flips to the pivot: the honest product becomes the coverage/abstention
+  report and Steps 1-2 are reframed. The rule for that reading is stated in the receipt's `verdict`
+  block, so the flip is arithmetic, not opinion.
+- **If held-out-client generalization fails at the scale Step 1 admits**, the release gate is out of
+  reach for this architecture family and Step 4b is the deliverable, with the denominator that
+  killed it.
+- **If `corpus_audit` stops reporting `corpus-valid`**, every model number upstream is void until it
+  is fixed; the gate is a precondition, not a report.
+
+## 7. Relationship to the other documents
+
+- **Amends** [DIRECTION.md](DIRECTION.md) section 9: the phase table there remains the long-run
+  framing; this page says which phase is being worked and what decides it.
+- **Supersedes** [DECISION_AUDIT.md](DECISION_AUDIT.md) section 4 as the *ordering* of the named
+  next instruments. That list's pricing and its reasoning stay as the record; this page is the
+  current order and adds the ceiling that was cheapest.
+- **Leaves unchanged**: [CORE_GOALS.md](CORE_GOALS.md) gates, [COMPUTE.md](COMPUTE.md) limits and
+  change tiers, [SPACE_PLAN.md](SPACE_PLAN.md), [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) and every
+  [BUG_LOG.md](BUG_LOG.md) entry. Those pages are the policy, the register and the record; this one
+  is the sequence.

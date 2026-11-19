@@ -197,6 +197,10 @@ are never treated as a labelled benchmark.
 
 ## 9. The program
 
+Which phase is being worked, what decides it and what would stop it is stated in
+[PLAN.md](PLAN.md); the table below is the long-run framing, and PLAN.md is current where the two
+differ about sequencing. The plan does not change the direction below.
+
 | Phase | What | Exit criterion |
 |---|---|---|
 | **P0 Consolidate** (now) | Freeze the lever farm and the closed families; dedupe `runs/`; add the corpus audit to the routine; fix the four entry-point documents. | `space_audit` reports the duplication reclaimed; `corpus_audit` is a committed instrument; AGENTS/CORE_GOALS/README/ROADMAP agree on the direction. |

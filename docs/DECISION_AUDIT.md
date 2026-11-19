@@ -61,6 +61,11 @@ The evidence is consistent across four independent lines, and it all points the 
 
 ## 4. Named next instruments, cheapest first
 
+The original order, kept as the pricing record. [PLAN.md](PLAN.md) supersedes it as the current
+ordering: the registration information ceiling was run first (it was the cheapest decisive read
+and is not in this list), and the displacement curve now follows the plan's steps rather than this
+list's numbering.
+
 1. **Displacement-to-readability curve** (`0` -> `2.5` cells, `0.25` steps, existing 30-statistic
    read at the true lattice). Prices decision 10 and decides whether either budget branch matters.
    One read, no training.

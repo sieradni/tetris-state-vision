@@ -129,7 +129,8 @@ agreement with the old parser. See [CORPUS.md](CORPUS.md) and
 
 ## Reading order and definition of a good milestone
 
-Read [DIRECTION.md](DIRECTION.md), [MODEL_DESIGN.md](MODEL_DESIGN.md),
+Read [DIRECTION.md](DIRECTION.md), [PLAN.md](PLAN.md) (which step is being worked and what decides
+it), [MODEL_DESIGN.md](MODEL_DESIGN.md),
 [SYNTHETIC_CORPUS.md](SYNTHETIC_CORPUS.md), [CONTRIBUTING.md](../CONTRIBUTING.md),
 [ROADMAP.md](ROADMAP.md), [CONTINUATION_STATE.md](CONTINUATION_STATE.md) and
 [BUG_LOG.md](BUG_LOG.md). The latest reports take precedence over old proposed

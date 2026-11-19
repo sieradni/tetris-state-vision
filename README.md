@@ -14,7 +14,8 @@ canonicalization, dense 10x20 cell queries, a learned re-renderer) trained on a 
 multi-client synthetic corpus. Hand-designed read-outs are teachers and instruments only, never
 the shipped reader. The direction ranking, numeric kill criteria and the honest real-domain
 verdict are in [docs/DIRECTION_REVIEW.md](docs/DIRECTION_REVIEW.md); the 95% real-population
-gate is unmeasurable without labels and is not claimed. Read [docs/DIRECTION.md](docs/DIRECTION.md), then
+gate is unmeasurable without labels and is not claimed. [docs/PLAN.md](docs/PLAN.md) states which step
+is being worked and the measured reading that decides it. Read [docs/DIRECTION.md](docs/DIRECTION.md), then
 [docs/MODEL_DESIGN.md](docs/MODEL_DESIGN.md) and
 [docs/SYNTHETIC_CORPUS.md](docs/SYNTHETIC_CORPUS.md). The milestone history below is evidence,
 not the current plan.
