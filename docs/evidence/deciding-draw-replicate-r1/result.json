@@ -1,0 +1,5433 @@
+{
+  "instrument": "deciding-draw-replicate",
+  "format": 1,
+  "purpose": "PLAN.md 0b: three independent draws with intervals for every published registration number decided on the 32-of-301 stride draw",
+  "declared": {
+    "statistic": "pooled mean or p95 of the Euclidean corner error in effective cells",
+    "population": "the 32 cases of the deterministic stride draw over P1's 301 visible non-empty cases",
+    "draws": 3,
+    "cases_per_draw": 32,
+    "with_replacement": true,
+    "draw_seed": 20261026,
+    "draw_stride": 104729,
+    "draw_rule": "random.Random(draw_seed + draw_stride*index).choices(range(32), k=32), sorted; draws resample the measured boards because they are the only measured boards",
+    "bootstrap_resamples": 2000,
+    "interval": "2.5-97.5 percentile of the seeded board bootstrap; boards are the sampling unit, corners inside a board are not independent",
+    "reproduction_tolerance_cells": 1e-06
+  },
+  "population": {
+    "cases": 32,
+    "population_cases": 301,
+    "unmeasured_cases": 269,
+    "draw_rule": "index(i) = round(i * 300 / 31), i = 0..31",
+    "draw_indices": [
+      0,
+      10,
+      19,
+      29,
+      39,
+      48,
+      58,
+      68,
+      77,
+      87,
+      97,
+      106,
+      116,
+      126,
+      135,
+      145,
+      155,
+      165,
+      174,
+      184,
+      194,
+      203,
+      213,
+      223,
+      232,
+      242,
+      252,
+      261,
+      271,
+      281,
+      290,
+      300
+    ],
+    "case_ids_sha256": "bfdea263a0f11f10cfeeecdf87056514d3d0b3f66032ed744c9d38c0984d0fd1",
+    "composition": {
+      "client": {
+        "heldout_custom_same": 10,
+        "heldout_handheld_1bit": 12,
+        "heldout_mobile_dark": 10
+      },
+      "archetype": {
+        "cheese": 4,
+        "combo": 2,
+        "dense": 1,
+        "flat": 2,
+        "messy": 1,
+        "overhang": 4,
+        "parity": 4,
+        "sparse": 5,
+        "tower": 5,
+        "tspin": 1,
+        "well": 3
+      },
+      "split": {
+        "audit": 4,
+        "development": 28
+      }
+    },
+    "identity": "every artifact in the block lists the same 32 sample ids and the same draw indices"
+  },
+  "limits": {
+    "selection_variance": "not measured: the 269 undrawn cases have no committed per-case measurement, so a draw of 32 from the 301 cannot be computed from committed bytes",
+    "what_this_block_is": "within-draw uncertainty on the published figures, which is what a single draw can carry without new measurement",
+    "cost_to_measure_the_rest": "the deciding chain for one case is three stages (EXP-008 answer, EXP-012 candidates, EXP-013 score); EXP-013 measured 32 cases in 137.0 s, so the 269 unmeasured cases are about 19 minutes of bounded CPU, and a 32-case draw replicate 96 cases about 7 minutes"
+  },
+  "blocks": [
+    {
+      "experiment": "EXP-005",
+      "figure": "corner_mean_cells",
+      "reading": "render-and-compare geometry refinement",
+      "statistic": "mean",
+      "published": 2.363637203571875,
+      "reproduced": 2.363637203571875,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 2.363637203571875,
+        "ci95": [
+          2.0682166091876564,
+          2.6606705159016015
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 2.305584003671875,
+          "ci95": [
+            2.021862598465254,
+            2.5942590484451955
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 2.157891832971875,
+          "ci95": [
+            1.8327605318518752,
+            2.4480248851512694
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 2.5128067559578127,
+          "ci95": [
+            2.2311907848709764,
+            2.788921698360586
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-005",
+      "figure": "corner_p95_cells",
+      "reading": "render-and-compare geometry refinement",
+      "statistic": "p95",
+      "published": 5.141009473825001,
+      "reproduced": 5.141009473824998,
+      "reproduction_difference_cells": 2.6645352591003757e-15,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 5.141009473824998,
+        "ci95": [
+          4.3754715919,
+          5.4324250221
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 4.882805633584996,
+          "ci95": [
+            4.1627063751,
+            5.5744600296
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 4.328980874969999,
+          "ci95": [
+            4.0393562317,
+            5.0389080048
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 5.0544538498,
+          "ci95": [
+            4.5350213051,
+            5.3561615944
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-006",
+      "figure": "corner_mean_cells",
+      "reading": "low-dimensional family registration search",
+      "statistic": "mean",
+      "published": 0.7352449046890625,
+      "reproduced": 0.7352449046890625,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.7352449046890625,
+        "ci95": [
+          0.42826882283271483,
+          1.0685589680398433
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.8296110822539062,
+          "ci95": [
+            0.4630949338910352,
+            1.2354773438538478
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.63598375860625,
+          "ci95": [
+            0.3350514488410351,
+            0.9637270619625192
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.8750650953,
+          "ci95": [
+            0.5955877491722071,
+            1.1665670480646484
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-006",
+      "figure": "corner_p95_cells",
+      "reading": "low-dimensional family registration search",
+      "statistic": "p95",
+      "published": 2.796923851955001,
+      "reproduced": 2.7969238519549986,
+      "reproduction_difference_cells": 2.220446049250313e-15,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 2.7969238519549986,
+        "ci95": [
+          2.0207373857499995,
+          4.145409584
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 4.13983285424,
+          "ci95": [
+            2.1590346932299993,
+            4.77950708868
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 2.462600636494998,
+          "ci95": [
+            2.0207373857499995,
+            3.2367620468
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 2.8533375263,
+          "ci95": [
+            1.9595768452,
+            4.1294760704
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-007",
+      "figure": "corner_mean_cells",
+      "reading": "matched-appearance family search on the aliased client",
+      "statistic": "mean",
+      "published": 0.7691863445765625,
+      "reproduced": 0.7691863445765625,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.7691863445765625,
+        "ci95": [
+          0.40695107615802734,
+          1.1777665034795703
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.6033645405796875,
+          "ci95": [
+            0.2881833385434961,
+            0.9601836081364057
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.8360135227398438,
+          "ci95": [
+            0.41223510267289065,
+            1.3176277685859568
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.9568262654453125,
+          "ci95": [
+            0.608330685687246,
+            1.3319521627170894
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-007",
+      "figure": "corner_p95_cells",
+      "reading": "matched-appearance family search on the aliased client",
+      "statistic": "p95",
+      "published": 3.687743282340001,
+      "reproduced": 3.6877432823399983,
+      "reproduction_difference_cells": 2.6645352591003757e-15,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 3.6877432823399983,
+        "ci95": [
+          1.5749323785349993,
+          4.4364757538
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 2.966167795649995,
+          "ci95": [
+            1.3514047205449997,
+            4.4364757538
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 4.1255941391,
+          "ci95": [
+            2.6662937641299997,
+            4.2264051437
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 3.5666022301,
+          "ci95": [
+            2.6622018814,
+            4.4364757538
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-008",
+      "figure": "corner_mean_cells",
+      "reading": "roughness and blur-continuation on the aliased client",
+      "statistic": "mean",
+      "published": 0.5074533497117187,
+      "reproduced": 0.5074533497117187,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.5074533497117187,
+        "ci95": [
+          0.3004495619214062,
+          0.7329718699028319
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.47143359990390626,
+          "ci95": [
+            0.2654133081424219,
+            0.6830598338426171
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.484955006159375,
+          "ci95": [
+            0.278004468641875,
+            0.6980912960168356
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.6754450410609375,
+          "ci95": [
+            0.4712229393795117,
+            0.8861867868177732
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-008",
+      "figure": "corner_p95_cells",
+      "reading": "roughness and blur-continuation on the aliased client",
+      "statistic": "p95",
+      "published": 1.57599125505,
+      "reproduced": 1.57599125505,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 1.57599125505,
+        "ci95": [
+          1.5019258261,
+          1.6235359847899995
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 1.53708763718,
+          "ci95": [
+            1.40393679690225,
+            1.5780494213
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 1.5201223373549997,
+          "ci95": [
+            1.4472519457400002,
+            1.5780494213
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 1.612416946875,
+          "ci95": [
+            1.5667942822149998,
+            1.6421079636
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-009",
+      "figure": "corner_mean_cells",
+      "reading": "objective profile around the committed answer",
+      "statistic": "mean",
+      "published": 0.5074533497117187,
+      "reproduced": 0.5074533497117187,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.5074533497117187,
+        "ci95": [
+          0.3004495619214062,
+          0.7329718699028319
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.47143359990390626,
+          "ci95": [
+            0.2654133081424219,
+            0.6830598338426171
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.484955006159375,
+          "ci95": [
+            0.278004468641875,
+            0.6980912960168356
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.6754450410609375,
+          "ci95": [
+            0.4712229393795117,
+            0.8861867868177732
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-009",
+      "figure": "corner_p95_cells",
+      "reading": "objective profile around the committed answer",
+      "statistic": "p95",
+      "published": 1.57599125505,
+      "reproduced": 1.57599125505,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 1.57599125505,
+        "ci95": [
+          1.5019258261,
+          1.6235359847899995
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 1.53708763718,
+          "ci95": [
+            1.40393679690225,
+            1.5780494213
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 1.5201223373549997,
+          "ci95": [
+            1.4472519457400002,
+            1.5780494213
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 1.612416946875,
+          "ci95": [
+            1.5667942822149998,
+            1.6421079636
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-010",
+      "figure": "escape_mean_cells",
+      "reading": "modest escape from the committed answer",
+      "statistic": "mean",
+      "published": 0.1830838838265625,
+      "reproduced": 0.1830838838265625,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.1830838838265625,
+        "ci95": [
+          0.10242587256656249,
+          0.27542604807744137
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.1345410629640625,
+          "ci95": [
+            0.07385090353248047,
+            0.20291119990636716
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.13727037840390624,
+          "ci95": [
+            0.0841859265560547,
+            0.19649016490501953
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.2797042246203125,
+          "ci95": [
+            0.1764202804308203,
+            0.4042583939713281
+          ]
+        }
+      ],
+      "interval_crosses_bar": true,
+      "draws_crossing_bar": 1
+    },
+    {
+      "experiment": "EXP-010",
+      "figure": "escape_p95_cells",
+      "reading": "modest escape from the committed answer",
+      "statistic": "p95",
+      "published": 0.6973174989300016,
+      "reproduced": 0.6973174989299976,
+      "reproduction_difference_cells": 3.9968028886505635e-15,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 0.6973174989299976,
+        "ci95": [
+          0.3370908006849995,
+          1.3023039103
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.33819914309999954,
+          "ci95": [
+            0.247329980816875,
+            1.2759287357
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.3890504702649998,
+          "ci95": [
+            0.2942412794,
+            0.4520456493
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 1.2995846272,
+          "ci95": [
+            0.42121134695499995,
+            1.451840585469998
+          ]
+        }
+      ],
+      "interval_crosses_bar": true,
+      "draws_crossing_bar": 2
+    },
+    {
+      "experiment": "EXP-011",
+      "figure": "escape_mean_cells",
+      "reading": "stronger escape across the measured ridge",
+      "statistic": "mean",
+      "published": 0.5802655854664063,
+      "reproduced": 0.5802655854664063,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.5802655854664063,
+        "ci95": [
+          0.38843065290851564,
+          0.7962625679950781
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.5514015161390625,
+          "ci95": [
+            0.3568592641419531,
+            0.7473782881336327
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.5519711678664062,
+          "ci95": [
+            0.3552650632266406,
+            0.7527109677841014
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.74372969366875,
+          "ci95": [
+            0.5468623280856251,
+            0.9440833490466991
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-011",
+      "figure": "escape_p95_cells",
+      "reading": "stronger escape across the measured ridge",
+      "statistic": "p95",
+      "published": 1.58965168593,
+      "reproduced": 1.5896516859299998,
+      "reproduction_difference_cells": 2.220446049250313e-16,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 1.5896516859299998,
+        "ci95": [
+          1.5290883362149996,
+          1.6942733526
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 1.589569574565,
+          "ci95": [
+            1.4698114037399999,
+            1.5944510698
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 1.6371484100399993,
+          "ci95": [
+            1.4618367135299999,
+            1.660654664
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 1.5902738213399998,
+          "ci95": [
+            1.5762144327,
+            1.6969243288
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-012",
+      "figure": "consensus_mean_cells",
+      "reading": "truth-side basin chosen by consensus",
+      "statistic": "mean",
+      "published": 0.6252872487890625,
+      "reproduced": 0.6252872487890625,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.6252872487890625,
+        "ci95": [
+          0.4008527111914258,
+          0.8708326044958399
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.566676289078125,
+          "ci95": [
+            0.3550310459284961,
+            0.7893640737391403
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.590157190765625,
+          "ci95": [
+            0.3636279795394726,
+            0.8188022088764648
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.8273008650992187,
+          "ci95": [
+            0.5971737152883594,
+            1.0775794084959178
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-012",
+      "figure": "consensus_p95_cells",
+      "reading": "truth-side basin chosen by consensus",
+      "statistic": "p95",
+      "published": 2.2481873512050004,
+      "reproduced": 2.2481873512049995,
+      "reproduction_difference_cells": 8.881784197001252e-16,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 2.2481873512049995,
+        "ci95": [
+          1.5600556611749998,
+          2.4431590172441235
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 1.5600556611749998,
+          "ci95": [
+            1.4213787317,
+            2.3171126842
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 2.1521708846299985,
+          "ci95": [
+            1.479273855679998,
+            2.4999055028199995
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 2.27907390596,
+          "ci95": [
+            2.0410647392,
+            2.4559036612649985
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-013",
+      "figure": "accepted_mean_cells",
+      "reading": "two-raster agreement gate",
+      "statistic": "mean",
+      "published": 0.5022522823421876,
+      "reproduced": 0.5022522823421876,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.5022522823421876,
+        "ci95": [
+          0.2988401702236914,
+          0.7249195442658593
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.4658712669765625,
+          "ci95": [
+            0.2622322118892578,
+            0.671973688849238
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.47975393878984374,
+          "ci95": [
+            0.2737281496154492,
+            0.6921193838850779
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.6735909300851562,
+          "ci95": [
+            0.4675610702023437,
+            0.8843195792282224
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-013",
+      "figure": "accepted_p95_cells",
+      "reading": "two-raster agreement gate",
+      "statistic": "p95",
+      "published": 1.566794282215,
+      "reproduced": 1.5667942822149998,
+      "reproduction_difference_cells": 2.220446049250313e-16,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 1.5667942822149998,
+        "ci95": [
+          1.5019258261,
+          1.6235359847899995
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 1.53708763718,
+          "ci95": [
+            1.40384123919,
+            1.5551480055
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 1.5201223373549997,
+          "ci95": [
+            1.4472519457400002,
+            1.5568127632
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 1.612416946875,
+          "ci95": [
+            1.5568127632,
+            1.6421079636
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-013",
+      "figure": "baseline_mean_cells",
+      "reading": "the committed answer, beside the gate",
+      "statistic": "mean",
+      "published": 0.5074533497117187,
+      "reproduced": 0.5074533497117187,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.5074533497117187,
+        "ci95": [
+          0.3004495619214062,
+          0.7329718699028319
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.47143359990390626,
+          "ci95": [
+            0.2654133081424219,
+            0.6830598338426171
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.484955006159375,
+          "ci95": [
+            0.278004468641875,
+            0.6980912960168356
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.6754450410609375,
+          "ci95": [
+            0.4712229393795117,
+            0.8861867868177732
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-013",
+      "figure": "baseline_p95_cells",
+      "reading": "the committed answer, beside the gate",
+      "statistic": "p95",
+      "published": 1.57599125505,
+      "reproduced": 1.57599125505,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 1.57599125505,
+        "ci95": [
+          1.5019258261,
+          1.6235359847899995
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 1.53708763718,
+          "ci95": [
+            1.40393679690225,
+            1.5780494213
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 1.5201223373549997,
+          "ci95": [
+            1.4472519457400002,
+            1.5780494213
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 1.612416946875,
+          "ci95": [
+            1.5667942822149998,
+            1.6421079636
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-013",
+      "figure": "accept_all_mean_cells",
+      "reading": "the blind control, beside the gate",
+      "statistic": "mean",
+      "published": 0.5296931185296875,
+      "reproduced": 0.5296931185296875,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.5296931185296875,
+        "ci95": [
+          0.3131364082361523,
+          0.7664440928446872
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.4658712669765625,
+          "ci95": [
+            0.2622322118892578,
+            0.671973688849238
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.49242406506874997,
+          "ci95": [
+            0.2800886940496289,
+            0.7133429149529684
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.7433242247445312,
+          "ci95": [
+            0.5129008607941407,
+            0.990031114147285
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-013",
+      "figure": "accept_all_p95_cells",
+      "reading": "the blind control, beside the gate",
+      "statistic": "p95",
+      "published": 1.6268044471900003,
+      "reproduced": 1.6268044471899998,
+      "reproduction_difference_cells": 4.440892098500626e-16,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.4,
+      "full_population": {
+        "value": 1.6268044471899998,
+        "ci95": [
+          1.5201223373549997,
+          2.0500159264
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 1.53708763718,
+          "ci95": [
+            1.40384123919,
+            1.5551480055
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 1.53581094743,
+          "ci95": [
+            1.4487591982,
+            1.7090013027
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 2.0500159264,
+          "ci95": [
+            1.6333087683,
+            2.2702696323
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 0
+    },
+    {
+      "experiment": "EXP-013",
+      "figure": "soft_only_mean_cells",
+      "reading": "soft winner published without the gate",
+      "statistic": "mean",
+      "published": 0.4786054436140625,
+      "reproduced": 0.4786054436140625,
+      "reproduction_difference_cells": 0.0,
+      "cases": 32,
+      "corners": 128,
+      "bar_cells": 0.25,
+      "full_population": {
+        "value": 0.4786054436140625,
+        "ci95": [
+          0.28211331825595704,
+          0.6906756857248633
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            12,
+            12,
+            12,
+            15,
+            15,
+            15,
+            17,
+            19,
+            20,
+            24,
+            24,
+            25,
+            28,
+            28,
+            30,
+            30
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 8,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 13
+            },
+            "archetype": {
+              "cheese": 2,
+              "combo": 1,
+              "dense": 1,
+              "flat": 1,
+              "messy": 1,
+              "overhang": 2,
+              "parity": 6,
+              "sparse": 9,
+              "tower": 7,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "audit": 4,
+              "development": 28
+            }
+          },
+          "value": 0.44336000918984375,
+          "ci95": [
+            0.24658529345902344,
+            0.6495816478405271
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            1,
+            1,
+            1,
+            2,
+            4,
+            6,
+            7,
+            7,
+            9,
+            9,
+            10,
+            10,
+            11,
+            13,
+            13,
+            14,
+            15,
+            17,
+            19,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            27,
+            28,
+            28,
+            28,
+            30,
+            30,
+            31
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 5,
+              "heldout_handheld_1bit": 11,
+              "heldout_mobile_dark": 16
+            },
+            "archetype": {
+              "cheese": 7,
+              "combo": 2,
+              "dense": 1,
+              "overhang": 5,
+              "parity": 5,
+              "sparse": 3,
+              "tower": 6,
+              "tspin": 1,
+              "well": 2
+            },
+            "split": {
+              "audit": 6,
+              "development": 26
+            }
+          },
+          "value": 0.4570280190625,
+          "ci95": [
+            0.2649542585000586,
+            0.6642673841750389
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            5,
+            5,
+            6,
+            8,
+            9,
+            9,
+            9,
+            10,
+            11,
+            15,
+            16,
+            16,
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            23,
+            27,
+            27,
+            27,
+            28
+          ],
+          "unique_cases": 20,
+          "composition": {
+            "client": {
+              "heldout_custom_same": 7,
+              "heldout_handheld_1bit": 17,
+              "heldout_mobile_dark": 8
+            },
+            "archetype": {
+              "cheese": 3,
+              "combo": 5,
+              "dense": 1,
+              "flat": 4,
+              "messy": 1,
+              "overhang": 5,
+              "parity": 3,
+              "sparse": 1,
+              "tower": 5,
+              "tspin": 2,
+              "well": 2
+            },
+            "split": {
+              "audit": 1,
+              "development": 31
+            }
+          },
+          "value": 0.632580895584375,
+          "ci95": [
+            0.4382822441933008,
+            0.8357634066058784
+          ]
+        }
+      ],
+      "interval_crosses_bar": false,
+      "draws_crossing_bar": 1
+    },
+    {
+      "experiment": "EXP-013",
+      "figure": "aliased_accepted_mean_cells",
+      "reading": "the aliased client's accepted mean, against its own tolerance",
+      "statistic": "mean",
+      "published": 1.2760093621854167,
+      "reproduced": 1.2760093621854167,
+      "reproduction_difference_cells": 0.0,
+      "cases": 12,
+      "corners": 48,
+      "bar_cells": 1.28,
+      "full_population": {
+        "value": 1.2760093621854167,
+        "ci95": [
+          1.2205994617491145,
+          1.3147322414055729
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            6,
+            7
+          ],
+          "unique_cases": 8,
+          "composition": {
+            "client": {
+              "heldout_handheld_1bit": 12
+            },
+            "archetype": {
+              "combo": 1,
+              "dense": 3,
+              "flat": 1,
+              "parity": 1,
+              "sparse": 2,
+              "tower": 3,
+              "tspin": 1
+            },
+            "split": {
+              "development": 12
+            }
+          },
+          "value": 1.2932026187499999,
+          "ci95": [
+            1.2729483632866145,
+            1.3121260223495312
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            0,
+            0,
+            0,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            8,
+            10
+          ],
+          "unique_cases": 8,
+          "composition": {
+            "client": {
+              "heldout_handheld_1bit": 12
+            },
+            "archetype": {
+              "combo": 2,
+              "dense": 1,
+              "overhang": 2,
+              "parity": 1,
+              "tower": 4,
+              "tspin": 1,
+              "well": 1
+            },
+            "split": {
+              "development": 12
+            }
+          },
+          "value": 1.24296095843125,
+          "ci95": [
+            1.1830226338825,
+            1.2902153611192189
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            3,
+            3,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            10,
+            10,
+            10
+          ],
+          "unique_cases": 5,
+          "composition": {
+            "client": {
+              "heldout_handheld_1bit": 12
+            },
+            "archetype": {
+              "flat": 4,
+              "parity": 2,
+              "tower": 1,
+              "tspin": 2,
+              "well": 3
+            },
+            "split": {
+              "development": 12
+            }
+          },
+          "value": 1.2946607805708334,
+          "ci95": [
+            1.2687655519917709,
+            1.3180559084943229
+          ]
+        }
+      ],
+      "interval_crosses_bar": true,
+      "draws_crossing_bar": 3
+    }
+  ],
+  "verdict": {
+    "rule": "report only when every published figure reproduces from the committed per-case arrays within the declared tolerance; the block measures within-draw uncertainty and does not move a threshold",
+    "reproduced": true,
+    "figures": 24,
+    "intervals_crossing_bar": [
+      "EXP-010 escape_mean_cells",
+      "EXP-010 escape_p95_cells",
+      "EXP-013 aliased_accepted_mean_cells"
+    ],
+    "reason": "3 of 24 published figures have a 95% interval that crosses their own bar"
+  },
+  "sources": {
+    "scripts/deciding_draw_replicate.py": "f4ebbc14c23f18cb9693b7d3b4c160cb145c1f70d8546db1d5e628d479713418",
+    "scripts/exp013_raster_agreement.py": "a2f656e36e3b93d0d57fde4236fbc2a57cb7a21c12faf08eb53c2aa7623d2e51",
+    "scripts/exp003_oracle_recovery.py": "24f6e8fc7ab5e1c5c3f8667625be0aa602e64948e5365fabcbefb2138f663d51"
+  },
+  "elapsed_seconds": 2.56,
+  "tree": {
+    "head": "a81c55e691ec57218fa1077394296d1fa603292c",
+    "expect_head": null,
+    "dirty": false,
+    "tracked_files": 4387
+  }
+}

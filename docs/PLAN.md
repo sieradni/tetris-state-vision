@@ -44,7 +44,13 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   seeded case-bootstrap intervals and per-draw client composition. A `32`-case decision moves
   EXP-001's `3.032` by up to `0.60` cells, while both full-population intervals and every draw's
   lower bound stay above the `0.25`-cell bar: the number is draw-sensitive, the failing verdict is
-  not.
+  not. [DECIDING_DRAW_REPLICATE.md](DECIDING_DRAW_REPLICATE.md) adds the M-series half: all `24`
+  published means and p95s of `EXP-005`-`EXP-013` are reproduced from committed per-case arrays on
+  the same `32`-of-`301` stride draw and given three board-resampled draws and intervals, and `3`
+  of them cross their own bar. The `32`-of-`301` *selection* is still one deterministic draw: the
+  other `269` cases carry no committed measurement, so that replicate is a predeclared widening of
+  the deciding population (about `19` minutes of bounded CPU) and is named as the remaining limit,
+  not implied away.
 - **0c** receipts that name their own head - **done**: the ceiling receipt carries its `tree.head`,
   the runner now writes `git_head` and `git_dirty` into every job receipt, and a state-document gate
   citation is refused unless the receipt it names agrees with it.

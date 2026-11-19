@@ -1,5 +1,29 @@
 # Contributor handoff — 2026-11-19
 
+## Every M-series number carries an interval, and three cross their bar (2026-11-19)
+
+Decision-audit row `14` still read "one deterministic draw, no replicate, no interval" for the
+M-series numbers. The deciding draw is `index(i) = round(i * 300 / 31)` over P1's `301` visible
+non-empty cases, and nine artifacts `EXP-005`-`EXP-013` decide on it.
+
+- **The block reproduces, then refuses if it cannot.** `scripts/deciding_draw_replicate.py` rereads
+  the committed per-case corner errors, reproduces all `24` published means and p95s from those
+  bytes (observed difference `0.0`, declared tolerance `1e-6` cells), and refuses to write
+  otherwise. Run `runs/deciding-draw-replicate-r1-job.json`: `passed`, `git_dirty: false`, head
+  `a81c55e`, `3.025` s, `45,969,408` B peak.
+- **Three published decisions are bar-fragile.** EXP-010's escape mean `0.183084` carries
+  `[0.102426, 0.275426]` against the `0.25` bar; its escape p95 `0.697317` carries
+  `[0.337091, 1.302304]` against `0.40`; EXP-013's aliased tolerance passes by `0.004` cell
+  (`1.276009` against `1.28`) and **all three draws cross it**. The other `21` intervals lie
+  entirely above their bars, so those failing readings are not draw artefacts. No verdict,
+  threshold or artifact is changed.
+- **The selection is still one draw, and that is named.** Only the `32` drawn cases were ever
+  measured; the other `269` have no committed per-case evidence, so a `32`-of-`301` draw cannot be
+  computed from committed bytes. Closing it is a predeclared widening of the deciding population
+  ([M3_WIDENED_DECIDING_POPULATION.md](M3_WIDENED_DECIDING_POPULATION.md), predeclared at
+  `111aa9e`), with a card under [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) rule 4 and about `19`
+  minutes of bounded CPU for the `269` cases; it is not run here.
+
 ## No published registration number is a single draw (2026-11-19)
 
 PLAN 0b asked for "a replicate block: three independent draws with intervals, so no published
@@ -31,10 +55,12 @@ was the draw.
 - **The row stays partially open.** Decision-audit row `14` is annotated **partially answered**:
   the M-series' own `32`-of-`301` `draw_indices` decision is still one draw and needs its own
   block, and the ceiling's three draws were already in place.
-- **Gate receipt:** `runs/corpus-gate-r10-job.json` - `corpus-valid`, `0` defects, `864` cases in
+- **Gate receipt at the 0b head:** `runs/corpus-gate-r10-job.json` - `corpus-valid`, `0` defects,
+  `864` cases in
   `48.9` s at head `aab9e84` with `git_dirty: false`, `511,508,480` B peak. It is re-issued
   because `scripts/registration_replicate.py` moved after `r9`; the pin it wrote is byte-identical.
-- **Gate receipt:** `runs/full-suite-r48-job.json` - `passed`, `2,485` tests in `134.6` s of child
+- **Suite receipt at the 0b head:** `runs/full-suite-r48-job.json` - `passed`, `2,485` tests in
+  `134.6` s of child
   wall (`137.5` s supervised, `808,517,632` B peak job commit) at head `17a4175` with
   `git_dirty: false`; the ten new tests run in `1.6` s inside it.
 
