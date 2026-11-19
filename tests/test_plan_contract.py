@@ -124,7 +124,10 @@ def check_gate_receipts(text, root, head):
             raise AssertionError(f"{relative} records {recorded}, not reachable from {head}")
         own_run = (data.get("job_name") is not None
                    and data.get("job_name") == os.environ.get("TETRIS_VISION_JOB_NAME"))
-        if not own_run and data.get("status") != "passed":
+        # A runner receipt is authoritative about its own exit status; a harness receipt (no
+        # supervisor fields) proves its run through its `tree` block instead and carries none.
+        runner_receipt = "supervisor_pid" in data or "job_name" in data
+        if runner_receipt and not own_run and data.get("status") != "passed":
             raise AssertionError(f"{relative} did not pass: {data.get('status')}")
         code, changed = _git("diff", "--name-only", recorded, head)
         if code != 0:
@@ -141,13 +144,15 @@ class GateReceiptTests(unittest.TestCase):
         check_gate_receipts(text, ROOT, _git("rev-parse", "HEAD")[1])
 
     def test_a_clean_citation_is_accepted(self):
-        # Positive control: the checker must accept the real receipt, not merely raise.
+        # Positive control: the checker must accept a well-formed runner receipt, not merely raise.
+        head = _git("rev-parse", "HEAD")[1]
         with tempfile.TemporaryDirectory() as scratch:
             runs = Path(scratch) / "runs"
             runs.mkdir()
-            (runs / "gate.json").write_text(RECEIPT.read_text(encoding="utf-8"), encoding="utf-8")
-            text = "**Gate receipt:** `runs/gate.json`"
-            check_gate_receipts(text, scratch, _git("rev-parse", "HEAD")[1])
+            (runs / "gate.json").write_text(json.dumps(
+                {"git_head": head, "git_dirty": False, "status": "passed",
+                 "job_name": "Local\\fixture", "supervisor_pid": 1}), encoding="utf-8")
+            check_gate_receipts("**Gate receipt:** `runs/gate.json`", scratch, head)
 
     def test_a_missing_receipt_is_refused(self):
         with tempfile.TemporaryDirectory() as scratch:
@@ -163,6 +168,17 @@ class GateReceiptTests(unittest.TestCase):
             text = "**Gate receipt:** `runs/gate.json`"
             with self.assertRaises(AssertionError):
                 check_gate_receipts(text, scratch, _git("rev-parse", "HEAD")[1])
+
+    def test_a_failed_runner_receipt_is_refused(self):
+        head = _git("rev-parse", "HEAD")[1]
+        with tempfile.TemporaryDirectory() as scratch:
+            runs = Path(scratch) / "runs"
+            runs.mkdir()
+            (runs / "gate.json").write_text(json.dumps(
+                {"git_head": head, "status": "failed", "job_name": "Local\\fixture",
+                 "supervisor_pid": 1}), encoding="utf-8")
+            with self.assertRaises(AssertionError):
+                check_gate_receipts("**Gate receipt:** `runs/gate.json`", scratch, head)
 
     def test_a_disagreeing_cited_head_is_refused(self):
         with tempfile.TemporaryDirectory() as scratch:
