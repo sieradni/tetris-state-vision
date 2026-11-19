@@ -1,5 +1,40 @@
 # Contributor handoff — 2026-11-19
 
+## No published registration number is a single draw (2026-11-19)
+
+PLAN 0b asked for "a replicate block: three independent draws with intervals, so no published
+registration number is a single draw again". Both published corner-error numbers - EXP-001's
+`3.032` and EXP-001b's `2.333` - were means over one fixed scored population of `326` cases,
+reported without an interval, so a threshold claim resting on either could not say how much of it
+was the draw.
+
+- **The block recomputes, then refuses if it cannot.** `scripts/registration_replicate.py` rereads
+  the committed predicted and target corners of both artifacts, reproduces each published figure
+  from those bytes, and refuses to write when either misses the declared `1e-6`-cell tolerance.
+  The observed differences are `5.7e-10` and `9.5e-9` cells, because the stored corners are
+  rounded to eight decimals. Run `runs/registration-replicate-r5-job.json`: `passed`,
+  `git_dirty: false`, head `bbc2575`, `0.702` s, `43,769,856` B peak.
+- **The number is draw-sensitive; the verdict is not.** Three independent `32`-case draws (seed
+  `20261026`, stride `104729`, the ceiling's declared convention) move EXP-001's mean between
+  `2.552` and `3.632` - `0.60` cells from the published figure, `2.4` times the `0.25`-cell bar -
+  yet the full-population interval `[2.763174, 3.296224]` and every draw's lower bound stay above
+  the bar (smallest `1.424`), so no draw could have declared a pass.
+- **The overshooting draw is the client-skewed one.** Draw 0 took `15` of its `32` cases from
+  `heldout_handheld_1bit`, the client with the largest seed means, and produced the highest mean
+  in both blocks; draws 1 and 2 took `8`-`9` and landed `0.98`-`1.08` cells lower on EXP-001. The
+  artifact records every draw's composition, which is the mechanism decision-audit row `14` names.
+- **Two instrument defects were fixed, not narrowed away.** The first pass digested raw bytes, so
+  the evidence would have failed on a fresh LF checkout of a file nobody edited; `digest` now folds
+  CRLF to LF, the `tools/check_frozen_evidence.py` rule - the same defect class Step 1c fixed. The
+  first artifact also carried no client composition. Both passes are preserved unedited as `r1`
+  and `r2`.
+- **The row stays partially open.** Decision-audit row `14` is annotated **partially answered**:
+  the M-series' own `32`-of-`301` `draw_indices` decision is still one draw and needs its own
+  block, and the ceiling's three draws were already in place.
+- **Gate receipt:** `runs/corpus-gate-r10-job.json` - `corpus-valid`, `0` defects, `864` cases in
+  `48.9` s at head `aab9e84` with `git_dirty: false`, `511,508,480` B peak. It is re-issued
+  because `scripts/registration_replicate.py` moved after `r9`; the pin it wrote is byte-identical.
+
 ## The corpus gate can no longer go stale (2026-11-19)
 
 Step 1c was "the corpus gate run as routine work rather than a milestone surprise". The gate was
@@ -29,10 +64,12 @@ symptom would have been a milestone.
   Windows checkout has CRLF, so a correct pin would have failed on a fresh checkout. Digests now
   normalize CRLF to LF - the rule `tools/check_frozen_evidence.py` already uses - and a test pins
   that property. Neither was a stale corpus, and neither was hidden by relaxing the check.
-- **Gate receipt:** `runs/corpus-gate-r9-job.json` - `corpus-valid`, `0` defects, `864` cases in
+- **Gate receipt at the 1c head:** `runs/corpus-gate-r9-job.json` - `corpus-valid`, `0` defects,
+  `864` cases in
   `49.3` s at head `24b2786` with `git_dirty: false`; it wrote the pin with the committed blob's
   digest. The `r8` receipt stays as the earlier run this entry superseded.
-- **Gate receipt:** `runs/full-suite-r46-job.json` - `passed`, `2,475` tests in `133.4` s of child
+- **Suite receipt at the 1c head:** `runs/full-suite-r46-job.json` - `passed`, `2,475` tests in
+  `133.4` s of child
   wall (`136.3` s supervised, `811,880,448` B peak job commit) at head `3243d3f` with
   `git_dirty: false`; the drift test runs inside it in `8.0` s. The `r45` receipt stays as the run
   that failed because the entry still cited `r8`, which predates the line-ending fix.
