@@ -545,6 +545,102 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   [exp008-blur-continuation.json](exp008-blur-continuation.json); narrative
   [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+## EXP-014 - is the aliased client's ridge a template-draw artefact?
+
+- Population: P1's corner-visible corpus-v3 cases, on the same **32-case stride draw** EXP-003 and
+  EXP-005 through EXP-013 used (`index(i) = round(i * 300 / 31)`), imported from EXP-003's builder.
+  The committed answers are EXP-008's and the line reading is EXP-010's, both re-read from their
+  receipts and re-derived per case; nothing is re-searched, re-descented or re-tuned here.
+- Admission: every instrument in this campaign compares a capture against **one** appearance draw of
+  the truth state (EXP-003's declared re-render seed). That draw is a sample from the client's render
+  distribution: on `heldout_handheld_1bit` the residual at the correct geometry is `0.009156` against
+  a `0.096` start-to-truth contrast (EXP-007), and EXP-010 measured a translation ridge of `2.274`
+  between the committed answer and the truth on that client which the escape ring (EXP-010/011), the
+  multi-start sweep (EXP-012) and the two-raster gate (EXP-013) all failed to cross. This card
+  separates the two explanations that fit those numbers, with no search: **the ridge is draw noise**,
+  or **the ridge is state-independent**. The estimator is the **mean over the first `K` independent
+  appearance draws** of the truth state, `K in {1, 2, 4, 8}`, each draw reproducing the capture's own
+  cell size so that cell size, icon size, layout, canvas and lattice are identical and only the
+  renderer's stochastic detail differs. The draws are nested (the `K = 2` mean is the first two draws
+  of the `K = 4` mean), so the reading is one scaling curve. `K = 1` **is** the published instrument,
+  not a re-implementation: the harness refuses to start unless the first draw is bit-identical to
+  EXP-010's template and the `K = 1` line reproduces EXP-010's per-case values.
+- The seven answers, stated before the run (DIRECTION section 2):
+  1. **Mechanism.** A Monte-Carlo estimate of `E[appearance | state]` over the client's own render
+     distribution, replacing one sample with the mean of `K`. Nothing is fitted, no constant, threshold,
+     colour rule or anchor enters the path, and no `ModelConfig` flag is added. Cell edges are identical
+     in every draw, so averaging cannot move an edge; it can only attenuate what the draws disagree
+     about, and the capture is itself one draw from the same distribution.
+  2. **Information.** The estimator's own draw variance falls by `1 - 1/K` (`K = 8` removes `87.5%`).
+     That is a named capacity - nuisance appearance variance in the residual, not a new cell feature.
+  3. **Generalization.** The argument is distributional, not per-client: it needs only that the capture
+     and the template come from the same client's renderer, which every client in the zoo satisfies by
+     construction, and it is tested on the held-out clients the campaign has never selected on.
+  4. **Population.** The same selection-free 32-case draw and per-client split as EXP-005 through
+     EXP-013, with the committed answers and the line reading taken from frozen receipts.
+  5. **Kill.** Numeric, below; a *promising but walled* result is a fall of at least `0.25` in the
+     aliased client's mean barrier that still misses the bar - one more declared mechanism.
+  6. **Cost.** `<= 1.5 GiB` peak commit, `<= 20 min` wall, 32 cases, `492` matched-objective
+     evaluations per case, no weights; disk `<= 0.1 GiB`.
+  7. **Learning-path check.** It moves condition 1 (registration): a lower-variance template estimator
+     changes what a read-out has to explain, and it is the only channel of the instrument that has
+     never been varied.
+- Metric: the campaign's own **answer-to-truth line** (EXP-010's `41`-sample translation line, rotation
+  and scale held at the answer's own values) scored under each declared `K`, per case and per client:
+  `barrier_ratio` (`(max - truth) / (answer - truth)`, `null` when the answer is not above the truth),
+  `interior_minima`, `truth_is_line_minimum` (within `1%` of the gap, EXP-008's rule), the answer's and
+  truth's own values, crest distance and boundary separation. Beside it, the **draw-to-draw spread**:
+  the barrier ratio and the truth residual of each of the `8` single draws, with range, standard
+  deviation and coefficient of variation. Three controls, each priced exactly: **`K = 1` reproduces
+  EXP-010's line values** (tolerance `1e-9`), the **committed answers reproduce EXP-008** (tolerance
+  `1e-6` cell), and the **`K = 1` ensemble mean equals the single draw** bit for bit.
+- Kill: **`1.05`** mean barrier ratio at `K = 8` on at least **`8` of `12`** aliased cases, with
+  neither solved client's mean barrier rising by more than **`0.02`** and no solved client losing a
+  `truth_is_line_minimum` case, reads `ensemble-flattens`; a fall of at least **`0.25`** from `K = 1`
+  that misses the bar or the solved-client clause reads `ensemble-partial` (one more mechanism);
+  **`0.10`** is the draw-movement floor - a mean per-case barrier range across the `8` draws below it
+  means the draws do not move this landscape at all, so `ensemble-inert` is the measured statement
+  that the ridge is **not** draw noise. Any of the three controls failing reads `control-diverges` and
+  publishes no claim. **Activation floor:** the `0.25` fall is four times the campaign's `0.020`
+  attribution tolerance and a fifth of EXP-010's `1.274` excess, so a smaller move is inside the
+  ridge's own scale and is reported as second-order rather than as a result.
+- Pre-registered predictors, reported beside the reading and never folded into it: **P0** the three
+  controls are exact; **P1** the draws move the landscape (aliased mean barrier range `>= 0.10`);
+  **P2** the mean over all declared draws reaches the `1.05` bar on `>= 8/12` aliased cases; **P3** the
+  mean does not cost the solved clients. Declared expectation, written before the run: the aliased
+  client's board interior is drawn by a **flat, opaque, deterministic skin** with `grain` as its only
+  stochastic element, so P1 may well fail and the honest landing would then be "the ridge is
+  state-independent". A met predictor never makes the card pass; the reading is the kill row.
+- Cheapest instrument: it is the instrument - one world replay, `8` renders and `492` profile
+  evaluations per case, no search, no descent, no escape ring, no training and no learned component.
+  A **preflight** ran one drawn case (`development-30261026-v1-heldout_custom_same`, draw index `0`,
+  kept with its log and job at `runs/exp014-preflight.py`, `runs/exp014-preflight.log` and
+  `runs/exp014-preflight-job.json`): `6.53` s, `492` evaluations,
+  `line_deviation` **`0.0`**, `ensemble_identity_deviation` **`0.0`**, fidelity `3.4e-11` cell, `8` draws
+  available for a `14` px cell, and a per-draw truth-residual CV of `2.7%`. The preflight fixed the
+  cost statement and confirmed the controls; it changed **no** bar, predictor, `K`, tolerance or
+  branch, and it is not evidence for any predictor. That case is disclosed here because it is in the
+  draw.
+- Cost: 32 cases, `<= 1.5 GiB` peak commit, `<= 20 min` wall, CPU only, one CPU-library thread under
+  `scripts/run_bounded.py`; receipt `docs/exp014-appearance-ensemble.json`, job
+  `runs/exp014-r1-job.json`. The harness refuses a dirty tree or a HEAD other than `--expect-head` and
+  records the commit, dirty flag and per-source hashes (V-212's class).
+- Disk: `<= 0.1 GiB` retained (one report, its log, no weights), against the headroom in
+  [SPACE_PLAN.md](SPACE_PLAN.md).
+- Declared bounds, stated before the run: the line is **translation-only**, so it can move a basin's
+  centre and cannot rotate or rescale it, and a miss bounds this estimator on this line rather than the
+  whole objective; the mean is a Gaussian-noise optimum for the draw variance and not necessarily the
+  L1 optimum, so a flat result bounds *this* estimator; one draw, one population and `K <= 8` bound the
+  scaling curve; and no registration claim follows from a flattening - a flattening would admit the
+  declared next mechanism (a search under the ensemble objective), not a solved registration.
+- Decision: `ensemble-flattens` makes `E[appearance | state]` the template estimator and the next card a
+  budgeted search under it; `ensemble-partial` keeps the estimator alive for exactly one more declared
+  mechanism (a larger `K` or an L1-optimal ensemble); `ensemble-inert` with P1 met states the ridge as
+  **state-independent** appearance structure, which is a measured cause rather than a search failure;
+  `ensemble-inert` with P1 unmet states that the draws do not move this landscape at all, which retires
+  the ensemble estimator before any search is built on it. Registration stays unsolved, EXP-002 stays
+  unstarted and no learned renderer is commissioned by this card.
+
 ## EXP-013 - does two-raster agreement select better quads than one raster's value?
 
 - Population: P1's corner-visible corpus-v3 cases, on the same **32-case stride draw** EXP-003 and
