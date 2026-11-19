@@ -1,5 +1,17 @@
 # Contributor handoff — 2026-11-19
 
+## The three open basis changes now have one owner packet (2026-11-19)
+
+PLAN Step 1b, the `0 -> 2.5`-cell curve and the GPU re-baseline each change a measurement basis,
+and each had been stated in a different page. [OWNER_DECISIONS.md](OWNER_DECISIONS.md) now states,
+for each: the exact yes/no ask, what a yes authorizes and refuses, what either answer does to
+published receipts, and a pre-registered card (EXP-015/016/017) with population, cost, control,
+receipt path and pass/fail reading. It also presents the plan order and the price-first sequence
+as an owner choice rather than picking one. Every figure was re-checked against the tree; the
+audit's `12,285`-case cap was corrected to `12,288` (`4,096` groups x `3` views). No run was made,
+no threshold, population, device policy or verdict moved, and no card is admitted until the
+owner answers.
+
 ## Every M-series number carries an interval, and three cross their bar (2026-11-19)
 
 Decision-audit row `14` still read "one deterministic draw, no replicate, no interval" for the

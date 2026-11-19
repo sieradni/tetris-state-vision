@@ -46,8 +46,9 @@ The evidence is consistent across four independent lines, and it all points the 
   6 skins, 6 backgrounds, 12 training configs. That is a hand-authored list, not a randomized
   manifold, so it cannot cover a client nobody wrote a config for, which is the release population.
 - **The generator caps it.** `sample_case_v3` asserts `view in (0, 1, 2)` and `group_index < 4096`,
-  so the current code tops out at `12,285` cases per split even at maximum groups. Scaling has to add
-  axes (more views per group, more groups, continuous photometric parameters), not just a bigger loop.
+  so the current code tops out at `12,288` cases per split even at maximum groups (`4,096` groups x
+  `3` views). Scaling has to add axes (more views per group, more groups, continuous photometric
+  parameters), not just a bigger loop.
 
 ## 3. What this does not license
 
@@ -80,3 +81,7 @@ list's numbering.
    ([REGISTRATION_REPLICATE.md](REGISTRATION_REPLICATE.md)) and the M-series' published figures
    carry theirs ([DECIDING_DRAW_REPLICATE.md](DECIDING_DRAW_REPLICATE.md)); the `32`-of-`301`
    selection variance still needs the `269` unmeasured cases.
+
+The three open owner decisions - corpus-v4 admission, the displacement curve and the three-seed GPU
+re-baseline - are collected in [OWNER_DECISIONS.md](OWNER_DECISIONS.md), with their asks,
+consequences and pre-registered cards. This section remains the pricing record.

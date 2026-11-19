@@ -80,9 +80,11 @@ Each step is one question. Do not start a step's spend before its predecessor's 
 - **4a/4b** the release measurement, or the coverage product and the measured wall.
 
 Steps 1 and 2 are **not** blocked on the owner: their partial goals are ordinary work under the
-existing cards and gates. The two owner decisions that were open - corpus-v4 admission and the
-`0 -> 2.5`-cell pricing curve - remain the owner's; the ceiling below prices the first half of the
-second question and is why the plan can say what it says.
+existing cards and gates. The open owner decisions - corpus-v4 admission, the `0 -> 2.5`-cell
+pricing curve and the three-seed GPU re-baseline - are collected with their asks, consequences and
+pre-registered cards in [OWNER_DECISIONS.md](OWNER_DECISIONS.md); this page states the sequencing,
+that page states the decision. The ceiling below prices the first half of the second question and
+is why the plan can say what it says.
 
 ## 3. The deciding measurement, and what it says
 
