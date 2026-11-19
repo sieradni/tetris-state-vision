@@ -222,6 +222,31 @@ def arm_job(memory_bytes: int, name: str | None = None):
     return kernel, job, peak
 
 
+def repository_state() -> dict:
+    """The commit the supervisor was launched at, recorded in the receipt it writes.
+
+    A receipt that cannot say which commit produced it makes a gate head a matter of prose.
+    Absent git (no binary, no checkout) this records nulls rather than failing the launch: the
+    receipt then simply cannot claim a head, and `tests/test_plan_contract.py` refuses to accept a
+    gate citation that points at one.
+    """
+    root = Path(__file__).resolve().parents[1]
+
+    def git(*arguments):
+        try:
+            result = subprocess.run(("git", *arguments), cwd=root, capture_output=True,
+                                    text=True, timeout=15)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return result.stdout.strip() if result.returncode == 0 else None
+
+    head = git("rev-parse", "HEAD")
+    status = git("status", "--porcelain")
+    return {"git_head": head or None,
+            "git_dirty": None if status is None else bool(status),
+            "git_worktree": str(root) if head else None}
+
+
 def main() -> int:
     argv = sys.argv[1:]
     if "--" not in argv:
@@ -252,6 +277,7 @@ def main() -> int:
         json.dump({"status": "admitting", "command": command}, output)
     started = time.monotonic()
     state = {"supervisor_pid": os.getpid(), "command": command,
+             **repository_state(),
              "memory_bytes": args.memory_mib * 1024**2,
              "wall_seconds": args.wall_seconds, "work_items": args.work_items,
              "cpu_library_threads": thread_environment(args.threads),

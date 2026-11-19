@@ -7,7 +7,10 @@ supersedes, and the reading it states must equal the receipt's verdict rather th
 """
 
 import json
+import os
+import re
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -73,6 +76,102 @@ class PlanContractTests(unittest.TestCase):
         if result.returncode == 128:
             self.skipTest("not a git checkout")
         self.assertEqual(result.returncode, 0, f"receipt head {head} is not reachable from HEAD")
+
+
+GATE = re.compile(r"\*\*Gate receipt:\*\* `(?P<receipt>runs/[^`]+)`"
+                 r"(?: at `(?P<head>[0-9a-f]{7,40})`)?")
+STATE_DOCS = ("docs/CONTINUATION_STATE.md", "docs/PLAN.md")   # PLAN is included once it cites a gate
+
+
+def _git(*arguments):
+    result = subprocess.run(("git", *arguments), cwd=ROOT, capture_output=True, text=True)
+    return result.returncode, result.stdout.strip()
+
+
+def recorded_head(data):
+    """The commit a receipt says it ran at: the runner's own field, else a harness tree block."""
+    if data.get("git_head"):
+        return data["git_head"]
+    return (data.get("tree") or {}).get("head")
+
+
+def check_gate_receipts(text, root, head):
+    """Refuse any gate citation a receipt cannot back.
+
+    A run cannot observe its own completion, so a citation of the receipt being written by the run
+    executing this check is validated for identity only; everywhere else the receipt must also say
+    `passed`. Code must not have moved after the gate ran: a docs or test commit on top is expected,
+    a `src/` or `scripts/` change is not.
+    """
+    citations = list(GATE.finditer(text))
+    if not citations:
+        raise AssertionError("no `**Gate receipt:**` citation in the state documents")
+    for citation in citations:
+        relative = citation.group("receipt")
+        path = Path(root) / relative
+        if not path.is_file():
+            raise AssertionError(f"cited gate receipt does not exist: {relative}")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        recorded = recorded_head(data)
+        if not recorded:
+            raise AssertionError(f"{relative} records no commit it ran at")
+        cited = citation.group("head")
+        if cited and not (recorded.startswith(cited) or cited.startswith(recorded)):
+            raise AssertionError(f"cited head {cited} differs from {relative}'s own {recorded}")
+        if _git("cat-file", "-e", recorded + "^{commit}")[0] != 0:
+            raise AssertionError(f"{relative} records {recorded}, which is not a commit")
+        if _git("merge-base", "--is-ancestor", recorded, head)[0] != 0:
+            raise AssertionError(f"{relative} records {recorded}, not reachable from {head}")
+        own_run = (data.get("job_name") is not None
+                   and data.get("job_name") == os.environ.get("TETRIS_VISION_JOB_NAME"))
+        if not own_run and data.get("status") != "passed":
+            raise AssertionError(f"{relative} did not pass: {data.get('status')}")
+        code, changed = _git("diff", "--name-only", recorded, head)
+        if code != 0:
+            raise AssertionError(f"cannot diff {recorded}..{head}")
+        moved = [line for line in changed.splitlines()
+                 if line.startswith(("src/", "scripts/"))]
+        if moved:
+            raise AssertionError(f"code changed after {relative} ran: {moved[:3]}")
+
+
+class GateReceiptTests(unittest.TestCase):
+    def test_every_documented_gate_receipt_is_backed(self):
+        text = "\n".join((ROOT / name).read_text(encoding="utf-8") for name in STATE_DOCS)
+        check_gate_receipts(text, ROOT, _git("rev-parse", "HEAD")[1])
+
+    def test_a_clean_citation_is_accepted(self):
+        # Positive control: the checker must accept the real receipt, not merely raise.
+        with tempfile.TemporaryDirectory() as scratch:
+            runs = Path(scratch) / "runs"
+            runs.mkdir()
+            (runs / "gate.json").write_text(RECEIPT.read_text(encoding="utf-8"), encoding="utf-8")
+            text = "**Gate receipt:** `runs/gate.json`"
+            check_gate_receipts(text, scratch, _git("rev-parse", "HEAD")[1])
+
+    def test_a_missing_receipt_is_refused(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            text = "**Gate receipt:** `runs/absent.json`"
+            with self.assertRaises(AssertionError):
+                check_gate_receipts(text, scratch, _git("rev-parse", "HEAD")[1])
+
+    def test_a_receipt_without_a_head_is_refused(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            runs = Path(scratch) / "runs"
+            runs.mkdir()
+            (runs / "gate.json").write_text(json.dumps({"status": "passed"}), encoding="utf-8")
+            text = "**Gate receipt:** `runs/gate.json`"
+            with self.assertRaises(AssertionError):
+                check_gate_receipts(text, scratch, _git("rev-parse", "HEAD")[1])
+
+    def test_a_disagreeing_cited_head_is_refused(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            runs = Path(scratch) / "runs"
+            runs.mkdir()
+            (runs / "gate.json").write_text(RECEIPT.read_text(encoding="utf-8"), encoding="utf-8")
+            text = "**Gate receipt:** `runs/gate.json` at `0000000`"
+            with self.assertRaises(AssertionError):
+                check_gate_receipts(text, scratch, _git("rev-parse", "HEAD")[1])
 
 
 if __name__ == "__main__":
