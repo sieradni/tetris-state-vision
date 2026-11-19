@@ -1,4 +1,45 @@
-# Contributor handoff — 2026-11-18
+# Contributor handoff — 2026-11-19
+
+## The search side is closed at this budget, and popularity is a small real effect (EXP-012, 2026-11-19)
+
+EXP-012 ran the branch both escape cards named - a **multi-start sweep over the geometry family** -
+and added the one thing EXP-011's post-hoc reading demanded: a decision rule that is not the
+objective value. Five declared starts (the committed answer's centre plus `+/-2.0` cell on each axis,
+straddling the measured `1.20`-cell ridge), EXP-006's family, loss, optimizer and box unchanged, and
+a choice made by the **largest geometric cluster** with the lowest residual, with the same sweep's
+lowest-residual landing kept as a paired candidate at identical precision. No escape ring was
+re-run and EXP-011's `stalls` reading stands.
+
+- **`search-consensus-stalls`, explanation `selection-rule-not-exercised`.** Consensus answer pooled
+  **`0.625`** cell against the `0.25` bar and against the committed answers' `0.507`; p95 `2.248`
+  (`0.40`), **`19/32`** inside `0.25` (`29` required), `9/32` inside `0.10`. Per client `0.027` ->
+  `0.110`, `0.060` -> `0.139`, `1.281` -> `1.460`. Blind control `0/32` (`3.872` cells), fidelity
+  `4.9e-11` cell, per-client baselines exact. Receipt
+  [exp012-basin-consensus.json](exp012-basin-consensus.json), narrative
+  [EXP012_BASIN_CONSENSUS.md](EXP012_BASIN_CONSENSUS.md), instrument
+  `src/tetris_vision/basin_consensus.py`, contracts `tests/test_basin_consensus.py` and
+  `tests/test_exp012_receipt.py`.
+- **Predictors: P0 met, P1 missed, P2 missed, P3 met.** The card predicted before the run that a
+  sweep sized to `5.0` s would miss the bar (P0 - EXP-006's full search costs `5.201` s for `0.735`
+  pooled) and it does. P1 needed `6/12` aliased disagreements and two thirds of them nearer the
+  truth: measured `5/12` and `1/5`, so neither `supported` nor the pre-declared `inverts` reading
+  fires. P2 failed (`1.460` against `1.281`).
+- **The rule is real but small, and it inverts on the client that matters.** At equal precision
+  (both landings unpolished) consensus scores `0.929` against the value rule's `1.135` pooled while
+  choosing a *higher* residual (`0.0766` against `0.0737`) - it refuses the lowest objective, exactly
+  what EXP-011 asked for - but it wins in `10/32` cases and goes `1/5` on the aliased client.
+- **The declared branch applies:** the sweep spends `2.3` s converging, clusters are small (support
+  mean `2.625` of `5`, `3.28` clusters per case, `5/32` single-cluster cases), and more starts would
+  estimate the popularity of basins that are the wrong basin on the failing client. The next
+  instrument must add **information**, not starts.
+- **Cost:** `4.716` s mean (`4.672` median, `4.921` p95, `7.221` max) against `5.0` s, `762`
+  evaluations, `258.9` s wall, `448,593,920` B peak - the most expensive in-bar instrument of the
+  campaign, with a per-case maximum that exceeds the bar and is reported as such.
+- **V-212:** stopping the first launch's supervisor did not stop its python child, which published a
+  receipt from the pre-amendment harness; the receipt was withdrawn, preserved as
+  `runs/exp012-orphan-receipt.json`, and the relaunch reproduced all `32` cases identically.
+- **What follows:** a profile-only **raster-agreement acceptance test** over the candidate quads this
+  receipt publishes (dec-1 against a softened raster), about `2` s per case, no new search.
 
 ## The escape budget is measured at both ends, and a wider ring is worse (EXP-011, 2026-11-18)
 

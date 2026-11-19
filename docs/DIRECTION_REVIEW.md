@@ -343,6 +343,29 @@ admissible instrument is a declared sub-cell profile of the terminal objective a
 answer and around the truth on this draw. Receipt [exp008-blur-continuation.json](exp008-blur-continuation.json);
 narrative [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+**EXP-012 result (2026-11-19, the search side is closed at this budget).** Both escape cards' `stalls`
+branches named a multi-start or coarse global sweep over the family, and EXP-011's post-hoc reading
+demanded a selection rule that is not the objective value, so the card pre-registered one: five starts
+(the committed answer's centre plus `+/-2.0` cell on each axis), EXP-006's family, loss, optimizer and
+box unchanged, and a choice made by the **largest geometric cluster** with the lowest residual, paired
+against the same sweep's lowest-residual landing at identical precision. The reading is
+`search-consensus-stalls` with explanation `selection-rule-not-exercised`: the consensus answer's
+pooled mean is `0.625` cell against the `0.25` bar and *worse than the committed answers' `0.507`*, p95
+`2.248`, `19/32` inside the bar against `29`, and it is worse on all three clients (`0.027` -> `0.110`,
+`0.060` -> `0.139`, `1.281` -> `1.460`), while the blind control is clean (`0/32`) and the baseline is
+faithful (`4.9e-11` cell). The card's own P0 predicted this before the run, because EXP-006's *full*
+search costs `5.201` s for `0.735` pooled: at `5.0` s the coarse stage that finds basins is what leaves
+the narrow fine one. The rule itself is real but small - at equal precision consensus scores `0.929`
+against value's `1.135` pooled while choosing a *higher* residual, exactly the refusal EXP-011 asked
+for - yet it wins in `10/32` cases and goes `1/5` on the aliased client, so popularity is not a truth
+signal where it matters. Cost `4.716` s mean (`7.221` max, reported, not averaged away), `762`
+evaluations, `448,593,920` B peak. Receipt
+[exp012-basin-consensus.json](exp012-basin-consensus.json); narrative
+[EXP012_BASIN_CONSENSUS.md](EXP012_BASIN_CONSENSUS.md). The next admissible instrument adds
+**information**: an aliasing-aware agreement test between two rasterisations of the same capture, used
+as an acceptance rule over the candidate quads this receipt publishes, at about `2` s per case and no
+new search.
+
 **EXP-011 result (2026-11-18, the wider ring is a regression and the escape budget is closed).** The
 card predeclared EXP-010's branch - the same committed answers, the same eight directions at `2.0`
 and `2.5` cell, the same ladder, line and control - and fixed all four outcomes before measuring. The
@@ -518,7 +541,11 @@ worth adapting.
   its far side is reachable at all; not a new objective, not a learned renderer, and not EXP-002.
   **Superseded by EXP-011 (below):** that ring was run and is a regression (`0.580` pooled,
   `0/12` aliased cases at the bar, every client worse), so the escape budget is closed at both ends
-  and the next admission is search-side. Registration stays unsolved and EXP-002 stays unstarted.
+  and the next admission was search-side. **That branch is now closed too (EXP-012, above):** the
+  multi-start sweep with consensus selection scores `0.625` pooled against `0.507` for doing nothing,
+  so at the `5.0` s ceiling the search cannot beat the committed answers and the next admission adds
+  information (raster agreement) instead of starts. Registration stays unsolved and EXP-002 stays
+  unstarted.
 - **C's cheap instrument passed, so pursue C as a component, not as the reader.** EXP-003 restored
   `42/42` perturbed sites with AUC `1.000` at `0.857` s per capture from an oracle start, so the
   exact renderer can rank and recover discrete state on unseen clients and C becomes the refiner and

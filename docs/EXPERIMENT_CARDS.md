@@ -626,6 +626,39 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   is why the committed answer is reported as the baseline and not as a candidate; and one draw, one
   rule and one budget - a miss bounds this rule at this cost, not the space of selection rules.
 
+### Result (2026-11-19) - `search-consensus-stalls`, explanation `selection-rule-not-exercised`
+
+- **The budgeted sweep is worse than doing nothing, on every client.** Consensus answer pooled
+  **`0.625`** cell against the `0.25` bar and against the committed answers' `0.507`, p95 **`2.248`**
+  (bar `0.40`), **`19/32`** inside `0.25` (required `29`), `9/32` inside `0.10`, max `2.625`. Per
+  client: mobile `0.027` -> **`0.110`**, custom `0.060` -> **`0.139`**, aliased `1.281` -> **`1.460`**
+  (p95 `2.500`, `0/12` inside). Blind control clean (`0/32`, `3.872` cells); baseline faithful
+  (`4.9e-11` cell, per-client means exact).
+- **P0 met as written** - the card predicted before the run that a sweep sized to `5.0` s misses the
+  bar, because EXP-006's full search costs `5.201` s for `0.735` pooled. **P1 missed** - the rules
+  disagreed in `5/12` aliased cases against the predicted `6`, and the consensus landing was nearer
+  the truth in only `1/5` of those, so neither `supported` nor the `inverts` reading fires. **P2
+  missed** (`1.460` against `1.281`). **P3 met.**
+- **The rule does refuse the lowest objective, and it is not enough.** At equal precision (both
+  unpolished landings) consensus scores `0.929` against the value rule's `1.135` pooled and picks a
+  *higher* residual on average (`0.0766` against `0.0737`) while landing nearer - the behaviour
+  EXP-011's post-hoc observation asked for - but it wins in `10/32` cases and goes `1/5` on the
+  aliased client, where the popular basin is not reliably the truth side.
+- **The declared branch applies verbatim** (`selection-rule-not-exercised`): the sweep already spends
+  `2.3` s converging, clusters are small (support mean `2.625` of `5`, `3.28` clusters per case), and
+  more starts would buy a better estimate of basins that are the wrong basin on the failing client -
+  so the next instrument must add **information**, not starts.
+- **Cost:** mean latency `4.716` s (`4.672` median, `4.921` p95, `7.221` max) against `5.0` s, `762`
+  evaluations per case, job `258.9` s wall, `448,593,920` B peak. The mean holds; the per-case maximum
+  does not, and is reported rather than averaged away. Job `runs/exp012-r1-job.json`, receipt
+  [exp012-basin-consensus.json](exp012-basin-consensus.json); narrative
+  [EXP012_BASIN_CONSENSUS.md](EXP012_BASIN_CONSENSUS.md); V-212 closed in [BUG_LOG.md](BUG_LOG.md).
+- **Consequence:** the search-side branch both escape cards named is closed at this budget - the
+  coarse stage that finds basins is what leaves the narrow fine one, and the fine stage that would
+  restore it costs more than the whole card. The next admissible instrument is profile-only over the
+  candidate quads this receipt publishes: an **agreement test between two rasterisations of the same
+  capture** used as an acceptance rule, about `2` s per case, no new search.
+
 ## EXP-011 - can a stronger escape cross the ridge EXP-010 measured?
 
 - Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
