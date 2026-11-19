@@ -633,6 +633,36 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   threshold `0.25` cell is a declared proxy for "the same geometry", and one draw, one pair of
   softenings and one threshold bound the result.
 
+### Result (2026-11-19) - `control-invalid`: the declared override fired, no gate claim is published
+
+- **The blind control reaches `0.25` in `5/32` cases against the declared bar of `3`, so the card's
+  override applies.** The cause is a defect in the control's definition, not in the instrument: the
+  blind gate's accepted answer is the fallback (the committed answer) whenever the blind rasters
+  disagree, so it priced the baseline instead of the instrument. Recomputed from the receipt's own
+  quads, the blind gate's *fine winner* is `1.410` cell with `4/32` inside `0.25` - still above the
+  bar, and the fallback carries it to 5. Recorded as **V-213**; the next card's control scores the
+  gate's winner with the fallback disabled.
+- **Diagnostics (reported beside the verdict, not as a claim).** Accepted mean **`0.502`** cell against
+  the baseline's `0.507`, p95 `1.567` against `1.576`, `20/32` inside `0.25` against `19`; per client
+  `0.027` / `0.049` / `1.276` (the last still `0/12` inside the bar). Accept-all `0.530` (`20/32`),
+  soft-only `0.479` (`20/32`), permuted-raster control `0.517` (`20/32`) - indistinguishable from the
+  real gate. Fidelity `4.9e-11` cell, per-client means exact.
+- **Predictors:** **P0 met** (candidate set cannot reach the bar), **P1 met** (`8/32` disagreements,
+  all on the aliased client), **P2 missed** (soft winner nearer the truth in `4/8`, exactly half, with
+  the `inverts` reading one case short of firing), **P3 met**, **P4 met**, **P5 met**. The taxonomy has
+  no label for "exercised but pointing neither way" and reports `not-exercised`, recorded as **V-214**.
+- **The information is not in the raster pair.** The terminal raster already prefers the committed
+  answer over every published landing in `27/32` cases (the gate's answer equals it in `30/32`), the
+  rasters disagree only where the aliased client fails, and a template rolled by a third on each axis
+  reproduces the real gate's score. The gate changes almost nothing at `0.665` s per case.
+- **Cost:** `0.665` s mean latency (`0.833` max) against `5.0` s, `35` evaluations per case, job
+  `118.8` s wall, `381,927,424` B peak - the cheapest instrument of the campaign, and it never bound.
+  The receipt records the pre-registration head `4b777d95...`, `dirty: false`, and every source hash.
+- **Consequence:** EXP-012's "add information" branch is closed by measurement at this candidate set,
+  and the control that would have settled it needs redefining. The next instrument is the **same gate
+  on a candidate set fine enough to be at the bar**, with its control scoring the rule's own winner -
+  which requires a per-case budget that the `5.0` s ceiling has now excluded three times.
+
 ## EXP-012 - can a search pick the truth-side basin by consensus instead of by value?
 
 - Population: P1's corner-visible corpus-v3 cases, scored on the same **32-case stride draw** EXP-003

@@ -1,5 +1,49 @@
 # Contributor handoff — 2026-11-19
 
+## Raster agreement is not selection information, and its control was mis-defined (EXP-013, 2026-11-19)
+
+EXP-013 ran the branch EXP-012's `stalls` reading named - information rather than starts - as a
+**profile-only acceptance test**: the candidate set is fixed to the quads EXP-012 already publishes
+per case (committed answer, consensus answer, five sweep landings, consensus landing, value landing,
+deduplicated), each is scored under the terminal raster (`0.125` cell) and a declared **soft** raster
+(`0.75` cell), and the fine winner is published only when the soft raster picks the same geometry
+within `0.25` cell, with the committed answer as the fallback. No descent, no search, no escape ring,
+and no published reading re-scored. Six predictors and three controls were fixed before the run;
+the receipt records the pre-registration head `4b777d95...`, `dirty: false`, and every source hash, so
+V-212's orphan class cannot publish here.
+
+- **`control-invalid` - the card's declared override fired, so no gate claim is published.** The
+  blind control (the same gate on a constant raster) reaches `0.25` cell in **`5/32`** cases against
+  the declared bar of `3`. The cause is a defect in the control's definition, not in the instrument:
+  a gate with a fallback makes the blind control publish the committed answer whenever its rasters
+  disagree. Recomputed from the receipt's own quads, the blind gate's *fine winner* is `1.410` cell
+  with `4/32` inside the bar - still above it, and the fallback carries it to 5. Recorded as
+  **V-213**; the next card's control scores the rule's own winner with the fallback disabled.
+- **Diagnostics (beside the verdict, not a claim).** Accepted mean **`0.502`** cell against the
+  baseline's `0.507`; p95 `1.567` against `1.576`; `20/32` inside `0.25` against `19`; per client
+  `0.027` / `0.049` / `1.276`. Accept-all `0.530` (`20/32`), soft-only `0.479` (`20/32`), permuted
+  template control `0.517` (`20/32`) - indistinguishable from the real gate. Fidelity `4.9e-11` cell,
+  per-client means `1.281 / 0.060 / 0.027` exact against EXP-008.
+- **Predictors: P0 met, P1 met, P2 missed, P3 met, P4 met, P5 met.** The rasters disagree on `8/32`
+  cases - all eight on the aliased client (`8/12`) - and the soft winner is nearer the truth in
+  exactly `4/8`, half, which falls between `supported` and the card's `inverts` clause (fewer than
+  half). The taxonomy has no label for that and reports `not-exercised` for a rule that fired, which
+  is recorded as **V-214**.
+- **The gate changes almost nothing, and the reason is the candidate set.** The terminal raster
+  already prefers the committed answer over every published landing in **`27/32`** cases, so the
+  gate's answer equals the committed answer in `30/32` and the accepted mean moves `0.005` cell. A
+  permuted raster - the template rolled by a third on each axis, so geometry correspondence is broken
+  - reproduces the real gate's score (`0.517` against `0.502`, both `20/32`): the soft raster is not
+  contributing information here.
+- **Cost:** `0.665` s mean latency (`0.796` p95, `0.833` max) against `5.0` s, `35` evaluations per
+  case, `7` candidates per case, `118.8` s wall, `381,927,424` B peak - the cheapest instrument of
+  the campaign, and cost never bound.
+- **What follows:** because the control was the defect, the science question stays open. The next
+  instrument is the **same two-raster gate on candidates fine enough to sit at the bar** - a per-case
+  descent's own intermediate points rather than `0.3`-`0.8` cell landings - with its control scoring
+  the rule's winner and adopting V-214's fifth label. That needs a per-case budget the `5.0` s ceiling
+  has now excluded three times, so the decision to keep or relax the ceiling belongs to the user.
+
 ## The search side is closed at this budget, and popularity is a small real effect (EXP-012, 2026-11-19)
 
 EXP-012 ran the branch both escape cards named - a **multi-start sweep over the geometry family** -

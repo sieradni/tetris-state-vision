@@ -343,6 +343,8 @@ admissible instrument is a declared sub-cell profile of the terminal objective a
 answer and around the truth on this draw. Receipt [exp008-blur-continuation.json](exp008-blur-continuation.json);
 narrative [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+**EXP-013 result (2026-11-19, the information branch is closed at this candidate set, and its control was mis-defined).** EXP-012's `stalls` reading demanded information rather than starts, so the card fixed the candidate set to the quads EXP-012 publishes and changed only what the selection rule sees: the terminal raster at `0.125` cell gated by a declared soft raster at `0.75` cell that must pick the same geometry within `0.25` cell, with the committed answer as the fallback. The reading is **`control-invalid`**: the blind control reaches `0.25` cell in `5/32` cases against the declared bar of `3`, which the card says overrides every claim. The cause is the control's own definition - a gate with a fallback makes a blind control publish the committed answer whenever its rasters disagree - and recomputed from the receipt the blind gate's fine winner is `1.410` cell with `4/32` inside the bar (V-213). The diagnostics, reported beside the verdict and not as a claim, say the gate is empty: the terminal raster already prefers the committed answer over every published landing in `27/32` cases, so accepted `0.502` differs from the baseline's `0.507` by `0.005` cell with `20/32` inside the bar against `19`; a template rolled by a third on each axis reproduces the real gate's score (`0.517`, `20/32`); and where the rasters disagree (`8/32`, all on the aliased client) the soft winner is nearer the truth in exactly `4/8`, which is neither `supported` nor the card's `inverts` clause and exposes a missing label (V-214). Cost `0.665` s mean (`0.833` max), `35` evaluations per case, `118.8` s wall, `381,927,424` B peak. Receipt [exp013-raster-agreement.json](exp013-raster-agreement.json); narrative [EXP013_RASTER_AGREEMENT.md](EXP013_RASTER_AGREEMENT.md). Because the defect is in the control, the question is unanswered rather than answered negatively: the next instrument is the same gate over candidates fine enough to sit at the bar, with the control scoring the rule's winner and the fifth label adopted - which needs a per-case budget the `5.0` s ceiling has excluded three times.
+
 **EXP-012 result (2026-11-19, the search side is closed at this budget).** Both escape cards' `stalls`
 branches named a multi-start or coarse global sweep over the family, and EXP-011's post-hoc reading
 demanded a selection rule that is not the objective value, so the card pre-registered one: five starts
@@ -361,10 +363,10 @@ for - yet it wins in `10/32` cases and goes `1/5` on the aliased client, so popu
 signal where it matters. Cost `4.716` s mean (`7.221` max, reported, not averaged away), `762`
 evaluations, `448,593,920` B peak. Receipt
 [exp012-basin-consensus.json](exp012-basin-consensus.json); narrative
-[EXP012_BASIN_CONSENSUS.md](EXP012_BASIN_CONSENSUS.md). The next admissible instrument adds
-**information**: an aliasing-aware agreement test between two rasterisations of the same capture, used
-as an acceptance rule over the candidate quads this receipt publishes, at about `2` s per case and no
-new search.
+[EXP012_BASIN_CONSENSUS.md](EXP012_BASIN_CONSENSUS.md). The next admissible instrument added
+**information** - an acceptance rule over the candidate quads this receipt publishes. **Superseded by EXP-013 (above):** it ran at `0.665` s per case
+with no new search, landed `control-invalid` on a mis-defined control, and its diagnostics show the
+gate changes almost nothing, so the information is not in the raster pair either.
 
 **EXP-011 result (2026-11-18, the wider ring is a regression and the escape budget is closed).** The
 card predeclared EXP-010's branch - the same committed answers, the same eight directions at `2.0`
