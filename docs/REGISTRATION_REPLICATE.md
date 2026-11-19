@@ -59,15 +59,14 @@ block recomputes each per-case error from the committed predicted and target cor
    published `3.032` by up to `0.60` cells - `2.4` times the `0.25`-cell usability bar - and
    EXP-001b's `2.333` by up to `0.44`. Yet the full-population interval `[2.763174, 3.296224]`
    lies entirely above the bar, and every draw's lower bound does too (smallest `1.424`, EXP-001b
-   draw 1). No draw
-   could have declared a pass, so the failing reading survives the replicate; what does not
-   survive is the number as a point claim on a `32`-case population.
+   draw 1). No draw could have declared a pass, so the failing reading survives the replicate;
+   what does not survive is the number as a point claim on a `32`-case population.
 2. **The draw that overshot is the client-skewed one.** Draw 0 took `15` of its `32` cases from
    `heldout_handheld_1bit`, the client whose seed means are the largest (`5.27` and `6.70` cells),
    and produced the highest mean in both blocks; draws 1 and 2 took `8`-`9` from that client and
    landed `0.98`-`1.08` cells lower on EXP-001 and `0.65`-`0.67` on EXP-001b. This is the mechanism
-   decision-audit row `14` names ("`12` of
-   the `32` are one client"), now measured rather than asserted.
+   decision-audit row `14` names ("`12` of the `32` are one client"), now measured rather than
+   asserted.
 3. **The pooled estimate is close to the census.** The `96` drawn cases reproduce each published
    mean within `0.09` cells (EXP-001) and `0.0003` (EXP-001b), as independent draws should; the
    block shows no systematic bias, only sampling width.
