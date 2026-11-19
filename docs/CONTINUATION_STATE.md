@@ -23,6 +23,9 @@ non-empty cases, and nine artifacts `EXP-005`-`EXP-013` decide on it.
   ([M3_WIDENED_DECIDING_POPULATION.md](M3_WIDENED_DECIDING_POPULATION.md), predeclared at
   `111aa9e`), with a card under [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) rule 4 and about `19`
   minutes of bounded CPU for the `269` cases; it is not run here.
+- **Gate receipt:** `runs/corpus-gate-r11-job.json` - `corpus-valid`, `0` defects, `864` cases
+  in `49.3` s at head `494f6c2` with `git_dirty: false`, `512,118,784` B peak; the pin it wrote is
+  byte-identical to the committed one.
 
 ## No published registration number is a single draw (2026-11-19)
 
