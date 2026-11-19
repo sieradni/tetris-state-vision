@@ -545,6 +545,87 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   [exp008-blur-continuation.json](exp008-blur-continuation.json); narrative
   [EXP008_BLUR_CONTINUATION.md](EXP008_BLUR_CONTINUATION.md).
 
+## EXP-012 - can a search pick the truth-side basin by consensus instead of by value?
+
+- Population: P1's corner-visible corpus-v3 cases, scored on the same **32-case stride draw** EXP-003
+  and EXP-005 through EXP-011 used (`index(i) = round(i * 300 / 31)`), imported from EXP-003's
+  builder. The **committed answers are EXP-008's**, re-read from that receipt and re-derived per case,
+  so the baseline cannot drift while the rule is judged.
+- Admission: EXP-011 left the escape budget closed (`0.580` pooled from the wide ring against `0.507`
+  from doing nothing, `9/12` aliased cases lowering the objective while `2/12` moved nearer the truth),
+  and its card's `stalls` branch names a **multi-start or coarse global sweep over the geometry
+  family**. This card runs that: EXP-006's family, loss, optimizer and search box unchanged, with
+  **five declared starts** - the committed answer's own centre plus `+/-2.0` cell on each axis, at the
+  answer's rotation and scales (`2.0` cell because the measured ridge is `1.20` cell wide, so the
+  starts sit on both sides of it) - a coarse sweep on `((16, 24, 2.0), (8, 30, 0.6))`, and a new
+  **decision rule that is not the objective value**: the landings are clustered by geometry at `0.5`
+  cell, and the answer is the member of the **largest cluster** with the lowest residual, ties to the
+  lower residual. The lowest-residual landing anywhere in the same sweep is kept as a paired candidate,
+  priced at the same landing precision, so the card prices a difference the same sweep produced. The
+  consensus landing alone is polished by `((4, 60, 0.2), (1, 45, 0.05))`; the paired comparison is
+  between unpolished landings so neither rule gets a descent the other did not. The blind control is
+  the same sweep, rule and polish against a constant raster at the template's mean colour.
+- Metric: the consensus answer's four corner errors in the case's effective cell - mean, p95, max,
+  counts inside `0.25` and `0.10`, pooled and per client - against the same `0.25` fail bar; plus the
+  **paired** reading (how often the two rules differ, and which landing is nearer the truth when they
+  do), each candidate's centre distance to truth, the cluster count and support, the **fidelity
+  clause** (re-derived answers against EXP-008's published per-case corners and per-client means) and
+  the cost block. This instrument moves all five parameters, so it is **not** translation-only; the
+  `1.20`-cell 1-D line proxy that measured the ridge is not used as a selection signal here and stands
+  as a bound on EXP-010/EXP-011 only.
+- Kill: **fail** (`search-consensus-stalls`) if the consensus answer's mean is `> 0.25` cell, or p95
+  `> 0.40`, or fewer than `29` of `32` cases are inside `0.25`; **partial**
+  (`search-consensus-crosses-short`) if mean `<= 0.25` and p95 `<= 0.40` but the pass band is missed;
+  **pass** (`search-consensus-recovers`) if mean `<= 0.10`, p95 `<= 0.25`, at least `29/32` inside
+  `0.25`, mean latency `<= 5.0` s **and** the rule's mechanism predictor (P1) is met - a pass the rule
+  did not cause is not a pass for the rule. `search-consensus-inverts` overrides the accuracy reading
+  when the rules differ in at least `6` aliased cases and the consensus landing is nearer the truth in
+  fewer than half of them, because then the rule demonstrably points at the popular *wrong* basin.
+  `control-invalid` (blind control passes the bar) and `shortcut-diverges` (fidelity fails) override
+  everything.
+- Pre-registered predictors, reported beside the reading and never folded into it:
+  - **P0 - the budget is not enough.** The consensus answer's pooled mean will be **above `0.25`**:
+    the sweep is deliberately sized to keep the card inside the `5.0` s ceiling, and EXP-006's *full*
+    search cost `5.201` s for `0.735` pooled, so a shorter one is predicted to miss the bar. A pass
+    would contradict this card's own cost argument and must be explained rather than celebrated.
+  - **P1 - the rule finds the truth side.** On `heldout_handheld_1bit` the two rules land in
+    **different clusters in at least `6` of `12`** cases, and among those the consensus landing is
+    nearer the truth in **at least two thirds**. This is the direct test of EXP-011's post-hoc
+    observation: if attractive-but-wrong basins exist, the popular basin should not be the lowest one.
+  - **P2 - the rule is not worse on the client that fails.** The consensus answer's aliased mean is
+    `<=` the committed answers' `1.281` cell.
+  - **P3 - the baseline is faithful.** All `32` re-derived answer corner errors equal EXP-008's
+    published per-case numbers within `1e-6` cell and the per-client means equal its published ones.
+- Pre-declared branches, fixed before any measurement:
+  - **P1 met and the bars met** (`recovers`): the selection rule is the missing piece; the next step
+    is a fresh draw plus folding the rule into the registration path, with EXP-002 still gated behind
+    its own DIRECTION admission.
+  - **P1 met, bars missed** (`stalls`, explanation `selection-rule-supported`): the rule chooses a
+    better basin but the budget cannot resolve the `0.25` bar from a coarse start; the next instrument
+    spends the whole per-case budget on one descent **from the chosen basin**, and this card's cost
+    block is what sizes it.
+  - **P1 inverted** (`inverts`): popularity is a signal for the wrong basin on this client, so basin
+    volume is not a truth signal and no amount of starts will fix it; the next instrument must add
+    information (an aliasing-aware agreement between two rasterisations), not starts.
+  - **P1 not exercised** (`stalls`, explanation `selection-rule-not-exercised`): the coarse sweep
+    converges every start onto one basin, so consensus and value agree and the rule buys nothing at
+    this budget; the next instrument must change the information, since the sweep already spends its
+    budget on convergence.
+  - **fidelity fails** (`shortcut-diverges`): no search claim is published; the baseline is the finding.
+- Cheapest instrument: one template render per case, `5` starts at `54` coarse steps each, `105`
+  polish steps for the consensus landing and the same sweep plus polish for the blind control - about
+  `610` residual evaluations per case, i.e. a predicted `3.5`-`4.5` s.
+- Cost: 32 cases, `<= 1.5 GiB` peak commit, `<= 20 min` wall, CPU only; the `5.0` s latency bar
+  applies as in EXP-006 through EXP-011 and the run is declared as `runs/exp012-r1-job.json` with the
+  receipt at `docs/exp012-basin-consensus.json`.
+- Disk: `<= 0.1 GiB` retained (one report, its log, no weights).
+- Declared limits, stated before the run rather than after: **five starts** are a coverage bound, not
+  a dense grid (`+/-2.0` cell on each axis only, no rotation or scale offsets - the descent is free in
+  those); `0.5` cell is a **proxy** for "the same basin", so two distinct fine minima closer than that
+  count as one; a coarse-start sweep can **lose a narrow fine basin it cannot climb back into**, which
+  is why the committed answer is reported as the baseline and not as a candidate; and one draw, one
+  rule and one budget - a miss bounds this rule at this cost, not the space of selection rules.
+
 ## EXP-011 - can a stronger escape cross the ridge EXP-010 measured?
 
 - Population: P1's 326 corner-visible cases, scored on the same **32-case stride draw** EXP-003,
