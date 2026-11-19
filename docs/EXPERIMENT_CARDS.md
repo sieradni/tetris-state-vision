@@ -655,6 +655,41 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   predictor, `K`, tolerance, candidate, draw or branch changed. The relaunch runs the same declared
   card from the fix commit.
 
+### Result (2026-11-19) - `ensemble-inert`, explanation `draw-noise-is-a-second-order-term`
+
+- **The aliased ridge is not draw noise.** On `heldout_handheld_1bit` the mean barrier ratio is
+  **`2.2735`** at `K = 1` (reproducing EXP-010's published `2.274`) and **`2.2483`** at `K = 8`: a fall
+  of `0.0253`, **`2.0%`** of the ridge's `1.2735` excess, against the declared `0.25` material bar.
+  **`0/12`** aliased cases reach `1.05` in any `K` (bar `8/12`); `6` of the `11` defined cases fall and
+  `5` rise; the largest single change is `5.48 -> 5.51`, upward.
+- **P1 is met, thinly, and that is the mechanism.** The aliased client's mean per-case barrier range
+  across the `8` draws is `0.2065` against the `0.10` floor, but the **median** range is `0.049`, and
+  the mean is carried by one case at `1.289`; averaging does not lower the barrier even where the draws
+  disagree. The residual at the truth varies by a **CV of `0.31%`-`2.31%`** across draws (mean
+  `0.88%`), *smaller* than the solved clients' (`1.72%` / `3.46%`): the aliased client's board interior
+  is a flat, opaque, deterministic skin with `7%`-alpha grain as its only stochastic element, so
+  independent draws of the same state are nearly the same picture and there is nothing for `1 - 1/K` to
+  remove. The ridge is state-independent appearance structure.
+- **P0 exact, P2 missed, P3 met.** The `K = 1` line reproduces EXP-010's per-case values to **`0.0`**,
+  the `K = 1` mean equals the single draw bit for bit (**`0.0`**), and the committed answers reproduce
+  EXP-008 to `4.9e-11` cell. The solved clients' lines are monotone (`barrier 1.000`) at every `K`, so
+  the estimator costs them nothing - and gains them nothing. Pooled `1.5837 -> 1.5721` over `24`
+  defined cases, `13/24` at or below `1.05` at every `K`, truth the line minimum in `17` cases at every
+  `K`.
+- **The card's branch applies verbatim:** P1 met, P2 missed and the fall under the material bar reads
+  `ensemble-inert` with `draw-noise-is-a-second-order-term`, and the decision row states the ridge as
+  **state-independent** appearance structure - a measured cause, not a search failure. The ensemble
+  estimator is retired before any search is built on it.
+- **Cost:** `6.655` s mean per case (`7.061` p95, `7.225` max), `492` evaluations, job `318.965` s
+  wall, `402,472,960` B peak commit (`384` MiB against `1.5` GiB), exit `0`,
+  `runs/exp014-r2-job.json`. No latency bar on this card; cost reported, not judged.
+- **What follows, named and not started:** every appearance explanation for the aliased client is now
+  excluded by measurement (EXP-007 mismatch, EXP-008 roughness, EXP-009 displaced minimum, this card's
+  draw noise), so what remains is the search and the `5.0` s budget it is given (EXP-012) or the
+  declared coverage product. **Raising the registration bar is a threshold change and needs the
+  owner's decision.** Narrative [EXP014_APPEARANCE_ENSEMBLE.md](EXP014_APPEARANCE_ENSEMBLE.md); V-216
+  in [BUG_LOG.md](BUG_LOG.md).
+
 ## EXP-013 - does two-raster agreement select better quads than one raster's value?
 
 - Population: P1's corner-visible corpus-v3 cases, on the same **32-case stride draw** EXP-003 and

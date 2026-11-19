@@ -1,5 +1,55 @@
 # Contributor handoff — 2026-11-19
 
+## The aliased ridge is not draw noise, and every appearance explanation is now excluded (EXP-014, 2026-11-19)
+
+EXP-014 asked the one question the campaign had never varied: every instrument so far compared a
+capture against **one** appearance draw of the truth state, so the `2.274` ridge EXP-010 measured on
+`heldout_handheld_1bit` had never been separated from the draw noise a single sample carries. The card
+scores the campaign's own answer-to-truth line under the mean of `K = 1, 2, 4, 8` nested draws with
+identical geometry, and requires `K = 1` to reproduce EXP-010 bit for bit, so the control is exact
+rather than approximate. No search, no descent, no escape ring, no published reading re-scored.
+
+- **`ensemble-inert`, explanation `draw-noise-is-a-second-order-term`.** Aliased mean barrier
+  **`2.2735`** at `K = 1` (EXP-010 published `2.274`) and **`2.2483`** at `K = 8`: a fall of `0.0253`,
+  **`2.0%`** of the `1.2735` excess, against the declared `0.25` material bar. **`0/12`** aliased cases
+  reach `1.05` in any `K` (bar `8/12`), `6` of `11` defined cases fall and `5` rise, and the largest
+  single change (`5.48 -> 5.51`) is upward. Pooled `1.5837 -> 1.5721` over `24` defined cases.
+  Receipt [exp014-appearance-ensemble.json](exp014-appearance-ensemble.json), narrative
+  [EXP014_APPEARANCE_ENSEMBLE.md](EXP014_APPEARANCE_ENSEMBLE.md), instrument
+  `src/tetris_vision/appearance_ensemble.py`, contracts `tests/test_appearance_ensemble.py` and
+  `tests/test_exp014_receipt.py`.
+- **P1 is met thinly, and that is the mechanism, not a comfort.** The aliased mean per-case barrier
+  range across draws is `0.2065` against the `0.10` floor, but the **median** range is `0.049` and the
+  mean is carried by one case at `1.289`. The residual at the truth varies by a **CV of `0.31%`-`2.31%`**
+  across draws (mean `0.88%`), *smaller* than the solved clients' (`1.72%` / `3.46%`): that client's
+  board interior is a flat, opaque, deterministic skin with `7%`-alpha grain as its only stochastic
+  element. There is nothing for `1 - 1/K` to remove, so the ridge is **state-independent appearance
+  structure** - the client's own discrete pattern at the cell scale - not a sampling artefact.
+- **P0 exact, P3 met.** The `K = 1` line reproduces EXP-010's per-case values to **`0.0`**, the `K = 1`
+  mean equals the single draw bit for bit (**`0.0`**), and the committed answers reproduce EXP-008 to
+  `4.9e-11` cell. Both solved clients read a monotone line (`barrier 1.000`) at every `K`, so the
+  estimator cost nothing and gained nothing there.
+- **Every appearance explanation for that client is now excluded by measurement**: the template
+  mismatch as a residual floor (EXP-007), the path's roughness (EXP-008), a displaced objective
+  minimum (EXP-009), and now draw noise (EXP-014). What remains is the search and the budget it is
+  given: EXP-012 measured that a sweep fitting `5.0` s cannot beat the committed answers, and EXP-013
+  that re-ranking a published candidate set cannot either.
+- **The next decision is the owner's, not an instrument's.** Two admissible paths are named and
+  neither is started: (a) a pre-registered **larger registration budget** - a three-seed block on a
+  fresh draw at about `20` s per case, the only quantity EXP-012 found binding; or (b) the declared
+  **coverage product** of DIRECTION_REVIEW section 5. **Raising the `5.0` s bar is a threshold change
+  and needs the user's decision.**
+- **Cost:** `6.655` s mean per case (`7.061` p95, `7.225` max), `492` evaluations, job `318.965` s
+  wall, `402,472,960` B peak commit against the `1.5` GiB ceiling, exit `0`,
+  `runs/exp014-r2-job.json`. Cost is reported, not judged: this card has no latency bar.
+- **V-216:** the first launch measured one case and died formatting a card-nullable barrier spread, so
+  no receipt existed from it. Fixed by one `progress_line()` helper plus a contract that formats an
+  all-null case; no bar, predictor, `K`, tolerance, draw or branch moved. Preflight and failed-launch
+  evidence kept under `runs/exp014-*`.
+- **Suite:** `2425` tests, `OK`, exit `0`, `312.9` s under `scripts/run_bounded.py` (`739,086,336` B
+  peak against the `2 GiB` admission, `runs/full-suite-r26-job.json`), including the `29` estimator,
+  harness and receipt tests this card adds.
+
 ## A blind re-ranking reaches the bar, so EXP-013 publishes no gate claim (EXP-013, 2026-11-19)
 
 EXP-013 ran the branch EXP-012's `stalls` reading named - information rather than starts - as a
