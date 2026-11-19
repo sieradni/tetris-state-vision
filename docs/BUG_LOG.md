@@ -81,8 +81,10 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   revision, and `tests/test_exp013_receipt.py` points at r3. V-219's line now names the run receipt
   instead of a bare SHA, so the log stops carrying a commit reference that history can replace.
 - Green run: `runs/exp013-v220-job.json` `passed`; `runs/sha-audit-before-v220.txt` is the audit
-  that named the two dangling references, and the same audit re-run at the head that carries this
-  entry (`runs/sha-audit-after-v220.txt`) finds none.
+  that named the two dangling references. Re-run at the head that carries this entry
+  (`runs/sha-audit-after-v220.txt`) it finds **one**, and that one is deliberate: the superseded
+  `-r2` receipt keeps its own head pin because superseded revisions are preserved unmodified. Its
+  successor `-r3` resolves at the head, and no other reference in the tree is unreachable.
 
 ## V-218 — CLOSED: an accelerator job dies as `cudaErrorUnknown` when its ceiling ignores the CUDA context
 
