@@ -59,7 +59,12 @@ TARGETS = (
 
 
 def digest(relative):
-    return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+    """Content digest with CRLF folded to LF, the convention `tools/check_frozen_evidence.py` uses.
+
+    A fresh checkout of this repository materialises LF while a Windows checkout can carry CRLF;
+    a pin that digested raw bytes would fail on one of them for a file nobody edited.
+    """
+    return hashlib.sha256((ROOT / relative).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def git(*arguments):
