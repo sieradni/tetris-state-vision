@@ -32,8 +32,13 @@ symptom would have been a milestone.
 - **Gate receipt:** `runs/corpus-gate-r9-job.json` - `corpus-valid`, `0` defects, `864` cases in
   `49.3` s at head `24b2786` with `git_dirty: false`; it wrote the pin with the committed blob's
   digest. The `r8` receipt stays as the earlier run this entry superseded.
-- **Gate receipt:** `runs/full-suite-r46-job.json` - the suite that runs the new drift test at the
-  head carrying the pin.
+- **Gate receipt:** `runs/full-suite-r46-job.json` - `passed`, `2,475` tests in `133.4` s of child
+  wall (`136.3` s supervised, `811,880,448` B peak job commit) at head `3243d3f` with
+  `git_dirty: false`; the drift test runs inside it in `8.0` s. The `r45` receipt stays as the run
+  that failed because the entry still cited `r8`, which predates the line-ending fix.
+- **The pin is checkout-portable.** All `12` source digests and the artifact digest equal the
+  sha256 of the git blob each path materialises in a fresh checkout, so the routine check is not
+  tied to this working copy's line endings.
 - **Still the owner's call:** corpus-v4 admission, the `0 -> 2.5`-cell pricing curve and the
   three-seed GPU re-baseline.
 
