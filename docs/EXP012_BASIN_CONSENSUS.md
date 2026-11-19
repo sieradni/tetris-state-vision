@@ -124,6 +124,13 @@ $ .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 1536 --wall-secon
        --receipt docs/exp012-basin-consensus.json --cases 32'
 ```
 
+The suite on this tree: `2352` tests, `OK`, exit `0`, `304.0` s under `scripts/run_bounded.py`
+(`runs/full-suite-r23-job.json`, `807,919,616` B peak commit); the two EXP-012 contracts are
+`tests/test_basin_consensus.py` (`15` tests) and `tests/test_exp012_receipt.py` (`16` tests), all green.
+
+Declared run `runs/exp012-r1-job.json`: `passed`, exit `0`, `265.6` s, `448,593,920` B peak against the
+`1.5 GiB` ceiling - the receipt's harness hash matches the tree (`3c233923...`).
+
 The receipt carries the population and draw indices, the committed answers' source, the declaration
 (five starts, the sweep and polish schedules, the `0.5`-cell clustering, the selection rule, the paired
 answer, the box, the blind control, the bars, the fidelity tolerance and all four predictors), each
