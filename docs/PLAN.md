@@ -39,8 +39,9 @@ Each step is one question. Do not start a step's spend before its predecessor's 
 - **0a** registration information ceiling - **done**, see section 3.
 - **0b** a replicate block: three independent draws with intervals, so no published registration
   number is a single draw again.
-- **0c** receipts that name their own head (the ceiling receipt already does; the runner side is
-  the remaining piece).
+- **0c** receipts that name their own head - **done**: the ceiling receipt carries its `tree.head`,
+  the runner now writes `git_head` and `git_dirty` into every job receipt, and a state-document gate
+  citation is refused unless the receipt it names agrees with it.
 - **1a** the held-out-client design: hold out boards, archetypes and resolutions, not only scene
   seeds.
 - **1b** corpus v4: continuous photometric axes, at least `20,000` training cases and `20`

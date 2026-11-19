@@ -27,14 +27,15 @@ was measured in the same pass.
 - **The corpus gate is green.** `corpus_audit` reports `corpus-valid` with no defects
   (`runs/corpus-gate-r1-job.json` at `e16058c`, re-run at the head carrying this entry as
   `runs/corpus-gate-r2-job.json`), so no model number upstream is void while this lands.
-- **The milestone gate is proven, not claimed.** `runs/full-suite-r41-job.json` `passed`
-  (`2445` tests, `OK`, `301.123` s, `757,403,648` B peak) and its head sidecar
-  `runs/full-suite-r41-head.json` names the head it ran at, `84d37bb`; `corpus_audit` reported
-  `corpus-valid` with `defects: []` at that head and the frozen register matched at `308`
-  directories / `3716` files. The doc/plan landing caused no test fallout: the suite that ran
-  covers the amended pages and the new plan contract, so no assertion was weakened, skipped or
-  exempted. This bullet is prose; the gate ran on the tree that carries it, and the doc contracts
-  were re-run after it.
+- **The milestone gate proves itself now.** **Gate receipt:** `runs/full-suite-r42-job.json`.
+  Every receipt the runner writes carries `git_head` and `git_dirty`, taken from the launch
+  directory, so a run at a commit names that commit by construction instead of by a hand-written
+  sidecar. `tests/test_plan_contract.py` requires any gate citation in this page or in PLAN.md to
+  point at a receipt that exists, that records the commit it ran at, whose recorded head resolves
+  to a real commit reachable from HEAD, whose diff since then touches no `src/` or `scripts/` file,
+  and whose status is `passed` when it is cited outside the run itself. The `-head.json` sidecar
+  pair is superseded: `runs/full-suite-r41-head.json` stays as the historical record of the gate
+  at `84d37bb` and is no longer the cited gate.
 - **Still the owner's call:** corpus-v4 admission, the `0 -> 2.5`-cell pricing curve, and the
   three-seed GPU re-baseline.
 
