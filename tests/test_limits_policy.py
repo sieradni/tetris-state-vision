@@ -22,7 +22,7 @@ GIB = 1024**3
 
 POLICY_PAGE = ROOT / "docs" / "COMPUTE.md"
 DEFERRING_PAGES = ("AGENTS.md", "README.md", "CONTRIBUTING.md", "docs/RESOURCE_GUARD.md",
-                   "docs/SPACE_PLAN.md", "docs/DECISION_AUDIT.md")
+                   "docs/SPACE_PLAN.md", "docs/DECISION_AUDIT.md", "docs/PLAN.md")
 # Append-only history keeps its dated numbers: an entry that explains a past decision must not be
 # rewritten to agree with today's policy.
 HISTORY_PAGES = ("docs/BUG_LOG.md", "docs/CONTINUATION_STATE.md", "docs/ROADMAP.md")
