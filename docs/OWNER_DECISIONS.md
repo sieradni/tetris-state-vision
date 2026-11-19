@@ -1,10 +1,9 @@
 # Owner decisions: the three open basis changes
 
-Status: **owner packet, 2026-11-19.** Docs-only. This page decides none of the three
-questions. It states, for each one, the exact ask, what either answer authorizes, what happens
-to receipts already published, and a pre-registered card that is ready to run when the owner
-answers. No run named on this page exists: `runs/` contains no `exp015`, `exp016`, `exp017` or
-`corpus-v4` launch.
+Status: **owner packet, 2026-11-19; D1-D3 approved (section 8).** Docs-only. This page states,
+for each question, the exact ask, what either answer authorizes, what happens to receipts already
+published, and a pre-registered card. The owner approved all three on 2026-11-19 but explicitly
+made D2/D3 non-blocking; approval is not a receipt, and no EXP-016/EXP-017 run exists.
 
 The three are grouped here for one reason. Each is not an ordinary experiment but a change to a
 **measurement basis** — the population a model is trained on, the ruler a verdict is judged
@@ -434,3 +433,19 @@ an earlier summary.
   tests.test_workflow_contract tests.test_plan_contract` is the docs-only check
   ([COMPUTE.md](COMPUTE.md) section 4); its result is recorded in the commit that adds this page,
   not in the page.
+
+## 8. Owner response (2026-11-19)
+
+The owner approved **D1**, **D2** and **D3** and directed that D2/D3 must not block corpus work.
+This is a decision record, not a run record: the cards above stay pre-registered and no
+EXP-016/EXP-017 receipt exists.
+
+| # | Response | Effect now |
+|---|---|---|
+| **D1** | Yes | The small-baseline v4 path is admitted as an additive population and measuring stick. Its gate is `432` cases, `corpus-valid`, `0` defects, `98.0` s, `113,569,792` B peak; see [CORPUS_V4_DESIGN.md](CORPUS_V4_DESIGN.md) section 8. This is not the `20,000`-case EXP-015 scale-up, which remains deferred. The v3 corpus and pin are unchanged. |
+| **D2** | Yes, approved | The read-only displacement curve is authorized but not run. `0.25` / `0.10` remain the bars; any re-pricing is a new owner decision. |
+| **D3** | Yes, approved | The three-seed CPU/CUDA block is authorized but not run. CUDA remains throughput-only until its receipt lands; no default changes. |
+
+**Sequence.** Corpus first, as directed: D2/D3 are not blockers for the v4 corpus or for measuring
+new work against it. When either is run, its own card supplies the admission, control and receipt
+rules; this response does not relax them.

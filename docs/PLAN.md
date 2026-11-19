@@ -61,7 +61,11 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   band before a resolution-transfer claim exists. The policy is opt-in (`holdout-v1`); the v3
   default is unchanged, so no existing receipt moves.
 - **1b** corpus v4: continuous photometric axes, at least `20,000` training cases and `20`
-  appearance families, still procedural, still `corpus-valid`.
+  appearance families, still procedural, still `corpus-valid`. The screenshot-first **small
+  baseline** is implemented and gated separately in [CORPUS_V4_DESIGN.md](CORPUS_V4_DESIGN.md):
+  `20` clients, `10` UI families, a fixed `500`-case evaluation slice and a green `432`-case
+  audit. It is the measuring stick, not the `20,000`-case training scale-up; that scale-up remains
+  deferred and is not claimed by the baseline gate.
 - **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
   self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
   `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the

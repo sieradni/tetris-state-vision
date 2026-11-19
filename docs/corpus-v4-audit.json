@@ -1,0 +1,434 @@
+{
+  "format": "corpus-audit-v4/1",
+  "corpus": "v4",
+  "cases": 432,
+  "groups": 48,
+  "seed": 20261119,
+  "splits": [
+    "training",
+    "development",
+    "audit"
+  ],
+  "world_validity": {
+    "cases": 432,
+    "floating_cells": 0,
+    "unsupported_components": 0,
+    "boards_with_unsupported_component": 0,
+    "occupied_cells": 14873,
+    "ghost_checked": 321,
+    "ghost_is_hard_drop": 321,
+    "ghost_rate": 1.0,
+    "queue_checked": 432,
+    "queue_bag_valid": 432,
+    "queue_rate": 1.0
+  },
+  "coverage": {
+    "clients": [
+      "access_hc_v4",
+      "access_large_v4",
+      "arcade_cga_v4",
+      "arcade_neon_v4",
+      "battle_v4",
+      "console_green_v4",
+      "console_tv_v4",
+      "custom_glass_v4",
+      "custom_tile_v4",
+      "handheld_dmg_v4",
+      "handheld_pocket_v4",
+      "minimal_dark_v4",
+      "minimal_light_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4",
+      "stream_dark_v4",
+      "stream_neon_v4",
+      "web_clean_v4",
+      "web_flat_v4",
+      "web_glass_v4"
+    ],
+    "ui": [
+      "accessibility",
+      "arcade",
+      "battle",
+      "console",
+      "custom",
+      "handheld",
+      "minimal",
+      "mobile",
+      "side",
+      "stream"
+    ],
+    "piece": [
+      "bevel",
+      "flat",
+      "glossy",
+      "outline",
+      "pixel",
+      "sticker",
+      "tile"
+    ],
+    "ghost": [
+      "alpha",
+      "dotted",
+      "none",
+      "outline",
+      "shadow"
+    ],
+    "grid": [
+      "dots",
+      "lines",
+      "none"
+    ],
+    "frame": [
+      "bezel",
+      "none",
+      "plastic",
+      "thin",
+      "tv"
+    ],
+    "panel": [
+      "flat",
+      "glass",
+      "pixel",
+      "rounded"
+    ],
+    "font": [
+      "mono",
+      "pixel",
+      "sans"
+    ],
+    "background": [
+      "gradient",
+      "light",
+      "noise",
+      "solid",
+      "stars"
+    ],
+    "effects": [
+      "bloom",
+      "grain",
+      "scanlines"
+    ],
+    "stats": [
+      [
+        "score",
+        "level"
+      ],
+      [
+        "score",
+        "level",
+        "lines"
+      ],
+      [
+        "score",
+        "level",
+        "lines",
+        "time"
+      ],
+      [
+        "score",
+        "lines"
+      ],
+      [
+        "score"
+      ]
+    ],
+    "queue_count": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "hold": [
+      false,
+      true
+    ],
+    "touch": [
+      false,
+      true
+    ],
+    "webcam": [
+      false,
+      true
+    ],
+    "chat": [
+      false,
+      true
+    ],
+    "ad": [
+      false,
+      true
+    ],
+    "garbage": [
+      false,
+      true
+    ],
+    "players": [
+      0,
+      2
+    ],
+    "capture_side": [
+      384,
+      512,
+      640,
+      960
+    ],
+    "cell_band": [
+      "10-16",
+      "16-28",
+      "28-64"
+    ],
+    "aspect": [
+      0.96,
+      1.0,
+      1.06
+    ],
+    "archetype": [
+      "cheese",
+      "combo",
+      "dense",
+      "empty",
+      "flat",
+      "four_wide",
+      "garbage",
+      "messy",
+      "overhang",
+      "parity",
+      "sparse",
+      "tower",
+      "tspin",
+      "well"
+    ],
+    "decision": [
+      "accepted",
+      "needs_review"
+    ],
+    "perspective": [
+      false,
+      true
+    ],
+    "rotation": [
+      false,
+      true
+    ],
+    "blur": [
+      false,
+      true
+    ],
+    "jpeg": [
+      false,
+      true
+    ],
+    "noise": [
+      false,
+      true
+    ],
+    "occlusion": [
+      false,
+      true
+    ],
+    "split_clients": {
+      "training": [
+        "access_hc_v4",
+        "access_large_v4",
+        "arcade_cga_v4",
+        "arcade_neon_v4",
+        "battle_v4",
+        "custom_glass_v4",
+        "custom_tile_v4",
+        "handheld_dmg_v4",
+        "handheld_pocket_v4",
+        "minimal_dark_v4",
+        "minimal_light_v4",
+        "web_clean_v4",
+        "web_flat_v4",
+        "web_glass_v4"
+      ],
+      "development": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "audit": [
+        "console_green_v4",
+        "stream_dark_v4",
+        "stream_neon_v4"
+      ]
+    }
+  },
+  "axes": {
+    "clients": {
+      "minimum": 20,
+      "achieved": 20
+    },
+    "ui": {
+      "minimum": 10,
+      "achieved": 10
+    },
+    "piece": {
+      "minimum": 6,
+      "achieved": 7
+    },
+    "ghost": {
+      "minimum": 4,
+      "achieved": 5
+    },
+    "grid": {
+      "minimum": 3,
+      "achieved": 3
+    },
+    "frame": {
+      "minimum": 4,
+      "achieved": 5
+    },
+    "panel": {
+      "minimum": 4,
+      "achieved": 4
+    },
+    "font": {
+      "minimum": 3,
+      "achieved": 3
+    },
+    "background": {
+      "minimum": 5,
+      "achieved": 5
+    },
+    "effects": {
+      "minimum": 3,
+      "achieved": 3
+    },
+    "stats": {
+      "minimum": 4,
+      "achieved": 5
+    },
+    "queue_count": {
+      "minimum": 3,
+      "achieved": 4
+    },
+    "hold": {
+      "minimum": 2,
+      "achieved": 2
+    },
+    "touch": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "webcam": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "chat": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "ad": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "garbage": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "players": {
+      "minimum": 2,
+      "achieved": 2
+    },
+    "capture_side": {
+      "minimum": 4,
+      "achieved": 4
+    },
+    "cell_band": {
+      "minimum": 3,
+      "achieved": 3
+    },
+    "aspect": {
+      "minimum": 2,
+      "achieved": 3
+    },
+    "archetype": {
+      "minimum": 10,
+      "achieved": 14
+    },
+    "decision": {
+      "minimum": 2,
+      "achieved": 2
+    },
+    "perspective": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "rotation": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "blur": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "jpeg": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "noise": {
+      "minimum": 1,
+      "achieved": 2
+    },
+    "occlusion": {
+      "minimum": 1,
+      "achieved": 2
+    }
+  },
+  "identifiability": {
+    "cells_with_known_type": 10393,
+    "cells_type_unknown_by_alias": 681,
+    "cells_type_unknown_by_occlusion": 85,
+    "cells_with_unknown_occupancy": 12000,
+    "alias_label_violations": 0
+  },
+  "holdout": {
+    "held_out_cases": 288,
+    "split_cases": {
+      "training": 144,
+      "development": 144,
+      "audit": 144
+    },
+    "training_ui": [
+      "accessibility",
+      "arcade",
+      "battle",
+      "custom",
+      "handheld",
+      "minimal",
+      "side"
+    ],
+    "development_ui": [
+      "console",
+      "mobile"
+    ],
+    "audit_ui": [
+      "console",
+      "stream"
+    ],
+    "held_out_layouts": [
+      "console",
+      "mobile",
+      "stream"
+    ]
+  },
+  "checks": {
+    "world_support": true,
+    "ghost_is_hard_drop": true,
+    "queue_is_bag_prefix": true,
+    "structural_holdout": true,
+    "alias_label_integrity": true,
+    "no_ghost_is_unknown": true,
+    "occlusion_is_unknown": true,
+    "perspective_has_no_board": true,
+    "acceptance_present": true
+  },
+  "defects": [],
+  "verdict": "corpus-valid",
+  "accepted_cases": 260,
+  "policy": "v4: structural client UI families, piece/ghost/board rendering, per-cell identifiability; effects are a secondary capture layer.",
+  "source_report": "runs/corpus-v4-audit-r2.json",
+  "source_receipt": "runs/corpus-v4-audit-r2-job.json"
+}
