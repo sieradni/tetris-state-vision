@@ -34,6 +34,9 @@ was the draw.
 - **Gate receipt:** `runs/corpus-gate-r10-job.json` - `corpus-valid`, `0` defects, `864` cases in
   `48.9` s at head `aab9e84` with `git_dirty: false`, `511,508,480` B peak. It is re-issued
   because `scripts/registration_replicate.py` moved after `r9`; the pin it wrote is byte-identical.
+- **Gate receipt:** `runs/full-suite-r48-job.json` - `passed`, `2,485` tests in `134.6` s of child
+  wall (`137.5` s supervised, `808,517,632` B peak job commit) at head `17a4175` with
+  `git_dirty: false`; the ten new tests run in `1.6` s inside it.
 
 ## The corpus gate can no longer go stale (2026-11-19)
 
