@@ -26,6 +26,9 @@ non-empty cases, and nine artifacts `EXP-005`-`EXP-013` decide on it.
 - **Gate receipt:** `runs/corpus-gate-r11-job.json` - `corpus-valid`, `0` defects, `864` cases
   in `49.3` s at head `494f6c2` with `git_dirty: false`, `512,118,784` B peak; the pin it wrote is
   byte-identical to the committed one.
+- **Gate receipt:** `runs/full-suite-r49-job.json` - `passed`, `2,497` tests in `136.6` s of child
+  wall (`139.8` s supervised, `805,842,944` B peak job commit) at head `fe95ca6` with
+  `git_dirty: false`; the twelve new tests run in `2.7` s inside it.
 
 ## No published registration number is a single draw (2026-11-19)
 
