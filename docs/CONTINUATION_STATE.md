@@ -20,12 +20,14 @@ symptom would have been a milestone.
   that re-issues the pin. Ten tests, five of them negative controls (changed source digest,
   unlisted source, stale artifact bytes, stale probe, and a real refusal to pin an artifact the run
   does not describe).
-- **A defect in the instrument's first draft was fixed, not narrowed away.** The pin initially
+- **Two defects in the instrument's first draft were fixed, not narrowed away.** The pin first
   reported a `coverage` drift on an artifact that was in fact identical: `summarize` keeps
   tuple-valued axes as tuples while the committed file stores JSON lists, so an in-memory
-  comparison could never match. The comparison now round-trips through JSON, which is the form the
-  artifact actually is. That was a bug in the new check, not a stale corpus - and the check was
-  not relaxed to hide it.
+  comparison could never match; it now round-trips through JSON, the form the artifact is stored
+  in. Then the digests were line-ending dependent: `* text=auto eol=lf` stores LF while this
+  Windows checkout has CRLF, so a correct pin would have failed on a fresh checkout. Digests now
+  normalize CRLF to LF - the rule `tools/check_frozen_evidence.py` already uses - and a test pins
+  that property. Neither was a stale corpus, and neither was hidden by relaxing the check.
 - **Gate receipt:** `runs/corpus-gate-r8-job.json` - `corpus-valid`, `0` defects, `864` cases on the
   clean tree that carries the pin.
 - **Gate receipt:** `runs/full-suite-r45-job.json` - the suite that runs the new drift test.

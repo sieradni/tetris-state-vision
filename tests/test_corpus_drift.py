@@ -11,6 +11,7 @@ describing an older corpus.
 
 import json
 import sys
+import tempfile
 from pathlib import Path
 import unittest
 
@@ -18,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
-from corpus_audit import (PROBE, audit_v3, generation_sources, pin_record, probe_cases,
-                          probe_digest, verify_pin)
+from corpus_audit import (PROBE, audit_v3, content_digest, generation_sources, pin_record,
+                          probe_cases, probe_digest, verify_pin)
 
 PIN = ROOT / "docs" / "corpus-drift-pin.json"
 
@@ -53,6 +54,17 @@ class DriftPinTests(unittest.TestCase):
     def test_the_committed_tree_reproduces_the_pin(self):
         # The whole mechanism: sources, artifact bytes and the generated probe, all recomputed.
         self.assertEqual(verify_pin(self.pin, ROOT), self.pin["probe"]["sha256"])
+
+    def test_the_digest_ignores_line_endings_but_not_content(self):
+        # `* text=auto eol=lf` stores LF and a Windows checkout has CRLF: the same committed
+        # content must digest the same on both, while a real edit must not.
+        with tempfile.TemporaryDirectory() as scratch:
+            crlf, lf = Path(scratch) / "crlf.txt", Path(scratch) / "lf.txt"
+            crlf.write_bytes(b"a\r\nb\r\n")
+            lf.write_bytes(b"a\nb\n")
+            self.assertEqual(content_digest(crlf), content_digest(lf))
+            lf.write_bytes(b"a\nc\n")
+            self.assertNotEqual(content_digest(crlf), content_digest(lf))
 
     def test_the_probe_is_reproducible_case_by_case(self):
         rows = probe_cases(self.pin["audit"]["seed"], self.pin["probe"])

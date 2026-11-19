@@ -336,8 +336,14 @@ REMEDY = (".venv/Scripts/python.exe scripts/corpus_audit.py --groups 96 --output
           "--audit-artifact docs/corpus-v3-audit.json --pin docs/corpus-drift-pin.json")
 
 
-def _sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def content_digest(path):
+    """Digest the committed content: CRLF is normalized to LF, the repository's own rule.
+
+    ``* text=auto eol=lf`` stores LF while a Windows working copy has CRLF, so a raw-byte
+    digest would make a correct pin fail on a fresh checkout and make a line-ending flip look
+    like corpus drift. ``tools/check_frozen_evidence.py`` digests the same way.
+    """
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _imported_names(path):
@@ -393,7 +399,7 @@ def generation_sources(root):
 
 def source_digests(root, sources=None):
     root = Path(root).resolve()
-    return {relative: _sha(root / relative)
+    return {relative: content_digest(root / relative)
             for relative in (sources or generation_sources(root))}
 
 
@@ -447,7 +453,7 @@ def pin_record(report, artifact, root, seed):
                    "generation or audit source it names, to the committed artifact's bytes, or "
                    "to the declared probe's pixels and labels fails tests/test_corpus_drift.py "
                    "until the gate is re-run"),
-        "audit": {"artifact": artifact.as_posix(), "sha256": _sha(root / artifact),
+        "audit": {"artifact": artifact.as_posix(), "sha256": content_digest(root / artifact),
                   "verdict": committed["verdict"], "cases": committed["cases"],
                   "groups": committed["groups"], "seed": committed["seed"],
                   "splits": committed["splits"],
@@ -472,7 +478,7 @@ def verify_pin(pin, root, rows=None):
     artifact = root / pin["audit"]["artifact"]
     if not artifact.is_file():
         raise ValueError(f"the pinned audit artifact is missing: {pin['audit']['artifact']}")
-    if _sha(artifact) != pin["audit"]["sha256"]:
+    if content_digest(artifact) != pin["audit"]["sha256"]:
         raise ValueError(f"the committed audit bytes changed since they were pinned: "
                          f"{pin['audit']['artifact']}; re-run {REMEDY}")
     if rows is None:
