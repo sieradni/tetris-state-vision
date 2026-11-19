@@ -43,6 +43,8 @@ V-212's orphan class cannot publish here.
   descent's own intermediate points rather than `0.3`-`0.8` cell landings - with its control scoring
   the rule's winner and adopting V-214's fifth label. That needs a per-case budget the `5.0` s ceiling
   has now excluded three times, so the decision to keep or relax the ceiling belongs to the user.
+- **Suite:** `2384` tests, `OK`, exit `0`, `306.2` s under `scripts/run_bounded.py`
+  (`315.3` s wall, `696,168,448` B peak, `runs/full-suite-r24-job.json`).
 
 ## The search side is closed at this budget, and popularity is a small real effect (EXP-012, 2026-11-19)
 
