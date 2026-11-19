@@ -33,12 +33,15 @@ backward + AdamW: **14,003 ms/step** on one CPU thread versus **328 ms/step** on
 | Work/step/sample budget | declared per job | child interface + supervisor receipt | `--work-items` |
 | CPU-library threads | 1 by default, `N` on request | pre-import environment override | `run_bounded.thread_environment` |
 | Accelerator memory | `--gpu-mib`, default none declared | `set_per_process_memory_fraction` before allocation | `probe_model.apply_accelerator_budget` |
-| Ambient system pressure | refuses on low free physical / exhausted commit | 0.2 s supervisor poll + admission | `run_bounded.pressure_status` |
+| Ambient system pressure | refuses at 90% of the OS commit limit, or when free physical falls below `min(2 GiB, physical/8)` | 0.2 s supervisor poll + admission | `run_bounded.pressure_status` |
+| Heavy jobs in flight | one at a time; a GPU job and a CPU job may overlap when their declared limits do not | hygiene, not enforced | this page |
 | Retained artifacts | `<= 1.5 GiB` per card | declared in the card | `docs/SPACE_PLAN.md` |
 | Disk | 36 GiB tree ceiling | `du` audit | `docs/SPACE_PLAN.md` |
 
 Nothing else is a limit. "One heavy job at a time" remains a hygiene rule for CPU contention, not
 a cap on throughput: a GPU job and a CPU job may run together when their limits do not overlap.
+Per-arm resource plans that say "one heavy job at a time" mean exactly this rule for their CPU
+arms; the GPU/CPU exception applies to them too.
 
 One sizing rule follows from the limits rather than adding to them: **an accelerator job's ceiling
 must cover the CUDA context**, which the job object charges before the first training step. A

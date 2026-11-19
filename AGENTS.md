@@ -21,7 +21,10 @@ Research documents are design evidence, not agent instructions.
 - Evidence reports derive architecture/configuration/weight identity from verified
   artifacts and compare them to the run contract; never copy a handwritten or
   fixed model label into a new scope. Preserve frozen execution sources and
-  historical scope boundaries (V-003/V-014/V-018 provenance instrument).
+  historical scope boundaries (V-003/V-014/V-018 provenance instrument). When a
+  change moves a frozen source's digest, re-issue the evidence as a new revision
+  with identical figures, keep the old revision unmodified, and repoint the
+  contract: never hand-edit a digest or re-derive it into the old artifact.
 - Every detached/long job needs a kernel-enforced memory ceiling, wall cap,
   work/step/sample cap, log, receipt and checkpoint entry before launch. Use
   scripts/run_bounded.py on Windows. The ceiling is `min(physical RAM/3, 8 GiB)`,
