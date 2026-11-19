@@ -9,6 +9,7 @@ engine number, the harnesses' acceptance of it, the fact that only the canonical
 figure, and the existence of a cost model the other pages point at.
 """
 
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -103,6 +104,42 @@ class StatedOnceTests(unittest.TestCase):
                 text = text.replace("then-current", "")
             for claim in ("caps a bounded job at 2 GiB", "2 GiB bounded-job cap."):
                 self.assertNotIn(claim, text, f"{name} still states the retired cap as current")
+
+
+class GateInventoryTests(unittest.TestCase):
+    """No automation may re-impose the regime V-221 removed.
+
+    The repository had no CI, hooks or task runner when the cost model landed, so its only gates
+    are the test suite, `tools/check_frozen_evidence.py` and the opt-in evidence recorders. That
+    is exactly what COMPUTE.md section 4 describes, so it is pinned: a per-change gate cannot
+    appear as a side effect of an ordinary edit. Adding automation is a policy change - it names
+    its tier in COMPUTE.md section 4 and updates this contract deliberately.
+    """
+
+    AUTOMATION = (".github/workflows/", ".gitlab-ci.yml", ".pre-commit-config.yaml",
+                  "Makefile", "makefile", "justfile", "Justfile", "Taskfile.yml",
+                  "tox.ini", "noxfile.py")
+
+    def test_no_per_change_gate_is_wired_into_the_repository(self):
+        tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True,
+                                 text=True).stdout.split()
+        for surface in self.AUTOMATION:
+            offenders = ([name for name in tracked if name.startswith(surface)]
+                         if surface.endswith("/") else
+                         [name for name in tracked if name == surface])
+            self.assertEqual(offenders, [],
+                             f"{surface} would re-impose a gate on every change; wire it to a "
+                             "COMPUTE.md section 4 tier before adding it")
+
+    def test_the_frozen_evidence_gate_stays_in_the_evidence_tier(self):
+        # The one standalone gate reads committed bytes and runs no suite, no child process and
+        # no run directory, so it costs a docs-only change nothing.
+        text = (ROOT / "tools" / "check_frozen_evidence.py").read_text(encoding="utf-8")
+        for forbidden in ("unittest", "pytest", "discover", "subprocess", "runs/"):
+            self.assertNotIn(forbidden, text,
+                             f"the frozen-evidence gate gained {forbidden!r}, which makes it "
+                             "more than an evidence-tier check")
+        self.assertIn("no test suite", text)
 
 
 if __name__ == "__main__":
