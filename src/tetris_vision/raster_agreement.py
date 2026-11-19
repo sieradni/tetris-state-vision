@@ -111,18 +111,24 @@ def winner(values):
     return min(range(len(values)), key=lambda index: (values[index], index))
 
 
-def acceptance(quads, fine, soft, cell_px, *, tolerance=AGREEMENT_CELLS):
+def acceptance(quads, fine, soft, cell_px, *, tolerance=AGREEMENT_CELLS, fallback=True):
     """Apply the declared gate: the fine winner stands only if the soft raster agrees with it.
 
     Returns both winners, whether they agree, and the accepted candidate - which is the fine winner
-    when the rasters agree and the committed answer when they do not, so a disagreement never
-    publishes a landing two rasters disagree about.
+    when the rasters agree and, with `fallback` on (the declared gate), the committed answer when they
+    do not, so a disagreement never publishes a landing two rasters disagree about.
+
+    With `fallback=False` the gate's **own winner** is returned instead: the fine winner stands
+    whether or not the soft raster agrees. That is the price a control needs, because a control that
+    keeps the fallback is handed the committed answer on every disagreement and then measures the
+    baseline rather than the instrument (V-213).
     """
     fine_index = winner(fine)
     soft_index = winner(soft)
     distance = quad_distance_cells(quads[fine_index]["quad_px"], quads[soft_index]["quad_px"],
                                    cell_px)
     agreed = bool(distance <= tolerance)
+    accepted_index = fine_index if (agreed or not fallback) else FALLBACK_INDEX
     return {
         "fine_index": fine_index,
         "fine_name": quads[fine_index]["name"],
@@ -130,10 +136,21 @@ def acceptance(quads, fine, soft, cell_px, *, tolerance=AGREEMENT_CELLS):
         "soft_name": quads[soft_index]["name"],
         "winner_distance_cells": round(distance, 6),
         "agree": agreed,
-        "accepted_index": fine_index if agreed else FALLBACK_INDEX,
-        "accepted_name": quads[fine_index if agreed else FALLBACK_INDEX]["name"],
-        "accepted_by_fallback": not agreed,
+        "fallback": bool(fallback),
+        "accepted_index": accepted_index,
+        "accepted_name": quads[accepted_index]["name"],
+        "accepted_by_fallback": bool(not agreed and fallback),
     }
+
+
+def gate_winner(quads, fine, soft, cell_px, *, tolerance=AGREEMENT_CELLS):
+    """The rule's own winner with the committed-answer fallback disabled - a control's price (V-213).
+
+    A control must price what the rule *chooses*, not what the gate publishes when it declines to
+    choose: with the fallback on, a blind or permuted control inherits the committed answer on every
+    disagreement and reports the baseline's error as if the instrument had earned it.
+    """
+    return acceptance(quads, fine, soft, cell_px, tolerance=tolerance, fallback=False)
 
 
 def terminal_sigma_cells():

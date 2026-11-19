@@ -50,12 +50,29 @@ from tetris_vision.basin_escape import offset_of  # noqa: E402
 from tetris_vision.quad_refine import corner_errors_cells  # noqa: E402
 from tetris_vision.raster_agreement import (AGREEMENT_CELLS, SOFT_SIGMA_CELLS,  # noqa: E402
                                             MatchedReader, acceptance, candidate_quads,
-                                            quad_distance_cells, terminal_sigma_cells, winner)
+                                            gate_winner, quad_distance_cells,
+                                            FALLBACK_INDEX,
+                                            terminal_sigma_cells, winner)
 from tetris_vision.refine import frame_from_corners  # noqa: E402
 
 MECHANISM = ("profile-only raster-agreement acceptance over EXP-012's published candidate quads: "
              "the terminal raster's winner is published only when a declared soft raster agrees")
-FORMAT = "exp013-raster-agreement-receipt/1"
+FORMAT = "exp013-raster-agreement-receipt/2"
+# The commit the card, the predictors, the bars, the candidate set and the rule were fixed in. The
+# corrective run is bound to its own clean tree and still records this one, so no reader has to
+# guess which pre-registration a receipt belongs to.
+PRE_REGISTRATION_HEAD = "4b777d95afc03d93d4bb9e19ad72c7aad4503621"
+AMENDMENT = ("V-213 corrective run: both controls are priced on the rule's own winner with the "
+             "committed-answer fallback disabled. No predictor, threshold, bar, candidate or "
+             "branch changed; the superseded control-invalid receipt is kept as evidence.")
+POST_HOC = {
+    "id": "V-214-ambiguous",
+    "kind": "explanation label only - no predictor, threshold, bar, candidate or branch moved",
+    "clause": "P1 met, P2 missed and not inverted: the rule is exercised and points neither way",
+    "declared": "post-hoc, written after the superseded receipt and before this corrective run",
+    "label": "raster-agreement-ambiguous",
+    "reading_unchanged": "the card's rest row still decides the reading",
+}
 DRAW_CASES = 32
 CANDIDATES_FROM = "docs/exp012-basin-consensus.json"
 ANSWERS_FROM = "docs/exp008-blur-continuation.json"
@@ -138,9 +155,12 @@ def predictions(summary):
           alias["accepted_mean_cells"] <= ALIASED_ACCEPTED_MEAN_PREDICTED)
     p4 = summary["accept_all_mean_cells"] > BUDGET_MEAN_PREDICTED
     p5 = summary["fidelity"]["max_deviation_cells"] <= FIDELITY_TOLERANCE_CELLS
+    ambiguous = p1 and not p2 and not inverted
     explanation = ("shortcut-diverges" if not p5 else
                    "raster-agreement-inverted" if inverted else
-                   "raster-agreement-supported" if p2 else "raster-agreement-not-exercised")
+                   "raster-agreement-supported" if p2 else
+                   "raster-agreement-ambiguous" if ambiguous else
+                   "raster-agreement-not-exercised")
     return {
         "aliased_client": ALIASED_CLIENT,
         "resolving_client": RESOLVING_CLIENT,
@@ -165,8 +185,11 @@ def predictions(summary):
         "fidelity_max_deviation_cells": summary["fidelity"]["max_deviation_cells"],
         "P5_the_baseline_is_faithful": bool(p5),
         "explanation": explanation,
+        "explanation_post_hoc": bool(ambiguous),
         "explanations_reported_as": ["shortcut-diverges", "raster-agreement-inverted",
-                                     "raster-agreement-supported", "raster-agreement-not-exercised"],
+                                     "raster-agreement-supported",
+                                     "raster-agreement-ambiguous (post-hoc, V-214)",
+                                     "raster-agreement-not-exercised"],
     }
 
 
@@ -197,6 +220,24 @@ def reading_registration(summary):
     return "raster-agreement-stalls"
 
 
+BRANCH_ROWS = {
+    "shortcut-diverges": "fidelity fails (P5): the baseline is the finding, no gate claim",
+    "control-invalid": "the card's override: the blind control passes the pre-registered bar",
+    "raster-agreement-recovers": "P2 met and every bar met (recovers)",
+    "raster-agreement-crosses-short": "mean <= 0.25 and p95 <= 0.40 but the pass band missed",
+    "raster-agreement-inverts": "P1 met and the soft winner nearer in fewer than half",
+    "raster-agreement-helps": "P2 met with the bars missed (helps)",
+    "raster-agreement-stalls": "the card's rest row: bars missed, P2 missed, not inverted",
+}
+
+
+def branch_row(reading):
+    """The card row that decided the reading, named so a fall-through cannot pass as a decision."""
+    if reading not in BRANCH_ROWS:
+        raise ValueError(f"{reading} is not a declared branch reading")
+    return BRANCH_ROWS[reading]
+
+
 def verdict(summary):
     predicted = predictions(summary)
     reading = reading_registration(summary)
@@ -206,7 +247,9 @@ def verdict(summary):
     return {
         "mechanism": MECHANISM,
         "reading": reading,
+        "branch_row": branch_row(reading),
         "explanation": predicted["explanation"],
+        "post_hoc": {**POST_HOC, "applies": predicted["explanation_post_hoc"]},
         "registration_mechanism": passed,
         "exp002_unblocked": passed,
         "control_holds": summary["control"]["cases_under_bar"] <= CONTROL_CASES,
@@ -356,6 +399,9 @@ def _summarize(cases):
             for name in ("score", "control")},
         "evaluations_mean": round(statistics.fmean(case["evaluations"] for case in cases), 2),
         "control": {
+            "fallback_disabled": all(case["control"]["fallback_disabled"] for case in cases),
+            "winner_is_committed_cases": sum(1 for case in cases
+                                             if case["control"]["winner_is_committed"]),
             "cases_under_bar": sum(1 for case in cases
                                    if statistics.fmean(case["control_errors_cells"]) <= BAR_MEAN),
             "corner_mean_cells": statistics.fmean(blind),
@@ -423,14 +469,20 @@ def _run_case(item, previous, row):
     permuted = MatchedReader(built["capture"], shifted, SOFT_SIGMA_CELLS)
     control_started = time.perf_counter()
     permuted_scores = [permuted(entry["quad_px"]) for entry in quads]
-    shuffled_gate = acceptance(quads, fine_scores, permuted_scores, built["effective"])
+    # Both controls price the rule's own winner with the committed-answer fallback disabled: a
+    # control that keeps the fallback is handed the committed answer on every disagreement and
+    # measures the baseline instead of the instrument (V-213).
+    shuffled_gate = gate_winner(quads, fine_scores, permuted_scores, built["effective"])
     blind_template = built["template"].mean(dim=(2, 3), keepdim=True).expand_as(
         built["template"]).contiguous()
     blind_fine = MatchedReader(built["capture"], blind_template, terminal_sigma_cells())
     blind_soft = MatchedReader(built["capture"], blind_template, SOFT_SIGMA_CELLS)
     blind_scores_fine = [blind_fine(entry["quad_px"]) for entry in quads]
     blind_scores_soft = [blind_soft(entry["quad_px"]) for entry in quads]
-    blind_gate = acceptance(quads, blind_scores_fine, blind_scores_soft, built["effective"])
+    blind_gate = gate_winner(quads, blind_scores_fine, blind_scores_soft, built["effective"])
+    # The fallback's own publication is recorded for disclosure only: it is what the superseded
+    # receipt priced by mistake, and it must never be what a control or the verdict reads.
+    blind_fallback = acceptance(quads, blind_scores_fine, blind_scores_soft, built["effective"])
     control_latency = time.perf_counter() - control_started
 
     accepted_room = quads[gate["accepted_index"]]["quad_px"]
@@ -469,12 +521,20 @@ def _run_case(item, previous, row):
                                   _price(quads[shuffled_gate["accepted_index"]]["quad_px"],
                                          built, size)],
         "shuffled_gate": {"agree": shuffled_gate["agree"],
+                          "fine_index": shuffled_gate["fine_index"],
+                          "soft_index": shuffled_gate["soft_index"],
                           "accepted_index": shuffled_gate["accepted_index"],
+                          "fallback": shuffled_gate["fallback"],
+                          "accepted_by_fallback": shuffled_gate["accepted_by_fallback"],
                           "winner_distance_cells": shuffled_gate["winner_distance_cells"]},
         "control": {"agree": blind_gate["agree"],
+                    "fallback": blind_gate["fallback"],
+                    "fallback_disabled": not blind_gate["fallback"],
                     "accepted_index": blind_gate["accepted_index"],
                     "fine_index": blind_gate["fine_index"],
                     "soft_index": blind_gate["soft_index"],
+                    "winner_is_committed": blind_gate["accepted_index"] == FALLBACK_INDEX,
+                    "fallback_publication_index": blind_fallback["accepted_index"],
                     "accepted_quad_px": quads[blind_gate["accepted_index"]]["quad_px"]},
         "control_errors_cells": [round(value, 10) for value in
                                  _price(quads[blind_gate["accepted_index"]]["quad_px"], built,
@@ -538,6 +598,13 @@ def _run(args):
         "status": "complete",
         "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "tree": {**tree, "expect_head": args.expect_head},
+        "instrument_amendment": {
+            "pre_registration_head": PRE_REGISTRATION_HEAD,
+            "amends": AMENDMENT,
+            "supersedes": "docs/exp013-raster-agreement-r1-control-invalid.json",
+            "thresholds_bar_predictors_candidates_unchanged": True,
+        },
+        "post_hoc": dict(POST_HOC),
         "population": {
             "source": "EXP-001 P1 corner-visible corpus-v3 captures, EXP-003's draw",
             "candidates_from": CANDIDATES_FROM,
@@ -562,6 +629,7 @@ def _run(args):
             "controls": ["accept-all (fine winner, no gate)",
                          "permuted template as the soft raster",
                          "blind constant raster at both levels"],
+            "control_pricing": "every control prices the rule's own winner with the committed-answer fallback disabled (V-213)",
             "bars": {"pass_mean_cells": PASS_MEAN, "pass_p95_cells": PASS_P95,
                      "bar_mean_cells": BAR_MEAN, "bar_p95_cells": BAR_P95,
                      "cases_under_bar_bar": CASES_UNDER_BAR,
@@ -598,7 +666,8 @@ def _run(args):
         json.dump(report, stream, indent=2, sort_keys=True)
         stream.write("\n")
     print(json.dumps({key: report["verdict"][key] for key in
-                      ("reading", "explanation", "control_holds", "shuffled_control_holds",
+                      ("reading", "branch_row", "explanation", "control_holds",
+                       "shuffled_control_holds",
                        "P0_the_candidate_set_cannot_reach_the_bar",
                        "P1_the_rasters_disagree",
                        "P2_the_soft_winner_is_nearer_the_truth", "P1_inverted",

@@ -633,7 +633,35 @@ Read on the same 32-case draw at the declared bars; latency and memory are repor
   threshold `0.25` cell is a declared proxy for "the same geometry", and one draw, one pair of
   softenings and one threshold bound the result.
 
-### Result (2026-11-19) - `control-invalid`: the declared override fired, no gate claim is published
+### Post-hoc clarification (2026-11-19, written after the superseded receipt and before the corrective run)
+
+The pre-registered predictors, thresholds, bars, candidate set, rule and branch rows above are
+**unchanged**. Two defects of instrumentation meant the first receipt could not be read off them, and
+they are fixed here as instrumentation, not as thresholds:
+
+- **Control pricing (V-213).** The blind and permuted controls ran the declared gate *with* the
+  committed-answer fallback, so on every disagreement they published the committed answer and priced
+the baseline they were supposed to be independent of. Every control now prices **the rule's own
+  winner with the fallback disabled** - the fine winner, whether or not the soft raster agrees - and
+  the receipt states that per control and per case. Nothing about the declared gate, the accepted
+  answer, the candidate set, the bars or the predictors changes: the accepted mean, the accept-all and
+  soft-only comparisons are identical to the superseded receipt by construction.
+- **The missing label (V-214).** A rule with P1 met, P2 missed and P2 not inverted is *exercised and
+  points neither way*; the label set had no name for it and reported `not-exercised`. This clarification
+  adds the **explanation** label `raster-agreement-ambiguous` and leaves the **reading** to whichever
+  pre-registered row the bars select - the card's rest row (`stalls`) when the bars are missed - so no
+  branch semantics moved and no bar was reinterpreted. The corrective receipt records the clause under
+  `post_hoc` with `applies`, and `predictions()["explanation_post_hoc"]` is what decides it.
+- **One corrective run.** This card permits exactly one corrective run, bound to a clean tree at the
+  fix commit and launched with `--expect-head`; it supersedes
+  `docs/exp013-raster-agreement-r1-control-invalid.json`, which is kept **unmodified** as evidence and
+  labelled superseded wherever it is cited. If the fixed control turns the reading negative or
+  unsupported, that negative is the landing; no threshold is tuned to chase P2.
+
+### Result of the superseded run (2026-11-19) - `control-invalid`: the declared override fired, no gate claim is published
+
+This is the receipt the corrective run supersedes, kept as written; the verdict of record is the one
+in the result block below it.
 
 - **The blind control reaches `0.25` in `5/32` cases against the declared bar of `3`, so the card's
   override applies.** The cause is a defect in the control's definition, not in the instrument: the
