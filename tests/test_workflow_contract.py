@@ -47,7 +47,8 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_space_plan_records_measurement_ceiling_and_headroom(self):
         text = read("docs/SPACE_PLAN.md")
-        for phrase in ("36 GiB", "du -sb", "Headroom", "139,088,241"):
+        # The ceiling value lives in COMPUTE.md section 2; this page records the measurement.
+        for phrase in ("COMPUTE.md", "du -sb", "Headroom", "139,088,241"):
             self.assertIn(phrase, text)
 
     def test_review_figures_are_recomputed_or_labelled(self):

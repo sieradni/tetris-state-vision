@@ -1,12 +1,12 @@
-"""The limits are stated once and enforced by one number.
+"""The policy is stated once, enforced by one number, and costs what it says.
 
-`docs/COMPUTE.md` is the single source of truth for the ceilings; `AGENTS.md`, `README.md` and the
-policy notes defer to it. Two devices already failed by restating a number: V-217 had the worker
-enforcing a `2 GiB` literal while the policy said `8 GiB`, and V-218 showed an accelerator ceiling
-that ignored the CUDA context. The narrower kind of failure is quieter - a harness bounding its own
-`--wall-seconds` below the engine cap - so these contracts pin the engine number, the harnesses'
-acceptance of it, and the fact that the other pages point at the one page instead of restating
-their own figure.
+`docs/COMPUTE.md` is the single canonical page: the limits in its table and the change-cost
+model in section 4. Two devices already failed by restating a number: V-217 had the worker
+enforcing a `2 GiB` literal while the policy said `8 GiB`, and V-218 showed an accelerator
+ceiling that ignored the CUDA context. The quieter failure is a page that repeats a limit and
+drifts, or a workflow that charges every edit for gates it does not need. These contracts pin the
+engine number, the harnesses' acceptance of it, the fact that only the canonical page states a
+figure, and the existence of a cost model the other pages point at.
 """
 
 import sys
@@ -20,11 +20,16 @@ sys.path.insert(0, str(ROOT / "src"))
 GIB = 1024**3
 
 POLICY_PAGE = ROOT / "docs" / "COMPUTE.md"
-DEFERRING_PAGES = ("AGENTS.md", "README.md", "docs/RESOURCE_GUARD.md", "docs/SPACE_PLAN.md",
-                   "docs/DECISION_AUDIT.md")
+DEFERRING_PAGES = ("AGENTS.md", "README.md", "CONTRIBUTING.md", "docs/RESOURCE_GUARD.md",
+                   "docs/SPACE_PLAN.md", "docs/DECISION_AUDIT.md")
 # Append-only history keeps its dated numbers: an entry that explains a past decision must not be
 # rewritten to agree with today's policy.
 HISTORY_PAGES = ("docs/BUG_LOG.md", "docs/CONTINUATION_STATE.md", "docs/ROADMAP.md")
+# A figure from section 2 that a deferring page repeats has started to own a number it does not
+# enforce. Frozen experiment cards are exempt: a cost line is a record of what that run declared.
+POLICY_FIGURES = ("min(physical/3, 8 GiB)", "min(physical RAM/3, 8 GiB)", "wall `<= 6 h`",
+                  "6 h maximum", "90% of the OS commit limit", "min(2 GiB, physical/8)",
+                  "36 GiB")
 
 
 class EngineLimitTests(unittest.TestCase):
@@ -52,8 +57,17 @@ class StatedOnceTests(unittest.TestCase):
     def test_the_policy_page_states_the_numbers(self):
         text = POLICY_PAGE.read_text(encoding="utf-8")
         for figure in ("min(physical/3, 8 GiB)", "6 h", "--threads", "--gpu-mib",
-                       "min(2 GiB, physical/8)", "90%", "Heavy jobs in flight"):
+                       "min(2 GiB, physical/8)", "90%", "Heavy jobs in flight", "36 GiB"):
             self.assertIn(figure, text, figure)
+
+    def test_the_policy_page_states_the_change_cost_model(self):
+        # The missing half of the policy: which change needs which gate. V-221 records that the
+        # repository had the limits but not this, so every edit paid for the milestone gates.
+        text = POLICY_PAGE.read_text(encoding="utf-8")
+        for phrase in ("What a change costs", "Docs or prose only", "Local code",
+                       "Shared machinery", "Evidence, claim or training run", "Milestone",
+                       "not a per-change toll", "**Short run.**", "**Clean tree.**"):
+            self.assertIn(phrase, text, phrase)
 
     def test_the_frozen_source_rule_is_a_stated_guideline(self):
         # The re-issue procedure was practised twice (V-217, V-219) before it was written down.
@@ -65,6 +79,19 @@ class StatedOnceTests(unittest.TestCase):
         for name in DEFERRING_PAGES:
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn("COMPUTE.md", text, f"{name} does not point at the source of truth")
+
+    def test_no_deferring_page_restates_a_policy_figure(self):
+        for name in DEFERRING_PAGES:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            for figure in POLICY_FIGURES:
+                self.assertNotIn(figure, text, f"{name} restates the policy figure {figure!r}")
+
+    def test_no_page_makes_the_full_suite_a_per_change_requirement(self):
+        for name in (POLICY_PAGE, *(ROOT / page for page in DEFERRING_PAGES)):
+            text = " ".join(name.read_text(encoding="utf-8").lower().split())
+            for mandate in ("full suite for every change", "every commit needs the full suite",
+                            "run the full suite before every commit"):
+                self.assertNotIn(mandate, text, f"{name} re-imposes the per-change suite")
 
     def test_no_policy_page_restates_the_retired_two_gib_cap(self):
         # Historical wording is fine when it says it is historical; a present-tense claim that the
