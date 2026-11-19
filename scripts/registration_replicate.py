@@ -107,7 +107,7 @@ def per_case(data, iteration):
     seeds = sorted({seed for case in cases for seed in case["seeds"]})
     if not seeds:
         raise ValueError("no seeds in the committed cases")
-    values, corners = [], 0
+    values, clients, corners = [], [], 0
     for case in cases:
         corners_in_case = len(case["target_corners_px"])
         if corners_in_case != 4:
@@ -125,8 +125,9 @@ def per_case(data, iteration):
             errors.extend(math.dist(target, point) / cell
                           for target, point in zip(case["target_corners_px"], predicted))
         values.append(statistics.fmean(errors))
+        clients.append(case["client"])
         corners += len(errors)
-    return values, {"cases": len(cases), "corners": corners, "seeds": seeds}
+    return values, clients, {"cases": len(cases), "corners": corners, "seeds": seeds}
 
 
 def resolve(data, path):
@@ -136,13 +137,19 @@ def resolve(data, path):
     return float(node)
 
 
-def draw_block(values, name, published):
+def draw_block(values, clients, name, published):
     draws = []
     for index in range(DRAWS):
         seed = DRAW_SEED + DRAW_STRIDE * index
         indices = sorted(random.Random(seed).sample(range(len(values)), DRAW_CASES))
         drawn = [values[pick] for pick in indices]
-        draws.append({"draw": index, "seed": seed, "indices": indices, **estimate(drawn, seed + 1)})
+        composition = {}
+        for pick in indices:
+            composition[clients[pick]] = composition.get(clients[pick], 0) + 1
+        draws.append({"draw": index, "seed": seed, "indices": indices,
+                      "clients": dict(sorted(composition.items())),
+                      "largest_client_share": max(composition.values()) / DRAW_CASES,
+                      **estimate(drawn, seed + 1)})
     means = [draw["mean"] for draw in draws]
     pooled = [values[pick] for draw in draws for pick in draw["indices"]]
     intervals = [draw["ci95"] for draw in draws]
@@ -158,6 +165,7 @@ def draw_block(values, name, published):
             "median": statistics.median(means),
             "widest_low_cells": min(interval[0] for interval in intervals),
             "widest_high_cells": max(interval[1] for interval in intervals),
+            "largest_client_share": max(draw["largest_client_share"] for draw in draws),
             "pooled": estimate(pooled, DRAW_SEED + 11),
         },
     }
@@ -168,14 +176,14 @@ def build():
     blocks = []
     for target in TARGETS:
         data = json.loads((ROOT / target["artifact"]).read_text(encoding="utf-8"))
-        values, population = per_case(data, target["iteration"])
+        values, clients, population = per_case(data, target["iteration"])
         published = resolve(data, target["figure"])
         reproduced = statistics.fmean(values)
         difference = abs(reproduced - published)
         if difference > REPRODUCTION_TOLERANCE_CELLS:
             raise SystemExit(f"{target['name']}: recomputed {reproduced!r} differs from the "
                              f"committed {published!r} by {difference!r} cells")
-        block = draw_block(values, target["name"], published)
+        block = draw_block(values, clients, target["name"], published)
         block.update({"artifact": target["artifact"],
                       "figure": ".".join(target["figure"]),
                       "reading": target["reading"],
@@ -201,6 +209,8 @@ def build():
                          "sorted; independent across draws, no replacement within one",
             "bootstrap_resamples": BOOTSTRAP,
             "interval": "2.5-97.5 percentile of the seeded case bootstrap of the mean",
+            "composition": "every draw reports its per-client case counts, because a thirty-two"
+                           "-case draw is not guaranteed to be client-balanced",
             "reproduction_tolerance_cells": REPRODUCTION_TOLERANCE_CELLS,
             "usability_bar_cells": USABILITY_BAR_CELLS,
         },

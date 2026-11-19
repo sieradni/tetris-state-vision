@@ -1,0 +1,398 @@
+{
+  "instrument": "registration-replicate",
+  "format": 1,
+  "purpose": "PLAN.md 0b: three independent draws with intervals for the published registration numbers, recomputed from committed per-case bytes",
+  "declared": {
+    "statistic": "mean Euclidean corner error in effective cells, pooled over the four corners and every seed of each case",
+    "population": "every case of the artifact's own scored population",
+    "draws": 3,
+    "cases_per_draw": 32,
+    "draw_seed": 20261026,
+    "draw_stride": 104729,
+    "draw_rule": "random.Random(draw_seed + draw_stride*index).sample(range(cases), 32), sorted; independent across draws, no replacement within one",
+    "bootstrap_resamples": 2000,
+    "interval": "2.5-97.5 percentile of the seeded case bootstrap of the mean",
+    "reproduction_tolerance_cells": 1e-06,
+    "usability_bar_cells": 0.25
+  },
+  "blocks": [
+    {
+      "name": "exp001",
+      "published": 3.0321065740615034,
+      "full_population": {
+        "cases": 326,
+        "mean": 3.032106574626662,
+        "ci95": [
+          2.763173972111916,
+          3.2962241091773414
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            4,
+            27,
+            45,
+            58,
+            66,
+            68,
+            98,
+            105,
+            111,
+            116,
+            138,
+            157,
+            165,
+            169,
+            174,
+            181,
+            190,
+            191,
+            198,
+            200,
+            205,
+            207,
+            209,
+            221,
+            248,
+            254,
+            255,
+            268,
+            277,
+            297,
+            311,
+            317
+          ],
+          "cases": 32,
+          "mean": 3.6319076643347525,
+          "ci95": [
+            2.807123623677686,
+            4.460819116368817
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            18,
+            20,
+            21,
+            22,
+            37,
+            56,
+            68,
+            81,
+            89,
+            100,
+            112,
+            117,
+            137,
+            145,
+            146,
+            149,
+            151,
+            158,
+            160,
+            164,
+            172,
+            182,
+            201,
+            215,
+            217,
+            222,
+            224,
+            253,
+            264,
+            275,
+            282,
+            314
+          ],
+          "cases": 32,
+          "mean": 2.5518887959657746,
+          "ci95": [
+            1.715777415351337,
+            3.3904268639489623
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            8,
+            13,
+            27,
+            43,
+            48,
+            79,
+            91,
+            129,
+            135,
+            138,
+            145,
+            147,
+            188,
+            195,
+            197,
+            207,
+            220,
+            242,
+            255,
+            257,
+            269,
+            274,
+            276,
+            278,
+            287,
+            289,
+            294,
+            299,
+            301,
+            311,
+            320
+          ],
+          "cases": 32,
+          "mean": 2.649107907992918,
+          "ci95": [
+            1.886151687727991,
+            3.4918839966932937
+          ]
+        }
+      ],
+      "replicate": {
+        "draw_means": [
+          3.6319076643347525,
+          2.5518887959657746,
+          2.649107907992918
+        ],
+        "minimum": 2.5518887959657746,
+        "maximum": 3.6319076643347525,
+        "median": 2.649107907992918,
+        "widest_low_cells": 1.715777415351337,
+        "widest_high_cells": 4.460819116368817,
+        "pooled": {
+          "cases": 96,
+          "mean": 2.944301456097815,
+          "ci95": [
+            2.495581836963254,
+            3.4447879307777542
+          ]
+        }
+      },
+      "artifact": "docs/exp001-corner-probe.json",
+      "figure": "aggregate.corner_mean",
+      "reading": "learned corner probe on held-out clients",
+      "reproduced": 3.032106574626662,
+      "reproduction_difference_cells": 5.651585865962261e-10,
+      "population": {
+        "cases": 326,
+        "corners": 2608,
+        "seeds": [
+          "20261026",
+          "20261027"
+        ]
+      },
+      "draw_cannot_reach_bar": true
+    },
+    {
+      "name": "exp001b",
+      "published": 2.332689122934471,
+      "full_population": {
+        "cases": 326,
+        "mean": 2.332689132414193,
+        "ci95": [
+          2.1112279445831983,
+          2.5574579836325526
+        ]
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "seed": 20261026,
+          "indices": [
+            4,
+            27,
+            45,
+            58,
+            66,
+            68,
+            98,
+            105,
+            111,
+            116,
+            138,
+            157,
+            165,
+            169,
+            174,
+            181,
+            190,
+            191,
+            198,
+            200,
+            205,
+            207,
+            209,
+            221,
+            248,
+            254,
+            255,
+            268,
+            277,
+            297,
+            311,
+            317
+          ],
+          "cases": 32,
+          "mean": 2.774629611781077,
+          "ci95": [
+            2.063007254834462,
+            3.4966454321338416
+          ]
+        },
+        {
+          "draw": 1,
+          "seed": 20365755,
+          "indices": [
+            18,
+            20,
+            21,
+            22,
+            37,
+            56,
+            68,
+            81,
+            89,
+            100,
+            112,
+            117,
+            137,
+            145,
+            146,
+            149,
+            151,
+            158,
+            160,
+            164,
+            172,
+            182,
+            201,
+            215,
+            217,
+            222,
+            224,
+            253,
+            264,
+            275,
+            282,
+            314
+          ],
+          "cases": 32,
+          "mean": 2.1035533820813934,
+          "ci95": [
+            1.4240148877919598,
+            2.812899118273164
+          ]
+        },
+        {
+          "draw": 2,
+          "seed": 20470484,
+          "indices": [
+            0,
+            8,
+            13,
+            27,
+            43,
+            48,
+            79,
+            91,
+            129,
+            135,
+            138,
+            145,
+            147,
+            188,
+            195,
+            197,
+            207,
+            220,
+            242,
+            255,
+            257,
+            269,
+            274,
+            276,
+            278,
+            287,
+            289,
+            294,
+            299,
+            301,
+            311,
+            320
+          ],
+          "cases": 32,
+          "mean": 2.120921117105797,
+          "ci95": [
+            1.4765186692775234,
+            2.808457896920316
+          ]
+        }
+      ],
+      "replicate": {
+        "draw_means": [
+          2.774629611781077,
+          2.1035533820813934,
+          2.120921117105797
+        ],
+        "minimum": 2.1035533820813934,
+        "maximum": 2.774629611781077,
+        "median": 2.120921117105797,
+        "widest_low_cells": 1.4240148877919598,
+        "widest_high_cells": 3.4966454321338416,
+        "pooled": {
+          "cases": 96,
+          "mean": 2.333034703656089,
+          "ci95": [
+            1.9467651239044905,
+            2.7535157016844933
+          ]
+        }
+      },
+      "artifact": "docs/exp001b-render-compare.json",
+      "figure": "aggregate.4.corner_mean",
+      "reading": "canonical-frame residual refinement, final iteration",
+      "reproduced": 2.332689132414193,
+      "reproduction_difference_cells": 9.479722340444141e-09,
+      "population": {
+        "cases": 326,
+        "corners": 2608,
+        "seeds": [
+          "20261026",
+          "20261027"
+        ]
+      },
+      "draw_cannot_reach_bar": true
+    }
+  ],
+  "verdict": {
+    "rule": "report only when every published figure is reproduced from the committed per-case bytes within the declared tolerance; the block is a measurement of the draw design, not a new threshold",
+    "reproduced": true,
+    "draw_cannot_reach_bar": true,
+    "reason": "the published figures reproduce; no thirty-two-case draw's interval reaches the 0.25-cell bar, so the verdict is not draw-dependent"
+  },
+  "sources": {
+    "scripts/registration_replicate.py": "c2c6ab067d696dd8b238747eed86194edb7178bf8089bbf2adcf716f9869576f",
+    "scripts/exp001_aggregate.py": "e5aab2a03dc9006d3d9e2f3b92adc3e8ce44e7e9a8d0a147c9137389f2e050f5",
+    "scripts/exp001b_aggregate.py": "6e77db3099a04e5302f3cdd7fde5404353f0e4eddf50a125ff3019ba6432b111"
+  },
+  "elapsed_seconds": 0.238,
+  "tree": {
+    "head": "213417b6f3bbbf19aacc7522f15cdbb96c0b0513",
+    "expect_head": null,
+    "dirty": false,
+    "tracked_files": 4383
+  }
+}
