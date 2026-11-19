@@ -1,0 +1,45 @@
+{
+  "format": "corpus-drift-pin/1",
+  "policy": "a routine check recomputes this pin on every checkout: any change to the generation or audit source it names, to the committed artifact's bytes, or to the declared probe's pixels and labels fails tests/test_corpus_drift.py until the gate is re-run",
+  "audit": {
+    "artifact": "docs/corpus-v3-audit.json",
+    "sha256": "60395fd05bfb623f178c51a4821d870c8c35f3047dfdabe605bd3c3260b6b8e4",
+    "verdict": "corpus-valid",
+    "cases": 864,
+    "groups": 96,
+    "seed": 20261026,
+    "splits": [
+      "training",
+      "development",
+      "audit"
+    ],
+    "source_report": "runs/corpus-audit-v3-r7.json",
+    "source_report_sha256": "03ba7b6552d56a063bed2ba2370ed16f809150e2d0998961b15f930632d3db62"
+  },
+  "probe": {
+    "groups": 8,
+    "views": 3,
+    "splits": [
+      "training",
+      "development",
+      "audit"
+    ],
+    "capture_side": 512,
+    "cases": 72,
+    "sha256": "31b9f7701a548cf03bb3c07ac951afed75dcae84c390cccc0975a37a6502ec78"
+  },
+  "sources": {
+    "scripts/corpus_audit.py": "c11a72143813dde22fba1d60f176885965ccd994631728da151e15debdf9dda0",
+    "scripts/m2_stream_v3.py": "7ad1287d2bf7d70d8cc6f8984d20a39cf3d2d9efd35e2c4eb9234097431e6cc0",
+    "src/tetris_vision/clients.py": "9600bda00c1fc5a1fc414163bfe4fa22f2603a5dcff9f20b9f5021fb29f3d387",
+    "src/tetris_vision/corpus_validity.py": "aee024fc5cc3b26cff90323aad60c5a39b552fada0bd3c0b63e52785685ed2e6",
+    "src/tetris_vision/holdout.py": "13e783b55a0129dd1f5347d72a4aa922ef5a0c9a0f40ec7d4a0df930221c181b",
+    "src/tetris_vision/layout.py": "12fcfbccfe06f072168c04deceea2722ac401aae480440ca16f2e730db34f718",
+    "src/tetris_vision/observe.py": "78d37aed039911e33c25d5d69da4d831a44097c074dd4ca9b87979bc8b62e6c4",
+    "src/tetris_vision/play.py": "8dee56c906b857da15f1333f04a307c09fcc489d5ebc92142c62dae5e83ef29a",
+    "src/tetris_vision/render.py": "83a6030fbf54793d121746240a8b371336f652a851335172c0bef8b940b91983",
+    "src/tetris_vision/render_v3.py": "0612bf4cf273916778473e1102968fc96aabe3f437cef8727125575d4f87fbd7",
+    "src/tetris_vision/shapes.py": "1136fd9970638996680e9815e1b60ceed76e5371583c71802beea0e9f650bbb0",
+    "src/tetris_vision/state.py": "c67513edfa023562fc7b1c77e3ce73ef5ebf49e99465e8f8906ac69811161190"
+  }
+}
