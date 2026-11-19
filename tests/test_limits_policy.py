@@ -51,8 +51,15 @@ class EngineLimitTests(unittest.TestCase):
 class StatedOnceTests(unittest.TestCase):
     def test_the_policy_page_states_the_numbers(self):
         text = POLICY_PAGE.read_text(encoding="utf-8")
-        for figure in ("min(physical/3, 8 GiB)", "6 h", "--threads", "--gpu-mib"):
+        for figure in ("min(physical/3, 8 GiB)", "6 h", "--threads", "--gpu-mib",
+                       "min(2 GiB, physical/8)", "90%", "Heavy jobs in flight"):
             self.assertIn(figure, text, figure)
+
+    def test_the_frozen_source_rule_is_a_stated_guideline(self):
+        # The re-issue procedure was practised twice (V-217, V-219) before it was written down.
+        text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("re-issue the evidence as a new revision", text)
+        self.assertIn("never hand-edit a digest", text)
 
     def test_every_other_page_defers_to_the_policy_page(self):
         for name in DEFERRING_PAGES:
