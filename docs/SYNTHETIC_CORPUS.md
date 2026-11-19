@@ -171,6 +171,11 @@ config**:
 - **real captures**: never a training or selection population; used for unsupervised adaptation
   and plausibility review only.
 
+Board-, archetype- and resolution-level holdouts are declared in
+[HOLDOUT_DESIGN.md](HOLDOUT_DESIGN.md) as the opt-in `holdout-v1` split policy. v3 itself holds
+out clients only; the resolution axis is measured there as unavailable on the committed pool, and
+section 5 of that page says what would close it.
+
 A model number is reported twice: on the training mix and on the held-out clients. A claim that
 does not survive the second is a training-fit diagnostic.
 

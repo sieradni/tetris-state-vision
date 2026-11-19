@@ -1,5 +1,34 @@
 # Contributor handoff — 2026-11-19
 
+## The holdout axes are declared, and one of them is measurably absent (2026-11-19)
+
+Step 1a of [PLAN.md](PLAN.md) was prose - "hold out boards, archetypes and resolutions". It is now
+a declaration an audit can enumerate and a sampler can consume, and the enumeration found one axis
+the committed pool cannot supply.
+
+- **Declaration:** [HOLDOUT_DESIGN.md](HOLDOUT_DESIGN.md) and `src/tetris_vision/holdout.py`.
+  Board blocks partition the `4,096` groups (`3,072` / `768` / `256`); development reserves
+  `four_wide` and `tower`, audit reserves `parity` and `tspin`, and training plays the other ten.
+  Neither axis shares a group or an archetype across splits, and `holdout.leakage` reads that from
+  the sampler's own output rather than from its source.
+- **Resolution is unheld, and that is the finding.** The training clients span `10`-`32` px
+  contiguously and every admitted development client sits inside it (`10`-`18` px), so no admitted
+  case is rendered at a cell size the training mix cannot produce. The axis is reported `unheld`
+  rather than counted; Step 1b must supply an admitted client below `10` px or above `32` px.
+- **The v3 corpus does not move.** The policy is `holdout_policy="holdout-v1"`, opt-in;
+  `sample_case_v3` defaults to `v3`, keeps the historical shared index and adds no record key, so
+  every existing receipt's corpus is unchanged. `m2_curriculum` threads the policy and reads it
+  back from the record, so a policy recipe replays to the same pixels and state.
+- **The costs are in the design, not hidden:** training keeps `75%` of the group space (`9,216`
+  cases) and `10` of `14` archetypes, which is below Step 1b's `20,000`-case target - reaching it
+  needs `6,667` training groups, so the group space must be extended by 1b rather than by a policy
+  edit.
+- **Gate receipt:** `runs/full-suite-r44-job.json` - the run this entry is gated by, launched on
+  the clean tree that carries it. The `r43` receipt stays as the historical record of the gate at
+  `f040941`; `runs/full-suite-r41-head.json` remains the earlier superseded record.
+- **Still the owner's call:** corpus-v4 admission (now with a named requirement: a held-out
+  resolution band), the `0 -> 2.5`-cell pricing curve and the three-seed GPU re-baseline.
+
 ## The plan is the sequence now, and the ceiling says proceed (2026-11-19)
 
 The programme had directions, gates and a policy, but no governing statement of *which* question is
@@ -27,7 +56,8 @@ was measured in the same pass.
 - **The corpus gate is green.** `corpus_audit` reports `corpus-valid` with no defects
   (`runs/corpus-gate-r1-job.json` at `e16058c`, re-run at the head carrying this entry as
   `runs/corpus-gate-r2-job.json`), so no model number upstream is void while this lands.
-- **The milestone gate proves itself now.** **Gate receipt:** `runs/full-suite-r43-job.json`.
+- **The milestone gate proves itself now.** Gate: `runs/full-suite-r43-job.json` (superseded as
+  the cited gate by `r44`, above).
   Every receipt the runner writes carries `git_head` and `git_dirty`, taken from the launch
   directory, so a run at a commit names that commit by construction instead of by a hand-written
   sidecar. `tests/test_plan_contract.py` requires any gate citation in this page or in PLAN.md to

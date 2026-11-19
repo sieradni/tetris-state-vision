@@ -42,8 +42,12 @@ Each step is one question. Do not start a step's spend before its predecessor's 
 - **0c** receipts that name their own head - **done**: the ceiling receipt carries its `tree.head`,
   the runner now writes `git_head` and `git_dirty` into every job receipt, and a state-document gate
   citation is refused unless the receipt it names agrees with it.
-- **1a** the held-out-client design: hold out boards, archetypes and resolutions, not only scene
-  seeds.
+- **1a** the held-out-client design - **declared and enumerated** in
+  [HOLDOUT_DESIGN.md](HOLDOUT_DESIGN.md): board and archetype holdouts are held and pinned by
+  `tests/test_holdout_design.py`, while the resolution axis is declared and **unheld** on the
+  committed pool (training spans `10`-`32` px), so 1b must supply an admitted client outside that
+  band before a resolution-transfer claim exists. The policy is opt-in (`holdout-v1`); the v3
+  default is unchanged, so no existing receipt moves.
 - **1b** corpus v4: continuous photometric axes, at least `20,000` training cases and `20`
   appearance families, still procedural, still `corpus-valid`.
 - **1c** the corpus gate run as routine work rather than a milestone surprise.

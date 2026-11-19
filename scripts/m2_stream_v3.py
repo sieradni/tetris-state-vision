@@ -11,6 +11,7 @@ import hashlib
 import struct
 
 from tetris_vision.clients import sample_client
+from tetris_vision.holdout import V3, archetype_for, local_group, validate_policy
 from tetris_vision.play import simulate
 from tetris_vision.render_v3 import render_case
 
@@ -49,30 +50,37 @@ def _square_capture(image, state, side=512):
 
 
 def sample_case_v3(group_index, view, split, seed, *, profile_square=False,
-                   final_capture=False, max_side=512, queue_length=5):
+                   final_capture=False, max_side=512, queue_length=5,
+                   holdout_policy=V3):
     if (type(group_index) is not int or not 0 <= group_index < 4096 or
             type(view) is not int or view not in (0, 1, 2)):
         raise ValueError("group 0..4095 and view 0/1/2 required")
     if split not in SPLIT_OFFSET:
         raise ValueError("explicit corpus v3 split required")
+    validate_policy(holdout_policy)
     if type(seed) is not int or not 0 <= seed <= 2**31 - 1:
         raise ValueError("finite seed required")
     if type(profile_square) is not bool or type(final_capture) is not bool:
         raise ValueError("explicit resource and capture policy required")
     if type(max_side) is not int or not 64 <= max_side <= 1536:
         raise ValueError("model capture side must be 64..1536")
+    # The holdout policy indexes the generator split-locally: a split may only draw groups
+    # inside its own board block, so no group (and therefore no board) is shared. The v3 policy
+    # keeps the historical shared index so existing receipts stay reproducible.
+    index = group_index if holdout_policy == V3 else local_group(split, group_index)
     scene_seed = seed + group_index + SPLIT_OFFSET[split]
-    client = sample_client(group_index, view, split)
-    archetype = _archetype(group_index, view)
+    client = sample_client(index, view, split)
+    archetype = (_archetype(group_index, view) if holdout_policy == V3
+                 else archetype_for(split, ARCHETYPE_ORDER, group_index, view))
     # Panel layout is a generator axis, not a client constant: every flow x side combination
     # and several queue lengths are reachable. Development keeps the held-out client's own
     # layout so the holdout is a genuinely different generator config.
-    variant = (group_index + view) % 12
+    variant = (index + view) % 12
     if split != "development":
         client = replace(client,
                          queue_flow=("vertical", "horizontal", "wrapped")[variant % 3],
                          queue_side=("left", "right", "top", "bottom")[variant // 3])
-    queue_length = (0, 1, 2, 3, 5)[(group_index * 2 + view) % 5]
+    queue_length = (0, 1, 2, 3, 5)[(index * 2 + view) % 5]
     world = simulate(scene_seed * 3 + view + len(archetype), archetype, queue_length=queue_length)
     rendered = render_case(world, client, scene_seed ^ 0x5EED, queue_length=queue_length)
     image, state = rendered.image, rendered.state
@@ -122,6 +130,8 @@ def sample_case_v3(group_index, view, split, seed, *, profile_square=False,
         "policy": ("corpus-v3: play simulator (7-bag, hold, clears, garbage, T-spin, combo), "
                    "client zoo with per-cell identifiability; no human annotation."),
     }
+    if holdout_policy != V3:
+        record["holdout_policy"] = holdout_policy
     if final_capture:
         record.update(final_capture=True, capture_max_side=max_side,
                       policy=record["policy"] + " Resized to the model capture side.")
