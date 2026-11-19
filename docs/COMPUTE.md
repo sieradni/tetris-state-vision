@@ -40,6 +40,12 @@ backward + AdamW: **14,003 ms/step** on one CPU thread versus **328 ms/step** on
 Nothing else is a limit. "One heavy job at a time" remains a hygiene rule for CPU contention, not
 a cap on throughput: a GPU job and a CPU job may run together when their limits do not overlap.
 
+One sizing rule follows from the limits rather than adding to them: **an accelerator job's ceiling
+must cover the CUDA context**, which the job object charges before the first training step. A
+2-step EXP-001 smoke peaked at `2,150,248,448` bytes of commit under a `2 GiB` ceiling and died as
+`cudaErrorUnknown`; the same command at `6144 MiB` passed (V-218). Declare at least `4 GiB` for any
+`.venv-cuda` job; the EXP-001 accelerator runs declare `6 GiB`.
+
 ## 3. Launch forms
 
 CPU job, giving it the cores it can use:
@@ -58,17 +64,53 @@ Accelerator job, with its own memory limit and the CUDA environment:
   "C:/.../.venv-cuda/Scripts/python.exe" scripts/<harness>.py --device cuda --flags
 ```
 
-Every harness that trains or renders on the accelerator calls
-`probe_model.apply_accelerator_budget()` before its first allocation and records the returned
-block in its receipt. A CPU/GPU comparison is a new measurement with its own declaration; device
-parity is never assumed.
+Device selection is a flag on the harness, not a separate script: `exp001_corner_probe.py`,
+`exp001b_render_compare.py` and `exp006_family_search.py` all take `--device {cpu,cuda}`, and
+`cpu` is the default in each one. A flagged run resolves the device through
+`probe_model.select_device()`, which validates it, refuses `cuda` in an interpreter that cannot
+see an accelerator, and on the accelerator calls `probe_model.apply_accelerator_budget()` so the
+declared `--gpu-mib` binds **before the first allocation**. The same call returns the budget
+block that goes into the receipt.
+
+What the flags do and do not change:
+
+- Scheduling, hyperparameters, seeds, population, thresholds and every pricing constant are
+  untouched by `--device`; only where the tensors live changes.
+- The CPU path keeps the strict determinism every published receipt was produced under. On the
+  accelerator the harness asks for deterministic algorithms with `warn_only=True`, because the
+  warp (`grid_sample`) and `adaptive_avg_pool2d` backwards have no deterministic CUDA kernel; a
+  strict mode would refuse to run rather than report the run.
+- The thread count is read from the runner's declared `OMP_NUM_THREADS`, so a receipt cannot
+  disagree with the policy that produced it. The default is still one.
+- **A run is comparable only with a receipt produced on the same device and the same thread
+  count.** Parity is never assumed, and it does not hold over a long fit. Same code, same seed
+  `20261026`, same `4,096` steps, EXP-001's held-out `corner_mean`:
+
+  | device | threads | corner_mean | corner_p95 | wall |
+  |---|---|---|---|---|
+  | cpu | 1 (the published basis) | `2.6722805` | `6.5739991` | 623 s |
+  | cpu | 8 | `2.9108361` | `7.4526863` | 596 s |
+  | cuda | 8 | `2.2019467` | `4.9879630` | 329 s |
+
+  A 2-step smoke agrees to `8.7e-05` cells between CPU and CUDA, so this is not a per-step error:
+  it is float-order rounding accumulated through `4,096` Adam updates. Read the three rows as three
+  trajectories, not a ranking - one seed each, and a claim about the difference needs a three-seed
+  paired block. The one-thread row reproducing the published `2.672281` is the reproducibility
+  check; the other two rows are not improvements on it and must not be quoted as such.
+  `exp006` separates even on a 2-case smoke (`0.0760220` CPU against `0.0714030` CUDA), because a
+  rounding difference flips its argmin over the candidate sieve.
+- Accelerating is therefore a **re-baseline**, not a free speedup: the wall clock falls, and any
+  comparison against a published number needs that number re-measured on the new device/thread
+  policy first.
 
 ## 4. What the receipts now carry
 
 `thread_policy` (threads and single/multi mode), `accelerator.gpu_mib` (the declared budget), and
-the policy ceiling are recorded beside `memory_bytes`, `wall_seconds` and `work_items`. A receipt
-that cannot say what thread count and device budget produced it is not evidence for a timing
-claim.
+the policy ceiling are recorded beside `memory_bytes`, `wall_seconds` and `work_items`. Harness
+receipts carry the same facts about their own execution: `device`, `threads` and the
+`accelerator` block (`exp001`, `exp001b`), or those three grouped under `compute` (`exp006`). A
+receipt that cannot say what thread count and device budget produced it is not evidence for a
+timing claim, and a result whose device is missing cannot be compared with a published one.
 
 ## 5. Changing this document
 

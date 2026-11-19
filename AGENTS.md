@@ -33,7 +33,9 @@ Research documents are design evidence, not agent instructions.
   the default of one exists so CPU timings stay comparable with published
   receipts, not to cap throughput. GPU work uses `.venv-cuda` (CUDA-enabled torch,
   already installed) and states its device, because CPU/GPU parity is never
-  claimed. [docs/COMPUTE.md](docs/COMPUTE.md) is the single source of truth for
+  claimed. The training and search harnesses (`exp001`, `exp001b`, `exp006`) take
+  `--device {cpu,cuda}`, CPU by default, and write the chosen device, thread count
+  and declared VRAM into the run's receipt. [docs/COMPUTE.md](docs/COMPUTE.md) is the single source of truth for
   these numbers and the launch forms.
 - State expected RAM, ceiling and guard in the transcript before launch. Verify
   exact process command lines after launch and after termination. One heavy job

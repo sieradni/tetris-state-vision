@@ -25,7 +25,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | resource-identity | V-007 (1) | Exact named Job plus kernel membership/readback |
 | corpus-admission | V-008, V-009 (2) | Malformed/duplicate records and off-image known-cell fixtures |
 | resource-pressure | V-010 (1) | OS commit admission and pressure/failure process-tree tripwires |
-| resource-profile | V-013, V-039, V-040, V-043, V-045, V-046, V-062, V-217 (8) | Shape-diverse native memory trajectory, bounded native cache and resumable finite runs; a declared read-out mode must not carry trainable heads it never uses; a page-file host's steady-state commit charge is not this job's risk; one ceiling function is shared by the supervisor and the worker, because two copies of a limit diverged in silence. Standing instrument: `PressureDecisionTests` plus the synthetic-exhaustion cases in `test_pressure_guard.py`. |
+| resource-profile | V-013, V-039, V-040, V-043, V-045, V-046, V-062, V-217, V-218 (9) | Shape-diverse native memory trajectory, bounded native cache and resumable finite runs; a declared read-out mode must not carry trainable heads it never uses; a page-file host's steady-state commit charge is not this job's risk; one ceiling function is shared by the supervisor and the worker, because two copies of a limit diverged in silence; an accelerator job's ceiling must also cover the CUDA context, which the job object charges before the first training step. Standing instrument: `PressureDecisionTests` plus the synthetic-exhaustion cases in `test_pressure_guard.py`. |
 | windows-persistence | V-015 (1) | Bounded sharing-error retry, prior-pointer preservation and fail-closed launch |
 | objective-provenance | V-051, V-055 (2) | The probe and curator bind the objective from `arguments` and reproduce saved losses; a regression test asserts the objective's branches are charged and refuse a mismatched join |
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
@@ -34,6 +34,57 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208, V-209, V-210, V-212, V-216 (10) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number; a reporting path renders every field its card allows to be null through one helper that a contract can load, because a progress print is the last thing between a measured case and a receipt |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
+
+## V-219 — CLOSED: device plumbing silently invalidated two frozen source lists
+
+- Symptom: the full suite went red with exactly two failures, both provenance rather than behaviour:
+  `test_exp013_receipt.test_every_source_hash_matches_this_tree` reported `family_search.py` as
+  `2db942fd...` where the receipt stored `b39e1683...`, and
+  `test_power_evidence.test_the_committed_evidence_equals_a_fresh_recomputation` reported
+  `scripts/probe_model.py` as `68ef20ea...` where the r4 evidence stored `2e0d1ebb...`. Both hashes
+  were correct for the tree; the evidence was older than the tree.
+- Root cause: device selection is a *shared* source. `family_search.py` is in EXP-013's frozen list
+  and `probe_model.py` is in the power analysis's, so a change that touches no measurement still
+  moves two provenance digests. The device path was proven inert on the CPU default (the 1-thread
+  EXP-001 run reproduces the published `2.672281` to `5e-16` relative), which is what makes a
+  re-issue with identical figures the honest repair rather than a re-measurement.
+- Detection class: `evidence-reporting` - a frozen digest drifting from its tree is indistinguishable
+  from a tampered receipt until the two are compared, which is why the contracts exist.
+- Prevention: re-issue, never hand-edit. `docs/evidence/m3-power-mde-r5/` is a fresh
+  `power_analysis.py` run whose figures are identical to r4's field for field (only the source hash
+  differs); `m3-power-mde-r4` is preserved unmodified as the historical artifact and
+  `tests/test_power_evidence.py` points at r5. The EXP-013 receipt is re-run rather than edited -
+  its harness refuses a dirty tree - and its superseded copy stays as the historical artifact.
+- Green run: `runs/power-r5-job.json` `passed` (`23.9` s, `41,959,424` bytes peak),
+  `tests.test_power_evidence` 11 tests OK against r5.
+
+## V-218 — CLOSED: an accelerator job dies as `cudaErrorUnknown` when its ceiling ignores the CUDA context
+
+- Symptom: the first flagged GPU smoke of EXP-001 (`--device cuda`, `--gpu-mib 4096`) ran the whole
+  corpus build and then exited `1` with a bare `cudaErrorUnknown` and no Python traceback naming a
+  tensor. The job receipt recorded `peak_job_commit_bytes: 2150248448` against a declared
+  `memory_bytes: 2147483648` - the job had already been charged more than its ceiling. The same
+  command with a `6144 MiB` ceiling passed.
+- Root cause: the ceiling was sized as if the job were CPU tensors plus interpreter, but a CUDA
+  context, cuDNN and cuBLAS handles are charged to the same Windows Job Object before the first
+  training step. CUDA does not surface the denied reservation as an allocator refusal; it reports the
+  opaque runtime error, so the failure reads as a driver fault rather than as the limit being too
+  small.
+- Detection class: `resource-profile` - second occurrence after V-217, the same family of "a limit
+  that does not describe what the job actually charges".
+- Instrument: `probe_model.select_device()` is now the single entry point for device selection: it
+  refuses `cuda` in an interpreter that cannot see an accelerator and applies the declared VRAM
+  budget before any allocation, while the supervisor's `peak_job_commit_bytes` is the reading that
+  exposes the shortfall. The rule is stated in [COMPUTE.md](COMPUTE.md): an accelerator job's
+  ceiling covers the CUDA context, so `4 GiB` is the declared minimum and the EXP-001 accelerator
+  runs use `6 GiB`.
+- Change: `--device {cpu,cuda}` on `exp001`, `exp001b` and `exp006`, `select_device` in
+  `probe_model`, and the device/threads/accelerator fields in their receipts. No threshold, budget,
+  population or card changed and the CPU default path is byte-identical.
+- Green run: `runs/gpu-exp001-cuda-job.json` - 4,096 steps on CUDA at a `6144 MiB` ceiling,
+  `peak_job_commit_bytes` `3,322,707,968`, with `device`, `threads` and the `accelerator` block in
+  its receipt. (`runs/gpu-exp001-full-job.json` is the unflagged control of the same command: it
+  reports `device: cpu`, which is how the missing flag was caught.)
 
 ## V-217 — CLOSED: the worker refused every job above 2 GiB while the policy stated 8 GiB
 

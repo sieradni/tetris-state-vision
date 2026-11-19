@@ -1,5 +1,43 @@
 # Contributor handoff — 2026-11-19
 
+## The accelerator is a flag, not a fork (V-218, 2026-11-19)
+
+The throughput the previous entry measured was reachable only through a hand-written script: the
+three harnesses the campaign actually runs had no way to say "use the GPU". They do now, as
+plumbing rather than a new arm.
+
+- **`--device {cpu,cuda}`, `cpu` by default**, on `exp001_corner_probe.py`,
+  `exp001b_render_compare.py` and `exp006_family_search.py`. `probe_model.select_device()` resolves
+  it, refuses `cuda` where no accelerator is visible, and binds the declared VRAM budget through
+  `apply_accelerator_budget()` before the first allocation. No threshold, population, seed,
+  schedule, budget or card changed, so every published receipt keeps its comparison basis.
+- **Receipts now say which device produced them:** `device`, `threads` and the `accelerator` block
+  (grouped under `compute` in EXP-006's receipt). `family_search.search()` threads the device
+  through its rasters, corners and frame, defaulting to the CPU tensors published runs used.
+- **Determinism is strict on CPU and reported on GPU.** CPU keeps
+  `use_deterministic_algorithms(True)`; the accelerator path asks with `warn_only=True` because the
+  warp's `grid_sample` and `adaptive_avg_pool2d` backwards have no deterministic CUDA kernel.
+- **Parity is measured, never assumed — and it does not survive a long fit.** Same code, seed and
+  `4,096` steps, EXP-001 held-out `corner_mean`: `2.6722805` on one CPU thread, `2.9108361` on
+  eight, `2.2019467` on CUDA. A 2-step smoke agrees to `8.7e-05`, so the spread is float-order
+  rounding accumulated over the optimisation, not a per-step discrepancy; one seed each, so it is
+  three trajectories and not a ranking. The one-thread row reproduces the published `2.672281`,
+  which is the reproducibility check; the accelerator row buys wall clock (`329` s against `623` s)
+  and must not be quoted as an improvement until a three-seed paired block says so. EXP-006
+  separates even on a 2-case smoke (`0.0760220` against `0.0714030`) because its argmin flips.
+  Practical rule: re-baseline on the device and thread count before comparing to a published number.
+- **Frozen evidence re-issued twice** because the plumbing changed two source lists:
+  `docs/evidence/m3-power-mde-r5/` (figures identical to r4, one source hash differs) and
+  `docs/exp013-raster-agreement-r2.json` (identical readings, re-run on the committed tree).
+  `-r4` and `-r1` stay unmodified as historical artifacts.
+- **A GPU job's ceiling must cover the CUDA context** (V-218): a `2 GiB` ceiling died as
+  `cudaErrorUnknown` after committing `2,150,248,448` bytes; `6 GiB` passed. `COMPUTE.md` states
+  `4 GiB` as the declared minimum.
+- **Green:** `runs/gpu-exp001-full-job.json` (4,096 steps on CUDA, `6144 MiB`, `--gpu-mib 4096`,
+  `--threads 8`) and smoke runs of all three harnesses on both devices; full suite re-run after.
+- **Still the user's call:** corpus v4 admission and the `0 -> 2.5`-cell pricing curve. Both are
+  untouched by this change.
+
 ## The compute policy is now one number, and the accelerator is admitted (V-217, 2026-11-19)
 
 The machine was never the limit: 16 cores, 31 GiB RAM and an RTX 4060 with 8 GB were all idle while
