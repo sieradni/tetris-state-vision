@@ -8,8 +8,9 @@ non-empty cases, and nine artifacts `EXP-005`-`EXP-013` decide on it.
 
 - **The block reproduces, then refuses if it cannot.** `scripts/deciding_draw_replicate.py` rereads
   the committed per-case corner errors, reproduces all `24` published means and p95s from those
-  bytes (observed difference `0.0`, declared tolerance `1e-6` cells), and refuses to write
-  otherwise. Run `runs/deciding-draw-replicate-r1-job.json`: `passed`, `git_dirty: false`, head
+  bytes (largest observed difference `4.0e-15` cells, declared tolerance `1e-6`), and refuses to
+  write otherwise. Run `runs/deciding-draw-replicate-r1-job.json`: `passed`, `git_dirty: false`,
+  head
   `a81c55e`, `3.025` s, `45,969,408` B peak.
 - **Three published decisions are bar-fragile.** EXP-010's escape mean `0.183084` carries
   `[0.102426, 0.275426]` against the `0.25` bar; its escape p95 `0.697317` carries

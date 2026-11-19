@@ -21,7 +21,8 @@ for the `32` cases they scored. They commit nothing for the other `269`. So the 
 of the three things row `14` asks for and must name the third:
 
 - **Reproduce.** Every published mean and p95 is recomputed from the committed per-case arrays
-  and must agree within `1e-6` cells; the observed difference is `0.0` for all `24` figures.
+  and must agree within `1e-6` cells; the largest observed difference is `4.0e-15` cells across
+  all `24` figures.
 - **Interval.** Each figure carries a seeded board-level bootstrap interval and three independent
   draws of the measured boards, with client, archetype and split composition per draw.
 - **Not measurable read-only.** A draw of `32` *from the 301* cannot be computed from committed
