@@ -53,7 +53,14 @@ ROTATION_RATE_OF_CENTRE = 0.012
 SCALE_RATE_OF_CENTRE = 0.016
 
 
-def _level_rasters(capture, template, decimation):
+def _place(tensors, device):
+    """The same tensors on ``device``, or unchanged when no device is declared."""
+    if device is None:
+        return tuple(tensors)
+    return tuple(value.to(device) for value in tensors)
+
+
+def _level_rasters(capture, template, decimation, device=None):
     """Every level's sampling points, board mask, filtered template and filtered capture."""
     from PIL import Image
 
@@ -67,12 +74,12 @@ def _level_rasters(capture, template, decimation):
     filtered = torch.nn.functional.avg_pool2d(template, decimation) if decimation > 1 else template
     if decimation == 1:
         pixels, valid = image_pixels(capture)
-        return grid, board, filtered, pixels, valid
+        return _place((grid, board, filtered, pixels, valid), device)
     width, height = capture.size
     small = capture.resize((max(1, width // decimation), max(1, height // decimation)),
                            Image.BOX)
     pixels, valid = image_pixels(small)
-    return grid, board, filtered, pixels, valid
+    return _place((grid, board, filtered, pixels, valid), device)
 
 
 # The search box is tied to the coarse estimate: nothing outside a plausible coarse estimate's
@@ -118,8 +125,8 @@ def corners_from_parameters(centre, rotation, su, sv, dtype=torch.float32):
     while image rows grow downward, so the canonical-to-image map carries that flip and the
     rotation is applied in image space afterwards.
     """
-    canonical = canonical_corners(dtype=dtype)
-    offsets = canonical - torch.tensor(BOARD_CENTRE, dtype=dtype)
+    canonical = canonical_corners(centre.device, dtype)
+    offsets = canonical - torch.tensor(BOARD_CENTRE, dtype=dtype, device=centre.device)
     cos, sin = torch.cos(rotation), torch.sin(rotation)
     rotation_matrix = torch.stack((torch.stack((cos, -sin)), torch.stack((sin, cos))))
     scale = torch.diag(torch.stack((su.to(dtype), -sv.to(dtype))))
@@ -162,28 +169,35 @@ def seeds(centre, rotation, log_scale):
 
 def search(capture, start_corners_px, template, *, levels=LEVELS,
            centre_box=CENTRE_BOX_CELLS, rotation_box=ROTATION_BOX_DEGREES,
-           scale_box_factor=SCALE_BOX_FACTOR, sieve=SIEVE_PORTIONS):
+           scale_box_factor=SCALE_BOX_FACTOR, sieve=SIEVE_PORTIONS, device=None):
     """Minimise the residual over the five-parameter family: seed sieve, then coarse-to-fine.
 
     Returns the winning frame and parameters, the fine-level trace, the sieve's own ranking and
     whether any box bound at the answer, so the optimizer's behaviour is evidence rather than
     folklore.
     """
+    # Device is plumbing: `None` keeps the CPU tensors every published run used, and a declared
+    # device moves the same computation there without changing the schedule, box or objective.
+    selected = None if device is None else torch.device(device)
     pixels, _ = image_pixels(capture)
+    pixels = pixels if selected is None else pixels.to(selected)
     image_size = (capture.size[0], capture.size[1])
-    canonical = canonical_corners(dtype=pixels.dtype)
-    centre0, rotation0, su0, sv0 = implied_parameters(start_corners_px, dtype=torch.float32)
+    canonical = canonical_corners(pixels.device, pixels.dtype)
+    start = torch.as_tensor(start_corners_px).to(pixels.device)
+    centre0, rotation0, su0, sv0 = implied_parameters(start, dtype=torch.float32)
     cell0 = float((su0 + sv0) / 2)
     limit = torch.log(torch.stack((su0, sv0)))
     spread = math.log(scale_box_factor)
-    rasters = {level[0]: _level_rasters(capture, template, level[0]) for level in levels}
+    rasters = {level[0]: _level_rasters(capture, template, level[0], pixels.device)
+               for level in levels}
 
     def residual_at(centre, rotation, log_scale, decimation):
         grid, board, filtered, pixels_d, valid_d = rasters[decimation]
         scales = torch.exp(log_scale)
         quad = corners_from_parameters(centre, rotation, scales[0], scales[1])
         frame = homography_from_quad(canonical, quad / torch.tensor(
-            [float(image_size[0]), float(image_size[1])], dtype=quad.dtype))
+            [float(image_size[0]), float(image_size[1])], dtype=quad.dtype,
+            device=quad.device))
         points = apply_homography(frame, grid.reshape(-1, 2)).reshape(*grid.shape[:2], 2)
         sampling = (2 * points - 1).unsqueeze(0)
         sampled = torch.nn.functional.grid_sample(pixels_d * valid_d, sampling, mode="bilinear",

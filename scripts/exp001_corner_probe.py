@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from probe_model import require_bounded_job  # noqa: E402
+from probe_model import require_bounded_job, select_device  # noqa: E402
 from tetris_vision.clients import sample_client  # noqa: E402
 from m2_stream_v3 import sample_case_v3  # noqa: E402
 
@@ -286,7 +286,7 @@ def _load_training(torch, config, capture_side, rows, prepare_image):
     return items
 
 
-def _evaluate(torch, model, population, capture_side, prepare_image, limit=0):
+def _evaluate(torch, model, population, capture_side, prepare_image, limit=0, device=None):
     cases = []
     model.eval()
     with torch.no_grad():
@@ -300,7 +300,8 @@ def _evaluate(torch, model, population, capture_side, prepare_image, limit=0):
             prepared = prepare_image(case.frame.image, max_side=capture_side)
             if list(prepared.padded_size) != row["padded_size"]:
                 raise RuntimeError("evaluation padded size differs from metadata")
-            prediction = model(prepared.pixels[None], prepared.valid[None])[0].cpu()
+            prediction = model(prepared.pixels[None].to(device),
+                               prepared.valid[None].to(device))[0].cpu()
             target = torch.tensor(row["target_corners_px"], dtype=torch.float32)
             prediction_pixels = prediction * torch.tensor(
                 [row["padded_size"][0], row["padded_size"][1]], dtype=torch.float32)
@@ -345,9 +346,16 @@ def _run(args):
     from tetris_vision.model import ModelConfig
     from tetris_vision.preprocess import prepare_image
 
-    torch.set_num_threads(1)
+    # The thread count is the runner's declared `--threads`, so a receipt's timing claim and the
+    # policy that produced it cannot disagree. The default of one is unchanged.
+    threads = int(os.environ.get("OMP_NUM_THREADS", "1"))
+    torch.set_num_threads(threads)
     torch.set_num_interop_threads(1)
-    torch.use_deterministic_algorithms(True)
+    # CPU keeps the strict determinism every published receipt was produced under. The accelerator
+    # path warns instead: grid/photometric kernels have no deterministic backward, and strict mode
+    # would refuse the run rather than report it.
+    torch.use_deterministic_algorithms(True, warn_only=args.device != "cpu")
+    device, accelerator = select_device(args.device, torch)
     torch.manual_seed(args.seed)
     started = time.monotonic()
     started_wall = time.time()
@@ -370,7 +378,7 @@ def _run(args):
         corner_counts += item["visible"][:, None]
     bias = corner_sums / corner_counts.clamp_min(1)
     bias = torch.where(corner_counts > 0, bias, torch.full_like(bias, .5))
-    model = _build_model(torch, ModelConfig.pilot(), bias)
+    model = _build_model(torch, ModelConfig.pilot(), bias).to(device)
     parameters = sum(parameter.numel() for parameter in model.parameters())
     encoder_parameters = sum(parameter.numel() for parameter in model.encoder.parameters())
     initial_path = args.output / "initial-weights.pt"
@@ -387,14 +395,16 @@ def _run(args):
             if (step - 1) % len(order) == 0:
                 rng.shuffle(order)
             item = train_items[order[(step - 1) % len(order)]]
-            pixels = item["pixels"].float()[None]
-            valid = item["valid"][None]
+            pixels = item["pixels"].float()[None].to(device)
+            valid = item["valid"][None].to(device)
+            target = item["target"][None].to(device)
+            visible = item["visible"][None].to(device)
             prediction = model(pixels, valid)
             scale = torch.tensor([item["padded"][0], item["padded"][1]],
-                                 dtype=torch.float32)
+                                 dtype=torch.float32, device=device)
             errors = torch.linalg.vector_norm(
-                (prediction - item["target"][None]) * scale, dim=-1) / item["cell"]
-            loss = (errors * item["visible"][None]).sum() / item["visible"].sum().clamp_min(1)
+                (prediction - target) * scale, dim=-1) / item["cell"]
+            loss = (errors * visible).sum() / visible.sum().clamp_min(1)
             if not bool(torch.isfinite(loss)):
                 raise RuntimeError(f"nonfinite loss at step {step}")
             optimizer.zero_grad(set_to_none=True)
@@ -419,7 +429,7 @@ def _run(args):
     cases = []
     if completed == args.steps:
         cases = _evaluate(torch, model, scored, args.capture_side, prepare_image,
-                          args.eval_limit)
+                          args.eval_limit, device=device)
     metrics = summarize([case["corner_errors_cells"] for case in cases]) if cases else None
     if args.eval_limit or args.steps != 4096:
         status = "diagnostic" if completed == args.steps else "wall_partial"
@@ -442,6 +452,9 @@ def _run(args):
         "source_sha256": _sha256(Path(__file__).resolve()),
         "supervisor_sha256": os.environ.get("TETRIS_VISION_SUPERVISOR_SHA256"),
         "job_ceiling_bytes": ceiling,
+        "device": str(device),
+        "threads": torch.get_num_threads(),
+        "accelerator": accelerator,
         "capture_side": args.capture_side,
         "p1_seed": P1_SEED,
         "model": {
@@ -534,6 +547,8 @@ def main():
     parser.add_argument("--capture-side", type=int, default=CAPTURE_SIDE)
     parser.add_argument("--eval-limit", type=int, default=0)
     parser.add_argument("--wall-seconds", type=float, default=3300)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu",
+                        help="torch device; cpu is the published default (docs/COMPUTE.md)")
     args = parser.parse_args()
     if not 1 <= args.steps <= 4096:
         parser.error("steps 1..4096 required")

@@ -81,6 +81,30 @@ def apply_accelerator_budget(torch_module=None):
             "limit_bytes": limit, "declared_mib": reported["declared_mib"]}
 
 
+def select_device(requested="cpu", torch_module=None):
+    """Resolve a harness's ``--device`` to a torch device and bind its VRAM budget.
+
+    Device selection is plumbing, never a research default: ``cpu`` keeps every published
+    receipt comparable, and asking for ``cuda`` goes through the same accelerator budget the
+    bounded runner declares, before the first allocation. The returned block belongs in the
+    run's receipt so a result can say which device produced it.
+    """
+    name = (requested or "cpu").strip().lower()
+    if name not in {"cpu", "cuda"}:
+        raise ValueError(f"device must be 'cpu' or 'cuda', not {requested!r}")
+    torch = torch_module
+    if torch is None:
+        import torch as loaded
+        torch = loaded
+    if name == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("cuda requested but this interpreter cannot see an accelerator; "
+                           "use .venv-cuda (see docs/COMPUTE.md)")
+    report = (apply_accelerator_budget(torch) if name == "cuda" else
+              {"available": False, "device": None, "total_bytes": None, "limit_bytes": None,
+               "declared_mib": int(os.environ.get("TETRIS_VISION_GPU_MIB", "0"))})
+    return torch.device(name), report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)

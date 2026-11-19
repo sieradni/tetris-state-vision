@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import torch  # noqa: E402
 
-from probe_model import require_bounded_job  # noqa: E402
+from probe_model import require_bounded_job, select_device  # noqa: E402
 from exp001_corner_probe import CAPTURE_SIDE, P1_SEED  # noqa: E402
 from exp003_oracle_recovery import (_case_client, _percentile, _population,  # noqa: E402
                                     _render_seed, draw_indices)
@@ -180,7 +180,7 @@ def _summarize(cases):
     }
 
 
-def _run_case(item):
+def _run_case(item, device=None):
     from tetris_vision.family_search import in_family, search
     from tetris_vision.play import simulate
     from tetris_vision.quad_refine import corner_errors_cells, frame_from_cells, start_cells, warp
@@ -215,11 +215,11 @@ def _run_case(item):
     image_size = (width, height)
 
     started = time.perf_counter()
-    result = search(case.frame.image, start_px, template)
+    result = search(case.frame.image, start_px, template, device=device)
     latency = time.perf_counter() - started
 
     blind_template = template.mean(dim=(2, 3), keepdim=True).expand_as(template).contiguous()
-    blind = search(case.frame.image, start_px, blind_template)
+    blind = search(case.frame.image, start_px, blind_template, device=device)
 
     return {
         "sample_id": record["sample_id"],
@@ -236,9 +236,11 @@ def _run_case(item):
         "start_errors_cells": [round(value, 10) for value in
                                corner_errors_cells(start_frame, base, effective, image_size)],
         "final_errors_cells": [round(value, 10) for value in
-                               corner_errors_cells(result["frame"], base, effective, image_size)],
+                               corner_errors_cells(result["frame"].cpu(), base, effective,
+                                                   image_size)],
         "control_errors_cells": [round(value, 10) for value in
-                                 corner_errors_cells(blind["frame"], base, effective, image_size)],
+                                 corner_errors_cells(blind["frame"].cpu(), base, effective,
+                                                     image_size)],
         "truth_residual": round(residual(warp(case.frame.image, base), template), 12),
         "start_residual": round(residual(warp(case.frame.image, start_frame), template), 12),
         "final_residual": round(result["residual"], 12),
@@ -255,6 +257,7 @@ def _run_case(item):
 
 def _run(args):
     ceiling = require_bounded_job()
+    device, accelerator = select_device(args.device, torch)
     started = time.monotonic()
     frozen = sources()
     population, empty, failures, skipped = _population(args.seed, args.capture_side)
@@ -263,7 +266,7 @@ def _run(args):
     print(f"population: {len(population)} visible non-empty, draw {len(drawn)}", flush=True)
     cases = []
     for order, item in enumerate(drawn):
-        case = _run_case(item)
+        case = _run_case(item, device)
         cases.append(case)
         print(f"[{order + 1:02d}/{len(drawn)}] {case['sample_id']:<46} "
               f"start={statistics.fmean(case['start_errors_cells']):.3f} "
@@ -310,6 +313,8 @@ def _run(args):
         "verdict": verdict(summary),
         "cases": cases,
         "sources": frozen,
+        "compute": {"device": str(device), "threads": torch.get_num_threads(),
+                    "accelerator": accelerator},
         "bounded_job": {
             "memory_ceiling_bytes": ceiling,
             "wall_ceiling_seconds": args.wall_seconds,
@@ -357,6 +362,8 @@ def main():
     parser.add_argument("--capture-side", type=int, default=CAPTURE_SIDE)
     parser.add_argument("--cases", type=int, default=DRAW_CASES)
     parser.add_argument("--wall-seconds", type=float, default=1500.0)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu",
+                        help="torch device; cpu is the published default (docs/COMPUTE.md)")
     _run(parser.parse_args())
 
 

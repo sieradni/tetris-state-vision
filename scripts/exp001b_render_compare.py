@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from probe_model import require_bounded_job  # noqa: E402
+from probe_model import require_bounded_job, select_device  # noqa: E402
 from exp001_corner_probe import (  # noqa: E402
     CAPTURE_SIDE, CORNER_TOLERANCE_CELLS, P1_GROUPS, P1_SCORED, P1_SEED, P1_TOTAL,
     P95_TOLERANCE_CELLS, REFERENCES, TRAIN_CASES, TRAIN_GROUPS, TRAIN_SEED,
@@ -129,7 +129,7 @@ def verdict(final, coarse):
     }
 
 
-def _evaluate(torch, model, population, capture_side, prepare_image, limit=0):
+def _evaluate(torch, model, population, capture_side, prepare_image, limit=0, device=None):
     cases = []
     model.eval()
     with torch.no_grad():
@@ -143,7 +143,7 @@ def _evaluate(torch, model, population, capture_side, prepare_image, limit=0):
             prepared = prepare_image(case.frame.image, max_side=capture_side)
             if list(prepared.padded_size) != row["padded_size"]:
                 raise RuntimeError("evaluation padded size differs from metadata")
-            result = model(prepared.pixels[None], prepared.valid[None])
+            result = model(prepared.pixels[None].to(device), prepared.valid[None].to(device))
             scale = torch.tensor([row["padded_size"][0], row["padded_size"][1]],
                                  dtype=torch.float32)
             target = torch.tensor(row["target_corners_px"], dtype=torch.float32)
@@ -182,9 +182,14 @@ def _run(args):
                                       REFINE_LIMIT_CELLS, CanonicalRefiner,
                                       canonical_shape)
 
-    torch.set_num_threads(1)
+    # Declared threads come from the runner; the default of one keeps every published receipt
+    # comparable. The accelerator path warns rather than refusing on the non-deterministic
+    # grid-sample backward that the canonical warp needs.
+    threads = int(os.environ.get("OMP_NUM_THREADS", "1"))
+    torch.set_num_threads(threads)
     torch.set_num_interop_threads(1)
-    torch.use_deterministic_algorithms(True)
+    torch.use_deterministic_algorithms(True, warn_only=args.device != "cpu")
+    device, accelerator = select_device(args.device, torch)
     torch.manual_seed(args.seed)
     started = time.monotonic()
     started_wall = time.time()
@@ -207,7 +212,7 @@ def _run(args):
         corner_counts += item["visible"][:, None]
     bias = corner_sums / corner_counts.clamp_min(1)
     bias = torch.where(corner_counts > 0, bias, torch.full_like(bias, .5))
-    model = CanonicalRefiner(ModelConfig.pilot(), bias)
+    model = CanonicalRefiner(ModelConfig.pilot(), bias).to(device)
     parameters = sum(parameter.numel() for parameter in model.parameters())
     encoder_parameters = sum(parameter.numel() for parameter in model.encoder.parameters())
     refiner_parameters = sum(parameter.numel() for parameter in model.refiner.parameters())
@@ -230,14 +235,17 @@ def _run(args):
             if (step - 1) % len(order) == 0:
                 rng.shuffle(order)
             item = train_items[order[(step - 1) % len(order)]]
-            pixels = item["pixels"].float()[None]
-            valid = item["valid"][None]
+            pixels = item["pixels"].float()[None].to(device)
+            valid = item["valid"][None].to(device)
+            target = item["target"].to(device)
+            visible = item["visible"].to(device)
             result = model(pixels, valid)
-            scale = torch.tensor([item["padded"][0], item["padded"][1]], dtype=torch.float32)
+            scale = torch.tensor([item["padded"][0], item["padded"][1]], dtype=torch.float32,
+                                 device=device)
             losses, per_iteration = [], []
             for corners in result["corners"]:
-                errors = error_in_cells(corners, item["target"], scale, item["cell"])
-                masked = (errors * item["visible"]).sum() / item["visible"].sum().clamp_min(1)
+                errors = error_in_cells(corners, target, scale, item["cell"])
+                masked = (errors * visible).sum() / visible.sum().clamp_min(1)
                 losses.append(masked)
                 per_iteration.append(float(masked.detach()))
             # The coarse estimate and every refinement step are charged equally, so the
@@ -273,7 +281,7 @@ def _run(args):
     cases = []
     if completed == args.steps:
         cases = _evaluate(torch, model, scored, args.capture_side, prepare_image,
-                          args.eval_limit)
+                          args.eval_limit, device=device)
     if args.eval_limit or args.steps != 4096 or completed != args.steps:
         status = "diagnostic" if completed == args.steps else "wall_partial"
     if status == "complete" and len(cases) != P1_SCORED:
@@ -306,6 +314,9 @@ def _run(args):
         "refine_source_sha256": _file_sha256(ROOT / "src" / "tetris_vision" / "refine.py"),
         "supervisor_sha256": os.environ.get("TETRIS_VISION_SUPERVISOR_SHA256"),
         "job_ceiling_bytes": ceiling,
+        "device": str(device),
+        "threads": torch.get_num_threads(),
+        "accelerator": accelerator,
         "capture_side": args.capture_side,
         "p1_seed": P1_SEED,
         "model": {
@@ -422,6 +433,8 @@ def main():
     parser.add_argument("--capture-side", type=int, default=CAPTURE_SIDE)
     parser.add_argument("--eval-limit", type=int, default=0)
     parser.add_argument("--wall-seconds", type=float, default=3300)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu",
+                        help="torch device; cpu is the published default (docs/COMPUTE.md)")
     args = parser.parse_args()
     if not 1 <= args.steps <= 4096:
         parser.error("steps 1..4096 required")
