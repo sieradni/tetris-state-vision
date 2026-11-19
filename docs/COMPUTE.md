@@ -124,7 +124,9 @@ timing claim, and a result whose device is missing cannot be compared with a pub
 
 Only this file states a limit. Everything else either defers to it or records one specific run:
 
-- `AGENTS.md` states the rules an agent must follow and points here for the numbers.
+- `AGENTS.md` states the rules an agent must follow; it repeats the ceiling and the wall cap
+  because a rulebook has to be readable on its own, and points here for everything else. Its two
+  numbers are the ones in this table.
 - `RESOURCE_GUARD.md` explains the pressure guard; the values it enforces are this table's.
 - `DECISION_AUDIT.md` row 15 summarises the same set for review.
 - `EXPERIMENT_CARDS.md` cost lines (`<= 2 GiB` peak, `<= 1 h` wall) are frozen pre-registrations
