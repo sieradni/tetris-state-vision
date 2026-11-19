@@ -39,10 +39,12 @@ from tetris_vision.raster_agreement import AGREEMENT_CELLS as INSTRUMENT_AGREEME
 from tetris_vision.raster_agreement import FALLBACK_INDEX  # noqa: E402
 from tetris_vision.refine import frame_from_corners  # noqa: E402
 
-# Re-issued on the committed tree after the device plumbing moved family_search.py's digest. Every
-# accuracy, agreement, control and verdict reading is identical; only the wall-clock latencies
-# differ. The earlier receipt is preserved unmodified as the historical artifact (V-219).
-RECEIPT = ROOT / "docs" / "exp013-raster-agreement-r2.json"
+# Re-issued twice: r2 on the committed tree after the device plumbing moved family_search.py's
+# digest (V-219), then r3 at the head that carries this contract after the history rewrite made r2's
+# recorded head unreachable (V-220). Every accuracy, agreement, control and verdict reading is
+# identical across all three; only the wall-clock latencies and the recorded head differ. The
+# earlier receipts are preserved unmodified as historical artifacts.
+RECEIPT = ROOT / "docs" / "exp013-raster-agreement-r3.json"
 SUPERSEDED = ROOT / "docs" / "exp013-raster-agreement-r1-control-invalid.json"
 SUPERSEDED_SHA256 = "008c90739d7eb95eafc6d36bd9173a2555071a5a8feb7737cd82abc5f48b4565"
 EXP008 = ROOT / "docs" / "exp008-blur-continuation.json"
