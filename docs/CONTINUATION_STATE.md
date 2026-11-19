@@ -27,7 +27,7 @@ was measured in the same pass.
 - **The corpus gate is green.** `corpus_audit` reports `corpus-valid` with no defects
   (`runs/corpus-gate-r1-job.json` at `e16058c`, re-run at the head carrying this entry as
   `runs/corpus-gate-r2-job.json`), so no model number upstream is void while this lands.
-- **The milestone gate proves itself now.** **Gate receipt:** `runs/full-suite-r42-job.json`.
+- **The milestone gate proves itself now.** **Gate receipt:** `runs/full-suite-r43-job.json`.
   Every receipt the runner writes carries `git_head` and `git_dirty`, taken from the launch
   directory, so a run at a commit names that commit by construction instead of by a hand-written
   sidecar. `tests/test_plan_contract.py` requires any gate citation in this page or in PLAN.md to

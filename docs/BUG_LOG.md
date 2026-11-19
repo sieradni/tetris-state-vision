@@ -82,8 +82,11 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   or when `src/` or `scripts/` changed after the run; the negative cases are exercised against
   deliberately broken fixtures in the same module. The `-head.json` sidecar is superseded as a gate
   record; the old file is kept unmodified as history.
-- Green run: `runs/full-suite-r42-job.json` `passed`, its own `git_head` naming the head that
-  carries this entry, with `corpus-valid` and the frozen register matching at that head.
+- Green run: `runs/full-suite-r43-job.json` `passed`, its own `git_head` naming the head that
+  carries this entry, with `corpus-valid` and the frozen register matching at that head. The first
+  attempt (`runs/full-suite-r42-job.json`) failed on this contract's own positive control, which
+  used a harness receipt that carries no `status` field; the failed receipt and log are preserved,
+  and the checker now requires `passed` only of runner receipts.
 
 ## V-222 — CLOSED: two re-issued evidence directories were never registered, and the gate inventory was unstated
 
