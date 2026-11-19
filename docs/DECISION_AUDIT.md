@@ -25,7 +25,7 @@ the owner; no threshold, budget or release claim is altered by this document.
 | 11 | The training corpus is 288 cases (96 groups x 3 views) | `TRAIN_CASES` in `EXP-001`; `view` is asserted `in (0, 1, 2)` | 24 images per client | **revisit, highest priority** — see 2 below |
 | 12 | Appearance varies through 20 hand-authored `Client` configs | `clients.py`; PALETTES 8, skins 6, backgrounds 6 | discrete product of written configs | **revisit** — the literature's largest measured lever is *continuous* photometric randomization |
 | 13 | Training runs at batch 1 under the CPU/memory ceiling | `AGENTS.md` resource rules | measured cost, correctly guarded | **keep**, but it caps achievable epochs at this data volume |
-| 14 | Every registration number is decided on 32 cases from 301 | `draw_indices`; 12 of the 32 are one client | one deterministic draw, no replicate, no interval | **revisit**: add a replicate block before any threshold claim |
+| 14 | Every registration number is decided on 32 cases from 301 | `draw_indices`; 12 of the 32 are one client | one deterministic draw, no replicate, no interval | **revisit, partially answered**: [REGISTRATION_REPLICATE.md](REGISTRATION_REPLICATE.md) gives both published corner-error numbers three independent `32`-case draws, intervals and client composition (`runs/registration-replicate-r5-job.json`). The M-series' own `32`-of-`301` `draw_indices` decision is unchanged and still one draw, so the row stays open for those numbers |
 | 15 | Job and disk limits are the policy set in [COMPUTE.md](COMPUTE.md) section 2: the joint commit ceiling, the wall cap, declared work items and threads, `--gpu-mib` before allocation, receipts; the retained-artifacts budget is per card, not job memory, and one heavy job at a time is hygiene rather than a cap | [COMPUTE.md](COMPUTE.md); `run_bounded.py` | sound and green | **keep** |
 
 ## 2. Why 11 and 12 are the binding pair
@@ -76,4 +76,6 @@ list's numbering.
    `2`-`4` *trained* refinement steps rather than a per-image optimizer. This is the consensus
    architecture (predict-then-refine); what was missing was data, not the mechanism.
 4. **Replicate evaluation**: three independent draws of the held-out population with intervals,
-   before any of the above is allowed to declare a delta.
+   before any of the above is allowed to declare a delta. **The registration numbers are done**
+   ([REGISTRATION_REPLICATE.md](REGISTRATION_REPLICATE.md)); the M-series' own deltas still need
+   their block.

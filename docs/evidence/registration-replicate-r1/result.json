@@ -12,6 +12,7 @@
     "draw_rule": "random.Random(draw_seed + draw_stride*index).sample(range(cases), 32), sorted; independent across draws, no replacement within one",
     "bootstrap_resamples": 2000,
     "interval": "2.5-97.5 percentile of the seeded case bootstrap of the mean",
+    "composition": "every draw reports its per-client case counts, because a thirty-two-case draw is not guaranteed to be client-balanced",
     "reproduction_tolerance_cells": 1e-06,
     "usability_bar_cells": 0.25
   },
@@ -65,6 +66,12 @@
             311,
             317
           ],
+          "clients": {
+            "heldout_custom_same": 7,
+            "heldout_handheld_1bit": 15,
+            "heldout_mobile_dark": 10
+          },
+          "largest_client_share": 0.46875,
           "cases": 32,
           "mean": 3.6319076643347525,
           "ci95": [
@@ -109,6 +116,12 @@
             282,
             314
           ],
+          "clients": {
+            "heldout_custom_same": 14,
+            "heldout_handheld_1bit": 9,
+            "heldout_mobile_dark": 9
+          },
+          "largest_client_share": 0.4375,
           "cases": 32,
           "mean": 2.5518887959657746,
           "ci95": [
@@ -153,6 +166,12 @@
             311,
             320
           ],
+          "clients": {
+            "heldout_custom_same": 14,
+            "heldout_handheld_1bit": 8,
+            "heldout_mobile_dark": 10
+          },
+          "largest_client_share": 0.4375,
           "cases": 32,
           "mean": 2.649107907992918,
           "ci95": [
@@ -172,6 +191,7 @@
         "median": 2.649107907992918,
         "widest_low_cells": 1.715777415351337,
         "widest_high_cells": 4.460819116368817,
+        "largest_client_share": 0.46875,
         "pooled": {
           "cases": 96,
           "mean": 2.944301456097815,
@@ -245,6 +265,12 @@
             311,
             317
           ],
+          "clients": {
+            "heldout_custom_same": 7,
+            "heldout_handheld_1bit": 15,
+            "heldout_mobile_dark": 10
+          },
+          "largest_client_share": 0.46875,
           "cases": 32,
           "mean": 2.774629611781077,
           "ci95": [
@@ -289,6 +315,12 @@
             282,
             314
           ],
+          "clients": {
+            "heldout_custom_same": 14,
+            "heldout_handheld_1bit": 9,
+            "heldout_mobile_dark": 9
+          },
+          "largest_client_share": 0.4375,
           "cases": 32,
           "mean": 2.1035533820813934,
           "ci95": [
@@ -333,6 +365,12 @@
             311,
             320
           ],
+          "clients": {
+            "heldout_custom_same": 14,
+            "heldout_handheld_1bit": 8,
+            "heldout_mobile_dark": 10
+          },
+          "largest_client_share": 0.4375,
           "cases": 32,
           "mean": 2.120921117105797,
           "ci95": [
@@ -352,6 +390,7 @@
         "median": 2.120921117105797,
         "widest_low_cells": 1.4240148877919598,
         "widest_high_cells": 3.4966454321338416,
+        "largest_client_share": 0.46875,
         "pooled": {
           "cases": 96,
           "mean": 2.333034703656089,
@@ -384,15 +423,15 @@
     "reason": "the published figures reproduce; no thirty-two-case draw's interval reaches the 0.25-cell bar, so the verdict is not draw-dependent"
   },
   "sources": {
-    "scripts/registration_replicate.py": "c2c6ab067d696dd8b238747eed86194edb7178bf8089bbf2adcf716f9869576f",
+    "scripts/registration_replicate.py": "8b81506c44c2f812cf2bba4909f838a7f4eda3ebc6b4ddef72f2dddb3f81a748",
     "scripts/exp001_aggregate.py": "e5aab2a03dc9006d3d9e2f3b92adc3e8ce44e7e9a8d0a147c9137389f2e050f5",
     "scripts/exp001b_aggregate.py": "6e77db3099a04e5302f3cdd7fde5404353f0e4eddf50a125ff3019ba6432b111"
   },
-  "elapsed_seconds": 0.238,
+  "elapsed_seconds": 0.231,
   "tree": {
-    "head": "213417b6f3bbbf19aacc7522f15cdbb96c0b0513",
+    "head": "bbc2575f5da75676187dd7bb90a3bfda27a5e7b7",
     "expect_head": null,
     "dirty": false,
-    "tracked_files": 4383
+    "tracked_files": 4384
   }
 }

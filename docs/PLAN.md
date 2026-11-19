@@ -38,7 +38,13 @@ Each step is one question. Do not start a step's spend before its predecessor's 
 
 - **0a** registration information ceiling - **done**, see section 3.
 - **0b** a replicate block: three independent draws with intervals, so no published registration
-  number is a single draw again.
+  number is a single draw again - **done**: [REGISTRATION_REPLICATE.md](REGISTRATION_REPLICATE.md)
+  rereads the committed per-case bytes of both published corner-error numbers, refuses to report
+  unless each reproduces within `1e-6` cells, and reports three independent `32`-case draws with
+  seeded case-bootstrap intervals and per-draw client composition. A `32`-case decision moves
+  EXP-001's `3.032` by up to `0.60` cells, while both full-population intervals and every draw's
+  lower bound stay above the `0.25`-cell bar: the number is draw-sensitive, the failing verdict is
+  not.
 - **0c** receipts that name their own head - **done**: the ceiling receipt carries its `tree.head`,
   the runner now writes `git_head` and `git_dirty` into every job receipt, and a state-document gate
   citation is refused unless the receipt it names agrees with it.
