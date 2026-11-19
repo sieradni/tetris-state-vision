@@ -415,6 +415,10 @@ def _run_case(item, previous):
         "answer_parameters": {key: parameters[key] for key in
                               ("centre", "rotation_radians", "pixels_per_cell_u",
                                "pixels_per_cell_v")},
+        # The truth quad and the answer's own quad, so every published distance can be recomputed
+        # from the receipt alone (a stored-only figure is not evidence in this campaign).
+        "truth_px": [[float(value) for value in row] for row in built["truth_px"].tolist()],
+        "answer_quad_px": [[float(value) for value in row] for row in answer_corners.tolist()],
         "answer_errors_cells": [round(value, 10) for value in answer_errors],
         "fidelity_deviation_cells": round(deviation, 12),
         "sweep": sweep,
