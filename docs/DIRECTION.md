@@ -74,8 +74,10 @@ answering all seven. A predeclaration that omits one is refused before any recei
 5. **Kill criterion.** What result retires the mechanism, stated numerically before the run, and
    what would a *promising but walled* result look like? See the wall protocol in §5.
 6. **Cost.** Steps, peak memory, wall time, artifact bytes, and the disk ceiling under §6. A
-   proposal that needs a new virtual environment or more than 1.5 GiB of retained artifacts is
-   refused unless it replaces something.
+   proposal that needs a *third* environment or more than 1.5 GiB of retained artifacts is refused
+   unless it replaces something. The machine's limits, the two declared environments (`.venv` for
+   CPU, `.venv-cuda` for the accelerator) and the launch forms are in [COMPUTE.md](COMPUTE.md),
+   which is binding; a cost that fits those limits is not a reason to refuse work.
 7. **Learning-path check.** If this succeeds, which of the four conditions in §1 does it move? If
    none, it is a side quest and is not ranked.
 

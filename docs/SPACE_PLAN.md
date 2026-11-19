@@ -57,8 +57,9 @@ least 1 GiB of safety.
 
 If a future card cannot fit, the order of sacrifice is: (1) retire the previous card's
 snapshots, keeping its receipts and logs; (2) hard-link any remaining duplicates at a lower
-floor; (3) ask the owner before removing `.venv-cuda` (4.1 GiB, unused by this program), which is
-an environment, not evidence. Deleting `docs/evidence/`, receipts, logs or the read-path
+floor; (3) `.venv-cuda` (4.1 GiB) is the declared accelerator environment, not spare disk: it carries
+CUDA-enabled torch and every GPU job uses it ([COMPUTE.md](COMPUTE.md)). Retiring it is the
+owner's decision, not a space-audit action. Deleting `docs/evidence/`, receipts, logs or the read-path
 artifacts is never an option.
 
 ## 5. What must survive
@@ -67,7 +68,8 @@ artifacts is never an option.
   diagnosis JSON under `runs/`.
 - The corpus gate artifact (`docs/corpus-v3-audit.json`) and the source needed to reproduce it.
 - The inference/read path and the client zoo: they are the product and the generator of record.
-- `.venv` (reused; no second environment is created).
+- `.venv` and `.venv-cuda`: both are reused environments (CPU and accelerator), not caches.
+  No third environment is created.
 
 Weights and optimizer states are reproducible artifacts, not evidence. They are the only thing a
 future space emergency may retire, and only after the run's receipts and identity are retained.

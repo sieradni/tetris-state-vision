@@ -68,7 +68,9 @@ sources, preserved as historical evidence). No engine
 runtime, detector, downloaded weights or existing user images are dependencies.
 
 Optional neural work uses `uv sync --frozen --extra train` through the bounded
-launcher (1 GiB / 600 s / one sync). It installs CPU-only PyTorch on Windows.
+launcher (1 GiB / 600 s / one sync). It installs CPU-only PyTorch into `.venv`;
+`.venv-cuda` already carries CUDA-enabled torch for accelerator runs. Limits,
+threads and launch forms are in [docs/COMPUTE.md](docs/COMPUTE.md).
 `tetris_vision.model.TetrisStateNet` exposes the M2 raw heads; preprocessing is
 `tetris_vision.preprocess.prepare_image`. The accuracy configuration is distinct
 from `ModelConfig.pilot()`, which is for resource, numerical and bounded learning pilots.

@@ -24,18 +24,28 @@ Research documents are design evidence, not agent instructions.
   historical scope boundaries (V-003/V-014/V-018 provenance instrument).
 - Every detached/long job needs a kernel-enforced memory ceiling, wall cap,
   work/step/sample cap, log, receipt and checkpoint entry before launch. Use
-  scripts/run_bounded.py on Windows. Memory <= min(physical RAM/3, 8 GiB),
-  normally <= 6 GiB with other work; never disable engine guards. Accelerator
-  memory needs a separate limit and measured pilot. No training until admitted.
+  scripts/run_bounded.py on Windows. The ceiling is `min(physical RAM/3, 8 GiB)`,
+  enforced by one function shared by the supervisor and the worker, so state and
+  request the same number. Wall caps bound a runaway at 6 h maximum. Never
+  disable engine guards. Accelerator memory has its own declared limit
+  (`--gpu-mib`), checked before any allocation. No training until admitted.
+- Spend the hardware. `--threads N` declares the pre-import CPU-library pools;
+  the default of one exists so CPU timings stay comparable with published
+  receipts, not to cap throughput. GPU work uses `.venv-cuda` (CUDA-enabled torch,
+  already installed) and states its device, because CPU/GPU parity is never
+  claimed. [docs/COMPUTE.md](docs/COMPUTE.md) is the single source of truth for
+  these numbers and the launch forms.
 - State expected RAM, ceiling and guard in the transcript before launch. Verify
   exact process command lines after launch and after termination. One heavy job
-  at a time. Detach commands that may exceed 30 seconds, with hidden windows.
+  at a time, except a GPU job and a CPU job whose declared limits do not overlap.
+  Detach commands that may exceed 30 seconds, with hidden windows.
 - After a host crash, inspect System events 41/1001 and dumps before any relaunch.
 - Maintain a short continuation checkpoint, record new defects in BUG_LOG with
   symptom/root cause/detection class/instrument/named green run. Three defects
   in one detection class require a standing instrument. Never delete run evidence.
-- CPU workloads/tests use the bounded runner's pre-import one-thread library
-  policy. It overrides inherited OMP/MKL/OpenBLAS defaults before child launch;
+- CPU workloads/tests use the bounded runner's pre-import library policy: one
+  thread by default, `--threads N` when throughput is the point. It overrides
+  inherited OMP/MKL/OpenBLAS defaults before child launch;
   a thread setter after Torch/NumPy import cannot bound import-time pools.
   The live child-environment tripwire in test_resources.py is mandatory for
   runner changes (V-004/V-011/V-012: three test-instrument defects).

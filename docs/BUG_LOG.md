@@ -25,7 +25,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | resource-identity | V-007 (1) | Exact named Job plus kernel membership/readback |
 | corpus-admission | V-008, V-009 (2) | Malformed/duplicate records and off-image known-cell fixtures |
 | resource-pressure | V-010 (1) | OS commit admission and pressure/failure process-tree tripwires |
-| resource-profile | V-013, V-039, V-040, V-043, V-045, V-046, V-062 (7) | Shape-diverse native memory trajectory, bounded native cache and resumable finite runs; a declared read-out mode must not carry trainable heads it never uses; a page-file host's steady-state commit charge is not this job's risk. Standing instrument: `PressureDecisionTests` plus the synthetic-exhaustion cases in `test_pressure_guard.py`. |
+| resource-profile | V-013, V-039, V-040, V-043, V-045, V-046, V-062, V-217 (8) | Shape-diverse native memory trajectory, bounded native cache and resumable finite runs; a declared read-out mode must not carry trainable heads it never uses; a page-file host's steady-state commit charge is not this job's risk; one ceiling function is shared by the supervisor and the worker, because two copies of a limit diverged in silence. Standing instrument: `PressureDecisionTests` plus the synthetic-exhaustion cases in `test_pressure_guard.py`. |
 | windows-persistence | V-015 (1) | Bounded sharing-error retry, prior-pointer preservation and fail-closed launch |
 | objective-provenance | V-051, V-055 (2) | The probe and curator bind the objective from `arguments` and reproduce saved losses; a regression test asserts the objective's branches are charged and refuse a mismatched join |
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
@@ -34,6 +34,40 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208, V-209, V-210, V-212, V-216 (10) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number; a reporting path renders every field its card allows to be null through one helper that a contract can load, because a progress print is the last thing between a measured case and a receipt |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
+
+## V-217 — CLOSED: the worker refused every job above 2 GiB while the policy stated 8 GiB
+
+- Symptom: every admitted job was silently capped at `2 GiB` aggregate commit. `AGENTS.md` stated
+  `min(physical RAM/3, 8 GiB)`; `run_bounded.arm_job` admitted up to `min(physical//3, 8 GiB)`, which
+  is `8 GiB` on this 31 GiB host; and `probe_model.bounded_job_snapshot` raised on any job above
+  `2*1024**3` with "use run_bounded.py with <=2 GiB aggregate commit". The looser number was
+  unreachable, so training runs were sized by a limit no document named.
+- Root cause: the ceiling was written twice. The supervisor derived it from physical memory; the
+  worker compared against a literal. The literal was the `<= 2 GiB` pilot admission from the first
+  bounded runs and was never revisited when the policy moved to `8 GiB`.
+- Cost, measured: the project model is 7,694,010 parameters. One forward + backward + AdamW step at
+  batch 4 / 512 px costs `14,003 ms` on one CPU thread against `328 ms` on the available RTX 4060
+  (`43x`), so a 4,096-step fit is `15.9 h` against `22.4 min`. Batch size 1 and the 288-image corpus
+  in EXP-001/EXP-001b are consequences of that number, not of the task.
+- Detection class: `resource-profile`.
+- Instrument: `tests/test_resources.py` gains
+  `test_the_policy_ceiling_is_physical_thirds_capped_at_eight_gib` (one function owns the number,
+  across three physical sizes and a zero refusaI) and
+  `test_a_job_above_two_gib_is_admitted_and_read_back` (a live 4 GiB job read back by its worker).
+  `test_ceiling_above_machine_clamp_is_refused_before_spawn` still pins the upper refusal at
+  `8 GiB + 1 MiB`, and the live child-environment tripwire is extended by
+  `test_threads_are_declared_and_larger_thread_counts_are_honoured`.
+- Also in this fix: `--threads N` (declared pre-import pools; default `1` so CPU timings stay
+  comparable with published receipts), `--gpu-mib` with
+  `probe_model.apply_accelerator_budget` (the accelerator limit AGENTS.md demanded and nothing
+  enforced), and the wall cap raised from `1 h` to the declared `6 h` runaway bound.
+  [COMPUTE.md](COMPUTE.md) is now the single source of truth for all of it.
+- Re-issued evidence: `scripts/probe_model.py` is in the power analysis's frozen source list, so the
+  committed power evidence moved to `docs/evidence/m3-power-mde-r4/result.json`. Its figures are
+  identical to r3's - the only difference is that one source hash - and `m3-power-mde-r3` is kept
+  unmodified as the historical artifact. `tests/test_power_evidence.py` points at r4 and still
+  requires full field-for-field equality with a fresh recomputation.
+- Green run: `python -m unittest tests.test_resources` — OK.
 
 ## V-124 — CLOSED: the diagnostic recorder compared a run name against a sweep name
 

@@ -1,5 +1,38 @@
 # Contributor handoff — 2026-11-19
 
+## The compute policy is now one number, and the accelerator is admitted (V-217, 2026-11-19)
+
+The machine was never the limit: 16 cores, 31 GiB RAM and an RTX 4060 with 8 GB were all idle while
+the campaign ran one CPU thread against a `2 GiB` cap. The cap was a literal in
+`probe_model.bounded_job_snapshot` that refused every job above `2 GiB`, while `AGENTS.md` and
+`run_bounded.arm_job` both admitted `min(physical/3, 8 GiB)`. Measured cost of that divergence on
+the project model (7,694,010 parameters, batch 4, 512 px, forward + backward + AdamW): `14,003`
+ms/step on one CPU thread against `328` ms/step on the GPU — **43x**, i.e. `15.9 h` against `22.4`
+min for 4,096 steps.
+
+- **One ceiling, one function.** `run_bounded.policy_ceiling_bytes()` is `min(physical/3, 8 GiB)`
+  and is called by both the supervisor and the worker, so a document's number is the number a job
+  is judged against. A 4 GiB job now admits and reads back (new live test).
+- **Threads are declared, not rationed.** `--threads N` sets the pre-import CPU-library pools. The
+  default stays `1` for one reason: CPU timings must remain comparable with the receipts already
+  published under that policy. Throughput work passes the cores it can use.
+- **The accelerator has its own limit.** `--gpu-mib` plus `probe_model.apply_accelerator_budget()`
+  bounds VRAM before the first allocation — the separate accelerator limit AGENTS.md required and
+  nothing implemented. `.venv-cuda` (`torch 2.14.1+cu126`, CUDA 12.6, GPU verified) is the declared
+  accelerator environment; `SPACE_PLAN.md` no longer lists it as spare disk.
+- **Wall cap 1 h -> 6 h**, still a runaway guard rather than a research budget.
+- **[COMPUTE.md](COMPUTE.md) is the single source of truth** for the limits, the machine and the
+  launch forms; `AGENTS.md`, `README.md` and `SPACE_PLAN.md` point at it instead of restating
+  numbers that can drift.
+- **Power evidence re-issued as r4.** `scripts/probe_model.py` sits in the power analysis's frozen
+  source list, so `docs/evidence/m3-power-mde-r4/result.json` replaces r3 as the artifact the guard
+  reads; every figure is identical and only that one source hash differs. `m3-power-mde-r3` is kept
+  unmodified, and the append-only history that names it is not rewritten.
+- **Green:** `python -m unittest tests.test_resources` (17 tests) and the full suite.
+- **Consequence for the next step:** corpus v4 at `>= 20k` cases and a retrained regressor are now
+  ordinary jobs — `100k` images is a ~20-minute GPU run — where before they were forbidden by the
+  wall clock. No research threshold, budget or release claim was changed by this fix.
+
 ## The aliased ridge is not draw noise, and every appearance explanation is now excluded (EXP-014, 2026-11-19)
 
 EXP-014 asked the one question the campaign had never varied: every instrument so far compared a
