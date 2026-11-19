@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
 from tetris_vision import holdout
-from tetris_vision.clients import AUDIT_CLIENTS, DEV_CLIENTS, TRAIN_CLIENTS
+from tetris_vision.clients import DEV_CLIENTS, TRAIN_CLIENTS
 from m2_stream_v3 import ARCHETYPE_ORDER, sample_case_v3
 
 SEED = 20261026
