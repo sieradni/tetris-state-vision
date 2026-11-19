@@ -23,6 +23,12 @@ the committed pool cannot supply.
   cases) and `10` of `14` archetypes, which is below Step 1b's `20,000`-case target - reaching it
   needs `6,667` training groups, so the group space must be extended by 1b rather than by a policy
   edit.
+- **The corpus gate is green at the new head, and the default path is measurably unchanged.**
+  **Gate receipt:** `runs/corpus-gate-r5-job.json` - `passed` at `4e26c93` with `git_dirty: false`,
+  `864` cases in `93.7` s, verdict `corpus-valid` with no defects. Its summary is field-identical to
+  the committed `docs/corpus-v3-audit.json` once the `source_*` path and digest fields are dropped,
+  which is the measured form of "the v3 corpus does not move". Step 1c now has a gate run at the
+  head that carries a generator change, not only at a milestone.
 - **Gate receipt:** `runs/full-suite-r44-job.json` - `passed`, `2,464` tests in `143.3` s of
   child wall (`148.0` s supervised, `751,124,480` B peak job commit) at head `c885863` with
   `git_dirty: false`. The `r43` receipt stays as the historical record of the gate at `f040941`;
