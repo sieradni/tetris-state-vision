@@ -50,7 +50,13 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   default is unchanged, so no existing receipt moves.
 - **1b** corpus v4: continuous photometric axes, at least `20,000` training cases and `20`
   appearance families, still procedural, still `corpus-valid`.
-- **1c** the corpus gate run as routine work rather than a milestone surprise.
+- **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
+  self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
+  `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the
+  generation and audit sources, the committed artifact's bytes, and a `72`-case probe of real
+  pixels and labels (`8` s). A stale audit therefore fails the suite naming the file that moved
+  and the command that re-issues it. The full `864`-case gate stays the milestone receipt; making
+  it a per-commit toll would contradict [COMPUTE.md](COMPUTE.md) section 4.
 - **2a** predict-then-refine architecture: four-corner parameterization, L1 on coordinates, a few
   trained refinement steps, replacing the per-image optimizer as the primary path.
 - **2b** the gate triad - F1 at the declared `0.0` crossing, the best swept value and the

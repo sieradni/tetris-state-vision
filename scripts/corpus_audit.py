@@ -10,6 +10,8 @@ The default corpus is v3: the play simulator plus the client zoo, sampled throug
 """
 
 import argparse
+import ast
+import hashlib
 import json
 from pathlib import Path
 
@@ -323,9 +325,171 @@ def audit_v3(seed, groups, splits=("training", "development", "audit")):
     return report
 
 
-def summarize(report, source_report, source_receipt=None):
-    """The trimmed projection that is committed; the full report stays in runs/."""
-    import hashlib
+# The routine drift pin. A full gate run is the milestone receipt; this is what makes a stale
+# committed audit fail a normal checkout instead of waiting for someone to remember to re-run it.
+PROBE = {"groups": 8, "views": 3, "capture_side": 512,
+         "splits": ("training", "development", "audit")}
+FACT_KEYS = ("format", "corpus", "verdict", "defects", "cases", "groups", "seed", "splits",
+             "world_validity", "axes", "coverage", "identifiability", "named_axes", "checks")
+REMEDY = (".venv/Scripts/python.exe scripts/corpus_audit.py --groups 96 --output "
+          "runs/corpus-gate-rN.json --summary runs/corpus-gate-rN-summary.json "
+          "--audit-artifact docs/corpus-v3-audit.json --pin docs/corpus-drift-pin.json")
+
+
+def _sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _imported_names(path):
+    tree = ast.parse(Path(path).read_text(encoding="utf-8"))
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            names.add("." * node.level + (node.module or ""))
+    return names
+
+
+def _resolve_import(root, source, name):
+    """The first-party file an import names, or None for stdlib and third-party modules."""
+    source = Path(source)
+    if name.startswith("."):
+        base, module = source.parent, name.lstrip(".")
+        while module.startswith("."):
+            base, module = base.parent, module[1:]
+        candidate = base / (module.replace(".", "/") + ".py")
+    elif name.split(".")[0] == "tetris_vision":
+        candidate = root / "src" / (name.replace(".", "/") + ".py")
+    else:
+        candidate = root / "scripts" / (name.replace(".", "/") + ".py")
+    if candidate.is_file() and candidate.resolve().is_relative_to(root):
+        return candidate.resolve()
+    return None
+
+
+def generation_sources(root):
+    """Every first-party module the v3 generator and this audit import.
+
+    Computed from the import graph rather than written down, so a new import cannot be left out
+    of a hand-kept list: the pin covers the measuring code as well as the thing measured.
+    """
+    root = Path(root).resolve()
+    seen, pending = set(), ["scripts/m2_stream_v3.py", "scripts/corpus_audit.py"]
+    while pending:
+        relative = pending.pop()
+        if relative in seen:
+            continue
+        path = root / relative
+        if not path.is_file():
+            raise ValueError(f"declared corpus source is missing: {relative}")
+        seen.add(relative)
+        for name in _imported_names(path):
+            candidate = _resolve_import(root, path, name)
+            if candidate is not None:
+                pending.append(candidate.relative_to(root).as_posix())
+    return sorted(seen)
+
+
+def source_digests(root, sources=None):
+    root = Path(root).resolve()
+    return {relative: _sha(root / relative)
+            for relative in (sources or generation_sources(root))}
+
+
+def probe_cases(seed, spec=None):
+    """The declared drift probe: a small, fixed slice of the population the audit measures."""
+    spec = dict(PROBE if spec is None else spec)
+    from m2_stream_v3 import sample_case_v3
+
+    rows = []
+    for split in spec["splits"]:
+        for group_index in range(spec["groups"]):
+            for view in range(spec["views"]):
+                record = sample_case_v3(group_index, view, split, seed,
+                                        max_side=spec["capture_side"]).record
+                rows.append({"sample_id": record["sample_id"],
+                             "image_pixels_sha256": record["image_pixels_sha256"],
+                             "state_sha256": record["state_sha256"],
+                             "archetype": record["archetype"],
+                             "client": record["client"],
+                             "queue_length": record["queue_length"]})
+    return rows
+
+
+def probe_digest(rows):
+    canonical = json.dumps(rows, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def pin_record(report, artifact, root, seed):
+    """The pin for this run, or a refusal when the committed audit describes a different corpus.
+
+    The pin is written by the gate, never by hand: it records the committed artifact's bytes and
+    facts, the generation/audit source digests and a probe of real pixels and labels. Refusing to
+    pin a mismatched artifact is what stops the mechanism from blessing a stale one.
+    """
+    root = Path(root).resolve()
+    artifact = Path(artifact)
+    committed = json.loads((root / artifact).read_text(encoding="utf-8"))
+    # Compare serialized forms: `summarize` keeps tuple-valued axes as tuples and the artifact
+    # stores them as JSON lists, so comparing the in-memory dict would report a drift that the
+    # bytes do not have.
+    fresh = json.loads(json.dumps(summarize(report)))
+    differing = [key for key in FACT_KEYS if fresh.get(key) != committed.get(key)]
+    if differing:
+        raise ValueError(f"the committed audit does not describe this corpus: {artifact} differs "
+                         f"in {differing}; re-issue it before pinning")
+    rows = probe_cases(seed)
+    return {
+        "format": "corpus-drift-pin/1",
+        "policy": ("a routine check recomputes this pin on every checkout: any change to the "
+                   "generation or audit source it names, to the committed artifact's bytes, or "
+                   "to the declared probe's pixels and labels fails tests/test_corpus_drift.py "
+                   "until the gate is re-run"),
+        "audit": {"artifact": artifact.as_posix(), "sha256": _sha(root / artifact),
+                  "verdict": committed["verdict"], "cases": committed["cases"],
+                  "groups": committed["groups"], "seed": committed["seed"],
+                  "splits": committed["splits"],
+                  "source_report": committed.get("source_report"),
+                  "source_report_sha256": committed.get("source_report_sha256")},
+        "probe": {**{key: PROBE[key] for key in ("groups", "views", "splits", "capture_side")},
+                  "cases": len(rows), "sha256": probe_digest(rows)},
+        "sources": source_digests(root),
+    }
+
+
+def verify_pin(pin, root, rows=None):
+    """Raise naming what drifted; return the probe digest when the pin still describes the tree."""
+    root = Path(root).resolve()
+    expected, current = pin["sources"], source_digests(root)
+    moved = sorted(set(expected) ^ set(current))
+    moved += [name for name in sorted(set(expected) & set(current))
+              if expected[name] != current[name]]
+    if moved:
+        raise ValueError(f"the corpus gate is stale: {sorted(set(moved))} changed since "
+                         f"{pin['audit']['artifact']} was pinned; re-run {REMEDY}")
+    artifact = root / pin["audit"]["artifact"]
+    if not artifact.is_file():
+        raise ValueError(f"the pinned audit artifact is missing: {pin['audit']['artifact']}")
+    if _sha(artifact) != pin["audit"]["sha256"]:
+        raise ValueError(f"the committed audit bytes changed since they were pinned: "
+                         f"{pin['audit']['artifact']}; re-run {REMEDY}")
+    if rows is None:
+        rows = probe_cases(pin["audit"]["seed"], pin["probe"])
+    digest = probe_digest(rows)
+    if digest != pin["probe"]["sha256"] or len(rows) != pin["probe"]["cases"]:
+        raise ValueError("the corpus probe no longer reproduces the pinned pixels and labels: "
+                         f"the generator or its dependencies changed; re-run {REMEDY}")
+    return digest
+
+
+def summarize(report, source_report=None, source_receipt=None):
+    """The trimmed projection that is committed; the full report stays in runs/.
+
+    ``source_report`` is optional so the pin can compare the same projection before a report
+    file exists on disk: the pin's comparison is over facts, and provenance is added by a run.
+    """
     return {
         "format": "corpus-audit-summary/1",
         "corpus": report["corpus"], "verdict": report["verdict"],
@@ -335,8 +499,9 @@ def summarize(report, source_report, source_receipt=None):
         "axes": report["axes"], "coverage": report["coverage"],
         "identifiability": report["identifiability"],
         "named_axes": report["named_axes"], "checks": report["checks"],
-        "source_report": Path(source_report).as_posix(),
-        "source_report_sha256": hashlib.sha256(Path(source_report).read_bytes()).hexdigest(),
+        "source_report": Path(source_report).as_posix() if source_report else None,
+        "source_report_sha256": (hashlib.sha256(Path(source_report).read_bytes()).hexdigest()
+                                 if source_report else None),
         "source_receipt": Path(source_receipt).as_posix() if source_receipt else None,
     }
 
@@ -350,9 +515,16 @@ def main():
     parser.add_argument("--summary", type=Path,
                         help="write the trimmed, committed projection of the report")
     parser.add_argument("--receipt", type=Path, help="bounded-run receipt to name in the summary")
+    parser.add_argument("--pin", type=Path,
+                        help="write the routine drift pin this run measures")
+    parser.add_argument("--audit-artifact", type=Path,
+                        default=Path("docs/corpus-v3-audit.json"),
+                        help="the committed audit the pin must agree with")
     args = parser.parse_args()
     if not 1 <= args.groups <= 4096:
         raise SystemExit("--groups must be 1..4096")
+    if args.pin and (not args.summary or args.corpus != "v3"):
+        raise SystemExit("--pin requires --summary and --corpus v3")
     if args.output.exists():
         raise SystemExit(f"refusing to overwrite {args.output}")
     report = audit_v3(args.seed, args.groups) if args.corpus == "v3" else audit_v2(args.seed, args.groups)
@@ -364,6 +536,12 @@ def main():
             json.dumps(summarize(report, args.output, args.receipt), indent=2) + "\n",
             encoding="utf-8")
         print(json.dumps({"summary": str(args.summary)}))
+    if args.pin:
+        pin = pin_record(report, args.audit_artifact,
+                         Path(__file__).resolve().parents[1], args.seed)
+        args.pin.parent.mkdir(parents=True, exist_ok=True)
+        args.pin.write_text(json.dumps(pin, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({"pin": str(args.pin), "probe_sha256": pin["probe"]["sha256"]}))
     print(json.dumps({"status": "passed", "verdict": report["verdict"],
                       "defects": report["defects"], "output": str(args.output)}))
 

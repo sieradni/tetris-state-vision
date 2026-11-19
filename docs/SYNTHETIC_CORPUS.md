@@ -184,6 +184,7 @@ does not survive the second is a training-fit diagnostic.
 | instrument | what it enforces | status |
 |---|---|---|
 | `scripts/corpus_audit.py` | world validity, coverage cardinality and alias-label integrity | implemented for v3; verdict in §8 |
+| corpus drift pin | `docs/corpus-drift-pin.json` plus `tests/test_corpus_drift.py`: generation/audit source digests, the committed artifact's bytes, and a `72`-case pixel/label probe, recomputed on every checkout | implemented 2026-11-19; written by any gate run with `--pin` |
 | `tests/test_corpus_validity.py` | support, hard drop and 7-bag instruments | 11 tests passing |
 | `tests/test_corpus_v3.py` | simulator, zoo, identifiability, determinism, training path | 19 tests passing |
 | paired-raster equivalence | identical pixels from different hidden states give the same image-supported uncertainty | occupancy inherited from the earlier definition; **type closed 2026-11-17** by `tests/test_paired_raster_type.py` - an alias-pair swap renders byte-identically and carries identical labels, a distinct-ink swap changes both pixels and labels as its control, and the admitted zoo's occluders cannot hide a cell's occupancy at all |
@@ -214,6 +215,10 @@ its AUC is noisy, so it is reported with an interval and never used to select a 
 The committed summary is `docs/corpus-v3-audit.json`. The r7 run re-measures the same population
 after the V-198 counter split: every world-validity number below is unchanged from r6, and only the
 identifiability totals moved (the type-covered cells are no longer counted as occupancy-unknown).
+The summary is kept current by `docs/corpus-drift-pin.json`: `tests/test_corpus_drift.py`
+recomputes the generation and audit source digests, the committed artifact's bytes and a
+`72`-case probe on every checkout, so a generator change cannot leave this artifact silently
+describing an older corpus.
 
 | gate | measured |
 |---|---|

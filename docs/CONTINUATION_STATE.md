@@ -1,5 +1,37 @@
 # Contributor handoff — 2026-11-19
 
+## The corpus gate can no longer go stale (2026-11-19)
+
+Step 1c was "the corpus gate run as routine work rather than a milestone surprise". The gate was
+cheap to *invoke* but nothing kept it *current*: `tests/test_corpus_audit.py` checked that the
+committed summary was internally valid, never that the code still produced it, so a generator edit
+could leave `docs/corpus-v3-audit.json` describing a corpus that no longer existed and the first
+symptom would have been a milestone.
+
+- **The gate writes a drift pin, and a test recomputes it.** `corpus_audit.py --pin` writes
+  `docs/corpus-drift-pin.json` from the run itself: the sha256 of every first-party module in the
+  generation and audit import closure (computed from the import graph, not a hand-kept list), the
+  committed artifact's bytes and facts, and a declared `72`-case probe of real pixels and labels.
+  `tests/test_corpus_drift.py` recomputes all three in `8` s on every
+  `unittest discover -s tests` run, so a fresh checkout hits it without a bespoke command - the
+  full `864`-case gate stays the milestone receipt.
+- **It refuses rather than blesses.** `--pin` will not write a pin when the committed audit's facts
+  differ from the run's, and `verify_pin` fails with the source that moved and the exact command
+  that re-issues the pin. Ten tests, five of them negative controls (changed source digest,
+  unlisted source, stale artifact bytes, stale probe, and a real refusal to pin an artifact the run
+  does not describe).
+- **A defect in the instrument's first draft was fixed, not narrowed away.** The pin initially
+  reported a `coverage` drift on an artifact that was in fact identical: `summarize` keeps
+  tuple-valued axes as tuples while the committed file stores JSON lists, so an in-memory
+  comparison could never match. The comparison now round-trips through JSON, which is the form the
+  artifact actually is. That was a bug in the new check, not a stale corpus - and the check was
+  not relaxed to hide it.
+- **Gate receipt:** `runs/corpus-gate-r8-job.json` - `corpus-valid`, `0` defects, `864` cases on the
+  clean tree that carries the pin.
+- **Gate receipt:** `runs/full-suite-r45-job.json` - the suite that runs the new drift test.
+- **Still the owner's call:** corpus-v4 admission, the `0 -> 2.5`-cell pricing curve and the
+  three-seed GPU re-baseline.
+
 ## The holdout axes are declared, and one of them is measurably absent (2026-11-19)
 
 Step 1a of [PLAN.md](PLAN.md) was prose - "hold out boards, archetypes and resolutions". It is now
@@ -24,12 +56,12 @@ the committed pool cannot supply.
   needs `6,667` training groups, so the group space must be extended by 1b rather than by a policy
   edit.
 - **The corpus gate is green at the new head, and the default path is measurably unchanged.**
-  **Gate receipt:** `runs/corpus-gate-r5-job.json` - `passed` at `4e26c93` with `git_dirty: false`,
+  Earlier gate: `runs/corpus-gate-r5-job.json` - `passed` at `4e26c93` with `git_dirty: false`,
   `864` cases in `93.7` s, verdict `corpus-valid` with no defects. Its summary is field-identical to
   the committed `docs/corpus-v3-audit.json` once the `source_*` path and digest fields are dropped,
   which is the measured form of "the v3 corpus does not move". Step 1c now has a gate run at the
   head that carries a generator change, not only at a milestone.
-- **Gate receipt:** `runs/full-suite-r44-job.json` - `passed`, `2,464` tests in `143.3` s of
+- **Earlier suite gate:** `runs/full-suite-r44-job.json` - `passed`, `2,464` tests in `143.3` s of
   child wall (`148.0` s supervised, `751,124,480` B peak job commit) at head `c885863` with
   `git_dirty: false`. The `r43` receipt stays as the historical record of the gate at `f040941`;
   `runs/full-suite-r41-head.json` remains the earlier superseded record.
