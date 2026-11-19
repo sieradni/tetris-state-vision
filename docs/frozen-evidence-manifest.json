@@ -3,7 +3,7 @@
   "what_this_is": "Recorded state of every committed evidence directory under docs/evidence/: the full relative file listing and each file's sha256, keyed to the commit that last recorded that directory, plus the loose files at the evidence root. An evidence directory is an atomic record keyed by its name (the recorders refuse an existing evidence path), so its file set is part of the record: a file must never be planted in, moved out of, or edited inside a recorded directory (V-041). tools/check_frozen_evidence.py enforces this.",
   "digest": "sha256 over content with CRLF normalized to LF, so a checkout's line-ending policy is not drift while every content change still fails.",
   "derivation": {
-    "generated_at_commit": "7fec6ec39d260f1a2287c47bf054c441c92e3df5",
+    "generated_at_commit": "94d1dd71717fc38aa1f530729bd1a1e6fa836813",
     "method": "walk docs/evidence/<name>/; sha256 each file with CRLF->LF normalization; key the directory to `git log -1 --format=%H -- docs/evidence/<name>`; do the same for loose files at the evidence root",
     "regeneration": "Regenerate only as a reviewed commit that adds a new record or repairs the manifest; the checker never writes it, so re-baselining cannot happen silently."
   },
@@ -4061,6 +4061,20 @@
         "scope.json": "baf52e07f629ebc9988a0cb1de36ac58c2a326820308d4daf5a938420dbe1691"
       }
     },
+    "m3-power-mde-r4": {
+      "record_commit": "531a4ce87b3fb543b7206a8483597eaacb1e90c7",
+      "files": {
+        "result.json": "a911a7efb91cb0468fea410ac0108d02b9527c02764d03225f6a922040a9db60",
+        "scope.json": "7528ac1b3a7d9b1add27d4dee6e92197e244b25dab90a2b1b90dd0a1d60f220f"
+      }
+    },
+    "m3-power-mde-r5": {
+      "record_commit": "ae47194298082bca71aa8ae4a5a6d5f3649ff69f",
+      "files": {
+        "result.json": "66e8b5212054b700c01cdb11e178a8c84838294cea10319620fda6366d21c5fb",
+        "scope.json": "dbb6276c443f478c2d4ab2f8d148612d6baaab293c9fbf6d2cb86ba98852a22f"
+      }
+    },
     "m3-stream-controller-recovery-full": {
       "record_commit": "329e4a0c0dbcbbba45c6707349aa609583f3af98",
       "files": {
@@ -4638,7 +4652,7 @@
       }
     },
     "m55-column-consensus-read": {
-      "record_commit": "",
+      "record_commit": "0413b8371d309660c89f3537ed9e449bb257b591",
       "files": {
         "diagnosis.json": "c5534ad9832960f5737ce67aa299bbdd5632df2ff702f876f1c2872962b41643",
         "progress.json": "9c1f94346c8a54a26860a34930ebc86745f130ebb446f9a79fdc9aab8c794ba1",
@@ -5253,7 +5267,7 @@
     }
   },
   "totals": {
-    "directories": 306,
-    "files": 3712
+    "directories": 308,
+    "files": 3716
   }
 }
