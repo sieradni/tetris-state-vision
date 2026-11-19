@@ -29,7 +29,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | windows-persistence | V-015 (1) | Bounded sharing-error retry, prior-pointer preservation and fail-closed launch |
 | objective-provenance | V-051, V-055 (2) | The probe and curator bind the objective from `arguments` and reproduce saved losses; a regression test asserts the objective's branches are charged and refuse a mismatched join |
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
-| evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124, V-201, V-204 (23) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
+| evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124, V-201, V-204, V-222 (24) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
 | tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208, V-209, V-210, V-212, V-216 (10) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number; a reporting path renders every field its card allows to be null through one helper that a contract can load, because a progress print is the last thing between a measured case and a receipt |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
@@ -61,6 +61,35 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   from r1 only in wall-clock latencies (`0.717926` s against `0.227612` s mean), which is why the
   receipts carry the same reading. (That receipt's recorded head was superseded by the later
   history rewrite; V-220 re-issues it rather than editing the pin.)
+
+## V-222 — CLOSED: two re-issued evidence directories were never registered, and the gate inventory was unstated
+
+- Symptom: `tools/check_frozen_evidence.py` failed on the clean head - "UNREGISTERED DIRECTORY
+  m3-power-mde-r4" and "-r5" - because the two power-evidence re-issues (V-217/V-219) were
+  committed without rebuilding `docs/frozen-evidence-manifest.json`. The same audit that found
+  it also found that nothing stated which automated gates exist, so "does routine work pay a
+  full suite?" could only be answered by reading every script by hand.
+- Root cause: the manifest is maintained by a reviewed rebuild, not by the recorders, so a
+  re-issue that copies a directory leaves it unregistered until someone runs the rebuild; the
+  suite does not run the frozen gate, so the drift was invisible to a green suite. Separately,
+  the policy page stated the change tiers without saying which gates enforce anything, and a
+  stale local branch (`backup-pre-audit`) still carries the pre-V-221 gate versions.
+- Detection class: `evidence-reporting` (V-041/V-042: an evidence directory is a registered,
+  atomic record; an unregistered one is invisible to the audit).
+- Prevention: the manifest was rebuilt with the sanctioned builder `runs/.build_manifest.py`,
+  which added exactly the two directories, their file digests, their `record_commit` values and
+  the totals (`306` -> `308` directories, `3712` -> `3716` files); the gate now reports `OK`.
+  `tests/test_limits_policy.py` gained `GateInventoryTests`, which fails if a CI file, hook
+  config or task runner appears that would re-impose a per-change gate, and pins the
+  frozen-evidence gate to the evidence tier (no suite, no subprocess, no run directory). The
+  repository has no CI, no installed hooks and no task runner: its only gates are the test
+  suite, that checker and the opt-in evidence recorders, which is what COMPUTE.md section 4
+  describes.
+- Disposition of the stale branch: `backup-pre-audit` keeps the pre-rewrite gate versions as a
+  history backup. Nothing runs it, and merging it would fail the current contracts - which is
+  the desired behaviour - so it is preserved rather than edited or deleted.
+- Green run: `runs/full-suite-r40-job.json` (`passed`) with `runs/full-suite-r40-head.json`, on
+  the clean head that carries this entry; `tools/check_frozen_evidence.py` exits `0`.
 
 ## V-221 — CLOSED: the limits were canonical, the workflow was not, so every edit paid milestone gates
 

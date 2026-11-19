@@ -1,5 +1,24 @@
 # Contributor handoff — 2026-11-19
 
+## The gates are inventoried, and the evidence register is whole again (V-222, 2026-11-19)
+
+The cost model was only half the job: the repository's automated gates had never been listed, and
+the audit that listed them found one failing gate and one stale copy of the old regime.
+
+- **No hidden per-change gate exists.** The repository has no CI workflow, no installed hooks (only
+  git's `*.sample`s) and no Makefile, tox/nox, justfile or pre-commit config; the only gates are the
+  test suite, `tools/check_frozen_evidence.py` and the opt-in `record_*` evidence recorders. That is
+  now pinned by `GateInventoryTests`, which fails if any of those automation surfaces appears, and
+  pins the frozen gate to the evidence tier (no suite, no subprocess, no run directory).
+- **The frozen gate was red, and is now green.** `m3-power-mde-r4` and `-r5` were committed by the
+  re-issues without a manifest rebuild, so the register did not know them. Rebuilt with the
+  sanctioned `runs/.build_manifest.py`: exactly the two directories added, `306` -> `308`
+  directories and `3712` -> `3716` files, gate exits `0`.
+- **`backup-pre-audit` is a backup, not a gate.** It keeps the pre-rewrite gate versions; nothing
+  runs it, and merging it would fail the current contracts. Preserved rather than edited.
+- **Green:** `runs/full-suite-r40-job.json` `passed`, with `runs/full-suite-r40-head.json` naming
+  the head; `tests.test_limits_policy`/`test_workflow_contract` `16` tests OK.
+
 ## The rules now say what a change costs (V-221, 2026-11-19)
 
 Every edit used to pay the evidence campaign's gates: the whole suite, a bounded receipt, a
