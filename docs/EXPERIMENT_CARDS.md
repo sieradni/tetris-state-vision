@@ -658,10 +658,41 @@ the baseline they were supposed to be independent of. Every control now prices *
   labelled superseded wherever it is cited. If the fixed control turns the reading negative or
   unsupported, that negative is the landing; no threshold is tuned to chase P2.
 
+### Result (2026-11-19, corrected control) - `control-invalid`: the verdict of record
+
+- **The blind control, priced on the rule's own winner with the committed-answer fallback disabled,
+  reaches `0.25` cell in `4/32` cases against this card's declared cleanliness allowance of `3`, so the
+  override applies and no gate claim is published.** The superseded defect is gone - the fallback's own
+  publication would have counted `5/32` (V-213) - and the four remaining cases are blind *selections*:
+  three are the blind raster ranking the committed answer first on `heldout_mobile_dark` (`0.003`,
+  `0.005`, `0.012` cell) and one is it choosing `consensus_answer` at `0.135` cell on
+  `heldout_custom_same`. Per client the control is `1.091` (`3/10`), `1.696` (`1/10`), `1.437` (`0/12`).
+- **No number moved.** Accepted mean `0.502` cell against the baseline's `0.507` (p95 `1.567` against
+  `1.576`, `20/32` against `19/32`; per client `0.027` / `0.049` / `1.276`), accept-all `0.530`
+  (`20/32`), soft-only `0.479` (`20/32`), fidelity `4.9e-11` cell: the contract checks that every
+  accepted, accept-all, soft-only and gate field is identical to the superseded receipt, so only
+  control pricing changed. Permuted control: the gate agrees with the fine winner in `5/32` cases and
+  publishes `0.517` (`20/32`) - indistinguishable from the real gate - while the receipt's
+  winner-priced form is `0.530` and equal to accept-all by construction (**V-215**); both forms land the
+  same bar count.
+- **Predictors unchanged: P0, P1, P3, P4, P5 met, P2 missed** (`4/8`, exactly half, one case short of
+  the `inverts` clause). The mechanism label is the post-hoc `raster-agreement-ambiguous`, recorded in
+  the receipt under `post_hoc` with `applies: true`; the reading stays the card's own row.
+- **Cost:** `0.718` s mean latency (`0.799` p95, `0.858` max) against `5.0` s, `35` evaluations per
+  case, job `142.7` s wall, `382,353,408` B peak against the `1.5` GiB ceiling. Receipt head
+  `03908c1e...`, `dirty: false`, amending pre-registration `4b777d9` (an ancestor, checked in the
+  contract), every source hashed.
+- **Consequence:** a constant template reaches this campaign's bar on this population by re-ranking a
+  candidate set that contains the committed answer, so the instrument's `20/32` cannot be separated
+  from template-plus-answer. The next instrument is a **control that excludes the committed answer**, or
+  a per-client blind selection rate, over the same candidate set at the same `0.72` s per case; raising
+  the allowance of `3` is a threshold change and needs the user's authority.
+
 ### Result of the superseded run (2026-11-19) - `control-invalid`: the declared override fired, no gate claim is published
 
-This is the receipt the corrective run supersedes, kept as written; the verdict of record is the one
-in the result block below it.
+This is the receipt at `docs/exp013-raster-agreement-r1-control-invalid.json`, kept **unmodified** and
+**superseded** by the corrected run above; its own verdict stands as written, and its diagnostics are
+reproduced by the corrective receipt exactly.
 
 - **The blind control reaches `0.25` in `5/32` cases against the declared bar of `3`, so the card's
   override applies.** The cause is a defect in the control's definition, not in the instrument: the

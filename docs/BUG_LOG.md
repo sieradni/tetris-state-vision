@@ -33,7 +33,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
 | tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208, V-209, V-210, V-212 (9) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
-| pre-registration-metric | V-199, V-200, V-213, V-214 (4) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
+| pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
 ## V-124 — CLOSED: the diagnostic recorder compared a run name against a sweep name
 
@@ -4212,6 +4212,24 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - Green run: `tests/test_basin_escape.py`, 14 tests OK; the third launch
   `runs/exp010-r3-job.json` is the one reported in the EXP-010 receipt.
 
+## V-215 - CLOSED: winner-priced permuted control became identical to accept-all
+
+- Symptom: after the V-213 fix the permuted-template control's summary numbers equal the accept-all
+  control's to the cell (`0.530` mean, `20/32` inside `0.25`), so it compares nothing about the soft
+  raster.
+- Root cause: V-213's fix priced *both* controls with the fallback disabled, and a gate with no fallback
+  always publishes its fine winner, so the permuted control's price cannot depend on the permuted scores.
+  The declared permuted control is the *gate* with a permuted soft raster, whose publication does depend
+  on agreement.
+- Detection class: pre-registration-metric. Instrument: the contract recomputes both forms from the
+  receipt's own scores and quads and asserts the recorded form equals accept-all.
+- Prevention: a gate control is priced on the gate's publication; only a control that asks "can a blind
+  instrument find the board at all?" is priced on the rule's winner. Cards state which form each control
+  uses.
+- Change: the receipt stands as run (winner-priced, recorded), the declared form is recomputed in the
+  contract (`0.517`, `20/32`), and the narrative reports both; both forms land the same bar count, so no
+  verdict moved.
+
 ## V-213 - CLOSED: the EXP-013 blind control priced the baseline instead of the instrument
 
 - Symptom: the EXP-013 receipt reports `control-invalid` because the blind gate reaches `0.25` cell in
@@ -4222,6 +4240,14 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   saying whether the gate's fallback applies. It does, so whenever a blind gate's two rasters
   disagreed, the control published the committed answer - a control that measures the baseline it is
   supposed to be independent of. The declared override then fired for a reason unrelated to the claim.
+- Fix and green run: `acceptance(..., fallback=False)` and `gate_winner()` price the rule's own
+  winner; two instrument tests prove the fallback never reaches a control, and
+  `tests/test_exp013_receipt.py` re-derives both controls per case and checks that every accepted,
+  accept-all and soft-only cell is identical to the superseded receipt. Corrective receipt
+  `docs/exp013-raster-agreement.json` (head `03908c1e`); superseded receipt kept at
+  `docs/exp013-raster-agreement-r1-control-invalid.json`, bytes pinned in the contract. The corrected
+  control still reaches the bar in `4/32` cases, so the override fires again - now for the
+  instrument's own limit rather than a metric accident.
 - Detection class: pre-registration-metric. Instrument: the card's stated control and the receipt's
   per-case `control.fine_index` / `control.soft_index`, which the contract exposes.
 - Prevention: a control scores the rule's own winner with the fallback disabled, and the card says so
@@ -4237,9 +4263,11 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   exercised"; a 50/50 outcome falls between `inverted` and `supported` and inherits the wrong name.
 - Detection class: pre-registration-metric. Instrument: the contract re-derives every predictor and
   the verdict, which makes the mismatch visible.
-- Prevention: a five-label taxonomy with `raster-agreement-ambiguous` for "the information exists and
-  points neither way", fixed in a future card before its run rather than by editing this receipt.
-- Change: no published label was rewritten; the defect is recorded and the narrative names it.
+- Fix and green run: `raster-agreement-ambiguous` is added as an explanation label under a `post_hoc`
+  block the receipt carries (`applies: true`), with the reading left to the card's own row; a harness
+  test drives a coin-flip summary through the predictors and the verdict. Corrective receipt
+  `docs/exp013-raster-agreement.json`, contracts `tests/test_raster_agreement.py` and
+  `tests/test_exp013_receipt.py`.
 
 ## V-212 - CLOSED: a stopped launch's orphaned child published the declared EXP-012 receipt
 
