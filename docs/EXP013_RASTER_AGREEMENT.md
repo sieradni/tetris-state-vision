@@ -101,6 +101,14 @@ clean. The card's numbers stand as pre-registered; the verdict is the override t
   of every source file. The harness refuses to start under any head but the one passed as
   `--expect-head`, so V-212's orphan class cannot publish here.
 
+## Suite
+
+The suite on this tree: `2396` tests, `OK`, exit `0`, `317.5` s under `scripts/run_bounded.py`
+(`runs/full-suite-r25-job.json`, `327.4` s wall including admission, `748,810,240` B peak commit,
+`runs/full-suite-r25.status` = `0`). The 44 instrument, harness and receipt tests that carry the
+control fix and the corrected verdict are part of that count, and the runner's own child-identity
+and pressure guards run inside it, so the green run covers the tree that produced the receipt.
+
 ## What this means
 
 1. **No gate claim is publishable, and the reason is now the instrument's own control.** With the

@@ -42,8 +42,9 @@ and to the pre-registration it amends.
   template-plus-answer. The next instrument is a **control that excludes the committed answer**, or a
   per-client blind selection rate, over the same candidate set at the same `0.72` s per case. Raising
   the allowance of `3` is a threshold change and needs the user's decision, not mine.
-- **Suite:** `2384` tests, `OK`, exit `0`, `306.2` s under `scripts/run_bounded.py`
-  (`315.3` s wall, `696,168,448` B peak, `runs/full-suite-r24-job.json`) on the previous tree.
+- **Suite:** `2396` tests, `OK`, exit `0`, `317.5` s under `scripts/run_bounded.py`
+  (`327.4` s wall, `748,810,240` B peak, `runs/full-suite-r25-job.json`), including the 44 tests
+  that carry the control fix and the corrected verdict.
 
 ## The search side is closed at this budget, and popularity is a small real effect (EXP-012, 2026-11-19)
 
