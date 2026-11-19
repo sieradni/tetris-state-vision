@@ -84,6 +84,14 @@ winner with the fallback disabled.
   SHA-256 of every source file, which the contract checks against this tree. The declared run refused
   to start under any other head, so V-212's orphan class cannot publish here.
 
+## Suite
+
+The suite on this tree: `2384` tests, `OK`, exit `0`, `306.2` s under `scripts/run_bounded.py`
+(`runs/full-suite-r24-job.json`, `315.3` s wall including admission, `696,168,448` B peak commit,
+status written to `runs/full-suite-r24.status` as `0`). The run's own harness tests are part of the
+count, so the child-identity and pressure guards that verified every process tree dead are
+exercised on the same tree that produced the receipt.
+
 ## What this means
 
 1. **Two-raster agreement is not selection information at this candidate set.** The fine raster
