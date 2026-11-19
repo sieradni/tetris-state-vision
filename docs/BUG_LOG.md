@@ -25,7 +25,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | resource-identity | V-007 (1) | Exact named Job plus kernel membership/readback |
 | corpus-admission | V-008, V-009 (2) | Malformed/duplicate records and off-image known-cell fixtures |
 | resource-pressure | V-010 (1) | OS commit admission and pressure/failure process-tree tripwires |
-| resource-profile | V-013, V-039, V-040, V-043, V-045, V-046, V-062, V-217, V-218 (9) | Shape-diverse native memory trajectory, bounded native cache and resumable finite runs; a declared read-out mode must not carry trainable heads it never uses; a page-file host's steady-state commit charge is not this job's risk; one ceiling function is shared by the supervisor and the worker, because two copies of a limit diverged in silence; an accelerator job's ceiling must also cover the CUDA context, which the job object charges before the first training step. Standing instrument: `PressureDecisionTests` plus the synthetic-exhaustion cases in `test_pressure_guard.py`. |
+| resource-profile | V-013, V-039, V-040, V-043, V-045, V-046, V-062, V-217, V-218, V-221 (10) | Shape-diverse native memory trajectory, bounded native cache and resumable finite runs; a declared read-out mode must not carry trainable heads it never uses; a page-file host's steady-state commit charge is not this job's risk; one ceiling function is shared by the supervisor and the worker, because two copies of a limit diverged in silence; an accelerator job's ceiling must also cover the CUDA context, which the job object charges before the first training step; one page states the limits and the change-cost tiers, and every other page names it rather than restating a figure. Standing instrument: `PressureDecisionTests` plus the synthetic-exhaustion cases in `test_pressure_guard.py`. |
 | windows-persistence | V-015 (1) | Bounded sharing-error retry, prior-pointer preservation and fail-closed launch |
 | objective-provenance | V-051, V-055 (2) | The probe and curator bind the objective from `arguments` and reproduce saved losses; a regression test asserts the objective's branches are charged and refuse a mismatched join |
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
@@ -61,6 +61,34 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   from r1 only in wall-clock latencies (`0.717926` s against `0.227612` s mean), which is why the
   receipts carry the same reading. (That receipt's recorded head was superseded by the later
   history rewrite; V-220 re-issues it rather than editing the pin.)
+
+## V-221 — CLOSED: the limits were canonical, the workflow was not, so every edit paid milestone gates
+
+- Symptom: `COMPUTE.md` had been made the single source of truth for the resource limits, but five
+  pages still restated its figures in their own words (`AGENTS.md`, `RESOURCE_GUARD.md`,
+  `DECISION_AUDIT.md`, `SPACE_PLAN.md` and the contributor guide), and nothing stated which change
+  needs which gate. Routine edits therefore ran the whole 2,435-test suite and wrote a bounded-run
+  receipt, a checkpoint entry and a log entry for changes that touch one paragraph - the evidence
+  rules for a claim-bearing run, applied by habit to prose.
+- Root cause: the limits were centralised and the *workflow* was not. The receipt, checkpoint and
+  named-green-run conventions grew in the evidence campaign and were never scoped to it, so the
+  only documented route for any edit was the campaign's route. A second copy of a number in five
+  pages is the V-217 defect in a quieter form: nothing had checked that they agreed.
+- Detection class: `resource-profile` (the same class as V-217/V-218: a limit or rule copied into
+  several places, where divergence is silent).
+- Prevention: `docs/COMPUTE.md` section 4 is now the canonical change-cost model - docs-only,
+  local code, shared machinery, evidence/claim and milestone tiers, each with what it requires and
+  explicitly what it does not. The other pages name that section instead of restating a figure,
+  `AGENTS.md` keeps only the two invariants it must state without a link, and the contributor
+  guide routes through the same table. Nothing about evidence got weaker: any run whose numbers
+  leave the repository still needs its card, bounded receipt, clean tree at the declared head, full
+  suite and named green run, and the frozen-source re-issue rule is unchanged.
+- Instrument: `tests/test_limits_policy.py` now also fails if the canonical page loses the cost
+  model, if any deferring page restates a section-2 figure, or if any page re-imposes a per-change
+  full suite; `tests/test_workflow_contract.py` reads the disk measurement while the ceiling
+  value stays in one place.
+- Green run: `runs/full-suite-r39-job.json` (`passed`) with its head sidecar
+  `runs/full-suite-r39-head.json`, on the clean head that carries this entry.
 
 ## V-220 — CLOSED: the history rewrite left one receipt pinning a commit that no longer exists
 

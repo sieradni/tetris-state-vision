@@ -1,14 +1,13 @@
 # Workload memory and time guard
 
 Status: **the pressure guard's record.** The numbers it enforces are stated once in
-[COMPUTE.md](COMPUTE.md) (ceiling `min(physical/3, 8 GiB)`, wall `<= 6 h`, declared work items,
-declared threads, `--gpu-mib` for the accelerator); this page explains why the guard exists and
-what it refuses, and defers to that table for the values.
+[COMPUTE.md](COMPUTE.md) section 2; this page explains why the guard exists and what it refuses,
+and states no value of its own.
 
 `scripts/run_bounded.py` keeps the original readback-verified Windows aggregate
 Job commit ceiling and kill-on-close, finite wall budget and exclusive durable
 receipt. The child still enforces the declared work count. No unlimited-memory
-option exists. Limits cannot exceed min(physical RAM / 3, 8 GiB).
+option exists, and a ceiling above the policy ceiling is refused before spawn.
 
 V-010 adds a system-pressure candidate. It uses Windows
 [GetPerformanceInfo](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-getperformanceinfo)
@@ -17,17 +16,11 @@ converted to bytes. These describe system commit and physical memory, rather
 than an incidental nested Job's counters. Current system commit is distinct from
 the historical peak Job accounting discussed in V-004.
 
-The current conservative policy stops when system commit reaches 90% of the current
-OS commit limit, or when admitting the full configured Job ceiling would reach it:
-
-- `commit_bytes >= commit_limit * 9 // 10`.
-- `commit_bytes + reserved_job_bytes >= commit_limit * 9 // 10`.
-
-It also requires at least min(2 GiB, physical / 8) available physical memory, and the
-Job ceiling itself may not exceed min(physical RAM / 3, 8 GiB). Before V-040 the stop
-line was the lower of that commit line and physical memory minus
-min(2 GiB, physical / 8); on this page-file host that resolved to 31.4 GB and parked
-runs the exhaustible commit budget would have admitted. The physical term now gates
+The current conservative policy stops on the ambient-pressure line of [COMPUTE.md](COMPUTE.md)
+section 2: a fraction of the OS commit limit, the same line tested again after reserving the
+configured Job ceiling, and a physical-residency floor. Before V-040 the stop line was the lower
+of the commit line and physical memory minus the residency floor; on this page-file host that
+resolved to 31.4 GB and parked runs the exhaustible commit budget would have admitted. The physical term now gates
 availability only, so a page-file host's steady-state commit charge is not treated as
 this job's risk. Historical stop points quoted in the receipts and evidence below keep
 their original values.

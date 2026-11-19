@@ -1,8 +1,9 @@
-# Space plan: 34 G measured, 36 GiB ceiling, 2 GiB headroom
+# Space plan: what the tree holds and what the ceiling leaves
 
 Status: **binding, 2026-11-17.** This is the disk plan required by the direction review and the
-AGENTS space rule. The ceiling is **36 GiB = 38,654,705,664 bytes**; the tree must never exceed
-it. Numbers below are from commands run in this pass.
+AGENTS space rule. The tree ceiling and the per-card retained-artifacts budget are stated once in
+[COMPUTE.md](COMPUTE.md) section 2; this page records the measurement against them, and the tree
+must never exceed the ceiling. Numbers below are from commands run in this pass.
 
 ## 1. Measured before
 
@@ -40,7 +41,7 @@ du -sh .   -> 34G                   (allocated)
 ```
 
 Headroom: **2,516,690,901 bytes (2.34 GiB) apparent**, and **2 GiB by `du -sh`** against the
-36 GiB ceiling. The tree is under the ceiling on both measures.
+ceiling stated in [COMPUTE.md](COMPUTE.md) section 2. The tree is under it on both measures.
 
 ## 4. How the next experiments fit
 
@@ -50,8 +51,8 @@ Headroom: **2,516,690,901 bytes (2.34 GiB) apparent**, and **2 GiB by `du -sh`**
 | EXP-002 reader at GT corners | 1.0 GiB | <= 6 GiB, <= 4 h | yes, if EXP-001 is retired first (three snapshots each, no optimizer state) |
 | EXP-003 procedural recovery | 0.2 GiB | <= 1 GiB, <= 30 min | yes, no weights |
 
-Cards run sequentially, one heavy job at a time, and each retires its predecessor's snapshots or
-keeps at most three. The live budget is therefore the largest single card (1.0 GiB), not the sum.
+Cards run sequentially under the hygiene rule in [COMPUTE.md](COMPUTE.md) section 2, and each
+retires its predecessor's snapshots or keeps at most three. The live budget is therefore the largest single card (1.0 GiB), not the sum.
 With 2 GiB allocated headroom the next experiment fits without further pruning and leaves at
 least 1 GiB of safety.
 

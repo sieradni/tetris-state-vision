@@ -114,10 +114,10 @@ After setup and artifact restore, a small meaningful starting check is:
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 128 --wall-seconds 30 --work-items 6 --receipt runs/contributor-head-contracts-r1.json -- .venv/Scripts/python.exe -m unittest discover -s docs/experiments -p test_type_head_fit.py -v
 ```
 
-Use the same detached/logged launch pattern for tests and all longer work. The
-six checks validate bank balance, pairing, ancestry, unknown labels, development
-exclusion and metrics/JSON contracts; they are not a full-suite or neural-quality
-gate. See `AGENTS.md` and [RESOURCE_GUARD.md](docs/RESOURCE_GUARD.md).
+Use the detached/logged launch pattern for anything that may exceed 30 seconds; a
+short focused test run may go directly. The six checks validate bank balance,
+pairing, ancestry, unknown labels, development exclusion and metrics/JSON
+contracts; they are not a full-suite or neural-quality gate. See `AGENTS.md` and [RESOURCE_GUARD.md](docs/RESOURCE_GUARD.md).
 
 ## First task and working agreement
 
@@ -127,9 +127,11 @@ corpus v3 (a play simulator, a client zoo and per-cell identifiability), then re
 in DIRECTION section 9. Conditional pixel replay is complete; do not re-open finished
 studies. There is no human cell annotation: human input is plausibility review only.
 
-Keep changes narrow. Add meaningful checks for changed contracts, run them with
-the appropriate limits, keep raw run data out of commits unless it is deliberately
-curated evidence, and update the roadmap/checkpoint. Never broadly stage ignored
+Keep changes narrow. Add meaningful checks for changed contracts and run what the
+change needs: [COMPUTE.md](docs/COMPUTE.md) section 4 says when focused tests
+suffice, when the full suite and a receipt are the gate, and what a docs-only edit
+costs. Keep raw run data out of commits unless it is deliberately curated
+evidence, and update the roadmap/checkpoint at a milestone. Never broadly stage ignored
 runs, screenshots or your virtual environment. Record a new defect with a named
 green closure gate. Preserve existing hashes, frozen execution sources and partial
 statuses. Record every new evidence directory in

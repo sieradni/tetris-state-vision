@@ -1,5 +1,33 @@
 # Contributor handoff — 2026-11-19
 
+## The rules now say what a change costs (V-221, 2026-11-19)
+
+Every edit used to pay the evidence campaign's gates: the whole suite, a bounded receipt, a
+checkpoint entry and a log entry, whether it changed one paragraph or the runner. The limits were
+canonical in [COMPUTE.md](COMPUTE.md); the workflow was not written down anywhere, so the only
+documented route was the campaign's route.
+
+- **`docs/COMPUTE.md` section 4 is now the cost model.** Docs-only edits run the documentation
+  contracts and nothing else; local code runs its own tests; shared machinery (runner, receipts,
+  generators, frozen-source lists, the doc contracts) runs the full suite on a clean tree;
+  evidence/claim/training runs and milestones keep the full gate set - card, bounded receipt, clean
+  tree at the declared head, full suite, named green run, checkpoint. The section defines *short
+  run*, *clean tree* and *named head* so the tiers cannot be read two ways.
+- **The pages that restated the numbers now defer.** `AGENTS.md`, `RESOURCE_GUARD.md`,
+  `DECISION_AUDIT.md`, `SPACE_PLAN.md` and `CONTRIBUTING.md` name the canonical section; the two
+  invariants an agent must see without following a link (bounded long jobs, guards never disabled)
+  stay in `AGENTS.md` without figures.
+- **The evidence rules did not move.** Pre-registration, receipts for anything whose numbers leave
+  the repo, the frozen-source re-issue rule, never deleting run evidence and the disk ceiling are
+  unchanged; the change is which edits they apply to.
+- **Enforced, not promised:** `tests/test_limits_policy.py` fails if a deferring page restates a
+  policy figure, if the cost model disappears, or if any page re-imposes a per-change suite;
+  `tests/test_workflow_contract.py` checks the disk measurement, not a copied ceiling.
+- **Green:** `runs/full-suite-r39-job.json` `passed`, with `runs/full-suite-r39-head.json` naming
+  the head it ran at.
+- **Still the user's call:** corpus v4 admission, the `0 -> 2.5`-cell pricing curve and the
+  three-seed GPU re-baseline.
+
 ## The accelerator is a flag, not a fork (V-218, 2026-11-19)
 
 The throughput the previous entry measured was reachable only through a hand-written script: the
