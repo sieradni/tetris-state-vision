@@ -56,8 +56,8 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   derived seed (up to eight attempts), records `world_seed` / `world_attempt` in the case, and
   refuses to emit a stack with any unsupported component. The shared v3 simulator and its pin
   stay byte-identical. The exact group-120 regression now reports `0` unsupported components.
-  `runs/corpus-v4-audit-r8-job.json` is `passed` (`574.427` s, `129,290,240` B peak, clean head
-  `c301e25`); its report is `corpus-valid`, `0` defects, `1,728` cases; all v4 tests pass,
+  `runs/corpus-v4-audit-r9-job.json` is `passed` (`525.461` s, `130,441,216` B peak, clean head
+  `e4c4cd5`); its report is `corpus-valid`, `0` defects, `1,728` cases; all v4 tests pass,
   including the regression.
 
 ## V-219 — CLOSED: device plumbing silently invalidated two frozen source lists

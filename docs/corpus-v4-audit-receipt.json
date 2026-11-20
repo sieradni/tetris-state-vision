@@ -1,18 +1,18 @@
 {
-  "supervisor_pid": 24540,
+  "supervisor_pid": 27448,
   "command": [
     "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
     "scripts/corpus_audit_v4.py",
     "--groups",
     "192",
     "--output",
-    "runs/corpus-v4-audit-r8.json",
+    "runs/corpus-v4-audit-r9.json",
     "--summary",
     "docs/corpus-v4-audit.json",
     "--receipt",
-    "runs/corpus-v4-audit-r8-job.json"
+    "runs/corpus-v4-audit-r9-job.json"
   ],
-  "git_head": "c301e25112389678518981274a3d68f6e3b2a10b",
+  "git_head": "e4c4cd5091b5afb61b0d6aa4b8c5c15cc8880355",
   "git_dirty": false,
   "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
   "memory_bytes": 1073741824,
@@ -33,15 +33,15 @@
     "gpu_mib": null
   },
   "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
-  "job_name": "Local\\TetrisStateVision-36e257f7f99b43cca78a7f2d4eaa3da4",
+  "job_name": "Local\\TetrisStateVision-30e20244856345f38ccb585011109095",
   "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
   "supervisor_script_sha256": "2b3b9598b24f878170cad1e3fd417c449efcd1b1de19eeae61f469b1e593cee8",
   "system_pressure_guard": "GetPerformanceInfo/0.2s",
   "system_at_admission": {
-    "commit_bytes": 30086598656,
+    "commit_bytes": 30995963904,
     "commit_limit_bytes": 46937608192,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 12921720832,
+    "available_physical_bytes": 12599635968,
     "counter_source": "GetPerformanceInfo"
   },
   "system_pressure": {
@@ -52,14 +52,14 @@
   },
   "status": "passed",
   "exit_code": 0,
-  "elapsed_seconds": 574.427,
-  "child_pid": 22772,
+  "elapsed_seconds": 525.461,
+  "child_pid": 5852,
   "last_system_memory": {
-    "commit_bytes": 30306041856,
+    "commit_bytes": 30757867520,
     "commit_limit_bytes": 46937608192,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 12555862016,
+    "available_physical_bytes": 11989213184,
     "counter_source": "GetPerformanceInfo"
   },
-  "peak_job_commit_bytes": 129290240
+  "peak_job_commit_bytes": 130441216
 }

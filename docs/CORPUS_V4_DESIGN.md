@@ -163,10 +163,10 @@ v4 is not used until all of these are measured:
 ## 8. Measured gates (2026-11-19)
 
 - **Full-scale corpus gate.** `192` groups x `3` views x `3` splits = `1,728` cases, seed
-  `20261119`, under `holdout-v1`; the report is `runs/corpus-v4-audit-r8.json`, the committed
+  `20261119`, under `holdout-v1`; the report is `runs/corpus-v4-audit-r9.json`, the committed
   summary is `docs/corpus-v4-audit.json`, and the bounded receipt is
-  `runs/corpus-v4-audit-r8-job.json` (`passed`, `574.427` s child, `129,290,240` B peak job
-  commit, `1,024` MiB / `900` s declared, clean head `c301e25`).
+  `runs/corpus-v4-audit-r9-job.json` (`passed`, `525.461` s child, `130,441,216` B peak job
+  commit, `1,024` MiB / `900` s declared, clean head `e4c4cd5`).
 - **Corpus result.** `corpus-valid`, `0` defects, `1,728` cases. World validity: `0` unsupported
   components, `0` floating cells, ghost hard-drop rate `1.0`, queue 7-bag-prefix rate `1.0`;
   all nine required checks are true. The first full-scale attempt (`runs/corpus-v4-audit-r3.json`)
@@ -174,14 +174,14 @@ v4 is not used until all of these are measured:
   re-plays any world that fails `support_stats` with a declared derived seed and records
   `world_seed` / `world_attempt`; `play.py` stays byte-identical to v3 because its drift pin
   covers the generation source. The exact case is in `test_m2_stream_v4`, and the clean
-  full-scale run is r8. See BUG_LOG V-224.
+  full-scale run is r9. See BUG_LOG V-224.
 - **Coverage.** `20` clients, `10` UI families, `7` piece styles, `5` ghost styles, `5` frames,
   `4` panel styles, `3` fonts, `5` backgrounds, `4` capture sides, `3` effective-cell bands,
   `14` archetypes, and both decisions (`accepted` / `needs_review`). The holdout leak list is
   empty; the model-free alias check is clean.
 - **Visual gate.** `scripts/visual_audit_v4.py` runs the fixed `500`-case evaluation slice and
   reports `visual-valid`, `0` defects (`docs/corpus-v4-visual.json`, receipt
-  `docs/corpus-v4-visual-receipt.json`, `49.538` s child, `115,961,856` B peak, `500` work
+  `docs/corpus-v4-visual-receipt.json`, `139.671` s child, `115,367,936` B peak, `500` work
   items). Minimum measured text `10.0` px, locked/active contrast `2.085`, ghost contrast
   `7.23`; every text/panel/touch rectangle stayed outside the playable board.
 - **Native review.** `scripts/review_v4_native.py` rendered all `20` clients x `5` declared
@@ -194,11 +194,12 @@ v4 is not used until all of these are measured:
   minimal, handheld, arcade, accessibility, custom, battle, mobile, TV and stream families as
   distinct layouts.
 - **Scale honesty.** The audit streams cases and never retains rendered images; the earlier
-  `1,728` attempt that exceeded the job cap is superseded by the `129,290,240` B r8 run. The
+  `1,728` attempt that exceeded the job cap is superseded by the `130,441,216` B r9 run. The
   fixed evaluation slice remains `500` cases (`20` clients x `25`) in section 6.
-- **Tests.** `28` v4 tests pass (`test_clients_v4`, `test_render_v4`, `test_m2_stream_v4`,
-  `test_visual_v4`); the v3 drift pin is unchanged. The full run also re-checks world support at
-  every case, not only the regression case.
+- **Tests.** The full suite is `OK`: `2,525` tests at clean head `e4c4cd5`, `171.236` s child,
+  `880,201,728` B peak (`docs/full-suite-v4-receipt.json`), including all `28` v4 tests and the
+  unchanged v3 drift pin with its `72`-case probe. The full corpus run also re-checks world
+  support at every case, not only the regression case.
 
 ## 9. What is deliberately deferred
 

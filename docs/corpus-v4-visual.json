@@ -117,6 +117,6 @@
   },
   "defect_count": 0,
   "verdict": "visual-valid",
-  "source_report": "runs/corpus-v4-visual-r7.json",
+  "source_report": "runs/corpus-v4-visual-r8.json",
   "source_receipt": "docs/corpus-v4-visual-receipt.json"
 }

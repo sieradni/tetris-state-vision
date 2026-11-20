@@ -4,12 +4,12 @@
 
 - **Full gate.** The declared `192` groups x `3` views x `3` splits = `1,728` v4 cases pass
   `corpus-valid` with `0` unsupported components and `0` floating cells. Receipt
-  `runs/corpus-v4-audit-r8-job.json`: `passed`, `574.427` s child, `129,290,240` B peak job
-  commit, `1,024` MiB / `900` s declared, clean head `c301e25`; committed summary
+  `runs/corpus-v4-audit-r9-job.json`: `passed`, `525.461` s child, `130,441,216` B peak job
+  commit, `1,024` MiB / `900` s declared, clean head `e4c4cd5`; committed summary
   `docs/corpus-v4-audit.json`.
 - **Visual gate.** The fixed `500`-case slice is `visual-valid` with `0` defects: minimum text
   `10.0` px, locked/active contrast `2.085`, ghost contrast `7.23`. Receipt
-  `runs/corpus-v4-visual-r7-job.json`: `passed`, `49.538` s, `115,961,856` B peak at the final
+  `runs/corpus-v4-visual-r8-job.json`: `passed`, `139.671` s, `115,367,936` B peak at the final
   code; committed summary `docs/corpus-v4-visual.json`.
 - **Native review.** All `20` clients x `5` states rendered at native size pass; frames are
   `runs/v4-native-review-r10/` (review-only). The handheld control faces and label ink were
@@ -18,11 +18,12 @@
   `play.py`, so the v3 drift pin and its `72`-case probe remain byte-identical. The v4 case
   records `world_seed` and `world_attempt`; the exact regression is pinned in
   `tests/test_m2_stream_v4.py`. See BUG_LOG V-224.
-- **Focused gate.** `28` v4 tests pass, plus the `11` v3 drift-pin tests; the plan, workflow,
-  limits and corpus-audit contracts pass. The commit is local and carries the generated-with
-  footer; nothing is pushed or deployed.
-- **Gate receipt:** `runs/corpus-v4-audit-r8-job.json` - `corpus-valid`, `0` defects, `1,728`
-  cases in `574.427` s at head `c301e25` with `git_dirty: false`, `129,290,240` B peak.
+- **Full suite.** `2,525` tests pass at clean head `e4c4cd5` (`OK`, `171.236` s child,
+  `880,201,728` B peak; `docs/full-suite-v4-receipt.json`). The v4 tests, the v3 drift pin with
+  its `72`-case probe, and the plan/workflow/limits/corpus contracts are inside that run. The
+  commits are local and nothing is pushed or deployed.
+- **Gate receipt:** `runs/corpus-v4-audit-r9-job.json` - `corpus-valid`, `0` defects, `1,728`
+  cases in `525.461` s at head `e4c4cd5` with `git_dirty: false`, `130,441,216` B peak.
 
 ## The three open basis changes now have one owner packet (2026-11-19)
 
