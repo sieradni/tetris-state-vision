@@ -143,6 +143,23 @@ class AdmittedDrawTests(unittest.TestCase):
                                 holdout_v4.CONTINUOUS_AXIS_MINIMUM)
 
 
+class CoverageDeclarationTests(unittest.TestCase):
+    def test_the_admitted_space_exercises_aberration_and_the_edge_crop(self):
+        # Both dimensions are carried by declared slot variants, not by a client.  The baseline
+        # keys its variants on baseline client names, so without this the admitted space would
+        # declare two dimensions it never exercises - a `corpus-v4-refused` defect.
+        from corpus_audit_v4 import audit_v4
+
+        report = audit_v4(EVAL_SEED, 4, ("training",), space="v4b")
+        statuses = {row["id"]: row["status"]
+                    for row in report["render_effects"]["dimensions"]}
+        self.assertEqual(statuses["effect.aberration"], "covered")
+        self.assertEqual(statuses["transform.crop"], "covered")
+        variant_slots = {(row["group"], row["view"]) for row in report["samples"]}
+        self.assertIn((3, 0), variant_slots)
+        self.assertIn((1, 1), variant_slots)
+
+
 class LabelIntegrityTests(unittest.TestCase):
     def test_a_colliding_resolved_ink_is_labelled_unknown(self):
         client = replace(TRAIN_CLIENTS_V4[0], palette_pieces=("#3366cc",) * len(PIECES),

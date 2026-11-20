@@ -45,6 +45,14 @@ EFFECT_VARIANTS = (
     ("training", 10, 0, "minimal_light_v4", {"effects": ("vignette",)}),
     ("training", 1, 1, "minimal_light_v4", {"crop": True}),
 )
+# The admitted space declares its own variants **by slot**, not by client identity: the client a
+# slot draws differs between the two pools, and a dimension no client emits natively (`aberration`)
+# or only the boolean edge crop emits (`crop`) would otherwise be declared but never exercised -
+# which is a `corpus-v4-refused` defect, not a cosmetic mismatch.
+EFFECT_VARIANTS_V4B = (
+    ("training", 3, 0, {"effects": ("aberration",)}),
+    ("training", 1, 1, {"crop": True}),
+)
 
 
 @dataclass
@@ -147,9 +155,19 @@ def _appearance_draw(seed, group_index, view, client):
     return draw
 
 
-def _effect_variant(client, group_index, view, split):
-    """Apply at most one declared effect-parameter variant to an existing case."""
-    for variant_split, variant_group, variant_view, client_name, overrides in EFFECT_VARIANTS:
+def _effect_variant(client, group_index, view, split, space="v4"):
+    """Apply at most one declared effect-parameter variant to an existing case.
+
+    The baseline space keys its variants by client identity so its committed pixels stay identical;
+    the admitted space keys them by slot because its client draw differs.
+    """
+    if space == "v4":
+        candidates = ((variant[0], variant[1], variant[2], variant[3], variant[4])
+                      for variant in EFFECT_VARIANTS)
+    else:
+        candidates = ((variant[0], variant[1], variant[2], client.name, variant[3])
+                      for variant in EFFECT_VARIANTS_V4B)
+    for variant_split, variant_group, variant_view, client_name, overrides in candidates:
         if (split, group_index, view, client.name) != (
                 variant_split, variant_group, variant_view, client_name):
             continue
@@ -189,7 +207,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         holdout_v4.local_group(split, group_index)
     scene_seed = seed + group_index + SPLIT_OFFSET[split]
     client = sample_client_v4(index, view, split, space=space)
-    client, effect_variant = _effect_variant(client, group_index, view, split)
+    client, effect_variant = _effect_variant(client, group_index, view, split, space)
     draw = None
     if space == "v4b":
         draw = _appearance_draw(seed, group_index, view, client)
