@@ -35,6 +35,20 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _posix(value):
+    return value.replace("\\", "/") if isinstance(value, str) else value
+
+
+def _display_path(path: Path | None):
+    if path is None:
+        return None
+    try:
+        path = path.relative_to(ROOT)
+    except ValueError:
+        pass
+    return path.as_posix()
+
+
 def _sheet_path(split: str, client: str, review_dir: Path | None = None) -> str:
     base = review_dir or (ROOT / "docs/corpus-v4-review")
     try:
@@ -119,11 +133,9 @@ def build_report(summary: dict, *, summary_path: Path | None = None,
     report = {
         "format": "client-coverage-v4/1",
         "corpus": "v4",
-        "source_summary": (str(summary_path.relative_to(ROOT)).replace("\\", "/")
-                           if summary_path is not None and summary_path.is_relative_to(ROOT)
-                           else (str(summary_path) if summary_path else None)),
+        "source_summary": _display_path(summary_path),
         "source_summary_sha256": _sha256(summary_path) if summary_path else None,
-        "source_receipt": summary.get("source_receipt"),
+        "source_receipt": _posix(summary.get("source_receipt")),
         "audit_verdict": summary.get("verdict"),
         "audit_cases": summary.get("cases"),
         "cases": sum(row["cases"] for row in rows),
