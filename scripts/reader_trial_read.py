@@ -1,0 +1,419 @@
+"""Stage 2 of the reader trial (EXP-018): the gate triad and the coverage curve.
+
+Stage 1 is `train_m2_stream.py --corpus v4b`; this reads the finished fit's checkpoint and scores
+its dense locked-occupancy read on two declared populations:
+
+- the **training mix** (diagnostic): the same `12` groups x `3` views the trainer probes, on the
+  run's own seed;
+- the **held-out client split** (deciding): every development client of the admitted population,
+  `HELDOUT_PER_CLIENT` cases each, every one declared `held_out`.
+
+No training, no search and no threshold fit.  The three figures are the declared gate triad:
+F1 at the fixed `0.0` crossing, the best value over a declared sweep (separation, never the gate),
+and the label-free per-board figure (`otsu_board`, each board decided at its own crossing).  The
+coverage curve separates "wrong" from "not determined" by abstaining on boards whose own read is
+not separated, and it reads no label.
+
+`--plan` resolves the whole contract - populations, budgets, report keys - without importing torch,
+so the card's promises can be checked without running the trial.  The scored path refuses to run
+outside a bounded job.
+"""
+import argparse
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT/"scripts"), str(ROOT/"src"), str(ROOT/"src"/"tetris_vision")]
+
+TRIAL = "EXP-018"
+SPACE = "v4b"
+CORPUS_SUMMARY = ROOT/"docs/corpus-v4b-audit.json"
+# The bar is the repository's predeclared per-cell threshold, imported rather than restated.
+from percell_gate import CELL_F1_THRESHOLD  # noqa: E402
+
+CELL_BAR = CELL_F1_THRESHOLD
+TRAIN_GROUPS = 12
+HELDOUT_PER_CLIENT = 5
+HELDOUT_GROUP_SCAN = 256
+# A declared grid, not a fit: `0.0` is the gate and the sweep only reports separation.
+SWEEP = tuple(round(-1.0+0.05*index, 4) for index in range(41))
+# Declared label-free abstention floors, in logits, on the board's own occupied/empty gap.
+COVERAGE_FLOORS = (0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0)
+BUDGETS = {
+    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2, "threads": 1},
+    "fit": {"memory_mib": 4096, "wall_seconds": 3600, "work_items": 512, "threads": 1},
+    # 36 training boards + 20 held-out + the 20-board untrained control.
+    "read": {"memory_mib": 4096, "wall_seconds": 1800,
+             "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*4*2, "threads": 1},
+}
+FIT_STEPS = 512
+FIT_INTERNAL_WALL = 1800
+REPORT_KEYS = (
+    "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
+    "train", "heldout", "control", "coverage_curve", "gates", "decision", "status",
+    "limitations",
+)
+POPULATION_KEYS = (
+    "cases", "excluded", "clients", "known_cells", "occupied_cells", "prevalence",
+    "true_positive", "false_positive", "false_negative", "f1_at_zero", "f1_best_swept",
+    "swept_threshold", "f1_label_free_per_board", "f1_all_empty_baseline", "exact_boards",
+    "board_exact_rate", "by_client",
+)
+
+
+def _split_groups(split):
+    if SPACE == "v4b":
+        from holdout_v4 import split_groups
+    else:
+        from holdout import split_groups
+    return split_groups(split)
+
+
+def training_population(groups=TRAIN_GROUPS):
+    """The trainer's own probe population: ``groups`` x ``3`` views of the training split."""
+    start = _split_groups("training")[0]
+    return tuple({"split": "training", "group_index": start+group, "view": view,
+                  "name": f"training-{group}-v{view}"}
+                 for group in range(groups) for view in (0, 1, 2))
+
+
+def heldout_population(per_client=HELDOUT_PER_CLIENT):
+    """Every development client of the admitted population, enumerated, never inferred."""
+    if SPACE == "v4b":
+        from holdout_v4 import local_group as index_of
+        from clients_v4 import DEV_CLIENTS_V4B as declared
+    else:
+        from holdout import local_group as index_of
+        from clients_v4 import DEV_CLIENTS_V4 as declared
+    from m2_stream_v4 import sample_client_v4
+
+    names = tuple(sorted(client.name for client in declared))
+    counts, rows = {name: 0 for name in names}, []
+    for group_index in list(_split_groups("development"))[:HELDOUT_GROUP_SCAN]:
+        for view in (0, 1, 2):
+            client = sample_client_v4(index_of("development", group_index), view, "development",
+                                      space=SPACE)
+            if counts.get(client.name, per_client) >= per_client:
+                continue
+            counts[client.name] += 1
+            rows.append({"split": "development", "group_index": group_index, "view": view,
+                         "client": client.name, "held_out": bool(client.held_out),
+                         "name": f"dev-{group_index}-v{view}"})
+        if all(value >= per_client for value in counts.values()):
+            break
+    short = {name: value for name, value in counts.items() if value < per_client}
+    if short:
+        raise ValueError(f"the held-out population is short: {short}")
+    return tuple(rows)
+
+
+def plan(seed=20261026):
+    """The resolved contract the card states, computed without a render, a model or torch."""
+    train, heldout = training_population(), heldout_population()
+    return {
+        "trial": TRIAL, "space": SPACE, "seed": seed,
+        "cell_bar": CELL_BAR, "sweep": list(SWEEP), "coverage_floors": list(COVERAGE_FLOORS),
+        "fit": {"steps": FIT_STEPS, "internal_wall_seconds": FIT_INTERNAL_WALL,
+                "model": "accuracy", "corpus": SPACE, "capture_max_side": 512,
+                "evaluate_every": 128, "development_groups": 8, "threads": 1},
+        "populations": {"training": len(train), "heldout": len(heldout),
+                        "training_cases": [dict(row) for row in train],
+                        "heldout_cases": [dict(row) for row in heldout]},
+        "heldout_clients": sorted({row["client"] for row in heldout}),
+        "budgets": BUDGETS,
+        "report_keys": list(REPORT_KEYS), "population_keys": list(POPULATION_KEYS),
+        "corpus_summary": str(CORPUS_SUMMARY.relative_to(ROOT)),
+    }
+
+
+# --- pure scoring arithmetic ---------------------------------------------------------------
+
+def cell_counts(logits, labels, shift=0.0):
+    """(tp, fp, fn) over the known cells at a crossing of ``shift``; no label enters the decision."""
+    if len(logits) != len(labels):
+        raise ValueError("one label per known cell required")
+    true_positive = false_positive = false_negative = 0
+    for value, label in zip(logits, labels):
+        predicted = value-shift > 0
+        if predicted and label:
+            true_positive += 1
+        elif predicted:
+            false_positive += 1
+        elif label:
+            false_negative += 1
+    return true_positive, false_positive, false_negative
+
+
+def f1(true_positive, false_positive, false_negative):
+    denominator = 2*true_positive+false_positive+false_negative
+    return None if denominator == 0 else 2*true_positive/denominator
+
+
+def swept_best(boards, sweep=SWEEP):
+    """Best pooled F1 over the declared grid; a separation diagnostic, never the gate."""
+    values = [f1(*_pooled(boards, shift)) for shift in sweep]
+    scored = [(value, shift) for value, shift in zip(values, sweep) if value is not None]
+    if not scored:
+        raise ValueError("swept F1 needs occupied or predicted cells")
+    best = max(scored, key=lambda pair: (pair[0], -abs(pair[1])))
+    return best[0], best[1]
+
+
+def coverage_point(records, floor):
+    """Coverage and exactness above a declared label-free confidence floor."""
+    accepted = [row for row in records if not row["degenerate"] and row["confidence"] >= floor]
+    exact = sum(1 for row in accepted if row["exact"])
+    return {"floor": floor, "coverage": round(len(accepted)/len(records), 6) if records else None,
+            "boards": len(accepted), "exact_boards": exact,
+            "exactness": round(exact/len(accepted), 6) if accepted else None,
+            "known_cells": sum(row["known_cells"] for row in accepted)}
+
+
+def coverage_curve(records, floors=COVERAGE_FLOORS):
+    return [coverage_point(records, floor) for floor in floors]
+
+
+def population_report(name, boards, extra_cases=0, excluded=0):
+    """One population's declared block; every key is computed here, none is copied."""
+    known = sum(len(board["logits"]) for board in boards)
+    labels = [label for board in boards for label in board["labels"]]
+    occupied = sum(1 for label in labels if label)
+    tp, fp, fn = _pooled(boards, 0.0)
+    best, threshold = swept_best(boards)
+    per_board = _pooled(boards, None)
+    by_client = {}
+    for board in boards:
+        by_client.setdefault(board["client"], []).append(board)
+    return {
+        "population": name, "cases": len(boards)+extra_cases, "excluded": excluded,
+        "clients": sorted(by_client), "known_cells": known, "occupied_cells": occupied,
+        "prevalence": round(occupied/known, 6) if known else None,
+        "true_positive": tp, "false_positive": fp, "false_negative": fn,
+        "f1_at_zero": _round(f1(tp, fp, fn)),
+        "f1_best_swept": _round(best), "swept_threshold": threshold,
+        "f1_label_free_per_board": _round(f1(*per_board)),
+        # The degenerate reader that predicts every cell empty: the floor any mechanism must beat.
+        "f1_all_empty_baseline": 0.0 if occupied else None,
+        "exact_boards": sum(1 for board in boards if board["exact_board"]),
+        "board_exact_rate": (round(sum(1 for board in boards if board["exact_board"])/len(boards), 6)
+                             if boards else None),
+        "by_client": {client: _client_block(rows) for client, rows in sorted(by_client.items())},
+    }
+
+
+def _client_block(rows):
+    tp, fp, fn = _pooled(rows, 0.0)
+    return {"cases": len(rows), "known_cells": sum(len(row["logits"]) for row in rows),
+            "true_positive": tp, "false_positive": fp, "false_negative": fn,
+            "f1_at_zero": _round(f1(tp, fp, fn)),
+            "f1_label_free_per_board": _round(f1(*_pooled(rows, None))),
+            "board_exact_rate": round(sum(1 for row in rows if row["exact_board"])/len(rows), 6)}
+
+
+def _pooled(boards_, shift):
+    """Pooled counts at ``shift``; ``None`` means each board's own label-free crossing."""
+    total = [0, 0, 0]
+    for board in boards_:
+        crossing = board["label_free_shift"] if shift is None else shift
+        counts = cell_counts(board["logits"], board["labels"], crossing)
+        total = [left+right for left, right in zip(total, counts)]
+    return total
+
+
+def _round(value):
+    return None if value is None else round(value, 6)
+
+
+def decide(train, heldout, gates):
+    """The pre-declared rule: one verdict, named conditions, no post-hoc threshold."""
+    failed = [name for name, gate in gates.items() if not gate["passed"]]
+    if failed:
+        return {"verdict": "refused", "reasons": failed,
+                "rule": "a correctness or coverage gate failed, so no metric is claimable"}
+    if train["f1_at_zero"] is None or train["f1_at_zero"] < CELL_BAR:
+        return {"verdict": "not-learned", "reasons": ["training_mix_below_bar"],
+                "rule": (f"the reader reached {train['f1_at_zero']} F1 at 0.0 on the mix it trained on, "
+                         f"below the predeclared {CELL_BAR}; an underfit names the budget, not transfer")}
+    if heldout["f1_at_zero"] is None or heldout["f1_at_zero"] < CELL_BAR:
+        from percell_gate import decision_mechanism
+        mechanism = decision_mechanism({"nonempty": {"true_positive": heldout["true_positive"],
+                                                     "false_positive": heldout["false_positive"],
+                                                     "false_negative": heldout["false_negative"]}})
+        return {"verdict": "no-transfer", "reasons": ["heldout_below_bar"], "mechanism": mechanism,
+                "rule": (f"the reader learned its mix ({train['f1_at_zero']}) and reached "
+                         f"{heldout['f1_at_zero']} on held-out clients, below {CELL_BAR}")}
+    return {"verdict": "pass", "reasons": [],
+            "rule": (f"training mix {train['f1_at_zero']} and held-out clients "
+                     f"{heldout['f1_at_zero']} both at or above {CELL_BAR}")}
+
+
+# --- owned artifacts only ------------------------------------------------------------------
+
+def _summary(run):
+    path = Path(run)/"summary.json"
+    if not path.is_file():
+        raise ValueError(f"{run}: a training summary is required")
+    return json.loads(path.read_text())
+
+
+def identity(run):
+    """Derive the model/scope identity from the artifacts, never from a handwritten label."""
+    summary = _summary(run)
+    manifest = json.loads((Path(run)/"checkpoint"/"manifest.json").read_text())
+    if manifest.get("weights_sha256") != summary.get("checkpoint_sha256"):
+        raise ValueError("checkpoint bytes differ from the run's recorded weights")
+    if json.loads(json.dumps(manifest.get("config"))) != json.loads(json.dumps(summary.get("config"))):
+        raise ValueError("checkpoint config differs from the run contract")
+    return {"run": str(run), "weights_sha256": manifest["weights_sha256"],
+            "architecture": manifest.get("architecture"), "config": summary.get("config"),
+            "steps": summary.get("steps"), "corpus": summary.get("arguments", {}).get("corpus"),
+            "space": SPACE, "seed": summary.get("arguments", {}).get("seed"),
+            "status": summary.get("status")}
+
+
+def _board(model, row, sample, prepare_image, targets_for, visible_window, otsu_board):
+    import torch
+
+    case = sample(row["group_index"], row["view"], row["split"])
+    prepared = prepare_image(case.frame.image, max_side=512)
+    target = targets_for(case.frame.state, prepared)
+    with torch.no_grad():
+        output = model(prepared.pixels[None], prepared.valid[None])
+        raw = visible_window(output["final"]["occupancy"], target, "occupancy")
+        shifted = otsu_board(raw, raw.shape[1])
+    if raw.numel() != 200:
+        raise ValueError("the read window is not one 10x20 board")
+    known = target["known"].reshape(-1)
+    logits = [float(value) for value in raw.reshape(-1)[known]]
+    labels = [bool(value) for value in target["occupied"].reshape(-1)[known]]
+    shift = float((raw-shifted).reshape(-1)[0])
+    decided = [value-shift > 0 for value in logits]
+    occupied_side = [value for value, take in zip(logits, decided) if take]
+    empty_side = [value for value, take in zip(logits, decided) if not take]
+    degenerate = not occupied_side or not empty_side
+    confidence = 0.0 if degenerate else min(occupied_side)-max(empty_side)
+    return {"name": row["name"], "client": case.record["client"], "split": row["split"],
+            "sample_id": case.record["sample_id"], "logits": logits, "labels": labels,
+            "known_cells": len(logits), "label_free_shift": shift,
+            "exact": all((value > 0) == label for value, label in zip(logits, labels)),
+            "exact_board": all((value-shift > 0) == label for value, label in zip(logits, labels)),
+            "confidence": confidence, "degenerate": degenerate}
+
+
+def score(run, seed=None):
+    """Score a finished fit on both declared populations and return the report body."""
+    identity_block = identity(run)
+    summary = _summary(run)
+    seed = summary.get("arguments", {}).get("seed") if seed is None else seed
+    if not isinstance(seed, int):
+        raise ValueError("the run's seed is required")
+
+    from tetris_vision.checkpoint import load_checkpoint
+    from tetris_vision.losses import targets_for, visible_window
+    from tetris_vision.model import otsu_board
+    from tetris_vision.preprocess import prepare_image
+    from m2_stream_v4 import sample_case_v4
+
+    import torch
+    from tetris_vision.model import ModelConfig, TetrisStateNet
+
+    model, _ = load_checkpoint(Path(run)/"checkpoint")
+    model.eval()
+    sample = lambda group, view, split: sample_case_v4(group, view, split, seed, space=SPACE)
+
+    def collect(scorer, rows):
+        boards, excluded = [], []
+        for row in rows:
+            try:
+                boards.append(_board(scorer, row, sample, prepare_image, targets_for,
+                                     visible_window, otsu_board))
+            except ValueError as error:
+                excluded.append({"case": row["name"], "reason": str(error)})
+        return boards, excluded
+
+    # The control is the identical architecture at its untrained initialization under the run's own
+    # seed: it prices what the training bought, on the same boards, with no extra run.
+    torch.manual_seed(seed)
+    control_model = TetrisStateNet(ModelConfig(**identity_block["config"])).eval()
+
+    train_rows = training_population()
+    heldout_rows = heldout_population()
+    train_boards, train_excluded = collect(model, train_rows)
+    heldout_boards, heldout_excluded = collect(model, heldout_rows)
+    control_boards, control_excluded = collect(control_model, heldout_rows)
+    control = population_report("control", control_boards, len(control_excluded),
+                                len(control_excluded))
+    train = population_report("training", train_boards, len(train_excluded), len(train_excluded))
+    heldout = population_report("heldout", heldout_boards, len(heldout_excluded),
+                                len(heldout_excluded))
+
+    corpus = json.loads(CORPUS_SUMMARY.read_text()) if CORPUS_SUMMARY.is_file() else {}
+    train_clients = {board["client"] for board in train_boards}
+    gates = {
+        "corpus_valid": {"passed": corpus.get("verdict") == "corpus-valid" and
+                         bool(corpus.get("population", {}).get("admitted")),
+                         "detail": f"{CORPUS_SUMMARY.name}: {corpus.get('verdict')}"},
+        "run_complete": {"passed": summary.get("status") == "complete" and
+                         summary.get("steps") == FIT_STEPS,
+                         "detail": f"status {summary.get('status')} at {summary.get('steps')} steps"},
+        "label_integrity": {"passed": not train_excluded and not heldout_excluded and
+                            all(board["known_cells"] for board in train_boards+heldout_boards),
+                            "detail": f"{len(train_excluded)} training and "
+                                      f"{len(heldout_excluded)} held-out cases excluded"},
+        "population_identity": {"passed": bool(heldout_rows) and
+                                all(row["held_out"] for row in heldout_rows) and
+                                not ({row["client"] for row in heldout_rows} & train_clients),
+                                "detail": "held-out clients are declared held out and disjoint "
+                                          "from the training mix's clients"},
+        "exclusion_budget": {"passed": len(train_excluded) <= 0.1*len(train_rows) and
+                             len(heldout_excluded) <= 0.1*len(heldout_rows),
+                             "detail": "at most 10% of either population may be excluded"},
+    }
+    heldout = dict(heldout, coverage_curve=coverage_curve(heldout_boards))
+    train = dict(train, coverage_curve=coverage_curve(train_boards))
+    control = dict(control, coverage_curve=coverage_curve(control_boards))
+    return {
+        "trial": TRIAL, "space": SPACE, "seed": seed, "checkpoint": str(Path(run)/"checkpoint"),
+        "identity": identity_block, "populations": plan(seed)["populations"] | {"scored": True},
+        "budgets": BUDGETS, "train": train, "heldout": heldout, "control": control,
+        "coverage_curve": heldout["coverage_curve"], "gates": gates,
+        "decision": decide(train, heldout, gates), "status": "scored",
+        "limitations": [
+            "Synthetic generators only: a green read is label integrity and transfer between "
+            "generated clients, not real-screenshot accuracy.",
+            "The coverage curve abstains on the board's own read, so it prices what the read "
+            "knows, not what a deployed product would do with a later refiner.",
+            f"The fit is the declared {FIT_STEPS}-step budget; `not-learned` names the budget "
+            "and is not evidence about the architecture.",
+        ],
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", type=Path, help="owned training run directory (stage 1)")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--plan", action="store_true",
+                        help="resolve the declared contract without a model, a render or torch")
+    args = parser.parse_args(argv)
+    if args.plan:
+        print(json.dumps(plan(args.seed or 20261026), indent=2, sort_keys=True))
+        return 0
+    if args.run is None or args.output is None:
+        parser.error("a scored read needs --run and --output")
+    from probe_model import require_bounded_job
+    require_bounded_job()
+    report = score(args.run, args.seed)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    print(json.dumps({"trial": TRIAL, "verdict": report["decision"]["verdict"],
+                      "heldout_f1": report["heldout"]["f1_at_zero"]}, allow_nan=False))
+    return 0 if report["decision"]["verdict"] in ("pass", "not-learned", "no-transfer") else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

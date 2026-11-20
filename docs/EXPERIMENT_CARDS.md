@@ -1396,3 +1396,115 @@ block is identical (`59,676` occupied cells) - plus the three newly declared tra
 reported `population-scoped` with a reason. `tests/test_corpus_drift.py` still verifies the v3 pin
 and its `72`-case probe. **PLAN Step 1's exit is measured: the population is admitted and Step 2 (the
 reader trial) may be pre-registered. This card admits no model and publishes no accuracy number.**
+
+## EXP-018 - reader trial: one fair reader on the admitted population
+
+*Entered 2026-11-20 before any EXP-018 receipt exists, under PLAN Step 2 and the D1 approval that
+admitted corpus v4 ([OWNER_DECISIONS.md](OWNER_DECISIONS.md) section 2). `EXP-016` (the
+`0 -> 2.5`-cell pricing curve) and `EXP-017` (the three-seed CPU/CUDA re-baseline) are already
+allocated in that page and remain theirs, so this card takes the next free number. One reader, one
+population, one budget: no lever, no arm search, no architecture selection.*
+
+- Hypothesis: **one dense reader trained only on the admitted population (`space="v4b"`) recovers
+  locked occupancy on clients it never trained on at or above the predeclared per-cell bar.** The
+  single decision this card settles: does PLAN Step 2's fair trial pass at that bar, and if it does
+  not, is the cause the budget (`not-learned`) or the transfer (`no-transfer`)? It settles nothing
+  about real screenshots, active/ghost pose, or the type head.
+- Population: the admitted population of EXP-015 in [CORPUS_V4_DESIGN.md](CORPUS_V4_DESIGN.md)
+  section 11, whose gate is committed `docs/corpus-v4b-audit.json` (`corpus-valid`, `0` defects,
+  population `admitted`, head `6acd763`). Two declared populations, both enumerated by
+  `scripts/reader_trial_read.py --plan`, never inferred from a client count:
+  **training mix** (diagnostic) `12` groups x `3` views = **`36`** boards, the same probe population
+  the trainer evaluates, on the run's own seed; **held-out client split** (deciding) every
+  development client x `5` cases = **`20`** boards - `mobile_dark_v4`, `mobile_light_v4`,
+  `console_tv_v4`, `console_tiny_v4`, each declared `held_out` by its client - disjoint from the
+  training mix by construction.
+- Admission: committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with
+  `population.admitted` true (EXP-015's `pass`); one arm and one control, both declared above, with
+  no lever flag set and no arm selected on any held-out board; the published reader and the
+  published objective unchanged, so no new module, loss term, occupancy selector or
+  `occupancy_*` flag enters the inference path; and the read recomputing model/scope identity from
+  the checkpoint manifest and run summary. The four DIRECTION section 2 answers are already on
+  record in the corpus design (mechanism: the existing dense read; information: the admitted
+  population's continuous appearance axes; generalization: four unseen clients, two of them outside
+  the training resolution band; population: the `20` held-out boards enumerated above).
+- Arms and controls: **one arm, one control, no selection.**
+  Arm: `.venv/Scripts/python.exe scripts/train_m2_stream.py --output runs/exp018-fit --model
+  accuracy --corpus v4b --component-capacity 0 --steps 512 --seed 20261026 --learning-rate .001
+  --capture-max-side 512 --evaluate-every 128 --development-groups 8 --wall-seconds 1800
+  --admission runs/exp018-profile` - the published reader (`ModelConfig()`), the published
+  objective (`stream-v1`, occupancy factor `1`, positive weight `1`), one thread, no lever flag set.
+  The `--admission` directory is the runner's own square resource profile, launched first as
+  `--profile-square --steps 2` (see Cost); it is a resource characterisation, not a result.
+  Control: **the identical architecture at its untrained initialisation under the run's own seed**,
+  scored on the same held-out boards by the same instrument, plus the all-empty baseline
+  (`f1_all_empty_baseline`, `0.0` wherever any cell is occupied). The control prices what the
+  training bought; it adds no run, only `20` more forwards.
+- Metric: the declared gate triad, computed by `scripts/reader_trial_read.py` from the run's own
+  checkpoint and never from the trainer's summary: **F1 at the fixed `0.0` crossing**
+  (`f1_at_zero`, the gate), **the best value over a declared `41`-point sweep** `-1.0..1.0`
+  (`f1_best_swept`, separation only, never the gate), and **the label-free per-board figure**
+  (`f1_label_free_per_board`, each board decided at its own `otsu_board` crossing). Each population
+  also reports `true_positive`/`false_positive`/`false_negative`, `known_cells`, `occupied_cells`,
+  `prevalence`, `exact_boards`, `board_exact_rate`, and `by_client` blocks with the same triad, so a
+  pooled number cannot hide one collapsed client. Aggregation is pooling over cells across boards,
+  exactly `2TP/(2TP+FP+FN)`; per-client blocks pool the same way inside a client. The
+  `coverage_curve` reports, at the declared label-free confidence floors `0.0, 0.25, 0.5, 1.0, 1.5,
+  2.0, 3.0` logits, `coverage` (boards accepted), `exactness` (exact boards among accepted),
+  `known_cells` and the board count - so "wrong" and "not determined" stay separate.
+- Kill: the card is `not-learned` if `train.f1_at_zero < 0.70`; `no-transfer` if
+  `train.f1_at_zero >= 0.70` and `heldout.f1_at_zero < 0.70`; `refused` if any gate below fails. The
+  bar `0.70` is the repository's predeclared per-cell threshold, imported from
+  `scripts/percell_gate.py` (`CELL_F1_THRESHOLD`) rather than restated, and it is applied unchanged
+  to both populations. A `no-transfer` verdict also names its mechanism from the same counts
+  (`coverage-limited`, `specificity-limited` or `both-limited`) instead of asserting one.
+- Correctness and coverage gates, all required before any of the three figures is claimable:
+  `corpus_valid` - committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with
+  `population.admitted` true; `run_complete` - the fit's summary status is `complete` at exactly
+  `512` steps; `label_integrity` - no evaluation case is excluded and every scored board has at
+  least one known cell, with the known mask coming from the renderer's own identifiability labels;
+  `population_identity` - every held-out case's client is declared `held_out` and no held-out client
+  appears in the training mix; `exclusion_budget` - at most `10%` of either population may be
+  excluded. A failing gate publishes `refused` and no metric.
+- Analysis plan: launch the profile, then the fit, then the read, in that order, each through
+  `scripts/run_bounded.py` with its own receipt; the read recomputes model/scope identity from the
+  checkpoint manifest and the run summary (`weights_sha256`, config, steps, corpus, seed) and
+  refuses on any disagreement, so no handwritten model label enters the record. Report the triad for
+  both populations and the control, the per-client blocks, and the coverage curve; a `pass` is only
+  claimable when the control's figure is below the arm's on the same boards, which the report
+  carries rather than the prose.
+- Invalidation and exclusion: a case is excluded only when the read cannot form one `10x20` window
+  or labels no known cell, and exclusions are counted and gated. The card is invalid if the corpus
+  gate's committed verdict is not `corpus-valid`, if the fit's receipt does not name a clean head,
+  if the checkpoint's weights or config disagree with the summary, or if the read runs outside a
+  bounded job. A resumed or re-run fit needs a new card that names this one.
+- Cheapest instrument: `scripts/reader_trial_read.py --plan` resolves the populations, the budgets
+  and every report key in about a second, with no render, no model and no torch. It is run before
+  the fit so a mis-declared population cannot cost a training run.
+- Cost: measured, not assumed. `--model accuracy` costs `1.92`-`2.06` s/step on this trainer at
+  `512` px on one CPU thread (`runs/m3-occres2-control-r1`, `runs/m22-stencil-*`, `64` steps at
+  `122.7`-`131.7` s), so `512` steps is about `1,050` s, inside the trainer's own `1,800` s budget.
+  The read is `76` boards (two populations plus the `20`-board control) at about `0.6` s each, about
+  `50` s. The profile is `2` steps, about `10` s. Declared ceilings: profile `4,096` MiB / `600` s /
+  `2` work items; fit `4,096` MiB / `3,600` s / `512` work items; read `4,096` MiB / `1,800` s /
+  `76` work items; one thread each; total declared wall `6,000` s.
+- Disk: `<= 0.25` GiB retained - three training snapshots plus the initial tensors of a
+  `7.7`-million-parameter model (`~31` MB each), the checkpoint, the read report and the logs. No
+  rendered images are kept.
+- Control: the untrained-reader control described under Arms, plus the standing corpus
+  precondition and `tests/test_corpus_drift.py`. A read whose control is not below the arm at the
+  same bar on the same boards cannot be read as learning and is reported as `control-invalid` in
+  the report body rather than as a verdict.
+- Decision: `pass` = both populations at or above `0.70` F1 at `0.0`, every gate green, and the
+  control below the arm; then PLAN Step 3 (real honesty) becomes admissible. Any other verdict
+  publishes its number and its mechanism, and the next card is priced from that mechanism.
+- Reading a pass: one fair reader, at a declared `512`-step budget on a CPU thread, transfers
+  locked-cell occupancy to four unseen clients at the repository's own per-cell bar. It is a
+  statement about generated clients at that budget - not about real screenshots, not about the
+  complete state, and not a release claim.
+- Reading a fail: `not-learned` means `512` steps did not fit the population it trained on, so the
+  budget is the bound and the next card is a longer fit, not a new architecture. `no-transfer`
+  means the population is learnable and the unseen clients are not, which is the direction-changing
+  reading: the release gate is then out of reach for this architecture family at this corpus, and
+  the coverage/abstention product in [PLAN.md](PLAN.md) section 6 becomes the deliverable, with the
+  per-client blocks and the coverage curve as its denominator.

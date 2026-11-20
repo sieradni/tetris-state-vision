@@ -9,7 +9,10 @@ from m2_interleaved_order import POLICY as INTERLEAVED, distinct_groups as inter
 from m2_positive_control_data import sample_control
 from m2_stream_data import StreamCase, sample_case
 
-CORPORA = ("v3", "v2")
+# `v4` is the screenshot-first baseline space and `v4b` the admitted population of EXP-015; both are
+# opt-in by name, so every existing v3/v2 recipe keeps its pixels and its identity.
+CORPORA = ("v3", "v2", "v4", "v4b")
+V4_CORPORA = ("v4", "v4b")
 STREAM = "stream-v1"
 ALL_CLASS = "all-class-fit-v1"
 FIT_POLICIES = (ALL_CLASS, INTERLEAVED)
@@ -23,6 +26,25 @@ def validate_curriculum(curriculum, component_capacity=0):
         raise ValueError("component capacity must be0 or10..64")
     if curriculum in FIT_POLICIES and component_capacity:
         raise ValueError("all-class fit is a capacity0 diagnostic")
+
+
+def _v4_case(group, view, split, seed, *, corpus, holdout_policy):
+    """Route a split-local group of the stream curriculum into the v4 group space.
+
+    ``sample_case_v4`` takes the *global* group index (it validates the split block itself), so the
+    curriculum's local index is offset into that split's block. ``profile_square`` is ignored here
+    on purpose: the v4 sampler renders at each client's own capture side, and the square profile's
+    meaning is a resource characterisation of two optimizer steps, not a different drawing.
+    """
+    if corpus == "v4b":
+        from holdout_v4 import split_groups as v4b_split_groups
+        start = v4b_split_groups(split)[0]
+    else:
+        from holdout import split_groups as v4_split_groups
+        start = v4_split_groups(split)[0]
+    from m2_stream_v4 import sample_case_v4
+    return sample_case_v4(start + group, view, split, seed, holdout_policy=holdout_policy,
+                          space=corpus)
 
 
 def training_spec(step, curriculum=STREAM, *, profile_square=False):
@@ -57,6 +79,8 @@ def sample_for(group, view, split, seed, *, curriculum=STREAM, component_capacit
             raise ValueError("fit resource profile must use its first full-square drawing")
         case = sample_control(group, view)
         return StreamCase(case.frame, {**case.record, "curriculum": curriculum, "profile_square": profile_square})
+    if corpus in V4_CORPORA:
+        return _v4_case(group, view, split, seed, corpus=corpus, holdout_policy=holdout_policy)
     if corpus == "v3":
         from m2_stream_v3 import sample_case_v3
         return sample_case_v3(group, view, split, seed, profile_square=profile_square,
@@ -106,7 +130,7 @@ def replay_case(record, *, split, curriculum=STREAM, component_capacity=0, max_s
             if (record.get("corpus", "v2") != corpus):
                 raise ValueError("stream recipe corpus differs")
             case = sample_for(record["group_index"], record["view"], split, record["base_seed"], curriculum=curriculum,
-                              component_capacity=component_capacity, profile_square=record["profile_square"], max_side=max_side, corpus=corpus, holdout_policy=policy)
+                              component_capacity=component_capacity, profile_square=record.get("profile_square", False), max_side=max_side, corpus=corpus, holdout_policy=policy)
     except (KeyError, TypeError, IndexError) as error:
         raise ValueError("invalid serialized curriculum recipe") from error
     if json.loads(json.dumps(case.record)) != record:

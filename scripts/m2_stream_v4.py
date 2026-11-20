@@ -260,12 +260,20 @@ EVAL_SEED = 20261119
 EVAL_CASES_PER_CLIENT = 25
 
 
-def evaluation_cases_v4(seed: int = EVAL_SEED, per_client: int = EVAL_CASES_PER_CLIENT):
+def evaluation_cases_v4(seed: int = EVAL_SEED, per_client: int = EVAL_CASES_PER_CLIENT,
+                        space: str = "v4"):
     """The fixed v4 measuring stick: ``per_client`` cases for every client, split-local.
 
     The list is a pure function of the client pool and split blocks; it never consults a model,
     a score or an earlier run.  Training, development and audit cases keep their own split.
+
+    ``space="v4b"`` enumerates the admitted population's own pools and blocks (EXP-018 reads its
+    held-out split through this); the default keeps the committed baseline slice byte-identical.
     """
+    if space not in SPACES:
+        raise ValueError("explicit corpus space required")
+    index_of = local_group if space == "v4" else holdout_v4.local_group
+    groups_of = split_groups if space == "v4" else holdout_v4.split_groups
     if type(seed) is not int or not 0 <= seed <= 2**31 - 1:
         raise ValueError("finite seed required")
     if type(per_client) is not int or not 1 <= per_client <= 256:
@@ -273,9 +281,9 @@ def evaluation_cases_v4(seed: int = EVAL_SEED, per_client: int = EVAL_CASES_PER_
     counts = Counter()
     rows = []
     for split in ("training", "development", "audit"):
-        for group_index in split_groups(split):
+        for group_index in groups_of(split):
             for view in (0, 1, 2):
-                client = sample_client_v4(local_group(split, group_index), view, split)
+                client = sample_client_v4(index_of(split, group_index), view, split, space=space)
                 key = (split, client.name)
                 if counts[key] >= per_client:
                     continue

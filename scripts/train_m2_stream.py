@@ -247,8 +247,10 @@ def arguments(argv=None):
                              "placement probe measures")
     parser.add_argument("--layer-evidence", action="store_true", help="optional independent visible-cell layer supervision/readout")
     parser.add_argument("--curriculum", choices=("stream-v1", "all-class-fit-v1", "all-class-interleaved-v1"), default="stream-v1")
-    parser.add_argument("--corpus", choices=("v3", "v2"), default="v3",
-                        help="v3 streams played boards through the client zoo; v2 is the retired authored sampler")
+    parser.add_argument("--corpus", choices=("v3", "v2", "v4", "v4b"), default="v3",
+                        help="v3 streams played boards through the client zoo; v2 is the retired authored "
+                             "sampler; v4 is the screenshot-first baseline space and v4b the admitted "
+                             "population of EXP-015 (EXP-018 trains on it)")
     parser.add_argument("--capture-max-side", type=int, default=512,
                         help="model capture side;512 reproduces the published representation")
     parser.add_argument("--trunk-dimension", type=int, default=192,
@@ -644,7 +646,11 @@ def validate_admission(summary, job, *, catalogue, model, config, ceiling, devel
                    occupancy_normalise=0, occupancy_margin_hinge=0, occupancy_anchor=0,
                    occupancy_quantile_anchor=0, occupancy_dense_hinge=0, occupancy_midpoint=0,
                    occupancy_centre=0, occupancy_stack_monotone=0, occupancy_crossing_threshold=0,
-                   occupancy_skyline_recovery=0, occupancy_tap_span=0):
+                   occupancy_skyline_recovery=0, occupancy_tap_span=0, corpus="v3"):
+    if (type(corpus) is not str or corpus not in ("v3", "v2", "v4", "v4b") or
+            summary.get("arguments", {}).get("corpus", "v3") != corpus or
+            summary.get("recovery_contract", {}).get("corpus", "v3") != corpus):
+        raise ValueError("corpus differs from resource admission")
     if (type(curriculum) is not str or curriculum not in ("stream-v1", "all-class-fit-v1", "all-class-interleaved-v1") or
             summary.get("curriculum", "stream-v1") != curriculum):
         raise ValueError("curriculum differs from resource admission")
@@ -1029,7 +1035,7 @@ def main(argv=None, *, _archive=None, _started=None):
         validate_admission(json.loads((admit/"summary.json").read_text()),
                            json.loads((admit.parent/(admit.name+"-job.json")).read_text()),
                            catalogue=archive["catalogue_sha256"], model=args.model, config=config_json,
-                           ceiling=ceiling, development_groups=args.development_groups, supervisor_sha=supervisor_sha, curriculum=args.curriculum,
+                           ceiling=ceiling, development_groups=args.development_groups, supervisor_sha=supervisor_sha, curriculum=args.curriculum, corpus=args.corpus,
                            type_head_rate_factor=args.type_head_rate_factor, identity_factor=args.component_identity_factor,
                            endpoint_term=args.component_endpoint_term, occupancy_factor=args.occupancy_factor,
                            positive_weight=args.occupancy_positive_weight, box_extent_weight=args.box_extent_weight,
@@ -1166,7 +1172,15 @@ def main(argv=None, *, _archive=None, _started=None):
             raise ValueError(f"{args.capture_max_side}-square input budget exceeded")
         target = targets_for(case.frame.state, prepared, component_capacity=args.component_capacity,
                              layer_evidence=args.layer_evidence)
-        if int(target["known"].sum()) != 200:
+        # The v3 curriculum draws fully visible boards, so it admits a case only when all 200 locked
+        # cells are known.  Corpus v4 labels a cell unknown wherever the image does not determine it
+        # ("Unknown is not empty"), so its admission is the same rule applied per case: the target's
+        # known mask must be the renderer's own identifiability mask and must not be empty.
+        known_cells = int(target["known"].sum())
+        if args.corpus in ("v4", "v4b"):
+            if known_cells < 1:
+                raise ValueError("curriculum input admission requires at least one known locked cell")
+        elif known_cells != 200:
             raise ValueError("curriculum input admission requires all 200 visible locked cells")
         return prepared, target
 
@@ -1251,6 +1265,7 @@ occupancy_mass=args.occupancy_mass)
     recovery_contract["native_cache_limits"] = NATIVE_CACHE_LIMITS
     recovery_contract["input_policy"] = "M3-final-capture-v1" if args.component_capacity else "M2-prepared-resize-v1"
     recovery_contract["curriculum"] = args.curriculum
+    recovery_contract["corpus"] = args.corpus
     recovery_contract["type_head_rate_factor"] = args.type_head_rate_factor
     recovery_contract["component_identity_factor"] = args.component_identity_factor
     recovery_contract["component_identity_readout"] = args.component_identity_readout
