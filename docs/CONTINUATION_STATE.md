@@ -4,12 +4,13 @@
 
 - **Full gate.** The declared `192` groups x `3` views x `3` splits = `1,728` v4 cases pass
   `corpus-valid` with `0` unsupported components and `0` floating cells. Receipt
-  `runs/corpus-v4-audit-r7-job.json`: `passed`, `676.022` s child, `129,601,536` B peak job
-  commit, `1,024` MiB / `900` s declared; committed summary `docs/corpus-v4-audit.json`.
+  `runs/corpus-v4-audit-r8-job.json`: `passed`, `574.427` s child, `129,290,240` B peak job
+  commit, `1,024` MiB / `900` s declared, clean head `c301e25`; committed summary
+  `docs/corpus-v4-audit.json`.
 - **Visual gate.** The fixed `500`-case slice is `visual-valid` with `0` defects: minimum text
   `10.0` px, locked/active contrast `2.085`, ghost contrast `7.23`. Receipt
-  `runs/corpus-v4-visual-r6-job.json`: `passed`, `150.03` s, `114,298,880` B peak; committed
-  summary `docs/corpus-v4-visual.json`.
+  `runs/corpus-v4-visual-r7-job.json`: `passed`, `49.538` s, `115,961,856` B peak at the final
+  code; committed summary `docs/corpus-v4-visual.json`.
 - **Native review.** All `20` clients x `5` states rendered at native size pass; frames are
   `runs/v4-native-review-r10/` (review-only). The handheld control faces and label ink were
   corrected after the pocket D-pad disappeared into the mono shell.
@@ -20,8 +21,8 @@
 - **Focused gate.** `28` v4 tests pass, plus the `11` v3 drift-pin tests; the plan, workflow,
   limits and corpus-audit contracts pass. The commit is local and carries the generated-with
   footer; nothing is pushed or deployed.
-- **Gate receipt:** `runs/corpus-v4-audit-r7-job.json` - `corpus-valid`, `0` defects, `1,728`
-  cases in `676.022` s at head `f3b2055` with `git_dirty: true`, `129,601,536` B peak.
+- **Gate receipt:** `runs/corpus-v4-audit-r8-job.json` - `corpus-valid`, `0` defects, `1,728`
+  cases in `574.427` s at head `c301e25` with `git_dirty: false`, `129,290,240` B peak.
 
 ## The three open basis changes now have one owner packet (2026-11-19)
 

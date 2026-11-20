@@ -428,6 +428,6 @@
   "verdict": "corpus-valid",
   "accepted_cases": 1418,
   "policy": "v4: structural client UI families, piece/ghost/board rendering, per-cell identifiability; effects are a secondary capture layer.",
-  "source_report": "runs/corpus-v4-audit-r7.json",
+  "source_report": "runs/corpus-v4-audit-r8.json",
   "source_receipt": "docs/corpus-v4-audit-receipt.json"
 }
