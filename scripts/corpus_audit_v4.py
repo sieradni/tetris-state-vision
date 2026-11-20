@@ -311,7 +311,7 @@ def summarize(report, source_report=None, source_receipt=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--groups", type=int, default=96)
+    parser.add_argument("--groups", type=int, default=192)
     parser.add_argument("--seed", type=int, default=20261119)
     parser.add_argument("--splits", nargs="+", choices=("training", "development", "audit"),
                         default=("training", "development", "audit"))

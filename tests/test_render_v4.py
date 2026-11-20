@@ -68,18 +68,18 @@ class RenderContractTests(unittest.TestCase):
         for _, rect in rendered.meta["layout"]["touch"]:
             self.assertGreaterEqual(rect[1], board[3])
 
-    def test_stream_overlay_is_declared_and_makes_occupancy_unknown(self):
+    def test_stream_chrome_stays_outside_the_board(self):
         client, _, rendered = render("stream_dark_v4", 4017)
         self.assertEqual(max(rendered.image.size), 960)
         self.assertIsNotNone(rendered.state.board)
-        self.assertGreater(rendered.meta["cells_occluded"], 0)
-        self.assertGreater(rendered.meta["occupancy_unknown"], 0)
-        self.assertEqual(rendered.state.decision, "needs_review")
-        self.assertTrue(rendered.meta["layout"]["overlays"])
+        self.assertEqual(rendered.meta["cells_occluded"], 0)
+        self.assertEqual(rendered.meta["occupancy_unknown"], 0)
+        self.assertEqual(rendered.state.decision, "accepted")
+        self.assertEqual(rendered.meta["layout"]["overlays"], [])
         webcam = rendered.meta["layout"]["webcam"]
         board = rendered.meta["layout"]["board"]
-        self.assertTrue(_intersects(webcam, board))
-        for key in ("hold", "next", "stats", "chat"):
+        self.assertFalse(_intersects(webcam, board))
+        for key in ("hold", "next", "stats", "chat", "webcam", "ad"):
             panel = rendered.meta["layout"][key]
             if panel is not None:
                 self.assertFalse(_intersects(panel, board), key)
@@ -117,15 +117,20 @@ class RenderContractTests(unittest.TestCase):
                 continue
             for key in ("hold", "next", "stats", "logo", "garbage", "ad", "webcam", "chat"):
                 panel = layout[key]
-                if panel is not None and _intersects(panel, board):
-                    self.assertEqual(client.ui, "stream", f"{client.name}:{key}")
-                    self.assertTrue(any(list(panel) == overlay[:4] for overlay in layout["overlays"]),
-                                    f"{client.name}:{key}")
+                if panel is not None:
+                    self.assertFalse(_intersects(panel, board), f"{client.name}:{key}")
             for rect in layout["players"]:
                 self.assertFalse(_intersects(rect, board), client.name)
-            if client.ui != "stream":
-                self.assertEqual(rendered.meta["cells_occluded"], 0, client.name)
-                self.assertEqual(rendered.meta["max_cell_cover"], 0.0, client.name)
+            self.assertEqual(rendered.meta["cells_occluded"], 0, client.name)
+            self.assertEqual(rendered.meta["max_cell_cover"], 0.0, client.name)
+
+    def test_text_survives_the_capture_resize(self):
+        for client in ALL_CLIENTS_V4:
+            _, _, rendered = render(client.name, 4400)
+            scale = rendered.meta["text_scale"]
+            sizes = [run["size"] * scale for run in rendered.meta["text_runs"]]
+            self.assertTrue(sizes, client.name)
+            self.assertGreaterEqual(min(sizes), 9.999, client.name)
 
     def test_accepted_states_are_complete(self):
         for name in ("web_clean_v4", "mobile_light_v4", "console_tv_v4", "battle_v4"):

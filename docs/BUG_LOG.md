@@ -23,7 +23,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | test-instrument | V-004, V-011, V-012, V-017, V-019, V-023, V-025, V-037, V-049, V-057, V-058, V-061, V-069, V-070, V-072, V-092, V-097, V-098, V-100, V-101, V-102, V-105, V-108, V-109, V-117, V-118, V-123, V-202, V-203, V-205, V-206 (31) | Native admission/raw counters; warm backward; standing pre-import CPU-library policy/live child tripwire; observer-validated fixtures before model gates; named queue anchor flags; raw versus normalized evidence-copy tripwire; a fixture must derive archived supervisor identity from the bytes it copies; a new read-only instrument must reproduce a published number from another receipt before its own verdict is written (cross-receipt join); a matched start compares the function, not the objective's value, so the objective's own fields are stripped before step-0 probes are compared; a convention shared by a read and its provenance join lives in one helper, because a fix applied to one copy leaves the defect standing; a component read is recomputed on the population its verdict reads, through one helper, and a reported interval is asserted against the statistic printed beside it; a reproduction join reads the block the curator derived, never a raw sweep block that omits the re-derived numbers; a stage output added beside the detail tap must hold for every tap variant, including the stencil's several-samples-per-cell read, so the existing step-zero and paired-raster suite runs against each |
 | claim-versus-receipt | V-167 (1) | `tests/test_m40_receipt.py::ClosureConsistencyTest` rebuilds the arm families, the overlap set and the strength axis from the receipts, and a source guard refuses a maintained document that asserts a separation the receipts do not show |
 | resource-identity | V-007 (1) | Exact named Job plus kernel membership/readback |
-| corpus-admission | V-008, V-009 (2) | Malformed/duplicate records and off-image known-cell fixtures |
+| corpus-admission | V-008, V-009, V-224 (3) | Malformed/duplicate records, off-image known-cell fixtures, and a streamed `support_stats` check on every full-scale audit case; the exact floating-garbage regression is in `test_m2_stream_v4` |
 | resource-pressure | V-010 (1) | OS commit admission and pressure/failure process-tree tripwires |
 | resource-profile | V-013, V-039, V-040, V-043, V-045, V-046, V-062, V-217, V-218, V-221 (10) | Shape-diverse native memory trajectory, bounded native cache and resumable finite runs; a declared read-out mode must not carry trainable heads it never uses; a page-file host's steady-state commit charge is not this job's risk; one ceiling function is shared by the supervisor and the worker, because two copies of a limit diverged in silence; an accelerator job's ceiling must also cover the CUDA context, which the job object charges before the first training step; one page states the limits and the change-cost tiers, and every other page names it rather than restating a figure. Standing instrument: `PressureDecisionTests` plus the synthetic-exhaustion cases in `test_pressure_guard.py`. |
 | windows-persistence | V-015 (1) | Bounded sharing-error retry, prior-pointer preservation and fail-closed launch |
@@ -34,6 +34,31 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208, V-209, V-210, V-212, V-216 (10) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number; a reporting path renders every field its card allows to be null through one helper that a contract can load, because a progress print is the last thing between a measured case and a receipt |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
+
+## V-224 — CLOSED: a garbage hole pattern stranded one occupied cell at full scale
+
+- Symptom: the declared `1,728`-case v4 audit (`runs/corpus-v4-audit-r3.json`) returned
+  `corpus-invalid` with `1` floating occupied cell and `1` unsupported component. The case was
+  `training` group `120`, view `0`, `handheld_pocket_v4`, archetype `cheese`: a single garbage
+  cell at row `2`, column `0` had empty cells to its right and below after a later garbage row
+  changed the hole pattern underneath it.
+- Root cause: `_Board.insert_garbage` shifted the whole stack up and inserted a new bottom row,
+  but it did not check whether the new hole removed the last support under a narrow existing
+  garbage island. The simulator docstring claimed floating cells were not representable; garbage
+  bypassed that claim. The old `432`-case sample never landed this hole sequence.
+- Detection class: `corpus-admission`. Instrument: the full-scale audit's streamed
+  `support_stats` on every emitted board, plus the exact group-120 regression in
+  `tests/test_m2_stream_v4.py`; this is the standing support check required after three
+  corpus-admission defects.
+- Fix and green run: `play.py` is pinned byte-for-byte by the v3 drift pin, and editing
+  `insert_garbage` directly moved v3's declared 72-case probe. The fix therefore stays in the
+  v4 sampler: `_simulate_supported` re-plays a world that fails `support_stats` with a declared
+  derived seed (up to eight attempts), records `world_seed` / `world_attempt` in the case, and
+  refuses to emit a stack with any unsupported component. The shared v3 simulator and its pin
+  stay byte-identical. The exact group-120 regression now reports `0` unsupported components.
+  `runs/corpus-v4-audit-r7-job.json` is `passed` (`676.022` s, `129,601,536` B peak); its
+  report is `corpus-valid`, `0` defects, `1,728` cases; all v4 tests pass, including the
+  regression.
 
 ## V-219 — CLOSED: device plumbing silently invalidated two frozen source lists
 

@@ -48,7 +48,10 @@ class SamplerTests(unittest.TestCase):
         self.assertIn(audit.record["client_family"], ("stream", "console"))
 
     def test_world_is_valid(self):
+        # Group 120 exposed the full-scale garbage hole-pattern bug: an isolated garbage
+        # cell above two adjacent holes. Keep that exact case in the regression set.
         for group, view, split in ((0, 0, "training"), (0, 1, "training"),
+                                   (120, 0, "training"),
                                    (3072, 0, "development"), (3840, 0, "audit")):
             case = sample_case_v4(group, view, split, EVAL_SEED)
             world = case.record["world"]
@@ -85,8 +88,12 @@ class SamplerTests(unittest.TestCase):
         self.assertEqual(clean.frame.state.decision, "accepted")
         stream = sample_case_v4(3840, 0, "audit", EVAL_SEED)
         self.assertEqual(stream.record["client_family"], "stream")
-        self.assertEqual(stream.frame.state.decision, "needs_review")
-        self.assertGreater(stream.record["appearance"]["occupancy_unknown"], 0)
+        self.assertEqual(stream.frame.state.decision, "accepted")
+        self.assertEqual(stream.record["appearance"]["occupancy_unknown"], 0)
+        perspective = sample_case_v4(3842, 0, "audit", EVAL_SEED)
+        self.assertEqual(perspective.record["client"], "console_green_v4")
+        self.assertEqual(perspective.frame.state.decision, "needs_review")
+        self.assertEqual(perspective.record["appearance"]["occupancy_unknown"], 200)
 
 
 if __name__ == "__main__":

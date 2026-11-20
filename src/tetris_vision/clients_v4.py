@@ -46,7 +46,7 @@ PALETTES_V4: Final = {
         panel_ink="#e8e6ff", accent="#00f5ff", frame="#2a2040",
     ),
     "gameboy": _palette(
-        pieces=("#0f380f", "#1a3a12", "#244a16", "#2e5a1a", "#0f380f", "#1a3a12", "#244a16"),
+        pieces=("#0d330d", "#16340f", "#1e4212", "#274d15", "#0d330d", "#16340f", "#1e4212"),
         garbage="#4a6a1a", bg="#9bbc0f", ink="#0f380f", panel="#2a4a0f",
         panel_ink="#d8f08a", accent="#cfe88a", frame="#8b8b6b",
     ),
@@ -61,12 +61,12 @@ PALETTES_V4: Final = {
         panel_ink="#f5f5f5", accent="#56b4e9", frame="#33404a",
     ),
     "mono8": _palette(
-        pieces=("#f2f2f2", "#d9d9d9", "#bfbfbf", "#a6a6a6", "#8c8c8c", "#737373", "#595959"),
+        pieces=("#f2f2f2", "#dedede", "#c6c6c6", "#aeaeae", "#969696", "#808080", "#696969"),
         garbage="#666666", bg="#111111", ink="#f2f2f2", panel="#1c1c1c",
         panel_ink="#f2f2f2", accent="#d9d9d9", frame="#444444",
     ),
     "paper": _palette(
-        pieces=("#1f6feb", "#b8860b", "#7b2cbf", "#2d6a4f", "#c1121f", "#023e8a", "#e85d04"),
+        pieces=("#1f6feb", "#9a6c08", "#7b2cbf", "#2d6a4f", "#c1121f", "#023e8a", "#d94f03"),
         garbage="#8d99ae", bg="#f7f3ea", ink="#1b1b1b", panel="#fffdf7",
         panel_ink="#1b1b1b", accent="#b23a48", frame="#c9c2b6",
     ),

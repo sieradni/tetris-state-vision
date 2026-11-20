@@ -1,5 +1,28 @@
 # Contributor handoff — 2026-11-19
 
+## Corpus v4 is finalized at full scale (2026-11-19)
+
+- **Full gate.** The declared `192` groups x `3` views x `3` splits = `1,728` v4 cases pass
+  `corpus-valid` with `0` unsupported components and `0` floating cells. Receipt
+  `runs/corpus-v4-audit-r7-job.json`: `passed`, `676.022` s child, `129,601,536` B peak job
+  commit, `1,024` MiB / `900` s declared; committed summary `docs/corpus-v4-audit.json`.
+- **Visual gate.** The fixed `500`-case slice is `visual-valid` with `0` defects: minimum text
+  `10.0` px, locked/active contrast `2.085`, ghost contrast `7.23`. Receipt
+  `runs/corpus-v4-visual-r6-job.json`: `passed`, `150.03` s, `114,298,880` B peak; committed
+  summary `docs/corpus-v4-visual.json`.
+- **Native review.** All `20` clients x `5` states rendered at native size pass; frames are
+  `runs/v4-native-review-r10/` (review-only). The handheld control faces and label ink were
+  corrected after the pocket D-pad disappeared into the mono shell.
+- **Garbage guard.** The group-120 floating-cell case is closed in the v4 sampler without moving
+  `play.py`, so the v3 drift pin and its `72`-case probe remain byte-identical. The v4 case
+  records `world_seed` and `world_attempt`; the exact regression is pinned in
+  `tests/test_m2_stream_v4.py`. See BUG_LOG V-224.
+- **Focused gate.** `28` v4 tests pass, plus the `11` v3 drift-pin tests; the plan, workflow,
+  limits and corpus-audit contracts pass. The commit is local and carries the generated-with
+  footer; nothing is pushed or deployed.
+- **Gate receipt:** `runs/corpus-v4-audit-r7-job.json` - `corpus-valid`, `0` defects, `1,728`
+  cases in `676.022` s at head `f3b2055` with `git_dirty: true`, `129,601,536` B peak.
+
 ## The three open basis changes now have one owner packet (2026-11-19)
 
 PLAN Step 1b, the `0 -> 2.5`-cell curve and the GPU re-baseline each change a measurement basis,
@@ -36,10 +59,10 @@ non-empty cases, and nine artifacts `EXP-005`-`EXP-013` decide on it.
   ([M3_WIDENED_DECIDING_POPULATION.md](M3_WIDENED_DECIDING_POPULATION.md), predeclared at
   `111aa9e`), with a card under [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) rule 4 and about `19`
   minutes of bounded CPU for the `269` cases; it is not run here.
-- **Gate receipt:** `runs/corpus-gate-r11-job.json` - `corpus-valid`, `0` defects, `864` cases
+- **Earlier v3 gate receipt:** `runs/corpus-gate-r11-job.json` - `corpus-valid`, `0` defects, `864` cases
   in `49.3` s at head `494f6c2` with `git_dirty: false`, `512,118,784` B peak; the pin it wrote is
   byte-identical to the committed one.
-- **Gate receipt:** `runs/full-suite-r49-job.json` - `passed`, `2,497` tests in `136.6` s of child
+- **Earlier suite receipt:** `runs/full-suite-r49-job.json` - `passed`, `2,497` tests in `136.6` s of child
   wall (`139.8` s supervised, `805,842,944` B peak job commit) at head `fe95ca6` with
   `git_dirty: false`; the twelve new tests run in `2.7` s inside it.
 

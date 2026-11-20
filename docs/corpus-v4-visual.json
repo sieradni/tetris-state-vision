@@ -1,0 +1,122 @@
+{
+  "format": "corpus-visual-audit-v4/1",
+  "corpus": "v4",
+  "seed": 20261119,
+  "per_client": {
+    "access_hc_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "access_large_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "arcade_cga_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "arcade_neon_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "battle_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "console_green_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "console_tv_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "custom_glass_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "custom_tile_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "handheld_dmg_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "handheld_pocket_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "minimal_dark_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "minimal_light_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "mobile_dark_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "mobile_light_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "stream_dark_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "stream_neon_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "web_clean_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "web_flat_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    },
+    "web_glass_v4": {
+      "cases": 25,
+      "passed": 25,
+      "defects": []
+    }
+  },
+  "cases": 500,
+  "clients": 20,
+  "thresholds": {
+    "min_text_px": 10.0,
+    "min_contrast": 2.0
+  },
+  "metrics": {
+    "min_text_px": 10.0,
+    "min_piece_contrast": 2.085,
+    "min_ghost_contrast": 7.23
+  },
+  "defect_count": 0,
+  "verdict": "visual-valid",
+  "source_report": "runs/corpus-v4-visual-r6.json",
+  "source_receipt": "docs/corpus-v4-visual-receipt.json"
+}

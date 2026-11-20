@@ -12,6 +12,7 @@ import struct
 from collections import Counter
 
 from tetris_vision.clients_v4 import sample_client_v4
+from tetris_vision.corpus_validity import support_stats
 from tetris_vision.holdout import (
     HOLDOUT, archetypes_for, local_group, split_groups, validate_policy,
 )
@@ -41,6 +42,28 @@ class Frame:
     meta: dict
 
 
+_WORLD_ATTEMPTS = 8
+_WORLD_STEP = 104_729
+
+
+def _simulate_supported(scene_seed, archetype, queue_length):
+    """Play the declared world, moving the seed only if the stack has floating material.
+
+    v3's ``play.py`` is pinned byte-for-byte, so its garbage insertion cannot move here. The
+    full-scale v4 admission run exposed a garbage hole pattern that can strand a cell; rather
+    than emit that world, v4 re-plays the same archetype with a declared derived seed and
+    records the seed it actually used. The streamed audit still checks every emitted board, so
+    this guard cannot hide an unsupported component.
+    """
+    for attempt in range(_WORLD_ATTEMPTS):
+        world_seed = scene_seed + attempt * _WORLD_STEP
+        world = simulate(world_seed, archetype, queue_length=queue_length)
+        support = support_stats(tuple(tuple(row) for row in world.locked))
+        if support["unsupported_components"] == 0 and support["floating_cells"] == 0:
+            return world, world_seed, attempt
+    raise ValueError("v4 world did not produce a supported stack in 8 attempts")
+
+
 def _archetype(split: str, group_index: int, view: int) -> str:
     pool = archetypes_for(split, ARCHETYPE_ORDER)
     weights = [_WEIGHTS[name] for name in pool]
@@ -68,9 +91,10 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT):
     scene_seed = seed + group_index + SPLIT_OFFSET[split]
     client = sample_client_v4(index, view, split)
     archetype = _archetype(split, index, view)
-    world = simulate(scene_seed * 3 + view + len(archetype), archetype,
-                     queue_length=client.queue_count)
-    rendered = render_case_v4(world, client, scene_seed ^ 0x5EED)
+    base_world_seed = scene_seed * 3 + view + len(archetype)
+    world, world_seed, world_attempt = _simulate_supported(
+        base_world_seed, archetype, client.queue_count)
+    rendered = render_case_v4(world, client, world_seed ^ 0x5EED)
     image, state = rendered.image, rendered.state
 
     pixel_hash = hashlib.sha256(struct.pack("<II", *image.size) + image.mode.encode() +
@@ -80,6 +104,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT):
         "group_id": f"corpus4-{split}-{scene_seed}",
         "split": split, "group_index": group_index, "local_group": index,
         "view": view, "seed": scene_seed, "base_seed": seed, "corpus": "v4",
+        "world_seed": world_seed, "world_attempt": world_attempt,
         "client": client.name, "client_family": client.family, "held_out": client.held_out,
         "ui": client.ui, "archetype": archetype, "queue_length": client.queue_count,
         "decision": state.decision,

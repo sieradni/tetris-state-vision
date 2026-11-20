@@ -1,8 +1,8 @@
 {
   "format": "corpus-audit-v4/1",
   "corpus": "v4",
-  "cases": 432,
-  "groups": 48,
+  "cases": 1728,
+  "groups": 192,
   "seed": 20261119,
   "splits": [
     "training",
@@ -10,16 +10,16 @@
     "audit"
   ],
   "world_validity": {
-    "cases": 432,
+    "cases": 1728,
     "floating_cells": 0,
     "unsupported_components": 0,
     "boards_with_unsupported_component": 0,
-    "occupied_cells": 14873,
-    "ghost_checked": 321,
-    "ghost_is_hard_drop": 321,
+    "occupied_cells": 59676,
+    "ghost_checked": 1536,
+    "ghost_is_hard_drop": 1536,
     "ghost_rate": 1.0,
-    "queue_checked": 432,
-    "queue_bag_valid": 432,
+    "queue_checked": 1728,
+    "queue_bag_valid": 1728,
     "queue_rate": 1.0
   },
   "coverage": {
@@ -223,8 +223,7 @@
       true
     ],
     "occlusion": [
-      false,
-      true
+      false
     ],
     "split_clients": {
       "training": [
@@ -374,22 +373,22 @@
     },
     "occlusion": {
       "minimum": 1,
-      "achieved": 2
+      "achieved": 1
     }
   },
   "identifiability": {
-    "cells_with_known_type": 10393,
-    "cells_type_unknown_by_alias": 681,
-    "cells_type_unknown_by_occlusion": 85,
-    "cells_with_unknown_occupancy": 12000,
+    "cells_with_known_type": 46519,
+    "cells_type_unknown_by_alias": 2934,
+    "cells_type_unknown_by_occlusion": 0,
+    "cells_with_unknown_occupancy": 38400,
     "alias_label_violations": 0
   },
   "holdout": {
-    "held_out_cases": 288,
+    "held_out_cases": 1152,
     "split_cases": {
-      "training": 144,
-      "development": 144,
-      "audit": 144
+      "training": 576,
+      "development": 576,
+      "audit": 576
     },
     "training_ui": [
       "accessibility",
@@ -427,8 +426,8 @@
   },
   "defects": [],
   "verdict": "corpus-valid",
-  "accepted_cases": 260,
+  "accepted_cases": 1418,
   "policy": "v4: structural client UI families, piece/ghost/board rendering, per-cell identifiability; effects are a secondary capture layer.",
-  "source_report": "runs/corpus-v4-audit-r2.json",
-  "source_receipt": "runs/corpus-v4-audit-r2-job.json"
+  "source_report": "runs/corpus-v4-audit-r7.json",
+  "source_receipt": "docs/corpus-v4-audit-receipt.json"
 }

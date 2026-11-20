@@ -3,8 +3,10 @@
 Status: **implemented and gated, 2026-11-19.** This page declares what corpus v4 is for and what
 it contains. It does not change the v3 corpus, any receipt, or any gate. v4 is a separate,
 additive path: `clients_v4.py`, `render_v4.py` and `m2_stream_v4.py`; the v3 sampler and every v3
-receipt stay byte-identical. The measured gate is recorded in section 8: `432` cases,
-`corpus-valid`, `0` defects, `98.0` s, `113,569,792` B peak commit.
+receipt stay byte-identical. The measured gate is recorded in section 8: `1,728` cases,
+`corpus-valid`, `0` defects, under the declared bounded job. A separate 500-case visual audit
+adds the per-image usability contract (text, panel geometry, piece/ghost contrast, floating-piece
+separation).
 
 ## 1. What the v3 contact sheets actually show
 
@@ -42,7 +44,7 @@ each with variants:
 | **Console / TV** | Thick bezel, 16:9 frame, large living-room type | Next queue top or side, hold, large score, player icons, garbage/KO meter |
 | **Handheld** | Small 4-shade screen, thick plastic shell, dot-matrix | Score top, one next piece, no hold (or a small hold), no effects |
 | **Arcade / CRT** | Curved bezel, side art, scanlines | Chunky score panel, next column, coin/credit text |
-| **Stream overlay** | Game UI plus camera/chat | Webcam, chat, donation/alert boxes; overlays can overlap the board |
+| **Stream overlay** | Game UI plus camera/chat | Webcam, chat, donation/alert boxes, all declared chrome outside the playable well |
 | **Accessibility** | High contrast, large type, no effects | Large stats, big hold/next, distinct palette |
 | **Custom / modified** | Transparent or tiled panels, unusual palette | Glass hold/next, non-standard board frame, cropped capture |
 
@@ -96,9 +98,12 @@ The board rect is the lattice; labels are computed from the same rect.
 `sticker`. Every style draws a base fill, a top/left light edge, a bottom/right dark edge and a
 1 px separation; rounded cells are supported. Garbage has its own hatch.
 
-**Ghost and active.** Ghost styles: `alpha`, `outline`, `dotted`, `shadow`, `none`. The active
-piece is lifted: a dark drop shadow offset down/right, a brighter fill, and a 1-2 px light outline
-or soft glow. They are separate draw passes, so a ghost under the active piece remains readable.
+**Ghost and active.** Ghost styles: `alpha`, `outline`, `dotted`, `shadow`, `none`. Ghosts adapt
+their edge to the actual well tint (dark edge on a light well, light edge on a dark well); the
+alpha interior stays translucent, the dotted variant has a cell edge, and the shadow variant keeps
+a contrasting outline. The active piece is lifted with a dark drop shadow, a dark outer halo, a
+bright inner ring, and a fill shifted away from the well rather than blindly toward white. These
+are separate draw passes, so a ghost under the active piece remains readable.
 
 **UI.** Panels are flat, rounded, glass or pixel. Hold is a labelled slot with an empty dash; next
 is 1-5 labelled slots. Stats are right-aligned rows (`SCORE`, `LEVEL`, `LINES`, `TIME`, `COMBO`)
@@ -125,48 +130,75 @@ These are deliberately secondary: none of them can make a generic layout look li
 - **Evaluation slice.** 20 clients x 25 cases = 500 cases, fixed seed `20261119`, one fixed
   group/view list per client, no model selection. This is the small baseline new work is measured
   against; it is not a training population.
-- **Training stream.** Procedural and on demand. The first v4 gate audits a 432-case sample
-  (48 groups x 3 views x 3 splits), not a materialised 20k corpus. A 72-case smoke was already
-  `corpus-valid` and covered all 20 clients and every declared axis; the 432-case gate is the
-  declared small baseline, not a per-case census.
+- **Training stream.** Procedural and on demand. The first v4 gate audits the declared full
+  scale of 1,728 cases (192 groups x 3 views x 3 splits), not a materialised 20k corpus. A
+  72-case smoke covered all 20 clients and every declared axis before the full gate; the
+  1,728-case audit is the measuring baseline, not a per-case census.
+- **Visual usability gate.** A separate streamed pass over the fixed 500-case evaluation slice
+  checks every fixed case at the final capture: minimum text size, text outside the board,
+  declared panels/touch controls outside the board, locked/active/ghost contrast against the
+  actual board fill, and floating-piece separation where it touches the stack. The pass must be
+  `visual-valid` with zero defects.
 
 ## 7. Acceptance criteria
 
 v4 is not used until all of these are measured:
 
-1. `scripts/corpus_audit_v4.py` reports `corpus-valid` with `0` defects on the `432`-case
-   sample, and the holdout leak check is empty.
-2. Every client renders; the contact sheet is reviewed and each family is visually distinct.
-3. `tests/test_render_v4.py` pins: no undeclared UI over cells; coverage turns type/occupancy
-   unknown; aliased and perspective labels stay unknown; deterministic pixels; active/ghost/queue
-   state agrees with the rendered world.
-4. `tests/test_clients_v4.py` pins the 14/3/3 split, unique names, palette identifiability, the
+1. `scripts/corpus_audit_v4.py` reports `corpus-valid` with `0` defects at the declared
+   `1,728` cases, and the holdout leak check is empty.
+2. Every client renders; native-resolution frames for all 20 clients across five states
+   (`active_mid`, `hold_occupied`, `queue_full`, `ghost_hard_drop`, `late_dense`) are reviewed
+   and each family is visually distinct.
+3. `scripts/visual_audit_v4.py` reports `visual-valid` with `0` defects on the fixed
+   `500`-case evaluation slice.
+4. `tests/test_render_v4.py` and `tests/test_visual_v4.py` pin: no undeclared UI or text over
+   cells; coverage turns type/occupancy unknown; aliased and perspective labels stay unknown;
+   deterministic pixels; active/ghost/queue state agrees with the rendered world; text survives
+   the final resize; panels and touch controls stay outside the board; contrast and active
+   separation pass.
+5. `tests/test_clients_v4.py` pins the 14/3/3 split, unique names, palette identifiability, the
    smallest-cell client, queue/hold rules and layout-family ownership.
-5. The v3 pin still verifies, or is re-issued with identical facts if a shared source moved.
+6. The v3 pin still verifies, or is re-issued with identical facts if a shared source moved.
 
-## 8. Measured gate (2026-11-19)
+## 8. Measured gates (2026-11-19)
 
-- **Gate sample.** `48` groups x `3` views x `3` splits = `432` cases, seed `20261119`, under
-  `holdout-v1`; the full report is `runs/corpus-v4-audit-r2.json`, the committed summary is
-  `docs/corpus-v4-audit.json`, and the bounded receipt is
-  `runs/corpus-v4-audit-r2-job.json`.
-- **Result.** `corpus-valid`, `0` defects, `432` cases, `98.036` s child, `113,569,792` B peak
-  job commit, `1,024` MiB / `300` s declared. World validity: `0` unsupported components, `0`
-  floating cells, ghost hard-drop rate `1.0`, queue 7-bag-prefix rate `1.0`.
+- **Full-scale corpus gate.** `192` groups x `3` views x `3` splits = `1,728` cases, seed
+  `20261119`, under `holdout-v1`; the report is `runs/corpus-v4-audit-r7.json`, the committed
+  summary is `docs/corpus-v4-audit.json`, and the bounded receipt is
+  `runs/corpus-v4-audit-r7-job.json` (`passed`, `676.022` s child, `129,601,536` B peak job
+  commit, `1,024` MiB / `900` s declared).
+- **Corpus result.** `corpus-valid`, `0` defects, `1,728` cases. World validity: `0` unsupported
+  components, `0` floating cells, ghost hard-drop rate `1.0`, queue 7-bag-prefix rate `1.0`;
+  all nine required checks are true. The first full-scale attempt (`runs/corpus-v4-audit-r3.json`)
+  exposed one floating garbage cell in a cheese board at group `120`. The v4 sampler now
+  re-plays any world that fails `support_stats` with a declared derived seed and records
+  `world_seed` / `world_attempt`; `play.py` stays byte-identical to v3 because its drift pin
+  covers the generation source. The exact case is in `test_m2_stream_v4`, and the clean
+  full-scale run is r7. See BUG_LOG V-224.
 - **Coverage.** `20` clients, `10` UI families, `7` piece styles, `5` ghost styles, `5` frames,
   `4` panel styles, `3` fonts, `5` backgrounds, `4` capture sides, `3` effective-cell bands,
   `14` archetypes, and both decisions (`accepted` / `needs_review`). The holdout leak list is
   empty; the model-free alias check is clean.
-- **Review artifact.** `runs/corpus-preview-v4-r1` renders 40 cases (two per client) through the
-  committed sampler; `runs/` is review-only and not committed. The contact sheets show web,
+- **Visual gate.** `scripts/visual_audit_v4.py` runs the fixed `500`-case evaluation slice and
+  reports `visual-valid`, `0` defects (`docs/corpus-v4-visual.json`, receipt
+  `docs/corpus-v4-visual-receipt.json`, `150.03` s child, `114,298,880` B peak, `500` work
+  items). Minimum measured text `10.0` px, locked/active contrast `2.085`, ghost contrast
+  `7.23`; every text/panel/touch rectangle stayed outside the playable board.
+- **Native review.** `scripts/review_v4_native.py` rendered all `20` clients x `5` declared
+  states (`active_mid`, `hold_occupied`, `queue_full`, `ghost_hard_drop`, `late_dense`) at native
+  capture size. The final frames are `runs/v4-native-review-r10/` (review-only, not committed);
+  every frame passes the same pixel checks. The active piece is placed at row 10 above its ghost
+  rather than falling back to the top on tall stacks, and the ghost state is visible instead of
+  hidden under the active piece.
+- **Review artifact.** `runs/` is review-only and not committed. The contact sheets show web,
   minimal, handheld, arcade, accessibility, custom, battle, mobile, TV and stream families as
   distinct layouts.
-- **Scale honesty.** A `1,728`-case attempt was made first; it exceeded the `1 GiB` job cap
-  because the audit retained every rendered image. The audit now streams cases and the `432`-case
-  gate is the declared baseline. The fixed evaluation slice remains `500` cases (`20` clients x
-  `25`) in section 6.
-- **Tests.** `24` v4 tests pass (`test_clients_v4`, `test_render_v4`, `test_m2_stream_v4`); the v3
-  drift pin is unchanged.
+- **Scale honesty.** The audit streams cases and never retains rendered images; the earlier
+  `1,728` attempt that exceeded the job cap is superseded by the `129,601,536` B r7 run. The
+  fixed evaluation slice remains `500` cases (`20` clients x `25`) in section 6.
+- **Tests.** `28` v4 tests pass (`test_clients_v4`, `test_render_v4`, `test_m2_stream_v4`,
+  `test_visual_v4`); the v3 drift pin is unchanged. The full run also re-checks world support at
+  every case, not only the regression case.
 
 ## 9. What is deliberately deferred
 

@@ -34,6 +34,13 @@ from .state import Board, Cell, FallingPiece, Icon, Lattice, Queue, VisionState
 
 TYPE_COVER_LIMIT = 0.35
 OCCUPANCY_COVER_LIMIT = 0.90
+MIN_TEXT_PX = 10.0
+
+# Set for the duration of one render.  ``_font`` floors every request to a size that survives
+# the final capture resize, so a small text run cannot silently become unreadable when the
+# 1,100 px console canvas is saved at 960 px or the 480 px handheld at 384 px.
+_TEXT_FLOOR = 10
+_TEXT_CAPTURE = None
 
 _FONT_DIRS = (
     "C:/Windows/Fonts",
@@ -70,13 +77,32 @@ def _mix(first, second, amount: float) -> tuple[int, int, int]:
     return tuple(int(a[index] * (1 - amount) + b[index] * amount) for index in range(3))
 
 
+def _luminance(colour) -> float:
+    def channel(value):
+        value = max(0.0, min(1.0, value / 255.0))
+        return value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+    red, green, blue = (channel(value) for value in _rgb(colour))
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
+def _contrast(first, second) -> float:
+    a, b = _luminance(first), _luminance(second)
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
+def _readable_ink(background, preferred, fallback) -> tuple[int, int, int, int]:
+    """Choose the candidate that actually reads on the panel, not the palette's decoration."""
+    candidates = (preferred, fallback, (0, 0, 0), (255, 255, 255))
+    best = max(candidates, key=lambda colour: _contrast(colour, background))
+    return (*_rgb(best), 255)
+
+
 def _alpha(colour, value: int) -> tuple[int, int, int, int]:
     return (*_rgb(colour), max(0, min(255, int(value))))
 
 
-@lru_cache(maxsize=512)
-def _font(style: str, size: int, bold: bool = False):
-    size = max(8, int(size))
+@lru_cache(maxsize=1024)
+def _font_cached(style: str, size: int, bold: bool = False):
     if style == "mono":
         names = ("consola.ttf", "DejaVuSansMono.ttf", "LiberationMono-Regular.ttf")
     elif style == "pixel":
@@ -96,8 +122,23 @@ def _font(style: str, size: int, bold: bool = False):
     return ImageFont.load_default(size=size)
 
 
+def _font(style: str, size: int, bold: bool = False):
+    floor = max(8, int(_TEXT_FLOOR))
+    size = max(floor, int(size))
+    return _font_cached(style, size, bold)
+
+
+def _font_size(font) -> int:
+    return int(getattr(font, "size", _TEXT_FLOOR))
+
+
 def _text(draw, xy, value, font, fill, anchor="la"):
     draw.text(xy, value, font=font, fill=fill, anchor=anchor)
+    if _TEXT_CAPTURE is not None:
+        _TEXT_CAPTURE.append({
+            "text": value, "size": _font_size(font),
+            "box": list(draw.textbbox(xy, value, font=font, anchor=anchor)),
+        })
 
 
 def _text_width(draw, value, font) -> int:
@@ -106,13 +147,14 @@ def _text_width(draw, value, font) -> int:
 
 
 def _fit_font(draw, value, style, size, max_width, bold=False):
-    size = max(8, int(size))
-    while size > 8:
+    floor = max(8, int(_TEXT_FLOOR))
+    size = max(floor, int(size))
+    while size > floor:
         font = _font(style, size, bold)
         if _text_width(draw, value, font) <= max_width:
             return font
         size -= 1
-    return _font(style, 8, bold)
+    return _font(style, floor, bold)
 
 
 # --------------------------------------------------------------------------------------
@@ -254,7 +296,9 @@ def _layout(client: ClientV4) -> LayoutV4:
         )
 
     if client.ui == "handheld":
-        canvas_w, canvas_h = 480, 432
+        # A real handheld has controls below the screen; the extra shell height also lets the
+        # board keep its 10x20 aspect instead of shrinking into the middle of a blank slab.
+        canvas_w, canvas_h = 480, 520
         board_x = 64 if cell >= 13 else 92
         board_y = 76 if cell >= 13 else 104
         board = (board_x, board_y, board_x + bw, board_y + bh)
@@ -344,9 +388,12 @@ def _layout(client: ClientV4) -> LayoutV4:
         hold = (300, 110, 470, 110 + _panel_height("hold", client, icon))
         next_rect = (840, 110, 990, 110 + _panel_height("next", client, icon))
         chat = (18, 100, 280, 520)
-        webcam = (650, 520, 840, 700) if client.webcam else None
+        # Keep the camera and alert column entirely outside the playable well.  A stream
+        # overlay is chrome, not a licence to hide the board: the old bottom-right camera
+        # covered live cells and made every stream case an occlusion case.
+        webcam = (1030, 210, 1240, 400) if client.webcam else None
         ad = (1030, 16, 1240, 70) if client.ad else None
-        overlays = ((*webcam, 235),) if webcam is not None else ()
+        overlays = ()
         return LayoutV4(
             canvas=(canvas_w, canvas_h),
             board=board,
@@ -358,6 +405,34 @@ def _layout(client: ClientV4) -> LayoutV4:
         )
 
     raise ValueError(f"unknown ui family: {client.ui}")
+
+
+def _final_capture_size(layout: LayoutV4, client: ClientV4) -> tuple[int, int]:
+    """The saved image size, before the final resize.
+
+    The font floor is computed from this size, not from the native canvas: downsampling a 480 px
+    handheld to 384 px is exactly where fixed 8 px labels become unreadable.
+    """
+    width, height = layout.canvas
+    if client.crop:
+        width = min(width, layout.board[2] + max(12, client.cell))
+    if client.rotate:
+        radians = math.radians(client.rotate)
+        cosine, sine = math.cos(radians), math.sin(radians)
+        corners = []
+        for x, y in ((0, 0), (width, 0), (0, height), (width, height)):
+            px, py = x - (width - 1) / 2, y - (height - 1) / 2
+            corners.append((cosine * px - sine * py, sine * px + cosine * py))
+        min_x = min(point[0] for point in corners)
+        min_y = min(point[1] for point in corners)
+        width = int(math.ceil(max(point[0] for point in corners) - min_x)) + 1
+        height = int(math.ceil(max(point[1] for point in corners) - min_y)) + 1
+    return width, height
+
+
+def _final_scale(layout: LayoutV4, client: ClientV4) -> float:
+    width, height = _final_capture_size(layout, client)
+    return client.capture / max(1, max(width, height))
 
 
 # --------------------------------------------------------------------------------------
@@ -432,8 +507,9 @@ def _panel(canvas, rect, client: ClientV4, label: str | None = None, *,
     if label:
         font_size = max(10, int(cell * 0.42 * scale))
         font = _fit_font(draw, label, client.font, font_size, x1 - x0 - 2 * pad)
-        _text(draw, (x0 + pad, y0 + pad), label, font, (*_rgb(pal["accent"]), 255))
-        return y0 + pad + font_size + pad
+        _text(draw, (x0 + pad, y0 + pad), label, font,
+              _readable_ink(base, pal["accent"], pal["panel_ink"]))
+        return y0 + pad + _font_size(font) + pad
     return y0 + pad
 
 
@@ -578,23 +654,38 @@ def _draw_board(canvas, layout: LayoutV4, client: ClientV4) -> None:
 
 
 def _draw_mino(canvas, box, colour, style: str, cell: int, *,
-               active: bool = False) -> None:
+               active: bool = False, well=None) -> None:
     draw = canvas.draw
     x0, y0, x1, y1 = (int(round(value)) for value in box)
     inset = max(1, int(min(x1 - x0, y1 - y0) * 0.07))
     x0, y0, x1, y1 = x0 + inset, y0 + inset, x1 - inset, y1 - inset
     if x1 <= x0 or y1 <= y0:
         return
-    base = _rgb(colour)
+    if active:
+        # Lift the active fill away from the well, not merely toward white: on the light
+        # Game Boy/paper wells a brighter fill would reduce contrast.
+        light_board = well is not None and (
+            0.2126 * well[0] + 0.7152 * well[1] + 0.0722 * well[2]) > 150
+        base = _shade(colour, 0.78 if light_board else 1.16)
+    else:
+        base = _rgb(colour)
     radius = 0 if style == "pixel" else max(1, int(min(x1 - x0, y1 - y0) * 0.18))
     if active:
         dx, dy = max(2, cell // 8), max(2, cell // 8)
         canvas.blend.rounded_rectangle((x0 + dx, y0 + dy, x1 + dx, y1 + dy),
-                                       radius=radius, fill=(0, 0, 0, 92))
-        canvas.blend.rounded_rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2),
+                                       radius=radius, fill=(0, 0, 0, 120))
+        # A dark halo plus a bright inner edge makes the floating piece separable against
+        # both a bright same-colour stack and a dark well, not only against the board fill.
+        canvas.blend.rounded_rectangle((x0 - 3, y0 - 3, x1 + 3, y1 + 3),
+                                       radius=radius + 2,
+                                       outline=(0, 0, 0, 150), width=3)
+        canvas.blend.rounded_rectangle((x0 - 1, y0 - 1, x1 + 1, y1 + 1),
                                        radius=radius + 1,
-                                       outline=(*_mix(base, (255, 255, 255), 0.65), 110),
+                                       outline=(*_mix(base, (255, 255, 255), 0.85), 235),
                                        width=2)
+        # The halo/shadow layer is behind the mino, not over it.  Without this flush the
+        # alpha layer would be composited after the base fill and dim the active piece.
+        canvas.flush()
     width, height = x1 - x0, y1 - y0
     if style == "flat":
         draw.rounded_rectangle((x0, y0, x1, y1), radius=radius, fill=(*base, 255),
@@ -665,8 +756,17 @@ def _draw_mino(canvas, box, colour, style: str, cell: int, *,
     else:
         draw.rectangle((x0, y0, x1, y1), fill=(*base, 255))
     if active:
+        # Two rings: a dark outer ring and a bright inner ring.  Either one is visible against
+        # any stack colour, including a white sticker on a white sticker.
+        dark_width = max(2, cell // 8)
         draw.rounded_rectangle((x0, y0, x1, y1), radius=radius,
-                               outline=(*_mix(base, (255, 255, 255), 0.85), 255), width=2)
+                               outline=(0, 0, 0, 210), width=dark_width)
+        inset = dark_width + 1
+        if x1 - inset > x0 + inset and y1 - inset > y0 + inset:
+            draw.rounded_rectangle((x0 + inset, y0 + inset, x1 - inset, y1 - inset),
+                                   radius=max(1, radius - 1),
+                                   outline=(*_mix(base, (255, 255, 255), 0.92), 255),
+                                   width=max(1, cell // 12))
 
 
 def _draw_garbage_cell(canvas, box, pal) -> None:
@@ -702,33 +802,45 @@ def _draw_ghost(canvas, layout: LayoutV4, client: ClientV4, world) -> None:
         return
     pal = palette_v4(client)
     colour = _rgb(pal["pieces"][PIECES.index(world.ghost.piece)])
+    well = _well_colour(client)
+    light_board = (0.2126 * well[0] + 0.7152 * well[1] + 0.0722 * well[2]) > 150
+    # The ghost must contrast with the well, not with a generic dark page: the paper client
+    # has a light board, where a white-mixed ghost disappears.
+    edge = _mix(colour, (0, 0, 0), 0.55) if light_board else _mix(colour, (255, 255, 255), 0.75)
+    fill = _mix(colour, (0, 0, 0), 0.25) if light_board else _mix(colour, (255, 255, 255), 0.25)
     for column, row in world.ghost.cells:
         if not (0 <= row < 20 and 0 <= column < 10):
             continue
         x0, y0, x1, y1 = _cell_box(layout, client, column, row)
         if client.ghost == "alpha":
+            # A high-alpha fill reads as a settled mino, especially on a dark well.  Keep the
+            # edge authoritative and let the interior stay visibly translucent.
             canvas.blend.rounded_rectangle((x0, y0, x1, y1),
                                            radius=max(1, int(client.cell * 0.18)),
-                                           fill=(*colour, 92), outline=(*colour, 178), width=1)
+                                           fill=(*fill, 118), outline=(*edge, 255), width=2)
         elif client.ghost == "outline":
             canvas.blend.rounded_rectangle((x0 + 1, y0 + 1, x1 - 1, y1 - 1),
                                            radius=max(1, int(client.cell * 0.18)),
-                                           outline=(*_mix(colour, (255, 255, 255), 0.45), 175),
-                                           width=max(1, client.cell // 10))
+                                           outline=(*edge, 245),
+                                           width=max(2, client.cell // 9))
         elif client.ghost == "dotted":
             step = max(3, client.cell // 4)
-            dot = max(1, client.cell // 10)
+            dot = max(2, client.cell // 8)
+            canvas.blend.rounded_rectangle((x0 + 1, y0 + 1, x1 - 1, y1 - 1),
+                                           radius=max(1, int(client.cell * 0.18)),
+                                           outline=(*edge, 220), width=1)
             for x in range(int(x0) + 2, int(x1) - 2, step):
                 for y in range(int(y0) + 2, int(y1) - 2, step):
-                    canvas.blend.rectangle((x, y, x + dot, y + dot), fill=(*colour, 150))
+                    canvas.blend.rectangle((x, y, x + dot, y + dot),
+                                           fill=(*edge, 240))
         elif client.ghost == "shadow":
             canvas.blend.rounded_rectangle((x0 + 2, y0 + 3, x1 + 2, y1 + 3),
                                            radius=max(1, int(client.cell * 0.18)),
-                                           fill=(0, 0, 0, 104))
+                                           fill=(0, 0, 0, 170))
             canvas.blend.rounded_rectangle((x0 + 1, y0 + 1, x1 - 1, y1 - 1),
                                            radius=max(1, int(client.cell * 0.18)),
-                                           outline=(*_mix(colour, (255, 255, 255), 0.35), 145),
-                                           width=1)
+                                           outline=(*edge, 245),
+                                           width=max(2, client.cell // 9))
     canvas.flush()
 
 
@@ -738,7 +850,7 @@ def _draw_active(canvas, layout: LayoutV4, client: ClientV4, world) -> None:
     for column, row in world.active.cells:
         if 0 <= row < 20 and 0 <= column < 10:
             _draw_mino(canvas, _cell_box(layout, client, column, row), colour,
-                       client.piece, client.cell, active=True)
+                       client.piece, client.cell, active=True, well=_well_colour(client))
     canvas.flush()
 
 
@@ -773,7 +885,7 @@ def _draw_hold(canvas, rect, client: ClientV4, world) -> None:
         draw = canvas.draw
         font = _font(client.font, max(8, int(client.cell * 0.34)))
         _text(draw, ((slot[0] + slot[2]) // 2, (slot[1] + slot[3]) // 2), "EMPTY",
-              font, (*_mix(pal["panel_ink"], pal["panel"], 0.45), 255), anchor="mm")
+              font, _readable_ink(pal["panel"], pal["panel_ink"], pal["accent"]), anchor="mm")
     else:
         _mini_icon(canvas, slot, world.hold, pal["pieces"][PIECES.index(world.hold)],
                    client, max(6, min(14, _icon(client.cell))))
@@ -834,8 +946,10 @@ def _draw_stats(canvas, rect, client: ClientV4, seed: int) -> None:
     value_size = max(11, min(int(row_h * 0.68 * scale), int(client.cell * 0.90)))
     label_font = _font(client.font, label_size)
     value_font = _font(client.font, value_size, bold=True)
-    label_colour = (*_mix(pal["panel_ink"], pal["panel"], 0.24), 255)
-    value_colour = (*_rgb(pal["panel_ink"]), 255)
+    panel_base = _mix(pal["panel"], pal["ink"], 0.07)
+    label_colour = _readable_ink(panel_base, _mix(pal["panel_ink"], pal["panel"], 0.18),
+                                 pal["panel_ink"])
+    value_colour = _readable_ink(panel_base, pal["panel_ink"], pal["ink"])
     for index, stat in enumerate(client.stats):
         y = top + index * row_h
         if y + row_h > y1:
@@ -914,9 +1028,9 @@ def _draw_players(canvas, rects, client: ClientV4, seed: int) -> None:
         ko = (seed // (11 + index)) % 4
         row = y1 - max(18, int(client.cell * 0.65))
         _text(draw, (x0 + 7, row), f"LINES {lines}", font,
-              (*_mix(pal["panel_ink"], pal["panel"], 0.30), 255))
+              _readable_ink(pal["panel"], pal["panel_ink"], pal["ink"]))
         _text(draw, (x1 - 7, row), f"KO {ko}", font,
-              (*_mix(pal["panel_ink"], pal["panel"], 0.30), 255), anchor="ra")
+              _readable_ink(pal["panel"], pal["panel_ink"], pal["ink"]), anchor="ra")
 
 
 def _draw_touch(canvas, buttons, client: ClientV4) -> None:
@@ -971,8 +1085,7 @@ def _draw_chat(canvas, rect, client: ClientV4) -> None:
         y = top + index * max(22, int(client.cell * 1.1))
         if y > y1 - 8:
             break
-        _text(draw, (x0 + 7, y), line, font,
-              (*_mix(pal["panel_ink"], pal["panel"], 0.22 + 0.07 * index), 255))
+        _text(draw, (x0 + 7, y), line, font, (*_rgb(pal["panel_ink"]), 255))
 
 
 def _draw_ad(canvas, rect, client: ClientV4) -> None:
@@ -992,13 +1105,48 @@ def _draw_handheld_chrome(canvas, layout: LayoutV4, client: ClientV4) -> None:
         return
     pal = palette_v4(client)
     draw = canvas.draw
-    screen = (28, 16, 452, 416)
+    screen = (28, 16, 452, 436)
     draw.rounded_rectangle(screen, radius=8, outline=(*_shade(pal["frame"], 0.55), 255),
                            width=2)
-    draw.ellipse((434, 402, 442, 410), fill=(220, 50, 50, 255))
-    font = _font(client.font, 8, bold=True)
-    _text(draw, (36, 404), "DOT MATRIX", font,
-          (*_mix(pal["ink"], pal["bg"], 0.45), 255))
+    # The right half of the screen is deliberately a battery/speaker strip: it keeps the
+    # layout from reading as a board floating in an empty green slab.
+    grille = (250, 222, 430, 372)
+    draw.rounded_rectangle(grille, radius=6, fill=(*_shade(pal["panel"], 0.62), 255),
+                           outline=(*_shade(pal["frame"], 0.55), 255), width=1)
+    for y in range(grille[1] + 12, grille[3] - 6, 12):
+        draw.line([(grille[0] + 10, y), (grille[2] - 10, y)],
+                  fill=(*_shade(pal["frame"], 0.72), 255), width=2)
+    battery = (268, 190, 412, 210)
+    draw.rounded_rectangle(battery, radius=3, fill=(*_shade(pal["panel"], 0.55), 255),
+                           outline=(*_rgb(pal["accent"]), 255), width=1)
+    for index in range(3):
+        draw.rectangle((battery[0] + 5 + index * 9, battery[1] + 4,
+                        battery[0] + 11 + index * 9, battery[3] - 4),
+                       fill=(*_rgb(pal["accent"]), 255))
+    font = _font(client.font, 10, bold=True)
+    _text(draw, (battery[2] - 5, battery[1] + 10), "BATTERY", font,
+          (*_rgb(pal["panel_ink"]), 255), anchor="rm")
+    draw.ellipse((438, 406, 446, 414), fill=(220, 50, 50, 255))
+    _text(draw, (30, 420), "DOT MATRIX", font,
+          _readable_ink(pal["bg"], pal["panel_ink"], pal["ink"]))
+    # Controls live on the shell below the screen, where a handheld's controls actually are.
+    # A flat panel shade disappears on the mono body, so lift it toward the panel ink just
+    # enough to separate the D-pad and buttons while keeping a dark control face.
+    control = _mix(pal["panel"], pal["panel_ink"], 0.22)
+    control_edge = _mix(control, pal["panel_ink"], 0.30)
+    control_ink = _readable_ink(control, pal["panel_ink"], pal["ink"])
+    centre = (68, 468)
+    draw.rectangle((centre[0] - 7, centre[1] - 30, centre[0] + 7, centre[1] + 30),
+                   fill=(*control, 255), outline=(*control_edge, 255), width=2)
+    draw.rectangle((centre[0] - 30, centre[1] - 7, centre[0] + 30, centre[1] + 7),
+                   fill=(*control, 255), outline=(*control_edge, 255), width=2)
+    for label, button in (("B", (350, 480)), ("A", (400, 452))):
+        radius = 15
+        draw.ellipse((button[0] - radius, button[1] - radius,
+                      button[0] + radius, button[1] + radius),
+                     fill=(*_mix(control, pal["accent"], 0.18), 255),
+                     outline=(*control_edge, 255), width=2)
+        _text(draw, button, label, font, control_ink, anchor="mm")
 
 
 def _draw_mobile_chrome(canvas, layout: LayoutV4, client: ClientV4) -> None:
@@ -1038,6 +1186,48 @@ def _draw_stream_chrome(canvas, layout: LayoutV4, client: ClientV4) -> None:
           (*_mix(pal["panel_ink"], pal["panel"], 0.30), 255))
     _text(draw, (1240, 184), "2.4K WATCHING", body_font,
           (*_mix(pal["panel_ink"], pal["bg"], 0.35), 255), anchor="ra")
+
+
+def _draw_console_chrome(canvas, layout: LayoutV4, client: ClientV4) -> None:
+    """Fill the console cabinet's side slabs with the controls a real set would have."""
+    if client.ui != "console":
+        return
+    pal = palette_v4(client)
+    draw = canvas.draw
+    width, height = canvas.image.size
+    draw.rounded_rectangle((8, 8, width - 8, height - 8), radius=18,
+                           outline=(*_mix(pal["frame"], pal["accent"], 0.35), 255), width=3)
+    for rect, title in (((34, 110, 200, 660), "STEREO"), ((900, 110, 1066, 660), "VOLUME")):
+        x0, y0, x1, y1 = rect
+        draw.rounded_rectangle(rect, radius=10, fill=(*_shade(pal["panel"], 0.82), 255),
+                               outline=(*_mix(pal["frame"], pal["accent"], 0.30), 255), width=2)
+        font = _font(client.font, 10, bold=True)
+        _text(draw, ((x0 + x1) // 2, y0 + 12), title, font,
+              _readable_ink(_shade(pal["panel"], 0.82), pal["accent"], pal["panel_ink"]),
+              anchor="ma")
+        for y in range(y0 + 50, y1 - 50, 13):
+            draw.line([(x0 + 14, y), (x1 - 14, y)],
+                      fill=(*_shade(pal["frame"], 0.70), 255), width=2)
+    draw.ellipse((76, 606, 102, 632), fill=(*_shade(pal["panel"], 0.65), 255),
+                 outline=(*_rgb(pal["accent"]), 255), width=1)
+    _text(draw, (116, 619), "POWER", _font(client.font, 10, bold=True),
+          _readable_ink(_shade(pal["panel"], 0.82), pal["panel_ink"], pal["accent"]), anchor="lm")
+    draw.ellipse((964, 570, 1004, 610), fill=(*_shade(pal["panel"], 0.65), 255),
+                 outline=(*_rgb(pal["accent"]), 255), width=2)
+    draw.line([(984, 574), (984, 586)], fill=(*_rgb(pal["panel_ink"]), 255), width=3)
+    _text(draw, (984, 620), "CH 03", _font(client.font, 10, bold=True),
+          _readable_ink(_shade(pal["panel"], 0.82), pal["panel_ink"], pal["accent"]),
+          anchor="ma")
+    if not client.hold:
+        badge = (230, 110, 380, 180)
+        draw.rounded_rectangle(badge, radius=6, fill=(*_shade(pal["panel"], 0.86), 255),
+                               outline=(*_mix(pal["frame"], pal["accent"], 0.30), 255), width=1)
+        _text(draw, (305, 132), "MONO", _font(client.font, 12, bold=True),
+              _readable_ink(_shade(pal["panel"], 0.86), pal["panel_ink"], pal["accent"]),
+              anchor="mm")
+        _text(draw, (305, 158), "60 Hz", _font(client.font, 10),
+              _readable_ink(_shade(pal["panel"], 0.86), pal["accent"], pal["panel_ink"]),
+              anchor="mm")
 
 
 def _draw_arcade_chrome(canvas, layout: LayoutV4, client: ClientV4, seed: int) -> None:
@@ -1212,8 +1402,11 @@ class _Canvas:
 # --------------------------------------------------------------------------------------
 
 def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
+    global _TEXT_FLOOR, _TEXT_CAPTURE
     rng = random.Random(seed)
     layout = _layout(client)
+    _TEXT_FLOOR = max(8, int(math.ceil(MIN_TEXT_PX / _final_scale(layout, client))))
+    _TEXT_CAPTURE = []
     image = _background(client, layout.canvas, rng)
     canvas = _Canvas(image)
     pal = palette_v4(client)
@@ -1239,6 +1432,7 @@ def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
     _draw_chat(canvas, layout.chat, client)
     _draw_ad(canvas, layout.ad, client)
     _draw_stream_chrome(canvas, layout, client)
+    _draw_console_chrome(canvas, layout, client)
     _draw_arcade_chrome(canvas, layout, client, seed)
     canvas.flush()
 
@@ -1292,6 +1486,8 @@ def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
         image.convert("RGB").save(buffer, "JPEG", quality=client.jpeg)
         image = Image.open(BytesIO(buffer.getvalue())).convert("RGBA")
 
+    text_runs = tuple(_TEXT_CAPTURE or ())
+    _TEXT_CAPTURE = None
     scale = client.capture / max(1, max(image.size))
     if abs(scale - 1.0) > 1e-9:
         image = image.resize((max(1, int(round(image.width * scale))),
@@ -1392,8 +1588,11 @@ def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
         "jpeg": client.jpeg, "crop": client.crop,
         "source_cell": client.cell, "effective_cell": client.cell * scale,
         "canvas": list(image.size), "capture": client.capture,
+        "text_scale": scale, "text_runs": [dict(run) for run in text_runs],
         "layout": {
             "canvas": list(layout.canvas), "board": list(layout.board),
+            "lattice": {"origin": list(layout.lattice.origin),
+                        "u": list(layout.lattice.u), "v": list(layout.lattice.v)},
             "hold": list(layout.hold) if layout.hold else None,
             "next": list(layout.next) if layout.next else None,
             "stats": list(layout.stats) if layout.stats else None,
