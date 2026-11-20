@@ -233,12 +233,12 @@ v4 is not used until all of these are measured:
   components. `occlusion` is reported as absent by design, not silently passed. The report is
   `covered`, effect coverage is `true`, and all `20` linked screenshot sheets exist.
 - **Visual gate.** `scripts/visual_audit_v4.py` runs the fixed `500`-case evaluation slice and
-  reports `visual-valid`, `0` defects (`runs/corpus-v4-visual-r10.json`, committed summary
+  reports `visual-valid`, `0` defects (`runs/corpus-v4-visual-r12.json`, committed summary
   `docs/corpus-v4-visual.json`, receipt `docs/corpus-v4-visual-receipt.json`, clean head
-  `b465875`, `500` work items). The direct run was used because bounded admission again met
-  shared-host OS commit pressure; it measured no corpus failure. Minimum measured text
-  `10.0` px, locked/active contrast `2.085`, ghost contrast `7.23`; every text/panel/touch
-  rectangle stayed outside the playable board.
+  `1b59d4f`, `500` work items, `132.915` s, `112,066,560` B peak). Minimum measured text
+  `10.0` px, locked/active contrast `2.085`, ghost contrast `7.081`; every text/panel/touch
+  rectangle stayed outside the playable board. The three sparse effect variants are inside the
+  fixed slice and pass.
 - **Native review.** `scripts/review_v4_native.py` rendered all `20` clients x `5` declared
   states (`active_mid`, `hold_occupied`, `queue_full`, `ghost_hard_drop`, `late_dense`) at native
   capture size. The final frames are `runs/v4-native-review-r10/` (review-only, not committed);
@@ -246,14 +246,14 @@ v4 is not used until all of these are measured:
   rather than falling back to the top on tall stacks, and the ghost state is visible instead of
   hidden under the active piece.
 - **Review artifact.** `docs/corpus-v4-review/` contains the committed per-client contact
-  sheets (four native corpus cases each, 20 sheets). They show web, minimal, handheld, arcade,
+  sheets (four native corpus cases each, 20 sheets) plus `effect-variants.png`, which shows the
+  three sparse overrides on their existing cases. They show web, minimal, handheld, arcade,
   accessibility, custom, battle, mobile, TV and stream families as distinct layouts, with the
   board, locked stack, active floating piece, active shadow and declared ghost visible. `runs/`
   remains review-only and is not committed.
-- **Scale honesty.** The audit streams cases and never retains rendered images; the earlier
-  `1,728` attempt that exceeded the job cap is superseded by the direct r15 run (116 MiB
-  working set). The fixed evaluation slice remains `500` cases (`20` clients x `25`) in
-  section 6.
+- **Scale honesty.** The audit streams cases and never retains rendered images; the bounded r19
+  run peaks at `133,332,992` B. The fixed evaluation slice remains `500` cases (`20` clients x
+  `25`) in section 6.
 - **Tests.** The full suite is `OK`: `2,531` tests at clean head `8e1dfc7`, `439.105` s child,
   `772,165,632` B peak (`docs/full-suite-v4-receipt.json`), including all `34` v4 tests and the
   unchanged v3 drift pin with its `72`-case probe. The full corpus run also re-checks world

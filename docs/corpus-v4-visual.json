@@ -113,10 +113,10 @@
   "metrics": {
     "min_text_px": 10.0,
     "min_piece_contrast": 2.085,
-    "min_ghost_contrast": 7.23
+    "min_ghost_contrast": 7.081
   },
   "defect_count": 0,
   "verdict": "visual-valid",
-  "source_report": "runs/corpus-v4-visual-r10.json",
+  "source_report": "runs/corpus-v4-visual-r12.json",
   "source_receipt": "docs/corpus-v4-visual-receipt.json"
 }
