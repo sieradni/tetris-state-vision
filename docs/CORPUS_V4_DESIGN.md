@@ -233,8 +233,8 @@ v4 is not used until all of these are measured:
   `1,728` attempt that exceeded the job cap is superseded by the direct r15 run (116 MiB
   working set). The fixed evaluation slice remains `500` cases (`20` clients x `25`) in
   section 6.
-- **Tests.** The full suite is `OK`: `2,531` tests at clean head `babcc04`, `303.710` s child,
-  `908,754,944` B peak (`docs/full-suite-v4-receipt.json`), including all `34` v4 tests and the
+- **Tests.** The full suite is `OK`: `2,531` tests at clean head `8e1dfc7`, `439.105` s child,
+  `772,165,632` B peak (`docs/full-suite-v4-receipt.json`), including all `34` v4 tests and the
   unchanged v3 drift pin with its `72`-case probe. The full corpus run also re-checks world
   support at every case, not only the regression case.
 

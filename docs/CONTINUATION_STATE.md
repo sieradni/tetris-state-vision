@@ -17,8 +17,8 @@
   `play.py`, so the v3 drift pin and its `72`-case probe remain byte-identical. The v4 case
   records `world_seed` and `world_attempt`; the exact regression is pinned in
   `tests/test_m2_stream_v4.py`. See BUG_LOG V-224.
-- **Full suite.** `2,531` tests pass at clean head `babcc04` (`OK`, `303.710` s child,
-  `908,754,944` B peak; `docs/full-suite-v4-receipt.json`). The v4 tests, the v3 drift pin with
+- **Full suite.** `2,531` tests pass at clean head `8e1dfc7` (`OK`, `439.105` s child,
+  `772,165,632` B peak; `docs/full-suite-v4-receipt.json`). The v4 tests, the v3 drift pin with
   its `72`-case probe, and the plan/workflow/limits/corpus contracts are inside that run. The
   commits are local and nothing is pushed or deployed.
 - **Client coverage.** all `20` clients and every renderer-declared component have evidence in
