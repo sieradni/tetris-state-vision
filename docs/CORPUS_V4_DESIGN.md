@@ -230,10 +230,11 @@ v4 is not used until all of these are measured:
   board, locked stack, active floating piece, active shadow and declared ghost visible. `runs/`
   remains review-only and is not committed.
 - **Scale honesty.** The audit streams cases and never retains rendered images; the earlier
-  `1,728` attempt that exceeded the job cap is superseded by the `130,441,216` B r9 run. The
-  fixed evaluation slice remains `500` cases (`20` clients x `25`) in section 6.
-- **Tests.** The full suite is `OK`: `2,525` tests at clean head `eb965c5`, `461.318` s child,
-  `874,102,784` B peak (`docs/full-suite-v4-receipt.json`), including all `28` v4 tests and the
+  `1,728` attempt that exceeded the job cap is superseded by the direct r15 run (116 MiB
+  working set). The fixed evaluation slice remains `500` cases (`20` clients x `25`) in
+  section 6.
+- **Tests.** The full suite is `OK`: `2,531` tests at clean head `babcc04`, `303.710` s child,
+  `908,754,944` B peak (`docs/full-suite-v4-receipt.json`), including all `34` v4 tests and the
   unchanged v3 drift pin with its `72`-case probe. The full corpus run also re-checks world
   support at every case, not only the regression case.
 
