@@ -30,10 +30,10 @@
 - **Garbage guard.** The group-120 floating-cell case stays closed in the v4 sampler without moving
   `play.py`, so the v3 drift pin and its `72`-case probe remain byte-identical. The exact
   regression is pinned in `tests/test_m2_stream_v4.py`. See BUG_LOG V-224.
-- **Full suite.** The current suite is `2,543` tests. The first run at head `7a34eae` passed
-  `2,542` tests and failed only `test_plan_contract` because this handoff still named the older
-  r15 gate receipt; this page is corrected and the suite is rerun at the resulting clean head. The
-  receipt records the final result.
+- **Full suite.** `2,543` tests pass at clean head `b49e92b` (`OK`, `409.264` s child,
+  `768,475,136` B peak; `docs/full-suite-v4-receipt.json`). The v4 effect, client-coverage,
+  corpus and visual tests and the plan/workflow contracts are inside that run. The commits are
+  local and nothing is pushed or deployed.
 - **Gate receipt:** `runs/corpus-v4-audit-r19-job.json` - `corpus-valid`, `0` defects, `1,728`
   cases at clean head `8ea6d4f`, bounded run.
 

@@ -254,10 +254,11 @@ v4 is not used until all of these are measured:
 - **Scale honesty.** The audit streams cases and never retains rendered images; the bounded r19
   run peaks at `133,332,992` B. The fixed evaluation slice remains `500` cases (`20` clients x
   `25`) in section 6.
-- **Tests.** The full suite is `OK`: `2,531` tests at clean head `8e1dfc7`, `439.105` s child,
-  `772,165,632` B peak (`docs/full-suite-v4-receipt.json`), including all `34` v4 tests and the
-  unchanged v3 drift pin with its `72`-case probe. The full corpus run also re-checks world
-  support at every case, not only the regression case.
+- **Tests.** The full suite is `OK`: `2,543` tests at clean head `b49e92b`, `409.264` s child,
+  `768,475,136` B peak (`docs/full-suite-v4-receipt.json`), including the v4 effect,
+  client-coverage, corpus and visual tests and the unchanged v3 drift pin with its `72`-case
+  probe. The full corpus run also re-checks world support at every case, not only the regression
+  case.
 
 ## 9. Forward compute and generation decision (adopted, 2026-11-20)
 
