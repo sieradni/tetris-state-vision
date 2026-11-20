@@ -194,18 +194,17 @@ v4 is not used until all of these are measured:
    every out-of-scope reason; the audit and its tests fail if a declared filter, transform or
    style loses coverage.
 
-## 8. Measured gates (2026-11-19)
+## 8. Measured gates (2026-11-20)
 
 - **Full-scale corpus gate.** `192` groups x `3` views x `3` splits = `1,728` cases, seed
-  `20261119`, under `holdout-v1`; the report is `runs/corpus-v4-audit-r15.json`, the committed
+  `20261119`, under `holdout-v1`; the report is `runs/corpus-v4-audit-r19.json`, the committed
   summary is `docs/corpus-v4-audit.json`, and the receipt is
-  `docs/corpus-v4-audit-receipt.json` (`passed`, `corpus-valid`, clean head `dc73f20`). This run
-  was direct, not bounded: the shared host's bounded admission refused on OS commit pressure
-  (`runs/corpus-v4-audit-r14-job.json`), unrelated to the corpus. The audit measured a 116 MiB
-  working set and still checked all `1,728` cases.
+  `docs/corpus-v4-audit-receipt.json` (`passed`, `corpus-valid`, clean head `8ea6d4f`, `526.687` s,
+  `133,332,992` B peak job commit). The run was bounded and checked all `1,728` cases.
 - **Corpus result.** `corpus-valid`, `0` defects, `1,728` cases. World validity: `0` unsupported
   components, `0` floating cells, ghost hard-drop rate `1.0`, queue 7-bag-prefix rate `1.0`;
-  all nine required checks are true. The first full-scale attempt (`runs/corpus-v4-audit-r3.json`)
+  all eleven required checks are true, including client/component and render-effect coverage.
+  The first full-scale attempt (`runs/corpus-v4-audit-r3.json`)
   exposed one floating garbage cell in a cheese board at group `120`. The v4 sampler now
   re-plays any world that fails `support_stats` with a declared derived seed and records
   `world_seed` / `world_attempt`; `play.py` stays byte-identical to v3 because its drift pin
@@ -219,11 +218,20 @@ v4 is not used until all of these are measured:
   component appears: `1,728` board/active/active-shadow/next/stats/labels, `1,722` floating
   cases, `1,536` ghosts, `1,453` holds and all lower-count components through the `384`-case
   touch/webcam/chat/ad set.
+- **Render-effect coverage.** `docs/corpus-v4-render-effects.json` / `.md` records `24`
+  renderer-declared dimensions (five capture filters, seven capture transforms/resample
+  dimensions, seven piece styles and five ghost styles) with their exact case counts and sampled
+  values. All 24 are covered: bloom `466`, aberration `1`, scanlines `274`, vignette `1`, grain
+  `425`, crop `1`, perspective `192`, blur `233`, noise `41`, JPEG `82`, rotation `274`, resample
+  `1,728` (downsample/identity/upsample), and every piece/ghost style. Four named secondary
+  dimensions are explicitly out of scope with reasons: piece jitter/wobble, active-shadow
+  offset/blur variation, floating-piece offset, and occlusion. The three sparse variants reuse
+  existing cases and add no clients or cases.
 - **Client coverage report.** `docs/corpus-v4-client-coverage.json` / `.md` records the full
   matrix: `20/20` clients, all `4` capture classes (`384`: 1 client/41 cases; `512`: 11/453;
   `640`: 2/82; `960`: 6/1,152), every declared component, and zero uncovered clients or
   components. `occlusion` is reported as absent by design, not silently passed. The report is
-  `covered` and all `20` linked screenshot sheets exist.
+  `covered`, effect coverage is `true`, and all `20` linked screenshot sheets exist.
 - **Visual gate.** `scripts/visual_audit_v4.py` runs the fixed `500`-case evaluation slice and
   reports `visual-valid`, `0` defects (`runs/corpus-v4-visual-r10.json`, committed summary
   `docs/corpus-v4-visual.json`, receipt `docs/corpus-v4-visual-receipt.json`, clean head

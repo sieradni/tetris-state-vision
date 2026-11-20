@@ -2,7 +2,7 @@
 
 Verdict: **covered**
 
-Source audit: `docs/corpus-v4-audit.json` (sha256 `3f9040704d509026…`, verdict `corpus-valid`, 1728 cases)
+Source audit: `docs/corpus-v4-audit.json` (sha256 `fe45fe7af4f3fd98…`, verdict `corpus-valid`, 1728 cases)
 
 1728 corpus cases measured against 20 clients and 21 UI components.
 
@@ -59,6 +59,42 @@ A client is covered only when it has rendered cases and every component declared
 | `grid` | 13 | 13 | 1289 | covered |
 | `occlusion` | 0 | 0 | 0 | absent by design |
 
+## Render-effect coverage
+
+| dimension | kind | cases | values | status |
+|---|---|---|---|---|
+| `effect.bloom` | capture-filter | 466 | bloom | covered |
+| `effect.aberration` | capture-filter | 1 | aberration | covered |
+| `effect.scanlines` | capture-filter | 274 | scanlines | covered |
+| `effect.vignette` | capture-filter | 1 | vignette | covered |
+| `effect.grain` | capture-filter | 425 | grain | covered |
+| `transform.crop` | capture-transform | 1 | true | covered |
+| `transform.perspective` | capture-transform | 192 | 0.015 | covered |
+| `transform.blur` | capture-transform | 233 | 0.3, 0.35 | covered |
+| `transform.noise` | capture-transform | 41 | 0.02 | covered |
+| `transform.jpeg` | capture-transform | 82 | 86, 90 | covered |
+| `transform.rotate` | capture-transform | 274 | -0.5, 0.3, 0.7 | covered |
+| `transform.resample` | capture-transform | 1728 | downsample, identity, upsample | covered |
+| `piece.flat` | piece-style | 123 | flat | covered |
+| `piece.bevel` | piece-style | 549 | bevel | covered |
+| `piece.glossy` | piece-style | 658 | glossy | covered |
+| `piece.pixel` | piece-style | 275 | pixel | covered |
+| `piece.outline` | piece-style | 41 | outline | covered |
+| `piece.tile` | piece-style | 41 | tile | covered |
+| `piece.sticker` | piece-style | 41 | sticker | covered |
+| `ghost.alpha` | ghost-style | 865 | alpha | covered |
+| `ghost.outline` | ghost-style | 507 | outline | covered |
+| `ghost.dotted` | ghost-style | 41 | dotted | covered |
+| `ghost.shadow` | ghost-style | 123 | shadow | covered |
+| `ghost.none` | ghost-style | 192 | none | covered |
+
+| out of scope | reason |
+|---|---|
+| `fixed.piece_jitter` | No ClientV4 jitter/wobble field and no jitter/wobble draw gate exists in render_v4. Pieces are drawn at the exact lattice cell boxes; there is no released parameter to vary. |
+| `fixed.active_shadow_offset_blur` | The active shadow is a fixed draw pass: offset max(2, cell // 8) px on each axis plus fixed halo/ring widths, with no blur parameter. The active_shadow component is still exercised in every rendered case. |
+| `fixed.floating_piece_offset` | Floating/active cells use their world column and row directly; the renderer declares no per-case offset. Floating-piece separation is measured by the visual gate and the floating_piece component, not by an offset axis. |
+| `fixed.occlusion` | No released client declares layout.overlays; stream camera/chat/ad chrome is placed outside the playable well. Occlusion is absent by design rather than an unexercised renderer dimension. |
+
 ## Viewport classes
 
 | capture | clients | cases | UI families | status |
@@ -72,7 +108,10 @@ A client is covered only when it has rendered cases and every component declared
 
 - Occlusion: No released client declares a board overlay; stream camera/chat/alert chrome is outside the playable well. Occlusion is therefore absent by design rather than an unexercised matrix requirement.
 - Shadow: active_shadow is the halo/shadow drawn behind every active mino; ghost_shadow is the separate shadow-style ghost.
+- Effects: Render-effect dimensions are derived from render_v4's effect gates and capture-transform fields by src/tetris_vision/render_effects_v4.py; out-of-scope rows carry their reason.
+- Effect coverage: covered (24 dimensions, 4 out of scope)
 - Uncovered clients: none
 - Uncovered components: none
+- Uncovered effects: none
 - Missing screenshot sheets: none
 

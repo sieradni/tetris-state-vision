@@ -2,7 +2,7 @@
   "format": "client-coverage-v4/1",
   "corpus": "v4",
   "source_summary": "docs/corpus-v4-audit.json",
-  "source_summary_sha256": "3f9040704d509026bd2e586e7c1fd461fc3446d1bfb03d75306f907155dce905",
+  "source_summary_sha256": "fe45fe7af4f3fd98612b7c00d2ba62a0e626d1d0ede92b4b9cdb5bc5ebb98c63",
   "source_receipt": "docs/corpus-v4-audit-receipt.json",
   "audit_verdict": "corpus-valid",
   "audit_cases": 1728,
@@ -3056,6 +3056,1263 @@
     "grid",
     "occlusion"
   ],
+  "render_effects": {
+    "format": "render-effect-coverage-v4/1",
+    "corpus": "v4",
+    "cases": 1728,
+    "declared_filters": [
+      "bloom",
+      "aberration",
+      "scanlines",
+      "vignette",
+      "grain"
+    ],
+    "transform_fields": [
+      "crop",
+      "perspective",
+      "blur",
+      "noise",
+      "jpeg",
+      "rotate"
+    ],
+    "resample_classes": [
+      "downsample",
+      "upsample",
+      "identity"
+    ],
+    "dimensions": [
+      {
+        "id": "effect.bloom",
+        "kind": "capture-filter",
+        "required": true,
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "description": "the bloom post-render filter",
+        "required_values": [
+          "bloom"
+        ],
+        "cases": 466,
+        "inactive_cases": 0,
+        "values": [
+          "bloom"
+        ],
+        "value_counts": {
+          "bloom": 466
+        },
+        "clients": [
+          "arcade_neon_v4",
+          "console_tv_v4",
+          "stream_neon_v4",
+          "web_glass_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "effect.aberration",
+        "kind": "capture-filter",
+        "required": true,
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "description": "the aberration post-render filter",
+        "required_values": [
+          "aberration"
+        ],
+        "cases": 1,
+        "inactive_cases": 0,
+        "values": [
+          "aberration"
+        ],
+        "value_counts": {
+          "aberration": 1
+        },
+        "clients": [
+          "custom_glass_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "effect.scanlines",
+        "kind": "capture-filter",
+        "required": true,
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "description": "the scanlines post-render filter",
+        "required_values": [
+          "scanlines"
+        ],
+        "cases": 274,
+        "inactive_cases": 0,
+        "values": [
+          "scanlines"
+        ],
+        "value_counts": {
+          "scanlines": 274
+        },
+        "clients": [
+          "arcade_cga_v4",
+          "arcade_neon_v4",
+          "console_tv_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "effect.vignette",
+        "kind": "capture-filter",
+        "required": true,
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "description": "the vignette post-render filter",
+        "required_values": [
+          "vignette"
+        ],
+        "cases": 1,
+        "inactive_cases": 0,
+        "values": [
+          "vignette"
+        ],
+        "value_counts": {
+          "vignette": 1
+        },
+        "clients": [
+          "minimal_light_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "effect.grain",
+        "kind": "capture-filter",
+        "required": true,
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "description": "the grain post-render filter",
+        "required_values": [
+          "grain"
+        ],
+        "cases": 425,
+        "inactive_cases": 0,
+        "values": [
+          "grain"
+        ],
+        "value_counts": {
+          "grain": 425
+        },
+        "clients": [
+          "arcade_cga_v4",
+          "stream_dark_v4",
+          "stream_neon_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "transform.crop",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "description": "crop-to-board",
+        "required_values": [],
+        "cases": 1,
+        "inactive_cases": 1727,
+        "values": [
+          "true"
+        ],
+        "value_counts": {
+          "true": 1
+        },
+        "clients": [
+          "minimal_light_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "transform.perspective",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "description": "perspective-warp",
+        "required_values": [],
+        "cases": 192,
+        "inactive_cases": 1536,
+        "values": [
+          "0.015"
+        ],
+        "value_counts": {
+          "0.015": 192
+        },
+        "clients": [
+          "console_green_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "transform.blur",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "description": "gaussian-blur",
+        "required_values": [],
+        "cases": 233,
+        "inactive_cases": 1495,
+        "values": [
+          "0.3",
+          "0.35"
+        ],
+        "value_counts": {
+          "0.3": 192,
+          "0.35": 41
+        },
+        "clients": [
+          "stream_neon_v4",
+          "web_glass_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "transform.noise",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "description": "per-pixel-noise",
+        "required_values": [],
+        "cases": 41,
+        "inactive_cases": 1687,
+        "values": [
+          "0.02"
+        ],
+        "value_counts": {
+          "0.02": 41
+        },
+        "clients": [
+          "custom_tile_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "transform.jpeg",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "description": "jpeg-compression",
+        "required_values": [],
+        "cases": 82,
+        "inactive_cases": 1646,
+        "values": [
+          "86",
+          "90"
+        ],
+        "value_counts": {
+          "86": 41,
+          "90": 41
+        },
+        "clients": [
+          "custom_tile_v4",
+          "minimal_dark_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "transform.rotate",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "description": "rotation",
+        "required_values": [],
+        "cases": 274,
+        "inactive_cases": 1454,
+        "values": [
+          "-0.5",
+          "0.3",
+          "0.7"
+        ],
+        "value_counts": {
+          "-0.5": 41,
+          "0.3": 192,
+          "0.7": 41
+        },
+        "clients": [
+          "custom_tile_v4",
+          "stream_neon_v4",
+          "web_glass_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "transform.resample",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 final capture resize / ClientV4.capture",
+        "description": "downsample, upsample or identity final capture resize",
+        "required_values": [
+          "downsample",
+          "upsample",
+          "identity"
+        ],
+        "cases": 1728,
+        "inactive_cases": 0,
+        "values": [
+          "downsample",
+          "identity",
+          "upsample"
+        ],
+        "value_counts": {
+          "downsample": 1302,
+          "identity": 384,
+          "upsample": 42
+        },
+        "clients": [
+          "access_hc_v4",
+          "access_large_v4",
+          "arcade_cga_v4",
+          "arcade_neon_v4",
+          "battle_v4",
+          "console_green_v4",
+          "console_tv_v4",
+          "custom_glass_v4",
+          "custom_tile_v4",
+          "handheld_dmg_v4",
+          "handheld_pocket_v4",
+          "minimal_dark_v4",
+          "minimal_light_v4",
+          "mobile_dark_v4",
+          "mobile_light_v4",
+          "stream_dark_v4",
+          "stream_neon_v4",
+          "web_clean_v4",
+          "web_flat_v4",
+          "web_glass_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "piece.flat",
+        "kind": "piece-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the flat piece style",
+        "required_values": [
+          "flat"
+        ],
+        "cases": 123,
+        "inactive_cases": 0,
+        "values": [
+          "flat"
+        ],
+        "value_counts": {
+          "flat": 123
+        },
+        "clients": [
+          "access_hc_v4",
+          "minimal_dark_v4",
+          "web_flat_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "piece.bevel",
+        "kind": "piece-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the bevel piece style",
+        "required_values": [
+          "bevel"
+        ],
+        "cases": 549,
+        "inactive_cases": 0,
+        "values": [
+          "bevel"
+        ],
+        "value_counts": {
+          "bevel": 549
+        },
+        "clients": [
+          "access_large_v4",
+          "arcade_cga_v4",
+          "battle_v4",
+          "mobile_light_v4",
+          "stream_dark_v4",
+          "web_clean_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "piece.glossy",
+        "kind": "piece-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the glossy piece style",
+        "required_values": [
+          "glossy"
+        ],
+        "cases": 658,
+        "inactive_cases": 0,
+        "values": [
+          "glossy"
+        ],
+        "value_counts": {
+          "glossy": 658
+        },
+        "clients": [
+          "arcade_neon_v4",
+          "console_tv_v4",
+          "mobile_dark_v4",
+          "stream_neon_v4",
+          "web_glass_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "piece.pixel",
+        "kind": "piece-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the pixel piece style",
+        "required_values": [
+          "pixel"
+        ],
+        "cases": 275,
+        "inactive_cases": 0,
+        "values": [
+          "pixel"
+        ],
+        "value_counts": {
+          "pixel": 275
+        },
+        "clients": [
+          "console_green_v4",
+          "handheld_dmg_v4",
+          "handheld_pocket_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "piece.outline",
+        "kind": "piece-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the outline piece style",
+        "required_values": [
+          "outline"
+        ],
+        "cases": 41,
+        "inactive_cases": 0,
+        "values": [
+          "outline"
+        ],
+        "value_counts": {
+          "outline": 41
+        },
+        "clients": [
+          "minimal_light_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "piece.tile",
+        "kind": "piece-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the tile piece style",
+        "required_values": [
+          "tile"
+        ],
+        "cases": 41,
+        "inactive_cases": 0,
+        "values": [
+          "tile"
+        ],
+        "value_counts": {
+          "tile": 41
+        },
+        "clients": [
+          "custom_tile_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "piece.sticker",
+        "kind": "piece-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the sticker piece style",
+        "required_values": [
+          "sticker"
+        ],
+        "cases": 41,
+        "inactive_cases": 0,
+        "values": [
+          "sticker"
+        ],
+        "value_counts": {
+          "sticker": 41
+        },
+        "clients": [
+          "custom_glass_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "ghost.alpha",
+        "kind": "ghost-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the alpha ghost style",
+        "required_values": [
+          "alpha"
+        ],
+        "cases": 865,
+        "inactive_cases": 0,
+        "values": [
+          "alpha"
+        ],
+        "value_counts": {
+          "alpha": 865
+        },
+        "clients": [
+          "access_large_v4",
+          "arcade_neon_v4",
+          "battle_v4",
+          "console_tv_v4",
+          "custom_glass_v4",
+          "handheld_dmg_v4",
+          "handheld_pocket_v4",
+          "mobile_dark_v4",
+          "stream_dark_v4",
+          "web_clean_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "ghost.outline",
+        "kind": "ghost-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the outline ghost style",
+        "required_values": [
+          "outline"
+        ],
+        "cases": 507,
+        "inactive_cases": 0,
+        "values": [
+          "outline"
+        ],
+        "value_counts": {
+          "outline": 507
+        },
+        "clients": [
+          "access_hc_v4",
+          "minimal_light_v4",
+          "mobile_light_v4",
+          "stream_neon_v4",
+          "web_glass_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "ghost.dotted",
+        "kind": "ghost-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the dotted ghost style",
+        "required_values": [
+          "dotted"
+        ],
+        "cases": 41,
+        "inactive_cases": 0,
+        "values": [
+          "dotted"
+        ],
+        "value_counts": {
+          "dotted": 41
+        },
+        "clients": [
+          "custom_tile_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "ghost.shadow",
+        "kind": "ghost-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the shadow ghost style",
+        "required_values": [
+          "shadow"
+        ],
+        "cases": 123,
+        "inactive_cases": 0,
+        "values": [
+          "shadow"
+        ],
+        "value_counts": {
+          "shadow": 123
+        },
+        "clients": [
+          "arcade_cga_v4",
+          "minimal_dark_v4",
+          "web_flat_v4"
+        ],
+        "status": "covered"
+      },
+      {
+        "id": "ghost.none",
+        "kind": "ghost-style",
+        "required": true,
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "description": "the none ghost style",
+        "required_values": [
+          "none"
+        ],
+        "cases": 192,
+        "inactive_cases": 0,
+        "values": [
+          "none"
+        ],
+        "value_counts": {
+          "none": 192
+        },
+        "clients": [
+          "console_green_v4"
+        ],
+        "status": "covered"
+      }
+    ],
+    "out_of_scope": [
+      {
+        "id": "fixed.piece_jitter",
+        "kind": "fixed-renderer",
+        "reason": "No ClientV4 jitter/wobble field and no jitter/wobble draw gate exists in render_v4. Pieces are drawn at the exact lattice cell boxes; there is no released parameter to vary."
+      },
+      {
+        "id": "fixed.active_shadow_offset_blur",
+        "kind": "fixed-renderer",
+        "reason": "The active shadow is a fixed draw pass: offset max(2, cell // 8) px on each axis plus fixed halo/ring widths, with no blur parameter. The active_shadow component is still exercised in every rendered case."
+      },
+      {
+        "id": "fixed.floating_piece_offset",
+        "kind": "fixed-renderer",
+        "reason": "Floating/active cells use their world column and row directly; the renderer declares no per-case offset. Floating-piece separation is measured by the visual gate and the floating_piece component, not by an offset axis."
+      },
+      {
+        "id": "fixed.occlusion",
+        "kind": "absent-by-design",
+        "reason": "No released client declares layout.overlays; stream camera/chat/ad chrome is placed outside the playable well. Occlusion is absent by design rather than an unexercised renderer dimension."
+      }
+    ],
+    "checks": {
+      "declared_dimensions_covered": true,
+      "filter_contract_matches": true
+    },
+    "defects": []
+  },
+  "effect_dimensions": [
+    {
+      "id": "effect.bloom",
+      "kind": "capture-filter",
+      "required": true,
+      "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+      "description": "the bloom post-render filter",
+      "required_values": [
+        "bloom"
+      ],
+      "cases": 466,
+      "inactive_cases": 0,
+      "values": [
+        "bloom"
+      ],
+      "value_counts": {
+        "bloom": 466
+      },
+      "clients": [
+        "arcade_neon_v4",
+        "console_tv_v4",
+        "stream_neon_v4",
+        "web_glass_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "effect.aberration",
+      "kind": "capture-filter",
+      "required": true,
+      "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+      "description": "the aberration post-render filter",
+      "required_values": [
+        "aberration"
+      ],
+      "cases": 1,
+      "inactive_cases": 0,
+      "values": [
+        "aberration"
+      ],
+      "value_counts": {
+        "aberration": 1
+      },
+      "clients": [
+        "custom_glass_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "effect.scanlines",
+      "kind": "capture-filter",
+      "required": true,
+      "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+      "description": "the scanlines post-render filter",
+      "required_values": [
+        "scanlines"
+      ],
+      "cases": 274,
+      "inactive_cases": 0,
+      "values": [
+        "scanlines"
+      ],
+      "value_counts": {
+        "scanlines": 274
+      },
+      "clients": [
+        "arcade_cga_v4",
+        "arcade_neon_v4",
+        "console_tv_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "effect.vignette",
+      "kind": "capture-filter",
+      "required": true,
+      "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+      "description": "the vignette post-render filter",
+      "required_values": [
+        "vignette"
+      ],
+      "cases": 1,
+      "inactive_cases": 0,
+      "values": [
+        "vignette"
+      ],
+      "value_counts": {
+        "vignette": 1
+      },
+      "clients": [
+        "minimal_light_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "effect.grain",
+      "kind": "capture-filter",
+      "required": true,
+      "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+      "description": "the grain post-render filter",
+      "required_values": [
+        "grain"
+      ],
+      "cases": 425,
+      "inactive_cases": 0,
+      "values": [
+        "grain"
+      ],
+      "value_counts": {
+        "grain": 425
+      },
+      "clients": [
+        "arcade_cga_v4",
+        "stream_dark_v4",
+        "stream_neon_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "transform.crop",
+      "kind": "capture-transform",
+      "required": true,
+      "source": "render_case_v4 post-effect field / ClientV4 field",
+      "description": "crop-to-board",
+      "required_values": [],
+      "cases": 1,
+      "inactive_cases": 1727,
+      "values": [
+        "true"
+      ],
+      "value_counts": {
+        "true": 1
+      },
+      "clients": [
+        "minimal_light_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "transform.perspective",
+      "kind": "capture-transform",
+      "required": true,
+      "source": "render_case_v4 post-effect field / ClientV4 field",
+      "description": "perspective-warp",
+      "required_values": [],
+      "cases": 192,
+      "inactive_cases": 1536,
+      "values": [
+        "0.015"
+      ],
+      "value_counts": {
+        "0.015": 192
+      },
+      "clients": [
+        "console_green_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "transform.blur",
+      "kind": "capture-transform",
+      "required": true,
+      "source": "render_case_v4 post-effect field / ClientV4 field",
+      "description": "gaussian-blur",
+      "required_values": [],
+      "cases": 233,
+      "inactive_cases": 1495,
+      "values": [
+        "0.3",
+        "0.35"
+      ],
+      "value_counts": {
+        "0.3": 192,
+        "0.35": 41
+      },
+      "clients": [
+        "stream_neon_v4",
+        "web_glass_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "transform.noise",
+      "kind": "capture-transform",
+      "required": true,
+      "source": "render_case_v4 post-effect field / ClientV4 field",
+      "description": "per-pixel-noise",
+      "required_values": [],
+      "cases": 41,
+      "inactive_cases": 1687,
+      "values": [
+        "0.02"
+      ],
+      "value_counts": {
+        "0.02": 41
+      },
+      "clients": [
+        "custom_tile_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "transform.jpeg",
+      "kind": "capture-transform",
+      "required": true,
+      "source": "render_case_v4 post-effect field / ClientV4 field",
+      "description": "jpeg-compression",
+      "required_values": [],
+      "cases": 82,
+      "inactive_cases": 1646,
+      "values": [
+        "86",
+        "90"
+      ],
+      "value_counts": {
+        "86": 41,
+        "90": 41
+      },
+      "clients": [
+        "custom_tile_v4",
+        "minimal_dark_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "transform.rotate",
+      "kind": "capture-transform",
+      "required": true,
+      "source": "render_case_v4 post-effect field / ClientV4 field",
+      "description": "rotation",
+      "required_values": [],
+      "cases": 274,
+      "inactive_cases": 1454,
+      "values": [
+        "-0.5",
+        "0.3",
+        "0.7"
+      ],
+      "value_counts": {
+        "-0.5": 41,
+        "0.3": 192,
+        "0.7": 41
+      },
+      "clients": [
+        "custom_tile_v4",
+        "stream_neon_v4",
+        "web_glass_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "transform.resample",
+      "kind": "capture-transform",
+      "required": true,
+      "source": "render_case_v4 final capture resize / ClientV4.capture",
+      "description": "downsample, upsample or identity final capture resize",
+      "required_values": [
+        "downsample",
+        "upsample",
+        "identity"
+      ],
+      "cases": 1728,
+      "inactive_cases": 0,
+      "values": [
+        "downsample",
+        "identity",
+        "upsample"
+      ],
+      "value_counts": {
+        "downsample": 1302,
+        "identity": 384,
+        "upsample": 42
+      },
+      "clients": [
+        "access_hc_v4",
+        "access_large_v4",
+        "arcade_cga_v4",
+        "arcade_neon_v4",
+        "battle_v4",
+        "console_green_v4",
+        "console_tv_v4",
+        "custom_glass_v4",
+        "custom_tile_v4",
+        "handheld_dmg_v4",
+        "handheld_pocket_v4",
+        "minimal_dark_v4",
+        "minimal_light_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4",
+        "stream_dark_v4",
+        "stream_neon_v4",
+        "web_clean_v4",
+        "web_flat_v4",
+        "web_glass_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "piece.flat",
+      "kind": "piece-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the flat piece style",
+      "required_values": [
+        "flat"
+      ],
+      "cases": 123,
+      "inactive_cases": 0,
+      "values": [
+        "flat"
+      ],
+      "value_counts": {
+        "flat": 123
+      },
+      "clients": [
+        "access_hc_v4",
+        "minimal_dark_v4",
+        "web_flat_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "piece.bevel",
+      "kind": "piece-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the bevel piece style",
+      "required_values": [
+        "bevel"
+      ],
+      "cases": 549,
+      "inactive_cases": 0,
+      "values": [
+        "bevel"
+      ],
+      "value_counts": {
+        "bevel": 549
+      },
+      "clients": [
+        "access_large_v4",
+        "arcade_cga_v4",
+        "battle_v4",
+        "mobile_light_v4",
+        "stream_dark_v4",
+        "web_clean_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "piece.glossy",
+      "kind": "piece-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the glossy piece style",
+      "required_values": [
+        "glossy"
+      ],
+      "cases": 658,
+      "inactive_cases": 0,
+      "values": [
+        "glossy"
+      ],
+      "value_counts": {
+        "glossy": 658
+      },
+      "clients": [
+        "arcade_neon_v4",
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "stream_neon_v4",
+        "web_glass_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "piece.pixel",
+      "kind": "piece-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the pixel piece style",
+      "required_values": [
+        "pixel"
+      ],
+      "cases": 275,
+      "inactive_cases": 0,
+      "values": [
+        "pixel"
+      ],
+      "value_counts": {
+        "pixel": 275
+      },
+      "clients": [
+        "console_green_v4",
+        "handheld_dmg_v4",
+        "handheld_pocket_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "piece.outline",
+      "kind": "piece-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the outline piece style",
+      "required_values": [
+        "outline"
+      ],
+      "cases": 41,
+      "inactive_cases": 0,
+      "values": [
+        "outline"
+      ],
+      "value_counts": {
+        "outline": 41
+      },
+      "clients": [
+        "minimal_light_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "piece.tile",
+      "kind": "piece-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the tile piece style",
+      "required_values": [
+        "tile"
+      ],
+      "cases": 41,
+      "inactive_cases": 0,
+      "values": [
+        "tile"
+      ],
+      "value_counts": {
+        "tile": 41
+      },
+      "clients": [
+        "custom_tile_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "piece.sticker",
+      "kind": "piece-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the sticker piece style",
+      "required_values": [
+        "sticker"
+      ],
+      "cases": 41,
+      "inactive_cases": 0,
+      "values": [
+        "sticker"
+      ],
+      "value_counts": {
+        "sticker": 41
+      },
+      "clients": [
+        "custom_glass_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "ghost.alpha",
+      "kind": "ghost-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the alpha ghost style",
+      "required_values": [
+        "alpha"
+      ],
+      "cases": 865,
+      "inactive_cases": 0,
+      "values": [
+        "alpha"
+      ],
+      "value_counts": {
+        "alpha": 865
+      },
+      "clients": [
+        "access_large_v4",
+        "arcade_neon_v4",
+        "battle_v4",
+        "console_tv_v4",
+        "custom_glass_v4",
+        "handheld_dmg_v4",
+        "handheld_pocket_v4",
+        "mobile_dark_v4",
+        "stream_dark_v4",
+        "web_clean_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "ghost.outline",
+      "kind": "ghost-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the outline ghost style",
+      "required_values": [
+        "outline"
+      ],
+      "cases": 507,
+      "inactive_cases": 0,
+      "values": [
+        "outline"
+      ],
+      "value_counts": {
+        "outline": 507
+      },
+      "clients": [
+        "access_hc_v4",
+        "minimal_light_v4",
+        "mobile_light_v4",
+        "stream_neon_v4",
+        "web_glass_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "ghost.dotted",
+      "kind": "ghost-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the dotted ghost style",
+      "required_values": [
+        "dotted"
+      ],
+      "cases": 41,
+      "inactive_cases": 0,
+      "values": [
+        "dotted"
+      ],
+      "value_counts": {
+        "dotted": 41
+      },
+      "clients": [
+        "custom_tile_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "ghost.shadow",
+      "kind": "ghost-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the shadow ghost style",
+      "required_values": [
+        "shadow"
+      ],
+      "cases": 123,
+      "inactive_cases": 0,
+      "values": [
+        "shadow"
+      ],
+      "value_counts": {
+        "shadow": 123
+      },
+      "clients": [
+        "arcade_cga_v4",
+        "minimal_dark_v4",
+        "web_flat_v4"
+      ],
+      "status": "covered"
+    },
+    {
+      "id": "ghost.none",
+      "kind": "ghost-style",
+      "required": true,
+      "source": "clients_v4 declared style constants / render_v4 draw gate",
+      "description": "the none ghost style",
+      "required_values": [
+        "none"
+      ],
+      "cases": 192,
+      "inactive_cases": 0,
+      "values": [
+        "none"
+      ],
+      "value_counts": {
+        "none": 192
+      },
+      "clients": [
+        "console_green_v4"
+      ],
+      "status": "covered"
+    }
+  ],
+  "effect_out_of_scope": [
+    {
+      "id": "fixed.piece_jitter",
+      "kind": "fixed-renderer",
+      "reason": "No ClientV4 jitter/wobble field and no jitter/wobble draw gate exists in render_v4. Pieces are drawn at the exact lattice cell boxes; there is no released parameter to vary."
+    },
+    {
+      "id": "fixed.active_shadow_offset_blur",
+      "kind": "fixed-renderer",
+      "reason": "The active shadow is a fixed draw pass: offset max(2, cell // 8) px on each axis plus fixed halo/ring widths, with no blur parameter. The active_shadow component is still exercised in every rendered case."
+    },
+    {
+      "id": "fixed.floating_piece_offset",
+      "kind": "fixed-renderer",
+      "reason": "Floating/active cells use their world column and row directly; the renderer declares no per-case offset. Floating-piece separation is measured by the visual gate and the floating_piece component, not by an offset axis."
+    },
+    {
+      "id": "fixed.occlusion",
+      "kind": "absent-by-design",
+      "reason": "No released client declares layout.overlays; stream camera/chat/ad chrome is placed outside the playable well. Occlusion is absent by design rather than an unexercised renderer dimension."
+    }
+  ],
+  "effect_defects": [],
+  "uncovered_effects": [],
+  "effect_coverage": true,
   "viewports": [
     {
       "capture": 384,
@@ -3133,6 +4390,7 @@
   "notes": {
     "occlusion": "No released client declares a board overlay; stream camera/chat/alert chrome is outside the playable well. Occlusion is therefore absent by design rather than an unexercised matrix requirement.",
     "shadow": "active_shadow is the halo/shadow drawn behind every active mino; ghost_shadow is the separate shadow-style ghost.",
+    "effects": "Render-effect dimensions are derived from render_v4's effect gates and capture-transform fields by src/tetris_vision/render_effects_v4.py; out-of-scope rows carry their reason.",
     "screenshot_command": "python scripts/preview_corpus_v4.py --output runs/corpus-preview-v4-rN --per-client 4 (inside run_bounded.py); copy the training/development/audit per-client pages into docs/corpus-v4-review/."
   }
 }
