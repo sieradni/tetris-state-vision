@@ -928,6 +928,29 @@ def fit_correct(semantic, target):
     return visible_board_for_target(semantic, target, "semantic").argmax(-1) == target["semantic"]
 
 
+def probe_summary(per_case):
+    """Aggregate one probe's per-case rows.
+
+    A corpus-v4 case can carry no model-readable cell at all - the admitted population's
+    resolution-holdout client sits below the reader's own cell floor - so it has no cell metric. Such
+    a case is counted as ``unscored_cases`` and never averaged into a mean, because ``None`` is not
+    zero and a vacuous denominator is not a reading (V-229).
+    """
+    if not per_case:
+        raise ValueError("a probe summary needs at least one case")
+    scored = [row for row in per_case if row["cell_accuracy"] is not None]
+    registered = [row for row in scored if row["mean_geometry_error_cells"] is not None]
+    return {"images": len(per_case), "unscored_cases": len(per_case)-len(scored),
+            "loss": sum(row["loss"] for row in per_case)/len(per_case),
+            "exact_locked_boards": sum(1 for row in per_case if row["exact_locked_board"] is True),
+            "cell_accuracy": ((sum(row["cell_accuracy"] for row in scored)/len(scored))
+                              if scored else None),
+            "mean_geometry_error_cells": ((sum(row["mean_geometry_error_cells"] for row in registered)
+                                           /len(registered)) if registered else None),
+            "exact_known_layers": sum(row["exact_known_layers"] for row in per_case),
+            "known_layers": sum(row["known_layers"] for row in per_case), "cases": per_case}
+
+
 def main(argv=None, *, _archive=None, _started=None):
     args = arguments(argv)
     ceiling = require_bounded_job()
@@ -1164,7 +1187,7 @@ def main(argv=None, *, _archive=None, _started=None):
                           curriculum=args.curriculum, component_capacity=args.component_capacity,
                           max_side=args.capture_max_side, corpus=args.corpus)
 
-    def prepare(case):
+    def prepare(case, *, evaluation=False):
         nonlocal maximum_pixels
         prepared = prepare_image(case.frame.image, max_side=args.capture_max_side)
         maximum_pixels = max(maximum_pixels, prepared.pixels.shape[-2]*prepared.pixels.shape[-1])
@@ -1178,7 +1201,12 @@ def main(argv=None, *, _archive=None, _started=None):
         # known mask must be the renderer's own identifiability mask and must not be empty.
         known_cells = int(target["known"].sum())
         if args.corpus in ("v4", "v4b"):
-            if known_cells < 1:
+            # A training case with no model-readable cell teaches nothing, so it is refused. An
+            # evaluation case is different: the admitted population's resolution-holdout client sits
+            # below the reader's own cell floor, so its boards carry no known cell at all. That is a
+            # measurable fact about the population, not a crash - it is reported as unscored and
+            # counted, and the read instrument's gates decide what it means.
+            if known_cells < 1 and not evaluation:
                 raise ValueError("curriculum input admission requires at least one known locked cell")
         elif known_cells != 200:
             raise ValueError("curriculum input admission requires all 200 visible locked cells")
@@ -1190,7 +1218,7 @@ def main(argv=None, *, _archive=None, _started=None):
         records, per_case = [], []
         for group, view in probe_specs(split, groups, args.curriculum):
             case = sample(group, view, split)
-            prepared, target = prepare(case)
+            prepared, target = prepare(case, evaluation=True)
             output = model(prepared.pixels[None], prepared.valid[None])
             loss, _ = joint_loss(output, target, identity_factor=args.component_identity_factor, endpoint_term=args.component_endpoint_term, occupancy_factor=args.occupancy_factor, positive_weight=args.occupancy_positive_weight, geometry_final_only=args.geometry_final_only, box_extent_weight=args.box_extent_weight, support_anchor_weight=args.support_anchor_weight, occupancy_placed=args.occupancy_placed, occupancy_margin_hinge=args.occupancy_margin_hinge, occupancy_anchor=args.occupancy_anchor, occupancy_quantile_anchor=args.occupancy_quantile_anchor, occupancy_dense_hinge=args.occupancy_dense_hinge, occupancy_midpoint=args.occupancy_midpoint, occupancy_pair_rank=args.occupancy_pair_rank, occupancy_pair_gap=args.occupancy_pair_gap,
 occupancy_mass=args.occupancy_mass)
@@ -1236,12 +1264,8 @@ occupancy_mass=args.occupancy_mass)
         evaluation_identities[split] = identity
         if persist:
             (args.output/(split+"-probe.jsonl")).write_text("".join(json.dumps(row)+"\n" for row in records))
-        result = {"images": len(per_case), "ancestry_groups": len({row["group_id"] for row in records}), "loss": sum(row["loss"] for row in per_case)/len(per_case),
-                "exact_locked_boards": sum(row["exact_locked_board"] for row in per_case),
-                "cell_accuracy": sum(row["cell_accuracy"] for row in per_case)/len(per_case),
-                "mean_geometry_error_cells": sum(row["mean_geometry_error_cells"] for row in per_case)/len(per_case),
-                "exact_known_layers": sum(row["exact_known_layers"] for row in per_case),
-                "known_layers": sum(row["known_layers"] for row in per_case), "cases": per_case}
+        result = {"ancestry_groups": len({row["group_id"] for row in records}),
+                  **probe_summary(per_case)}
         if args.layer_evidence:
             for key in ("dense_layer_grids_known", "dense_layer_grids_exact",
                         "dense_observed_visible_grids_known", "dense_observed_visible_grids_exact"):

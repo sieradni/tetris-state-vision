@@ -35,14 +35,17 @@ def _v4_case(group, view, split, seed, *, corpus, holdout_policy):
     curriculum's local index is offset into that split's block. ``profile_square`` is ignored here
     on purpose: the v4 sampler renders at each client's own capture side, and the square profile's
     meaning is a resource characterisation of two optimizer steps, not a different drawing.
+
+    Every import is taken from ``m2_stream_v4``'s own namespace rather than by bare module name:
+    the trainer re-executes from a frozen archive whose ``sys.path`` holds the package (``code`` and
+    ``code/scripts``), so ``holdout_v4`` is ``tetris_vision.holdout_v4`` there and a bare import
+    raises ``ModuleNotFoundError`` inside the job (V-228).  ``m2_stream_v4`` already re-exports both
+    split-group helpers, so routing through it is correct on both layouts.
     """
-    if corpus == "v4b":
-        from holdout_v4 import split_groups as v4b_split_groups
-        start = v4b_split_groups(split)[0]
-    else:
-        from holdout import split_groups as v4_split_groups
-        start = v4_split_groups(split)[0]
-    from m2_stream_v4 import sample_case_v4
+    from m2_stream_v4 import holdout_v4, sample_case_v4, split_groups
+
+    module = holdout_v4 if corpus == "v4b" else __import__("m2_stream_v4")
+    start = module.split_groups(split)[0] if corpus == "v4b" else split_groups(split)[0]
     return sample_case_v4(start + group, view, split, seed, holdout_policy=holdout_policy,
                           space=corpus)
 

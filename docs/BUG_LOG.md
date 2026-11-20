@@ -4614,3 +4614,38 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   `transform.contrast` and `transform.crop_fraction` as `population-scoped` with `0` cases and `0`
   defects, while the admitted space's gate measures them at `1,322`, `1,266` and `413` distinct-value
   cases.
+
+## V-228 - CLOSED: the v4b curriculum imported `src` modules by bare name and died inside the job
+
+- Symptom: EXP-018's profile stage, launched exactly as pre-registered, failed in `3.703` s with
+  `ModuleNotFoundError: No module named 'holdout_v4'` while resolving the first training case.
+  The same call works from `scripts/` on the development tree.
+- Root cause: `train_m2_stream.py` re-executes from a frozen source archive whose `sys.path` holds
+  `code` and `code/scripts`, so `src/tetris_vision` is reachable only as the package
+  `tetris_vision.*`. The new `m2_curriculum._v4_case` used `from holdout_v4 import split_groups`,
+  which resolves on the script-side path and nowhere else. `m2_stream_v4` itself is archive-safe
+  (`from tetris_vision import holdout_v4`), so the defect was confined to the routing helper.
+- Detection class: `import-layout`. Instrument: the helper now takes both split-group helpers from
+  `m2_stream_v4`'s own namespace, which is correct on both layouts, and
+  `tests/test_reader_trial_card.py::WiringTests.test_the_curriculum_imports_survive_the_frozen_archive`
+  parses the curriculum's AST and fails if any `src` module is imported by bare name again.
+- Green run: `runs/exp018-profile-job.json` after the fix (`passed`, `2` steps, `29.655` s).
+
+## V-229 - CLOSED: an evaluation case with no readable cell aborted the whole probe
+
+- Symptom: the same profile stage then failed in `10.217` s with `curriculum input admission requires
+  at least one known locked cell`, from `prepare` inside `evaluate("development", 3)`.
+- Root cause: the v4 input admission (added for this trial) required a known cell on every case,
+  training and evaluation alike. The admitted population's resolution-holdout client
+  (`console_tiny_v4`, a `3.2` px cell band) sits below the reader's own `10` px label floor, so
+  every one of its boards carries `0` known cells - `2` of the trainer's `9` development probe
+  boards and `5` of the trial's `20` held-out boards. `None` cell metrics were then summed as if
+  they were numbers.
+- Detection class: `population-instrument`. Instrument: `prepare(..., evaluation=True)` refuses only
+  training cases with no known cell; `probe_summary` counts such a case as `unscored_cases` and
+  averages only the scored rows; the read instrument raises on a board with no known cell so it is
+  counted as an exclusion instead of a vacuous `exact`. Pinned by
+  `tests/test_reader_trial_card.py::WiringTests` (two tests), which also pins the read's
+  `excluded`/`excluded_clients` accounting.
+- Green run: `runs/exp018-profile-job.json` (`passed`), whose probe summary now carries
+  `unscored_cases`.

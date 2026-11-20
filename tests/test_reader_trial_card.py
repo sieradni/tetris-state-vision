@@ -167,6 +167,52 @@ class HookTests(unittest.TestCase):
             self.assertIn(verdict, text)
 
 
+class WiringTests(unittest.TestCase):
+    """The two defect classes the launch found, pinned so they cannot come back."""
+
+    def test_the_curriculum_imports_survive_the_frozen_archive(self):
+        # The trainer re-executes from an archive whose sys.path holds the package, so a bare
+        # `from holdout_v4 import ...` raises inside the job even though it works from scripts/ (V-228).
+        import ast
+
+        source = (ROOT/"scripts"/"m2_curriculum.py").read_text(encoding="utf-8")
+        bare = {"holdout", "holdout_v4", "clients", "clients_v4", "render_v3", "render_v4",
+                "play", "corpus_validity", "state", "shapes", "observe", "layout"}
+        offenders = [node.module for node in ast.walk(ast.parse(source))
+                     if isinstance(node, ast.ImportFrom) and node.module in bare]
+        self.assertEqual(offenders, [], "the curriculum must import src modules through a package")
+
+    def test_an_unreadable_evaluation_case_is_counted_not_averaged(self):
+        import train_m2_stream as trainer
+
+        rows = [
+            {"loss": 2.0, "exact_locked_board": True, "cell_accuracy": 0.9,
+             "mean_geometry_error_cells": 0.1, "exact_known_layers": 2, "known_layers": 2},
+            {"loss": 4.0, "exact_locked_board": None, "cell_accuracy": None,
+             "mean_geometry_error_cells": None, "exact_known_layers": 0, "known_layers": 0},
+        ]
+        summary = trainer.probe_summary(rows)
+        self.assertEqual(summary["unscored_cases"], 1)
+        self.assertEqual(summary["exact_locked_boards"], 1)
+        self.assertEqual(summary["cell_accuracy"], 0.9)
+        self.assertEqual(summary["mean_geometry_error_cells"], 0.1)
+        empty = trainer.probe_summary([rows[1]])
+        self.assertIsNone(empty["cell_accuracy"])
+        self.assertEqual(empty["unscored_cases"], 1)
+
+    def test_the_read_counts_a_board_the_reader_cannot_score(self):
+        # A board with no known cell is an exclusion the gates price, never a scored board and never
+        # a vacuous exact match.
+        report = trial.population_report("control", [], [{"case": "dev-1-v2",
+                                                          "client": "console_tiny_v4",
+                                                          "reason": "no known cell"}])
+        self.assertEqual(report["cases"], 1)
+        self.assertEqual(report["excluded"], 1)
+        self.assertEqual(report["excluded_clients"], ["console_tiny_v4"])
+        self.assertIsNone(report["f1_at_zero"])
+        self.assertEqual(report["exact_boards"], 0)
+
+
 class ArithmeticTests(unittest.TestCase):
     def test_cell_counts_and_f1_are_the_declared_quantity(self):
         self.assertEqual(trial.cell_counts([2.0, -1.0, 0.5, -2.0], [True, False, True, False]),

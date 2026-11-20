@@ -176,8 +176,14 @@ def coverage_curve(records, floors=COVERAGE_FLOORS):
     return [coverage_point(records, floor) for floor in floors]
 
 
-def population_report(name, boards, extra_cases=0, excluded=0):
-    """One population's declared block; every key is computed here, none is copied."""
+def population_report(name, boards, excluded_rows=()):
+    """One population's declared block; every key is computed here, none is copied.
+
+    ``excluded_rows`` is the population's measured exclusion list: a case the reader cannot score at
+    its own input scale is counted here, never averaged into a metric and never a vacuous ``exact``.
+    """
+    excluded_rows = tuple(excluded_rows)
+    excluded = len(excluded_rows)
     known = sum(len(board["logits"]) for board in boards)
     labels = [label for board in boards for label in board["labels"]]
     occupied = sum(1 for label in labels if label)
@@ -188,7 +194,10 @@ def population_report(name, boards, extra_cases=0, excluded=0):
     for board in boards:
         by_client.setdefault(board["client"], []).append(board)
     return {
-        "population": name, "cases": len(boards)+extra_cases, "excluded": excluded,
+        "population": name, "cases": len(boards)+excluded, "excluded": excluded,
+        "excluded_cases": [case["case"] for case in excluded_rows],
+        "excluded_clients": sorted({case["client"] for case in excluded_rows
+                                    if case.get("client")}),
         "clients": sorted(by_client), "known_cells": known, "occupied_cells": occupied,
         "prevalence": round(occupied/known, 6) if known else None,
         "true_positive": tp, "false_positive": fp, "false_negative": fn,
@@ -287,6 +296,11 @@ def _board(model, row, sample, prepare_image, targets_for, visible_window, otsu_
     if raw.numel() != 200:
         raise ValueError("the read window is not one 10x20 board")
     known = target["known"].reshape(-1)
+    if not bool(known.any()):
+        # The admitted population's resolution-holdout client sits below the reader's own cell floor,
+        # so the board carries no cell the image determines at the model's input scale. It is a
+        # measured, counted exclusion - never a scored board, never a vacuous "exact".
+        raise ValueError("no known cell at the reader's input scale")
     logits = [float(value) for value in raw.reshape(-1)[known]]
     labels = [bool(value) for value in target["occupied"].reshape(-1)[known]]
     shift = float((raw-shifted).reshape(-1)[0])
@@ -331,7 +345,8 @@ def score(run, seed=None):
                 boards.append(_board(scorer, row, sample, prepare_image, targets_for,
                                      visible_window, otsu_board))
             except ValueError as error:
-                excluded.append({"case": row["name"], "reason": str(error)})
+                excluded.append({"case": row["name"], "client": row.get("client"),
+                                 "reason": str(error)})
         return boards, excluded
 
     # The control is the identical architecture at its untrained initialization under the run's own
@@ -344,11 +359,9 @@ def score(run, seed=None):
     train_boards, train_excluded = collect(model, train_rows)
     heldout_boards, heldout_excluded = collect(model, heldout_rows)
     control_boards, control_excluded = collect(control_model, heldout_rows)
-    control = population_report("control", control_boards, len(control_excluded),
-                                len(control_excluded))
-    train = population_report("training", train_boards, len(train_excluded), len(train_excluded))
-    heldout = population_report("heldout", heldout_boards, len(heldout_excluded),
-                                len(heldout_excluded))
+    control = population_report("control", control_boards, control_excluded)
+    train = population_report("training", train_boards, train_excluded)
+    heldout = population_report("heldout", heldout_boards, heldout_excluded)
 
     corpus = json.loads(CORPUS_SUMMARY.read_text()) if CORPUS_SUMMARY.is_file() else {}
     train_clients = {board["client"] for board in train_boards}
