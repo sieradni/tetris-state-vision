@@ -1,0 +1,33 @@
+{
+  "mode": "bounded",
+  "status": "passed",
+  "exit_code": 0,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "scripts/corpus_audit_v4.py",
+    "--space",
+    "v4b",
+    "--groups",
+    "192",
+    "--output",
+    "runs/corpus-v4b-audit-r3.json",
+    "--summary",
+    "docs/corpus-v4b-audit.json",
+    "--receipt",
+    "docs/corpus-v4b-audit-receipt.json"
+  ],
+  "git_head": "6acd7631bb62f98de08cdb473fe1ab43e13242b3",
+  "git_dirty": false,
+  "work_items": 1728,
+  "output": "runs/corpus-v4b-audit-r3.json",
+  "summary": "docs/corpus-v4b-audit.json",
+  "verdict": "corpus-valid",
+  "cases": 1728,
+  "defects": [],
+  "elapsed_seconds": 561.562,
+  "peak_job_commit_bytes": 116740096,
+  "memory_bytes": 2147483648,
+  "wall_seconds": 1800.0,
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "note": "EXP-015 gate on the admitted v4 population (space=v4b). The admission arithmetic is docs/corpus-v4b-declaration.json; the baseline control gate is a separate receipt. This file is the job receipt's provenance copy in the committed receipt shape."
+}
