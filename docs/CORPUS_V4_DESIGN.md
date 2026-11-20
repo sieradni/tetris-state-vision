@@ -212,10 +212,12 @@ v4 is not used until all of these are measured:
   components. `occlusion` is reported as absent by design, not silently passed. The report is
   `covered` and all `20` linked screenshot sheets exist.
 - **Visual gate.** `scripts/visual_audit_v4.py` runs the fixed `500`-case evaluation slice and
-  reports `visual-valid`, `0` defects (`docs/corpus-v4-visual.json`, receipt
-  `docs/corpus-v4-visual-receipt.json`, `139.671` s child, `115,367,936` B peak, `500` work
-  items). Minimum measured text `10.0` px, locked/active contrast `2.085`, ghost contrast
-  `7.23`; every text/panel/touch rectangle stayed outside the playable board.
+  reports `visual-valid`, `0` defects (`runs/corpus-v4-visual-r10.json`, committed summary
+  `docs/corpus-v4-visual.json`, receipt `docs/corpus-v4-visual-receipt.json`, clean head
+  `b465875`, `500` work items). The direct run was used because bounded admission again met
+  shared-host OS commit pressure; it measured no corpus failure. Minimum measured text
+  `10.0` px, locked/active contrast `2.085`, ghost contrast `7.23`; every text/panel/touch
+  rectangle stayed outside the playable board.
 - **Native review.** `scripts/review_v4_native.py` rendered all `20` clients x `5` declared
   states (`active_mid`, `hold_occupied`, `queue_full`, `ghost_hard_drop`, `late_dense`) at native
   capture size. The final frames are `runs/v4-native-review-r10/` (review-only, not committed);

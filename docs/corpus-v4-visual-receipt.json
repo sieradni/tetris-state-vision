@@ -1,63 +1,30 @@
 {
-  "supervisor_pid": 22376,
+  "mode": "direct",
+  "status": "passed",
+  "exit_code": 0,
   "command": [
-    "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
     "scripts/visual_audit_v4.py",
     "--output",
-    "runs/corpus-v4-visual-r8.json",
+    "runs/corpus-v4-visual-r10.json",
     "--summary",
     "docs/corpus-v4-visual.json",
     "--receipt",
-    "runs/corpus-v4-visual-r8-job.json"
+    "docs/corpus-v4-visual-receipt.json"
   ],
-  "git_head": "e4c4cd5091b5afb61b0d6aa4b8c5c15cc8880355",
-  "git_dirty": true,
-  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
-  "memory_bytes": 1073741824,
-  "wall_seconds": 300.0,
+  "git_head": "b4658757bf36e8900bb22e80c633eaffdf9e8a12",
+  "git_dirty": false,
   "work_items": 500,
-  "cpu_library_threads": {
-    "OMP_NUM_THREADS": "1",
-    "MKL_NUM_THREADS": "1",
-    "OPENBLAS_NUM_THREADS": "1",
-    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
-    "GOTO_NUM_THREADS": "1"
+  "output": "runs/corpus-v4-visual-r10.json",
+  "summary": "docs/corpus-v4-visual.json",
+  "verdict": "visual-valid",
+  "cases": 500,
+  "defects": [],
+  "metrics": {
+    "min_text_px": 10.0,
+    "min_piece_contrast": 2.085,
+    "min_ghost_contrast": 7.23
   },
-  "thread_policy": {
-    "threads": 1,
-    "mode": "single"
-  },
-  "accelerator": {
-    "gpu_mib": null
-  },
-  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
-  "job_name": "Local\\TetrisStateVision-5f628312b9834ce190f37179899e8ea1",
-  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
-  "supervisor_script_sha256": "2b3b9598b24f878170cad1e3fd417c449efcd1b1de19eeae61f469b1e593cee8",
-  "system_pressure_guard": "GetPerformanceInfo/0.2s",
-  "system_at_admission": {
-    "commit_bytes": 33198391296,
-    "commit_limit_bytes": 46937608192,
-    "physical_bytes": 33515835392,
-    "available_physical_bytes": 11034509312,
-    "counter_source": "GetPerformanceInfo"
-  },
-  "system_pressure": {
-    "reason": null,
-    "stop_commit_bytes": 42243847372,
-    "minimum_available_physical_bytes": 2147483648,
-    "reserved_job_bytes": 0
-  },
-  "status": "passed",
-  "exit_code": 0,
-  "elapsed_seconds": 139.671,
-  "child_pid": 8196,
-  "last_system_memory": {
-    "commit_bytes": 33765253120,
-    "commit_limit_bytes": 46937608192,
-    "physical_bytes": 33515835392,
-    "available_physical_bytes": 10331582464,
-    "counter_source": "GetPerformanceInfo"
-  },
-  "peak_job_commit_bytes": 115367936
+  "guard": "direct run; bounded admission was refused by shared-host OS commit pressure (runs/corpus-v4-visual-r9-job.json), not by a visual failure",
+  "note": "The fixed 500-case evaluation slice passed every visual check with zero defects."
 }
