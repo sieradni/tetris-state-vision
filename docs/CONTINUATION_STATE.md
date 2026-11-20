@@ -1,31 +1,41 @@
-# Contributor handoff — 2026-11-19
+# Contributor handoff — 2026-11-20
 
-## Corpus v4 is finalized at full scale (2026-11-19)
+## Corpus v4 render-effect coverage is finalized (2026-11-20)
 
 - **Full gate.** The declared `192` groups x `3` views x `3` splits = `1,728` v4 cases pass
-  `corpus-valid` with `0` unsupported components and `0` floating cells. Receipt
-  `runs/corpus-v4-audit-r15-job.json`: `passed`, direct `corpus-valid` at clean
-  head `dc73f20`; committed summary `docs/corpus-v4-audit.json`.
+  `corpus-valid` with `0` unsupported components, `0` floating cells and `0` defects. Receipt
+  `runs/corpus-v4-audit-r19-job.json`: `passed`, bounded `corpus-valid` at clean head
+  `8ea6d4f` (`526.687` s, `133,332,992` B peak); committed summary
+  `docs/corpus-v4-audit.json`.
+- **Render effects.** The audit now measures `24` renderer-derived dimensions: five filters,
+  seven capture transforms/resample dimensions, seven piece styles and five ghost styles. All are
+  covered; `aberration` and `vignette` have one sparse existing-case variant each, `crop` has one,
+  and resampling covers downsample/identity/upsample. Four named secondary dimensions are
+  explicitly out of scope with reasons: piece jitter/wobble, active-shadow offset/blur variation,
+  floating-piece offset, and occlusion. Report: `docs/corpus-v4-render-effects.json` / `.md`.
 - **Visual gate.** The fixed `500`-case slice is `visual-valid` with `0` defects: minimum text
-  `10.0` px, locked/active contrast `2.085`, ghost contrast `7.23`. Receipt
-  `runs/corpus-v4-visual-r10-job.json`: `passed`, direct `visual-valid` at clean
-  head `b465875`; committed summary `docs/corpus-v4-visual.json`.
-- **Native review.** All `20` clients x `5` states rendered at native size pass; frames are
-  `runs/v4-native-review-r10/` (review-only). The handheld control faces and label ink were
-  corrected after the pocket D-pad disappeared into the mono shell.
-- **Garbage guard.** The group-120 floating-cell case is closed in the v4 sampler without moving
-  `play.py`, so the v3 drift pin and its `72`-case probe remain byte-identical. The v4 case
-  records `world_seed` and `world_attempt`; the exact regression is pinned in
-  `tests/test_m2_stream_v4.py`. See BUG_LOG V-224.
-- **Full suite.** `2,531` tests pass at clean head `8e1dfc7` (`OK`, `439.105` s child,
-  `772,165,632` B peak; `docs/full-suite-v4-receipt.json`). The v4 tests, the v3 drift pin with
-  its `72`-case probe, and the plan/workflow/limits/corpus contracts are inside that run. The
-  commits are local and nothing is pushed or deployed.
-- **Client coverage.** all `20` clients and every renderer-declared component have evidence in
-  `docs/corpus-v4-client-coverage.json` / `.md`; the `20` committed sheets are in
-  `docs/corpus-v4-review/`.
-- **Gate receipt:** `runs/corpus-v4-audit-r15-job.json` - `corpus-valid`, `0` defects, `1,728`
-  cases at clean head `dc73f20`, direct run under shared-host commit pressure.
+  `10.0` px, locked/active contrast `2.085`, ghost contrast `7.081`. Receipt
+  `runs/corpus-v4-visual-r12-job.json`: `passed`, bounded `visual-valid` at clean head
+  `1b59d4f` (`132.915` s, `112,066,560` B peak); committed summary
+  `docs/corpus-v4-visual.json`.
+- **Screenshots.** The `20` client sheets were regenerated from the final corpus and include the
+  sparse variants; `docs/corpus-v4-review/effect-variants.png` makes aberration, vignette and crop
+  directly reviewable. All `20` clients and every renderer-declared component have evidence in
+  `docs/corpus-v4-client-coverage.json` / `.md`.
+- **GPU/experiment decision.** Corpus generation, the audit, the visual gate and the screenshots
+  are CPU-only; GPU availability is not a corpus input. CUDA is the adopted forward
+  training-throughput device, with same-device comparisons until EXP-017; EXP-017 and the EXP-016
+  pricing curve are optional evidence, not corpus blockers. See `docs/OWNER_DECISIONS.md` section
+  9 and `docs/corpus-v4-render-effects.md`.
+- **Garbage guard.** The group-120 floating-cell case stays closed in the v4 sampler without moving
+  `play.py`, so the v3 drift pin and its `72`-case probe remain byte-identical. The exact
+  regression is pinned in `tests/test_m2_stream_v4.py`. See BUG_LOG V-224.
+- **Full suite.** The current suite is `2,543` tests. The first run at head `7a34eae` passed
+  `2,542` tests and failed only `test_plan_contract` because this handoff still named the older
+  r15 gate receipt; this page is corrected and the suite is rerun at the resulting clean head. The
+  receipt records the final result.
+- **Gate receipt:** `runs/corpus-v4-audit-r19-job.json` - `corpus-valid`, `0` defects, `1,728`
+  cases at clean head `8ea6d4f`, bounded run.
 
 ## The three open basis changes now have one owner packet (2026-11-19)
 
