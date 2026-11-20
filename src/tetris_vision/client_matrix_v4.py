@@ -7,8 +7,9 @@ therefore changes the requirement in the corpus audit and the committed coverage
 
 from __future__ import annotations
 
-from .clients_v4 import (ALL_CLIENTS_V4, AUDIT_CLIENTS_V4, DEV_CLIENTS_V4,
-                         TRAIN_CLIENTS_V4, ClientV4)
+from .clients_v4 import (ALL_CLIENTS_V4, AUDIT_CLIENTS_V4, AUDIT_CLIENTS_V4B,
+                         DEV_CLIENTS_V4, DEV_CLIENTS_V4B, TRAIN_CLIENTS_V4,
+                         TRAIN_CLIENTS_V4B, ClientV4)
 from .render_v4 import _layout
 
 COMPONENTS = (
@@ -36,15 +37,6 @@ COMPONENTS = (
 )
 
 CAPTURE_CLASSES = (384, 512, 640, 960)
-
-_SPLIT_BY_CLIENT = {
-    client.name: split
-    for split, clients in (("training", TRAIN_CLIENTS_V4),
-                           ("development", DEV_CLIENTS_V4),
-                           ("audit", AUDIT_CLIENTS_V4))
-    for client in clients
-}
-
 
 def expected_components(client: ClientV4) -> dict[str, bool]:
     """Return the components this client renders, keyed by matrix component.
@@ -81,15 +73,27 @@ def expected_components(client: ClientV4) -> dict[str, bool]:
     }
 
 
-def client_matrix() -> list[dict]:
+def split_of(client: ClientV4) -> str:
+    """The declared split of a client in either space, from pool membership."""
+    if client in TRAIN_CLIENTS_V4B:
+        return "training"
+    if client in DEV_CLIENTS_V4B:
+        return "development"
+    if client in AUDIT_CLIENTS_V4B:
+        return "audit"
+    raise KeyError(client.name)
+
+
+def client_matrix(clients=None) -> list[dict]:
     """Return one matrix row per supported client, in stable client order."""
+    clients = ALL_CLIENTS_V4 if clients is None else clients
     rows = []
-    for client in ALL_CLIENTS_V4:
+    for client in clients:
         layout = _layout(client)
         rows.append({
             "name": client.name,
             "family": client.family,
-            "split": _SPLIT_BY_CLIENT[client.name],
+            "split": split_of(client),
             "held_out": client.held_out,
             "ui": client.ui,
             "capture": client.capture,
@@ -115,14 +119,16 @@ def client_matrix() -> list[dict]:
     return rows
 
 
-def expected_component_map() -> dict[str, dict[str, bool]]:
-    return {client.name: expected_components(client) for client in ALL_CLIENTS_V4}
+def expected_component_map(clients=None) -> dict[str, dict[str, bool]]:
+    clients = ALL_CLIENTS_V4 if clients is None else clients
+    return {client.name: expected_components(client) for client in clients}
 
 
-def component_requirements() -> dict[str, list[str]]:
+def component_requirements(clients=None) -> dict[str, list[str]]:
     """Return component -> clients that declare it."""
+    clients = ALL_CLIENTS_V4 if clients is None else clients
     requirements = {component: [] for component in COMPONENTS}
-    for client in ALL_CLIENTS_V4:
+    for client in clients:
         for component, declared in expected_components(client).items():
             if declared:
                 requirements[component].append(client.name)

@@ -8,10 +8,12 @@ across training, development and audit; the *clients* are additionally split by 
 
 from dataclasses import dataclass, replace
 import hashlib
+import random
 import struct
 from collections import Counter
 
-from tetris_vision.clients_v4 import sample_client_v4
+from tetris_vision import holdout_v4
+from tetris_vision.clients_v4 import palette_v4, sample_client_v4
 from tetris_vision.corpus_validity import support_stats
 from tetris_vision.holdout import (
     HOLDOUT, archetypes_for, local_group, split_groups, validate_policy,
@@ -86,6 +88,65 @@ def _archetype(split: str, group_index: int, view: int) -> str:
     return pool[-1]
 
 
+SPACES = ("v4", "v4b")
+BASELINE_GROUP_SPACE = 4096
+
+# Declared continuous appearance ranges for the admitted population (EXP-015).  Every draw is a
+# pure function of (seed, group, view), so a case is still a seed plus a deterministic pipeline
+# and nothing is materialised.
+APPEARANCE_RANGES = {
+    "gamma": (0.86, 1.16),
+    "contrast": (0.86, 1.14),
+    "capture": (360, 1024),
+    "noise": (0.0, 0.05),
+    "blur": (0.0, 0.6),
+    "crop_fraction": (0.01, 0.06),
+}
+CROP_RATE = 0.5
+BLUR_RATE = 0.25
+INK_JITTER = (0.93, 1.07)
+_APPEARANCE_FIELDS = ("gamma", "contrast", "capture", "noise", "blur", "crop_fraction",
+                      "palette_pieces", "palette_garbage")
+
+
+def _jitter_ink(colour, rng):
+    """One resolved piece ink: a bounded per-channel gain, declared and reproducible."""
+    value = colour.lstrip("#")
+    channels = [int(value[index:index + 2], 16) for index in (0, 2, 4)]
+    gains = [rng.uniform(*INK_JITTER) for _ in range(3)]
+    return "#" + "".join(f"{max(0, min(255, int(round(channel * gain)))):02x}"
+                         for channel, gain in zip(channels, gains))
+
+
+def _appearance_draw(seed, group_index, view, client):
+    """The declared continuous appearance draw for one admitted case.
+
+    ``capture`` is the continuous effective-cell scale: the board is drawn at the client's own
+    cell and the saved side decides the final cell size, so drawing the side from a range makes
+    the effective cell a continuous axis without a second resampling stage.  ``crop_fraction``
+    cuts the right margin; the renderer degrades every component it removes to ``unknown``.
+    """
+    rng = random.Random((seed * 1_000_003) ^ (group_index * 7_919) ^ (view * 104_729))
+    ink = random.Random((seed * 31) ^ (group_index * 1_048_573) ^ (view * 15_485_863))
+    palette = palette_v4(client)
+    draw = {
+        "gamma": round(rng.uniform(*APPEARANCE_RANGES["gamma"]), 4),
+        "contrast": round(rng.uniform(*APPEARANCE_RANGES["contrast"]), 4),
+        "capture": rng.randrange(*APPEARANCE_RANGES["capture"]),
+        "noise": round(rng.uniform(*APPEARANCE_RANGES["noise"]), 4),
+        "blur": 0.0,
+        "crop_fraction": 0.0,
+        "palette_pieces": tuple(_jitter_ink(colour, ink) for colour in palette["pieces"]),
+        "palette_garbage": _jitter_ink(palette["garbage"], ink),
+    }
+    if rng.random() < CROP_RATE:
+        draw["crop_fraction"] = round(rng.uniform(*APPEARANCE_RANGES["crop_fraction"]), 4)
+    if rng.random() < BLUR_RATE:
+        draw["blur"] = round(rng.uniform(APPEARANCE_RANGES["blur"][0],
+                                         APPEARANCE_RANGES["blur"][1]), 3)
+    return draw
+
+
 def _effect_variant(client, group_index, view, split):
     """Apply at most one declared effect-parameter variant to an existing case."""
     for variant_split, variant_group, variant_view, client_name, overrides in EFFECT_VARIANTS:
@@ -103,10 +164,20 @@ def _effect_variant(client, group_index, view, split):
     return client, None
 
 
-def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT):
-    if (type(group_index) is not int or not 0 <= group_index < 4096 or
+def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, space="v4"):
+    """One case: a seed plus a deterministic pipeline.
+
+    ``space="v4"`` is the committed baseline (4,096-group block space, 14/3/3 clients) and keeps
+    its exact behaviour.  ``space="v4b"`` is the admitted population of EXP-015: a 9,216-group
+    block space, 20 training configurations, one out-of-band development client, and the declared
+    continuous appearance draws.
+    """
+    if space not in SPACES:
+        raise ValueError("explicit corpus space required")
+    limit = BASELINE_GROUP_SPACE if space == "v4" else holdout_v4.GROUP_SPACE
+    if (type(group_index) is not int or not 0 <= group_index < limit or
             type(view) is not int or view not in (0, 1, 2)):
-        raise ValueError("group 0..4095 and view 0/1/2 required")
+        raise ValueError(f"group 0..{limit - 1} and view 0/1/2 required for {space}")
     if split not in SPLIT_OFFSET:
         raise ValueError("explicit corpus v4 split required")
     validate_policy(holdout_policy)
@@ -114,10 +185,15 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT):
         raise ValueError("finite seed required")
     # v4 uses the declared structural policy.  The split-local group indexes the client pool and
     # the world; the global group keeps split blocks disjoint.
-    index = local_group(split, group_index)
+    index = local_group(split, group_index) if space == "v4" else \
+        holdout_v4.local_group(split, group_index)
     scene_seed = seed + group_index + SPLIT_OFFSET[split]
-    client = sample_client_v4(index, view, split)
+    client = sample_client_v4(index, view, split, space=space)
     client, effect_variant = _effect_variant(client, group_index, view, split)
+    draw = None
+    if space == "v4b":
+        draw = _appearance_draw(seed, group_index, view, client)
+        client = replace(client, **{key: draw[key] for key in _APPEARANCE_FIELDS})
     archetype = _archetype(split, index, view)
     base_world_seed = scene_seed * 3 + view + len(archetype)
     world, world_seed, world_attempt = _simulate_supported(
@@ -131,11 +207,16 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT):
         "sample_id": f"{split}-{scene_seed}-v{view}-{client.name}-v4",
         "group_id": f"corpus4-{split}-{scene_seed}",
         "split": split, "group_index": group_index, "local_group": index,
-        "view": view, "seed": scene_seed, "base_seed": seed, "corpus": "v4",
+        "view": view, "seed": scene_seed, "base_seed": seed,
+        "corpus": "v4b" if space == "v4b" else "v4",
+        "space": space,
         "world_seed": world_seed, "world_attempt": world_attempt,
         "client": client.name, "client_family": client.family, "held_out": client.held_out,
         "ui": client.ui, "archetype": archetype, "queue_length": client.queue_count,
         "effect_variant": effect_variant,
+        "appearance_draw": (None if draw is None else {
+            key: (list(draw[key]) if isinstance(draw[key], tuple) else draw[key])
+            for key in _APPEARANCE_FIELDS}),
         "decision": state.decision,
         "world": {
             "locked": [list(row) for row in world.locked],

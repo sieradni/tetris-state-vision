@@ -29,6 +29,9 @@ def _covered_rows():
             "client": "synthetic",
             "effects": list(EFFECT_STYLES),
             "crop": True,
+            "crop_fraction": 0.04,
+            "gamma": 1.08,
+            "contrast": 0.94,
             "perspective": 0.015,
             "blur": 0.3,
             "noise": 0.02,
@@ -47,7 +50,8 @@ class EffectContractTests(unittest.TestCase):
         ids = {row["id"] for row in declared_dimensions()}
         for style in EFFECT_STYLES:
             self.assertIn(f"effect.{style}", ids)
-        for field in ("crop", "perspective", "blur", "noise", "jpeg", "rotate"):
+        for field in ("crop", "crop_fraction", "gamma", "contrast", "perspective", "blur",
+                      "noise", "jpeg", "rotate"):
             self.assertIn(f"transform.{field}", ids)
         self.assertIn("transform.resample", ids)
 
@@ -83,6 +87,26 @@ class EffectCoverageTests(unittest.TestCase):
         self.assertEqual(report["defects"], [])
         self.assertTrue(all(row["cases"] > 0 for row in report["dimensions"]))
         self.assertGreater(report["cases"], 0)
+
+    def test_a_population_scoped_transform_is_not_a_baseline_defect(self):
+        # `crop_fraction` is a declared axis of the admitted population only.  A baseline gate must
+        # report it as population-scoped rather than demanding an exercising baseline case.
+        rows = [dict(row, crop_fraction=0.0, gamma=1.0, contrast=1.0)
+                for row in _covered_rows()]
+        baseline = EffectCoverage("v4")
+        for row in rows:
+            baseline.add(row)
+        report = baseline.report()
+        for field in ("crop_fraction", "gamma", "contrast"):
+            row = next(item for item in report["dimensions"]
+                       if item["id"] == f"transform.{field}")
+            self.assertEqual(row["status"], "population-scoped")
+            self.assertTrue(row["reason"])
+        self.assertEqual(report["defects"], [])
+        admitted = EffectCoverage("v4b")
+        for row in _covered_rows():
+            admitted.add(row)
+        self.assertEqual(admitted.report()["defects"], [])
 
     def test_missing_declared_effect_fails_the_gate(self):
         rows = _covered_rows()

@@ -89,6 +89,9 @@ TRANSFORM_FIELDS = tuple(field for field in _CAPTURE_FIELDS if field not in ("ce
 # User-facing descriptions keep the report readable without changing the derived field list.
 _FIELD_LABELS = {
     "crop": "crop-to-board",
+    "crop_fraction": "continuous-margin-crop",
+    "gamma": "gamma-curve",
+    "contrast": "contrast-curve",
     "perspective": "perspective-warp",
     "rotate": "rotation",
     "blur": "gaussian-blur",
@@ -97,6 +100,10 @@ _FIELD_LABELS = {
 }
 _FIELD_ACTIVE = {
     "crop": lambda value: bool(value),
+    "crop_fraction": lambda value: bool(value),
+    # A neutral gain is exactly 1.0; `bool(1.0)` would call it active and hide the real axis.
+    "gamma": lambda value: value != 1.0,
+    "contrast": lambda value: value != 1.0,
     "jpeg": lambda value: value is not None,
     "perspective": lambda value: bool(value),
     "rotate": lambda value: bool(value),
@@ -171,6 +178,13 @@ def _style_dimension(kind: str, style: str) -> dict:
     }
 
 
+# Dimensions that only the admitted population (space="v4b") exercises.  The committed baseline
+# pool sets them to their neutral value on every client, so a baseline gate that demanded an
+# exercising baseline case would be demanding a population it does not have.  They are reported as
+# population-scoped with a reason instead of silently leaving the declared list.
+POPULATION_SCOPED_TRANSFORMS = {"crop_fraction": "v4b", "gamma": "v4b", "contrast": "v4b"}
+
+
 def declared_dimensions() -> tuple[dict, ...]:
     """Return every renderer-declared effect dimension, in stable order."""
     rows = [_filter_dimension(style) for style in renderer_effect_filters()]
@@ -204,7 +218,12 @@ def _resample_class(appearance: dict) -> str:
 class EffectCoverage:
     """Streaming accumulator: one ``add`` per rendered case, no retained images."""
 
-    def __init__(self) -> None:
+    def __init__(self, space: str = "v4") -> None:
+        if space not in {"v4", "v4b"}:
+            raise ValueError("explicit corpus space required")
+        self.space = space
+        self._population_scoped = tuple(
+            field for field, owner in POPULATION_SCOPED_TRANSFORMS.items() if owner != space)
         self.cases = 0
         self._cases = defaultdict(int)
         self._inactive = defaultdict(int)
@@ -251,7 +270,17 @@ class EffectCoverage:
             row["values"] = sorted(self._values.get(key, {}))
             row["value_counts"] = dict(sorted(self._values.get(key, {}).items()))
             row["clients"] = sorted(client for client in self._clients.get(key, set()) if client)
-            row["status"] = "covered" if row["cases"] > 0 else "missing"
+            scoped = declared["id"].replace("transform.", "") in self._population_scoped
+            if row["cases"] > 0:
+                row["status"] = "covered"
+            elif scoped:
+                row["status"] = "population-scoped"
+                row["reason"] = (
+                    "Declared continuous axis of the admitted v4b population; every client of "
+                    "this space sets it to its neutral value, so no case here exercises it. "
+                    "`scripts/v4_declaration.py` and the v4b audit measure its distinct values.")
+            else:
+                row["status"] = "missing"
             if row["status"] == "missing":
                 defects.append(f"{key} has no exercising case")
             missing_values = [value for value in declared["required_values"]
@@ -272,7 +301,11 @@ class EffectCoverage:
             "transform_fields": list(TRANSFORM_FIELDS),
             "resample_classes": list(RESAMPLE_CLASSES),
             "dimensions": dimensions,
-            "out_of_scope": [dict(row) for row in OUT_OF_SCOPE],
+            "out_of_scope": [dict(row) for row in OUT_OF_SCOPE] + [
+                {"id": f"transform.{field}", "kind": "population-scoped",
+                 "reason": ("Declared continuous axis of the admitted v4b population; the "
+                            "committed clients of this space set it to its neutral value.")}
+                for field in self._population_scoped],
             "checks": {
                 "declared_dimensions_covered": not defects,
                 "filter_contract_matches": filters == set(EFFECT_STYLES),

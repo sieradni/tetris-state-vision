@@ -279,6 +279,81 @@ v4 is not used until all of these are measured:
 
 - Exact replication of any commercial client's assets, logos or typography.
 - Real screenshots as training labels. They remain unsupervised/review only.
-- The `20,000`-case scale-up. The generator can produce it; the quality gate comes first.
+- The `20,000`-case scale-up as a *training* population: section 11 declares and measures the
+  population and EXP-015 is its gate; no model trains on it until Step 1's exit is green.
 - Effects beyond the declared secondary set. If a client family needs a new effect to look right,
   that is a layout decision, not a new axis.
+
+## 11. The admitted population: `space="v4b"` (2026-11-20)
+
+Section 6's `1,728`-case gate measures the **measuring stick**, and section 10 recorded the
+`20,000`-case scale-up as deferred. The owner approved D1 on 2026-11-19
+([OWNER_DECISIONS.md](OWNER_DECISIONS.md) section 2), which admits corpus v4 as the EXP-015
+population. The committed v4 pool could not express that population: `sample_case_v4` capped the
+group space at `4,096` (`3,072` training groups = `9,216` cases), every appearance axis was a
+written per-client constant, `14` configurations were training-drawable, and no admitted client
+sat outside the training cell band.
+
+The admitted population is **additive**: a new `space="v4b"` argument, a new client pool and a
+new group-space module. Nothing in section 6 moves. `space="v4"` remains the default, every
+committed baseline client keeps its pixels, and `holdout.py` is untouched because
+`docs/corpus-drift-pin.json` names it in `sources`.
+
+### 11.1 The declaration (computed, not asserted)
+
+`src/tetris_vision/holdout_v4.py` declares the space; `scripts/v4_declaration.py` prints the
+arithmetic with no render and no model, and writes `docs/corpus-v4b-declaration.json`.
+
+| Quantity | Value | Where it comes from |
+|---|---|---|
+| Group space | `9,216` groups x `3` views | `holdout_v4.GROUP_SPACE` |
+| Blocks (training / development / audit) | `0..6911` / `6912..8639` / `8640..9215` | `holdout_v4.BOARD_BLOCKS` |
+| Proportions | `0.75` / `0.1875` / `0.0625` | `holdout-v1`'s board proportions, extended |
+| Training cases | **`20,736`** (`6,912 x 3`) | the gate's `>= 20,000` criterion |
+| Training-drawable configurations | **`20`** (`14` family names) | `TRAIN_CLIENTS_V4B` |
+| Training cell band | `11.82`-`23.15` px | each client's declared geometry |
+| Development cell bands | `30.0`, `28.0`, `24.44`, `3.2` px | `mobile_dark`, `mobile_light`, `console_tv`, `console_tiny` |
+| Resolution axis | **`held`**: `4 of 4` development bands wholly outside training's | `holdout_v4.resolution_axis` |
+
+The six added training configurations (`web_grid_v4`, `web_sticker_v4`, `minimal_pixel_v4`,
+`handheld_light_v4`, `arcade_tile_v4`, `access_mono_v4`) each realize a distinct appearance family
+on a layout training already owns, so no mobile, console or stream layout enters training and the
+structural holdout of section 4 is unchanged. `console_tiny_v4` is the declared
+resolution-holdout development client; it is deliberately outside the `500`-case visual gate,
+which is a baseline-slice instrument and is not redefined here.
+
+### 11.2 The continuous axes
+
+Drawn per case from `(seed, group, view)` by `m2_stream_v4._appearance_draw`, so a case is still a
+seed plus a deterministic pipeline and nothing is materialised:
+
+| Axis | Range | Notes |
+|---|---|---|
+| Gamma | `0.86`-`1.16` | applied as the final capture layer, after labels |
+| Contrast | `0.86`-`1.14` | same layer |
+| Palette jitter | `+/- 7%` per piece channel, independent per ink | resolved inks, drawn not post-processed |
+| Blur | `0`-`0.6` px, `25%` of cases | the expensive axis, kept sparse |
+| Noise | `0`-`0.05` | per-pixel |
+| Capture side | `360`-`1024` px | the continuous effective-cell scale |
+| Crop fraction | `0`-`0.06` of width, `50%` of cases | right-margin crop, label-aware |
+
+Every default is neutral, so a client that sets none of them renders exactly as before. Two
+consequences are instruments rather than side effects:
+
+- **A jittered ink that collides becomes `unknown`.** `palette_v4` honours the resolved inks, so
+  `ink_aliases_v4`, the renderer's identifiability block and the labels are all computed from the
+  colours actually drawn. The audit cross-checks the record's block against the resolved palette
+  and fails the gate on any disagreement.
+- **A crop that removes a declared panel degrades it.** A removed next panel makes the queue
+  `cropped` with all slots `unknown` and forces `needs_review`; a removed hold panel becomes
+  `unknown`; removed stats/logo/player/touch chrome are dropped from component coverage instead of
+  being counted as appearing. `render_effects_v4` now derives `gamma`, `contrast` and
+  `crop_fraction` as declared transform dimensions; a baseline gate reports them
+  `population-scoped` with a reason rather than as unexercised.
+
+### 11.3 What this does not claim
+
+No model is trained, no accuracy moves, and Step 2 stays barred until EXP-015's exit number
+exists. A green gate says the population is valid and varied, not that a reader trained on it will
+transfer. The `500`-case evaluation slice, the `20` committed client sheets and the section 6
+gate describe the baseline space and are unchanged.

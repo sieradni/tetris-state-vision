@@ -1,0 +1,100 @@
+{
+  "group_space": 9216,
+  "views": [
+    0,
+    1,
+    2
+  ],
+  "blocks": {
+    "training": [
+      0,
+      6912
+    ],
+    "development": [
+      6912,
+      8640
+    ],
+    "audit": [
+      8640,
+      9216
+    ]
+  },
+  "proportions": {
+    "training": 0.75,
+    "development": 0.1875,
+    "audit": 0.0625
+  },
+  "training_groups": 6912,
+  "training_cases": 20736,
+  "training_cases_target": 20000,
+  "training_configs": 20,
+  "training_families": 14,
+  "training_families_target": 20,
+  "training_band": [
+    11.8154,
+    23.1489
+  ],
+  "development_band": [
+    3.2,
+    30.0
+  ],
+  "development_bands": {
+    "mobile_dark_v4": 30.0,
+    "mobile_light_v4": 28.0,
+    "console_tv_v4": 24.4364,
+    "console_tiny_v4": 3.2
+  },
+  "out_of_band_clients": [
+    "console_tiny_v4"
+  ],
+  "resolution": {
+    "name": "resolution",
+    "status": "held",
+    "detail": "training 11.82-23.15 px; held-out [30.0, 28.0, 24.44, 3.2] px; 4 of 4 wholly outside"
+  },
+  "conditions": {
+    "training_cases_at_least_target": true,
+    "training_families_at_least_target": true,
+    "heldout_client_outside_training_band": true,
+    "within_declared_resolution_bands": true
+  },
+  "admitted": true,
+  "format": "corpus-v4-declaration/1",
+  "continuous_axes": {
+    "ranges": {
+      "gamma": [
+        0.86,
+        1.16
+      ],
+      "contrast": [
+        0.86,
+        1.14
+      ],
+      "capture": [
+        360,
+        1024
+      ],
+      "noise": [
+        0.0,
+        0.05
+      ],
+      "blur": [
+        0.0,
+        0.6
+      ],
+      "crop_fraction": [
+        0.01,
+        0.06
+      ]
+    },
+    "crop_rate": 0.5,
+    "blur_rate": 0.25,
+    "ink_jitter": [
+      0.93,
+      1.07
+    ],
+    "minimum_distinct_values": 8
+  },
+  "status": "admitted",
+  "policy": "EXP-015 declaration arithmetic: training cases, training-drawable configurations, and the resolution holdout, computed from committed pools and geometry. No render, no model."
+}

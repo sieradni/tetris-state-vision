@@ -416,6 +416,8 @@ def _final_capture_size(layout: LayoutV4, client: ClientV4) -> tuple[int, int]:
     width, height = layout.canvas
     if client.crop:
         width = min(width, layout.board[2] + max(12, client.cell))
+    if client.crop_fraction > 0.0:
+        width = min(width, max(1, int(round(width * (1.0 - client.crop_fraction)))))
     if client.rotate:
         radians = math.radians(client.rotate)
         cosine, sine = math.cos(radians), math.sin(radians)
@@ -1401,6 +1403,46 @@ class _Canvas:
 # Render
 # --------------------------------------------------------------------------------------
 
+def _photometric(image: Image.Image, gamma: float, contrast: float) -> Image.Image:
+    """The declared continuous gamma/contrast capture layer.
+
+    A pointwise monotone map cannot make two distinct declared inks equal, so the identifiability
+    block computed from the resolved palette stays exact under it.
+    """
+    table = []
+    for value in range(256):
+        scaled = max(0.0, min(1.0, (value / 255.0 - 0.5) * contrast + 0.5))
+        table.append(max(0, min(255, int(round((scaled ** gamma) * 255)))))
+    if image.mode != "RGB":
+        image = image.convert("RGB")
+    return image.point(table * 3).convert("RGBA")
+
+
+def _cropped_components(layout: LayoutV4, limit: int) -> list[str]:
+    """Declared panels the capture crop removes, so coverage and labels cannot claim them."""
+    cut = []
+
+    def outside(rect) -> bool:
+        return rect is not None and rect[2] > limit
+
+    for name, rect in (("next", layout.next), ("hold", layout.hold), ("stats", layout.stats),
+                       ("logo", layout.logo), ("garbage_meter", layout.garbage),
+                       ("webcam", layout.webcam), ("chat", layout.chat),
+                       ("ad_banner", layout.ad)):
+        if outside(rect):
+            cut.append(name)
+    if any(outside(rect) for rect in layout.players):
+        cut.append("players")
+    if any(outside(rect) for _, rect in layout.touch):
+        cut.extend(("touch_controls", "buttons"))
+    return cut
+
+
+def declared_effective_cell(client: ClientV4) -> float:
+    """The effective cell in saved-capture pixels, computed from geometry without drawing."""
+    return client.cell * _final_scale(_layout(client), client)
+
+
 def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
     global _TEXT_FLOOR, _TEXT_CAPTURE
     rng = random.Random(seed)
@@ -1456,11 +1498,21 @@ def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
                 cover[row][column] = hits / 25
 
     image = _effects(image, client, rng)
-    crop = None
+    if client.gamma != 1.0 or client.contrast != 1.0:
+        image = _photometric(image, client.gamma, client.contrast)
+    # One crop declaration serves both axes: the committed boolean edge crop and the continuous
+    # margin crop.  Neutral values reproduce the committed v4 pipeline exactly.
+    limit = image.size[0]
     if client.crop:
-        limit = min(image.size[0], layout.board[2] + max(12, client.cell))
+        limit = min(limit, layout.board[2] + max(12, client.cell))
+    if client.crop_fraction > 0.0:
+        limit = min(limit, max(1, int(round(image.size[0] * (1.0 - client.crop_fraction)))))
+    crop = None
+    cropped_components = []
+    if limit < image.size[0]:
         crop = (0, 0, limit, image.size[1])
         image = image.crop(crop)
+        cropped_components = _cropped_components(layout, limit)
     if client.perspective:
         image = _perspective(image, client.perspective, (*_rgb(pal["bg"]), 255))
     image, to_output = _rotate(image, client.rotate, (*_rgb(pal["bg"]), 255))
@@ -1545,17 +1597,23 @@ def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
     ghost = (FallingPiece("observed", world.ghost.piece, world.ghost.cells)
              if visible(world.ghost) and client.ghost != "none" else FallingPiece("unknown"))
 
+    # A crop that removes the next panel removes the evidence for the queue: the state may not
+    # claim a component the saved image no longer shows (DIRECTION section 1, condition 3).
+    queue_cropped = "next" in cropped_components
     queue_items = []
     for piece in world.queue[:client.queue_count]:
-        if client.perspective or piece in aliases:
+        if client.perspective or queue_cropped or piece in aliases:
             queue_items.append(Icon("unknown"))
         else:
             queue_items.append(Icon("observed", piece))
-    queue = Queue(tuple(queue_items), visibility="visible", end_observed=True,
-                  start_observed=True)
+    queue = Queue(tuple(queue_items), visibility="cropped" if queue_cropped else "visible",
+                  end_observed=not queue_cropped,
+                  start_observed=False if queue_cropped else True)
 
     if not client.hold:
         hold = Icon("absent")
+    elif "hold" in cropped_components:
+        hold = Icon("unknown")
     elif world.hold is None:
         hold = Icon("empty")
     elif client.perspective or world.hold in aliases:
@@ -1589,6 +1647,10 @@ def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
         "rotation": client.rotate, "rotate": client.rotate, "aspect": client.aspect,
         "perspective": client.perspective, "blur": client.blur, "noise": client.noise,
         "jpeg": client.jpeg, "crop": client.crop,
+        "gamma": client.gamma, "contrast": client.contrast,
+        "crop_fraction": client.crop_fraction,
+        "capture_crop": list(crop) if crop is not None else None,
+        "cropped_components": list(cropped_components),
         "source_cell": client.cell, "effective_cell": client.cell * scale,
         "canvas": list(image.size), "capture": client.capture,
         "source_canvas": source_canvas, "resample": resample,

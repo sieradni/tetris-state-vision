@@ -67,6 +67,14 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   audit, and a renderer-derived per-dimension effect report. It is the measuring stick, not the
   `20,000`-case training scale-up; that scale-up remains deferred and is not claimed by the
   baseline gate.
+- **1b (admitted population)** - the scale-up itself, declared additively as `space="v4b"` in
+  [CORPUS_V4_DESIGN.md](CORPUS_V4_DESIGN.md) section 11: `20,736` training cases, `20`
+  training-drawable configurations, the declared continuous appearance axes, and a resolution
+  holdout that is held (`4 of 4` development bands wholly outside training's `11.82`-`23.15` px).
+  `scripts/v4_declaration.py` reads the arithmetic
+  (`docs/corpus-v4b-declaration.json`); EXP-015 in
+  [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) is the bounded gate, and its exit is Step 1's exit
+  number. Nothing is trained on it yet.
 - **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
   self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
   `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the

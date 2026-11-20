@@ -14,17 +14,19 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from tetris_vision import holdout_v4  # noqa: E402
 from tetris_vision.client_matrix_v4 import (  # noqa: E402
     COMPONENTS, expected_component_map,
 )
 from tetris_vision.clients_v4 import (  # noqa: E402
-    ALL_CLIENTS_V4, HELD_OUT_LAYOUTS, ink_aliases_v4, split_clients_v4,
+    ALL_CLIENTS_V4, ALL_CLIENTS_V4B, HELD_OUT_LAYOUTS, ink_aliases_v4, split_clients_v4,
 )
 from tetris_vision.render_effects_v4 import EffectCoverage  # noqa: E402
 from tetris_vision.corpus_validity import (  # noqa: E402
@@ -43,6 +45,30 @@ AXIS_MINIMUMS = {
     "rotation": 1, "blur": 1, "jpeg": 1, "noise": 1, "crop": 1,
     "resample": 3, "occlusion": 1,
 }
+# The admitted population's own contract: every declared continuous axis must emit at least eight
+# distinct values in the gate sample.  These keys are added only for `space="v4b"`, so the
+# committed baseline audit and its summary keep their exact shape.
+CONTINUOUS_AXIS_MINIMUMS = {
+    "gamma": holdout_v4.CONTINUOUS_AXIS_MINIMUM,
+    "contrast": holdout_v4.CONTINUOUS_AXIS_MINIMUM,
+    "crop_fraction": holdout_v4.CONTINUOUS_AXIS_MINIMUM,
+    "blur_value": holdout_v4.CONTINUOUS_AXIS_MINIMUM,
+    "noise_value": holdout_v4.CONTINUOUS_AXIS_MINIMUM,
+    "palette_jitter": holdout_v4.CONTINUOUS_AXIS_MINIMUM,
+}
+SPACES = ("v4", "v4b")
+
+
+def _space_clients(space):
+    if space not in SPACES:
+        raise ValueError("explicit corpus space required")
+    return ALL_CLIENTS_V4 if space == "v4" else ALL_CLIENTS_V4B
+
+
+def _axis_minimums(space):
+    if space == "v4":
+        return AXIS_MINIMUMS
+    return {**AXIS_MINIMUMS, **CONTINUOUS_AXIS_MINIMUMS}
 
 
 class _Pose:
@@ -79,7 +105,8 @@ def _component_flags(record, appearance):
     floating = bool(active_cells) and (not locked_rows or min(active_rows) > max(locked_rows))
     ghost = appearance["ghost"] != "none" and bool(ghost_cells)
     touch = bool(layout.get("touch"))
-    return {
+    cropped = set(appearance.get("cropped_components") or ())
+    flags = {
         "board": layout.get("board") is not None,
         "active_piece": bool(active_cells),
         "active_shadow": bool(active_cells),
@@ -102,20 +129,29 @@ def _component_flags(record, appearance):
         "grid": appearance.get("grid") != "none",
         "occlusion": bool(layout.get("overlays")) or appearance.get("cells_occluded", 0) > 0,
     }
+    # A panel the capture crop removed is not evidence that the component appeared.
+    for name in cropped:
+        if name in flags:
+            flags[name] = False
+    return flags
 
 
-def _iter_cases(seed: int, groups: int, splits):
+def _iter_cases(seed: int, groups: int, splits, space: str = "v4"):
     from m2_stream_v4 import sample_case_v4
 
+    blocks = split_groups if space == "v4" else holdout_v4.split_groups
     for split in splits:
-        block = list(split_groups(split))[:groups]
+        block = list(blocks(split))[:groups]
         for group_index in block:
             for view in (0, 1, 2):
-                yield split, group_index, view, sample_case_v4(group_index, view, split, seed)
+                yield split, group_index, view, sample_case_v4(
+                    group_index, view, split, seed, space=space)
 
 
-def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")):
-    axes = {key: set() for key in AXIS_MINIMUMS}
+def audit_v4(seed: int, groups: int, splits=("training", "development", "audit"),
+             space: str = "v4"):
+    axis_minimums = _axis_minimums(space)
+    axes = {key: set() for key in axis_minimums}
     world_rows, label_rows = [], []
     violations = []
     world_support = {"floating_cells": 0, "unsupported_components": 0, "occupied_cells": 0}
@@ -130,18 +166,30 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
     cases_count = 0
     client_coverage = {}
     component_coverage = {component: 0 for component in COMPONENTS}
-    expected_by_client = expected_component_map()
-    effect_coverage = EffectCoverage()
+    pool_clients = _space_clients(space)
+    pool_by_name = {client.name: client for client in pool_clients}
+    expected_by_client = expected_component_map(pool_clients)
+    disagreements = []
+    effect_coverage = EffectCoverage(space)
 
     # Cases are streamed, not retained: a 1,728-case audit that keeps every rendered image
     # exceeds a 1 GiB job cap for no reason. The full report keeps only the small rows.
-    for split, group_index, view, case in _iter_cases(seed, groups, splits):
+    for split, group_index, view, case in _iter_cases(seed, groups, splits, space):
         cases_count += 1
         record, state, appearance = case.record, case.frame.state, case.record["appearance"]
         world = record["world"]
         effect_coverage.add(appearance)
-        client = next(item for item in ALL_CLIENTS_V4 if item.name == record["client"])
-        aliases = set(ink_aliases_v4(client))
+        client = pool_by_name[record["client"]]
+        # The label's own identifiability block is the authority: it is computed from the inks that
+        # were actually drawn, so a jittered alias is unknown even when the named palette is not.
+        draw = record.get("appearance_draw")
+        resolved = client if draw is None else replace(
+            client, palette_pieces=tuple(draw["palette_pieces"]),
+            palette_garbage=draw["palette_garbage"])
+        aliases = set(appearance["identifiability"]["ambiguous"])
+        if aliases != set(ink_aliases_v4(resolved)):
+            disagreements.append((record["sample_id"], sorted(aliases),
+                                  sorted(ink_aliases_v4(resolved))))
         locked = tuple(tuple(row) for row in world["locked"])
         support = support_stats(locked)
         for key in world_support:
@@ -225,6 +273,13 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         axes["aspect"].add(round(appearance["aspect"], 2))
         axes["archetype"].add(record["archetype"])
         axes["decision"].add(state.decision)
+        if space == "v4b":
+            axes["gamma"].add(appearance["gamma"])
+            axes["contrast"].add(appearance["contrast"])
+            axes["crop_fraction"].add(appearance["crop_fraction"])
+            axes["blur_value"].add(appearance["blur"])
+            axes["noise_value"].add(appearance["noise"])
+            axes["palette_jitter"].add(tuple(record["appearance_draw"]["palette_pieces"]))
         axes["perspective"].add(bool(appearance["perspective"]))
         axes["rotation"].add(bool(appearance["rotation"]))
         axes["blur"].add(bool(appearance["blur"]))
@@ -293,17 +348,21 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         "cells_with_unknown_occupancy": occupancy_unknown,
         "alias_label_violations": len(violations),
     }
+    declaration = None
+    if space == "v4b":
+        declaration = holdout_v4.declaration(split_clients_v4("training", "v4b"),
+                                             split_clients_v4("development", "v4b"))
     holdout = {
         "held_out_cases": held_out,
         "split_cases": split_counts,
-        "training_ui": sorted({client.ui for client in split_clients_v4("training")}),
-        "development_ui": sorted({client.ui for client in split_clients_v4("development")}),
-        "audit_ui": sorted({client.ui for client in split_clients_v4("audit")}),
+        "training_ui": sorted({client.ui for client in split_clients_v4("training", space)}),
+        "development_ui": sorted({client.ui for client in split_clients_v4("development", space)}),
+        "audit_ui": sorted({client.ui for client in split_clients_v4("audit", space)}),
         "held_out_layouts": sorted(HELD_OUT_LAYOUTS),
     }
     effect_report = effect_coverage.report()
     axis_table = {key: {"minimum": minimum, "achieved": len(coverage[key])}
-                  for key, minimum in AXIS_MINIMUMS.items()}
+                  for key, minimum in axis_minimums.items()}
     uncovered_clients = sorted(set(expected_by_client) - set(client_coverage))
     for name, entry in client_coverage.items():
         entry["missing_components"] = [
@@ -329,6 +388,9 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
     defects.extend(effect_report["defects"])
     if violations:
         defects.append(f"{len(violations)} aliased types were labelled known")
+    if disagreements:
+        defects.append(
+            f"{len(disagreements)} cases where the label record disagrees with the resolved inks")
     training_ui = set(holdout["training_ui"])
     leaked = training_ui & set(HELD_OUT_LAYOUTS)
     if leaked:
@@ -362,10 +424,16 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
     for name, ok in checks.items():
         if not ok:
             defects.append(f"required check failed: {name}")
+    if declaration is not None:
+        checks["population_admitted"] = declaration["admitted"]
+        if not declaration["admitted"]:
+            failed = sorted(key for key, ok in declaration["conditions"].items() if not ok)
+            defects.append(f"population conditions failed: {failed}")
 
     return {
         "format": "corpus-audit-v4/1",
-        "corpus": "v4",
+        "corpus": "v4b" if space == "v4b" else "v4",
+        "space": space,
         "cases": cases_count,
         "groups": groups,
         "seed": seed,
@@ -397,6 +465,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         "policy": ("v4: structural client UI families, piece/ghost/board rendering, "
                    "per-cell identifiability, and renderer-declared capture-effect coverage; "
                    "effects remain a secondary capture layer."),
+        **({} if declaration is None else {"population": declaration}),
     }
 
 
@@ -405,6 +474,9 @@ def summarize(report, source_report=None, source_receipt=None):
             "coverage", "client_coverage", "client_coverage_checks", "component_coverage",
             "axes", "render_effects", "identifiability", "holdout", "checks", "defects",
             "verdict", "accepted_cases", "policy")
+    # A report without an admitted population keeps the committed summary's exact shape.
+    if "population" in report:
+        keys = keys + ("population",)
     summary = {key: report[key] for key in keys}
     summary["source_report"] = Path(source_report).as_posix() if source_report else None
     summary["source_receipt"] = Path(source_receipt).as_posix() if source_receipt else None
@@ -420,12 +492,15 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--summary", type=Path)
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--space", choices=SPACES, default="v4")
     args = parser.parse_args()
     if not 1 <= args.groups <= 4096:
         raise SystemExit("--groups must be 1..4096")
+    if args.space == "v4b" and args.groups > len(holdout_v4.split_groups("audit")):
+        raise SystemExit("--groups exceeds the smallest block of the v4b space")
     if args.output.exists():
         raise SystemExit(f"refusing to overwrite {args.output}")
-    report = audit_v4(args.seed, args.groups, tuple(args.splits))
+    report = audit_v4(args.seed, args.groups, tuple(args.splits), args.space)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if args.summary:

@@ -16,6 +16,12 @@ from typing import Final
 # Palettes
 # --------------------------------------------------------------------------------------
 
+def _is_hex(value) -> bool:
+    """A ``#rrggbb`` colour string; the resolved-ink overrides are validated through this."""
+    return (isinstance(value, str) and len(value) == 7 and value.startswith("#")
+            and all(character in "0123456789abcdefABCDEF" for character in value[1:]))
+
+
 def _palette(*, pieces, garbage, bg, ink, panel, panel_ink, accent, frame):
     return {
         "pieces": tuple(pieces),
@@ -155,6 +161,15 @@ class ClientV4:
     admitted: bool = True
     held_out: bool = False
 
+    # Declared continuous appearance overrides (EXP-015).  Every default is neutral, so a client
+    # that sets none of them renders byte-identically to the committed v4 pipeline and the
+    # baseline gate stays reproducible.
+    palette_pieces: tuple[str, ...] | None = None
+    palette_garbage: str | None = None
+    gamma: float = 1.0
+    contrast: float = 1.0
+    crop_fraction: float = 0.0
+
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name:
             raise ValueError("client name required")
@@ -184,8 +199,8 @@ class ClientV4:
             raise ValueError("capture effects must be unique")
         if not (10 <= self.cell <= 40):
             raise ValueError("cell must be in 10..40")
-        if self.capture not in (384, 512, 640, 960):
-            raise ValueError("capture must be 384, 512, 640 or 960")
+        if not (320 <= self.capture <= 1024):
+            raise ValueError("capture must be in 320..1024")
         if not (0.85 <= self.aspect <= 1.15):
             raise ValueError("aspect must be in 0.85..1.15")
         if not (1 <= self.queue_count <= 5):
@@ -220,6 +235,19 @@ class ClientV4:
             raise ValueError("perspective must be in 0..0.20")
         if self.held_out and not self.admitted:
             raise ValueError("a held-out client must still be admitted to its own split")
+        if self.palette_pieces is not None:
+            if len(self.palette_pieces) != len(PIECES):
+                raise ValueError("palette_pieces must give one colour per piece")
+            if any(not _is_hex(colour) for colour in self.palette_pieces):
+                raise ValueError("palette_pieces must be #rrggbb colours")
+        if self.palette_garbage is not None and not _is_hex(self.palette_garbage):
+            raise ValueError("palette_garbage must be a #rrggbb colour")
+        if not (0.70 <= self.gamma <= 1.40):
+            raise ValueError("gamma must be in 0.70..1.40")
+        if not (0.70 <= self.contrast <= 1.40):
+            raise ValueError("contrast must be in 0.70..1.40")
+        if not (0.0 <= self.crop_fraction <= 0.10):
+            raise ValueError("crop_fraction must be in 0..0.10")
 
 
 # --------------------------------------------------------------------------------------
@@ -368,8 +396,22 @@ CLIENTS_BY_NAME_V4: Final = {client.name: client for client in ALL_CLIENTS_V4}
 # --------------------------------------------------------------------------------------
 
 def palette_v4(client: ClientV4) -> dict:
-    """Return the client's palette, with piece colours in ``IOTSZJL`` order."""
-    return PALETTES_V4[client.palette]
+    """Return the client's palette, with piece colours in ``IOTSZJL`` order.
+
+    A resolved-ink override (the declared palette jitter of the admitted population) replaces the
+    named palette's piece and garbage colours.  Because ``ink_aliases_v4`` reads this function,
+    a jittered ink that collides with another piece automatically becomes ``unknown`` in the
+    labels and in the renderer's identifiability block - the label follows the drawn pixels.
+    """
+    palette = PALETTES_V4[client.palette]
+    if client.palette_pieces is None and client.palette_garbage is None:
+        return palette
+    resolved = dict(palette)
+    if client.palette_pieces is not None:
+        resolved["pieces"] = tuple(client.palette_pieces)
+    if client.palette_garbage is not None:
+        resolved["garbage"] = client.palette_garbage
+    return resolved
 
 
 def piece_colour(client: ClientV4, piece: str) -> str:
@@ -426,28 +468,109 @@ if set(client.name for client in DEV_CLIENTS_V4) & set(client.name for client in
 HELD_OUT_LAYOUTS: Final = frozenset({"mobile", "console", "stream"})
 
 
-def sample_client_v4(group: int, view: int, split: str = "training") -> ClientV4:
-    """Deterministically select a client for ``(group, view)`` and a split.
+def sample_client_v4(group: int, view: int, split: str = "training",
+                     space: str = "v4") -> ClientV4:
+    """Deterministically select a client for ``(group, view)``, a split and a declared space.
 
-    The training pool is only ever the 14 training clients.  A development or audit case never
-    silently falls back to a training client.
+    ``space="v4"`` is the committed baseline pool (14/3/3) and stays the default, so every
+    existing case, receipt and drift probe keeps its identity.  ``space="v4b"`` is the admitted
+    population of EXP-015: 20 training configurations and one out-of-band development client.
     """
-    if split == "training":
-        pool = TRAIN_CLIENTS_V4
-    elif split == "development":
-        pool = DEV_CLIENTS_V4
-    elif split == "audit":
-        pool = AUDIT_CLIENTS_V4
-    else:
-        raise ValueError(f"unknown split: {split}")
+    if space not in SPACES_V4:
+        raise ValueError(f"unknown space: {space}")
+    pool = split_clients_v4(split, space)
     if group < 0 or view < 0:
         raise ValueError("group must be >= 0 and view >= 0")
     return pool[(group * 13 + view * 5) % len(pool)]
 
 
-def split_clients_v4(split: str) -> tuple[ClientV4, ...]:
-    return {
-        "training": TRAIN_CLIENTS_V4,
-        "development": DEV_CLIENTS_V4,
-        "audit": AUDIT_CLIENTS_V4,
-    }[split]
+def split_clients_v4(split: str, space: str = "v4") -> tuple[ClientV4, ...]:
+    if space not in SPACES_V4:
+        raise ValueError(f"unknown space: {space}")
+    pools = {
+        "v4": {"training": TRAIN_CLIENTS_V4, "development": DEV_CLIENTS_V4,
+               "audit": AUDIT_CLIENTS_V4},
+        "v4b": {"training": TRAIN_CLIENTS_V4B, "development": DEV_CLIENTS_V4B,
+                "audit": AUDIT_CLIENTS_V4B},
+    }[space]
+    if split not in pools:
+        raise ValueError(f"unknown split: {split}")
+    return pools[split]
+
+
+# --------------------------------------------------------------------------------------
+# The admitted population (EXP-015): 20 training configurations, one out-of-band client
+# --------------------------------------------------------------------------------------
+
+SPACES_V4: Final = ("v4", "v4b")
+
+# Six added training configurations.  Each is a distinct appearance family realized on a layout
+# training already owns, so they add appearance variety without moving the structural holdout:
+# no mobile, console or stream layout appears here.  They are additive - TRAIN_CLIENTS_V4 above
+# is untouched, so every committed v4 case keeps its pixels.
+TRAIN_CLIENTS_V4B_EXTRA: Final = (
+    ClientV4(
+        "web_grid_v4", "guideline_grid", ui="side", palette="hue_rotated", piece="tile",
+        ghost="dotted", grid="dots", frame="bezel", panel="pixel", background="grid",
+        cell=20, capture=448, queue_count=4, stats=("score", "level", "lines"), logo=True,
+    ),
+    ClientV4(
+        "web_sticker_v4", "modern_sticker", ui="side", palette="arcade", piece="sticker",
+        ghost="shadow", grid="none", frame="thin", panel="glass", background="stars",
+        effects=("vignette",), cell=24, capture=544, aspect=0.94, queue_count=5,
+        stats=("score", "level", "lines", "combo"),
+    ),
+    ClientV4(
+        "minimal_pixel_v4", "minimal_pixel", ui="minimal", palette="mono8", piece="pixel",
+        ghost="none", grid="dots", frame="none", panel="pixel", background="solid",
+        font="pixel", cell=18, capture=416, queue_count=2, hold_side="right",
+        stats=("score", "time"),
+    ),
+    ClientV4(
+        "handheld_light_v4", "handheld_light", ui="handheld", palette="paper", piece="flat",
+        ghost="alpha", grid="none", frame="plastic", panel="flat", background="light",
+        font="mono", cell=14, capture=448, queue_count=1, hold=False, queue_side="right",
+        stats=("score",),
+    ),
+    ClientV4(
+        "arcade_tile_v4", "arcade_tile", ui="arcade", palette="two_tone", piece="tile",
+        ghost="dotted", grid="lines", frame="bezel", panel="flat", background="noise",
+        cell=26, capture=704, queue_count=4, effects=("grain",),
+        stats=("score", "level", "lines"),
+    ),
+    ClientV4(
+        "access_mono_v4", "accessibility_mono", ui="accessibility", palette="cga",
+        piece="outline", ghost="shadow", grid="lines", frame="thin", panel="rounded",
+        background="solid", font="mono", cell=32, capture=480, queue_count=3,
+        stats=("score", "level", "lines", "time"),
+    ),
+)
+
+# One added development configuration: the declared resolution-holdout client.  Its cell band is
+# wholly below the 10-32 px training band, which is what PLAN Step 1b requires before a
+# resolution-transfer claim exists.  It is deliberately outside the committed 500-case visual
+# gate, which is a baseline-slice instrument and is not redefined here.
+DEV_CLIENTS_V4B_EXTRA: Final = (
+    ClientV4(
+        "console_tiny_v4", "console_tiny", ui="console", palette="distinct", piece="bevel",
+        ghost="alpha", grid="lines", frame="tv", panel="rounded", background="gradient",
+        cell=10, capture=352, queue_count=3, players=2, held_out=True,
+    ),
+)
+
+TRAIN_CLIENTS_V4B: Final = TRAIN_CLIENTS_V4 + TRAIN_CLIENTS_V4B_EXTRA
+DEV_CLIENTS_V4B: Final = DEV_CLIENTS_V4 + DEV_CLIENTS_V4B_EXTRA
+AUDIT_CLIENTS_V4B: Final = AUDIT_CLIENTS_V4
+ALL_CLIENTS_V4B: Final = TRAIN_CLIENTS_V4B + DEV_CLIENTS_V4B + AUDIT_CLIENTS_V4B
+CLIENTS_BY_NAME_V4B: Final = {client.name: client for client in ALL_CLIENTS_V4B}
+
+_validate_clients(TRAIN_CLIENTS_V4B, "training")
+_validate_clients(DEV_CLIENTS_V4B, "development")
+_validate_clients(AUDIT_CLIENTS_V4B, "audit")
+_v4b_names = [client.name for client in ALL_CLIENTS_V4B]
+if len(_v4b_names) != len(set(_v4b_names)):
+    raise ValueError("v4b client names must be unique")
+_committed = {client.name: client for client in ALL_CLIENTS_V4}
+for _client in ALL_CLIENTS_V4B:
+    if _client.name in _committed and _committed[_client.name] != _client:
+        raise ValueError(f"v4b redefines committed client {_client.name}")
