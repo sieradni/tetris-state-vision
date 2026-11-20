@@ -20,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from tetris_vision.client_matrix_v4 import (  # noqa: E402
+    COMPONENTS, expected_component_map,
+)
 from tetris_vision.clients_v4 import (  # noqa: E402
     ALL_CLIENTS_V4, HELD_OUT_LAYOUTS, ink_aliases_v4, split_clients_v4,
 )
@@ -58,6 +61,47 @@ def _cells(placement):
     return tuple((c + column, r + row) for c, r in rotated_shape(piece, rotation))
 
 
+def _component_flags(record, appearance):
+    """Return the visible UI components for one emitted case.
+
+    The layout is the renderer's own rectangle record.  ``garbage_meter`` and ``players``
+    therefore use the rectangles that were drawn, not the convenience booleans on the client
+    (arcade draws a garbage meter even though its client flag is false).
+    """
+    world = record["world"]
+    layout = appearance["layout"]
+    active_cells = _cells(world["active"])
+    ghost_cells = _cells(world["ghost"])
+    locked_rows = [row for row, line in enumerate(world["locked"]) if any(line)]
+    active_rows = [row for _, row in active_cells]
+    floating = bool(active_cells) and (not locked_rows or min(active_rows) > max(locked_rows))
+    ghost = appearance["ghost"] != "none" and bool(ghost_cells)
+    touch = bool(layout.get("touch"))
+    return {
+        "board": layout.get("board") is not None,
+        "active_piece": bool(active_cells),
+        "active_shadow": bool(active_cells),
+        "floating_piece": floating,
+        "ghost": ghost,
+        "ghost_shadow": ghost and appearance["ghost"] == "shadow",
+        "hold": bool(appearance.get("hold") and layout.get("hold") is not None),
+        "next": layout.get("next") is not None,
+        "stats": layout.get("stats") is not None,
+        "logo": layout.get("logo") is not None,
+        "garbage_meter": layout.get("garbage") is not None,
+        "players": bool(layout.get("players")),
+        "touch_controls": touch,
+        "buttons": touch,
+        "webcam": layout.get("webcam") is not None,
+        "chat": layout.get("chat") is not None,
+        "ad_banner": layout.get("ad") is not None,
+        "labels": bool(appearance.get("text_runs")),
+        "frame": appearance.get("frame") != "none",
+        "grid": appearance.get("grid") != "none",
+        "occlusion": bool(layout.get("overlays")) or appearance.get("cells_occluded", 0) > 0,
+    }
+
+
 def _iter_cases(seed: int, groups: int, splits):
     from m2_stream_v4 import sample_case_v4
 
@@ -82,6 +126,9 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
     held_out = 0
     split_counts = {split: 0 for split in splits}
     cases_count = 0
+    client_coverage = {}
+    component_coverage = {component: 0 for component in COMPONENTS}
+    expected_by_client = expected_component_map()
 
     # Cases are streamed, not retained: a 1,728-case audit that keeps every rendered image
     # exceeds a 1 GiB job cap for no reason. The full report keeps only the small rows.
@@ -134,6 +181,21 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         accepted += int(state.decision == "accepted")
         held_out += int(appearance["held_out"])
         split_counts[split] += 1
+        flags = _component_flags(record, appearance)
+        entry = client_coverage.setdefault(record["client"], {
+            "family": record["client_family"], "ui": appearance["ui"],
+            "held_out": appearance["held_out"], "cases": 0, "splits": {},
+            "captures": {}, "components": {component: 0 for component in COMPONENTS},
+            "expected_components": expected_by_client[record["client"]],
+            "missing_components": [],
+        })
+        entry["cases"] += 1
+        entry["splits"][split] = entry["splits"].get(split, 0) + 1
+        capture = str(appearance["capture"])
+        entry["captures"][capture] = entry["captures"].get(capture, 0) + 1
+        for component, present in flags.items():
+            entry["components"][component] += int(present)
+            component_coverage[component] += int(present)
 
         axes["clients"].add(record["client"])
         axes["ui"].add(appearance["ui"])
@@ -153,7 +215,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         axes["chat"].add(bool(appearance["chat"]))
         axes["ad"].add(bool(appearance["ad"]))
         axes["garbage"].add(bool(appearance["garbage"]))
-        axes["players"].add(appearance["players"])
+        axes["players"].add(len(appearance["layout"]["players"]))
         axes["capture_side"].add(appearance["capture"])
         axes["cell_band"].add(_band(appearance["effective_cell"]))
         axes["aspect"].add(round(appearance["aspect"], 2))
@@ -184,6 +246,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         })
 
     coverage = {key: sorted(values, key=str) for key, values in axes.items()}
+    coverage["garbage"] = sorted(bool(value) for value in axes["garbage"])
     coverage["touch"] = sorted(bool(value) for value in axes["touch"])
     coverage["webcam"] = sorted(bool(value) for value in axes["webcam"])
     coverage["chat"] = sorted(bool(value) for value in axes["chat"])
@@ -232,7 +295,19 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
     }
     axis_table = {key: {"minimum": minimum, "achieved": len(coverage[key])}
                   for key, minimum in AXIS_MINIMUMS.items()}
+    uncovered_clients = sorted(set(expected_by_client) - set(client_coverage))
+    for name, entry in client_coverage.items():
+        entry["missing_components"] = [
+            component for component, declared in entry["expected_components"].items()
+            if declared and entry["components"].get(component, 0) == 0
+        ]
+    missed = {name: row["missing_components"] for name, row in client_coverage.items()
+              if row["missing_components"]}
     defects = []
+    if uncovered_clients:
+        defects.append(f"clients with no rendered case: {uncovered_clients}")
+    for name, missing in missed.items():
+        defects.append(f"client {name} has no rendered component: {missing}")
     if world_validity["unsupported_components"]:
         defects.append(f"{world_validity['floating_cells']} floating occupied cells")
     if world_validity["ghost_rate"] != 1.0:
@@ -271,6 +346,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         "occlusion_is_unknown": occlusion_cases == occlusion_unknown,
         "perspective_has_no_board": perspective_cases == perspective_geometry,
         "acceptance_present": accepted > 0,
+        "client_component_coverage": not uncovered_clients and not missed,
     }
     for name, ok in checks.items():
         if not ok:
@@ -285,6 +361,18 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         "splits": list(splits),
         "world_validity": world_validity,
         "coverage": coverage,
+        "client_coverage": {
+            name: {**entry,
+                   "splits": dict(sorted(entry["splits"].items())),
+                   "captures": dict(sorted(entry["captures"].items()))}
+            for name, entry in sorted(client_coverage.items())
+        },
+        "client_coverage_checks": {
+            "expected_clients": sorted(expected_by_client),
+            "uncovered_clients": uncovered_clients,
+            "missing_components": missed,
+        },
+        "component_coverage": component_coverage,
         "axes": axis_table,
         "identifiability": identifiability,
         "holdout": holdout,
@@ -301,8 +389,9 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
 
 def summarize(report, source_report=None, source_receipt=None):
     keys = ("format", "corpus", "cases", "groups", "seed", "splits", "world_validity",
-            "coverage", "axes", "identifiability", "holdout", "checks", "defects",
-            "verdict", "accepted_cases", "policy")
+            "coverage", "client_coverage", "client_coverage_checks", "component_coverage",
+            "axes", "identifiability", "holdout", "checks", "defects", "verdict",
+            "accepted_cases", "policy")
     summary = {key: report[key] for key in keys}
     summary["source_report"] = Path(source_report).as_posix() if source_report else None
     summary["source_receipt"] = Path(source_receipt).as_posix() if source_receipt else None
