@@ -1,12 +1,14 @@
 # Corpus v4: screenshots first, effects second
 
-Status: **implemented and gated, 2026-11-19.** This page declares what corpus v4 is for and what
+Status: **implemented and gated, 2026-11-20.** This page declares what corpus v4 is for and what
 it contains. It does not change the v3 corpus, any receipt, or any gate. v4 is a separate,
 additive path: `clients_v4.py`, `render_v4.py` and `m2_stream_v4.py`; the v3 sampler and every v3
 receipt stay byte-identical. The measured gate is recorded in section 8: `1,728` cases,
 `corpus-valid`, `0` defects, under the declared bounded job. A separate 500-case visual audit
 adds the per-image usability contract (text, panel geometry, piece/ghost contrast, floating-piece
-separation).
+separation). Renderer-declared capture effects are also measured per dimension in
+`docs/corpus-v4-render-effects.md`; they remain a secondary layer, but no declared filter or
+transform is left silently unexercised.
 
 ## 1. What the v3 contact sheets actually show
 
@@ -27,8 +29,10 @@ The review instrument `scripts/preview_corpus.py` renders real v3 captures for a
   like different clients.
 - **Occupancy is not balanced.** The preview happened to draw empty and sparse boards first; the
   archetype cycle does not guarantee a useful mix of stack heights.
-- **The secondary effects are already there.** Blur, noise, JPEG, perspective, rotation, crop,
-  scanlines, grain and bloom exist. They are not the missing ingredient.
+- **The secondary effects are already there.** Bloom, aberration, scanlines, vignette, grain,
+  blur, noise, JPEG, rotation, crop and perspective exist. They are not the missing ingredient,
+  but the declared filters are now measured rather than assumed: the baseline exercises all five
+  filters, all capture transforms and all three resample directions.
 
 ## 2. What the clients actually look like
 
@@ -111,10 +115,12 @@ at readable sizes, never over the board. Mobile has a touch pad; console has pla
 panels; stream has webcam/chat/ad boxes; accessibility uses larger type and no effects. A logo bar
 is optional.
 
-**Effects.** Scanlines, bloom, vignette, grain, blur, noise, JPEG, rotation, crop and perspective
-are applied **after** labels, as a final capture layer. Rotation transforms the lattice; crop
-transforms the lattice; perspective has no affine board, so every cell is unknown geometry.
-These are deliberately secondary: none of them can make a generic layout look like a real client.
+**Effects.** Bloom, aberration, scanlines, vignette and grain are applied **after** labels, as a
+final capture layer; so are blur, noise, JPEG, rotation, crop and the final capture resample.
+Rotation transforms the lattice; crop transforms the lattice; perspective has no affine board, so
+every cell is unknown geometry. The declared filter gates and transform fields are read from
+`render_v4` by `src/tetris_vision/render_effects_v4.py`. These are deliberately secondary: none
+of them can make a generic layout look like a real client.
 
 ## 6. Composition and the measuring stick
 
@@ -144,10 +150,13 @@ These are deliberately secondary: none of them can make a generic layout look li
   the playable well.
 - **Coverage gate.** `corpus_audit_v4.py` accumulates the rendered component evidence per
   client while it streams the full corpus. It fails if a client has no case or if any component
-  its renderer declares never appears. `scripts/client_coverage_v4.py` joins that evidence to
-  the matrix and writes `docs/corpus-v4-client-coverage.json` / `.md` with case counts, component
-  counts, viewport classes and the per-client review-sheet path. The report is covered only
-  when every matrix client has cases, every declared component has evidence and every sheet
+  its renderer declares never appears. The same pass feeds `EffectCoverage`, which fails if any
+  renderer-declared effect filter, capture transform, resample direction, piece style or ghost
+  style loses all exercising cases. `scripts/client_coverage_v4.py` joins that evidence to the
+  matrix and writes `docs/corpus-v4-client-coverage.json` / `.md`; `scripts/render_effects_report_v4.py`
+  writes the per-dimension report with counts, sampled values and explicit out-of-scope reasons.
+  The reports are covered only when every matrix client has cases, every declared component has
+  evidence, every declared render effect is exercised or explicitly out of scope, and every sheet
   exists.
 - **Committed screenshots.** `docs/corpus-v4-review/` holds one contact sheet per client
   (20 sheets), grouped by split and generated from four native corpus cases with the committed
@@ -180,6 +189,10 @@ v4 is not used until all of these are measured:
 5. `tests/test_clients_v4.py` pins the 14/3/3 split, unique names, palette identifiability, the
    smallest-cell client, queue/hold rules and layout-family ownership.
 6. The v3 pin still verifies, or is re-issued with identical facts if a shared source moved.
+7. `EffectCoverage` reports no missing renderer-declared dimension, and
+   `docs/corpus-v4-render-effects.md` records every dimension's case count, sampled values and
+   every out-of-scope reason; the audit and its tests fail if a declared filter, transform or
+   style loses coverage.
 
 ## 8. Measured gates (2026-11-19)
 
@@ -238,7 +251,22 @@ v4 is not used until all of these are measured:
   unchanged v3 drift pin with its `72`-case probe. The full corpus run also re-checks world
   support at every case, not only the regression case.
 
-## 9. What is deliberately deferred
+## 9. Forward compute and generation decision (adopted, 2026-11-20)
+
+- **Corpus generation is CPU-only and deterministic.** The renderer is a Pillow pipeline and the
+  sampler consumes seeds and worlds; no corpus case imports CUDA or checks for a GPU. Corpus
+  generation, the audit, the visual gate and the screenshot instrument therefore cannot be
+  blocked by GPU availability.
+- **The experiment parameters are fixed with the baseline.** Seed `20261119`, `192` groups per
+  split, views `0/1/2`, training/development/audit split, capture classes `384/512/640/960`, the
+  renderer-derived effect values, and three sparse variants that reuse existing cases. The
+  measured report prints each value beside its per-dimension count.
+- **CUDA is the forward training-throughput device.** Same-device comparison remains the claim
+  basis until EXP-017 supplies a measured offset; EXP-017 is optional evidence and not a corpus
+  gate. The `0 -> 2.5` pricing curve (EXP-016) is likewise approved and non-blocking. The corpus
+  is not waiting on either experiment.
+
+## 10. What is deliberately deferred
 
 - Exact replication of any commercial client's assets, logos or typography.
 - Real screenshots as training labels. They remain unsupervised/review only.

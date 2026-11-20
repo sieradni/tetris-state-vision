@@ -26,6 +26,7 @@ from tetris_vision.client_matrix_v4 import (  # noqa: E402
 from tetris_vision.clients_v4 import (  # noqa: E402
     ALL_CLIENTS_V4, HELD_OUT_LAYOUTS, ink_aliases_v4, split_clients_v4,
 )
+from tetris_vision.render_effects_v4 import EffectCoverage  # noqa: E402
 from tetris_vision.corpus_validity import (  # noqa: E402
     bag_prefix_valid, ghost_is_hard_drop, support_stats,
 )
@@ -35,11 +36,12 @@ from tetris_vision.shapes import rotated_shape  # noqa: E402
 CELL_BANDS = ((0, 10), (10, 16), (16, 28), (28, 64))
 AXIS_MINIMUMS = {
     "clients": 20, "ui": 10, "piece": 6, "ghost": 4, "grid": 3, "frame": 4,
-    "panel": 4, "font": 3, "background": 5, "effects": 3, "stats": 4,
+    "panel": 4, "font": 3, "background": 5, "effects": 5, "stats": 4,
     "queue_count": 3, "hold": 2, "touch": 1, "webcam": 1, "chat": 1,
     "ad": 1, "garbage": 1, "players": 2, "capture_side": 4, "cell_band": 3,
     "aspect": 2, "archetype": 10, "decision": 2, "perspective": 1,
-    "rotation": 1, "blur": 1, "jpeg": 1, "noise": 1, "occlusion": 1,
+    "rotation": 1, "blur": 1, "jpeg": 1, "noise": 1, "crop": 1,
+    "resample": 3, "occlusion": 1,
 }
 
 
@@ -129,6 +131,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
     client_coverage = {}
     component_coverage = {component: 0 for component in COMPONENTS}
     expected_by_client = expected_component_map()
+    effect_coverage = EffectCoverage()
 
     # Cases are streamed, not retained: a 1,728-case audit that keeps every rendered image
     # exceeds a 1 GiB job cap for no reason. The full report keeps only the small rows.
@@ -136,6 +139,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         cases_count += 1
         record, state, appearance = case.record, case.frame.state, case.record["appearance"]
         world = record["world"]
+        effect_coverage.add(appearance)
         client = next(item for item in ALL_CLIENTS_V4 if item.name == record["client"])
         aliases = set(ink_aliases_v4(client))
         locked = tuple(tuple(row) for row in world["locked"])
@@ -175,7 +179,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         if appearance["cells_occluded"] > 0:
             occlusion_cases += 1
             occlusion_unknown += int(appearance["occupancy_unknown"] > 0)
-        if client.perspective:
+        if appearance["perspective"]:
             perspective_cases += 1
             perspective_geometry += int(state.board is None)
         accepted += int(state.decision == "accepted")
@@ -226,6 +230,8 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         axes["blur"].add(bool(appearance["blur"]))
         axes["jpeg"].add(bool(appearance["jpeg"]))
         axes["noise"].add(bool(appearance["noise"]))
+        axes["crop"].add(bool(appearance["crop"]))
+        axes["resample"].add(appearance["resample"])
         axes["occlusion"].add(appearance["cells_occluded"] > 0)
 
         world_rows.append({
@@ -258,6 +264,8 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
     coverage["blur"] = sorted(bool(value) for value in axes["blur"])
     coverage["jpeg"] = sorted(bool(value) for value in axes["jpeg"])
     coverage["noise"] = sorted(bool(value) for value in axes["noise"])
+    coverage["crop"] = sorted(bool(value) for value in axes["crop"])
+    coverage["resample"] = sorted(axes["resample"])
     coverage["occlusion"] = sorted(bool(value) for value in axes["occlusion"])
     coverage["stats"] = [list(value) for value in coverage["stats"]]
     coverage["split_clients"] = {
@@ -293,6 +301,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         "audit_ui": sorted({client.ui for client in split_clients_v4("audit")}),
         "held_out_layouts": sorted(HELD_OUT_LAYOUTS),
     }
+    effect_report = effect_coverage.report()
     axis_table = {key: {"minimum": minimum, "achieved": len(coverage[key])}
                   for key, minimum in AXIS_MINIMUMS.items()}
     uncovered_clients = sorted(set(expected_by_client) - set(client_coverage))
@@ -317,6 +326,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
     for key, row in axis_table.items():
         if row["achieved"] < row["minimum"]:
             defects.append(f"{key} reaches {row['achieved']} of {row['minimum']} values")
+    defects.extend(effect_report["defects"])
     if violations:
         defects.append(f"{len(violations)} aliased types were labelled known")
     training_ui = set(holdout["training_ui"])
@@ -347,6 +357,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         "perspective_has_no_board": perspective_cases == perspective_geometry,
         "acceptance_present": accepted > 0,
         "client_component_coverage": not uncovered_clients and not missed,
+        "render_effect_coverage": effect_report["checks"]["declared_dimensions_covered"],
     }
     for name, ok in checks.items():
         if not ok:
@@ -361,6 +372,7 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         "splits": list(splits),
         "world_validity": world_validity,
         "coverage": coverage,
+        "render_effects": effect_report,
         "client_coverage": {
             name: {**entry,
                    "splits": dict(sorted(entry["splits"].items())),
@@ -383,15 +395,16 @@ def audit_v4(seed: int, groups: int, splits=("training", "development", "audit")
         "labels": label_rows,
         "samples": world_rows,
         "policy": ("v4: structural client UI families, piece/ghost/board rendering, "
-                   "per-cell identifiability; effects are a secondary capture layer."),
+                   "per-cell identifiability, and renderer-declared capture-effect coverage; "
+                   "effects remain a secondary capture layer."),
     }
 
 
 def summarize(report, source_report=None, source_receipt=None):
     keys = ("format", "corpus", "cases", "groups", "seed", "splits", "world_validity",
             "coverage", "client_coverage", "client_coverage_checks", "component_coverage",
-            "axes", "identifiability", "holdout", "checks", "defects", "verdict",
-            "accepted_cases", "policy")
+            "axes", "render_effects", "identifiability", "holdout", "checks", "defects",
+            "verdict", "accepted_cases", "policy")
     summary = {key: report[key] for key in keys}
     summary["source_report"] = Path(source_report).as_posix() if source_report else None
     summary["source_receipt"] = Path(source_receipt).as_posix() if source_receipt else None

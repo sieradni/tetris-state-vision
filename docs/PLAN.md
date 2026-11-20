@@ -63,9 +63,10 @@ Each step is one question. Do not start a step's spend before its predecessor's 
 - **1b** corpus v4: continuous photometric axes, at least `20,000` training cases and `20`
   appearance families, still procedural, still `corpus-valid`. The screenshot-first **small
   baseline** is implemented and gated separately in [CORPUS_V4_DESIGN.md](CORPUS_V4_DESIGN.md):
-  `20` clients, `10` UI families, a fixed `500`-case evaluation slice and a green `432`-case
-  audit. It is the measuring stick, not the `20,000`-case training scale-up; that scale-up remains
-  deferred and is not claimed by the baseline gate.
+  `20` clients, `10` UI families, a fixed `500`-case evaluation slice, a green `1,728`-case
+  audit, and a renderer-derived per-dimension effect report. It is the measuring stick, not the
+  `20,000`-case training scale-up; that scale-up remains deferred and is not claimed by the
+  baseline gate.
 - **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
   self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
   `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the
@@ -84,11 +85,14 @@ Each step is one question. Do not start a step's spend before its predecessor's 
 - **4a/4b** the release measurement, or the coverage product and the measured wall.
 
 Steps 1 and 2 are **not** blocked on the owner: their partial goals are ordinary work under the
-existing cards and gates. The open owner decisions - corpus-v4 admission, the `0 -> 2.5`-cell
-pricing curve and the three-seed GPU re-baseline - are collected with their asks, consequences and
-pre-registered cards in [OWNER_DECISIONS.md](OWNER_DECISIONS.md); this page states the sequencing,
-that page states the decision. The ceiling below prices the first half of the second question and
-is why the plan can say what it says.
+existing cards and gates. The owner decisions - corpus-v4 admission, the `0 -> 2.5`-cell pricing
+curve and the three-seed GPU re-baseline - are approved, with D2/D3 explicitly non-blocking, and
+are collected with their asks, consequences and pre-registered cards in
+[OWNER_DECISIONS.md](OWNER_DECISIONS.md); this page states the sequencing, that page states the
+decision. The forward compute decision is recorded there and in the v4 effect report: corpus
+generation is CPU-only and GPU-independent, CUDA is the training-throughput device, and EXP-017
+is optional basis evidence. The ceiling below prices the first half of the second question and is
+why the plan can say what it says.
 
 ## 3. The deciding measurement, and what it says
 

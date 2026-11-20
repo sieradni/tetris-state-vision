@@ -5,10 +5,12 @@ four native-resolution corpus cases for that client, selected through the commit
 with seed `20261119`. The captions record the UI family, archetype, piece style, ghost style,
 effective cell size, canvas, decision, occlusion/type-unknown counts and occupied cells.
 
-The 20 sheets are the visual companion to the measured report in
-`docs/corpus-v4-client-coverage.md`. Every page uses the same unmodified renderer as the corpus
-gate: the board, locked pieces, active floating piece, active shadow, ghost (where the client
-declares one), panels, touch controls and stream chrome are visible in the native frames.
+The 20 sheets are the visual companion to the measured reports in
+`docs/corpus-v4-client-coverage.md` and `docs/corpus-v4-render-effects.md`. Every page uses the
+same unmodified renderer as the corpus gate: the board, locked pieces, active floating piece,
+active shadow, ghost (where the client declares one), panels, touch controls and stream chrome
+are visible in the native frames. `effect-variants.png` shows the three sparse parameter variants
+(`aberration`, `vignette` and `crop`) on their existing cases; they add no cases or clients.
 `console_green_v4` declares `ghost="none"` and no hold panel, so those two elements are absent
 there by design; its sheet still shows the board, perspective, active piece and shadow.
 
@@ -24,6 +26,7 @@ python scripts/run_bounded.py --memory-mib 1024 --wall-seconds 300 --work-items 
   --output runs/corpus-preview-v4-rN --per-client 4
 ```
 
-Copy the `training-*`, `development-*` and `audit-*` per-client pages (not the raw frames or
-overview pages) into this directory. The committed coverage report links each page to its
-client and records the audit case count and component evidence.
+Copy the `training-*`, `development-*` and `audit-*` per-client pages plus `effect-variants.png`
+(not the raw frames or split overview pages) into this directory. The committed coverage reports
+link each page to its client and record the audit case count, component evidence and effect
+dimension counts.

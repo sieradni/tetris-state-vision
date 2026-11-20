@@ -1488,12 +1488,15 @@ def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
 
     text_runs = tuple(_TEXT_CAPTURE or ())
     _TEXT_CAPTURE = None
+    source_canvas = list(image.size)
     scale = client.capture / max(1, max(image.size))
     if abs(scale - 1.0) > 1e-9:
         image = image.resize((max(1, int(round(image.width * scale))),
                               max(1, int(round(image.height * scale)))),
                              Image.Resampling.LANCZOS)
         final_lattice = final_lattice.transformed(scale, scale)
+    resample = ("downsample" if scale < 1.0 - 1e-9 else
+                "upsample" if scale > 1.0 + 1e-9 else "identity")
 
     unknown_alias = unknown_type_cover = unknown_cover = unknown_geometry = 0
     rows = []
@@ -1583,12 +1586,14 @@ def render_case_v4(world, client: ClientV4, seed: int) -> RenderedV4:
         "hold": client.hold, "stats": list(client.stats), "touch": client.touch,
         "webcam": client.webcam, "chat": client.chat, "ad": client.ad,
         "garbage": client.garbage, "players": client.players,
-        "rotation": client.rotate, "aspect": client.aspect,
+        "rotation": client.rotate, "rotate": client.rotate, "aspect": client.aspect,
         "perspective": client.perspective, "blur": client.blur, "noise": client.noise,
         "jpeg": client.jpeg, "crop": client.crop,
         "source_cell": client.cell, "effective_cell": client.cell * scale,
         "canvas": list(image.size), "capture": client.capture,
-        "text_scale": scale, "text_runs": [dict(run) for run in text_runs],
+        "source_canvas": source_canvas, "resample": resample,
+        "resample_scale": scale, "text_scale": scale,
+        "text_runs": [dict(run) for run in text_runs],
         "layout": {
             "canvas": list(layout.canvas), "board": list(layout.board),
             "lattice": {"origin": list(layout.lattice.origin),

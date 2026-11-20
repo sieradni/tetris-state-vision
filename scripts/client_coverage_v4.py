@@ -128,8 +128,17 @@ def build_report(summary: dict, *, summary_path: Path | None = None,
     uncovered_components = [row["component"] for row in component_rows
                             if not row["absent_by_design"] and not row["covered"]]
     missing_sheets = [row["review_sheet"] for row in rows if not row["review_sheet_present"]]
+    render_effects = summary.get("render_effects") or {}
+    effect_dimensions = render_effects.get("dimensions") or []
+    effect_out_of_scope = render_effects.get("out_of_scope") or []
+    effect_defects = render_effects.get("defects") or []
+    effect_covered = bool(render_effects) and bool(
+        (render_effects.get("checks") or {}).get("declared_dimensions_covered")) \
+        and not effect_defects
+    uncovered_effects = [row.get("id") for row in effect_dimensions
+                         if row.get("status") != "covered"]
     verdict = ("covered" if not uncovered_clients and not uncovered_components
-               and not missing_sheets else "uncovered")
+               and not missing_sheets and effect_covered else "uncovered")
     report = {
         "format": "client-coverage-v4/1",
         "corpus": "v4",
@@ -142,6 +151,12 @@ def build_report(summary: dict, *, summary_path: Path | None = None,
         "clients": rows,
         "components": component_rows,
         "component_order": list(COMPONENTS),
+        "render_effects": render_effects,
+        "effect_dimensions": effect_dimensions,
+        "effect_out_of_scope": effect_out_of_scope,
+        "effect_defects": effect_defects,
+        "uncovered_effects": uncovered_effects,
+        "effect_coverage": effect_covered,
         "viewports": viewport_rows,
         "uncovered_clients": uncovered_clients,
         "uncovered_components": uncovered_components,
@@ -154,6 +169,9 @@ def build_report(summary: dict, *, summary_path: Path | None = None,
                           "design rather than an unexercised matrix requirement."),
             "shadow": ("active_shadow is the halo/shadow drawn behind every active mino; "
                        "ghost_shadow is the separate shadow-style ghost."),
+            "effects": ("Render-effect dimensions are derived from render_v4's effect gates and "
+                        "capture-transform fields by src/tetris_vision/render_effects_v4.py; "
+                        "out-of-scope rows carry their reason."),
             "screenshot_command": (
                 "python scripts/preview_corpus_v4.py --output runs/corpus-preview-v4-rN "
                 "--per-client 4 (inside run_bounded.py); copy the training/development/audit "
@@ -207,6 +225,24 @@ def render_markdown(report: dict) -> str:
                      f"{row['clients_observed']} | {row['cases']} | {status} |")
     lines += [
         "",
+        "## Render-effect coverage",
+        "",
+        "| dimension | kind | cases | values | status |",
+        "|---|---|---|---|---|",
+    ]
+    for row in report.get("effect_dimensions") or []:
+        values = ", ".join(row.get("values") or []) or "-"
+        lines.append(f"| `{row.get('id')}` | {row.get('kind')} | {row.get('cases', 0)} | "
+                     f"{values} | {row.get('status', 'missing')} |")
+    lines += [
+        "",
+        "| out of scope | reason |",
+        "|---|---|",
+    ]
+    for row in report.get("effect_out_of_scope") or []:
+        lines.append(f"| `{row.get('id')}` | {row.get('reason')} |")
+    lines += [
+        "",
         "## Viewport classes",
         "",
         "| capture | clients | cases | UI families | status |",
@@ -222,8 +258,13 @@ def render_markdown(report: dict) -> str:
         "",
         f"- Occlusion: {report['notes']['occlusion']}",
         f"- Shadow: {report['notes']['shadow']}",
+        f"- Effects: {report['notes']['effects']}",
+        f"- Effect coverage: {'covered' if report.get('effect_coverage') else 'MISSING'} "
+        f"({len(report.get('effect_dimensions') or [])} dimensions, "
+        f"{len(report.get('effect_out_of_scope') or [])} out of scope)",
         f"- Uncovered clients: {', '.join(report['uncovered_clients']) or 'none'}",
         f"- Uncovered components: {', '.join(report['uncovered_components']) or 'none'}",
+        f"- Uncovered effects: {', '.join(report.get('uncovered_effects') or []) or 'none'}",
         f"- Missing screenshot sheets: {', '.join(report['missing_review_sheets']) or 'none'}",
         "",
     ]
@@ -252,6 +293,8 @@ def main() -> None:
         "uncovered_clients": report["uncovered_clients"],
         "uncovered_components": report["uncovered_components"],
         "missing_review_sheets": len(report["missing_review_sheets"]),
+        "effect_coverage": report["effect_coverage"],
+        "uncovered_effects": report["uncovered_effects"],
         "json": str(args.json_output),
         "markdown": str(args.markdown_output),
     }, indent=2))

@@ -27,7 +27,7 @@ from probe_model import require_bounded_job  # noqa: E402
 from tetris_vision.clients_v4 import split_clients_v4, sample_client_v4  # noqa: E402
 from tetris_vision.holdout import local_group, split_groups  # noqa: E402
 from tetris_vision.render_compare import board_corners  # noqa: E402
-from m2_stream_v4 import sample_case_v4  # noqa: E402
+from m2_stream_v4 import EFFECT_VARIANTS, sample_case_v4  # noqa: E402
 
 P1_SEED = 20261119
 GROUPS = 192
@@ -167,8 +167,47 @@ def main():
               overview_tiles, overview)
         pages.append(overview.name)
 
+    # One review page for the sparse effect variants.  These are existing cases with a
+    # declared parameter override, not additional corpus cases; the page makes the missing
+    # filter/crop evidence visible to a reviewer without digging through the client sheets.
+    variant_tiles = []
+    variant_rows = []
+    for variant_split, group, view, client_name, overrides in EFFECT_VARIANTS:
+        case = sample_case_v4(group, view, variant_split, P1_SEED)
+        record = case.record
+        sample_id = record["sample_id"]
+        frame_path = image_root / f"{sample_id}.png"
+        case.frame.image.save(frame_path)
+        lattice = case.frame.state.board.lattice if case.frame.state.board else None
+        crop_path = None
+        if lattice is not None:
+            crop_path = crop_root / f"{sample_id}.png"
+            case.frame.image.crop(_board_box(lattice, case.frame.image.size)).save(crop_path)
+        appearance = record.get("appearance") or {}
+        variant_tiles.append({
+            "path": frame_path,
+            "caption": f"{client_name} | group {group} v{view} | {variant_split}",
+            "detail": (f"override {overrides} | effects {appearance.get('effects')} | "
+                       f"crop {appearance.get('crop')} | resample {appearance.get('resample')}"),
+            "facts": (f"canvas {appearance.get('canvas')} | {record.get('decision')} | "
+                      f"cell {appearance.get('effective_cell', 0):.1f}px | "
+                      f"occupied {_occupied(record)}"),
+        })
+        variant_rows.append({
+            "split": variant_split, "group_index": group, "view": view,
+            "client": client_name, "overrides": overrides,
+            "sample_id": sample_id, "effects": appearance.get("effects"),
+            "crop": appearance.get("crop"), "resample": appearance.get("resample"),
+        })
+    variant_page = args.output / "effect-variants.png"
+    _page("corpus v4: declared effect variants",
+          f"{len(variant_tiles)} existing cases with a sparse parameter override",
+          variant_tiles, variant_page)
+    pages.append(variant_page.name)
+
     index = {"format": "corpus-preview-v4/1", "status": "review-only",
              "seed": P1_SEED, "splits": splits, "cases": len(rows), "pages": pages,
+             "variant_rows": variant_rows,
              "scope": ("Human plausibility review of generated v4 captures. No accuracy metric, "
                        "no training admission, no inference path."),
              "elapsed_seconds": round(time.monotonic() - started, 3),
@@ -190,6 +229,12 @@ def main():
                      f"{row['ghost']} | {row['cell_px']} | {row['decision']} | "
                      f"{row['occupancy_unknown']} | {row['type_unknown_alias'] + row['type_unknown_cover']} | "
                      f"{row['occupied_cells']} |")
+    lines += ["", "## effect variants", "",
+              "| sample_id | client | overrides | effects | crop | resample |",
+              "|---|---|---|---|---|---|"]
+    for row in variant_rows:
+        lines.append(f"| `{row['sample_id']}` | {row['client']} | {row['overrides']} | "
+                     f"{row['effects']} | {row['crop']} | {row['resample']} |")
     (args.output / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"cases": len(rows), "pages": pages,
                       "elapsed_seconds": index["elapsed_seconds"],

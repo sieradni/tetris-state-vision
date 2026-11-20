@@ -18,7 +18,21 @@ from client_coverage_v4 import build_report, render_markdown  # noqa: E402
 
 
 def _synthetic_summary():
-    summary = {"client_coverage": {}}
+    summary = {
+        "client_coverage": {},
+        "render_effects": {
+            "dimensions": [
+                {"id": "effect.bloom", "kind": "capture-filter", "cases": 2,
+                 "values": ["bloom"], "status": "covered"},
+            ],
+            "out_of_scope": [
+                {"id": "fixed.occlusion", "kind": "absent-by-design",
+                 "reason": "no released overlay"},
+            ],
+            "checks": {"declared_dimensions_covered": True},
+            "defects": [],
+        },
+    }
     for row in client_matrix():
         expected = expected_component_map()[row["name"]]
         summary["client_coverage"][row["name"]] = {
@@ -73,6 +87,8 @@ class CoverageReportTests(unittest.TestCase):
         self.assertEqual(report["verdict"], "covered")
         self.assertEqual(report["uncovered_clients"], [])
         self.assertEqual(report["uncovered_components"], [])
+        self.assertTrue(report["effect_coverage"])
+        self.assertEqual(report["uncovered_effects"], [])
         self.assertTrue(all(row["review_sheet_present"] for row in report["clients"]))
         self.assertTrue(all(row["covered"] for row in report["viewports"]))
         occlusion = next(row for row in report["components"]
@@ -82,6 +98,8 @@ class CoverageReportTests(unittest.TestCase):
         markdown = render_markdown(report)
         self.assertIn("Verdict: **covered**", markdown)
         self.assertIn("`console_green_v4`", markdown)
+        self.assertIn("Render-effect coverage", markdown)
+        self.assertIn("`effect.bloom`", markdown)
 
     def test_missing_declared_component_breaks_coverage(self):
         summary = copy.deepcopy(_synthetic_summary())
@@ -99,6 +117,16 @@ class CoverageReportTests(unittest.TestCase):
         report = build_report(summary)
         self.assertEqual(report["verdict"], "uncovered")
         self.assertIn("stream_dark_v4", report["uncovered_clients"])
+
+    def test_missing_effect_coverage_breaks_coverage(self):
+        summary = copy.deepcopy(_synthetic_summary())
+        summary["render_effects"]["dimensions"][0]["status"] = "missing"
+        summary["render_effects"]["checks"]["declared_dimensions_covered"] = False
+        summary["render_effects"]["defects"] = ["effect.bloom has no exercising case"]
+        report = build_report(summary)
+        self.assertEqual(report["verdict"], "uncovered")
+        self.assertFalse(report["effect_coverage"])
+        self.assertEqual(report["uncovered_effects"], ["effect.bloom"])
 
 
 if __name__ == "__main__":

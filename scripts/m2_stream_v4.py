@@ -6,7 +6,7 @@ receipts.  Splits use the declared ``holdout-v1`` policy, so groups and archetyp
 across training, development and audit; the *clients* are additionally split by unseen UI family.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import struct
 from collections import Counter
@@ -33,6 +33,16 @@ _WEIGHTS = {
     "four_wide": 8, "parity": 6, "cheese": 8, "garbage": 6, "combo": 6,
     "overhang": 5, "tspin": 4, "messy": 4,
 }
+
+# Sparse, declared parameter variants for effects that no client configuration otherwise emits.
+# They reuse existing cases rather than adding clients or bulk cases: one case for each missing
+# declared filter and one for crop.  The key is (split, group_index, view, client); a variant keeps
+# the client identity and the world seed, so only the capture layer changes.
+EFFECT_VARIANTS = (
+    ("training", 3, 0, "custom_glass_v4", {"effects": ("aberration",)}),
+    ("training", 10, 0, "minimal_light_v4", {"effects": ("vignette",)}),
+    ("training", 1, 1, "minimal_light_v4", {"crop": True}),
+)
 
 
 @dataclass
@@ -76,6 +86,23 @@ def _archetype(split: str, group_index: int, view: int) -> str:
     return pool[-1]
 
 
+def _effect_variant(client, group_index, view, split):
+    """Apply at most one declared effect-parameter variant to an existing case."""
+    for variant_split, variant_group, variant_view, client_name, overrides in EFFECT_VARIANTS:
+        if (split, group_index, view, client.name) != (
+                variant_split, variant_group, variant_view, client_name):
+            continue
+        changed = replace(client, **overrides)
+        public = {
+            "split": split, "group_index": group_index, "view": view,
+            "client": client.name,
+            "overrides": {key: list(value) if isinstance(value, tuple) else value
+                          for key, value in overrides.items()},
+        }
+        return changed, public
+    return client, None
+
+
 def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT):
     if (type(group_index) is not int or not 0 <= group_index < 4096 or
             type(view) is not int or view not in (0, 1, 2)):
@@ -90,6 +117,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT):
     index = local_group(split, group_index)
     scene_seed = seed + group_index + SPLIT_OFFSET[split]
     client = sample_client_v4(index, view, split)
+    client, effect_variant = _effect_variant(client, group_index, view, split)
     archetype = _archetype(split, index, view)
     base_world_seed = scene_seed * 3 + view + len(archetype)
     world, world_seed, world_attempt = _simulate_supported(
@@ -107,6 +135,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT):
         "world_seed": world_seed, "world_attempt": world_attempt,
         "client": client.name, "client_family": client.family, "held_out": client.held_out,
         "ui": client.ui, "archetype": archetype, "queue_length": client.queue_count,
+        "effect_variant": effect_variant,
         "decision": state.decision,
         "world": {
             "locked": [list(row) for row in world.locked],

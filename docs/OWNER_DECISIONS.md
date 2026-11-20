@@ -1,9 +1,12 @@
 # Owner decisions: the three open basis changes
 
-Status: **owner packet, 2026-11-19; D1-D3 approved (section 8).** Docs-only. This page states,
-for each question, the exact ask, what either answer authorizes, what happens to receipts already
-published, and a pre-registered card. The owner approved all three on 2026-11-19 but explicitly
-made D2/D3 non-blocking; approval is not a receipt, and no EXP-016/EXP-017 run exists.
+Status: **owner packet, 2026-11-19; D1-D3 approved (section 8); forward compute policy adopted
+2026-11-20.** Docs-only. This page states, for each question, the exact ask, what either answer
+authorizes, what happens to receipts already published, and a pre-registered card. The owner
+approved all three on 2026-11-19 and explicitly made D2/D3 non-blocking. The forward compute
+decision is now recorded in section 9: corpus generation is CPU-only and GPU-independent, CUDA
+is the forward training-throughput device, and EXP-017 is optional basis evidence rather than a
+corpus or training blocker. Approval is not a receipt; no EXP-016/EXP-017 run exists.
 
 The three are grouped here for one reason. Each is not an ordinary experiment but a change to a
 **measurement basis** — the population a model is trained on, the ruler a verdict is judged
@@ -444,8 +447,28 @@ EXP-016/EXP-017 receipt exists.
 |---|---|---|
 | **D1** | Yes | The small-baseline v4 path is admitted as an additive population and measuring stick. Its gate is `432` cases, `corpus-valid`, `0` defects, `98.0` s, `113,569,792` B peak; see [CORPUS_V4_DESIGN.md](CORPUS_V4_DESIGN.md) section 8. This is not the `20,000`-case EXP-015 scale-up, which remains deferred. The v3 corpus and pin are unchanged. |
 | **D2** | Yes, approved | The read-only displacement curve is authorized but not run. `0.25` / `0.10` remain the bars; any re-pricing is a new owner decision. |
-| **D3** | Yes, approved | The three-seed CPU/CUDA block is authorized but not run. CUDA remains throughput-only until its receipt lands; no default changes. |
+| **D3** | Yes, approved and moved forward | CUDA is the forward training-throughput device. EXP-017 is optional basis evidence: same-device comparisons stand until it lands, but no corpus gate or training-throughput job waits on it. |
 
 **Sequence.** Corpus first, as directed: D2/D3 are not blockers for the v4 corpus or for measuring
 new work against it. When either is run, its own card supplies the admission, control and receipt
 rules; this response does not relax them.
+
+## 9. Forward compute and generation decision (adopted, 2026-11-20)
+
+This is the decision the v4 reports carry so the GPU/EXP item is no longer read as a pending
+blocker. It changes no threshold, receipt, published number or model result.
+
+- **Corpus generation is CPU-only and deterministic.** `render_v4` is a Pillow pipeline, the
+  sampler consumes seeds and worlds, and no corpus case imports CUDA or checks for a GPU. The
+  audit, visual gate and screenshot instrument therefore run wherever the CPU job runs; GPU
+  availability cannot refuse, delay or reshape the corpus.
+- **The corpus's experiment parameters are fixed with the baseline.** Seed `20261119`, `192`
+  groups per split, views `0/1/2`, the three declared splits, four capture classes, the
+  renderer-derived effect values, and the three sparse effect variants. The measured report
+  `docs/corpus-v4-render-effects.md` prints them beside the per-dimension counts.
+- **CUDA is the forward training-throughput device.** A later training run may use CUDA without
+  waiting for a corpus decision. The existing comparison rule stands: a GPU result is compared
+  with another GPU result at the same thread policy until EXP-017 supplies a measured offset;
+  that is a claim-basis rule, not a gate on running the corpus or generating screenshots.
+- **D2's pricing curve is also non-blocking.** The `0.25` / `0.10` bars remain the bars until a
+  separate owner re-pricing; no corpus gate waits on EXP-016 either.
