@@ -1,5 +1,43 @@
 # Contributor handoff — 2026-11-20
 
+## The admitted population passes its gate: PLAN Step 2 is unblocked (2026-11-20)
+
+- **EXP-015 is `pass`.** The admitted population (`space="v4b"`) passed its gate at clean head
+  `6acd763`: `1,728` cases, `corpus-valid`, `0` defects, all twelve checks true, `561.562` s and
+  `116,740,096` B peak against a `2,048` MiB ceiling (`runs/corpus-v4b-audit-r3-job.json`; committed
+  `docs/corpus-v4b-audit.json` and provenance copy `docs/corpus-v4b-audit-receipt.json`). Admission
+  arithmetic is the committed `docs/corpus-v4b-declaration.json`, measured before the gate by
+  `scripts/v4_declaration.py` with no render and no model. The card is
+  [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) EXP-015; the design is
+  [CORPUS_V4_DESIGN.md](CORPUS_V4_DESIGN.md) section 11, and its section 11.4 records the measured
+  gate.
+- **What the number means.** `20,736` training cases over `20` training-drawable configurations and
+  `14` family names; the continuous axes emit palette jitter `1,728`, gamma `1,322`, contrast
+  `1,266`, capture side `624`, noise `485`, crop fraction `413` and blur `305` distinct-value cases
+  against a declared minimum of `8`; the resolution axis measures `held` with `4 of 4` admitted
+  development clients wholly outside the training band (`11.82-23.15` px, nearest `24.44` px);
+  holdout leakage is empty; `0` floating cells, `0` unsupported components, ghost hard-drop `1.0`,
+  7-bag prefix `1.0`; and `0` aliased-label violations while `15` cells stay type-unknown because a
+  jittered ink collided. A green gate says the population is valid and varied - not that a reader
+  trained on it transfers, which is Step 2's question.
+- **The control holds.** The baseline gate re-ran at the same commit
+  (`runs/corpus-v4-audit-r21-job.json`, `192.046` s, `corpus-valid`, `0` defects). Its only
+  substantive deltas from committed `docs/corpus-v4-audit.json` are `accepted_cases`
+  `1,418 -> 1,417` with `hold` and `stats` coverage one case lower, all from V-225's label
+  correction, plus the three new transform fields reported `population-scoped`. Its `world_validity`
+  block is identical at `59,676` occupied cells, and `tests/test_corpus_drift.py` still verifies the
+  v3 pin and its `72`-case probe.
+- **Three labelled holes are closed** ([BUG_LOG.md](BUG_LOG.md)): **V-225**, a crop that removed a
+  declared panel still labelled it observed (found by adding the component subtraction, fixed in
+  both spaces); **V-226**, the admitted space declared `aberration` and `crop` but drew neither
+  because the sparse variant table was keyed on baseline client names (the first gate refused on
+  exactly those two); **V-227**, `bool(value)` called a neutral `gamma=1.0` an active transform, so a
+  declared axis read as covered by no-ops.
+- **Next step.** PLAN Step 2: pre-register the reader trial as its own card (a reader trained on the
+  admitted population, evaluated on the `500`-case slice and the held-out development clients),
+  entered before its receipt exists. Step 1b's exit is now a measured number rather than a claim, so
+  no further corpus work is admitted ahead of it.
+
 ## Corpus v4 render-effect coverage is finalized (2026-11-20)
 
 - **Full gate.** The declared `192` groups x `3` views x `3` splits = `1,728` v4 cases pass

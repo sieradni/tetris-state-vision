@@ -357,3 +357,31 @@ No model is trained, no accuracy moves, and Step 2 stays barred until EXP-015's 
 exists. A green gate says the population is valid and varied, not that a reader trained on it will
 transfer. The `500`-case evaluation slice, the `20` committed client sheets and the section 6
 gate describe the baseline space and are unchanged.
+
+### 11.4 The gate, measured (2026-11-20)
+
+`docs/corpus-v4b-audit.json` is the admitted population's gate: `1,728` cases, `corpus-valid`, `0`
+defects, all twelve checks true, `561.562` s and `111` MiB peak at clean head `6acd763`
+(`runs/corpus-v4b-audit-r3-job.json`; provenance copy `docs/corpus-v4b-audit-receipt.json`). Its
+control is the baseline gate re-run at head `e90c9ad` (`runs/corpus-v4-audit-r21-job.json`, `192.046`
+s, `corpus-valid`, `0` defects; its summary stays in `runs/` because it names its own report).
+
+The baseline is **not** byte-identical to `docs/corpus-v4-audit.json`, and the difference is the
+whole of the additivity claim rather than a gap in it:
+
+- `accepted_cases` `1,418 -> 1,417`, `component_coverage.hold` `1,453 -> 1,452` and
+  `component_coverage.stats` `1,728 -> 1,727`. The baseline's single `crop` case cuts the hold and
+  stats panels off the right edge, and the section 11.2 rule now degrades both to `unknown`
+  (V-225). The case still renders the same pixels; its labels stop claiming panels it does not
+  show.
+- `transform.gamma`, `transform.contrast` and `transform.crop_fraction` appear as
+  `population-scoped` rows with a reason instead of `absent`: the baseline's clients all set them
+  neutrally, so that space neither gains nor claims coverage of the admitted space's axes (V-227).
+- `world_validity` is identical (`59,676` occupied cells, `1,507` ghosts, `1,728` queues), as are
+  every committed v3 case, the v3 drift pin and every baseline v4 case, which
+  `tests/test_corpus_drift.py` and the control receipt both verify.
+
+One dimension of the admitted space needs a declared case to exist at all: no client in either pool
+emits `aberration`, and only an edge crop generates the boolean `crop`. Both are carried by the
+admitted space's own slot-keyed variant table (`scripts/m2_stream_v4.py` `EFFECT_VARIANTS_V4B`); the
+baseline's names it kept (V-226).

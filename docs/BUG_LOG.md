@@ -4552,3 +4552,65 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   its per-case answer, escaped and fidelity readings are identical to the first launch's log lines.
 - Green run: `tests/test_stronger_escape.py`, 11 tests OK; `runs/exp011-r2-job.json` `passed` is the
   run the EXP-011 receipt reports.
+
+## V-225 — CLOSED: a crop that removed a declared panel still labelled it observed
+
+- Symptom: the baseline v4 space's single `crop=True` case (`training` group `1`, view `1`,
+  `minimal_light_v4`) trims the right edge, which removes the hold panel and the stats panel. Its
+  record still carried `hold.state` as observed with slot contents and counted the case as accepted,
+  so a label claimed a panel the image does not contain. No instrument looked: the `1,728`-case
+  baseline gate had reported `corpus-valid` since it was first run.
+- Root cause: the crop path only handled the queue. It tracked the next-panel prefix (`cropped`, all
+  slots `unknown`, `needs_review`) but assumed the hold panel and the right-side chrome were inside
+  the image, because `hold.state` is derived from the board rather than from the crop rectangle.
+  "Unknown is not empty" was applied to occlusion and to the queue prefix, not to a crop.
+- Detection class: `label-integrity`. Instrument: `render_v4._cropped_components` computes each
+  case's surviving rectangle and names the declared panels it removes; the meta carries them as
+  `cropped_components`; the audit subtracts a removed component from coverage instead of counting
+  it as appearing, and `accepted_cases` excludes a case whose labels degrade. Pinned by
+  `tests/test_v4b_population.py::LabelIntegrityTests` and the render tests.
+- Fix and green run: a removed hold panel becomes `unknown` / `cropped` (`end_observed=False`),
+  removed stats/logo/player/touch chrome is dropped from component coverage, and the queue path is
+  unchanged. Both spaces share the rule, so the baseline lost exactly one accepted case and one
+  `hold` and one `stats` appearance: `runs/corpus-v4-audit-r21.json` `corpus-valid` with `0` defects,
+  `accepted_cases` `1,417`. No pixel changed: the control's `world_validity` block is identical
+  (`59,676` occupied cells, `1,507` ghosts, `1,728` queues). The admitted space's gate
+  `runs/corpus-v4b-audit-r3.json` reports the same rule at `1,302` accepted of `1,728`.
+
+## V-226 — CLOSED: two declared dimensions had no exercising case in the admitted space
+
+- Symptom: the admitted population's first gate (`runs/corpus-v4b-audit-r1.json`) returned
+  `corpus-invalid` with four defects: `effects reaches 4 of 5 values`, `effect.aberration has no
+  exercising case`, `transform.crop has no exercising case`, and `required check failed:
+  render_effect_coverage`. Every other check, including world validity and label integrity, passed.
+- Root cause: the sparse effect-variant table matched on `(split, group, view, client.name)`. The
+  admitted space draws a different client at the same slot, so all three baseline overrides matched
+  nothing. No client in either pool emits `aberration`, and the boolean `crop` exists only as a
+  declared override, so two dimensions the declaration still listed had zero cases. The declaration
+  measured the population's arithmetic and not the gate's case space, so nothing upstream caught it.
+- Detection class: `corpus-admission`. Instrument: the gate's `render_effect_coverage` check, which
+  reports per-dimension `cases` and refuses rather than assuming a declared dimension is exercised.
+- Fix and green run: `scripts/m2_stream_v4.py` selects the variant table by space — the baseline
+  keeps its client-keyed entries, so its pixels and labels are untouched, and
+  `EFFECT_VARIANTS_V4B` keys the admitted space's two entries by slot. Pinned by
+  `tests/test_v4b_population.py::CoverageDeclarationTests`, which requires `effect.aberration` and
+  `transform.crop` to be `covered` on a four-group draw. `runs/corpus-v4b-audit-r3.json`:
+  `corpus-valid`, `0` defects, `aberration` and `crop` one case each.
+
+## V-227 — CLOSED: a neutral gain was counted as an active transform
+
+- Symptom: on the first run that declared `gamma`, `contrast` and `crop_fraction` as render-effect
+  transform dimensions, each was reported covered by all `1,728` cases at the value `1.0` — a
+  dimension "exercised" only by no-ops. That is the same silent-coverage failure V-226 produced from
+  the other direction, and it would have made a real gap unreadable.
+- Root cause: the activation rule fell back to `bool(value)` for any field without an explicit
+  entry. That is right for a flag and for a fraction whose neutral value is `0.0`, and wrong for a
+  gain whose neutral value is `1.0`.
+- Detection class: `test-instrument`. Instrument: explicit `_FIELD_ACTIVE` rules (`gamma` and
+  `contrast` are active only when `!= 1.0`) and a `POPULATION_SCOPED_TRANSFORMS` table that lets a
+  space report a declared axis it does not draw as `population-scoped` with a reason instead of
+  `covered` or `missing`. Pinned by `tests/test_render_effects_v4.py`.
+- Fix and green run: the baseline control `runs/corpus-v4-audit-r21.json` reports `transform.gamma`,
+  `transform.contrast` and `transform.crop_fraction` as `population-scoped` with `0` cases and `0`
+  defects, while the admitted space's gate measures them at `1,322`, `1,266` and `413` distinct-value
+  cases.

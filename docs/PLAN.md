@@ -74,7 +74,10 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   `scripts/v4_declaration.py` reads the arithmetic
   (`docs/corpus-v4b-declaration.json`); EXP-015 in
   [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) is the bounded gate, and its exit is Step 1's exit
-  number. Nothing is trained on it yet.
+  number. **1b's exit is measured (2026-11-20): `pass`** - the gate returned `corpus-valid` with
+  `0` defects at clean head `6acd763` (`runs/corpus-v4b-audit-r3-job.json`, `561.562` s, `1,728`
+  cases), the baseline control returned `corpus-valid` with `0` defects at the same commit, and the
+  resolution axis measures `held`. Nothing is trained on it yet; Step 2 is the next admitted run.
 - **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
   self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
   `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the

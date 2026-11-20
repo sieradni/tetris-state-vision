@@ -1371,3 +1371,28 @@ training.*
 - Disk: `< 0.1` GiB retained (report, summary, receipt, logs; no images, no weights), against the headroom in [SPACE_PLAN.md](SPACE_PLAN.md) section 3.
 - Control: the v4 baseline gate (`--space v4`, same head) must still report `corpus-valid` with `0` defects on its own receipt, and `tests/test_corpus_drift.py` must still verify the v3 pin and its `72`-case probe. A v4b run that cannot reproduce the baseline is `control-diverges` and publishes no verdict.
 - Decision: pass = PLAN Step 1's exit is measured and Step 2 may be pre-registered. Fail = no Step 2 run is admitted; the named condition is the next v4 revision, under a new card.
+
+**Result (2026-11-20, `pass`, Step 1's exit measured).** The gate ran `1,728` cases in `561.562` s at
+`116,740,096` B peak job commit (`111` MiB against the `2,048` MiB ceiling) at clean head `6acd763`:
+`runs/corpus-v4b-audit-r3-job.json` is `passed`, the verdict is `corpus-valid`, `defects` is empty,
+committed summary `docs/corpus-v4b-audit.json` with provenance copy
+`docs/corpus-v4b-audit-receipt.json`. All twelve checks are true: `0` floating cells, `0` unsupported
+components, ghost hard-drop `1,507/1,507` and 7-bag prefix `1,728/1,728` (`1.0` each), `0`
+aliased-label violations while `15` cells stay type-unknown because a jittered ink collided with
+another piece type, and `38,400` cells occupancy-unknown. The population block reads `20,736`
+training cases over `20` training-drawable configurations and `14` distinct family names, `1,728`
+development groups and `576` audit groups; the resolution axis measures **`held`**, `4 of 4` admitted
+development clients wholly outside the `11.82-23.15` px training band (nearest `24.44` px). The gate
+sample's continuous axes are palette jitter `1,728`, gamma `1,322`, contrast `1,266`, capture side
+`624`, noise `485`, crop fraction `413` and blur `305`, every one far past the declared minimum of
+`8`. Holdout leakage is empty and `training_ui` excludes both held-out development clients. The
+baseline control gate (`--space v4`, head `e90c9ad`) also reports `corpus-valid` with `0` defects on
+its own receipt `runs/corpus-v4-audit-r21-job.json` (`192.046` s, `131,727,360` B peak); against
+committed `docs/corpus-v4-audit.json` its only substantive deltas are `accepted_cases`
+`1,418 -> 1,417`, `component_coverage.hold` `1,453 -> 1,452` and `component_coverage.stats`
+`1,728 -> 1,727` - all three from the one baseline `crop` case whose removed panels are now labelled
+`unknown` (V-225), which is a label correction and not a pixel change, and its `world_validity`
+block is identical (`59,676` occupied cells) - plus the three newly declared transform fields
+reported `population-scoped` with a reason. `tests/test_corpus_drift.py` still verifies the v3 pin
+and its `72`-case probe. **PLAN Step 1's exit is measured: the population is admitted and Step 2 (the
+reader trial) may be pre-registered. This card admits no model and publishes no accuracy number.**
