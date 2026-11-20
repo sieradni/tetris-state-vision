@@ -134,6 +134,26 @@ These are deliberately secondary: none of them can make a generic layout look li
   scale of 1,728 cases (192 groups x 3 views x 3 splits), not a materialised 20k corpus. A
   72-case smoke covered all 20 clients and every declared axis before the full gate; the
   1,728-case audit is the measuring baseline, not a per-case census.
+- **Client matrix.** `src/tetris_vision/client_matrix_v4.py` derives the required screenshot
+  components from each client and the renderer's own layout: board, active piece, active
+  shadow, floating piece, ghost (and ghost shadow), hold, next, stats, logo, garbage meter,
+  players, touch controls/buttons, webcam, chat, ad banner, labels, frame, grid and occlusion.
+  The matrix is not sampler-owned. It distinguishes layout reservations from draw gates: a
+  console reserves a hold rectangle, but `hold` is only required when `client.hold` draws it.
+  `occlusion` is absent by design on every released client; camera/chat/alert chrome is outside
+  the playable well.
+- **Coverage gate.** `corpus_audit_v4.py` accumulates the rendered component evidence per
+  client while it streams the full corpus. It fails if a client has no case or if any component
+  its renderer declares never appears. `scripts/client_coverage_v4.py` joins that evidence to
+  the matrix and writes `docs/corpus-v4-client-coverage.json` / `.md` with case counts, component
+  counts, viewport classes and the per-client review-sheet path. The report is covered only
+  when every matrix client has cases, every declared component has evidence and every sheet
+  exists.
+- **Committed screenshots.** `docs/corpus-v4-review/` holds one contact sheet per client
+  (20 sheets), grouped by split and generated from four native corpus cases with the committed
+  sampler. Each sheet makes the board, locked pieces, active floating piece, active shadow and
+  declared ghost reviewable without running code; the coverage report links the sheet to the
+  measured client row.
 - **Visual usability gate.** A separate streamed pass over the fixed 500-case evaluation slice
   checks every fixed case at the final capture: minimum text size, text outside the board,
   declared panels/touch controls outside the board, locked/active/ghost contrast against the
@@ -148,7 +168,8 @@ v4 is not used until all of these are measured:
    `1,728` cases, and the holdout leak check is empty.
 2. Every client renders; native-resolution frames for all 20 clients across five states
    (`active_mid`, `hold_occupied`, `queue_full`, `ghost_hard_drop`, `late_dense`) are reviewed
-   and each family is visually distinct.
+   and each family is visually distinct. The committed client-coverage report has no uncovered
+   client or declared component, and its per-client screenshot paths all exist.
 3. `scripts/visual_audit_v4.py` reports `visual-valid` with `0` defects on the fixed
    `500`-case evaluation slice.
 4. `tests/test_render_v4.py` and `tests/test_visual_v4.py` pin: no undeclared UI or text over
