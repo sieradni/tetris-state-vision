@@ -1,5 +1,66 @@
 # Contributor handoff — 2026-11-20
 
+## EXP-018 is pre-registered: Step 2's trial is executable and unrun (2026-11-20)
+
+- **Card commit `bb5b76a`.** [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) `EXP-018` is entered with no
+  receipt in existence: one arm (the published reader, `512` steps on `space="v4b"`), one control
+  (the identical architecture untrained under the run's seed), two enumerated populations (`36`
+  training-mix boards, `20` held-out boards across all four development clients), the gate triad
+  plus a coverage curve, the per-cell bar `0.70` imported from `scripts/percell_gate.py`, four
+  verdicts, five correctness gates, and measured budgets. `EXP-016` (pricing curve) and `EXP-017`
+  (CPU/CUDA re-baseline) stay theirs.
+- **The card is not prose.** `scripts/m2_curriculum.py` now routes `corpus=v4b` and replays it
+  identically; `train_m2_stream.py` accepts `--corpus v4/v4b`, admits a v4 case on the renderer's
+  own identifiability rule instead of the v3 `200`-known-cell rule, records the corpus in its
+  recovery contract and refuses an admission whose corpus differs;
+  `m2_stream_v4.evaluation_cases_v4` takes a `space`; and the new
+  `scripts/reader_trial_read.py` computes the triad, per-client blocks and coverage curve from the
+  run's checkpoint, refuses on identity disagreement, and resolves populations/budgets/report keys
+  under `--plan` without torch.
+- **Pinned and green.** `tests/test_reader_trial_card.py` (20 tests) fails if a required section,
+  population, budget, report key, verdict or CLI flag leaves either the card or the code. The
+  focused suite ran under the runner at clean head `bb5b76a`: `773` tests `OK`, exit `0`, `48.696`
+  s, `545,984,512` B peak, receipt `runs/exp018-suite-job.json` `passed` with `git_dirty: false`.
+- **The launch, verbatim, from `bb5b76a` or later and in this order.** The child path is absolute
+  because `run_bounded.py` refuses a relative forward-slash executable (V-030), and the profile's
+  receipt must be named `runs/exp018-profile-job.json` because the fit's admission check reads
+  `<directory's parent>/<name>-job.json`.
+
+```bash
+# 0. cheap: resolve both populations, every budget and every report key (~1 s, no torch)
+.venv/Scripts/python.exe scripts/reader_trial_read.py --plan
+
+# 1. profile: 2 steps, the runner's square resource admission the fit requires
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 600 \
+  --work-items 2 --threads 1 --receipt runs/exp018-profile-job.json -- \
+  "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py \
+  --output runs/exp018-profile --model accuracy --corpus v4b --steps 2 --profile-square \
+  --wall-seconds 60 --seed 20261026 --capture-max-side 512 --evaluate-every 1 \
+  --development-groups 3 --checkpoint-every 1
+
+# 2. fit: the arm itself
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 3600 \
+  --work-items 512 --threads 1 --receipt runs/exp018-fit-job.json -- \
+  "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py \
+  --output runs/exp018-fit --model accuracy --corpus v4b --component-capacity 0 --steps 512 \
+  --wall-seconds 1800 --seed 20261026 --learning-rate .001 --capture-max-side 512 \
+  --evaluate-every 128 --development-groups 8 --admission runs/exp018-profile
+
+# 3. read: the gate triad, the per-client blocks and the coverage curve
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 \
+  --work-items 76 --threads 1 --receipt runs/exp018-read-job.json -- \
+  "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/reader_trial_read.py \
+  --run runs/exp018-fit --output runs/exp018-read.json
+```
+
+- **State at this checkpoint:** no EXP-018 **trial** exists - there is no `runs/exp018-profile`,
+  `runs/exp018-fit` or `runs/exp018-read.json`, and no profile, fit or read receipt. The only
+  EXP-018-named artifacts are test runs that carry no trial number: `runs/exp018-suite-job.json`
+  (`passed`, clean head `bb5b76a`, the `773`-test `OK` cited above) and the earlier suite launch the
+  runner refused for a relative child path, archived under `runs/attempts/` with its log. The card's `Result` is filled from
+  `runs/exp018-read.json` in the pass that runs it, and that pass starts from a clean tree at or
+  after `bb5b76a`. Nothing is pushed.
+
 ## The admitted population passes its gate: PLAN Step 2 is unblocked (2026-11-20)
 
 - **EXP-015 is `pass`.** The admitted population (`space="v4b"`) passed its gate at clean head

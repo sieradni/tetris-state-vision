@@ -88,7 +88,10 @@ Each step is one question. Do not start a step's spend before its predecessor's 
 - **2a** predict-then-refine architecture: four-corner parameterization, L1 on coordinates, a few
   trained refinement steps, replacing the per-image optimizer as the primary path.
 - **2b** the gate triad - F1 at the declared `0.0` crossing, the best swept value and the
-  label-free per-board figure - on both populations at once.
+  label-free per-board figure - on both populations at once. **Pre-registered 2026-11-20 as
+  EXP-018** ([EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md)), with 2c's curve in the same card and one
+  arm, one control and no selection; no EXP-018 receipt exists yet, so Step 2's exit is still
+  unmeasured and nothing downstream of it is admitted.
 - **2c** a coverage/abstention curve, so "wrong" and "not determined" stay separate.
 - **3a** unsupervised adaptation on the unlabelled captures, measured by reconstruction and cycle
   consistency only.

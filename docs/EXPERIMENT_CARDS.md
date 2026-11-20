@@ -1429,11 +1429,14 @@ population, one budget: no lever, no arm search, no architecture selection.*
   population's continuous appearance axes; generalization: four unseen clients, two of them outside
   the training resolution band; population: the `20` held-out boards enumerated above).
 - Arms and controls: **one arm, one control, no selection.**
-  Arm: `.venv/Scripts/python.exe scripts/train_m2_stream.py --output runs/exp018-fit --model
-  accuracy --corpus v4b --component-capacity 0 --steps 512 --seed 20261026 --learning-rate .001
-  --capture-max-side 512 --evaluate-every 128 --development-groups 8 --wall-seconds 1800
-  --admission runs/exp018-profile` - the published reader (`ModelConfig()`), the published
-  objective (`stream-v1`, occupancy factor `1`, positive weight `1`), one thread, no lever flag set.
+  Arm: `train_m2_stream.py --model accuracy --corpus v4b --component-capacity 0 --steps 512
+  --seed 20261026 --learning-rate .001 --capture-max-side 512 --evaluate-every 128
+  --development-groups 8 --wall-seconds 1800 --admission runs/exp018-profile` - the published reader
+  (`ModelConfig()`), the published objective (`stream-v1`, occupancy factor `1`, positive weight
+  `1`), one thread, no lever flag set. The three literal commands, with their runner prefix and the
+  absolute child path `run_bounded.py` requires (V-030), are reproduced in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md) under the EXP-018 handoff, because a wrapped
+  absolute path in prose is not a launch command a reader can copy.
   The `--admission` directory is the runner's own square resource profile, launched first as
   `--profile-square --steps 2` (see Cost); it is a resource characterisation, not a result.
   Control: **the identical architecture at its untrained initialisation under the run's own seed**,
