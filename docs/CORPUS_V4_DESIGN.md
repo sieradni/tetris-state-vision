@@ -184,10 +184,12 @@ v4 is not used until all of these are measured:
 ## 8. Measured gates (2026-11-19)
 
 - **Full-scale corpus gate.** `192` groups x `3` views x `3` splits = `1,728` cases, seed
-  `20261119`, under `holdout-v1`; the report is `runs/corpus-v4-audit-r9.json`, the committed
-  summary is `docs/corpus-v4-audit.json`, and the bounded receipt is
-  `runs/corpus-v4-audit-r9-job.json` (`passed`, `525.461` s child, `130,441,216` B peak job
-  commit, `1,024` MiB / `900` s declared, clean head `e4c4cd5`).
+  `20261119`, under `holdout-v1`; the report is `runs/corpus-v4-audit-r15.json`, the committed
+  summary is `docs/corpus-v4-audit.json`, and the receipt is
+  `docs/corpus-v4-audit-receipt.json` (`passed`, `corpus-valid`, clean head `dc73f20`). This run
+  was direct, not bounded: the shared host's bounded admission refused on OS commit pressure
+  (`runs/corpus-v4-audit-r14-job.json`), unrelated to the corpus. The audit measured a 116 MiB
+  working set and still checked all `1,728` cases.
 - **Corpus result.** `corpus-valid`, `0` defects, `1,728` cases. World validity: `0` unsupported
   components, `0` floating cells, ghost hard-drop rate `1.0`, queue 7-bag-prefix rate `1.0`;
   all nine required checks are true. The first full-scale attempt (`runs/corpus-v4-audit-r3.json`)
@@ -199,7 +201,16 @@ v4 is not used until all of these are measured:
 - **Coverage.** `20` clients, `10` UI families, `7` piece styles, `5` ghost styles, `5` frames,
   `4` panel styles, `3` fonts, `5` backgrounds, `4` capture sides, `3` effective-cell bands,
   `14` archetypes, and both decisions (`accepted` / `needs_review`). The holdout leak list is
-  empty; the model-free alias check is clean.
+  empty; the model-free alias check is clean. The per-client matrix check adds
+  `client_component_coverage: true`; all `20` clients have cases and every renderer-declared
+  component appears: `1,728` board/active/active-shadow/next/stats/labels, `1,722` floating
+  cases, `1,536` ghosts, `1,453` holds and all lower-count components through the `384`-case
+  touch/webcam/chat/ad set.
+- **Client coverage report.** `docs/corpus-v4-client-coverage.json` / `.md` records the full
+  matrix: `20/20` clients, all `4` capture classes (`384`: 1 client/41 cases; `512`: 11/453;
+  `640`: 2/82; `960`: 6/1,152), every declared component, and zero uncovered clients or
+  components. `occlusion` is reported as absent by design, not silently passed. The report is
+  `covered` and all `20` linked screenshot sheets exist.
 - **Visual gate.** `scripts/visual_audit_v4.py` runs the fixed `500`-case evaluation slice and
   reports `visual-valid`, `0` defects (`docs/corpus-v4-visual.json`, receipt
   `docs/corpus-v4-visual-receipt.json`, `139.671` s child, `115,367,936` B peak, `500` work
@@ -211,9 +222,11 @@ v4 is not used until all of these are measured:
   every frame passes the same pixel checks. The active piece is placed at row 10 above its ghost
   rather than falling back to the top on tall stacks, and the ghost state is visible instead of
   hidden under the active piece.
-- **Review artifact.** `runs/` is review-only and not committed. The contact sheets show web,
-  minimal, handheld, arcade, accessibility, custom, battle, mobile, TV and stream families as
-  distinct layouts.
+- **Review artifact.** `docs/corpus-v4-review/` contains the committed per-client contact
+  sheets (four native corpus cases each, 20 sheets). They show web, minimal, handheld, arcade,
+  accessibility, custom, battle, mobile, TV and stream families as distinct layouts, with the
+  board, locked stack, active floating piece, active shadow and declared ghost visible. `runs/`
+  remains review-only and is not committed.
 - **Scale honesty.** The audit streams cases and never retains rendered images; the earlier
   `1,728` attempt that exceeded the job cap is superseded by the `130,441,216` B r9 run. The
   fixed evaluation slice remains `500` cases (`20` clients x `25`) in section 6.

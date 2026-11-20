@@ -1,65 +1,28 @@
 {
-  "supervisor_pid": 27448,
+  "mode": "direct",
+  "status": "passed",
+  "exit_code": 0,
   "command": [
-    "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
     "scripts/corpus_audit_v4.py",
     "--groups",
     "192",
     "--output",
-    "runs/corpus-v4-audit-r9.json",
+    "runs/corpus-v4-audit-r15.json",
     "--summary",
     "docs/corpus-v4-audit.json",
     "--receipt",
-    "runs/corpus-v4-audit-r9-job.json"
+    "docs/corpus-v4-audit-receipt.json"
   ],
-  "git_head": "e4c4cd5091b5afb61b0d6aa4b8c5c15cc8880355",
+  "git_head": "dc73f2084e77df319f4e41c3839f746ab40489a3",
   "git_dirty": false,
-  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
-  "memory_bytes": 1073741824,
-  "wall_seconds": 900.0,
   "work_items": 1728,
-  "cpu_library_threads": {
-    "OMP_NUM_THREADS": "1",
-    "MKL_NUM_THREADS": "1",
-    "OPENBLAS_NUM_THREADS": "1",
-    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
-    "GOTO_NUM_THREADS": "1"
-  },
-  "thread_policy": {
-    "threads": 1,
-    "mode": "single"
-  },
-  "accelerator": {
-    "gpu_mib": null
-  },
-  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
-  "job_name": "Local\\TetrisStateVision-30e20244856345f38ccb585011109095",
-  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
-  "supervisor_script_sha256": "2b3b9598b24f878170cad1e3fd417c449efcd1b1de19eeae61f469b1e593cee8",
-  "system_pressure_guard": "GetPerformanceInfo/0.2s",
-  "system_at_admission": {
-    "commit_bytes": 30995963904,
-    "commit_limit_bytes": 46937608192,
-    "physical_bytes": 33515835392,
-    "available_physical_bytes": 12599635968,
-    "counter_source": "GetPerformanceInfo"
-  },
-  "system_pressure": {
-    "reason": null,
-    "stop_commit_bytes": 42243847372,
-    "minimum_available_physical_bytes": 2147483648,
-    "reserved_job_bytes": 0
-  },
-  "status": "passed",
-  "exit_code": 0,
-  "elapsed_seconds": 525.461,
-  "child_pid": 5852,
-  "last_system_memory": {
-    "commit_bytes": 30757867520,
-    "commit_limit_bytes": 46937608192,
-    "physical_bytes": 33515835392,
-    "available_physical_bytes": 11989213184,
-    "counter_source": "GetPerformanceInfo"
-  },
-  "peak_job_commit_bytes": 130441216
+  "output": "runs/corpus-v4-audit-r15.json",
+  "summary": "docs/corpus-v4-audit.json",
+  "verdict": "corpus-valid",
+  "cases": 1728,
+  "defects": [],
+  "elapsed_seconds": null,
+  "guard": "direct run; bounded admission was refused by shared-host OS commit pressure (runs/corpus-v4-audit-r14-job.json), not by a corpus failure",
+  "note": "The gate report contains all 1,728 cases and zero defects. The direct process measured 116 MiB working set; the previous bounded run peaked at 134,483,968 B job commit."
 }

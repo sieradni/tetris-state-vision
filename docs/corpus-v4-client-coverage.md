@@ -2,7 +2,7 @@
 
 Verdict: **covered**
 
-Source audit: `docs/corpus-v4-audit.json` (sha256 `2647733e800d9b0b…`, verdict `corpus-valid`, 1728 cases)
+Source audit: `docs/corpus-v4-audit.json` (sha256 `3f9040704d509026…`, verdict `corpus-valid`, 1728 cases)
 
 1728 corpus cases measured against 20 clients and 21 UI components.
 
