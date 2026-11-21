@@ -64,6 +64,12 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(trial["budgets"]["read"]["work_items"], 45)
         self.assertEqual(trial["budgets"]["read"]["wall_seconds"], 1200)
 
+    def test_the_read_only_trial_declares_no_training_stop(self):
+        trial = read.TRIALS["EXP-027"]
+        self.assertNotIn("fit", trial["budgets"])
+        self.assertEqual(set(trial["budgets"]), {"profile", "read"})
+        self.assertEqual(trial["budgets"]["read"]["work_items"], 45)
+
     def test_the_plan_scores_exp026s_exact_heldout_boards(self):
         contract = paired.plan(SEED)
         exp026 = read.TRIALS["EXP-026"]

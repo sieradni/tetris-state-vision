@@ -28,7 +28,7 @@
         "bytes": 17591
       }
     ],
-    "tree_unique_bytes": 35895023111,
+    "tree_unique_bytes": 35895434420,
     "retirement": null
   },
   "seed": 20261026,
@@ -783,6 +783,11 @@
       "reason": "the first scoring read was refused by the reader's own population gate, which compared the scored boards with all four development clients instead of the three the read floor admits; the gate was fixed at a59bc85 with tests, and no number from the refused report is used"
     }
   ],
+  "catalogue": {
+    "sha256": "e19028511c6c9d46246565c40255b43110ed6b302e15e74335c133b673db3140",
+    "receipt_head": "a59bc85f0b73eeb88760552a017ac4e2325d1df8",
+    "drifted_paths": []
+  },
   "recorded_at_head": "a59bc85f0b73eeb88760552a017ac4e2325d1df8",
   "reproduce": "scripts/reader_paired_read.py --run runs/exp026-fit --output runs/exp027-read.json under scripts/run_bounded.py with --memory-mib 4096 --wall-seconds 1200 --work-items 45 --threads 1, after the profile with --wall-seconds 600 --work-items 3"
 }

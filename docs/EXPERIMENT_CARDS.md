@@ -3130,6 +3130,13 @@ pre-registration and stays unedited; the expectations it declared are compared b
   `e9f32ef903e0e796a2d21eb6fa5f3bed0d26f59fd492a4572390e0a3e34c6b05`; `0` exclusions on every
   condition; all six gates pass. The aggregate is committed at
   `docs/evidence/exp027-appearance-information/result.json`.
+- **Instrument catalogue.** The read's own source catalogue is
+  `e19028511c6c9d46246565c40255b43110ed6b302e15e74335c133b673db3140`, recomputed from the
+  committed sources at the read head `a59bc85` with no drift in `scripts`, `src`,
+  `pyproject.toml` or `uv.lock`. It differs from EXP-026's fit-time catalogue `e9f32ef9...`
+  because `m2_stream_v4.py` gained the declared `ink_override` v4b hook this read needs; the
+  pre-registration did not carry a catalogue line, so this Result records it and the aggregate
+  carries the same derivation.
 - **The three conditions.**
 
 | condition | cases | known cells | F1 @ 0.0 | best swept (threshold) | label-free per board |

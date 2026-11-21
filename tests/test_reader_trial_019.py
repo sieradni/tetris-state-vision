@@ -97,6 +97,11 @@ class CardTests(unittest.TestCase):
         self.assertIn(f"0 < args.wall_seconds <= {bound}", source)
         self.assertIn(f"wall budget (0,{bound}]", source)
         for name, declared in trial.TRIALS.items():
+            if "fit" not in declared["budgets"]:
+                # A read-only trial (EXP-027) declares no training stop, so there is nothing for
+                # the trainer's field bound to admit. Its read budget is still bounded below.
+                self.assertLessEqual(declared["budgets"]["read"]["wall_seconds"], bound)
+                continue
             with self.subTest(trial=name):
                 self.assertLessEqual(declared["fit_internal_wall"], bound)
                 self.assertLessEqual(declared["budgets"]["fit"]["wall_seconds"], bound)
