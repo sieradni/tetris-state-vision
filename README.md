@@ -156,3 +156,14 @@ image groups and externally pinned held-out snapshots protect benchmark identity
 these structural checks are not evidence of label correctness or model accuracy.
 The user-approved 166-image folder is retained as an [unlabeled stress set](docs/REAL_STRESS_SET.md),
 with seven local overview pages and no board answers or training admission.
+
+## Current state (2026-11-21)
+
+The reader's held-out deficit is the **board lattice**, not its appearance: the frozen checkpoint
+reads `0.656766` F1 at its own predicted lattice (`2.99` cells of registration error against a
+`0.25`-cell bar) and `0.898894` with the target lattice granted, with all three held-out clients
+above the `0.70` bar and no supervision from them. Report
+[docs/EXP029_LATTICE_READ.md](docs/EXP029_LATTICE_READ.md). Exactness is still `0/15` on both
+conditions because a `4.27%` per-cell error makes any board-exact rate arithmetic zero -
+[docs/EXACTNESS_ARITHMETIC.md](docs/EXACTNESS_ARITHMETIC.md). The ranked next stage is a
+canonicalizer; [docs/PLAN.md](docs/PLAN.md) section 2b carries the card.

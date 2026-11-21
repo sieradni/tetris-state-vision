@@ -133,3 +133,27 @@ an older document is not verification.
 - A pre-registered population is enumerated from the committed sampler, not inferred from a
   client count. Audit-only or unadmitted clients are not model-claim cases; the actual
   split/client flags define the population, and the count is recomputed before the run.
+
+## Reads, lattices and exactness (2026-11-21)
+
+Binding with [docs/EXP029_LATTICE_READ.md](docs/EXP029_LATTICE_READ.md) and
+[docs/EXACTNESS_ARITHMETIC.md](docs/EXACTNESS_ARITHMETIC.md). These four clauses exist because a
+week of read-side arms measured a channel worth `0.006` F1 while a term worth `0.242` was held fixed
+by the instrument rather than by the data.
+
+1. **A read is scored at a lattice, and the lattice is a measured term.** Every read-side report
+   states the checkpoint's held-out geometry error *and* the read's own per-cell error before any
+   delta. A channel comparison at a lattice whose error exceeds the bar measures that channel
+   *conditional on the misregistration* and is never cited as "the channel is empty".
+2. **EXP-024 to EXP-028 are conditional results.** They hold at `2.2`-`3.05` cells of
+   misregistration; the same weights read `0.898894` when the target lattice is granted. Do not cite
+   them as evidence that the transfer channel is exhausted, and do not reopen appearance without a
+   new mechanism.
+3. **Exactness is a tail event.** No exact-board claim is reported without the per-cell error beside
+   it, and no target is declared whose per-cell error and exact-board rate are incompatible
+   (EXACTNESS_ARITHMETIC section 1). The release gate needs `0.026%` per-cell error, or constrained
+   decoding.
+4. **Order of work.** Canonicalizer first (its term is `0.242` F1 and its bar is the deterministic
+   instrument's `0.329` cells), structured decoding second (`4.27%` per-cell error makes exactness
+   impossible even at a granted lattice), coverage product only after one of those lands. PLAN
+   section 2b carries the ranked next card; a card that scores at the predicted lattice is refused.

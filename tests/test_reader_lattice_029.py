@@ -115,5 +115,42 @@ class InstrumentTests(unittest.TestCase):
         self.assertEqual(block["own"]["exact_boards"], 0)
 
 
+class DurableFindingTests(unittest.TestCase):
+    """The finding is pinned in the documents a future session reads first.
+
+    EXP-029 exists because a committed diagnostic was never joined to the claim it bounds. These
+    assertions make losing the answer a suite failure rather than a rediscovery.
+    """
+
+    def test_the_binding_documents_carry_the_measured_lattice_term(self):
+        expected = {
+            "docs/EXP029_LATTICE_READ.md": ("`0.898894`", "`+0.242128`", "`2.989956`"),
+            "docs/EXACTNESS_ARITHMETIC.md": ("(1 - e) ** n", "`0.026%`", "`0.17%`", "0.6/28"),
+            "docs/DIRECTION.md": ("EXP-029", "`0.898894`",
+                                  "conditional on a three-cell misregistration"),
+            "docs/CORE_GOALS.md": ("`0.898894`", "`2.99` cells"),
+            "docs/PLAN.md": ("2b. Canonicalizer", "`0.898894`"),
+            "docs/MODEL_DESIGN.md": ("`<= 0.17%`", "`0.898894`"),
+            "docs/CONTINUATION_STATE.md": ("EXP-029", "`geometry-bound`"),
+            "AGENTS.md": ("Reads, lattices and exactness", "`0.242`", "`0.026%`"),
+            "README.md": ("`0.898894`", "EXACTNESS_ARITHMETIC"),
+            "docs/BUG_LOG.md": ("V-242", "V-243"),
+        }
+        for path, fragments in expected.items():
+            text = (ROOT/path).read_text(encoding="utf-8")
+            for fragment in fragments:
+                self.assertIn(fragment, text, f"{path} lost {fragment!r}")
+
+    def test_the_committed_aggregate_holds_the_receipted_numbers(self):
+        body = json.loads((ROOT/"docs/evidence/exp029-lattice/result.json").read_text(
+            encoding="utf-8"))
+        self.assertEqual(body["decision"]["verdict"], "geometry-bound")
+        self.assertAlmostEqual(body["conditions"]["own"]["heldout"]["f1_at_zero"], 0.656766)
+        self.assertAlmostEqual(body["conditions"]["oracle"]["heldout"]["f1_at_zero"], 0.898894)
+        self.assertAlmostEqual(body["delta"]["heldout"], 0.242128)
+        self.assertAlmostEqual(body["displacement"]["mean_own_displacement_cells"], 2.989956)
+        self.assertTrue(all(gate["passed"] for gate in body["gates"].values()))
+
+
 if __name__ == "__main__":
     unittest.main()

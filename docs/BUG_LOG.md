@@ -4899,3 +4899,37 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   standing rule is extended: long fits start as background jobs, and `running` is never a result.
 - Green run: `runs/exp024-fit-r5-job.json` `passed`, `256/256`, with `runs/exp024-read.json` scored
   at `neither` and `runs/exp024-fit/summary.json` present.
+
+## V-242 - CLOSED: a diagnostic written into every training receipt was never read before six read-side arms
+
+- Symptom: EXP-022 to EXP-028 each report a held-out read near `0.657` and each attribute the gap to
+  a read-side, budget or appearance term, while every one of their `summary.json` blocks records
+  `development.mean_geometry_error_cells` between `2.238397` and `3.048582` - twelve times the
+  `0.25` bar, and in EXP-026's case worse than its own untrained initialisation.
+- Root cause: the reporting path surfaces `cell_accuracy` and the scored F1, and no consumer joined
+  the geometry term to the claim it bounds. Each card asked "what is the next question?" and none
+  asked "is the instrument's geometry valid for this population?".
+- Detection class: `evidence-not-consumed` - a number that exists, is committed and is never read.
+- Instrument: `scripts/reader_lattice_read.py`, the paired own/granted-lattice read, which prices
+  the term directly: own `0.656766` (reproducing the committed read to `1e-9`) against granted
+  `0.898894`, `+0.242128`, displacement `2.989956` cells mean.
+- Fix: the standing clause in AGENTS.md ("Reads, lattices and exactness"), and every read-side
+  report now states the geometry and per-cell errors before its delta.
+- Green run: `runs/exp029-read-r3-job.json` `passed`, `74.216` s, `runs/exp029-read.json` reads
+  `geometry-bound` with all seven gates green and `docs/evidence/exp029-lattice/result.json`
+  committed.
+
+## V-243 - CLOSED: MODEL_DESIGN's S2 target pair was arithmetically unsatisfiable
+
+- Symptom: S2 asked for "F1 `>= 0.95` and `>= 20/28` exact boards". At `200` labelled cells per
+  board, `F1 0.95` is a `1.9%` per-cell error, and `(1-0.019)**200 = 2%` of boards exact - about
+  `0.6/28`. The two halves of one target row were `1.5` orders of magnitude apart in per-cell error.
+- Root cause: a per-cell average and a per-board tail event were declared as one target without the
+  exponent between them, and the same mistake made the coverage fallback look available.
+- Detection class: `target-arithmetic`.
+- Instrument: `docs/EXACTNESS_ARITHMETIC.md`, which inverts the relation for every declared target
+  and recomputes each committed read under it (`runs/exp029-read.json` `arithmetic` block).
+- Fix: S2 states the implied per-cell error (`<= 0.17%`), S3 is retargeted from `+3` exact boards to
+  `20/28`, and PLAN section 4 refuses a coverage product before the cell read improves.
+- Green run: `runs/exp029-read-r3-job.json` `passed`; the arithmetic is pinned by
+  `tests/test_reader_lattice_029.py`.

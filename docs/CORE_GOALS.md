@@ -97,7 +97,14 @@ not the plan. The program is:
    half of the stage (`geometry-identifies-search-stalls`,
    [EXP005_QUAD_REFINE.md](EXP005_QUAD_REFINE.md)): the residual separates a `2.5`-cell
    misregistration in `32/32` cases (`0.016661` vs `0.087291`) but the declared local descent
-   leaves `2.364` cells of error, so registration is unsolved by search, not by information.
+   leaves `2.364` cells of error,    so registration is unsolved by search, not by information. **Measured 2026-11-21:** the reader's
+   own lattice is `2.99` cells on the deciding boards, and granting the target lattice to the same
+   frozen weights - same pixels, same forward pass - moves the held-out read `0.656766` -> `0.898894`,
+   with all three held-out clients above the `0.70` bar and no supervision from them
+   ([EXP029_LATTICE_READ.md](EXP029_LATTICE_READ.md)). Exactness stays `0/15` at the granted lattice
+   because `4.27%` per-cell error makes board exactness arithmetic zero
+   ([EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md)), so the canonicalizer is necessary and not
+   sufficient.
    **Measured 2026-11-18:** the stiffer search over the five-parameter affine family reaches `0.735`
    cells mean / `2.797` p95 with `18/32` cases inside `0.25` and `10/10` on `mobile_dark`, so the
    family's width is not the wall either (`family-stalls`,

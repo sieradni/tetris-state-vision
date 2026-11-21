@@ -1,5 +1,46 @@
 # Contributor handoff - 2026-11-21
 
+## EXP-029: the held-out deficit is the lattice, and the appearance arms were conditional (2026-11-21)
+
+- **State at this checkpoint:** pre-registered at `83c332f` before any EXP-029 receipt (card,
+  `TRIALS["EXP-029"]`, `scripts/reader_lattice_read.py`, `tests/test_reader_lattice_029.py`, 10
+  tests). Profile `runs/exp029-profile-r2-job.json` (`passed`, `5.415` s), read
+  `runs/exp029-read-r3-job.json` (`passed`, `74.216` s), both at clean heads (`83c332f`, `a8bde9e`).
+  Three attempts failed on the instrument's own report assembly and are kept
+  (`runs/exp029-profile-job.json`, `runs/exp029-read-job.json`, `runs/exp029-read-r2-job.json`).
+- **Verdict of record: `geometry-bound`.** Own held-out `0.656766` (reproducing EXP-026 exactly to
+  `1e-9`), granted lattice **`0.898894`**, delta **`+0.242128`** against the `0.02` floor. Own
+  displacement `2.989956` cells mean, `4.727453` max, over 15 paired boards with byte-identical
+  pixels. Seven gates green, `0` exclusions, checkpoint `a9fcba2c...`. Mix: `0.823970` -> `0.890047`
+  (`+0.066077`). Per client at the granted lattice: `console_tv_v4` `0.8641`, `mobile_dark_v4`
+  `0.8842`, `mobile_light_v4` `0.9466` - **all three above the `0.70` bar without supervision from
+  them**, which no arm had reached before.
+- **What it means.** EXP-023's `+0.196` (clients in the stream) and this `+0.242` (lattice granted)
+  are the same size, and this one needs no supervision from the deciding clients. EXP-024 to EXP-028
+  measured a channel worth `0.006` while a term worth `0.242` was held fixed by the instrument, so
+  their flat verdicts stand as *conditional on a three-cell misregistration* and are no longer
+  citable as "the transfer channel is exhausted". The canonicalizer is the ranked next stage, with
+  MODEL_DESIGN S1's pre-specified fallback (a declared deterministic geometry stage, `0.329` cells)
+  as the first candidate mechanism. Two read-side failures survive at a correct lattice and are named
+  in the report: `web_glass_v4` `0.3529` at both lattices, `battle_v4` `0.4138` -> `0.5455`.
+- **What it does not buy.** Exactness: `0/15` at both conditions. Per-cell error `13.87%` -> `4.27%`,
+  and `(1-0.042667)**200 = 1.6e-4` per board, so the observed zero is arithmetic. The gate needs
+  `0.026%` per-cell error or constrained decoding; [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md)
+  states it, and MODEL_DESIGN's S2/S3 targets are corrected to it (V-243).
+- **Durable rule.** AGENTS.md section "Reads, lattices and exactness": every read-side report states
+  the lattice and per-cell errors before its delta, and a card that scores at the predicted lattice
+  is refused. V-242 records why: the geometry number was committed in every training receipt and
+  never joined to the claim it bounds.
+- **Cost and disk.** `5.415` + `74.216` = `79.631` s of the declared `1,800` s (`4.42%`), peak job
+  commit `400,113,664` B / `517,304,320` B. Retained `33,233` B of `<= 0.02` GiB. Nothing is pushed.
+- **Next card, priced from this receipt and not written or run.** `EXP-030` = the same paired read at
+  a **declared deterministic geometry stage's** lattice (the M55 `0.329`-cell instrument), so the
+  question becomes "what does the stage actually buy", not "what would a perfect lattice buy". Kill:
+  a stage lattice that does not beat the learned lattice by `0.02` F1 on the same 15 boards retires
+  the stage and moves the direction to the read side at the granted lattice. Price: one read of the
+  same shape (`1,200` s declared, about `120` s expected) plus the geometry stage's own bounded run;
+  disk `<= 0.05` GiB.
+
 ## EXP-028: non-ink appearance does not move the held-out read, so appearance at inference is fully retired (2026-11-21)
 
 - **State at this checkpoint:** pre-registered at `d6a5c1d` before any EXP-028 receipt (card,

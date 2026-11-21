@@ -1,0 +1,740 @@
+{
+  "arithmetic": {
+    "heldout": {
+      "oracle": {
+        "cases": 15,
+        "exact_boards": 0,
+        "labelled_cells_per_board": 200.0,
+        "per_cell_error": 0.042667
+      },
+      "own": {
+        "cases": 15,
+        "exact_boards": 0,
+        "labelled_cells_per_board": 200.0,
+        "per_cell_error": 0.138667
+      },
+      "rule": "board-exact needs (1-per_cell_error)**labelled_cells_per_board"
+    },
+    "training": {
+      "oracle": {
+        "cases": 36,
+        "exact_boards": 0,
+        "labelled_cells_per_board": 200.0,
+        "per_cell_error": 0.032222
+      },
+      "own": {
+        "cases": 36,
+        "exact_boards": 0,
+        "labelled_cells_per_board": 200.0,
+        "per_cell_error": 0.052222
+      },
+      "rule": "board-exact needs (1-per_cell_error)**labelled_cells_per_board"
+    }
+  },
+  "catalogue": {
+    "files": 61,
+    "sha256": "2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa"
+  },
+  "checkpoint": "runs\\exp026-fit\\checkpoint",
+  "conditions": {
+    "oracle": {
+      "heldout": {
+        "by_client": {
+          "console_tv_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 5,
+            "f1_at_zero": 0.864078,
+            "f1_label_free_per_board": 0.675422,
+            "false_negative": 2,
+            "false_positive": 54,
+            "known_cells": 1000,
+            "true_positive": 178
+          },
+          "mobile_dark_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 5,
+            "f1_at_zero": 0.884161,
+            "f1_label_free_per_board": 0.678571,
+            "false_negative": 3,
+            "false_positive": 46,
+            "known_cells": 1000,
+            "true_positive": 187
+          },
+          "mobile_light_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 5,
+            "f1_at_zero": 0.946636,
+            "f1_label_free_per_board": 0.719178,
+            "false_negative": 6,
+            "false_positive": 17,
+            "known_cells": 1000,
+            "true_positive": 204
+          }
+        },
+        "cases": 15,
+        "clients": [
+          "console_tv_v4",
+          "mobile_dark_v4",
+          "mobile_light_v4"
+        ],
+        "exact_boards": 0,
+        "f1_at_zero": 0.898894,
+        "f1_best_swept": 0.935875,
+        "f1_label_free_per_board": 0.691711,
+        "false_negative": 11,
+        "false_positive": 117,
+        "known_cells": 3000,
+        "prevalence": 0.193333,
+        "true_positive": 569
+      },
+      "training": {
+        "by_client": {
+          "access_hc_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.981132,
+            "f1_label_free_per_board": 0.604651,
+            "false_negative": 0,
+            "false_positive": 1,
+            "known_cells": 400,
+            "true_positive": 26
+          },
+          "access_large_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 3,
+            "f1_at_zero": 0.933333,
+            "f1_label_free_per_board": 0.791519,
+            "false_negative": 0,
+            "false_positive": 16,
+            "known_cells": 600,
+            "true_positive": 112
+          },
+          "access_mono_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.983607,
+            "f1_label_free_per_board": 0.909091,
+            "false_negative": 0,
+            "false_positive": 1,
+            "known_cells": 200,
+            "true_positive": 30
+          },
+          "arcade_cga_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.944444,
+            "f1_label_free_per_board": 0.369565,
+            "false_negative": 0,
+            "false_positive": 2,
+            "known_cells": 400,
+            "true_positive": 17
+          },
+          "arcade_neon_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.9,
+            "f1_label_free_per_board": 0.666667,
+            "false_negative": 0,
+            "false_positive": 8,
+            "known_cells": 200,
+            "true_positive": 36
+          },
+          "arcade_tile_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.931507,
+            "f1_label_free_per_board": 0.764045,
+            "false_negative": 0,
+            "false_positive": 10,
+            "known_cells": 400,
+            "true_positive": 68
+          },
+          "battle_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.545455,
+            "f1_label_free_per_board": 0.16,
+            "false_negative": 0,
+            "false_positive": 10,
+            "known_cells": 400,
+            "true_positive": 6
+          },
+          "custom_glass_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.84058,
+            "f1_label_free_per_board": 0.67052,
+            "false_negative": 0,
+            "false_positive": 22,
+            "known_cells": 400,
+            "true_positive": 58
+          },
+          "custom_tile_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.92562,
+            "f1_label_free_per_board": 0.732026,
+            "false_negative": 0,
+            "false_positive": 9,
+            "known_cells": 200,
+            "true_positive": 56
+          },
+          "handheld_dmg_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.772727,
+            "f1_label_free_per_board": 0.610169,
+            "false_negative": 2,
+            "false_positive": 18,
+            "known_cells": 400,
+            "true_positive": 34
+          },
+          "handheld_light_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.764045,
+            "f1_label_free_per_board": 0.557377,
+            "false_negative": 0,
+            "false_positive": 42,
+            "known_cells": 400,
+            "true_positive": 68
+          },
+          "handheld_pocket_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.666667,
+            "f1_label_free_per_board": 0.390244,
+            "false_negative": 0,
+            "false_positive": 8,
+            "known_cells": 200,
+            "true_positive": 8
+          },
+          "minimal_dark_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 3,
+            "f1_at_zero": 0.964286,
+            "f1_label_free_per_board": 0.825688,
+            "false_negative": 0,
+            "false_positive": 10,
+            "known_cells": 600,
+            "true_positive": 135
+          },
+          "minimal_light_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.912281,
+            "f1_label_free_per_board": 0.788732,
+            "false_negative": 4,
+            "false_positive": 6,
+            "known_cells": 400,
+            "true_positive": 52
+          },
+          "minimal_pixel_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.912281,
+            "f1_label_free_per_board": 0.590909,
+            "false_negative": 0,
+            "false_positive": 5,
+            "known_cells": 400,
+            "true_positive": 26
+          },
+          "web_clean_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.948148,
+            "f1_label_free_per_board": 0.815287,
+            "false_negative": 0,
+            "false_positive": 7,
+            "known_cells": 400,
+            "true_positive": 64
+          },
+          "web_flat_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.966102,
+            "f1_label_free_per_board": 0.852941,
+            "false_negative": 1,
+            "false_positive": 3,
+            "known_cells": 400,
+            "true_positive": 57
+          },
+          "web_glass_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.352941,
+            "f1_label_free_per_board": 0.179104,
+            "false_negative": 0,
+            "false_positive": 22,
+            "known_cells": 200,
+            "true_positive": 6
+          },
+          "web_grid_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.982456,
+            "f1_label_free_per_board": 0.777778,
+            "false_negative": 0,
+            "false_positive": 1,
+            "known_cells": 200,
+            "true_positive": 28
+          },
+          "web_sticker_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.8125,
+            "f1_label_free_per_board": 0.857143,
+            "false_negative": 20,
+            "false_positive": 4,
+            "known_cells": 400,
+            "true_positive": 52
+          }
+        },
+        "cases": 36,
+        "clients": [
+          "access_hc_v4",
+          "access_large_v4",
+          "access_mono_v4",
+          "arcade_cga_v4",
+          "arcade_neon_v4",
+          "arcade_tile_v4",
+          "battle_v4",
+          "custom_glass_v4",
+          "custom_tile_v4",
+          "handheld_dmg_v4",
+          "handheld_light_v4",
+          "handheld_pocket_v4",
+          "minimal_dark_v4",
+          "minimal_light_v4",
+          "minimal_pixel_v4",
+          "web_clean_v4",
+          "web_flat_v4",
+          "web_glass_v4",
+          "web_grid_v4",
+          "web_sticker_v4"
+        ],
+        "exact_boards": 0,
+        "f1_at_zero": 0.890047,
+        "f1_best_swept": 0.913505,
+        "f1_label_free_per_board": 0.696467,
+        "false_negative": 27,
+        "false_positive": 205,
+        "known_cells": 7200,
+        "prevalence": 0.134167,
+        "true_positive": 939
+      }
+    },
+    "own": {
+      "heldout": {
+        "by_client": {
+          "console_tv_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 5,
+            "f1_at_zero": 0.631579,
+            "f1_label_free_per_board": 0.566553,
+            "false_negative": 66,
+            "false_positive": 67,
+            "known_cells": 1000,
+            "true_positive": 114
+          },
+          "mobile_dark_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 5,
+            "f1_at_zero": 0.734597,
+            "f1_label_free_per_board": 0.640411,
+            "false_negative": 35,
+            "false_positive": 77,
+            "known_cells": 1000,
+            "true_positive": 155
+          },
+          "mobile_light_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 5,
+            "f1_at_zero": 0.601399,
+            "f1_label_free_per_board": 0.603648,
+            "false_negative": 81,
+            "false_positive": 90,
+            "known_cells": 1000,
+            "true_positive": 129
+          }
+        },
+        "cases": 15,
+        "clients": [
+          "console_tv_v4",
+          "mobile_dark_v4",
+          "mobile_light_v4"
+        ],
+        "exact_boards": 0,
+        "f1_at_zero": 0.656766,
+        "f1_best_swept": 0.686109,
+        "f1_label_free_per_board": 0.603497,
+        "false_negative": 182,
+        "false_positive": 234,
+        "known_cells": 3000,
+        "prevalence": 0.193333,
+        "true_positive": 398
+      },
+      "training": {
+        "by_client": {
+          "access_hc_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.961538,
+            "f1_label_free_per_board": 0.604651,
+            "false_negative": 1,
+            "false_positive": 1,
+            "known_cells": 400,
+            "true_positive": 25
+          },
+          "access_large_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 3,
+            "f1_at_zero": 0.866397,
+            "f1_label_free_per_board": 0.767123,
+            "false_negative": 5,
+            "false_positive": 28,
+            "known_cells": 600,
+            "true_positive": 107
+          },
+          "access_mono_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.9375,
+            "f1_label_free_per_board": 0.895522,
+            "false_negative": 0,
+            "false_positive": 4,
+            "known_cells": 200,
+            "true_positive": 30
+          },
+          "arcade_cga_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.810811,
+            "f1_label_free_per_board": 0.314815,
+            "false_negative": 2,
+            "false_positive": 5,
+            "known_cells": 400,
+            "true_positive": 15
+          },
+          "arcade_neon_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.805556,
+            "f1_label_free_per_board": 0.699029,
+            "false_negative": 7,
+            "false_positive": 7,
+            "known_cells": 200,
+            "true_positive": 29
+          },
+          "arcade_tile_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.78481,
+            "f1_label_free_per_board": 0.621005,
+            "false_negative": 6,
+            "false_positive": 28,
+            "known_cells": 400,
+            "true_positive": 62
+          },
+          "battle_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.413793,
+            "f1_label_free_per_board": 0.12,
+            "false_negative": 0,
+            "false_positive": 17,
+            "known_cells": 400,
+            "true_positive": 6
+          },
+          "custom_glass_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.832117,
+            "f1_label_free_per_board": 0.63388,
+            "false_negative": 1,
+            "false_positive": 22,
+            "known_cells": 400,
+            "true_positive": 57
+          },
+          "custom_tile_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.84127,
+            "f1_label_free_per_board": 0.722581,
+            "false_negative": 3,
+            "false_positive": 17,
+            "known_cells": 200,
+            "true_positive": 53
+          },
+          "handheld_dmg_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.789474,
+            "f1_label_free_per_board": 0.5625,
+            "false_negative": 6,
+            "false_positive": 10,
+            "known_cells": 400,
+            "true_positive": 30
+          },
+          "handheld_light_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.713514,
+            "f1_label_free_per_board": 0.533333,
+            "false_negative": 2,
+            "false_positive": 51,
+            "known_cells": 400,
+            "true_positive": 66
+          },
+          "handheld_pocket_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.714286,
+            "f1_label_free_per_board": 0.410256,
+            "false_negative": 3,
+            "false_positive": 1,
+            "known_cells": 200,
+            "true_positive": 5
+          },
+          "minimal_dark_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 3,
+            "f1_at_zero": 0.827586,
+            "f1_label_free_per_board": 0.752089,
+            "false_negative": 15,
+            "false_positive": 35,
+            "known_cells": 600,
+            "true_positive": 120
+          },
+          "minimal_light_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.896552,
+            "f1_label_free_per_board": 0.788732,
+            "false_negative": 4,
+            "false_positive": 8,
+            "known_cells": 400,
+            "true_positive": 52
+          },
+          "minimal_pixel_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.56,
+            "f1_label_free_per_board": 0.547368,
+            "false_negative": 12,
+            "false_positive": 10,
+            "known_cells": 400,
+            "true_positive": 14
+          },
+          "web_clean_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.919708,
+            "f1_label_free_per_board": 0.785276,
+            "false_negative": 1,
+            "false_positive": 10,
+            "known_cells": 400,
+            "true_positive": 63
+          },
+          "web_flat_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.957983,
+            "f1_label_free_per_board": 0.794521,
+            "false_negative": 1,
+            "false_positive": 4,
+            "known_cells": 400,
+            "true_positive": 57
+          },
+          "web_glass_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.352941,
+            "f1_label_free_per_board": 0.176471,
+            "false_negative": 0,
+            "false_positive": 22,
+            "known_cells": 200,
+            "true_positive": 6
+          },
+          "web_grid_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 1,
+            "f1_at_zero": 0.965517,
+            "f1_label_free_per_board": 0.746667,
+            "false_negative": 0,
+            "false_positive": 2,
+            "known_cells": 200,
+            "true_positive": 28
+          },
+          "web_sticker_v4": {
+            "board_exact_rate": 0.0,
+            "cases": 2,
+            "f1_at_zero": 0.814815,
+            "f1_label_free_per_board": 0.850299,
+            "false_negative": 17,
+            "false_positive": 8,
+            "known_cells": 400,
+            "true_positive": 55
+          }
+        },
+        "cases": 36,
+        "clients": [
+          "access_hc_v4",
+          "access_large_v4",
+          "access_mono_v4",
+          "arcade_cga_v4",
+          "arcade_neon_v4",
+          "arcade_tile_v4",
+          "battle_v4",
+          "custom_glass_v4",
+          "custom_tile_v4",
+          "handheld_dmg_v4",
+          "handheld_light_v4",
+          "handheld_pocket_v4",
+          "minimal_dark_v4",
+          "minimal_light_v4",
+          "minimal_pixel_v4",
+          "web_clean_v4",
+          "web_flat_v4",
+          "web_glass_v4",
+          "web_grid_v4",
+          "web_sticker_v4"
+        ],
+        "exact_boards": 0,
+        "f1_at_zero": 0.82397,
+        "f1_best_swept": 0.828194,
+        "f1_label_free_per_board": 0.654237,
+        "false_negative": 86,
+        "false_positive": 290,
+        "known_cells": 7200,
+        "prevalence": 0.134167,
+        "true_positive": 880
+      }
+    }
+  },
+  "decision": {
+    "delta": 0.242128,
+    "floor": 0.02,
+    "gates_green": true,
+    "reasons": [],
+    "rule": "held-out 0.656766 -> granted lattice 0.898894 is +0.242128: at or above the 0.02 F1 floor means the held-out deficit is the lattice; below it means the cell read is the wall at a correct lattice",
+    "scope": "the frozen checkpoint's own cell read, the target lattice granted, nothing trained",
+    "verdict": "geometry-bound"
+  },
+  "delta": {
+    "heldout": 0.242128,
+    "training": 0.066077
+  },
+  "displacement": {
+    "checks": {
+      "conditions_paired": true,
+      "displacement_recorded": true,
+      "distinct_boards": true,
+      "pixels_identical": true
+    },
+    "max_own_displacement_cells": 4.727453,
+    "mean_own_displacement_cells": 2.989956
+  },
+  "gates": {
+    "corpus_valid": {
+      "detail": "corpus-v4b-audit.json: corpus-valid",
+      "passed": true
+    },
+    "exclusion_budget": {
+      "detail": "no scored board may be dropped silently",
+      "passed": true
+    },
+    "label_integrity": {
+      "detail": "0 boards excluded across both conditions",
+      "passed": true
+    },
+    "lattice_identity": {
+      "checks": {
+        "conditions_paired": true,
+        "displacement_recorded": true,
+        "distinct_boards": true,
+        "pixels_identical": true
+      },
+      "detail": "15 paired boards; own displacement 2.989956 cells mean, 4.727453 max",
+      "passed": true
+    },
+    "population_identity": {
+      "detail": "15 held-out boards over ['console_tv_v4', 'mobile_dark_v4', 'mobile_light_v4']",
+      "passed": true
+    },
+    "run_complete": {
+      "detail": "source status complete at 1024 steps; checkpoint a9fcba2c",
+      "passed": true
+    },
+    "source_identity": {
+      "detail": "own held-out 0.656766 against the committed 0.656766 at the same weights",
+      "passed": true
+    }
+  },
+  "identity": {
+    "architecture": "accuracy",
+    "corpus": "stream-v1",
+    "run": "runs/exp026-fit",
+    "status": "complete",
+    "steps": 1024,
+    "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+  },
+  "limitations": [
+    "Synthetic generators only: granting the target lattice prices a registration bound on generated clients, not real-screenshot accuracy.",
+    "The oracle condition is an upper bound, not an achievement: no mechanism in this report predicts the target lattice, so a geometry-bound verdict names the stage to attack, never a result.",
+    "Both conditions share one checkpoint, one seed and one prepared raster per board, so the delta is the registration term alone and nothing here is an independent replicate.",
+    "The displacement number is this instrument's own definition (per-cell distance in the target basis) and is not the training receipt's mean_geometry_error_cells."
+  ],
+  "populations": {
+    "excluded": 0,
+    "heldout": 15,
+    "heldout_clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ],
+    "training": 36
+  },
+  "question": "the held-out read's deficit: the model's own lattice, or the cell read at a correct one",
+  "receipts": {
+    "failed_attempts": [
+      "runs/exp029-profile-job.json",
+      "runs/exp029-read-job.json",
+      "runs/exp029-read-r2-job.json"
+    ],
+    "profile": {
+      "elapsed_seconds": 5.415,
+      "exit_code": 0,
+      "git_dirty": false,
+      "git_head": "a8bde9e15eb82869159d8a34521ae1cd35fbfae7",
+      "path": "runs/exp029-profile-r2-job.json",
+      "peak_job_commit_bytes": 400113664,
+      "status": "passed",
+      "wall_seconds": 600.0,
+      "work_items": 3
+    },
+    "read": {
+      "elapsed_seconds": 77.412,
+      "exit_code": 0,
+      "git_dirty": false,
+      "git_head": "4b3ced349bdaf3b86b0b461a00c5e4da737072bc",
+      "path": "runs/exp029-read-r3-job.json",
+      "peak_job_commit_bytes": 580149248,
+      "status": "passed",
+      "wall_seconds": 1200.0,
+      "work_items": 102
+    }
+  },
+  "reproduce": "scripts/reader_lattice_read.py --output runs/exp029-read.json under scripts/run_bounded.py with --memory-mib 4096 --wall-seconds 1200 --work-items 102 --threads 1, after --profile with --wall-seconds 600 --work-items 3",
+  "source_read": {
+    "heldout_f1": 0.656766,
+    "path": "runs/exp026-read.json",
+    "training_f1": null
+  },
+  "space": {
+    "note": "reports and receipts only; no weights, snapshots or rendered images",
+    "retained_bytes": 33233
+  },
+  "status": "scored",
+  "trial": "EXP-029"
+}

@@ -37,6 +37,19 @@ the frozen receipt wins.
    (abstain where the image does not determine the answer), not more scalar levers on the same
    tensor.
 
+**2026-11-21, EXP-029: the registration term is measured on the reader itself, and it is the
+binding one.** Every read from EXP-022 to EXP-028 scored cells at the checkpoint's own predicted
+lattice. EXP-029 scores the same frozen weights, the same prepared pixels and the same forward pass
+twice: at that lattice, and with the target lattice granted for every stage. The own read reproduces
+the committed `0.656766` to `1e-9`; the granted read is **`0.898894`**, `+0.242128` on the deciding
+split (twelve times the `0.02` claim floor), with mean own displacement `2.989956` cells against the
+`0.25` bar and the `0.329` deterministic instrument. All three held-out clients clear the `0.70` bar
+at the granted lattice (`0.8641` / `0.8842` / `0.9466`) with no supervision from them. So condition
+1 of section 1 is not merely "unmet by the learned path": it is the largest measured term in the
+held-out deficit, and the canonicalizer is the ranked next stage. Report
+[EXP029_LATTICE_READ.md](EXP029_LATTICE_READ.md), evidence
+`docs/evidence/exp029-lattice/result.json`.
+
 ## 1. Is near-perfect even possible?
 
 The release gate is 95% exact complete state on the readable real population, abstentions
@@ -142,6 +155,16 @@ Retired as *research directions* (their receipts remain evidence):
   so the open question is the learning path - which supervision or objective supplies the deciding
   clients' structural appearance - or a move to the coverage/adaptation product. No further
   appearance arm, in either direction, is admitted.
+- **Both appearance retirements are conditional, and the condition is now measured (EXP-029).** Every
+  read from EXP-022 to EXP-028 scored cells at the checkpoint's own predicted lattice, whose error on
+  the deciding boards EXP-029 measures at `2.989956` cells mean (`4.727453` max) against the `0.25`
+  bar and the `0.329` deterministic instrument. Granting the target lattice to the same weights, with
+  byte-identical pixels, moves the held-out read `0.656766` -> `0.898894` (`+0.242128`, twelve times
+  the `0.02` floor) and puts all three held-out clients above the `0.70` bar. The appearance verdicts
+  therefore mean **no appearance effect conditional on a three-cell misregistration**; they do not
+  license the inference that the transfer channel is exhausted, and they must not be cited that way.
+  The ranked next stage is the canonicalizer, with MODEL_DESIGN section 6's S1 fallback (a declared
+  deterministic geometry stage) as its first candidate mechanism.
 
 ## 5. The wall protocol
 

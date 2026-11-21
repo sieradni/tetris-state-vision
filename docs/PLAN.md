@@ -30,7 +30,8 @@ Each step is one question. Do not start a step's spend before its predecessor's 
 |---|---|---|---|
 | **0. Measuring stick** | Can any claim-bearing number be reproduced and bounded? | Every claim-bearing receipt names its head and its device/thread basis; the deciding measurements exist | Mostly complete: the policy and gate audit (V-221, V-222) plus the ceiling below |
 | **1. Data** | Is the corpus big and varied enough to carry a generalization claim? | `corpus_audit` reports `corpus-valid` on a scale-up with continuous appearance axes and a board/archetype/resolution holdout | Step 1 partial goals 1a-1c |
-| **2. Reader trial** | Can one fair, pre-registered reader learn it? | The gate triad reported on the training mix and the held-out client split, plus a coverage/abstention curve | Step 2 partial goals 2a-2c |
+| **2. Reader trial** | Can one fair, pre-registered reader learn it? | The gate triad reported on the training mix and the held-out client split, plus a coverage/abstention curve | **The read-side half is measured and it is a null on appearance:** EXP-019 to EXP-026 are `not-learned`/`no-transfer`, and EXP-029 shows the deficit is the lattice (`0.656766` -> `0.898894` when the target lattice is granted). Exit is now Step 2b |
+| **2b. Canonicalizer** | Can any mechanism recover the lattice to the deterministic instrument's `0.329` mean or better on held-out clients? | EXP-029 fixes the payoff: the same weights at a granted lattice read `0.898894`, all three clients above `0.70`. First candidate is MODEL_DESIGN S1's own fallback, a declared deterministic geometry stage feeding the learned read; kill at no `0.02` F1 gain over the learned lattice. | Step 2b costs one read once the stage exists; the `0.242` F1 is the largest unclaimed term in the record |
 | **3. Real honesty** | What does it do on the captures it was never trained on? | Unsupervised adaptation measured by reconstruction/cycle consistency; plausibility review at its declared bar | Step 3 partial goals 3a-3b |
 | **4. Answer** | What is the release verdict? | The gate reported as written, or the coverage/abstention product plus the measured wall | Step 4a-4b |
 
@@ -142,6 +143,9 @@ Two honest limits of that number, stated so it is not over-read:
 - Candidate re-ranking as a road to registration. EXP-013's own verdict is `control-invalid`, and
   the instrument prefers the committed answer in most cases.
 - More policy, contract and documentation work. The policy is coherent; effort there is motion.
+- A structured decoder, a coverage product or another appearance arm built at the **predicted**
+  lattice. EXP-029 measures `0.242` F1 in the lattice and `0.006` in appearance; work ordered the
+  other way scores a `0.657`-ceiling read and cannot resolve the channel it claims to test.
 - Treating a full suite run as the unit of diligence. The unit is a receipt at a declared head
   ([COMPUTE.md](COMPUTE.md) section 4 says which change needs which gate).
 
@@ -160,6 +164,10 @@ question to decisive instrument; and the milestone gate's cost.
 - **If held-out-client generalization fails at the scale Step 1 admits**, the release gate is out of
   reach for this architecture family and Step 4b is the deliverable, with the denominator that
   killed it.
+- **If a canonicalizer reaches the instrument's accuracy on held-out clients**, the same paired read
+  is repeated at *its* lattice: EXP-029's `0.899` reproducing there exits Step 2 and admits Steps 3-4.
+  If it falls away, the read at a correct lattice is the wall and [EXACTNESS_ARITHMETIC](EXACTNESS_ARITHMETIC.md)
+  says what it must reach (`<= 0.17%` per-cell for `20/28` exact, `<= 0.026%` for the release gate).
 - **If `corpus_audit` stops reporting `corpus-valid`**, every model number upstream is void until it
   is fixed; the gate is a precondition, not a report.
 
