@@ -80,3 +80,17 @@ class RuleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResultTests(unittest.TestCase):
+    def test_the_committed_aggregate_holds_the_receipted_numbers(self):
+        body = json.loads((ROOT/"docs/evidence/exp030-stage/result.json").read_text(
+            encoding="utf-8"))
+        self.assertEqual(body["decision"]["verdict"], "stage-fails")
+        self.assertAlmostEqual(body["conditions"]["own"]["f1_at_zero"], 0.656766)
+        self.assertAlmostEqual(body["conditions"]["stage_geometry"]["f1_at_zero"], 0.847703)
+        self.assertAlmostEqual(body["conditions"]["oracle"]["f1_at_zero"], 0.898894)
+        self.assertAlmostEqual(body["delta"]["stage_over_own"], 0.190937)
+        self.assertAlmostEqual(body["displacement"]["stage"], 1.695097)
+        self.assertAlmostEqual(body["reading"]["gap_captured"], 0.788579)
+        self.assertFalse(body["gates"]["stage_sane"]["passed"])

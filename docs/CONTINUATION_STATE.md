@@ -1,5 +1,35 @@
 # Contributor handoff - 2026-11-21
 
+## EXP-030: the available deterministic stage transfers and captures 78.9% of the oracle gap (2026-11-21)
+
+- **State at this checkpoint:** pre-registered at `97410b5` before any EXP-030 receipt (card,
+  `TRIALS["EXP-030"]`, `scripts/reader_stage_read.py`, `tests/test_reader_stage_030.py`, 7 tests).
+  Profile `runs/exp030-profile-r2-job.json`, read `runs/exp030-read-job.json` (`passed`, `19.947` s,
+  `45` boards, `a9fcba2c...`). The corpus gate was re-issued at this head after V-245
+  (`runs/corpus-v4-audit-r20-job.json`, `174.042` s, `corpus-valid`, `0` defects).
+- **Numbers of record.** Own `0.656766` (reproduced to `1e-9`), **stage lattice `0.847703`**
+  (`+0.190937`), oracle carried from EXP-029 `0.898894`. Stage displacement `1.695097` cells mean
+  against the `0.329` it measures on its own population, so the stage transfers with `5.2x` its home
+  displacement and still captures `78.9%` of the registration gap.
+- **Verdict of record: `stage-fails`, and the reason is the gate, not the stage.** The card's
+  `stage_sane` gate was a `1.5`-cell constant and the transfer lands at `1.695`; the F1 response
+  refutes the gate's own rationale, since a flipped or transposed basis collapses a read rather than
+  lifting it by `0.19`. No re-score: the card is not edited after its run (V-244, `OPEN`), and
+  `EXP-031` replaces the constant with a wrong-convention control - force a flipped basis and require
+  the read to collapse - so sanity is demonstrated instead of assumed.
+- **What it means.** The ranked next step is a *student* of this stage, not a new constant and not
+  another appearance arm: a learned canonicalizer trained on the stage's outputs is admitted by
+  MODEL_DESIGN S1's fallback, and the payoff at the stage's own accuracy is now estimated from a
+  measured mechanism (`0.848`, not the oracle's `0.899`). The residual `0.051` between stage and
+  oracle is what a better canonicalizer is worth.
+- **Cost and disk.** `19.947` s of the declared `1,800` s, `33,600` B retained (`<= 0.05` GiB
+  declared), no weights. Nothing is pushed.
+- **Next card, not written or run. `EXP-031` = the stage read with a convention control:** the same
+  three conditions plus a deliberately flipped basis; `stage_sane` is replaced by "the flipped arm
+  collapses while the stage arm does not", which is a control rather than a threshold. Price: one
+  read of the same shape (`1,800` s declared, about `25` s expected), disk `<= 0.05` GiB. Its kill is
+  the same `0.02` F1 floor, and it names EXP-030 as the card it replaces.
+
 ## EXP-029: the held-out deficit is the lattice, and the appearance arms were conditional (2026-11-21)
 
 - **State at this checkpoint:** pre-registered at `83c332f` before any EXP-029 receipt (card,

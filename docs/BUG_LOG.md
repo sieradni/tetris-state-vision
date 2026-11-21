@@ -4933,3 +4933,35 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   `20/28`, and PLAN section 4 refuses a coverage product before the cell read improves.
 - Green run: `runs/exp029-read-r3-job.json` `passed`; the arithmetic is pinned by
   `tests/test_reader_lattice_029.py`.
+
+## V-244 - OPEN: a basis-sanity ceiling written as a constant refused a genuine transfer result
+
+- Symptom: EXP-030's declared `stage_sane` gate (`<= 1.5` cells) failed at `1.695097`, so the card
+  returns `stage-fails` while the same read moved the held-out F1 `0.656766` -> `0.847703`
+  (`+0.190937`), i.e. the stage demonstrably works and the gate says it does not.
+- Root cause: the ceiling was written as a *constant* guessed from the instrument's home population
+  (`0.329`) plus slack, when the property it exists to exclude - a flipped, transposed or
+  mis-scaled basis - is not a near-threshold effect. A convention error collapses the read; it does
+  not raise it by `0.19` F1.
+- Detection class: `gate-calibration` (a guard whose threshold stands in for a control).
+- Instrument: the read itself is the control on the next card - EXP-031 forces a deliberately
+  flipped basis and requires the read to collapse, so sanity is demonstrated rather than assumed.
+- Fix: no re-score. EXP-030 keeps its declared verdict `stage-fails`, its report records
+  `gap_captured` and the diagnosis, and EXP-031 replaces the constant with a wrong-convention arm.
+- Green run: `runs/exp030-read-job.json` `passed`, `19.947` s, `docs/evidence/exp030-stage/result.json`
+  committed with all five other gates green.
+
+## V-245 - CLOSED: a documented gate receipt predated three sampler changes, so the plan contract refused it
+
+- Symptom: `tests/test_plan_contract.py` failed: `code changed after runs/corpus-v4-audit-r19-job.json
+  ran: ['scripts/corpus_audit_v4.py', 'scripts/m2_curriculum.py', 'scripts/m2_stream_v4.py']`. The
+  gate every model number depends on had been measured three changes ago.
+- Root cause: `runs/` is not tracked, so a stale gate receipt is invisible until someone runs the
+  full suite; nothing in the routine re-issues the audit when a sampler changes.
+- Detection class: `stale-gate`.
+- Instrument: the plan contract's read-back of the cited receipt's head, now exercised by the suite
+  rather than trusted.
+- Fix: the 1,728-case audit re-ran at the current head and returns `corpus-valid` with zero defects
+  (`runs/corpus-v4-audit-r20-job.json`, `174.042` s, and `-r21`/`-r22` after the following commits);
+  the citation points at the newest one.
+- Green run: `runs/corpus-v4-audit-r20-job.json` `passed`, `corpus-valid`, `defects: []`.

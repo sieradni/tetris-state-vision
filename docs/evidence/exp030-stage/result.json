@@ -1,0 +1,261 @@
+{
+  "arithmetic": {
+    "oracle": {
+      "cases": 15,
+      "exact_boards": 0,
+      "labelled_cells_per_board": 200.0,
+      "per_cell_error": 0.063
+    },
+    "own": {
+      "cases": 15,
+      "exact_boards": 0,
+      "labelled_cells_per_board": 200.0,
+      "per_cell_error": 0.138667
+    },
+    "rule": "board-exact needs (1-per_cell_error)**labelled_cells_per_board"
+  },
+  "catalogue": {
+    "files": 61,
+    "sha256": "2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa"
+  },
+  "checkpoint": "runs\\exp026-fit\\checkpoint",
+  "conditions": {
+    "oracle": {
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.864078,
+          "f1_label_free_per_board": 0.675422,
+          "false_negative": 2,
+          "false_positive": 54,
+          "known_cells": 1000,
+          "true_positive": 178
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.884161,
+          "f1_label_free_per_board": 0.678571,
+          "false_negative": 3,
+          "false_positive": 46,
+          "known_cells": 1000,
+          "true_positive": 187
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.946636,
+          "f1_label_free_per_board": 0.719178,
+          "false_negative": 6,
+          "false_positive": 17,
+          "known_cells": 1000,
+          "true_positive": 204
+        }
+      },
+      "cases": 15,
+      "exact_boards": 0,
+      "f1_at_zero": 0.898894,
+      "f1_best_swept": 0.935875,
+      "f1_label_free_per_board": 0.691711,
+      "false_negative": 11,
+      "false_positive": 117,
+      "known_cells": 3000,
+      "true_positive": 569
+    },
+    "own": {
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.631579,
+          "f1_label_free_per_board": 0.566553,
+          "false_negative": 66,
+          "false_positive": 67,
+          "known_cells": 1000,
+          "true_positive": 114
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.734597,
+          "f1_label_free_per_board": 0.640411,
+          "false_negative": 35,
+          "false_positive": 77,
+          "known_cells": 1000,
+          "true_positive": 155
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.601399,
+          "f1_label_free_per_board": 0.603648,
+          "false_negative": 81,
+          "false_positive": 90,
+          "known_cells": 1000,
+          "true_positive": 129
+        }
+      },
+      "cases": 15,
+      "exact_boards": 0,
+      "f1_at_zero": 0.656766,
+      "f1_best_swept": 0.686109,
+      "f1_label_free_per_board": 0.603497,
+      "false_negative": 182,
+      "false_positive": 234,
+      "known_cells": 3000,
+      "true_positive": 398
+    },
+    "stage_geometry": {
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.791045,
+          "f1_label_free_per_board": 0.660342,
+          "false_negative": 21,
+          "false_positive": 63,
+          "known_cells": 1000,
+          "true_positive": 159
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.869159,
+          "f1_label_free_per_board": 0.66087,
+          "false_negative": 4,
+          "false_positive": 52,
+          "known_cells": 1000,
+          "true_positive": 186
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.880779,
+          "f1_label_free_per_board": 0.63754,
+          "false_negative": 29,
+          "false_positive": 20,
+          "known_cells": 1000,
+          "true_positive": 181
+        }
+      },
+      "cases": 15,
+      "exact_boards": 0,
+      "f1_at_zero": 0.847703,
+      "f1_best_swept": 0.858175,
+      "f1_label_free_per_board": 0.652326,
+      "false_negative": 54,
+      "false_positive": 135,
+      "known_cells": 3000,
+      "true_positive": 526
+    }
+  },
+  "decision": {
+    "delta": 0.190937,
+    "floor": 0.02,
+    "gates_green": false,
+    "reasons": [
+      "below_floor_or_insane"
+    ],
+    "rule": "held-out own 0.656766 -> stage lattice 0.847703 is +0.190937: at or above the 0.02 floor the declared stage is the admissible teacher for a learned canonicalizer; below it the stage is retired and the read side at the granted lattice is the next card",
+    "verdict": "stage-fails"
+  },
+  "delta": {
+    "oracle_over_own": 0.242128,
+    "oracle_over_stage": 0.051191,
+    "stage_over_own": 0.190937
+  },
+  "displacement": {
+    "oracle": 0.0,
+    "own": 2.989956,
+    "stage": 1.695097
+  },
+  "gates": {
+    "corpus_valid": {
+      "detail": "corpus-v4b-audit.json: corpus-valid",
+      "passed": true
+    },
+    "label_integrity": {
+      "detail": "0 boards excluded",
+      "passed": true
+    },
+    "population_identity": {
+      "detail": "15 held-out boards over ['console_tv_v4', 'mobile_dark_v4', 'mobile_light_v4']",
+      "passed": true
+    },
+    "run_complete": {
+      "detail": "source status complete at 1024 steps",
+      "passed": true
+    },
+    "source_identity": {
+      "detail": "own held-out 0.656766 against the committed 0.656766",
+      "passed": true
+    },
+    "stage_sane": {
+      "detail": "the stage's own mean displacement is 1.695097 cells; above 1.5 a basis convention error is more likely than a geometry error",
+      "passed": false
+    }
+  },
+  "identity": {
+    "architecture": "accuracy",
+    "corpus": "stream-v1",
+    "run": "runs/exp026-fit",
+    "status": "complete",
+    "steps": 1024,
+    "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+  },
+  "limitations": [
+    "Synthetic generators only: a stage delta is label integrity and geometry response between generated clients, not real-screenshot accuracy.",
+    "The stage is a measurement instrument here, not an inference-path component: no parameter of it was fitted on these boards and none enters the reader.",
+    "One checkpoint, one seed, one raster per board; the stage's constants were declared for an earlier population, so a failure is evidence about that stage on v4, not about deterministic board detection as a family.",
+    "The oracle arm is carried from EXP-029 as a ceiling and never decides this card."
+  ],
+  "populations": {
+    "excluded": 0,
+    "heldout": 15,
+    "heldout_clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ]
+  },
+  "question": "what does the available deterministic geometry stage buy on the deciding boards",
+  "reading": {
+    "gap_captured": 0.788579,
+    "note": "The stage clears the 0.02 F1 floor by 0.190937 and captures 78.9% of EXP-029's oracle gap, at 1.695097 cells of displacement against the 0.329 it measures on its own population. The card's declared verdict is stage-fails because its basis-sanity gate was written as a 1.5-cell ceiling, which this transfer exceeds; that ceiling's own rationale ('above it a basis-convention error is more likely than a geometry error') is refuted by the F1 response, since a flipped or transposed basis collapses the read rather than lifting it. The gate is not re-scored: V-244 records the defect and EXP-031 replaces a constant ceiling with a wrong-convention control."
+  },
+  "receipts": {
+    "profile": {
+      "elapsed_seconds": 21.78,
+      "exit_code": 0,
+      "git_dirty": false,
+      "git_head": "97410b51ce50b9f1de3f1e57b7561403bf46f8ed",
+      "path": "runs/exp030-profile-r2-job.json",
+      "peak_job_commit_bytes": 494317568,
+      "status": "passed",
+      "wall_seconds": 600.0,
+      "work_items": 3
+    },
+    "read": {
+      "elapsed_seconds": 21.749,
+      "exit_code": 0,
+      "git_dirty": false,
+      "git_head": "97410b51ce50b9f1de3f1e57b7561403bf46f8ed",
+      "path": "runs/exp030-read-job.json",
+      "peak_job_commit_bytes": 485449728,
+      "status": "passed",
+      "wall_seconds": 1200.0,
+      "work_items": 45
+    }
+  },
+  "reproduce": "scripts/reader_stage_read.py --output runs/exp030-read.json under scripts/run_bounded.py with --memory-mib 4096 --wall-seconds 1200 --work-items 45 --threads 1",
+  "stage": {
+    "basis_convention": "prepared units, target-style normalisation",
+    "consensus": "column_consensus.anchor_lattice",
+    "detector": "box_search.detect_box",
+    "expected_mean_cells": 0.329,
+    "measured_mean_cells": 1.695097
+  },
+  "status": "scored",
+  "trial": "EXP-030"
+}
