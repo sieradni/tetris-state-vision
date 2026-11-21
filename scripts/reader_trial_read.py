@@ -1,12 +1,17 @@
-"""Stage 2 of the reader trial (EXP-018): the gate triad and the coverage curve.
+"""Stage 2 of the reader trial (EXP-018, EXP-019): the gate triad and the coverage curve.
 
 Stage 1 is `train_m2_stream.py --corpus v4b`; this reads the finished fit's checkpoint and scores
 its dense locked-occupancy read on two declared populations:
 
 - the **training mix** (diagnostic): the same `12` groups x `3` views the trainer probes, on the
   run's own seed;
-- the **held-out client split** (deciding): every development client of the admitted population,
-  `HELDOUT_PER_CLIENT` cases each, every one declared `held_out`.
+- the **held-out client split** (deciding): every *read-admissible* development client of the
+  admitted population, `HELDOUT_PER_CLIENT` cases each, every one declared `held_out`.  Read
+  admissibility is a declared population rule, not a per-run surprise: a client enters the deciding
+  population only when its effective cell band, computed from its own geometry at the reader's
+  input side, is at or above the reader's own label floor.  A client below that floor carries no
+  cell the instrument can label by construction, so it is reported with its measured band and kept
+  out of the population rather than counted as an exclusion (EXP-019).
 
 No training, no search and no threshold fit.  The three figures are the declared gate triad:
 F1 at the fixed `0.0` crossing, the best value over a declared sweep (separation, never the gate),
@@ -51,6 +56,31 @@ BUDGETS = {
 }
 FIT_STEPS = 512
 FIT_INTERNAL_WALL = 1800
+# The reader's own label floor, in prepared pixels: `targets_for` sets `readable_scale` only when
+# ``min(|u|, |v|) >= 10`` on the board lattice, and an unreadable board has no known cell at all.
+READ_CELL_FLOOR_PX = 10
+MAX_SIDE = 512
+# One registry entry per pre-registered trial.  `EXP-018` keeps the values its card declared and its
+# receipts were produced under (`cell_floor_px: None` means every development client is in, which is
+# exactly the population that card enumerated).  `EXP-019` is the budget and admission correction:
+# its fit stop is priced from the measured v4b step cost, and its deciding population is filtered by
+# the reader's own label floor.  A card's numbers live here so `--plan` and the scored read cannot
+# drift from the card's prose.
+TRIALS = {
+    "EXP-018": {"steps": FIT_STEPS, "fit_internal_wall": FIT_INTERNAL_WALL,
+                "cell_floor_px": None, "budgets": BUDGETS},
+    "EXP-019": {"steps": FIT_STEPS, "fit_internal_wall": 2400,
+                "cell_floor_px": READ_CELL_FLOOR_PX,
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2,
+                                "threads": 1},
+                    "fit": {"memory_mib": 4096, "wall_seconds": 3000, "work_items": FIT_STEPS,
+                            "threads": 1},
+                    # 36 training boards + 15 held-out + the 15-board untrained control.
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200,
+                             "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
+                }},
+}
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
     "train", "heldout", "control", "coverage_curve", "gates", "decision", "status",
@@ -72,6 +102,48 @@ def _split_groups(split):
     return split_groups(split)
 
 
+def dev_clients(space=SPACE):
+    """The admitted population's development clients, from the committed client declarations."""
+    if space == "v4b":
+        from clients_v4 import DEV_CLIENTS_V4B as declared
+    else:
+        from clients_v4 import DEV_CLIENTS_V4 as declared
+    return tuple(sorted(declared, key=lambda client: client.name))
+
+
+def client_cell_band(client, max_side=MAX_SIDE):
+    """The effective cell the reader would see, from the client's geometry alone.
+
+    ``prepare_image`` only ever scales a capture *down* to ``max_side``, so the prepared band is the
+    saved-capture band times that factor.  This is the same quantity `targets_for` compares with
+    ``READ_CELL_FLOOR_PX`` when it decides whether a board is readable at all, computed without a
+    render, a model or torch.
+    """
+    from tetris_vision.render_v4 import declared_effective_cell
+    return declared_effective_cell(client) * min(1.0, max_side/max(client.capture, 1))
+
+
+def read_population_rule(trial=TRIAL, space=SPACE):
+    """Every development client, its measured band, and whether the declared rule admits it.
+
+    A client whose band is below the reader's label floor cannot contribute a scored board, so the
+    honest place to say so is population construction - not a per-case exclusion discovered after a
+    training run.  The rule is a declared number (``READ_CELL_FLOOR_PX``), the band is derived from
+    the client's own geometry, and the result is printed by ``--plan`` before any run exists.
+    """
+    floor = TRIALS[trial]["cell_floor_px"]
+    rows = []
+    for client in dev_clients(space):
+        band = client_cell_band(client)
+        rows.append({"client": client.name, "band_px": round(band, 3),
+                     "held_out": bool(client.held_out),
+                     "admitted": floor is None or band >= floor})
+    return {"cell_floor_px": floor, "clients": rows,
+            "admitted": [row["client"] for row in rows if row["admitted"]],
+            "below_floor": [{"client": row["client"], "band_px": row["band_px"]}
+                            for row in rows if not row["admitted"]]}
+
+
 def training_population(groups=TRAIN_GROUPS):
     """The trainer's own probe population: ``groups`` x ``3`` views of the training split."""
     start = _split_groups("training")[0]
@@ -80,23 +152,23 @@ def training_population(groups=TRAIN_GROUPS):
                  for group in range(groups) for view in (0, 1, 2))
 
 
-def heldout_population(per_client=HELDOUT_PER_CLIENT):
-    """Every development client of the admitted population, enumerated, never inferred."""
+def heldout_population(per_client=HELDOUT_PER_CLIENT, trial=TRIAL):
+    """Every read-admissible development client, enumerated, never inferred."""
     if SPACE == "v4b":
         from holdout_v4 import local_group as index_of
-        from clients_v4 import DEV_CLIENTS_V4B as declared
     else:
         from holdout import local_group as index_of
-        from clients_v4 import DEV_CLIENTS_V4 as declared
     from m2_stream_v4 import sample_client_v4
 
-    names = tuple(sorted(client.name for client in declared))
+    names = tuple(read_population_rule(trial)["admitted"])
+    if not names:
+        raise ValueError("the declared read-population rule admits no development client")
     counts, rows = {name: 0 for name in names}, []
     for group_index in list(_split_groups("development"))[:HELDOUT_GROUP_SCAN]:
         for view in (0, 1, 2):
             client = sample_client_v4(index_of("development", group_index), view, "development",
                                       space=SPACE)
-            if counts.get(client.name, per_client) >= per_client:
+            if client.name not in counts or counts[client.name] >= per_client:
                 continue
             counts[client.name] += 1
             rows.append({"split": "development", "group_index": group_index, "view": view,
@@ -110,20 +182,26 @@ def heldout_population(per_client=HELDOUT_PER_CLIENT):
     return tuple(rows)
 
 
-def plan(seed=20261026):
+def plan(seed=20261026, trial=TRIAL):
     """The resolved contract the card states, computed without a render, a model or torch."""
-    train, heldout = training_population(), heldout_population()
+    declared = TRIALS[trial]
+    train, heldout = training_population(), heldout_population(trial=trial)
+    rule = read_population_rule(trial)
     return {
-        "trial": TRIAL, "space": SPACE, "seed": seed,
+        "trial": trial, "space": SPACE, "seed": seed,
         "cell_bar": CELL_BAR, "sweep": list(SWEEP), "coverage_floors": list(COVERAGE_FLOORS),
-        "fit": {"steps": FIT_STEPS, "internal_wall_seconds": FIT_INTERNAL_WALL,
-                "model": "accuracy", "corpus": SPACE, "capture_max_side": 512,
+        "fit": {"steps": declared["steps"],
+                "internal_wall_seconds": declared["fit_internal_wall"],
+                "model": "accuracy", "corpus": SPACE, "capture_max_side": MAX_SIDE,
                 "evaluate_every": 128, "development_groups": 8, "threads": 1},
         "populations": {"training": len(train), "heldout": len(heldout),
                         "training_cases": [dict(row) for row in train],
-                        "heldout_cases": [dict(row) for row in heldout]},
+                        "heldout_cases": [dict(row) for row in heldout],
+                        # The declared rule and its measurement, so a reader can see that the
+                        # deciding population contains no board that is empty by construction.
+                        "read_population_rule": rule},
         "heldout_clients": sorted({row["client"] for row in heldout}),
-        "budgets": BUDGETS,
+        "budgets": declared["budgets"],
         "report_keys": list(REPORT_KEYS), "population_keys": list(POPULATION_KEYS),
         "corpus_summary": str(CORPUS_SUMMARY.relative_to(ROOT)),
     }
@@ -319,7 +397,7 @@ def _board(model, row, sample, prepare_image, targets_for, visible_window, otsu_
             "confidence": confidence, "degenerate": degenerate}
 
 
-def score(run, seed=None):
+def score(run, seed=None, trial=TRIAL):
     """Score a finished fit on both declared populations and return the report body."""
     identity_block = identity(run)
     summary = _summary(run)
@@ -357,7 +435,7 @@ def score(run, seed=None):
     control_model = TetrisStateNet(ModelConfig(**identity_block["config"])).eval()
 
     train_rows = training_population()
-    heldout_rows = heldout_population()
+    heldout_rows = heldout_population(trial=trial)
     train_boards, train_excluded = collect(model, train_rows)
     heldout_boards, heldout_excluded = collect(model, heldout_rows)
     control_boards, control_excluded = collect(control_model, heldout_rows)
@@ -372,7 +450,7 @@ def score(run, seed=None):
                          bool(corpus.get("population", {}).get("admitted")),
                          "detail": f"{CORPUS_SUMMARY.name}: {corpus.get('verdict')}"},
         "run_complete": {"passed": summary.get("status") == "complete" and
-                         summary.get("steps") == FIT_STEPS,
+                         summary.get("steps") == TRIALS[trial]["steps"],
                          "detail": f"status {summary.get('status')} at {summary.get('steps')} steps"},
         "label_integrity": {"passed": not train_excluded and not heldout_excluded and
                             all(board["known_cells"] for board in train_boards+heldout_boards),
@@ -391,9 +469,9 @@ def score(run, seed=None):
     train = dict(train, coverage_curve=coverage_curve(train_boards))
     control = dict(control, coverage_curve=coverage_curve(control_boards))
     return {
-        "trial": TRIAL, "space": SPACE, "seed": seed, "checkpoint": str(Path(run)/"checkpoint"),
-        "identity": identity_block, "populations": plan(seed)["populations"] | {"scored": True},
-        "budgets": BUDGETS, "train": train, "heldout": heldout, "control": control,
+        "trial": trial, "space": SPACE, "seed": seed, "checkpoint": str(Path(run)/"checkpoint"),
+        "identity": identity_block, "populations": plan(seed, trial)["populations"] | {"scored": True},
+        "budgets": TRIALS[trial]["budgets"], "train": train, "heldout": heldout, "control": control,
         "coverage_curve": heldout["coverage_curve"], "gates": gates,
         "decision": decide(train, heldout, gates), "status": "scored",
         "limitations": [
@@ -401,8 +479,8 @@ def score(run, seed=None):
             "generated clients, not real-screenshot accuracy.",
             "The coverage curve abstains on the board's own read, so it prices what the read "
             "knows, not what a deployed product would do with a later refiner.",
-            f"The fit is the declared {FIT_STEPS}-step budget; `not-learned` names the budget "
-            "and is not evidence about the architecture.",
+            f"The fit is the declared {TRIALS[trial]['steps']}-step budget; `not-learned` names the "
+            "budget and is not evidence about the architecture.",
         ],
     }
 
@@ -412,20 +490,22 @@ def main(argv=None):
     parser.add_argument("--run", type=Path, help="owned training run directory (stage 1)")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--seed", type=int)
+    parser.add_argument("--trial", choices=tuple(TRIALS), default=TRIAL,
+                        help="the pre-registered trial whose declarations this read applies")
     parser.add_argument("--plan", action="store_true",
                         help="resolve the declared contract without a model, a render or torch")
     args = parser.parse_args(argv)
     if args.plan:
-        print(json.dumps(plan(args.seed or 20261026), indent=2, sort_keys=True))
+        print(json.dumps(plan(args.seed or 20261026, args.trial), indent=2, sort_keys=True))
         return 0
     if args.run is None or args.output is None:
         parser.error("a scored read needs --run and --output")
     from probe_model import require_bounded_job
     require_bounded_job()
-    report = score(args.run, args.seed)
+    report = score(args.run, args.seed, args.trial)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n", encoding="utf-8")
-    print(json.dumps({"trial": TRIAL, "verdict": report["decision"]["verdict"],
+    print(json.dumps({"trial": args.trial, "verdict": report["decision"]["verdict"],
                       "heldout_f1": report["heldout"]["f1_at_zero"]}, allow_nan=False))
     return 0 if report["decision"]["verdict"] in ("pass", "not-learned", "no-transfer") else 2
 

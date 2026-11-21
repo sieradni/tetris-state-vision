@@ -62,6 +62,48 @@
   `e6a451b`. Superseded and stalled attempts are kept under `runs/attempts/` with notes. Nothing
   is pushed.
 
+## EXP-019: the budgeted trial of record (2026-11-21)
+
+- **Why a new card.** EXP-018 was refused by two mechanisms, both recorded above: its fit stop was
+  priced at v3's `~2` s/step against corpus `v4b`'s measured `3.4`-`3.9`, and its deciding population
+  contained `console_tiny_v4` at a `3.200` px cell band, below the reader's own `10` px label floor.
+  EXP-019 in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) keeps the question, the arm, the control, the
+  bar and the verdict vocabulary and corrects exactly those two declarations. EXP-018's card and
+  record are untouched.
+- **The correction, stated as a claim change.** The deciding population is `15` boards over
+  `console_tv_v4`, `mobile_dark_v4` and `mobile_light_v4` (bands `13.033`, `16.000`, `14.933` px);
+  `console_tiny_v4` is outside it by the declared rule (`READ_CELL_FLOOR_PX = 10`, the same floor
+  `losses.targets_for` applies), not counted as an exclusion. EXP-019 therefore claims transfer over
+  three unseen clients where EXP-018 claimed four, and its figures are not comparable to EXP-018's.
+- **The budget, derived.** `512 x 3.9` s (the slowest measured v4b step; median `3.52` over `488`
+  steps in `1,842.387` s) `= 1,996.8` s, `+ 4 x 28.5` s of development probes `+ 90` s of startup,
+  final triads, snapshot and writes `= 2,200.8` s worst case. Declared fit stop `2,400` s, runner
+  ceiling `3,000` s; the trainer's field bound was raised to `3,600` s so a declared stop above
+  `1,800` is admissible (V-233). Profile `600` s / `2` items; read `1,200` s / `66` items; total
+  declared wall `4,800` s.
+- **The launch, verbatim, in this order, from a clean head.** Every command goes through
+  `run_bounded.py`; the profile writes `runs/exp019-profile-job.json` because the fit's admission
+  reads `<directory's parent>/<name>-job.json`.
+
+```bash
+# 0. cheap: the population rule, the measured bands, both populations and every budget (~1 s)
+.venv/Scripts/python.exe scripts/reader_trial_read.py --plan --trial EXP-019
+
+# 1. profile: 2 square steps, the probe width the fit will run (V-231)
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 600   --work-items 2 --threads 1 --receipt runs/exp019-profile-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp019-profile --model accuracy --corpus v4b --steps 2 --profile-square   --wall-seconds 420 --seed 20261026 --capture-max-side 512 --evaluate-every 1   --development-groups 8 --checkpoint-every 1
+
+# 2. fit: the arm itself, at the stop priced from the v4b measurement
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 3000   --work-items 512 --threads 1 --receipt runs/exp019-fit-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp019-fit --model accuracy --corpus v4b --component-capacity 0 --steps 512   --wall-seconds 2400 --seed 20261026 --learning-rate .001 --capture-max-side 512   --evaluate-every 128 --development-groups 8 --admission runs/exp019-profile
+
+# 3. read: the declared gates on the read-admissible population
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1200   --work-items 66 --threads 1 --receipt runs/exp019-read-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/reader_trial_read.py   --trial EXP-019 --run runs/exp019-fit --output runs/exp019-read.json
+```
+
+- **State at this checkpoint:** the card is written and pinned; no EXP-019 receipt exists yet. The
+  read's exclusion accounting is printed in `runs/exp019-read.json` under each population's
+  `excluded`/`excluded_cases`/`excluded_clients`, and the rule's measurement under
+  `populations.read_population_rule`.
+
 ## EXP-018 ran to its gates and refused them (2026-11-21)
 
 - **Verdict: `refused`, no metric claimable.** The three pre-registered commands ran in order at clean

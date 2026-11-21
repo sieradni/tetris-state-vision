@@ -1532,3 +1532,149 @@ training-mix `0.606972` over `36` boards. The refusal is a cost and instrument f
 reading of the architecture: the next card must price `512` steps from the `v4b` measurement (about
 `2,000` s) and must state what a sub-resolution held-out client means for `label_integrity` and
 `exclusion_budget`. No section above was edited.
+## EXP-019 - reader trial, budgeted: one fair reader on the read-admissible population
+
+*Entered 2026-11-21 before any EXP-019 receipt exists. It replaces EXP-018 as the trial of record and
+names it: EXP-018 is kept unmodified as the experiment at its original price, and its `refused`
+verdict names exactly the two corrections made here - a fit stop priced from what corpus `v4b`
+measurably costs, and a deciding population that contains no board the reader provably cannot label.
+The scientific question, the arm, the control, the bar and the verdict vocabulary are EXP-018's. What
+changes is the budget arithmetic and the read population, and the held-out claim narrows by exactly
+one client because of the second change; that narrowing is stated below rather than left implicit.*
+
+- Hypothesis: **one dense reader trained only on the admitted population (`space="v4b"`) recovers
+  locked occupancy at or above the predeclared per-cell bar on every read-admissible held-out client
+  it never trained on, under a budget that covers its own declared step count.** The decision this
+  card settles is the one EXP-018 could not reach: with the cost and the population corrected, does
+  the fair trial pass, and if not, is the cause the budget (`not-learned`) or the transfer
+  (`no-transfer`)? It settles nothing about real screenshots, active/ghost pose, sub-resolution
+  clients or the type head.
+- Population: the admitted population of EXP-015 in [CORPUS_V4_DESIGN.md](CORPUS_V4_DESIGN.md)
+  section 11, whose gate is committed `docs/corpus-v4b-audit.json` (`corpus-valid`, `0` defects,
+  population `admitted`, head `6acd763`). Two declared populations, both enumerated by
+  `scripts/reader_trial_read.py --plan --trial EXP-019`, never inferred from a client count:
+  **training mix** (diagnostic) `12` groups x `3` views = **`36`** boards, the population the trainer
+  probes, on the run's own seed; **held-out client split** (deciding) every *read-admissible*
+  development client x `5` cases = **`15`** boards - `console_tv_v4` (band `13.033` px),
+  `mobile_dark_v4` (`16.000` px), `mobile_light_v4` (`14.933` px), each declared `held_out` and
+  disjoint from the training mix by construction.
+  **Read admissibility is a declared population rule, not a per-run exclusion.** A development client
+  enters the deciding population only when its effective cell band, derived from its own declared
+  geometry at the reader's `512` px input side (`render_v4.declared_effective_cell` times the
+  capture's own downscale), is at least `READ_CELL_FLOOR_PX = 10` - the very floor
+  `losses.targets_for` applies when it decides whether a board is readable at all. The admitted
+  population's resolution-holdout client `console_tiny_v4` measures **`3.200` px** by that rule and is
+  therefore **outside the deciding population**: it cannot yield a known cell at the reader's input
+  scale, so counting it would be counting a guaranteed exclusion, not a measurement. It is reported
+  by `--plan` with its measured band and by the read's receipt, and it is not scored.
+  **Claim change, stated plainly:** EXP-018's held-out claim covered four unseen clients; this card's
+  covers three, and the resolution-holdout client is declared out of scope because it lies below the
+  instrument's own label floor. That is narrower than EXP-018, not equal to it, and no figure here
+  is comparable to EXP-018's.
+- Admission: committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with
+  `population.admitted` true (EXP-015's `pass`); one arm and one control, both declared above, with
+  no lever flag set and no arm selected on any held-out board; the published reader and the
+  published objective unchanged, so no new module, loss term, occupancy selector or `occupancy_*`
+  flag enters the inference path; the read recomputing model/scope identity from the checkpoint
+  manifest and the run summary; and `--plan` printing the population rule, each client's measured
+  band and the resulting board counts before the fit is launched. The four DIRECTION section 2
+  answers are on record in the corpus design (mechanism: the existing dense read; information: the
+  admitted population's continuous appearance axes; generalization: three unseen clients inside the
+  `10`-`32` px band the reader was built for; population: the `15` held-out boards above).
+- Arms and controls: **one arm, one control, no selection.**
+  Arm: `train_m2_stream.py --model accuracy --corpus v4b --component-capacity 0 --steps 512
+  --seed 20261026 --learning-rate .001 --capture-max-side 512 --evaluate-every 128
+  --development-groups 8 --wall-seconds 2400 --admission runs/exp019-profile` - the published reader
+  (`ModelConfig()`), the published objective (`stream-v1`, occupancy factor `1`, positive weight
+  `1`), one thread, no lever flag set. The three literal commands, with their runner prefix and the
+  absolute child path `run_bounded.py` requires (V-030), are reproduced in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md) under the EXP-019 handoff.
+  The `--admission` directory is the runner's own square resource profile, launched first as
+  `--profile-square --steps 2 --development-groups 8` (see Cost); it is a resource characterisation,
+  not a result, and its probe width must cover the fit's (V-231).
+  Control: **the identical architecture at its untrained initialisation under the run's own seed**,
+  scored on the same held-out boards by the same instrument, plus the all-empty baseline
+  (`f1_all_empty_baseline`, `0.0` wherever any cell is occupied). The control prices what the
+  training bought; it adds no run, only `15` more forwards.
+- Metric: the declared gate triad, computed by `scripts/reader_trial_read.py` from the run's own
+  checkpoint and never from the trainer's summary: **F1 at the fixed `0.0` crossing**
+  (`f1_at_zero`, the gate), **the best value over a declared `41`-point sweep** `-1.0..1.0`
+  (`f1_best_swept`, separation only, never the gate), and **the label-free per-board figure**
+  (`f1_label_free_per_board`, each board decided at its own `otsu_board` crossing). Each population
+  also reports `true_positive`/`false_positive`/`false_negative`, `known_cells`, `occupied_cells`,
+  `prevalence`, `exact_boards`, `board_exact_rate`, `excluded`/`excluded_cases`/`excluded_clients`
+  and `by_client` blocks with the same triad, so a pooled number cannot hide one collapsed client.
+  Aggregation is pooling over cells across boards, exactly `2TP/(2TP+FP+FN)`; per-client blocks pool
+  the same way inside a client. The `coverage_curve` reports, at the declared label-free confidence
+  floors `0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0` logits, `coverage` (boards accepted), `exactness`
+  (exact boards among accepted), `known_cells` and the board count - so "wrong" and "not determined"
+  stay separate.
+- Kill: the card is `not-learned` if `train.f1_at_zero < 0.70`; `no-transfer` if
+  `train.f1_at_zero >= 0.70` and `heldout.f1_at_zero < 0.70`; `refused` if any gate below fails. The
+  bar `0.70` is the repository's predeclared per-cell threshold, imported from
+  `scripts/percell_gate.py` (`CELL_F1_THRESHOLD`) rather than restated, and it is applied unchanged
+  to both populations. A `no-transfer` verdict also names its mechanism from the same counts
+  (`coverage-limited`, `specificity-limited` or `both-limited`) instead of asserting one.
+- Correctness and coverage gates, all required before any of the three figures is claimable:
+  `corpus_valid` - committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with
+  `population.admitted` true; `run_complete` - the fit's summary status is `complete` at exactly
+  `512` steps; `label_integrity` - no evaluation case is excluded and every scored board has at
+  least one known cell, with the known mask coming from the renderer's own identifiability labels;
+  `population_identity` - every held-out case's client is declared `held_out` and no held-out client
+  appears in the training mix; `exclusion_budget` - at most `10%` of either population may be
+  excluded. The declared population contains no client below the reader's label floor, so the
+  expected exclusion count is `0` by construction; an exclusion is therefore a real property of the
+  drawn data (an occluded or cropped board the image does not determine), not a design artefact, and
+  it is counted and printed in the receipt whichever way the gate decides. A failing gate publishes
+  `refused` and no metric.
+- Analysis plan: launch the profile, then the fit, then the read, in that order, each through
+  `scripts/run_bounded.py` with its own receipt; the read recomputes model/scope identity from the
+  checkpoint manifest and the run summary (`weights_sha256`, config, steps, corpus, seed) and
+  refuses on any disagreement, so no handwritten model label enters the record. Report the triad for
+  both populations and the control, the per-client blocks, the coverage curve and the exclusion
+  accounting; a `pass` is only claimable when the control's figure is below the arm's on the same
+  boards, which the report carries rather than the prose.
+- Invalidation and exclusion: a case is excluded only when the read cannot form one `10x20` window
+  or labels no known cell, and exclusions are counted and gated. The card is invalid if the corpus
+  gate's committed verdict is not `corpus-valid`, if the fit's receipt does not name a clean head,
+  if the checkpoint's weights or config disagree with the summary, if the read runs outside a
+  bounded job, or if the fit stops short of `512` steps for any reason other than its declared
+  ceiling being reached. A resumed or re-run fit needs a new card that names this one.
+- Cheapest instrument: `scripts/reader_trial_read.py --plan --trial EXP-019` resolves the
+  populations, the read-population rule with each client's measured band, the budgets and every
+  report key in about a second, with no render, no model and no torch. It is run before the fit so a
+  mis-declared population or an under-priced stop cannot cost a training run.
+- Cost: measured, not assumed, and priced from this corpus rather than from v3. Corpus `v4b`
+  measured `3.52` s/step median over `488` steps in `1,842.387` s (`runs/exp018-fit-job.json`), and a
+  one-thread forward/backward at `512x512` measures `3.732` s
+  (`runs/attempts/exp018-step-cost/benchmark.txt`); the v4 data path is `0.10` s/case, so the model
+  on this machine is the cost. Priced at the measured upper bound `3.9` s/step: `512 x 3.9 = 1,996.8`
+  s, plus four development probes at the measured `28.5` s each (`114` s) and `90` s of startup,
+  final triads, snapshot and writes, is **`2,200.8` s worst case**. Declared fit stop **`2,400` s**
+  (9% above that worst case, so every declared step fits even if every step is priced at the slowest
+  measured rate) inside a runner ceiling of **`3,000` s**. Profile: `2` steps at `8` development
+  groups measured `147.881` s, ceiling `4,096` MiB / `600` s / `2` work items. Read: `66` boards
+  measured at `1.2` s/board (`90.771` s for `76` boards in EXP-018), ceiling `4,096` MiB / `1,200` s
+  / `66` work items. The trainer's own field bound is `3,600` s, so the declared stop is admissible
+  (V-233). Total declared wall `4,800` s; one thread each.
+- Disk: `<= 0.25` GiB retained - three training snapshots plus the initial tensors of a
+  `7.7`-million-parameter model (`~31` MB each), the checkpoint, the read report and the logs. No
+  rendered images are kept.
+- Control: the untrained-reader control described under Arms, plus the standing corpus
+  precondition and `tests/test_corpus_drift.py`. A read whose control is not below the arm at the
+  same bar on the same boards cannot be read as learning and is reported as `control-invalid` in
+  the report body rather than as a verdict.
+- Decision: `pass` = both populations at or above `0.70` F1 at `0.0`, every gate green, and the
+  control below the arm; then PLAN Step 3 (real honesty) becomes admissible. Any other verdict
+  publishes its number and its mechanism, and the next card is priced from that mechanism.
+- Reading a pass: one fair reader, at a declared `512`-step budget on a CPU thread, transfers
+  locked-cell occupancy to three unseen clients inside the reader's own resolution band at the
+  repository's per-cell bar. It is a statement about generated clients at that budget - not about
+  real screenshots, not about the complete state, not about sub-resolution clients, and not a
+  release claim.
+- Reading a fail: `not-learned` means `512` steps did not fit the population it trained on, so the
+  budget is the bound and the next card is a longer fit, not a new architecture. `no-transfer` means
+  the population is learnable and the unseen clients are not, which is the direction-changing
+  reading: the release gate is then out of reach for this architecture family at this corpus, and
+  the coverage/abstention product in [PLAN.md](PLAN.md) section 6 becomes the deliverable, with the
+  per-client blocks and the coverage curve as its denominator.
