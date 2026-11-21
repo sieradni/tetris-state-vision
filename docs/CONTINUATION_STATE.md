@@ -41,14 +41,12 @@
   --wall-seconds 420 --seed 20261026 --capture-max-side 512 --evaluate-every 1 \
   --development-groups 8 --checkpoint-every 1
 
-# 2. fit: the arm itself. Its inner stop is 2,700 s, not the 1,800 s first recorded: corpus v4b
-#    trains at 3.4-3.9 s/step measured, where the card priced v3's 1.92-2.06, so 512 steps needs
-#    ~2,100 s. The card's declared ceiling is this runner's 3,600 s / 512 items (V-232).
+# 2. fit: the arm itself, at the card's own inner stop (V-232).
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 3600 \
   --work-items 512 --threads 1 --receipt runs/exp018-fit-job.json -- \
   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py \
   --output runs/exp018-fit --model accuracy --corpus v4b --component-capacity 0 --steps 512 \
-  --wall-seconds 2700 --seed 20261026 --learning-rate .001 --capture-max-side 512 \
+  --wall-seconds 1800 --seed 20261026 --learning-rate .001 --capture-max-side 512 \
   --evaluate-every 128 --development-groups 8 --admission runs/exp018-profile
 
 # 3. read: the gate triad, the per-client blocks and the coverage curve
