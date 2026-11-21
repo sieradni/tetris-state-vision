@@ -30,13 +30,16 @@
 # 0. cheap: resolve both populations, every budget and every report key (~1 s, no torch)
 .venv/Scripts/python.exe scripts/reader_trial_read.py --plan
 
-# 1. profile: 2 steps, the runner's square resource admission the fit requires
+# 1. profile: 2 steps, the runner's square resource admission the fit requires.
+#    The probe width is the fit's 8, not 3: `validate_admission` requires the profile's
+#    development probe to cover the probe the fit will run (V-231). Its inner stop is sized for
+#    those two probes (~190 s measured); the card's declared ceiling is the runner's 600 s.
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 600 \
   --work-items 2 --threads 1 --receipt runs/exp018-profile-job.json -- \
   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py \
   --output runs/exp018-profile --model accuracy --corpus v4b --steps 2 --profile-square \
-  --wall-seconds 60 --seed 20261026 --capture-max-side 512 --evaluate-every 1 \
-  --development-groups 3 --checkpoint-every 1
+  --wall-seconds 420 --seed 20261026 --capture-max-side 512 --evaluate-every 1 \
+  --development-groups 8 --checkpoint-every 1
 
 # 2. fit: the arm itself
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 3600 \
