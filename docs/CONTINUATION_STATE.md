@@ -99,10 +99,31 @@
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1200   --work-items 66 --threads 1 --receipt runs/exp019-read-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/reader_trial_read.py   --trial EXP-019 --run runs/exp019-fit --output runs/exp019-read.json
 ```
 
-- **State at this checkpoint:** the card is written and pinned; no EXP-019 receipt exists yet. The
-  read's exclusion accounting is printed in `runs/exp019-read.json` under each population's
-  `excluded`/`excluded_cases`/`excluded_clients`, and the rule's measurement under
-  `populations.read_population_rule`.
+- **EXP-019 ran to its gates and decided `not-learned` (2026-11-21), at clean head `39a2dc2`.** The
+  fit completed all `512` declared steps in `1,886.686` s of its `2,400` s stop (runner ceiling
+  `3,000` s), `1,032,667,136` B peak - no `wall_partial`, no truncation. Every gate passed, including
+  `label_integrity` and `exclusion_budget`: **`0` of `36` training boards and `0` of `15` held-out
+  boards were excluded**, so those gates were decided by real data rather than by a population that
+  was empty by construction. `console_tiny_v4` (`3.200` px) is outside the population by the declared
+  `10` px rule and is reported by `--plan` and by the report, not scored.
+
+| stage | receipt | status | wall | peak | head / dirty |
+|---|---|---|---|---|---|
+| profile | `runs/exp019-profile-job.json` | `passed` | `144.241` s | `921,583,616` B | `39a2dc2` / `false` |
+| fit | `runs/exp019-fit-job.json` | `passed` | `1,886.686` s | `1,032,667,136` B | `39a2dc2` / `false` |
+| read | `runs/exp019-read-job.json` | `passed` | `36.584` s | `633,090,048` B | `39a2dc2` / `false` |
+
+- **The numbers, and the one verdict.** training mix `f1_at_zero` **`0.676824`** (swept `0.682927`,
+  label-free `0.567029`, `0` exact boards); held-out `f1_at_zero` **`0.656033`** (swept `0.674855`,
+  label-free `0.558708`, `0` exact boards; per client `console_tv_v4` `0.598086`, `mobile_dark_v4`
+  `0.669546`, `mobile_light_v4` `0.688057`); untrained control `0.086448` (`0.158171` /
+  `0.143293`); all-empty baseline `0.0`. The declared rule stops at the first condition: the mix is
+  `0.023176` below the `0.70` bar, so the verdict is **`not-learned`** (`training_mix_below_bar`), and
+  the held-out figure is context, not a transfer claim. The control is far below the arm, so the
+  training bought real signal; the bound is the declared step budget, not the wall clock. The next
+  card is a longer fit priced from this receipt (`~3.5` s/step, so `1,024` steps needs a stop around
+  `3,700` s and a runner ceiling around `4,300` s), and it must keep this card's `10` px population
+  rule and `0`-exclusion population.
 
 ## EXP-018 ran to its gates and refused them (2026-11-21)
 

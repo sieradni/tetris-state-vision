@@ -4683,7 +4683,7 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - Green run: `runs/exp018-profile-job.json` at `2cdee48` - `passed`, `2` steps, `8` development groups,
   `147.881` s, `933,429,248` B peak, `warm_optimizer_backward.input_pixels` `262144`.
 
-## V-232 - OPEN: the card's fit cost was priced on v3's step cost, not on this corpus's
+## V-232 - CLOSED: the card's fit cost was priced on v3's step cost, not on this corpus's
 
 - Symptom: the declared `512`-step fit ended `wall_partial` at `488` steps in `1,842.387` s, failing the
   card's `run_complete` gate and forcing EXP-018's `refused` verdict with no metric claimable.
@@ -4699,4 +4699,42 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   s/case, so the model on this machine is the cost).
 - Fix: a new card, not an edit to this one - it must price the arm from the `v4b` measurement and must
   also settle the sub-resolution held-out client that fails `label_integrity` and `exclusion_budget`.
-  There is no green run for this class yet; it stays OPEN.
+  Green run: EXP-019 (`docs/EXPERIMENT_CARDS.md`), priced at `512 x 3.9 + 4 x 28.5 + 90 = 2,200.8` s
+  worst case, declares a `2,400` s stop and a `3,000` s ceiling, and completed all `512` steps in
+  `1,886.686` s at clean head `39a2dc2` (`runs/exp019-fit-job.json`, `passed`, `git_dirty: false`).
+
+## V-233 - CLOSED: the trainer's field bound refused any declared stop above 1,800 s
+
+- Symptom: no card could declare a fit stop priced above v3's step cost. The parser accepted only
+  `wall_seconds` in `(0, 1800]`, so a stop derived from corpus `v4b`'s measured `3.4`-`3.9` s/step
+  (`2,400` s for `512` steps) was rejected before the run started, even though the runner ceiling
+  that actually bounds the job is declared separately and can be larger.
+- Root cause: a resource field bound and a pre-registered stop were the same number. `1,800` was
+  EXP-018's priced stop, not a property of the machine or of the trainer; the trainer's honest job is
+  to refuse an unbounded or non-finite run, not to price a card.
+- Detection class: `resource-envelope` (contract width). Instrument: EXP-019's contract test, which
+  requires the declared stop to be at most the field bound and the field bound to admit a stop above
+  EXP-018's.
+- Fix: the field bound is now `3,600` s (the largest declared runner ceiling), with the pricing left
+  to each card. Green run: `runs/exp019-fit-job.json` accepted `--wall-seconds 2400`, completed
+  `512/512` steps in `1,886.686` s at clean head `39a2dc2` (`passed`, `git_dirty: false`).
+
+## V-234 - CLOSED: the read population admitted a client below the reader's own label floor
+
+- Symptom: EXP-018's `label_integrity` and `exclusion_budget` could not pass by construction. Its
+  deciding population included `console_tiny_v4` (`3.200` px effective cell at the reader's `512` px
+  input side), whose five held-out boards carry no known cell because `losses.targets_for` only marks
+  a board readable at `min(|u|,|v|) >= 10` px.
+- Root cause: the population was enumerated from the client list, and the instrument's own label floor
+  was never applied when that population was built. The exclusion was therefore a guaranteed design
+  artefact counted as a data event, and it exceeded the `10%` budget on the deciding population.
+- Detection class: `population-envelope`. Instrument: `--plan` now prints every development client's
+  measured band and the rule's decision, and the read report carries
+  `populations.read_population_rule.below_floor`.
+- Fix: `reader_trial_read.read_population_rule` applies the declared `READ_CELL_FLOOR_PX = 10` at
+  population construction, deriving each band from `render_v4.declared_effective_cell` times the
+  capture's own downscale - the same quantity `targets_for` compares. EXP-018's registry entry keeps
+  `cell_floor_px: None`, so its historical population and receipts stay reproducible. Green run:
+  EXP-019 read `0` exclusions in `36` training and `15` held-out boards, with `label_integrity` and
+  `exclusion_budget` both `passed` at clean head `39a2dc2` (`runs/exp019-read-job.json`, `passed`,
+  `git_dirty: false`); `console_tiny_v4` is reported with band `3.200` px and not scored.

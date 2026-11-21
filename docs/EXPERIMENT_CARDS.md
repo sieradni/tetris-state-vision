@@ -1678,3 +1678,26 @@ one client because of the second change; that narrowing is stated below rather t
   reading: the release gate is then out of reach for this architecture family at this corpus, and
   the coverage/abstention product in [PLAN.md](PLAN.md) section 6 becomes the deliverable, with the
   per-client blocks and the coverage curve as its denominator.
+
+**Result (2026-11-21, `not-learned`, head `39a2dc2`, `git_dirty: false`).** The profile, fit and read
+ran in that order through `scripts/run_bounded.py` at the pre-registration head, and every declared
+gate passed: `corpus_valid`; `run_complete` - the fit is `complete` at all `512` steps in `1,886.686`
+s of a `2,400` s declared stop inside a `3,000` s ceiling (`runs/exp019-fit-job.json`);
+`label_integrity`; `population_identity`; and `exclusion_budget` - with **`0` exclusions in the
+`36`-board training mix and `0` in the `15`-board deciding population** (`3,000` known cells, every
+board one full `10x20` window, `0.193333` prevalence), and `console_tiny_v4` (`3.200` px) outside the
+population by the declared `10` px rule rather than counted as an exclusion. The reader reached
+**`0.676824` F1 at `0.0` on the mix it trained on** (`0.682927` swept, `0.567029` label-free, `0`
+exact boards; `844` TP / `684` FP / `122` FN), **`0.656033` on the three held-out clients**
+(`0.674855` / `0.558708` / `0`; `console_tv_v4` `0.598086`, `mobile_dark_v4` `0.669546`,
+`mobile_light_v4` `0.688057`), against an untrained control of `0.086448` (`0.158171` / `0.143293`,
+`96` TP / `1,545` FP / `484` FN). The declared rule therefore returns **`not-learned`**: the mix is
+`0.023176` below the `0.70` bar, so no transfer claim is made and the held-out figure is reported as
+context, not as a result. Both mechanisms that refused EXP-018 are gone - the fit finished every
+declared step inside its ceiling, and no admitted board was empty by construction. The binding
+constraint is now the declared **step** budget: `512` steps at the measured `~3.5` s/step learn the
+population to `0.677`, and the next card is a longer fit priced in steps and in seconds from this
+receipt, not a new architecture. Receipts: `runs/exp019-profile-job.json` (`passed`, `144.241` s,
+`921,583,616` B), `runs/exp019-fit-job.json` (`passed`, `1,886.686` s, `1,032,667,136` B),
+`runs/exp019-read-job.json` (`passed`, `36.584` s, `633,090,048` B), report `runs/exp019-read.json`,
+plan `runs/exp019-plan.json`.

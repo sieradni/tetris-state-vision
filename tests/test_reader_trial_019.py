@@ -91,6 +91,15 @@ class CardTests(unittest.TestCase):
         self.assertIn("0 < args.wall_seconds <= 3600", source)
         self.assertIn("wall budget (0,3600]", source)
 
+    def test_the_recorded_result_names_its_verdict_receipts_and_clean_head(self):
+        text = card_text()
+        self.assertIn("**Result (2026-11-21, `not-learned`", text)
+        result = text[text.index("**Result (2026-11-21"):]
+        for fragment in ("runs/exp019-read.json", "runs/exp019-fit-job.json",
+                         "git_dirty: false", "0` exclusions"):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, result)
+
     def test_the_claim_change_is_stated_rather_than_implied(self):
         text = card_text()
         self.assertIn("console_tiny_v4", text)
