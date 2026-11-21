@@ -3,7 +3,9 @@
 The fixed drawings have no stochastic data seed. The trainer's seed still binds
 model initialization/recovery. No model inputs or targets are constructed here.
 """
+import hashlib
 import json
+import struct
 
 from m2_interleaved_order import POLICY as INTERLEAVED, distinct_groups as interleaved_groups, interleaved_spec
 from m2_positive_control_data import sample_control
@@ -12,8 +14,14 @@ from tetris_vision.losses import READ_CELL_FLOOR_PX
 
 # `v4` is the screenshot-first baseline space and `v4b` the admitted population of EXP-015; both are
 # opt-in by name, so every existing v3/v2 recipe keeps its pixels and its identity.
-CORPORA = ("v3", "v2", "v4", "v4b")
-V4_CORPORA = ("v4", "v4b")
+CORPORA = ("v3", "v2", "v4", "v4b", "v4a")
+V4_CORPORA = ("v4", "v4b", "v4a")
+# EXP-023's adaptation corpus: the *training* stream draws the development split's own clients at
+# a declared group offset past every group the read enumerates, so the arm sees those clients'
+# appearance without training on any board the read scores.  Probes and evaluations keep their
+# own split, so the diagnostic development read stays the read population.
+ADAPT_CORPUS = "v4a"
+ADAPT_GROUP_OFFSET = 64
 STREAM = "stream-v1"
 ALL_CLASS = "all-class-fit-v1"
 FIT_POLICIES = (ALL_CLASS, INTERLEAVED)
@@ -46,10 +54,37 @@ def _v4_case(group, view, split, seed, *, corpus, holdout_policy, profile_square
     """
     from m2_stream_v4 import holdout_v4, sample_case_v4, split_groups
 
-    module = holdout_v4 if corpus == "v4b" else __import__("m2_stream_v4")
-    start = module.split_groups(split)[0] if corpus == "v4b" else split_groups(split)[0]
-    return sample_case_v4(start + group, view, split, seed, holdout_policy=holdout_policy,
-                          space=corpus, profile_square=profile_square, square_side=max_side)
+    admitted = corpus in ("v4b", ADAPT_CORPUS)
+    module = holdout_v4 if admitted else __import__("m2_stream_v4")
+    start = module.split_groups(split)[0] if admitted else split_groups(split)[0]
+    sample_split = split
+    if corpus == ADAPT_CORPUS and split == "training":
+        sample_split = "development"
+        start = module.split_groups("development")[0] + ADAPT_GROUP_OFFSET
+    case = sample_case_v4(start + group, view, sample_split, seed,
+                          holdout_policy=holdout_policy,
+                          space="v4b" if admitted else "v4",
+                          profile_square=profile_square if corpus != ADAPT_CORPUS else False,
+                          square_side=max_side)
+    if corpus != ADAPT_CORPUS:
+        return case
+    # The recipe records the split and offset the arm actually drew, so the ledger, the read's
+    # adaptation gate and the card compare them without trusting the command line.
+    case.record["corpus"] = ADAPT_CORPUS
+    case.record["adaptation"] = {"source_split": sample_split,
+                                 "group_offset": ADAPT_GROUP_OFFSET if split == "training" else 0}
+    if profile_square:
+        # The resource profile keeps its declared square step: the adaptation drawing is centred
+        # on the square canvas and the record's pixel identity follows the image that is trained.
+        from m2_stream_v3 import _square_capture
+        image, state = _square_capture(case.frame.image, case.frame.state, max_side)
+        case.frame.image, case.frame.state = image, state
+        case.record["profile_square"] = True
+        case.record["image_size"] = list(image.size)
+        case.record["image_pixels_sha256"] = hashlib.sha256(
+            struct.pack("<II", *image.size) + image.mode.encode()
+            + image.tobytes()).hexdigest()
+    return case
 
 
 def training_spec(step, curriculum=STREAM, *, profile_square=False):
@@ -152,7 +187,9 @@ def replay_case(record, *, split, curriculum=STREAM, component_capacity=0, max_s
             case = sample_for(record["index"], record["view"], split, 0, curriculum=curriculum,
                               component_capacity=component_capacity, profile_square=record["profile_square"], max_side=max_side, corpus=corpus, holdout_policy=policy)
         else:
-            if record.get("split") != split or "curriculum" in record:
+            expected_split = ("development"
+                              if corpus == ADAPT_CORPUS and split == "training" else split)
+            if record.get("split") != expected_split or "curriculum" in record:
                 raise ValueError("stream recipe identity differs")
             if (record.get("corpus", "v2") != corpus):
                 raise ValueError("stream recipe corpus differs")

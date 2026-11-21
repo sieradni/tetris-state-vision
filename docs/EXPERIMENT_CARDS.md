@@ -2256,3 +2256,132 @@ segment, run or read was repeated to look for a different verdict.*
   support the bar at all; the next card is priced in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md) as an appearance-adaptation upper-bound probe and is
   not written or run here.
+
+
+
+## EXP-023 - adaptation upper-bound probe: do the three held-out clients' pixels carry the bar?
+
+*Entered 2026-11-21 before any EXP-023 receipt exists. It replaces no card: EXP-022 keeps its
+`no-transfer` verdict and this card answers the question that verdict left open.*
+
+- Hypothesis: **EXP-022's held-out deficit is appearance transfer, not an information or capacity
+  bound.** EXP-022 read `0.637138` F1 at `0.0` on the three held-out clients after training on the
+  other twenty, with `f1_best_swept = 0.678977` (`0.021023` short of the bar) and `exactness = 0.0`
+  at every declared confidence floor. If those clients' pixels do carry the bar, then a reader that
+  has *seen* their appearance will read them at or above `0.70`, and the direction is
+  appearance-invariant training. If even then it cannot, the bar is a capacity or objective bound
+  and no amount of appearance exposure buys it. This is an **upper bound by construction**, never a
+  transfer claim: the arm is trained on the deciding population's own clients.
+- Comparability: these figures are **not comparable** to EXP-018's or EXP-019's transfer numbers -
+  this arm is trained on its deciding clients, so it is an upper bound, and the only comparison the
+  card licenses is the paired difference from EXP-022's `0.637138` measured on the identical `15`
+  boards with the identical instrument.
+- Population: **the read side is EXP-022's, unchanged** - the training mix probe of `36` boards, the
+  deciding held-out split of `15` boards over `console_tv_v4` (`13.033` px), `mobile_dark_v4`
+  (`16.000` px) and `mobile_light_v4` (`14.933` px), the untrained control on the same `15` boards,
+  the same `10` px admission rule (so `console_tiny_v4` stays outside by construction), the same
+  `0.70` bar and the same five gates plus the new adaptation gate. **The adaptation population is
+  where this card adds one declared stream**: the training stream draws the development split's own
+  clients at global groups `6912 + 64 + {0..15}` x `3` views on the run's seed `20261026`, cycling,
+  with the same `10` px floor applied. The read enumerates groups `6912..6918`; the offset is `64`,
+  so **no group, and by digest no board, that the read scores is ever trained on**, and that
+  disjointness is a gate rather than a sentence. The development probe the trainer runs every `128`
+  steps keeps the unshifted groups, exactly as in EXP-022, so the read boards' evaluation-only
+  exposure is unchanged from the previous card.
+- Admission: committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with
+  `population.admitted` true; one arm and one control, no lever flag (in particular no schedule
+  lever and no `occupancy_*` flag); a warm start from EXP-022's saved inference weights, which the
+  trainer accepts only when architecture, config, curriculum, seed and learning rate all match; and
+  `--plan --trial EXP-023` printing the populations, the rule, the adaptation block and every
+  budget before the first segment. The seven DIRECTION section 2 answers: **mechanism** the existing
+  dense read, with the training stream's client distribution changed and nothing else; **information**
+  the three clients' own rendered boards (the same generated pixels, a different appearance
+  distribution), no label source is added; **generalization** measured on `15` fresh boards from
+  those clients at a different group offset, against a `0.70` bar fixed before the run; **population**
+  the `15` held-out boards and the `36`-board mix diagnostic above; **kill criterion** numeric, below;
+  **cost** measured, below; **learning-path check** EXP-019's measured probe curve (`0.3189` at `0`,
+  `0.8142` at `128`, `0.8378` at `512` development cell accuracy) says `256` steps is enough to move a
+  warm-started read, and EXP-022's own four `256`-step segments are the throughput evidence.
+- Arms and controls: **one arm, one control, no selection.**
+  Arm: `train_m2_stream.py --corpus v4a --model accuracy --component-capacity 0 --steps 256
+  --seed 20261026 --learning-rate .001 --capture-max-side 512 --evaluate-every 128
+  --development-groups 8 --init-weights-from runs/exp022-fit-4 --admission runs/exp023-profile`,
+  one bounded segment, `--wall-seconds 1300` inside a runner ceiling of `1,600` s. `v4a` is this
+  card's declared corpus: the v4b admitted space with the training stream routed to the development
+  block at offset `64`; probes and evaluations are untouched.
+  Extension `EXP-023E`, declared now and used only when the primary is short: one further `256`-step
+  segment of the same arm warm-started from the primary checkpoint (so `512` adaptation steps in
+  total), read on the same `15` boards with the same gates and bar. Its source digest is resolved
+  from the primary run's summary at read time, so the lineage is checked.
+  Control: **the identical architecture at its untrained initialisation under the run's seed**,
+  scored on the same `15` boards. Because the seed, config and instrument are EXP-022's, it must
+  reproduce EXP-022's control exactly (`0.086448`); a different control means the identity drifted
+  and the card is invalid.
+- Metric: **identical to EXP-022's.** The declared triad on the run's checkpoint: F1 at the fixed
+  `0.0` crossing (the gate), the best value over the declared `41`-point sweep (separation only),
+  and the label-free per-board figure; both populations report TP/FP/FN, `known_cells`,
+  `occupied_cells`, `prevalence`, `exact_boards`, `board_exact_rate`, every exclusion field and
+  `by_client` blocks; the `coverage_curve` keeps the declared floors `0.0, 0.25, 0.5, 1.0, 1.5, 2.0,
+  3.0`. The training-mix figure becomes the **retention diagnostic** for this card.
+- Kill: **the bar is `0.70`.** `refused` if any gate fails; `adaptable` if the deciding
+  population's `f1_at_zero >= 0.70` and every gate is green; `not-adaptable` otherwise. On
+  `not-adaptable` at the primary, `EXP-023E` runs and its read is the verdict of record. `0.70` is
+  imported from `scripts/percell_gate.py`, never restated. Retention is reported with its own
+  declared floor (`0.60`) as the cost of adaptation; it does **not** change the verdict, because the
+  probe asks what these clients' pixels support, not what the arm kept.
+- Correctness and coverage gates: **the same five plus one.**
+  `corpus_valid`; `run_complete` (summary `complete` at exactly `256` steps for the run being read);
+  `label_integrity` (`0` exclusions on both populations, every scored board one full `10x20` window
+  with at least one known cell); `population_identity` (every held-out case declared held out and
+  disjoint from the mix's clients); `exclusion_budget` (at most `10%` of either population); and
+  **`adaptation_identity`**, new here: the run's recorded corpus is `v4a` in both the arguments and
+  the recovery contract; its saved initial tensors are EXP-022's recorded weights (or, for
+  `EXP-023E`, the primary run's); every training drawing's client belongs to the three held-out
+  clients and all three appear; and the set of pixel digests the arm trained on is disjoint from the
+  `15` read boards' digests. A failing gate publishes `refused` and no metric.
+- Analysis plan: the profile, then the arm, then the read, each through `scripts/run_bounded.py` with
+  its own receipt at a clean head; report the triad for both populations and the control, the
+  per-client blocks, the coverage curve, the exclusion accounting, the adaptation gate's six checks
+  and the retention diagnostic. One reproducibility check is declared before the run: the control
+  must reproduce EXP-022's `0.086448` F1 at `0.0` on the same `15` boards; if it does not, the run
+  and the read are refused rather than reported.
+- Invalidation and exclusion: a case is excluded only when the read cannot form one `10x20` window
+  or labels no known cell, and exclusions are counted and gated. The card is invalid if the corpus
+  gate's committed verdict is not `corpus-valid`, if any receipt does not name a clean head, if the
+  checkpoint's weights or config disagree with the summary, if the read runs outside a bounded job,
+  if the adaptation stream ever touches a read board's pixel digest or group, if the arm's
+  initial-weight source is not the declared run, if the control differs from EXP-022's, or if the
+  run stops short of its declared `256` steps for any reason other than a controlled boundary.
+- Cheapest instrument: `scripts/reader_trial_read.py --plan --trial EXP-023` resolves the
+  populations, the adaptation block, the bar and every budget in about a second with no render, no
+  model and no torch; `tests/test_reader_trial_023.py` pins the routing (training groups `6976+`,
+  probe group `6912`, empty pixel intersection) before any receipt exists.
+- Frozen source: the catalogue at this card's head is `197d768cf654b4d4d51b636b8c132ef92b4a3a3641e2eb959fc86936f03381e1`, which covers
+  `m2_curriculum.py`'s corpus routing and the trainer's admission whitelist; the receipts name
+  it, and a change to any archived source is a new card, never an edit here.
+- Cost: from the receipts, not estimates. EXP-022's `256`-step segments measured `557.155`,
+  `564.980`, `560.587` and `569.732` s, so the declared inner stop is `1,300` s (2.28x the slowest
+  measured segment) inside the runner's `1,600` s ceiling. Profile `600` s (EXP-022 measured
+  `75.434`), read `1,200` s (EXP-022 measured `45.276`). Declared total `3,400` s; expected about
+  `700` s. The extension, if used, adds `1,600` + `1,200` declared and about `615` s expected.
+- Disk: **`<= 0.35` GiB retained** - one `256`-step run directory, the profile, the read report and
+  the receipts. This follows V-239: the rolling training snapshots are retired after the fit under a
+  receipted inventory, and the declared figure counts the segment's checkpoints, probes, code
+  archive and the profile's own snapshot, not one run's footprint.
+- Decision: `adaptable` means these clients' pixels carry the bar once their appearance is in the
+  training stream, so the next direction is appearance-invariant training on the admitted axes;
+  `not-adaptable` means even direct exposure at `256` (then `512`) steps does not reach `0.70`, so
+  capacity or objective is implicated and the next card prices that instead. Either outcome is
+  decisive and neither is a re-run of EXP-022.
+- Expected outcome, written before the run so the result can falsify it: **`adaptable` at the primary,
+  with the deciding population at about `0.72` F1 at `0.0` (declared expectation range
+  `0.70`-`0.78`)**, the mix retained at about `0.65`-`0.75` (the `0.60` floor is the reporting
+  line, not the verdict), and the control exactly `0.086448`. The falsifier is explicit: a deciding
+  population below `0.70` makes this `not-adaptable`, and the card's `EXP-023E` then decides
+  whether `256` adaptation steps were simply too few.
+- Reading a pass: the pixels support the bar, so EXP-022's deficit is appearance transfer and the
+  deliverable is appearance-invariant training whose cost is priced from this arm's measured
+  retention.
+- Reading a fail: at `512` adaptation steps the read still cannot reach `0.70` on clients it trained
+  on, so the bound is not appearance either; the next card must price capacity or objective, with its
+  own seven answers, and the transfer question is closed at this representation.

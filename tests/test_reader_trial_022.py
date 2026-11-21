@@ -124,12 +124,15 @@ class CardTests(unittest.TestCase):
         self.assertIn(f"0 < args.wall_seconds <= {hours*3600}", source)
         self.assertLessEqual(trial.TRIALS["EXP-022"]["fit_internal_wall"], hours*3600)
 
-    def test_the_card_pins_the_catalogue_that_covers_the_samplers(self):
+    def test_the_card_keeps_the_catalogue_it_was_run_under(self):
+        # EXP-023 declares a new corpus (`v4a`), so the live source has legitimately moved past the
+        # catalogue EXP-022's receipts name.  The card keeps that digest as history; the live-drift
+        # guard now lives in EXP-023's card, which pins the catalogue before its own run.
         text = card_text()
         self.assertIn(CATALOGUE, text)
-        self.assertEqual(live_catalogue(), CATALOGUE,
-                         "archivable source drifted from EXP-022's catalogue; the stream this card "
-                         "admits is no longer the stream it would train")
+        self.assertNotEqual(live_catalogue(), CATALOGUE)
+        self.assertIn("## EXP-023 ", CARDS)
+        self.assertIn(live_catalogue(), CARDS)
 
     def test_the_card_declares_the_two_reproducibility_checks(self):
         text = card_text()

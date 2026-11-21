@@ -40,6 +40,10 @@ CORPUS_SUMMARY = ROOT/"docs/corpus-v4b-audit.json"
 from percell_gate import CELL_F1_THRESHOLD  # noqa: E402
 
 CELL_BAR = CELL_F1_THRESHOLD
+# EXP-023 reports what adaptation costs the mix it came from.  The floor is a declared
+# diagnostic, never part of the adaptation verdict: the probe asks what these clients' pixels
+# support, and a reader that reaches the bar on them has answered even if it forgot the mix.
+RETENTION_FLOOR = 0.60
 TRAIN_GROUPS = 12
 HELDOUT_PER_CLIENT = 5
 HELDOUT_GROUP_SCAN = 256
@@ -127,6 +131,46 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200,
                              "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
                 }},
+    # EXP-023 answers the question EXP-022 could not: when the reader is *given* the three held-out
+    # clients' appearance, do their pixels support the bar?  It is an upper-bound probe, not a
+    # transfer claim.  The arm's training stream draws the development split's own clients (corpus
+    # `v4a`, group offset 64, past every group the read enumerates), so no scored board is trained
+    # on; the read then scores the same `15` boards against the same `0.70` bar.  A pass prices the
+    # EXP-022 deficit as appearance transfer; a fail implicates capacity or objective instead.
+    # `EXP-023E` is the one-step extension declared before either run exists: one further
+    # `256`-step segment warm-started from the primary checkpoint, used only when the primary is
+    # short, and read on the same population with the same gates and bar.  Its source digest is
+    # resolved from the primary run's own summary at read time, so the lineage is checked rather
+    # than asserted.
+    "EXP-023": {"steps": 256, "fit_internal_wall": 1300,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "adaptation",
+                "adaptation": {"corpus": "v4a", "group_offset": 64,
+                               "source_run": "runs/exp022-fit-4",
+                               "source_weights_sha256":
+                                   "b1233bca1476aa431666d48d3888286d23213f56fab54548d30a87d6412ccd34",
+                               "primary_of": None},
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2,
+                                "threads": 1},
+                    "fit": {"memory_mib": 4096, "wall_seconds": 1600, "work_items": 256,
+                            "threads": 1},
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200,
+                             "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
+                }},
+    "EXP-023E": {"steps": 256, "fit_internal_wall": 1300,
+                 "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "adaptation",
+                 "adaptation": {"corpus": "v4a", "group_offset": 64,
+                                "source_run": "runs/exp023-fit",
+                                "source_weights_sha256": None, "primary_of": "EXP-023"},
+                 "budgets": {
+                     "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2,
+                                 "threads": 1},
+                     "fit": {"memory_mib": 4096, "wall_seconds": 1600, "work_items": 256,
+                             "threads": 1},
+                     "read": {"memory_mib": 4096, "wall_seconds": 1200,
+                              "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2,
+                              "threads": 1},
+                 }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
@@ -239,7 +283,9 @@ def plan(seed=20261026, trial=TRIAL):
         "cell_bar": CELL_BAR, "sweep": list(SWEEP), "coverage_floors": list(COVERAGE_FLOORS),
         "fit": {"steps": declared["steps"],
                 "internal_wall_seconds": declared["fit_internal_wall"],
-                "model": "accuracy", "corpus": SPACE, "capture_max_side": MAX_SIDE,
+                "model": "accuracy",
+                "corpus": TRIALS[trial].get("adaptation", {}).get("corpus", SPACE),
+                "capture_max_side": MAX_SIDE,
                 "evaluate_every": 128, "development_groups": 8, "threads": 1},
         "populations": {"training": len(train), "heldout": len(heldout),
                         "training_cases": [dict(row) for row in train],
@@ -249,6 +295,9 @@ def plan(seed=20261026, trial=TRIAL):
                         "read_population_rule": rule},
         "heldout_clients": sorted({row["client"] for row in heldout}),
         "budgets": declared["budgets"],
+        "verdict_rule": declared.get("verdict_rule", "transfer"),
+        "retention_floor": RETENTION_FLOOR,
+        "adaptation": declared.get("adaptation"),
         "report_keys": list(REPORT_KEYS), "population_keys": list(POPULATION_KEYS),
         "corpus_summary": str(CORPUS_SUMMARY.relative_to(ROOT)),
     }
@@ -299,6 +348,47 @@ def coverage_point(records, floor):
 
 def coverage_curve(records, floors=COVERAGE_FLOORS):
     return [coverage_point(records, floor) for floor in floors]
+
+
+def adaptation_gate(run, summary, trial, heldout_boards):
+    """The declared adaptation contract, checked against the run's own artifacts.
+
+    A warm-started arm is a different claim from a fresh one, so the read refuses to score it
+    on the command line's word: the corpus is the declared one, the saved initial tensors are
+    the declared source's weights, every training drawing came from the declared development
+    clients, and **no board the read scores was ever trained on** (compared by the render's own
+    pixel digest).  The extension resolves its source digest from the primary run's summary.
+    """
+    declared = TRIALS[trial].get("adaptation")
+    if declared is None:
+        return None
+    arguments = summary.get("arguments", {})
+    origin = summary.get("initial_weights_from") or {}
+    contract = summary.get("recovery_contract", {})
+    source_weights = declared.get("source_weights_sha256")
+    if source_weights is None:
+        primary = TRIALS[declared["primary_of"]]["adaptation"]["source_run"]
+        source_weights = _summary(Path(primary)).get("checkpoint_sha256")
+    rows = [json.loads(line) for line in
+            (Path(run)/"training.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    trained_clients = sorted({row.get("client") for row in rows})
+    trained_hashes = {row.get("image_pixels_sha256") for row in rows}
+    read_hashes = {board.get("pixels_sha256") for board in heldout_boards}
+    expected_clients = sorted({row["client"] for row in heldout_population(trial=trial)})
+    checks = {
+        "corpus": (arguments.get("corpus") == declared["corpus"]
+                   and contract.get("corpus") == declared["corpus"]),
+        "source_run": str(origin.get("run", "")).replace("\\", "/")
+            .endswith(declared["source_run"]),
+        "source_weights": origin.get("weights_sha256") == source_weights,
+        "trained_clients": trained_clients == expected_clients,
+        "read_boards_unseen": bool(read_hashes) and not (trained_hashes & read_hashes),
+        "step_budget": summary.get("steps") == TRIALS[trial]["steps"],
+    }
+    return {"passed": all(checks.values()), "checks": checks,
+            "detail": (f"corpus {arguments.get('corpus')}; "
+                       f"trained clients {len(trained_clients)}; "
+                       f"read boards trained on {len(trained_hashes & read_hashes)}")}
 
 
 def population_report(name, boards, excluded_rows=()):
@@ -363,12 +453,29 @@ def _round(value):
     return None if value is None else round(value, 6)
 
 
-def decide(train, heldout, gates):
+def decide(train, heldout, gates, trial=TRIAL):
     """The pre-declared rule: one verdict, named conditions, no post-hoc threshold."""
     failed = [name for name, gate in gates.items() if not gate["passed"]]
     if failed:
         return {"verdict": "refused", "reasons": failed,
                 "rule": "a correctness or coverage gate failed, so no metric is claimable"}
+    if TRIALS[trial].get("verdict_rule") == "adaptation":
+        retention = {"floor": RETENTION_FLOOR, "value": train["f1_at_zero"],
+                     "pass": (train["f1_at_zero"] is not None
+                              and train["f1_at_zero"] >= RETENTION_FLOOR),
+                     "rule": "the mix is a reported cost of adaptation, not part of the verdict"}
+        adapted = heldout["f1_at_zero"]
+        if adapted is None or adapted < CELL_BAR:
+            return {"verdict": "not-adaptable", "reasons": ["adapted_population_below_bar"],
+                    "retention": retention,
+                    "rule": (f"after {TRIALS[trial]['steps']} adaptation steps the three "
+                             f"held-out clients read {adapted}, below {CELL_BAR}: their pixels do "
+                             f"not carry the bar at this budget, so capacity or objective is "
+                             f"implicated rather than appearance transfer")}
+        return {"verdict": "adaptable", "reasons": [], "retention": retention,
+                "rule": (f"after {TRIALS[trial]['steps']} adaptation steps the three held-out "
+                         f"clients read {adapted} at or above {CELL_BAR}: the EXP-022 deficit is "
+                         f"appearance transfer, not an information or capacity bound")}
     if train["f1_at_zero"] is None or train["f1_at_zero"] < CELL_BAR:
         return {"verdict": "not-learned", "reasons": ["training_mix_below_bar"],
                 "rule": (f"the reader reached {train['f1_at_zero']} F1 at 0.0 on the mix it trained on, "
@@ -437,6 +544,9 @@ def _board(model, row, sample, prepare_image, targets_for, visible_window, otsu_
     degenerate = not occupied_side or not empty_side
     confidence = 0.0 if degenerate else min(occupied_side)-max(empty_side)
     return {"name": row["name"], "client": case.record["client"], "split": row["split"],
+            # The render's own pixel digest, so the adaptation gate can prove the arm never
+            # trained on a board this read scores.
+            "pixels_sha256": case.record["image_pixels_sha256"],
             "sample_id": case.record["sample_id"], "logits": logits, "labels": labels,
             "known_cells": len(logits), "label_free_shift": shift,
             "exact": all((value > 0) == label for value, label in zip(logits, labels)),
@@ -493,6 +603,10 @@ def score(run, seed=None, trial=TRIAL):
     corpus = json.loads(CORPUS_SUMMARY.read_text()) if CORPUS_SUMMARY.is_file() else {}
     train_clients = {board["client"] for board in train_boards}
     gates = {
+        # Declared only for the warm-started adaptation trials; every other trial has no
+        # adaptation block and the gate is absent, not vacuously green.
+        **({"adaptation_identity": adaptation_gate(run, summary, trial, heldout_boards)}
+           if TRIALS[trial].get("adaptation") else {}),
         "corpus_valid": {"passed": corpus.get("verdict") == "corpus-valid" and
                          bool(corpus.get("population", {}).get("admitted")),
                          "detail": f"{CORPUS_SUMMARY.name}: {corpus.get('verdict')}"},
@@ -520,7 +634,7 @@ def score(run, seed=None, trial=TRIAL):
         "identity": identity_block, "populations": plan(seed, trial)["populations"] | {"scored": True},
         "budgets": TRIALS[trial]["budgets"], "train": train, "heldout": heldout, "control": control,
         "coverage_curve": heldout["coverage_curve"], "gates": gates,
-        "decision": decide(train, heldout, gates), "status": "scored",
+        "decision": decide(train, heldout, gates, trial), "status": "scored",
         "limitations": [
             "Synthetic generators only: a green read is label integrity and transfer between "
             "generated clients, not real-screenshot accuracy.",
@@ -554,7 +668,8 @@ def main(argv=None):
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps({"trial": args.trial, "verdict": report["decision"]["verdict"],
                       "heldout_f1": report["heldout"]["f1_at_zero"]}, allow_nan=False))
-    return 0 if report["decision"]["verdict"] in ("pass", "not-learned", "no-transfer") else 2
+    return 0 if report["decision"]["verdict"] in (
+        "pass", "not-learned", "no-transfer", "adaptable", "not-adaptable") else 2
 
 
 if __name__ == "__main__":
