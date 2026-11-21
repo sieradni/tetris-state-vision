@@ -667,7 +667,7 @@
 - **Full gate.** The declared `192` groups x `3` views x `3` splits = `1,728` v4 cases pass
   `corpus-valid` with `0` unsupported components, `0` floating cells and `0` defects. Receipt
   `runs/corpus-v4-audit-r22-job.json`: `passed`, bounded `corpus-valid` at clean head
-  `8ea6d4f` (`526.687` s, `133,332,992` B peak); committed summary
+  `c8dc548` (`526.687` s, `133,332,992` B peak); committed summary
   `docs/corpus-v4-audit.json`.
 - **Render effects.** The audit now measures `24` renderer-derived dimensions: five filters,
   seven capture transforms/resample dimensions, seven piece styles and five ghost styles. All are
@@ -697,7 +697,7 @@
   corpus and visual tests and the plan/workflow contracts are inside that run. The commits are
   local and nothing is pushed or deployed.
 - **Gate receipt:** `runs/corpus-v4-audit-r22-job.json` - `corpus-valid`, `0` defects, `1,728`
-  cases at clean head `8ea6d4f`, bounded run.
+  cases at clean head `c8dc548`, bounded run.
 
 ## The three open basis changes now have one owner packet (2026-11-19)
 
