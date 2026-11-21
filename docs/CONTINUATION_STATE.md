@@ -1,5 +1,16 @@
 # Contributor handoff - 2026-11-21
 
+## Verification at this checkpoint: full suite green, gate re-issued (2026-11-21)
+
+- **Full suite:** `runs/exp029-suite-r2-job.json` `passed`, exit `0`, `262.329` s, at clean head
+  `c14e9b4` (`git_dirty: false`), `runs/exp029-suite-r2.log`. It includes both new instruments'
+  tests, the plan/workflow contracts and the corpus drift pin. The earlier suite run
+  (`runs/exp029-suite-job.json`, `failed`) is kept: it is the run that surfaced V-245.
+- **Corpus gate:** re-issued at the head that contains the sampler and instrument changes
+  (`runs/corpus-v4-audit-r22-job.json`, `passed`, `174.276` s, `corpus-valid`, `0` defects,
+  `1,728` cases). V-245 is closed with that receipt as its named green run.
+- **Local only.** Six commits; nothing pushed, deployed or published, and no run evidence deleted.
+
 ## EXP-030: the available deterministic stage transfers and captures 78.9% of the oracle gap (2026-11-21)
 
 - **State at this checkpoint:** pre-registered at `97410b5` before any EXP-030 receipt (card,
