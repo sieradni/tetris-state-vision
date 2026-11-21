@@ -112,5 +112,64 @@ class ControlTests(unittest.TestCase):
         self.assertIn("stage_below_floor", verdict["reasons"])
 
 
+class ResultTests(unittest.TestCase):
+    """The committed aggregate holds the receipted numbers, not a retelling of them."""
+
+    def setUp(self):
+        self.body = json.loads((ROOT/"docs/evidence/exp031-convention/result.json").read_text(
+            encoding="utf-8"))
+
+    def test_the_control_confirmed_the_stage_and_kept_the_old_card_failed(self):
+        decision = self.body["decision"]
+        self.assertEqual(decision["verdict"], "stage-confirmed")
+        self.assertEqual(decision["reasons"], [])
+        self.assertTrue(decision["gates_green"])
+        self.assertAlmostEqual(decision["stage_gain"], 0.190937)
+        self.assertAlmostEqual(decision["control_gain"], -0.135159)
+        self.assertAlmostEqual(decision["stage_over_control"], 0.326096)
+
+    def test_all_four_arms_are_committed_with_their_receipts(self):
+        conditions = self.body["conditions"]
+        self.assertEqual(set(conditions), {"own", "stage", "flipped", "oracle"})
+        self.assertAlmostEqual(conditions["own"]["f1_at_zero"], 0.656766)
+        self.assertAlmostEqual(conditions["stage"]["f1_at_zero"], 0.847703)
+        self.assertAlmostEqual(conditions["flipped"]["f1_at_zero"], 0.521607)
+        self.assertAlmostEqual(conditions["oracle"]["f1_at_zero"], 0.898894)
+        self.assertAlmostEqual(self.body["reading"]["gap_captured"], 0.788579)
+        self.assertAlmostEqual(self.body["reading"]["residual_to_oracle"], 0.051191)
+        for block in self.body["gates"].values():
+            self.assertTrue(block["passed"], block)
+        self.assertEqual(self.body["receipts"]["read"]["status"], "passed")
+        self.assertEqual(self.body["receipts"]["read"]["git_head"][:7], "9749898")
+        self.assertFalse(self.body["receipts"]["read"]["git_dirty"])
+
+    def test_the_control_arm_is_below_the_baseline_on_every_client(self):
+        own = self.body["conditions"]["own"]["by_client"]
+        flipped = self.body["conditions"]["flipped"]["by_client"]
+        self.assertEqual(set(own), set(flipped))
+        for client in own:
+            self.assertLess(flipped[client]["f1_at_zero"], own[client]["f1_at_zero"], client)
+
+
+class DurableFindingTests(unittest.TestCase):
+    """The adjudication is pinned where a future session reads it first."""
+
+    def test_the_rule_and_the_result_are_written_into_the_standing_documents(self):
+        for name, fragments in {
+            "AGENTS.md": ("confirmed by a control, not by a constant", "`0.521607`",
+                          "`stage-confirmed`", "`0.326096`"),
+            "docs/DIRECTION.md": ("Order unchanged", "`0.521607`", "`0.051191`",
+                                  "EXP-031"),
+            "docs/PLAN.md": ("Confirmed 2026-11-21 (EXP-031)", "`0.521607`", "`0.051191`"),
+            "docs/CONTINUATION_STATE.md": ("EXP-031", "`stage-confirmed`", "`0.521607`"),
+            "docs/BUG_LOG.md": ("V-246", "`0.326096`", "**not** re-scored"),
+            "docs/EXP031_CONVENTION_CONTROL.md": ("`0.521607`", "`-0.135159`",
+                                                  "`9.404520`", "`0.051191`"),
+        }.items():
+            text = (ROOT/name).read_text(encoding="utf-8")
+            for fragment in fragments:
+                self.assertIn(fragment, text, f"{name} lost {fragment!r}")
+
+
 if __name__ == "__main__":
     unittest.main()

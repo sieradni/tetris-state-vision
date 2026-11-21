@@ -1,0 +1,368 @@
+{
+  "arithmetic": {
+    "oracle": {
+      "cases": 15,
+      "exact_boards": 0,
+      "labelled_cells_per_board": 200.0,
+      "per_cell_error": 0.063
+    },
+    "own": {
+      "cases": 15,
+      "exact_boards": 0,
+      "labelled_cells_per_board": 200.0,
+      "per_cell_error": 0.138667
+    },
+    "rule": "board-exact needs (1-per_cell_error)**labelled_cells_per_board"
+  },
+  "catalogue": {
+    "files": 61,
+    "sha256": "2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa"
+  },
+  "checkpoint": "runs\\exp026-fit\\checkpoint",
+  "conditions": {
+    "flipped": {
+      "board_exact_rate": 0.0,
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.583333,
+          "f1_label_free_per_board": 0.589438,
+          "false_negative": 54,
+          "false_positive": 126,
+          "known_cells": 1000,
+          "true_positive": 126
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.519149,
+          "f1_label_free_per_board": 0.590604,
+          "false_negative": 68,
+          "false_positive": 158,
+          "known_cells": 1000,
+          "true_positive": 122
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.460432,
+          "f1_label_free_per_board": 0.59325,
+          "false_negative": 114,
+          "false_positive": 111,
+          "known_cells": 1000,
+          "true_positive": 96
+        }
+      },
+      "cases": 15,
+      "clients": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "exact_boards": 0,
+      "excluded": 0,
+      "excluded_cases": [],
+      "excluded_clients": [],
+      "f1_all_empty_baseline": 0.0,
+      "f1_at_zero": 0.521607,
+      "f1_best_swept": 0.590789,
+      "f1_label_free_per_board": 0.591065,
+      "false_negative": 236,
+      "false_positive": 395,
+      "known_cells": 3000,
+      "occupied_cells": 580,
+      "population": "flipped",
+      "prevalence": 0.193333,
+      "swept_threshold": -1.0,
+      "true_positive": 344
+    },
+    "oracle": {
+      "board_exact_rate": 0.0,
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.864078,
+          "f1_label_free_per_board": 0.675422,
+          "false_negative": 2,
+          "false_positive": 54,
+          "known_cells": 1000,
+          "true_positive": 178
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.884161,
+          "f1_label_free_per_board": 0.678571,
+          "false_negative": 3,
+          "false_positive": 46,
+          "known_cells": 1000,
+          "true_positive": 187
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.946636,
+          "f1_label_free_per_board": 0.719178,
+          "false_negative": 6,
+          "false_positive": 17,
+          "known_cells": 1000,
+          "true_positive": 204
+        }
+      },
+      "cases": 15,
+      "clients": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "exact_boards": 0,
+      "excluded": 0,
+      "excluded_cases": [],
+      "excluded_clients": [],
+      "f1_all_empty_baseline": 0.0,
+      "f1_at_zero": 0.898894,
+      "f1_best_swept": 0.935875,
+      "f1_label_free_per_board": 0.691711,
+      "false_negative": 11,
+      "false_positive": 117,
+      "known_cells": 3000,
+      "occupied_cells": 580,
+      "population": "oracle",
+      "prevalence": 0.193333,
+      "swept_threshold": 1.0,
+      "true_positive": 569
+    },
+    "own": {
+      "board_exact_rate": 0.0,
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.631579,
+          "f1_label_free_per_board": 0.566553,
+          "false_negative": 66,
+          "false_positive": 67,
+          "known_cells": 1000,
+          "true_positive": 114
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.734597,
+          "f1_label_free_per_board": 0.640411,
+          "false_negative": 35,
+          "false_positive": 77,
+          "known_cells": 1000,
+          "true_positive": 155
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.601399,
+          "f1_label_free_per_board": 0.603648,
+          "false_negative": 81,
+          "false_positive": 90,
+          "known_cells": 1000,
+          "true_positive": 129
+        }
+      },
+      "cases": 15,
+      "clients": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "exact_boards": 0,
+      "excluded": 0,
+      "excluded_cases": [],
+      "excluded_clients": [],
+      "f1_all_empty_baseline": 0.0,
+      "f1_at_zero": 0.656766,
+      "f1_best_swept": 0.686109,
+      "f1_label_free_per_board": 0.603497,
+      "false_negative": 182,
+      "false_positive": 234,
+      "known_cells": 3000,
+      "occupied_cells": 580,
+      "population": "own",
+      "prevalence": 0.193333,
+      "swept_threshold": -0.55,
+      "true_positive": 398
+    },
+    "stage": {
+      "board_exact_rate": 0.0,
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.791045,
+          "f1_label_free_per_board": 0.660342,
+          "false_negative": 21,
+          "false_positive": 63,
+          "known_cells": 1000,
+          "true_positive": 159
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.869159,
+          "f1_label_free_per_board": 0.66087,
+          "false_negative": 4,
+          "false_positive": 52,
+          "known_cells": 1000,
+          "true_positive": 186
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.880779,
+          "f1_label_free_per_board": 0.63754,
+          "false_negative": 29,
+          "false_positive": 20,
+          "known_cells": 1000,
+          "true_positive": 181
+        }
+      },
+      "cases": 15,
+      "clients": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "exact_boards": 0,
+      "excluded": 0,
+      "excluded_cases": [],
+      "excluded_clients": [],
+      "f1_all_empty_baseline": 0.0,
+      "f1_at_zero": 0.847703,
+      "f1_best_swept": 0.858175,
+      "f1_label_free_per_board": 0.652326,
+      "false_negative": 54,
+      "false_positive": 135,
+      "known_cells": 3000,
+      "occupied_cells": 580,
+      "population": "stage",
+      "prevalence": 0.193333,
+      "swept_threshold": 1.0,
+      "true_positive": 526
+    }
+  },
+  "convention": {
+    "build": "the stage's own anchored basis with u and v exchanged, same origin, same pixels",
+    "mean_stage_vs_flipped_cells": 9.40452,
+    "minimum_separation_cells": 1.0,
+    "rule": "confirmed only when stage-own >= 0.02 and flipped-own < 0.02"
+  },
+  "decision": {
+    "control_gain": -0.135159,
+    "floor": 0.02,
+    "gates_green": true,
+    "reasons": [],
+    "rule": "stage +0.190937 against the 0.02 floor and the swapped-convention arm -0.135159: confirmed only when the mechanism clears the floor and the wrong convention does not",
+    "stage_gain": 0.190937,
+    "stage_over_control": 0.326096,
+    "verdict": "stage-confirmed"
+  },
+  "delta": {
+    "flipped_over_own": -0.135159,
+    "oracle_over_own": 0.242128,
+    "stage_over_flipped": 0.326096,
+    "stage_over_own": 0.190937
+  },
+  "displacement": {
+    "flipped": 9.574522,
+    "oracle": 0.0,
+    "own": 2.989956,
+    "stage": 1.695097
+  },
+  "gates": {
+    "convention_control": {
+      "detail": "the swapped basis is 9.404520 cells from the stage basis mean (1.0 required), from the same anchors and the same pixels",
+      "passed": true
+    },
+    "corpus_valid": {
+      "detail": "corpus-v4b-audit.json: corpus-valid",
+      "passed": true
+    },
+    "label_integrity": {
+      "detail": "0 boards excluded",
+      "passed": true
+    },
+    "own_identity": {
+      "detail": "own held-out 0.656766 against 0.656766",
+      "passed": true
+    },
+    "population_identity": {
+      "detail": "15 held-out boards over ['console_tv_v4', 'mobile_dark_v4', 'mobile_light_v4']",
+      "passed": true
+    },
+    "run_complete": {
+      "detail": "source status complete at 1024 steps",
+      "passed": true
+    },
+    "stage_identity": {
+      "detail": "stage held-out 0.847703 against EXP-030's 0.847703",
+      "passed": true
+    }
+  },
+  "identity": {
+    "architecture": "accuracy",
+    "corpus": "stream-v1",
+    "run": "runs/exp026-fit",
+    "status": "complete",
+    "steps": 1024,
+    "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+  },
+  "limitations": [
+    "Synthetic generators only: a convention control is label integrity between generated clients, not real-screenshot accuracy.",
+    "The wrong-convention arm is one declared wrong convention (the stage's own axes exchanged, same anchors); a second convention was not run, so a gain there would be evidence about this swap, not about every wrong basis.",
+    "One checkpoint, one seed, one raster per board; all four arms share them, which is what makes the contrast a control rather than an independent replicate.",
+    "The oracle arm is a ceiling carried for comparison and never enters the rule."
+  ],
+  "populations": {
+    "excluded": 0,
+    "heldout": 15,
+    "heldout_clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ]
+  },
+  "question": "is EXP-030's stage transfer a mechanism or a wrong-convention artefact",
+  "reading": {
+    "control_collapse": -0.135159,
+    "gap_captured": 0.788579,
+    "note": "The control answers the constant. Built from the stage's own anchors with u and v exchanged - the exact wrong convention the 1.5-cell ceiling in EXP-030 was standing in for - the read falls to 0.521607, -0.135159 against the learned lattice, at 9.574522 cells. The stage arm, same anchors, same pixels, same forward pass, reads 0.847703 (+0.190937) at 1.695097 cells. The two arms differ by 0.326096: a convention artefact would carry both, because both sample a plausible grid, so the payoff is geometry and EXP-030's number is a mechanism. The verdict is stage-confirmed by the card's own two-term rule (+0.190937 clears the 0.02 floor, -0.135159 does not), not by re-scoring anything finished: EXP-030 keeps its declared stage-fails and V-244 stays open on that card. The stage captures 78.9% of the oracle gap; the remaining 0.051191 is what a learned canonicalizer must beat the deterministic one by to be worth its cost.",
+    "residual_to_oracle": 0.051191,
+    "stage_over_control": 0.326096
+  },
+  "receipts": {
+    "profile": {
+      "elapsed_seconds": 30.684,
+      "exit_code": 0,
+      "git_dirty": true,
+      "git_head": "58f0d7deb4dbdea210660741dc6be1323a2b0254",
+      "path": "runs/exp031-profile-job.json",
+      "peak_job_commit_bytes": 508878848,
+      "status": "passed",
+      "wall_seconds": 600.0,
+      "work_items": 3
+    },
+    "read": {
+      "elapsed_seconds": 30.79,
+      "exit_code": 0,
+      "git_dirty": false,
+      "git_head": "9749898e9a615424f61bf99213cc6550c461e69a",
+      "path": "runs/exp031-read-job.json",
+      "peak_job_commit_bytes": 509243392,
+      "status": "passed",
+      "wall_seconds": 1200.0,
+      "work_items": 60
+    }
+  },
+  "reproduce": "scripts/reader_convention_read.py --output runs/exp031-read.json under scripts/run_bounded.py with --memory-mib 4096 --wall-seconds 1200 --work-items 60 --threads 1; profile first with --profile --wall-seconds 600 --work-items 3",
+  "status": "scored",
+  "trial": "EXP-031"
+}

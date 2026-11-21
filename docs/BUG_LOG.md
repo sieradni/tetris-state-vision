@@ -4965,3 +4965,22 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   (`runs/corpus-v4-audit-r20-job.json`, `174.042` s, and `-r21`/`-r22` after the following commits);
   the citation points at the newest one.
 - Green run: `runs/corpus-v4-audit-r20-job.json` `passed`, `corpus-valid`, `defects: []`.
+
+## V-246 - CLOSED: a basis-sanity constant refused a mechanism; the control confirms it
+
+- Symptom: EXP-030's stage arm moved the held-out read `0.656766` -> `0.847703` (`+0.190937`) and its
+  declared `stage_sane` gate - a `1.5`-cell constant - failed at `1.695097`, leaving the card at
+  `stage-fails`, V-244 open, and the canonicalizer's rank resting on a threshold with no falsifier.
+- Diagnosis: the constant encoded a belief about how far a good instrument transfers, and the belief
+  was wrong, but no measurement of distance could have settled it: the question is not how far the
+  basis moved, it is whether a *wrong* convention buys the same F1. Only a control answers that.
+- Fix: EXP-031 (`docs/EXP031_CONVENTION_CONTROL.md`), pre-registered at `9749898` and run at that
+  clean head in `30.79` s under `runs/exp031-read-job.json`. The stage's basis is rebuilt from its own
+  anchors with `u` and `v` exchanged - same origin, same pixels, same frozen weights
+  (`a9fcba2c...`), same forward pass. Own `0.656766`; stage `0.847703` (`+0.190937`, `1.695097`
+  cells); swapped `0.521607` (`-0.135159`, `9.574522` cells); oracle `0.898894`. The two arms are
+  `9.404520` cells apart and `0.326096` in F1; all seven gates green; verdict `stage-confirmed`.
+- Consequence: the stage is a genuine geometry mechanism and the ranked teacher for a learned
+  canonicalizer, whose bar is the `0.051191` residual to the oracle. EXP-030 is **not** re-scored and
+  keeps `stage-fails`; V-244 stays open as the record of the defective gate. AGENTS.md gains a fifth
+  lattice clause: a lattice claim carries a wrong-convention control, never a distance threshold.

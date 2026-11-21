@@ -273,3 +273,25 @@ reasons now measured; (b) the information needed is present, for reasons already
 (c) the proposed mechanisms are the ones with a generalization argument rather than a constant.
 If P2's stage targets fail after two mechanisms each, the program reports a coverage product and
 stops, rather than returning to scalar levers.
+
+## Addendum (2026-11-21, EXP-031): the ordering stands, and now it stands on a control
+
+EXP-030's `+0.190937` was refused by a `1.5`-cell constant and left the canonicalizer's rank resting
+on a number with no falsifier. EXP-031 supplies the falsifier and confirms the rank: the stage's
+lattice, rebuilt from its own anchors with `u` and `v` exchanged, reads `0.521607` (`-0.135159`
+against the learned lattice, `9.574522` cells of displacement) while the true basis reads `0.847703`
+at `1.695097` cells - `0.326096` apart, all seven gates green, verdict `stage-confirmed` by the
+card's two-term rule.
+
+**Order unchanged: canonicalizer, then structured decoding, then coverage.** What changes is the
+statement of the first item's worth. The deterministic stage captures `78.9%` of the `0.242`
+granted-lattice gap; a *learned* canonicalizer has to beat `0.847703` to be worth replacing it, and
+its real target is the `0.051191` still between the stage and the oracle - a residual that no longer
+includes the registration error, only the stage's `1.695097`-cell transfer penalty on clients its
+constants were never fitted to. Structured decoding's argument is untouched by this card: at `6.3%`
+per-cell error even the granted lattice yields `0` exact boards of `15`, so exactness is still
+decoding's problem. Coverage still waits on one of them landing.
+
+The lesson to carry: `0.02` was never the interesting number - the absence of a control was. A
+mechanism claim now costs one extra arm and about `15` s, which is cheap enough that no future card
+may skip it.

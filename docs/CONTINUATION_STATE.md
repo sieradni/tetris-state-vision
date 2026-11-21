@@ -11,6 +11,36 @@
   `1,728` cases). V-245 is closed with that receipt as its named green run.
 - **Local only.** Six commits; nothing pushed, deployed or published, and no run evidence deleted.
 
+## EXP-031: the wrong-convention control confirms the stage (2026-11-21)
+
+**State at this checkpoint:** EXP-031 pre-registered at `9749898` (card, `TRIALS["EXP-031"]`,
+`scripts/reader_convention_read.py`, `tests/test_reader_convention_031.py`) and run at that clean
+head; verdict `stage-confirmed`. Reports: `runs/exp031-read.json`,
+`docs/evidence/exp031-convention/result.json`, narrative `docs/EXP031_CONVENTION_CONTROL.md`, record
+V-246.
+
+- **The question.** EXP-030's `+0.190937` was refused by a `1.5`-cell constant whose rationale was
+  "above it a convention error is more likely" (V-244). EXP-031 asks that question directly: the
+  stage's own basis rebuilt from its own anchors with `u` and `v` exchanged - same origin, same
+  pixels, same frozen weights (`a9fcba2c...`), same forward pass - must not deliver the same gain.
+- **The measurement.** own `0.656766`; stage `0.847703` (`+0.190937`, `1.695097` cells); swapped
+  `0.521607` (`-0.135159`, `9.574522` cells); oracle `0.898894`. The bases are `9.404520` cells
+  apart; the arms are `0.326096` apart. The control is below the learned baseline on all three
+  clients (`0.583333`, `0.519149`, `0.460432`). All seven gates green, including exact reproduction
+  of both committed reads (`own` and EXP-030's `stage`).
+- **The rule that decided it.** `stage - own >= 0.02` **and** `flipped - own < 0.02`. Nothing was
+  re-scored: EXP-030 keeps its declared `stage-fails` and V-244 stays open as the record of the bad
+  gate; V-246 records the adjudication and the new clause.
+- **Ordering: confirmed, not retargeted.** Canonicalizer, then structured decoding, then coverage.
+  The stage captures `78.9%` of the `0.242` gap; a learned canonicalizer must beat `0.847703`, and
+  its real target is the `0.051191` residual to the oracle. Structured decoding's case is untouched
+  (`6.3%` per-cell error yields `0` exact boards at the granted lattice).
+- **New standing rule.** AGENTS.md clause 5: a geometry payoff is confirmed by a control arm, never
+  by a distance threshold; a future lattice claim without one is refused.
+- **Open.** V-244 (EXP-030's defective gate, kept as history); EXP-032 (the student of the stage,
+  bar `0.051191`, not yet pre-registered); one wrong convention only, so a second convention would
+  need its own card.
+
 ## EXP-030: the available deterministic stage transfers and captures 78.9% of the oracle gap (2026-11-21)
 
 - **State at this checkpoint:** pre-registered at `97410b5` before any EXP-030 receipt (card,
