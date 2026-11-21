@@ -157,3 +157,14 @@ by the instrument rather than by the data.
    instrument's `0.329` cells), structured decoding second (`4.27%` per-cell error makes exactness
    impossible even at a granted lattice), coverage product only after one of those lands. PLAN
    section 2b carries the ranked next card; a card that scores at the predicted lattice is refused.
+
+5. **A geometry payoff is confirmed by a control, not by a constant.** A declared cell-count
+   ceiling ("a basis this far from the prediction is more likely a convention error") is a
+   belief, not evidence: EXP-030 refused a real `+0.190937` for crossing one. The test is the
+   wrong-convention arm - the same anchors, the same pixels, the same forward pass, with the
+   basis deliberately mis-conventioned (EXP-031 swaps `u` and `v`). Measured `2026-11-21` at
+   clean head `9749898`: own `0.656766`, stage `0.847703` (`+0.190937`), swapped `0.521607`
+   (`-0.135159`) at `9.404520` cells, `0.326096` between the arms - `stage-confirmed`. A
+   convention artefact lifts every arm that samples a plausible grid; a geometry mechanism lifts
+   only the arm whose basis is the board's. Any future lattice claim carries a control arm, and
+   no card may substitute a distance threshold for one.
