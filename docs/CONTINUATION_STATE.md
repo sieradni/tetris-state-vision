@@ -37,14 +37,21 @@ V-246.
   (`6.3%` per-cell error yields `0` exact boards at the granted lattice).
 - **New standing rule.** AGENTS.md clause 5: a geometry payoff is confirmed by a control arm, never
   by a distance threshold; a future lattice claim without one is refused.
-- **Gate re-issued.** The 1,728-case audit re-ran at , the head that carries every
+- **Gate re-issued.** The 1,728-case audit re-ran at head `7fe9b52`, the commit that carries every
   EXP-031 byte: `runs/corpus-v4-audit-r24-job.json` `passed`, `287.544` s, `corpus-valid`, `0`
   defects. Its receipt records `git_dirty: true` for a mechanical reason: the audit rewrites
   `docs/corpus-v4-audit.json` with CRLF while the index holds LF, so the run's own summary is
   the only difference and no tracked code changed after the head.
+- **Full suite green under the bounded runner.** `2,803` tests `OK` (`287.800` s child) under
+  `runs/exp031-suite-job.json` - `passed`, exit `0`, `292.405` s job, head `9c58d7b`,
+  `git_dirty: false` - which is the head that carries this paragraph's parent commit. It includes
+  EXP-031's 19 tests, EXP-029's and EXP-030's contracts, the plan and workflow contracts and the
+  corpus drift pin.
 - **Open.** V-244 (EXP-030's defective gate, kept as history); EXP-032 (the student of the stage,
   bar `0.051191`, not yet pre-registered); one wrong convention only, so a second convention would
-  need its own card.
+  need its own card. The suite receipt predates this doc-only commit by one commit, deliberately:
+  the receipt names the code head, and a documentation commit after a measured head is the
+  documented pattern (V-245).
 
 ## EXP-030: the available deterministic stage transfers and captures 78.9% of the oracle gap (2026-11-21)
 
