@@ -95,6 +95,13 @@
   (`excluded_clients: ["console_tiny_v4"]`), which is honest, but this card's `label_integrity` gate
   permits no exclusion at all and its `exclusion_budget` permits `10%` - the population and the
   instrument disagree by construction, not by accident.
+- **Suite green at the results head.** The full focused suite ran under `run_bounded.py` at clean
+  head `5885f22`: `777` tests `OK`, exit `0`, `147.401` s, `545,513,472` B peak, receipt
+  `runs/exp018-suite-results-job.json` `passed` with `git_dirty: false`. The one change it forced is
+  in the card's own guard: `test_the_card_does_not_claim_a_receipt` asserted that no Result could
+  ever appear, which was true only before the run; it now pins that the declared body carries no
+  result and that the single appended Result names a receipt and one of the four declared verdicts.
+  The failed suite attempt is kept at `runs/attempts/exp018-suite-results-failed-card-guard/`.
 - **What is not claimed.** No metric: under `refused` the triad is not claimable. The recorded
   figures (held-out `f1_at_zero 0.63785` on `15` boards against the control's `0.086448` and the
   all-empty baseline's `0.0`; training mix `0.606972` over `36` boards; `0` exact boards) are
