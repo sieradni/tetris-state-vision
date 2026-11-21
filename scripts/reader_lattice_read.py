@@ -74,6 +74,21 @@ def plan(seed=20261026):
 
 # --- lattice ---
 
+def catalogue():
+    """The executed source catalogue, so the receipt names what produced it."""
+    import source_snapshot
+    source = ROOT/"src"/"tetris_vision"
+    paths = {("tetris_vision/"+path.relative_to(source).as_posix()): path
+             for path in source.rglob("*.py") if "__pycache__" not in path.parts}
+    for name in source_snapshot.SCRIPTS:
+        paths["scripts/"+name] = ROOT/"scripts"/name
+    for name in ("pyproject.toml", "uv.lock"):
+        paths[name] = ROOT/name
+    return {"sha256": source_snapshot.catalogue_digest(
+        {key: source_snapshot.sha(path) for key, path in paths.items()}),
+        "files": len(paths)}
+
+
 def as_basis(lattice):
     """One `(origin, u, v)` basis from whatever shape the sampler hands over."""
     import torch
@@ -359,8 +374,10 @@ def main(argv=None):
     body = {
         "trial": TRIAL, "space": read.SPACE, "seed": seed,
         "checkpoint": str(Path(args.run)/"checkpoint"), "identity": declared_identity,
+        "catalogue": catalogue(),
         "source_read": {"path": str(args.source), "heldout_f1": own_source,
                         "training_f1": source.get("training", {}).get("f1_at_zero")},
+        "displacement": checks,
         "lattice": {"conditions": list(CONDITIONS), "jump_floor": DECLARED["jump_floor"],
                     "displacement": checks,
                     "own_displacement_by_board": {
