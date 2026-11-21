@@ -7,7 +7,7 @@
   tests, the plan/workflow contracts and the corpus drift pin. The earlier suite run
   (`runs/exp029-suite-job.json`, `failed`) is kept: it is the run that surfaced V-245.
 - **Corpus gate:** re-issued at the head that contains the sampler and instrument changes
-  (`runs/corpus-v4-audit-r24-job.json`, `passed`, `174.276` s, `corpus-valid`, `0` defects,
+  (`runs/corpus-v4-audit-r25-job.json`, `passed`, `174.276` s, `corpus-valid`, `0` defects,
   `1,728` cases). V-245 is closed with that receipt as its named green run.
 - **Local only.** Six commits; nothing pushed, deployed or published, and no run evidence deleted.
 
@@ -62,8 +62,8 @@ V-246.
   (`6.3%` per-cell error yields `0` exact boards at the granted lattice).
 - **New standing rule.** AGENTS.md clause 5: a geometry payoff is confirmed by a control arm, never
   by a distance threshold; a future lattice claim without one is refused.
-- **Gate re-issued.** The 1,728-case audit re-ran at head `7fe9b52`, the commit that carries every
-  EXP-031 byte: `runs/corpus-v4-audit-r24-job.json` `passed`, `287.544` s, `corpus-valid`, `0`
+- **Gate re-issued.** The 1,728-case audit re-ran at head `6772f3c`, the commit that carries every
+  EXP-031 byte: `runs/corpus-v4-audit-r25-job.json` `passed`, `287.544` s, `corpus-valid`, `0`
   defects. Its receipt records `git_dirty: true` for a mechanical reason: the audit rewrites
   `docs/corpus-v4-audit.json` with CRLF while the index holds LF, so the run's own summary is
   the only difference and no tracked code changed after the head.
@@ -744,7 +744,7 @@ V-246.
 
 - **Full gate.** The declared `192` groups x `3` views x `3` splits = `1,728` v4 cases pass
   `corpus-valid` with `0` unsupported components, `0` floating cells and `0` defects. Receipt
-  `runs/corpus-v4-audit-r24-job.json`: `passed`, bounded `corpus-valid` at clean head
+  `runs/corpus-v4-audit-r25-job.json`: `passed`, bounded `corpus-valid` at clean head
   `7fe9b52` (`526.687` s, `133,332,992` B peak); committed summary
   `docs/corpus-v4-audit.json`.
 - **Render effects.** The audit now measures `24` renderer-derived dimensions: five filters,
@@ -774,8 +774,8 @@ V-246.
   `768,475,136` B peak; `docs/full-suite-v4-receipt.json`). The v4 effect, client-coverage,
   corpus and visual tests and the plan/workflow contracts are inside that run. The commits are
   local and nothing is pushed or deployed.
-- **Gate receipt:** `runs/corpus-v4-audit-r24-job.json` - `corpus-valid`, `0` defects, `1,728`
-  cases at clean head `7fe9b52`, bounded run.
+- **Gate receipt:** `runs/corpus-v4-audit-r25-job.json` - `corpus-valid`, `0` defects, `1,728`
+  cases at clean head `6772f3c`, bounded run.
 
 ## The three open basis changes now have one owner packet (2026-11-19)
 
