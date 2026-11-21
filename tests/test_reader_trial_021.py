@@ -135,12 +135,16 @@ class CardTests(unittest.TestCase):
         self.assertIn(f"0 < args.wall_seconds <= {hours*3600}", source)
         self.assertLessEqual(trial.TRIALS["EXP-021"]["fit_internal_wall"], hours*3600)
 
-    def test_the_resumed_trajectory_is_pinned_to_its_source_catalogue(self):
+    def test_the_retired_card_records_the_catalogue_it_was_pinned_to(self):
+        # EXP-021 is invalid: its own stream refused step 928. The V-236/V-237 correction then
+        # changed the source, so the step-192 snapshot is correctly no longer resumable from this
+        # tree - the snapshot contract must refuse a cross-catalogue continuation, not silently
+        # continue one. The card keeps the catalogue it was pre-registered under.
         text = card_text()
         self.assertIn(SNAPSHOT_CATALOGUE, text)
-        self.assertEqual(live_catalogue(), SNAPSHOT_CATALOGUE,
-                         "training source drifted from the catalogue the step-192 snapshot was taken "
-                         "under; a resumed segment would be a different trajectory and needs a new card")
+        self.assertNotEqual(live_catalogue(), SNAPSHOT_CATALOGUE)
+        self.assertIn("refused by the data stream", CARDS)
+        self.assertIn("## EXP-022 ", CARDS)
 
     def test_the_card_requires_the_recovery_gate_before_the_first_segment(self):
         text = card_text()

@@ -8,6 +8,7 @@ import json
 from m2_interleaved_order import POLICY as INTERLEAVED, distinct_groups as interleaved_groups, interleaved_spec
 from m2_positive_control_data import sample_control
 from m2_stream_data import StreamCase, sample_case
+from tetris_vision.losses import READ_CELL_FLOOR_PX
 
 # `v4` is the screenshot-first baseline space and `v4b` the admitted population of EXP-015; both are
 # opt-in by name, so every existing v3/v2 recipe keeps its pixels and its identity.
@@ -94,11 +95,32 @@ def sample_for(group, view, split, seed, *, curriculum=STREAM, component_capacit
     return sample_case(group, view, split, seed, profile_square=profile_square, final_capture=bool(component_capacity), max_side=max_side)
 
 
+# A v4 drawing whose cell band is below the reader's own floor labels no cell at all, so it teaches
+# nothing and the trainer refuses it (V-236).  The mapping from a global step to a case therefore
+# admits only readable drawings: a refused position advances to the next one, bounded so a broken
+# sampler fails loudly instead of walking the stream.  Positions before the first refusal are
+# unchanged, which is what keeps this a population correction and not a new data recipe.
+MAX_TRAINING_SKIPS = 64
+
+
 def training_case(step, seed, *, curriculum=STREAM, component_capacity=0, profile_square=False, max_side=512, corpus="v2"):
-    group, view = training_spec(step, curriculum, profile_square=profile_square)
-    return sample_for(group, view, "training", seed, curriculum=curriculum,
-                      component_capacity=component_capacity, profile_square=profile_square,
-                      max_side=max_side, corpus=corpus)
+    position = step
+    for _ in range(MAX_TRAINING_SKIPS + 1):
+        group, view = training_spec(position, curriculum, profile_square=profile_square)
+        case = sample_for(group, view, "training", seed, curriculum=curriculum,
+                          component_capacity=component_capacity, profile_square=profile_square,
+                          max_side=max_side, corpus=corpus)
+        if corpus not in V4_CORPORA or profile_square:
+            return case
+        band = case.record.get("appearance", {}).get("effective_cell")
+        if type(band) not in (int, float) or band != band:
+            raise ValueError("v4 training record has no measured cell band")
+        if band >= READ_CELL_FLOOR_PX:
+            return case
+        position += 1
+        if position > 4096:
+            raise ValueError("training admission walk left the finite step domain")
+    raise ValueError("training admission skipped more than 64 drawings")
 
 
 def distinct_training_groups(completed, curriculum=STREAM, *, profile_square=False):

@@ -1,0 +1,77 @@
+{
+  "status": "scanned",
+  "steps": 1024,
+  "seed": 20261026,
+  "floor_px": 10.0,
+  "sub_floor_count": 1,
+  "first_sub_floor_step": 928,
+  "sub_floor": [
+    {
+      "step": 928,
+      "client": "handheld_light_v4",
+      "effective_cell": 9.98846153846154,
+      "capture_side": 371,
+      "known_cells": 0
+    }
+  ],
+  "control_steps": [
+    {
+      "step": 128,
+      "client": "custom_glass_v4",
+      "effective_cell": 18.973977695167285,
+      "capture_side": 464,
+      "known_cells": 200
+    },
+    {
+      "step": 256,
+      "client": "handheld_dmg_v4",
+      "effective_cell": 25.076923076923077,
+      "capture_side": 815,
+      "known_cells": 200
+    },
+    {
+      "step": 384,
+      "client": "web_glass_v4",
+      "effective_cell": 24.46691176470588,
+      "capture_side": 605,
+      "known_cells": 200
+    },
+    {
+      "step": 512,
+      "client": "web_sticker_v4",
+      "effective_cell": 41.98918918918919,
+      "capture_side": 971,
+      "known_cells": 200
+    },
+    {
+      "step": 640,
+      "client": "access_hc_v4",
+      "effective_cell": 18.652694610778443,
+      "capture_side": 445,
+      "known_cells": 200
+    },
+    {
+      "step": 768,
+      "client": "handheld_dmg_v4",
+      "effective_cell": 30.153846153846153,
+      "capture_side": 980,
+      "known_cells": 200
+    },
+    {
+      "step": 896,
+      "client": "access_mono_v4",
+      "effective_cell": 20.812664907651715,
+      "capture_side": 493,
+      "known_cells": 200
+    },
+    {
+      "step": 1024,
+      "client": "battle_v4",
+      "effective_cell": 37.22140221402214,
+      "capture_side": 917,
+      "known_cells": 200
+    }
+  ],
+  "control_all_known": true,
+  "sub_floor_all_unknown": true
+}

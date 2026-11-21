@@ -62,6 +62,57 @@
   `e6a451b`. Superseded and stalled attempts are kept under `runs/attempts/` with notes. Nothing
   is pushed.
 
+## EXP-022: the budget test, with the reader's floor applied to the training stream (2026-11-21)
+
+- **Why a new card.** EXP-021 carried EXP-020's declaration through two clean segments and then became
+  invalid on its own terms. `runs/exp021-seg3-job.json` records `failed`, exit `1`, `488.309` s, with
+  the last committed snapshot at `896` and the traceback
+  `ValueError: curriculum input admission requires at least one known locked cell`. The refused case
+  is step `928`: `handheld_light_v4` at `9.988461538` prepared pixels, just under the reader's own
+  `READ_CELL_FLOOR_PX = 10`, so `targets_for` marks no cell and the case teaches nothing. A scan of
+  the whole declared window found exactly one such drawing in `1..1,024` and every sampled control
+  step admissible (`runs/exp021-stream-scan-job.json`, `passed`, `134.011` s, `347,099,136` B;
+  committed artifact `docs/evidence/exp022-training-floor/scan.json`). EXP-021 therefore has no gate
+  status, no number and no verdict, and its body is frozen without a Result. EXP-022 keeps every
+  scientific quantity and corrects the one construction rule that produced the refusal: the same
+  `10` px floor now admits the training stream, and the v3/v4 samplers are archived so the frozen
+  catalogue pins the drawing (V-236, V-237). The catalogue changes, so the fit is fresh from step
+  `0`; this head's catalogue is
+  `896db04da6219a5773a7c7d392d02fc210174bd128aa7c6f60e13498c79a0b61`.
+- **The segmentation, derived.** `1,024 = 256 + 256 + 256 + 256`, boundaries `256`, `512`, `768`,
+  `1,024`. A `256`-step segment is `256 x 3.9 + 2 x 28.5 + 60 = 1,115.4` s worst case (`1,018.1` s
+  median), so the stop is `1,300` s inside a runner ceiling of `1,600` s; the whole fit is `4,461.6` s
+  worst case and `6,400` s of declared ceilings. With the scan (`600`), profile (`600`), gate (`600`)
+  and read (`1,200`) the card declares `9,400` s. EXP-021's measured segments (`650.421`, `558.725`,
+  `488.309` s) are the current cost evidence.
+- **The launch, verbatim, in this order, from a clean head.**
+
+```bash
+# 0. cheap: the population rule, the measured bands, both populations and every budget (~1 s)
+.venv/Scripts/python.exe scripts/reader_trial_read.py --plan --trial EXP-022
+
+# 1. stream admission: every one of the 1,024 steps must carry at least one known cell (V-236)
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 2048 --wall-seconds 600   --work-items 1024 --threads 1 --receipt runs/exp022-scan-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe"   docs/evidence/exp022-training-floor/scan_stream_admission.py
+
+# 2. profile: 2 square steps at this head
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 600   --work-items 2 --threads 1 --receipt runs/exp022-profile-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp022-profile --model accuracy --corpus v4b --steps 2 --profile-square   --wall-seconds 420 --seed 20261026 --capture-max-side 512 --evaluate-every 1   --development-groups 8 --checkpoint-every 1
+
+# 3. native recovery gate: continuous6 versus partial3+resume3 on this catalogue
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 1024 --wall-seconds 600   --work-items 14 --threads 1 --receipt runs/exp022-recovery-gate-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/probe_stream_recovery.py   --output runs/exp022-recovery-gate
+
+# 4. the four segments, fresh; each continues the previous committed snapshot
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1600   --work-items 256 --threads 1 --receipt runs/exp022-seg1-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp022-fit-1 --model accuracy --corpus v4b --component-capacity 0 --steps 1024   --max-new-steps 256 --wall-seconds 1300 --seed 20261026 --learning-rate .001   --capture-max-side 512 --evaluate-every 128 --development-groups 8   --admission runs/exp022-profile
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1600   --work-items 256 --threads 1 --receipt runs/exp022-seg2-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp022-fit-2 --model accuracy --corpus v4b --component-capacity 0 --steps 1024   --max-new-steps 256 --wall-seconds 1300 --seed 20261026 --learning-rate .001   --capture-max-side 512 --evaluate-every 128 --development-groups 8   --admission runs/exp022-profile --resume-from runs/exp022-fit-1
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1600   --work-items 256 --threads 1 --receipt runs/exp022-seg3-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp022-fit-3 --model accuracy --corpus v4b --component-capacity 0 --steps 1024   --max-new-steps 256 --wall-seconds 1300 --seed 20261026 --learning-rate .001   --capture-max-side 512 --evaluate-every 128 --development-groups 8   --admission runs/exp022-profile --resume-from runs/exp022-fit-2
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1600   --work-items 256 --threads 1 --receipt runs/exp022-seg4-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp022-fit-4 --model accuracy --corpus v4b --component-capacity 0 --steps 1024   --max-new-steps 256 --wall-seconds 1300 --seed 20261026 --learning-rate .001   --capture-max-side 512 --evaluate-every 128 --development-groups 8   --admission runs/exp022-profile --resume-from runs/exp022-fit-3
+
+# 5. read: the same five gates, the same 15-board population, the same 36-board mix
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1200   --work-items 66 --threads 1 --receipt runs/exp022-read-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/reader_trial_read.py   --trial EXP-022 --run runs/exp022-fit-4 --output runs/exp022-read.json
+```
+
+- **State at this checkpoint:** the card is written and pinned (`tests/test_reader_trial_022.py`,
+  `tests/test_stream_admission_floor.py`) and no EXP-022 receipt exists yet.
+
 ## EXP-021: EXP-020's experiment, finished as one resumable trajectory (2026-11-21)
 
 - **Why a new card.** EXP-020 declared the right test - `1,024` constant-rate steps instead of
@@ -110,9 +161,14 @@
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1200   --work-items 66 --threads 1 --receipt runs/exp021-read-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/reader_trial_read.py   --trial EXP-021 --run runs/exp021-fit-4 --output runs/exp021-read.json
 ```
 
-- **State at this checkpoint:** the card is written and pinned (`tests/test_reader_trial_021.py`) and
-  no EXP-021 receipt exists yet. The banked prefix is `runs/exp020-fit` at committed step `192`; the
-  attempt receipt that ended it is `runs/exp020-fit-job.json` (`wall_timeout`, exit `124`).
+- **What happened:** segments `1` and `2` completed at their declared boundaries (`448` in `650.421`
+  s and `704` in `558.725` s, both `step_partial`, both `git_dirty: false`). Segment `3` stopped at
+  step `927` with its last committed snapshot at `896` because the stream drew a sub-floor case at
+  step `928` (`handheld_light_v4`, `9.988` px), which the trainer refuses:
+  `runs/exp021-seg3-job.json` (`failed`, exit `1`). EXP-021 is therefore **invalid by its own
+  invalidation clause** - no gate status, no number, no verdict - and its body is left frozen without
+  a Result. The finding is `docs/evidence/exp022-training-floor/` and BUG_LOG V-236/V-237; EXP-022
+  re-declares the identical experiment with the reader's floor applied to the training stream.
 
 ## EXP-020: the same reader, actually allowed to train (2026-11-21)
 

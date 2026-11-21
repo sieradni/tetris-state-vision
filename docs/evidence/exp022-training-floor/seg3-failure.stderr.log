@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\micha\Code\tetris-state-vision\scripts\train_m2_stream.py", line 1605, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\micha\Code\tetris-state-vision\scripts\train_m2_stream.py", line 980, in main
+    return driver.main(argv, _archive=archive, _started=started)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\micha\Code\tetris-state-vision\runs\exp021-fit-3\code\scripts\train_m2_stream.py", line 1468, in main
+    prepared, target = prepare(case)
+                       ~~~~~~~^^^^^^
+  File "C:\Users\micha\Code\tetris-state-vision\runs\exp021-fit-3\code\scripts\train_m2_stream.py", line 1215, in prepare
+    raise ValueError("curriculum input admission requires at least one known locked cell")
+ValueError: curriculum input admission requires at least one known locked cell

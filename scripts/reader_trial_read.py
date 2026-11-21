@@ -111,6 +111,22 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200,
                              "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
                 }},
+    # EXP-022 keeps EXP-021's budget and every read-side declaration and corrects one construction
+    # rule: the reader's own `10` px floor now admits the *training* stream too (V-236), so a v4
+    # drawing that labels no cell is skipped rather than handed to the trainer.  The correction
+    # changes the frozen catalogue (and archives the samplers, V-237), so the fit is a fresh
+    # trajectory from step `0`, not a continuation; `fit_internal_wall` and `budgets.fit` are
+    # per-segment numbers exactly as in EXP-021.
+    "EXP-022": {"steps": 1024, "fit_internal_wall": 1300,
+                "cell_floor_px": READ_CELL_FLOOR_PX,
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2,
+                                "threads": 1},
+                    "fit": {"memory_mib": 4096, "wall_seconds": 1600, "work_items": 256,
+                            "threads": 1},
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200,
+                             "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",

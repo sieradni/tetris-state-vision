@@ -2008,3 +2008,159 @@ evaluations, every model/optimizer tensor and the next CPU RNG draw.
   population is learnable and the three unseen clients are not, which makes the coverage/abstention
   product in [PLAN.md](PLAN.md) section 6 the deliverable, with the per-client blocks and the
   coverage curve as its denominator.
+
+## EXP-022 - reader trial: the budget test, with the reader's floor applied to the training stream
+
+*Entered 2026-11-21 before any EXP-022 receipt exists. It replaces EXP-021 as the trial of record and
+names it. EXP-021 finished EXP-020's declaration and then became invalid on its own terms: its third
+segment was refused by the data stream. At step `928` the stream drew `handheld_light_v4` with an
+effective cell band of `9.988` prepared pixels - just under the reader's own `READ_CELL_FLOOR_PX =
+10` - so `targets_for` marked no cell readable and the trainer raised `curriculum input admission
+requires at least one known locked cell` (`runs/exp021-seg3-job.json`: `failed`, exit `1`, step
+`927`, last committed snapshot `896`; traceback kept at
+`docs/evidence/exp022-training-floor/seg3-failure.stderr.log`). A scan of the whole declared window
+at that head found exactly **one** such drawing in `1..1,024` (receipt
+`runs/exp021-stream-scan-job.json`, `passed`, `134.011` s, `347,099,136` B; artifact
+`docs/evidence/exp022-training-floor/scan.json`), and every sampled control step carried known
+cells. This is the V-234 defect on the training side: the `10` px rule was applied to the read's
+deciding population and never to the stream that trains the reader. **EXP-021 therefore has no gate
+status, no number and no verdict**, and its card body stays frozen without a Result. This card keeps
+every scientific quantity - mechanism, `1,024`-step budget, constant rate, seed, corpus, read
+population, five gates, `0.70` bar, decision rule, control and read - and corrects the population
+construction on the training side, exactly as EXP-019 corrected it on the read side. It changes no
+model, optimizer, data-generation or budget number; it also archives the v3/v4 samplers, which the
+frozen catalogue had omitted (V-237), so that this head's catalogue
+`896db04da6219a5773a7c7d392d02fc210174bd128aa7c6f60e13498c79a0b61` actually pins the drawing.
+
+- Hypothesis: **the `0.023176` gap at `512` steps is a training-budget bound, not a capacity or
+  representation bound.** The same published reader, on the same objective, seed, population,
+  population rule, gates, bar and control, trained for `1,024` constant-rate steps instead of `512`,
+  reaches `0.70` F1 at `0.0` on the mix it trained on and then decides transfer on the same three
+  held-out clients. If the longer budget still lands below the bar, the bound is not the budget, and
+  that is the information this card exists to buy.
+- Population: **the read side is identical to EXP-019's, EXP-020's and EXP-021's, unchanged by this
+  card**: the admitted population of EXP-015 in [CORPUS_V4_DESIGN.md](CORPUS_V4_DESIGN.md) section
+  11, gate `docs/corpus-v4b-audit.json` (`corpus-valid`, `0` defects, population `admitted`), with a
+  training-mix probe of `12` groups x `3` views = `36` boards and a deciding held-out split of every
+  read-admissible development client x `5` cases = `15` boards over `console_tv_v4` (`13.033` px),
+  `mobile_dark_v4` (`16.000` px) and `mobile_light_v4` (`14.933` px). The construction-time `10` px
+  rule still excludes `console_tiny_v4` (`3.200` px) from the deciding population, reported and not
+  scored; it is not an exclusion, and the zero-exclusion expectation is unchanged. The held-out
+  claim stays at **three** clients.
+  **The training side is where this card changes one construction rule.** The stream is the declared
+  `12`-group x `3`-view cycling grid on the run's own seed, admitting only drawings whose effective
+  cell band at the reader's `512` px input side is at least the same `READ_CELL_FLOOR_PX = 10`; a
+  refused position is served by the next position, and the walk is bounded at `64` skips. In this
+  window exactly one position is refused (`928`), so step `928` is served by position `929` - which
+  step `929` also serves, so one drawing is trained twice and `1,023` distinct drawings supply
+  `1,024` steps. No position before `928` changes, which is why the `512`-step figure stays
+  comparable to EXP-019's.
+  **Comparability, stated plainly:** these figures are **not comparable to EXP-018's** (a different,
+  four-client population). The read population, rule, gates, bar, control and instrument are
+  **directly comparable to EXP-019's**; the training stream is identical to EXP-019's for steps
+  `1..512` and identical to EXP-021's for steps `1..927`, and diverges only at the refused position.
+- Admission: committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with `population.admitted`
+  true (EXP-015's `pass`); one arm and one control, both declared below, with no lever flag set (in
+  particular **no learning-rate schedule lever and no `occupancy_*` flag**); the published reader and
+  objective unchanged; the read recomputing model/scope identity from the checkpoint manifest and the
+  run summary; and `--plan --trial EXP-022` printing the population rule, each client's measured
+  band, both populations and every budget before the first segment. The four DIRECTION section 2
+  answers are on record (mechanism: the existing dense read; information: the admitted population's
+  continuous appearance axes; generalization: three unseen clients inside the `10`-`32` px band;
+  population: the `15` held-out boards above), and the learning-path check is EXP-019's measured
+  probe curve: development cell accuracy `0.3189` at `0`, `0.8142` at `128`, `0.8378` at `512`, with
+  development loss bottoming at `6.766` at step `256` and the mix gate still `0.023176` short.
+  **Stream admission, new and explicit:** at this card's head `docs/evidence/exp022-training-floor/scan_stream_admission.py`
+  must report `0` sub-floor drawings across the `1,024` steps the arm will run, under a bounded job;
+  the frozen catalogue must include `m2_stream_v4.py`, `m2_stream_v3.py` and `m2_stream_data.py`; and
+  the trainer's own per-case admission must still refuse any case with no known cell, so a broken
+  skip fails loudly instead of training on nothing.
+- Arms and controls: **one arm, one control, no selection.**
+  Arm: the same flags as EXP-019/020/021 - `train_m2_stream.py --model accuracy --corpus v4b
+  --component-capacity 0 --steps 1024 --seed 20261026 --learning-rate .001 --capture-max-side 512
+  --evaluate-every 128 --development-groups 8` - executed **fresh from step `0`** as four `256`-step
+  segments (`0 -> 256 -> 512 -> 768 -> 1,024`), each with its own output, `--max-new-steps 256`,
+  `--wall-seconds 1300`, its own runner receipt at a ceiling of `1,600` s, and
+  `--admission runs/exp022-profile`; segment `1` has no `--resume-from`, segments `2..4` resume the
+  previous segment. The fresh start is forced by EXP-022's own source: the floor rule and the
+  archived samplers change the frozen catalogue, and the snapshot contract correctly refuses a
+  cross-catalogue continuation. The four verbatim commands are in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md) under the EXP-022 handoff.
+  Control: **the identical architecture at its untrained initialisation under the run's own seed**,
+  scored on the same `15` held-out boards by the same instrument, plus the all-empty baseline
+  (`f1_all_empty_baseline`, `0.0` wherever a cell is occupied). It adds no run, only `15` forwards.
+- Metric: **identical to EXP-019's, EXP-020's and EXP-021's.** The declared gate triad from
+  `scripts/reader_trial_read.py` on the run's own checkpoint: **F1 at the fixed `0.0` crossing**
+  (`f1_at_zero`, the gate), the best value over the declared `41`-point sweep (`f1_best_swept`,
+  separation only), and the label-free per-board figure (`f1_label_free_per_board`). Both populations
+  report `true_positive`/`false_positive`/`false_negative`, `known_cells`, `occupied_cells`,
+  `prevalence`, `exact_boards`, `board_exact_rate`, `excluded`/`excluded_cases`/`excluded_clients`
+  and `by_client` blocks with the same triad; pooling is over cells, `2TP/(2TP+FP+FN)`; the
+  `coverage_curve` reports the declared label-free confidence floors
+  `0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0` logits.
+- Kill: **identical rule and bar.** `not-learned` if `train.f1_at_zero < 0.70`; `no-transfer` if
+  `train.f1_at_zero >= 0.70` and `heldout.f1_at_zero < 0.70`; `refused` if any gate below fails;
+  `pass` only when both populations are at or above the bar and the control is below the arm. `0.70`
+  is imported from `scripts/percell_gate.py` (`CELL_F1_THRESHOLD`), never restated; a `no-transfer`
+  names its mechanism (`coverage-limited`, `specificity-limited` or `both-limited`).
+- Correctness and coverage gates, **the same five**: `corpus_valid`; `run_complete` (the final
+  segment's summary is `complete` at exactly `1,024` steps, and no segment ended outside a declared
+  boundary); `label_integrity` (no evaluation case excluded, every scored board one full `10x20`
+  window with at least one known cell); `population_identity` (every held-out case's client is
+  `held_out` and disjoint from the training mix); `exclusion_budget` (at most `10%` of either
+  population excluded). A failing gate publishes `refused` and no metric.
+- Analysis plan: scan the corrected stream, then the profile, then the native recovery gate, then the
+  four segments in order, then the read, each through `scripts/run_bounded.py` with its own receipt
+  at a clean head. Two reproducibility checks are declared **before** the run: the fresh ledger's
+  steps `1..927` must equal EXP-021's recorded rows for those steps on every data-recipe field, with
+  the losses compared and any difference reported rather than assumed away; and segment `2`'s
+  checkpoint at step `512` is compared with EXP-019's `15d043aa9f767bd1b12750da8250413185387fe6bb9f25a03ea57239a66a190c`,
+  reported either way. Report the triad for both populations and the control, the per-client blocks,
+  the coverage curve and the exclusion accounting.
+- Invalidation and exclusion: a case is excluded only when the read cannot form one `10x20` window
+  or labels no known cell, and exclusions are counted and gated. The card is invalid if the corpus
+  gate's committed verdict is not `corpus-valid`, if any receipt does not name a clean head, if the
+  checkpoint's weights or config disagree with the summary, if the read runs outside a bounded job,
+  if the corrected scan finds any sub-floor drawing in the `1,024` steps, if the catalogue omits an
+  imported sampler module, if more than `64` positions are skipped, or if the trajectory stops short
+  of `1,024` steps for any reason other than a controlled segment boundary. **Resumption is
+  declared, and bounded:** a segment may end at its own `1,300` s stop or be killed by its runner and
+  continue from its last committed snapshot in a new segment that keeps every declared number and
+  adds no new one, carrying only the committed prefix so no step is recomputed. A segment that ends
+  at its declared `--max-new-steps` is a controlled `step_partial`, not a result; only the final
+  segment's `complete` summary at `1,024` steps is scored.
+- Cheapest instrument: `scripts/reader_trial_read.py --plan --trial EXP-022` resolves the
+  populations, the rule with each client's band, the budgets and every report key in about a second
+  with no render, no model and no torch; `docs/evidence/exp022-training-floor/scan_stream_admission.py`
+  resolves the stream's admission for all `1,024` steps in `134.011` s, which is what found the one
+  refused drawing before another segment was spent.
+- Cost: derived from the receipts, not estimated. The slowest measured step is `3.9` s, the median
+  `3.52` s, and a completion probe is `28.5` s. A `256`-step segment is `256 x 3.9 + 2 x 28.5 + 60 =
+  1,115.4` s worst case (`1,018.1` s at the median); EXP-021's three measured segments ran `650.421`,
+  `558.725` and `488.309` s, so the stop has wide margin. The declared per-segment stop is `1,300` s
+  (16.6% above the worst case) inside a runner ceiling of `1,600` s (23.1% above the stop, far below
+  the runner's `21,600` s hard cap). The fit is `1,024 = 256 + 256 + 256 + 256` steps; the whole
+  fresh fit is `1,024 x 3.9 + 8 x 28.5 + 4 x 60 =
+  4,461.6` s worst case (`4,072.5` s at the median), split as four ceilings of `1,600` s = `6,400` s.
+  Scan `600` s (`134.011` measured), profile `600` s (`112.596` measured at EXP-021), native recovery
+  gate `600` s (`116.411` measured), read `1,200` s; total declared wall `9,400` s, one thread each.
+- Disk: `<= 0.30` GiB retained - four segment runs with their snapshots and checkpoints, the profile,
+  the gate's four small runs, the read report, the committed scan evidence and the logs; no rendered
+  images are kept.
+- Control: the untrained-reader control described under Arms, plus the standing corpus precondition
+  and `tests/test_corpus_drift.py`. A read whose control is not below the arm is reported as
+  `control-invalid`, never as a verdict.
+- Decision: `pass` = both populations at or above `0.70` F1 at `0.0`, every gate green, and the
+  control below the arm; then PLAN Step 3 (real honesty) becomes admissible. Any other verdict
+  publishes its number, its per-client blocks and its mechanism, and the next card is priced from
+  that mechanism - not from a re-run of this one with a different budget.
+- Reading a pass: the bar is reachable when the reader is allowed to train, so the direction stands
+  at the declared budget; the transfer claim is limited to three generated clients inside the
+  reader's own resolution band and says nothing about real screenshots, the complete state, the type
+  head or sub-resolution clients.
+- Reading a fail: a `not-learned` at `1,024` steps rules the budget out as the binding constraint at
+  this constant rate and corpus - the next card must name a different mechanism (schedule, capacity
+  or objective) with its own seven answers, not a third budget increase. A `no-transfer` means the
+  population is learnable and the three unseen clients are not, which makes the coverage/abstention
+  product in [PLAN.md](PLAN.md) section 6 the deliverable, with the per-client blocks and the
+  coverage curve as its denominator.

@@ -4761,3 +4761,46 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   segmentation is trajectory-neutral and the trainer's snapshot contract as the per-segment refusal
   against a drifted recipe, catalogue, signature or runtime. Green run: `EXP-021`'s gate and segments,
   `runs/exp021-recovery-gate-job.json` and `runs/exp021-seg1..4-job.json`.
+
+## V-236 - CLOSED: the training stream could draw a case below the reader's own label floor
+
+- Symptom: EXP-021's third segment died at step `927` (`runs/exp021-seg3-job.json`: `failed`, exit
+  `1`, `488.309` s) with `ValueError: curriculum input admission requires at least one known locked
+  cell`. The case at step `928` is `handheld_light_v4` with an effective cell band of
+  `9.988461538` prepared pixels, so `targets_for` marked none of its cells readable. A scan of the
+  declared `1..1,024` window found exactly one such drawing and every sampled control step
+  admissible (`runs/exp021-stream-scan-job.json`, `passed`, `134.011` s, `347,099,136` B; artifact
+  `docs/evidence/exp022-training-floor/scan.json`). Any `1,024`-step arm on this seed was therefore
+  inadmissible, and the failure would recur at exactly the same step.
+- Root cause: the declared `10` px floor was applied in two places that did not include the training
+  sampler. `targets_for` already refuses to label a board below it (V-234 made the read population
+  obey it), but `m2_curriculum.training_case` mapped a global step straight onto a drawing, so a
+  sub-floor drawing reached the trainer and its own admission aborted the run instead of the stream
+  never offering it.
+- Detection class: `population-envelope` (training-side membership rule). Instrument: the stream scan
+  over the arm's own step window, built from the trainer's `training_case`/`targets_for`, which finds
+  every refused drawing before a segment is spent, plus the trainer's own admission as the loud
+  backstop.
+- Fix: one shared constant, `tetris_vision.losses.READ_CELL_FLOOR_PX = 10`, used by `targets_for` and
+  by the step mapping; `m2_curriculum.training_case` now advances past a sub-floor position for v4
+  corpora, bounded at `64` skips, and raises if the walk leaves the step domain or exceeds the bound.
+  Positions before a refusal are unchanged. Green run: the corrected scan over `1..1,024` reports
+  `0` sub-floor drawings and the fresh EXP-022 fit trains all `1,024` steps.
+  Tests: `tests/test_stream_admission_floor.py`.
+
+## V-237 - CLOSED: the frozen source catalogue omitted the samplers that choose the drawing
+
+- Symptom: while diagnosing V-236, `m2_stream_v4.py` was found to be imported at runtime by
+  `m2_curriculum` but absent from both the archived source (`runs/<run>/code/scripts/`) and
+  `source_snapshot.SCRIPTS`, so the snapshot contract's `catalogue_sha256` did not cover the module
+  that samples the client, geometry and record. A change there would have altered the training data
+  without changing the catalogue the recovery contract pins.
+- Root cause: `SCRIPTS` enumerated the driver and its package-side imports but not the corpus
+  samplers, and the child resolves them from the live `scripts` directory rather than the archive.
+- Detection class: `provenance` (archive completeness). Instrument: the catalogue membership test in
+  `tests/test_stream_admission_floor.py`, plus the existing `verify_source` refusal of unlisted
+  modules in an archive.
+- Fix: `SCRIPTS` now includes `m2_stream_v4.py` and `m2_stream_v3.py` alongside
+  `m2_stream_data.py`, so a captured archive contains the whole v3/v4 drawing path; the catalogue at
+  `896db04d` is the first to cover it. Green run: EXP-022's profile, gate and segments are captured
+  and resumed under that catalogue.

@@ -9,6 +9,12 @@ TYPE_NAMES = tuple("IOTSZJLG")
 PIECE_NAMES = tuple("IOTSZJL")
 
 
+# The reader's own label floor, in prepared pixels: a board whose cell band is narrower than this
+# carries no known cell at all, so `targets_for` marks none of it readable.  The read population
+# (V-234) and the training stream (V-236) both admit by this one number.
+READ_CELL_FLOOR_PX = 10
+
+
 def targets_for(state, prepared, *, component_capacity=0, layer_evidence=False):
     check(state.board is None or (state.board.width == 10 and state.board.height == 20),
           "M2 target capacity is one 10x20 board")
@@ -23,7 +29,7 @@ def targets_for(state, prepared, *, component_capacity=0, layer_evidence=False):
     if registered:
         geometry = state.board.lattice.transformed(prepared.scale_x, prepared.scale_y)
         lattice = torch.tensor([geometry.origin, geometry.u, geometry.v])/torch.tensor([width, height])
-        readable_scale = min(sum(x*x for x in geometry.u)**.5, sum(x*x for x in geometry.v)**.5) >= 10
+        readable_scale = min(sum(x*x for x in geometry.u)**.5, sum(x*x for x in geometry.v)**.5) >= READ_CELL_FLOOR_PX
         cell_valid = torch.ones((20, 10), dtype=torch.bool)
         # Account for source PNG transparency as well as letterbox padding. This
         # mask is based on target geometry; predicted geometry cannot hide loss.
