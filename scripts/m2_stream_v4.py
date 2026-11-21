@@ -185,7 +185,7 @@ def _effect_variant(client, group_index, view, split, space="v4"):
 
 def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, space="v4",
                    profile_square=False, square_side=512, ink_pool=None,
-                   keep_client_ink=0.0):
+                   keep_client_ink=0.0, ink_override=None):
     """One case: a seed plus a deterministic pipeline.
 
     ``space="v4"`` is the committed baseline (4,096-group block space, 14/3/3 clients) and keeps
@@ -209,6 +209,25 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         raise ValueError("ink randomization needs the admitted pool and the v4b space")
     if type(keep_client_ink) not in (int, float) or not 0.0 <= keep_client_ink <= 1.0:
         raise ValueError("keep_client_ink must be a declared fraction in [0, 1]")
+    if ink_override is not None:
+        # EXP-027's read-side intervention: the eight piece/garbage inks are replaced and every
+        # other appearance field stays the drawing client's.  It is refused outside the admitted
+        # space and never combines with the training-stream pool axis, so one record describes one
+        # ink recipe.
+        def _ink(value):
+            return (type(value) is str and len(value) == 7 and value[0] == "#"
+                    and all(character in "0123456789abcdef" for character in value[1:].lower()))
+        if space != "v4b" or ink_pool is not None:
+            raise ValueError("an ink override is the v4b read-side intervention only")
+        if type(ink_override) is not dict or set(ink_override) != {"source", "pieces", "garbage"}:
+            raise ValueError("ink_override needs exactly source, pieces and garbage")
+        if type(ink_override["source"]) is not str or not ink_override["source"]:
+            raise ValueError("ink_override source must name the palette's client")
+        if (type(ink_override["pieces"]) not in (list, tuple)
+                or len(ink_override["pieces"]) != INK_PIECES
+                or any(not _ink(colour) for colour in ink_override["pieces"])
+                or not _ink(ink_override["garbage"])):
+            raise ValueError("ink_override needs seven #rrggbb piece inks and one garbage ink")
     if type(profile_square) is not bool or type(square_side) is not int or not 64 <= square_side <= 1536:
         raise ValueError("explicit square resource profile and side64..1536 required")
     # v4 uses the declared structural policy.  The split-local group indexes the client pool and
@@ -239,6 +258,14 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
             pieces, garbage = client.palette_pieces, client.palette_garbage
         ink = {"mode": mode, "pieces": list(pieces), "garbage": garbage,
                "pool_sha256": ink_pool["sha256"]}
+    override = None
+    if ink_override is not None:
+        pieces, garbage = tuple(ink_override["pieces"]), ink_override["garbage"]
+        client = replace(client, palette_pieces=pieces, palette_garbage=garbage)
+        draw["palette_pieces"] = pieces
+        draw["palette_garbage"] = garbage
+        override = {"source": ink_override["source"], "pieces": list(pieces),
+                    "garbage": garbage}
     archetype = _archetype(split, index, view)
     base_world_seed = scene_seed * 3 + view + len(archetype)
     world, world_seed, world_attempt = _simulate_supported(
@@ -269,6 +296,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         "client": client.name, "client_family": client.family, "held_out": client.held_out,
         "ui": client.ui, "archetype": archetype, "queue_length": client.queue_count,
         "effect_variant": effect_variant,
+        "ink_override": override,
         "ink_draw": ink,
         "appearance_draw": (None if draw is None else {
             key: (list(draw[key]) if isinstance(draw[key], tuple) else draw[key])

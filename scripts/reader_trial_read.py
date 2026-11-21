@@ -225,6 +225,30 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200,
                              "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
                 }},
+    # EXP-027 is a read, not a training arm: it scores the frozen EXP-026 checkpoint on the same
+    # `15` held-out boards under a paired ink intervention.  Each board is rendered three times -
+    # its own ink, one fixed training client's palette, and one unseen audit client's palette - so
+    # the declared `0.02` F1 jump from the training palette decides whether appearance carries
+    # usable information, and the unseen palette prices the contrast-only reading.  `steps` names
+    # the source run's budget; nothing is trained here, and `scripts/reader_paired_read.py` is the
+    # instrument that applies this entry.
+    "EXP-027": {"steps": 1024, "fit_internal_wall": 2500,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "paired",
+                "paired": {"source_run": "runs/exp026-fit",
+                           "source_weights_sha256":
+                               "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+                           "source_read": "runs/exp026-read.json",
+                           "training_palette_client": "access_hc_v4",
+                           "diagnostic_palette_client": "stream_dark_v4",
+                           "jump_floor": 0.02,
+                           "conditions": ["own", "training_palette", "unseen_palette"]},
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 3,
+                                "threads": 1},
+                    # 15 pairs x 3 conditions; no training and no untrained control.
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 45,
+                             "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
@@ -354,6 +378,7 @@ def plan(seed=20261026, trial=TRIAL):
         "retention_floor": RETENTION_FLOOR,
         "adaptation": declared.get("adaptation"),
         "appearance": declared.get("appearance"),
+        "paired": declared.get("paired"),
         "report_keys": list(REPORT_KEYS), "population_keys": list(POPULATION_KEYS),
         "corpus_summary": str(CORPUS_SUMMARY.relative_to(ROOT)),
     }
@@ -672,10 +697,10 @@ def identity(run):
             "status": summary.get("status")}
 
 
-def _board(model, row, sample, prepare_image, targets_for, visible_window, otsu_board):
+def _board_from_case(model, row, case, prepare_image, targets_for, visible_window, otsu_board):
+    """Score one already-rendered case; the paired read renders its own ink conditions."""
     import torch
 
-    case = sample(row["group_index"], row["view"], row["split"])
     prepared = prepare_image(case.frame.image, max_side=512)
     target = targets_for(case.frame.state, prepared)
     with torch.no_grad():
@@ -707,6 +732,11 @@ def _board(model, row, sample, prepare_image, targets_for, visible_window, otsu_
             "exact": all((value > 0) == label for value, label in zip(logits, labels)),
             "exact_board": all((value-shift > 0) == label for value, label in zip(logits, labels)),
             "confidence": confidence, "degenerate": degenerate}
+
+
+def _board(model, row, sample, prepare_image, targets_for, visible_window, otsu_board):
+    return _board_from_case(model, row, sample(row["group_index"], row["view"], row["split"]),
+                            prepare_image, targets_for, visible_window, otsu_board)
 
 
 def score(run, seed=None, trial=TRIAL):

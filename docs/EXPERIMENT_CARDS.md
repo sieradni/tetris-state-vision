@@ -3023,3 +3023,94 @@ pre-registration and stays unedited; the expectations it declared are compared b
   the held-out figure is directly comparable to `0.637138` (EXP-022), `0.675127` (EXP-024),
   `0.656552` (EXP-025) and `0.833458` (EXP-023, upper bound). No claim is made about real
   screenshots, the complete state, the type head or clients outside the admitted population.
+
+
+## EXP-027 - does appearance carry usable information? A paired ink intervention on the frozen EXP-026 checkpoint
+
+*Entered 2026-11-21 before any EXP-027 receipt exists. It replaces no card: EXP-024, EXP-025 and
+EXP-026 keep their verdicts, and this card asks the one question their retirements leave open, at
+the price of a read rather than an arm.*
+
+- Hypothesis: **the appearance stream failed as a training instrument, and the appearance channel
+  still carries usable information.** EXP-023 measured `0.833458` when the deciding clients'
+  appearance was in training, while EXP-026's held-out is `0.656766`, indistinguishable from the
+  no-appearance baseline. If the held-out deficit is appearance, then changing only a board's eight
+  ink colours to a palette the reader trained on must move the read by at least the repository's
+  `0.02` F1 claim floor. Nothing is trained here: the EXP-026 checkpoint is frozen, so a large move
+  says the held-out appearance is still the lever and the retired stream compositions were the
+  wrong instrument, while a flat move says the deficit is not appearance at all and the
+  appearance-information reading is refuted.
+- Comparability: the read side is EXP-022-026's instrument unchanged - the same `15` held-out
+  boards, the same `10` px admission rule, the same known-cell labels, the same checkpoint and the
+  same seed - so the own-ink arm must reproduce EXP-026's held-out `0.656766` exactly. Every
+  paired delta is within-board and within-population, and each intervention palette is fixed
+  before the run.
+- Population: **read side unchanged** - the `15` held-out boards over `console_tv_v4` (`13.033` px),
+  `mobile_dark_v4` (`16.000` px) and `mobile_light_v4` (`14.933` px), `5` each, every one declared
+  `held_out` and enumerated by the same committed sampler; `0` exclusions permitted. There is no
+  training population and no untrained control reader: the source run is the frozen checkpoint
+  `a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450` and its control `0.086448` is
+  already recorded in EXP-026.
+- Admission: the committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with
+  `population.admitted` true; one read, no arm and no lever flag; the source checkpoint's digest
+  must equal the declared one before any board is scored. The seven DIRECTION section 2 answers:
+  **mechanism** re-render the identical board with a different eight-ink palette and score the same
+  read; **information** no new pixels, no new labels and no development-only colour in either
+  palette; **generalization** the deciding boards are held-out clients and neither intervention
+  palette is their own; **population** the `15` held-out boards above; **kill criterion** numeric,
+  below; **cost** measured, below; **learning-path check** EXP-023 shows the channel is worth
+  `+0.176692` when it is trained on, EXP-026 shows the stream compositions do not reach it, so this
+  read separates "the wrong instrument" from "no information" for about `75` s.
+- **The intervention, declared.** Each board is rendered three times with every appearance field
+  held fixed except the seven piece inks and the garbage ink: **own** (the drawing client's own
+  jittered palette, which must reproduce EXP-026's pixels and F1), **training_palette** (the
+  unjittered `palette_v4` inks of `access_hc_v4`, first in sorted training order and alias-free,
+  digest `53dac41084c9a0433a8cb3c6f3dbb96d21e9f33a0ddd124022e255697b228a40`), and
+  **unseen_palette** (the unjittered inks of `stream_dark_v4`, first audit client, never trained or
+  read, alias-free, digest
+  `6ceeaaa43218b86bc0d23a659c8a21fc3ada3eefc09873fbfae84a6b749ae366`, a diagnostic that prices the
+  "any palette change moves the read" contrast reading). The intervention is the sampler's declared
+  `ink_override` record: refused outside the v4b space, refused together with the training pool
+  axis, and accepted only with exactly seven `#rrggbb` piece inks plus one garbage ink. Board
+  geometry, state digest, capture side, background, grid, frame, ghost style and every other
+  appearance field are identical inside a pair, and the labels and known-cell count must be
+  identical too, so a pair differs in ink only.
+- Metric: the gate triad on each condition (`f1_at_zero`, best swept, label-free per board) plus
+  the paired deltas; the deciding quantity is
+  `training_palette.f1_at_zero - own.f1_at_zero`, with the unseen palette's delta reported as the
+  declared diagnostic and never as the verdict.
+- Gates and thresholds: `corpus_valid`, `run_complete` (source summary complete at `1,024` steps
+  and checkpoint digest equal to the declared `a9fcba2c...`), `label_integrity` (`0` exclusions and
+  `200` known cells per board), `population_identity` (the declared `15` held-out boards, disjoint
+  from the training mix's clients), `exclusion_budget` (at most `10%`), and **`paired_identity`**
+  with nine checks: `15` complete pairs; one state/world/layout/capture/size per pair; identical
+  labels and known-cell counts; identical non-ink appearance; exact declared inks in both
+  intervention arms and no override on the own arm; three distinct pixel digests per pair; `15`
+  distinct boards per condition; the declared checkpoint in both the run and the source read; and
+  the own arm reproducing the committed EXP-026 held-out F1 exactly.
+- **Verdict rule:** `appearance-information` **iff
+  `training_palette.f1_at_zero - own.f1_at_zero >= 0.02`**; below `0.02` is
+  **`appearance-information-refuted`**, stated plainly as the appearance-information reading being
+  refuted at this checkpoint, not as a budget story. Any failed gate is `refused` and is not a
+  result.
+- **Expected outcome, written before the run:** `appearance-information`, delta **`0.035`** (declared
+  range `0.020`-`0.060`), with the own arm reproducing `0.656766` exactly. The card expects the
+  held-out deficit to be partly appearance because EXP-023's upper bound sits `0.176692` above it; a
+  refutation would say the retired stream compositions were not the only reason the channel is
+  closed.
+- Kill: **numeric** - a paired delta below `0.02` refutes the appearance-information reading, any
+  failed gate or any exclusion kills the claim outright, and an own arm that does not reproduce
+  `0.656766` exactly invalidates the instrument; a `refused` read is re-run, never reinterpreted.
+- Cost: **declared from EXP-026's measured `50.558` s for `66` boards** (`0.766` s per board) -
+  profile `600` s for `3` renders, read `1,200` s for `45` boards (`15` pairs x `3` conditions):
+  **`1,800` s declared, about `75` s expected**. There is no fit budget because nothing is trained.
+- Disk: **`<= 0.02` GiB retained** - the read report and its job receipts only; no weights, no
+  snapshots and no rendered images on disk.
+- Decision: `appearance-information` keeps the appearance channel open and prices the next arm as
+  appearance-matched adaptation on the deciding clients, the one composition left untried;
+  **`appearance-information-refuted` retires appearance as the explanation of the held-out deficit**
+  and restates the open question as capacity or objective, with the next instrument a capacity read
+  rather than another appearance arm. Either verdict updates the four direction entry points only
+  if the direction moves.
+- Reproduce: receipts `runs/exp027-profile-job.json`, `runs/exp027-read-job.json`; report
+  `runs/exp027-read.json`; aggregate `docs/evidence/exp027-appearance-information/result.json`.
