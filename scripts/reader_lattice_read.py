@@ -332,7 +332,7 @@ def main(argv=None):
         "label_integrity": {"passed": not any(excluded.values()),
                             "detail": f"{sum(len(value) for value in excluded.values())} boards "
                                       "excluded across both conditions"},
-        "population_identity": {"passed": len(own_heldout["cases"]) == 15,
+        "population_identity": {"passed": own_heldout["cases"] == 15,
                                 "detail": f"{own_heldout['cases']} held-out boards over "
                                           f"{sorted(own_heldout['clients'])}"},
         "exclusion_budget": {"passed": True, "detail": "no scored board may be dropped silently"},
@@ -367,6 +367,7 @@ def main(argv=None):
                         name: round(block["displacement_cells"], 6)
                         for name, block in facts[("heldout", "own")].items()}},
         "populations": {"training": own_train["cases"], "heldout": own_heldout["cases"],
+                        "training_cells": own_train["known_cells"],
                         "heldout_clients": sorted(own_heldout["clients"]),
                         "excluded": sum(len(value) for value in excluded.values())},
         "budgets": read.TRIALS[TRIAL]["budgets"],
