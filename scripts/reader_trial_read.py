@@ -351,6 +351,38 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 60,
                              "threads": 1},
                 }},
+    # EXP-032 is the ranked next mechanism the confirmed stage made admissible: a learned student of
+    # the deterministic stage.  It sees only prepared pixels, is trained only on training drawings
+    # against the stage's basis as teacher (504 drawings: 36 declared training rows x 14 render
+    # seeds), and is scored on the same 15 held-out boards as own `0.656766`, stage `0.847703` and
+    # oracle `0.898894`.  It earns the standing read only by beating `0.847703` by the declared `0.02`
+    # floor with every gate green; the residual it is aimed at is `0.051191`.
+    "EXP-032": {"steps": 1024, "fit_internal_wall": 2500,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "student",
+                "student": {"source_run": "runs/exp026-fit",
+                            "source_weights_sha256":
+                                "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+                            "source_read": "runs/exp031-read.json",
+                            "own_f1": 0.656766, "stage_f1": 0.847703, "oracle_f1": 0.898894,
+                            "residual": 0.051191, "jump_floor": 0.02,
+                            "conditions": ["own", "stage", "student", "oracle"],
+                            "teacher": "box_search.detect_box + column_consensus.anchor_lattice",
+                            "loss": "mean per-cell basis distance in target cells",
+                            "resolution": [96, 192], "train_seed": 20261026,
+                            "render_seeds": [0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110, 121,
+                                             132, 143],
+                            "epochs": 14, "batch": 16, "lr": 0.003,
+                            "rule": ("confirmed only when student-stage >= 0.02 with every gate "
+                                     "green"),
+                            "journal": "runs/exp032-read.json",
+                            "weights": "runs/exp032-student/weights.pt"},
+                "budgets": {
+                    "profile": {"memory_mib": 6144, "wall_seconds": 900, "work_items": 3,
+                                "threads": 1},
+                    # one training fit over 504 drawings plus 60 held-out reads.
+                    "read": {"memory_mib": 6144, "wall_seconds": 1800, "work_items": 1,
+                             "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",

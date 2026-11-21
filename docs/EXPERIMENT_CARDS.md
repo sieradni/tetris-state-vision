@@ -3559,3 +3559,58 @@ The seven DIRECTION section 2 answers:
   read side at the granted lattice and retires geometry constants on v4.
 
 Verdicts: `stage-confirmed`, `stage-refuted`. The report is `runs/exp031-read.json`.
+
+## EXP-032 - the learned canonicalizer: a student of the confirmed deterministic stage
+
+Status: **pre-registered before any EXP-032 receipt exists.** EXP-031 confirmed by control that the
+deterministic stage's lattice is geometry (`stage-confirmed`: stage `0.847703`, swapped-convention
+`0.521607`, `0.326096` apart). The ranked next mechanism is that stage's *student*: a learned
+predictor of the board basis that sees only prepared pixels, trained only on the training generator
+mix, scored on the same fifteen held-out boards as `own 0.656766`, `stage 0.847703` and `oracle
+0.898894`. Its target is the `0.051191` residual the control proved no longer contains registration
+error.
+
+- **Population:** the declared `15` held-out development boards over `console_tv_v4`, `mobile_dark_v4`
+  and `mobile_light_v4` decide, enumerated from the committed sampler. Four arms per board (`own`,
+  `stage`, `student`, `oracle`); the oracle is carried as a ceiling and never enters the rule. The
+  student trains on the `36` declared training rows x `14` declared render seeds = **`504`
+  drawings**, all from training clients; a held-out client in the training set fails the card.
+- **Admission:** source checkpoint `runs/exp026-fit`, `1,024` complete steps, weights `a9fcba2c...`;
+  `corpus-valid`; the reader is never trained or modified. Admitted only if (a) `own` reproduces
+  `0.656766`, (b) `stage` reproduces `0.847703` and (c) `oracle` reproduces `0.898894`, each to
+  `1e-9` from the one instrument that also scores the student, and the training drawings' clients are
+  disjoint from the held-out clients.
+- Kill: the student earns the standing read only if `student - stage >= 0.02` with every gate green;
+  otherwise `student-fails`, the stage stays the standing read at `0.847703`, and the ordering is
+  re-derived from that receipt. A tie is a failure: `0.02` is the programme's claim floor.
+- **Cheapest instrument:** `scripts/reader_student_read.py` - a four-channel `96x192` view of the
+  prepared capture, three stride-2 convolutions, `6` outputs reshaped to `(origin, u, v)`; the loss
+  is the mean per-cell basis distance to the teacher in target cells, i.e. the metric the read is
+  judged by. The teacher is `box_search.detect_box` + `column_consensus.anchor_lattice`, labelled as
+  a teacher and admissible only because EXP-031 confirmed it by control.
+- **Cost:** profile `900` s + read `1,800` s = **`2,700` s declared** (`504` drawings at the measured
+  ~`0.6` s each, `14` epochs of `32` steps at `96x192`, then `60` held-out reads). Ceiling `6,144`
+  MiB: the fit imports Torch plus a tiny net, and the frozen reader is the largest resident object.
+- **Disk:** `<= 0.10` GiB - the journal, its receipt, logs, and a `~1` MB student state dict; no
+  checkpoints, no rendered images, no optimizer state kept.
+
+The seven DIRECTION section 2 answers:
+
+- **mechanism** - a learned regressor of the board basis from the prepared capture, trained by
+  distillation from the confirmed deterministic stage. No hand-written statistic, threshold or
+  anchor is in the inference path; the stage's labels are training targets, not a runtime rule.
+- **information** - what a learned prior adds over the fixed instrument: the stage measures `1.695097`
+  cells on clients its constants were never fitted to, and the student sees the training mix's own
+  client family, so it can interpolate geometry the stage's constants smooth over.
+- **generalization** - the deciding population is the held-out client split, and the student never
+  sees it: the teacher labels 504 training drawings only. A gain on the training mix is not a result.
+- **population** - `15` held-out boards decide; `36` x `14` training drawings train; the oracle is a
+  report only.
+- **kill criterion** - `0.02` F1 over `0.847703`, all gates green, otherwise the stage stands.
+- **cost** - `2,700` s declared, about `800` s expected, `<= 0.10` GiB retained.
+- **learning-path check** - it decides the canonicalizer item itself: a student that clears the floor
+  becomes the standing lattice read and the next mechanism's bar becomes its own score; a student
+  that does not leaves `0.847703` standing and moves the ordering to structured decoding, whose case
+  (`6.3%` per-cell error yields `0` exact boards at the granted lattice) does not depend on this card.
+
+Verdicts: `student-confirmed`, `student-fails`. The report is `runs/exp032-read.json`.
