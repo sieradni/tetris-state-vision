@@ -3114,3 +3114,98 @@ the price of a read rather than an arm.*
   if the direction moves.
 - Reproduce: receipts `runs/exp027-profile-job.json`, `runs/exp027-read-job.json`; report
   `runs/exp027-read.json`; aggregate `docs/evidence/exp027-appearance-information/result.json`.
+
+
+### Result (2026-11-21) - `appearance-information-refuted`, explanation `ink-is-not-the-inference-lever`
+
+*Recorded after the declared read at clean head `a59bc85`. The card body above is the
+pre-registration and stays unedited; the expectations it declared are compared below.*
+
+- **Verdict of record: `appearance-information-refuted`.** The own-ink arm reproduces EXP-026
+  exactly at **`0.656766`**; giving the same boards the fixed palette of the training client
+  `access_hc_v4` reads **`0.655602`**, a delta of **`-0.001164`** - below the declared `0.02` F1
+  floor. The unseen audit palette (`stream_dark_v4`) reads `0.666667`, a diagnostic delta of
+  `+0.009901`. Checkpoint
+  `a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450` at catalogue
+  `e9f32ef903e0e796a2d21eb6fa5f3bed0d26f59fd492a4572390e0a3e34c6b05`; `0` exclusions on every
+  condition; all six gates pass. The aggregate is committed at
+  `docs/evidence/exp027-appearance-information/result.json`.
+- **The three conditions.**
+
+| condition | cases | known cells | F1 @ 0.0 | best swept (threshold) | label-free per board |
+| --- | --- | --- | --- | --- | --- |
+| own ink (EXP-026 render) | 15 | 3,000 | **0.656766** | 0.686109 (-0.55) | 0.603497 |
+| training palette (`access_hc_v4`) | 15 | 3,000 | **0.655602** | 0.683371 (-0.70) | 0.602801 |
+| unseen palette (`stream_dark_v4`, diagnostic) | 15 | 3,000 | 0.666667 | 0.694002 (-0.55) | 0.600446 |
+
+- **The arithmetic that decides the rule.** `0.655602 - 0.656766 = -0.001164`, which is `0.021164`
+  below the declared `0.02` floor and `0.036164` below the declared `0.035` point estimate. The
+  diagnostic is `0.666667 - 0.656766 = +0.009901`, also below the floor. Counts: own TP `398`,
+  FP `234`, FN `182`; training palette TP `395`, FP `230`, FN `185`; unseen palette TP `406`,
+  FP `232`, FN `174` - every condition over `580` occupied cells of `3,000` (prevalence
+  `0.193333`). Per-client deltas for the training palette: `console_tv_v4` `-0.020150`
+  (`0.631579` -> `0.611429`), `mobile_dark_v4` `+0.020648` (`0.734597` -> `0.755245`),
+  `mobile_light_v4` `-0.009850` (`0.601399` -> `0.591549`); for the unseen palette: `+0.003518`,
+  `+0.023543` and `0.0`. The two client moves at the resolution floor cancel, so the pooled delta
+  is flat - which is exactly what the single-trajectory power rule says to expect.
+- **The pre-registered expectation, and how the result compares to it.** The card declared
+  `appearance-information` with delta `0.035` (range `0.020`-`0.060`). The measurement falsifies
+  that in the refuting direction: the delta is `-0.001164`, `0.021164` below the declared floor and
+  `0.036164` below the point estimate. The instrument half of the declaration held exactly: the
+  own-ink arm reproduced EXP-026's `0.656766` and its pixel-for-pixel board set.
+- **What it means.** Ink is not the inference-time lever. A palette the reader trained on does not
+  help the held-out clients, and a palette it never saw is, if anything, `+0.009901` better - both
+  far below the claim floor. Together with EXP-026 this closes the ink story at both ends: composing
+  the training stream's ink does not transfer, and substituting a trained ink at inference does not
+  move the read. The reader's held-out error is not a failure to recognise colours.
+- **Where that leaves the open question.** The card's Decision line priced a *capacity* read on
+  refutation, but the receipts make capacity the wrong instrument: EXP-023 measured `0.833458` on
+  these same `15` boards with the same architecture and a `256`-step budget when the deciding
+  clients were in training, so the representation is demonstrably sufficient. What EXP-027 removes
+  is the last inference-time appearance explanation. The question is therefore restated as an
+  **objective or learning-path bound**: the reader needs the deciding clients' structural
+  appearance in its supervision, and no inference-time ink substitution supplies it. This is a
+  deliberate deviation from the card's priced wording, recorded rather than papered over.
+- **`paired_identity`, measured.** Nine checks green on all `15` pairs: complete pairs; one
+  state/world/layout/capture/size per pair; identical labels and `200` known cells per board;
+  identical non-ink appearance; exact declared inks in both arms and no override on the own arm;
+  three distinct pixel digests per pair; `15` distinct boards per condition; the declared
+  checkpoint in both the run and the source read; and the own arm reproducing the committed
+  EXP-026 held-out F1 exactly. The gate detail reads "15 pairs; own 0.656766 against the committed
+  EXP-026 read 0.656766; 15 distinct palette renders".
+- **The refused read, kept.** The first scoring read (`runs/exp027-read-job.json`, `31.143` s,
+  exit `2`) was refused by the reader's own `population_identity` gate: it compared the scored
+  boards with all four development clients instead of the three the `10` px read floor admits. The
+  gate was fixed at `a59bc85` and the fix is covered by tests for an extra and a missing client;
+  the refused report is preserved as `runs/exp027-read-refused-gate.json` and none of its numbers
+  is used. The scored read is `runs/exp027-read-r2-job.json`.
+- **Cost, against the declared ceilings.** Profile `5.099` s (`600` declared), read `31.105` s
+  against `1,200`. Measured total `36.204` s of the declared `1,800` s (`2.01%`); peak job commit
+  `404,058,112` B in the profile and `534,560,768` B in the read. No fit budget was spent because
+  nothing was trained.
+- **Retained disk: `45,026` B (`0.000042` GiB)** across the profile report, both read reports, the
+  scored report and three job receipts, far inside the declared `<= 0.02` GiB. No weights, no
+  snapshots and no rendered images were written, so no retirement was needed. The tree measures
+  `33.430` GiB by unique apparent bytes (`33.78` GiB by `du --block-size=1`), under the `36` GiB
+  ceiling.
+- **Decision taken.** `appearance-information-refuted` retires **appearance at inference as the
+  explanation of the held-out deficit** and restates the open question as an objective or
+  learning-path bound, in `docs/DIRECTION.md` section 4 as well as here. It does **not** retire
+  EXP-023's result: training on the deciding clients' appearance still reaches `0.833458`, and that
+  is now the only measured lever that closes the gap.
+- **`EXP-028`, priced from these receipts and not written or run.** A **full appearance
+  substitution read** on the same frozen checkpoint and the same `15` boards: each board is
+  rendered twice, once with its own appearance and once with a training client's entire
+  non-geometric appearance - palette, background, grid, frame, panel, ghost style, piece style and
+  font - while layout, capture side and cell geometry stay the board's own. Declared rule: a
+  `>= 0.02` F1 jump says the non-ink appearance is still the lever, so appearance-matched
+  adaptation on unlabeled renders of the deciding clients is the next arm; a flat result says
+  appearance is fully excluded at inference and the learning-path bound is measured, so the next
+  step is a coverage or adaptation product decision rather than another appearance arm. Price:
+  `600` s profile + `1,200` s read = **`1,800` s declared, about `30` s expected** (`30` boards at
+  the measured `0.595` s per board), disk `<= 0.02` GiB. It needs its own `TRIALS` entry and an
+  `appearance_override` hook carrying the same paired-identity gate.
+- **Comparability.** The population, labels, `10` px admission rule, checkpoint and seed are
+  EXP-026's, and the own arm reproduces its held-out figure exactly, so every delta here is a
+  within-board, within-population comparison. No claim is made about real screenshots, the
+  complete state, the type head or clients outside the admitted population.

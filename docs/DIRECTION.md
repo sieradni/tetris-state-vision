@@ -123,9 +123,15 @@ Retired as *research directions* (their receipts remain evidence):
   or exceed the training mix and leave the held-out client population at the no-appearance
   baseline. The appearance *channel* is not retired as information (EXP-023 measured `0.833458`
   when the deciding clients were in the stream); what is retired is composing the training stream
-  to reach it. The remaining question is stated as a capacity or objective bound, and its cheap
-  decisive instrument - the paired ink-intervention read, EXP-027 - is priced in the card and not
-  run.
+  to reach it, and its cheap decisive instrument - the paired ink-intervention read, EXP-027 - was
+  run and is recorded below.
+- appearance at inference as the explanation of the held-out deficit (EXP-027): giving each of the
+  `15` held-out boards the fixed palette of a training client moved the read
+  `0.656766` -> `0.655602` (`-0.001164`), and an unseen audit palette `+0.009901`; both are below
+  the `0.020` floor, so a trained ink does not help the deciding clients and the held-out error is
+  not a colour-recognition failure. EXP-023's `0.833458` on the same architecture and budget
+  excludes capacity, so the open question is an objective or learning-path bound: the reader needs
+  the deciding clients' structural appearance in its supervision.
 
 ## 5. The wall protocol
 

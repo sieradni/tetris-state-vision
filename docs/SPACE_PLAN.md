@@ -149,3 +149,14 @@ future space emergency may retire, and only after the run's receipts and identit
 - **After:** `33.430` GiB by unique apparent bytes (`34.292` before the retirement) and
   `33.78` GiB by `du --block-size=1`, under the `36` GiB ceiling with about
   `2.2` GiB of headroom.
+
+
+## 11. Measurement after EXP-027 (2026-11-21)
+
+- **No space was made and none was needed.** EXP-027 is a read on the frozen EXP-026 checkpoint: no
+  weights, no snapshots and no rendered images. It was declared at `<= 0.02` GiB and the tree had
+  about `2.2` GiB of headroom, so the card ran inside the existing budget.
+- **EXP-027 retained `45,026` B (`0.000042` GiB)** - the profile report, both read reports (the
+  refused one is kept), the scored report and three job receipts. No retirement was performed.
+- **After:** `33.430` GiB by unique apparent bytes and `33.78` GiB by `du --block-size=1`, under the
+  `36` GiB ceiling with about `2.2` GiB of headroom.

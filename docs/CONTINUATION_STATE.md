@@ -1,5 +1,40 @@
 # Contributor handoff - 2026-11-21
 
+## EXP-027: a trained palette does not move the held-out read, so appearance at inference is retired (2026-11-21)
+
+- **State at this checkpoint:** pre-registered at `c5d80ca` before any EXP-027 receipt (card,
+  `TRIALS["EXP-027"]`, the sampler's `ink_override` hook and `scripts/reader_paired_read.py`;
+  `25` contract tests). Profile `runs/exp027-profile-job.json` (`passed`, `5.099` s), scored read
+  `runs/exp027-read-r2-job.json` (`passed`, `31.105` s). The first scoring read
+  (`runs/exp027-read-job.json`, `31.143` s, exit `2`) was refused by the reader's own
+  `population_identity` gate; the gate was fixed at `a59bc85` with tests, the refused report is
+  kept as `runs/exp027-read-refused-gate.json`, and none of its numbers is used.
+- **Verdict of record: `appearance-information-refuted`.** Own ink `0.656766` (reproducing
+  EXP-026 exactly), training palette `0.655602` (**delta `-0.001164`**, against the declared
+  `0.02` floor), unseen audit palette `0.666667` (`+0.009901`, diagnostic). All six gates green,
+  `0` exclusions, `15` complete pairs, checkpoint `a9fcba2c...`.
+- **What it means.** Ink is not the inference lever: a palette the reader trained on does not help
+  and an unseen one is marginally better, both far below the `0.020` claim floor. With EXP-026 this
+  closes ink at both ends - composing the training stream does not transfer, substituting a trained
+  ink at inference does not move the read.
+- **Direction moved.** Appearance at inference is retired as the explanation of the held-out deficit
+  (`docs/DIRECTION.md` section 4). The card had priced a capacity read on refutation, but EXP-023's
+  `0.833458` on the same architecture and budget excludes capacity, so the open question is
+  restated as an **objective or learning-path bound**: the reader needs the deciding clients'
+  structural appearance in its supervision. `CORE_GOALS.md` and `README.md` carry no
+  appearance-stream claim to update; `DIRECTION.md` and this handoff are the two entry points that
+  do.
+- **Disk.** EXP-027 retained `45,026` B (`0.000042` GiB, declared `<= 0.02`) - reports and receipts
+  only, no weights, snapshots or rendered images. Tree `33.430` GiB unique (`33.78` GiB by
+  `du --block-size=1`), under the `36` GiB ceiling. Nothing is pushed.
+- **Next card, priced from these receipts and not written or run. `EXP-028` = the full appearance
+  substitution read:** each held-out board rendered twice, own versus a training client's entire
+  non-geometric appearance (palette, background, grid, frame, panel, ghost, piece style, font) at
+  the board's own layout and cell geometry; `>= 0.02` F1 jump says non-ink appearance is the lever
+  and appearance-matched adaptation is the next arm, a flat result excludes appearance at inference
+  and makes the learning-path bound the measured one. Price: `600` s profile + `1,200` s read =
+  **`1,800` s declared, about `30` s expected**, disk `<= 0.02` GiB, its own `TRIALS` entry and an
+  `appearance_override` hook.
 ## EXP-026: the mixed appearance axis restores the fit and does not move the held-out, so the stream channel is retired (2026-11-21)
 
 - **State at this checkpoint:** pre-registered at `26f6cb6` before any EXP-026 receipt (card,
