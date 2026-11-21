@@ -1,5 +1,37 @@
 # Contributor handoff - 2026-11-21
 
+## EXP-025: at full budget the randomized stream fits the mix and still does not transfer (2026-11-21)
+
+- **State at this checkpoint:** pre-registered at `e0318e4` before any EXP-025 receipt (card,
+  `TRIALS["EXP-025"]` at `1,024` steps, tests; suite `895` OK at that head). Profile
+  `runs/exp025-profile-job.json` (`passed`, `82.664` s), fit `runs/exp025-fit-job.json`
+  (`passed`, `2,117.425` s, `1,024/1,024`, checkpoint `c60bb7e8...`), read
+  `runs/exp025-read-job.json` (`passed`, `47.290` s). Every receipt carries the pre-registration
+  head and catalogue `34e7a7b8...`; tree clean before and after.
+- **Verdict of record: `fit-only`.** Mix `0.738501` (bar `0.70`, `+0.038501`) and held-out
+  `0.656552` (bar `0.70`, `-0.043448`) at the fixed crossing; swept `0.756627` / `0.675074`.
+  Control is EXP-022's exact `0.086448`; `0` exclusions; all six gates green
+  (`appearance_identity`: `1,024` drawings, `1,023` distinct palettes, fraction `1.0`).
+- **What it means.** The budget recovers the mix (`+0.132583` over EXP-024) and not the held-out
+  (`-0.018575`); against EXP-022's baseline the held-out is `+0.019414`, below the `0.020` claim
+  floor, so it is indistinguishable from the no-randomization baseline. Pure per-drawing ink
+  randomization is **retired as a transfer mechanism**; the appearance channel itself is not
+  retired (EXP-023 measured `0.833458` when the deciding clients were in the stream).
+- **Disk.** EXP-025 retains `0.1561` GiB (declared `0.35`) after
+  `runs/space-retire-exp025-r1.json` (`20` files, `926,415,688` B). Space was made before the arm by
+  retiring pre-v4 pilot rolling snapshots under `runs/space-retire-pilots-r1.json` (`128` files,
+  `5.86` GB apparent, `2.5` GiB unique); tree `33.273` GiB unique (`33.62` GiB by
+  `du --block-size=1`). Nothing is pushed.
+- **Next card, priced from these receipts and not written or run. `EXP-026` = the mixed axis:**
+  `1,024` steps on the same v4b training split warm-started from `runs/exp025-fit` (`c60bb7e8...`),
+  with a declared half of the drawings keeping their client's own ink and half drawing from the
+  admitted pool, so the mix keeps the distribution it already fits while invariance pressure
+  remains. Rule unchanged: `pass` iff mix and held-out both hold `0.70`. Price: `600` s profile +
+  `2,600` s fit + `1,200` s read = **`4,400` s declared, about `2,250` s expected**, disk `0.35` GiB.
+  It needs its own `TRIALS` entry and a new corpus constant (or a declared `keep_client_ink` axis on
+  `v4r`), and it is the last appearance-stream arm before the direction moves on.
+
+
 ## EXP-024: appearance-randomized training misses both bars at 256 steps, and the axis is not retired yet (2026-11-21)
 
 - **State at this checkpoint:** pre-registered and committed at `c981ee2` (card, `v4r` route, its

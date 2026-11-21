@@ -2741,3 +2741,90 @@ axis is under-trained or too blunt.*
 - Reproduce: receipts `runs/exp025-profile-job.json`, `runs/exp025-fit-job.json`,
   `runs/exp025-read-job.json`; report `runs/exp025-read.json`; aggregate
   `docs/evidence/exp025-appearance-1024/result.json`.
+
+
+
+### Result (2026-11-21) - `fit-only`, explanation `randomization-fits-without-transferring`
+
+*Recorded after the declared read at clean head `e0318e4`. The card body above is the
+pre-registration and stays unedited; the expectations it declared are compared below.*
+
+- **Verdict of record: `fit-only`.** The full-budget arm holds the training mix at **`0.738501`**
+  (bar `0.70`) and leaves the held-out clients at **`0.656552`** (bar `0.70`), so exactly one term
+  of the both-populations rule fails and the decision returns `fit-only`. Checkpoint
+  `c60bb7e815c1ef5972ec1f31059f589718409b413d1b1b54c23bff4485e912bd` at catalogue
+  `34e7a7b8157fd0f7a2a1706e9011fbf6d73a6126321cf250f5318e365c6988b3`; `1,024` steps on corpus
+  `v4r` warm-started from EXP-024's weights (`466a4ed3...`); `0` exclusions on both populations; all
+  six gates pass. The aggregate is committed at
+  `docs/evidence/exp025-appearance-1024/result.json`.
+- **The declared triad.**
+
+| population | cases | known cells | F1 @ 0.0 | best swept (threshold) | label-free per board |
+| --- | --- | --- | --- | --- | --- |
+| training mix (deciding) | 36 | 7,200 | **0.738501** | 0.756627 (0.85) | 0.607109 |
+| held-out clients (deciding) | 15 | 3,000 | **0.656552** | 0.675074 (0.45) | 0.573306 |
+| control (untrained, same seed) | 15 | 3,000 | 0.086448 | 0.158171 | 0.143293 |
+
+- **The arithmetic that decides pass/fail.** Mix `0.738501 - 0.70 = +0.038501` (holding); held-out
+  `0.656552 - 0.70 = -0.043448` (not holding), so the rule returns `fit-only` rather than `pass`.
+  The swept crossings do not rescue it either: mix `0.756627 - 0.70 = +0.056627`, held-out
+  `0.675074 - 0.70 = -0.024926`. Counts: mix TP `867`, FP `515`, FN `99` over `966` occupied cells
+  of `7,200` (prevalence `0.134167`); held-out TP `476`, FP `394`, FN `104` over `580` of `3,000`
+  (prevalence `0.193333`). Held-out by client: `console_tv_v4` `0.598058` (TP `154`, FP `181`,
+  FN `26`), `mobile_dark_v4` `0.690476` (TP `174`, FP `140`, FN `16`), `mobile_light_v4`
+  `0.686775` (TP `148`, FP `73`, FN `62`) - none clears the bar alone.
+- **The pre-registered expectation, and how the result compares to it.** The card declared `pass`
+  with mix `0.72` (range `0.69`-`0.75`) and held-out `0.71` (range `0.68`-`0.74`). The mix landed
+  inside its range and above its point estimate; the held-out fell **below its declared floor** and
+  `0.043448` short of the bar. The prediction was therefore half right in the direction the card
+  named: the budget recovers the mix, and it does not buy transfer.
+- **The transfer arithmetic, at the repository's own claim resolution.** Against EXP-024's `256`
+  steps the mix gained `0.132583` (`0.738501 - 0.605918`) while the held-out **fell** `0.018575`
+  (`0.656552 - 0.675127`), and against EXP-022's no-appearance baseline the held-out is
+  `+0.019414` (`0.656552 - 0.637138`) - **below the `0.020` F1 claim floor**, so the honest reading
+  is that the held-out population is statistically indistinguishable from the baseline that never
+  saw randomized inks. EXP-023's upper bound remains `0.176906` above it
+  (`0.656552 - 0.833458`), so the appearance channel is real but this lever does not reach it.
+- **What the extra budget bought.** Four times the steps moved the mix `+0.132583` and the held-out
+  `-0.018575`; the axis was exercised slightly more (`1,023` distinct palettes in `1,024` draws
+  versus EXP-024's `256` in `256`), so the difference is not exposure. Fitting the randomized mix
+  harder buys mix accuracy without a transferable invariant: the reader fits the randomized
+  *distribution*, not the geometry underneath it.
+- **The control reproduces EXP-022 exactly.** `0.086448` at `0.0`, `0.158171` swept, `0.143293`
+  label-free, identical to EXP-022/023/024.
+- **`appearance_identity`, measured.** Six checks green with the detail "corpus v4r; `1,024`
+  drawings; `1,023` distinct ink palettes; randomized fraction `1.0`": corpus `v4r` in arguments
+  and recovery contract, every ledger row's pool digest equal to the live pool and every colour a
+  member, the axis exercised in every row, exactly the twenty training clients, no development
+  client, exactly `1,024` steps. The warm start is EXP-024's saved weights (`466a4ed3...`), so the
+  arm differs from EXP-024 only in step budget.
+- **Coverage.** Held-out exactness is `0.0` at every declared floor; coverage is `1.0` (`15`
+  boards), `0.466667` (`7`), `0.466667` (`7`), `0.333333` (`5`), `0.133333` (`2`), `0.133333`
+  (`2`) and `0.066667` (`1`) at `3.0` px. The mix's board-exact rate is `0.0`. Cell F1 above the
+  bar on the mix still does not produce a deployment-grade read.
+- **Cost, against the declared ceilings.** Profile `82.664` s (`600` declared), fit `2,117.425` s
+  against `2,600` (step loop `2,077.688` s, `1,024` steps at `2.029` s each), read `47.290` s
+  against `1,200`. Measured total `2,247.379` s of the declared `4,400` s (`51.1%`); peak job
+  commit `1,082,212,352` B in the fit and `959,602,688` B in the profile.
+- **Retained disk: `0.1561` GiB measured (`167,635,145` B)** across `runs/exp025-fit` and
+  `runs/exp025-profile`, inside the declared `<= 0.35` GiB. Rolling snapshots were retired after the
+  read under `runs/space-retire-exp025-r1.json` (`20` files, `926,415,688` B, each with its
+  sha256), keeping every checkpoint, ledger, receipt, code archive and probe. The tree measures
+  `33.273` GiB by unique apparent bytes (`33.62` GiB by `du --block-size=1`), under the `36` GiB
+  ceiling; space was made before the arm by retiring the pre-v4 pilot rolling snapshots under
+  `runs/space-retire-pilots-r1.json` (`128` files, `5.86` GB apparent, `2.5` GiB unique).
+- **Decision taken.** The card's Decision line maps `fit-only` to retiring the appearance axis, and
+  that is the reading recorded here: **pure per-drawing ink randomization is retired as a transfer
+  mechanism** for this reader, at two exercised budgets (`256` and `1,024` steps) and with the
+  held-out population indistinguishable from baseline. The operator rule for this run also priced
+  a mixed-axis card when only the held-out misses, so **EXP-026 is priced** in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md) as the mixed axis - client ink kept on a declared
+  half of the stream - but it is **not implemented**, and the pure form is not extended again.
+- **Comparability.** The read instrument, populations, bar and rule are EXP-022's, unchanged, so
+  the held-out figure is directly comparable to `0.637138` (EXP-022), `0.675127` (EXP-024) and
+  `0.833458` (EXP-023, upper bound). No claim is made about real screenshots, the complete state,
+  the type head or clients outside the admitted population.
+- **Reading it.** Two budgets, full axis exercise, `0.738501` mix against `0.656552` held-out: the
+  randomized stream teaches the reader to fit randomized appearance rather than to generalize over
+  it. The appearance channel itself is not retired - EXP-023 measured it at `0.833458` when the
+  deciding clients were in the stream - only this way of training toward it.

@@ -120,3 +120,17 @@ future space emergency may retire, and only after the run's receipts and identit
   every checkpoint, ledger, receipt, code archive and probe is kept.
 - **The tree measures `35.617` GiB by unique apparent bytes and `35.96` GiB by
   `du --block-size=1`**, under the `36` GiB ceiling. No further retirement was needed this card.
+
+
+
+## 9. Measurement after EXP-025 (2026-11-21)
+
+- **Space was made before the arm.** The tree measured `35.96` GiB allocated against the `36` GiB
+  ceiling while EXP-025 was priced at `0.40` GiB, so the pre-v4 pilot rolling snapshots were retired
+  under `runs/space-retire-pilots-r1.json` (`128` files, `5.86` GB apparent, `2.5` GiB unique),
+  taking the tree to `33.46` GiB before the pre-registration commit.
+- **EXP-025 retained `0.1561` GiB (`167,635,145` B)**, inside its declared `<= 0.35` GiB, after
+  `runs/space-retire-exp025-r1.json` (`20` files, `926,415,688` B, every file with its sha256).
+  Every checkpoint, ledger, receipt, code archive and probe is kept.
+- **After:** `33.273` GiB by unique apparent bytes and `33.62` GiB by `du --block-size=1`, under the
+  `36` GiB ceiling with about `2.3` GiB of headroom.
