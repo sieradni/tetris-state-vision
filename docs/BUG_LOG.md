@@ -4649,3 +4649,20 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   `excluded`/`excluded_clients` accounting.
 - Green run: `runs/exp018-profile-job.json` (`passed`), whose probe summary now carries
   `unscored_cases`.
+
+## V-230 - CLOSED: the v4 sampler ignored the square resource profile, so the fit refused its admission
+
+- Symptom: the pre-registered fit stage failed in `3.802` s with `complete two-step square
+  warm-optimizer resource admission required`, before any training step.
+- Root cause: the profile summary recorded `warm_optimizer_backward.input_pixels = 238080`
+  (`512x465`) where the shared admission requires `512**2`. `m2_curriculum._v4_case` documented
+  `profile_square` as ignored, because the v4 sampler renders at each client's own capture side;
+  v3's square profile instead centres the one characterization drawing on a square canvas
+  (`_square_capture`). The card's declared profile command is `--corpus v4b --profile-square`, so
+  the v4 path could never satisfy the admission it is measured against.
+- Detection class: `resource-envelope`. Instrument: `sample_case_v4` now takes the same
+  `profile_square` semantic as v3 and centres the first training drawing on `square_side`, recording
+  the flag and the padded size; `_v4_case` forwards it. Pinned by
+  `tests/test_reader_trial_card.py::WiringTests.test_the_v4_square_profile_is_exactly_the_declared_square`,
+  which also pins that any other split or slot refuses the profile drawing.
+- Green run: the profile stage re-run at the fixing commit, then the fit's own admission check.

@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/"scripts"), str(ROOT/"src"), str(ROOT/"src"/"tetris_vision")]
 
+import m2_stream_v4 as trial_v4  # noqa: E402
 import reader_trial_read as trial  # noqa: E402
 
 CARDS = (ROOT/"docs"/"EXPERIMENT_CARDS.md").read_text(encoding="utf-8")
@@ -199,6 +200,17 @@ class WiringTests(unittest.TestCase):
         empty = trainer.probe_summary([rows[1]])
         self.assertIsNone(empty["cell_accuracy"])
         self.assertEqual(empty["unscored_cases"], 1)
+
+    def test_the_v4_square_profile_is_exactly_the_declared_square(self):
+        # The resource admission prices a 512**2 warm step; the admitted clients render 512x465, so
+        # the profile drawing itself must be centred on the declared square (V-230).
+        case = trial_v4.sample_case_v4(0, 0, "training", 20261026, space="v4b",
+                                       profile_square=True, square_side=512)
+        self.assertEqual(case.frame.image.size, (512, 512))
+        self.assertIs(case.record["profile_square"], True)
+        self.assertEqual(case.record["image_size"], [512, 512])
+        with self.assertRaises(ValueError):
+            trial_v4.sample_case_v4(0, 1, "training", 20261026, space="v4b", profile_square=True)
 
     def test_the_read_counts_a_board_the_reader_cannot_score(self):
         # A board with no known cell is an exclusion the gates price, never a scored board and never

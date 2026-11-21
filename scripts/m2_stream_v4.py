@@ -182,7 +182,8 @@ def _effect_variant(client, group_index, view, split, space="v4"):
     return client, None
 
 
-def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, space="v4"):
+def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, space="v4",
+                   profile_square=False, square_side=512):
     """One case: a seed plus a deterministic pipeline.
 
     ``space="v4"`` is the committed baseline (4,096-group block space, 14/3/3 clients) and keeps
@@ -201,6 +202,8 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
     validate_policy(holdout_policy)
     if type(seed) is not int or not 0 <= seed <= 2**31 - 1:
         raise ValueError("finite seed required")
+    if type(profile_square) is not bool or type(square_side) is not int or not 64 <= square_side <= 1536:
+        raise ValueError("explicit square resource profile and side64..1536 required")
     # v4 uses the declared structural policy.  The split-local group indexes the client pool and
     # the world; the global group keeps split blocks disjoint.
     index = local_group(split, group_index) if space == "v4" else \
@@ -218,6 +221,16 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         base_world_seed, archetype, client.queue_count)
     rendered = render_case_v4(world, client, world_seed ^ 0x5EED)
     image, state = rendered.image, rendered.state
+    if profile_square:
+        # The square resource profile means the same thing here as in v3: one drawing is centred on a
+        # square canvas so the characterized optimizer step sees exactly ``square_side**2`` input
+        # pixels.  The admitted population's clients render at their own capture sides (512x465 for
+        # the first training slot), so without this the warm step could never match the declared
+        # 512-square budget and the resource admission would refuse every v4 profile.
+        if (split, group_index, view) != ("training", 0, 0):
+            raise ValueError("square resource profile is the first training sample only")
+        from m2_stream_v3 import _square_capture
+        image, state = _square_capture(image, state, square_side)
 
     pixel_hash = hashlib.sha256(struct.pack("<II", *image.size) + image.mode.encode() +
                                 image.tobytes()).hexdigest()
@@ -227,7 +240,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         "split": split, "group_index": group_index, "local_group": index,
         "view": view, "seed": scene_seed, "base_seed": seed,
         "corpus": "v4b" if space == "v4b" else "v4",
-        "space": space,
+        "space": space, "profile_square": profile_square,
         "world_seed": world_seed, "world_attempt": world_attempt,
         "client": client.name, "client_family": client.family, "held_out": client.held_out,
         "ui": client.ui, "archetype": archetype, "queue_length": client.queue_count,

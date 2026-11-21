@@ -28,13 +28,14 @@ def validate_curriculum(curriculum, component_capacity=0):
         raise ValueError("all-class fit is a capacity0 diagnostic")
 
 
-def _v4_case(group, view, split, seed, *, corpus, holdout_policy):
+def _v4_case(group, view, split, seed, *, corpus, holdout_policy, profile_square=False, max_side=512):
     """Route a split-local group of the stream curriculum into the v4 group space.
 
     ``sample_case_v4`` takes the *global* group index (it validates the split block itself), so the
-    curriculum's local index is offset into that split's block. ``profile_square`` is ignored here
-    on purpose: the v4 sampler renders at each client's own capture side, and the square profile's
-    meaning is a resource characterisation of two optimizer steps, not a different drawing.
+    curriculum's local index is offset into that split's block.  ``profile_square`` is the shared
+    resource-profile semantic: the first training drawing is centred on a ``max_side`` square so the
+    two characterized optimizer steps see exactly ``max_side**2`` input pixels, which is what the
+    resource admission checks.  Every other split and slot draws at its client's own capture side.
 
     Every import is taken from ``m2_stream_v4``'s own namespace rather than by bare module name:
     the trainer re-executes from a frozen archive whose ``sys.path`` holds the package (``code`` and
@@ -47,7 +48,7 @@ def _v4_case(group, view, split, seed, *, corpus, holdout_policy):
     module = holdout_v4 if corpus == "v4b" else __import__("m2_stream_v4")
     start = module.split_groups(split)[0] if corpus == "v4b" else split_groups(split)[0]
     return sample_case_v4(start + group, view, split, seed, holdout_policy=holdout_policy,
-                          space=corpus)
+                          space=corpus, profile_square=profile_square, square_side=max_side)
 
 
 def training_spec(step, curriculum=STREAM, *, profile_square=False):
@@ -83,7 +84,8 @@ def sample_for(group, view, split, seed, *, curriculum=STREAM, component_capacit
         case = sample_control(group, view)
         return StreamCase(case.frame, {**case.record, "curriculum": curriculum, "profile_square": profile_square})
     if corpus in V4_CORPORA:
-        return _v4_case(group, view, split, seed, corpus=corpus, holdout_policy=holdout_policy)
+        return _v4_case(group, view, split, seed, corpus=corpus, holdout_policy=holdout_policy,
+                        profile_square=profile_square, max_side=max_side)
     if corpus == "v3":
         from m2_stream_v3 import sample_case_v3
         return sample_case_v3(group, view, split, seed, profile_square=profile_square,
