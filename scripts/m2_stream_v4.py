@@ -117,6 +117,11 @@ INK_JITTER = (0.93, 1.07)
 _APPEARANCE_FIELDS = ("gamma", "contrast", "capture", "noise", "blur", "crop_fraction",
                       "palette_pieces", "palette_garbage")
 
+# EXP-028's read-side intervention: the nine non-ink appearance fields a training client can lend
+# a held-out board.  `effects` is normalised to a tuple; everything else is a declared scalar.
+APPEARANCE_OVERRIDE_FIELDS = ("palette", "piece", "ghost", "grid", "frame", "panel", "background",
+                              "font")
+
 
 def _jitter_ink(colour, rng):
     """One resolved piece ink: a bounded per-channel gain, declared and reproducible."""
@@ -185,7 +190,7 @@ def _effect_variant(client, group_index, view, split, space="v4"):
 
 def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, space="v4",
                    profile_square=False, square_side=512, ink_pool=None,
-                   keep_client_ink=0.0, ink_override=None):
+                   keep_client_ink=0.0, ink_override=None, appearance_override=None):
     """One case: a seed plus a deterministic pipeline.
 
     ``space="v4"`` is the committed baseline (4,096-group block space, 14/3/3 clients) and keeps
@@ -228,6 +233,32 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
                 or any(not _ink(colour) for colour in ink_override["pieces"])
                 or not _ink(ink_override["garbage"])):
             raise ValueError("ink_override needs seven #rrggbb piece inks and one garbage ink")
+    if appearance_override is not None:
+        # EXP-028's read-side intervention: a training client's entire non-ink appearance is lent
+        # to a held-out board.  The eight inks, the continuous draw and every geometric field stay
+        # the drawing client's, and the hook is refused outside the admitted space or together
+        # with either ink axis, so one record describes one appearance recipe.
+        from tetris_vision.clients_v4 import (
+            BACKGROUND_STYLES, EFFECT_STYLES, FONT_STYLES, FRAME_STYLES, GHOST_STYLES,
+            GRID_STYLES, PALETTES_V4, PANEL_STYLES, PIECE_STYLES,
+        )
+        if space != "v4b" or ink_pool is not None or ink_override is not None:
+            raise ValueError("an appearance override is the v4b read-side intervention only")
+        if (type(appearance_override) is not dict
+                or set(appearance_override) != {"source", "effects", *APPEARANCE_OVERRIDE_FIELDS}):
+            raise ValueError("appearance_override needs exactly the declared appearance fields")
+        if type(appearance_override["source"]) is not str or not appearance_override["source"]:
+            raise ValueError("appearance_override source must name the appearance's client")
+        for key, allowed in (("palette", PALETTES_V4), ("piece", PIECE_STYLES),
+                             ("ghost", GHOST_STYLES), ("grid", GRID_STYLES),
+                             ("frame", FRAME_STYLES), ("panel", PANEL_STYLES),
+                             ("background", BACKGROUND_STYLES), ("font", FONT_STYLES)):
+            if appearance_override[key] not in allowed:
+                raise ValueError(f"appearance_override {key} is not a declared value")
+        effects = appearance_override["effects"]
+        if (type(effects) not in (list, tuple) or len(set(effects)) != len(effects)
+                or any(effect not in EFFECT_STYLES for effect in effects)):
+            raise ValueError("appearance_override effects must be unique declared effects")
     if type(profile_square) is not bool or type(square_side) is not int or not 64 <= square_side <= 1536:
         raise ValueError("explicit square resource profile and side64..1536 required")
     # v4 uses the declared structural policy.  The split-local group indexes the client pool and
@@ -266,6 +297,15 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         draw["palette_garbage"] = garbage
         override = {"source": ink_override["source"], "pieces": list(pieces),
                     "garbage": garbage}
+    appearance = None
+    if appearance_override is not None:
+        lent = {key: appearance_override[key] for key in APPEARANCE_OVERRIDE_FIELDS}
+        lent["effects"] = tuple(appearance_override["effects"])
+        client = replace(client, **lent)
+        appearance = {"source": appearance_override["source"],
+                      **{key: appearance_override[key]
+                         for key in APPEARANCE_OVERRIDE_FIELDS},
+                      "effects": list(lent["effects"])}
     archetype = _archetype(split, index, view)
     base_world_seed = scene_seed * 3 + view + len(archetype)
     world, world_seed, world_attempt = _simulate_supported(
@@ -297,6 +337,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         "ui": client.ui, "archetype": archetype, "queue_length": client.queue_count,
         "effect_variant": effect_variant,
         "ink_override": override,
+        "appearance_override": appearance,
         "ink_draw": ink,
         "appearance_draw": (None if draw is None else {
             key: (list(draw[key]) if isinstance(draw[key], tuple) else draw[key])

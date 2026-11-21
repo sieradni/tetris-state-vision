@@ -3216,3 +3216,107 @@ pre-registration and stays unedited; the expectations it declared are compared b
   EXP-026's, and the own arm reproduces its held-out figure exactly, so every delta here is a
   within-board, within-population comparison. No claim is made about real screenshots, the
   complete state, the type head or clients outside the admitted population.
+
+## EXP-028 - does appearance outside the ink carry usable information? A paired non-ink appearance substitution on the frozen EXP-026 checkpoint
+
+*Entered 2026-11-21 before any EXP-028 receipt exists. It replaces no card: EXP-027 keeps its
+verdict and this card asks the one appearance question that read leaves open - whether the
+structural look of a screenshot, rather than its eight ink colours, carries usable information for
+the held-out read.*
+
+- Hypothesis: **non-ink appearance still carries usable information for the held-out clients.**
+  EXP-027 changed only a board's eight piece/garbage inks and moved the held-out read by
+  `-0.001164`; the remaining appearance channel is the palette's other six colours and the seven
+  declared style fields. If the held-out deficit is appearance, then lending a board a training
+  client's entire non-ink appearance must move the read by at least the repository's `0.02` F1
+  claim floor. Nothing is trained: the EXP-026 checkpoint is frozen, so a large move says the
+  structural appearance is still the lever and appearance-matched adaptation is the next arm, while
+  a flat move says appearance - ink and non-ink alike - is fully excluded at inference and the
+  open question is a learning-path or coverage-product one.
+- Comparability: the read side is EXP-022-027's instrument unchanged - the same `15` held-out
+  boards, the same `10` px admission rule, the same known-cell labels, the same checkpoint and the
+  same seed - so the own arm must reproduce EXP-026's held-out `0.656766` exactly. Every paired
+  delta is within-board and within-population, and each substituted appearance is fixed before the
+  run.
+- Population: **read side unchanged** - the `15` held-out boards over `console_tv_v4` (`13.033` px),
+  `mobile_dark_v4` (`16.000` px) and `mobile_light_v4` (`14.933` px), `5` each, every one declared
+  `held_out` and enumerated by the same committed sampler; `0` exclusions permitted. There is no
+  training population and no untrained control reader: the source run is the frozen checkpoint
+  `a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450` and its control `0.086448` is
+  already recorded in EXP-026.
+- Admission: the committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with
+  `population.admitted` true; one read, no arm and no lever flag; the source checkpoint's digest
+  must equal the declared one before any board is scored. The seven DIRECTION section 2 answers:
+  **mechanism** re-render the identical board with a different nine-field non-ink appearance and
+  score the same read; **information** no new pixels beyond the substituted appearance fields, no
+  new labels, and the eight inks stay the drawing's own; **generalization** the deciding boards are
+  held-out clients and neither substituted appearance is their own; **population** the `15`
+  held-out boards above; **kill criterion** numeric, below; **cost** measured, below;
+  **learning-path check** EXP-023 shows the appearance channel is worth `+0.176692` when the
+  deciding clients are trained on, EXP-026 shows stream composition does not reach it and EXP-027
+  shows ink at inference does not, so this read closes the appearance account either way for about
+  `30` s.
+- **The intervention, declared.** Each board is rendered three times with every appearance field
+  held fixed except nine **non-ink** fields: **own** (the drawing client's own look, which must
+  reproduce EXP-026's pixels and F1), **training_appearance** (the `palette` name, `piece`, `ghost`,
+  `grid`, `frame`, `panel`, `background`, `font` and `effects` of `access_hc_v4`, the first client in
+  sorted training order), and **unseen_appearance** (the same nine fields of `stream_dark_v4`, a
+  held-out audit client never trained or read, a diagnostic that prices the "any appearance change
+  moves the read" contrast reading). The board keeps its own **eight piece/garbage inks** (the
+  `ink_override` axis EXP-027 already measured), its own continuous draw (`gamma`, `contrast`,
+  `capture` side, `noise`, `blur`, `crop_fraction`), its own layout, capture side, canvas and cell
+  geometry, and its own labels. The sampler's new `appearance_override` record is refused outside
+  the v4b space, refused together with either ink axis, and accepted only with exactly those nine
+  declared fields at declared values.
+- **Deviation, recorded.** The EXP-027 Result priced this card as a "full appearance substitution
+  ... palette, background, grid, frame, panel, ghost style, piece style and font". This
+  pre-registration replaces the palette **name** (which supplies the six non-ink palette colours)
+  but keeps the eight piece/garbage inks at the drawing's own values, because EXP-027 already owns
+  the ink axis and a substitution that also replaced the inks would confound the two; the scope is
+  therefore *appearance outside the ink*, and the decision rule is stated on that scope.
+- Metric: the gate triad on each condition (`f1_at_zero`, best swept, label-free per board) plus
+  the paired deltas; the deciding quantity is
+  `training_appearance.f1_at_zero - own.f1_at_zero`, with the unseen appearance's delta reported as
+  the declared diagnostic and never as the verdict.
+- Gates and thresholds: `corpus_valid`, `run_complete` (source summary complete at `1,024` steps
+  and checkpoint digest equal to the declared `a9fcba2c...`), `label_integrity` (`0` exclusions and
+  `200` known cells per board), `population_identity` (the declared `15` held-out boards, disjoint
+  from the training mix's clients), `exclusion_budget` (at most `10%`), and
+  **`appearance_identity`** with eleven checks: `15` complete triples; one state/world/layout/
+  capture/size per triple; identical labels and known-cell counts; identical inks and continuous
+  draw across the triple; an exact declared nine-field substitution in both intervention arms and no
+  override on the own arm; the rendered appearance differing from the own arm; the render metadata
+  outside those nine fields identical across the triple; three distinct pixel digests per triple;
+  `15` distinct boards per condition; the declared checkpoint in both the run and the source read;
+  and the own arm reproducing the committed EXP-026 held-out F1 exactly.
+- **Verdict rule:** `nonink-appearance-information` **iff
+  `training_appearance.f1_at_zero - own.f1_at_zero >= 0.02`**; below `0.02` is
+  **`nonink-appearance-refuted`**, stated plainly as non-ink appearance carrying no usable
+  information at this checkpoint, not as a budget story. Any failed gate is `refused` and is not a
+  result.
+- **Expected outcome, written before the run:** `nonink-appearance-refuted`, delta **`0.010`**
+  (declared range `-0.005`-`0.025`), with the own arm reproducing `0.656766` exactly. EXP-027's flat
+  ink result and EXP-026's unmoved held-out both point at appearance being the wrong explanation;
+  the point estimate only allows for the reader's per-client resolution.
+- Kill: **numeric** - a paired delta below `0.02` refutes the non-ink appearance-information
+  reading, any failed gate or any exclusion kills the claim outright, and an own arm that does not
+  reproduce `0.656766` exactly invalidates the instrument; a `refused` read is re-run, never
+  reinterpreted.
+- Cost: **declared from EXP-027's measured `0.595` s per board** - profile `600` s for `3` renders,
+  read `1,200` s for `45` boards (`15` triples x `3` conditions): **`1,800` s declared, about `30` s
+  expected**. There is no fit budget because nothing is trained.
+- Disk: **`<= 0.02` GiB retained** - the profile report, the read report and their job receipts
+  only; no weights, no snapshots and no rendered images on disk.
+- Decision: `nonink-appearance-information` keeps appearance at inference open and prices the next
+  arm as appearance-matched adaptation on the deciding clients; **`nonink-appearance-refuted`**
+  retires appearance at inference as an explanation of the held-out deficit - ink by EXP-027,
+  non-ink by this card - and moves the programme to the learning-path or coverage-product question
+  with no further appearance arm. Either verdict updates the four direction entry points only if
+  the direction moves.
+- Catalogue at entry:
+  `2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa`, recomputed from the
+  committed sources this pre-registration adds (`m2_stream_v4.py`'s `appearance_override`,
+  `reader_trial_read.py`'s `TRIALS["EXP-028"]` and the new instrument), so the EXP-022 live-drift
+  guard and the read's own record name the same identity.
+- Reproduce: receipts `runs/exp028-profile-job.json`, `runs/exp028-read-job.json`; report
+  `runs/exp028-read.json`; aggregate `docs/evidence/exp028-nonink-appearance/result.json`.

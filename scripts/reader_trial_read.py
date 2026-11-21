@@ -249,6 +249,30 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 45,
                              "threads": 1},
                 }},
+    # EXP-028 is the second read on the same frozen checkpoint: each of the `15` held-out boards
+    # is rendered three times with only the nine declared *non-ink* appearance fields substituted -
+    # its own look, one training client's look, and one unseen audit client's look - so the
+    # declared `0.02` F1 jump decides whether appearance outside the ink carries usable
+    # information.  The board keeps its own eight inks, continuous draw, layout, capture side and
+    # cell geometry.  Nothing is trained; `scripts/reader_appearance_read.py` is the instrument.
+    "EXP-028": {"steps": 1024, "fit_internal_wall": 2500,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "appearance",
+                "appearance": {"source_run": "runs/exp026-fit",
+                               "source_weights_sha256":
+                                   "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+                               "source_read": "runs/exp026-read.json",
+                               "training_appearance_client": "access_hc_v4",
+                               "diagnostic_appearance_client": "stream_dark_v4",
+                               "jump_floor": 0.02,
+                               "conditions": ["own", "training_appearance",
+                                              "unseen_appearance"]},
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 3,
+                                "threads": 1},
+                    # 15 triples x 3 conditions; no training and no untrained control.
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 45,
+                             "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
