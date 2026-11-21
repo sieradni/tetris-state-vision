@@ -4804,3 +4804,50 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   `m2_stream_data.py`, so a captured archive contains the whole v3/v4 drawing path; the catalogue at
   `896db04d` is the first to cover it. Green run: EXP-022's profile, gate and segments are captured
   and resumed under that catalogue.
+
+
+
+## V-238 - CLOSED: the committed stream-scan instrument resolved its root from `docs/`
+
+- Symptom: the first corrected EXP-022 scan ran `2.377` s and died with
+  `ModuleNotFoundError: No module named 'm2_curriculum'` (`runs/exp022-scan-job.json`: `failed`,
+  exit `1`). No artifact was written, so the stale EXP-021 scan file would have been read as if it
+  were the new one by anything that only checked for the file's presence.
+- Root cause: the instrument computed its repository root as `Path(__file__).resolve().parents[1]`,
+  which is right for a script under `scripts/` but wrong for the committed copy under
+  `docs/evidence/exp022-training-floor/`, where it resolves to `docs/`.
+- Detection class: `instrument-invocation` (a tool that cannot find its own inputs). Instrument: the
+  runner receipt's exit code together with the instrument's explicit output path, so a failed job
+  writes no artifact and cannot be mistaken for a fresh one.
+- Fix: the scan now walks up from its own directory to the one holding `scripts/m2_curriculum.py` and
+  writes to an explicit output (`runs/exp022-stream-scan.json` by default). Green run:
+  `runs/exp022-scan-r2-job.json`, `passed`, `147.108` s, `0` sub-floor drawings at clean head
+  `71fb44e`; the failed receipt is preserved beside it.
+
+## V-239 - CLOSED: the retained-artifact budget was priced as one run while four segments each keep a full run
+
+- Symptom: EXP-022's Disk line declared `<= 0.30` GiB, and the measured unique bytes across
+  `runs/exp022-fit-1..4`, `runs/exp022-profile` and `runs/exp022-recovery-gate` were `2,178` MiB -
+  `0.711` GiB after the sanctioned hard-link audit and the retirement of the rolling snapshots, still
+  `2.4x` the declaration. The same pass found the tree at `43` GiB by `du -sh` against its `36` GiB
+  ceiling, so it had to reclaim before the card's own numbers could be recorded.
+- Root cause: the estimate counted one run while the resumable design keeps four segment
+  directories. Each carries its own code archive (`973,440` B), its own probe renders (`~17.9` MB),
+  its own `checkpoint` (`30.9` MB) and, at the trainer's default cadence, eight rolling snapshots
+  holding weights plus optimizer state (`370.6` MB per segment): about `452` MB per segment against
+  the `~75` MB the declaration implied. The per-card `<= 1.5` GiB ceiling in
+  [COMPUTE.md](COMPUTE.md) section 2 was met only after retirement; the declaration was not.
+- Detection class: `retained-artifact budget` (a declared cost that only the measurement can refute).
+  Instrument: unique-inode byte accounting over the card's run directories and `tools/space_audit.py`
+  for duplicates, with every retirable file's size and sha256 recorded in
+  `runs/space-retire-exp021-r1.json` and `runs/space-retire-exp022-r1.json` before removal.
+- Fix: duplicates were hard-linked first (`runs/space-audit-exp022-r1.json`, `99` files), then the
+  rolling snapshots of the previous card (`22` files, `1,019,055,747` B) and of this card (`32`
+  files, `1,482,262,770` B) were retired, keeping every `checkpoint` directory, receipt, ledger,
+  summary, code archive and probe render, exactly as [SPACE_PLAN.md](SPACE_PLAN.md) sections 4-5
+  order. The tree is `35.92` GiB by unique-inode accounting against `36`. Green run: both retirement
+  receipts plus the measurement in `docs/SPACE_PLAN.md` section 6.
+- Consequence for future cards: a segmented card must price disk as
+  `segments x (checkpoint + probes + code + cadence x snapshot)` and must declare whether rolling
+  snapshots are retained after the fit; declaring one run's footprint is now a defect, not an
+  estimate.

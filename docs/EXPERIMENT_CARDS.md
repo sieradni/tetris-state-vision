@@ -2164,3 +2164,95 @@ frozen catalogue had omitted (V-237), so that this head's catalogue
   population is learnable and the three unseen clients are not, which makes the coverage/abstention
   product in [PLAN.md](PLAN.md) section 6 the deliverable, with the per-client blocks and the
   coverage curve as its denominator.
+
+
+
+### Result (2026-11-21) - `no-transfer`, explanation `specificity-limited`
+
+*Recorded after the declared read at clean head `71fb44e`. The card body above is the
+pre-registration and stays unedited; nothing in it was changed after the first receipt, and no
+segment, run or read was repeated to look for a different verdict.*
+
+- **Verdict of record: `no-transfer`.** The declared rule fires because `train.f1_at_zero =
+  0.777297` clears the `0.70` bar and `heldout.f1_at_zero = 0.637138` does not
+  (`runs/exp022-read.json`, `status: scored`, `--trial EXP-022`, checkpoint
+  `b1233bca1476aa431666d48d3888286d23213f56fab54548d30a87d6412ccd34`, catalogue
+  `896db04da6219a5773a7c7d392d02fc210174bd128aa7c6f60e13498c79a0b61`). The instrument's named
+  mechanism is `specificity-limited`. The aggregate is committed at
+  `docs/evidence/exp022-training-floor/result.json` so every figure below is recomputable without
+  the run directory.
+- **All five gates passed with `0` exclusions.** `corpus_valid` (`corpus-v4b-audit.json:
+  corpus-valid`); `run_complete` (`status complete at 1024 steps`); `label_integrity` (`0` training
+  and `0` held-out cases excluded); `population_identity` (the three held-out clients are declared
+  and disjoint from the mix); `exclusion_budget` (at most `10%`). The `10` px rule excluded nothing
+  on either side; `console_tiny_v4` stays outside the population by construction, as declared.
+- **The declared triad, both populations and the control.**
+
+| population | cases | known cells | F1 @ 0.0 | best swept (threshold) | label-free per board |
+| --- | --- | --- | --- | --- | --- |
+| training mix | 36 | 7,200 | **0.777297** | 0.778263 (0.05) | 0.599312 |
+| held-out clients | 15 | 3,000 | **0.637138** | 0.678977 (-0.9) | 0.562594 |
+| control (untrained, same seed) | 15 | 3,000 | 0.086448 | 0.158171 | 0.143293 |
+
+- **The deficit is neither a decision offset nor an abstention problem.** The best value over the
+  declared `41`-point sweep is `0.678977`, still `0.021023` below the bar, so no threshold near `0.0`
+  buys `0.70`: the loss is in the shared representation, not in where the decision is cut. Both
+  error directions are worse per cell than on the mix - held-out FP `220/3,000` (`7.33%`) against
+  training `305/7,200` (`4.24%`), and held-out FN `206/3,000` (`6.87%`) against `158/7,200`
+  (`2.19%`) - so a global bias shift cannot explain it either. `exact_boards` is `0` and
+  `exactness` is `0.0` at **every** declared confidence floor on **both** populations, so the
+  coverage/abstention product named as the reading of a `no-transfer` yields no exact board at any
+  floor at this checkpoint and cannot be shipped as the remedy on this evidence.
+- **Per-client blocks, held-out (F1 @ 0.0 / label-free).** `console_tv_v4` `0.645333 / 0.533742`
+  (`13.033` px; TP `121`, FP `74`, FN `59`); `mobile_dark_v4` `0.643799 / 0.611382` (`16.000` px;
+  TP `122`, FP `67`, FN `68`); `mobile_light_v4` `0.623810 / 0.547425` (`14.933` px; TP `131`, FP
+  `79`, FN `79`). No client is an outlier: all three sit in `0.624`-`0.645`, so the loss is uniform
+  across the three unseen appearances rather than carried by one of them.
+- **The two reproducibility checks declared before the run, both reported.** (1) *Prefix identity:*
+  the fresh trajectory's steps `1..927` match EXP-021's recorded rows on **all 32** ledger fields
+  with **0** missing steps, and the losses are equal to the bit (`max |diff| = 0.0` over `927` rows;
+  `gradient_norm`, `terms` and `sample_id` identical; only `elapsed_seconds` differs). Evidence:
+  `docs/evidence/exp022-training-floor/replay-compare.json`. (2) *Checkpoint identity:* segment 2's
+  step-`512` checkpoint is
+  `15d043aa9f767bd1b12750da8250413185387fe6bb9f25a03ea57239a66a190c`, **bit-identical to EXP-019's**.
+  Together they say the floor correction changed nothing before step `928`, so the `512`-step read
+  stays directly comparable to EXP-019's and the new number differs only by the extra `512` steps.
+- **The declared duplication, measured.** `1,024` steps consumed `1,023` distinct drawings: steps
+  `928` and `929` share the drawing `training-20261335-v1-web_flat_v4-v4`
+  (`image_pixels_sha256` `5dacecdf2be9...`), exactly the consequence the Population section declared
+  when position `928` was refused. No other step repeats.
+- **Cost, against the declared ceilings.** Scan `147.108` s (`600` declared), profile `75.434` s
+  (`600`), native recovery gate `74.951` s (`600`), segments `557.155` / `564.980` / `560.587` /
+  `569.732` s against `1,600` each, read `45.276` s (`1,200`). Measured wall `2,595.2` s of the
+  declared `9,400` s (`27.6%`); the four segments used `2,252.5` s of `6,400` s. Peak job commit
+  `1,045,696,512` B in the final segment; the read peaked at `636,039,168` B.
+- **Retained disk: `0.711` GiB measured (`763,646,897` B), against this card's declared `<= 0.30`
+  GiB - a `2.4x` overrun, recorded as V-239 and not smoothed.** The first measurement across the six
+  run directories was `2,178` MiB before the sanctioned hard-link audit
+  (`runs/space-audit-exp022-r1.json`, `99` files linked) and the retirement of this card's rolling
+  weight snapshots (`runs/space-retire-exp022-r1.json`, `32` files, `1,482,262,770` B). Every
+  `checkpoint` directory, ledger, receipt, code archive and probe render is retained; only weights
+  and optimizer states went, which [SPACE_PLAN.md](SPACE_PLAN.md) section 5 permits and puts last.
+  The tree is now `35.92` GiB by unique-inode accounting against its `36` GiB ceiling.
+- **Two execution notes, recorded rather than smoothed.** The four segment commands were typed with
+  `--resume`, which argparse resolves unambiguously to `--resume-from` (its only match); every
+  resumed summary carries a `resume` record naming its source run, step and ledger-prefix hashes, so
+  the continuation is evidenced, not assumed, and the handoff commands now use the full flag. The
+  first corrected scan died after `2.377` s on a module import because the committed instrument
+  resolved its root from `docs/`; that receipt is preserved as `runs/exp022-scan-job.json`, the fix
+  is `71fb44e` (V-238), and the scan that counts is `runs/exp022-scan-r2-job.json` (`passed`,
+  `147.108` s, `0` sub-floor drawings).
+- **Comparability.** These figures are **not comparable to EXP-018's** (four-client population) and
+  are **directly comparable to EXP-019's** on the read side: same population, rule, gates, bar,
+  control and instrument, and the same trajectory through step `512`. Against EXP-019 (`512` steps:
+  train `0.676824`, held-out `0.656033`) the extra `512` steps moved the mix `+0.100473` and the
+  held-out read `-0.018895`: the budget bought training fit and did not buy transfer, which answers
+  the hypothesis in the negative.
+- **Reading it.** Per this card's own "Reading a fail": a `not-learned` would have ruled the budget
+  out; a `no-transfer` says the population is learnable and the three unseen clients are not. The
+  budget is therefore not the binding constraint on transfer and the next card does not raise it
+  again. Because `f1_best_swept = 0.678977` rules out the decision offset and `exactness = 0.0` at
+  every floor rules out abstention, the one cheap question left is whether these clients' pixels
+  support the bar at all; the next card is priced in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md) as an appearance-adaptation upper-bound probe and is
+  not written or run here.

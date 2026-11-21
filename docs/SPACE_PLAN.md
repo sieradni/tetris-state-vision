@@ -74,3 +74,23 @@ artifacts is never an option.
 
 Weights and optimizer states are reproducible artifacts, not evidence. They are the only thing a
 future space emergency may retire, and only after the run's receipts and identity are retained.
+
+
+
+## 6. Measurement after EXP-022 (2026-11-21)
+
+- **Before this pass:** `du -sh .` was `43G` against the `36` GiB ceiling, with `runs/` at `38,092`
+  MB. The overrun predates EXP-022; the card added the last `~2.2` GiB of it.
+- **Sanctioned hard-link audit:** `runs/space-audit-exp022-r1.json` (`passed`, `81.257` s) found
+  `99` duplicate files; `du -sh .` fell to `37G`. No path, byte or digest changed, only the inode.
+- **Retirements, both receipted per file with size and sha256:** `runs/space-retire-exp021-r1.json`
+  (`22` rolling snapshot files, `1,019,055,747` B) and `runs/space-retire-exp022-r1.json` (`32`
+  rolling snapshot files, `1,482,262,770` B). Only weights and optimizer states were removed; every
+  `checkpoint` directory, receipt, log, ledger, `summary.json`, code archive and probe render is
+  retained, as sections 2 and 5 require.
+- **After:** `35.92` GiB by unique-inode accounting, `37G` by `du -sh` (which counts allocated
+  clusters and shared blocks once). EXP-022 itself retains `0.711` GiB across six run directories.
+- **Remaining large holders, for the next space pass and not touched here:** `runs/attempts` `5,652`
+  MB, `runs/exp018-fit` and `runs/exp019-fit` (`787` MB each, still carrying their rolling
+  snapshots), `runs/exp020-fit` `315` MB, and the `~250` MB `m*` experiment runs. The order of
+  sacrifice in section 4 applies to them unchanged.

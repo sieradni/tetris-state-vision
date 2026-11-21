@@ -1,0 +1,117 @@
+{
+  "purpose": "EXP-022 declared reproducibility check 1 (prefix identity) and 2 (step-512 checkpoint identity), and the measured consequence of the training-side floor (one repeated drawing).",
+  "inputs": {
+    "fresh_run": "runs/exp022-fit-4",
+    "exp021_prefix_run": "runs/exp021-fit-3",
+    "fresh_training_jsonl_sha256": "b29d5ac292d3e945ff9b9dddc8965fff31e11b8883e8e70e4a2242b8c69b074a",
+    "exp021_training_jsonl_sha256": "1037696954013e2fe73ce13e445bed390de111f75299e8d598dd8ad9360d477f",
+    "fresh_curve_jsonl_sha256": "335237c28f9d6ceacca1aac9624fc8aa76d4df28f71a69bf1cb1b9ee62718f96",
+    "exp021_curve_jsonl_sha256": "aacab1192841afd4a1f707512a1ad287cbb433d2ad1afbe2e42657cf1dcf0d11"
+  },
+  "prefix_identity": {
+    "steps_compared": 927,
+    "missing_steps": [],
+    "ledger_fields_compared": [
+      "sample_id",
+      "group_id",
+      "split",
+      "group_index",
+      "local_group",
+      "view",
+      "seed",
+      "base_seed",
+      "corpus",
+      "space",
+      "profile_square",
+      "world_seed",
+      "world_attempt",
+      "client",
+      "client_family",
+      "held_out",
+      "ui",
+      "archetype",
+      "queue_length",
+      "effect_variant",
+      "appearance_draw",
+      "decision",
+      "world",
+      "layout",
+      "appearance",
+      "capture_side",
+      "image_size",
+      "image_pixels_sha256",
+      "state_sha256",
+      "holdout_policy",
+      "policy"
+    ],
+    "mismatched_fields": {},
+    "mismatched_steps_sample": {},
+    "loss_max_abs_diff": 0.0,
+    "loss_mean_abs_diff": 0.0,
+    "gradient_norm_mismatches": 0,
+    "terms_mismatches": 0,
+    "loss_at": {
+      "1": [
+        6.546226501464844,
+        6.546226501464844
+      ],
+      "2": [
+        19.47093391418457,
+        19.47093391418457
+      ],
+      "192": [
+        2.1433584690093994,
+        2.1433584690093994
+      ],
+      "256": [
+        6.782343864440918,
+        6.782343864440918
+      ],
+      "512": [
+        2.467698812484741,
+        2.467698812484741
+      ],
+      "768": [
+        6.143797874450684,
+        6.143797874450684
+      ],
+      "896": [
+        2.283651828765869,
+        2.283651828765869
+      ],
+      "927": [
+        2.601287364959717,
+        2.601287364959717
+      ]
+    }
+  },
+  "checkpoint_identity_at_512": {
+    "fresh_segment_2": "15d043aa9f767bd1b12750da8250413185387fe6bb9f25a03ea57239a66a190c",
+    "exp019_step_512": "15d043aa9f767bd1b12750da8250413185387fe6bb9f25a03ea57239a66a190c",
+    "identical": true
+  },
+  "declared_duplication": {
+    "steps": 1024,
+    "distinct_drawings": 1023,
+    "repeated_step_pair": [
+      928,
+      929
+    ],
+    "repeated_sample_id": "training-20261335-v1-web_flat_v4-v4",
+    "repeated_image_sha256": "5dacecdf2be9ae9e15e0a0d71d5ff1f401e860356e756673e8bdd4430f9d7983",
+    "repeated_client": "web_flat_v4"
+  },
+  "retained_bytes": {
+    "run_directories": {
+      "runs/exp022-fit-1": 82256154,
+      "runs/exp022-fit-2": 83707162,
+      "runs/exp022-fit-3": 85156625,
+      "runs/exp022-fit-4": 86607634,
+      "runs/exp022-profile": 266117842,
+      "runs/exp022-recovery-gate": 159801480
+    },
+    "total": 763646897,
+    "gib": 0.7112,
+    "note": "measured after the sanctioned hard-link audit (runs/space-audit-exp022-r1.json) and after retiring the card's rolling training-snapshots (runs/space-retire-exp022-r1.json, 32 files, 1482262770 bytes); every checkpoint directory, ledger, receipt, code archive and probe is retained"
+  }
+}

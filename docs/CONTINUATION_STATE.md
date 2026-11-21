@@ -110,8 +110,26 @@
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1200   --work-items 66 --threads 1 --receipt runs/exp022-read-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/reader_trial_read.py   --trial EXP-022 --run runs/exp022-fit-4 --output runs/exp022-read.json
 ```
 
-- **State at this checkpoint:** the card is written and pinned (`tests/test_reader_trial_022.py`,
-  `tests/test_stream_admission_floor.py`) and no EXP-022 receipt exists yet.
+- **State at this checkpoint:** the trial ran to its verdict at clean head `71fb44e`: **`no-transfer`**, `train.f1_at_zero = 0.777297`, `heldout.f1_at_zero = 0.637138`, best swept `0.678977` (`0.021023` under the bar), label-free per board `0.562594`, control `0.086448`; all five gates passed with `0` exclusions; checkpoint `b1233bca...` at catalogue `896db04d...`. The read is `runs/exp022-read.json` and its committed aggregate `docs/evidence/exp022-training-floor/result.json`. Both declared reproducibility checks pass: steps `1..927` equal EXP-021's rows on all `32` ledger fields with losses equal to the bit (`max |diff| = 0.0`), and the step-512 checkpoint is EXP-019's `15d043aa...`; `1,023` distinct drawings supplied `1,024` steps, steps `928` and `929` sharing one. Measured wall `2,595.2` s of the declared `9,400` s. Retained `0.711` GiB against a declared `0.30` (V-239): the four segment directories each keep a code archive, probe set and checkpoint, so the disk line priced one run, not four; the rolling snapshots were retired under `runs/space-retire-exp022-r1.json` and the tree is `35.92` GiB against its `36` GiB ceiling. Nothing is pushed.
+
+- **Next card, priced from these receipts and not written or run yet.** `EXP-023` =
+  appearance-adaptation upper-bound probe. The verdict closes the budget: `best_swept` is `0.021023`
+  short, so no threshold reaches the bar, and `exactness` is `0.0` at every declared floor on both
+  populations, so abstention cannot either. The remaining cheap question is whether the three
+  clients' pixels support the bar at all. Instrument: initialise from `runs/exp022-fit-4`, run `256`
+  steps at `.001` with the same stream construction and the same `10` px admission on drawings of the
+  three held-out clients from **fresh seeds** (the declared `15` read boards stay unseen), then read
+  those same `15` boards. Price: `256 x 3.9 + 2 x 28.5 + 60 = 1,115.4` s worst case inside a `1,600`
+  s ceiling - the four `256`-step segments here measured `557.2`-`569.7` s - plus the `15`-board read
+  at `45.276` s measured inside `1,200` s. Declared `2,800` s, expected about `620` s, disk about
+  `0.10` GiB. It needs its own `TRIALS` entry: the `EXP-022` read gate pins `status complete` at
+  `1,024` steps and would refuse a `256`-step adapted run. Kill: `F1@0 >= 0.70` on the `15` boards
+  means the pixels carry the bar and the deficit is appearance transfer, so the direction moves to
+  appearance-invariant training on the admitted axes; `< 0.70` after one pre-declared `256`-step
+  extension inside the same card implicates capacity or objective instead. Either outcome changes
+  direction, so the card also carries the three-seed paired block DIRECTION requires and its seven
+  answers.
+
 
 ## EXP-021: EXP-020's experiment, finished as one resumable trajectory (2026-11-21)
 
