@@ -992,9 +992,9 @@
         "floating_piece": 41,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 41,
+        "hold": 40,
         "next": 41,
-        "stats": 41,
+        "stats": 40,
         "logo": 0,
         "garbage_meter": 0,
         "players": 0,
@@ -1480,9 +1480,9 @@
     "floating_piece": 1722,
     "ghost": 1536,
     "ghost_shadow": 123,
-    "hold": 1453,
+    "hold": 1452,
     "next": 1728,
-    "stats": 1728,
+    "stats": 1727,
     "logo": 123,
     "garbage_meter": 507,
     "players": 425,
@@ -1643,7 +1643,10 @@
       "blur",
       "noise",
       "jpeg",
-      "rotate"
+      "crop_fraction",
+      "rotate",
+      "gamma",
+      "contrast"
     ],
     "resample_classes": [
       "downsample",
@@ -1875,6 +1878,21 @@
         "status": "covered"
       },
       {
+        "id": "transform.crop_fraction",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "description": "continuous-margin-crop",
+        "required_values": [],
+        "cases": 0,
+        "inactive_cases": 1728,
+        "values": [],
+        "value_counts": {},
+        "clients": [],
+        "status": "population-scoped",
+        "reason": "Declared continuous axis of the admitted v4b population; every client of this space sets it to its neutral value, so no case here exercises it. `scripts/v4_declaration.py` and the v4b audit measure its distinct values."
+      },
+      {
         "id": "transform.rotate",
         "kind": "capture-transform",
         "required": true,
@@ -1899,6 +1917,36 @@
           "web_glass_v4"
         ],
         "status": "covered"
+      },
+      {
+        "id": "transform.gamma",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "description": "gamma-curve",
+        "required_values": [],
+        "cases": 0,
+        "inactive_cases": 1728,
+        "values": [],
+        "value_counts": {},
+        "clients": [],
+        "status": "population-scoped",
+        "reason": "Declared continuous axis of the admitted v4b population; every client of this space sets it to its neutral value, so no case here exercises it. `scripts/v4_declaration.py` and the v4b audit measure its distinct values."
+      },
+      {
+        "id": "transform.contrast",
+        "kind": "capture-transform",
+        "required": true,
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "description": "contrast-curve",
+        "required_values": [],
+        "cases": 0,
+        "inactive_cases": 1728,
+        "values": [],
+        "value_counts": {},
+        "clients": [],
+        "status": "population-scoped",
+        "reason": "Declared continuous axis of the admitted v4b population; every client of this space sets it to its neutral value, so no case here exercises it. `scripts/v4_declaration.py` and the v4b audit measure its distinct values."
       },
       {
         "id": "transform.resample",
@@ -2260,6 +2308,21 @@
         "id": "fixed.occlusion",
         "kind": "absent-by-design",
         "reason": "No released client declares layout.overlays; stream camera/chat/ad chrome is placed outside the playable well. Occlusion is absent by design rather than an unexercised renderer dimension."
+      },
+      {
+        "id": "transform.crop_fraction",
+        "kind": "population-scoped",
+        "reason": "Declared continuous axis of the admitted v4b population; the committed clients of this space set it to its neutral value."
+      },
+      {
+        "id": "transform.gamma",
+        "kind": "population-scoped",
+        "reason": "Declared continuous axis of the admitted v4b population; the committed clients of this space set it to its neutral value."
+      },
+      {
+        "id": "transform.contrast",
+        "kind": "population-scoped",
+        "reason": "Declared continuous axis of the admitted v4b population; the committed clients of this space set it to its neutral value."
       }
     ],
     "checks": {
@@ -2320,8 +2383,8 @@
   },
   "defects": [],
   "verdict": "corpus-valid",
-  "accepted_cases": 1418,
+  "accepted_cases": 1417,
   "policy": "v4: structural client UI families, piece/ghost/board rendering, per-cell identifiability, and renderer-declared capture-effect coverage; effects remain a secondary capture layer.",
-  "source_report": "runs/corpus-v4-audit-r19.json",
+  "source_report": "runs/corpus-v4-audit-r20.json",
   "source_receipt": "docs/corpus-v4-audit-receipt.json"
 }

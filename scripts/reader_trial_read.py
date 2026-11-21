@@ -298,6 +298,31 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 102,
                              "threads": 1},
                 }},
+    # EXP-030 prices the mechanism EXP-029 could only bound.  Granting the target lattice moved the
+    # held-out read to `0.898894`, but no mechanism in the record predicts a lattice; the one the
+    # programme has is the deterministic board-box plus column-consensus stage measured at `0.329`
+    # cells on its own population.  This read forces the same frozen reader's lattice to that stage's
+    # basis on the deciding boards, with the oracle carried from EXP-029 as a ceiling that never
+    # decides.  The stage is a measurement instrument: nothing is fitted on these rows and nothing
+    # enters the inference path; a pass makes it the admissible teacher for a learned canonicalizer.
+    "EXP-030": {"steps": 1024, "fit_internal_wall": 2500,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "stage",
+                "stage": {"source_run": "runs/exp026-fit",
+                          "source_weights_sha256":
+                              "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+                          "source_read": "runs/exp029-read.json", "own_f1": 0.656766,
+                          "jump_floor": 0.02, "conditions": ["own", "stage", "oracle"],
+                          "detector": "box_search.detect_box",
+                          "consensus": "column_consensus.anchor_lattice",
+                          "expected_mean_cells": 0.329, "sanity_ceiling_cells": 1.5,
+                          "journal": "runs/exp030-read.json"},
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 3,
+                                "threads": 1},
+                    # 15 held-out boards x 3 conditions; no training and no mix population.
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 45,
+                             "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",

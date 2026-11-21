@@ -3461,3 +3461,53 @@ The seven DIRECTION section 2 answers:
   whose error is recorded in their own receipts.
 
 Verdicts: `geometry-bound`, `read-bound`. The report is `runs/exp029-read.json`.
+
+## EXP-030 - what does the available deterministic geometry stage actually buy?
+
+Status: **pre-registered before any EXP-030 receipt exists.** EXP-029 granted the *target* lattice and
+moved the held-out read `0.656766` -> `0.898894`; that is a ceiling, because no mechanism in the
+record predicts a lattice. The mechanism the programme does have is the deterministic board-box plus
+column-consensus stage, measured at `0.329` cells mean on its own population against the reader's own
+`2.99`. This card prices that stage on the deciding boards, so the next question is "what does the
+stage we have buy", not "what would a perfect lattice buy".
+
+- **Population:** the declared `15` held-out development boards over `console_tv_v4`, `mobile_dark_v4`
+  and `mobile_light_v4`, enumerated from the committed sampler. The oracle arm is carried from
+  EXP-029 as a ceiling and **never** decides this card. No mix population: the stage's transfer to
+  unseen clients is the question, and one decision population keeps the read at `45` boards.
+- **Admission:** source checkpoint `runs/exp026-fit` at `1,024` complete steps with weights
+  `a9fcba2c...`; `corpus-valid`; no weights written. The arm is admitted only if (a) the `own`
+  condition reproduces the committed held-out `0.656766` to `1e-9`, (b) the stage's lattice is
+  transformed into prepared units exactly as a target lattice is, and (c) the stage's own mean
+  displacement is at or below `1.5` cells - above that a basis-convention error is more likely than
+  a geometry error, and the run is refused rather than scored.
+- Kill: `stage - own >= 0.02` F1 at the fixed `0.0` on the held-out split, with the `stage_sane`
+  gate green, reads **`stage-transfers`**: the deterministic stage is the admissible *teacher* for a
+  learned canonicalizer (student trained on its outputs), which is the form MODEL_DESIGN S1's
+  fallback allows. Below `0.02`, or with an insane basis, reads **`stage-fails`**: the stage is
+  retired on v4 and the next card is the read side at the granted lattice, not more geometry
+  constants.
+- **Cheapest instrument:** `scripts/reader_stage_read.py` - `box_search.detect_box` then
+  `column_consensus.anchor_lattice` on the raw render, the basis scaled into the prepared capture and
+  forced through `decode_lattice`, the same forward pass and the same pixels as EXP-029.
+- **Cost:** profile `600` s + read `1,200` s = **`1,800` s declared**, about `120` s expected (`45`
+  boards at the measured ~`1` s). Nothing is trained.
+- **Disk:** reports and receipts only, `<= 0.05` GiB, no weights, snapshots or rendered images.
+
+The seven DIRECTION section 2 answers:
+
+- **mechanism** - a deterministic geometry estimator is substituted for the learned lattice on an
+  otherwise unchanged forward pass. It is a measurement instrument, not a shipped stage; the
+  admissible product form is a *student* trained on its outputs.
+- **information** - it converts EXP-029's ceiling into the payoff of a stage that exists, and it
+  separates "geometry is the wall" from "geometry is the wall and no available estimator reaches it".
+- **generalization** - the stage's constants were declared for an earlier population, so a pass on v4
+  is evidence that its rule transfers; a failure is evidence that it does not, and neither is a claim
+  about learned canonicalization.
+- **population** - the `15` held-out development boards decide; no mix population is scored.
+- **kill criterion** - `0.02` F1, stated above, plus the `1.5`-cell basis-sanity ceiling.
+- **cost** - `1,800` s declared, about `2` minutes expected, `<= 0.05` GiB retained.
+- **learning-path check** - it moves condition 1 of DIRECTION section 1 directly: a stage that lands
+  inside `0.25` cells makes the read's `0.899` attainable rather than hypothetical.
+
+Verdicts: `stage-transfers`, `stage-fails`. The report is `runs/exp030-read.json`.
