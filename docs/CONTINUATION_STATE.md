@@ -62,6 +62,58 @@
   `e6a451b`. Superseded and stalled attempts are kept under `runs/attempts/` with notes. Nothing
   is pushed.
 
+## EXP-021: EXP-020's experiment, finished as one resumable trajectory (2026-11-21)
+
+- **Why a new card.** EXP-020 declared the right test - `1,024` constant-rate steps instead of
+  EXP-019's `512`, with the population, the `10` px rule, the five gates, the `0.70` bar, the control
+  and the read unchanged - and its fit produced no result. `runs/exp020-fit-job.json` records
+  `status: "wall_timeout"`, `exit_code: 124`, `elapsed_seconds: 8021.305`; the run's own
+  `progress.json` stops at step `245` after `797.0` s of loop time, and the last committed snapshot is
+  step `192`. The machine was suspended mid-run, so the wall clock spent the `6,000` s ceiling with no
+  compute and no `summary.json` was written. EXP-020's card says a `wall_partial` is a failed card and
+  that a resumed or re-run fit needs a new card that names it, so this is that card. It changes no
+  scientific variable: `1,024` steps, constant rate, same seed, corpus, population, rule, gates, bar,
+  control and read. What changes is execution - four bounded segments continuing the committed
+  step-`192` snapshot - and the equivalence is carried by the snapshot contract plus the native
+  recovery gate, not by assertion. The live source catalogue at this head is
+  `6b9b0a2fc4e2beedfa0e532bc5d8558727954124839c7ae22ada43a1e03a7477`, the same one the snapshot was
+  taken under, and the trainer refuses any segment whose contract, catalogue, signature or runtime
+  differs.
+- **The segmentation, derived from the receipts.** The slowest measured step is `3.9` s and the
+  median is `3.52` s; each completion probe is `28.5` s. `1,024 - 192 = 832` remaining steps are
+  `256 + 256 + 256 + 64`, with boundaries at `448`, `704`, `960`, `1,024`. A `256`-step segment is
+  `256 x 3.9 + 2 x 28.5 + 60 = 1,115.4` s worst case (`1,018.1` s median), so the declared per-segment
+  stop is `1,300` s inside a runner ceiling of `1,600` s. Four segments worst-case `3,684.3` s; with
+  the profile (`600` s), the gate (`600` s) and the read (`1,200` s) the card declares `8,800` s of
+  wall. No single job owns the trajectory, so a suspend, a close or a wall exit can no longer destroy
+  it: the next segment resumes the last committed snapshot and recomputes nothing.
+- **The launch, verbatim, in this order, from a clean head.**
+
+```bash
+# 0. cheap: the population rule, the measured bands, both populations and every budget (~1 s)
+.venv/Scripts/python.exe scripts/reader_trial_read.py --plan --trial EXP-021
+
+# 1. native gate: continuous6 versus partial3+resume3 must agree on data, losses, gradients,
+#    evaluations, every model/Adam tensor and the next CPU RNG draw
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 1024 --wall-seconds 600   --work-items 14 --threads 1 --receipt runs/exp021-recovery-gate-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/probe_stream_recovery.py   --output runs/exp021-recovery-gate
+
+# 2. profile: 2 square steps at this head, the probe width the segments run
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 600   --work-items 2 --threads 1 --receipt runs/exp021-profile-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp021-profile --model accuracy --corpus v4b --steps 2 --profile-square   --wall-seconds 420 --seed 20261026 --capture-max-side 512 --evaluate-every 1   --development-groups 8 --checkpoint-every 1
+
+# 3. the four segments, in order; each continues the previous committed snapshot
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1600   --work-items 256 --threads 1 --receipt runs/exp021-seg1-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp021-fit-1 --model accuracy --corpus v4b --component-capacity 0 --steps 1024   --max-new-steps 256 --wall-seconds 1300 --seed 20261026 --learning-rate .001   --capture-max-side 512 --evaluate-every 128 --development-groups 8   --admission runs/exp021-profile --resume-from runs/exp020-fit
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1600   --work-items 256 --threads 1 --receipt runs/exp021-seg2-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp021-fit-2 --model accuracy --corpus v4b --component-capacity 0 --steps 1024   --max-new-steps 256 --wall-seconds 1300 --seed 20261026 --learning-rate .001   --capture-max-side 512 --evaluate-every 128 --development-groups 8   --admission runs/exp021-profile --resume-from runs/exp021-fit-1
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1600   --work-items 256 --threads 1 --receipt runs/exp021-seg3-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp021-fit-3 --model accuracy --corpus v4b --component-capacity 0 --steps 1024   --max-new-steps 256 --wall-seconds 1300 --seed 20261026 --learning-rate .001   --capture-max-side 512 --evaluate-every 128 --development-groups 8   --admission runs/exp021-profile --resume-from runs/exp021-fit-2
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1600   --work-items 256 --threads 1 --receipt runs/exp021-seg4-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp021-fit-4 --model accuracy --corpus v4b --component-capacity 0 --steps 1024   --max-new-steps 256 --wall-seconds 1300 --seed 20261026 --learning-rate .001   --capture-max-side 512 --evaluate-every 128 --development-groups 8   --admission runs/exp021-profile --resume-from runs/exp021-fit-3
+
+# 4. read: the same five gates, the same 15-board population, the same 36-board mix
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1200   --work-items 66 --threads 1 --receipt runs/exp021-read-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/reader_trial_read.py   --trial EXP-021 --run runs/exp021-fit-4 --output runs/exp021-read.json
+```
+
+- **State at this checkpoint:** the card is written and pinned (`tests/test_reader_trial_021.py`) and
+  no EXP-021 receipt exists yet. The banked prefix is `runs/exp020-fit` at committed step `192`; the
+  attempt receipt that ended it is `runs/exp020-fit-job.json` (`wall_timeout`, exit `124`).
+
 ## EXP-020: the same reader, actually allowed to train (2026-11-21)
 
 - **Why a new card.** EXP-019 decided `not-learned` with all five gates green and zero exclusions:
@@ -97,8 +149,13 @@
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1200   --work-items 66 --threads 1 --receipt runs/exp020-read-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/reader_trial_read.py   --trial EXP-020 --run runs/exp020-fit --output runs/exp020-read.json
 ```
 
-- **State at this checkpoint:** the card is written and pinned (`tests/test_reader_trial_020.py`,
-  `15` tests) and no EXP-020 receipt exists yet.
+- **State at this checkpoint:** the card was written and pinned (`tests/test_reader_trial_020.py`,
+  `15` tests) and its fit was launched at clean head `5b40049`. It was killed by the runner's wall
+  clock when the machine was suspended: `runs/exp020-fit-job.json` records `wall_timeout`, exit
+  `124`, `8,021.305` s, while `runs/exp020-fit/progress.json` stops at step `245` after `797.0` s of
+  loop time. The last committed snapshot is step `192`; no `summary.json` exists, so the card has no
+  gate status, no number and no verdict, and its body is left frozen without a Result. EXP-021
+  finishes the same experiment as a resumable trajectory that continues that snapshot.
 
 ## EXP-019: the budgeted trial of record (2026-11-21)
 

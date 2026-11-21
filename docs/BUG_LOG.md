@@ -4741,3 +4741,23 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   EXP-019 read `0` exclusions in `36` training and `15` held-out boards, with `label_integrity` and
   `exclusion_budget` both `passed` at clean head `39a2dc2` (`runs/exp019-read-job.json`, `passed`,
   `git_dirty: false`); `console_tiny_v4` is reported with band `3.200` px and not scored.
+
+## V-235 - CLOSED: a suspended machine spent the fit's wall budget, so a priced card produced no result
+
+- Symptom: EXP-020's fit ended with `status: "wall_timeout"`, `exit_code: 124` and
+  `elapsed_seconds: 8021.305`, and wrote no `summary.json`. Its own `progress.json` stopped at step
+  `245` after `797.0` s of loop time, and the last committed snapshot was step `192`. The card had
+  priced `4,311.6` s worst case inside a `6,000` s ceiling, so the step cost was never the problem.
+- Root cause: the runner's budget is wall clock, and the machine was suspended while the job ran. The
+  supervisor counted the suspended interval, the ceiling expired, and the child was killed between
+  snapshot commits. Wall clock is the right unit for one job's ceiling but it is not a measure of
+  compute, and the trainer's `64`-step snapshot cadence was the only durable progress.
+- Detection class: `resource-envelope` (clock versus compute). Instrument: the job receipt's
+  `elapsed_seconds` against the run's `progress.json` `elapsed_seconds` - they disagree by about
+  `7,200` s - plus the absence of `summary.json` and the stale `status: "training"` in progress.
+- Fix: no runner or trainer code changed, because the supervisor's ceiling must stay authoritative for
+  one job. The experiment is re-declared as four bounded segments that continue the committed snapshot
+  and recompute nothing (`EXP-021`), with the native recovery gate as the pre-execution proof that
+  segmentation is trajectory-neutral and the trainer's snapshot contract as the per-segment refusal
+  against a drifted recipe, catalogue, signature or runtime. Green run: `EXP-021`'s gate and segments,
+  `runs/exp021-recovery-gate-job.json` and `runs/exp021-seg1..4-job.json`.

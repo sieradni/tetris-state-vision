@@ -95,6 +95,22 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200,
                              "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
                 }},
+    # EXP-021 finishes EXP-020's experiment; it changes no scientific variable.  EXP-020's fit was
+    # killed by the runner's wall clock when the machine suspended (`runs/exp020-fit-job.json`,
+    # `wall_timeout`, exit `124`, `8,021.305` s, no summary), leaving a committed step-`192`
+    # snapshot and no verdict.  The same `1,024` constant-rate steps are therefore executed as four
+    # bounded segments that continue that snapshot; `fit_internal_wall` is now a per-segment stop and
+    # `budgets.fit` is the per-segment runner envelope (`256` steps at a time).
+    "EXP-021": {"steps": 1024, "fit_internal_wall": 1300,
+                "cell_floor_px": READ_CELL_FLOOR_PX,
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2,
+                                "threads": 1},
+                    "fit": {"memory_mib": 4096, "wall_seconds": 1600, "work_items": 256,
+                            "threads": 1},
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200,
+                             "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
