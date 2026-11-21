@@ -184,7 +184,8 @@ def _effect_variant(client, group_index, view, split, space="v4"):
 
 
 def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, space="v4",
-                   profile_square=False, square_side=512, ink_pool=None):
+                   profile_square=False, square_side=512, ink_pool=None,
+                   keep_client_ink=0.0):
     """One case: a seed plus a deterministic pipeline.
 
     ``space="v4"`` is the committed baseline (4,096-group block space, 14/3/3 clients) and keeps
@@ -206,6 +207,8 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
     if ink_pool is not None and (space != "v4b" or type(ink_pool) is not dict
                                  or set(ink_pool) != {"pieces", "garbage", "sha256"}):
         raise ValueError("ink randomization needs the admitted pool and the v4b space")
+    if type(keep_client_ink) not in (int, float) or not 0.0 <= keep_client_ink <= 1.0:
+        raise ValueError("keep_client_ink must be a declared fraction in [0, 1]")
     if type(profile_square) is not bool or type(square_side) is not int or not 64 <= square_side <= 1536:
         raise ValueError("explicit square resource profile and side64..1536 required")
     # v4 uses the declared structural policy.  The split-local group indexes the client pool and
@@ -221,13 +224,20 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         client = replace(client, **{key: draw[key] for key in _APPEARANCE_FIELDS})
     ink = None
     if ink_pool is not None:
-        # EXP-024's declared axis: the inks come from the admitted pool, not the client, and the
-        # record's appearance draw is rewritten so the recipe describes the pixels that exist.
-        pieces, garbage = _ink_draw(seed, group_index, view, ink_pool)
-        client = replace(client, palette_pieces=pieces, palette_garbage=garbage)
-        draw["palette_pieces"] = pieces
-        draw["palette_garbage"] = garbage
-        ink = {"pieces": list(pieces), "garbage": garbage,
+        # EXP-024/025's declared axis: the inks come from the admitted pool, not the client, and
+        # the record's appearance draw is rewritten so the recipe describes the pixels that exist.
+        # EXP-026 adds the mixed form: a declared fraction of drawings keeps the client's own
+        # (already jittered) ink instead, chosen by a seeded coin so the split is reproducible
+        # and the ledger can prove both modes were exercised.
+        mode = ink_mode_for(seed, group_index, view, keep_client_ink)
+        if mode == "pool":
+            pieces, garbage = _ink_draw(seed, group_index, view, ink_pool)
+            client = replace(client, palette_pieces=pieces, palette_garbage=garbage)
+            draw["palette_pieces"] = pieces
+            draw["palette_garbage"] = garbage
+        else:
+            pieces, garbage = client.palette_pieces, client.palette_garbage
+        ink = {"mode": mode, "pieces": list(pieces), "garbage": garbage,
                "pool_sha256": ink_pool["sha256"]}
     archetype = _archetype(split, index, view)
     base_world_seed = scene_seed * 3 + view + len(archetype)
@@ -285,6 +295,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
 
 
 INK_SALT = 1_598_732_974
+INK_MODE_SALT = 2_246_822_519
 INK_PIECES = 7
 
 
@@ -308,6 +319,15 @@ def admitted_ink_pool():
     payload["sha256"] = hashlib.sha256(
         json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return payload
+
+
+def ink_mode_for(seed, group_index, view, keep_client_ink):
+    """The declared mixed-axis coin: one mode per drawing, reproducible from the ledger."""
+    if keep_client_ink <= 0.0:
+        return "pool"
+    coin = random.Random((seed * 2_246_822_519) ^ (group_index * 40_503_271)
+                         ^ (view * 1_000_003) ^ INK_MODE_SALT).random()
+    return "client" if coin < keep_client_ink else "pool"
 
 
 def _ink_draw(seed, group_index, view, pool):

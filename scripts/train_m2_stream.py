@@ -247,7 +247,8 @@ def arguments(argv=None):
                              "placement probe measures")
     parser.add_argument("--layer-evidence", action="store_true", help="optional independent visible-cell layer supervision/readout")
     parser.add_argument("--curriculum", choices=("stream-v1", "all-class-fit-v1", "all-class-interleaved-v1"), default="stream-v1")
-    parser.add_argument("--corpus", choices=("v3", "v2", "v4", "v4b", "v4a", "v4r"), default="v3",
+    parser.add_argument("--corpus", choices=("v3", "v2", "v4", "v4b", "v4a", "v4r", "v4m"),
+                    default="v3",
                         help="v3 streams played boards through the client zoo; v2 is the retired authored "
                              "sampler; v4 is the screenshot-first baseline space and v4b the admitted "
                              "population of EXP-015 (EXP-018 trains on it)")
@@ -652,7 +653,7 @@ def validate_admission(summary, job, *, catalogue, model, config, ceiling, devel
                    occupancy_quantile_anchor=0, occupancy_dense_hinge=0, occupancy_midpoint=0,
                    occupancy_centre=0, occupancy_stack_monotone=0, occupancy_crossing_threshold=0,
                    occupancy_skyline_recovery=0, occupancy_tap_span=0, corpus="v3"):
-    if (type(corpus) is not str or corpus not in ("v3", "v2", "v4", "v4b", "v4a", "v4r") or
+    if (type(corpus) is not str or corpus not in ("v3", "v2", "v4", "v4b", "v4a", "v4r", "v4m") or
             summary.get("arguments", {}).get("corpus", "v3") != corpus or
             summary.get("recovery_contract", {}).get("corpus", "v3") != corpus):
         raise ValueError("corpus differs from resource admission")
@@ -1205,7 +1206,7 @@ def main(argv=None, *, _archive=None, _started=None):
         # ("Unknown is not empty"), so its admission is the same rule applied per case: the target's
         # known mask must be the renderer's own identifiability mask and must not be empty.
         known_cells = int(target["known"].sum())
-        if args.corpus in ("v4", "v4b", "v4a", "v4r"):
+        if args.corpus in ("v4", "v4b", "v4a", "v4r", "v4m"):
             # A training case with no model-readable cell teaches nothing, so it is refused. An
             # evaluation case is different: the admitted population's resolution-holdout client sits
             # below the reader's own cell floor, so its boards carry no known cell at all. That is a

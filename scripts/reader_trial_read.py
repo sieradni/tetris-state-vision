@@ -207,6 +207,24 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200,
                              "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
                 }},
+    # EXP-026 is the last appearance-stream arm: EXP-025 showed pure randomization fits the mix and
+    # does not transfer, so the mixed axis keeps the client's own ink on a declared half of the
+    # drawings and draws the pool on the other half. Same populations, bar, rule and read instrument;
+    # `pass` again needs both terms at or above `0.70`.
+    "EXP-026": {"steps": 1024, "fit_internal_wall": 2500,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "retention",
+                "appearance": {"corpus": "v4m", "pool": "ALL_CLIENTS_V4B",
+                               "piece_inks": 7, "keep_client_ink": 0.5,
+                               "min_randomized_fraction": 0.45,
+                               "max_randomized_fraction": 0.55},
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2,
+                                "threads": 1},
+                    "fit": {"memory_mib": 4096, "wall_seconds": 2600, "work_items": 1024,
+                            "threads": 1},
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200,
+                             "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
@@ -442,7 +460,7 @@ def appearance_gate(run, summary, trial):
     declared = TRIALS[trial].get("appearance")
     if declared is None:
         return None
-    from m2_stream_v4 import admitted_ink_pool
+    from m2_stream_v4 import admitted_ink_pool, ink_mode_for
     from tetris_vision.clients_v4 import CLIENTS_BY_NAME_V4B, TRAIN_CLIENTS_V4B, DEV_CLIENTS_V4B, palette_v4
 
     pool = admitted_ink_pool()
@@ -452,20 +470,42 @@ def appearance_gate(run, summary, trial):
     trained_clients = sorted({row.get("client") for row in rows})
     expected_clients = sorted({client.name for client in TRAIN_CLIENTS_V4B})
     heldout_names = {client.name for client in DEV_CLIENTS_V4B}
-    draws, members, differing = [], True, 0
+    draws, members, differing, pool_rows = [], True, 0, 0
     for row in rows:
         ink = row.get("ink_draw") or {}
         pieces, garbage = ink.get("pieces"), ink.get("garbage")
+        mode = ink.get("mode", "pool")
         if ink.get("pool_sha256") != pool["sha256"] or type(pieces) is not list:
             members = False
             continue
-        if not (set(pieces) <= piece_set and garbage in garbage_set):
-            members = False
+        if declared.get("keep_client_ink", 0.0) > 0.0:
+            # The mixed axis is only a declared axis if its coin decides the mode: recompute it from
+            # the run seed and the slot the ledger records instead of trusting the row's own label.
+            # The row's own ``seed`` is the per-group scene base seed, not the run seed, so the coin
+            # is taken from the summary's arguments.
+            run_seed, group, view = summary.get("arguments", {}).get("seed"), \
+                row.get("group_index"), row.get("view")
+            if run_seed is None or group is None or view is None:
+                members = False
+            elif mode != ink_mode_for(run_seed, group, view, declared["keep_client_ink"]):
+                members = False
         draws.append(tuple(pieces))
-        own = palette_v4(CLIENTS_BY_NAME_V4B[row["client"]])["pieces"]
-        if tuple(pieces) != tuple(own):
-            differing += 1
-    fraction = differing/len(rows) if rows else 0.0
+        if mode == "pool":
+            pool_rows += 1
+            if not (set(pieces) <= piece_set and garbage in garbage_set):
+                members = False
+            own = palette_v4(CLIENTS_BY_NAME_V4B[row["client"]])["pieces"]
+            if tuple(pieces) != tuple(own):
+                differing += 1
+        elif mode == "client":
+            # A client-mode row must carry exactly the client draw's own palette, so the mixed axis
+            # cannot smuggle pool colours into the half it declares as the client's.
+            recorded = (row.get("appearance_draw") or {}).get("palette_pieces")
+            if recorded is None or list(pieces) != list(recorded):
+                members = False
+        else:
+            members = False
+    fraction = pool_rows/len(rows) if rows else 0.0
     arguments = summary.get("arguments", {})
     contract = summary.get("recovery_contract", {})
     checks = {
@@ -473,7 +513,9 @@ def appearance_gate(run, summary, trial):
                   and contract.get("corpus") == declared["corpus"],
         "pool_membership": bool(rows) and members,
         "axis_exercised": len(set(draws)) > 1
-                          and fraction >= declared["min_randomized_fraction"],
+                          and declared["min_randomized_fraction"] <= fraction
+                          <= declared.get("max_randomized_fraction", 1.0)
+                          and (declared["min_randomized_fraction"] > 0.0 or fraction > 0.0),
         "trained_clients": trained_clients == expected_clients,
         "heldout_absent": not (set(trained_clients) & heldout_names),
         "step_budget": summary.get("steps") == TRIALS[trial]["steps"],
@@ -481,7 +523,7 @@ def appearance_gate(run, summary, trial):
     return {"passed": all(checks.values()), "checks": checks,
             "detail": (f"corpus {arguments.get('corpus')}; {len(rows)} drawings; "
                        f"{len(set(draws))} distinct ink palettes; "
-                       f"randomized fraction {round(fraction, 4)}")}
+                       f"pool-drawn fraction {round(fraction, 4)}")}
 
 
 def population_report(name, boards, excluded_rows=()):

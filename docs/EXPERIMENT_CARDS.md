@@ -2828,3 +2828,91 @@ pre-registration and stays unedited; the expectations it declared are compared b
   randomized stream teaches the reader to fit randomized appearance rather than to generalize over
   it. The appearance channel itself is not retired - EXP-023 measured it at `0.833458` when the
   deciding clients were in the stream - only this way of training toward it.
+
+
+
+## EXP-026 - the mixed appearance axis: half the client's ink, half the pool, at full budget
+
+*Entered 2026-11-21 before any EXP-026 receipt exists. It replaces no card: EXP-024 and EXP-025 keep
+their verdicts, and this card tests the one appearance-stream variant they leave open.*
+
+- Hypothesis: **pure randomization fails because it removes the distribution the reader can fit, not
+  because ink does not matter.** EXP-025 held the mix at `0.738501` and left the held-out at
+  `0.656552`; a mixed stream - a seeded half of the drawings keep the drawing client's own ink, the
+  other half draw the admitted pool - should keep the mix at or above `0.70` while retaining enough
+  invariance pressure to move the held-out population toward `0.70`. This is the last
+  appearance-stream arm: if it also misses the held-out bar, the channel is retired and the open
+  question becomes a capacity or objective bound.
+- Comparability: the read side is EXP-022/023/024/025's instrument unchanged, so the held-out
+  figure is directly comparable to `0.637138` (EXP-022), `0.675127` (EXP-024), `0.656552`
+  (EXP-025) and `0.833458` (EXP-023, upper bound). The arm never trains on a held-out client, so it
+  is a transfer measurement.
+- Population: **read side unchanged** - the training-mix probe of `36` boards, the deciding held-out
+  split of `15` boards over `console_tv_v4` (`13.033` px), `mobile_dark_v4` (`16.000` px) and
+  `mobile_light_v4` (`14.933` px), the untrained control on the same `15` boards, the same `10` px
+  admission rule and the same `0.70` bar.
+- **The declared mixed axis.** Corpus `v4m`: the v4b admitted space's ordinary training split (twenty
+  clients), `1,024` steps, warm-started from `runs/exp025-fit`
+  (`c60bb7e815c1ef5972ec1f31059f589718409b413d1b1b54c23bff4485e912bd`). Each drawing's mode is a
+  seeded coin, `random.Random((seed*2246822519) ^ (group_index*40503271) ^ (view*1000003) ^
+  2246822519).random() < 0.5`: **client mode** keeps the drawing client's own (already jittered)
+  palette, **pool mode** draws seven distinct piece inks and one garbage ink from the admitted pool
+  under `(seed*2654435761) ^ (group_index*40503271) ^ (view*1000003) ^ 1598732974`, in the pool's
+  exact colours. Pool digest
+  `aeeb397b3671e7360af134a14817aa839be86ebb001db22a62c4655fffc92d63`; the pool contains no colour
+  absent from the training clients' own palettes. Every drawing records
+  `ink_draw = {mode, pieces, garbage, pool_sha256}`, and at the run seed the stream's `48` slots give
+  a measured pool-drawn fraction of **`0.4668`** over `1,024` draws (`478` pool, `546` client).
+- Catalogue at entry: `e9f32ef903e0e796a2d21eb6fa5f3bed0d26f59fd492a4572390e0a3e34c6b05`, and every receipt for this card carries it.
+- Admission: committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with
+  `population.admitted` true; one arm and one control, no lever flag; a warm start accepted only
+  when architecture, config, curriculum, seed and learning rate match. The seven DIRECTION section 2
+  answers: **mechanism** the existing dense read, with the training stream's ink distribution mixed
+  and nothing else; **information** the same generated boards, no label source added, no
+  development-only colour in the pool; **generalization** measured on `15` fresh boards from clients
+  never trained on, with the mix held to the same bar; **population** the `36`-board mix and the
+  `15` held-out boards above; **kill criterion** numeric, below; **cost** measured, below;
+  **learning-path check** EXP-022's `1,024`-step mix (`0.777297`) shows the budget fits the mix,
+  EXP-025 shows the same budget with randomized ink fits it to `0.738501`, and EXP-024/025 show the
+  held-out population does not follow, so this arm brackets the one remaining composition question.
+- Arms and controls: **one arm, one control, no selection.**
+  Arm: `train_m2_stream.py --corpus v4m --model accuracy --component-capacity 0 --steps 1024
+  --seed 20261026 --learning-rate .001 --capture-max-side 512 --evaluate-every 128
+  --development-groups 8 --wall-seconds 2500 --checkpoint-every 128 --init-weights-from
+  runs/exp025-fit --admission runs/exp026-profile`, under `scripts/run_bounded.py` with the declared
+  budgets. Control: the untrained reader on the same `15` boards and seed; its `f1_at_zero` must
+  reproduce EXP-022's `0.086448` exactly.
+- Gates and thresholds: `corpus_valid`, `run_complete`, `label_integrity`, `population_identity`,
+  `exclusion_budget` as in EXP-022, plus **`appearance_identity`** with its six checks, now
+  mode-aware: the corpus is `v4m` in arguments and recovery contract; every row's pool digest equals
+  the live pool and every pool-mode colour is a member; every client-mode row carries exactly the
+  client draw's own palette; the pool-drawn fraction lies in `[0.45, 0.55]` with more than one
+  distinct palette; exactly the twenty training clients; no development client; exactly `1,024`
+  steps. The sweep, the `0.70` bar and the label-free rule are EXP-022's, unchanged.
+- **Verdict rule:** `pass` **iff the mix and the held-out population both hold
+  `f1_at_zero >= 0.70`**; a held-out pass with a mix below is `transfer-only`, a mix pass with a
+  held-out below is `fit-only`, both below is `neither`, any failed gate `refused`. The rule is
+  `retention`, a deciding gate rather than a reported side number.
+- **Expected outcome, written before the run:** `fit-only` - **mix `0.74` (declared range
+  `0.71`-`0.77`) and held-out `0.66` (declared range `0.63`-`0.69`)**. Keeping half the client ink is
+  expected to preserve the mix and not to buy transfer, because the held-out clients' ink is absent
+  from the stream either way. A `pass` would falsify that reading and keep the appearance-stream
+  channel open; `neither` would say the mixed composition costs the mix too and closes the channel
+  even more firmly.
+- Kill: **numeric** - any population below `0.70`, any failed gate, or any exclusion above `0` on the
+  deciding populations kills the pass; a `refused` read is not a result and the arm is re-run, never
+  reinterpreted.
+- Cost: **declared from EXP-025's measured `2.029` s per step** - profile `600` s, fit `2,600` s,
+  read `1,200` s: **`4,400` s declared, about `2,250` s expected** (`83` + `2,120` + `47`).
+- Disk: **`<= 0.35` GiB retained** for the arm and its profile after the rolling snapshots are
+  retired under a receipted inventory; every checkpoint, ledger and receipt is kept.
+- Decision: `pass` keeps the appearance-stream channel and prices a follow-on arm (the mixed axis at
+  a wider pool or on a second held-out family); `transfer-only` prices the same follow-on with the
+  mix repaired; **`fit-only` or `neither` retires the appearance-stream channel and restates the
+  open question as a capacity or objective bound**, with EXP-027 priced as the discriminating
+  instrument: score the same checkpoint's `15` held-out boards twice under a paired appearance
+  intervention (own ink versus a single training client's palette), so a jump of `>= 0.02` F1 says
+  appearance is still the lever while a flat result says it is not.
+- Reproduce: receipts `runs/exp026-profile-job.json`, `runs/exp026-fit-job.json`,
+  `runs/exp026-read-job.json`; report `runs/exp026-read.json`; aggregate
+  `docs/evidence/exp026-mixed-axis/result.json`.
