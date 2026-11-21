@@ -478,12 +478,13 @@ def arguments(argv=None):
         parser.error("the column read-out is declared on the published occupancy read-out")
     if args.init_weights_from is not None and args.resume_from is not None and not args.freeze_backbone:
         parser.error("initial weights define a fresh start; resume an existing run instead")
-    # The field bound is the largest declared runner ceiling, not a per-card stop: each card prices
-    # its own inner stop from its corpus's measured step cost (EXP-018's is 1,800 s on v3-priced
-    # steps; EXP-019's is 2,400 s because corpus v4b measures 3.4-3.9 s/step). Validation here only
-    # refuses an unbounded run.
-    if not math.isfinite(args.wall_seconds) or not 0 < args.wall_seconds <= 3600 or not math.isfinite(args.learning_rate) or not 0 < args.learning_rate <= .01:
-        parser.error("wall budget (0,3600] and learning rate (0,.01] required")
+    # The field bound is the runner's own hard ceiling (``run_bounded.MAX_WALL_SECONDS``, six hours),
+    # not a per-card stop: each card prices its own inner stop from its corpus's measured step cost
+    # (EXP-018's 1,800 s on v3-priced steps, EXP-019's 2,400 s, EXP-020's 4,800 s because corpus v4b
+    # measures 3.4-3.9 s/step and the budget doubles). A guard narrower than the runner would price
+    # cards by accident; validation here only refuses an unbounded or non-finite run.
+    if not math.isfinite(args.wall_seconds) or not 0 < args.wall_seconds <= 21600 or not math.isfinite(args.learning_rate) or not 0 < args.learning_rate <= .01:
+        parser.error("wall budget (0,21600] and learning rate (0,.01] required")
     if args.lr_final is not None and (not math.isfinite(args.lr_final) or not 0 < args.lr_final <= args.learning_rate):
         parser.error("schedule end rate must be finite, positive and no greater than the learning rate")
     if args.lr_final is not None and args.type_head_rate_factor != 1:

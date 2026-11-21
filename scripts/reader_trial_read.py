@@ -80,6 +80,21 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200,
                              "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
                 }},
+    # EXP-020 changes one declared number: the training budget.  `runs/exp019-fit-job.json` completed
+    # `512` steps in `1,886.686` s, and the read then landed `0.023176` below the bar on the mix it
+    # trained on with every gate green.  `1,024` steps at the measured constant rate is the cheapest
+    # decisive test of whether that gap is a budget bound; the population, rule, gates, bar, control
+    # and read are EXP-019's, unchanged.  Priced in the card from the measured `3.9` s slowest step.
+    "EXP-020": {"steps": 1024, "fit_internal_wall": 4800,
+                "cell_floor_px": READ_CELL_FLOOR_PX,
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2,
+                                "threads": 1},
+                    "fit": {"memory_mib": 4096, "wall_seconds": 6000, "work_items": 1024,
+                            "threads": 1},
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200,
+                             "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",

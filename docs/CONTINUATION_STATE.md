@@ -62,6 +62,44 @@
   `e6a451b`. Superseded and stalled attempts are kept under `runs/attempts/` with notes. Nothing
   is pushed.
 
+## EXP-020: the same reader, actually allowed to train (2026-11-21)
+
+- **Why a new card.** EXP-019 decided `not-learned` with all five gates green and zero exclusions:
+  training-mix F1 at `0.0` was `0.676824`, `0.023176` below the `0.70` bar, after `512` declared
+  steps. That is a budget result, so EXP-020 changes exactly one declared number - `--steps 512` to
+  `--steps 1024` at the same constant rate - and holds the population, the construction-time `10` px
+  admission rule, the zero-exclusion requirement, the five gates, the `0.70` bar, the decision rule
+  and the untrained control identical. The population math is unchanged, so the held-out claim stays
+  at three clients; figures are **not comparable to EXP-018's** and are **directly comparable to
+  EXP-019's**.
+- **The budget, derived from the EXP-019 receipts.** EXP-019's fit completed `512` steps in
+  `1,886.686` s of job wall (`1,820.3` s of loop; median `3.52` s/step), and the isolated one-thread
+  forward/backward is `3.732` s, so `3.9` s is the measured slowest step. `1,024 x 3.9 = 3,993.6` s
+  `+ 8 x 28.5` s probes (`228` s) `+ 90` s overhead `= 4,311.6` s worst case; at the median rate
+  `3,922.5` s. Declared stop **`4,800` s**, runner ceiling **`6,000` s** - both under the runner's
+  hard `21,600` s cap, so the fit is one bounded job and no resumption is declared. The trainer's
+  field bound is now that same hard cap (V-233).
+- **The launch, verbatim, in this order, from a clean head.** The profile's receipt is
+  `runs/exp020-profile-job.json` because the fit's admission reads
+  `<directory's parent>/<name>-job.json`.
+
+```bash
+# 0. cheap: prove the population is EXP-019's and every budget resolves (~1 s)
+.venv/Scripts/python.exe scripts/reader_trial_read.py --plan --trial EXP-020
+
+# 1. profile: 2 square steps at the fit's own probe width
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 600   --work-items 2 --threads 1 --receipt runs/exp020-profile-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp020-profile --model accuracy --corpus v4b --steps 2 --profile-square   --wall-seconds 420 --seed 20261026 --capture-max-side 512 --evaluate-every 1   --development-groups 8 --checkpoint-every 1
+
+# 2. fit: the arm, doubled, at the stop priced from the 512-step receipt
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 6000   --work-items 1024 --threads 1 --receipt runs/exp020-fit-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/train_m2_stream.py   --output runs/exp020-fit --model accuracy --corpus v4b --component-capacity 0 --steps 1024   --wall-seconds 4800 --seed 20261026 --learning-rate .001 --capture-max-side 512   --evaluate-every 128 --development-groups 8 --admission runs/exp020-profile
+
+# 3. read: the same five gates on the same 15-board population
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1200   --work-items 66 --threads 1 --receipt runs/exp020-read-job.json --   "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" scripts/reader_trial_read.py   --trial EXP-020 --run runs/exp020-fit --output runs/exp020-read.json
+```
+
+- **State at this checkpoint:** the card is written and pinned (`tests/test_reader_trial_020.py`,
+  `15` tests) and no EXP-020 receipt exists yet.
+
 ## EXP-019: the budgeted trial of record (2026-11-21)
 
 - **Why a new card.** EXP-018 was refused by two mechanisms, both recorded above: its fit stop was

@@ -87,9 +87,19 @@ class CardTests(unittest.TestCase):
                 self.assertIn(fragment, text)
 
     def test_the_trainer_field_bound_admits_the_declared_stop(self):
+        # The field bound is the runner's own hard ceiling, not a card's stop; it must admit every
+        # declared stop in the registry and never be the thing that prices a card.
+        import re
         source = (ROOT/"scripts"/"train_m2_stream.py").read_text(encoding="utf-8")
-        self.assertIn("0 < args.wall_seconds <= 3600", source)
-        self.assertIn("wall budget (0,3600]", source)
+        runner = (ROOT/"scripts"/"run_bounded.py").read_text(encoding="utf-8")
+        hours = int(re.search(r"MAX_WALL_SECONDS = (\d+) \* 3600", runner).group(1))
+        bound = hours*3600
+        self.assertIn(f"0 < args.wall_seconds <= {bound}", source)
+        self.assertIn(f"wall budget (0,{bound}]", source)
+        for name, declared in trial.TRIALS.items():
+            with self.subTest(trial=name):
+                self.assertLessEqual(declared["fit_internal_wall"], bound)
+                self.assertLessEqual(declared["budgets"]["fit"]["wall_seconds"], bound)
 
     def test_the_recorded_result_names_its_verdict_receipts_and_clean_head(self):
         text = card_text()

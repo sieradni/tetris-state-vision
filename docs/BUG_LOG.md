@@ -4715,9 +4715,12 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - Detection class: `resource-envelope` (contract width). Instrument: EXP-019's contract test, which
   requires the declared stop to be at most the field bound and the field bound to admit a stop above
   EXP-018's.
-- Fix: the field bound is now `3,600` s (the largest declared runner ceiling), with the pricing left
-  to each card. Green run: `runs/exp019-fit-job.json` accepted `--wall-seconds 2400`, completed
-  `512/512` steps in `1,886.686` s at clean head `39a2dc2` (`passed`, `git_dirty: false`).
+- Fix: the field bound is now the runner's own hard ceiling, `21,600` s (`run_bounded.MAX_WALL_SECONDS`),
+  with the pricing left to each card. The first widening to `3,600` s was itself still narrower than
+  the runner and would have refused EXP-020's `4,800` s stop, so the guard and the supervisor now
+  share one number. Green run: `runs/exp019-fit-job.json` accepted `--wall-seconds 2400`, completed
+  `512/512` steps in `1,886.686` s at clean head `39a2dc2` (`passed`, `git_dirty: false`); EXP-020's
+  fit is the receipt that exercises the widened bound.
 
 ## V-234 - CLOSED: the read population admitted a client below the reader's own label floor
 
