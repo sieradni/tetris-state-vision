@@ -74,6 +74,16 @@ def plan(seed=20261026):
 
 # --- lattice ---
 
+def as_basis(lattice):
+    """One `(origin, u, v)` basis from whatever shape the sampler hands over."""
+    import torch
+    return torch.as_tensor(lattice, dtype=torch.float64).reshape(-1, 3, 2)[0]
+
+
+def list_basis(lattice):
+    return [[float(value) for value in axis] for axis in as_basis(lattice)]
+
+
 def pixels_per_unit(prepared):
     width, height = prepared.padded_size
     return (float(width), float(height))
@@ -92,8 +102,7 @@ def cell_displacement(predicted, target, prepared, rows=20, columns=10):
     scale = torch.tensor([width, height], dtype=torch.float64)
 
     def basis(lattice):
-        value = torch.as_tensor(lattice, dtype=torch.float64).reshape(3, 2)
-        return value*scale
+        return as_basis(lattice)*scale
 
     p, t = basis(predicted), basis(target)
     axes = torch.stack((t[1], t[2]), dim=1)
@@ -113,7 +122,7 @@ def force(lattice):
     import torch
 
     def decode(raw, columns=10, rows=20):
-        value = torch.as_tensor(lattice, dtype=raw.dtype, device=raw.device).reshape(3, 2)
+        value = torch.as_tensor(lattice, dtype=raw.dtype, device=raw.device).reshape(-1, 3, 2)[0]
         return value[None].expand(raw.shape[0], 3, 2).contiguous()
     return decode
 
@@ -175,7 +184,7 @@ def score_case(model, row, case, condition):
     facts = {"pixels_sha256": digest,
              "predicted_lattice": [[float(value) for value in axis]
                                    for axis in output["final"]["lattice"][0]],
-             "target_lattice": [[float(value) for value in axis] for axis in target["lattice"]],
+             "target_lattice": list_basis(target["lattice"]),
              "displacement_cells": cell_displacement(output["final"]["lattice"][0],
                                                     target["lattice"], prepared)}
     return record, facts
