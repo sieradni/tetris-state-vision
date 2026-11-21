@@ -45,10 +45,24 @@ class CardSectionTests(unittest.TestCase):
             with self.subTest(section=section):
                 self.assertIn(section, text)
 
-    def test_the_card_does_not_claim_a_receipt(self):
+    def test_the_card_body_is_frozen_and_records_its_own_result(self):
+        # The card was entered before any receipt existed, and its declared body must stay exactly
+        # that: no result, no receipt and no outcome may be smuggled into a declared section. Once
+        # the pre-registered run has happened the card carries one appended Result paragraph, and
+        # that paragraph must name a receipt and one of the four declared verdicts - otherwise the
+        # card is either pre-empting its run or leaving it unrecorded.
         text = card_text()
         self.assertIn("before any EXP-018 receipt exists", text)
-        self.assertNotIn("**Result", text)
+        body, _, tail = text.partition("- Reading a fail:")
+        self.assertNotIn("**Result", body)
+        self.assertLessEqual(tail.count("**Result"), 1)
+        if "**Result" in tail:
+            result = tail[tail.index("**Result"):]
+            self.assertIn("runs/exp018-", result)
+            self.assertIn("git_dirty", result)
+            self.assertTrue(any(f"`{verdict}`" in result
+                                for verdict in ("pass", "not-learned", "no-transfer", "refused")),
+                            "a recorded result must use one of the card's declared verdicts")
 
     def test_the_card_names_the_bar_that_the_code_uses(self):
         self.assertEqual(trial.CELL_BAR, 0.70)
