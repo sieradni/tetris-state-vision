@@ -9,7 +9,12 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
+while not (ROOT / "scripts" / "m2_curriculum.py").is_file():
+    if ROOT == ROOT.parent:
+        raise SystemExit("repository root not found")
+    ROOT = ROOT.parent
+OUTPUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "runs" / "exp022-stream-scan.json"
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT)]
 sys.dont_write_bytecode = True
 
@@ -64,7 +69,7 @@ result = {
     "control_all_known": all(row["known_cells"] > 0 for row in control),
     "sub_floor_all_unknown": all(row["known_cells"] == 0 for row in sub_floor),
 }
-Path(ROOT / "runs" / "exp021-stream-scan.json").write_text(json.dumps(result, indent=2) + "\n")
-print(json.dumps({key: result[key] for key in
+OUTPUT.write_text(json.dumps(result, indent=2) + "\n")
+print(json.dumps({"output": str(OUTPUT), **{key: result[key] for key in
                   ("status", "steps", "sub_floor_count", "first_sub_floor_step",
-                   "control_all_known", "sub_floor_all_unknown")}), flush=True)
+                   "control_all_known", "sub_floor_all_unknown")}}), flush=True)
