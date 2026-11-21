@@ -94,3 +94,18 @@ future space emergency may retire, and only after the run's receipts and identit
   MB, `runs/exp018-fit` and `runs/exp019-fit` (`787` MB each, still carrying their rolling
   snapshots), `runs/exp020-fit` `315` MB, and the `~250` MB `m*` experiment runs. The order of
   sacrifice in section 4 applies to them unchanged.
+
+
+
+## 7. Measurement after EXP-023 (2026-11-21)
+
+- **EXP-023 retained `0.1497` GiB (`160,725,911` B)**, inside its declared `<= 0.35` GiB: one
+  `256`-step run, the profile and the read. Its rolling snapshots were retired after the read under
+  `runs/space-retire-exp023-r1.json` (`12` files, `555,849,045` B, every file with its sha256).
+  Every checkpoint directory, receipt, ledger, summary, code archive and probe is kept.
+- **The tree was still `36.069` GiB unique, `69` MiB over the ceiling**, so the completed
+  EXP-018/019/020 cards' rolling snapshots were retired under `runs/space-retire-018-020-r1.json`
+  (`38` files, `1,760,186,744` B). Those runs keep their checkpoints, receipts and ledgers; EXP-020,
+  which has no Result, loses its last saved state (step `192`) and keeps its ledgers.
+- **After:** `35.465` GiB by unique apparent bytes and `35.80` GiB by `du --block-size=1`, both
+  under the `36` GiB ceiling.

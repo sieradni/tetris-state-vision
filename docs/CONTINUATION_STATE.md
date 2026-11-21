@@ -1,4 +1,39 @@
-# Contributor handoff — 2026-11-20
+# Contributor handoff — 2026-11-21
+
+## EXP-023: the adaptation upper bound is `adaptable`, and the deficit is appearance transfer (2026-11-21)
+
+- **State at this checkpoint:** the card, registry entry and tests were committed at `2e2613c` before
+  any receipt existed; the profile (`runs/exp023-profile-job.json`, `passed`, `82.032` s), the arm
+  (`runs/exp023-fit-job.json`, `passed`, `456.442` s, `256` steps) and the read
+  (`runs/exp023-read-r2-job.json`, `passed`, `46.175` s) all ran at that clean head. The verdict is
+  **`adaptable`**: the deciding population reads `0.833458` F1 at `0.0` (`0.844307` swept,
+  `0.786501` label-free) against the `0.70` bar, all six gates green, `0` exclusions, control exactly
+  EXP-022's `0.086448`. Checkpoint `89cc8d7f...`, catalogue `197d768c...`, corpus `v4a`.
+  `runs/exp023-read.json` is the report and `docs/evidence/exp023-adaptation/result.json` its
+  committed aggregate.
+- **What it buys.** The card's declared expectation was `0.70`-`0.78`; the measurement is above it,
+  so exposure to the three clients moved the read more than the pre-registration claimed. The
+  paired difference from EXP-022 is `+0.196320` on identical boards. The cost is retention: the mix
+  fell to `0.505834` (`-0.271463`), below the declared `0.60` reporting floor.
+- **The read of record and the interruption.** `runs/exp023-read-job.json` was admitted and killed by
+  a runner restart before its child ran (`admitted`, `0.148` s, no artifact; V-240). The scored read
+  is `runs/exp023-read-r2-job.json`; both receipts are kept.
+- **Disk.** EXP-023 retains `0.1497` GiB (declared `0.35`) after `runs/space-retire-exp023-r1.json`;
+  the tree measures `35.465` GiB unique (`35.80` GiB by `du --block-size=1`) after
+  `runs/space-retire-018-020-r1.json`. Nothing is pushed.
+- **Next card, priced from these receipts and not written or run.** `EXP-024` = appearance-randomized
+  training, the first arm that can *transfer* rather than demonstrate: initialise from
+  `runs/exp022-fit-4` (or the EXP-023 checkpoint if the card chooses to keep the adapted reader) and
+  train `256` steps on the v4b mix with each drawing's ink palette drawn from the whole admitted pool
+  instead of the drawing client's own, so no client-specific colour survives. Read the untouched `15`
+  boards: `pass` only if the held-out population is at or above `0.70` **and** the mix stays at or
+  above `0.70`, both declared before the run. Price: `600` s profile + `1,600` s fit + `1,200` s read
+  = `3,400` s declared, about `585` s expected from today's receipts (`82.032`, `456.442`, `46.175`
+  measured), disk about `0.35` GiB. The palette randomization is a new generator axis, so the card
+  must fill the seven DIRECTION section 2 answers before a receipt exists. If the card prefers the
+  cheaper retention-only question, the same receipts price a rehearsal arm (mix interleaved with the
+  three clients) at the identical `3,400` s declared and about `585` s expected.
+
 
 ## EXP-018 is pre-registered: Step 2's trial is executable and unrun (2026-11-20)
 

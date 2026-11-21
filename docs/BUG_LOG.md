@@ -4851,3 +4851,25 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   `segments x (checkpoint + probes + code + cadence x snapshot)` and must declare whether rolling
   snapshots are retained after the fit; declaring one run's footprint is now a defect, not an
   estimate.
+
+
+
+## V-240 - CLOSED: a bounded job can leave an `admitted` receipt with no child and no artifact
+
+- Symptom: `runs/exp023-read-job.json` records `status: "admitted"`, `exit_code: null`,
+  `elapsed_seconds: 0.148`, and no report or log line was produced - the runner restarted between
+  admission and child launch. Nothing in the receipt distinguishes "admitted, never ran" from
+  "admitted, ran and passed" except the absent artifact and the near-zero elapsed time.
+- Root cause: `admitted` is written before the child starts, and the runner can be interrupted
+  between that write and the child's launch; the receipt then stays `admitted` forever because no
+  supervisor survives to finalise it.
+- Detection class: `run-lifecycle` (a receipt state that can outlive the thing it describes).
+  Instrument: the read gate's own rule - `require_bounded_job` plus the scored artifact - and the
+  receipt's `status`/`exit_code` pair; a run is evidence only when its summary and artifact exist.
+- Fix: no code change; the operation was re-run under a fresh receipt
+  (`runs/exp023-read-r2-job.json`, `passed`, `46.175` s) at the same clean head, and both receipts
+  are preserved so the interruption stays visible. The standing rule is now explicit: `admitted` is
+  not a terminal state and is never a result.
+- Green run: `runs/exp023-read-r2-job.json` `passed` with `runs/exp023-read.json` scored at
+  `adaptable`; `runs/exp023-read.json`'s `gates.run_complete` and the printed verdict are the
+  evidence, not the receipt alone.

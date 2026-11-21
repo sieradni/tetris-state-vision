@@ -2385,3 +2385,83 @@ segment, run or read was repeated to look for a different verdict.*
 - Reading a fail: at `512` adaptation steps the read still cannot reach `0.70` on clients it trained
   on, so the bound is not appearance either; the next card must price capacity or objective, with its
   own seven answers, and the transfer question is closed at this representation.
+
+
+
+### Result (2026-11-21) - `adaptable`, explanation `appearance-transfer`
+
+*Recorded after the declared read at clean head `2e2613c`. The card body above is the
+pre-registration and stays unedited; the expectation it declared is compared below rather than
+restated.*
+
+- **Verdict of record: `adaptable`.** The deciding population reads **`0.833458`** F1 at `0.0`
+  against the pre-registered `0.70`, all six gates pass, both populations have `0` exclusions, and
+  the adaptation gate's six checks are green (`corpus v4a; trained clients 3; read boards trained on
+  0`). Checkpoint
+  `89cc8d7f500a202d67a8bd98e4a2bd1e8a05c70557bde8d12a4433052e47e651` at catalogue
+  `197d768cf654b4d4d51b636b8c132ef92b4a3a3641e2eb959fc86936f03381e1`; `256` steps on corpus
+  `v4a`; the aggregate is committed at `docs/evidence/exp023-adaptation/result.json`.
+- **The declared triad, both populations and the control.**
+
+| population | cases | known cells | F1 @ 0.0 | best swept (threshold) | label-free per board |
+| --- | --- | --- | --- | --- | --- |
+| training mix (retention diagnostic) | 36 | 7,200 | 0.505834 | 0.513710 (0.65) | 0.499206 |
+| held-out clients (deciding) | 15 | 3,000 | **0.833458** | 0.844307 (1.00) | 0.786501 |
+| control (untrained, same seed) | 15 | 3,000 | 0.086448 | 0.158171 | 0.143293 |
+
+- **The arithmetic against the pre-registered criterion.** `0.833458 - 0.70 = +0.133458` at the fixed
+  gate crossing, `0.844307 - 0.70 = +0.144307` at the best swept crossing, and the label-free figure
+  is `0.786501`; the paired difference from EXP-022 on the identical `15` boards with the identical
+  instrument is `0.833458 - 0.637138 = +0.196320`. Counts: TP `558`, FP `201`, FN `22` over `3,000`
+  known cells (`580` occupied, prevalence `0.193333`). Every one of the three clients is above the
+  bar on its own: `console_tv_v4` `0.858561` (label-free `0.785088`; TP `173`, FP `50`, FN `7`),
+  `mobile_dark_v4` `0.846682` (`0.798301`; TP `185`, FP `62`, FN `5`), `mobile_light_v4`
+  `0.801603` (`0.777143`; TP `200`, FP `89`, FN `10`).
+- **The pre-registered expectation, and how the result compares to it.** The card declared
+  `adaptable` at the primary with the deciding population "about `0.72` (`0.70`-`0.78`)". The
+  measured `0.833458` is **above the declared range**: exposure to three clients moved the read
+  further than the card expected, so the pass is stronger than the pre-registration claimed and the
+  point estimate is reported as low rather than reframed after the fact.
+- **The control reproduces EXP-022 exactly.** `0.086448` F1 at `0.0`, `0.158171` swept, `0.143293`
+  label-free - identical to EXP-022's control block to every digit, which is the declared
+  reproducibility check for seed, config and instrument identity. No threshold was fitted and no
+  case was excluded on either side.
+- **The adaptation gate, measured rather than asserted.** `runs/exp023-fit/training.jsonl` contains
+  drawings from exactly `console_tv_v4`, `mobile_dark_v4` and `mobile_light_v4`, all from the
+  development split at the declared offset (`64`), and the run's saved initial tensors are EXP-022's
+  recorded weights (`b1233bca...`). The intersection of the trained pixel digests and the `15` read
+  boards' digests is **empty**. The gate therefore certifies the claim the card makes: these clients'
+  appearance was trained on, none of the scored boards was.
+- **What adaptation costs the mix.** The retention diagnostic fell to `0.505834`
+  (`0.505834 - 0.777297 = -0.271463` against EXP-022's mix), below the card's declared `0.60`
+  reporting floor, with a `not-learned`-level mix figure. That is the price of a single-client-family
+  arm and it does **not** change the verdict: the probe asked what these clients' pixels support, and
+  the answer is that they support the bar comfortably. The next card has to price how to keep both.
+- **Cost, against the declared ceilings.** Profile `82.032` s (`600` declared), fit `456.442` s
+  against `1,600` (child `455.219` s, `256` steps), read `46.175` s against `1,200`. Measured total
+  `584.649` s of the declared `3,400` s (`17.2%`); peak job commit `961,355,776` B in the profile and
+  `933,343,232` B in the fit.
+- **Retained disk: `0.1497` GiB measured (`160,725,911` B)** across `runs/exp023-fit` and
+  `runs/exp023-profile`, inside the declared `<= 0.35` GiB. The rolling snapshot weights were retired
+  after the read under `runs/space-retire-exp023-r1.json` (`12` files, `555,849,045` B, each with its
+  sha256), keeping every checkpoint directory, ledger, receipt, code archive and probe render. The
+  tree then needed one more step to sit under its `36` GiB ceiling; the completed EXP-018/019/020
+  cards' rolling snapshots were retired under `runs/space-retire-018-020-r1.json` (`38` files,
+  `1,760,186,744` B) and the tree measures `35.465` GiB by unique apparent bytes (`35.80` GiB by
+  `du --block-size=1`). Those cards keep every checkpoint, receipt and ledger; EXP-020's step-`192`
+  snapshot was its last saved state and is gone, which its invalid card already does not rely on.
+- **The read of record.** The first read attempt, `runs/exp023-read-job.json`, was admitted and then
+  killed by a runner restart before the child ran: the receipt says `admitted`, elapsed `0.148` s,
+  and no report or log line was produced. The record stands as V-240. The scored read is
+  `runs/exp023-read-r2-job.json` (`passed`, `46.175` s) at the same clean head, and
+  `runs/exp023-read.json` is its output.
+- **Comparability.** This is an **upper bound by construction**, so it is **not comparable** to
+  EXP-018's or EXP-019's transfer figures, or to EXP-022's `0.637138`: the arm was trained on its
+  deciding clients. The only comparison the card licenses is the paired difference above, measured on
+  the identical boards with the identical instrument. No claim is made about real screenshots, the
+  complete state, the type head or clients outside the admitted population.
+- **Reading it.** The bar is reachable on these clients once their appearance is in the training
+  stream, so EXP-022's deficit is **appearance transfer**, not an information or capacity bound. The
+  direction that follows is appearance-invariant training: make the representation stop depending on
+  client-specific ink so that a client never trained on reads like one that was. `EXP-024` is priced
+  for that in [CONTINUATION_STATE.md](CONTINUATION_STATE.md) and is not written or run here.
