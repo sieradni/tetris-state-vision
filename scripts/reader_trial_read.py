@@ -273,6 +273,31 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 45,
                              "threads": 1},
                 }},
+    # EXP-029 prices the registration term every appearance arm held fixed.  Every read from
+    # EXP-022 to EXP-028 scored its cells at the checkpoint's own predicted lattice, and the
+    # training receipts record what that lattice is worth on the deciding split:
+    # `runs/exp026-fit/summary.json` reports `development.mean_geometry_error_cells = 3.048582`,
+    # worse than its own untrained initialisation (`2.238397`) and twelve times the `0.25`-cell
+    # bar, while M48 measured that a `2.48`-cell displacement takes a fixed read from `0.974763`
+    # to `0.037152`.  This read therefore scores the same frozen bytes twice - the model's own
+    # lattice and the granted target lattice - with the prepared pixels held byte-identical, so
+    # the delta is the registration term alone.  Nothing is trained and no threshold enters the
+    # record; `scripts/reader_lattice_read.py` is the instrument.
+    "EXP-029": {"steps": 1024, "fit_internal_wall": 2500,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "lattice",
+                "lattice": {"source_run": "runs/exp026-fit",
+                            "source_weights_sha256":
+                                "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+                            "source_read": "runs/exp026-read.json",
+                            "jump_floor": 0.02, "conditions": ["own", "oracle"],
+                            "journal": "runs/exp029-read.json"},
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 3,
+                                "threads": 1},
+                    # 36 mix boards + 15 held-out boards, two conditions each: 102 boards.
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 102,
+                             "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",

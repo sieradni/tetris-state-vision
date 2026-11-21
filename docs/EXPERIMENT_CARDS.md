@@ -3402,3 +3402,62 @@ pre-registration and stays unedited; the expectations it declared are compared b
   fields only; the eight inks, continuous draw, layout, capture side and cell geometry are held
   fixed. No claim is made about real screenshots, the complete state, the type head or clients
   outside the admitted population.
+
+## EXP-029 - the lattice or the read: a paired granted-lattice read on the frozen checkpoint
+
+Status: **pre-registered before any EXP-029 receipt exists.** Six reader arms (EXP-022 to EXP-028)
+scored cells at the checkpoint's own predicted lattice, and the training receipts record what that
+lattice is worth: `runs/exp026-fit/summary.json` reports `development.mean_geometry_error_cells =
+3.048582` at the end of training against `2.238397` at its own untrained initialisation, a
+`0.25`-cell bar and a deterministic raster instrument measured at `0.329`. M48 measured the
+consequence for a fixed read: a `2.48`-cell displacement moves F1 from `0.974763` to `0.037152`.
+The appearance campaign therefore measured appearance *through* a three-cell misregistration, and
+its flat result is consistent with two worlds. This card separates them with one read and no
+training.
+
+- **Population:** the `36` training-mix boards (`12` groups x `3` views) and the declared `15`
+  held-out boards over the three admitted development clients (`console_tv_v4`,
+  `mobile_dark_v4`, `mobile_light_v4`), enumerated from the committed sampler. Both populations
+  are reported; **the held-out split decides** and the mix is the second report DIRECTION section 7
+  requires. No board is added, dropped or excluded by score.
+- **Admission:** the source checkpoint is `runs/exp026-fit` at `1,024` complete steps with weights
+  `a9fcba2c...`; corpus `v4b` reports `corpus-valid`; the instrument writes no weights. The arm is
+  admitted only if (a) the `own` condition reproduces the committed EXP-026 held-out F1
+  (`0.656766`) to `1e-9`, (b) the prepared raster is byte-identical between the two conditions of
+  every pair, and (c) every scored board carries at least one known cell at the reader's own
+  `10` px floor. The `lattice_identity` gate checks (a) and (b) on every scored pair.
+- Kill: `oracle - own >= 0.02` F1 at the fixed `0.0` on the held-out split reads
+  **`geometry-bound`**: the held-out deficit is the lattice, learned canonicalization is the
+  binding stage, and no further appearance arm is admitted. `oracle - own < 0.02` reads
+  **`read-bound`**: the cell read is the wall at a correct lattice, geometry work cannot buy the
+  bar, and the next card is a read-side mechanism at the granted lattice. A `0.02`-to-`0.10`
+  intermediate band still reads `geometry-bound` but is reported as one mechanism, not a verdict.
+- **Cheapest instrument:** `scripts/reader_lattice_read.py` - the same weights, the same prepared
+  pixels and the same forward pass scored twice, once at the model's own lattice and once with
+  `decode_lattice` returning the target lattice for every stage. `--profile` prices one board in
+  both conditions; `--plan` resolves the contract without torch.
+- **Cost:** profile `600` s + read `1,200` s = **`1,800` s declared**, about `120` s expected
+  (`102` renders and forwards at the measured ~`1` s per board). Nothing is trained.
+- **Disk:** reports and receipts only, `<= 0.02` GiB, no weights, snapshots or rendered images.
+
+The seven DIRECTION section 2 answers:
+
+- **mechanism** - none is added: this is a measurement, and its treatment is the *removal* of the
+  model's own lattice in favour of the target basis on an otherwise unchanged forward pass.
+- **information** - it isolates one term of the existing read - the registration error - from the
+  cell classifier, which no arm in the record separates for the v4 reader. The information gained
+  is diagnostic, not a feature the model sees: it is the size of the registration term at the
+  deciding population, in F1.
+- **generalization** - the granted-lattice read is exactly the read that would exist at perfect
+  canonicalization, so a `geometry-bound` verdict transfers to any client whose lattice a
+  canonicalizer could recover; it is a bound on the stage, not on a corpus.
+- **population** - the `15` held-out development boards, disjoint from the training mix, decide;
+  the `36` mix boards are the second report.
+- **kill criterion** - `0.02` F1, stated above, decided on the held-out split.
+- **cost** - `1,800` s declared, about `2` minutes expected, `<= 0.02` GiB retained.
+- **learning-path check** - it moves condition 1 (registration below ~0.1 cell) and condition 2 (a
+  calibrated read at that lattice) of DIRECTION section 1 by saying which of them is short of the
+  gate, and it retroactively prices EXP-024 to EXP-028 as measurements conditional on a lattice
+  whose error is recorded in their own receipts.
+
+Verdicts: `geometry-bound`, `read-bound`. The report is `runs/exp029-read.json`.
