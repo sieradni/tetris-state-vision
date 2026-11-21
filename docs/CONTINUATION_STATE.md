@@ -124,6 +124,12 @@
   card is a longer fit priced from this receipt (`~3.5` s/step, so `1,024` steps needs a stop around
   `3,700` s and a runner ceiling around `4,300` s), and it must keep this card's `10` px population
   rule and `0`-exclusion population.
+- **Suite green at the final head.** The focused suite - now `44` modules, including the new
+  `tests/test_reader_trial_019.py` - runs under `run_bounded.py` at the clean head carrying this line:
+  `793` tests `OK`, exit `0`, declared ceiling `600` s / `4,096` MiB / `793` work items, receipt
+  `runs/exp019-suite-final-job.json` `passed` with `git_dirty: false`. A first run at `d5671f8`
+  (`runs/exp019-suite-job.json`) recorded `793` tests in `53.114` s at `546,193,408` B peak, which is
+  what priced this final run's ceiling.
 
 ## EXP-018 ran to its gates and refused them (2026-11-21)
 
