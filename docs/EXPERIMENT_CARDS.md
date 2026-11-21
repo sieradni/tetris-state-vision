@@ -3654,3 +3654,42 @@ scored on the held-out client split); **kill criterion** adds the `fit_converged
 **cost** is `2,700` s declared, `<= 0.10` GiB retained.
 
 Verdicts: `student-confirmed`, `student-fails`. The report is `runs/exp033-read.json`.
+
+## EXP-034 - the learned canonicalizer as a correction, not an absolute regression
+
+Status: **pre-registered before any EXP-034 receipt exists. Replaces EXP-033; names EXP-032.**
+
+Two fits failed to converge (EXP-032 `48.7 -> 18.7`, EXP-033 `48.7 -> 19.1` against a declared `0.75`
+ceiling, both `fit_converged: false`, V-247/V-248). The reading is not that a student cannot be
+learned; it is that these two students were asked the wrong question. An **absolute** basis
+regressed from a `96x192` view must place a board corner to a fraction of a cell, which is
+sub-pixel at that size - the information is not in the input the student was given.
+
+This card asks the cheap version instead: regress a **correction to the reader's own basis**. The
+reader already lands within `2.989956` cells, so the student only has to move a lattice it is handed,
+and its last layer is zero-initialised: at step zero its read is exactly `own 0.656766`, so every
+point of its score is earned against the learned baseline rather than against a constant.
+
+- **Population:** unchanged and decisive - the `15` held-out boards over `console_tv_v4`,
+  `mobile_dark_v4`, `mobile_light_v4`; `504` training drawings (`36` rows x `14` render seeds) from
+  training clients only; four arms (`own`, `stage`, `student`, `oracle`), oracle a report only.
+- **Admission:** frozen checkpoint `runs/exp026-fit`, `a9fcba2c...`, `1,024` steps, `corpus-valid`;
+  `own 0.656766`, `stage 0.847703`, `oracle 0.898894` each reproduced to `1e-9` from the same
+  instrument; training clients disjoint from held-out clients.
+- Kill: `student - stage >= 0.02` with every gate green including `fit_converged` (final training
+  distance `<= 0.75` cells). Otherwise `student-fails`, the stage stays the standing read at
+  `0.847703`, and no further student variant is pre-registered without a new diagnosis.
+- **Cheapest instrument:** `scripts/reader_student_read.py --trial EXP-034`, i.e. `mode:
+  "correction"`: the same trunk and spatial head, `own + delta`, `lr 0.001` for `24` epochs.
+- **Cost:** `900` s profile + `1,800` s read = **`2,700` s declared**; expected `~450` s (the `166` s`
+  drawing budget plus one frozen forward per drawing to get the reader's own basis).
+- **Disk:** `<= 0.10` GiB - journal, receipt, log, `~1.5` MB state dict.
+
+The seven DIRECTION section 2 answers: mechanism, information, generalization and population are the
+same teacher-distillation answer as EXP-032, scored on the held-out client split; **kill criterion**
+is the floor plus `fit_converged`; **cost** `2,700` s declared and `<= 0.10` GiB; **learning-path
+check** - if this correction cannot beat the stage, the canonicalizer item is exhausted at this
+budget and structured decoding becomes the ranked mechanism, because its case does not depend on a
+learned lattice at all.
+
+Verdicts: `student-confirmed`, `student-fails`. The report is `runs/exp034-read.json`.

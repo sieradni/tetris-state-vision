@@ -106,6 +106,107 @@ def cell_distance(predicted, target):
     return cell.square().sum(-1).clamp_min(1e-18).sqrt().mean()
 
 
+class CorrectionStudent:
+    """EXP-034: regress a *correction* to the reader's own basis, not an absolute one (V-248).
+
+    The reader already places the lattice within `2.989956` cells, so a student that starts from that
+    basis and learns a small correction never has to place a board corner from scratch - the thing
+    that made an absolute regression at `96x192` need sub-pixel precision it could not see. The last
+    layer is zero-initialised, so step zero is byte-for-byte the reader's own read and every gain is
+    earned against `own`.
+    """
+
+    def __init__(self, head="spatial"):
+        import torch
+        from torch import nn
+        self.torch = torch
+        self.head = head
+        trunk = [nn.Conv2d(4, 16, 5, stride=2, padding=2), nn.ReLU(),
+                 nn.Conv2d(16, 32, 3, stride=2, padding=1), nn.ReLU(),
+                 nn.Conv2d(32, 48, 3, stride=2, padding=1), nn.ReLU()]
+        tail = ([nn.AdaptiveAvgPool2d((4, 8)), nn.Flatten(), nn.Linear(48*4*8, 128), nn.ReLU(),
+                 nn.Linear(128, 6)] if head == "spatial" else
+                [nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(48, 64), nn.ReLU(),
+                 nn.Linear(64, 6)])
+        self.features = nn.Sequential(*trunk, *tail[:-2])
+        self.head_layer = tail[-1]
+        with torch.no_grad():
+            self.head_layer.weight.mul_(0.0)
+            self.head_layer.bias.mul_(0.0)
+
+    def tensor(self, prepared):
+        import torch
+        import torch.nn.functional as functional
+        pixels = prepared.pixels[None].float()
+        valid = prepared.valid[None].float()
+        if tuple(valid.shape[-2:]) != tuple(pixels.shape[-2:]):
+            valid = functional.interpolate(valid, size=pixels.shape[-2:], mode="nearest")
+        return functional.interpolate(torch.cat([pixels, valid], dim=1), size=RESOLUTION,
+                                      mode="area")
+
+    def forward_basis(self, batch, own):
+        """`own + delta`; at initialisation the delta is exactly zero."""
+        import torch
+        return own + self.head_layer(self.features(batch)).double().reshape(-1, 3, 2)
+
+    def basis(self, prepared, own):
+        import torch
+        with torch.no_grad():
+            return [list(row) for row in self.forward_basis(self.tensor(prepared),
+                                                           torch.tensor([own], dtype=torch.float32)
+                                                           ).double()[0].tolist()]
+
+    def train(self, samples, epochs, batch, lr):
+        import torch
+        params = list(self.features.parameters()) + list(self.head_layer.parameters())
+        opt = torch.optim.Adam(params, lr=lr)
+        tensors = [item["tensor"] for item in samples]
+        own = torch.tensor([item["own"] for item in samples], dtype=torch.float32)
+        targets = torch.tensor([item["teacher"] for item in samples], dtype=torch.float64)
+        curve, steps = [], 0
+        for epoch in range(epochs):
+            generator = torch.Generator().manual_seed(DECLARED["train_seed"] + epoch)
+            order = torch.randperm(len(samples), generator=generator).tolist()
+            total, seen = 0.0, 0
+            for start in range(0, len(order), batch):
+                chunk = order[start:start+batch]
+                out = self.forward_basis(torch.cat([tensors[i] for i in chunk], dim=0), own[chunk])
+                loss = cell_distance(out, targets[chunk])
+                opt.zero_grad()
+                loss.backward()
+                opt.step()
+                total += float(loss)*len(chunk)
+                seen += len(chunk)
+                steps += 1
+            curve.append(round(total/seen, 6))
+        return curve, steps
+
+    def state_sha256(self):
+        import torch
+        digest = hashlib.sha256()
+        state = dict(self.features.state_dict())
+        state.update({f"head.{k}": v for k, v in self.head_layer.state_dict().items()})
+        for name, value in sorted(state.items()):
+            digest.update(name.encode())
+            digest.update(value.detach().cpu().numpy().tobytes())
+        return digest.hexdigest()
+
+    def save(self, path):
+        import torch
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"features": self.features.state_dict(),
+                    "head": self.head_layer.state_dict()}, path)
+
+
+def own_basis(model, prepared):
+    """The reader's own predicted lattice, the correction student's starting point."""
+    import torch
+    with torch.no_grad():
+        output = model(prepared.pixels[None], prepared.valid[None])
+    return [[float(x), float(y)] for x, y in output["final"]["lattice"][0].tolist()]
+
+
 def prior_basis(samples, mode=None):
     """The student's initial basis: a declared mode, computed from training labels only."""
     import statistics
@@ -237,7 +338,7 @@ def teacher_basis(image, prepared):
     return basis, facts
 
 
-def build_samples(model_unused=None):
+def build_samples(model=None):
     """Every training drawing and its teacher basis; never a held-out client."""
     from m2_stream_v4 import sample_case_v4
     rows = read.training_population()
@@ -248,7 +349,10 @@ def build_samples(model_unused=None):
                                   space=read.SPACE)
             prepared = prepare(case.frame.image)
             basis, facts = teacher_basis(case.frame.image, prepared)
-            samples.append({"prepared": prepared, "teacher": basis})
+            entry = {"prepared": prepared, "teacher": basis}
+            if DECLARED.get("mode", "absolute") == "correction":
+                entry["own"] = own_basis(model, prepared)
+            samples.append(entry)
             names.append(f"{row['name']}-s{seed}")
             teachers.append(facts.get("blocks"))
     return samples, names, teachers
@@ -272,7 +376,9 @@ def score_case(model, row, case, condition, student=None):
                 basis, stage_facts = teacher_basis(case.frame.image, prepared)
                 facts["stage"] = {"blocks": stage_facts.get("blocks")}
             elif condition == "student":
-                basis = student.basis(prepared)
+                own = own_basis(model, prepared)
+                basis = (student.basis(prepared, own) if isinstance(student, CorrectionStudent)
+                         else student.basis(prepared))
             elif condition == "oracle":
                 basis = base.list_basis(target["lattice"])
             else:
@@ -342,8 +448,10 @@ def main(argv=None):
     identity, model = base.identity(args.run)
     model.eval()
 
-    samples, names, teachers = build_samples()
-    student = LatticeStudent(prior_basis(samples), head=DECLARED.get("head", "spatial"))
+    samples, names, teachers = build_samples(model)
+    mode = DECLARED.get("mode", "absolute")
+    student = (CorrectionStudent(head=DECLARED.get("head", "spatial")) if mode == "correction"
+               else LatticeStudent(prior_basis(samples), head=DECLARED.get("head", "spatial")))
     for item in samples:
         item["tensor"] = student.tensor(item["prepared"])
         item.pop("prepared", None)
@@ -431,6 +539,7 @@ def main(argv=None):
         "student": {"teacher": DECLARED["teacher"], "resolution": list(RESOLUTION),
                     "head": DECLARED.get("head", "spatial"),
                     "prior": DECLARED.get("prior", "single"),
+                    "mode": DECLARED.get("mode", "absolute"),
                     "draws": len(samples), "training_rows": len(read.training_population()),
                     "render_seeds": list(DECLARED["render_seeds"]),
                     "epochs": DECLARED["epochs"], "steps": steps, "batch": DECLARED["batch"],
