@@ -7,7 +7,7 @@
   tests, the plan/workflow contracts and the corpus drift pin. The earlier suite run
   (`runs/exp029-suite-job.json`, `failed`) is kept: it is the run that surfaced V-245.
 - **Corpus gate:** re-issued at the head that contains the sampler and instrument changes
-  (`runs/corpus-v4-audit-r25-job.json`, `passed`, `174.276` s, `corpus-valid`, `0` defects,
+  (`runs/corpus-v4-audit-r25-job.json`, `passed`, `177.681` s, `corpus-valid`, `0` defects,
   `1,728` cases). V-245 is closed with that receipt as its named green run.
 - **Local only.** Six commits; nothing pushed, deployed or published, and no run evidence deleted.
 
@@ -63,10 +63,8 @@ V-246.
 - **New standing rule.** AGENTS.md clause 5: a geometry payoff is confirmed by a control arm, never
   by a distance threshold; a future lattice claim without one is refused.
 - **Gate re-issued.** The 1,728-case audit re-ran at head `6772f3c`, the commit that carries every
-  EXP-031 byte: `runs/corpus-v4-audit-r25-job.json` `passed`, `287.544` s, `corpus-valid`, `0`
-  defects. Its receipt records `git_dirty: true` for a mechanical reason: the audit rewrites
-  `docs/corpus-v4-audit.json` with CRLF while the index holds LF, so the run's own summary is
-  the only difference and no tracked code changed after the head.
+  EXP-031 byte: `runs/corpus-v4-audit-r25-job.json` `passed`, `177.681` s, `corpus-valid`, `0`
+  defects. Its receipt records `git_dirty: false` at that head, with no tracked change after it.
 - **Full suite green under the bounded runner.** `2,803` tests `OK` (`287.800` s child) under
   `runs/exp031-suite-job.json` - `passed`, exit `0`, `292.405` s job, head `9c58d7b`,
   `git_dirty: false` - which is the head that carries this paragraph's parent commit. It includes
@@ -745,7 +743,7 @@ V-246.
 - **Full gate.** The declared `192` groups x `3` views x `3` splits = `1,728` v4 cases pass
   `corpus-valid` with `0` unsupported components, `0` floating cells and `0` defects. Receipt
   `runs/corpus-v4-audit-r25-job.json`: `passed`, bounded `corpus-valid` at clean head
-  `7fe9b52` (`526.687` s, `133,332,992` B peak); committed summary
+  `6772f3c` (`177.681` s, `131,121,152` B peak); committed summary
   `docs/corpus-v4-audit.json`.
 - **Render effects.** The audit now measures `24` renderer-derived dimensions: five filters,
   seven capture transforms/resample dimensions, seven piece styles and five ghost styles. All are
