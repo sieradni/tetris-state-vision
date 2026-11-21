@@ -188,7 +188,9 @@ def population_report(name, boards, excluded_rows=()):
     labels = [label for board in boards for label in board["labels"]]
     occupied = sum(1 for label in labels if label)
     tp, fp, fn = _pooled(boards, 0.0)
-    best, threshold = swept_best(boards)
+    # A population can have no scorable board at all once its exclusions are measured; then every
+    # cell metric is null rather than a vacuous sweep over nothing (V-229).
+    best, threshold = swept_best(boards) if boards else (None, None)
     per_board = _pooled(boards, None)
     by_client = {}
     for board in boards:
