@@ -17,7 +17,7 @@
   `scripts/reader_trial_read.py` computes the triad, per-client blocks and coverage curve from the
   run's checkpoint, refuses on identity disagreement, and resolves populations/budgets/report keys
   under `--plan` without torch.
-- **Pinned and green.** `tests/test_reader_trial_card.py` (20 tests) fails if a required section,
+- **Pinned and green.** `tests/test_reader_trial_card.py` (24 tests) fails if a required section,
   population, budget, report key, verdict or CLI flag leaves either the card or the code. The
   focused suite ran under the runner at clean head `bb5b76a`: `773` tests `OK`, exit `0`, `48.696`
   s, `545,984,512` B peak, receipt `runs/exp018-suite-job.json` `passed` with `git_dirty: false`.
@@ -56,13 +56,55 @@
   --run runs/exp018-fit --output runs/exp018-read.json
 ```
 
-- **State at this checkpoint:** no EXP-018 **trial** exists - there is no `runs/exp018-profile`,
-  `runs/exp018-fit` or `runs/exp018-read.json`, and no profile, fit or read receipt. The only
-  EXP-018-named artifacts are test runs that carry no trial number: `runs/exp018-suite-job.json`
-  (`passed`, clean head `bb5b76a`, the `773`-test `OK` cited above) and the earlier suite launch the
-  runner refused for a relative child path, archived under `runs/attempts/` with its log. The card's `Result` is filled from
-  `runs/exp018-read.json` in the pass that runs it, and that pass starts from a clean tree at or
-  after `bb5b76a`. Nothing is pushed.
+- **State at this checkpoint:** the EXP-018 **trial** ran and refused on its own gates; the
+  receipts are `runs/exp018-profile-job.json`, `runs/exp018-fit-job.json`,
+  `runs/exp018-read-job.json` and the report is `runs/exp018-read.json`, all at clean head
+  `e6a451b`. Superseded and stalled attempts are kept under `runs/attempts/` with notes. Nothing
+  is pushed.
+
+## EXP-018 ran to its gates and refused them (2026-11-21)
+
+- **Verdict: `refused`, no metric claimable.** The three pre-registered commands ran in order at clean
+  head `e6a451b` through `run_bounded.py`, and each receipt names `git_dirty: false`:
+
+  | stage | receipt | status | wall | peak commit |
+  |---|---|---|---|---|
+  | profile | `runs/exp018-profile-job.json` | `passed` | `147.881` s | `933,429,248` B |
+  | fit | `runs/exp018-fit-job.json` | `failed` (exit 2, `wall_partial` at `488/512`) | `1,842.387` s | `1,029,496,832` B |
+  | read | `runs/exp018-read-job.json` | `failed` (exit 2, the instrument's `refused` code) | `90.771` s | `633,872,384` B |
+
+  Report: `runs/exp018-read.json` (`decision.verdict: refused`, reasons `run_complete`,
+  `label_integrity`, `exclusion_budget`). Runner ceilings were respected in all three: `4,096` MiB
+  each, and `600` / `3,600` / `1,800` s.
+- **Gate status, all five declared.** `corpus_valid` **pass** (`docs/corpus-v4b-audit.json`:
+  `corpus-valid`, `population.admitted` true). `population_identity` **pass** (held-out clients
+  declared held out and disjoint from the training mix). `run_complete` **fail** - `wall_partial` at
+  `488` steps. `label_integrity` **fail** - `0` training and `5` held-out cases excluded.
+  `exclusion_budget` **fail** - `5/20` held-out boards, `25%` against the declared `10%`.
+- **Mechanism 1, the arm's own stop could not cover the arm.** Corpus `v4b` trains at `3.4`-`3.9`
+  s/step on this machine (`488` steps in `1,842` s, median per-step delta `3.52` s), where the card
+  priced `1.92`-`2.06` s/step from v3 runs (`runs/m22-stencil-*` and `runs/m3-occres2-control-r1`:
+  `64` steps, `101.5`-`106.8` s). An isolated forward/backward at `512x512` on one thread measures
+  `3.732` s (`runs/attempts/exp018-step-cost/benchmark.txt`), so the cost is the model on this
+  machine, not the v4 data path (`0.10` s/case). `512` steps therefore needs about `2,000` s against
+  the card's declared `1,800` s inner stop. The stop is pre-registered and pinned by a test, so it
+  was neither widened nor worked around (BUG_LOG V-232).
+- **Mechanism 2, the admitted population contains a client the instrument cannot label.**
+  `console_tiny_v4` renders a `3.2` px cell band, below the reader's own `10` px label floor, so all
+  five of its held-out boards carry zero known cells. The read counts them as measured exclusions
+  (`excluded_clients: ["console_tiny_v4"]`), which is honest, but this card's `label_integrity` gate
+  permits no exclusion at all and its `exclusion_budget` permits `10%` - the population and the
+  instrument disagree by construction, not by accident.
+- **What is not claimed.** No metric: under `refused` the triad is not claimable. The recorded
+  figures (held-out `f1_at_zero 0.63785` on `15` boards against the control's `0.086448` and the
+  all-empty baseline's `0.0`; training mix `0.606972` over `36` boards; `0` exact boards) are
+  diagnostics of a `488`-step reader and must not be quoted as transfer.
+- **Next.** A new card (this one is not edited) that (a) prices `512` steps from the `v4b`
+  measurement - about `2,000` s, so the inner stop and the runner ceiling must both be declared above
+  it - and (b) either removes the sub-resolution client from the read population or declares
+  exclusion as an expected, bounded outcome with a threshold that admits it. The training-mix figure
+  below the `0.70` bar at `488` steps is the second thing to price: a longer fit is the cheap next
+  lever, and the control gap says transfer is not the binding term yet.
 
 ## The admitted population passes its gate: PLAN Step 2 is unblocked (2026-11-20)
 

@@ -4666,3 +4666,37 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   `tests/test_reader_trial_card.py::WiringTests.test_the_v4_square_profile_is_exactly_the_declared_square`,
   which also pins that any other split or slot refuses the profile drawing.
 - Green run: the profile stage re-run at the fixing commit, then the fit's own admission check.
+
+## V-231 - CLOSED: the recorded profile command under-declared its own probe width
+
+- Symptom: the pre-registered fit refused its admission in `3.802` s with `source/config/input/CPU/memory
+  envelope differs from resource admission`, although the profile it named had run clean and `passed`.
+- Root cause: the handoff's profile command declared `--development-groups 3` while the fit runs `8`,
+  and `validate_admission` requires the profile's development probe to cover the probe the fit will run
+  (`summary["development_groups"] < development_groups`). A `3`-group profile cannot price an `8`-group
+  fit. Widening the probe then overran the same command's `--wall-seconds 60` stop (`wall_partial` at
+  step `1`), so the recorded inner stop was sized to the probe (`420` s), inside the card's declared
+  `600` s / `2`-item profile ceiling. The card was not touched.
+- Detection class: `resource-envelope` (admission wiring). Instrument: the admission's own
+  development-probe comparison plus the profile summary's `development_groups` and status; the card
+  still pins the fit's `--wall-seconds 1800`.
+- Green run: `runs/exp018-profile-job.json` at `2cdee48` - `passed`, `2` steps, `8` development groups,
+  `147.881` s, `933,429,248` B peak, `warm_optimizer_backward.input_pixels` `262144`.
+
+## V-232 - OPEN: the card's fit cost was priced on v3's step cost, not on this corpus's
+
+- Symptom: the declared `512`-step fit ended `wall_partial` at `488` steps in `1,842.387` s, failing the
+  card's `run_complete` gate and forcing EXP-018's `refused` verdict with no metric claimable.
+- Root cause: the card priced `1.92`-`2.06` s/step from v3 runs (`runs/m22-stencil-*`,
+  `runs/m3-occres2-control-r1`: `64` steps in `101.5`-`106.8` s, median per-step `1.36`-`1.44` s).
+  Corpus `v4b` measures `3.4`-`3.9` s/step under the same thread policy (`488` steps in `1,842` s,
+  median `3.52` s), so `512` steps needs about `2,000` s against the arm's declared `1,800` s inner
+  stop. The stop is part of the arm and pinned by a test, so it was neither widened nor worked around;
+  the runner's `3,600` s ceiling was never reached.
+- Detection class: `resource-envelope` (pricing). Instrument: per-step `elapsed_seconds` deltas from the
+  fit's own curve, plus an isolated one-thread forward/backward measurement recorded in
+  `runs/attempts/exp018-step-cost/benchmark.txt` (`3.732` s at `512x512`; the v4 data path is `0.10`
+  s/case, so the model on this machine is the cost).
+- Fix: a new card, not an edit to this one - it must price the arm from the `v4b` measurement and must
+  also settle the sub-resolution held-out client that fails `label_integrity` and `exclusion_budget`.
+  There is no green run for this class yet; it stays OPEN.

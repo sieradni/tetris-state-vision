@@ -1511,3 +1511,24 @@ population, one budget: no lever, no arm search, no architecture selection.*
   reading: the release gate is then out of reach for this architecture family at this corpus, and
   the coverage/abstention product in [PLAN.md](PLAN.md) section 6 becomes the deliverable, with the
   per-client blocks and the coverage curve as its denominator.
+
+**Result (2026-11-21, `refused`, no metric claimable).** The three declared commands ran in order at
+clean head `e6a451b`, each through `run_bounded.py`: the profile `passed` in `147.881` s at
+`933,429,248` B peak (`runs/exp018-profile-job.json`), the fit ended `wall_partial` in `1,842.387` s
+at `1,029,496,832` B peak with `488` of `512` steps (`runs/exp018-fit-job.json`), and the read ran in
+`90.771` s at `633,872,384` B peak (`runs/exp018-read-job.json`); every receipt names `git_dirty:
+false`. Three of the five declared gates fail, so the verdict is `refused` and no metric is
+claimable. `run_complete` false: `wall_partial` at `488` steps, because corpus `v4b` measures
+`3.4`-`3.9` s/step on this machine where the card priced v3's `1.92`-`2.06`, so the arm's own
+`--wall-seconds 1800` cannot cover `512` steps (the runner's `3,600` s ceiling was never reached).
+`label_integrity` false: `5` held-out cases excluded, all of `console_tiny_v4`, whose `3.2` px cells
+sit below the reader's `10` px label floor and therefore carry no known cell. `exclusion_budget`
+false: `5/20`, i.e. `25%` of the held-out population. `corpus_valid`
+(`docs/corpus-v4b-audit.json` reports `corpus-valid`) and `population_identity` (every held-out case
+is declared held out and disjoint from the training mix's clients) pass. For the record, and not as
+a claim: on the `15` scorable held-out boards the arm reached `f1_at_zero 0.63785` against the
+untrained control's `0.086448` on the same boards and the all-empty baseline's `0.0`, with
+training-mix `0.606972` over `36` boards. The refusal is a cost and instrument finding rather than a
+reading of the architecture: the next card must price `512` steps from the `v4b` measurement (about
+`2,000` s) and must state what a sub-resolution held-out client means for `label_integrity` and
+`exclusion_budget`. No section above was edited.
