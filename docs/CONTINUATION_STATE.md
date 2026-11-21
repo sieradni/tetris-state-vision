@@ -11,6 +11,31 @@
   `1,728` cases). V-245 is closed with that receipt as its named green run.
 - **Local only.** Six commits; nothing pushed, deployed or published, and no run evidence deleted.
 
+## EXP-032 to EXP-034: the learned canonicalizer did not land (2026-11-21)
+
+**State at this checkpoint:** three pre-registered student cards ran against the same frozen
+checkpoint, all `student-fails`; the deterministic stage remains the standing lattice read at
+`0.847703`; the ordering is retargeted to structured decoding. Narrative:
+[docs/EXP032_STUDENT.md](EXP032_STUDENT.md); aggregates `docs/evidence/exp032-student/result.json`,
+`docs/evidence/exp033-student/result.json`, `docs/evidence/exp034-student/result.json`; records V-247,
+V-248 and V-249.
+
+- **The three cards.** EXP-032 (absolute basis, global pool) `0.268507` at `14.456060` cells - a
+  diverged fit, kept as an instrument defect. EXP-033 (spatial head, median prior, `lr 8e-4`) `0.267003`
+  at `14.478812`, refused by its own declared `fit_converged` gate. EXP-034 (a correction to the
+  reader's own basis, zero-initialised) `0.373851` at `12.860572`, also unconverged.
+- **Why.** The three fits share one floor, so the instrument was pointed at its supervision: the
+  deterministic stage is `1.324`, `2.221`, `0.144`, `7.097`, `10.921` and `5.350` cells from the true
+  lattice on six sampled training drawings, against `1.695097` on the held-out boards. Distillation
+  learned the teacher's error (V-249, OPEN).
+- **What did not change.** EXP-029's `+0.242128`, EXP-030's `+0.190937`, EXP-031's `stage-confirmed`
+  and the standing read `0.847703` all stand; nothing was re-scored and V-244 stays open as the
+  historical bad-gate record. The `0.051191` residual to the oracle is still unclaimed.
+- **Ordering.** Structured decoding is now the ranked mechanism, then a canonicalizer with a
+  mix-validated teacher, then coverage (DIRECTION addendum, second, `2026-11-21`).
+- **Open.** V-249 (teacher invalid off its validating population); no student variant may be
+  pre-registered without a per-client mix error table first.
+
 ## EXP-031: the wrong-convention control confirms the stage (2026-11-21)
 
 **State at this checkpoint:** EXP-031 pre-registered at `9749898` (card, `TRIALS["EXP-031"]`,

@@ -4984,3 +4984,62 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   canonicalizer, whose bar is the `0.051191` residual to the oracle. EXP-030 is **not** re-scored and
   keeps `stage-fails`; V-244 stays open as the record of the defective gate. AGENTS.md gains a fifth
   lattice clause: a lattice claim carries a wrong-convention control, never a distance threshold.
+
+## V-247 - CLOSED: the student's global average pool threw away the position it had to predict
+
+- Symptom: EXP-032's fit started at `46.933238` cells and oscillated between `18` and `29` for all
+  fourteen epochs; its student arm read `0.268507` at `14.456060` cells, worse than the swapped-basis
+  control arm of EXP-031 (`0.521607`), so the number described a broken optimisation rather than a
+  mechanism.
+- Root cause: two design faults, both in the instrument. The head pooled the trunk with
+  `AdaptiveAvgPool2d(1)`, which averages away exactly the spatial information a basis is made of, and
+  the prior was one sample's basis while `lr 3e-3` was large enough to oscillate on it.
+- Detection class: `instrument-design` (a mechanism claim measured through an estimator that cannot
+  represent the target).
+- Instrument: the recorded `loss_curve` in the card's own journal, which the report carries beside the
+  score; a curve that never approaches the teacher refutes the fit before the F1 is read.
+- Fix: a new card, not an edit - EXP-033 declares a spatial head (`4x8` pooled layout), the median
+  prior over training labels and `lr 8e-4`, plus an optimisation gate on the training drawings.
+- Green run: EXP-032's receipt `runs/exp032-read-job.json` `passed` at clean head `522362c`,
+  preserved unmodified with `docs/evidence/exp032-student/result.json`.
+
+## V-248 - CLOSED: the second diagnosis (resolution) was wrong, and the third card said so
+
+- Symptom: EXP-033, with the spatial head and the median prior, still stalled (`48.733777 -> 19.117078`
+  against a declared `0.75` ceiling), and its `student-fails` was decided by `gate_failed` on
+  `fit_converged` - the gate doing exactly the job it was declared for.
+- Root cause of the *claim*: the working diagnosis was sub-pixel placement - that an absolute basis
+  regressed from `96x192` cannot place a corner finely enough. EXP-034 tested it by regressing a
+  correction to the reader's own basis with a zero-initialised last layer, and stalled at the same
+  floor (`64.051218 -> 18.773670`). The diagnosis was therefore refuted by the card written to test it,
+  which is what a diagnosis is for.
+- Detection class: `diagnosis-refuted` (a stated cause that the decisive instrument does not support).
+- Instrument: the correction arm itself - if resolution had been the limit, an easy correction from an
+  already-`2.989956`-cell start would have converged.
+- Fix: no code change is claimed as a repair; the refutation is recorded, and V-249 names the cause the
+  three fits actually share.
+- Green run: EXP-034's receipt `runs/exp034-read-r2-job.json` `passed` at clean head `8c53303`, with
+  `docs/evidence/exp034-student/result.json` committed.
+
+## V-249 - OPEN: the deterministic teacher is wrong on the training mix, so distillation learns its error
+
+- Symptom: three student designs - absolute with a global pool, absolute with a spatial head, and a
+  correction from the reader's own basis - all stall at a `~19`-cell training loss that no declared
+  learning rate or head can move, while the same teacher measures `1.695097` cells on the fifteen
+  held-out boards.
+- Root cause: the teacher was validated on the *development* population only. On the training mix the
+  deterministic stage's basis sits `1.324`, `2.221`, `0.144`, `7.097`, `10.921` and `5.350` cells from
+  the true lattice on six sampled drawings. A student trained on that mix is supervised toward a basis
+  that is wrong by up to eleven cells on a third of its drawings, so the loss floor is the teacher's
+  error and the student reproduces it. The stage is a valid instrument where it was measured
+  (EXP-030/EXP-031) and an invalid teacher where it was not.
+- Detection class: `teacher-validity` (supervision reused outside the population that validated it).
+- Instrument: a per-client teacher-error table on the mix, measured against `targets_for`'s lattice on
+  the same drawings a student would train on - the table above, reproducible with
+  `reader_student_read.teacher_basis` and `reader_lattice_read.cell_displacement`.
+- Fix: none claimed this session. The canonicalizer item is unlanded and the ordering moves to
+  structured decoding (DIRECTION addendum `2026-11-21`, second). A future student card must
+  pre-register a mix-validated teacher or supervision that is not the stage, and must state the
+  teacher's error per training client before the fit.
+- Green run: `runs/exp034-read-r2-job.json` `passed`; the three cards' receipts are committed with
+  their aggregates. **This entry stays OPEN** because no mechanism has yet beaten the standing read.

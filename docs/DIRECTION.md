@@ -295,3 +295,20 @@ decoding's problem. Coverage still waits on one of them landing.
 The lesson to carry: `0.02` was never the interesting number - the absence of a control was. A
 mechanism claim now costs one extra arm and about `15` s, which is cheap enough that no future card
 may skip it.
+
+## Addendum (2026-11-21, second): the canonicalizer is unlanded, and structured decoding moves up
+
+EXP-032, EXP-033 and EXP-034 all returned `student-fails` (student arms `0.268507`, `0.267003`,
+`0.373851` at `14.456060`, `14.478812`, `12.860572` cells). The third card tested the second card's
+diagnosis and refuted it, which forced the measurement that explains all three: **the deterministic
+teacher is wrong on the training mix** - `1.324` to `10.921` cells from the true lattice on six sampled
+training drawings, against `1.695097` on the held-out boards it was validated on (V-247, V-248, V-249).
+A student of that stage cannot be better than its teacher on the population it trains on.
+
+**Order retargeted: structured decoding, then a canonicalizer with a mix-validated teacher, then
+coverage.** Structured decoding's case never depended on a learned lattice - at `6.3%` per-cell error
+even the granted lattice yields `0` exact boards of `15` - so it is now the only ranked mechanism with
+an untouched argument. The canonicalizer is not abandoned but demoted, and its next card must show a
+per-client teacher-error table on the mix before it fits anything. **The standing lattice read remains
+the deterministic stage at `0.847703`**, and the `0.051191` residual to the oracle stays unclaimed:
+nothing measured this session closed any of it.

@@ -1,0 +1,470 @@
+{
+  "arithmetic": {
+    "oracle": {
+      "cases": 15,
+      "exact_boards": 0,
+      "labelled_cells_per_board": 200.0,
+      "per_cell_error": 0.042667
+    },
+    "own": {
+      "cases": 15,
+      "exact_boards": 0,
+      "labelled_cells_per_board": 200.0,
+      "per_cell_error": 0.138667
+    },
+    "rule": "board-exact needs (1-per_cell_error)**labelled_cells_per_board"
+  },
+  "catalogue": {
+    "files": 61,
+    "sha256": "2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa"
+  },
+  "checkpoint": "runs\\exp026-fit\\checkpoint",
+  "conditions": {
+    "oracle": {
+      "board_exact_rate": 0.0,
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.864078,
+          "f1_label_free_per_board": 0.675422,
+          "false_negative": 2,
+          "false_positive": 54,
+          "known_cells": 1000,
+          "true_positive": 178
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.884161,
+          "f1_label_free_per_board": 0.678571,
+          "false_negative": 3,
+          "false_positive": 46,
+          "known_cells": 1000,
+          "true_positive": 187
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.946636,
+          "f1_label_free_per_board": 0.719178,
+          "false_negative": 6,
+          "false_positive": 17,
+          "known_cells": 1000,
+          "true_positive": 204
+        }
+      },
+      "cases": 15,
+      "clients": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "exact_boards": 0,
+      "excluded": 0,
+      "excluded_cases": [],
+      "excluded_clients": [],
+      "f1_all_empty_baseline": 0.0,
+      "f1_at_zero": 0.898894,
+      "f1_best_swept": 0.935875,
+      "f1_label_free_per_board": 0.691711,
+      "false_negative": 11,
+      "false_positive": 117,
+      "known_cells": 3000,
+      "occupied_cells": 580,
+      "population": "oracle",
+      "prevalence": 0.193333,
+      "swept_threshold": 1.0,
+      "true_positive": 569
+    },
+    "own": {
+      "board_exact_rate": 0.0,
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.631579,
+          "f1_label_free_per_board": 0.566553,
+          "false_negative": 66,
+          "false_positive": 67,
+          "known_cells": 1000,
+          "true_positive": 114
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.734597,
+          "f1_label_free_per_board": 0.640411,
+          "false_negative": 35,
+          "false_positive": 77,
+          "known_cells": 1000,
+          "true_positive": 155
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.601399,
+          "f1_label_free_per_board": 0.603648,
+          "false_negative": 81,
+          "false_positive": 90,
+          "known_cells": 1000,
+          "true_positive": 129
+        }
+      },
+      "cases": 15,
+      "clients": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "exact_boards": 0,
+      "excluded": 0,
+      "excluded_cases": [],
+      "excluded_clients": [],
+      "f1_all_empty_baseline": 0.0,
+      "f1_at_zero": 0.656766,
+      "f1_best_swept": 0.686109,
+      "f1_label_free_per_board": 0.603497,
+      "false_negative": 182,
+      "false_positive": 234,
+      "known_cells": 3000,
+      "occupied_cells": 580,
+      "population": "own",
+      "prevalence": 0.193333,
+      "swept_threshold": -0.55,
+      "true_positive": 398
+    },
+    "stage": {
+      "board_exact_rate": 0.0,
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.791045,
+          "f1_label_free_per_board": 0.660342,
+          "false_negative": 21,
+          "false_positive": 63,
+          "known_cells": 1000,
+          "true_positive": 159
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.869159,
+          "f1_label_free_per_board": 0.66087,
+          "false_negative": 4,
+          "false_positive": 52,
+          "known_cells": 1000,
+          "true_positive": 186
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.880779,
+          "f1_label_free_per_board": 0.63754,
+          "false_negative": 29,
+          "false_positive": 20,
+          "known_cells": 1000,
+          "true_positive": 181
+        }
+      },
+      "cases": 15,
+      "clients": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "exact_boards": 0,
+      "excluded": 0,
+      "excluded_cases": [],
+      "excluded_clients": [],
+      "f1_all_empty_baseline": 0.0,
+      "f1_at_zero": 0.847703,
+      "f1_best_swept": 0.858175,
+      "f1_label_free_per_board": 0.652326,
+      "false_negative": 54,
+      "false_positive": 135,
+      "known_cells": 3000,
+      "occupied_cells": 580,
+      "population": "stage",
+      "prevalence": 0.193333,
+      "swept_threshold": 1.0,
+      "true_positive": 526
+    },
+    "student": {
+      "board_exact_rate": 0.0,
+      "by_client": {
+        "console_tv_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.335,
+          "f1_label_free_per_board": 0.407599,
+          "false_negative": 113,
+          "false_positive": 153,
+          "known_cells": 1000,
+          "true_positive": 67
+        },
+        "mobile_dark_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.425993,
+          "f1_label_free_per_board": 0.569966,
+          "false_negative": 131,
+          "false_positive": 28,
+          "known_cells": 1000,
+          "true_positive": 59
+        },
+        "mobile_light_v4": {
+          "board_exact_rate": 0.0,
+          "cases": 5,
+          "f1_at_zero": 0.377483,
+          "f1_label_free_per_board": 0.569536,
+          "false_negative": 153,
+          "false_positive": 35,
+          "known_cells": 1000,
+          "true_positive": 57
+        }
+      },
+      "cases": 15,
+      "clients": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "exact_boards": 0,
+      "excluded": 0,
+      "excluded_cases": [],
+      "excluded_clients": [],
+      "f1_all_empty_baseline": 0.0,
+      "f1_at_zero": 0.373851,
+      "f1_best_swept": 0.467938,
+      "f1_label_free_per_board": 0.516676,
+      "false_negative": 397,
+      "false_positive": 216,
+      "known_cells": 3000,
+      "occupied_cells": 580,
+      "population": "student",
+      "prevalence": 0.193333,
+      "swept_threshold": -1.0,
+      "true_positive": 183
+    }
+  },
+  "decision": {
+    "closes_fraction": -9.256549,
+    "delta_vs_stage": -0.473852,
+    "floor": 0.02,
+    "gates_green": false,
+    "reasons": [
+      "below_floor",
+      "gate_failed"
+    ],
+    "rule": "held-out stage 0.847703 -> student 0.373851 is -0.473852: at or above the 0.02 floor the learned student replaces the deterministic stage as the standing lattice read and the next mechanism's bar becomes its own score; below it the stage stays the standing read at 0.847703 and the ranking is re-derived from this receipt",
+    "verdict": "student-fails"
+  },
+  "delta": {
+    "oracle_over_own": 0.242128,
+    "residual": 0.051191,
+    "stage_over_own": 0.190937,
+    "student_over_own": -0.282915,
+    "student_over_stage": -0.473852
+  },
+  "displacement": {
+    "oracle": 0.0,
+    "own": 2.989956,
+    "stage": 1.695097,
+    "student": 12.860572
+  },
+  "gates": {
+    "corpus_valid": {
+      "detail": "corpus-v4b-audit.json: corpus-valid",
+      "passed": true
+    },
+    "fit_converged": {
+      "detail": "optimisation check on the training drawings it was fitted to, not a transfer belief: final training distance 18.77367 cells against the declared 0.75",
+      "passed": false
+    },
+    "label_integrity": {
+      "detail": "0 boards excluded",
+      "passed": true
+    },
+    "oracle_identity": {
+      "detail": "oracle held-out 0.898894 against 0.898894",
+      "passed": true
+    },
+    "own_identity": {
+      "detail": "own held-out 0.656766 against 0.656766",
+      "passed": true
+    },
+    "population_identity": {
+      "detail": "15 held-out boards over ['console_tv_v4', 'mobile_dark_v4', 'mobile_light_v4']",
+      "passed": true
+    },
+    "run_complete": {
+      "detail": "source complete at 1024 steps; 24 of 24 epochs, 768 steps",
+      "passed": true
+    },
+    "stage_identity": {
+      "detail": "stage held-out 0.847703 against 0.847703",
+      "passed": true
+    },
+    "student_scored": {
+      "detail": "15 boards scored at the student's basis, mean displacement 12.860572 cells",
+      "passed": true
+    },
+    "teacher_only": {
+      "detail": "504 drawings from 20 training clients ['access_hc_v4', 'access_large_v4', 'access_mono_v4', 'arcade_cga_v4', 'arcade_neon_v4', 'arcade_tile_v4', 'battle_v4', 'custom_glass_v4', 'custom_tile_v4', 'handheld_dmg_v4', 'handheld_light_v4', 'handheld_pocket_v4', 'minimal_dark_v4', 'minimal_light_v4', 'minimal_pixel_v4', 'web_clean_v4', 'web_flat_v4', 'web_glass_v4', 'web_grid_v4', 'web_sticker_v4']; held-out clients ['console_tv_v4', 'mobile_dark_v4', 'mobile_light_v4'] absent",
+      "passed": true
+    }
+  },
+  "identity": {
+    "architecture": "accuracy",
+    "corpus": "stream-v1",
+    "run": "runs/exp026-fit",
+    "status": "complete",
+    "steps": 1024,
+    "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+  },
+  "limitations": [
+    "Synthetic generators only: a student score is label integrity and geometry transfer between generated clients, not real-screenshot accuracy.",
+    "One checkpoint, one seed, one raster per held-out board and one training seed; the student is a single 504-drawing fit, so a loss is evidence about this budget, not about learned canonicalization as a family.",
+    "The teacher is the deterministic stage, so the student inherits its conventions: a student that matches it cannot exceed it, and the ceiling of this design is the teacher's own transfer error plus what a learned prior can add.",
+    "The oracle arm is a ceiling carried for comparison and never enters the rule."
+  ],
+  "populations": {
+    "excluded": 0,
+    "heldout": 15,
+    "heldout_clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ]
+  },
+  "question": "does a correction to the reader's own basis fit its teacher where an absolute regression did not",
+  "reading": {
+    "closes_fraction_of_residual": -9.256549,
+    "stage_over_own": 0.190937,
+    "standing_read": 0.847703,
+    "student_over_stage": -0.473852,
+    "verdict_meaning": "student-fails with fit_converged false: the correction design did not converge either (64.051218 -> 18.773670 against the declared 0.75 ceiling), so its 0.373851 is not evidence about learned canonicalization. Together with EXP-032 and EXP-033 it forced the measurement that explains all three (V-249): the teacher's own error on the training mix."
+  },
+  "receipts": {
+    "read": {
+      "elapsed_seconds": 399.933,
+      "exit_code": 0,
+      "git_dirty": false,
+      "git_head": "8c533032ca067cdd89c7d00e19b1da3af86e5db3",
+      "path": "runs/exp034-read-r2-job.json",
+      "peak_job_commit_bytes": 2568110080,
+      "status": "passed",
+      "wall_seconds": 1800.0,
+      "work_items": 1
+    },
+    "read_attempt": {
+      "elapsed_seconds": 0.309,
+      "exit_code": 1,
+      "git_dirty": false,
+      "git_head": "5874dfbda0d8951094c91fc02aeee5c5d11ea16b",
+      "path": "runs/exp034-read-job.json",
+      "peak_job_commit_bytes": 34533376,
+      "status": "failed",
+      "wall_seconds": 1800.0,
+      "work_items": 1
+    }
+  },
+  "reproduce": "scripts/reader_student_read.py --trial EXP-034 under scripts/run_bounded.py with --memory-mib 6144 --wall-seconds 1800 --work-items 1 --threads 1",
+  "source_read": {
+    "oracle_f1": 0.898894,
+    "own_f1": 0.656766,
+    "path": "runs/exp034-read.json",
+    "residual": 0.051191,
+    "stage_f1": 0.847703
+  },
+  "status": "scored",
+  "student": {
+    "batch": 16,
+    "drawn_at_seconds": 350.139,
+    "draws": 504,
+    "epochs": 24,
+    "final_loss": 18.77367,
+    "head": "spatial",
+    "loss": "mean per-cell basis distance in target cells",
+    "loss_curve": [
+      64.051218,
+      43.096951,
+      34.298537,
+      26.203057,
+      21.026807,
+      21.85347,
+      19.571718,
+      26.638838,
+      19.478812,
+      19.957133,
+      18.36704,
+      19.955942,
+      19.331359,
+      18.768299,
+      19.94912,
+      18.888021,
+      32.244651,
+      27.28462,
+      23.424051,
+      19.91927,
+      26.225505,
+      20.05151,
+      22.663245,
+      18.77367
+    ],
+    "lr": 0.001,
+    "mode": "correction",
+    "prior": "median",
+    "render_seeds": [
+      0,
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88,
+      99,
+      110,
+      121,
+      132,
+      143
+    ],
+    "resolution": [
+      96,
+      192
+    ],
+    "steps": 768,
+    "teacher": "box_search.detect_box + column_consensus.anchor_lattice",
+    "trained_at_seconds": 369.453,
+    "trained_clients": [
+      "access_hc_v4",
+      "access_large_v4",
+      "access_mono_v4",
+      "arcade_cga_v4",
+      "arcade_neon_v4",
+      "arcade_tile_v4",
+      "battle_v4",
+      "custom_glass_v4",
+      "custom_tile_v4",
+      "handheld_dmg_v4",
+      "handheld_light_v4",
+      "handheld_pocket_v4",
+      "minimal_dark_v4",
+      "minimal_light_v4",
+      "minimal_pixel_v4",
+      "web_clean_v4",
+      "web_flat_v4",
+      "web_glass_v4",
+      "web_grid_v4",
+      "web_sticker_v4"
+    ],
+    "training_rows": 36,
+    "weights": "runs\\exp034-student\\weights.pt",
+    "weights_sha256": "eb13622c0b5d31f61a14b1a1f980d2e202e7a59ff1361fc6355e63ea710f06ef"
+  },
+  "trial": "EXP-034"
+}

@@ -144,3 +144,49 @@ class ShapeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResultTests(unittest.TestCase):
+    """The three committed aggregates hold the receipted numbers, not a retelling of them."""
+
+    def load(self, name):
+        return json.loads((ROOT/f"docs/evidence/{name}-student/result.json").read_text(
+            encoding="utf-8"))
+
+    def test_all_three_student_cards_returned_student_fails(self):
+        for name, f1, cells in (("exp032", 0.268507, 14.456060),
+                                ("exp033", 0.267003, 14.478812),
+                                ("exp034", 0.373851, 12.860572)):
+            body = self.load(name)
+            self.assertEqual(body["decision"]["verdict"], "student-fails", name)
+            self.assertAlmostEqual(body["conditions"]["student"]["f1_at_zero"], f1, places=6, msg=name)
+            self.assertAlmostEqual(body["displacement"]["student"], cells, places=6, msg=name)
+            self.assertAlmostEqual(body["conditions"]["stage"]["f1_at_zero"], 0.847703, places=6)
+            self.assertAlmostEqual(body["conditions"]["own"]["f1_at_zero"], 0.656766, places=6)
+            self.assertAlmostEqual(body["conditions"]["oracle"]["f1_at_zero"], 0.898894, places=6)
+            self.assertEqual(body["receipts"]["read"]["status"], "passed")
+
+    def test_the_two_repaired_cards_refused_their_own_fit(self):
+        for name in ("exp033", "exp034"):
+            body = self.load(name)
+            self.assertFalse(body["gates"]["fit_converged"]["passed"], name)
+            self.assertIn("gate_failed", body["decision"]["reasons"], name)
+
+
+class DurableStudentFindingTests(unittest.TestCase):
+    """A future session cannot lose the finding, or the reason for it."""
+
+    def test_the_teacher_invalidity_is_written_where_it_is_read_first(self):
+        for name, fragments in {
+            "docs/EXP032_STUDENT.md": ("`0.268507`", "`0.373851`", "`10.921`", "`1.695097`",
+                                       "`0.051191`", "teacher"),
+            "docs/DIRECTION.md": ("structured decoding, then a canonicalizer", "`10.921`",
+                                  "`0.847703`", "unlanded"),
+            "docs/PLAN.md": ("Unlanded 2026-11-21 (EXP-032/033/034)", "`10.921`", "`0.847703`"),
+            "docs/CONTINUATION_STATE.md": ("EXP-032 to EXP-034", "`0.268507`", "`0.373851`",
+                                           "V-249"),
+            "docs/BUG_LOG.md": ("V-247", "V-248", "V-249", "`10.921`"),
+        }.items():
+            text = (ROOT/name).read_text(encoding="utf-8")
+            for fragment in fragments:
+                self.assertIn(fragment, text, f"{name} lost {fragment!r}")
