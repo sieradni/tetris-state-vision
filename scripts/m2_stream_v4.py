@@ -8,6 +8,7 @@ across training, development and audit; the *clients* are additionally split by 
 
 from dataclasses import dataclass, replace
 import hashlib
+import json
 import random
 import struct
 from collections import Counter
@@ -183,7 +184,7 @@ def _effect_variant(client, group_index, view, split, space="v4"):
 
 
 def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, space="v4",
-                   profile_square=False, square_side=512):
+                   profile_square=False, square_side=512, ink_pool=None):
     """One case: a seed plus a deterministic pipeline.
 
     ``space="v4"`` is the committed baseline (4,096-group block space, 14/3/3 clients) and keeps
@@ -202,6 +203,9 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
     validate_policy(holdout_policy)
     if type(seed) is not int or not 0 <= seed <= 2**31 - 1:
         raise ValueError("finite seed required")
+    if ink_pool is not None and (space != "v4b" or type(ink_pool) is not dict
+                                 or set(ink_pool) != {"pieces", "garbage", "sha256"}):
+        raise ValueError("ink randomization needs the admitted pool and the v4b space")
     if type(profile_square) is not bool or type(square_side) is not int or not 64 <= square_side <= 1536:
         raise ValueError("explicit square resource profile and side64..1536 required")
     # v4 uses the declared structural policy.  The split-local group indexes the client pool and
@@ -215,6 +219,16 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
     if space == "v4b":
         draw = _appearance_draw(seed, group_index, view, client)
         client = replace(client, **{key: draw[key] for key in _APPEARANCE_FIELDS})
+    ink = None
+    if ink_pool is not None:
+        # EXP-024's declared axis: the inks come from the admitted pool, not the client, and the
+        # record's appearance draw is rewritten so the recipe describes the pixels that exist.
+        pieces, garbage = _ink_draw(seed, group_index, view, ink_pool)
+        client = replace(client, palette_pieces=pieces, palette_garbage=garbage)
+        draw["palette_pieces"] = pieces
+        draw["palette_garbage"] = garbage
+        ink = {"pieces": list(pieces), "garbage": garbage,
+               "pool_sha256": ink_pool["sha256"]}
     archetype = _archetype(split, index, view)
     base_world_seed = scene_seed * 3 + view + len(archetype)
     world, world_seed, world_attempt = _simulate_supported(
@@ -245,6 +259,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         "client": client.name, "client_family": client.family, "held_out": client.held_out,
         "ui": client.ui, "archetype": archetype, "queue_length": client.queue_count,
         "effect_variant": effect_variant,
+        "ink_draw": ink,
         "appearance_draw": (None if draw is None else {
             key: (list(draw[key]) if isinstance(draw[key], tuple) else draw[key])
             for key in _APPEARANCE_FIELDS}),
@@ -267,6 +282,39 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
                    "no human annotation."),
     }
     return type("V4Case", (), {"frame": Frame(image, state, rendered.meta), "record": record})()
+
+
+INK_SALT = 1_598_732_974
+INK_PIECES = 7
+
+
+def admitted_ink_pool():
+    """Every exact ink colour the admitted population can draw, sorted and digested.
+
+    EXP-024's generator axis: a drawing's seven piece inks and its garbage ink are drawn from this
+    pool instead of the drawing client's own palette, so the read cannot key occupancy on a client's
+    colours.  The pool is every ``palette_v4`` piece and garbage colour of ``ALL_CLIENTS_V4B`` -
+    which already includes the per-drawing jitter overrides - so membership is exact and the digest
+    travels in the recipe.
+    """
+    from tetris_vision.clients_v4 import ALL_CLIENTS_V4B
+
+    pieces, garbage = set(), set()
+    for client in ALL_CLIENTS_V4B:
+        palette = palette_v4(client)
+        pieces.update(palette["pieces"])
+        garbage.add(palette["garbage"])
+    payload = {"pieces": sorted(pieces), "garbage": sorted(garbage)}
+    payload["sha256"] = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return payload
+
+
+def _ink_draw(seed, group_index, view, pool):
+    """One declared ink draw: seven distinct piece inks and one garbage ink, seeded by the slot."""
+    rng = random.Random((seed * 2_654_435_761) ^ (group_index * 40_503_271)
+                        ^ (view * 1_000_003) ^ INK_SALT)
+    return tuple(rng.sample(pool["pieces"], INK_PIECES)), rng.choice(pool["garbage"])
 
 
 EVAL_SEED = 20261119

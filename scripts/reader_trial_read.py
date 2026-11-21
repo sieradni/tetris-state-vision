@@ -171,6 +171,25 @@ TRIALS = {
                               "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2,
                               "threads": 1},
                  }},
+    # EXP-024 is the first arm that can *transfer* rather than demonstrate: EXP-023 showed the
+    # deficit is appearance, so this arm removes the client's own inks from training and reads the
+    # untouched `15` boards.  Retention is a deciding gate here, not a reported side number: `pass`
+    # needs the held-out population *and* the mix at or above `0.70`.  The generator axis is declared
+    # as `v4r` (the v4b space and training split with seven piece inks and one garbage ink drawn per
+    # drawing from the whole admitted pool), and `appearance_identity` proves from the ledger that the
+    # axis was exercised and that only admitted training clients were trained.
+    "EXP-024": {"steps": 256, "fit_internal_wall": 1300,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "retention",
+                "appearance": {"corpus": "v4r", "pool": "ALL_CLIENTS_V4B",
+                               "piece_inks": 7, "min_randomized_fraction": 0.5},
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2,
+                                "threads": 1},
+                    "fit": {"memory_mib": 4096, "wall_seconds": 1600, "work_items": 256,
+                            "threads": 1},
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200,
+                             "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
@@ -284,7 +303,8 @@ def plan(seed=20261026, trial=TRIAL):
         "fit": {"steps": declared["steps"],
                 "internal_wall_seconds": declared["fit_internal_wall"],
                 "model": "accuracy",
-                "corpus": TRIALS[trial].get("adaptation", {}).get("corpus", SPACE),
+                "corpus": (TRIALS[trial].get("appearance", {}).get("corpus")
+                           or TRIALS[trial].get("adaptation", {}).get("corpus", SPACE)),
                 "capture_max_side": MAX_SIDE,
                 "evaluate_every": 128, "development_groups": 8, "threads": 1},
         "populations": {"training": len(train), "heldout": len(heldout),
@@ -298,6 +318,7 @@ def plan(seed=20261026, trial=TRIAL):
         "verdict_rule": declared.get("verdict_rule", "transfer"),
         "retention_floor": RETENTION_FLOOR,
         "adaptation": declared.get("adaptation"),
+        "appearance": declared.get("appearance"),
         "report_keys": list(REPORT_KEYS), "population_keys": list(POPULATION_KEYS),
         "corpus_summary": str(CORPUS_SUMMARY.relative_to(ROOT)),
     }
@@ -391,6 +412,61 @@ def adaptation_gate(run, summary, trial, heldout_boards):
                        f"read boards trained on {len(trained_hashes & read_hashes)}")}
 
 
+def appearance_gate(run, summary, trial):
+    """The declared generator axis, checked against the run's own ledger.
+
+    The claim EXP-024 makes is that the reader trained on drawings whose inks came from the whole
+    admitted pool and not from the drawing client.  That is verified here, not trusted: every row
+    carries an ``ink_draw`` with the pool's digest, every colour is a member of the live pool, at
+    least the declared fraction of drawings differ from their client's own palette, the axis is
+    exercised with more than one palette, and the trained clients are exactly the training split's
+    (so no held-out client and no development drawing is in the stream).
+    """
+    declared = TRIALS[trial].get("appearance")
+    if declared is None:
+        return None
+    from m2_stream_v4 import admitted_ink_pool
+    from tetris_vision.clients_v4 import CLIENTS_BY_NAME_V4B, TRAIN_CLIENTS_V4B, DEV_CLIENTS_V4B, palette_v4
+
+    pool = admitted_ink_pool()
+    piece_set, garbage_set = set(pool["pieces"]), set(pool["garbage"])
+    rows = [json.loads(line) for line in
+            (Path(run)/"training.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    trained_clients = sorted({row.get("client") for row in rows})
+    expected_clients = sorted({client.name for client in TRAIN_CLIENTS_V4B})
+    heldout_names = {client.name for client in DEV_CLIENTS_V4B}
+    draws, members, differing = [], True, 0
+    for row in rows:
+        ink = row.get("ink_draw") or {}
+        pieces, garbage = ink.get("pieces"), ink.get("garbage")
+        if ink.get("pool_sha256") != pool["sha256"] or type(pieces) is not list:
+            members = False
+            continue
+        if not (set(pieces) <= piece_set and garbage in garbage_set):
+            members = False
+        draws.append(tuple(pieces))
+        own = palette_v4(CLIENTS_BY_NAME_V4B[row["client"]])["pieces"]
+        if tuple(pieces) != tuple(own):
+            differing += 1
+    fraction = differing/len(rows) if rows else 0.0
+    arguments = summary.get("arguments", {})
+    contract = summary.get("recovery_contract", {})
+    checks = {
+        "corpus": arguments.get("corpus") == declared["corpus"]
+                  and contract.get("corpus") == declared["corpus"],
+        "pool_membership": bool(rows) and members,
+        "axis_exercised": len(set(draws)) > 1
+                          and fraction >= declared["min_randomized_fraction"],
+        "trained_clients": trained_clients == expected_clients,
+        "heldout_absent": not (set(trained_clients) & heldout_names),
+        "step_budget": summary.get("steps") == TRIALS[trial]["steps"],
+    }
+    return {"passed": all(checks.values()), "checks": checks,
+            "detail": (f"corpus {arguments.get('corpus')}; {len(rows)} drawings; "
+                       f"{len(set(draws))} distinct ink palettes; "
+                       f"randomized fraction {round(fraction, 4)}")}
+
+
 def population_report(name, boards, excluded_rows=()):
     """One population's declared block; every key is computed here, none is copied.
 
@@ -459,6 +535,26 @@ def decide(train, heldout, gates, trial=TRIAL):
     if failed:
         return {"verdict": "refused", "reasons": failed,
                 "rule": "a correctness or coverage gate failed, so no metric is claimable"}
+    if TRIALS[trial].get("verdict_rule") == "retention":
+        mix, held = train["f1_at_zero"], heldout["f1_at_zero"]
+        mix_ok = mix is not None and mix >= CELL_BAR
+        held_ok = held is not None and held >= CELL_BAR
+        detail = (f"mix {mix} and held-out {held} against {CELL_BAR}")
+        if mix_ok and held_ok:
+            return {"verdict": "pass", "reasons": [],
+                    "rule": f"{detail}: both populations hold the bar"}
+        if mix_ok:
+            return {"verdict": "fit-only", "reasons": ["heldout_below_bar"],
+                    "rule": (f"{detail}: randomization kept the mix and did not transfer, so this "
+                             f"axis is too blunt at this budget")}
+        if held_ok:
+            return {"verdict": "transfer-only", "reasons": ["training_mix_below_bar"],
+                    "rule": (f"{detail}: the read transferred and the mix did not hold, so the arm "
+                             f"trades retention for transfer")}
+        return {"verdict": "neither", "reasons": ["training_mix_below_bar",
+                                                 "heldout_below_bar"],
+                "rule": (f"{detail}: neither population holds the bar, so randomization at this "
+                         f"budget costs more than it buys")}
     if TRIALS[trial].get("verdict_rule") == "adaptation":
         retention = {"floor": RETENTION_FLOOR, "value": train["f1_at_zero"],
                      "pass": (train["f1_at_zero"] is not None
@@ -607,6 +703,8 @@ def score(run, seed=None, trial=TRIAL):
         # adaptation block and the gate is absent, not vacuously green.
         **({"adaptation_identity": adaptation_gate(run, summary, trial, heldout_boards)}
            if TRIALS[trial].get("adaptation") else {}),
+        **({"appearance_identity": appearance_gate(run, summary, trial)}
+           if TRIALS[trial].get("appearance") else {}),
         "corpus_valid": {"passed": corpus.get("verdict") == "corpus-valid" and
                          bool(corpus.get("population", {}).get("admitted")),
                          "detail": f"{CORPUS_SUMMARY.name}: {corpus.get('verdict')}"},
@@ -669,7 +767,8 @@ def main(argv=None):
     print(json.dumps({"trial": args.trial, "verdict": report["decision"]["verdict"],
                       "heldout_f1": report["heldout"]["f1_at_zero"]}, allow_nan=False))
     return 0 if report["decision"]["verdict"] in (
-        "pass", "not-learned", "no-transfer", "adaptable", "not-adaptable") else 2
+        "pass", "not-learned", "no-transfer", "adaptable", "not-adaptable",
+        "fit-only", "transfer-only", "neither") else 2
 
 
 if __name__ == "__main__":

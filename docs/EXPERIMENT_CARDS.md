@@ -2465,3 +2465,108 @@ restated.*
   direction that follows is appearance-invariant training: make the representation stop depending on
   client-specific ink so that a client never trained on reads like one that was. `EXP-024` is priced
   for that in [CONTINUATION_STATE.md](CONTINUATION_STATE.md) and is not written or run here.
+
+
+
+## EXP-024 - appearance-randomized training: can the reader transfer *without* the test clients?
+
+*Entered 2026-11-21 before any EXP-024 receipt exists. It replaces no card: EXP-022 keeps its
+`no-transfer` verdict, EXP-023 keeps its `adaptable` upper bound, and this card asks the question
+EXP-023's reading left: if the deficit is appearance transfer, does removing the client's own inks
+from training make an untrained client readable?*
+
+- Hypothesis: **the held-out deficit is the reader keying occupancy on client-specific ink, so an
+  arm trained on the same mix - but with every drawing's seven piece inks and one garbage ink drawn
+  from the admitted pool instead of the drawing client's palette - reads the untouched `15` held-out
+  boards at or above `0.70` *and* holds the training mix at or above `0.70`.** Unlike EXP-023 this is
+  a **transfer** claim: the arm trains on the twenty training clients only, and the three held-out
+  clients are never drawn in training. The card's failure is as informative as its pass: `fit-only`
+  means randomization is too blunt at this budget, `transfer-only` means the reader trades retention
+  for transfer, `neither` means the axis costs more than it buys.
+- Comparability: the read side is EXP-022's and EXP-023's instrument unchanged, so the held-out
+  figure is directly comparable to `0.637138` (EXP-022) and `0.833458` (EXP-023, an upper bound
+  trained on the deciding clients). This card's arm is **not** an upper bound: it never trains on a
+  held-out client, so its held-out figure is the first genuine transfer measurement of the campaign
+  that has appearance randomization in training.
+- Population: **read side unchanged** - the training-mix probe of `36` boards, the deciding held-out
+  split of `15` boards over `console_tv_v4` (`13.033` px), `mobile_dark_v4` (`16.000` px) and
+  `mobile_light_v4` (`14.933` px), the untrained control on the same `15` boards, the same `10` px
+  admission rule, the same `0.70` bar and the same six gates (five read gates plus
+  `appearance_identity`). **Training stream:** the v4b admitted space's ordinary training split
+  (twenty clients, the run seed's own training groups, cycling), `256` steps, with the declared ink
+  axis below and nothing else changed. **The axis, declared exactly:** the pool is every
+  `palette_v4` piece ink (`69`) and garbage ink (`10`) of `ALL_CLIENTS_V4B`; the four development
+  clients contribute **no colour the training clients do not already have** (`0` development-only
+  piece inks, `0` development-only garbage inks), so the arm introduces no held-out appearance while
+  still letting every ink appear on every client's geometry. Each drawing draws seven distinct piece
+  inks and one garbage ink without replacement, seeded by
+  `(seed*2654435761) ^ (group_index*40503271) ^ (view*1000003) ^ 1598732974`, in the pool's exact
+  colours (no per-drawing jitter on top, so membership is checkable); every other appearance axis
+  (gamma, contrast, capture size, noise, blur, crop) keeps its v4b draw. The per-drawing recipe
+  records `ink_draw = {pieces, garbage, pool_sha256}`, with pool digest
+  `aeeb397b3671e7360af134a14817aa839be86ebb001db22a62c4655fffc92d63`.
+- Read-gate handling: EXP-023's registry entry pins `status: complete` at `1,024` steps, which would
+  refuse a `256`-step arm. EXP-024 therefore declares its **own** `TRIALS["EXP-024"]` entry at `256`
+  steps with `verdict_rule: "retention"`; the reader's `run_complete` gate reads the trial's own
+  budget, and no earlier entry is edited. The plan printer (`--plan --trial EXP-024`) exposes the
+  populations, the rule, the appearance block and every budget before the first segment.
+- Admission: committed `docs/corpus-v4b-audit.json` reports `corpus-valid` with
+  `population.admitted` true; one arm and one control, no lever flag; a warm start from EXP-022's
+  saved inference weights (`b1233bca...`), accepted only when architecture, config, curriculum, seed
+  and learning rate all match, so the arm differs from EXP-022 in the ink axis and step budget only.
+- Catalogue at entry: `34e7a7b8157fd0f7a2a1706e9011fbf6d73a6126321cf250f5318e365c6988b3`, and every
+  receipt for this card carries it. It moved from EXP-023's `197d768c...` only because `v4r` joined
+  `CORPORA`; no admitted client, family or existing corpus changed.
+  The seven DIRECTION section 2 answers: **mechanism** the existing dense read, with the training
+  stream's ink distribution changed and nothing else; **information** the same generated boards - no
+  label source is added, and the ink pool adds no colour absent from the training clients' own
+  palettes; **generalization** measured on `15` fresh boards from clients never trained on, against a
+  `0.70` bar fixed before the run, with the mix held to the same bar; **population** the `36`-board
+  mix and the `15` held-out boards above; **kill criterion** numeric, below; **cost** measured,
+  below; **learning-path check** EXP-019's probe curve says `256` warm-started steps move a read, and
+  EXP-022's four `256`-step segments plus EXP-023's `256`-step arm are the throughput evidence - and
+  EXP-023's arm reached the bar in exactly this budget, so a shortfall here is attributable to the
+  axis rather than to the step count.
+- Arms and controls: **one arm, one control, no selection.**
+  Arm: `train_m2_stream.py --corpus v4r --model accuracy --component-capacity 0 --steps 256
+  --seed 20261026 --learning-rate .001 --capture-max-side 512 --evaluate-every 128
+  --development-groups 8 --wall-seconds 1300 --checkpoint-every 64 --init-weights-from
+  runs/exp022-fit-4 --admission runs/exp024-profile`, under `scripts/run_bounded.py` with the
+  declared budgets. Control: `reader_trial_read.py --plan --trial EXP-024`'s untrained control on the
+  same `15` boards and seed; its `f1_at_zero` must reproduce EXP-022's `0.086448` exactly.
+- Gates and thresholds: `corpus_valid`, `run_complete`, `label_integrity`, `population_identity`,
+  `exclusion_budget` as in EXP-022, plus **`appearance_identity`** with six checks that fail the
+  verdict if any fails: the corpus is `v4r` in both the arguments and the recovery contract; every
+  ledger row carries an `ink_draw` whose `pool_sha256` equals the live pool and whose colours are
+  members; the axis is exercised (more than one distinct ink palette and at least `0.5` of the rows
+  differ from their client's own palette); the trained clients are exactly the twenty training
+  clients; no development client appears in the ledger; and the run used exactly `256` steps. The
+  read's own `label_integrity`, `population_identity`, `run_complete` and `exclusion_budget` are
+  unchanged, and `0` exclusions are expected on both populations. The sweep, the `0.70` bar and the
+  label-free rule are EXP-022's, unchanged.
+- **Verdict rule (the one this card was priced with):** `pass` **iff the training-mix population and
+  the held-out population both hold `f1_at_zero >= 0.70`**. Retention is a deciding gate, not a
+  reported side number (`retention`): a held-out pass with a mix below the bar is `transfer-only`, a mix pass with
+  a held-out below the bar is `fit-only`, both below is `neither`, and any failed gate `refused`.
+  Every number in the rule is F1 at the fixed `0.0` crossing; the swept figures are reported but do
+  not decide.
+- **Expected outcome, written before the run:** `pass` - **held-out `0.71` (declared range
+  `0.68`-`0.75`) and mix `0.70` (declared range `0.67`-`0.74`)**. The card expects a narrow pass:
+  removing the client's own inks should stop occupancy depending on colour, but at `256` steps the
+  mix is expected to give back part of EXP-022's `0.777297`. Explicitly falsifiable: a held-out
+  below `0.70` makes this `fit-only` or `neither` and says randomization is too blunt at this
+  budget; a mix below `0.70` with a held-out above it makes this `transfer-only` and says the arm
+  trades retention for transfer. The prediction is *not* "some learning happens": both populations
+  must cross the bar or the card fails.
+- Kill: **numeric** - any population below `0.70`, any failed gate, or any exclusion above
+  `0` on the deciding populations kills the pass and the verdict says which term failed. A
+  `refused` read is not a result and the arm is re-run, never reinterpreted.
+- Cost: **declared, from EXP-023's measured receipts** - profile `600` s, fit `1,600` s, read
+  `1,200` s: **`3,400` s declared, about `585` s expected** (`82.032` + `456.442` + `46.175`
+  measured for the identical shape). Disk: **`<= 0.35` GiB retained** for one `256`-step arm plus
+  the profile, with rolling snapshots retired after the read under a receipted inventory (V-239) and
+  every checkpoint, ledger and receipt kept.
+- Reproduce: the profile, the arm and the read are `scripts/run_bounded.py` jobs whose receipts are
+  `runs/exp024-profile-job.json`, `runs/exp024-fit-job.json` and `runs/exp024-read-job.json`; the
+  report is `runs/exp024-read.json` and its committed aggregate is
+  `docs/evidence/exp024-appearance/result.json`.

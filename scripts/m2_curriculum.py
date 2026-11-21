@@ -14,14 +14,17 @@ from tetris_vision.losses import READ_CELL_FLOOR_PX
 
 # `v4` is the screenshot-first baseline space and `v4b` the admitted population of EXP-015; both are
 # opt-in by name, so every existing v3/v2 recipe keeps its pixels and its identity.
-CORPORA = ("v3", "v2", "v4", "v4b", "v4a")
-V4_CORPORA = ("v4", "v4b", "v4a")
+CORPORA = ("v3", "v2", "v4", "v4b", "v4a", "v4r")
+V4_CORPORA = ("v4", "v4b", "v4a", "v4r")
 # EXP-023's adaptation corpus: the *training* stream draws the development split's own clients at
 # a declared group offset past every group the read enumerates, so the arm sees those clients'
 # appearance without training on any board the read scores.  Probes and evaluations keep their
 # own split, so the diagnostic development read stays the read population.
 ADAPT_CORPUS = "v4a"
 ADAPT_GROUP_OFFSET = 64
+# EXP-024's corpus: the v4b admitted space and the ordinary training split, with each
+# drawing's inks drawn from the whole admitted pool instead of the drawing client's palette.
+RANDOM_INK_CORPUS = "v4r"
 STREAM = "stream-v1"
 ALL_CLASS = "all-class-fit-v1"
 FIT_POLICIES = (ALL_CLASS, INTERLEAVED)
@@ -54,10 +57,14 @@ def _v4_case(group, view, split, seed, *, corpus, holdout_policy, profile_square
     """
     from m2_stream_v4 import holdout_v4, sample_case_v4, split_groups
 
-    admitted = corpus in ("v4b", ADAPT_CORPUS)
+    admitted = corpus in ("v4b", ADAPT_CORPUS, RANDOM_INK_CORPUS)
     module = holdout_v4 if admitted else __import__("m2_stream_v4")
     start = module.split_groups(split)[0] if admitted else split_groups(split)[0]
     sample_split = split
+    ink_pool = None
+    if corpus == RANDOM_INK_CORPUS:
+        from m2_stream_v4 import admitted_ink_pool
+        ink_pool = admitted_ink_pool()
     if corpus == ADAPT_CORPUS and split == "training":
         sample_split = "development"
         start = module.split_groups("development")[0] + ADAPT_GROUP_OFFSET
@@ -65,7 +72,9 @@ def _v4_case(group, view, split, seed, *, corpus, holdout_policy, profile_square
                           holdout_policy=holdout_policy,
                           space="v4b" if admitted else "v4",
                           profile_square=profile_square if corpus != ADAPT_CORPUS else False,
-                          square_side=max_side)
+                          square_side=max_side, ink_pool=ink_pool)
+    if corpus == RANDOM_INK_CORPUS:
+        case.record["corpus"] = RANDOM_INK_CORPUS
     if corpus != ADAPT_CORPUS:
         return case
     # The recipe records the split and offset the arm actually drew, so the ledger, the read's
