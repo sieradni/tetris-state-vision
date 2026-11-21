@@ -118,6 +118,14 @@ Retired as *research directions* (their receipts remain evidence):
 - box detection by wall-run constants (M50-M55) as a *product* stage; it remains a measurement
   instrument until the learned canonicalizer beats it;
 - any "record" claim below the population's resolution (§7).
+- training-stream ink composition as a transfer lever: per-drawing ink randomization at 256 and
+  1,024 steps (EXP-024, EXP-025) and the mixed half-client axis at 1,024 steps (EXP-026) each hold
+  or exceed the training mix and leave the held-out client population at the no-appearance
+  baseline. The appearance *channel* is not retired as information (EXP-023 measured `0.833458`
+  when the deciding clients were in the stream); what is retired is composing the training stream
+  to reach it. The remaining question is stated as a capacity or objective bound, and its cheap
+  decisive instrument - the paired ink-intervention read, EXP-027 - is priced in the card and not
+  run.
 
 ## 5. The wall protocol
 

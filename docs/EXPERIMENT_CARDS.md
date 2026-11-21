@@ -2916,3 +2916,110 @@ their verdicts, and this card tests the one appearance-stream variant they leave
 - Reproduce: receipts `runs/exp026-profile-job.json`, `runs/exp026-fit-job.json`,
   `runs/exp026-read-job.json`; report `runs/exp026-read.json`; aggregate
   `docs/evidence/exp026-mixed-axis/result.json`.
+
+
+### Result (2026-11-21) - `fit-only`, explanation `the-mix-returns-and-the-held-out-does-not-move`
+
+*Recorded after the declared read at clean head `26f6cb6`. The card body above is the
+pre-registration and stays unedited; the expectations it declared are compared below.*
+
+- **Verdict of record: `fit-only`.** The mixed stream holds the training mix at **`0.82397`**
+  (`+0.12397` over the `0.70` bar) and leaves the held-out clients at **`0.656766`**
+  (`-0.043234`), so exactly one term of the both-populations rule fails and the decision returns
+  `fit-only`. Checkpoint
+  `a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450` at catalogue
+  `e9f32ef903e0e796a2d21eb6fa5f3bed0d26f59fd492a4572390e0a3e34c6b05`; `1,024` steps on corpus
+  `v4m` warm-started from EXP-025's weights (`c60bb7e8...`); `0` exclusions on both populations;
+  all six gates pass. The aggregate is committed at
+  `docs/evidence/exp026-mixed-axis/result.json`.
+- **The declared triad.**
+
+| population | cases | known cells | F1 @ 0.0 | best swept (threshold) | label-free per board |
+| --- | --- | --- | --- | --- | --- |
+| training mix (deciding) | 36 | 7,200 | **0.82397** | 0.828194 (0.45) | 0.654237 |
+| held-out clients (deciding) | 15 | 3,000 | **0.656766** | 0.686109 (-0.55) | 0.603497 |
+| control (untrained, same seed) | 15 | 3,000 | 0.086448 | 0.158171 | 0.143293 |
+
+- **The arithmetic that decides pass/fail.** Mix `0.82397 - 0.70 = +0.12397` (holding); held-out
+  `0.656766 - 0.70 = -0.043234` (not holding), so the rule returns `fit-only` rather than `pass`.
+  The swept crossings do not rescue it either: mix `0.828194 - 0.70 = +0.128194`, held-out
+  `0.686109 - 0.70 = -0.013891` - closer than EXP-025's swept miss of `0.024926`, but still short.
+  Counts: mix TP `880`, FP `290`, FN `86` over `966` occupied cells of `7,200` (prevalence
+  `0.134167`); held-out TP `398`, FP `234`, FN `182` over `580` of `3,000` (prevalence
+  `0.193333`). Held-out by client: `console_tv_v4` `0.631579` (TP `114`, FP `67`, FN `66`),
+  `mobile_dark_v4` **`0.734597`** (TP `155`, FP `77`, FN `35`) - the only one of the three above
+  the bar - and `mobile_light_v4` `0.601399` (TP `129`, FP `90`, FN `81`).
+- **The pre-registered expectation, and how the result compares to it.** The card declared
+  `fit-only` with mix `0.74` (range `0.71`-`0.77`) and held-out `0.66` (range `0.63`-`0.69`). The
+  verdict matched exactly and the held-out landed inside its range: `0.003234` below the declared
+  point and `0.026766` above its floor. The mix landed **above** its range (`+0.08397` over the
+  point, `+0.05397` over the ceiling), and that excess is not a clean composition effect: this arm
+  continues EXP-025's `1,024` steps with a second `1,024` on a distribution closer to the read
+  population, so the mix carries warm-start and budget stock EXP-025's `0.738501` does not. The
+  mix was never the discriminating term; the held-out was.
+- **The transfer arithmetic, at the repository's own claim resolution.** Against EXP-025's held-out
+  `0.656552` the mixed stream is `+0.000214` - flat, three orders of magnitude below the `0.020`
+  F1 claim floor. Against EXP-022's no-appearance baseline `0.637138` it is `+0.019628`, which is
+  `0.000372` **below** the `0.020` floor, so the deciding population is indistinguishable from the
+  baseline that never saw randomized inks. Against EXP-023's upper bound `0.833458` it is
+  `-0.176692`. Per-client deltas against EXP-025: `console_tv_v4` `+0.033521`,
+  `mobile_dark_v4` `+0.044121`, `mobile_light_v4` `-0.085376` - two small gains and one large loss,
+  which is client-level noise rather than a transfer trend.
+- **What the mixed axis bought, and what it did not.** Keeping half the client ink restored and
+  exceeded the mix, but the held-out is unmoved. The composition hypothesis - that pure
+  randomization failed because it removed the distribution the reader can fit, not because ink does
+  not matter - is therefore **falsified in its productive form**: restoring that distribution did
+  not restore transfer. The reader fits whatever ink distribution it is shown; stream appearance
+  diversity is not the binding constraint on this reader at this budget.
+- **The control reproduces EXP-022 exactly.** `0.086448` at `0.0`, `0.158171` swept, `0.143293`
+  label-free, identical to EXP-022/023/024/025.
+- **`appearance_identity`, measured.** Gate detail "corpus v4m; `1,024` drawings; `1,023` distinct
+  ink palettes; pool-drawn fraction `0.4668`", six checks green: corpus `v4m` in arguments and
+  recovery contract; every pool-mode row's digest equal to the live pool and every colour a member;
+  every client-mode row carrying exactly the drawing's own palette; the mode coin **recomputed from
+  the run seed**, so a relabeled row fails; the pool-drawn fraction inside `[0.45, 0.55]`; exactly
+  the twenty training clients, no development client, exactly `1,024` steps. The pre-run
+  measurement at the run seed was `478` pool / `546` client of `1,024` draws.
+- **Coverage.** Held-out exactness is `0.0` at every declared floor; coverage is `1.0` (`15`
+  boards), `0.4` (`6`), `0.266667` (`4`) and `0.066667` (`1`) at `1.0`/`1.5`, with `0.0` boards at
+  `2.0`/`3.0` px. The mix's board-exact rate is `0.0`. The highest cell F1 in this programme still
+  does not produce a deployment-grade whole-board read.
+- **Cost, against the declared ceilings.** Profile `96.348` s (`600` declared), fit `2,254.717` s
+  against `2,600` (step loop `2,214.154` s, `1,024` steps at `2.1623` s each), read `50.558` s
+  against `1,200`. Measured total `2,401.623` s of the declared `4,400` s (`54.58%`); peak job
+  commit `1,108,623,360` B in the fit, `957,624,320` B in the profile and `614,051,840` B in the
+  read.
+- **Interruption.** The first read admission, `runs/exp026-read-job.json`, was refused by the
+  supervisor at `0.165` s (V-030: the child executable was passed as a relative forward-slash
+  path); no child ran and no artifact was written, so the scored read is
+  `runs/exp026-read-job-r2.json` (`passed`, `50.558` s). Both receipts are kept.
+- **Retained disk: `0.1562` GiB measured (`167,726,002` B)** across `runs/exp026-fit` and
+  `runs/exp026-profile`, inside the declared `<= 0.35` GiB. Rolling snapshots were retired after
+  the read under `runs/space-retire-exp026-r1.json` (`20` files, `926,415,688` B, each with its
+  sha256). The retired byte total is identical to EXP-025's because both arms wrote the same
+  architecture on the same `128`-step schedule; the sha256 sets are disjoint. The tree measures
+  `33.430` GiB by unique apparent bytes (`33.78` GiB by `du --block-size=1`),
+  under the `36` GiB ceiling.
+- **Decision taken: the appearance-stream channel is retired.** Neither composition failed
+  narrowly: pure per-drawing randomization (EXP-024 at `256` steps, EXP-025 at `1,024`) and now the
+  mixed axis each hold or exceed the mix and leave the held-out at the no-appearance baseline. The
+  appearance channel is **not** retired as information - EXP-023 measured `0.833458` when the
+  deciding clients were in the stream - but **composing the training stream's ink is closed as a
+  lever for this reader at this budget**. The open question is restated as a **capacity or
+  objective bound**: with appearance composition exhausted, the held-out gap is either the model's
+  capacity to represent client-specific geometry from pixels at `1,024` steps, or the objective's
+  target. `EXP-027` below is priced as the discriminating instrument.
+- **`EXP-027`, priced from these receipts and not written or run.** A **paired ink-intervention
+  read** on the frozen EXP-026 checkpoint: score each of the `15` held-out boards twice - once
+  rendered with its client's own ink and once with a single training client's palette held fixed -
+  with each pair differing in ink only. Declared reading: a `>= 0.02` F1 jump from own ink to
+  training ink says appearance is still the lever and the stream composition was the wrong
+  instrument; a flat result says the deficit is not appearance at all. Price: `600` s profile +
+  `0` s fit (nothing is trained) + `1,200` s read = **`1,800` s declared, about `130` s expected**
+  (`~90` s profile, `~40` s read of `45` boards), disk `<= 0.02` GiB. It needs its own `TRIALS`
+  entry and a `paired_identity` gate: each pair differs in ink only, no duplicate renders, same
+  board geometry, same `15` boards and the same `0.70` bar.
+- **Comparability.** The read instrument, populations, bar and rule are EXP-022's, unchanged, so
+  the held-out figure is directly comparable to `0.637138` (EXP-022), `0.675127` (EXP-024),
+  `0.656552` (EXP-025) and `0.833458` (EXP-023, upper bound). No claim is made about real
+  screenshots, the complete state, the type head or clients outside the admitted population.

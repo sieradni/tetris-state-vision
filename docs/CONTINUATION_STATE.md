@@ -1,5 +1,45 @@
 # Contributor handoff - 2026-11-21
 
+## EXP-026: the mixed appearance axis restores the fit and does not move the held-out, so the stream channel is retired (2026-11-21)
+
+- **State at this checkpoint:** pre-registered at `26f6cb6` before any EXP-026 receipt (card,
+  `TRIALS["EXP-026"]` at `1,024` steps, corpus `v4m`, tests; suite `910` OK at that head). Profile
+  `runs/exp026-profile-job.json` (`passed`, `96.348` s), fit `runs/exp026-fit-job.json` (`passed`,
+  `2,254.717` s, `1,024/1,024`, checkpoint `a9fcba2c...`), read
+  `runs/exp026-read-job-r2.json` (`passed`, `50.558` s). Every receipt carries the
+  pre-registration head and catalogue `e9f32ef9...`; tree clean before and after.
+- **Verdict of record: `fit-only`.** Mix `0.82397` (bar `0.70`, `+0.12397`) and held-out
+  `0.656766` (bar `0.70`, `-0.043234`) at the fixed crossing; swept `0.828194` / `0.686109`.
+  Control is EXP-022's exact `0.086448`; `0` exclusions; all six gates green
+  (`appearance_identity`: `1,024` drawings, `1,023` distinct palettes, pool-drawn fraction
+  `0.4668`).
+- **What it means.** The mixed stream put the mix `0.085469` above EXP-025's `0.738501` (a figure
+  that also carries a second `1,024` steps of stock) and left the held-out `+0.000214` over EXP-025
+  and `+0.019628` over EXP-022's baseline - `0.000372` **below** the `0.020` F1 claim floor. The
+  composition hypothesis is falsified in its productive form: restoring the ink distribution the
+  reader can fit did not restore transfer. The reader fits whichever ink distribution it is shown.
+- **The appearance-stream channel is retired.** Pure randomization (EXP-024 `256` steps, EXP-025
+  `1,024`) and the mixed axis all leave the deciding held-out population at the no-appearance
+  baseline; composing the training stream's ink is closed as a lever for this reader at this
+  budget. The appearance channel itself is not retired as information - EXP-023 measured
+  `0.833458` when the deciding clients were in the stream. The open question is restated as a
+  **capacity or objective bound**: at `1,024` steps the held-out gap is either the model's capacity
+  to represent client-specific geometry from pixels or the objective's target.
+- **Disk.** EXP-026 retains `0.1562` GiB (`167,726,002` B, declared `0.35`) after
+  `runs/space-retire-exp026-r1.json` (`20` files, `926,415,688` B, each with its sha256; the total
+  matches EXP-025 because both arms wrote the same architecture on the same `128`-step schedule,
+  with disjoint sha256 sets). The arm ran inside EXP-025's headroom and no preparation retirement
+  was needed. Tree `33.430` GiB unique (`33.78` GiB by `du --block-size=1`),
+  under the `36` GiB ceiling. Nothing is pushed.
+- **Next card, priced from these receipts and not written or run. `EXP-027` = the paired
+  ink-intervention read:** score the frozen EXP-026 checkpoint's `15` held-out boards twice, once
+  with each client's own ink and once with a single training client's palette, each pair differing
+  in ink only. A `>= 0.02` F1 jump says appearance is still the lever and the stream composition
+  was the wrong instrument; a flat result says the deficit is not appearance at all. Price: `600` s
+  profile + `0` fit + `1,200` s read = **`1,800` s declared, about `130` s expected**, disk
+  `<= 0.02` GiB. It needs its own `TRIALS` entry and a `paired_identity` gate (pairs differ in ink
+  only, no duplicate renders, same geometry, same `15` boards, same `0.70` bar).
+
 ## EXP-025: at full budget the randomized stream fits the mix and still does not transfer (2026-11-21)
 
 - **State at this checkpoint:** pre-registered at `e0318e4` before any EXP-025 receipt (card,

@@ -134,3 +134,18 @@ future space emergency may retire, and only after the run's receipts and identit
   Every checkpoint, ledger, receipt, code archive and probe is kept.
 - **After:** `33.273` GiB by unique apparent bytes and `33.62` GiB by `du --block-size=1`, under the
   `36` GiB ceiling with about `2.3` GiB of headroom.
+
+
+## 10. Measurement after EXP-026 (2026-11-21)
+
+- **No preparation retirement was needed.** After EXP-025 the tree measured `33.62` GiB allocated
+  against the `36` GiB ceiling and EXP-026 was declared at `<= 0.35` GiB retained, so the arm ran
+  inside the existing headroom and only its own rolling snapshots were retired after the read.
+- **EXP-026 retained `0.1562` GiB (`167,726,002` B)**, inside its declared `<= 0.35` GiB, after
+  `runs/space-retire-exp026-r1.json` (`20` files, `926,415,688` B, every file with its sha256).
+  The retired total matches EXP-025's exactly because both arms wrote the same architecture on the
+  same `128`-step schedule; the two sha256 sets are disjoint, so nothing was counted twice. Every
+  checkpoint, ledger, receipt, code archive and probe is kept.
+- **After:** `33.430` GiB by unique apparent bytes (`34.292` before the retirement) and
+  `33.78` GiB by `du --block-size=1`, under the `36` GiB ceiling with about
+  `2.2` GiB of headroom.
