@@ -2570,3 +2570,92 @@ from training make an untrained client readable?*
   `runs/exp024-profile-job.json`, `runs/exp024-fit-job.json` and `runs/exp024-read-job.json`; the
   report is `runs/exp024-read.json` and its committed aggregate is
   `docs/evidence/exp024-appearance/result.json`.
+
+
+
+### Result (2026-11-21) - `neither`, explanation `ink-randomization-costs-more-than-it-buys`
+
+*Recorded after the declared read at clean head `c981ee2`. The card body above is the
+pre-registration and stays unedited; the expectations it declared are compared below.*
+
+- **Verdict of record: `neither`.** At the fixed `0.0` crossing the training mix reads
+  **`0.605918`** and the held-out clients **`0.675127`**, both below the pre-registered `0.70`, so
+  the both-populations rule fails on both terms and the card's stated reading applies verbatim:
+  "randomization at this budget costs more than it buys". Checkpoint
+  `466a4ed387a1f3c47ce9f28ab46da137e4cad3e413e77049dc0fec4bfbcf8094` at catalogue
+  `34e7a7b8157fd0f7a2a1706e9011fbf6d73a6126321cf250f5318e365c6988b3`; `256` steps on corpus
+  `v4r` warm-started from EXP-022's weights (`b1233bca...`); `0` exclusions on both populations; all
+  six gates pass. The aggregate is committed at `docs/evidence/exp024-appearance/result.json`.
+- **The declared triad.**
+
+| population | cases | known cells | F1 @ 0.0 | best swept (threshold) | label-free per board |
+| --- | --- | --- | --- | --- | --- |
+| training mix (deciding, second term) | 36 | 7,200 | **0.605918** | 0.690096 (1.00) | 0.480523 |
+| held-out clients (deciding) | 15 | 3,000 | **0.675127** | 0.719486 (1.00) | 0.577823 |
+| control (untrained, same seed) | 15 | 3,000 | 0.086448 | 0.158171 | 0.143293 |
+
+- **The arithmetic that decides pass/fail.** `0.605918 - 0.70 = -0.094082` for the mix and
+  `0.675127 - 0.70 = -0.024873` for the held-out population, so **neither term holds** and the rule
+  returns `neither`. The swept crossings are close but do not decide: mix `0.690096 - 0.70 =
+  -0.009904`, held-out `0.719486 - 0.70 = +0.019486`. Had the card pre-registered the swept
+  crossing it would read `transfer-only`; it pre-registered `0.0` and the verdict is `neither`, and
+  that is the number reported. Counts: mix TP `901`, FP `1,107`, FN `65` over `966` occupied cells
+  of `7,200` (prevalence `0.134167`); held-out TP `532`, FP `464`, FN `48` over `580` of `3,000`
+  (prevalence `0.193333`). The held-out clients separately: `console_tv_v4` `0.620545` (TP `148`,
+  FP `149`, FN `32`), `mobile_dark_v4` `0.711281` (TP `186`, FP `147`, FN `4`), `mobile_light_v4`
+  `0.687500` (TP `198`, FP `168`, FN `12`) - one of three clears the bar on its own.
+- **The pre-registered expectation, and how the result compares to it.** The card declared `pass`
+  with held-out `0.71` (range `0.68`-`0.75`) and mix `0.70` (range `0.67`-`0.74`). Both measured
+  figures fall **below their declared ranges**, not merely below the bar, so the prediction was
+  falsified in the direction the card named as `neither`: the axis costs the mix more than it buys
+  and the held-out gain is not yet enough to pay for it. Relative to the transfer baseline the
+  held-out population did improve - `0.675127 - 0.637138 = +0.037989` over EXP-022 on the identical
+  `15` boards - but `+0.037989` does not clear a fixed bar, and it is `0.158331` below EXP-023's
+  trained-on-the-test-clients upper bound (`0.675127 - 0.833458`). The mix fell by `0.171379`
+  (`0.605918 - 0.777297`) against EXP-022's own mix.
+- **The control reproduces EXP-022 exactly.** `0.086448` at `0.0`, `0.158171` swept, `0.143293`
+  label-free - identical to EXP-022 and EXP-023, so seed, config and instrument are unchanged and
+  the difference is the axis plus the budget.
+- **`appearance_identity`, measured.** The gate's six checks are green with the detail "corpus v4r;
+  `256` drawings; `256` distinct ink palettes; randomized fraction `1.0`": the corpus is `v4r` in
+  both arguments and recovery contract, every ledger row's `ink_draw.pool_sha256` equals the live
+  pool (`aeeb397b...`) and every colour is a member, the axis was exercised in all `256` rows, the
+  trained clients are exactly the twenty training clients, no development client appears in the
+  ledger, and the run used exactly `256` steps. The pool adds no development-only colour, so no
+  held-out appearance was introduced.
+- **Coverage.** Held-out exactness is `0.0` at every declared floor; coverage is `1.0` (`15` boards),
+  `0.866667` (`13`), `0.6` (`9`), `0.333333` (`5`), `0.133333` (`2`), `0` and `0` at `2.0` and
+  `3.0` px. The mix's board-exact rate is `0.0`. Exposure alone is therefore not producing a
+  deployment-grade read even where the cell F1 is closest.
+- **Cost, against the declared ceilings.** Profile `85.045` s (`600` declared), fit `559.692` s
+  against `1,600` (step loop `521.620` s, `256` steps at `2.038` s each), read `45.186` s against
+  `1,200`. Measured total `689.923` s of the declared `3,400` s (`20.3%`); peak job commit
+  `1,051,287,552` B in the fit and `620,920,832` B in the read.
+- **Retained disk: `0.1519` GiB measured (`163,118,213` B)** across `runs/exp024-fit` and
+  `runs/exp024-profile`, inside the declared `<= 0.35` GiB. Rolling snapshots were retired after the
+  read under `runs/space-retire-exp024-r1.json` (`12` files, `555,849,045` B, each with its sha256),
+  keeping every checkpoint, ledger, receipt, code archive and probe. The tree measures `35.617` GiB
+  by unique apparent bytes (`35.96` GiB by `du --block-size=1`), under the `36` GiB ceiling.
+- **The interruptions, and why the fit of record is a fresh run.** The first fit was killed by this
+  session's `295` s command cap at step `134`, leaving `runs/exp024-fit-job.json` as `running` with
+  no summary (V-241). Two receipted resume attempts failed on the trainer's admission model - the
+  first because a resumed segment must carry the profile's warm-start declaration, the second
+  because the trainer refuses `--resume-from` together with `--init-weights-from` - so the arm was
+  re-run from step zero in the background as `runs/exp024-fit-r5-job.json` (`passed`, `256/256`,
+  `559.692` s) at the same clean head and the same catalogue. The killed attempt's steps are
+  reproduced by the final run's deterministic stream; its directory was retired and its receipt is
+  kept. The read is `runs/exp024-read-job.json` (`passed`, `45.186` s) with no interruption.
+- **Comparability.** This is the campaign's first genuine transfer measurement under appearance
+  randomization: the arm trained on the twenty training clients only, so the held-out figure is not
+  an upper bound. It is directly comparable to EXP-022's `0.637138` (same `15` boards, same
+  instrument, no training on those clients) and to EXP-023's `0.833458` only as an upper bound.
+  No claim is made about real screenshots, the complete state, the type head or clients outside the
+  admitted population.
+- **Reading it.** The axis is not inert - the held-out population gains `+0.037989` over the
+  untrained-appearance baseline - but at `256` steps it costs the mix `0.171379` and leaves both
+  terms short of the bar, while `256` distinct randomized palettes across `256` drawings show the
+  axis was fully exercised. The next card therefore separates the two remaining explanations
+  rather than retiring the direction: **EXP-025** continues the same axis to `1,024` steps
+  warm-started from this checkpoint, with the identical populations, rule and bar; if both terms
+  still miss at `1,024`, the axis is retired as too blunt for this reader rather than
+  under-trained. It is priced in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

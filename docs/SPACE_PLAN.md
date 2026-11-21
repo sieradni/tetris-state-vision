@@ -109,3 +109,14 @@ future space emergency may retire, and only after the run's receipts and identit
   which has no Result, loses its last saved state (step `192`) and keeps its ledgers.
 - **After:** `35.465` GiB by unique apparent bytes and `35.80` GiB by `du --block-size=1`, both
   under the `36` GiB ceiling.
+
+
+
+## 8. Measurement after EXP-024 (2026-11-21)
+
+- **EXP-024 retained `0.1519` GiB (`163,118,213` B)**, inside its declared `<= 0.35` GiB: one
+  `256`-step arm and its profile. Rolling snapshots were retired after the read under
+  `runs/space-retire-exp024-r1.json` (`12` files, `555,849,045` B, every file with its sha256);
+  every checkpoint, ledger, receipt, code archive and probe is kept.
+- **The tree measures `35.617` GiB by unique apparent bytes and `35.96` GiB by
+  `du --block-size=1`**, under the `36` GiB ceiling. No further retirement was needed this card.

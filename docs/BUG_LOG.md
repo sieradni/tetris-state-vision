@@ -4873,3 +4873,29 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - Green run: `runs/exp023-read-r2-job.json` `passed` with `runs/exp023-read.json` scored at
   `adaptable`; `runs/exp023-read.json`'s `gates.run_complete` and the printed verdict are the
   evidence, not the receipt alone.
+
+
+
+## V-241 - CLOSED: the 295 s command cap kills a long segment and leaves a `running` receipt
+
+- Symptom: `runs/exp024-fit-job.json` stayed `status: "running"` with `exit_code: null` after the
+  256-step fit reached step `134`; the supervisor and child were gone. Two resume attempts then
+  failed: `runs/exp024-fit-r2-job.json` (`FileExistsError`, resume requires a fresh output
+  directory), `runs/exp024-fit-r3-job.json` (`staged refinement mode differs from resource
+  admission`: a resumed segment must pass the profile's `--init-weights-from`), and
+  `runs/exp024-fit-r4-job.json` (`initial weights define a fresh start; resume an existing run
+  instead`: the trainer forbids the two flags together).
+- Root cause: long segments run in the foreground of a tool whose per-command wait is capped at
+  `295` s, and the trainer's admission model has no path that both resumes a run and satisfies a
+  warm-start profile. The resume triple is therefore not usable for a warm-started card, and a
+  killed segment leaves a receipt no later supervisor finalises.
+- Detection class: `run-lifecycle` (a receipt state that outlives its process) plus
+  `admission-model` (resume and staged mode are jointly unsatisfiable).
+- Instrument: receipt `status`/`exit_code` plus the presence of `summary.json`, and the trainer's
+  own refusal text; a run is evidence only when its summary and checkpoint exist.
+- Fix: no code change this turn (the resume/admission redesign is a separate change). The arm was
+  re-run from step zero in the background under `runs/exp024-fit-r5-job.json` at the same clean
+  head; the deterministic stream reproduces the killed steps, and all five receipts are kept. The
+  standing rule is extended: long fits start as background jobs, and `running` is never a result.
+- Green run: `runs/exp024-fit-r5-job.json` `passed`, `256/256`, with `runs/exp024-read.json` scored
+  at `neither` and `runs/exp024-fit/summary.json` present.

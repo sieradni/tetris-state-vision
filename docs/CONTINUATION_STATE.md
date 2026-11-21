@@ -1,4 +1,39 @@
-# Contributor handoff — 2026-11-21
+# Contributor handoff - 2026-11-21
+
+## EXP-024: appearance-randomized training misses both bars at 256 steps, and the axis is not retired yet (2026-11-21)
+
+- **State at this checkpoint:** pre-registered and committed at `c981ee2` (card, `v4r` route, its
+  own `TRIALS` entry, `appearance_identity`, tests: full suite `885` OK before that commit). Profile
+  `runs/exp024-profile-job.json` (`passed`, `85.045` s), fit `runs/exp024-fit-r5-job.json`
+  (`passed`, `559.692` s, `256/256`, checkpoint `466a4ed3...`), read
+  `runs/exp024-read-job.json` (`passed`, `45.186` s). All at the pre-registration head and catalogue
+  `34e7a7b8...`; tree clean before and after the runs.
+- **Verdict of record: `neither`.** Mix `0.605918` and held-out `0.675127` at `0.0`, both below
+  `0.70` (`-0.094082`, `-0.024873`); swept crossings `0.690096` and `0.719486` come close but do not
+  decide. The control is EXP-022's exact `0.086448`, `0` exclusions, all six gates green
+  (`appearance_identity`: `256` drawings, `256` distinct palettes, randomized fraction `1.0`).
+  Evidence: `docs/evidence/exp024-appearance/result.json`, report `runs/exp024-read.json`.
+- **What it buys.** The first genuine transfer reading under appearance randomization:
+  `+0.037989` over EXP-022's held-out on the identical boards, but `0.158331` below EXP-023's
+  upper bound, at a mix cost of `0.171379`. The declared `pass` (0.71/0.70) was falsified below both
+  declared ranges.
+- **Interruptions.** The first fit was killed by the `295` s command cap at step `134` (V-241); two
+  resume attempts were refused by the admission model, so the arm was re-run fresh in the background
+  under `runs/exp024-fit-r5-job.json`. All five receipts are kept; the killed directory was retired.
+- **Disk.** EXP-024 retains `0.1519` GiB (declared `0.35`) after
+  `runs/space-retire-exp024-r1.json` (`12` files, `555,849,045` B); the tree is `35.617` GiB unique
+  (`35.96` GiB by `du --block-size=1`), under the `36` GiB ceiling. Nothing is pushed.
+- **Next card, priced from these receipts and not written or run. `EXP-025` = the same axis at
+  `1,024` steps**, warm-started from `runs/exp024-fit` (`466a4ed3...`) with the identical
+  populations, bar and both-populations rule; `pass` again requires mix and held-out both at or above
+  `0.70`. Price: `600` s profile + `2,100` s fit (`1,024` steps at the measured `2.038` s) + `1,200` s
+  read = **`3,900` s declared, about `2,190` s expected** (`85` + `2,087` + `45`), disk about
+  `0.40` GiB. It must declare its own `TRIALS` entry and profile (a fresh `1,024`-step arm
+  warm-started from EXP-024, not a resume, because a resumed segment cannot carry the profile's
+  warm-start declaration). If both terms still miss at `1,024`, the card retires ink randomization
+  as too blunt for this reader; if the mix holds and the held-out does not, the next lever is a
+  mixed axis that keeps the client's own ink on part of the stream.
+
 
 ## EXP-023: the adaptation upper bound is `adaptable`, and the deficit is appearance transfer (2026-11-21)
 
