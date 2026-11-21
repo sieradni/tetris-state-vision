@@ -411,39 +411,6 @@ TRIALS = {
                                      "green"),
                             "journal": "runs/exp033-read.json",
                             "weights": "runs/exp033-student/weights.pt"},
-    # EXP-034 tests V-248's diagnosis instead of repeating the same design a third time.  An absolute
-    # basis regressed from a 96x192 view must place a corner to a fraction of a cell, which is
-    # sub-pixel at that size; a *correction* to the reader's own basis does not, because the reader is
-    # already at 2.989956 cells.  The last layer is zero-initialised, so step zero is exactly the
-    # reader's own read and every point of the score is earned against `own`.  Same 504 drawings, same
-    # teacher, same 15 held-out boards, same rule.
-    "EXP-034": {"steps": 1024, "fit_internal_wall": 2500,
-                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "student",
-                "student": {"source_run": "runs/exp026-fit",
-                            "source_weights_sha256":
-                                "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
-                            "source_read": "runs/exp033-read.json",
-                            "own_f1": 0.656766, "stage_f1": 0.847703, "oracle_f1": 0.898894,
-                            "residual": 0.051191, "jump_floor": 0.02,
-                            "conditions": ["own", "stage", "student", "oracle"],
-                            "teacher": "box_search.detect_box + column_consensus.anchor_lattice",
-                            "loss": "mean per-cell basis distance in target cells",
-                            "resolution": [96, 192], "train_seed": 20261026,
-                            "render_seeds": [0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110, 121,
-                                             132, 143],
-                            "epochs": 24, "batch": 16, "lr": 0.001,
-                            "head": "spatial", "prior": "median", "mode": "correction",
-                            "fit_ceiling_cells": 0.75,
-                            "rule": ("confirmed only when student-stage >= 0.02 with every gate "
-                                     "green"),
-                            "journal": "runs/exp034-read.json",
-                            "weights": "runs/exp034-student/weights.pt"},
-                "budgets": {
-                    "profile": {"memory_mib": 6144, "wall_seconds": 900, "work_items": 3,
-                                "threads": 1},
-                    "read": {"memory_mib": 6144, "wall_seconds": 1800, "work_items": 1,
-                             "threads": 1},
-                }},
                 "budgets": {
                     "profile": {"memory_mib": 6144, "wall_seconds": 900, "work_items": 3,
                                 "threads": 1},
@@ -1063,3 +1030,32 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+TRIALS["EXP-034"] = {
+    "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "student",
+    "student": {
+        "source_run": "runs/exp026-fit",
+        "source_weights_sha256":
+            "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+        "source_read": "runs/exp034-read.json",
+        "own_f1": 0.656766, "stage_f1": 0.847703, "oracle_f1": 0.898894,
+        "residual": 0.051191, "jump_floor": 0.02,
+        "conditions": ["own", "stage", "student", "oracle"],
+        "teacher": "box_search.detect_box + column_consensus.anchor_lattice",
+        "loss": "mean per-cell basis distance in target cells",
+        "resolution": [96, 192], "train_seed": 20261026,
+        "render_seeds": [0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110, 121, 132, 143],
+        "epochs": 24, "batch": 16, "lr": 0.001,
+        "head": "spatial", "prior": "median", "mode": "correction",
+        "fit_ceiling_cells": 0.75,
+        "rule": "confirmed only when student-stage >= 0.02 with every gate green",
+        "journal": "runs/exp034-read.json",
+        "weights": "runs/exp034-student/weights.pt",
+    },
+    "budgets": {
+        "profile": {"memory_mib": 6144, "wall_seconds": 900, "work_items": 3, "threads": 1},
+        "read": {"memory_mib": 6144, "wall_seconds": 1800, "work_items": 1, "threads": 1},
+    },
+}
