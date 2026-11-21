@@ -2,7 +2,7 @@
 
 ## Verification at this checkpoint: full suite green, gate re-issued (2026-11-21)
 
-- **Full suite:** `runs/exp029-suite-r2-job.json` `passed`, exit `0`, `262.329` s, at clean head
+- **Full suite:** `2,788` tests `OK` (`259.152` s child) under `runs/exp029-suite-r2-job.json` `passed`, exit `0`, `262.329` s job, at clean head
   `c14e9b4` (`git_dirty: false`), `runs/exp029-suite-r2.log`. It includes both new instruments'
   tests, the plan/workflow contracts and the corpus drift pin. The earlier suite run
   (`runs/exp029-suite-job.json`, `failed`) is kept: it is the run that surfaced V-245.
