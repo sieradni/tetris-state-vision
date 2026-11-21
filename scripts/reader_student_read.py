@@ -39,6 +39,18 @@ DECLARED = read.TRIALS[TRIAL]["student"]
 CONDITIONS = tuple(DECLARED["conditions"])
 JOURNAL = DECLARED["journal"]
 WEIGHTS = Path(DECLARED["weights"])
+
+
+def bind(trial):
+    """Point this one instrument at a declared card; the card, never the code, sets the knobs."""
+    global TRIAL, DECLARED, CONDITIONS, JOURNAL, WEIGHTS, RESOLUTION
+    TRIAL = trial
+    DECLARED = read.TRIALS[trial]["student"]
+    CONDITIONS = tuple(DECLARED["conditions"])
+    JOURNAL = DECLARED["journal"]
+    WEIGHTS = Path(DECLARED["weights"])
+    RESOLUTION = tuple(DECLARED["resolution"])
+    return DECLARED
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "catalogue", "source_read", "student",
     "populations", "budgets", "own", "stage", "student_arm", "oracle", "displacement", "delta",
@@ -94,6 +106,18 @@ def cell_distance(predicted, target):
     return cell.square().sum(-1).clamp_min(1e-18).sqrt().mean()
 
 
+def prior_basis(samples, mode=None):
+    """The student's initial basis: a declared mode, computed from training labels only."""
+    import statistics
+    mode = DECLARED.get("prior", "single") if mode is None else mode
+    if mode == "median":
+        return [[statistics.median(sample["teacher"][axis][component]
+                                   for sample in samples)
+                 for component in (0, 1)] for axis in (0, 1, 2)]
+    outline = sorted(samples, key=lambda item: item["teacher"][1][0])
+    return outline[len(outline)//2]["teacher"]
+
+
 def prepare(image):
     from tetris_vision.preprocess import prepare_image
     return prepare_image(image, max_side=read.MAX_SIDE)
@@ -116,16 +140,21 @@ def training_clients():
 class LatticeStudent:
     """A tiny convolutional regressor over the prepared capture; six numbers out."""
 
-    def __init__(self, bias):
+    def __init__(self, bias, head="spatial"):
         import torch
         from torch import nn
         self.torch = torch
-        self.net = nn.Sequential(
-            nn.Conv2d(4, 16, 5, stride=2, padding=2), nn.ReLU(),
-            nn.Conv2d(16, 32, 3, stride=2, padding=1), nn.ReLU(),
-            nn.Conv2d(32, 48, 3, stride=2, padding=1), nn.ReLU(),
-            nn.AdaptiveAvgPool2d(1), nn.Flatten(),
-            nn.Linear(48, 64), nn.ReLU(), nn.Linear(64, 6))
+        self.head = head
+        trunk = [nn.Conv2d(4, 16, 5, stride=2, padding=2), nn.ReLU(),
+                 nn.Conv2d(16, 32, 3, stride=2, padding=1), nn.ReLU(),
+                 nn.Conv2d(32, 48, 3, stride=2, padding=1), nn.ReLU()]
+        # A global average pool throws away the position the basis is made of (V-247), so the
+        # declared spatial head keeps a coarse 4x8 layout before the regression.
+        tail = ([nn.AdaptiveAvgPool2d((4, 8)), nn.Flatten(), nn.Linear(48*4*8, 128), nn.ReLU(),
+                 nn.Linear(128, 6)] if head == "spatial" else
+                [nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(48, 64), nn.ReLU(),
+                 nn.Linear(64, 6)])
+        self.net = nn.Sequential(*trunk, *tail)
         with torch.no_grad():
             last = self.net[-1]
             last.weight.zero_()
@@ -294,11 +323,16 @@ def decide_student(student_arm, stage, gates, floor=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--plan", action="store_true")
-    parser.add_argument("--run", default=DECLARED["source_run"])
-    parser.add_argument("--output", default=str(JOURNAL))
-    parser.add_argument("--weights", default=str(WEIGHTS))
+    parser.add_argument("--trial", default=TRIAL)
+    parser.add_argument("--run", default=None)
+    parser.add_argument("--output", default=None)
+    parser.add_argument("--weights", default=None)
     parser.add_argument("--profile", action="store_true")
     args = parser.parse_args(argv)
+    bind(args.trial)
+    args.run = args.run or DECLARED["source_run"]
+    args.output = args.output or str(JOURNAL)
+    args.weights = args.weights or str(WEIGHTS)
 
     if args.plan:
         print(json.dumps(plan(), indent=2, sort_keys=True))
@@ -309,8 +343,7 @@ def main(argv=None):
     model.eval()
 
     samples, names, teachers = build_samples()
-    student = LatticeStudent(sorted(samples, key=lambda item: item["teacher"][1][0])
-                             [len(samples)//2]["teacher"])
+    student = LatticeStudent(prior_basis(samples), head=DECLARED.get("head", "spatial"))
     for item in samples:
         item["tensor"] = student.tensor(item["prepared"])
         item.pop("prepared", None)
@@ -376,6 +409,12 @@ def main(argv=None):
                          "detail": f"{len(samples)} drawings from {len(train_clients)} training "
                                    f"clients {train_clients}; held-out clients "
                                    f"{heldout_clients} absent"},
+        "fit_converged": {"passed": (DECLARED.get("fit_ceiling_cells") is None
+                                      or (curve and curve[-1] <= DECLARED["fit_ceiling_cells"])),
+                          "detail": ("optimisation check on the training drawings it was fitted to, "
+                                     f"not a transfer belief: final training distance "
+                                     f"{curve[-1] if curve else None} cells against the declared "
+                                     f"{DECLARED.get('fit_ceiling_cells')}")},
         "student_scored": {"passed": student_arm["cases"] == 15 and
                            all("displacement_cells" in block for block in facts["student"].values()),
                            "detail": f"{student_arm['cases']} boards scored at the student's basis, "
@@ -390,6 +429,8 @@ def main(argv=None):
                         "stage_f1": DECLARED["stage_f1"], "oracle_f1": DECLARED["oracle_f1"],
                         "residual": DECLARED["residual"]},
         "student": {"teacher": DECLARED["teacher"], "resolution": list(RESOLUTION),
+                    "head": DECLARED.get("head", "spatial"),
+                    "prior": DECLARED.get("prior", "single"),
                     "draws": len(samples), "training_rows": len(read.training_population()),
                     "render_seeds": list(DECLARED["render_seeds"]),
                     "epochs": DECLARED["epochs"], "steps": steps, "batch": DECLARED["batch"],

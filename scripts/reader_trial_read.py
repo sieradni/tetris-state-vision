@@ -372,6 +372,7 @@ TRIALS = {
                             "render_seeds": [0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110, 121,
                                              132, 143],
                             "epochs": 14, "batch": 16, "lr": 0.003,
+                            "head": "global", "prior": "single",
                             "rule": ("confirmed only when student-stage >= 0.02 with every gate "
                                      "green"),
                             "journal": "runs/exp032-read.json",
@@ -380,6 +381,39 @@ TRIALS = {
                     "profile": {"memory_mib": 6144, "wall_seconds": 900, "work_items": 3,
                                 "threads": 1},
                     # one training fit over 504 drawings plus 60 held-out reads.
+                    "read": {"memory_mib": 6144, "wall_seconds": 1800, "work_items": 1,
+                             "threads": 1},
+                }},
+    # EXP-033 replaces EXP-032, whose fit diverged (V-247): the recorded loss curve runs 46.9 -> 18-29
+    # and never approaches the teacher, so its 0.268507 measures a broken optimisation, not the
+    # mechanism.  The repair is declared here, not chosen after seeing a number: the promise of a
+    # 504-drawing fit is that it can *memorise* the teacher, so the card adds an optimisation gate on
+    # the training drawings themselves (<= 0.75 cells), a spatial head (a global average pool discards
+    # the position the basis is made of), the median prior over training labels rather than one
+    # sample, and a third of the learning rate for twice the epochs.  The deciding rule is unchanged.
+    "EXP-033": {"steps": 1024, "fit_internal_wall": 2500,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "student",
+                "student": {"source_run": "runs/exp026-fit",
+                            "source_weights_sha256":
+                                "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+                            "source_read": "runs/exp032-read.json",
+                            "own_f1": 0.656766, "stage_f1": 0.847703, "oracle_f1": 0.898894,
+                            "residual": 0.051191, "jump_floor": 0.02,
+                            "conditions": ["own", "stage", "student", "oracle"],
+                            "teacher": "box_search.detect_box + column_consensus.anchor_lattice",
+                            "loss": "mean per-cell basis distance in target cells",
+                            "resolution": [96, 192], "train_seed": 20261026,
+                            "render_seeds": [0, 11, 22, 33, 44, 55, 66, 77, 88, 99, 110, 121,
+                                             132, 143],
+                            "epochs": 24, "batch": 16, "lr": 0.0008,
+                            "head": "spatial", "prior": "median", "fit_ceiling_cells": 0.75,
+                            "rule": ("confirmed only when student-stage >= 0.02 with every gate "
+                                     "green"),
+                            "journal": "runs/exp033-read.json",
+                            "weights": "runs/exp033-student/weights.pt"},
+                "budgets": {
+                    "profile": {"memory_mib": 6144, "wall_seconds": 900, "work_items": 3,
+                                "threads": 1},
                     "read": {"memory_mib": 6144, "wall_seconds": 1800, "work_items": 1,
                              "threads": 1},
                 }},

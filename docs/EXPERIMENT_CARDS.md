@@ -3614,3 +3614,43 @@ The seven DIRECTION section 2 answers:
   (`6.3%` per-cell error yields `0` exact boards at the granted lattice) does not depend on this card.
 
 Verdicts: `student-confirmed`, `student-fails`. The report is `runs/exp032-read.json`.
+
+## EXP-033 - the learned canonicalizer, repaired: an optimisation gate and a spatial head
+
+Status: **pre-registered before any EXP-033 receipt exists. Replaces EXP-032, which it names.**
+
+EXP-032 ran and failed at the instrument, not at the mechanism: its recorded loss curve starts at
+`46.933238` and oscillates between `18` and `29` for fourteen epochs without approaching the teacher,
+and its student arm reads `0.268507` at `14.45606` cells mean displacement - the fit never learned a
+lattice, so that number measures a diverged optimisation. It is preserved unmodified as evidence
+(V-247); the card's rule (`student-fails`) stands as written, because a card is not re-scored.
+
+- **Why a new card and not an edit:** the recorded arm cannot be repaired inside EXP-032. This card
+  declares the repair *before* its own receipt exists: (a) an **optimisation gate** on the training
+  drawings the fit was given - final training distance `<= 0.75` cells - so a diverged fit reports
+  `fit_converged: false` and its held-out number cannot be read as a mechanism result; (b) a
+  **spatial head** (`4x8` pooled layout, `Linear(48*4*8, 128) -> 6`) instead of a global average
+  pool, which discards exactly the position a basis is made of; (c) the **median prior** over the
+  training labels instead of one sample's basis; (d) `lr 0.0008` for `24` epochs instead of `0.003`
+  for `14`.
+- **Population:** unchanged - the `15` held-out boards over `console_tv_v4`, `mobile_dark_v4` and
+  `mobile_light_v4` decide; `36` declared training rows x `14` render seeds = `504` drawings train;
+  four arms (`own`, `stage`, `student`, `oracle`), the oracle a report only.
+- **Admission:** the same frozen checkpoint `runs/exp026-fit`, `a9fcba2c...`, `1,024` steps,
+  `corpus-valid`; `own 0.656766`, `stage 0.847703` and `oracle 0.898894` must reproduce to `1e-9`
+  from the same instrument; training clients disjoint from held-out clients.
+- Kill: `student - stage >= 0.02` with every gate green, **including** `fit_converged`; otherwise
+  `student-fails` and the stage stays the standing read at `0.847703`. The deciding rule is
+  byte-identical to EXP-032's, so the two cards are comparable.
+- **Cheapest instrument:** `scripts/reader_student_read.py --trial EXP-033`; all knobs come from the
+  registry entry, not the code.
+- **Cost:** `900` s profile + `1,800` s read = **`2,700` s declared**, about `250` s expected (the
+  measured `166` s of drawing, `~20` s of fitting, `~30` s of reading in EXP-032).
+- **Disk:** `<= 0.10` GiB - journal, receipt, log and a `~1.5` MB student state dict.
+
+The seven DIRECTION section 2 answers: the mechanism, information, generalization, population and
+learning-path answers are EXP-032's unchanged (a teacher-distilled regressor of the board basis,
+scored on the held-out client split); **kill criterion** adds the `fit_converged` gate above;
+**cost** is `2,700` s declared, `<= 0.10` GiB retained.
+
+Verdicts: `student-confirmed`, `student-fails`. The report is `runs/exp033-read.json`.
