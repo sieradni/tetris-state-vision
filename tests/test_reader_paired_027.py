@@ -187,6 +187,35 @@ def _entry(index):
             "cases": cases, "boards": boards}
 
 
+class PopulationGateTests(unittest.TestCase):
+    def test_the_declared_population_is_the_three_admitted_clients(self):
+        from tetris_vision.clients_v4 import TRAIN_CLIENTS_V4B
+        rows = list(read.heldout_population(trial="EXP-027"))
+        population = read.read_population_rule("EXP-027")
+        trained = {client.name for client in TRAIN_CLIENTS_V4B}
+        gate = paired.population_gate(rows, population, trained)
+        self.assertTrue(gate["passed"], gate)
+        self.assertEqual(sorted({row["client"] for row in rows}),
+                         ["console_tv_v4", "mobile_dark_v4", "mobile_light_v4"])
+
+    def test_an_unadmitted_development_client_is_refused(self):
+        from tetris_vision.clients_v4 import TRAIN_CLIENTS_V4B
+        rows = list(read.heldout_population(trial="EXP-027"))
+        population = read.read_population_rule("EXP-027")
+        trained = {client.name for client in TRAIN_CLIENTS_V4B}
+        rows.append({"split": "development", "group_index": 6912, "view": 0,
+                     "client": "console_tiny_v4", "held_out": True, "name": "dev-x"})
+        self.assertFalse(paired.population_gate(rows, population, trained)["passed"])
+
+    def test_a_missing_declared_client_is_refused(self):
+        from tetris_vision.clients_v4 import TRAIN_CLIENTS_V4B
+        rows = [row for row in read.heldout_population(trial="EXP-027")
+                if row["client"] != "console_tv_v4"]
+        population = read.read_population_rule("EXP-027")
+        trained = {client.name for client in TRAIN_CLIENTS_V4B}
+        self.assertFalse(paired.population_gate(rows, population, trained)["passed"])
+
+
 class GateTests(unittest.TestCase):
     def test_the_gate_accepts_a_complete_paired_read(self):
         entries = [_entry(index) for index in range(15)]

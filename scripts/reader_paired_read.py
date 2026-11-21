@@ -188,6 +188,21 @@ def paired_identity(entries, identity_block, source, own):
                        f"distinct palette renders")}
 
 
+def population_gate(rows, population, trained):
+    """The declared read population: the admitted held-out clients only, never a superset."""
+    expected = set(population["admitted"])
+    clients = {row["client"] for row in rows}
+    checks = {
+        "count": len(rows) == read.HELDOUT_PER_CLIENT * len(expected),
+        "held_out": all(row["held_out"] for row in rows),
+        "clients": clients == expected,
+        "disjoint": not (clients & trained),
+    }
+    return {"passed": all(checks.values()), "checks": checks,
+            "detail": (f"{len(rows)} boards over {sorted(clients)}; the declared admitted "
+                       f"population is {sorted(expected)}")}
+
+
 def decide_paired(own, training_palette, unseen_palette, gates):
     """The pre-declared 0.02 rule, stated in both directions; never a fitted threshold."""
     failed = [name for name, gate in gates.items() if not gate["passed"]]
@@ -292,7 +307,7 @@ def profile(run, seed=None):
 def score_paired(run, seed=None):
     """Score the three declared ink conditions on the frozen checkpoint and decide the rule."""
     from tetris_vision.checkpoint import load_checkpoint
-    from tetris_vision.clients_v4 import DEV_CLIENTS_V4B, TRAIN_CLIENTS_V4B
+    from tetris_vision.clients_v4 import TRAIN_CLIENTS_V4B
 
     identity_block = read.identity(run)
     if identity_block["weights_sha256"] != DECLARED["source_weights_sha256"]:
@@ -321,9 +336,7 @@ def score_paired(run, seed=None):
     corpus = json.loads(read.CORPUS_SUMMARY.read_text(encoding="utf-8")) \
         if read.CORPUS_SUMMARY.is_file() else {}
     trained = {client.name for client in TRAIN_CLIENTS_V4B}
-    heldout_names = {client.name for client in DEV_CLIENTS_V4B}
     population = read.read_population_rule(TRIAL)
-    expected_pairs = read.HELDOUT_PER_CLIENT * len(population["admitted"])
     gates = {
         "corpus_valid": {"passed": corpus.get("verdict") == "corpus-valid"
                          and bool(corpus.get("population", {}).get("admitted")),
@@ -340,12 +353,7 @@ def score_paired(run, seed=None):
                                                for board in boards[condition])),
                             "detail": (f"{sum(len(value) for value in excluded.values())} boards "
                                        f"excluded across three conditions")},
-        "population_identity": {"passed": (len(rows) == expected_pairs
-                                           and all(row["held_out"] for row in rows)
-                                           and {row["client"] for row in rows} == heldout_names
-                                           and not ({row["client"] for row in rows} & trained)),
-                                "detail": ("the declared held-out clients only, disjoint from the "
-                                           "training mix's clients")},
+        "population_identity": population_gate(rows, population, trained),
         "exclusion_budget": {"passed": all(len(excluded[condition]) <= 0.1*len(rows)
                                            for condition in CONDITIONS),
                              "detail": "at most 10% of the pairs may be excluded"},
