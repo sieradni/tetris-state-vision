@@ -3511,3 +3511,51 @@ The seven DIRECTION section 2 answers:
   inside `0.25` cells makes the read's `0.899` attainable rather than hypothetical.
 
 Verdicts: `stage-transfers`, `stage-fails`. The report is `runs/exp030-read.json`.
+
+## EXP-031 - the wrong-convention control: is EXP-030's transfer a mechanism or an artefact?
+
+Status: **pre-registered before any EXP-031 receipt exists.** EXP-030 forced the frozen reader onto
+the deterministic stage's lattice and moved the held-out read `0.656766` -> `0.847703`
+(`+0.190937`, `78.9%` of EXP-029's granted-lattice gap) at `1.695097` cells. Its own basis-sanity
+gate was a `1.5`-cell **constant**, written on the assumption that the instrument transfers near its
+home-population `0.329`; the transfer exceeds it, so the card returns `stage-fails` on a number while
+its F1 says the stage works (V-244, open, and not re-scored). This card replaces the constant with a
+**control**: the same anchors, the same pixels, the same forward pass, and a basis built from a
+deliberately wrong convention.
+
+- **Population:** the declared `15` held-out development boards over `console_tv_v4`, `mobile_dark_v4`
+  and `mobile_light_v4`, enumerated from the committed sampler. Four conditions per board
+  (`own`, `stage`, `flipped`, `oracle`); the oracle is a carried ceiling and never enters the rule.
+- **Admission:** source checkpoint `runs/exp026-fit`, `1,024` complete steps, weights `a9fcba2c...`;
+  `corpus-valid`; no weights written. Admitted only if (a) `own` reproduces the committed `0.656766`
+  to `1e-9`, (b) `stage` reproduces EXP-030's `0.847703` to `1e-9` - the cross-card identity check -
+  and (c) the swapped basis is at least `1.0` cell from the stage basis at the mean cell, i.e. the
+  control is genuinely a different convention and not a rounding of the same one.
+- Kill: the stage is **`stage-confirmed`** only if `stage - own >= 0.02` **and**
+  `flipped - own < 0.02`, with every gate green. Any other outcome is **`stage-refuted`**:
+  a comparable gain from the swapped convention means the transfer was a convention artefact, and
+  the deterministic stage is retired regardless of its F1.
+- **Cheapest instrument:** `scripts/reader_convention_read.py` - `box_search.detect_box` and
+  `column_consensus.anchor_lattice` once per board, then `decode_lattice` forced to the stage basis
+  and to the same basis with `u` and `v` exchanged.
+- **Cost:** profile `600` s + read `1,200` s = **`1,800` s declared**, about `35` s expected (`60`
+  boards at the measured ~`0.5` s). `stage_basis` is computed once per board and shared by two
+  conditions, so the control is effectively free against EXP-030.
+- **Disk:** reports and receipts only, `<= 0.05` GiB, no weights, snapshots or rendered images.
+
+The seven DIRECTION section 2 answers:
+
+- **mechanism** - none added. The arm is the *negative* of EXP-030's mechanism: the same estimator,
+  the same origin, the axes exchanged.
+- **information** - it converts a threshold into a control, so "the stage works" becomes a claim with
+  a falsifier rather than a number above a constant.
+- **generalization** - a control is about this basis and this population; it says nothing about a
+  second wrong convention, which the card states as a limitation rather than implying away.
+- **population** - the `15` held-out development boards decide; the oracle is a report only.
+- **kill criterion** - `0.02` F1 on both terms, plus the `1.0`-cell separation requirement.
+- **cost** - `1,800` s declared, about `35` s expected, `<= 0.05` GiB retained.
+- **learning-path check** - it decides DIRECTION section 1's condition 1 ranking: confirmed keeps the
+  deterministic stage as the teacher for a learned canonicalizer; refuted moves the ordering to the
+  read side at the granted lattice and retires geometry constants on v4.
+
+Verdicts: `stage-confirmed`, `stage-refuted`. The report is `runs/exp031-read.json`.

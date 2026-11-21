@@ -323,6 +323,34 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 45,
                              "threads": 1},
                 }},
+    # EXP-031 closes the adjudication EXP-030 left open.  EXP-030's stage arm moved the held-out read
+    # `0.656766` -> `0.847703` and its own basis-sanity gate refused it on a `1.5`-cell constant
+    # (V-244, open).  The control is not a threshold but a wrong convention: the stage's basis is
+    # rebuilt from the same anchors with `u` and `v` exchanged, so a genuine geometry mechanism
+    # lifts only the arm whose basis is the board's.  The stage must reproduce EXP-030's `0.847703`
+    # to `1e-9` and the swapped arm must not clear the floor for the verdict to be `stage-confirmed`.
+    "EXP-031": {"steps": 1024, "fit_internal_wall": 2500,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "convention",
+                "convention": {"source_run": "runs/exp026-fit",
+                               "source_weights_sha256":
+                                   "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+                               "source_read": "runs/exp030-read.json",
+                               "own_f1": 0.656766, "stage_f1": 0.847703,
+                               "jump_floor": 0.02,
+                               "conditions": ["own", "stage", "flipped", "oracle"],
+                               "build": ("the stage's own anchored basis with u and v exchanged, "
+                                         "same origin, same pixels"),
+                               "rule": ("confirmed only when stage-own >= 0.02 and "
+                                        "flipped-own < 0.02"),
+                               "minimum_separation_cells": 1.0,
+                               "journal": "runs/exp031-read.json"},
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 3,
+                                "threads": 1},
+                    # 15 held-out boards x 4 conditions; no training and no mix population.
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200, "work_items": 60,
+                             "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
