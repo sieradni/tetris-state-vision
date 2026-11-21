@@ -190,6 +190,23 @@ TRIALS = {
                     "read": {"memory_mib": 4096, "wall_seconds": 1200,
                              "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
                 }},
+    # EXP-025 is the declared last arm for ink randomization: EXP-024 showed the axis is exercised
+    # and close at `256` steps (`0.605918` mix, `0.675127` held-out, both best-swept within `0.02` of
+    # the bar), so this card spends the full `1,024`-step budget warm-started from that checkpoint.
+    # Same populations, same bar, same read instrument and the same both-populations rule; if both
+    # terms still miss, the axis is retired rather than extended again.
+    "EXP-025": {"steps": 1024, "fit_internal_wall": 2500,
+                "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "retention",
+                "appearance": {"corpus": "v4r", "pool": "ALL_CLIENTS_V4B",
+                               "piece_inks": 7, "min_randomized_fraction": 0.5},
+                "budgets": {
+                    "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 2,
+                                "threads": 1},
+                    "fit": {"memory_mib": 4096, "wall_seconds": 2600, "work_items": 1024,
+                            "threads": 1},
+                    "read": {"memory_mib": 4096, "wall_seconds": 1200,
+                             "work_items": TRAIN_GROUPS*3+HELDOUT_PER_CLIENT*3*2, "threads": 1},
+                }},
 }
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "populations", "budgets",
