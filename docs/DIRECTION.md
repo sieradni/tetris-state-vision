@@ -132,6 +132,16 @@ Retired as *research directions* (their receipts remain evidence):
   not a colour-recognition failure. EXP-023's `0.833458` on the same architecture and budget
   excludes capacity, so the open question is an objective or learning-path bound: the reader needs
   the deciding clients' structural appearance in its supervision.
+- appearance at inference is fully retired as the explanation of the held-out deficit (EXP-028):
+  lending each held-out board a training client's nine non-ink appearance fields - palette name,
+  piece, ghost, grid, frame, panel, background, font and effects - moved the read
+  `0.656766` -> `0.662284` (`+0.005518`), and an unseen audit appearance `+0.013625`; both are
+  below the `0.020` floor, and the unseen arm is the larger, so the flat read is not a learned-look
+  effect. Together with EXP-027 this closes appearance at inference at both ends. EXP-023's
+  `0.833458` still shows the channel is usable when the deciding clients are in the supervision,
+  so the open question is the learning path - which supervision or objective supplies the deciding
+  clients' structural appearance - or a move to the coverage/adaptation product. No further
+  appearance arm, in either direction, is admitted.
 
 ## 5. The wall protocol
 

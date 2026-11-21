@@ -1,0 +1,780 @@
+{
+  "trial": "EXP-028",
+  "corpus_space": "v4b",
+  "seed": 20261026,
+  "checkpoint": "runs\\exp026-fit\\checkpoint",
+  "identity": {
+    "run": "runs\\exp026-fit",
+    "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+    "architecture": "TetrisStateNet-M2",
+    "config": {
+      "widths": [
+        48,
+        96,
+        192,
+        256
+      ],
+      "dimension": 192,
+      "heads": 6,
+      "blocks": 6,
+      "refinements": 2,
+      "visible_rows": 20,
+      "spawn_rows": 6,
+      "columns": 10,
+      "max_batch": 4,
+      "max_pixels": 1048576,
+      "component_capacity": 0,
+      "component_identity_readout": "separate",
+      "component_endpoint_term": "joint",
+      "layer_evidence": false,
+      "occupancy_context": 0,
+      "occupancy_pixel_query": 0,
+      "pixel_query_level": 0,
+      "occupancy_read_standardise": 0,
+      "occupancy_read_level": 0,
+      "occupancy_support_crossing": 0,
+      "occupancy_column_step_crossing": 0,
+      "occupancy_pixel_edge": 0,
+      "occupancy_pixel_contrast": 0,
+      "occupancy_pixel_edge_gate": 0,
+      "occupancy_pixel_sole": 0,
+      "occupancy_balance": 0,
+      "occupancy_detail": 0,
+      "occupancy_detail_stencil": 0,
+      "occupancy_tap_span": 0,
+      "occupancy_resolution": 0,
+      "occupancy_deform": 0,
+      "lattice_support": 0,
+      "lattice_residual": 0,
+      "lattice_board_refine": 0,
+      "occupancy_lattice_free": 0,
+      "occupancy_free_stencil": 0,
+      "occupancy_column": 0,
+      "occupancy_offset_rows": 0,
+      "occupancy_normalise": 0,
+      "occupancy_centre": 0,
+      "occupancy_stack_monotone": 0,
+      "occupancy_crossing_threshold": 0,
+      "occupancy_skyline_recovery": 0
+    },
+    "steps": 1024,
+    "corpus": "v4m",
+    "space": "v4b",
+    "seed": 20261026,
+    "status": "complete"
+  },
+  "catalogue": {
+    "sha256": "2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa",
+    "receipt_head": "d6a5c1d336f63d87e161a0f39112675d31c922aa",
+    "drifted_paths": []
+  },
+  "source_read": {
+    "path": "runs\\exp026-read.json",
+    "heldout_f1": 0.656766,
+    "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+  },
+  "appearance": {
+    "training_appearance": {
+      "source": "access_hc_v4",
+      "palette": "colorblind",
+      "piece": "flat",
+      "ghost": "outline",
+      "grid": "none",
+      "frame": "thin",
+      "panel": "flat",
+      "background": "solid",
+      "font": "sans",
+      "effects": [],
+      "sha256": "7beb43c65ccec370ba3ae01ec1d8b34ac3ef9e820f69287996df68df8929ce0a"
+    },
+    "unseen_appearance": {
+      "source": "stream_dark_v4",
+      "palette": "distinct",
+      "piece": "bevel",
+      "ghost": "alpha",
+      "grid": "lines",
+      "frame": "bezel",
+      "panel": "rounded",
+      "background": "gradient",
+      "font": "sans",
+      "effects": [
+        "grain"
+      ],
+      "sha256": "32db2d8409f0bc223b109d7339cca9b4de3ec45088145fd98d31aa681c6a226b"
+    },
+    "conditions": [
+      "own",
+      "training_appearance",
+      "unseen_appearance"
+    ],
+    "jump_floor": 0.02
+  },
+  "populations": {
+    "heldout": 15,
+    "triples": 15,
+    "heldout_cases": [
+      {
+        "split": "development",
+        "group_index": 6912,
+        "view": 0,
+        "client": "mobile_dark_v4",
+        "held_out": true,
+        "name": "dev-6912-v0"
+      },
+      {
+        "split": "development",
+        "group_index": 6912,
+        "view": 1,
+        "client": "mobile_light_v4",
+        "held_out": true,
+        "name": "dev-6912-v1"
+      },
+      {
+        "split": "development",
+        "group_index": 6912,
+        "view": 2,
+        "client": "console_tv_v4",
+        "held_out": true,
+        "name": "dev-6912-v2"
+      },
+      {
+        "split": "development",
+        "group_index": 6913,
+        "view": 0,
+        "client": "mobile_light_v4",
+        "held_out": true,
+        "name": "dev-6913-v0"
+      },
+      {
+        "split": "development",
+        "group_index": 6913,
+        "view": 1,
+        "client": "console_tv_v4",
+        "held_out": true,
+        "name": "dev-6913-v1"
+      },
+      {
+        "split": "development",
+        "group_index": 6914,
+        "view": 0,
+        "client": "console_tv_v4",
+        "held_out": true,
+        "name": "dev-6914-v0"
+      },
+      {
+        "split": "development",
+        "group_index": 6914,
+        "view": 2,
+        "client": "mobile_dark_v4",
+        "held_out": true,
+        "name": "dev-6914-v2"
+      },
+      {
+        "split": "development",
+        "group_index": 6915,
+        "view": 1,
+        "client": "mobile_dark_v4",
+        "held_out": true,
+        "name": "dev-6915-v1"
+      },
+      {
+        "split": "development",
+        "group_index": 6915,
+        "view": 2,
+        "client": "mobile_light_v4",
+        "held_out": true,
+        "name": "dev-6915-v2"
+      },
+      {
+        "split": "development",
+        "group_index": 6916,
+        "view": 0,
+        "client": "mobile_dark_v4",
+        "held_out": true,
+        "name": "dev-6916-v0"
+      },
+      {
+        "split": "development",
+        "group_index": 6916,
+        "view": 1,
+        "client": "mobile_light_v4",
+        "held_out": true,
+        "name": "dev-6916-v1"
+      },
+      {
+        "split": "development",
+        "group_index": 6916,
+        "view": 2,
+        "client": "console_tv_v4",
+        "held_out": true,
+        "name": "dev-6916-v2"
+      },
+      {
+        "split": "development",
+        "group_index": 6917,
+        "view": 0,
+        "client": "mobile_light_v4",
+        "held_out": true,
+        "name": "dev-6917-v0"
+      },
+      {
+        "split": "development",
+        "group_index": 6917,
+        "view": 1,
+        "client": "console_tv_v4",
+        "held_out": true,
+        "name": "dev-6917-v1"
+      },
+      {
+        "split": "development",
+        "group_index": 6918,
+        "view": 2,
+        "client": "mobile_dark_v4",
+        "held_out": true,
+        "name": "dev-6918-v2"
+      }
+    ],
+    "read_population_rule": {
+      "cell_floor_px": 10,
+      "clients": [
+        {
+          "client": "console_tiny_v4",
+          "band_px": 3.2,
+          "held_out": true,
+          "admitted": false
+        },
+        {
+          "client": "console_tv_v4",
+          "band_px": 13.033,
+          "held_out": true,
+          "admitted": true
+        },
+        {
+          "client": "mobile_dark_v4",
+          "band_px": 16.0,
+          "held_out": true,
+          "admitted": true
+        },
+        {
+          "client": "mobile_light_v4",
+          "band_px": 14.933,
+          "held_out": true,
+          "admitted": true
+        }
+      ],
+      "admitted": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "below_floor": [
+        {
+          "client": "console_tiny_v4",
+          "band_px": 3.2
+        }
+      ]
+    },
+    "scored": true
+  },
+  "budgets": {
+    "profile": {
+      "memory_mib": 4096,
+      "wall_seconds": 600,
+      "work_items": 3,
+      "threads": 1
+    },
+    "read": {
+      "memory_mib": 4096,
+      "wall_seconds": 1200,
+      "work_items": 45,
+      "threads": 1
+    }
+  },
+  "own": {
+    "population": "own_appearance",
+    "cases": 15,
+    "excluded": 0,
+    "excluded_cases": [],
+    "excluded_clients": [],
+    "clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ],
+    "known_cells": 3000,
+    "occupied_cells": 580,
+    "prevalence": 0.193333,
+    "true_positive": 398,
+    "false_positive": 234,
+    "false_negative": 182,
+    "f1_at_zero": 0.656766,
+    "f1_best_swept": 0.686109,
+    "swept_threshold": -0.55,
+    "f1_label_free_per_board": 0.603497,
+    "f1_all_empty_baseline": 0.0,
+    "exact_boards": 0,
+    "board_exact_rate": 0.0,
+    "by_client": {
+      "console_tv_v4": {
+        "cases": 5,
+        "known_cells": 1000,
+        "true_positive": 114,
+        "false_positive": 67,
+        "false_negative": 66,
+        "f1_at_zero": 0.631579,
+        "f1_label_free_per_board": 0.566553,
+        "board_exact_rate": 0.0
+      },
+      "mobile_dark_v4": {
+        "cases": 5,
+        "known_cells": 1000,
+        "true_positive": 155,
+        "false_positive": 77,
+        "false_negative": 35,
+        "f1_at_zero": 0.734597,
+        "f1_label_free_per_board": 0.640411,
+        "board_exact_rate": 0.0
+      },
+      "mobile_light_v4": {
+        "cases": 5,
+        "known_cells": 1000,
+        "true_positive": 129,
+        "false_positive": 90,
+        "false_negative": 81,
+        "f1_at_zero": 0.601399,
+        "f1_label_free_per_board": 0.603648,
+        "board_exact_rate": 0.0
+      }
+    },
+    "coverage_curve": [
+      {
+        "floor": 0.0,
+        "coverage": 1.0,
+        "boards": 15,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 3000
+      },
+      {
+        "floor": 0.25,
+        "coverage": 0.4,
+        "boards": 6,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 1200
+      },
+      {
+        "floor": 0.5,
+        "coverage": 0.266667,
+        "boards": 4,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 800
+      },
+      {
+        "floor": 1.0,
+        "coverage": 0.066667,
+        "boards": 1,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 200
+      },
+      {
+        "floor": 1.5,
+        "coverage": 0.066667,
+        "boards": 1,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 200
+      },
+      {
+        "floor": 2.0,
+        "coverage": 0.0,
+        "boards": 0,
+        "exact_boards": 0,
+        "exactness": null,
+        "known_cells": 0
+      },
+      {
+        "floor": 3.0,
+        "coverage": 0.0,
+        "boards": 0,
+        "exact_boards": 0,
+        "exactness": null,
+        "known_cells": 0
+      }
+    ]
+  },
+  "training_appearance": {
+    "population": "training_appearance",
+    "cases": 15,
+    "excluded": 0,
+    "excluded_cases": [],
+    "excluded_clients": [],
+    "clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ],
+    "known_cells": 3000,
+    "occupied_cells": 580,
+    "prevalence": 0.193333,
+    "true_positive": 403,
+    "false_positive": 234,
+    "false_negative": 177,
+    "f1_at_zero": 0.662284,
+    "f1_best_swept": 0.681716,
+    "swept_threshold": -0.7,
+    "f1_label_free_per_board": 0.604389,
+    "f1_all_empty_baseline": 0.0,
+    "exact_boards": 0,
+    "board_exact_rate": 0.0,
+    "by_client": {
+      "console_tv_v4": {
+        "cases": 5,
+        "known_cells": 1000,
+        "true_positive": 105,
+        "false_positive": 65,
+        "false_negative": 75,
+        "f1_at_zero": 0.6,
+        "f1_label_free_per_board": 0.574468,
+        "board_exact_rate": 0.0
+      },
+      "mobile_dark_v4": {
+        "cases": 5,
+        "known_cells": 1000,
+        "true_positive": 156,
+        "false_positive": 66,
+        "false_negative": 34,
+        "f1_at_zero": 0.757282,
+        "f1_label_free_per_board": 0.652705,
+        "board_exact_rate": 0.0
+      },
+      "mobile_light_v4": {
+        "cases": 5,
+        "known_cells": 1000,
+        "true_positive": 142,
+        "false_positive": 103,
+        "false_negative": 68,
+        "f1_at_zero": 0.624176,
+        "f1_label_free_per_board": 0.5875,
+        "board_exact_rate": 0.0
+      }
+    },
+    "coverage_curve": [
+      {
+        "floor": 0.0,
+        "coverage": 1.0,
+        "boards": 15,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 3000
+      },
+      {
+        "floor": 0.25,
+        "coverage": 0.533333,
+        "boards": 8,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 1600
+      },
+      {
+        "floor": 0.5,
+        "coverage": 0.2,
+        "boards": 3,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 600
+      },
+      {
+        "floor": 1.0,
+        "coverage": 0.066667,
+        "boards": 1,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 200
+      },
+      {
+        "floor": 1.5,
+        "coverage": 0.0,
+        "boards": 0,
+        "exact_boards": 0,
+        "exactness": null,
+        "known_cells": 0
+      },
+      {
+        "floor": 2.0,
+        "coverage": 0.0,
+        "boards": 0,
+        "exact_boards": 0,
+        "exactness": null,
+        "known_cells": 0
+      },
+      {
+        "floor": 3.0,
+        "coverage": 0.0,
+        "boards": 0,
+        "exact_boards": 0,
+        "exactness": null,
+        "known_cells": 0
+      }
+    ]
+  },
+  "unseen_appearance": {
+    "population": "unseen_appearance",
+    "cases": 15,
+    "excluded": 0,
+    "excluded_cases": [],
+    "excluded_clients": [],
+    "clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ],
+    "known_cells": 3000,
+    "occupied_cells": 580,
+    "prevalence": 0.193333,
+    "true_positive": 420,
+    "false_positive": 253,
+    "false_negative": 160,
+    "f1_at_zero": 0.670391,
+    "f1_best_swept": 0.686652,
+    "swept_threshold": -0.9,
+    "f1_label_free_per_board": 0.600111,
+    "f1_all_empty_baseline": 0.0,
+    "exact_boards": 0,
+    "board_exact_rate": 0.0,
+    "by_client": {
+      "console_tv_v4": {
+        "cases": 5,
+        "known_cells": 1000,
+        "true_positive": 112,
+        "false_positive": 66,
+        "false_negative": 68,
+        "f1_at_zero": 0.625698,
+        "f1_label_free_per_board": 0.571924,
+        "board_exact_rate": 0.0
+      },
+      "mobile_dark_v4": {
+        "cases": 5,
+        "known_cells": 1000,
+        "true_positive": 158,
+        "false_positive": 77,
+        "false_negative": 32,
+        "f1_at_zero": 0.743529,
+        "f1_label_free_per_board": 0.645941,
+        "board_exact_rate": 0.0
+      },
+      "mobile_light_v4": {
+        "cases": 5,
+        "known_cells": 1000,
+        "true_positive": 150,
+        "false_positive": 110,
+        "false_negative": 60,
+        "f1_at_zero": 0.638298,
+        "f1_label_free_per_board": 0.584235,
+        "board_exact_rate": 0.0
+      }
+    },
+    "coverage_curve": [
+      {
+        "floor": 0.0,
+        "coverage": 1.0,
+        "boards": 15,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 3000
+      },
+      {
+        "floor": 0.25,
+        "coverage": 0.4,
+        "boards": 6,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 1200
+      },
+      {
+        "floor": 0.5,
+        "coverage": 0.133333,
+        "boards": 2,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 400
+      },
+      {
+        "floor": 1.0,
+        "coverage": 0.066667,
+        "boards": 1,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 200
+      },
+      {
+        "floor": 1.5,
+        "coverage": 0.066667,
+        "boards": 1,
+        "exact_boards": 0,
+        "exactness": 0.0,
+        "known_cells": 200
+      },
+      {
+        "floor": 2.0,
+        "coverage": 0.0,
+        "boards": 0,
+        "exact_boards": 0,
+        "exactness": null,
+        "known_cells": 0
+      },
+      {
+        "floor": 3.0,
+        "coverage": 0.0,
+        "boards": 0,
+        "exact_boards": 0,
+        "exactness": null,
+        "known_cells": 0
+      }
+    ]
+  },
+  "delta": 0.005518,
+  "diagnostic_delta": 0.013625,
+  "derivations": {
+    "f1_from_counts": {
+      "own": {
+        "computed": 0.656766,
+        "recorded": 0.656766,
+        "matches": true
+      },
+      "training_appearance": {
+        "computed": 0.662284,
+        "recorded": 0.662284,
+        "matches": true
+      },
+      "unseen_appearance": {
+        "computed": 0.670391,
+        "recorded": 0.670391,
+        "matches": true
+      }
+    },
+    "delta_from_f1": {
+      "computed": 0.005518,
+      "recorded": 0.005518
+    },
+    "diagnostic_delta_from_f1": {
+      "computed": 0.013625,
+      "recorded": 0.013625
+    },
+    "own_reproduces_exp026": {
+      "computed": 0.656766,
+      "exp026_source": 0.656766,
+      "matches": true
+    }
+  },
+  "gates": {
+    "corpus_valid": {
+      "passed": true,
+      "detail": "corpus-v4b-audit.json: corpus-valid"
+    },
+    "run_complete": {
+      "passed": true,
+      "detail": "source status complete at 1024 steps; checkpoint a9fcba2c"
+    },
+    "label_integrity": {
+      "passed": true,
+      "detail": "0 boards excluded across three conditions"
+    },
+    "population_identity": {
+      "passed": true,
+      "checks": {
+        "count": true,
+        "held_out": true,
+        "clients": true,
+        "disjoint": true
+      },
+      "detail": "15 boards over ['console_tv_v4', 'mobile_dark_v4', 'mobile_light_v4']; the declared admitted population is ['console_tv_v4', 'mobile_dark_v4', 'mobile_light_v4']"
+    },
+    "exclusion_budget": {
+      "passed": true,
+      "detail": "at most 10% of the triples may be excluded"
+    },
+    "appearance_identity": {
+      "passed": true,
+      "checks": {
+        "triples": true,
+        "geometry": true,
+        "labels": true,
+        "ink_identical": true,
+        "appearance_substituted": true,
+        "appearance_differs": true,
+        "only_appearance": true,
+        "pixels_differ": true,
+        "distinct_boards": true,
+        "checkpoint": true,
+        "baseline": true
+      },
+      "detail": "15 triples; own 0.656766 against the committed EXP-026 read 0.656766; 15 distinct appearance renders"
+    }
+  },
+  "decision": {
+    "verdict": "nonink-appearance-refuted",
+    "scope": "the nine non-ink appearance fields, with the board's own inks held fixed",
+    "reasons": [
+      "jump_below_floor"
+    ],
+    "delta": 0.005518,
+    "diagnostic_delta": 0.013625,
+    "rule": "own 0.656766 -> training appearance 0.662284 is +0.005518, below the 0.02 F1 floor: the non-ink appearance-information reading is refuted at this checkpoint",
+    "diagnostic_rule": "the unseen appearance does not move the read, so a move would be specific to the trained appearance"
+  },
+  "status": "scored",
+  "limitations": [
+    "Synthetic generators only: a paired delta is label integrity and appearance response between generated clients, not real-screenshot accuracy.",
+    "The intervention substitutes nine declared non-ink appearance fields; the board keeps its own eight inks, continuous draw, layout, capture side and cell geometry, so a delta is the effect of structural appearance alone.",
+    "One fixed training appearance and one fixed unseen appearance, so this is a client-level effect, not an average over the training pool.",
+    "The declaring population is the same 15 held-out boards as EXP-026 and the repository's claim floor is 0.020 F1."
+  ],
+  "receipts": {
+    "profile": {
+      "path": "runs/exp028-profile-job.json",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 4.695,
+      "peak_job_commit_bytes": 403456000,
+      "git_head": "d6a5c1d336f63d87e161a0f39112675d31c922aa",
+      "git_dirty": false
+    },
+    "read": {
+      "path": "runs/exp028-read-job.json",
+      "status": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 47.536,
+      "peak_job_commit_bytes": 517304320,
+      "git_head": "d6a5c1d336f63d87e161a0f39112675d31c922aa",
+      "git_dirty": false
+    }
+  },
+  "space": {
+    "retained_bytes": 26203,
+    "files": [
+      {
+        "path": "runs/exp028-profile.json",
+        "bytes": 3666
+      },
+      {
+        "path": "runs/exp028-profile-job.json",
+        "bytes": 1991
+      },
+      {
+        "path": "runs/exp028-read-job.json",
+        "bytes": 1972
+      },
+      {
+        "path": "runs/exp028-read.json",
+        "bytes": 18574
+      }
+    ],
+    "tree_unique_bytes": 35895241901,
+    "retirement": null
+  },
+  "recorded_at_head": "d6a5c1d336f63d87e161a0f39112675d31c922aa",
+  "reproduce": "scripts/reader_appearance_read.py --run runs/exp026-fit --output runs/exp028-read.json under scripts/run_bounded.py with --memory-mib 4096 --wall-seconds 1200 --work-items 45 --threads 1, after the profile with --wall-seconds 600 --work-items 3"
+}

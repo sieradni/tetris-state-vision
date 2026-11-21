@@ -3320,3 +3320,85 @@ the held-out read.*
   guard and the read's own record name the same identity.
 - Reproduce: receipts `runs/exp028-profile-job.json`, `runs/exp028-read-job.json`; report
   `runs/exp028-read.json`; aggregate `docs/evidence/exp028-nonink-appearance/result.json`.
+### Result (2026-11-21) - `nonink-appearance-refuted`, explanation `appearance-at-inference-is-fully-excluded`
+
+*Recorded after the declared read at clean head `d6a5c1d`. The card body above is the
+pre-registration and stays unedited; the expectations it declared are compared below.*
+
+- **Verdict of record: `nonink-appearance-refuted`.** The own arm reproduces EXP-026 exactly at
+  **`0.656766`**; lending the same boards the nine non-ink appearance fields of the training client
+  `access_hc_v4` reads **`0.662284`**, a delta of **`+0.005518`** - `0.014482` below the declared
+  `0.02` F1 floor. The unseen audit appearance (`stream_dark_v4`) reads `0.670391`, a diagnostic
+  delta of `+0.013625`, also below the floor. Checkpoint
+  `a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450` at the read's source
+  catalogue `2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa`; `0` exclusions on
+  every condition; all six gates pass. The aggregate is committed at
+  `docs/evidence/exp028-nonink-appearance/result.json`.
+- **The three conditions.**
+
+| condition | cases | known cells | F1 @ 0.0 | best swept (threshold) | label-free per board |
+| --- | --- | --- | --- | --- | --- |
+| own appearance (EXP-026 render) | 15 | 3,000 | **0.656766** | 0.686109 (-0.55) | 0.603497 |
+| training appearance (`access_hc_v4`) | 15 | 3,000 | **0.662284** | 0.681716 (-0.70) | 0.604389 |
+| unseen appearance (`stream_dark_v4`, diagnostic) | 15 | 3,000 | 0.670391 | 0.686652 (-0.55) | 0.600111 |
+
+- **The arithmetic that decides the rule.** `0.662284 - 0.656766 = +0.005518`, which is `0.014482`
+  below the declared `0.02` floor and `0.004482` below the declared `0.010` point estimate. The
+  diagnostic is `0.670391 - 0.656766 = +0.013625`, also below the floor - so even an appearance the
+  reader never trained on moves the read by roughly the same small amount, and there is no
+  measurable learned-look effect. Counts: own TP `398`, FP `234`, FN `182`; training appearance TP
+  `403`, FP `234`, FN `177`; unseen appearance TP `420`, FP `253`, FN `160` - every condition over
+  `580` occupied cells of `3,000` (prevalence `0.193333`). Per-client deltas for the training
+  appearance: `console_tv_v4` `-0.031579` (`0.631579` -> `0.600000`), `mobile_dark_v4` `+0.022685`
+  (`0.734597` -> `0.757282`), `mobile_light_v4` `+0.022777` (`0.601399` -> `0.624176`); for the
+  unseen appearance: `-0.005881`, `+0.008932` and `+0.036899`. Two gains and one loss at the
+  per-client resolution cancel, so the pooled delta is flat.
+- **The pre-registered expectation, and how the result compares to it.** The card declared
+  `nonink-appearance-refuted` with delta `0.010` (range `-0.005`-`0.025`). The verdict matched and
+  the delta landed inside its range: `0.004482` below the point estimate and `0.010518` above its
+  floor. The instrument half of the declaration held exactly: the own arm reproduced EXP-026's
+  `0.656766` and its pixel-for-pixel board set.
+- **What it means.** Appearance at inference is now excluded at both ends. Ink substitution moves
+  nothing (EXP-027, `-0.001164`); substituting the palette's other six colours and all seven style
+  fields moves `+0.005518`; and an unseen appearance moves `+0.013625`. None reaches the `0.020`
+  claim floor, and the unseen arm is the largest of the three, which is the signature of a generic
+  contrast effect rather than learned familiarity. The reader's held-out error is not an
+  appearance-recognition failure of either kind.
+- **Where that leaves the open question.** The appearance account is closed: composing the training
+  stream's ink does not transfer (EXP-024/025/026), ink at inference does not move the read
+  (EXP-027), and non-ink appearance at inference does not move it (this card). EXP-023's
+  `0.833458` on the same architecture and budget still shows the channel is usable *when the
+  deciding clients are in the supervision*, so the remaining question is the learning path:
+  which supervision or objective supplies the deciding clients' structural appearance, or whether
+  the programme moves to the coverage/adaptation product instead. No further appearance arm is
+  priced by this Result; that is the next owner decision, not a silently started experiment.
+- **`appearance_identity`, measured.** Eleven checks green on all `15` triples: complete triples;
+  one state/world/layout/capture/size; identical labels and `200` known cells per board; identical
+  inks and continuous draw; an exact declared nine-field substitution in both arms and no override
+  on the own arm; the rendered appearance differing from the own arm; render metadata outside those
+  nine fields identical; three distinct pixel digests per triple; `15` distinct boards per
+  condition; the declared checkpoint in both the run and the source read; and the own arm
+  reproducing the committed EXP-026 held-out F1 exactly. The gate detail reads "15 triples; own
+  0.656766 against the committed EXP-026 read 0.656766; 15 distinct appearance renders".
+- **Coverage.** Exactness is `0.0` at every declared floor for every condition. The own arm keeps
+  `6`/`4`/`1`/`1` boards at `0.25`/`0.5`/`1.0`/`1.5` px (the training appearance `8`/`3`/`1`/`0`,
+  the unseen `6`/`2`/`1`/`1`), so the flat F1 is not a coverage artefact and no condition produces
+  a deployment-grade whole-board read.
+- **Cost, against the declared ceilings.** Profile `4.695` s (`600` declared), read `47.536` s
+  against `1,200`. Measured total `52.231` s of the declared `1,800` s (`2.90%`); peak job commit
+  `403,456,000` B in the profile and `517,304,320` B in the read. No fit budget was spent because
+  nothing was trained.
+- **Retained disk: `26,203` B (`0.000024` GiB)** across the profile report, both job receipts and
+  the scored report, far inside the declared `<= 0.02` GiB. No weights, no snapshots and no rendered
+  images were written, so no retirement was needed. The tree measures `33.430` GiB by unique
+  apparent bytes (`33.52` GiB by `du --block-size=1`), under the `36` GiB ceiling.
+- **Decision taken.** `nonink-appearance-refuted` retires **appearance at inference as the
+  explanation of the held-out deficit** in `docs/DIRECTION.md` section 4 as well as here, and
+  records the open question as a learning-path or coverage-product one. It does **not** retire
+  EXP-023's result: training on the deciding clients' appearance still reaches `0.833458`.
+- **Comparability.** The population, labels, `10` px admission rule, checkpoint and seed are
+  EXP-026's, and the own arm reproduces its held-out figure exactly, so every delta here is a
+  within-board, within-population comparison. The intervention is the nine declared non-ink
+  fields only; the eight inks, continuous draw, layout, capture side and cell geometry are held
+  fixed. No claim is made about real screenshots, the complete state, the type head or clients
+  outside the admitted population.

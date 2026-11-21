@@ -1,5 +1,30 @@
 # Contributor handoff - 2026-11-21
 
+## EXP-028: non-ink appearance does not move the held-out read, so appearance at inference is fully retired (2026-11-21)
+
+- **State at this checkpoint:** pre-registered at `d6a5c1d` before any EXP-028 receipt (card,
+  `TRIALS["EXP-028"]`, the sampler's `appearance_override` hook and `scripts/reader_appearance_read.py`;
+  `28` contract tests). Profile `runs/exp028-profile-job.json` (`passed`, `4.695` s, all seven triple
+  facts true), read `runs/exp028-read-job.json` (`passed`, `47.536` s), both at clean head `d6a5c1d`.
+  Instrument catalogue `2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa`.
+- **Verdict of record: `nonink-appearance-refuted`.** Own appearance `0.656766` (reproducing EXP-026
+  exactly), training appearance `0.662284` (**delta `+0.005518`**, `0.014482` below the declared
+  `0.02` floor), unseen appearance `0.670391` (`+0.013625`, diagnostic). All six gates green, `0`
+  exclusions, `15` complete triples, checkpoint `a9fcba2c...`.
+- **What it means.** Substituting the nine non-ink appearance fields a training client lends a board
+  moves the held-out read by half a point, and a never-seen appearance moves it slightly more, so the
+  flat result is generic contrast rather than learned familiarity. With EXP-027's ink result the whole
+  appearance channel is flat at inference; the reader's held-out error is not an appearance failure.
+- **Direction moved.** Appearance at inference is retired as the explanation of the held-out deficit
+  (`docs/DIRECTION.md` section 4). EXP-023's `0.833458` still shows the channel is usable when the
+  deciding clients are in the supervision, so the open question is the learning path - which
+  supervision or objective supplies their structural appearance - or a move to the coverage/adaptation
+  product. No further appearance arm is admitted; no next card is pre-registered by this result.
+- **Cost and disk.** Profile `4.695` s (`600` declared) + read `47.536` s (`1,200`) = `52.231` s of
+  `1,800` (`2.90%`), peak job commit `403,456,000` B / `517,304,320` B. Retained `26,203` B of
+  `<= 0.02` GiB; tree `33.430` GiB unique (`33.52` GiB by `du`), under the `36` GiB ceiling. Nothing
+  is pushed.
+
 ## EXP-027: a trained palette does not move the held-out read, so appearance at inference is retired (2026-11-21)
 
 - **State at this checkpoint:** pre-registered at `c5d80ca` before any EXP-027 receipt (card,
