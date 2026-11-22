@@ -5609,3 +5609,10 @@ cells or the AUC falls below `0.90`.
 without training, labels or fitted constants - and the remaining defect is two captures. The named next arm is the
 **detector repair on those two captures** (falsified if the population mean stays above `0.25` cells), and the arm
 after it gives the winner's own head this lattice, the campaign's first non-model geometry.
+
+### V-249 is executable (2026-11-21)
+
+**A teacher is only a teacher where it was measured (V-249).** A deterministic stage validated on one population is not supervision on another: the stage that reads `1.695097` cells on the fifteen held-out boards is `2.612290` on the training mix and up to `13.144084` on a single training client (`arcade_neon_v4`), so a student distilled there learns its error - EXP-032 to EXP-034 all stalled at that floor. No student card is admissible unless it declares `teacher_mix_table: docs/evidence/teacher-mix-v4.json` (or a successor with the same fields), which carries per-client `cells` and `cases` for the declared training mix. `reader_trial_read.teacher_mix_verdict` enforces it and `tests/test_teacher_mix_rule.py` fails any card that omits it.
+
+The measured table: `docs/evidence/teacher-mix-v4.json` (`runs/teacher-mix-table-job.json` `passed`, `20` clients, training mean `2.612290` cells, held-out mean `1.695097`, worst client `arcade_neon_v4` at `13.144084`). EXP-032, EXP-033 and EXP-034 declare no `teacher_mix_table` and are rejected by the check - they are the cards that motivated it.
+

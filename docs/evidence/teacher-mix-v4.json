@@ -1,0 +1,180 @@
+{
+  "checkpoint": "runs/exp026-fit",
+  "clients": {
+    "access_hc_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 0.166554,
+      "client": "access_hc_v4",
+      "max_cells": 0.225961
+    },
+    "access_large_v4": {
+      "blocks": null,
+      "cases": 3,
+      "cells": 2.318541,
+      "client": "access_large_v4",
+      "max_cells": 6.647822
+    },
+    "access_mono_v4": {
+      "blocks": null,
+      "cases": 1,
+      "cells": 0.049828,
+      "client": "access_mono_v4",
+      "max_cells": 0.049828
+    },
+    "arcade_cga_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 3.471475,
+      "client": "arcade_cga_v4",
+      "max_cells": 5.962752
+    },
+    "arcade_neon_v4": {
+      "blocks": null,
+      "cases": 1,
+      "cells": 13.144084,
+      "client": "arcade_neon_v4",
+      "max_cells": 13.144084
+    },
+    "arcade_tile_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 5.486198,
+      "client": "arcade_tile_v4",
+      "max_cells": 6.792675
+    },
+    "battle_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 1.578784,
+      "client": "battle_v4",
+      "max_cells": 2.233151
+    },
+    "custom_glass_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 0.425299,
+      "client": "custom_glass_v4",
+      "max_cells": 0.640401
+    },
+    "custom_tile_v4": {
+      "blocks": null,
+      "cases": 1,
+      "cells": 0.110213,
+      "client": "custom_tile_v4",
+      "max_cells": 0.110213
+    },
+    "handheld_dmg_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 1.768682,
+      "client": "handheld_dmg_v4",
+      "max_cells": 2.015682
+    },
+    "handheld_light_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 2.750052,
+      "client": "handheld_light_v4",
+      "max_cells": 3.244674
+    },
+    "handheld_pocket_v4": {
+      "blocks": null,
+      "cases": 1,
+      "cells": 6.353057,
+      "client": "handheld_pocket_v4",
+      "max_cells": 6.353057
+    },
+    "minimal_dark_v4": {
+      "blocks": null,
+      "cases": 3,
+      "cells": 3.450773,
+      "client": "minimal_dark_v4",
+      "max_cells": 5.42247
+    },
+    "minimal_light_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 0.10378,
+      "client": "minimal_light_v4",
+      "max_cells": 0.120626
+    },
+    "minimal_pixel_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 3.197334,
+      "client": "minimal_pixel_v4",
+      "max_cells": 3.338411
+    },
+    "web_clean_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 2.487929,
+      "client": "web_clean_v4",
+      "max_cells": 3.652
+    },
+    "web_flat_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 0.08968,
+      "client": "web_flat_v4",
+      "max_cells": 0.094775
+    },
+    "web_glass_v4": {
+      "blocks": null,
+      "cases": 1,
+      "cells": 0.088476,
+      "client": "web_glass_v4",
+      "max_cells": 0.088476
+    },
+    "web_grid_v4": {
+      "blocks": null,
+      "cases": 1,
+      "cells": 6.042649,
+      "client": "web_grid_v4",
+      "max_cells": 6.042649
+    },
+    "web_sticker_v4": {
+      "blocks": null,
+      "cases": 2,
+      "cells": 3.94732,
+      "client": "web_sticker_v4",
+      "max_cells": 6.574022
+    }
+  },
+  "clients_worst": {
+    "arcade_neon_v4": 13.144084
+  },
+  "declared_mix": "training",
+  "elapsed_seconds": 56.573,
+  "heldout": {
+    "console_tv_v4": {
+      "blocks": null,
+      "cases": 5,
+      "cells": 0.883303,
+      "client": "console_tv_v4",
+      "max_cells": 2.021557
+    },
+    "mobile_dark_v4": {
+      "blocks": null,
+      "cases": 5,
+      "cells": 0.282091,
+      "client": "mobile_dark_v4",
+      "max_cells": 1.016038
+    },
+    "mobile_light_v4": {
+      "blocks": null,
+      "cases": 5,
+      "cells": 3.919897,
+      "client": "mobile_light_v4",
+      "max_cells": 13.129848
+    }
+  },
+  "heldout_mean": 1.695097,
+  "metric": "mean per-cell basis distance to targets_for's lattice, in cells",
+  "rule": "no student card is admissible unless it declares a per-client teacher-error table over the declared training mix (V-249): a teacher is only a teacher where it was measured",
+  "seed": 20261026,
+  "space": "v4b",
+  "teacher": "box_search.detect_box + column_consensus.anchor_lattice",
+  "training_mean": 2.61229
+}

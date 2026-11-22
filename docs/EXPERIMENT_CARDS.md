@@ -3693,3 +3693,53 @@ budget and structured decoding becomes the ranked mechanism, because its case do
 learned lattice at all.
 
 Verdicts: `student-confirmed`, `student-fails`. The report is `runs/exp034-read.json`.
+
+## EXP-035 - structured decoding at a granted lattice: does structure buy an exact board?
+
+Status: **pre-registered before any EXP-035 receipt exists.** DIRECTION's first-ranked mechanism.
+
+The record argues, and has never measured, that the `0.051191` residual to the oracle sits in the
+per-cell labels rather than in the lattice: at the granted lattice the reader reads `0.898894` but `0`
+of `15` exact boards, and EXACTNESS ARITHMETIC prices that as a `~6.3%` per-cell error against the
+`0.17%` that `20/28` exact boards need. This card measures that argument with the cheapest possible
+instrument: a structural decoder over the frozen reader's own probabilities, with no training, no
+student, no fitted parameter and no change to the stage.
+
+- **Claim under test.** At a granted lattice, a Tetris board is a set of column stacks; a decoder that
+  restricts the read-out to column stacks and minimises expected cell disagreement can recover the
+  reader's per-cell error into exact boards, so the residual is in the decoding. The opposite reading:
+  the reader is wrong on *which* cells are occupied, so no structure recovers them and the residual is
+  in the labels.
+- **Null hypothesis (H0).** `oracle-structured` gains **`0`** exact boards over `oracle-threshold`, i.e.
+  the measured residual is label error. **Refutation condition:** `oracle-structured` yields **>= `1`**
+  exact board of `15` where `oracle-threshold` yields none - then the residual is in the decoding and
+  structure is promoted to the read-out of record.
+- **Population:** the `15` held-out boards over `console_tv_v4`, `mobile_dark_v4`, `mobile_light_v4`,
+  enumerated from the committed sampler. Six arms: `{own, stage, oracle} x {threshold, structured}`.
+  `own-threshold` must reproduce `0.656766`, `stage-threshold` `0.847703` and `oracle-threshold`
+  `0.898894` to `1e-9` from this instrument, or the card is void.
+- **Admission:** frozen checkpoint `runs/exp026-fit`, `a9fcba2c...`, `1,024` steps, `corpus-valid`,
+  one raster per board, one declared seed. No training of any kind; nothing is fitted.
+- Kill / accept: the rule in `decide()` is fixed by this card - `oracle-structured` exact boards
+  `>= 1` gives `residual-in-decoding`, otherwise `residual-in-labels`. All gates must be green or the
+  verdict carries `gate_failed` and cannot be cited. The F1 delta at each lattice is reported beside
+  exactness with the programme's `0.02` floor; a decoder that raises no exact board cannot claim a rank
+  on F1 alone.
+- **Descriptive bars, not gates:** `repair_cells` (cells a thresholded board must move to become a
+  column stack) is reported per board with its declared `12`-cell scale, and `per_cell_error` is
+  reported for every arm, so the exactness result is read beside the error that produced it.
+- **Cost:** `900` s profile + `1,800` s read = **`2,700` s declared**, about `90` s expected (`90`
+  frozen forwards, `200`-cell decodes).
+- **Disk:** `<= 0.02` GiB - one journal, one receipt, one log. No weights are written.
+
+The seven DIRECTION section 2 answers: **mechanism** - a structural constraint (column stacks) applied
+to the frozen reader's probabilities, no hand-written statistic and no learned parameter; **information**
+- it tests whether the information that is missing at `6.3%` per-cell error is *placement* (recoverable
+by structure) or *identity* (not); **generalization** - scored on the held-out client split only;
+**population** - the `15` held-out boards; **kill criterion** - `0` exact boards gained at the granted
+lattice means structure is a diagnostic, not a path to exactness; **cost** `2,700` s declared,
+`<= 0.02` GiB; **learning-path check** - this is the first-ranked item and it is decided by its own
+number: a gain promotes structured decoding and re-prices exactness, a null moves the next card to the
+coverage product with the per-cell error as the wall.
+
+Verdicts: `residual-in-decoding`, `residual-in-labels`. The report is `runs/exp035-read.json`.

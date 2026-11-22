@@ -1059,3 +1059,94 @@ TRIALS["EXP-034"] = {
         "read": {"memory_mib": 6144, "wall_seconds": 1800, "work_items": 1, "threads": 1},
     },
 }
+
+
+TEACHER_MIX_RULE = {
+    "rule": ("no student card is admissible unless it declares a per-client teacher-error table "
+             "over the declared training mix (V-249): a teacher is only a teacher where it was "
+             "measured"),
+    "table_key": "teacher_mix_table",
+    "minimum_clients": 3,
+    "required_fields": ("client", "cells", "cases"),
+}
+
+
+def teacher_mix_verdict(trial, loader=None):
+    """V-249 made executable: does this student card declare a measured teacher on its own mix?
+
+    Returns ``None`` for a trial that is not a student card.  For one that is, the declaration must
+    name a committed table, the table must exist, and it must carry per-client cells for at least
+    ``TEACHER_MIX_RULE['minimum_clients']`` clients of the declared training mix.  The check reads
+    only committed declarations and committed artifacts - it never measures anything itself.
+    """
+    declared = TRIALS.get(trial, {}).get("student")
+    if not declared:
+        return None
+    loader = _load_table if loader is None else loader
+    table_path = declared.get(TEACHER_MIX_RULE["table_key"])
+    reasons = []
+    if not table_path:
+        reasons.append("no_teacher_mix_table")
+    rows, detail = [], ""
+    if table_path:
+        try:
+            body = loader(table_path)
+        except (OSError, ValueError) as error:
+            reasons.append("teacher_mix_table_unreadable")
+            detail = str(error)[:200]
+            body = None
+        if body is not None:
+            entries = body.get("clients", body if isinstance(body, list) else [])
+            if isinstance(entries, dict):
+                entries = [dict(entry, client=name) for name, entry in entries.items()]
+            for entry in entries:
+                missing = [field for field in TEACHER_MIX_RULE["required_fields"]
+                           if field not in entry]
+                if missing:
+                    continue
+                rows.append(entry)
+            if len(rows) < TEACHER_MIX_RULE["minimum_clients"]:
+                reasons.append("teacher_mix_table_short")
+            if body.get("declared_mix") != "training":
+                reasons.append("teacher_mix_table_not_the_training_mix")
+            detail = detail or (f"{len(rows)} clients, max {max((row['cells'] for row in rows), default=None)}"
+                                " cells")
+    return {"trial": trial, "passed": not reasons, "reasons": reasons, "detail": detail,
+            "table": table_path, "clients": sorted(row["client"] for row in rows)}
+
+
+def _load_table(path):
+    import json
+    from pathlib import Path
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+TRIALS["EXP-035"] = {
+    "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "decode",
+    "decode": {
+        "source_run": "runs/exp026-fit",
+        "source_weights_sha256":
+            "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+        "source_read": "runs/exp035-read.json",
+        "own_f1": 0.656766, "stage_f1": 0.847703, "oracle_f1": 0.898894,
+        "residual": 0.051191, "exact_board_bar": 1, "jump_floor": 0.02,
+        "repair_cells_bar": 12,
+        "arms": ["own-threshold", "own-structured", "stage-threshold", "stage-structured",
+                 "oracle-threshold", "oracle-structured"],
+        "decoder": ("per-column exact expected-disagreement stack-height decode over the frozen "
+                    "reader's own probabilities; zero fitted parameters"),
+        "null_hypothesis": (
+            "at the granted lattice the reader's per-cell error (~6.3%) leaves no gravity-consistent "
+            "board within reach, so a structural decoder gains 0 exact boards and the residual lives "
+            "in the per-cell labels rather than in the lattice"),
+        "refutation": (
+            "one or more exact boards at the granted lattice under structured decoding, where "
+            "thresholding produced none, puts the residual in the decoding and promotes it"),
+        "seed": 20261026, "journal": "runs/exp035-read.json",
+    },
+    "budgets": {
+        "profile": {"memory_mib": 6144, "wall_seconds": 900, "work_items": 3, "threads": 1},
+        "read": {"memory_mib": 6144, "wall_seconds": 1800, "work_items": 1, "threads": 1},
+    },
+}
