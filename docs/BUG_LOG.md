@@ -5043,3 +5043,27 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   teacher's error per training client before the fit.
 - Green run: `runs/exp034-read-r2-job.json` `passed`; the three cards' receipts are committed with
   their aggregates. **This entry stays OPEN** because no mechanism has yet beaten the standing read.
+
+## V-250 - CLOSED: the decode's labels are keyed `occupied`, not `occupancy`
+
+- Symptom: the first admitted EXP-035 run died after `6.988` s with `KeyError: 'occupancy'` at the line
+  that reads the target's labels; the receipt `runs/exp035-read-r6-job.json` records `failed`, exit `1`.
+- Root cause: `targets_for` returns the labelled board as `target["occupied"]` (the name `visible_window`
+  also uses), while the logits are called `occupancy`. The instrument assumed the two shared a name.
+- Detection class: `key-name` (a field renamed between the model's output and the target's labels).
+- Instrument: the bounded runner, which turns a silent wrong-name into a receipted failure with the
+  traceback in the log.
+- Fix: read `target["occupied"]`; the deciding run (`-r7`) then scored all six arms.
+- Green run: `runs/exp035-read-r7-job.json` `passed`, exit `0`, `41.066` s at clean head `8d45e69`.
+
+## V-249 - NARROWED, still OPEN: the teacher is measured now, and the rule is enforced
+
+- What changed: the per-client teacher-error table exists as a committed artifact
+  (`docs/evidence/teacher-mix-v4.json`, `runs/teacher-mix-table-job.json` `passed`, `20` clients): the
+  stage's mean error is `2.612290` cells on the training mix against `1.695097` on the held-out boards,
+  and its worst training client is `arcade_neon_v4` at `13.144084`. `reader_trial_read.teacher_mix_verdict`
+  enforces the declaration, and `tests/test_teacher_mix_rule.py` fails any student card without it - the
+  three archived cards (EXP-032, EXP-033, EXP-034) are rejected by that check.
+- What has not changed: no student has beaten the standing read, so the entry stays OPEN. A future
+  student card must declare `teacher_mix_table` and may not fit until it does.
+

@@ -1,0 +1,462 @@
+{
+  "arms": {
+    "oracle-structured": {
+      "by_client": {
+        "console_tv_v4": {
+          "cases": 5,
+          "cells_wrong": 58,
+          "exact_boards": 0
+        },
+        "mobile_dark_v4": {
+          "cases": 5,
+          "cells_wrong": 48,
+          "exact_boards": 0
+        },
+        "mobile_light_v4": {
+          "cases": 5,
+          "cells_wrong": 28,
+          "exact_boards": 0
+        }
+      },
+      "cases": 15,
+      "cells_wrong": 134,
+      "exact_boards": 0,
+      "f1_at_zero": 0.894654,
+      "false_negative": 11,
+      "false_positive": 123,
+      "known_cells": 3000,
+      "per_cell_error": 0.044667,
+      "true_positive": 569
+    },
+    "oracle-threshold": {
+      "by_client": {
+        "console_tv_v4": {
+          "cases": 5,
+          "cells_wrong": 56,
+          "exact_boards": 0
+        },
+        "mobile_dark_v4": {
+          "cases": 5,
+          "cells_wrong": 49,
+          "exact_boards": 0
+        },
+        "mobile_light_v4": {
+          "cases": 5,
+          "cells_wrong": 23,
+          "exact_boards": 0
+        }
+      },
+      "cases": 15,
+      "cells_wrong": 128,
+      "exact_boards": 0,
+      "f1_at_zero": 0.898894,
+      "false_negative": 11,
+      "false_positive": 117,
+      "known_cells": 3000,
+      "per_cell_error": 0.042667,
+      "true_positive": 569
+    },
+    "own-structured": {
+      "by_client": {
+        "console_tv_v4": {
+          "cases": 5,
+          "cells_wrong": 133,
+          "exact_boards": 0
+        },
+        "mobile_dark_v4": {
+          "cases": 5,
+          "cells_wrong": 103,
+          "exact_boards": 0
+        },
+        "mobile_light_v4": {
+          "cases": 5,
+          "cells_wrong": 164,
+          "exact_boards": 0
+        }
+      },
+      "cases": 15,
+      "cells_wrong": 400,
+      "exact_boards": 0,
+      "f1_at_zero": 0.674797,
+      "false_negative": 165,
+      "false_positive": 235,
+      "known_cells": 3000,
+      "per_cell_error": 0.133333,
+      "true_positive": 415
+    },
+    "own-threshold": {
+      "by_client": {
+        "console_tv_v4": {
+          "cases": 5,
+          "cells_wrong": 133,
+          "exact_boards": 0
+        },
+        "mobile_dark_v4": {
+          "cases": 5,
+          "cells_wrong": 112,
+          "exact_boards": 0
+        },
+        "mobile_light_v4": {
+          "cases": 5,
+          "cells_wrong": 171,
+          "exact_boards": 0
+        }
+      },
+      "cases": 15,
+      "cells_wrong": 416,
+      "exact_boards": 0,
+      "f1_at_zero": 0.656766,
+      "false_negative": 182,
+      "false_positive": 234,
+      "known_cells": 3000,
+      "per_cell_error": 0.138667,
+      "true_positive": 398
+    },
+    "stage-structured": {
+      "by_client": {
+        "console_tv_v4": {
+          "cases": 5,
+          "cells_wrong": 93,
+          "exact_boards": 0
+        },
+        "mobile_dark_v4": {
+          "cases": 5,
+          "cells_wrong": 57,
+          "exact_boards": 0
+        },
+        "mobile_light_v4": {
+          "cases": 5,
+          "cells_wrong": 53,
+          "exact_boards": 0
+        }
+      },
+      "cases": 15,
+      "cells_wrong": 203,
+      "exact_boards": 0,
+      "f1_at_zero": 0.83773,
+      "false_negative": 56,
+      "false_positive": 147,
+      "known_cells": 3000,
+      "per_cell_error": 0.067667,
+      "true_positive": 524
+    },
+    "stage-threshold": {
+      "by_client": {
+        "console_tv_v4": {
+          "cases": 5,
+          "cells_wrong": 84,
+          "exact_boards": 0
+        },
+        "mobile_dark_v4": {
+          "cases": 5,
+          "cells_wrong": 56,
+          "exact_boards": 0
+        },
+        "mobile_light_v4": {
+          "cases": 5,
+          "cells_wrong": 49,
+          "exact_boards": 0
+        }
+      },
+      "cases": 15,
+      "cells_wrong": 189,
+      "exact_boards": 0,
+      "f1_at_zero": 0.847703,
+      "false_negative": 54,
+      "false_positive": 135,
+      "known_cells": 3000,
+      "per_cell_error": 0.063,
+      "true_positive": 526
+    }
+  },
+  "catalogue": {
+    "files": 61,
+    "sha256": "2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa"
+  },
+  "checkpoint": "runs\\exp026-fit\\checkpoint",
+  "decision": {
+    "exact_boards_gained": 0,
+    "f1_delta_at_granted_lattice": -0.00424,
+    "floor": 1,
+    "reasons": [],
+    "rule": "granted lattice: threshold 0 exact boards -> structured 0 (+0); at or above 1 the residual is in the decoding and structure is promoted, below it the residual is in the per-cell labels and structure is a diagnostic that cannot buy exactness",
+    "verdict": "residual-in-labels"
+  },
+  "decoder": {
+    "arms": [
+      "own-threshold",
+      "own-structured",
+      "stage-threshold",
+      "stage-structured",
+      "oracle-threshold",
+      "oracle-structured"
+    ],
+    "family": "per-column exact expected-disagreement stack-height decode over the frozen reader's own probabilities; zero fitted parameters",
+    "fitted_parameters": 0,
+    "null_hypothesis": "at the granted lattice the reader's per-cell error (~6.3%) leaves no gravity-consistent board within reach, so a structural decoder gains 0 exact boards and the residual lives in the per-cell labels rather than in the lattice",
+    "refutation": "one or more exact boards at the granted lattice under structured decoding, where thresholding produced none, puts the residual in the decoding and promotes it"
+  },
+  "delta": {
+    "residual": 0.051191,
+    "standing_read": 0.847703,
+    "structured_over_threshold_oracle": -0.00424,
+    "structured_over_threshold_own": 0.018031,
+    "structured_over_threshold_stage": -0.009973
+  },
+  "facts": {
+    "oracle-structured": {
+      "dev-6912-v0": {
+        "gravity_consistent": true,
+        "repair_cells": 4
+      },
+      "dev-6912-v1": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6912-v2": {
+        "gravity_consistent": true,
+        "repair_cells": 4
+      },
+      "dev-6913-v0": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6913-v1": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6914-v0": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6914-v2": {
+        "gravity_consistent": true,
+        "repair_cells": 4
+      },
+      "dev-6915-v1": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6915-v2": {
+        "gravity_consistent": true,
+        "repair_cells": 4
+      },
+      "dev-6916-v0": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6916-v1": {
+        "gravity_consistent": true,
+        "repair_cells": 1
+      },
+      "dev-6916-v2": {
+        "gravity_consistent": true,
+        "repair_cells": 2
+      },
+      "dev-6917-v0": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6917-v1": {
+        "gravity_consistent": true,
+        "repair_cells": 2
+      },
+      "dev-6918-v2": {
+        "gravity_consistent": true,
+        "repair_cells": 3
+      }
+    },
+    "oracle-threshold": {
+      "dev-6912-v0": {
+        "gravity_consistent": false,
+        "repair_cells": 4
+      },
+      "dev-6912-v1": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6912-v2": {
+        "gravity_consistent": false,
+        "repair_cells": 4
+      },
+      "dev-6913-v0": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6913-v1": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6914-v0": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6914-v2": {
+        "gravity_consistent": false,
+        "repair_cells": 4
+      },
+      "dev-6915-v1": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6915-v2": {
+        "gravity_consistent": false,
+        "repair_cells": 4
+      },
+      "dev-6916-v0": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6916-v1": {
+        "gravity_consistent": false,
+        "repair_cells": 1
+      },
+      "dev-6916-v2": {
+        "gravity_consistent": false,
+        "repair_cells": 2
+      },
+      "dev-6917-v0": {
+        "gravity_consistent": true,
+        "repair_cells": 0
+      },
+      "dev-6917-v1": {
+        "gravity_consistent": false,
+        "repair_cells": 2
+      },
+      "dev-6918-v2": {
+        "gravity_consistent": false,
+        "repair_cells": 3
+      }
+    }
+  },
+  "gates": {
+    "corpus_valid": {
+      "detail": "corpus-v4-audit: corpus-valid",
+      "passed": true
+    },
+    "label_integrity": {
+      "detail": "0 boards excluded",
+      "passed": true
+    },
+    "oracle_identity": {
+      "detail": "oracle threshold 0.898894 against 0.898894",
+      "passed": true
+    },
+    "own_identity": {
+      "detail": "own threshold 0.656766 against 0.656766",
+      "passed": true
+    },
+    "population_identity": {
+      "detail": "15 of 15 held-out boards scored, 0 excluded",
+      "passed": true
+    },
+    "run_complete": {
+      "detail": "source complete at 1024 steps",
+      "passed": true
+    },
+    "stage_identity": {
+      "detail": "stage threshold 0.847703 against 0.847703",
+      "passed": true
+    },
+    "structure_is_consistent": {
+      "detail": "every structured board is a set of column stacks, checked cell by cell",
+      "passed": true
+    }
+  },
+  "identity": {
+    "architecture": "accuracy",
+    "corpus": "stream-v1",
+    "run": "runs/exp026-fit",
+    "status": "complete",
+    "steps": 1024,
+    "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+  },
+  "limitations": [
+    "Synthetic generators only; exactness here is label integrity between generated boards, not real-screenshot accuracy.",
+    "The decoder enforces one structure - column stacks - which is what the generated boards satisfy; a rule the generator never violates cannot be tested here.",
+    "The oracle arms grant the true lattice and are a ceiling, never a product claim."
+  ],
+  "populations": {
+    "excluded": 0,
+    "excluded_cases": [],
+    "heldout": 15,
+    "heldout_clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ]
+  },
+  "question": "does a structural decoder over the frozen reader's own probabilities buy an exact board at a granted lattice, i.e. does the 0.051191 residual live in the decoding",
+  "reading": {
+    "exact_boards_every_arm": 0,
+    "per_cell_error": {
+      "oracle-structured": 0.044667,
+      "oracle-threshold": 0.042667,
+      "own-structured": 0.133333,
+      "own-threshold": 0.138667,
+      "stage-structured": 0.067667,
+      "stage-threshold": 0.063
+    },
+    "residual": 0.051191,
+    "stage_over_own": 0.190937,
+    "standing_read": 0.847703,
+    "structure_over_granted": -0.00424,
+    "structure_over_own": 0.017991,
+    "structure_over_stage": -0.009973,
+    "verdict_meaning": "residual-in-labels, decisively: no arm produced an exact board at any lattice, and structure *cost* F1 at the two lattices that matter (stage 0.847703 -> 0.837730, granted 0.898894 -> 0.894654). It helped only the worst arm, own (+0.017991, under the 0.02 floor). The per-cell error the reader makes is an error of *which* cells are occupied, not of where the grid is, so the residual to the oracle survives any read-out of the same logits."
+  },
+  "receipts": {
+    "attempts_kept": [
+      {
+        "path": "runs/exp035-read-job.json",
+        "reason": "physical_pressure",
+        "status": "memory_pressure"
+      },
+      {
+        "path": "runs/exp035-read-r2-job.json",
+        "reason": "physical_pressure",
+        "status": "memory_pressure"
+      },
+      {
+        "path": "runs/exp035-read-r3-job.json",
+        "reason": "os_commit_pressure",
+        "status": "memory_pressure"
+      },
+      {
+        "path": "runs/exp035-read-r4-job.json",
+        "reason": "physical_pressure",
+        "status": "memory_pressure"
+      },
+      {
+        "path": "runs/exp035-read-r5-job.json",
+        "reason": "os_commit_reservation",
+        "status": "memory_pressure"
+      },
+      {
+        "path": "runs/exp035-read-r6-job.json",
+        "reason": "KeyError: the target's labels are keyed 'occupied'",
+        "status": "failed"
+      }
+    ],
+    "read": {
+      "elapsed_seconds": 41.066,
+      "exit_code": 0,
+      "git_dirty": true,
+      "git_head": "8d45e6935095642938862276e3da560dc566aa16",
+      "memory_mib": 2048,
+      "path": "runs/exp035-read-r7-job.json",
+      "peak_job_commit_bytes": 479629312,
+      "status": "passed"
+    }
+  },
+  "reproduce": "scripts/reader_structured_decode.py under scripts/run_bounded.py with --memory-mib 2048 --wall-seconds 1800 --work-items 1 --threads 1",
+  "source_read": {
+    "oracle_f1": 0.898894,
+    "own_f1": 0.656766,
+    "path": "runs/exp035-read.json",
+    "residual": 0.051191,
+    "stage_f1": 0.847703
+  },
+  "status": "scored",
+  "trial": "EXP-035"
+}

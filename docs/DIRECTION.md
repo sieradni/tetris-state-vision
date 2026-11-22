@@ -318,3 +318,20 @@ nothing measured this session closed any of it.
 **A teacher is only a teacher where it was measured (V-249).** A deterministic stage validated on one population is not supervision on another: the stage that reads `1.695097` cells on the fifteen held-out boards is `2.612290` on the training mix and up to `13.144084` on a single training client (`arcade_neon_v4`), so a student distilled there learns its error - EXP-032 to EXP-034 all stalled at that floor. No student card is admissible unless it declares `teacher_mix_table: docs/evidence/teacher-mix-v4.json` (or a successor with the same fields), which carries per-client `cells` and `cases` for the declared training mix. `reader_trial_read.teacher_mix_verdict` enforces it and `tests/test_teacher_mix_rule.py` fails any card that omits it.
 
 EXP-035 measures the first-ranked mechanism on the same frozen checkpoint: the structural decoder over the reader's own probabilities, at the reader's lattice, the stage's and the granted one, adjudicated on whether it gains an exact board where thresholding had none. The stage's standing read is unchanged at `0.847703` until that number says otherwise.
+
+## Addendum (2026-11-21, fourth): structured decoding is measured and it is a null
+
+EXP-035 measured the first-ranked mechanism on the same frozen checkpoint. Verdict
+`residual-in-labels`, empty reasons, all gates green: **`0` exact boards in every arm** - own, stage and
+granted lattice, threshold and structured - and structure *cost* F1 where it mattered (`0.847703` to
+`0.837730` at the stage lattice, `0.898894` to `0.894654` at the granted one), gaining only `+0.017991` on
+the worst arm, under the `0.02` floor. The residual `0.051191` is per-cell label error: the reader is
+wrong about which cells are occupied, not about where the grid is, so no read-out of the same logits
+recovers it.
+
+**Order retargeted: coverage product first, exactness work second, a canonicalizer third.** The
+coverage/abstention product is now the only ranked item whose argument survives: its job is to separate
+"wrong" from "not determined", and EXP-035 fixes the bar it must be judged against (`4.2667%` per-cell
+error at a granted lattice already yields `0` exact boards of `15`). The standing lattice read remains
+the deterministic stage at `0.847703`, and nothing measured this session closed any of the `0.051191`.
+

@@ -5610,6 +5610,27 @@ without training, labels or fitted constants - and the remaining defect is two c
 **detector repair on those two captures** (falsified if the population mean stays above `0.25` cells), and the arm
 after it gives the winner's own head this lattice, the campaign's first non-model geometry.
 
+## EXP-035: structured decoding is measured and it is a null (2026-11-21)
+
+**State at this checkpoint:** the first-ranked mechanism has a pre-registered card, a receipted read and
+a decisive verdict; the stage remains the standing read; the ordering moves to the coverage product.
+Narrative [EXP035_STRUCTURED_DECODING.md](EXP035_STRUCTURED_DECODING.md), aggregate
+`docs/evidence/exp035-decode/result.json`, defect V-250, teacher rule V-249.
+
+- **The read.** Six arms, `15` held-out boards, frozen checkpoint `a9fcba2c`: `own 0.656766`,
+  `stage 0.847703` and `oracle 0.898894` all reproduced to `1e-9`. **`0` exact boards in every arm.**
+  Structure cost `-0.009973` at the stage lattice and `-0.004240` at the granted one and gained
+  `+0.017991` only on the worst arm, under the `0.02` floor.
+- **The verdict.** `residual-in-labels`, empty reasons, every gate green: the `0.051191` residual is
+  per-cell label error - the reader is wrong about which cells are occupied - so no read-out of the same
+  logits recovers exactness. Per-cell error at the granted lattice is `4.2667%`, against the `0.17%`
+  that `20/28` exact boards would need.
+- **The ranking.** Coverage product first (separate "wrong" from "not determined"), exactness second, a
+  canonicalizer third; the canonicalizer stays demoted until a card declares a mix-validated teacher.
+- **Operational.** Five admission attempts were refused by the runner's guard under host memory
+  pressure and one failed on a target key name; the deciding run was admitted at `2,048` MiB (below the
+  registered `6,144` ceiling) with every attempt's receipt kept.
+
 ### V-249 is executable (2026-11-21)
 
 **A teacher is only a teacher where it was measured (V-249).** A deterministic stage validated on one population is not supervision on another: the stage that reads `1.695097` cells on the fifteen held-out boards is `2.612290` on the training mix and up to `13.144084` on a single training client (`arcade_neon_v4`), so a student distilled there learns its error - EXP-032 to EXP-034 all stalled at that floor. No student card is admissible unless it declares `teacher_mix_table: docs/evidence/teacher-mix-v4.json` (or a successor with the same fields), which carries per-client `cells` and `cases` for the declared training mix. `reader_trial_read.teacher_mix_verdict` enforces it and `tests/test_teacher_mix_rule.py` fails any card that omits it.

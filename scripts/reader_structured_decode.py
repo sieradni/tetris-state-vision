@@ -206,7 +206,7 @@ def main(argv=None):
             excluded.append({"case": row["name"], "client": case.record["client"],
                              "reason": str(error)[:200]})
             continue
-        labels = target["occupancy"].reshape(ROWS, COLUMNS).numpy().astype(bool)
+        labels = target["occupied"].reshape(ROWS, COLUMNS).numpy().astype(bool)
         known = target["known"].reshape(ROWS, COLUMNS).numpy().astype(bool)
         if not known.any():
             excluded.append({"case": row["name"], "client": case.record["client"],

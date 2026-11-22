@@ -139,3 +139,52 @@ class RuleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResultTests(unittest.TestCase):
+    """The committed aggregate holds the receipted numbers of every arm."""
+
+    def body(self):
+        return json.loads((ROOT/"docs/evidence/exp035-decode/result.json").read_text(
+            encoding="utf-8"))
+
+    def test_the_read_is_a_null_with_zero_exact_boards_everywhere(self):
+        body = self.body()
+        self.assertEqual(body["decision"]["verdict"], "residual-in-labels")
+        self.assertEqual(body["decision"]["reasons"], [])
+        for arm, block in body["arms"].items():
+            self.assertEqual(block["exact_boards"], 0, arm)
+
+    def test_the_standing_numbers_reproduce_and_structure_costs_at_both_better_lattices(self):
+        body = self.body()
+        self.assertAlmostEqual(body["arms"]["own-threshold"]["f1_at_zero"], 0.656766, places=6)
+        self.assertAlmostEqual(body["arms"]["stage-threshold"]["f1_at_zero"], 0.847703, places=6)
+        self.assertAlmostEqual(body["arms"]["oracle-threshold"]["f1_at_zero"], 0.898894, places=6)
+        self.assertAlmostEqual(body["arms"]["stage-structured"]["f1_at_zero"], 0.837730, places=6)
+        self.assertAlmostEqual(body["arms"]["oracle-structured"]["f1_at_zero"], 0.894654, places=6)
+        self.assertLess(body["delta"]["structured_over_threshold_stage"], 0.0)
+        self.assertLess(body["delta"]["structured_over_threshold_oracle"], 0.0)
+
+    def test_the_granted_lattice_error_is_reported_beside_the_exactness(self):
+        body = self.body()
+        self.assertAlmostEqual(body["arms"]["oracle-threshold"]["per_cell_error"], 0.042667, places=6)
+        self.assertAlmostEqual(body["arms"]["stage-threshold"]["per_cell_error"], 0.063, places=6)
+
+    def test_every_gate_is_green_and_the_receipt_is_the_deciding_one(self):
+        body = self.body()
+        self.assertTrue(all(block["passed"] for block in body["gates"].values()))
+        self.assertEqual(body["receipts"]["read"]["status"], "passed")
+        self.assertEqual(body["receipts"]["read"]["exit_code"], 0)
+
+    def test_the_outcome_is_written_into_the_standing_documents(self):
+        for name, fragments in {
+            "docs/EXP035_STRUCTURED_DECODING.md": ("`0` exact boards", "`0.837730`", "`0.894654`",
+                                                   "`4.2667%`", "`0.051191`"),
+            "docs/DIRECTION.md": ("residual-in-labels", "coverage product first", "`0.837730`"),
+            "docs/PLAN.md": ("EXP-035", "`0` exact boards", "coverage product"),
+            "docs/CONTINUATION_STATE.md": ("EXP-035", "residual-in-labels", "`0` exact boards"),
+            "docs/BUG_LOG.md": ("V-250", "V-249"),
+        }.items():
+            text = (ROOT/name).read_text(encoding="utf-8")
+            for fragment in fragments:
+                self.assertIn(fragment, text, f"{name} lost {fragment!r}")
