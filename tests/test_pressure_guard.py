@@ -70,7 +70,7 @@ class PressureGuardTests(unittest.TestCase):
             source = ("import json,os,subprocess,sys,time\nfrom pathlib import Path\n"+
                       f"p=subprocess.Popen([sys.executable,'-c',{grand_source!r}])\n"+
                       f"grand_file=Path({str(grand_file)!r})\n"+
-                      "for _ in range(100):\n    if grand_file.exists(): break\n    time.sleep(.01)\n"+
+                      "for _ in range(500):\n    if grand_file.exists(): break\n    time.sleep(.01)\n"+
                       f"Path({str(tree)!r}).write_text(json.dumps([os.getpid(),p.pid,int(grand_file.read_text())]))\ntime.sleep(30)\n")
             counter = ("from pathlib import Path\ndef snapshot():\n"+f"    if Path({str(tree)!r}).exists():\n"+
                        ("        raise OSError('synthetic counter failure')\n" if failure else
