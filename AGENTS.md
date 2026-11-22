@@ -168,3 +168,6 @@ by the instrument rather than by the data.
    convention artefact lifts every arm that samples a plausible grid; a geometry mechanism lifts
    only the arm whose basis is the board's. Any future lattice claim carries a control arm, and
    no card may substitute a distance threshold for one.
+
+6. **A teacher is only a teacher where it was measured (V-249).** A deterministic stage validated on one population is not supervision on another: the stage that reads `1.695097` cells on the fifteen held-out boards is `2.612290` on the training mix and up to `13.144084` on a single training client (`arcade_neon_v4`), so a student distilled there learns its error - EXP-032 to EXP-034 all stalled at that floor. No student card is admissible unless it declares `teacher_mix_table: docs/evidence/teacher-mix-v4.json` (or a successor with the same fields), which carries per-client `cells` and `cases` for the declared training mix. `reader_trial_read.teacher_mix_verdict` enforces it and `tests/test_teacher_mix_rule.py` fails any card that omits it.
+   This clause is executable: the table is `docs/evidence/teacher-mix-v4.json`, measured by `scripts/teacher_mix_table.py`, and the check is `reader_trial_read.teacher_mix_verdict`.
