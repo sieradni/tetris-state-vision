@@ -5067,3 +5067,17 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - What has not changed: no student has beaten the standing read, so the entry stays OPEN. A future
   student card must declare `teacher_mix_table` and may not fit until it does.
 
+## V-251 - CLOSED: the pressure-guard fixture waited one second for its grandchild
+
+- Symptom: `tests/test_pressure_guard.py` failed inside `tree_case` with `FileNotFoundError` on the
+  grandchild's pid file while the host was loaded, so the child returned `1` instead of the `125` the
+  guard should produce; the guard itself was never involved.
+- Root cause: the fixture polled `100` times at `0.01` s - a one-second assumption about how long a
+  second Python interpreter takes to start on a busy machine.
+- Detection class: `test-fixture-timing` (a bound on the fixture, not on the code under test).
+- Instrument: the suite's own failure under load; the assertion (`125` and every owned pid dead) is
+  unchanged.
+- Fix: the wait bound is `500` polls (`5` s) and still returns immediately when the file appears, so
+  the normal path costs nothing and the slow path no longer races the assertion.
+- Green run: to be filled by the suite at the head that carries this fix.
+
