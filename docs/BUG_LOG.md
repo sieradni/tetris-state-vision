@@ -5081,3 +5081,37 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   the normal path costs nothing and the slow path no longer races the assertion.
 - Green run: `runs/exp035-suite-r3-job.json` `passed`, exit `0`, `2,847` tests `OK` in `321.616` s at clean head `d63dcff`.
 
+## V-252 - OPEN: EXP-035's card was edited after its run, and the registration text cannot pass the card contract
+
+- Symptom: the EXP-035 card at head `11adc37` is not byte-identical to its registration commit
+  `8d45e69`. `git diff 8d45e69 -- docs/EXPERIMENT_CARDS.md` shows one changed bullet and nothing else.
+- The exact change (registration -> working copy):
+
+  ```
+  - Kill / accept: the rule in `decide()` is fixed by this card - `oracle-structured` exact boards
+    `>= 1` gives `residual-in-decoding`, otherwise `residual-in-labels`. ...
+  + Kill: `0` exact boards gained at the granted lattice retires structure as a path to
+  + exactness. The rule is fixed by this card - `oracle-structured` exact boards `>= 1` gives
+  + `residual-in-decoding`, otherwise `residual-in-labels`. ...
+  ```
+
+- What did **not** change: the null hypothesis (`0` exact boards gained means the residual is label
+  error), the refutation (`>= 1` exact board gained means the residual is in the decoding), the
+  `exact_board_bar` of `1` in the registry, the `decide()` comparison, the six arms, the `0.02` F1
+  floor, the populations, the admission gates and the cost. The deciding numbers in
+  `docs/evidence/exp035-decode/result.json` are untouched by this edit.
+- Root cause: the registration's kill bullet was labelled `Kill / accept:` and its first line carried no
+  numeral, which `tests/test_workflow_contract.py` refuses (`a card kill must be numeric`). The card as
+  registered could not pass the repository's own contract, so the text had to change after the run - and
+  the discipline forbids that, which is the defect: the card was registered without running the contract
+  over it.
+- Detection class: `card-contract` (a pre-registered card that the workflow contract rejects).
+- Instrument: `git diff <registration> -- docs/EXPERIMENT_CARDS.md` plus
+  `tests/test_reader_structured_035.py::GateIdentityTests`, which pins the gate's numbers to the
+  registry so the substance cannot drift even though the wording did.
+- Fix: none that restores byte-identity without failing the contract - the two requirements are
+  incompatible here. The card now states the same gate in the contract's form, and a test pins the
+  numbers. **This entry stays OPEN until a reviewer accepts the deviation or a successor card restates
+  the gate.** A future card must run `test_workflow_contract` against its own text before it registers.
+- Green run: the bounded suite at the head that carries this entry.
+

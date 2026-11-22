@@ -188,3 +188,34 @@ class ResultTests(unittest.TestCase):
             text = (ROOT/name).read_text(encoding="utf-8")
             for fragment in fragments:
                 self.assertIn(fragment, text, f"{name} lost {fragment!r}")
+
+
+class GateIdentityTests(unittest.TestCase):
+    """The gate's numbers, pinned to the registry, whatever the surrounding prose says (V-252)."""
+
+    def kill_bullet(self):
+        text = card_text()
+        start = text.index("- Kill")
+        return text[start:text.index("\n- ", start + 2)]
+
+    def test_the_gate_keeps_the_numbers_it_was_registered_with(self):
+        bullet = self.kill_bullet()
+        self.assertIn("`>= 1`", bullet)
+        self.assertIn("residual-in-decoding", bullet)
+        self.assertIn("residual-in-labels", bullet)
+        self.assertIn("`0` exact boards gained", bullet)
+
+    def test_the_pinned_numbers_are_the_registry_and_the_rule(self):
+        self.assertEqual(DECLARED["exact_board_bar"], 1)
+        verdict = decode.decide(
+            {"oracle-threshold": {"exact_boards": 0, "f1_at_zero": 0.898894},
+             "oracle-structured": {"exact_boards": DECLARED["exact_board_bar"],
+                                   "f1_at_zero": 0.894654}},
+            {"g": {"passed": True}})
+        self.assertEqual(verdict["verdict"], "residual-in-decoding")
+        self.assertEqual(verdict["exact_boards_gained"], 1)
+
+    def test_the_registration_deviation_is_recorded_not_reconciled(self):
+        text = (ROOT/"docs/BUG_LOG.md").read_text(encoding="utf-8")
+        for fragment in ("V-252", "8d45e69", "Kill / accept:", "must be numeric"):
+            self.assertIn(fragment, text)
