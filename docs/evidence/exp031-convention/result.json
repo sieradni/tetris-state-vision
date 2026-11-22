@@ -340,12 +340,12 @@
   },
   "receipts": {
     "profile": {
-      "elapsed_seconds": 30.684,
+      "elapsed_seconds": 39.869,
       "exit_code": 0,
-      "git_dirty": true,
-      "git_head": "58f0d7deb4dbdea210660741dc6be1323a2b0254",
-      "path": "runs/exp031-profile-job.json",
-      "peak_job_commit_bytes": 508878848,
+      "git_dirty": false,
+      "git_head": "c64814d08987e50380d074244c6617737b958062",
+      "path": "runs/exp031-profile-r3-job.json",
+      "peak_job_commit_bytes": 509820928,
       "status": "passed",
       "wall_seconds": 600.0,
       "work_items": 3
@@ -360,6 +360,17 @@
       "status": "passed",
       "wall_seconds": 1200.0,
       "work_items": 60
+    },
+    "superseded_profile_attempt": {
+      "elapsed_seconds": 30.684,
+      "exit_code": 0,
+      "git_dirty": true,
+      "git_head": "58f0d7deb4dbdea210660741dc6be1323a2b0254",
+      "path": "runs/exp031-profile-job.json",
+      "peak_job_commit_bytes": 508878848,
+      "status": "passed",
+      "wall_seconds": 600.0,
+      "work_items": 3
     }
   },
   "reproduce": "scripts/reader_convention_read.py --output runs/exp031-read.json under scripts/run_bounded.py with --memory-mib 4096 --wall-seconds 1200 --work-items 60 --threads 1; profile first with --profile --wall-seconds 600 --work-items 3",

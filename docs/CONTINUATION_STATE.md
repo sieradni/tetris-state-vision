@@ -1,4 +1,26 @@
 # Contributor handoff - 2026-11-21
+## The evidence contract: split heads, dirty receipts and drifted cards are refused now (2026-11-22)
+
+**State at this checkpoint:** three failures cost the campaign turns by hand - the corpus gate, the
+suite and the receipts sat at three different commits; a job JSON was cited from a dirty tree; and an
+experiment card's prose drifted from its registration commit unnoticed. None of them was visible to
+the suite. `tests/test_evidence_contract.py` now refuses all three, and `tests/test_reader_convention_031.py`
+plus the rest of the contract modules keep their existing assertions.
+
+- **What it checks.** For every closed experiment whose aggregate cites receipts: one head per closing
+  group (`read`, `profile`, and the `verification` block that closes a card), `git_dirty: false` on
+  every cited receipt, `status: passed` and exit `0` on gate receipts, and the cited head ancestral to
+  the commit that holds the receipts. Cited receipts may be path strings or the aggregate's embedded
+  envelopes; when both exist they must agree.
+- **The card rule.** Each card's gate numerals are compared with the commit that first carried the
+  card. EXP-035 is the one recorded deviation: the allowance is keyed to V-252, names `8d45e69`, and
+  is itself asserted - the added and removed numeral sets must be exactly `{0}` and `{}`, no registered
+  numeral may be lost, and V-252 must still be OPEN in `docs/BUG_LOG.md`. An allowance that stops
+  matching the drift, or outlives its defect, fails the check.
+- **What it found on the way in.** EXP-031's profile receipt was admitted from a dirty tree (V-253,
+  now CLOSED by re-running the deterministic profile at a clean head; it reproduced every number).
+- **Command.** `python -m unittest tests.test_evidence_contract` - the same module the full suite
+  discovers.
 
 ## Verification at this checkpoint: full suite green, gate re-issued (2026-11-21)
 

@@ -5115,3 +5115,21 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   the gate.** A future card must run `test_workflow_contract` against its own text before it registers.
 - Green run: `runs/exp035-suite-r5-job.json` `passed`, exit `0`, `2,850` tests `OK` in `325.457` s at clean head `363e948`.
 
+## V-253 - CLOSED: EXP-031's profile receipt was admitted from a dirty tree
+
+- Symptom: `docs/evidence/exp031-convention/result.json` cited `runs/exp031-profile-job.json`, whose
+  envelope records `git_dirty: true` at head `58f0d7d`. The experiment's own read is clean
+  (`9749898`), so the closing number was attributable and the profile was not - exactly the asymmetry
+  the new evidence contract refuses.
+- Root cause: the profile stage was admitted while the worktree carried uncommitted changes and the
+  aggregate copied its envelope without checking `git_dirty`. Nothing in the suite read that field.
+- Detection class: `dirty-receipt`.
+- Instrument: `tests/test_evidence_contract.py`, which refuses any cited receipt reporting
+  `git_dirty: true`. It is what surfaced this entry.
+- Fix: the profile is deterministic given the frozen checkpoint, so it was re-run at clean head
+  `c64814d` through `scripts/run_bounded.py` (`2048` MiB, `600` s, `3` work items,
+  `runs/exp031-profile-r3-job.json`, `passed`, exit `0`, `39.869` s, `git_dirty: false`). It reproduced
+  the cited profile exactly - own `0.656766`, stage `0.847703`, flipped `0.521607`, oracle `0.898894`,
+  stage-vs-flipped `9.404520` cells - so the aggregate now cites the clean receipt and the dirty
+  attempt is kept beside it as `superseded_profile_attempt`. The read, the decision and every gate
+  number are untouched: **not** re-scored.
