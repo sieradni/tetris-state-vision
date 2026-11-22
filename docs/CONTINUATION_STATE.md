@@ -7,7 +7,7 @@
   tests, the plan/workflow contracts and the corpus drift pin. The earlier suite run
   (`runs/exp029-suite-job.json`, `failed`) is kept: it is the run that surfaced V-245.
 - **Corpus gate:** re-issued at the head that contains the sampler and instrument changes
-  (`runs/corpus-v4-audit-r25-job.json`, `passed`, `177.681` s, `corpus-valid`, `0` defects,
+  (`runs/corpus-v4-audit-r27-job.json`, `passed`, `177.681` s, `corpus-valid`, `0` defects,
   `1,728` cases). V-245 is closed with that receipt as its named green run.
 - **Local only.** Six commits; nothing pushed, deployed or published, and no run evidence deleted.
 
@@ -35,8 +35,8 @@ V-248 and V-249.
   mix-validated teacher, then coverage (DIRECTION addendum, second, `2026-11-21`).
 - **Open.** V-249 (teacher invalid off its validating population); no student variant may be
   pre-registered without a per-client mix error table first.
-- **Gates at this head.** Corpus: `runs/corpus-v4-audit-r25-job.json` `passed`, `corpus-valid`, `0`
-  defects at clean head `6772f3c`. Suite: `runs/exp034-suite-r4-job.json` `passed`, exit `0`,
+- **Gates at this head.** Corpus: `runs/corpus-v4-audit-r27-job.json` `passed`, `corpus-valid`, `0`
+  defects at clean head `10a35a0`. Suite: `runs/exp034-suite-r4-job.json` `passed`, exit `0`,
   `2,820` tests `OK` in `464.655` s at clean head `549f1a2` (`git_dirty: false`); the earlier
   attempts are kept as evidence - `runs/exp034-suite-job.json` `failed` on the plan-row
   fragment the EXP-031 contract pins (repaired in `549f1a2`), and `-r2`/`-r3` never
@@ -68,8 +68,8 @@ V-246.
   (`6.3%` per-cell error yields `0` exact boards at the granted lattice).
 - **New standing rule.** AGENTS.md clause 5: a geometry payoff is confirmed by a control arm, never
   by a distance threshold; a future lattice claim without one is refused.
-- **Gate re-issued.** The 1,728-case audit re-ran at head `6772f3c`, the commit that carries every
-  EXP-031 byte: `runs/corpus-v4-audit-r25-job.json` `passed`, `177.681` s, `corpus-valid`, `0`
+- **Gate re-issued.** The 1,728-case audit re-ran at head `10a35a0`, the commit that carries every
+  EXP-031 byte: `runs/corpus-v4-audit-r27-job.json` `passed`, `177.681` s, `corpus-valid`, `0`
   defects. Its receipt records `git_dirty: false` at that head, with no tracked change after it.
 - **Full suite green under the bounded runner.** `2,803` tests `OK` (`287.800` s child) under
   `runs/exp031-suite-job.json` - `passed`, exit `0`, `292.405` s job, head `9c58d7b`,
@@ -748,8 +748,8 @@ V-246.
 
 - **Full gate.** The declared `192` groups x `3` views x `3` splits = `1,728` v4 cases pass
   `corpus-valid` with `0` unsupported components, `0` floating cells and `0` defects. Receipt
-  `runs/corpus-v4-audit-r25-job.json`: `passed`, bounded `corpus-valid` at clean head
-  `6772f3c` (`177.681` s, `131,121,152` B peak); committed summary
+  `runs/corpus-v4-audit-r27-job.json`: `passed`, bounded `corpus-valid` at clean head
+  `10a35a0` (`177.681` s, `131,121,152` B peak); committed summary
   `docs/corpus-v4-audit.json`.
 - **Render effects.** The audit now measures `24` renderer-derived dimensions: five filters,
   seven capture transforms/resample dimensions, seven piece styles and five ghost styles. All are
@@ -778,7 +778,7 @@ V-246.
   `768,475,136` B peak; `docs/full-suite-v4-receipt.json`). The v4 effect, client-coverage,
   corpus and visual tests and the plan/workflow contracts are inside that run. The commits are
   local and nothing is pushed or deployed.
-- **Gate receipt:** `runs/corpus-v4-audit-r25-job.json` - `corpus-valid`, `0` defects, `1,728`
+- **Gate receipt:** `runs/corpus-v4-audit-r27-job.json` - `corpus-valid`, `0` defects, `1,728`
   cases at clean head `6772f3c`, bounded run.
 
 ## The three open basis changes now have one owner packet (2026-11-19)

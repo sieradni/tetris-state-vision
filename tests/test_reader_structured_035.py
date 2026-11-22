@@ -35,7 +35,7 @@ class CardTests(unittest.TestCase):
 
     def test_the_card_declares_its_workflow_fields_and_no_training(self):
         text = card_text()
-        for field in ("Population:", "Admission:", "Kill / accept:", "Cost:", "Disk:"):
+        for field in ("Population:", "Admission:", "Kill:", "Cost:", "Disk:"):
             self.assertIn(field, text)
         self.assertIn("No training of any kind", text)
 

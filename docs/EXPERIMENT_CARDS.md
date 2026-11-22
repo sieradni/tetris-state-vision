@@ -3720,8 +3720,9 @@ student, no fitted parameter and no change to the stage.
   `0.898894` to `1e-9` from this instrument, or the card is void.
 - **Admission:** frozen checkpoint `runs/exp026-fit`, `a9fcba2c...`, `1,024` steps, `corpus-valid`,
   one raster per board, one declared seed. No training of any kind; nothing is fitted.
-- Kill / accept: the rule in `decide()` is fixed by this card - `oracle-structured` exact boards
-  `>= 1` gives `residual-in-decoding`, otherwise `residual-in-labels`. All gates must be green or the
+- Kill: `0` exact boards gained at the granted lattice retires structure as a path to
+  exactness. The rule is fixed by this card - `oracle-structured` exact boards `>= 1` gives
+  `residual-in-decoding`, otherwise `residual-in-labels`. All gates must be green or the
   verdict carries `gate_failed` and cannot be cited. The F1 delta at each lattice is reported beside
   exactness with the programme's `0.02` floor; a decoder that raises no exact board cannot claim a rank
   on F1 alone.
