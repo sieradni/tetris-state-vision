@@ -35,6 +35,12 @@ V-248 and V-249.
   mix-validated teacher, then coverage (DIRECTION addendum, second, `2026-11-21`).
 - **Open.** V-249 (teacher invalid off its validating population); no student variant may be
   pre-registered without a per-client mix error table first.
+- **Gates at this head.** Corpus: `runs/corpus-v4-audit-r25-job.json` `passed`, `corpus-valid`, `0`
+  defects at clean head `6772f3c`. Suite: `runs/exp034-suite-r4-job.json` `passed`, exit `0`,
+  `2,820` tests `OK` in `464.655` s at clean head `549f1a2` (`git_dirty: false`); the earlier
+  attempts are kept as evidence - `runs/exp034-suite-job.json` `failed` on the plan-row
+  fragment the EXP-031 contract pins (repaired in `549f1a2`), and `-r2`/`-r3` never
+  reported a status, so neither is a result (V-241).
 
 ## EXP-031: the wrong-convention control confirms the stage (2026-11-21)
 
