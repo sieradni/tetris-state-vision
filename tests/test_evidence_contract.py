@@ -1,0 +1,337 @@
+"""Gate evidence is one head, one clean tree, one card.
+
+Three failures cost this campaign turns by hand, and none of them was visible to the suite:
+
+1. the corpus gate ran at one commit, the full suite at another, and the receipts were committed at a
+   third, so no single head ever satisfied the mission's done condition;
+2. a job JSON was cited from a tree that was dirty at admission, so the number could not be attributed
+   to the code that produced it;
+3. an experiment card drifted from its registration commit and nothing noticed until much later.
+
+`check_evidence` refuses each of them, and `collect` is the only part that reads the repository.  The
+rule for one head is stated per *closing group*: a verification block (the gate receipts that close an
+experiment) must cite exactly one head, and so must any group of run receipts that stands in for it.
+Profile, fit and read receipts of a multi-day experiment are separate groups because they are separate
+runs - the thing that must not drift is the evidence that closes the card.
+
+The card rule compares the *numerals* of the gate lines against the commit that registered the card.
+EXP-035's kill bullet gained the numeral `0` when its wording was repaired after the run, so its
+allowance is explicit, keyed to V-252, and is itself asserted here: the defect id must exist in
+BUG_LOG, it must be OPEN, the registration commit must be the one this module computes, and the added
+and removed numeral sets must be exactly what the allowance declares.  A blanket skip would have hidden
+the drift; this does not.
+"""
+import json
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CARDS = "docs/EXPERIMENT_CARDS.md"
+BUG_LOG = ROOT / "docs" / "BUG_LOG.md"
+TRIAL = re.compile(r"^EXP-\d+[A-Z]?$")
+NUMERAL = re.compile(r"\d[\d,\.]*")
+GATE_LINE = re.compile(r"^- (Kill|Admission|Population|Cost|Disk)|\*\*(null|Null|refutation|Refutation)")
+
+# Card-prose deviations that a reviewer has seen and recorded.  Every field is checked against the
+# repository, so an allowance cannot outlive the defect it excuses or cover a different change.
+CARD_ALLOWANCES = {
+    "EXP-035": {"defect": "V-252", "registration": "8d45e69",
+                "added": frozenset({"0"}), "removed": frozenset()},
+}
+
+
+class EvidenceViolation(AssertionError):
+    """A gate's evidence is not attributable to one clean head, or its card drifted."""
+
+
+def gate_words(text):
+    out = set()
+    for line in text.splitlines():
+        if GATE_LINE.match(line):
+            out |= {value.strip(".,") for value in NUMERAL.findall(line)}
+    return out
+
+
+def card_section(text, trial):
+    head = f"## {trial} "
+    if head not in text:
+        return None
+    start = text.index(head)
+    rest = text[start+len(head):]
+    following = re.search(r"\n## EXP-", rest)
+    return text[start:start+len(head)+(following.start() if following else len(rest))]
+
+
+def check_evidence(experiments, is_ancestor=None):
+    """Refuse split heads, dirty receipts, unattributable receipts and drifted card gates.
+
+    `experiments` is `{trial: {"groups": {role: [receipt dicts]}, "holder": commit}}` where a receipt
+    dict carries `path`, `head`, `dirty`, `status` and `exit_code`.  `is_ancestor(a, b)` answers whether
+    `a` is reachable from `b`; it is injected so the rule can be tested without a repository.
+    """
+    is_ancestor = (lambda a, b: a == b) if is_ancestor is None else is_ancestor
+    for trial, block in sorted(experiments.items()):
+        if not block["groups"]:
+            # An experiment with no receipt this module can resolve has no gate evidence to attribute;
+            # it is out of scope rather than a pass, and the guard below keeps it that way.
+            continue
+        for role, receipts in sorted(block["groups"].items()):
+            heads = {receipt["head"] for receipt in receipts}
+            if len(heads) != 1:
+                raise EvidenceViolation(
+                    f"{trial}/{role}: receipts cite {len(heads)} different heads {sorted(heads)}; "
+                    "closing evidence must come from one clean head")
+            head = heads.pop()
+            for receipt in receipts:
+                if receipt["dirty"]:
+                    raise EvidenceViolation(
+                        f"{trial}/{role}: {receipt['path']} reports git_dirty true, so its number "
+                        "cannot be attributed to the code it names")
+                if role == "gate" and (receipt["status"] != "passed" or receipt["exit_code"] != 0):
+                    raise EvidenceViolation(
+                        f"{trial}/{role}: {receipt['path']} is {receipt['status']} with exit "
+                        f"{receipt['exit_code']}; a gate that did not pass is not closing evidence")
+            if not is_ancestor(head, block["holder"]):
+                raise EvidenceViolation(
+                    f"{trial}/{role}: the cited head {head} is not an ancestor of the commit that "
+                    f"holds the receipts ({block['holder']})")
+
+
+def check_card(trial, registered, current, allowance=None, bug_log=""):
+    """The gate numerals of a card must be the ones it was registered with, or an asserted deviation."""
+    if registered is None:
+        raise EvidenceViolation(f"{trial}: no registration commit carries this card")
+    was, now = gate_words(registered), gate_words(current)
+    if was == now:
+        return
+    if allowance is None:
+        raise EvidenceViolation(
+            f"{trial}: the card's gate numerals moved away from their registration "
+            f"(added {sorted(now-was)}, removed {sorted(was-now)}) with no recorded allowance")
+    added, removed = frozenset(now-was), frozenset(was-now)
+    if allowance["added"] != added or allowance["removed"] != removed:
+        raise EvidenceViolation(
+            f"{trial}: the allowance for {allowance['defect']} declares added "
+            f"{sorted(allowance['added'])} and removed {sorted(allowance['removed'])}, but the card "
+            f"actually added {sorted(added)} and removed {sorted(removed)}")
+    if removed:
+        raise EvidenceViolation(
+            f"{trial}: an allowance may excuse added prose, never the loss of a registered numeral "
+            f"({sorted(removed)})")
+    if allowance["defect"] not in bug_log:
+        raise EvidenceViolation(
+            f"{trial}: the allowance is keyed to {allowance['defect']}, which BUG_LOG does not record")
+    entry = bug_log[bug_log.index(allowance["defect"]):]
+    entry = entry[:entry.find("\n## ")] if "\n## " in entry else entry
+    if "OPEN" not in entry.splitlines()[0]:
+        raise EvidenceViolation(
+            f"{trial}: the allowance is keyed to {allowance['defect']}, which is not recorded as OPEN "
+            "on its own heading, so the deviation has been closed or never existed")
+
+
+def git(*arguments):
+    result = subprocess.run(("git",)+arguments, cwd=ROOT, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise EvidenceViolation("git " + " ".join(arguments) + " failed: " + result.stderr.strip())
+    return result.stdout
+
+
+def is_ancestor(head, holder):
+    return subprocess.run(("git", "merge-base", "--is-ancestor", head, holder), cwd=ROOT,
+                          capture_output=True, text=True).returncode == 0
+
+
+def load_receipt(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def receipt(cited, directory=None):
+    """Resolve a cited receipt: a path string, or the aggregate's own embedded receipt dict.
+
+    Older aggregates embed the runner's fields under the receipt's key, newer ones cite a path; both
+    are evidence, so both are read.  When a cited dict also exists on disk, the two must agree - a
+    committed claim that disagrees with the file it names is the worst case this contract can catch.
+    """
+    if isinstance(cited, dict):
+        if not cited.get("path") or not cited.get("git_head"):
+            return None
+        found = {"path": cited["path"], "head": cited["git_head"],
+                 "dirty": bool(cited.get("git_dirty")), "status": cited.get("status"),
+                 "exit_code": cited.get("exit_code")}
+        on_disk = ROOT/cited["path"]
+        if on_disk.is_file():
+            body = load_receipt(on_disk)
+            if body.get("git_head") and body["git_head"] != found["head"]:
+                raise EvidenceViolation(
+                    f"{cited['path']}: the aggregate says {found['head']}, the receipt says "
+                    f"{body['git_head']}")
+            if "git_dirty" in body and bool(body["git_dirty"]) != found["dirty"]:
+                raise EvidenceViolation(
+                    f"{cited['path']}: the aggregate and the receipt disagree about git_dirty")
+        return found
+    candidates = [ROOT/cited]
+    if directory:
+        candidates.insert(0, ROOT/"docs"/"evidence"/directory/Path(cited).name)
+    for candidate in candidates:
+        if candidate.is_file():
+            body = load_receipt(candidate)
+            if "git_head" not in body:
+                return None
+            return {"path": cited, "head": body["git_head"],
+                    "dirty": bool(body.get("git_dirty")), "status": body.get("status"),
+                    "exit_code": body.get("exit_code")}
+    return None
+
+
+def collect(root=ROOT, cards=None):
+    """Every closed experiment's receipts grouped by role, plus the commit that holds its aggregate."""
+    experiments = {}
+    for aggregate in sorted(Path(root, "docs", "evidence").glob("*/result.json")):
+        body = load_receipt(aggregate)
+        trial = body.get("trial")
+        if not trial or not TRIAL.match(str(trial)):
+            continue
+        directory = aggregate.parent.name
+        # One group per declared receipt: a profile and a read of the same experiment are separate
+        # runs, and only a *group* that closes the experiment has to share a head.
+        groups = {}
+        for role, value in (body.get("receipts") or {}).items():
+            found = receipt(value, directory) if isinstance(value, (str, dict)) else None
+            if found:
+                groups.setdefault(str(role), []).append(found)
+        verification = body.get("verification") or {}
+        for value in verification.values():
+            if isinstance(value, dict) and value.get("path"):
+                found = receipt(value["path"], directory)
+                if found:
+                    groups.setdefault("gate", []).append(found)
+        holder = git("log", "-1", "--format=%H", "--",
+                     str(aggregate.relative_to(root)).replace("\\", "/")).strip()
+        experiments[str(trial)] = {"groups": groups, "holder": holder, "aggregate": aggregate}
+
+    cards = CARDS if cards is None else cards
+    text = Path(root, cards).read_text(encoding="utf-8")
+    commits = git("log", "--reverse", "--format=%H", "--", cards).split()
+    bodies = {commit: git("show", f"{commit}:{cards}") for commit in commits}
+    bug_log = BUG_LOG.read_text(encoding="utf-8")
+    for trial, block in experiments.items():
+        registered = None
+        for commit in commits:
+            if card_section(bodies[commit], trial):
+                registered = commit
+                break
+        check_card(trial, card_section(bodies[registered], trial) if registered else None,
+                   card_section(text, trial), CARD_ALLOWANCES.get(trial), bug_log)
+        block["registration"] = registered
+    return experiments
+
+
+class EvidenceContractTests(unittest.TestCase):
+    """The repository's own evidence satisfies the rule, and each way of breaking it is refused."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.experiments = collect()
+
+    def test_every_closed_experiment_cites_one_clean_ancestral_head_per_group(self):
+        check_evidence(self.experiments, is_ancestor)
+
+    def test_the_exp035_gates_are_the_ones_the_record_quotes(self):
+        block = self.experiments["EXP-035"]
+        gates = {receipt["path"]: receipt for receipt in block["groups"]["gate"]}
+        self.assertEqual(len(gates), 2, gates)
+        suite = [r for p, r in gates.items() if "suite" in p]
+        corpus = [r for p, r in gates.items() if "audit" in p]
+        self.assertEqual(len(suite), 1)
+        self.assertEqual(len(corpus), 1)
+        self.assertEqual(suite[0]["status"], "passed")
+        self.assertEqual(suite[0]["exit_code"], 0)
+        self.assertFalse(suite[0]["dirty"])
+        self.assertFalse(corpus[0]["dirty"])
+        self.assertEqual(suite[0]["head"], corpus[0]["head"])
+        self.assertTrue(is_ancestor(suite[0]["head"], block["holder"]))
+
+    def test_the_allowance_is_the_only_card_prose_deviation_and_it_is_asserted(self):
+        for trial, allowance in CARD_ALLOWANCES.items():
+            self.assertIn(trial, self.experiments)
+            self.assertEqual(self.experiments[trial]["registration"][:len(allowance["registration"])],
+                             allowance["registration"],
+                             f"{trial} allowance names the wrong registration commit")
+            self.assertIn(allowance["defect"], BUG_LOG.read_text(encoding="utf-8"))
+        text = BUG_LOG.read_text(encoding="utf-8")
+        self.assertIn("## V-252 - OPEN", text)
+
+    def test_split_heads_are_refused(self):
+        block = {"EXP-000": {"holder": "b"*40, "groups": {"gate": [
+            {"path": "a", "head": "a"*40, "dirty": False, "status": "passed", "exit_code": 0},
+            {"path": "b", "head": "c"*40, "dirty": False, "status": "passed", "exit_code": 0}]}}}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_evidence(block, is_ancestor)
+        self.assertIn("different heads", str(caught.exception))
+
+    def test_a_dirty_receipt_is_refused(self):
+        block = {"EXP-000": {"holder": "b"*40, "groups": {"gate": [
+            {"path": "a", "head": "a"*40, "dirty": True, "status": "passed", "exit_code": 0}]}}}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_evidence(block, is_ancestor)
+        self.assertIn("git_dirty true", str(caught.exception))
+
+    def test_a_failed_gate_is_refused(self):
+        block = {"EXP-000": {"holder": "b"*40, "groups": {"gate": [
+            {"path": "a", "head": "a"*40, "dirty": False, "status": "failed", "exit_code": 1}]}}}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_evidence(block, is_ancestor)
+        self.assertIn("not closing evidence", str(caught.exception))
+
+    def test_a_receipt_from_an_uncited_head_is_refused(self):
+        block = {"EXP-000": {"holder": "b"*40, "groups": {"run": [
+            {"path": "a", "head": "c"*40, "dirty": False, "status": "passed", "exit_code": 0}]}}}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_evidence(block, lambda a, b: False)
+        self.assertIn("not an ancestor", str(caught.exception))
+
+    def test_an_experiment_with_no_resolvable_receipts_is_out_of_scope(self):
+        check_evidence({"EXP-000": {"holder": "b"*40, "groups": {}}})
+
+    def test_an_unrecorded_card_drift_is_refused(self):
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_card("EXP-000", "- Kill: `0` cells.\n", "- Kill: `1` cells.\n")
+        self.assertIn("no recorded allowance", str(caught.exception))
+
+    def test_a_registered_numeral_cannot_be_dropped_by_an_allowance(self):
+        allowance = {"defect": "V-252", "registration": "0"*40,
+                     "added": frozenset(), "removed": frozenset({"2"})}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_card("EXP-000", "- Kill: `2` cells.\n", "- Kill: cells.\n",
+                       allowance, "## V-252 - OPEN\n")
+        self.assertIn("never the loss of a registered numeral", str(caught.exception))
+
+    def test_an_allowance_that_does_not_match_the_drift_is_refused(self):
+        allowance = {"defect": "V-252", "registration": "0"*40,
+                     "added": frozenset({"9"}), "removed": frozenset()}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_card("EXP-000", "- Kill: `2` cells.\n", "- Kill: `2` cells and `0`.\n",
+                       allowance, "## V-252 - OPEN\n")
+        self.assertIn("actually added", str(caught.exception))
+
+    def test_an_allowance_for_a_closed_defect_is_refused(self):
+        allowance = {"defect": "V-252", "registration": "0"*40,
+                     "added": frozenset({"0"}), "removed": frozenset()}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_card("EXP-000", "- Kill: `2`.\n", "- Kill: `2` and `0`.\n",
+                       allowance, "## V-252 - CLOSED\n")
+        self.assertIn("not recorded as OPEN", str(caught.exception))
+
+    def test_an_allowance_for_an_unknown_defect_is_refused(self):
+        allowance = {"defect": "V-999", "registration": "0"*40,
+                     "added": frozenset({"0"}), "removed": frozenset()}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_card("EXP-000", "- Kill: `2`.\n", "- Kill: `2` and `0`.\n",
+                       allowance, "## V-252 - OPEN\n")
+        self.assertIn("BUG_LOG does not record", str(caught.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()
