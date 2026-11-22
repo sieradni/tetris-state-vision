@@ -5113,5 +5113,5 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   incompatible here. The card now states the same gate in the contract's form, and a test pins the
   numbers. **This entry stays OPEN until a reviewer accepts the deviation or a successor card restates
   the gate.** A future card must run `test_workflow_contract` against its own text before it registers.
-- Green run: the bounded suite at the head that carries this entry.
+- Green run: `runs/exp035-suite-r5-job.json` `passed`, exit `0`, `2,850` tests `OK` in `325.457` s at clean head `363e948`.
 

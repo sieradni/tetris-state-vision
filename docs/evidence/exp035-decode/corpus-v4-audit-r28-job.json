@@ -1,0 +1,65 @@
+{
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "child_pid": 31512,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "scripts/corpus_audit_v4.py",
+    "--groups",
+    "192",
+    "--output",
+    "runs/corpus-v4-audit-r28.json",
+    "--summary",
+    "docs/corpus-v4-audit.json",
+    "--receipt",
+    "docs/corpus-v4-audit-receipt.json"
+  ],
+  "cpu_library_threads": {
+    "GOTO_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "elapsed_seconds": 217.574,
+  "exit_code": 0,
+  "git_dirty": false,
+  "git_head": "363e9483052a5d8c8115c56258db5994bca51e24",
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "job_name": "Local\\TetrisStateVision-c6b4b2c353ce44bcad0982973284c63b",
+  "last_system_memory": {
+    "available_physical_bytes": 16391524352,
+    "commit_bytes": 29085974528,
+    "commit_limit_bytes": 45863866368,
+    "counter_source": "GetPerformanceInfo",
+    "physical_bytes": 33515835392
+  },
+  "memory_bytes": 2147483648,
+  "peak_job_commit_bytes": 130789376,
+  "status": "passed",
+  "supervisor_pid": 26496,
+  "supervisor_script_sha256": "2b3b9598b24f878170cad1e3fd417c449efcd1b1de19eeae61f469b1e593cee8",
+  "system_at_admission": {
+    "available_physical_bytes": 11708055552,
+    "commit_bytes": 33823993856,
+    "commit_limit_bytes": 45863866368,
+    "counter_source": "GetPerformanceInfo",
+    "physical_bytes": 33515835392
+  },
+  "system_pressure": {
+    "minimum_available_physical_bytes": 2147483648,
+    "reason": null,
+    "reserved_job_bytes": 0,
+    "stop_commit_bytes": 41277479731
+  },
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "thread_policy": {
+    "mode": "single",
+    "threads": 1
+  },
+  "wall_seconds": 900.0,
+  "work_items": 1728
+}

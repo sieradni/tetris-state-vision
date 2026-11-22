@@ -466,5 +466,28 @@
     "stage_f1": 0.847703
   },
   "status": "scored",
-  "trial": "EXP-035"
+  "trial": "EXP-035",
+  "verification": {
+    "corpus_gate": {
+      "cases": 1728,
+      "committed_copy": "docs/evidence/exp035-decode/corpus-v4-audit-r28-job.json",
+      "defects": 0,
+      "elapsed_seconds": 217.574,
+      "exit_code": 0,
+      "path": "runs/corpus-v4-audit-r28-job.json",
+      "status": "passed",
+      "verdict": "corpus-valid"
+    },
+    "git_dirty": false,
+    "head": "363e948",
+    "note": "Both gates were admitted from the same clean tree at the same head. `runs/` is ignored by the repository's own space policy, so each receipt is also committed verbatim beside this aggregate.",
+    "suite": {
+      "committed_copy": "docs/evidence/exp035-decode/exp035-suite-r5-job.json",
+      "elapsed_seconds": 325.457,
+      "exit_code": 0,
+      "path": "runs/exp035-suite-r5-job.json",
+      "status": "passed",
+      "tests": 2850
+    }
+  }
 }
