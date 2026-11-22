@@ -5628,6 +5628,7 @@ Narrative [EXP035_STRUCTURED_DECODING.md](EXP035_STRUCTURED_DECODING.md), aggreg
 - **The ranking.** Coverage product first (separate "wrong" from "not determined"), exactness second, a
   canonicalizer third; the canonicalizer stays demoted until a card declares a mix-validated teacher.
 - **Gates at this head.** Corpus: `runs/corpus-v4-audit-r27-job.json` `passed`, `351.773` s, `corpus-valid`, `0` defects at clean head `10a35a0`.
+- **Full gate.** `runs/exp035-suite-r3-job.json` `passed`, exit `0`, `2,847` tests `OK` in `321.616` s at clean head `d63dcff` (`git_dirty: false`); earlier suite attempts are kept, one failing on the plan fragment and one on a fixture race repaired as V-251.
 - **Operational.** Five admission attempts were refused by the runner's guard under host memory
   pressure and one failed on a target key name; the deciding run was admitted at `2,048` MiB (below the
   registered `6,144` ceiling) with every attempt's receipt kept.

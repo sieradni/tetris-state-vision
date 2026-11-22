@@ -5079,5 +5079,5 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   unchanged.
 - Fix: the wait bound is `500` polls (`5` s) and still returns immediately when the file appears, so
   the normal path costs nothing and the slow path no longer races the assertion.
-- Green run: to be filled by the suite at the head that carries this fix.
+- Green run: `runs/exp035-suite-r3-job.json` `passed`, exit `0`, `2,847` tests `OK` in `321.616` s at clean head `d63dcff`.
 
