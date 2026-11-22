@@ -439,15 +439,23 @@
       }
     ],
     "read": {
-      "elapsed_seconds": 41.066,
+      "elapsed_seconds": 35.664,
       "exit_code": 0,
-      "git_dirty": true,
-      "git_head": "8d45e6935095642938862276e3da560dc566aa16",
+      "git_dirty": false,
+      "git_head": "1f23e2a93d76cb764e0a1bde95c4d2fe63d4f404",
       "memory_mib": 2048,
-      "path": "runs/exp035-read-r7-job.json",
-      "peak_job_commit_bytes": 479629312,
+      "path": "runs/exp035-read-r8-job.json",
+      "peak_job_commit_bytes": 477929472,
       "status": "passed"
-    }
+    },
+    "read_attempts_kept": [
+      {
+        "git_dirty": true,
+        "path": "runs/exp035-read-r7-job.json",
+        "reason": "same six arms as the deciding run, admitted from a dirty tree",
+        "status": "passed"
+      }
+    ]
   },
   "reproduce": "scripts/reader_structured_decode.py under scripts/run_bounded.py with --memory-mib 2048 --wall-seconds 1800 --work-items 1 --threads 1",
   "source_read": {
