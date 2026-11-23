@@ -364,3 +364,21 @@ correction was never applicable, and the identity cell is the standing `0.847703
 EXP-032/033/034, now with a measured target of `4.803253` cells of within-client spread - is the one
 hypothesis the numbers leave. A per-client constant is refused on evidence, and no further card may
 re-propose it without a new decomposition.
+
+## Addendum seven - the basis error is not predictable across boards (2026-11-22)
+
+EXP-037 refused the per-client constant; EXP-038 refused its per-board successor, and the two
+refusals are the same measurement from two sides. A ridge fitted on the training mix (RMSE
+`3.761328 -> 2.183322` in-sample) predicts `3.993308`-cell corrections on held-out boards whose
+measured offsets average `1.685133`, a `2.369728x` overshoot that turns `0.847703` into `0.504889`
+(margin `0.362814`). Eleven of fifteen held-out boards were under `2` cells to begin with, so a
+prediction of the mix's error scale can only damage them.
+
+Where this leaves the search: **no cross-board function of basis, scale or client features may be
+proposed again for this error.** EXP-019, EXP-032, EXP-033, EXP-034, the per-client term and now the
+per-board regression have all been refused on held-out data, for the same reason - the information
+that predicts a board's offset is in that board's pixels, not in its neighbours. The one shape left
+is a per-board estimate computed from the board itself: a MAP over a small fixed cell grid scored by
+the reader's occupancy likelihood, grid and steps fixed on the card and validated on the mix. If that
+fails, the stage basis is at its information limit and the next work is the reader's occupancy head,
+not the lattice.

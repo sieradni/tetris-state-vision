@@ -112,3 +112,50 @@ class FitTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AggregateTests(unittest.TestCase):
+    """Every cited number is rebuilt from the journals, never transcribed."""
+
+    def aggregate(self):
+        import importlib
+        import sys
+        sys.path[:0] = [str(ROOT/"scripts"), str(ROOT/"src"), str(ROOT/"src"/"tetris_vision")]
+        module = importlib.import_module("exp038_aggregate")
+        return module, module.build(json.loads((ROOT/"runs"/"exp038-read.json").read_text(encoding="utf-8")),
+                                    json.loads((ROOT/"runs"/"exp038-fit.json").read_text(encoding="utf-8")),
+                                    json.loads((ROOT/"docs"/"evidence"/"exp037-basis"/"result.json").read_text(encoding="utf-8")))
+
+    def written(self):
+        return json.loads((ROOT/"docs"/"evidence"/"exp038-refine"/"result.json").read_text(encoding="utf-8"))
+
+    def test_the_aggregate_equals_its_journals_field_for_field(self):
+        _module, rebuilt = self.aggregate()
+        self.assertEqual(self.written(), rebuilt)
+
+    def test_every_arm_number_is_the_journals_own(self):
+        body = self.written()
+        journal = json.loads((ROOT/"runs"/"exp038-read.json").read_text(encoding="utf-8"))
+        self.assertEqual(body["arms"], journal["arms"])
+        self.assertEqual(body["gates"], journal["gates"])
+        self.assertEqual(body["checkpoint"], journal["checkpoint"])
+
+    def test_the_identity_cell_is_the_standing_read(self):
+        body = self.written()
+        self.assertEqual(body["arms"]["stage"]["f1_at_zero"], 0.847703)
+        self.assertTrue(body["gates"]["identity"]["passed"])
+
+    def test_the_negative_carries_a_measured_margin_and_one_next_hypothesis(self):
+        body = self.written()
+        self.assertEqual(body["decision"]["verdict"], "refined-fails")
+        self.assertAlmostEqual(body["decision"]["margin"], 0.362814, places=6)
+        self.assertEqual(len([key for key in body["next_hypothesis"]]), 3)
+        self.assertIn("self-consistency", body["next_hypothesis"]["name"])
+
+    def test_the_mechanism_is_measured_on_the_scored_boards(self):
+        body = self.written()
+        mechanism = body["mechanism"]
+        self.assertEqual(len(mechanism["boards"]), 15)
+        self.assertAlmostEqual(mechanism["mean_predicted_magnitude"], 3.993308, places=5)
+        self.assertAlmostEqual(mechanism["mean_measured_magnitude"], 1.685133, places=5)
+        self.assertGreater(mechanism["overshoot_ratio"], 2.0)

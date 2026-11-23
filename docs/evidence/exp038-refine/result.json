@@ -1,0 +1,352 @@
+{
+  "arms": {
+    "refined": {
+      "boards": 15,
+      "cell_error": 0.185667,
+      "exact_boards": 0,
+      "f1_at_zero": 0.504889,
+      "known_cells": 3000
+    },
+    "stage": {
+      "boards": 15,
+      "cell_error": 0.063,
+      "exact_boards": 0,
+      "f1_at_zero": 0.847703,
+      "known_cells": 3000
+    }
+  },
+  "checkpoint": {
+    "run": "runs/exp026-fit",
+    "status": "complete",
+    "steps": 1024,
+    "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+  },
+  "decision": {
+    "bar": 0.867703,
+    "baseline_f1": 0.847703,
+    "gain": -0.342814,
+    "margin": 0.362814,
+    "rule": "confirmed only when the refined arm reaches 0.867703 against 0.847703",
+    "verdict": "refined-fails"
+  },
+  "dropped": [],
+  "fit": {
+    "baseline_rmse_cells": 3.761328,
+    "features": [
+      "intercept",
+      "origin_x",
+      "origin_y",
+      "u_x",
+      "u_y",
+      "v_x",
+      "v_y",
+      "blocks",
+      "fit_blocks",
+      "scale_x",
+      "scale_y"
+    ],
+    "ridge": 1.0,
+    "train_rmse_cells": 2.183322,
+    "weights": [
+      [
+        0.1463762893434777,
+        -1.3581519003588638
+      ],
+      [
+        -0.017671273135400702,
+        -0.012456496977763428
+      ],
+      [
+        0.011874089837556778,
+        0.022188009967808335
+      ],
+      [
+        -0.162224197391719,
+        0.2604767216312364
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.004035973700213554,
+        0.6152168256939464
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.04467920536275079,
+        0.008077930128952901
+      ],
+      [
+        -0.17110956919834808,
+        0.05802691409647123
+      ],
+      [
+        -0.1670222668660407,
+        0.06108319561051997
+      ]
+    ]
+  },
+  "gates": {
+    "disjoint": {
+      "detail": "fit ['training'] rows share no board or split with held-out",
+      "passed": true
+    },
+    "identity": {
+      "detail": "stage arm 0.847703 against 0.847703",
+      "passed": true
+    },
+    "population": {
+      "detail": "15 of 15 boards read, 0 excluded",
+      "passed": true
+    }
+  },
+  "limitations": "Synthetic generators only, one checkpoint, one raster per board, one seed. The correction is a ridge regression on label-free board features fitted on the training mix; it is applied per board and never fitted on held-out.",
+  "mechanism": {
+    "boards": [
+      {
+        "case": "dev-6912-v0",
+        "client": "mobile_dark_v4",
+        "measured_magnitude": 0.026668,
+        "measured_offset": [
+          0.025641,
+          -0.007327
+        ],
+        "predicted_cells": [
+          3.497319,
+          3.307813
+        ],
+        "predicted_magnitude": 4.81382
+      },
+      {
+        "case": "dev-6912-v1",
+        "client": "mobile_light_v4",
+        "measured_magnitude": 13.00513,
+        "measured_offset": [
+          3.206215,
+          12.603714
+        ],
+        "predicted_cells": [
+          -3.581839,
+          -3.472974
+        ],
+        "predicted_magnitude": 4.9891
+      },
+      {
+        "case": "dev-6912-v2",
+        "client": "console_tv_v4",
+        "measured_magnitude": 2.021229,
+        "measured_offset": [
+          -0.099322,
+          2.018787
+        ],
+        "predicted_cells": [
+          -2.471038,
+          -2.024127
+        ],
+        "predicted_magnitude": 3.194232
+      },
+      {
+        "case": "dev-6913-v0",
+        "client": "mobile_light_v4",
+        "measured_magnitude": 0.043596,
+        "measured_offset": [
+          -0.029817,
+          0.031805
+        ],
+        "predicted_cells": [
+          2.782492,
+          2.031956
+        ],
+        "predicted_magnitude": 3.445447
+      },
+      {
+        "case": "dev-6913-v1",
+        "client": "console_tv_v4",
+        "measured_magnitude": 1.010973,
+        "measured_offset": [
+          -1.009294,
+          -0.058251
+        ],
+        "predicted_cells": [
+          -2.140313,
+          -1.006683
+        ],
+        "predicted_magnitude": 2.365238
+      },
+      {
+        "case": "dev-6914-v0",
+        "client": "console_tv_v4",
+        "measured_magnitude": 0.162102,
+        "measured_offset": [
+          -0.143905,
+          -0.07462
+        ],
+        "predicted_cells": [
+          -1.733809,
+          -1.246681
+        ],
+        "predicted_magnitude": 2.135488
+      },
+      {
+        "case": "dev-6914-v2",
+        "client": "mobile_dark_v4",
+        "measured_magnitude": 0.196936,
+        "measured_offset": [
+          -0.196347,
+          -0.015221
+        ],
+        "predicted_cells": [
+          3.194485,
+          1.711736
+        ],
+        "predicted_magnitude": 3.624193
+      },
+      {
+        "case": "dev-6915-v1",
+        "client": "mobile_dark_v4",
+        "measured_magnitude": 0.053895,
+        "measured_offset": [
+          0.010707,
+          -0.052821
+        ],
+        "predicted_cells": [
+          3.364728,
+          4.405913
+        ],
+        "predicted_magnitude": 5.543777
+      },
+      {
+        "case": "dev-6915-v2",
+        "client": "mobile_light_v4",
+        "measured_magnitude": 0.066606,
+        "measured_offset": [
+          0.052011,
+          -0.041607
+        ],
+        "predicted_cells": [
+          4.428504,
+          3.775997
+        ],
+        "predicted_magnitude": 5.819777
+      },
+      {
+        "case": "dev-6916-v0",
+        "client": "mobile_dark_v4",
+        "measured_magnitude": 1.01572,
+        "measured_offset": [
+          -0.00885,
+          -1.015681
+        ],
+        "predicted_cells": [
+          4.602408,
+          5.003617
+        ],
+        "predicted_magnitude": 6.798407
+      },
+      {
+        "case": "dev-6916-v1",
+        "client": "mobile_light_v4",
+        "measured_magnitude": 3.16464,
+        "measured_offset": [
+          0.025482,
+          3.164537
+        ],
+        "predicted_cells": [
+          4.246388,
+          -1.077649
+        ],
+        "predicted_magnitude": 4.380997
+      },
+      {
+        "case": "dev-6916-v2",
+        "client": "console_tv_v4",
+        "measured_magnitude": 1.098619,
+        "measured_offset": [
+          -1.098137,
+          -0.032532
+        ],
+        "predicted_cells": [
+          -1.767288,
+          -1.083712
+        ],
+        "predicted_magnitude": 2.073099
+      },
+      {
+        "case": "dev-6917-v0",
+        "client": "mobile_light_v4",
+        "measured_magnitude": 3.191453,
+        "measured_offset": [
+          0.036812,
+          3.191241
+        ],
+        "predicted_cells": [
+          3.578426,
+          -1.211446
+        ],
+        "predicted_magnitude": 3.777927
+      },
+      {
+        "case": "dev-6917-v1",
+        "client": "console_tv_v4",
+        "measured_magnitude": 0.116318,
+        "measured_offset": [
+          -0.104697,
+          -0.050679
+        ],
+        "predicted_cells": [
+          -1.998205,
+          -1.176918
+        ],
+        "predicted_magnitude": 2.319043
+      },
+      {
+        "case": "dev-6918-v2",
+        "client": "mobile_dark_v4",
+        "measured_magnitude": 0.103116,
+        "measured_offset": [
+          -0.098182,
+          -0.031515
+        ],
+        "predicted_cells": [
+          3.933765,
+          2.421008
+        ],
+        "predicted_magnitude": 4.619068
+      }
+    ],
+    "boards_under_2_cells": 11,
+    "mean_measured_magnitude": 1.685133,
+    "mean_predicted_magnitude": 3.993308,
+    "overshoot_ratio": 2.369728,
+    "same_direction_magnitudes": 6
+  },
+  "next_hypothesis": {
+    "name": "per-board self-consistency refinement",
+    "statement": "the correction magnitude is not a function of basis or scale features - the ridge's 3.993-cell mean prediction overshoots a 1.685-cell measured mean - so the next card estimates each board's shift from that board's own raster: a MAP over a fixed +-1-cell grid scored by the reader's occupancy likelihood, grid fixed on the card and validated on the training mix, never on held-out",
+    "target": "the 0.063-cell stage read must not regress and the four boards over 2 cells must lose at least half their offset"
+  },
+  "populations": {
+    "fit_rows": 36,
+    "fit_split": [
+      "training"
+    ],
+    "heldout": 15
+  },
+  "question": "Does a per-board basis correction, fitted on the training mix and driven by label-free board features, transfer to the held-out clients?",
+  "receipts": {
+    "fit": "runs/exp038-fit-r3-job.json",
+    "read": "runs/exp038-read-r2-job.json",
+    "superseded_read": "runs/exp038-read-r1-job.json"
+  },
+  "seed": 20261026,
+  "space": "v4b",
+  "trial": "EXP-038"
+}
