@@ -323,7 +323,8 @@ class EvidenceContractTests(unittest.TestCase):
         block = {"EXP-035": {"holder": self.experiments["EXP-035"]["holder"],
                              "groups": {"gate": [dict(r) for r in
                                                  self.experiments["EXP-035"]["groups"]["gate"]]}}}
-        block["groups"]["gate"][1]["head"] = "1f23e2a3f7e8d5b2c9a4e6f8d0b1c3a5e7f9a1b3"
+        block["EXP-035"]["groups"]["gate"][1]["head"] = \
+            "1f23e2a3f7e8d5b2c9a4e6f8d0b1c3a5e7f9a1b3"
         with self.assertRaises(EvidenceViolation) as caught:
             check_evidence(block, is_ancestor)
         self.assertIn("different heads", str(caught.exception))
