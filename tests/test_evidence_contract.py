@@ -275,6 +275,29 @@ class EvidenceContractTests(unittest.TestCase):
         self.assertEqual(suite[0]["head"], corpus[0]["head"])
         self.assertTrue(is_ancestor(suite[0]["head"], block["holder"]))
 
+    def test_the_exp035_gate_claims_match_the_artifacts_at_their_head(self):
+        """corpus-valid and the test count are re-derived at the head the gates cite, not remembered."""
+        body = json.loads((ROOT/"docs/evidence/exp035-decode/result.json").read_text(
+            encoding="utf-8"))
+        verification = body["verification"]
+        head, suite, corpus = verification["head"], verification["suite"], verification["corpus_gate"]
+        self.assertEqual(verification["git_dirty"], False)
+        self.assertEqual(suite["status"], "passed")
+        self.assertEqual(corpus["status"], "passed")
+        committed = json.loads((ROOT/"docs/evidence/exp035-decode" /
+                                Path(corpus["path"]).name).read_text(encoding="utf-8"))
+        self.assertEqual(committed["git_head"][:len(head)], head)
+        self.assertEqual(committed["git_dirty"], False)
+        receipt = json.loads(git("show", f"{head}:docs/corpus-v4-audit-receipt.json"))
+        self.assertEqual(corpus["verdict"], receipt["verdict"])
+        self.assertEqual(corpus["defects"], len(receipt["defects"]))
+        self.assertEqual(corpus["cases"], receipt["cases"])
+        log = ROOT/"runs"/Path(suite["path"]).with_suffix(".log")
+        if log.is_file():
+            found = re.search(r"^Ran (\d+) tests", log.read_text(encoding="utf-8"), re.M)
+            self.assertIsNotNone(found, "the suite log no longer records a test count")
+            self.assertEqual(int(found.group(1)), suite["tests"])
+
     def test_the_allowance_is_the_only_card_prose_deviation_and_it_is_asserted(self):
         for trial, allowance in CARD_ALLOWANCES.items():
             self.assertIn(trial, self.experiments)
