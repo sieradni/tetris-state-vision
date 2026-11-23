@@ -210,7 +210,13 @@ def collect(root=ROOT, cards=None):
     for aggregate in sorted(Path(root, "docs", "evidence").glob("*/result.json")):
         body = load_receipt(aggregate)
         trial = body.get("trial")
-        if not trial or not TRIAL.match(str(trial)):
+        if trial and TRIAL.match(str(trial)):
+            key = str(trial)
+        elif body.get("verification"):
+            # A verification-only aggregate (the contract's own gate run) is policed the same way;
+            # only cards are experiment-shaped, so it has none to check.
+            key = aggregate.parent.name
+        else:
             continue
         directory = aggregate.parent.name
         # One group per declared receipt: a profile and a read of the same experiment are separate
@@ -229,8 +235,8 @@ def collect(root=ROOT, cards=None):
                     groups.setdefault("gate", []).append(found)
         holder = git("log", "-1", "--format=%H", "--",
                      str(aggregate.relative_to(root)).replace("\\", "/")).strip()
-        experiments[str(trial)] = {"groups": groups, "holder": holder, "aggregate": aggregate,
-                                   "bug_log": ""}
+        experiments[key] = {"groups": groups, "holder": holder, "aggregate": aggregate,
+                            "bug_log": ""}
 
     cards = CARDS if cards is None else cards
     text = Path(root, cards).read_text(encoding="utf-8")
@@ -238,12 +244,15 @@ def collect(root=ROOT, cards=None):
     bodies = {commit: git("show", f"{commit}:{cards}") for commit in commits}
     bug_log = BUG_LOG.read_text(encoding="utf-8")
     for trial, block in experiments.items():
+        block["bug_log"] = bug_log
+        if not TRIAL.match(trial):
+            block["registration"] = None
+            continue
         registered = None
         for commit in commits:
             if card_section(bodies[commit], trial):
                 registered = commit
                 break
-        block["bug_log"] = bug_log
         check_card(trial, card_section(bodies[registered], trial) if registered else None,
                    card_section(text, trial), CARD_ALLOWANCES.get(trial), bug_log)
         block["registration"] = registered

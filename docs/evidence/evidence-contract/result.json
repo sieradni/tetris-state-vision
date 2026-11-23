@@ -1,0 +1,26 @@
+{
+  "note": "The contract's own gate run: both gates admitted from the same clean tree at the same head, receipts committed verbatim beside this aggregate.",
+  "trial": "evidence-contract",
+  "verification": {
+    "corpus_gate": {
+      "cases": 1728,
+      "committed_copy": "docs/evidence/evidence-contract/corpus-v4-audit-r29-job.json",
+      "defects": 0,
+      "elapsed_seconds": 191.279,
+      "exit_code": 0,
+      "path": "runs/corpus-v4-audit-r29-job.json",
+      "status": "passed",
+      "verdict": "corpus-valid"
+    },
+    "git_dirty": false,
+    "head": "6e257b9",
+    "suite": {
+      "committed_copy": "docs/evidence/evidence-contract/evidence-contract-suite-r4-job.json",
+      "elapsed_seconds": 281.485,
+      "exit_code": 0,
+      "path": "runs/evidence-contract-suite-r4-job.json",
+      "status": "passed",
+      "tests": 2869
+    }
+  }
+}

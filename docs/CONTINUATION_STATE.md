@@ -22,6 +22,15 @@ plus the rest of the contract modules keep their existing assertions.
 - **Command.** `python -m unittest tests.test_evidence_contract` - the same module the full suite
   discovers.
 
+**Verification at this checkpoint (2026-11-22).** Both gates were admitted from the same clean tree at
+`6e257b9`, and each receipt is committed verbatim under
+[docs/evidence/evidence-contract](evidence/evidence-contract/result.json).
+
+- **Full suite:** `2,869` tests `OK` (`277.324` s child, `281.485` s job), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/evidence-contract-suite-r4-job.json` at `6e257b9`
+- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases (`191.279` s), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/corpus-v4-audit-r29-job.json` at `6e257b9`
+
 ## Verification at this checkpoint: full suite green, gate re-issued (2026-11-21)
 
 - **Full suite:** `2,788` tests `OK` (`259.152` s child) under `runs/exp029-suite-r2-job.json` `passed`, exit `0`, `262.329` s job, at clean head
