@@ -25,12 +25,10 @@ is the wrong shape. The per-client term is refused on measurement, the standing 
   and an RMS-versus-mean-norm - before the instrument used the scorer's own lattices (V-255).
 
 **Verification of the EXP-036 head (2026-11-22).** Both gates were admitted from the same clean tree at
-`5c9f05f`, after the coverage instrument, its card and its aggregate were committed.
-
-- **Full suite:** `2,883` tests `OK` (`299.646` s child, `303.602` s job) at `a3a4060`, exit `1` for
-  one stale citation only; the suite is re-issued on the head that carries this text and cited here.
-- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases (`199.727` s), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp036-corpus-r31-job.json` at `40fbafe`
+`40fbafe`, after the coverage instrument, its card and its aggregate were committed: the suite read
+`2,883` tests `OK` (`296.783` s child, `300.541` s job) and the corpus gate `corpus-valid`, `0` defects,
+`1,728` cases (`200.124` s). Both receipts are historical now - EXP-037 moved `scripts/`, so the gates
+are re-issued at the EXP-037 head below.
 
 ## EXP-036: the coverage product is a measured null, and the ranked list is exhausted (2026-11-22)
 
