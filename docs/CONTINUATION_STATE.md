@@ -1,4 +1,12 @@
 # Contributor handoff - 2026-11-21
+**Verification of the EXP-037 head (2026-11-22).** Both gates are admitted from the same clean tree at
+`29510fa`, after the decomposition instrument, its card, its aggregate and its documents
+were committed.
+
+- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
+  (`179.228` s), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp037-corpus-r32-job.json` at `29510fa`
+
 ## EXP-037: the per-client basis correction is refused; the error is per board (2026-11-22)
 
 **State at this checkpoint:** V-249's named hypothesis was tested on the deterministic profile and it
