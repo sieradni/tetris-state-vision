@@ -3744,3 +3744,50 @@ number: a gain promotes structured decoding and re-prices exactness, a null move
 coverage product with the per-cell error as the wall.
 
 Verdicts: `residual-in-decoding`, `residual-in-labels`. The report is `runs/exp035-read.json`.
+
+## EXP-036 - the coverage product on the standing read: does abstention separate wrong?
+
+Status: **pre-registered before any EXP-036 receipt exists.** The plan's ranked item after EXP-035
+("coverage product first"), run on the deterministic profile the record already stands on.
+
+The record's standing read is the deterministic stage's lattice under the frozen reader: `0.847703`
+F1 at the declared `0.0` crossing over `15` held-out boards, `6.3%` per-cell error and `0` exact
+boards. EXP-035 put the residual in the per-cell labels, which leaves one ranked question: can the
+read at least know when it is wrong? The coverage product abstains on boards whose own read is flat -
+the label-free gap between the lowest occupied-side logit and the highest empty-side logit - and this
+card asks whether the boards it keeps read better than the standing read.
+
+- **Claim under test.** Wrong and not-determined are separable without labels: a declared confidence
+  floor that still retains most boards reads above the standing `0.847703`. The opposite reading:
+  confidence on this read is not informative, the curve is flat, and abstention buys nothing.
+- **Null hypothesis (H0).** No declared floor at or above `0.60` retention reaches
+  `0.847703 + 0.02 = 0.867703`. **Refutation condition:** a floor with `coverage >= 0.60` reports a
+  pooled `0.0`-crossing F1 of `>= 0.867703`.
+- **Population:** the `15` held-out boards over `console_tv_v4`, `mobile_dark_v4`, `mobile_light_v4`,
+  enumerated from the committed sampler; one condition (`stage`), the same detector, the same
+  crossing and the same scorer that produced `0.847703`. At the `0.0` floor the pooled F1 must
+  reproduce `0.847703` to `1e-9` or the card is void.
+- **Admission:** frozen checkpoint `runs/exp026-fit`, `a9fcba2c...`, `1,024` steps, `corpus-valid`,
+  one raster per board, one declared seed, `15` of `15` boards read with none excluded. No training,
+  nothing fitted, no threshold swept.
+- Kill: the product is confirmed only if a declared floor retaining at least `0.60` of the boards
+  reaches `0.867703` (`0.847703 + 0.02`); otherwise the verdict is `coverage-null` and it reports the
+  best retained F1,
+  its coverage and the shortfall to the bar. All gates must be green or the verdict carries
+  `refused` and cannot be cited. A retained F1 is never reported as the full-population read.
+- **Descriptive bars, not gates:** per-cell error and exact boards at every floor, so the curve is
+  read beside the error it retains. The floors are the declared grid `0.0`, `0.25`, `0.5`, `1.0`,
+  `1.5`, `2.0`, `3.0` from `reader_trial_read.COVERAGE_FLOORS`, not a fit.
+- **Cost:** `600` s profile + `900` s read = **`1,500` s declared**, about `40` s expected (`15`
+  frozen forwards).
+- **Disk:** `<= 0.02` GiB - one journal, one receipt, one log. No weights are written.
+
+The seven DIRECTION section 2 answers: **mechanism** - board-level abstention on the read's own
+label-free confidence gap, so the product can refuse a board it cannot decide. **information** - the
+only information used is the read's own logits; no target, no label, no second model. **generalization**
+- scored on the same held-out client split that produced the standing read, with the training mix
+untouched by this card. **population** - the `15` enumerated held-out boards. **kill criterion** -
+numeric above (`0.867703` at `0.60` retention). **cost** - `1,500` s declared, about `40` s expected,
+under `0.02` GiB. **learning-path check** - nothing is learned; the product changes only which boards
+are reported, so it cannot become a hand-designed cell classifier, and it ships only if it beats the
+standing read on its retained population.

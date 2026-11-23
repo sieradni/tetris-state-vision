@@ -1150,3 +1150,30 @@ TRIALS["EXP-035"] = {
         "read": {"memory_mib": 6144, "wall_seconds": 1800, "work_items": 1, "threads": 1},
     },
 }
+
+TRIALS["EXP-036"] = {
+    "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "coverage",
+    "coverage": {
+        "source_run": "runs/exp026-fit",
+        "source_weights_sha256":
+            "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+        "source_read": "runs/exp031-read.json",
+        "baseline_f1": 0.847703, "jump_floor": 0.02, "retention_floor": 0.60,
+        "floors": [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0],
+        "condition": "stage",
+        "abstention": ("the board's own label-free occupied/empty logit gap, the same quantity "
+                       "reader_lattice_read.board_record writes; no label and no fitted threshold"),
+        "claim": ("a declared floor retains at least 0.60 of the held-out boards and their pooled "
+                  "F1 at the 0.0 crossing reaches 0.867703 (0.847703 + 0.02)"),
+        "null_hypothesis": ("no floor that retains 0.60 of the boards clears 0.867703, so the "
+                            "standing read is not improvable by abstention on its own read"),
+        "refutation": ("a floor at or above 0.60 retention reads 0.867703 or better, which makes the "
+                       "coverage product the cited read on its retained population"),
+        "seed": 20261026, "journal": "runs/exp036-read.json",
+    },
+    "budgets": {
+        "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 3, "threads": 1},
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 15, "threads": 1},
+    },
+}
