@@ -100,5 +100,28 @@
       "status": "passed"
     }
   },
-  "trial": "EXP-036"
+  "trial": "EXP-036",
+  "verification": {
+    "corpus_gate": {
+      "cases": 1728,
+      "committed_copy": "docs/evidence/exp036-coverage/exp036-corpus-r31-job.json",
+      "defects": 0,
+      "elapsed_seconds": 200.124,
+      "exit_code": 0,
+      "path": "runs/exp036-corpus-r31-job.json",
+      "status": "passed",
+      "verdict": "corpus-valid"
+    },
+    "git_dirty": false,
+    "head": "40fbafe",
+    "note": "Both gates admitted from the same clean tree at the head that carries EXP-036; each receipt is committed verbatim beside this aggregate.",
+    "suite": {
+      "committed_copy": "docs/evidence/exp036-coverage/exp036-suite-r4-job.json",
+      "elapsed_seconds": 300.541,
+      "exit_code": 0,
+      "path": "runs/exp036-suite-r4-job.json",
+      "status": "passed",
+      "tests": 2883
+    }
+  }
 }
