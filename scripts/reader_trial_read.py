@@ -1151,6 +1151,36 @@ TRIALS["EXP-035"] = {
     },
 }
 
+TRIALS["EXP-038"] = {
+    "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "refinement",
+    "refinement": {
+        "source_run": "runs/exp026-fit",
+        "source_weights_sha256":
+            "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+        "source_read": "runs/exp031-read.json",
+        "teacher_mix_table": "docs/evidence/teacher-mix-v4.json",
+        "target_cells": 4.803253,
+        "baseline_f1": 0.847703, "jump_floor": 0.02, "ridge": 1.0,
+        "features": ["intercept", "origin_x", "origin_y", "u_x", "u_y", "v_x", "v_y",
+                     "blocks", "fit_blocks", "scale_x", "scale_y"],
+        "fit_split": "training",
+        "claim": ("a ridge correction on label-free board features, fitted on the training mix and "
+                  "applied per board, lifts the held-out read to 0.867703 or better"),
+        "null_hypothesis": ("the per-board correction fitted on the mix does not transfer to the "
+                            "held-out clients, so the refined arm stays under 0.867703"),
+        "refutation": ("a refined held-out F1 at or above 0.867703 makes the per-board correction the "
+                       "new cited read"),
+        "seed": 20261026, "weights": "runs/exp038-fit.json",
+        "fit_journal": "runs/exp038-fit.json", "journal": "runs/exp038-read.json",
+    },
+    "budgets": {
+        "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 3, "threads": 1},
+        "fit": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 36, "threads": 1},
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 15, "threads": 1},
+    },
+}
+
 TRIALS["EXP-037"] = {
     "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
     "verdict_rule": "decomposition",

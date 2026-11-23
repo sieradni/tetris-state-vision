@@ -3832,3 +3832,48 @@ split that produced the standing read. **population** - the `15` enumerated held
 **kill criterion** - numeric above (`0.50` share, `1.0` cell). **cost** - `1,500` s declared, about
 `30` s expected, under `0.02` GiB. **learning-path check** - nothing is learned or fitted; the card
 decides the shape of the next teacher card, it does not ship a read.
+
+## EXP-038 - the per-board basis refinement: does a correction fitted on the mix transfer?
+
+Status: **pre-registered before any EXP-038 receipt exists.** EXP-037 refused the per-client term and
+named this one: `61.3%` of the stage's squared basis error is *within* a client, `4.803253` cells of
+spread on the worst. This card applies a per-board correction and scores it on the held-out protocol,
+instead of decomposing the error a second time.
+
+- **Claim under test.** A per-board correction, fitted only where a fit belongs - the training mix -
+  and driven by label-free board features, transfers to the held-out clients and lifts the read above
+  the standing `0.847703`. The opposite reading: the correction does not transfer, and the per-board
+  error stays where it is.
+- **Null hypothesis (H0).** The refined arm reads under `0.847703 + 0.02 = 0.867703` on the `15`
+  held-out boards. **Refutation condition:** the refined arm reads `>= 0.867703`.
+- **Fit set (disjoint, asserted):** `training_population()`, `36` boards over the training split. The
+  run asserts no fit board's name, split or client appears in the held-out enumeration; a shared
+  board voids the card.
+- **Fit:** ridge regression (`lambda = 1.0`, declared here) from eleven label-free features - the
+  stage basis parameters, the anchor report's block counts, and the prepared image scale - to the
+  per-board correction in cells. No held-out board, label or statistic enters the coefficients.
+- **Population:** the `15` held-out boards over `console_tv_v4`, `mobile_dark_v4`, `mobile_light_v4`,
+  enumerated from the committed sampler. Two arms, same checkpoint, detector, `0.0` crossing and
+  scorer: `stage` (identity, no correction) and `refined`.
+- **Admission:** frozen checkpoint `runs/exp026-fit`, `a9fcba2c...`, `1,024` steps, `corpus-valid`,
+  one raster per board, one declared seed. No training, no threshold swept, no crossing fitted.
+  The identity arm must reproduce `0.847703` to `1e-9` or the run is invalid.
+- Kill: confirmed only if the refined arm reaches `0.867703` (`0.847703 + 0.02`); otherwise
+  `refined-fails` with the measured margin. All gates must be green or the verdict carries `refused`
+  and cannot be cited. The identity cell is never reported as a gain.
+- **Descriptive bars, not gates:** per-board corrections, the fit's training RMSE against its
+  no-correction baseline, and the refined arm's per-cell error and exact boards are reported beside
+  the verdict.
+- **Cost:** `600` s profile + `600` s fit + `900` s read = **`2,100` s declared**, about `90` s
+  expected (`36` fit boards, `30` scored forwards). **Disk:** `<= 0.03` GiB - one fit journal, one
+  read journal, one receipt, one log. No weights are written.
+
+The seven DIRECTION section 2 answers: **mechanism** - a per-board correction of the stage's basis,
+driven by features computable without labels. **information** - the stage's own basis and anchor
+report; no held-out label and no held-out statistic. **generalization** - fitted on the training mix
+and scored on the held-out client split, the only comparison that counts. **population** - `36` fit
+boards, `15` held-out boards, enumerated and disjoint by assertion. **kill criterion** - numeric above
+(`0.867703`). **cost** - `2,100` s declared, about `90` s expected, under `0.03` GiB.
+**learning-path check** - the correction is a two-output ridge on eleven declared features, so it
+cannot grow into a hand-designed classifier; if it does not transfer, it is refused rather than
+widened.
