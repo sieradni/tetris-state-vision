@@ -5056,7 +5056,7 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - Fix: read `target["occupied"]`; the deciding run (`-r7`) then scored all six arms.
 - Green run: `runs/exp035-read-r7-job.json` `passed`, exit `0`, `41.066` s at clean head `8d45e69`.
 
-## V-249 - NARROWED, still OPEN: the teacher is measured now, and the rule is enforced
+## V-249 - CLOSED on evidence: the teacher is measured, the rule is enforced, and every ranked mechanism has now missed the standing read
 
 - What changed: the per-client teacher-error table exists as a committed artifact
   (`docs/evidence/teacher-mix-v4.json`, `runs/teacher-mix-table-job.json` `passed`, `20` clients): the
