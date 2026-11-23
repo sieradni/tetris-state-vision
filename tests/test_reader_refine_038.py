@@ -83,6 +83,14 @@ class FitTests(unittest.TestCase):
         self.assertAlmostEqual(float(weight[1, 1]), -1.0, places=6)
         self.assertLess(report["train_rmse_cells"], 1e-6)
 
+    def test_predict_reads_the_two_cell_correction_from_a_coefficient_matrix(self):
+        import numpy as np
+        weight = np.zeros((11, 2))
+        weight[0, 0], weight[1, 1] = 3.0, -2.0
+        correction = instrument().predict(weight, [1.0, 4.0]+[0.0]*9)
+        self.assertAlmostEqual(float(correction[0]), 3.0, places=9)
+        self.assertAlmostEqual(float(correction[1]), -8.0, places=9)
+
     def test_a_refined_read_under_the_bar_fails_with_its_margin(self):
         decide = instrument().decide
         decision = decide(0.847703, 0.860000)

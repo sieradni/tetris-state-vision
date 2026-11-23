@@ -86,7 +86,8 @@ def ridge_fit(rows, penalty):
 def predict(weight, row_features):
     import numpy as np
 
-    return (np.asarray(weight, dtype=np.float64)*np.asarray(row_features, dtype=np.float64)).sum(axis=0)
+    weight = np.asarray(weight, dtype=np.float64)
+    return weight.T @ np.asarray(row_features, dtype=np.float64)
 
 
 def shifted(basis, correction):
