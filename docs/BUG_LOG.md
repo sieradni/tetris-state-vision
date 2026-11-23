@@ -5056,6 +5056,28 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - Fix: read `target["occupied"]`; the deciding run (`-r7`) then scored all six arms.
 - Green run: `runs/exp035-read-r7-job.json` `passed`, exit `0`, `41.066` s at clean head `8d45e69`.
 
+## V-249 - REFUSED on evidence: the per-board basis regression does not transfer (EXP-038)
+
+EXP-037 refused the per-client term and named a per-board basis refinement. EXP-038 fitted it where a
+fit belongs - thirty-six training-mix boards, eleven label-free basis/scale features, ridge
+`lambda = 1.0` declared on the card - and scored it on the same fifteen held-out boards, checkpoint,
+detector, `0.0` crossing and scorer. The identity arm reproduced `0.847703`; the refined arm read
+`0.504889` (margin `0.362814`, per-cell error `0.063 -> 0.185667`).
+
+The mechanism is measured, not inferred: the rule predicts a mean `3.993308`-cell correction where
+the measured offsets average `1.685133` (`2.369728x` overshoot), and `11` of `15` held-out boards are
+under `2` cells, so the shift injects error into boards the stage had nearly right. In-sample the same
+rule improves its fit (`3.761328 -> 2.183322` cells), which is exactly the trap: the mix's error scale
+is not the held-out boards' error.
+
+V-249 stays CLOSED. No cross-board function of basis, scale or client features may be proposed for
+this error again without a decomposition that shows the signal at the new features. The next
+hypothesis is named in the aggregate and in DIRECTION addendum seven: a per-board self-consistency
+refinement - a MAP over a fixed `+-1`-cell grid scored by the reader's occupancy likelihood, grid and
+steps fixed on the card and validated on the mix. Aggregate:
+`docs/evidence/exp038-refine/result.json`; receipts `runs/exp038-fit-r3-job.json`,
+`runs/exp038-read-r2-job.json`.
+
 ## V-249 - CLOSED on evidence: the teacher is measured, the rule is enforced, and every ranked mechanism has now missed the standing read
 
 - What changed: the per-client teacher-error table exists as a committed artifact

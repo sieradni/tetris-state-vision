@@ -1,4 +1,29 @@
 # Contributor handoff - 2026-11-21
+
+## EXP-038: the per-board basis refinement does not transfer (2026-11-22)
+
+**State at this checkpoint:** the hypothesis EXP-037 named has been applied and scored, and it is
+refused. A per-board correction fitted on the training mix lowers its own training error and then
+destroys the held-out read (`0.847703 -> 0.504889`, margin `0.362814`). Narrative:
+[docs/EXP038_REFINE.md](EXP038_REFINE.md); aggregate
+[docs/evidence/exp038-refine/result.json](evidence/exp038-refine/result.json).
+
+- **What was run.** `--fit` over the `36` training-mix boards (`runs/exp038-fit-r3-job.json`, clean
+  head `d8abc29`), then two arms over the `15` held-out boards at the standing checkpoint, detector
+  and `0.0` crossing (`runs/exp038-read-r2-job.json`, clean head `ff2cde5`, `17.954` s).
+- **What it read.** Identity `0.847703` (`identity` gate green), refined `0.504889`; per-cell error
+  `0.063 -> 0.185667`. In-sample the ridge cut correction RMSE `3.761328 -> 2.183322` cells.
+- **Why it failed, measured.** Predicted mean correction `3.993308` cells against a `1.685133`-cell
+  measured mean (`2.369728x` overshoot); `11` of `15` held-out boards already sat under `2` cells. The
+  rule learned the mix's error scale, and applying it to boards with almost no error is what doomed
+  the read.
+- **Where the search stands.** Both the per-client constant (EXP-037) and the per-board regression
+  (EXP-038) are refused on held-out measurement. The cited best is unchanged at `0.847703`. The one
+  next hypothesis is a per-board self-consistency refinement - a MAP over a fixed `+-1`-cell grid
+  scored by the reader's occupancy likelihood, grid fixed on the card, validated on the mix.
+- **Operational note.** V-256 records the fit's missing `client` field, the `(11,2)`-against-`(11,)`
+  broadcast that dropped all fifteen boards, and both repairs.
+
 **Verification of the EXP-037 head (2026-11-22).** Both gates are admitted from the same clean tree at
 `29510fa`, after the decomposition instrument, its card, its aggregate and its documents
 were committed.
