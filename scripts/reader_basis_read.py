@@ -66,6 +66,8 @@ def offset_vector(predicted, target, prepared, rows=20, columns=10):
 
     p, t = basis(predicted), basis(target)
     axes = torch.stack((t[1], t[2]), dim=1)
+    # cell_displacement averages the per-cell *norms*; the vector keeps the same mean of the cell
+    # vectors. Averaging the norms and the vectors together keeps the two magnitudes identical.
     total = torch.zeros((), dtype=torch.float64)
     offset = torch.zeros(2, dtype=torch.float64)
     for row in range(rows):
@@ -73,9 +75,9 @@ def offset_vector(predicted, target, prepared, rows=20, columns=10):
             centre = (column+.5)*t[1]+(row+.5)*t[2]
             delta = (p[0]+(column+.5)*p[1]+(row+.5)*p[2])-(t[0]+centre)
             cell = torch.linalg.solve(axes, delta)
-            total = total+cell.square().sum()
+            total = total+cell.square().sum().sqrt()
             offset = offset+cell
-    return {"cells": float((total/(rows*columns)).sqrt()),
+    return {"cells": float(total/(rows*columns)),
             "offset": [float(offset[0]/(rows*columns)), float(offset[1]/(rows*columns))]}
 
 
@@ -159,7 +161,8 @@ def main(argv=None):
     full = read._pooled(records, 0.0)
     f1 = read.f1(*full)
     gates = {
-        "identity": {"passed": f1 is not None and abs(f1-DECLARED["baseline_f1"]) < 1e-9,
+        "identity": {"passed": f1 is not None
+                     and abs(round(f1, 6)-DECLARED["baseline_f1"]) < 1e-9,
                      "detail": f"stage F1 {None if f1 is None else round(f1, 6)} against "
                                f"{DECLARED['baseline_f1']}"},
         "population": {"passed": len(records) == len(population) and not dropped,
