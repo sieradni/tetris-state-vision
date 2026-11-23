@@ -224,5 +224,28 @@
       }
     ]
   },
-  "trial": "EXP-037"
+  "trial": "EXP-037",
+  "verification": {
+    "corpus_gate": {
+      "cases": 1728,
+      "committed_copy": "docs/evidence/exp037-basis/exp037-corpus-r33-job.json",
+      "defects": 0,
+      "elapsed_seconds": 180.403,
+      "exit_code": 0,
+      "path": "runs/exp037-corpus-r33-job.json",
+      "status": "passed",
+      "verdict": "corpus-valid"
+    },
+    "git_dirty": false,
+    "head": "59f8e86",
+    "note": "Both gates admitted from the same clean tree at the head that carries EXP-037; each receipt is committed verbatim beside this aggregate.",
+    "suite": {
+      "committed_copy": "docs/evidence/exp037-basis/exp037-suite-r5-job.json",
+      "elapsed_seconds": 272.495,
+      "exit_code": 0,
+      "path": "runs/exp037-suite-r5-job.json",
+      "status": "passed",
+      "tests": 2896
+    }
+  }
 }
