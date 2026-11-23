@@ -341,12 +341,21 @@
     "heldout": 15
   },
   "question": "Does a per-board basis correction, fitted on the training mix and driven by label-free board features, transfer to the held-out clients?",
+  "read_head": "4a9a6f6",
   "receipts": {
-    "fit": "runs/exp038-fit-r3-job.json",
-    "read": "runs/exp038-read-r2-job.json",
+    "fit": "runs/exp038-fit-r4-job.json",
+    "fit_copy": "docs/evidence/exp038-refine/exp038-fit-r4-job.json",
+    "read": "runs/exp038-read-r3-job.json",
+    "read_copy": "docs/evidence/exp038-refine/exp038-read-r3-job.json",
+    "superseded_fit": "runs/exp038-fit-r3-job.json",
     "superseded_read": "runs/exp038-read-r1-job.json"
   },
   "seed": 20261026,
   "space": "v4b",
-  "trial": "EXP-038"
+  "trial": "EXP-038",
+  "verification": {
+    "git_dirty": false,
+    "head": "4a9a6f6",
+    "note": "Fit and read were re-issued from the same clean tree at this head after the client-field repair was committed; both receipts are committed verbatim beside this aggregate."
+  }
 }

@@ -78,9 +78,18 @@ def build(read_body, fit_body, prior_body):
                       "must lose at least half their offset",
         },
         "limitations": read_body["limitations"],
-        "receipts": {"read": "runs/exp038-read-r2-job.json",
-                     "fit": "runs/exp038-fit-r3-job.json",
-                     "superseded_read": "runs/exp038-read-r1-job.json"},
+        "read_head": "4a9a6f6",
+        "receipts": {"read": "runs/exp038-read-r3-job.json",
+                     "read_copy": "docs/evidence/exp038-refine/exp038-read-r3-job.json",
+                     "fit": "runs/exp038-fit-r4-job.json",
+                     "fit_copy": "docs/evidence/exp038-refine/exp038-fit-r4-job.json",
+                     "superseded_read": "runs/exp038-read-r1-job.json",
+                     "superseded_fit": "runs/exp038-fit-r3-job.json"},
+        "verification": {
+            "head": "4a9a6f6", "git_dirty": False,
+            "note": ("Fit and read were re-issued from the same clean tree at this head after the "
+                     "client-field repair was committed; both receipts are committed verbatim beside "
+                     "this aggregate.")},
     }
 
 

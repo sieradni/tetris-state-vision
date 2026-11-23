@@ -5075,8 +5075,8 @@ this error again without a decomposition that shows the signal at the new featur
 hypothesis is named in the aggregate and in DIRECTION addendum seven: a per-board self-consistency
 refinement - a MAP over a fixed `+-1`-cell grid scored by the reader's occupancy likelihood, grid and
 steps fixed on the card and validated on the mix. Aggregate:
-`docs/evidence/exp038-refine/result.json`; receipts `runs/exp038-fit-r3-job.json`,
-`runs/exp038-read-r2-job.json`.
+`docs/evidence/exp038-refine/result.json`; receipts `runs/exp038-fit-r4-job.json`,
+`runs/exp038-read-r3-job.json`.
 
 ## V-249 - CLOSED on evidence: the teacher is measured, the rule is enforced, and every ranked mechanism has now missed the standing read
 

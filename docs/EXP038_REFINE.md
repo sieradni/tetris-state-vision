@@ -6,8 +6,8 @@ per-cell error rising `0.063 -> 0.185667`. The identity arm reproduced `0.847703
 run is admissible and the failure is the candidate's, not the instrument's.
 
 Aggregate: [docs/evidence/exp038-refine/result.json](evidence/exp038-refine/result.json).
-Receipts: `runs/exp038-fit-r3-job.json` (fit at `d8abc29`), `runs/exp038-read-r2-job.json`
-(read at `ff2cde5`); `runs/exp038-read-r1-job.json` is the superseded broadcast bug.
+Receipts: `runs/exp038-fit-r4-job.json` and `runs/exp038-read-r3-job.json`, both admitted from the same
+clean tree at `4a9a6f6`; `runs/exp038-read-r1-job.json` is the superseded broadcast bug.
 
 ## What was fitted, and where
 

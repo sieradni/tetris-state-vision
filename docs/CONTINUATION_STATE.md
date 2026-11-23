@@ -8,9 +8,9 @@ destroys the held-out read (`0.847703 -> 0.504889`, margin `0.362814`). Narrativ
 [docs/EXP038_REFINE.md](EXP038_REFINE.md); aggregate
 [docs/evidence/exp038-refine/result.json](evidence/exp038-refine/result.json).
 
-- **What was run.** `--fit` over the `36` training-mix boards (`runs/exp038-fit-r3-job.json`, clean
-  head `d8abc29`), then two arms over the `15` held-out boards at the standing checkpoint, detector
-  and `0.0` crossing (`runs/exp038-read-r2-job.json`, clean head `ff2cde5`, `17.954` s).
+- **What was run.** `--fit` over the `36` training-mix boards and the two arms over the `15` held-out
+  boards at the standing checkpoint, detector and `0.0` crossing, both re-issued from the same clean
+  tree at `4a9a6f6` (`runs/exp038-fit-r4-job.json`, `runs/exp038-read-r3-job.json`, read `17.925` s).
 - **What it read.** Identity `0.847703` (`identity` gate green), refined `0.504889`; per-cell error
   `0.063 -> 0.185667`. In-sample the ridge cut correction RMSE `3.761328 -> 2.183322` cells.
 - **Why it failed, measured.** Predicted mean correction `3.993308` cells against a `1.685133`-cell
