@@ -1,4 +1,33 @@
 # Contributor handoff - 2026-11-21
+## EXP-036: the coverage product is a measured null, and the ranked list is exhausted (2026-11-22)
+
+**State at this checkpoint:** the plan's ranked item after EXP-035 was run on the standing read and it
+does not beat it. `0.847703` remains the cited number, V-249 is closed on evidence, and the next
+hypothesis is named from the measurements rather than from a hope. Narrative:
+[docs/EXP036_COVERAGE.md](EXP036_COVERAGE.md); aggregate
+[docs/evidence/exp036-coverage/result.json](evidence/exp036-coverage/result.json); defect V-254.
+
+- **What was run.** The deterministic stage's lattice under the frozen checkpoint
+  (`runs/exp026-fit`, `a9fcba2c`), `15` held-out boards, the declared floors `0.0`-`3.0`, abstaining on
+  each board's own label-free occupied/empty logit gap. Receipt `runs/exp036-read-r2-job.json`
+  `passed`, exit `0`, `14.923` s child, clean head `e365100`, `git_dirty: false`.
+- **What it read.** Full coverage `1.000000` reproduces `0.847703` (`6.3%` per-cell error, `0` exact)
+  to `1e-9`. Then the curve goes the wrong way: `0.533333` coverage reads `0.833898`, `0.200000` reads
+  `0.866397`, and only one board at `0.066667` coverage reads `0.925620`. **Verdict `coverage-null`,
+  shortfall `0.020000`** - no floor at or above `0.60` retention reaches `0.867703`.
+- **What it decides.** The read's confidence does not separate wrong from undetermined, so abstention
+  is not the route. With EXP-032/033/034 (`student-fails`), EXP-035 (`residual-in-labels`) and EXP-036,
+  every ranked mechanism has been measured against the standing read and none beats it. V-249's
+  open-ended clause closes: the teacher-validity defect is detected and prevented by
+  `teacher_mix_verdict`, and the remaining question is research status.
+- **Next hypothesis, named.** The teacher's `2.612290`-cell mix error is a per-client *basis* error, so
+  the next card corrects the basis per client and admits itself against
+  `docs/evidence/teacher-mix-v4.json`. Nothing else in the record has a measured, unaddressed defect
+  behind it.
+- **Operational note.** The first attempt (`runs/exp036-read-job.json`) was refused by the card's own
+  identity gate because the curve pooled each board's own crossing instead of the declared `0.0`
+  crossing (V-254); the re-run fixed the instrument, not the bar.
+
 ## The evidence contract: split heads, dirty receipts and drifted cards are refused now (2026-11-22)
 
 **State at this checkpoint:** three failures cost the campaign turns by hand - the corpus gate, the

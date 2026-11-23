@@ -5064,8 +5064,18 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   and its worst training client is `arcade_neon_v4` at `13.144084`. `reader_trial_read.teacher_mix_verdict`
   enforces the declaration, and `tests/test_teacher_mix_rule.py` fails any student card without it - the
   three archived cards (EXP-032, EXP-033, EXP-034) are rejected by that check.
-- What has not changed: no student has beaten the standing read, so the entry stays OPEN. A future
-  student card must declare `teacher_mix_table` and may not fit until it does.
+- What has not changed: no student has beaten the standing read. A future student card must declare
+  `teacher_mix_table` and may not fit until it does.
+- **Closed on evidence (EXP-036).** The teacher-validity defect is detected and prevented by the rule,
+  and every ranked mechanism has now been measured against the standing read: the canonicalizer is
+  unlanded (EXP-032/033/034 `student-fails`), structured decoding is null (EXP-035, `0` exact boards),
+  and the coverage product is null (EXP-036, shortfall `0.02` - see below). "No mechanism has beaten
+  the read" is no longer an open hope: it is the measured state, and it belongs to DIRECTION/PLAN as
+  research status rather than to this ledger as an open defect.
+- The next hypothesis the data points at: the deterministic teacher's `2.612290`-cell mix error is a
+  *per-client basis* error, so a card that corrects the basis per client and admits itself against
+  `docs/evidence/teacher-mix-v4.json` is the next teacher-validity test. The coverage product cannot
+  see that error (its confidence is not informative), which is why abstention is not the route.
 
 ## V-251 - CLOSED: the pressure-guard fixture waited one second for its grandchild
 
@@ -5133,3 +5143,20 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   stage-vs-flipped `9.404520` cells - so the aggregate now cites the clean receipt and the dirty
   attempt is kept beside it as `superseded_profile_attempt`. The read, the decision and every gate
   number are untouched: **not** re-scored.
+
+## V-254 - CLOSED: the coverage instrument pooled the wrong crossing and its own gate refused it
+
+- Symptom: the first EXP-036 run (`runs/exp036-read-job.json`, `passed`, exit `0`, clean head
+  `1178179`) returned `refused` because the full-coverage F1 read `0.652326` against the standing
+  `0.847703`.
+- Root cause: the curve pooled each board's own label-free crossing (`_pooled(boards, None)`) where
+  `population_report.f1_at_zero` pools the declared `0.0` crossing. The card's identity gate compares
+  against `0.847703`, so the two crossings could not agree, and the gate said so instead of reporting a
+  plausible-looking curve.
+- Detection class: `instrument-protocol` (an instrument that scores a different quantity than the one
+  it is compared with).
+- Instrument: the card's own `identity` gate; no separate check was needed.
+- Fix: `point()` now pools at `0.0`, the re-run (`runs/exp036-read-r2-job.json`, `passed`, clean head
+  `e365100`) reproduces `0.847703` exactly at full coverage. The refused attempt is kept in the
+  aggregate as `superseded_attempt`.
+- Green run: `runs/exp036-read-r2-job.json` `passed`.

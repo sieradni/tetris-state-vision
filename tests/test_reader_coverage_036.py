@@ -103,5 +103,45 @@ class DeciderTests(unittest.TestCase):
         self.assertEqual(decision["verdict"], "coverage-null")
 
 
+class AggregateTests(unittest.TestCase):
+    """The committed aggregate is the receipt, dict by dict."""
+
+    def setUp(self):
+        self.body = json.loads((ROOT/"docs/evidence/exp036-coverage/result.json").read_text(
+            encoding="utf-8"))
+        self.read = json.loads((ROOT/"runs/exp036-read-r2.json").read_text(encoding="utf-8"))
+        self.job = json.loads((ROOT/"runs/exp036-read-r2-job.json").read_text(encoding="utf-8"))
+
+    def test_every_curve_point_matches_the_read(self):
+        self.assertEqual(self.body["curve"], self.read["curve"])
+
+    def test_the_decision_matches_the_read(self):
+        self.assertEqual(self.body["decision"], self.read["decision"])
+        self.assertEqual(self.body["decision"]["verdict"], "coverage-null")
+        self.assertEqual(self.body["decision"]["shortfall"], 0.02)
+
+    def test_the_receipt_block_matches_the_job_json(self):
+        block = self.body["receipts"]["read"]
+        for field in ("status", "exit_code", "git_head", "git_dirty"):
+            self.assertEqual(block[field], self.job[field], field)
+        self.assertFalse(block["git_dirty"])
+        self.assertEqual(block["status"], "passed")
+        self.assertEqual(block["path"], "runs/exp036-read-r2-job.json")
+
+    def test_the_full_coverage_point_is_the_standing_read(self):
+        point = [row for row in self.body["curve"] if row["floor"] == 0.0][0]
+        self.assertEqual(point["f1"], 0.847703)
+        self.assertEqual(point["coverage"], 1.0)
+        self.assertEqual(point["boards"], 15)
+        self.assertEqual(point["cell_error"], 0.063)
+
+    def test_the_curve_is_not_presented_as_a_gain(self):
+        above = [row for row in self.body["curve"] if row["f1"] is not None and row["f1"] > 0.847703]
+        self.assertTrue(all(row["coverage"] < 0.60 for row in above))
+        eligible = [row for row in self.body["curve"]
+                    if row["coverage"] >= 0.60 and row["f1"] is not None]
+        self.assertEqual(max(row["f1"] for row in eligible), 0.847703)
+
+
 if __name__ == "__main__":
     unittest.main()

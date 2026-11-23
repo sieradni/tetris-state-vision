@@ -335,3 +335,18 @@ coverage/abstention product is now the only ranked item whose argument survives:
 error at a granted lattice already yields `0` exact boards of `15`). The standing lattice read remains
 the deterministic stage at `0.847703`, and nothing measured this session closed any of the `0.051191`.
 
+## Addendum (2026-11-22, fifth): the coverage product is measured and it is a null
+
+EXP-036 ran the ranked item on the standing read: board-level abstention on the read's own label-free
+logit gap, over the same `15` held-out boards, detector, crossing and scorer that produced `0.847703`.
+Verdict `coverage-null`, shortfall the whole `0.02` floor, all gates green. The full-coverage point
+reproduces `0.847703` exactly; dropping the flattest third of the boards *lowers* the read to
+`0.833898`; the only point above the bar is one board at `0.925620` (`6.7%` coverage). The read's
+confidence does not separate wrong from undetermined.
+
+**Every ranked mechanism has now been measured against the standing read** - canonicalizer unlanded
+(EXP-032/033/034), structured decoding null (EXP-035), coverage product null (EXP-036) - and none
+beats `0.847703`. V-249 closes on evidence: the teacher-validity defect is detected and prevented by
+`teacher_mix_verdict`, and the remaining question is research status, not an open defect. The next
+hypothesis the measurements leave is the one with a measured cause behind it: the teacher's
+`2.612290`-cell mix error as a per-client basis error, tested by a mix-validated basis correction.

@@ -1,0 +1,104 @@
+{
+  "curve": [
+    {
+      "boards": 15,
+      "cell_error": 0.063,
+      "coverage": 1.0,
+      "exact_boards": 0,
+      "f1": 0.847703,
+      "floor": 0.0,
+      "known_cells": 3000
+    },
+    {
+      "boards": 8,
+      "cell_error": 0.06125,
+      "coverage": 0.533333,
+      "exact_boards": 0,
+      "f1": 0.833898,
+      "floor": 0.25,
+      "known_cells": 1600
+    },
+    {
+      "boards": 3,
+      "cell_error": 0.055,
+      "coverage": 0.2,
+      "exact_boards": 0,
+      "f1": 0.866397,
+      "floor": 0.5,
+      "known_cells": 600
+    },
+    {
+      "boards": 1,
+      "cell_error": 0.045,
+      "coverage": 0.066667,
+      "exact_boards": 0,
+      "f1": 0.92562,
+      "floor": 1.0,
+      "known_cells": 200
+    },
+    {
+      "boards": 0,
+      "cell_error": null,
+      "coverage": 0.0,
+      "exact_boards": 0,
+      "f1": null,
+      "floor": 1.5,
+      "known_cells": 0
+    },
+    {
+      "boards": 0,
+      "cell_error": null,
+      "coverage": 0.0,
+      "exact_boards": 0,
+      "f1": null,
+      "floor": 2.0,
+      "known_cells": 0
+    },
+    {
+      "boards": 0,
+      "cell_error": null,
+      "coverage": 0.0,
+      "exact_boards": 0,
+      "f1": null,
+      "floor": 3.0,
+      "known_cells": 0
+    }
+  ],
+  "decision": {
+    "bar": 0.867703,
+    "best": {
+      "boards": 15,
+      "cell_error": 0.063,
+      "coverage": 1.0,
+      "exact_boards": 0,
+      "f1": 0.847703,
+      "floor": 0.0,
+      "known_cells": 3000
+    },
+    "rule": "null unless a floor retaining at least 0.6 of the boards reads at 0.867703 or better against the standing 0.847703",
+    "shortfall": 0.02,
+    "verdict": "coverage-null"
+  },
+  "note": "The plan's ranked item after EXP-035, measured on the standing read. Board-level abstention on the read's own label-free logit gap; the 0.0 floor reproduces 0.847703.",
+  "receipts": {
+    "read": {
+      "elapsed_seconds": 12.676,
+      "exit_code": 0,
+      "git_dirty": false,
+      "git_head": "e365100c51a3d4cb39250ba8a2193ae5a76c0b54",
+      "path": "runs/exp036-read-r2-job.json",
+      "peak_job_commit_bytes": 467357696,
+      "status": "passed"
+    },
+    "superseded_attempt": {
+      "elapsed_seconds": 14.923,
+      "exit_code": 0,
+      "git_dirty": false,
+      "git_head": "1178179ffef9ffde9c324655ef08c5d887c7b0e6",
+      "path": "runs/exp036-read-job.json",
+      "reason": "identity gate refused the curve: it pooled each board's label-free crossing",
+      "status": "passed"
+    }
+  },
+  "trial": "EXP-036"
+}
