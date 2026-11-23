@@ -843,7 +843,9 @@ V-246.
   `768,475,136` B peak; `docs/full-suite-v4-receipt.json`). The v4 effect, client-coverage,
   corpus and visual tests and the plan/workflow contracts are inside that run. The commits are
   local and nothing is pushed or deployed.
-- **Gate receipt:** `runs/corpus-v4-audit-r28-job.json` at `363e948` - `corpus-valid`, `0` defects, `1,728` cases; the full suite at that same head is `runs/exp035-suite-r5-job.json`, `2,850` tests `OK`.
+- **Gate receipts at `363e948`** (historical; the code has moved since, so they no longer back a
+  current citation): `runs/corpus-v4-audit-r28-job.json` - `corpus-valid`, `0` defects, `1,728`
+  cases; and the full suite `runs/exp035-suite-r5-job.json`, `2,850` tests `OK`.
   cases at clean head `6772f3c`, bounded run.
 
 ## The three open basis changes now have one owner packet (2026-11-19)
