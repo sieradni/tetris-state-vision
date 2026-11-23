@@ -148,12 +148,7 @@ def main(argv=None):
                             "reason": str(error)[:200]})
             continue
         records.append(record)
-        from tetris_vision.losses import targets_for
-        from tetris_vision.preprocess import prepare_image
-        prepared = prepare_image(case.frame.image, max_side=read.MAX_SIDE)
-        target = targets_for(case.frame.state, prepared)
-        stage_basis, _flipped, _facts = convention.bases(case.frame.image, prepared)
-        offset = offset_vector(stage_basis, base.list_basis(target["lattice"]), prepared)
+        offset = offset_vector(facts["read_lattice"], facts["target_lattice"], facts["prepared"])
         rows.append({"name": row["name"], "client": row["client"], "cells": offset["cells"],
                      "offset": offset["offset"], "displacement_cells": facts["displacement_cells"]})
 

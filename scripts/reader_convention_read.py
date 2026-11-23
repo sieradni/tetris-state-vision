@@ -136,7 +136,11 @@ def score_case(model, row, case, condition):
     record = base.board_record(row["name"], case.record["client"], row["split"], raw, target,
                                float((raw-shifted).reshape(-1)[0]))
     facts = {"displacement_cells": base.cell_displacement(output["final"]["lattice"][0],
-                                                         target["lattice"], prepared)}
+                                                         target["lattice"], prepared),
+             # The exact bases the displacement was taken between, so an instrument can decompose the
+             # same quantity instead of rebuilding a slightly different one.
+             "read_lattice": output["final"]["lattice"][0], "target_lattice": target["lattice"],
+             "prepared": prepared}
     if convention_facts is not None:
         facts["convention"] = convention_facts
         facts["stage_vs_flipped_cells"] = separation(stage_basis, control_basis, prepared)
