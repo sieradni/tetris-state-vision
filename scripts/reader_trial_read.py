@@ -1151,6 +1151,31 @@ TRIALS["EXP-035"] = {
     },
 }
 
+TRIALS["EXP-037"] = {
+    "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "decomposition",
+    "decomposition": {
+        "source_run": "runs/exp026-fit",
+        "source_weights_sha256":
+            "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+        "source_read": "runs/exp031-read.json",
+        "teacher_mix_table": "docs/evidence/teacher-mix-v4.json",
+        "baseline_f1": 0.847703, "share_floor": 0.50, "offset_floor_cells": 1.0,
+        "condition": "stage",
+        "claim": ("the stage's per-client error is a per-client basis offset: at least half the "
+                  "squared offset sits between clients and one client's mean offset is a full cell"),
+        "null_hypothesis": ("the error is per-board rather than per-client, so a per-client term "
+                            "cannot correct it however it is validated"),
+        "refutation": ("a between-client share of 0.50 or more with a client mean offset of at least "
+                       "1.0 cell makes a per-client basis correction the right shape"),
+        "seed": 20261026, "journal": "runs/exp037-read.json",
+    },
+    "budgets": {
+        "profile": {"memory_mib": 4096, "wall_seconds": 600, "work_items": 3, "threads": 1},
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 15, "threads": 1},
+    },
+}
+
 TRIALS["EXP-036"] = {
     "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
     "verdict_rule": "coverage",

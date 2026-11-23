@@ -3791,3 +3791,44 @@ numeric above (`0.867703` at `0.60` retention). **cost** - `1,500` s declared, a
 under `0.02` GiB. **learning-path check** - nothing is learned; the product changes only which boards
 are reported, so it cannot become a hand-designed cell classifier, and it ships only if it beats the
 standing read on its retained population.
+
+## EXP-037 - the per-client basis correction: is the stage's error per-client or per-board?
+
+Status: **pre-registered before any EXP-037 receipt exists.** V-249's closed entry names this as the
+next hypothesis: the teacher's `2.612290`-cell mix error is a per-client *basis* error, tested by a
+mix-validated per-client correction admitted against `docs/evidence/teacher-mix-v4.json`.
+
+That artifact carries a scalar `cells` and `cases` per client, not a basis transform, so the
+correction cannot be *applied* from the committed evidence. This card does not assert otherwise: it
+measures the decomposition the hypothesis rests on - on the same fifteen held-out boards, with the
+same stage read that produced `0.847703` - and reports the identity cell as its score.
+
+- **Claim under test.** The stage's error on held-out clients is a per-client offset: a client's
+  boards share one basis error, so a per-client term is the right shape to correct it. The opposite
+  reading: the error is per-board variation, and no per-client correction can address it.
+- **Null hypothesis (H0).** The between-client share of the squared offset is under `0.50`, or no
+  client's mean offset reaches `1.0` cell. **Refutation condition:** share `>= 0.50` and some client's
+  mean offset `>= 1.0` cell.
+- **Population:** the `15` held-out boards over `console_tv_v4`, `mobile_dark_v4`, `mobile_light_v4`,
+  enumerated from the committed sampler; one condition (`stage`), the same detector and scorer that
+  produced `0.847703`. The `0.0`-crossing F1 must reproduce `0.847703` to `1e-9` or the card is void.
+- **Admission:** frozen checkpoint `runs/exp026-fit`, `a9fcba2c...`, `1,024` steps, `corpus-valid`,
+  one raster per board, one declared seed, `15` of `15` boards read with none excluded. No training,
+  nothing fitted, no threshold swept.
+- Kill: declared above - `basis-shared` only if the between-client share is at least `0.50` **and** a
+  client's mean offset is at least `1.0` cell; otherwise `basis-per-board`. The score cell is the
+  identity read, because no per-client transform exists in the committed artifacts to apply. All gates
+  must be green or the verdict carries `refused` and cannot be cited.
+- **Descriptive bars, not gates:** per-client mean offsets, their directions, within-client spread and
+  per-board displacements are reported beside the verdict, so a reader sees the shape of the error.
+- **Cost:** `600` s profile + `900` s read = **`1,500` s declared**, about `30` s expected (`15`
+  frozen forwards plus one basis rebuild per board).
+- **Disk:** `<= 0.02` GiB - one journal, one receipt, one log. No weights are written.
+
+The seven DIRECTION section 2 answers: **mechanism** - the hypothesis is a per-client basis term; the
+card measures whether such a term could explain the error. **information** - the read's own bases and
+the measurement's reference lattice; no fitted quantity. **generalization** - the held-out client
+split that produced the standing read. **population** - the `15` enumerated held-out boards.
+**kill criterion** - numeric above (`0.50` share, `1.0` cell). **cost** - `1,500` s declared, about
+`30` s expected, under `0.02` GiB. **learning-path check** - nothing is learned or fitted; the card
+decides the shape of the next teacher card, it does not ship a read.
