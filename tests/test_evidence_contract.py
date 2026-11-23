@@ -64,6 +64,9 @@ def card_section(text, trial):
     return text[start:start+len(head)+(following.start() if following else len(rest))]
 
 
+HISTORY = re.compile(r"^(superseded_|failed_att|.*_attempts?$)")
+
+
 def check_evidence(experiments, is_ancestor=None):
     """Refuse split heads, dirty receipts, unattributable receipts and drifted card gates.
 
@@ -78,6 +81,22 @@ def check_evidence(experiments, is_ancestor=None):
             # it is out of scope rather than a pass, and the guard below keeps it that way.
             continue
         for role, receipts in sorted(block["groups"].items()):
+            if role == "history":
+                # Receipts the aggregate keeps as a superseded or failed attempt are history, not
+                # closing evidence: they may be dirty, but each one must be recorded in BUG_LOG, so an
+                # exemption is a documented defect rather than a free pass.
+                for receipt in receipts:
+                    failed = receipt["status"] != "passed" or receipt["exit_code"] != 0
+                    recorded = Path(receipt["path"]).name in block.get("bug_log", "")
+                    if receipt["dirty"] and not recorded:
+                        raise EvidenceViolation(
+                            f"{trial}: {receipt['path']} is a dirty receipt kept as history and "
+                            "BUG_LOG never records it")
+                    if not failed and not recorded:
+                        raise EvidenceViolation(
+                            f"{trial}: {receipt['path']} is exempted from the clean-receipt rule as "
+                            "history, but it neither failed nor is recorded in BUG_LOG")
+                continue
             heads = {receipt["head"] for receipt in receipts}
             if len(heads) != 1:
                 raise EvidenceViolation(
@@ -200,7 +219,8 @@ def collect(root=ROOT, cards=None):
         for role, value in (body.get("receipts") or {}).items():
             found = receipt(value, directory) if isinstance(value, (str, dict)) else None
             if found:
-                groups.setdefault(str(role), []).append(found)
+                name = "history" if HISTORY.match(str(role)) else str(role)
+                groups.setdefault(name, []).append(found)
         verification = body.get("verification") or {}
         for value in verification.values():
             if isinstance(value, dict) and value.get("path"):
@@ -209,7 +229,8 @@ def collect(root=ROOT, cards=None):
                     groups.setdefault("gate", []).append(found)
         holder = git("log", "-1", "--format=%H", "--",
                      str(aggregate.relative_to(root)).replace("\\", "/")).strip()
-        experiments[str(trial)] = {"groups": groups, "holder": holder, "aggregate": aggregate}
+        experiments[str(trial)] = {"groups": groups, "holder": holder, "aggregate": aggregate,
+                                   "bug_log": ""}
 
     cards = CARDS if cards is None else cards
     text = Path(root, cards).read_text(encoding="utf-8")
@@ -222,6 +243,7 @@ def collect(root=ROOT, cards=None):
             if card_section(bodies[commit], trial):
                 registered = commit
                 break
+        block["bug_log"] = bug_log
         check_card(trial, card_section(bodies[registered], trial) if registered else None,
                    card_section(text, trial), CARD_ALLOWANCES.get(trial), bug_log)
         block["registration"] = registered
@@ -262,6 +284,49 @@ class EvidenceContractTests(unittest.TestCase):
             self.assertIn(allowance["defect"], BUG_LOG.read_text(encoding="utf-8"))
         text = BUG_LOG.read_text(encoding="utf-8")
         self.assertIn("## V-252 - OPEN", text)
+
+    def test_the_superseded_attempt_is_history_named_in_the_bug_log(self):
+        history = [r for block in self.experiments.values()
+                   for r in block["groups"].get("history", [])]
+        self.assertTrue(history, "the dirty EXP-031 profile should be kept as history")
+        log = BUG_LOG.read_text(encoding="utf-8")
+        for entry in history:
+            if entry["dirty"]:
+                self.assertIn(Path(entry["path"]).name, log)
+        self.assertIn("runs/exp031-profile-job.json", log)
+        self.assertIn("exp034-read-job.json", {Path(r["path"]).name for r in history})
+
+    def test_history_that_neither_failed_nor_is_recorded_is_refused(self):
+        block = {"EXP-000": {"holder": "b"*40, "bug_log": "nothing here", "groups": {
+            "history": [{"path": "runs/x-job.json", "head": "a"*40, "dirty": False,
+                         "status": "passed", "exit_code": 0}]}}}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_evidence(block)
+        self.assertIn("neither failed nor is recorded", str(caught.exception))
+
+    def test_a_dirty_archived_receipt_must_be_recorded(self):
+        block = {"EXP-000": {"holder": "b"*40, "bug_log": "nothing here", "groups": {
+            "history": [{"path": "runs/x-job.json", "head": "a"*40, "dirty": True,
+                         "status": "passed", "exit_code": 0}]}}}
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_evidence(block)
+        self.assertIn("BUG_LOG never records it", str(caught.exception))
+
+    def test_a_failed_attempt_is_exempt_without_a_bug_log_entry(self):
+        block = {"EXP-000": {"holder": "b"*40, "bug_log": "nothing here", "groups": {
+            "history": [{"path": "runs/x-job.json", "head": "a"*40, "dirty": False,
+                         "status": "failed", "exit_code": 1}]}}}
+        check_evidence(block)
+
+    def test_the_campaign_failure_is_refused_on_this_repositorys_own_shapes(self):
+        """The EXP-035 gate group, split the way the corpus gate and the suite actually were."""
+        block = {"EXP-035": {"holder": self.experiments["EXP-035"]["holder"],
+                             "groups": {"gate": [dict(r) for r in
+                                                 self.experiments["EXP-035"]["groups"]["gate"]]}}}
+        block["groups"]["gate"][1]["head"] = "1f23e2a3f7e8d5b2c9a4e6f8d0b1c3a5e7f9a1b3"
+        with self.assertRaises(EvidenceViolation) as caught:
+            check_evidence(block, is_ancestor)
+        self.assertIn("different heads", str(caught.exception))
 
     def test_split_heads_are_refused(self):
         block = {"EXP-000": {"holder": "b"*40, "groups": {"gate": [
