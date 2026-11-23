@@ -186,14 +186,15 @@ def main(argv=None):
             except (ValueError, RuntimeError) as error:
                 dropped.append({"case": row["name"], "reason": str(error)[:200]})
                 continue
-            rows.append({"name": row["name"], "client": row["client"],
+            rows.append({"name": row["name"],
+                         "client": row.get("client", row["name"].rsplit("-v", 1)[0]),
                          "features": features(facts, prepared),
                          "correction": [-offset["offset"][0], -offset["offset"][1]]})
         weight, fit_report = ridge_fit(rows, DECLARED["ridge"])
         body = {"trial": TRIAL, "stage": "fit", "space": read.SPACE, "seed": seed,
                 "fit_split": sorted(fit_splits), "fit_rows": len(rows), "dropped": dropped,
                 "ridge": DECLARED["ridge"], "features": list(DECLARED["features"]),
-                "weights": [float(value) for value in weight], "fit": fit_report,
+                "weights": [[float(value) for value in row] for row in weight], "fit": fit_report,
                 "elapsed_seconds": round(time.time()-started, 3)}
         Path(args.weights).write_text(json.dumps(body, indent=2, sort_keys=True), encoding="utf-8")
         print(json.dumps({"trial": TRIAL, "stage": "fit", "rows": len(rows), "fit": fit_report},
