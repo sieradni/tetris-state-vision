@@ -1,4 +1,12 @@
 # Contributor handoff - 2026-11-21
+**Verification of the EXP-036 head (2026-11-22).** Both gates were admitted from the same clean tree at
+`5c9f05f`, after the coverage instrument, its card and its aggregate were committed.
+
+- **Full suite:** `2,883` tests `OK` (`308.298` s child, `313.067` s job), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp036-suite-r2-job.json` at `5c9f05f`
+- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases (`199.727` s), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp036-corpus-r30-job.json` at `5c9f05f`
+
 ## EXP-036: the coverage product is a measured null, and the ranked list is exhausted (2026-11-22)
 
 **State at this checkpoint:** the plan's ranked item after EXP-035 was run on the standing read and it
@@ -52,13 +60,10 @@ plus the rest of the contract modules keep their existing assertions.
   discovers.
 
 **Verification at this checkpoint (2026-11-22).** Both gates were admitted from the same clean tree at
-`6e257b9`, and each receipt is committed verbatim under
-[docs/evidence/evidence-contract](evidence/evidence-contract/result.json).
-
-- **Full suite:** `2,869` tests `OK` (`277.324` s child, `281.485` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/evidence-contract-suite-r4-job.json` at `6e257b9`
-- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases (`191.279` s), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/corpus-v4-audit-r29-job.json` at `6e257b9`
+`6e257b9` (`2,869` tests `OK` in `277.324` s; `corpus-valid`, `0` defects, `1,728` cases in
+`191.279` s), and each receipt is committed verbatim under
+[docs/evidence/evidence-contract](evidence/evidence-contract/result.json). The suite's code moved with
+EXP-036, so both gates are re-issued below at `5c9f05f`.
 
 ## Verification at this checkpoint: full suite green, gate re-issued (2026-11-21)
 
