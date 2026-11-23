@@ -54,7 +54,9 @@ def point(records, floor):
     if not kept:
         return {"floor": floor, "coverage": 0.0, "boards": 0, "f1": None, "cell_error": None,
                 "exact_boards": 0, "known_cells": 0}
-    counts = read._pooled(kept, None)
+    # The declared 0.0 crossing (population_report's `f1_at_zero`), not each board's own
+    # label-free crossing: the identity gate compares like with like against 0.847703.
+    counts = read._pooled(kept, 0.0)
     value = read.f1(*counts)
     known = sum(row["known_cells"] for row in kept)
     return {"floor": floor, "coverage": round(len(kept)/len(records), 6), "boards": len(kept),
