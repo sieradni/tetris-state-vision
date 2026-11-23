@@ -171,3 +171,13 @@ by the instrument rather than by the data.
 
 6. **A teacher is only a teacher where it was measured (V-249).** A deterministic stage validated on one population is not supervision on another: the stage that reads `1.695097` cells on the fifteen held-out boards is `2.612290` on the training mix and up to `13.144084` on a single training client (`arcade_neon_v4`), so a student distilled there learns its error - EXP-032 to EXP-034 all stalled at that floor. No student card is admissible unless it declares `teacher_mix_table: docs/evidence/teacher-mix-v4.json` (or a successor with the same fields), which carries per-client `cells` and `cases` for the declared training mix. `reader_trial_read.teacher_mix_verdict` enforces it and `tests/test_teacher_mix_rule.py` fails any card that omits it.
    This clause is executable: the table is `docs/evidence/teacher-mix-v4.json`, measured by `scripts/teacher_mix_table.py`, and the check is `reader_trial_read.teacher_mix_verdict`.
+
+7. **Closing evidence is one clean head, and the repository checks it (V-252, V-253).** The gate
+   receipts that close an experiment - a `verification` block, or the read a card decides on - must
+   cite one and the same head, each must report `git_dirty: false`, and that head must be an ancestor
+   of the commit holding the receipts; a card's gate numerals must equal the commit that registered
+   the card. Superseded or failed attempts are history: they are retained, exempt from the clean rule
+   only when they failed or `docs/BUG_LOG.md` names them, and never counted as closing evidence.
+   `tests/test_evidence_contract.py` enforces this over every aggregate in `docs/evidence/`, including
+   its own run, and the one tolerated card deviation is the V-252-keyed allowance that the test
+   itself asserts. A new exemption is an entry in that table plus a defect, never a skip.
