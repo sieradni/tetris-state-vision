@@ -1,0 +1,228 @@
+{
+  "boards": [
+    {
+      "cells": 0.03385384516826129,
+      "client": "mobile_dark_v4",
+      "displacement_cells": 0.03385384516826127,
+      "name": "dev-6912-v0",
+      "offset": [
+        0.025641134628311846,
+        -0.007327437400817871
+      ]
+    },
+    {
+      "cells": 13.129848085255778,
+      "client": "mobile_light_v4",
+      "displacement_cells": 13.129848085255771,
+      "name": "dev-6912-v1",
+      "offset": [
+        3.2062147670253,
+        12.603713518365309
+      ]
+    },
+    {
+      "cells": 2.021557561664485,
+      "client": "console_tv_v4",
+      "displacement_cells": 2.021557561664486,
+      "name": "dev-6912-v2",
+      "offset": [
+        -0.09932205194422428,
+        2.018786903253624
+      ]
+    },
+    {
+      "cells": 0.04587078845310935,
+      "client": "mobile_light_v4",
+      "displacement_cells": 0.04587078845310933,
+      "name": "dev-6913-v0",
+      "offset": [
+        -0.029817435145703515,
+        0.03180499574199314
+      ]
+    },
+    {
+      "cells": 1.012033508065045,
+      "client": "console_tv_v4",
+      "displacement_cells": 1.0120335080650436,
+      "name": "dev-6913-v1",
+      "offset": [
+        -1.0092937062882463,
+        -0.058251075638182825
+      ]
+    },
+    {
+      "cells": 0.16694382651930778,
+      "client": "console_tv_v4",
+      "displacement_cells": 0.1669438265193078,
+      "name": "dev-6914-v0",
+      "offset": [
+        -0.14390549446213258,
+        -0.07461976488951107
+      ]
+    },
+    {
+      "cells": 0.19716361312233258,
+      "client": "mobile_dark_v4",
+      "displacement_cells": 0.19716361312233274,
+      "name": "dev-6914-v2",
+      "offset": [
+        -0.19634703196347023,
+        -0.015221251346956052
+      ]
+    },
+    {
+      "cells": 0.05968496778642801,
+      "client": "mobile_dark_v4",
+      "displacement_cells": 0.059684967786428025,
+      "name": "dev-6915-v1",
+      "offset": [
+        0.010707349628018604,
+        -0.052820801734924316
+      ]
+    },
+    {
+      "cells": 0.06694581563563834,
+      "client": "mobile_light_v4",
+      "displacement_cells": 0.06694581563563833,
+      "name": "dev-6915-v2",
+      "offset": [
+        0.052011467881330375,
+        -0.041607192407304955
+      ]
+    },
+    {
+      "cells": 1.0160380875049873,
+      "client": "mobile_dark_v4",
+      "displacement_cells": 1.0160380875049868,
+      "name": "dev-6916-v0",
+      "offset": [
+        -0.008850155683103166,
+        -1.0156810283660889
+      ]
+    },
+    {
+      "cells": 3.1649505164394394,
+      "client": "mobile_light_v4",
+      "displacement_cells": 3.1649505164394407,
+      "name": "dev-6916-v1",
+      "offset": [
+        0.025481782774239462,
+        3.1645374929711796
+      ]
+    },
+    {
+      "cells": 1.0986578325272354,
+      "client": "console_tv_v4",
+      "displacement_cells": 1.0986578325272347,
+      "name": "dev-6916-v2",
+      "offset": [
+        -1.0981374546040903,
+        -0.03253216716924144
+      ]
+    },
+    {
+      "cells": 3.1918705940474625,
+      "client": "mobile_light_v4",
+      "displacement_cells": 3.1918705940474625,
+      "name": "dev-6917-v0",
+      "offset": [
+        0.036811818928638655,
+        3.191240544015851
+      ]
+    },
+    {
+      "cells": 0.11732139279282784,
+      "client": "console_tv_v4",
+      "displacement_cells": 0.11732139279282774,
+      "name": "dev-6917-v1",
+      "offset": [
+        -0.10469708882864935,
+        -0.05067922574758667
+      ]
+    },
+    {
+      "cells": 0.10371588710817649,
+      "client": "mobile_dark_v4",
+      "displacement_cells": 0.10371588710817652,
+      "name": "dev-6918-v2",
+      "offset": [
+        -0.09818224192979656,
+        -0.031514883041381836
+      ]
+    }
+  ],
+  "decision": {
+    "max_client_offset_cells": 3.846658,
+    "offset_floor_cells": 1.0,
+    "rule": "a per-client correction is the right shape only when the between-client share is at least 0.5 and one client's mean offset is at least 1.0 cell",
+    "share": 0.386758,
+    "share_floor": 0.5,
+    "verdict": "basis-per-board"
+  },
+  "decomposition": {
+    "between_client_share": 0.386758,
+    "clients": {
+      "console_tv_v4": {
+        "cases": 5,
+        "mean_offset": [
+          -0.491071,
+          0.360541
+        ],
+        "mean_offset_cells": 0.609213,
+        "within_spread_cells": 0.948525
+      },
+      "mobile_dark_v4": {
+        "cases": 5,
+        "mean_offset": [
+          -0.053406,
+          -0.224513
+        ],
+        "mean_offset_cells": 0.230778,
+        "within_spread_cells": 0.404581
+      },
+      "mobile_light_v4": {
+        "cases": 5,
+        "mean_offset": [
+          0.65814,
+          3.789938
+        ],
+        "mean_offset_cells": 3.846658,
+        "within_spread_cells": 4.803253
+      }
+    },
+    "max_client_offset_cells": 3.846658,
+    "total_squared_cells": 196.778985
+  },
+  "f1_at_zero": 0.847703,
+  "note": "The hypothesis V-249 names: a mix-validated per-client basis correction. The committed teacher table carries no per-client transform, so the card measures the decomposition instead and reports the identity read as its score.",
+  "populations": {
+    "clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ],
+    "heldout": 15
+  },
+  "receipts": {
+    "read": {
+      "elapsed_seconds": 13.171,
+      "exit_code": 0,
+      "git_dirty": false,
+      "git_head": "5983693fb4de8066d286fb818ffc2eb233a45c1b",
+      "path": "runs/exp037-read-r3-job.json",
+      "peak_job_commit_bytes": 484114432,
+      "status": "passed"
+    },
+    "superseded_attempt": [
+      {
+        "path": "runs/exp037-read-job.json",
+        "reason": "geometry gate refused a rebuilt basis (not the scorer's own)"
+      },
+      {
+        "path": "runs/exp037-read-r2-job.json",
+        "reason": "geometry gate refused the RMS magnitude against the scorer's mean norm"
+      }
+    ]
+  },
+  "trial": "EXP-037"
+}

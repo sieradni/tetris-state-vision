@@ -5076,6 +5076,14 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   *per-client basis* error, so a card that corrects the basis per client and admits itself against
   `docs/evidence/teacher-mix-v4.json` is the next teacher-validity test. The coverage product cannot
   see that error (its confidence is not informative), which is why abstention is not the route.
+- **Tested and refused (EXP-037).** The per-client correction is the *wrong shape*: on the fifteen
+  held-out boards the between-client share of the squared basis offset is `0.386758` against the card's
+  declared `0.50`, even though `mobile_light_v4` carries a `3.846658`-cell mean offset. Its within-client
+  spread is `4.803253` cells, i.e. `61.3%` of the squared error is *within* a client, and a per-client
+  term would leave that untouched. The score cell is the identity read (`0.847703`) because the
+  committed table carries no transform to apply. **The next hypothesis is per-board**: a per-board
+  basis refinement (the demoted canonicalizer) with `4.803253` cells as its measured target, not a
+  per-client constant.
 
 ## V-251 - CLOSED: the pressure-guard fixture waited one second for its grandchild
 
@@ -5160,3 +5168,19 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   `e365100`) reproduces `0.847703` exactly at full coverage. The refused attempt is kept in the
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
+
+## V-255 - CLOSED: the decomposition's geometry gate refused two wrong-base attempts
+
+- Symptom: the first two EXP-037 runs (`runs/exp037-read-job.json`, `runs/exp037-read-r2-job.json`,
+  both `passed`, exit `0`, clean head `03e2a5c` and `50a17e1`) returned `refused` on the `geometry`
+  gate while their identity cells read `0.847703`.
+- Root cause: the first rebuilt the stage basis instead of reading the lattice `score_case` actually
+  took the displacement between; the second averaged squared cell distances (an RMS) where
+  `cell_displacement` averages norms.
+- Detection class: `instrument-protocol` (a decomposition of a quantity the scorer did not compute).
+- Instrument: the card's own `geometry` gate, which compares the decomposition's magnitude to the
+  scorer's displacement board for board.
+- Fix: `score_case` now carries its read and target lattices with its facts, and the vector averages
+  norms exactly as the scorer does. The re-run (`runs/exp037-read-r3-job.json`, `passed`, clean head
+  `5983693`) passes all three gates.
+- Green run: `runs/exp037-read-r3-job.json` `passed`.

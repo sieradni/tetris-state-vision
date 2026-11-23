@@ -350,3 +350,17 @@ beats `0.847703`. V-249 closes on evidence: the teacher-validity defect is detec
 `teacher_mix_verdict`, and the remaining question is research status, not an open defect. The next
 hypothesis the measurements leave is the one with a measured cause behind it: the teacher's
 `2.612290`-cell mix error as a per-client basis error, tested by a mix-validated basis correction.
+
+## Addendum (2026-11-22, sixth): the per-client correction is refused, per board is the next test
+
+EXP-037 measured the decomposition V-249's next hypothesis rests on. On the fifteen held-out boards
+the stage's basis error is **not** a per-client constant: the between-client share of the squared
+offset is `0.386758` against a declared `0.50`, and although `mobile_light_v4` carries a
+`3.846658`-cell mean offset, its within-client spread is `4.803253` cells - `61.3%` of the squared
+error lies inside a client. The committed teacher table carries no per-client transform, so the
+correction was never applicable, and the identity cell is the standing `0.847703`.
+
+**The next test is per-board.** A per-board basis refinement - the canonicalizer demoted after
+EXP-032/033/034, now with a measured target of `4.803253` cells of within-client spread - is the one
+hypothesis the numbers leave. A per-client constant is refused on evidence, and no further card may
+re-propose it without a new decomposition.

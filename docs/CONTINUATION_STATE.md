@@ -1,4 +1,29 @@
 # Contributor handoff - 2026-11-21
+## EXP-037: the per-client basis correction is refused; the error is per board (2026-11-22)
+
+**State at this checkpoint:** V-249's named hypothesis was tested on the deterministic profile and it
+is the wrong shape. The per-client term is refused on measurement, the standing read is unchanged at
+`0.847703`, and the next hypothesis is a per-board basis refinement with a measured target. Narrative:
+[docs/EXP037_BASIS.md](EXP037_BASIS.md); aggregate
+[docs/evidence/exp037-basis/result.json](evidence/exp037-basis/result.json); defect V-255.
+
+- **What was run.** The decomposition of the stage's basis error on the `15` held-out boards, at the
+  same checkpoint, detector and `0.0` crossing that produced `0.847703`. Receipt
+  `runs/exp037-read-r3-job.json` `passed`, exit `0`, `16.260` s, clean head `5983693`,
+  `git_dirty: false`.
+- **What it read.** Identity `0.847703` and the per-board magnitude equals the scorer's displacement
+  (geometry gate). Between-client share `0.386758` of `196.778985` squared cells against the declared
+  `0.50`; `mobile_light_v4` carries the only real per-client offset (`3.846658` cells) and its
+  within-client spread is larger (`4.803253`). `61.3%` of the squared basis error is within a client.
+- **Verdict `basis-per-board`.** The committed teacher table carries no per-client transform, so the
+  correction cannot be applied; its score cell is the standing read (margin `0.000000`), and the
+  measured decomposition says why a per-client constant would not have helped.
+- **Next hypothesis, named.** A per-board basis refinement (the demoted canonicalizer) with
+  `4.803253` cells of within-client spread as its target. No card may re-propose a per-client term
+  without a new decomposition.
+- **Operational note.** Two attempts were refused by the card's own `geometry` gate - a rebuilt basis
+  and an RMS-versus-mean-norm - before the instrument used the scorer's own lattices (V-255).
+
 **Verification of the EXP-036 head (2026-11-22).** Both gates were admitted from the same clean tree at
 `5c9f05f`, after the coverage instrument, its card and its aggregate were committed.
 

@@ -1,4 +1,5 @@
 """EXP-037's decomposition is executable before its receipt exists."""
+import json
 import re
 import unittest
 from pathlib import Path
@@ -87,6 +88,48 @@ class DecompositionTests(unittest.TestCase):
                                         "max_client_offset_cells": 0.1})
         self.assertEqual(decision["share_floor"], 0.50)
         self.assertEqual(decision["offset_floor_cells"], 1.0)
+
+
+class AggregateTests(unittest.TestCase):
+    """The committed aggregate is the receipt, dict by dict."""
+
+    def setUp(self):
+        self.body = json.loads((ROOT/"docs/evidence/exp037-basis/result.json").read_text(
+            encoding="utf-8"))
+        self.read = json.loads((ROOT/"runs/exp037-read-r3.json").read_text(encoding="utf-8"))
+        self.job = json.loads((ROOT/"runs/exp037-read-r3-job.json").read_text(encoding="utf-8"))
+
+    def test_the_decision_and_decomposition_match_the_read(self):
+        self.assertEqual(self.body["decision"], self.read["decision"])
+        self.assertEqual(self.body["decomposition"], self.read["decomposition"])
+        self.assertEqual(self.body["boards"], self.read["boards"])
+
+    def test_the_verdict_is_the_measured_negative(self):
+        decision = self.body["decision"]
+        self.assertEqual(decision["verdict"], "basis-per-board")
+        self.assertEqual(decision["share"], 0.386758)
+        self.assertEqual(decision["max_client_offset_cells"], 3.846658)
+        self.assertEqual(decision["share_floor"], 0.5)
+        self.assertEqual(decision["offset_floor_cells"], 1.0)
+
+    def test_the_identity_cell_is_the_standing_read(self):
+        self.assertEqual(self.body["f1_at_zero"], 0.847703)
+
+    def test_the_receipt_block_matches_the_job_json(self):
+        block = self.body["receipts"]["read"]
+        for field in ("status", "exit_code", "git_head", "git_dirty"):
+            self.assertEqual(block[field], self.job[field], field)
+        self.assertFalse(block["git_dirty"])
+        self.assertEqual(block["status"], "passed")
+
+    def test_the_per_client_shape_supports_the_verdict(self):
+        clients = self.body["decomposition"]["clients"]
+        self.assertEqual(set(clients), {"console_tv_v4", "mobile_dark_v4", "mobile_light_v4"})
+        self.assertEqual(clients["mobile_light_v4"]["mean_offset_cells"], 3.846658)
+        self.assertEqual(clients["mobile_light_v4"]["within_spread_cells"], 4.803253)
+        within = sum(c["cases"]*c["within_spread_cells"]**2 for c in clients.values())
+        total = self.body["decomposition"]["total_squared_cells"]
+        self.assertAlmostEqual(within/total, 1-0.386758, places=5)
 
 
 if __name__ == "__main__":
