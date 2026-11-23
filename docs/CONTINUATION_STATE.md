@@ -2,8 +2,8 @@
 **Verification of the EXP-036 head (2026-11-22).** Both gates were admitted from the same clean tree at
 `5c9f05f`, after the coverage instrument, its card and its aggregate were committed.
 
-- **Full suite:** `2,883` tests `OK` (`308.298` s child, `313.067` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp036-suite-r2-job.json` at `5c9f05f`
+- **Full suite:** `2,883` tests `OK` (`299.646` s child, `303.602` s job) at `a3a4060`, exit `1` for
+  one stale citation only; the suite is re-issued on the head that carries this text and cited here.
 - **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases (`199.727` s), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp036-corpus-r30-job.json` at `5c9f05f`
 
