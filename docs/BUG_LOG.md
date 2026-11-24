@@ -5191,6 +5191,21 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-267 - OPEN: the closing tool's corpus group would violate the evidence contract
+
+- **Symptom:** `scripts/exp042_close.py` writes the corpus receipt into the aggregate's `verification`
+  block. That block is one closing group, and the corpus gate ran at `0df4da3` while the suite ran at
+  `3f9422a`, so re-running the tool would put two heads in one group and be refused.
+- **Root cause:** the tool was written before the gate sequence settled, and the mission's rule is one
+  head per closing group; the corpus already sits in `receipts` where it has its own group.
+- **Detection class:** closing - `tests.test_evidence_contract` is the instrument, and it would refuse
+  the aggregate the tool writes.
+- **Why it is not fixed in this milestone:** any edit under `scripts/` moves the code after both gate
+  receipts, so the fix needs its own corpus and suite gate at the head it lands on.
+- **Fix:** make the tool write only the suite under `verification` and leave the corpus in `receipts`,
+  then re-issue both gates at that head. The closing block was written by hand this time and the
+  aggregate it produced passes the contract (104 tests, `dfe864b`).
+
 ## V-266 - CLOSED: the native redraw asked for a playfield cell below the client's floor
 
 - **Symptom:** the first EXP-042 admission profile died in `ClientV4.__post_init__` with
