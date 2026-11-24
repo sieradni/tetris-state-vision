@@ -106,5 +106,76 @@ class ErrorTransferContractTests(unittest.TestCase):
             self.assertIn(phrase, section, phrase)
 
 
+class OccupancyReachContractTests(unittest.TestCase):
+    """EXP-040's verdict must survive future edits as a rule, not as a report.
+
+    The card's whole point is that the existing head cannot carry the read, so the numbers that
+    license that statement - the bound, the margin, the cells the head cannot order - are read
+    from the committed aggregate and required to appear in the documents that steer the next
+    session. If any of them drifts, the replacement-head bar drifts with it.
+    """
+
+    AGGREGATE = ROOT / "docs" / "evidence" / "exp040-occupancy" / "result.json"
+
+    def aggregate(self):
+        return json.loads(self.AGGREGATE.read_text(encoding="utf-8"))
+
+    def test_the_aggregate_carries_the_saturated_verdict(self):
+        decision = self.aggregate()["decision"]
+        self.assertEqual(decision["verdict"], "readout-saturated")
+        self.assertEqual(decision["margin"], 0.005066)
+        self.assertEqual(decision["gap"], 0.014934)
+        self.assertEqual(decision["bar"], 0.867703)
+        self.assertEqual(decision["baseline"], 0.847703)
+        for name, entry in decision["gates"].items():
+            self.assertTrue(entry["passed"], name)
+
+    def test_the_bound_and_the_refused_arms_are_pinned(self):
+        document = self.aggregate()
+        self.assertEqual(document["arms"]["ceiling"]["f1"], 0.862637)
+        self.assertEqual(document["arms"]["identity"]["f1"], 0.847703)
+        self.assertEqual(document["arms"]["ceiling"]["cell_error"], 0.05)
+        self.assertEqual(document["threshold"], {"fn": 109, "fp": 41, "tn": 2379, "tp": 471})
+        self.assertEqual(document["next_hypothesis"]["price"]["fit_seconds"], 2254.717)
+
+    def test_agents_scores_a_replacement_head_against_the_bound(self):
+        text = " ".join(read("AGENTS.md").split())
+        for phrase in ("A replacement head is scored against the head it replaces",
+                       "must beat `0.862637`",
+                       "scored against `0.847703` is refusing to compete"):
+            self.assertIn(phrase, text, phrase)
+
+    def test_direction_and_plan_carry_the_verdict_and_its_numerals(self):
+        aggregate = self.aggregate()
+        direction = read("docs/DIRECTION.md").split("## 4. What is retired", 1)[1]
+        direction = direction.split("## 5. The wall protocol", 1)[0]
+        plan = read("docs/PLAN.md")
+        for value in (aggregate["arms"]["ceiling"]["f1"], aggregate["decision"]["margin"]):
+            for document, name in ((direction, "DIRECTION"), (plan, "PLAN")):
+                self.assertIn(f"{value:.6f}", document, f"{name} {value}")
+        self.assertIn(f"{aggregate['decision']['gap']:.6f}", direction)
+        self.assertIn("109", direction)
+        self.assertIn("41", direction)
+        for document, name in ((direction, "DIRECTION"), (plan, "PLAN")):
+            for phrase in ("EXP-040", "component_capacity > 0", "0.862637"):
+                self.assertIn(phrase, document, f"{name} {phrase}")
+
+    def test_the_handoff_checkpoint_carries_the_verdict(self):
+        text = read("docs/CONTINUATION_STATE.md")
+        self.assertIn("EXP-040: the existing occupancy head's readout is saturated", text)
+        for phrase in ("0.862637", "0.005066", "0.05", "readout-saturated",
+                       "component_capacity > 0"):
+            self.assertIn(phrase, text, phrase)
+
+    def test_the_card_keeps_its_pre_run_arithmetic(self):
+        text = read("docs/EXPERIMENT_CARDS.md")
+        card = text.split("## EXP-040 ", 1)[1]
+        card = card.split("\n## EXP-", 1)[0]
+        for phrase in ("predicted `[0.850, 0.880]`", "`0.051191`", "`0.918894`",
+                       "`0.026%`", "Nothing is fitted", "pre-registered before any EXP-040 receipt"):
+            self.assertIn(phrase, card, phrase)
+        self.assertEqual(self.aggregate()["card_outcome"]["contradiction"], None)
+
+
 if __name__ == "__main__":
     unittest.main()

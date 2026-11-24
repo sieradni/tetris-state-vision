@@ -1,5 +1,13 @@
 # Contributor handoff - 2026-11-21
 
+**Verification of the EXP-040 head (2026-11-24).** Both gates are admitted from the same clean tree
+at the EXP-040 head, after the instrument, its card, its aggregate, its receipts and its documents.
+
+- **Full suite:** provisionally cited here; the closing writer fills the count, wall time and head
+  from `runs/exp040-suite-r1-job.json` (no marker until the run exists).
+- **Corpus gate:** provisionally cited here; same head, `runs/exp040-corpus-r1-job.json`.
+Both are historical: EXP-040 moved `scripts/`, so the gates are re-issued at its head below.
+
 **Verification of the EXP-039 head (2026-11-23).** Both gates are admitted from the same clean tree
 at `946277a`, after the instrument, its card, its aggregate, its receipts and its documents.
 
@@ -9,6 +17,35 @@ at `946277a`, after the instrument, its card, its aggregate, its receipts and it
   (`573.245` s), exit `0`, `git_dirty: false`.
   **Gate receipt:** `runs/exp039-corpus-r5-job.json` at `946277a`
 
+
+## EXP-040: the existing occupancy head's readout is saturated (2026-11-24)
+
+**State at this checkpoint:** the card EXP-039's closing named has been built and scored, and its
+verdict is `readout-saturated`. With the labels choosing the threshold, the checkpoint's one
+`Linear(dim, 1)` occupancy head admits at most `0.862637` F1 (`0.05` per-cell error) against its `0.0`
+crossing's `0.847703` - margin `0.005066` under the `0.867703` bar - so no decision rule on the
+existing head reaches the release path and the next object is parameters. Narrative:
+[docs/EXP040_OCCUPANCY.md](EXP040_OCCUPANCY.md); aggregate
+[docs/evidence/exp040-occupancy/result.json](evidence/exp040-occupancy/result.json).
+
+- **What was run.** Nothing fitted: `15` held-out boards at checkpoint `runs/exp026-fit` (`a9fcba2c...`,
+  `component_capacity: 0`), the `0.0` crossing reproduced at `0.847703` (`identity` gate green) and the
+  exact best threshold on those same logits swept over every value they admit. Receipt
+  `runs/exp040-read-r2-job.json` `passed`, exit `0`, `29.086` s, clean head `cc11a62`, `git_dirty: false`.
+  A first read at `59c6f75` was refused by its own identity gate over an unrounded float (V-258).
+- **What it read.** Ceiling `0.862637` at threshold `1.210642`, per-cell error `0.063 -> 0.05`, `1` exact
+  board against `0`; precision `0.919922`, recall `0.812069`.
+- **Why it is saturated, measured.** At the label-chosen bound `109` occupied cells still rank below `41`
+  empty ones, so the head does not order them at any threshold. The errors are bunched at the crossing -
+  `104` of `189` sit at `|logit| < 1` - but moving the crossing there recovers only `0.014934`, and a
+  global move is not free: `dev-6912-v1` falls `0.830769 -> 0.105263`.
+- **What it refused.** A gain (the bound is an oracle on the scored boards and is never cited as a read),
+  a calibrated-crossing card (no threshold reaches the bar), a per-board crossing (one board collapses),
+  and an exactness claim (`(1 - 0.05)^200 = 0.000035`, so the single exact board is a coincidence).
+- **Where the search stands.** The next object is a rebuilt head with `component_capacity > 0`, priced at
+  the measured `1,024`-step fit (`2,254.717` s, `runs/exp026-fit-job.json`) plus its own corpus gate, and
+  it must beat `0.862637` - the existing head's best possible read - not `0.847703`.
+- **Standing rule.** AGENTS.md clause 5 now carries the replacement-head bar.
 
 ## EXP-039: the per-board self-consistency selection is refused, and the lattice line closes (2026-11-23)
 

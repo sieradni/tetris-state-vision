@@ -1,0 +1,287 @@
+{
+ "aggregate": "exp040-occupancy",
+ "answer": "readout-saturated: the exact best threshold on the head's own logits reads 0.862637 against the 0.0 crossing's 0.847703, a margin of 0.005066 under the bar, so no threshold - label-chosen or not - reaches it. The head, not the crossing, is the next object, and its price is a 1,024-step fit.",
+ "arms": {
+  "ceiling": {
+   "cell_error": 0.05,
+   "exact_boards": 1,
+   "f1": 0.862637,
+   "known_cells": 3000,
+   "threshold": 1.2106424557967193
+  },
+  "identity": {
+   "cell_error": 0.063,
+   "exact_boards": 0,
+   "f1": 0.847703,
+   "known_cells": 3000,
+   "threshold": 0.0
+  }
+ },
+ "boards": [
+  {
+   "case": "dev-6912-v0",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.925373,
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.88
+  },
+  {
+   "case": "dev-6912-v1",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.105263,
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.830769
+  },
+  {
+   "case": "dev-6912-v2",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.865385,
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.813559
+  },
+  {
+   "case": "dev-6913-v0",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.956522,
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.933333
+  },
+  {
+   "case": "dev-6913-v1",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.716981,
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.701754
+  },
+  {
+   "case": "dev-6914-v0",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.857143,
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.819672
+  },
+  {
+   "case": "dev-6914-v2",
+   "ceiling_exact": true,
+   "ceiling_f1": 1.0,
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.867925
+  },
+  {
+   "case": "dev-6915-v1",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.914286,
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.780488
+  },
+  {
+   "case": "dev-6915-v2",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.914286,
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.92562
+  },
+  {
+   "case": "dev-6916-v0",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.860759,
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.823529
+  },
+  {
+   "case": "dev-6916-v1",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.8,
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.809524
+  },
+  {
+   "case": "dev-6916-v2",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.818182,
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.788462
+  },
+  {
+   "case": "dev-6917-v0",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.786885,
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.878788
+  },
+  {
+   "case": "dev-6917-v1",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.961538,
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.806452
+  },
+  {
+   "case": "dev-6918-v2",
+   "ceiling_exact": false,
+   "ceiling_f1": 0.99115,
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.92562
+  }
+ ],
+ "card_outcome": {
+  "contradiction": null,
+  "measured_bound": 0.862637,
+  "measured_verdict": "readout-saturated",
+  "predicted_range": [
+   0.85,
+   0.88
+  ],
+  "predicted_verdict": "readout-saturated",
+  "prediction_held": true
+ },
+ "checkpoint": {
+  "config": "configs/exp026-fit.json",
+  "run": "runs/exp026-fit",
+  "steps": 1024,
+  "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+ },
+ "confidence": [
+  {
+   "cells": 160,
+   "error_rate": 0.34375,
+   "errors": 55,
+   "high": 0.5,
+   "low": 0.0
+  },
+  {
+   "cells": 151,
+   "error_rate": 0.324503,
+   "errors": 49,
+   "high": 1.0,
+   "low": 0.5
+  },
+  {
+   "cells": 236,
+   "error_rate": 0.139831,
+   "errors": 33,
+   "high": 2.0,
+   "low": 1.0
+  },
+  {
+   "cells": 2453,
+   "error_rate": 0.021199,
+   "errors": 52,
+   "high": null,
+   "low": 2.0
+  }
+ ],
+ "decision": {
+  "bar": 0.867703,
+  "baseline": 0.847703,
+  "gap": 0.014934,
+  "gates": {
+   "bound": {
+    "detail": "bound 0.862637 against the declared no-instrument-error ceiling 0.918894",
+    "passed": true
+   },
+   "identity": {
+    "detail": "identity arm 0.847703 against 0.847703",
+    "passed": true
+   },
+   "population": {
+    "detail": "15 of 15 boards read, 0 excluded",
+    "passed": true
+   }
+  },
+  "margin": 0.005066,
+  "oracle_bound_is_never_a_claim": "the bound chooses its threshold with the scored labels, so it can never be cited as a read; its margin is the head's own headroom, not a gain",
+  "rule": "readout-saturated only when every threshold on this head's logits stays under 0.867703; otherwise readout-shortfall with the gap a decision rule could win",
+  "verdict": "readout-saturated"
+ },
+ "exact_board_probability_at_ceiling": 3.505e-05,
+ "head": {
+  "component_capacity": 0,
+  "fit": "joint with the trunk, 1,024 steps on the training mix; nothing fitted here",
+  "form": "Linear(dim, 1) over the axial decoder",
+  "module": "occupancy",
+  "separate_heads": [
+   "semantic",
+   "observability"
+  ]
+ },
+ "limitations": [
+  "The bound is an oracle on the scored boards: it selects its threshold with the labels, so no score above the identity arm is claimed and the 0.014934 gap is not a gain.",
+  "The bound is global and not per board: dev-6912-v1 reads 0.830769 at the 0.0 crossing and 0.105263 at the bound, so a single global crossing can destroy one board on its way to a better mean.",
+  "The one exactly-right board at the bound (dev-6914-v2) is not a delivered property: at a uniform 0.05 cell error the per-board exact probability is 0.000035124, so exactness there is a board-level coincidence rather than something the bound guarantees.",
+  "No head was built or fitted, so nothing here measures what component_capacity > 0 would reach; this card prices that card, it does not preview it."
+ ],
+ "limitations_insufficient_scale_to_claim": [
+  "An oracle threshold is fitted to the scored population, so its margin cannot transfer to a population it was not fitted on; the card's arithmetic is the only transferable statement it makes.",
+  "15 boards at 200 cells leave 109 occupied cells below the bound that no threshold reaches; whether a richer head orders them is untested here."
+ ],
+ "next_hypothesis": {
+  "object": "a rebuilt occupancy head with component_capacity > 0",
+  "price": {
+   "fit_receipt": "runs/exp026-fit-job.json",
+   "fit_seconds": 2254.717,
+   "fit_steps": 1024,
+   "gate": "its own corpus gate at the head it lands on",
+   "population": "the training mix; this card's held-out boards may not be fitted on"
+  },
+  "reason": "no decision rule on the existing linear head reaches the bar, so the next object is parameters, not a threshold",
+  "requires": "its own pre-registered card, because it adds parameters and a fit"
+ },
+ "populations": {
+  "fit": 0,
+  "heldout": 15,
+  "heldout_clients": [
+   "console_tv_v4",
+   "mobile_dark_v4",
+   "mobile_light_v4"
+  ]
+ },
+ "precision_recall": {
+  "precision": 0.919922,
+  "recall": 0.812069
+ },
+ "question": "does any decision rule on the logits of the checkpoint's one cell-wise occupancy head reach 0.847703 + 0.02 = 0.867703, or does the read need a different head?",
+ "seed": 20261026,
+ "source_read": {
+  "elapsed_seconds": 27.893,
+  "exit_code": 0,
+  "git_dirty": false,
+  "head": "cc11a62b100c18687b3fdaa934831055db84f7fb",
+  "path": "runs/exp040-read-r2.json",
+  "peak_job_commit_bytes": 471547904,
+  "receipt": "runs/exp040-read-r2-job.json",
+  "status": "passed",
+  "supervised_elapsed_seconds": 29.086
+ },
+ "space": "v4b",
+ "threshold": {
+  "fn": 109,
+  "fp": 41,
+  "tn": 2379,
+  "tp": 471
+ },
+ "trial": "EXP-040",
+ "verification": {
+  "corpus": {
+   "receipt": "runs/exp040-corpus-r1-job.json"
+  },
+  "suite": {
+   "receipt": "runs/exp040-suite-r1-job.json"
+  }
+ }
+}

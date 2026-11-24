@@ -185,6 +185,12 @@ Retired as *research directions* (their receipts remain evidence):
   correction's magnitude by procedure rather than by the board, and the line's whole remaining worth is
   the `0.051191` F1 to the oracle read. No further lattice card is admitted; the next work is the
   reader's occupancy head.
+  EXP-040 then measured that head and refused the readout, not the lattice: with the labels choosing the
+  threshold, its one `Linear(dim, 1)` occupancy head admits at most `0.862637` F1 (`0.05` per-cell
+  error) against the crossing's `0.847703`, a margin of `0.005066` under the bar, so no decision rule on
+  the existing head reaches the release path and the next object is a rebuilt head with
+  `component_capacity > 0`, whose price is the measured `1,024`-step fit (`2,254.717` s) plus its own
+  corpus gate. A replacement head is scored against `0.862637`, never against the `0.847703` crossing, a gap of `0.014934` over it, and a figure of `109` occupied cells that still rank below `41` empty ones at the bound.
 - **structured decoding (EXP-035) and the coverage/abstention product (EXP-036), as measured nulls at
   the standing read.** Structure over the reader's own probabilities gained `0` exact boards in every
   arm and cost F1 at both real lattices (`0.847703 -> 0.837730` at the stage's, `0.898894 -> 0.894654`

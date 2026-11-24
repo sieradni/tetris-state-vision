@@ -211,3 +211,10 @@ to transfers its fit population's error *scale*, not its signal.
    label error, so no lattice correction moves it. A card that cannot move per-cell error does not move
    the release gate, and a card that chases the `0.051191` must say so and price itself against that
    ceiling.
+5. **A replacement head is scored against the head it replaces, not against the read.** EXP-040
+   measured the existing head's true ceiling: with the labels choosing the threshold, the checkpoint's
+   one `Linear(dim, 1)` occupancy head admits at most `0.862637` F1 (`0.05` per-cell error) against its
+   `0.0` crossing's `0.847703`, a margin of `0.005066` under the bar, so its readout is saturated and the
+   next object is `component_capacity > 0`, priced at the measured `1,024`-step fit (`2,254.717` s). A
+   card that proposes a rebuilt head must beat `0.862637`, the existing head's best possible read; a card
+   scored against `0.847703` is refusing to compete with the head already in the checkpoint.
