@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/"scripts"), str(ROOT/"src"), str(ROOT/"src"/"tetris_vision")]
 
 import reader_lattice_read as base  # noqa: E402
+import reader_occupancy_read as occ  # noqa: E402
 import reader_trial_read as read  # noqa: E402
 
 TRIAL = "EXP-030"
@@ -37,6 +38,7 @@ CONDITIONS = tuple(DECLARED["conditions"])
 JOURNAL = DECLARED["journal"]
 REPORT_KEYS = (
     "trial", "space", "seed", "checkpoint", "identity", "catalogue", "source_read", "stage",
+    "reference", "lever",
     "populations", "budgets", "own", "stage_geometry", "oracle", "displacement", "delta",
     "arithmetic", "gates", "decision", "status", "limitations",
 )
@@ -45,9 +47,12 @@ REPORT_KEYS = (
 def plan(seed=20261026):
     """The resolved contract, computed without a render, a model or torch."""
     heldout = read.heldout_population(trial=TRIAL)
+    reference, lever = reference_condition(), lever_condition()
+    decides = ("stage over own, on the 15 held-out boards" if (reference, lever) == ("own", "stage")
+               else f"{lever} over {reference}, on the {len(heldout)} held-out boards")
     return {"trial": TRIAL, "space": read.SPACE, "seed": seed,
             "conditions": list(CONDITIONS), "jump_floor": DECLARED["jump_floor"],
-            "decides": "stage over own, on the 15 held-out boards",
+            "decides": decides,
             "ceiling": "oracle carried from EXP-029, reported and never used by the rule",
             "populations": {"heldout": len(heldout),
                             "heldout_clients": sorted({row["client"] for row in heldout})},
@@ -55,7 +60,18 @@ def plan(seed=20261026):
                       "expected_mean_cells": DECLARED["expected_mean_cells"],
                       "sanity_ceiling_cells": DECLARED["sanity_ceiling_cells"]},
             "budgets": read.TRIALS[TRIAL]["budgets"],
-            "verdicts": ["stage-transfers", "stage-fails"]}
+            "verdicts": (["stage-transfers", "stage-fails"] if (reference, lever) == ("own", "stage")
+                         else ["claimed", "replaced", "refused"])}
+
+
+def reference_condition():
+    """The condition whose read must reproduce a committed number before anything is believed."""
+    return DECLARED.get("reference_condition", "own")
+
+
+def lever_condition():
+    """The condition that is this trial's lever."""
+    return DECLARED.get("lever_condition", "stage")
 
 
 def stage_basis(image, prepared):
@@ -124,6 +140,40 @@ def score_case(model, row, case, condition):
     return record, facts
 
 
+def per_board(records):
+    """The per-board read at the identity threshold, so an aggregate can pair two conditions."""
+    out = []
+    for record in records:
+        logits, labels, _board = occ.pooled([record])
+        tp, fp, fn, _tn = occ.counts(logits, labels, 0.0)
+        value = read.f1(tp, fp, fn)
+        out.append({"case": record["name"], "client": record["client"],
+                    "f1": None if value is None else round(float(value), 6),
+                    "known_cells": record["known_cells"], "exact": record["exact"]})
+    return out
+
+
+def decide_canonicalizer(reference, lever, gates, declared):
+    """The pre-registered rule for a canonicalizer pair: bars for the verdict, a floor for rank."""
+    floor = declared["jump_floor"]
+    bar, claim = declared["replacement_bar"], declared["claim_bar"]
+    f1 = float(lever["f1_at_zero"])
+    delta = round(f1-reference["f1_at_zero"], 6)
+    verdict = ("claimed" if f1 >= claim else "replaced" if f1 >= bar else "refused")
+    preference = ("learned-over-stage" if delta >= floor else
+                  "stage-over-learned" if delta <= -floor else "tie")
+    green = all(block["passed"] for block in gates.values())
+    accepted = green and verdict in ("claimed", "replaced")
+    return {"verdict": verdict, "accepted": accepted, "delta": delta, "floor": floor,
+            "preference": preference, "vs_replacement": round(f1-bar, 6),
+            "vs_claim": round(f1-claim, 6), "gates_green": green,
+            "bars": {"replacement": bar, "claim": claim},
+            "rule": (f"the lever is claimed at or above {claim} and replaced at or above {bar}, "
+                     f"else refused; separately the learned lattice is preferred iff its paired delta "
+                     f"is at or above {floor} and the stage iff it is at or below {-floor}"),
+            "reasons": [] if accepted else ["below_replacement_bar" if f1 < bar else "gates_red"]}
+
+
 def decide_stage(own, stage, gates, floor=None):
     """The declared rule: the stage must clear the floor *and* be geometrically sane."""
     floor = DECLARED["jump_floor"] if floor is None else floor
@@ -141,13 +191,21 @@ def decide_stage(own, stage, gates, floor=None):
 
 
 def main(argv=None):
+    global TRIAL, DECLARED, CONDITIONS, JOURNAL
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--trial", default="EXP-030")
     parser.add_argument("--run", default=DECLARED["source_run"])
     parser.add_argument("--source", default=DECLARED["source_read"])
-    parser.add_argument("--output", default=str(JOURNAL))
+    parser.add_argument("--output", default=None)
     parser.add_argument("--profile", action="store_true")
     args = parser.parse_args(argv)
+    TRIAL = args.trial
+    DECLARED = read.TRIALS[TRIAL]["stage"]
+    CONDITIONS = tuple(DECLARED["conditions"])
+    JOURNAL = DECLARED["journal"]
+    if args.output is None:
+        args.output = str(JOURNAL)
 
     if args.plan:
         print(json.dumps(plan(), indent=2, sort_keys=True))
@@ -163,6 +221,7 @@ def main(argv=None):
     sample = lambda group, view, split: sample_case_v4(group, view, split, seed, space=read.SPACE)
     population = read.heldout_population(trial=TRIAL)
     boards, facts, excluded = {}, {}, {}
+    board_rows = {}
     for condition in CONDITIONS:
         kept, dropped = [], []
         for row in population:
@@ -177,6 +236,7 @@ def main(argv=None):
             facts.setdefault(condition, {})[row["name"]] = block
         boards[condition] = read.population_report(condition, kept, dropped)
         excluded[condition] = dropped
+        board_rows[condition] = per_board(kept)
 
     if args.profile:
         print(json.dumps({"trial": TRIAL, "identity": declared_identity,
@@ -207,16 +267,23 @@ def main(argv=None):
                        "detail": f"the stage's own mean displacement is {stage_cells:.6f} cells; "
                                  f"above {DECLARED['sanity_ceiling_cells']} a basis convention "
                                  f"error is more likely than a geometry error"},
-        "source_identity": {"passed": abs(own["f1_at_zero"]-DECLARED["own_f1"]) < 1e-9,
-                            "detail": f"own held-out {own['f1_at_zero']} against the committed "
-                                      f"{DECLARED['own_f1']}"},
+        "source_identity": {"passed": abs(boards[reference_condition()]["f1_at_zero"]
+                                          - DECLARED.get("reference_f1", DECLARED["own_f1"])) < 1e-9,
+                            "detail": (f"{reference_condition()} held-out "
+                                       f"{boards[reference_condition()]['f1_at_zero']} against the "
+                                       f"committed {DECLARED.get('reference_f1', DECLARED['own_f1'])}")},
     }
-    decision = decide_stage(own, stage, gates)
+    if (reference_condition(), lever_condition()) == ("own", "stage"):
+        decision = decide_stage(own, stage, gates)
+    else:
+        decision = decide_canonicalizer(boards[reference_condition()], boards[lever_condition()],
+                                        gates, DECLARED)
     body = {
         "trial": TRIAL, "space": read.SPACE, "seed": seed,
         "checkpoint": str(Path(args.run)/"checkpoint"), "identity": declared_identity,
         "catalogue": base.catalogue(),
-        "source_read": {"path": str(args.source), "heldout_f1": DECLARED["own_f1"]},
+        "source_read": {"path": str(args.source),
+                        "heldout_f1": DECLARED.get("reference_f1", DECLARED["own_f1"])},
         "stage": {"detector": DECLARED["detector"], "consensus": DECLARED["consensus"],
                   "expected_mean_cells": DECLARED["expected_mean_cells"],
                   "measured_mean_cells": round(stage_cells, 6),
@@ -225,6 +292,13 @@ def main(argv=None):
                         "excluded": sum(len(v) for v in excluded.values())},
         "budgets": read.TRIALS[TRIAL]["budgets"],
         "own": own, "stage_geometry": stage, "oracle": oracle,
+        "per_board": board_rows,
+        "reference": {"condition": reference_condition(),
+                      "f1_at_zero": boards[reference_condition()]["f1_at_zero"],
+                      "declared_f1": DECLARED.get("reference_f1", DECLARED["own_f1"])},
+        "lever": {"condition": lever_condition(),
+                  "f1_at_zero": boards[lever_condition()]["f1_at_zero"],
+                  "delta": decision["delta"]},
         "displacement": {"own": round(sum(b["displacement_cells"] for b in facts["own"].values())
                                      / max(len(facts["own"]), 1), 6),
                          "stage": round(stage_cells, 6),
@@ -232,6 +306,8 @@ def main(argv=None):
                                              for b in facts["oracle"].values())
                                          / max(len(facts["oracle"]), 1), 6)},
         "delta": {"stage_over_own": decision["delta"],
+                  "lever_over_reference": round(boards[lever_condition()]["f1_at_zero"]
+                                                - boards[reference_condition()]["f1_at_zero"], 6),
                   "oracle_over_own": round(oracle["f1_at_zero"]-own["f1_at_zero"], 6),
                   "oracle_over_stage": round(oracle["f1_at_zero"]-stage["f1_at_zero"], 6)},
         "arithmetic": base.arithmetic(own, stage),

@@ -4307,3 +4307,53 @@ stays unedited.*
   is the canonicalizer branch: scored at this measured `240`/`1,024` baseline on the same fifteen
   boards. No third width, no seed change, no schedule-length arm at `192`.
 
+## EXP-045 - the learned canonicalizer against the deterministic stage at the 240/1,024 baseline
+
+- Trial: EXP-045. One variable: **which canonicalizer places the lattice** for the frozen `240`
+  checkpoint at 1,024 steps. Control is the deterministic stage's anchors (`box_search.detect_box`
+  then `column_consensus.anchor_lattice`), whose read EXP-044 already committed at `0.756720`. Lever
+  is the same frozen weights read at the checkpoint's own learned lattice (`decode_lattice`). No
+  training, no new fit, no third condition beyond the oracle ceiling.
+- Question: at the measured baseline, is the checkpoint's own learned lattice a better canonicalizer
+  than the deterministic stage, and does either reach `0.862637` on the same `15` held-out boards?
+- Hypothesis (declared before the aggregate exists): the end-to-end lattice learned as a by-product of
+  the occupancy objective is weaker than the stage's anchors on the deciding clients, so the stage
+  keeps rank and the learned canonicalizer needs its own lattice objective.
+- Null hypothesis: the learned lattice matches or beats the stage (delta at or above `+0.020`), so the
+  deterministic stage is no longer needed for placement.
+- Prediction: lever F1 in `0.66-0.76`; paired `own - stage` in `-0.100` to `0.000`; positive on at
+  most `4` of `15` boards; verdict `refused`; preference `stage-over-learned`; the granted-lattice
+  oracle at or above `0.86`.
+- Instrument disclosure (recorded, not hidden): before this card the reader's condition semantics were
+  checked on `3` of the `15` deciding boards (`dev-6912-v0..v2`): `own` read `0.704545`, `0.727273`,
+  `0.722689` and `stage` reproduced EXP-044's committed `0.813953`, `0.598131`, `0.784000` exactly.
+  Those three values inform the prediction's range; the decision is over the pooled `15` boards and no
+  parameter was tuned to them.
+- Population: the same `15` held-out `v4b` boards EXP-042/043/044 read, enumerated by
+  `reader_trial_read.heldout_population`; no training population is scored.
+- Admission: the frozen checkpoint must be `runs/exp044-d240-fit` at weights
+  `f2c7bbd1...c3f9f8c`, `status complete`, `1,024` steps, architecture
+  `TetrisStateNet-M3-W48x96x192x256-D240`; the control condition must reproduce `0.756720` to `1e-9`;
+  all `15` boards must score under every condition; the stage's own displacement must stay at or below
+  `1.5` cells.
+- Kill: a lever below `0.862637` is `refused`; a paired delta at or below `-0.020` makes the stage the
+  preferred canonicalizer; a delta at or above `+0.020` makes the learned lattice preferred but claims
+  nothing below the bar. No re-run for a better seed or a different threshold.
+- Decision rule (fixed now): verdict `claimed` at or above `0.867703`, `replaced` at or above
+  `0.862637`, else `refused`; separately `learned-over-stage` iff `own - stage >= +0.020`,
+  `stage-over-learned` iff `<= -0.020`, else `tie`. The oracle is a ceiling and never decides.
+- Cheapest instrument: one read of the frozen checkpoint with the existing stage instrument
+  (`scripts/reader_stage_read.py --trial EXP-045`), three conditions, no fit.
+- Cost: read `<= 900` s, `45` work items, `4,096` MiB, `--threads 1`; no training; the control is the
+  committed EXP-044 read.
+- Disk: `<= 64` MiB of new artifacts (one read JSON and its receipt, one aggregate); the EXP-044 fit
+  stays under its own card's retained bytes and no snapshot is written.
+- Receipts: `runs/exp045-read-job.json` (runner) and `runs/exp045-read.json` (read); control
+  `runs/exp044-read-d240.json`; aggregate `docs/evidence/exp045-canonicalizer/result.json`.
+- Seven answers. **mechanism** whether the checkpoint's learned placement is competitive with the
+  deterministic stage's anchors at the same frozen weights; **information** none added (same pixels,
+  same weights, same population); **generalization** the deciding population is the held-out client
+  split; **population** `15` held-out boards; **kill criterion** the numeric rule above; **cost**
+  priced above; **learning-path check** it is the canonicalizer branch EXP-044's Result named, using
+  the instrument EXP-030 built rather than a new harness.
+

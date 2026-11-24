@@ -1246,6 +1246,42 @@ TRIALS["EXP-044"] = {
 }
 
 
+TRIALS["EXP-045"] = {
+    "steps": 1024, "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "stage",
+    "stage": {
+        # The control is EXP-044's committed read, which scores the 240/1,024 checkpoint at the
+        # deterministic stage's lattice. The lever is the same frozen checkpoint read at its own
+        # learned lattice: which canonicalizer wins at the measured baseline.
+        "source_run": "runs/exp044-d240-fit",
+        "source_read": "runs/exp044-read-d240.json",
+        "source_weights_sha256":
+            "f2c7bbd165466c4af554857ca359c74279a2511bd0e64c6a65fdd3e13c3f9f8c",
+        "reference_condition": "stage", "reference_f1": 0.756720,
+        "lever_condition": "own",
+        "conditions": ["own", "stage", "oracle"],
+        "replacement_bar": 0.862637, "claim_bar": 0.867703, "instrument_ceiling": 0.918894,
+        "jump_floor": 0.020,
+        "detector": "box_search.detect_box",
+        "consensus": "column_consensus.anchor_lattice",
+        "expected_mean_cells": 0.329, "sanity_ceiling_cells": 1.5,
+        "predicted": {"verdict": "refused", "range": [0.66, 0.76], "delta": [-0.100, 0.000],
+                      "positive_boards_max": 4, "preference": "stage-over-learned",
+                      "oracle_min": 0.86},
+        "claim": ("the checkpoint's own learned lattice is the better canonicalizer at the 240/1,024 "
+                  "baseline, so the learned stage replaces the deterministic one as the standing read"),
+        "null_hypothesis": ("the deterministic stage's anchors still beat the checkpoint's own lattice, "
+                            "so the learned canonicalizer is not competitive at this budget"),
+        "refutation": ("a lever below 0.862637 is refused; a paired delta at or below -0.020 makes the "
+                       "stage the preferred canonicalizer and prices a dedicated lattice head next"),
+        "seed": 20261026,
+        "journal": "runs/exp045-read.json",
+    },
+    "budgets": {
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 45, "threads": 1},
+    },
+}
+
+
 TRIALS["EXP-041"] = {
     "steps": 1024, "fit_internal_wall": 3200, "cell_floor_px": READ_CELL_FLOOR_PX,
     "verdict_rule": "capacity",
