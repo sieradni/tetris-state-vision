@@ -260,5 +260,15 @@
   "f1": 0.80895
  },
  "trial": "EXP-042",
- "verification": {}
+ "verification": {
+  "git_dirty": false,
+  "head": "3f9422a",
+  "suite": {
+   "elapsed_seconds": 278.763,
+   "exit_code": 0,
+   "path": "runs/exp042-suite-r5-job.json",
+   "status": "passed",
+   "tests": 3014
+  }
+ }
 }
