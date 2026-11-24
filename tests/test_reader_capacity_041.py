@@ -63,7 +63,9 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(block["claim_bar"], 0.867703)
         self.assertEqual(block["instrument_ceiling"], 0.918894)
         self.assertEqual(block["component_capacity"], 64)
-        self.assertEqual(block["corpus"], "v4m")
+        self.assertEqual(block["corpus"], "v3")
+        self.assertEqual(block["init_weights_from"], "runs/m3-percell-balance-r1")
+        self.assertEqual(block["base_weights_sha256"], "9ae1fef9f649")
         self.assertEqual(declared()["steps"], 1024)
         self.assertEqual(declared()["budgets"]["fit"]["wall_seconds"], 3400)
 
