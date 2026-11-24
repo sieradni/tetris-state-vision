@@ -1151,6 +1151,30 @@ TRIALS["EXP-035"] = {
     },
 }
 
+TRIALS["EXP-039"] = {
+    "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "consistency",
+    "consistency": {
+        "source_run": "runs/exp026-fit",
+        "source_weights_sha256":
+            "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+        "source_read": "runs/exp031-read.json",
+        "teacher_mix_table": "docs/evidence/teacher-mix-v4.json",
+        "baseline_f1": 0.847703, "jump_floor": 0.02,
+        "grid_half_cells": 2.0, "grid_step_cells": 0.5,
+        "claim": ("a per-board shift chosen from the board's own raster by the reader's "
+                  "self-consistency lifts the held-out read to 0.867703 or better"),
+        "null_hypothesis": ("the self-consistency score does not select the board's true shift, so the "
+                            "consistent arm stays under 0.867703"),
+        "refutation": ("a consistent arm at or above 0.867703 makes the per-board self-consistency "
+                       "shift the new cited read"),
+        "seed": 20261026, "journal": "runs/exp039-read.json",
+    },
+    "budgets": {
+        "read": {"memory_mib": 4096, "wall_seconds": 2400, "work_items": 1230, "threads": 1},
+    },
+}
+
 TRIALS["EXP-038"] = {
     "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
     "verdict_rule": "refinement",

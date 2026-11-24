@@ -3877,3 +3877,54 @@ boards, `15` held-out boards, enumerated and disjoint by assertion. **kill crite
 **learning-path check** - the correction is a two-output ridge on eleven declared features, so it
 cannot grow into a hand-designed classifier; if it does not transfer, it is refused rather than
 widened.
+
+## EXP-039 - the per-board self-consistency refinement: the last shape the basis refusals leave
+
+Status: **pre-registered before any EXP-039 receipt exists.** EXP-037 refused the per-client constant and
+EXP-038 refused the cross-board regression; both say the information that predicts a board's offset is
+in that board's own pixels. This card tests the one shape that leaves: a shift chosen per board, from
+that board's raster, with no fit and no cross-board function anywhere in it.
+
+- **Claim under test.** A per-board shift selected from the board's own raster by the reader's own
+  self-consistency carries enough signal to lift the held-out read above the standing `0.847703`. The
+  opposite reading: the reader's confidence does not select the board's true shift, so the arm stays
+  where it is and the stage basis is at its information limit.
+- **Null hypothesis (H0).** The consistent arm reads under `0.847703 + 0.02 = 0.867703` on the `15`
+  held-out boards. **Refutation condition:** the consistent arm reads `>= 0.867703`.
+- **Selection, label-free, per board.** For each board the stage basis is held fixed except for a
+  candidate shift, and the reader's own `0.0`-crossing decision is scored by the log-likelihood it
+  assigns to that decision, `-log(1+exp(-|z|))` averaged over the `200` window cells. The highest mean
+  score wins. The prior is uniform over the declared grid, so no weighting constant is invented; ties go
+  to the smaller shift and then to the lexicographically first, so the choice is deterministic.
+- **Grid, fixed here.** `+-2.0` cells at `0.5`-cell steps along the stage basis axes: `81` candidates,
+  `2.828427` cells of reach. EXP-037's committed offsets run `0.197` to `13.005` cells, so the grid
+  reaches `14` of `15` boards and cannot see `dev-6912-v1`'s `13.005`-cell offset. That board is
+  reported separately in the aggregate rather than averaged away, and no larger grid is searched: a
+  `26`-cell reach at this step is `105 x 105` forwards per board, and a local refinement is what the
+  hypothesis claims to be.
+- **Population:** the `15` held-out boards over `console_tv_v4`, `mobile_dark_v4`, `mobile_light_v4`,
+  enumerated from the committed sampler. Two arms, same checkpoint, detector, `0.0` crossing and
+  scorer: `stage` (identity) and `consistent` (the chosen shift).
+- **Admission:** frozen checkpoint `runs/exp026-fit`, `a9fcba2c...`, `1,024` steps, `corpus-valid`, one
+  raster per board, one declared seed. No training, no threshold swept, no crossing fitted, and no
+  held-out offset, label or client identity is read during selection. The identity arm must reproduce
+  `0.847703` to `1e-9` or the run is invalid.
+- Kill: confirmed only if the consistent arm reaches `0.867703` (`0.847703 + 0.02`); otherwise
+  `consistent-fails` with the measured margin. All gates must be green or the verdict carries `refused`
+  and cannot be cited. The identity cell is never reported as a gain.
+- **Descriptive bars, not gates:** each board's chosen shift beside EXP-037's measured offset, how many
+  reachable boards move closer to their offset, and the arm's per-cell error and exact boards.
+- **Cost:** `2,400` s declared, about `750` s expected (`1,245` forwards at the `0.6` s measured on
+  EXP-038's read) . **Disk:** `<= 0.03` GiB - one read journal, one receipt, one log. No weights are
+  written.
+
+The seven DIRECTION section 2 answers: **mechanism** - a per-board shift of the stage basis, chosen by a
+label-free self-consistency score on the reader's own decision. **information** - the board's own raster
+under `81` candidate lattices; no held-out label, offset or client identity. **generalization** - the
+shift is computed per board and never fitted, so nothing has to transfer: the test is whether a board's
+own confidence finds its own offset. **population** - `15` held-out boards, enumerated. **kill
+criterion** - numeric above (`0.867703`). **cost** - `2,400` s declared, about `750` s expected, under
+`0.03` GiB. **learning-path check** - it adds no parameter and no fit, so it cannot grow into a
+hand-designed classifier; if it fails, the lattice line closes on measurement and the next work is the
+reader's occupancy head, not the lattice.
+
