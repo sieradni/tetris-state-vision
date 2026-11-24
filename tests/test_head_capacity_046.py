@@ -30,17 +30,19 @@ class HeadArchitectureTests(unittest.TestCase):
         self.assertEqual(architecture_name(hidden_config()),
                          "TetrisStateNet-M3-W48x96x192x256-D240-H64")
 
-    def test_no_hidden_tensor_exists_at_zero(self):
+    def test_the_published_head_has_no_hidden_tensor_at_zero(self):
         model = TetrisStateNet(ModelConfig(dimension=240, component_capacity=64))
         self.assertIsNone(model.occupancy_hidden)
-        self.assertFalse([key for key in model.state_dict() if key.startswith("occupancy_hidden.")])
+        keys = model.state_dict()
+        self.assertEqual(keys["occupancy.weight"].shape, (1, 240))
+        self.assertFalse([key for key in keys if key.startswith("occupancy.0.")])
 
-    def test_the_hidden_layer_exists_at_the_declared_width(self):
+    def test_the_hidden_head_replaces_the_linear_layer_at_the_declared_width(self):
         model = TetrisStateNet(hidden_config())
-        self.assertEqual(model.occupancy_hidden.out_features, 64)
-        self.assertEqual(model.state_dict()["occupancy_hidden.weight"].shape, (64, 240))
-        # The published output layer is still the one the control drew.
-        self.assertEqual(model.state_dict()["occupancy.weight"].shape, (1, 240))
+        keys = model.state_dict()
+        self.assertEqual(keys["occupancy.0.weight"].shape, (64, 240))
+        self.assertEqual(keys["occupancy.2.weight"].shape, (1, 64))
+        self.assertNotIn("occupancy.weight", keys)
 
     def test_every_non_head_tensor_keeps_the_paired_initialization(self):
         torch.manual_seed(20261026)
@@ -48,9 +50,9 @@ class HeadArchitectureTests(unittest.TestCase):
         torch.manual_seed(20261026)
         lever = TetrisStateNet(hidden_config())
         left = {key: value for key, value in control.state_dict().items()
-                if not key.startswith("occupancy_hidden.")}
+                if not key.startswith("occupancy.")}
         right = {key: value for key, value in lever.state_dict().items()
-                 if not key.startswith("occupancy_hidden.")}
+                 if not key.startswith("occupancy.")}
         self.assertEqual(set(left), set(right))
         differing = [key for key in left if not torch.equal(left[key], right[key])]
         self.assertEqual(differing, [])

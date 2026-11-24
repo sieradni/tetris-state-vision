@@ -105,10 +105,9 @@ def paired_initialization(lever_run, control_run):
     lever, control = load(lever_run), load(control_run)
 
     def shared(state):
-        # The published output layer is shared and must match; only the added hidden layer is
-        # allowed to exist in one state and not the other.
+        # The whole occupancy head is the one permitted difference; every other tensor must match.
         return {name: value for name, value in state.items()
-                if not name.startswith("occupancy_hidden.")}
+                if not name.startswith("occupancy.")}
 
     left, right = shared(lever), shared(control)
     same_keys = set(left) == set(right)

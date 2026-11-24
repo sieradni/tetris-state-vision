@@ -905,17 +905,21 @@ class TetrisStateNet(nn.Module):
         nn.init.zeros_(self.offsets.bias)
         self.sample_reader = nn.Sequential(nn.Linear(9*dimension, dimension), nn.LayerNorm(dimension))
         self.decoders = nn.ModuleList(AxialDecoder(config) for _ in range(config.blocks))
-        self.occupancy = nn.Linear(dimension, 1)
-        # Declared head-capacity lever: a hidden layer between the cell feature and the published
-        # Linear(dim, 1). The published layer is constructed first and unchanged, so it draws the
-        # control's own tensors; the hidden layer is drawn from a rewound stream, so every module
-        # after the head keeps the paired control's initialization. At head_hidden 0 no tensor,
-        # parameter or draw is added and the model is exactly the published one.
+        # Declared head-capacity lever: the published Linear(dim, 1) is replaced by a hidden layer
+        # and a new output layer. The published layer's draw is consumed first on a throwaway
+        # tensor, so the stream every later module reads is exactly the control's; the head itself
+        # is then drawn and that post-head state is restored. At head_hidden 0 no tensor, parameter
+        # or draw is added and the model is exactly the published one.
         self.occupancy_hidden = None
         if config.head_hidden:
+            discard = nn.Linear(dimension, 1)
             after_head = torch.get_rng_state()
-            self.occupancy_hidden = nn.Linear(dimension, config.head_hidden)
+            self.occupancy = nn.Sequential(nn.Linear(dimension, config.head_hidden), nn.GELU(),
+                                           nn.Linear(config.head_hidden, 1))
+            del discard
             torch.set_rng_state(after_head)
+        else:
+            self.occupancy = nn.Linear(dimension, 1)
         self.semantic = nn.Linear(dimension, 8)
         self.observability = nn.Linear(dimension, 1)
         self.registration = nn.Linear(dimension, 1)
@@ -1411,8 +1415,6 @@ class TetrisStateNet(nn.Module):
                                             self.pixel_query_edge_offsets)[0]
                     occupancy_features = occupancy_features+self.occupancy_pixel_edge(
                         edges.reshape(edges.shape[0], edges.shape[1], -1))
-            if self.occupancy_hidden is not None:
-                occupancy_features = self.occupancy_hidden(occupancy_features).gelu()
             occupancy_logits = self.occupancy(occupancy_features).reshape(batch, rows, columns)
             if self.read_calibration is not None:
                 occupancy_logits = standardise_board(occupancy_logits, self.config.visible_rows,
