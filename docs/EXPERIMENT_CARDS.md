@@ -4146,7 +4146,7 @@ and stays unedited; the expectations it declared are compared below.*
   bar. All five gates pass - `population`, `reference`, `capacity`, `bound` and the new `native` gate
   (`native_capture True/True, side 512, max input pixels 262144 <= 262144`).
 - **Capture, training and scoring all happened in v4.** The fit is `256` steps on `v4m` through
-  `--native-capture` (`786.814` s of the `1,500` priced), the profile `170.307` s, the read `51.868` s
+  `--native-capture` (`471.206` s of the `1,500` priced), the profile `170.307` s, the read `21.766` s
   on the same `15` held-out `v4b` boards, re-scoring `runs/exp026-fit` to `0.847703` on the same pass.
   V-261 is closed by this run.
 - **The declared prediction held.** Predicted `refused` at `0.55-0.80`; `0.663170` sits inside it.
@@ -4159,8 +4159,8 @@ and stays unedited; the expectations it declared are compared below.*
   v3-to-v4b transfer was the whole story; and EXP-040's "rebuilt occupancy head" reading of
   `component_capacity` (V-082) for good.
 - **Receipts.** Profile `runs/exp042-profile-r2-job.json` (`passed`, `170.307` s); fit
-  `runs/exp042-fit-r2-job.json` (`passed`, `786.814` s, checkpoint `8988686a9282`); read
-  `runs/exp042-read-r2-job.json` (`passed`, `51.868` s, head `0faa968`); aggregate
+  `runs/exp042-fit-r3-job.json` (`passed`, `471.206` s, checkpoint `8988686a9282`); read
+  `runs/exp042-read-r3-job.json` (`passed`, `21.766` s, head `0faa968`); aggregate
   `docs/evidence/exp042-v4native/result.json`; narrative `docs/EXP042_V4NATIVE.md`.
-- **Cost against the declared ceilings.** Profile `170.307` s of `420`; fit `786.814` s of `1,500`
-  (`1,600` runner); read `51.868` s. Disk inside the declared `<= 0.8` GiB.
+- **Cost against the declared ceilings.** Profile `170.307` s of `420`; fit `471.206` s of `1,500`
+  (`1,600` runner); read `21.766` s. Disk inside the declared `<= 0.8` GiB.

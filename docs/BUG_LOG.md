@@ -5202,7 +5202,7 @@ steps fixed on the card and validated on the mix. Aggregate:
   `training` and `development` at `512` (`0` over-side, `0` refusals).
 - **Fix:** `scripts/m2_stream_v4.py` floors `cell` at `10` and keeps the fit-or-refuse loop, so a client
   that still does not fit is refused rather than silently breaking its own contract.
-- **Named green run:** `runs/exp042-fit-r2-job.json` (`passed`) and the closing suite gate.
+- **Named green run:** `runs/exp042-fit-r3-job.json` (`passed`) and the closing suite gate.
 
 ## V-265 - CLOSED: the archive-wide source catalogue moved under two closed cards' pins
 
@@ -5308,8 +5308,8 @@ steps fixed on the card and validated on the mix. Aggregate:
   `112.532` s, head `3eb2328`) and `runs/exp041-fit-r3-job.json` (`passed`, `2,286.741` s, head `c08665b`).
 - **Closed by a run, not a stub (EXP-042, 2026-11-24).** `--native-capture` redraws a v4 client at
   the model side, so the prepared raster is the drawn raster - opaque and un-resized at or below `512`.
-  Named green run: `runs/exp042-fit-r2-job.json` (`passed`, `256` steps, `786.814` s, `v4m`, capacity
-  `64`, checkpoint `8988686a9282`) read by `runs/exp042-read-r2-job.json` (`passed`, `0.663170` F1,
+  Named green run: `runs/exp042-fit-r3-job.json` (`passed`, `256` steps, `471.206` s, `v4m`, capacity
+  `64`, checkpoint `8988686a9282`) read by `runs/exp042-read-r3-job.json` (`passed`, `0.663170` F1,
   `0.192667` per-cell error, all five gates green including `native`).
   `tests/test_capture_side.py::NativeCaptureTests` pins the policy and `tests/test_reader_capacity_042.py`
   pins the card and the instrument.

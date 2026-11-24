@@ -27,8 +27,8 @@ the policy so the read can check it.
 | Stage | Command shape | Receipt | Time |
 | --- | --- | --- | --- |
 | Admission profile | 2 steps, `--profile-square`, `--native-capture`, `v4m` | `runs/exp042-profile-r2-job.json` (`passed`) | `170.307` s |
-| Fit | 256 steps, capacity 64, seed `20261026`, `v4m` | `runs/exp042-fit-r2-job.json` (`passed`) | `786.814` s |
-| Read | `--trial EXP-042`, 15 held-out `v4b` boards | `runs/exp042-read-r2-job.json` (`passed`) | `51.868` s |
+| Fit | 256 steps, capacity 64, seed `20261026`, `v4m` | `runs/exp042-fit-r3-job.json` (`passed`) | `471.206` s |
+| Read | `--trial EXP-042`, 15 held-out `v4b` boards | `runs/exp042-read-r3-job.json` (`passed`) | `21.766` s |
 
 The fit drew at most `262,144` input pixels (exactly `512 x 512`), the checkpoint is
 `8988686a9282…`, and the read re-scored `runs/exp026-fit` to `0.847703` on the same pass as the
