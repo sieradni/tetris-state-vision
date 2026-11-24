@@ -276,5 +276,25 @@
   "tp": 471
  },
  "trial": "EXP-040",
- "verification": {}
+ "verification": {
+  "corpus": {
+   "cases": 1728,
+   "committed_copy": "docs/evidence/exp040-occupancy/exp040-corpus-r4-job.json",
+   "defects": 0,
+   "elapsed_seconds": 566.203,
+   "exit_code": 0,
+   "path": "runs/exp040-corpus-r4-job.json",
+   "status": "passed",
+   "verdict": "corpus-valid"
+  },
+  "gates_head": "1d36116",
+  "suite": {
+   "committed_copy": "docs/evidence/exp040-occupancy/exp040-suite-r2-job.json",
+   "elapsed_seconds": 506.567,
+   "exit_code": 0,
+   "path": "runs/exp040-suite-r2-job.json",
+   "status": "passed",
+   "tests": 2969
+  }
+ }
 }

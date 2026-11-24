@@ -53,6 +53,14 @@ Two of them are hygiene rather than enforcement, and are labelled so:
   an idle re-run says otherwise, and never widen a wall cap to make a loaded host pass.
 - **Retained artifacts.** A per-card budget for what a run keeps, not a job memory limit.
 
+**The full suite runs at the default `--threads 1`.** Five test modules assert the bounded pre-import
+CPU policy (`OMP_NUM_THREADS == "1"`) at import and raise without it, so a `--threads 2` run cannot
+collect them: the first EXP-040 gate attempt reported five loader errors and exit `1` in `825.091` s
+(`runs/exp040-suite-r1-job.json`), while the same suite at `--threads 1` passed `2,969` tests in
+`499.360` s (`runs/exp040-suite-r2-job.json`). `--threads N` is a declaration for harness runs whose
+CPU pools are the thing under test; the suite's own collectors enforce the single-thread assumption.
+Gate wall time is host evidence, not a property of the tree: the same suite read `820.051` s at
+EXP-039 while a neighbouring benchmark held the host and `506.567` s at EXP-040 on an idle one.
 One sizing rule follows from the limits rather than adding to them: **an accelerator job's ceiling
 must cover the CUDA context**, which the job object charges before the first training step. A
 2-step EXP-001 smoke peaked at `2,150,248,448` bytes of commit under a `2 GiB` ceiling and died as

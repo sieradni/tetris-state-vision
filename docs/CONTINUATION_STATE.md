@@ -1,14 +1,13 @@
 # Contributor handoff - 2026-11-21
 
-**Verification of the EXP-040 head (2026-11-24).** Both gates are admitted from the same clean tree
-at the EXP-040 head, after the instrument, its card, its aggregate, its receipts and its documents.
+**Verification of the EXP-040 head (2026-11-23).** Both gates are admitted from the same clean tree
+at `1d36116`, after the instrument, its card, its aggregate, its receipts and its documents.
 
-- **Full suite:** re-issued at this head after a `--threads 2` attempt could five modules that assert
-  the bounded pre-import CPU policy; the closing writer fills the count, wall time and head from the
-  receipt.
-  **Gate receipt:** `runs/exp040-suite-r2-job.json`
-- **Corpus gate:** same head as the suite.
-  **Gate receipt:** `runs/exp040-corpus-r4-job.json`
+- **Full suite:** `2,969` tests `OK` (`506.567` s job), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp040-suite-r2-job.json` at `1d36116`
+- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
+  (`566.203` s), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp040-corpus-r4-job.json` at `1d36116`
 
 **Verification of the EXP-039 head (2026-11-23).** Both gates are admitted from the same clean tree
 at `946277a`, after the instrument, its card, its aggregate, its receipts and its documents.
