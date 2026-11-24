@@ -232,3 +232,8 @@ to transfers its fit population's error *scale*, not its signal.
    green. The space move was worth `+0.023761`, not the `0.223228` gap: the shortfall is the head and
    the budget, so the next object is a declared trunk-width lever, scored against `0.862637` on the
    same fifteen boards, and the native capture policy is now the standing v4 training recipe.
+   **EXP-043 then ran that lever and rejected it:** at a matched fresh start the `240` decision path
+   read `0.683138` against the `192` control's `0.663170`, a paired `+0.019968` that is below this
+   programme's own `0.020` claim floor and `-0.179499` short of `0.862637`. The declared branch's
+   next object is a longer v4-native schedule at both widths (1,024 steps, two arms) as a new card;
+   do not add a third width or re-run this pair for a better seed.

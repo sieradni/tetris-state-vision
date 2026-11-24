@@ -210,7 +210,10 @@ Retired as *research directions* (their receipts remain evidence):
   redraws each v4 client at the model side, and a `256`-step `v4m` fit read `0.663170` in the space it
   was trained in, `+0.023761` over the v3 arm with all five gates green. The confound was real and small;
   the shortfall is the head and the budget. The native path is now the standing v4 training recipe, and
-  the next object is a declared trunk-width lever.
+  the next object is a declared trunk-width lever. EXP-043 ran it and rejected it: `240` read
+  `0.683138` against `192`'s `0.663170`, a paired `+0.019968` that is below the `0.020` claim floor
+  and `-0.179499` short of `0.862637`, with every gate green on both arms. The declared branch's next
+  object is a longer v4-native schedule at both widths; no third width and no seed-hunting.
 - **structured decoding (EXP-035) and the coverage/abstention product (EXP-036), as measured nulls at
   the standing read.** Structure over the reader's own probabilities gained `0` exact boards in every
   arm and cost F1 at both real lattices (`0.847703 -> 0.837730` at the stage's, `0.898894 -> 0.894654`
