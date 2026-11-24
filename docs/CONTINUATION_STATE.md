@@ -4,7 +4,7 @@
 at `PENDING`, after the instrument, its card, its aggregate, its receipts and its documents.
 
 - **Full suite:** `PENDING` tests `OK` (`PENDING` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp041-suite-r2-job.json` at `PENDING`
+  `git_dirty: false`. **Gate receipt:** `runs/exp041-suite-r3-job.json` at `PENDING`
 - **Corpus gate:** `corpus-valid` (`PENDING` s), exit `0`, `git_dirty: false`.
   **Gate receipt:** `runs/exp041-corpus-r1-job.json` at `PENDING`
 
