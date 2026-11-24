@@ -4082,5 +4082,55 @@ stays unedited; the expectations it declared are compared below.*
   (`3,400` runner); read `59.340` s. Disk `0.788` GiB of the declared `<= 1.5` (one checkpoint, its
   snapshots and the journals).
 
+## EXP-042 - the capacity lever in its own space: does v4-native capture lift the arm?
 
+Status: **pre-registered before any EXP-042 profile, fit or receipt exists.** EXP-041 refused the
+capacity lever with the v3-to-v4b space change declared as an inseparable part of the result (V-261).
+This card removes that confound and spends a pilot budget on the question it leaves open: with the
+pixels drawn natively in the scored space, does the lever read at the head it replaces?
 
+- **Claim under test.** A `component_capacity 64` fit trained on the v4 stream (`v4m`) through the
+  native-capture path replaces the occupancy read iff its `0.0`-crossing F1 reaches `0.862637`
+  (AGENTS clause 5, the head it replaces); it makes a claim iff it reaches `0.867703` (the bar).
+  The two numbers are reported separately and never merged.
+- **Mechanism, measured not assumed.** V-261 is closed by `--native-capture`: a v4 client whose saved
+  capture exceeds the model side is drawn again with its playfield cell and its capture side scaled
+  together, so the prepared pixels are the drawn pixels (no preparation resize) and every pixel is
+  opaque (`valid` all true inside the raster), which is what `targets_for` requires for component
+  targets. The policy is refused outside the v4 corpora, recorded in the recovery contract as
+  `native_capture`, compared by the resource admission, and its per-case record names the redraw
+  (`source_capture`, `source_cell`, `cell`, `attempts`, `image_size`). It changes no v3 pixel.
+- **Pre-run arithmetic, stated before execution.** The v3 arm read `0.639409` at `0.211667` per-cell
+  error (`-0.223228` to the replacement bar); its errors ran through every confidence band, which is
+  the cross-space signature this card removes. The lever itself is unchanged - the same twelve M3
+  queue/hold decoders beside the unchanged `Linear(dim, 1)` occupancy head - and the head it must
+  beat is `0.862637`. Predicted `refused` at `0.55-0.80`: the space moves the arm by a large amount,
+  but not by the `0.22` the v3 arm lost, and no capacity arm has yet moved the occupancy ordering.
+  **Any F1 above `0.918894`** is refused as instrument error: it is the best number this checkpoint
+  family has produced at any lattice.
+- **Exactness arithmetic.** The release gate needs `0.026%` per-cell error; the card reports the
+  per-cell error at `0.0` beside `(1 - error)**200`, so no exact-board claim follows from one board.
+- **Population:** Fit: the `v4m` training mix, `36` boards, `256` steps, seed `20261026`, fresh start
+  (the M3 chain is a v3-space artifact and inheriting it would reintroduce the confound), no early
+  stop. Scored: the same `15` held-out `v4b` boards EXP-040 and EXP-041 read, disjoint from the fit
+  split. Nothing is fitted on the scored boards. The read re-scores `runs/exp026-fit` through the same
+  code path and must reproduce `0.847703` to `1e-9`, or the instrument is invalid.
+- Kill: `claimed` iff F1 at `0.0` >= `0.867703`; `replaced` iff >= `0.862637`; otherwise `refused`.
+  Any gate failure yields `refused`. A best threshold chosen with the labels is reported only as a
+  bound and is never the verdict.
+- **Admission:** a two-step `--profile-square` run of the exact fit configuration with
+  `--native-capture --corpus v4m --capture-max-side 512`, then the fit with `--admission` naming it.
+  The profile is refused if corpus, curriculum, capture policy, config or thread policy differs.
+- **Cost:** profile `<= 420` s declared (about `60` s expected); fit `256` steps at `<= 1,500` s
+  internal (`1,600` s runner), predicted about `600` s from the measured `2.29` s/step of the M3 arms
+  at `512`; read about `60` s. **Disk:** `<= 0.8` GiB - one checkpoint, snapshots at the declared
+  interval, one summary and its journals.
+
+The seven DIRECTION section 2 answers: **mechanism** - the v4-native capture policy plus the M3
+component decoders at capacity `64`; **information** - the v4 synthetic stream, no new input;
+**generalization** - trained on the mix, scored on the held-out client split, both in v4;
+**population** - `36` fit boards, `15` scored boards, disjoint; **kill criterion** - numeric above
+(`0.862637` / `0.867703`); **cost** - `1,500` s declared, about `600` s expected, `<= 0.8` GiB;
+**learning-path check** - it adds parameters and a fit, so it is its own card, and the capture policy
+is a declared pixel recipe rather than a hand-designed statistic: it decides where pixels are drawn,
+never which cell is occupied.

@@ -67,6 +67,7 @@ def plan():
                  "instrument_ceiling": DECLARED["instrument_ceiling"]},
         "capacity": DECLARED["component_capacity"], "budgets": read.TRIALS[TRIAL]["budgets"],
         "verdicts": ["claimed", "replaced", "refused"],
+        "declared": DECLARED,
         "reference_run": DECLARED["reference_run"],
     }
 
@@ -108,12 +109,22 @@ def arms(records, bound_threshold):
 
 
 def main(argv=None):
+    global TRIAL, DECLARED, JOURNAL
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--plan", action="store_true")
-    parser.add_argument("--run", default=DECLARED["source_run"])
-    parser.add_argument("--reference", default=DECLARED["reference_run"])
-    parser.add_argument("--output", default=str(JOURNAL))
+    parser.add_argument("--trial", default=TRIAL,
+                        choices=tuple(sorted(name for name, entry in read.TRIALS.items()
+                                             if "capacity" in entry)))
+    parser.add_argument("--run", default=None)
+    parser.add_argument("--reference", default=None)
+    parser.add_argument("--output", default=None)
     args = parser.parse_args(argv)
+    TRIAL = args.trial
+    DECLARED = read.TRIALS[TRIAL]["capacity"]
+    JOURNAL = ROOT/DECLARED["journal"]
+    args.run = args.run or DECLARED["source_run"]
+    args.reference = args.reference or DECLARED["reference_run"]
+    args.output = args.output or str(JOURNAL)
     if args.plan:
         print(json.dumps(plan(), indent=2, sort_keys=True))
         return 0
@@ -153,13 +164,24 @@ def main(argv=None):
                                 f"{DECLARED['reference_f1']}"},
         "capacity": {"passed": config.get("component_capacity") == DECLARED["component_capacity"]
                      and identity.get("steps") == read.TRIALS[TRIAL]["steps"]
-                     and arguments.get("seed") == DECLARED["seed"],
+                     and arguments.get("seed") == DECLARED["seed"]
+                     and (arguments.get("corpus") or "v3") == DECLARED["corpus"],
                      "detail": f"capacity {config.get('component_capacity')}, steps {identity.get('steps')}, "
                                f"seed {arguments.get('seed')}, corpus {arguments.get('corpus') or 'v3 (default)'}"},
         "bound": {"passed": best["f1"] is not None and best["f1"] <= DECLARED["instrument_ceiling"],
                   "detail": f"bound {best['f1']} against the declared instrument ceiling "
                             f"{DECLARED['instrument_ceiling']}"},
     }
+    if DECLARED.get("native_capture"):
+        recovery = summary.get("recovery_contract") or {}
+        side = DECLARED["capture_max_side"]
+        seen = summary.get("max_input_pixels_seen")
+        gates["native"] = {
+            "passed": (bool(arguments.get("native_capture")) and bool(recovery.get("native_capture"))
+                       and arguments.get("capture_max_side") == side and isinstance(seen, int)
+                       and 0 < seen <= side**2),
+            "detail": (f"native_capture {arguments.get('native_capture')}/{recovery.get('native_capture')}, "
+                       f"side {arguments.get('capture_max_side')}, max input pixels {seen} <= {side**2}")}
     if not all(gate["passed"] for gate in gates.values()):
         decision = {"verdict": "refused", "reasons": [name for name, gate in gates.items()
                                                      if not gate["passed"]],
@@ -177,7 +199,8 @@ def main(argv=None):
         "head": {"module": "occupancy", "form": "Linear(dim, 1) over the axial decoder",
                  "component_capacity": config.get("component_capacity"),
                  "beside": ["semantic", "observability", "components"],
-                 "fit": "joint with the trunk and the component decoders, 1,024 steps on the training mix"},
+                 "fit": (f"joint with the trunk and the component decoders, {read.TRIALS[TRIAL]['steps']} "
+                         f"steps on the {DECLARED['corpus']} training mix")},
         "bars": {"replacement": DECLARED["replacement_bar"], "claim": DECLARED["claim_bar"],
                  "instrument_ceiling": DECLARED["instrument_ceiling"]},
         "arms": measured,

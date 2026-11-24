@@ -1151,6 +1151,35 @@ TRIALS["EXP-035"] = {
     },
 }
 
+TRIALS["EXP-042"] = {
+    "steps": 256, "fit_internal_wall": 1500, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "capacity",
+    "capacity": {
+        "source_run": "runs/exp042-fit",
+        "reference_run": "runs/exp026-fit",
+        "reference_f1": 0.847703,
+        "replacement_bar": 0.862637, "claim_bar": 0.867703,
+        "instrument_ceiling": 0.918894,
+        "component_capacity": 64, "corpus": "v4m", "curriculum": "stream-v1",
+        "native_capture": True, "capture_max_side": 512,
+        "init_weights_from": None, "base_weights_sha256": None, "base_steps": 0,
+        "claim": ("with the v4-native capture path, a component-capacity fit trained in the scored "
+                  "space replaces the occupancy read iff its 0.0-crossing F1 reaches 0.862637, the head "
+                  "it replaces, and claims only at 0.867703"),
+        "null_hypothesis": ("the capacity lever's shortfall was the v3-to-v4b space change, so a "
+                            "v4-native fit at the same budget reaches the replacement bar"),
+        "refutation": ("an F1 below 0.862637 refuses the lever in its own space too, and the next object "
+                       "is a declared trunk-width lever or a longer v4-native schedule, not another "
+                       "space transfer"),
+        "seed": 20261026, "journal": "runs/exp042-read.json",
+    },
+    "budgets": {
+        "profile": {"memory_mib": 4096, "wall_seconds": 420, "work_items": 2, "threads": 1},
+        "fit": {"memory_mib": 4096, "wall_seconds": 1600, "work_items": 256, "threads": 1},
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 30, "threads": 1},
+    },
+}
+
 TRIALS["EXP-041"] = {
     "steps": 1024, "fit_internal_wall": 3200, "cell_floor_px": READ_CELL_FLOOR_PX,
     "verdict_rule": "capacity",
