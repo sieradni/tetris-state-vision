@@ -24,6 +24,7 @@ the drift; this does not.
 import json
 import re
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -257,6 +258,77 @@ def collect(root=ROOT, cards=None):
                    card_section(text, trial), CARD_ALLOWANCES.get(trial), bug_log)
         block["registration"] = registered
     return experiments
+
+
+def arm_receipts(body):
+    """Every run an aggregate cites for an arm, whatever shape its `arms` block takes."""
+    found = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == "receipt" and isinstance(value, str):
+                    found.append(value)
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(body.get("arms") or {})
+    return found
+
+
+def check_arm_receipts(body, aggregate, root=ROOT):
+    """Refuse an arm whose citation is missing, failed, dirty or unanchored.
+
+    A clean aggregate can still name the wrong run: EXP-045 first cited the receipt of a re-issued
+    attempt that had failed, because the arm's path was typed rather than derived from the job the
+    numbers came from.  The group rule above never saw it - `receipts` held the passing run - so an
+    arm's own citation is checked here.
+    """
+    seen = 0
+    for path in arm_receipts(body):
+        receipt_path = Path(root)/path
+        if not path.startswith("runs/") or not receipt_path.is_file():
+            raise EvidenceViolation(f"{aggregate}: arm receipt {path} is not a run under runs/")
+        data = load_receipt(receipt_path)
+        seen += 1
+        if "job_name" not in data and "supervisor_pid" not in data:
+            continue  # a harness receipt proves its run through its tree block
+        if data.get("status") != "passed" or data.get("exit_code") != 0:
+            raise EvidenceViolation(
+                f"{aggregate}: arm receipt {path} is {data.get('status')}, exit {data.get('exit_code')}")
+        if data.get("git_dirty") is not False or not data.get("git_head"):
+            raise EvidenceViolation(
+                f"{aggregate}: arm receipt {path} is not anchored to a clean head")
+    return seen
+
+
+class ArmReceiptTests(unittest.TestCase):
+    """An arm's cited receipt must be the run behind the number, and that run must have passed."""
+
+    def test_every_aggregate_cites_passing_arm_receipts(self):
+        cited = 0
+        for aggregate in sorted((ROOT/"docs"/"evidence").glob("*/result.json")):
+            cited += check_arm_receipts(load_receipt(aggregate), aggregate.relative_to(ROOT))
+        self.assertGreater(cited, 0, "no arm receipt was checked")
+
+    def test_a_failed_arm_receipt_is_refused(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            runs = Path(scratch)/"runs"
+            runs.mkdir()
+            (runs/"failed.json").write_text(json.dumps(
+                {"status": "failed", "exit_code": 1, "git_dirty": False,
+                 "git_head": "0"*40, "job_name": "Local\\fixture"}), encoding="utf-8")
+            body = {"arms": {"lever": {"receipt": "runs/failed.json"}}}
+            with self.assertRaises(EvidenceViolation):
+                check_arm_receipts(body, "fixture", Path(scratch))
+
+    def test_a_missing_arm_receipt_is_refused(self):
+        body = {"arms": {"lever": {"receipt": "runs/absent.json"}}}
+        with self.assertRaises(EvidenceViolation):
+            check_arm_receipts(body, "fixture")
 
 
 class EvidenceContractTests(unittest.TestCase):

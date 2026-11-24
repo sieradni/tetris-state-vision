@@ -16,7 +16,7 @@
    "exact_boards": 0,
    "f1": 0.675567,
    "read": "runs/exp045-read.json",
-   "receipt": "runs/exp045-read-job.json"
+   "receipt": "runs/exp045-read-r3-job.json"
   }
  },
  "boards": {
@@ -262,7 +262,6 @@
  "question": "at the measured 240/1,024 baseline, is the checkpoint's own learned lattice a better canonicalizer than the deterministic stage's anchors, and does either reach 0.862637 on the fifteen held-out boards?",
  "receipts": {
   "control_read": "runs/exp044-read-d240-job.json",
-  "corpus": "runs/exp042-corpus-r9-job.json",
   "fit": "runs/exp044-d240-fit-job.json",
   "lever_read": "runs/exp045-read-r3-job.json"
  },
@@ -276,8 +275,5 @@
  "steps": 1024,
  "trial": "EXP-045",
  "variable": "canonicalizer",
- "verification": {
-  "git_dirty": false,
-  "head": "d600529"
- }
+ "verification": {}
 }
