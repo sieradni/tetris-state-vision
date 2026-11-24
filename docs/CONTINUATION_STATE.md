@@ -4,10 +4,13 @@
 at `81b1144`, after the instrument, its card, its aggregate, its receipts and its documents.
 
 - **Full suite:** `2,995` tests `OK` (`382.767` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp041-suite-r3-job.json` at `81b1144`
+  `git_dirty: false`. `runs/exp041-suite-r3-job.json` at `81b1144`
 - **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
   (`510.45` s), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp041-corpus-r2-job.json` at `81b1144`
+  `runs/exp041-corpus-r2-job.json` at `81b1144`
+
+Both are historical: EXP-042 moved `scripts/` (the v4-native capture path), so the gates are
+re-issued at the EXP-042 head above.
 
 **Verification of the EXP-040 head (2026-11-23).** Both gates are admitted from the same clean tree
 at `1d36116`, after the instrument, its card, its aggregate, its receipts and its documents.
