@@ -4228,3 +4228,47 @@ body above is the pre-registration and stays unedited.*
 - **Receipts.** `runs/exp043-read-base-job.json`, `runs/exp043-read-d240-job.json`, the four
   profile/fit receipts, aggregate `docs/evidence/exp043-trunkwidth/result.json`, narrative
   `docs/EXP043_WIDTH.md`.
+
+## EXP-044 - the longer v4-native schedule at both trunk widths
+
+- Trial: EXP-044. **One variable:** `--trunk-dimension` (`192` control, `240` lever). Every other
+  argument is identical to EXP-043's arms except the budget, which EXP-043's declared branch priced.
+- Question: was EXP-043's `+0.019968` a budget artifact rather than a real null? At `1,024` steps
+  in the v4-native space, do the two widths separate by more than the `0.020` claim floor, and does
+  either reach `0.862637` on the same `15` held-out boards?
+- Hypothesis (declared before any receipt): the width gap at `256` steps was budget-limited, so at
+  `1,024` steps the lever clears the `0.020` F1 claim floor over the control while both arms may still
+  sit below the replacement bar.
+- Null hypothesis: the gap stays below `0.020` and the lever stays below `0.862637`, so width does
+  not separate at any budget this programme can price.
+- Prediction: both arms `refused`; control F1 in `0.68-0.76`; lever F1 in `0.70-0.78`; paired
+  `lever - control` in `+0.005` to `+0.040`; positive on at least `9` of `15` boards; the lever below
+  `0.862637`.
+- Population: the same `15` held-out `v4b` boards EXP-042/EXP-043 read, enumerated by
+  `reader_trial_read.heldout_population`; training is `v4m`, disjoint from them.
+- Candidate values: exactly `192` and `240`; no third width, no seed change, no tuning after the
+  numbers. `240` is the declared wider identity (`TetrisStateNet-M3-W48x96x192x256-D240`).
+- Admission: each arm must pass its own 2-step square profile with `--native-capture` at side
+  `512`; the read's `width` gate must see `config.dimension == arm`, `arguments.trunk_dimension ==
+  arm`, the matching architecture name, seed `20261026`, corpus `v4m` and `steps == 1024`.
+- Kill: a read below `0.862637` refuses the lever; a paired delta below the `0.020` F1 floor is
+  reported as "width does not separate at this budget" and retires the rung; identical per-board F1 on
+  all `15` boards is `inactive`. No re-run for a better seed.
+- Decision rule (fixed now): the lever is **accepted** iff its `0.0`-crossing F1 reaches
+  `0.862637` (replacement) or `0.867703` (claim). Separately, the width signal is **`above_floor`**
+  iff `lever - control >= 0.020`. A read that misses the bar is `rejected` regardless of the signal.
+- Cheapest instrument: the two `1,024`-step fits and their reads; no third arm, no sweep.
+- Cost: profile `<= 420` s each; fit `<= 2,800` s internal (`3,200` s runner) each; read `<= 900` s
+  each; runner ceiling `4,096` MiB; `--threads 1`; one heavy job at a time. Priced from EXP-043's
+  measured `1.836` s/step (`192`) and `2.164` s/step (`240`), i.e. `~1,880` s and `~2,216` s.
+- Disk: `<= 0.8` GiB for the two arms together (three snapshots, no optimizer state).
+- **Receipts:** profiles `runs/exp044-base-profile-job.json`, `runs/exp044-d240-profile-job.json`; fits
+  `runs/exp044-base-fit-job.json`, `runs/exp044-d240-fit-job.json`; reads
+  `runs/exp044-read-base.json`, `runs/exp044-read-d240.json`; aggregate
+  `docs/evidence/exp044-trunkwidth-longer/result.json`.
+- Seven answers. **mechanism** more decision-path capacity at the `Linear(dimension, 1)` head,
+  given enough optimisation to use it; **information** none added (same pixels, labels, widths); 
+  **generalization** the deciding population is the held-out client split, not the training mix;
+  **population** `15` held-out boards; **kill criterion** the numeric rule above; **cost** priced
+  above; **learning-path check** it is the exact object EXP-043's declared branch named, at the same
+  two widths.

@@ -29,7 +29,7 @@ DECLARED = read.TRIALS[TRIAL]["capacity"]
 JOURNAL = ROOT/DECLARED["journal"]
 
 
-def width_gate(declared, arm, config, arguments, architecture, steps):
+def width_gate(declared, arm, config, arguments, architecture, steps, expected_steps=None):
     """The declared width identity: the knob, its derived name, and the arm's own contract.
 
     A widened configuration cannot be reported under the published name, and the control cannot be
@@ -41,7 +41,8 @@ def width_gate(declared, arm, config, arguments, architecture, steps):
     seen = arguments.get("trunk_dimension", 192)
     passed = (config.get("dimension") == arm and seen == arm
               and architecture == expected
-              and steps == read.TRIALS[TRIAL]["steps"]
+              and steps == (expected_steps if expected_steps is not None
+                            else read.TRIALS[TRIAL]["steps"])
               and arguments.get("seed") == declared["seed"]
               and (arguments.get("corpus") or "v3") == declared["corpus"])
     return {"passed": bool(passed),

@@ -12,9 +12,8 @@ import exp042_close as close  # noqa: E402
 class RegistryTests(unittest.TestCase):
     def test_every_trial_names_its_own_header_aggregate_and_suite(self):
         headers = {spec["header"] for spec in close.TRIALS.values()}
-        suites = {spec["suite_glob"] for spec in close.TRIALS.values()}
         self.assertEqual(len(headers), len(close.TRIALS))
-        self.assertEqual(len(suites), len(close.TRIALS))
+        self.assertEqual({spec["suite_glob"] for spec in close.TRIALS.values()}, {close.SUITE_GLOB})
         aggregates = {spec["aggregate"] for spec in close.TRIALS.values()}
         self.assertEqual(len(aggregates), len(close.TRIALS))
         for trial, spec in close.TRIALS.items():
@@ -27,9 +26,11 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(close.TRIALS["EXP-043"]["corpus_glob"],
                          close.TRIALS["EXP-042"]["corpus_glob"])
 
-    def test_the_trials_declare_distinct_suites(self):
-        self.assertNotEqual(close.TRIALS["EXP-042"]["suite_glob"],
-                            close.TRIALS["EXP-043"]["suite_glob"])
+    def test_the_suite_is_repo_wide_and_shared(self):
+        # The suite proves the repository, not one trial: every block cites the same run at one head.
+        globs = {spec["suite_glob"] for spec in close.TRIALS.values()}
+        self.assertEqual(globs, {close.SUITE_GLOB})
+        self.assertEqual(close.SUITE_GLOB, "runs/exp044-suite-r*-job.json")
 
 
 class BlockTests(unittest.TestCase):

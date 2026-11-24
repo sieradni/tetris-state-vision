@@ -1213,6 +1213,39 @@ TRIALS["EXP-043"] = {
 }
 
 
+TRIALS["EXP-044"] = {
+    "steps": 1024, "fit_internal_wall": 2800, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "width",
+    "width": {
+        "variable": "trunk_dimension",
+        "values": [192, 240], "control": 192, "lever": 240,
+        "arms": {"192": "runs/exp044-base", "240": "runs/exp044-d240"},
+        "reference_run": "runs/exp026-fit", "reference_f1": 0.847703,
+        "replacement_bar": 0.862637, "claim_bar": 0.867703,
+        "instrument_ceiling": 0.918894,
+        "corpus": "v4m", "curriculum": "stream-v1",
+        "native_capture": True, "capture_max_side": 512,
+        "init_weights_from": None, "base_weights_sha256": None, "base_steps": 0,
+        "width_floor": 0.020,
+        "predicted": {"verdict": "refused", "range": [0.70, 0.78], "control_range": [0.68, 0.76],
+                      "delta": [0.005, 0.040], "positive_boards": 9},
+        "claim": ("the wider decision path separates from the control by more than the 0.020 F1 "
+                  "claim floor once the budget stops being the binding term"),
+        "null_hypothesis": ("the width gap stays below 0.020 and the lever stays below 0.862637, so "
+                            "width does not separate at any budget this programme can price"),
+        "refutation": ("a delta below 0.020 at 1,024 steps retires the width rung; a lever at or above "
+                       "0.862637 replaces the head it was tested against"),
+        "seed": 20261026,
+        "journal": {"192": "runs/exp044-read-base.json", "240": "runs/exp044-read-d240.json"},
+    },
+    "budgets": {
+        "profile": {"memory_mib": 4096, "wall_seconds": 420, "work_items": 2, "threads": 1},
+        "fit": {"memory_mib": 4096, "wall_seconds": 3200, "work_items": 1024, "threads": 1},
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 30, "threads": 1},
+    },
+}
+
+
 TRIALS["EXP-041"] = {
     "steps": 1024, "fit_internal_wall": 3200, "cell_floor_px": READ_CELL_FLOOR_PX,
     "verdict_rule": "capacity",

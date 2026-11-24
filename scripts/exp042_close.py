@@ -36,18 +36,29 @@ STATE = ROOT / "docs" / "CONTINUATION_STATE.md"
 
 # One entry per trial whose closing evidence this tool writes. `corpus_glob` is shared because the
 # corpus gate is a property of the corpus, not of the trial: EXP-043 cites the same admitted run.
+# The suite is a property of the repository, not of a trial: one run closes every open trial, and
+# every block cites the same receipt at the same head.
+SUITE_GLOB = "runs/exp044-suite-r*-job.json"
+
 TRIALS = {
     "EXP-042": {
         "header": "**Verification of the EXP-042 head",
         "aggregate": "docs/evidence/exp042-v4native/result.json",
-        "suite_glob": "runs/exp042-suite-r*-job.json",
+        "suite_glob": SUITE_GLOB,
         "corpus_glob": "runs/exp042-corpus-r*-job.json",
         "embargo": "2026-11-24",
     },
     "EXP-043": {
         "header": "**Verification of the EXP-043 head",
         "aggregate": "docs/evidence/exp043-trunkwidth/result.json",
-        "suite_glob": "runs/exp043-suite-r*-job.json",
+        "suite_glob": SUITE_GLOB,
+        "corpus_glob": "runs/exp042-corpus-r*-job.json",
+        "embargo": "2026-11-24",
+    },
+    "EXP-044": {
+        "header": "**Verification of the EXP-044 head",
+        "aggregate": "docs/evidence/exp044-trunkwidth-longer/result.json",
+        "suite_glob": SUITE_GLOB,
         "corpus_glob": "runs/exp042-corpus-r*-job.json",
         "embargo": "2026-11-24",
     },
