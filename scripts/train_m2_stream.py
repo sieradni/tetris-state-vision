@@ -252,6 +252,11 @@ def arguments(argv=None):
                         help="v3 streams played boards through the client zoo; v2 is the retired authored "
                              "sampler; v4 is the screenshot-first baseline space and v4b the admitted "
                              "population of EXP-015 (EXP-018 trains on it)")
+    parser.add_argument("--native-capture", action="store_true",
+                        help="draw every v4 client natively at --capture-max-side instead of "
+                             "preparing a resize: the saved capture and the playfield cell are "
+                             "scaled together, so the prepared pixels are the drawn pixels. "
+                             "Required for component_capacity > 0 on a v4 corpus (V-261)")
     parser.add_argument("--capture-max-side", type=int, default=512,
                         help="model capture side;512 reproduces the published representation")
     parser.add_argument("--trunk-dimension", type=int, default=192,
@@ -282,6 +287,8 @@ def arguments(argv=None):
         parser.error("steps 1..4096 and finite nonnegative seed required")
     if args.component_capacity != 0 and not 10 <= args.component_capacity <= 64:
         parser.error("joint stream component capacity must be10..64 to cover the renderer's10 slots;0 keeps M2")
+    if args.native_capture and args.corpus not in ("v4", "v4b", "v4a", "v4r", "v4m"):
+        raise SystemExit("--native-capture is a v4 corpus policy")
     if not 64 <= args.capture_max_side <= 1536:
         parser.error("capture side64..1536 required")
     if args.component_identity_factor != 1 and not args.component_capacity:
@@ -652,7 +659,11 @@ def validate_admission(summary, job, *, catalogue, model, config, ceiling, devel
                    occupancy_normalise=0, occupancy_margin_hinge=0, occupancy_anchor=0,
                    occupancy_quantile_anchor=0, occupancy_dense_hinge=0, occupancy_midpoint=0,
                    occupancy_centre=0, occupancy_stack_monotone=0, occupancy_crossing_threshold=0,
-                   occupancy_skyline_recovery=0, occupancy_tap_span=0, corpus="v3"):
+                   occupancy_skyline_recovery=0, occupancy_tap_span=0, corpus="v3",
+                   native_capture=False):
+    if (type(native_capture) is not bool or
+            bool(summary.get("arguments", {}).get("native_capture", False)) != native_capture):
+        raise ValueError("capture policy differs from resource admission")
     if (type(corpus) is not str or corpus not in ("v3", "v2", "v4", "v4b", "v4a", "v4r", "v4m") or
             summary.get("arguments", {}).get("corpus", "v3") != corpus or
             summary.get("recovery_contract", {}).get("corpus", "v3") != corpus):
@@ -1064,7 +1075,7 @@ def main(argv=None, *, _archive=None, _started=None):
         validate_admission(json.loads((admit/"summary.json").read_text()),
                            json.loads((admit.parent/(admit.name+"-job.json")).read_text()),
                            catalogue=archive["catalogue_sha256"], model=args.model, config=config_json,
-                           ceiling=ceiling, development_groups=args.development_groups, supervisor_sha=supervisor_sha, curriculum=args.curriculum, corpus=args.corpus,
+                           ceiling=ceiling, development_groups=args.development_groups, supervisor_sha=supervisor_sha, curriculum=args.curriculum, corpus=args.corpus, native_capture=args.native_capture,
                            type_head_rate_factor=args.type_head_rate_factor, identity_factor=args.component_identity_factor,
                            endpoint_term=args.component_endpoint_term, occupancy_factor=args.occupancy_factor,
                            positive_weight=args.occupancy_positive_weight, box_extent_weight=args.box_extent_weight,
@@ -1191,7 +1202,8 @@ def main(argv=None, *, _archive=None, _started=None):
     def sample(group, view, split, *, profile_square=False):
         return sample_for(group, view, split, args.seed, profile_square=profile_square,
                           curriculum=args.curriculum, component_capacity=args.component_capacity,
-                          max_side=args.capture_max_side, corpus=args.corpus)
+                          max_side=args.capture_max_side, corpus=args.corpus,
+                          native_capture=args.native_capture)
 
     def prepare(case, *, evaluation=False):
         nonlocal maximum_pixels
@@ -1296,6 +1308,7 @@ occupancy_mass=args.occupancy_mass)
     recovery_contract["input_policy"] = "M3-final-capture-v1" if args.component_capacity else "M2-prepared-resize-v1"
     recovery_contract["curriculum"] = args.curriculum
     recovery_contract["corpus"] = args.corpus
+    recovery_contract["native_capture"] = args.native_capture
     recovery_contract["type_head_rate_factor"] = args.type_head_rate_factor
     recovery_contract["component_identity_factor"] = args.component_identity_factor
     recovery_contract["component_identity_readout"] = args.component_identity_readout
@@ -1392,7 +1405,8 @@ occupancy_mass=args.occupancy_mass)
             def recipe_for(image, index, view):
                 return training_case(image, args.seed, curriculum=args.curriculum,
                                      component_capacity=args.component_capacity,
-                                     corpus=args.corpus).record
+                                     corpus=args.corpus,
+                                     native_capture=args.native_capture).record
 
             def loss_for(recipe):
                 case = replay_case(recipe, split="training", curriculum=args.curriculum,
@@ -1465,7 +1479,7 @@ occupancy_mass=args.occupancy_mass)
                 break
             # Both characterization steps must use the maximum shape. Step two
             # includes Adam's moment tensors, allocated lazily by the first step.
-            case = training_case(step, args.seed, curriculum=args.curriculum, component_capacity=args.component_capacity, profile_square=args.profile_square, corpus=args.corpus)
+            case = training_case(step, args.seed, curriculum=args.curriculum, component_capacity=args.component_capacity, profile_square=args.profile_square, corpus=args.corpus, native_capture=args.native_capture)
             prepared, target = prepare(case)
             model.train()
             optimizer.zero_grad(set_to_none=True)

@@ -190,7 +190,8 @@ def _effect_variant(client, group_index, view, split, space="v4"):
 
 def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, space="v4",
                    profile_square=False, square_side=512, ink_pool=None,
-                   keep_client_ink=0.0, ink_override=None, appearance_override=None):
+                   keep_client_ink=0.0, ink_override=None, appearance_override=None,
+                   native_capture=False):
     """One case: a seed plus a deterministic pipeline.
 
     ``space="v4"`` is the committed baseline (4,096-group block space, 14/3/3 clients) and keeps
@@ -310,7 +311,34 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
     base_world_seed = scene_seed * 3 + view + len(archetype)
     world, world_seed, world_attempt = _simulate_supported(
         base_world_seed, archetype, client.queue_count)
-    rendered = render_case_v4(world, client, world_seed ^ 0x5EED)
+    native = None
+    if native_capture:
+        # V-261: the component targets require the prepared pixels to be the drawn pixels, so a
+        # client whose saved capture is larger than the model side cannot be trained on the capacity
+        # lever.  This declared policy redraws that client natively at the model side - its playfield
+        # cell and its saved side are scaled together - instead of resizing the finished raster, so
+        # no pixel is resampled by the preparation stage and every pixel is opaque.
+        if type(square_side) is not int or not 64 <= square_side <= 1536:
+            raise ValueError("native capture side must be 64..1536")
+        source_capture, source_cell = client.capture, client.cell
+        cell = max(6, round(source_cell * min(1.0, square_side / source_capture)))
+        attempts = 0
+        while True:
+            attempts += 1
+            trial = replace(client, capture=min(source_capture, square_side), cell=cell)
+            rendered = render_case_v4(world, trial, world_seed ^ 0x5EED)
+            if max(rendered.image.size) <= square_side or cell <= 6 or attempts >= 32:
+                break
+            cell -= 1
+        if max(rendered.image.size) > square_side:
+            raise ValueError("native capture cannot fit the declared side")
+        native = {"mode": "v4-native-redraw", "side": square_side,
+                  "source_capture": source_capture, "source_cell": source_cell,
+                  "capture": trial.capture, "cell": trial.cell, "attempts": attempts,
+                  "image_size": list(rendered.image.size)}
+        client = trial
+    else:
+        rendered = render_case_v4(world, client, world_seed ^ 0x5EED)
     image, state = rendered.image, rendered.state
     if profile_square:
         # The square resource profile means the same thing here as in v3: one drawing is centred on a
@@ -331,7 +359,7 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         "split": split, "group_index": group_index, "local_group": index,
         "view": view, "seed": scene_seed, "base_seed": seed,
         "corpus": "v4b" if space == "v4b" else "v4",
-        "space": space, "profile_square": profile_square,
+        "space": space, "profile_square": profile_square, "native_capture": native,
         "world_seed": world_seed, "world_attempt": world_attempt,
         "client": client.name, "client_family": client.family, "held_out": client.held_out,
         "ui": client.ui, "archetype": archetype, "queue_length": client.queue_count,

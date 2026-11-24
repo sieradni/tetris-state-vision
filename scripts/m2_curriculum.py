@@ -44,7 +44,8 @@ def validate_curriculum(curriculum, component_capacity=0):
         raise ValueError("all-class fit is a capacity0 diagnostic")
 
 
-def _v4_case(group, view, split, seed, *, corpus, holdout_policy, profile_square=False, max_side=512):
+def _v4_case(group, view, split, seed, *, corpus, holdout_policy, profile_square=False, max_side=512,
+             native_capture=False):
     """Route a split-local group of the stream curriculum into the v4 group space.
 
     ``sample_case_v4`` takes the *global* group index (it validates the split block itself), so the
@@ -79,7 +80,7 @@ def _v4_case(group, view, split, seed, *, corpus, holdout_policy, profile_square
                           space="v4b" if admitted else "v4",
                           profile_square=profile_square if corpus != ADAPT_CORPUS else False,
                           square_side=max_side, ink_pool=ink_pool,
-                          keep_client_ink=keep_client_ink)
+                          keep_client_ink=keep_client_ink, native_capture=native_capture)
     if corpus in (RANDOM_INK_CORPUS, MIXED_INK_CORPUS):
         case.record["corpus"] = corpus
     if corpus != ADAPT_CORPUS:
@@ -124,7 +125,7 @@ def probe_specs(split, groups, curriculum=STREAM):
                  for view in range(2 if split == "training" and curriculum in FIT_POLICIES else 3))
 
 
-def sample_for(group, view, split, seed, *, curriculum=STREAM, component_capacity=0, profile_square=False, max_side=512, corpus="v2", holdout_policy="v3"):
+def sample_for(group, view, split, seed, *, curriculum=STREAM, component_capacity=0, profile_square=False, max_side=512, corpus="v2", holdout_policy="v3", native_capture=False):
     validate_curriculum(curriculum, component_capacity)
     if split not in ("training", "development") or type(seed) is not int or not 0 <= seed <= 2**31 - 1 or type(profile_square) is not bool:
         raise ValueError("explicit split, finite seed and boolean profile flag required")
@@ -137,7 +138,8 @@ def sample_for(group, view, split, seed, *, curriculum=STREAM, component_capacit
         return StreamCase(case.frame, {**case.record, "curriculum": curriculum, "profile_square": profile_square})
     if corpus in V4_CORPORA:
         return _v4_case(group, view, split, seed, corpus=corpus, holdout_policy=holdout_policy,
-                        profile_square=profile_square, max_side=max_side)
+                        profile_square=profile_square, max_side=max_side,
+                        native_capture=native_capture)
     if corpus == "v3":
         from m2_stream_v3 import sample_case_v3
         return sample_case_v3(group, view, split, seed, profile_square=profile_square,
@@ -154,13 +156,13 @@ def sample_for(group, view, split, seed, *, curriculum=STREAM, component_capacit
 MAX_TRAINING_SKIPS = 64
 
 
-def training_case(step, seed, *, curriculum=STREAM, component_capacity=0, profile_square=False, max_side=512, corpus="v2"):
+def training_case(step, seed, *, curriculum=STREAM, component_capacity=0, profile_square=False, max_side=512, corpus="v2", native_capture=False):
     position = step
     for _ in range(MAX_TRAINING_SKIPS + 1):
         group, view = training_spec(position, curriculum, profile_square=profile_square)
         case = sample_for(group, view, "training", seed, curriculum=curriculum,
                           component_capacity=component_capacity, profile_square=profile_square,
-                          max_side=max_side, corpus=corpus)
+                          max_side=max_side, corpus=corpus, native_capture=native_capture)
         if corpus not in V4_CORPORA or profile_square:
             return case
         band = case.record.get("appearance", {}).get("effective_cell")
