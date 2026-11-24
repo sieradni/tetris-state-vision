@@ -36,10 +36,17 @@ class PredictionTests(unittest.TestCase):
         self.assertTrue(any("lever" in clause for clause in missed["missed_clauses"]))
         self.assertTrue(any("preference" in clause for clause in missed["missed_clauses"]))
 
-    def test_the_next_object_branches_on_the_rule(self):
-        self.assertIn("learned-lattice baseline", agg.next_object(True, "stage-over-learned")["object"])
-        self.assertIn("occupancy head", agg.next_object(False, "learned-over-stage")["object"])
-        self.assertIn("lattice-regression", agg.next_object(False, "stage-over-learned")["object"])
+    def test_the_next_object_branches_on_the_rule_and_the_ceiling(self):
+        bar = 0.862637
+        self.assertIn("learned-lattice baseline",
+                      agg.next_object(True, "stage-over-learned", 0.90, bar)["object"])
+        self.assertIn("occupancy head",
+                      agg.next_object(False, "learned-over-stage", 0.90, bar)["object"])
+        self.assertIn("lattice-regression",
+                      agg.next_object(False, "stage-over-learned", 0.90, bar)["object"])
+        # A ceiling below the bar says the head, not the lattice, is the binding term.
+        self.assertIn("occupancy head",
+                      agg.next_object(False, "stage-over-learned", 0.79, bar)["object"])
 
 
 class CommittedResultTests(unittest.TestCase):
