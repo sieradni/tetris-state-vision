@@ -354,8 +354,27 @@
   "space": "v4b",
   "trial": "EXP-039",
   "verification": {
+    "corpus_gate": {
+      "cases": 1728,
+      "committed_copy": "docs/evidence/exp039-consistency/exp039-corpus-r5-job.json",
+      "defects": 0,
+      "elapsed_seconds": 573.245,
+      "exit_code": 0,
+      "path": "runs/exp039-corpus-r5-job.json",
+      "status": "passed",
+      "verdict": "corpus-valid"
+    },
+    "gates_head": "946277a",
     "git_dirty": false,
     "head": "1f71825",
-    "note": "The read ran on one clean tree; the receipt is committed verbatim beside this aggregate."
+    "note": "The read ran on one clean tree; the receipt is committed verbatim beside this aggregate.",
+    "suite": {
+      "committed_copy": "docs/evidence/exp039-consistency/exp039-suite-r5-job.json",
+      "elapsed_seconds": 820.051,
+      "exit_code": 0,
+      "path": "runs/exp039-suite-r5-job.json",
+      "status": "passed",
+      "tests": 2936
+    }
   }
 }

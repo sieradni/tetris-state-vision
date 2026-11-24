@@ -1,10 +1,14 @@
 # Contributor handoff - 2026-11-21
 
-**Verification of the EXP-039 head (2026-11-23).** Both gates are admitted from the same clean tree at
-this head, after the instrument, its card, its aggregate, its receipts and this checkpoint.
+**Verification of the EXP-039 head (2026-11-23).** Both gates are admitted from the same clean tree
+at `946277a`, after the instrument, its card, its aggregate, its receipts and its documents.
 
-- **Full suite:** **Gate receipt:** `runs/exp039-suite-r5-job.json`
-- **Corpus gate:** **Gate receipt:** `runs/exp039-corpus-r5-job.json`
+- **Full suite:** `2,936` tests `OK` (`820.051` s job), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp039-suite-r5-job.json` at `946277a`
+- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
+  (`573.245` s), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp039-corpus-r5-job.json` at `946277a`
+
 
 ## EXP-039: the per-board self-consistency selection is refused, and the lattice line closes (2026-11-23)
 
