@@ -1151,6 +1151,29 @@ TRIALS["EXP-035"] = {
     },
 }
 
+TRIALS["EXP-040"] = {
+    "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "occupancy",
+    "occupancy": {
+        "source_run": "runs/exp026-fit",
+        "source_weights_sha256":
+            "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+        "source_read": "runs/exp031-read.json",
+        "teacher_mix_table": "docs/evidence/teacher-mix-v4.json",
+        "baseline_f1": 0.847703, "jump_floor": 0.02, "oracle_bound": 0.898894,
+        "claim": ("no decision rule on the checkpoint's one cell-wise occupancy head reaches 0.867703, "
+                  "so the head it lacks - not the threshold it uses - is the next object to build"),
+        "null_hypothesis": ("a decision threshold on the same logits reaches 0.867703, so the read's "
+                            "loss is its 0.0 crossing rather than the head"),
+        "refutation": ("an oracle bound at or above 0.867703 makes readout-shortfall the verdict and a "
+                       "calibrated crossing the next card"),
+        "seed": 20261026, "journal": "runs/exp040-read.json",
+    },
+    "budgets": {
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 15, "threads": 1},
+    },
+}
+
 TRIALS["EXP-039"] = {
     "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
     "verdict_rule": "consistency",

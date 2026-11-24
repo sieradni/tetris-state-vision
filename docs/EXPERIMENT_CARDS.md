@@ -3928,3 +3928,56 @@ criterion** - numeric above (`0.867703`). **cost** - `2,400` s declared, about `
 hand-designed classifier; if it fails, the lattice line closes on measurement and the next work is the
 reader's occupancy head, not the lattice.
 
+## EXP-040 - the occupancy head: what the checkpoint's head can reach, and what a head costs
+
+Status: **pre-registered before any EXP-040 receipt exists.** The lattice line is closed on measurement
+(EXP-037, EXP-038, EXP-039) and EXP-035 measured the residual as per-cell label error, so the recorded
+next object is the reader's occupancy head. This card asks the question that decides whether the
+existing head can carry it at all.
+
+- **Claim under test.** No decision rule on the logits of the checkpoint's one cell-wise occupancy head
+  reaches `0.847703 + 0.02 = 0.867703`; the loss is the head, not the `0.0` crossing. The opposite
+  reading: a threshold on the same logits reaches the bar, and the next card is a calibrated crossing.
+- **What the checkpoint exposes, measured not assumed.** `runs/exp026-fit` is `TetrisStateNet-M2` with
+  `component_capacity: 0`: one `Linear(dim, 1)` occupancy head over the axial decoder, with `semantic`
+  and `observability` beside it, and no component structure, no separate occupancy module and no
+  per-component occupancy output. A different head is new parameters, and this card fits nothing: the
+  population it may be scored on is the population it may not fit.
+- **Pre-run arithmetic, stated before execution.** The `0.0` crossing reads `0.847703` at a `0.063`
+  per-cell error. The oracle bound is the best F1 any threshold on these logits admits, so it can
+  deliver at most the head's own ordering: predicted `[0.850, 0.880]`, i.e. at most `+0.032` over the
+  `0.0` crossing and under the bar, verdict `readout-saturated`. **The ceiling this card can win is
+  `0.051191`**, the whole lattice line's remaining worth to the oracle read, because the card never
+  moves the lattice. **Any bound above `0.918894`** (`0.898894 + 0.02`, the best number this checkpoint
+  has produced at any lattice) is too large to be a real read: it would mean the bound is selecting
+  with the labels, and the card refuses that as instrument error rather than reporting it as a gain.
+- **Exactness arithmetic.** The release gate needs `0.026%` per-cell error. The card reports the
+  per-cell error at the bound beside `(1 - error)**200`, the per-board exact probability at `200` cells,
+  so no exact-board claim can be made that the arithmetic forbids.
+- **Admission:** frozen checkpoint `runs/exp026-fit`, `a9fcba2c...`, `1,024` steps, `corpus-valid`,
+  one raster per board, one declared seed. No training, no threshold fitted on one board and applied to
+  another, and no held-out label read before a score is taken. The identity arm must reproduce
+  `0.847703` to `1e-9` or the run is invalid.
+- **Population:** the `15` held-out boards over `console_tv_v4`, `mobile_dark_v4`, `mobile_light_v4`,
+  enumerated from the committed sampler. **Nothing is fitted**, on this population or any other: the
+  identity arm is the only scored number, and the bound selects its threshold with the labels and is
+  therefore reported as a bound that can never be cited as a read.
+- Kill: `readout-saturated` only when the oracle bound is under `0.847703 + 0.02 = 0.867703`; otherwise
+  `readout-shortfall` with `bound - identity` as the gap a decision rule could win. All gates must be
+  green or the verdict carries `refused`. The identity cell is never reported as a gain.
+- **Mechanism diagnostic:** error rate by `|logit|` bucket. Errors as confident as the correct cells are
+  the signature of a head that cannot express the cell; errors bunched near `0` are a decision point the
+  read could still move.
+- **Cost:** `900` s declared, about `20` s expected (`15` forwards, no fit). **Disk:** `<= 0.03` GiB -
+  one read journal, one receipt, one log. No weights are written.
+
+The seven DIRECTION section 2 answers: **mechanism** - none is added; the card measures the reach of the
+head the checkpoint has. **information** - the head's own logits on the held-out boards; no new input.
+**generalization** - nothing is fitted, so nothing has to transfer; the bound is over the deciding
+boards themselves. **population** - `15` held-out boards, enumerated, fit population empty. **kill
+criterion** - numeric above (`0.867703`). **cost** - `900` s declared, about `20` s expected, under
+`0.03` GiB. **learning-path check** - it adds no parameter and no fit; if the bound is saturated, the
+next object is a rebuilt head with `component_capacity > 0`, whose price is the measured `1,024`-step
+fit (`2,254.717` s in `runs/exp026-fit-job.json`) plus its own corpus gate, and that must be its own
+card because a rebuilt head is trained on the mix and the mix is not this card's population.
+
