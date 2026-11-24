@@ -5191,6 +5191,23 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-271 - CLOSED (measured finding): the trunk-width lever is budget-gated, not inert
+
+- Symptom: EXP-043 measured `+0.019968` F1 for `240` over `192` at 256 steps, below the `0.020`
+  claim floor, so the width axis looked like a null. EXP-044 re-measured the same pair at 1,024
+  steps: `0.631462` (`192`) against `0.756720` (`240`), a paired `+0.125258`, positive on `13` of
+  `15` held-out boards, `-0.105917` short of `0.862637`.
+- Measured cause: the control *regressed* `-0.031708` from its 256-step read while the lever gained
+  `+0.073582`; the pilot's budget was the binding term, not the axis. The lever is still refused
+  because the declared rule rejects any read below the replacement bar.
+- Record: card Result, `docs/EXP044_LONGER.md`, aggregate
+  `docs/evidence/exp044-trunkwidth-longer/result.json` (with the cross-budget join and the
+  prediction's missed clauses), checkpoint in `docs/CONTINUATION_STATE.md`.
+- Named green run: `runs/exp044-suite-r3-job.json` (3,066 tests), corpus
+  `runs/exp042-corpus-r8-job.json` (`corpus-valid`, 1,728 cases, 0 defects).
+- Consequence: no third width, no seed-hunting, no schedule-length arm at `192`; the next object is
+  the canonicalizer, scored at the measured `240`/`1,024` baseline.
+
 ## V-270 - CLOSED: a card's disk line was priced on a snapshot count the cadence does not deliver
 
 - Symptom: EXP-044 declared `<= 0.8` GiB for its two arms on the assumption of three snapshots; the
