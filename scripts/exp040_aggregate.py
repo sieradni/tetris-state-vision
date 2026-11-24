@@ -176,10 +176,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     read = json.loads(READ.read_text(encoding="utf-8"))
     receipt = json.loads(READ_RECEIPT.read_text(encoding="utf-8"))
-    verification = {
-        "suite": {"receipt": "runs/exp040-suite-r1-job.json"},
-        "corpus": {"receipt": "runs/exp040-corpus-r1-job.json"},
-    }
+    # Empty until the closing writer records the gates that actually passed: a citation of a
+    # receipt that is still running is a claim the aggregate cannot yet back.
+    verification = {}
     if OUT.exists():
         previous = json.loads(OUT.read_text(encoding="utf-8")).get("verification")
         if previous:

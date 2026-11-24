@@ -3,19 +3,21 @@
 **Verification of the EXP-040 head (2026-11-24).** Both gates are admitted from the same clean tree
 at the EXP-040 head, after the instrument, its card, its aggregate, its receipts and its documents.
 
-- **Full suite:** provisionally cited here; the closing writer fills the count, wall time and head
-  from `runs/exp040-suite-r1-job.json` (no marker until the run exists).
-- **Corpus gate:** provisionally cited here; same head, `runs/exp040-corpus-r1-job.json`.
-Both are historical: EXP-040 moved `scripts/`, so the gates are re-issued at its head below.
+- **Full suite:** re-issued at this head after a `--threads 2` attempt could five modules that assert
+  the bounded pre-import CPU policy; the closing writer fills the count, wall time and head from the
+  receipt.
+  **Gate receipt:** `runs/exp040-suite-r2-job.json`
+- **Corpus gate:** same head as the suite.
+  **Gate receipt:** `runs/exp040-corpus-r4-job.json`
 
 **Verification of the EXP-039 head (2026-11-23).** Both gates are admitted from the same clean tree
 at `946277a`, after the instrument, its card, its aggregate, its receipts and its documents.
 
 - **Full suite:** `2,936` tests `OK` (`820.051` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp039-suite-r5-job.json` at `946277a`
+  `git_dirty: false`. `runs/exp039-suite-r5-job.json` at `946277a`
 - **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
   (`573.245` s), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp039-corpus-r5-job.json` at `946277a`
+  `runs/exp039-corpus-r5-job.json` at `946277a`
 
 
 ## EXP-040: the existing occupancy head's readout is saturated (2026-11-24)

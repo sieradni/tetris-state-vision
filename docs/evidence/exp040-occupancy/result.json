@@ -276,12 +276,5 @@
   "tp": 471
  },
  "trial": "EXP-040",
- "verification": {
-  "corpus": {
-   "receipt": "runs/exp040-corpus-r1-job.json"
-  },
-  "suite": {
-   "receipt": "runs/exp040-suite-r1-job.json"
-  }
- }
+ "verification": {}
 }
