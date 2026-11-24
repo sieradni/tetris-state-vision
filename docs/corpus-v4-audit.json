@@ -1,1450 +1,1329 @@
 {
-  "format": "corpus-audit-v4/1",
-  "corpus": "v4",
-  "cases": 1728,
-  "groups": 192,
-  "seed": 20261119,
-  "splits": [
-    "training",
-    "development",
-    "audit"
-  ],
-  "world_validity": {
-    "cases": 1728,
-    "floating_cells": 0,
-    "unsupported_components": 0,
-    "boards_with_unsupported_component": 0,
-    "occupied_cells": 59676,
-    "ghost_checked": 1536,
-    "ghost_is_hard_drop": 1536,
-    "ghost_rate": 1.0,
-    "queue_checked": 1728,
-    "queue_bag_valid": 1728,
-    "queue_rate": 1.0
-  },
-  "coverage": {
-    "clients": [
-      "access_hc_v4",
-      "access_large_v4",
-      "arcade_cga_v4",
-      "arcade_neon_v4",
-      "battle_v4",
-      "console_green_v4",
-      "console_tv_v4",
-      "custom_glass_v4",
-      "custom_tile_v4",
-      "handheld_dmg_v4",
-      "handheld_pocket_v4",
-      "minimal_dark_v4",
-      "minimal_light_v4",
-      "mobile_dark_v4",
-      "mobile_light_v4",
-      "stream_dark_v4",
-      "stream_neon_v4",
-      "web_clean_v4",
-      "web_flat_v4",
-      "web_glass_v4"
-    ],
-    "ui": [
-      "accessibility",
-      "arcade",
-      "battle",
-      "console",
-      "custom",
-      "handheld",
-      "minimal",
-      "mobile",
-      "side",
-      "stream"
-    ],
-    "piece": [
-      "bevel",
-      "flat",
-      "glossy",
-      "outline",
-      "pixel",
-      "sticker",
-      "tile"
-    ],
-    "ghost": [
-      "alpha",
-      "dotted",
-      "none",
-      "outline",
-      "shadow"
-    ],
-    "grid": [
-      "dots",
-      "lines",
-      "none"
-    ],
-    "frame": [
-      "bezel",
-      "none",
-      "plastic",
-      "thin",
-      "tv"
-    ],
-    "panel": [
-      "flat",
-      "glass",
-      "pixel",
-      "rounded"
-    ],
-    "font": [
-      "mono",
-      "pixel",
-      "sans"
-    ],
-    "background": [
-      "gradient",
-      "light",
-      "noise",
-      "solid",
-      "stars"
-    ],
-    "effects": [
-      "aberration",
-      "bloom",
-      "grain",
-      "scanlines",
-      "vignette"
-    ],
-    "stats": [
-      [
-        "score",
-        "level"
-      ],
-      [
-        "score",
-        "level",
-        "lines"
-      ],
-      [
-        "score",
-        "level",
-        "lines",
-        "time"
-      ],
-      [
-        "score",
-        "lines"
-      ],
-      [
-        "score"
-      ]
-    ],
-    "queue_count": [
-      1,
-      3,
-      4,
-      5
-    ],
-    "hold": [
-      false,
-      true
-    ],
-    "touch": [
-      false,
-      true
-    ],
-    "webcam": [
-      false,
-      true
-    ],
-    "chat": [
-      false,
-      true
-    ],
-    "ad": [
-      false,
-      true
-    ],
-    "garbage": [
-      false,
-      true
-    ],
-    "players": [
-      0,
-      2
-    ],
-    "capture_side": [
-      384,
-      512,
-      640,
-      960
-    ],
-    "cell_band": [
-      "10-16",
-      "16-28",
-      "28-64"
-    ],
-    "aspect": [
-      0.96,
-      1.0,
-      1.06
-    ],
-    "archetype": [
-      "cheese",
-      "combo",
-      "dense",
-      "empty",
-      "flat",
-      "four_wide",
-      "garbage",
-      "messy",
-      "overhang",
-      "parity",
-      "sparse",
-      "tower",
-      "tspin",
-      "well"
-    ],
-    "decision": [
-      "accepted",
-      "needs_review"
-    ],
-    "perspective": [
-      false,
-      true
-    ],
-    "rotation": [
-      false,
-      true
-    ],
-    "blur": [
-      false,
-      true
-    ],
-    "jpeg": [
-      false,
-      true
-    ],
-    "noise": [
-      false,
-      true
-    ],
-    "crop": [
-      false,
-      true
-    ],
-    "resample": [
-      "downsample",
-      "identity",
-      "upsample"
-    ],
-    "occlusion": [
-      false
-    ],
-    "split_clients": {
-      "training": [
-        "access_hc_v4",
-        "access_large_v4",
-        "arcade_cga_v4",
-        "arcade_neon_v4",
-        "battle_v4",
-        "custom_glass_v4",
-        "custom_tile_v4",
-        "handheld_dmg_v4",
-        "handheld_pocket_v4",
-        "minimal_dark_v4",
-        "minimal_light_v4",
-        "web_clean_v4",
-        "web_flat_v4",
-        "web_glass_v4"
-      ],
-      "development": [
-        "console_tv_v4",
-        "mobile_dark_v4",
-        "mobile_light_v4"
-      ],
-      "audit": [
-        "console_green_v4",
-        "stream_dark_v4",
-        "stream_neon_v4"
-      ]
+  "accepted_cases": 1417,
+  "axes": {
+    "ad": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "archetype": {
+      "achieved": 14,
+      "minimum": 10
+    },
+    "aspect": {
+      "achieved": 3,
+      "minimum": 2
+    },
+    "background": {
+      "achieved": 5,
+      "minimum": 5
+    },
+    "blur": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "capture_side": {
+      "achieved": 4,
+      "minimum": 4
+    },
+    "cell_band": {
+      "achieved": 3,
+      "minimum": 3
+    },
+    "chat": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "clients": {
+      "achieved": 20,
+      "minimum": 20
+    },
+    "crop": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "decision": {
+      "achieved": 2,
+      "minimum": 2
+    },
+    "effects": {
+      "achieved": 5,
+      "minimum": 5
+    },
+    "font": {
+      "achieved": 3,
+      "minimum": 3
+    },
+    "frame": {
+      "achieved": 5,
+      "minimum": 4
+    },
+    "garbage": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "ghost": {
+      "achieved": 5,
+      "minimum": 4
+    },
+    "grid": {
+      "achieved": 3,
+      "minimum": 3
+    },
+    "hold": {
+      "achieved": 2,
+      "minimum": 2
+    },
+    "jpeg": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "noise": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "occlusion": {
+      "achieved": 1,
+      "minimum": 1
+    },
+    "panel": {
+      "achieved": 4,
+      "minimum": 4
+    },
+    "perspective": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "piece": {
+      "achieved": 7,
+      "minimum": 6
+    },
+    "players": {
+      "achieved": 2,
+      "minimum": 2
+    },
+    "queue_count": {
+      "achieved": 4,
+      "minimum": 3
+    },
+    "resample": {
+      "achieved": 3,
+      "minimum": 3
+    },
+    "rotation": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "stats": {
+      "achieved": 5,
+      "minimum": 4
+    },
+    "touch": {
+      "achieved": 2,
+      "minimum": 1
+    },
+    "ui": {
+      "achieved": 10,
+      "minimum": 10
+    },
+    "webcam": {
+      "achieved": 2,
+      "minimum": 1
     }
+  },
+  "cases": 1728,
+  "checks": {
+    "acceptance_present": true,
+    "alias_label_integrity": true,
+    "client_component_coverage": true,
+    "ghost_is_hard_drop": true,
+    "no_ghost_is_unknown": true,
+    "occlusion_is_unknown": true,
+    "perspective_has_no_board": true,
+    "queue_is_bag_prefix": true,
+    "render_effect_coverage": true,
+    "structural_holdout": true,
+    "world_support": true
   },
   "client_coverage": {
     "access_hc_v4": {
-      "family": "accessibility",
-      "ui": "accessibility",
-      "held_out": false,
-      "cases": 41,
-      "splits": {
-        "training": 41
-      },
       "captures": {
         "512": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 0,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 0,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 0,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": false,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "accessibility",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 41
+      },
+      "ui": "accessibility"
     },
     "access_large_v4": {
-      "family": "accessibility",
-      "ui": "accessibility",
-      "held_out": false,
-      "cases": 42,
-      "splits": {
-        "training": 42
-      },
       "captures": {
         "512": 42
       },
+      "cases": 42,
       "components": {
-        "board": 42,
         "active_piece": 42,
         "active_shadow": 42,
+        "ad_banner": 0,
+        "board": 42,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 42,
+        "frame": 42,
+        "garbage_meter": 0,
         "ghost": 42,
         "ghost_shadow": 0,
-        "hold": 42,
-        "next": 42,
-        "stats": 42,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 42,
-        "frame": 42,
         "grid": 42,
-        "occlusion": 0
+        "hold": 42,
+        "labels": 42,
+        "logo": 0,
+        "next": 42,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 42,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "accessibility",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 42
+      },
+      "ui": "accessibility"
     },
     "arcade_cga_v4": {
-      "family": "arcade",
-      "ui": "arcade",
-      "held_out": false,
-      "cases": 41,
-      "splits": {
-        "training": 41
-      },
       "captures": {
         "640": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 41,
         "ghost": 41,
         "ghost_shadow": 41,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 0,
-        "garbage_meter": 41,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 41,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 0,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": true,
         "ghost": true,
         "ghost_shadow": true,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": true,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
-    },
-    "arcade_neon_v4": {
       "family": "arcade",
-      "ui": "arcade",
       "held_out": false,
-      "cases": 41,
+      "missing_components": [],
       "splits": {
         "training": 41
       },
+      "ui": "arcade"
+    },
+    "arcade_neon_v4": {
       "captures": {
         "640": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 41,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 0,
-        "garbage_meter": 41,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 41,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 0,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": true,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": true,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
-    },
-    "battle_v4": {
-      "family": "battle",
-      "ui": "battle",
+      "family": "arcade",
       "held_out": false,
-      "cases": 41,
+      "missing_components": [],
       "splits": {
         "training": 41
       },
+      "ui": "arcade"
+    },
+    "battle_v4": {
       "captures": {
         "512": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 41,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 0,
-        "garbage_meter": 41,
-        "players": 41,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 41,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 0,
+        "next": 41,
+        "occlusion": 0,
+        "players": 41,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": true,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": true,
-        "players": true,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": true,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "battle",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 41
+      },
+      "ui": "battle"
     },
     "console_green_v4": {
-      "family": "console",
-      "ui": "console",
-      "held_out": true,
+      "captures": {
+        "960": 192
+      },
       "cases": 192,
+      "components": {
+        "active_piece": 192,
+        "active_shadow": 192,
+        "ad_banner": 0,
+        "board": 192,
+        "buttons": 0,
+        "chat": 0,
+        "floating_piece": 192,
+        "frame": 192,
+        "garbage_meter": 192,
+        "ghost": 0,
+        "ghost_shadow": 0,
+        "grid": 0,
+        "hold": 0,
+        "labels": 192,
+        "logo": 0,
+        "next": 192,
+        "occlusion": 0,
+        "players": 192,
+        "stats": 192,
+        "touch_controls": 0,
+        "webcam": 0
+      },
+      "expected_components": {
+        "active_piece": true,
+        "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
+        "floating_piece": true,
+        "frame": true,
+        "garbage_meter": true,
+        "ghost": false,
+        "ghost_shadow": false,
+        "grid": false,
+        "hold": false,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": true,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
+      },
+      "family": "console",
+      "held_out": true,
+      "missing_components": [],
       "splits": {
         "audit": 192
       },
+      "ui": "console"
+    },
+    "console_tv_v4": {
       "captures": {
         "960": 192
       },
+      "cases": 192,
       "components": {
-        "board": 192,
         "active_piece": 192,
         "active_shadow": 192,
-        "floating_piece": 192,
-        "ghost": 0,
-        "ghost_shadow": 0,
-        "hold": 0,
-        "next": 192,
-        "stats": 192,
-        "logo": 0,
-        "garbage_meter": 192,
-        "players": 192,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
         "ad_banner": 0,
-        "labels": 192,
+        "board": 192,
+        "buttons": 0,
+        "chat": 0,
+        "floating_piece": 190,
         "frame": 192,
-        "grid": 0,
-        "occlusion": 0
+        "garbage_meter": 192,
+        "ghost": 192,
+        "ghost_shadow": 0,
+        "grid": 192,
+        "hold": 192,
+        "labels": 192,
+        "logo": 0,
+        "next": 192,
+        "occlusion": 0,
+        "players": 192,
+        "stats": 192,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
-        "floating_piece": true,
-        "ghost": false,
-        "ghost_shadow": false,
-        "hold": false,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": true,
-        "players": true,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
         "ad_banner": false,
-        "labels": true,
+        "board": true,
+        "buttons": false,
+        "chat": false,
+        "floating_piece": true,
         "frame": true,
-        "grid": false,
-        "occlusion": false
+        "garbage_meter": true,
+        "ghost": true,
+        "ghost_shadow": false,
+        "grid": true,
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": true,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
-    },
-    "console_tv_v4": {
       "family": "console",
-      "ui": "console",
       "held_out": true,
-      "cases": 192,
+      "missing_components": [],
       "splits": {
         "development": 192
       },
-      "captures": {
-        "960": 192
-      },
-      "components": {
-        "board": 192,
-        "active_piece": 192,
-        "active_shadow": 192,
-        "floating_piece": 190,
-        "ghost": 192,
-        "ghost_shadow": 0,
-        "hold": 192,
-        "next": 192,
-        "stats": 192,
-        "logo": 0,
-        "garbage_meter": 192,
-        "players": 192,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 192,
-        "frame": 192,
-        "grid": 192,
-        "occlusion": 0
-      },
-      "expected_components": {
-        "board": true,
-        "active_piece": true,
-        "active_shadow": true,
-        "floating_piece": true,
-        "ghost": true,
-        "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": true,
-        "players": true,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
-        "grid": true,
-        "occlusion": false
-      },
-      "missing_components": []
+      "ui": "console"
     },
     "custom_glass_v4": {
-      "family": "custom",
-      "ui": "custom",
-      "held_out": false,
-      "cases": 41,
-      "splits": {
-        "training": 41
-      },
       "captures": {
         "512": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 0,
+        "garbage_meter": 0,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 41,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 0,
         "grid": 0,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 41,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": false,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": true,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": false,
         "grid": false,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": true,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "custom",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 41
+      },
+      "ui": "custom"
     },
     "custom_tile_v4": {
-      "family": "custom",
-      "ui": "custom",
-      "held_out": false,
-      "cases": 41,
-      "splits": {
-        "training": 41
-      },
       "captures": {
         "512": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 0,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 41,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 0,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "custom",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 41
+      },
+      "ui": "custom"
     },
     "handheld_dmg_v4": {
-      "family": "handheld",
-      "ui": "handheld",
-      "held_out": false,
-      "cases": 42,
-      "splits": {
-        "training": 42
-      },
       "captures": {
         "512": 42
       },
+      "cases": 42,
       "components": {
-        "board": 42,
         "active_piece": 42,
         "active_shadow": 42,
+        "ad_banner": 0,
+        "board": 42,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 42,
+        "frame": 42,
+        "garbage_meter": 0,
         "ghost": 42,
         "ghost_shadow": 0,
-        "hold": 0,
-        "next": 42,
-        "stats": 42,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 42,
-        "frame": 42,
         "grid": 0,
-        "occlusion": 0
+        "hold": 0,
+        "labels": 42,
+        "logo": 0,
+        "next": 42,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 42,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": false,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": false,
-        "occlusion": false
+        "hold": false,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "handheld",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 42
+      },
+      "ui": "handheld"
     },
     "handheld_pocket_v4": {
-      "family": "handheld",
-      "ui": "handheld",
-      "held_out": false,
-      "cases": 41,
-      "splits": {
-        "training": 41
-      },
       "captures": {
         "384": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 0,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 0,
-        "next": 41,
-        "stats": 41,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 0,
-        "occlusion": 0
+        "hold": 0,
+        "labels": 41,
+        "logo": 0,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": false,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": false,
-        "occlusion": false
+        "hold": false,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "handheld",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 41
+      },
+      "ui": "handheld"
     },
     "minimal_dark_v4": {
-      "family": "minimal",
-      "ui": "minimal",
-      "held_out": false,
-      "cases": 41,
-      "splits": {
-        "training": 41
-      },
       "captures": {
         "512": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 0,
+        "garbage_meter": 0,
         "ghost": 41,
         "ghost_shadow": 41,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 0,
         "grid": 41,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 0,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": false,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": true,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": false,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "minimal",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 41
+      },
+      "ui": "minimal"
     },
     "minimal_light_v4": {
-      "family": "minimal",
-      "ui": "minimal",
-      "held_out": false,
-      "cases": 41,
-      "splits": {
-        "training": 41
-      },
       "captures": {
         "512": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 0,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 40,
-        "next": 41,
-        "stats": 40,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 0,
-        "occlusion": 0
+        "hold": 40,
+        "labels": 41,
+        "logo": 0,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 40,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": false,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "minimal",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 41
+      },
+      "ui": "minimal"
     },
     "mobile_dark_v4": {
-      "family": "mobile",
-      "ui": "mobile",
-      "held_out": true,
-      "cases": 192,
-      "splits": {
-        "development": 192
-      },
       "captures": {
         "960": 192
       },
+      "cases": 192,
       "components": {
-        "board": 192,
         "active_piece": 192,
         "active_shadow": 192,
+        "ad_banner": 192,
+        "board": 192,
+        "buttons": 192,
+        "chat": 0,
         "floating_piece": 189,
+        "frame": 192,
+        "garbage_meter": 0,
         "ghost": 192,
         "ghost_shadow": 0,
-        "hold": 192,
-        "next": 192,
-        "stats": 192,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 192,
-        "buttons": 192,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 192,
-        "labels": 192,
-        "frame": 192,
         "grid": 192,
-        "occlusion": 0
+        "hold": 192,
+        "labels": 192,
+        "logo": 0,
+        "next": 192,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 192,
+        "touch_controls": 192,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": true,
+        "board": true,
+        "buttons": true,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": true,
-        "buttons": true,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": true,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": true,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "mobile",
+      "held_out": true,
+      "missing_components": [],
+      "splits": {
+        "development": 192
+      },
+      "ui": "mobile"
     },
     "mobile_light_v4": {
-      "family": "mobile",
-      "ui": "mobile",
-      "held_out": true,
+      "captures": {
+        "960": 192
+      },
       "cases": 192,
+      "components": {
+        "active_piece": 192,
+        "active_shadow": 192,
+        "ad_banner": 0,
+        "board": 192,
+        "buttons": 192,
+        "chat": 0,
+        "floating_piece": 191,
+        "frame": 192,
+        "garbage_meter": 0,
+        "ghost": 192,
+        "ghost_shadow": 0,
+        "grid": 192,
+        "hold": 192,
+        "labels": 192,
+        "logo": 0,
+        "next": 192,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 192,
+        "touch_controls": 192,
+        "webcam": 0
+      },
+      "expected_components": {
+        "active_piece": true,
+        "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": true,
+        "chat": false,
+        "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
+        "ghost": true,
+        "ghost_shadow": false,
+        "grid": true,
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": true,
+        "webcam": false
+      },
+      "family": "mobile",
+      "held_out": true,
+      "missing_components": [],
       "splits": {
         "development": 192
       },
-      "captures": {
-        "960": 192
-      },
-      "components": {
-        "board": 192,
-        "active_piece": 192,
-        "active_shadow": 192,
-        "floating_piece": 191,
-        "ghost": 192,
-        "ghost_shadow": 0,
-        "hold": 192,
-        "next": 192,
-        "stats": 192,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 192,
-        "buttons": 192,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 192,
-        "frame": 192,
-        "grid": 192,
-        "occlusion": 0
-      },
-      "expected_components": {
-        "board": true,
-        "active_piece": true,
-        "active_shadow": true,
-        "floating_piece": true,
-        "ghost": true,
-        "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": true,
-        "buttons": true,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
-        "grid": true,
-        "occlusion": false
-      },
-      "missing_components": []
+      "ui": "mobile"
     },
     "stream_dark_v4": {
-      "family": "stream",
-      "ui": "stream",
-      "held_out": true,
-      "cases": 192,
-      "splits": {
-        "audit": 192
-      },
       "captures": {
         "960": 192
       },
+      "cases": 192,
       "components": {
-        "board": 192,
         "active_piece": 192,
         "active_shadow": 192,
+        "ad_banner": 0,
+        "board": 192,
+        "buttons": 0,
+        "chat": 192,
         "floating_piece": 192,
+        "frame": 192,
+        "garbage_meter": 0,
         "ghost": 192,
         "ghost_shadow": 0,
-        "hold": 192,
-        "next": 192,
-        "stats": 192,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 192,
-        "chat": 192,
-        "ad_banner": 0,
-        "labels": 192,
-        "frame": 192,
         "grid": 192,
-        "occlusion": 0
+        "hold": 192,
+        "labels": 192,
+        "logo": 0,
+        "next": 192,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 192,
+        "touch_controls": 0,
+        "webcam": 192
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": true,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": true,
-        "chat": true,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": true
       },
-      "missing_components": []
+      "family": "stream",
+      "held_out": true,
+      "missing_components": [],
+      "splits": {
+        "audit": 192
+      },
+      "ui": "stream"
     },
     "stream_neon_v4": {
-      "family": "stream",
-      "ui": "stream",
-      "held_out": true,
-      "cases": 192,
-      "splits": {
-        "audit": 192
-      },
       "captures": {
         "960": 192
       },
+      "cases": 192,
       "components": {
-        "board": 192,
         "active_piece": 192,
         "active_shadow": 192,
+        "ad_banner": 192,
+        "board": 192,
+        "buttons": 0,
+        "chat": 192,
         "floating_piece": 192,
+        "frame": 192,
+        "garbage_meter": 0,
         "ghost": 192,
         "ghost_shadow": 0,
-        "hold": 192,
-        "next": 192,
-        "stats": 192,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 192,
-        "chat": 192,
-        "ad_banner": 192,
-        "labels": 192,
-        "frame": 192,
         "grid": 192,
-        "occlusion": 0
+        "hold": 192,
+        "labels": 192,
+        "logo": 0,
+        "next": 192,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 192,
+        "touch_controls": 0,
+        "webcam": 192
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": true,
+        "board": true,
+        "buttons": false,
+        "chat": true,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": true,
-        "chat": true,
-        "ad_banner": true,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": true
       },
-      "missing_components": []
+      "family": "stream",
+      "held_out": true,
+      "missing_components": [],
+      "splits": {
+        "audit": 192
+      },
+      "ui": "stream"
     },
     "web_clean_v4": {
-      "family": "guideline",
-      "ui": "side",
-      "held_out": false,
-      "cases": 41,
-      "splits": {
-        "training": 41
-      },
       "captures": {
         "512": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 0,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 41,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 41,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 41,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": true,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": true,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "guideline",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 41
+      },
+      "ui": "side"
     },
     "web_flat_v4": {
-      "family": "minimal",
-      "ui": "side",
-      "held_out": false,
-      "cases": 41,
-      "splits": {
-        "training": 41
-      },
       "captures": {
         "512": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 0,
         "ghost": 41,
         "ghost_shadow": 41,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 0,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 0,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 0,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": true,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": false,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": false,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": false,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
-    },
-    "web_glass_v4": {
-      "family": "modern",
-      "ui": "side",
+      "family": "minimal",
       "held_out": false,
-      "cases": 41,
+      "missing_components": [],
       "splits": {
         "training": 41
       },
+      "ui": "side"
+    },
+    "web_glass_v4": {
       "captures": {
         "512": 41
       },
+      "cases": 41,
       "components": {
-        "board": 41,
         "active_piece": 41,
         "active_shadow": 41,
+        "ad_banner": 0,
+        "board": 41,
+        "buttons": 0,
+        "chat": 0,
         "floating_piece": 41,
+        "frame": 41,
+        "garbage_meter": 0,
         "ghost": 41,
         "ghost_shadow": 0,
-        "hold": 41,
-        "next": 41,
-        "stats": 41,
-        "logo": 41,
-        "garbage_meter": 0,
-        "players": 0,
-        "touch_controls": 0,
-        "buttons": 0,
-        "webcam": 0,
-        "chat": 0,
-        "ad_banner": 0,
-        "labels": 41,
-        "frame": 41,
         "grid": 41,
-        "occlusion": 0
+        "hold": 41,
+        "labels": 41,
+        "logo": 41,
+        "next": 41,
+        "occlusion": 0,
+        "players": 0,
+        "stats": 41,
+        "touch_controls": 0,
+        "webcam": 0
       },
       "expected_components": {
-        "board": true,
         "active_piece": true,
         "active_shadow": true,
+        "ad_banner": false,
+        "board": true,
+        "buttons": false,
+        "chat": false,
         "floating_piece": true,
+        "frame": true,
+        "garbage_meter": false,
         "ghost": true,
         "ghost_shadow": false,
-        "hold": true,
-        "next": true,
-        "stats": true,
-        "logo": true,
-        "garbage_meter": false,
-        "players": false,
-        "touch_controls": false,
-        "buttons": false,
-        "webcam": false,
-        "chat": false,
-        "ad_banner": false,
-        "labels": true,
-        "frame": true,
         "grid": true,
-        "occlusion": false
+        "hold": true,
+        "labels": true,
+        "logo": true,
+        "next": true,
+        "occlusion": false,
+        "players": false,
+        "stats": true,
+        "touch_controls": false,
+        "webcam": false
       },
-      "missing_components": []
+      "family": "modern",
+      "held_out": false,
+      "missing_components": [],
+      "splits": {
+        "training": 41
+      },
+      "ui": "side"
     }
   },
   "client_coverage_checks": {
@@ -1470,166 +1349,324 @@
       "web_flat_v4",
       "web_glass_v4"
     ],
-    "uncovered_clients": [],
-    "missing_components": {}
+    "missing_components": {},
+    "uncovered_clients": []
   },
   "component_coverage": {
-    "board": 1728,
     "active_piece": 1728,
     "active_shadow": 1728,
+    "ad_banner": 384,
+    "board": 1728,
+    "buttons": 384,
+    "chat": 384,
     "floating_piece": 1722,
+    "frame": 1646,
+    "garbage_meter": 507,
     "ghost": 1536,
     "ghost_shadow": 123,
-    "hold": 1452,
-    "next": 1728,
-    "stats": 1727,
-    "logo": 123,
-    "garbage_meter": 507,
-    "players": 425,
-    "touch_controls": 384,
-    "buttons": 384,
-    "webcam": 384,
-    "chat": 384,
-    "ad_banner": 384,
-    "labels": 1728,
-    "frame": 1646,
     "grid": 1289,
-    "occlusion": 0
+    "hold": 1452,
+    "labels": 1728,
+    "logo": 123,
+    "next": 1728,
+    "occlusion": 0,
+    "players": 425,
+    "stats": 1727,
+    "touch_controls": 384,
+    "webcam": 384
   },
-  "axes": {
-    "clients": {
-      "minimum": 20,
-      "achieved": 20
+  "corpus": "v4",
+  "coverage": {
+    "ad": [
+      false,
+      true
+    ],
+    "archetype": [
+      "cheese",
+      "combo",
+      "dense",
+      "empty",
+      "flat",
+      "four_wide",
+      "garbage",
+      "messy",
+      "overhang",
+      "parity",
+      "sparse",
+      "tower",
+      "tspin",
+      "well"
+    ],
+    "aspect": [
+      0.96,
+      1.0,
+      1.06
+    ],
+    "background": [
+      "gradient",
+      "light",
+      "noise",
+      "solid",
+      "stars"
+    ],
+    "blur": [
+      false,
+      true
+    ],
+    "capture_side": [
+      384,
+      512,
+      640,
+      960
+    ],
+    "cell_band": [
+      "10-16",
+      "16-28",
+      "28-64"
+    ],
+    "chat": [
+      false,
+      true
+    ],
+    "clients": [
+      "access_hc_v4",
+      "access_large_v4",
+      "arcade_cga_v4",
+      "arcade_neon_v4",
+      "battle_v4",
+      "console_green_v4",
+      "console_tv_v4",
+      "custom_glass_v4",
+      "custom_tile_v4",
+      "handheld_dmg_v4",
+      "handheld_pocket_v4",
+      "minimal_dark_v4",
+      "minimal_light_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4",
+      "stream_dark_v4",
+      "stream_neon_v4",
+      "web_clean_v4",
+      "web_flat_v4",
+      "web_glass_v4"
+    ],
+    "crop": [
+      false,
+      true
+    ],
+    "decision": [
+      "accepted",
+      "needs_review"
+    ],
+    "effects": [
+      "aberration",
+      "bloom",
+      "grain",
+      "scanlines",
+      "vignette"
+    ],
+    "font": [
+      "mono",
+      "pixel",
+      "sans"
+    ],
+    "frame": [
+      "bezel",
+      "none",
+      "plastic",
+      "thin",
+      "tv"
+    ],
+    "garbage": [
+      false,
+      true
+    ],
+    "ghost": [
+      "alpha",
+      "dotted",
+      "none",
+      "outline",
+      "shadow"
+    ],
+    "grid": [
+      "dots",
+      "lines",
+      "none"
+    ],
+    "hold": [
+      false,
+      true
+    ],
+    "jpeg": [
+      false,
+      true
+    ],
+    "noise": [
+      false,
+      true
+    ],
+    "occlusion": [
+      false
+    ],
+    "panel": [
+      "flat",
+      "glass",
+      "pixel",
+      "rounded"
+    ],
+    "perspective": [
+      false,
+      true
+    ],
+    "piece": [
+      "bevel",
+      "flat",
+      "glossy",
+      "outline",
+      "pixel",
+      "sticker",
+      "tile"
+    ],
+    "players": [
+      0,
+      2
+    ],
+    "queue_count": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "resample": [
+      "downsample",
+      "identity",
+      "upsample"
+    ],
+    "rotation": [
+      false,
+      true
+    ],
+    "split_clients": {
+      "audit": [
+        "console_green_v4",
+        "stream_dark_v4",
+        "stream_neon_v4"
+      ],
+      "development": [
+        "console_tv_v4",
+        "mobile_dark_v4",
+        "mobile_light_v4"
+      ],
+      "training": [
+        "access_hc_v4",
+        "access_large_v4",
+        "arcade_cga_v4",
+        "arcade_neon_v4",
+        "battle_v4",
+        "custom_glass_v4",
+        "custom_tile_v4",
+        "handheld_dmg_v4",
+        "handheld_pocket_v4",
+        "minimal_dark_v4",
+        "minimal_light_v4",
+        "web_clean_v4",
+        "web_flat_v4",
+        "web_glass_v4"
+      ]
     },
-    "ui": {
-      "minimum": 10,
-      "achieved": 10
-    },
-    "piece": {
-      "minimum": 6,
-      "achieved": 7
-    },
-    "ghost": {
-      "minimum": 4,
-      "achieved": 5
-    },
-    "grid": {
-      "minimum": 3,
-      "achieved": 3
-    },
-    "frame": {
-      "minimum": 4,
-      "achieved": 5
-    },
-    "panel": {
-      "minimum": 4,
-      "achieved": 4
-    },
-    "font": {
-      "minimum": 3,
-      "achieved": 3
-    },
-    "background": {
-      "minimum": 5,
-      "achieved": 5
-    },
-    "effects": {
-      "minimum": 5,
-      "achieved": 5
-    },
-    "stats": {
-      "minimum": 4,
-      "achieved": 5
-    },
-    "queue_count": {
-      "minimum": 3,
-      "achieved": 4
-    },
-    "hold": {
-      "minimum": 2,
-      "achieved": 2
-    },
-    "touch": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "webcam": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "chat": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "ad": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "garbage": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "players": {
-      "minimum": 2,
-      "achieved": 2
-    },
-    "capture_side": {
-      "minimum": 4,
-      "achieved": 4
-    },
-    "cell_band": {
-      "minimum": 3,
-      "achieved": 3
-    },
-    "aspect": {
-      "minimum": 2,
-      "achieved": 3
-    },
-    "archetype": {
-      "minimum": 10,
-      "achieved": 14
-    },
-    "decision": {
-      "minimum": 2,
-      "achieved": 2
-    },
-    "perspective": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "rotation": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "blur": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "jpeg": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "noise": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "crop": {
-      "minimum": 1,
-      "achieved": 2
-    },
-    "resample": {
-      "minimum": 3,
-      "achieved": 3
-    },
-    "occlusion": {
-      "minimum": 1,
-      "achieved": 1
-    }
+    "stats": [
+      [
+        "score",
+        "level"
+      ],
+      [
+        "score",
+        "level",
+        "lines"
+      ],
+      [
+        "score",
+        "level",
+        "lines",
+        "time"
+      ],
+      [
+        "score",
+        "lines"
+      ],
+      [
+        "score"
+      ]
+    ],
+    "touch": [
+      false,
+      true
+    ],
+    "ui": [
+      "accessibility",
+      "arcade",
+      "battle",
+      "console",
+      "custom",
+      "handheld",
+      "minimal",
+      "mobile",
+      "side",
+      "stream"
+    ],
+    "webcam": [
+      false,
+      true
+    ]
   },
+  "defects": [],
+  "format": "corpus-audit-v4/1",
+  "groups": 192,
+  "holdout": {
+    "audit_ui": [
+      "console",
+      "stream"
+    ],
+    "development_ui": [
+      "console",
+      "mobile"
+    ],
+    "held_out_cases": 1152,
+    "held_out_layouts": [
+      "console",
+      "mobile",
+      "stream"
+    ],
+    "split_cases": {
+      "audit": 576,
+      "development": 576,
+      "training": 576
+    },
+    "training_ui": [
+      "accessibility",
+      "arcade",
+      "battle",
+      "custom",
+      "handheld",
+      "minimal",
+      "side"
+    ]
+  },
+  "identifiability": {
+    "alias_label_violations": 0,
+    "cells_type_unknown_by_alias": 2934,
+    "cells_type_unknown_by_occlusion": 0,
+    "cells_with_known_type": 46519,
+    "cells_with_unknown_occupancy": 38400
+  },
+  "policy": "v4: structural client UI families, piece/ghost/board rendering, per-cell identifiability, and renderer-declared capture-effect coverage; effects remain a secondary capture layer.",
   "render_effects": {
-    "format": "render-effect-coverage-v4/1",
-    "corpus": "v4",
     "cases": 1728,
+    "checks": {
+      "declared_dimensions_covered": true,
+      "filter_contract_matches": true
+    },
+    "corpus": "v4",
     "declared_filters": [
       "bloom",
       "aberration",
@@ -1637,340 +1674,304 @@
       "vignette",
       "grain"
     ],
-    "transform_fields": [
-      "crop",
-      "perspective",
-      "blur",
-      "noise",
-      "jpeg",
-      "crop_fraction",
-      "rotate",
-      "gamma",
-      "contrast"
-    ],
-    "resample_classes": [
-      "downsample",
-      "upsample",
-      "identity"
-    ],
+    "defects": [],
     "dimensions": [
       {
-        "id": "effect.bloom",
-        "kind": "capture-filter",
-        "required": true,
-        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
-        "description": "the bloom post-render filter",
-        "required_values": [
-          "bloom"
-        ],
         "cases": 466,
-        "inactive_cases": 0,
-        "values": [
-          "bloom"
-        ],
-        "value_counts": {
-          "bloom": 466
-        },
         "clients": [
           "arcade_neon_v4",
           "console_tv_v4",
           "stream_neon_v4",
           "web_glass_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "effect.aberration",
+        "description": "the bloom post-render filter",
+        "id": "effect.bloom",
+        "inactive_cases": 0,
         "kind": "capture-filter",
         "required": true,
-        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
-        "description": "the aberration post-render filter",
         "required_values": [
-          "aberration"
+          "bloom"
         ],
-        "cases": 1,
-        "inactive_cases": 0,
-        "values": [
-          "aberration"
-        ],
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "status": "covered",
         "value_counts": {
-          "aberration": 1
+          "bloom": 466
         },
+        "values": [
+          "bloom"
+        ]
+      },
+      {
+        "cases": 1,
         "clients": [
           "custom_glass_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "effect.scanlines",
+        "description": "the aberration post-render filter",
+        "id": "effect.aberration",
+        "inactive_cases": 0,
         "kind": "capture-filter",
         "required": true,
-        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
-        "description": "the scanlines post-render filter",
         "required_values": [
-          "scanlines"
+          "aberration"
         ],
-        "cases": 274,
-        "inactive_cases": 0,
-        "values": [
-          "scanlines"
-        ],
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "status": "covered",
         "value_counts": {
-          "scanlines": 274
+          "aberration": 1
         },
+        "values": [
+          "aberration"
+        ]
+      },
+      {
+        "cases": 274,
         "clients": [
           "arcade_cga_v4",
           "arcade_neon_v4",
           "console_tv_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "effect.vignette",
+        "description": "the scanlines post-render filter",
+        "id": "effect.scanlines",
+        "inactive_cases": 0,
         "kind": "capture-filter",
         "required": true,
-        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
-        "description": "the vignette post-render filter",
         "required_values": [
-          "vignette"
+          "scanlines"
         ],
-        "cases": 1,
-        "inactive_cases": 0,
-        "values": [
-          "vignette"
-        ],
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "status": "covered",
         "value_counts": {
-          "vignette": 1
+          "scanlines": 274
         },
+        "values": [
+          "scanlines"
+        ]
+      },
+      {
+        "cases": 1,
         "clients": [
           "minimal_light_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "effect.grain",
+        "description": "the vignette post-render filter",
+        "id": "effect.vignette",
+        "inactive_cases": 0,
         "kind": "capture-filter",
         "required": true,
-        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
-        "description": "the grain post-render filter",
         "required_values": [
-          "grain"
+          "vignette"
         ],
-        "cases": 425,
-        "inactive_cases": 0,
-        "values": [
-          "grain"
-        ],
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "status": "covered",
         "value_counts": {
-          "grain": 425
+          "vignette": 1
         },
+        "values": [
+          "vignette"
+        ]
+      },
+      {
+        "cases": 425,
         "clients": [
           "arcade_cga_v4",
           "stream_dark_v4",
           "stream_neon_v4"
         ],
-        "status": "covered"
+        "description": "the grain post-render filter",
+        "id": "effect.grain",
+        "inactive_cases": 0,
+        "kind": "capture-filter",
+        "required": true,
+        "required_values": [
+          "grain"
+        ],
+        "source": "render_v4._effects gate / clients_v4.EFFECT_STYLES",
+        "status": "covered",
+        "value_counts": {
+          "grain": 425
+        },
+        "values": [
+          "grain"
+        ]
       },
       {
-        "id": "transform.crop",
-        "kind": "capture-transform",
-        "required": true,
-        "source": "render_case_v4 post-effect field / ClientV4 field",
-        "description": "crop-to-board",
-        "required_values": [],
         "cases": 1,
-        "inactive_cases": 1727,
-        "values": [
-          "true"
-        ],
-        "value_counts": {
-          "true": 1
-        },
         "clients": [
           "minimal_light_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "transform.perspective",
+        "description": "crop-to-board",
+        "id": "transform.crop",
+        "inactive_cases": 1727,
         "kind": "capture-transform",
         "required": true,
-        "source": "render_case_v4 post-effect field / ClientV4 field",
-        "description": "perspective-warp",
         "required_values": [],
-        "cases": 192,
-        "inactive_cases": 1536,
-        "values": [
-          "0.015"
-        ],
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "status": "covered",
         "value_counts": {
-          "0.015": 192
+          "true": 1
         },
+        "values": [
+          "true"
+        ]
+      },
+      {
+        "cases": 192,
         "clients": [
           "console_green_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "transform.blur",
+        "description": "perspective-warp",
+        "id": "transform.perspective",
+        "inactive_cases": 1536,
         "kind": "capture-transform",
         "required": true,
-        "source": "render_case_v4 post-effect field / ClientV4 field",
-        "description": "gaussian-blur",
         "required_values": [],
-        "cases": 233,
-        "inactive_cases": 1495,
-        "values": [
-          "0.3",
-          "0.35"
-        ],
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "status": "covered",
         "value_counts": {
-          "0.3": 192,
-          "0.35": 41
+          "0.015": 192
         },
+        "values": [
+          "0.015"
+        ]
+      },
+      {
+        "cases": 233,
         "clients": [
           "stream_neon_v4",
           "web_glass_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "transform.noise",
+        "description": "gaussian-blur",
+        "id": "transform.blur",
+        "inactive_cases": 1495,
         "kind": "capture-transform",
         "required": true,
-        "source": "render_case_v4 post-effect field / ClientV4 field",
-        "description": "per-pixel-noise",
         "required_values": [],
-        "cases": 41,
-        "inactive_cases": 1687,
-        "values": [
-          "0.02"
-        ],
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "status": "covered",
         "value_counts": {
-          "0.02": 41
+          "0.3": 192,
+          "0.35": 41
         },
+        "values": [
+          "0.3",
+          "0.35"
+        ]
+      },
+      {
+        "cases": 41,
         "clients": [
           "custom_tile_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "transform.jpeg",
+        "description": "per-pixel-noise",
+        "id": "transform.noise",
+        "inactive_cases": 1687,
         "kind": "capture-transform",
         "required": true,
-        "source": "render_case_v4 post-effect field / ClientV4 field",
-        "description": "jpeg-compression",
         "required_values": [],
-        "cases": 82,
-        "inactive_cases": 1646,
-        "values": [
-          "86",
-          "90"
-        ],
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "status": "covered",
         "value_counts": {
-          "86": 41,
-          "90": 41
+          "0.02": 41
         },
+        "values": [
+          "0.02"
+        ]
+      },
+      {
+        "cases": 82,
         "clients": [
           "custom_tile_v4",
           "minimal_dark_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "transform.crop_fraction",
+        "description": "jpeg-compression",
+        "id": "transform.jpeg",
+        "inactive_cases": 1646,
         "kind": "capture-transform",
         "required": true,
-        "source": "render_case_v4 post-effect field / ClientV4 field",
-        "description": "continuous-margin-crop",
         "required_values": [],
-        "cases": 0,
-        "inactive_cases": 1728,
-        "values": [],
-        "value_counts": {},
-        "clients": [],
-        "status": "population-scoped",
-        "reason": "Declared continuous axis of the admitted v4b population; every client of this space sets it to its neutral value, so no case here exercises it. `scripts/v4_declaration.py` and the v4b audit measure its distinct values."
-      },
-      {
-        "id": "transform.rotate",
-        "kind": "capture-transform",
-        "required": true,
         "source": "render_case_v4 post-effect field / ClientV4 field",
-        "description": "rotation",
-        "required_values": [],
-        "cases": 274,
-        "inactive_cases": 1454,
+        "status": "covered",
+        "value_counts": {
+          "86": 41,
+          "90": 41
+        },
         "values": [
-          "-0.5",
-          "0.3",
-          "0.7"
+          "86",
+          "90"
+        ]
+      },
+      {
+        "cases": 0,
+        "clients": [],
+        "description": "continuous-margin-crop",
+        "id": "transform.crop_fraction",
+        "inactive_cases": 1728,
+        "kind": "capture-transform",
+        "reason": "Declared continuous axis of the admitted v4b population; every client of this space sets it to its neutral value, so no case here exercises it. `scripts/v4_declaration.py` and the v4b audit measure its distinct values.",
+        "required": true,
+        "required_values": [],
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "status": "population-scoped",
+        "value_counts": {},
+        "values": []
+      },
+      {
+        "cases": 274,
+        "clients": [
+          "custom_tile_v4",
+          "stream_neon_v4",
+          "web_glass_v4"
         ],
+        "description": "rotation",
+        "id": "transform.rotate",
+        "inactive_cases": 1454,
+        "kind": "capture-transform",
+        "required": true,
+        "required_values": [],
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "status": "covered",
         "value_counts": {
           "-0.5": 41,
           "0.3": 192,
           "0.7": 41
         },
-        "clients": [
-          "custom_tile_v4",
-          "stream_neon_v4",
-          "web_glass_v4"
-        ],
-        "status": "covered"
-      },
-      {
-        "id": "transform.gamma",
-        "kind": "capture-transform",
-        "required": true,
-        "source": "render_case_v4 post-effect field / ClientV4 field",
-        "description": "gamma-curve",
-        "required_values": [],
-        "cases": 0,
-        "inactive_cases": 1728,
-        "values": [],
-        "value_counts": {},
-        "clients": [],
-        "status": "population-scoped",
-        "reason": "Declared continuous axis of the admitted v4b population; every client of this space sets it to its neutral value, so no case here exercises it. `scripts/v4_declaration.py` and the v4b audit measure its distinct values."
-      },
-      {
-        "id": "transform.contrast",
-        "kind": "capture-transform",
-        "required": true,
-        "source": "render_case_v4 post-effect field / ClientV4 field",
-        "description": "contrast-curve",
-        "required_values": [],
-        "cases": 0,
-        "inactive_cases": 1728,
-        "values": [],
-        "value_counts": {},
-        "clients": [],
-        "status": "population-scoped",
-        "reason": "Declared continuous axis of the admitted v4b population; every client of this space sets it to its neutral value, so no case here exercises it. `scripts/v4_declaration.py` and the v4b audit measure its distinct values."
-      },
-      {
-        "id": "transform.resample",
-        "kind": "capture-transform",
-        "required": true,
-        "source": "render_case_v4 final capture resize / ClientV4.capture",
-        "description": "downsample, upsample or identity final capture resize",
-        "required_values": [
-          "downsample",
-          "upsample",
-          "identity"
-        ],
-        "cases": 1728,
-        "inactive_cases": 0,
         "values": [
-          "downsample",
-          "identity",
-          "upsample"
-        ],
-        "value_counts": {
-          "downsample": 1302,
-          "identity": 384,
-          "upsample": 42
-        },
+          "-0.5",
+          "0.3",
+          "0.7"
+        ]
+      },
+      {
+        "cases": 0,
+        "clients": [],
+        "description": "gamma-curve",
+        "id": "transform.gamma",
+        "inactive_cases": 1728,
+        "kind": "capture-transform",
+        "reason": "Declared continuous axis of the admitted v4b population; every client of this space sets it to its neutral value, so no case here exercises it. `scripts/v4_declaration.py` and the v4b audit measure its distinct values.",
+        "required": true,
+        "required_values": [],
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "status": "population-scoped",
+        "value_counts": {},
+        "values": []
+      },
+      {
+        "cases": 0,
+        "clients": [],
+        "description": "contrast-curve",
+        "id": "transform.contrast",
+        "inactive_cases": 1728,
+        "kind": "capture-transform",
+        "reason": "Declared continuous axis of the admitted v4b population; every client of this space sets it to its neutral value, so no case here exercises it. `scripts/v4_declaration.py` and the v4b audit measure its distinct values.",
+        "required": true,
+        "required_values": [],
+        "source": "render_case_v4 post-effect field / ClientV4 field",
+        "status": "population-scoped",
+        "value_counts": {},
+        "values": []
+      },
+      {
+        "cases": 1728,
         "clients": [
           "access_hc_v4",
           "access_large_v4",
@@ -1993,49 +1994,55 @@
           "web_flat_v4",
           "web_glass_v4"
         ],
-        "status": "covered"
+        "description": "downsample, upsample or identity final capture resize",
+        "id": "transform.resample",
+        "inactive_cases": 0,
+        "kind": "capture-transform",
+        "required": true,
+        "required_values": [
+          "downsample",
+          "upsample",
+          "identity"
+        ],
+        "source": "render_case_v4 final capture resize / ClientV4.capture",
+        "status": "covered",
+        "value_counts": {
+          "downsample": 1302,
+          "identity": 384,
+          "upsample": 42
+        },
+        "values": [
+          "downsample",
+          "identity",
+          "upsample"
+        ]
       },
       {
-        "id": "piece.flat",
-        "kind": "piece-style",
-        "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the flat piece style",
-        "required_values": [
-          "flat"
-        ],
         "cases": 123,
-        "inactive_cases": 0,
-        "values": [
-          "flat"
-        ],
-        "value_counts": {
-          "flat": 123
-        },
         "clients": [
           "access_hc_v4",
           "minimal_dark_v4",
           "web_flat_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "piece.bevel",
+        "description": "the flat piece style",
+        "id": "piece.flat",
+        "inactive_cases": 0,
         "kind": "piece-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the bevel piece style",
         "required_values": [
-          "bevel"
+          "flat"
         ],
-        "cases": 549,
-        "inactive_cases": 0,
-        "values": [
-          "bevel"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "bevel": 549
+          "flat": 123
         },
+        "values": [
+          "flat"
+        ]
+      },
+      {
+        "cases": 549,
         "clients": [
           "access_large_v4",
           "arcade_cga_v4",
@@ -2044,25 +2051,25 @@
           "stream_dark_v4",
           "web_clean_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "piece.glossy",
+        "description": "the bevel piece style",
+        "id": "piece.bevel",
+        "inactive_cases": 0,
         "kind": "piece-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the glossy piece style",
         "required_values": [
-          "glossy"
+          "bevel"
         ],
-        "cases": 658,
-        "inactive_cases": 0,
-        "values": [
-          "glossy"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "glossy": 658
+          "bevel": 549
         },
+        "values": [
+          "bevel"
+        ]
+      },
+      {
+        "cases": 658,
         "clients": [
           "arcade_neon_v4",
           "console_tv_v4",
@@ -2070,115 +2077,115 @@
           "stream_neon_v4",
           "web_glass_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "piece.pixel",
+        "description": "the glossy piece style",
+        "id": "piece.glossy",
+        "inactive_cases": 0,
         "kind": "piece-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the pixel piece style",
         "required_values": [
-          "pixel"
+          "glossy"
         ],
-        "cases": 275,
-        "inactive_cases": 0,
-        "values": [
-          "pixel"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "pixel": 275
+          "glossy": 658
         },
+        "values": [
+          "glossy"
+        ]
+      },
+      {
+        "cases": 275,
         "clients": [
           "console_green_v4",
           "handheld_dmg_v4",
           "handheld_pocket_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "piece.outline",
+        "description": "the pixel piece style",
+        "id": "piece.pixel",
+        "inactive_cases": 0,
         "kind": "piece-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the outline piece style",
         "required_values": [
-          "outline"
+          "pixel"
         ],
-        "cases": 41,
-        "inactive_cases": 0,
-        "values": [
-          "outline"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "outline": 41
+          "pixel": 275
         },
+        "values": [
+          "pixel"
+        ]
+      },
+      {
+        "cases": 41,
         "clients": [
           "minimal_light_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "piece.tile",
+        "description": "the outline piece style",
+        "id": "piece.outline",
+        "inactive_cases": 0,
         "kind": "piece-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the tile piece style",
         "required_values": [
-          "tile"
+          "outline"
         ],
-        "cases": 41,
-        "inactive_cases": 0,
-        "values": [
-          "tile"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "tile": 41
+          "outline": 41
         },
+        "values": [
+          "outline"
+        ]
+      },
+      {
+        "cases": 41,
         "clients": [
           "custom_tile_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "piece.sticker",
+        "description": "the tile piece style",
+        "id": "piece.tile",
+        "inactive_cases": 0,
         "kind": "piece-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the sticker piece style",
         "required_values": [
-          "sticker"
+          "tile"
         ],
-        "cases": 41,
-        "inactive_cases": 0,
-        "values": [
-          "sticker"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "sticker": 41
+          "tile": 41
         },
+        "values": [
+          "tile"
+        ]
+      },
+      {
+        "cases": 41,
         "clients": [
           "custom_glass_v4"
         ],
-        "status": "covered"
+        "description": "the sticker piece style",
+        "id": "piece.sticker",
+        "inactive_cases": 0,
+        "kind": "piece-style",
+        "required": true,
+        "required_values": [
+          "sticker"
+        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
+        "value_counts": {
+          "sticker": 41
+        },
+        "values": [
+          "sticker"
+        ]
       },
       {
-        "id": "ghost.alpha",
-        "kind": "ghost-style",
-        "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the alpha ghost style",
-        "required_values": [
-          "alpha"
-        ],
         "cases": 865,
-        "inactive_cases": 0,
-        "values": [
-          "alpha"
-        ],
-        "value_counts": {
-          "alpha": 865
-        },
         "clients": [
           "access_large_v4",
           "arcade_neon_v4",
@@ -2191,25 +2198,25 @@
           "stream_dark_v4",
           "web_clean_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "ghost.outline",
+        "description": "the alpha ghost style",
+        "id": "ghost.alpha",
+        "inactive_cases": 0,
         "kind": "ghost-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the outline ghost style",
         "required_values": [
-          "outline"
+          "alpha"
         ],
-        "cases": 507,
-        "inactive_cases": 0,
-        "values": [
-          "outline"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "outline": 507
+          "alpha": 865
         },
+        "values": [
+          "alpha"
+        ]
+      },
+      {
+        "cases": 507,
         "clients": [
           "access_hc_v4",
           "minimal_light_v4",
@@ -2217,77 +2224,93 @@
           "stream_neon_v4",
           "web_glass_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "ghost.dotted",
+        "description": "the outline ghost style",
+        "id": "ghost.outline",
+        "inactive_cases": 0,
         "kind": "ghost-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the dotted ghost style",
         "required_values": [
-          "dotted"
+          "outline"
         ],
-        "cases": 41,
-        "inactive_cases": 0,
-        "values": [
-          "dotted"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "dotted": 41
+          "outline": 507
         },
+        "values": [
+          "outline"
+        ]
+      },
+      {
+        "cases": 41,
         "clients": [
           "custom_tile_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "ghost.shadow",
+        "description": "the dotted ghost style",
+        "id": "ghost.dotted",
+        "inactive_cases": 0,
         "kind": "ghost-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the shadow ghost style",
         "required_values": [
-          "shadow"
+          "dotted"
         ],
-        "cases": 123,
-        "inactive_cases": 0,
-        "values": [
-          "shadow"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "shadow": 123
+          "dotted": 41
         },
+        "values": [
+          "dotted"
+        ]
+      },
+      {
+        "cases": 123,
         "clients": [
           "arcade_cga_v4",
           "minimal_dark_v4",
           "web_flat_v4"
         ],
-        "status": "covered"
-      },
-      {
-        "id": "ghost.none",
+        "description": "the shadow ghost style",
+        "id": "ghost.shadow",
+        "inactive_cases": 0,
         "kind": "ghost-style",
         "required": true,
-        "source": "clients_v4 declared style constants / render_v4 draw gate",
-        "description": "the none ghost style",
         "required_values": [
-          "none"
+          "shadow"
         ],
-        "cases": 192,
-        "inactive_cases": 0,
-        "values": [
-          "none"
-        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
         "value_counts": {
-          "none": 192
+          "shadow": 123
         },
+        "values": [
+          "shadow"
+        ]
+      },
+      {
+        "cases": 192,
         "clients": [
           "console_green_v4"
         ],
-        "status": "covered"
+        "description": "the none ghost style",
+        "id": "ghost.none",
+        "inactive_cases": 0,
+        "kind": "ghost-style",
+        "required": true,
+        "required_values": [
+          "none"
+        ],
+        "source": "clients_v4 declared style constants / render_v4 draw gate",
+        "status": "covered",
+        "value_counts": {
+          "none": 192
+        },
+        "values": [
+          "none"
+        ]
       }
     ],
+    "format": "render-effect-coverage-v4/1",
     "out_of_scope": [
       {
         "id": "fixed.piece_jitter",
@@ -2325,66 +2348,43 @@
         "reason": "Declared continuous axis of the admitted v4b population; the committed clients of this space set it to its neutral value."
       }
     ],
-    "checks": {
-      "declared_dimensions_covered": true,
-      "filter_contract_matches": true
-    },
-    "defects": []
-  },
-  "identifiability": {
-    "cells_with_known_type": 46519,
-    "cells_type_unknown_by_alias": 2934,
-    "cells_type_unknown_by_occlusion": 0,
-    "cells_with_unknown_occupancy": 38400,
-    "alias_label_violations": 0
-  },
-  "holdout": {
-    "held_out_cases": 1152,
-    "split_cases": {
-      "training": 576,
-      "development": 576,
-      "audit": 576
-    },
-    "training_ui": [
-      "accessibility",
-      "arcade",
-      "battle",
-      "custom",
-      "handheld",
-      "minimal",
-      "side"
+    "resample_classes": [
+      "downsample",
+      "upsample",
+      "identity"
     ],
-    "development_ui": [
-      "console",
-      "mobile"
-    ],
-    "audit_ui": [
-      "console",
-      "stream"
-    ],
-    "held_out_layouts": [
-      "console",
-      "mobile",
-      "stream"
+    "transform_fields": [
+      "crop",
+      "perspective",
+      "blur",
+      "noise",
+      "jpeg",
+      "crop_fraction",
+      "rotate",
+      "gamma",
+      "contrast"
     ]
   },
-  "checks": {
-    "world_support": true,
-    "ghost_is_hard_drop": true,
-    "queue_is_bag_prefix": true,
-    "structural_holdout": true,
-    "alias_label_integrity": true,
-    "no_ghost_is_unknown": true,
-    "occlusion_is_unknown": true,
-    "perspective_has_no_board": true,
-    "acceptance_present": true,
-    "client_component_coverage": true,
-    "render_effect_coverage": true
-  },
-  "defects": [],
+  "seed": 20261119,
+  "source_receipt": "docs/corpus-v4-audit-receipt.json",
+  "source_report": "runs/corpus-v4-audit-r39b.json",
+  "splits": [
+    "training",
+    "development",
+    "audit"
+  ],
   "verdict": "corpus-valid",
-  "accepted_cases": 1417,
-  "policy": "v4: structural client UI families, piece/ghost/board rendering, per-cell identifiability, and renderer-declared capture-effect coverage; effects remain a secondary capture layer.",
-  "source_report": "runs/corpus-v4-audit-r38h.json",
-  "source_receipt": "docs/corpus-v4-audit-receipt.json"
+  "world_validity": {
+    "boards_with_unsupported_component": 0,
+    "cases": 1728,
+    "floating_cells": 0,
+    "ghost_checked": 1536,
+    "ghost_is_hard_drop": 1536,
+    "ghost_rate": 1.0,
+    "occupied_cells": 59676,
+    "queue_bag_valid": 1728,
+    "queue_checked": 1728,
+    "queue_rate": 1.0,
+    "unsupported_components": 0
+  }
 }
