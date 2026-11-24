@@ -5191,6 +5191,19 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-275 - CLOSED: an arm's cited receipt was the failed attempt, not the read
+
+- Symptom: EXP-045's aggregate cited `runs/exp045-read-job.json` for its lever arm while the arm's
+  numbers came from the `r3` re-issue; the cited file records `failed`, exit `1` (V-272's dying read),
+  so the citation named a run that scored nothing.
+- Root cause: the arm's `receipt` was typed as a literal instead of derived from the job path its
+  board rows and elapsed time already came from; `receipts.lever_read` held the correct path, so the
+  closing-group rule never saw the drift.
+- Detection class: provenance. Instrument: `scripts/exp045_aggregate.py` derives both arm receipts
+  from `CONTROL_JOB`/`LEVER_JOB`; `tests/test_evidence_contract.py` (`ArmReceiptTests`) refuses any
+  arm receipt that is missing, failed, dirty or unanchored, with refusal fixtures.
+- Named green run: `runs/exp045-suite-r6-job.json`, corpus `runs/exp042-corpus-r10-job.json`.
+
 ## V-272 - CLOSED: an eager dict default killed the stage reader before its first board
 
 - Symptom: `reader_stage_read` died after `31.6` s with `KeyError: 'own_f1'` on EXP-045's first

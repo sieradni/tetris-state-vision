@@ -55,6 +55,9 @@ inherited verbatim by this card; the read is refused on the bar independently of
   is preserved as `runs/exp045-read-030-misload.json` (V-273).
 - `runs/exp045-read-r3-job.json` (`r3`) is the passing read at `a669309`; `runs/exp045-read.json` is
   its report.
+- The first aggregate cited the failed `r1` receipt for the lever arm; the arm now derives its
+  citation from the passing `r3` job, and the evidence contract refuses any failed arm receipt
+  (V-275).
 
 ## Next object
 
