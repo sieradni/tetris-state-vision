@@ -5191,6 +5191,21 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-258 - CLOSED: the occupancy read compared an unrounded identity against a six-decimal baseline
+
+- **Symptom:** the first EXP-040 read (`runs/exp040-read-job.json`, `passed`, exit `0`, `28.169` s, clean
+  head `59c6f75`) returned `refused` on its `identity` gate while its ceiling arm scored normally. The
+  identity arm read `0.8477034649476228` and the gate compared it with `0.847703` at `1e-9`.
+- **Root cause:** `block()` in `scripts/reader_occupancy_read.py` copied `read.f1`'s raw float into
+  `f1_at_zero`, while EXP-038's and EXP-039's instruments round to the six decimals every published
+  read uses. The reproduction was exact at that precision and the gate was right to refuse the raw
+  comparison.
+- **Detection class:** instrument precision, caught by the card's own identity gate before any number
+  was claimed - the gate did its job and the refused run is kept as history.
+- **Repair:** `block()` rounds both fields; the re-run is `runs/exp040-read-r2-job.json` at clean head
+  `59c6f75`. No threshold, bar or population changed.
+- **Named green run:** `runs/exp040-read-r2-job.json`.
+
 ## V-257 - OPEN: EXP-039's card counted the grid's reach against one board, not all fifteen
 
 - **Symptom:** the EXP-039 card states that its `+-2.0`-cell grid reaches `14` of `15` held-out boards and

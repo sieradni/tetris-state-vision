@@ -113,8 +113,12 @@ def block(records, threshold):
     logits, labels, _board = pooled(records)
     tp, fp, fn, tn = counts(logits, labels, threshold)
     known = tp + fp + fn + tn
-    return {"f1_at_zero": None if threshold != 0.0 else read.f1(tp, fp, fn),
-            "f1": None if read.f1(tp, fp, fn) is None else round(read.f1(tp, fp, fn), 6),
+    value = read.f1(tp, fp, fn)
+    # The committed read's own precision: the identity gate compares six decimals, so a raw float
+    # would refuse a reproduction that is exact at the precision every published number uses (V-258).
+    rounded = None if value is None else round(float(value), 6)
+    return {"f1_at_zero": None if threshold != 0.0 else rounded,
+            "f1": rounded,
             "cell_error": round((fp+fn)/known, 6) if known else None,
             "exact_boards": sum(1 for row in records
                                 if all((value > threshold) == label
