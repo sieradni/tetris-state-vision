@@ -1,11 +1,11 @@
 # Contributor handoff - 2026-11-21
 
-**Verification of the EXP-045 head (2026-11-24).** The corpus gate is admitted from the clean tree at `d600529`. The full
+**Verification of the EXP-045 head (2026-11-24).** The corpus gate is admitted from the clean tree at `18ef29b`. The full
 suite is re-issued at this head by the run that writes the next
 `runs/exp0[0-9][0-9]-suite-r*-job.json`.
 
-- **Corpus gate:** `corpus-valid` (`249.75` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r9-job.json` at `d600529`
+- **Corpus gate:** `corpus-valid` (`247.81` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r10-job.json` at `18ef29b`
 - **Full suite:** pending at this head.
 
 
@@ -22,12 +22,12 @@ at `1.695097` cells against EXP-030's `1.5` constant (V-244, open); the refusal 
 `240`/`1,024` baseline. Receipts `runs/exp045-read-r3-job.json` and `runs/exp045-read.json`; aggregate
 `docs/evidence/exp045-canonicalizer/result.json`; narrative `docs/EXP045_CANONICALIZER.md`.
 
-**Verification of the EXP-044 head (2026-11-24).** The corpus gate is admitted from the clean tree at `d600529`. The full
+**Verification of the EXP-044 head (2026-11-24).** The corpus gate is admitted from the clean tree at `18ef29b`. The full
 suite is re-issued at this head by the run that writes the next
 `runs/exp0[0-9][0-9]-suite-r*-job.json`.
 
-- **Corpus gate:** `corpus-valid` (`249.75` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r9-job.json` at `d600529`
+- **Corpus gate:** `corpus-valid` (`247.81` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r10-job.json` at `18ef29b`
 - **Full suite:** pending at this head.
 
 
@@ -48,21 +48,21 @@ two fits against `0.8`, eight snapshots each; V-270), recorded without deleting 
 `runs/exp044-read-d240-job.json`; aggregate `docs/evidence/exp044-trunkwidth-longer/result.json`;
 narrative `docs/EXP044_LONGER.md`.
 
-**Verification of the EXP-043 head (2026-11-24).** The corpus gate is admitted from the clean tree at `d600529`. The full
+**Verification of the EXP-043 head (2026-11-24).** The corpus gate is admitted from the clean tree at `18ef29b`. The full
 suite is re-issued at this head by the run that writes the next
 `runs/exp0[0-9][0-9]-suite-r*-job.json`.
 
-- **Corpus gate:** `corpus-valid` (`249.75` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r9-job.json` at `d600529`
+- **Corpus gate:** `corpus-valid` (`247.81` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r10-job.json` at `18ef29b`
 - **Full suite:** pending at this head.
 
 
-**Verification of the EXP-042 head (2026-11-24).** The corpus gate is admitted from the clean tree at `d600529`. The full
+**Verification of the EXP-042 head (2026-11-24).** The corpus gate is admitted from the clean tree at `18ef29b`. The full
 suite is re-issued at this head by the run that writes the next
 `runs/exp0[0-9][0-9]-suite-r*-job.json`.
 
-- **Corpus gate:** `corpus-valid` (`249.75` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r9-job.json` at `d600529`
+- **Corpus gate:** `corpus-valid` (`247.81` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r10-job.json` at `18ef29b`
 - **Full suite:** pending at this head.
 
 
