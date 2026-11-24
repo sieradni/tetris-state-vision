@@ -5191,7 +5191,7 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
-## V-267 - OPEN: the closing tool's corpus group would violate the evidence contract
+## V-267 - CLOSED: the closing tool's corpus group would violate the evidence contract
 
 - **Symptom:** `scripts/exp042_close.py` writes the corpus receipt into the aggregate's `verification`
   block. That block is one closing group, and the corpus gate ran at `0df4da3` while the suite ran at
@@ -5202,9 +5202,15 @@ steps fixed on the card and validated on the mix. Aggregate:
   the aggregate the tool writes.
 - **Why it is not fixed in this milestone:** any edit under `scripts/` moves the code after both gate
   receipts, so the fix needs its own corpus and suite gate at the head it lands on.
-- **Fix:** make the tool write only the suite under `verification` and leave the corpus in `receipts`,
-  then re-issue both gates at that head. The closing block was written by hand this time and the
-  aggregate it produced passes the contract (104 tests, `dfe864b`).
+- **Fix (2026-11-24, head `42348f0`):** the tool now writes only the suite under `verification` and
+  leaves the corpus in `receipts`, where it closes in its own group; it discovers the newest clean
+  receipt of each gate instead of a fixed r-number, bounds the block by the next heading, refuses a
+  suite whose head does not contain the corpus head's code, and writes a pending block meanwhile so
+  each step is one run of the tool rather than a hand edit. A second run reports `unchanged`.
+- **Named green run:** corpus `corpus-valid`, 1,728 cases, 0 defects at `4362d44`
+  (`runs/exp042-corpus-r4-job.json`, `passed`, `176.954` s) and the full suite `3,014` tests `OK` at
+  `42348f0` (`runs/exp042-suite-r6-job.json`, `passed`, `334.072` s job); `scripts/exp042_close.py`
+  wrote both the block and the aggregate at `42348f0` with no hand edit, and `--check` agrees.
 
 ## V-266 - CLOSED: the native redraw asked for a playfield cell below the client's floor
 

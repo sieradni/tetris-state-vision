@@ -1,12 +1,13 @@
 # Contributor handoff - 2026-11-21
 
-**Verification of the EXP-042 head (2026-11-24).** The corpus gate is admitted from the clean tree at `4362d44`. The full
-suite is re-issued at this head by the run that writes the next
-`runs/exp042-suite-r*-job.json`.
+**Verification of the EXP-042 head (2026-11-24).** The corpus gate is admitted from the clean tree at `4362d44`,
+and the full suite from `42348f0`; the only commits between them edit documents, so both
+gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
 - **Corpus gate:** `corpus-valid` (`176.95` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r4-job.json` at `4362d44`
-- **Full suite:** pending at this head.
+- **Full suite:** `3,014` tests `OK` (`338.011` s job), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp042-suite-r6-job.json` at `42348f0`
 
 **Checkpoint 2026-11-24 - EXP-042: the lever is refused in its own space, and V-261 is closed.** The
 native capture path is real: `--native-capture` redraws each v4 client at the model side, and a
@@ -21,6 +22,14 @@ was real and small, and the binding term is the head and the `256`-step budget. 
 is a declared trunk-width lever (V-082), pre-registered against `0.862637` on the same fifteen boards.
 Aggregate `docs/evidence/exp042-v4native/result.json`, narrative `docs/EXP042_V4NATIVE.md`. V-261 is
 closed; V-266 records the redraw's cell-floor defect and its fix.
+
+**Checkpoint 2026-11-24 - the close is one command (V-267 closed).** `scripts/exp042_close.py` now
+discovers the newest clean corpus and suite receipts, checks their heads, and writes the verification
+block and the aggregate in one run, keeping the suite and the corpus in separate closing groups. At
+`42348f0` it wrote both with no hand edit; a second run is a no-op. The gates it cites were re-issued
+over the final `scripts/` state: corpus `corpus-valid`, 1,728 cases, 0 defects at `4362d44`
+(`runs/exp042-corpus-r4-job.json`) and the full suite `3,014` tests `OK` at `42348f0`
+(`runs/exp042-suite-r6-job.json`). EXP-042's numbers, verdict and aggregate contents are unchanged.
 
 **Verification of the EXP-041 head (2026-11-24).** Both gates are admitted from the same clean tree
 at `81b1144`, after the instrument, its card, its aggregate, its receipts and its documents.
