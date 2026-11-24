@@ -313,6 +313,13 @@
  "variable": "trunk_dimension",
  "verification": {
   "git_dirty": false,
-  "head": "66f9df0"
+  "head": "40ddea1",
+  "suite": {
+   "elapsed_seconds": 405.346,
+   "exit_code": 0,
+   "path": "runs/exp044-suite-r3-job.json",
+   "status": "passed",
+   "tests": 3066
+  }
  }
 }
