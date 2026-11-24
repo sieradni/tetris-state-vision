@@ -64,6 +64,11 @@ def plan(seed=20261026):
                          else ["claimed", "replaced", "refused"])}
 
 
+def reference_f1():
+    """The committed number the reference condition must reproduce; evaluated lazily."""
+    return DECLARED.get("reference_f1", DECLARED.get("own_f1"))
+
+
 def reference_condition():
     """The condition whose read must reproduce a committed number before anything is believed."""
     return DECLARED.get("reference_condition", "own")
@@ -268,10 +273,10 @@ def main(argv=None):
                                  f"above {DECLARED['sanity_ceiling_cells']} a basis convention "
                                  f"error is more likely than a geometry error"},
         "source_identity": {"passed": abs(boards[reference_condition()]["f1_at_zero"]
-                                          - DECLARED.get("reference_f1", DECLARED["own_f1"])) < 1e-9,
+                                          - reference_f1()) < 1e-9,
                             "detail": (f"{reference_condition()} held-out "
                                        f"{boards[reference_condition()]['f1_at_zero']} against the "
-                                       f"committed {DECLARED.get('reference_f1', DECLARED['own_f1'])}")},
+                                       f"committed {reference_f1()}")},
     }
     if (reference_condition(), lever_condition()) == ("own", "stage"):
         decision = decide_stage(own, stage, gates)
@@ -283,7 +288,7 @@ def main(argv=None):
         "checkpoint": str(Path(args.run)/"checkpoint"), "identity": declared_identity,
         "catalogue": base.catalogue(),
         "source_read": {"path": str(args.source),
-                        "heldout_f1": DECLARED.get("reference_f1", DECLARED["own_f1"])},
+                        "heldout_f1": reference_f1()},
         "stage": {"detector": DECLARED["detector"], "consensus": DECLARED["consensus"],
                   "expected_mean_cells": DECLARED["expected_mean_cells"],
                   "measured_mean_cells": round(stage_cells, 6),
@@ -295,7 +300,7 @@ def main(argv=None):
         "per_board": board_rows,
         "reference": {"condition": reference_condition(),
                       "f1_at_zero": boards[reference_condition()]["f1_at_zero"],
-                      "declared_f1": DECLARED.get("reference_f1", DECLARED["own_f1"])},
+                      "declared_f1": reference_f1()},
         "lever": {"condition": lever_condition(),
                   "f1_at_zero": boards[lever_condition()]["f1_at_zero"],
                   "delta": decision["delta"]},
