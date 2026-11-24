@@ -236,7 +236,7 @@
  },
  "question": "with capture, training and scoring all in v4, does a component-capacity fit at the pilot budget replace the occupancy read at 0.862637 or claim at 0.867703?",
  "receipts": {
-  "corpus": "runs/exp042-corpus-r3-job.json",
+  "corpus": "runs/exp042-corpus-r4-job.json",
   "fit": "runs/exp042-fit-r3-job.json",
   "profile": "runs/exp042-profile-r2-job.json",
   "read": "runs/exp042-read-r3-job.json"
@@ -262,13 +262,6 @@
  "trial": "EXP-042",
  "verification": {
   "git_dirty": false,
-  "head": "3f9422a",
-  "suite": {
-   "elapsed_seconds": 278.763,
-   "exit_code": 0,
-   "path": "runs/exp042-suite-r5-job.json",
-   "status": "passed",
-   "tests": 3014
-  }
+  "head": "4362d44"
  }
 }
