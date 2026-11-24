@@ -4054,3 +4054,33 @@ no new input. **generalization** - trained on the mix, scored on the held-out cl
 **learning-path check** - it adds parameters and a fit, so it is its own card; it cannot inherit the
 M2 trunk, and its fresh start is declared in the arithmetic rather than excused after the result.
 
+### Result (2026-11-24) - `refused`
+
+*Recorded after the declared read at clean head `014b05e`. The card body above is the pre-registration and
+stays unedited; the expectations it declared are compared below.*
+
+- **Verdict of record: `refused`.** The fitted head reads `0.639409` F1 at the `0.0` crossing
+  (`0.211667` per-cell error, `0` exact boards): `-0.223228` to the `0.862637` replacement bar and
+  `-0.228294` to the `0.867703` claim bar. Its label-chosen bound is `0.744388`, also below the
+  replacement bar, so no threshold rescues the arm. All four gates pass (`population`, `reference`,
+  `capacity`, `bound`); the reference re-scores `runs/exp026-fit` to `0.847703` on the same pass.
+- **The declared prediction held.** The card predicted `refused` at `0.45-0.75`; the measured
+  `0.639409` sits inside that range. The amendment's three stated reasons - cross-space transfer, the
+  unchanged linear occupancy head, and twelve prior lever refusals - are the mechanism the result
+  confirms.
+- **Why, measured.** Errors run through every confidence band: `0.559809` at `|logit| < 0.5`,
+  `0.342593` at `0.5-1`, `0.222` at `1-2` and `0.150483` at `>= 2`, against the M2 head's `2.1%` in
+  the most confident band. That is a model that does not represent the scored population, not a
+  displaced crossing.
+- **What it refuses.** The capacity lever as a replacement path; a like-for-like test against the M2
+  trunk until a v4-native capture path exists (V-261); and EXP-040's premise that `component_capacity`
+  is a wider occupancy head (V-082).
+- **Receipts.** Fit `runs/exp041-fit-r3-job.json` (`passed`, `2,286.741` s, head `c08665b`); read
+  `runs/exp041-read-r3-job.json` (`passed`, `59.340` s, head `014b05e`); aggregate
+  `docs/evidence/exp041-capacity/result.json`; narrative `docs/EXP041_CAPACITY.md`.
+- **Cost against the declared ceilings.** Profile `112.532` s of `420`; fit `2,286.741` s of `3,200`
+  (`3,400` runner); read `59.340` s. Disk `0.788` GiB of the declared `<= 1.5` (one checkpoint, its
+  snapshots and the journals).
+
+
+

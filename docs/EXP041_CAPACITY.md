@@ -1,9 +1,9 @@
 # EXP-041 — the capacity lever at the priced budget: refused, and what it refuses
 
 Status: **closed on measurement.** Card pre-registered at `1cacbd6`, amended at `3a99db0` before any
-study receipt (V-261), fit from clean head `c08665b`, read at `014b05e`. The card is deliberately **not
-edited after its run**: the verdict lives here and in the aggregate, exactly as the standing rule
-requires.
+study receipt (V-261), fit from clean head `c08665b`, read at `014b05e`. The pre-registered body is
+deliberately **not edited after its run**; the verdict is recorded in a `### Result` section appended
+to the card (as EXP-028's is), here, and in the aggregate.
 
 ## Verdict
 
