@@ -312,7 +312,7 @@
  },
  "question": "was EXP-043's +0.019968 a budget artefact? At 1,024 steps in the v4-native space, do the 192 and 240 widths separate by more than the 0.020 claim floor, and does either reach 0.862637 on the fifteen held-out boards?",
  "receipts": {
-  "corpus": "runs/exp042-corpus-r7-job.json",
+  "corpus": "runs/exp042-corpus-r8-job.json",
   "fit_base": "runs/exp044-base-fit-job.json",
   "fit_d240": "runs/exp044-d240-fit-job.json",
   "profile_base": "runs/exp044-base-profile-job.json",
@@ -337,7 +337,7 @@
  "variable": "trunk_dimension",
  "verification": {
   "git_dirty": false,
-  "head": "ced59ea"
+  "head": "66f9df0"
  },
  "width_floor": 0.02
 }
