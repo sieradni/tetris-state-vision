@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/"scripts"), str(ROOT/"src"), str(ROOT/"src"/"tetris_vision")]
 
 import reader_convention_read as convention  # noqa: E402
+import reader_lattice_read as base  # noqa: E402
 import reader_occupancy_read as occ  # noqa: E402
 import reader_trial_read as read  # noqa: E402
 
@@ -74,7 +75,7 @@ def score_run(run):
     """Score every held-out board at the stage lattice; the read path is the reference's own."""
     from m2_stream_v4 import sample_case_v4
 
-    identity, model = read.identity(run)
+    identity, model = base.identity(run)
     model.eval()
     seed = DECLARED["seed"]
     sample = lambda group, view, split: sample_case_v4(group, view, split, seed, space=read.SPACE)
