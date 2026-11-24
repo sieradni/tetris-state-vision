@@ -5191,6 +5191,22 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-261 - CLOSED: the capacity lever cannot train on the v4 corpora at the published capture size
+
+- **Symptom:** the EXP-041 admission profile died in `5.072` s (`runs/exp041-profile-job.json`, failed,
+  head `1cacbd6`) with `ValueError: M3 component targets require unchanged fully valid source pixels`.
+- **Root cause:** `targets_for(..., component_capacity > 0)` requires `source_size == resized_size`
+  and a fully valid mask, while `v4m` frames above `512` px are resized by the published capture
+  policy. Every one of the `459` existing M3 fits trained on the default `v3` stream corpus, so this
+  incompatibility had never been exercised: the capacity lever has no `v4` training path at all.
+- **Detection class:** a parameter lever whose training pipeline cannot consume the replacement's
+  corpus. First instance; it is a pipeline defect, not a training failure.
+- **Repair:** none attempted here. The EXP-041 arm was amended to the lever's own `v3` space with the
+  cross-space confound declared in the card before the fit, and the missing piece is priced: a `v4`
+  capture path that preserves native pixels (or a `v4` render at or below `512` with full validity)
+  plus its own corpus gate, before any capacity card may claim a like-for-like replacement test.
+- **Named green run:** the amended admission and fit are `runs/exp041-profile-job.json` (re-issued) and
+  `runs/exp041-fit-job.json`.
 ## V-260 - CLOSED (measured finding): the reader's occupancy readout is saturated, not mis-crossed
 
 - **Finding:** no decision rule on the checkpoint's one `Linear(dim, 1)` occupancy head reaches

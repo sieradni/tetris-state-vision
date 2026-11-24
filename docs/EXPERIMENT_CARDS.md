@@ -4017,6 +4017,24 @@ repository can actually express.
   `mobile_light_v4` from the committed sampler, disjoint from the fit split. Nothing is fitted on
   the scored boards. The read also re-scores `runs/exp026-fit` through the same code path and must
   reproduce `0.847703` to `1e-9`, or the instrument is invalid.
+**Amendment 1 (before any study receipt; the launch it replaces is `runs/exp041-profile-job.json`,
+refused in `5.072` s at `1cacbd6`).** The first admission was refused at once: M3 component targets
+require *unchanged fully valid source pixels*, and `v4m` frames above `512` px are resized, so the
+capacity lever cannot train on the replacement's corpus at the published capture size (V-261). No
+number was claimed from it. The arm is therefore moved to the lever's own published space, which is
+also the only space it has ever been trained in: the default `v3` stream corpus under
+`M3-final-capture-v1`, continued from the curated M3 start `runs/m3-percell-balance-r1` (weights
+`9ae1fef9f649...`, `128` steps, seed `20261026`) at the published M3 objective (`component_capacity`
+`64`, `component-identity-readout positional`, `component-endpoint-term length`, `occupancy-factor`
+`4`, `occupancy-positive-weight` `4`, `occupancy-detail` `1`), for `1,024` new steps - sixteen times
+the `64`-step budget at which twelve lever passes were refused. The scored population is unchanged:
+the `15` held-out `v4b` boards, through the same read that reproduces `0.847703` on `runs/exp026-fit`.
+**The confound is declared, not discovered later:** this arm trains in the `v3` space and is scored in
+the `v4b` space, so a refusal measures the lever *and* the space together and cannot separate them;
+the pre-run prediction stays `refused`, now for three stated reasons (cross-space transfer, the
+unchanged linear occupancy head, and twelve prior lever refusals), and the arithmetic it must beat is
+unchanged at `0.862637` to replace and `0.867703` to claim.
+
 - Kill: `claimed` iff F1 at `0.0` >= `0.867703`; `replaced` iff >= `0.862637`; otherwise
   `refused`. Any gate failure yields `refused`. A best threshold chosen with the labels is reported
   only as a bound and is never the verdict.

@@ -149,9 +149,9 @@ def main(argv=None):
                                 f"{DECLARED['reference_f1']}"},
         "capacity": {"passed": config.get("component_capacity") == DECLARED["component_capacity"]
                      and identity.get("steps") == read.TRIALS[TRIAL]["steps"]
-                     and identity.get("corpus") == DECLARED["corpus"],
+                     and identity.get("seed") == DECLARED["seed"],
                      "detail": f"capacity {config.get('component_capacity')}, steps {identity.get('steps')}, "
-                               f"corpus {identity.get('corpus')}"},
+                               f"seed {identity.get('seed')}, corpus {identity.get('corpus') or 'v3 (default)'}"},
         "bound": {"passed": best["f1"] is not None and best["f1"] <= DECLARED["instrument_ceiling"],
                   "detail": f"bound {best['f1']} against the declared instrument ceiling "
                             f"{DECLARED['instrument_ceiling']}"},

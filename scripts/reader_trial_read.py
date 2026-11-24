@@ -1160,7 +1160,9 @@ TRIALS["EXP-041"] = {
         "reference_f1": 0.847703,
         "replacement_bar": 0.862637, "claim_bar": 0.867703,
         "instrument_ceiling": 0.918894,
-        "component_capacity": 64, "corpus": "v4m", "curriculum": "stream-v1",
+        "component_capacity": 64, "corpus": "v3", "curriculum": "stream-v1",
+        "init_weights_from": "runs/m3-percell-balance-r1",
+        "base_weights_sha256": "9ae1fef9f649", "base_steps": 128,
         "claim": ("a component-capacity fit at the priced budget replaces the occupancy read iff its "
                   "0.0-crossing F1 reaches 0.862637, the head it replaces, and claims only at 0.867703"),
         "null_hypothesis": ("the capacity lever reaches the replacement bar, so the read's shortfall was "
