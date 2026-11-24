@@ -2,6 +2,7 @@
 import json
 import math
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -147,6 +148,67 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(plan["grid"]["candidates"], 81)
         self.assertEqual(plan["grid"]["reach_cells"], 2.828427)
         self.assertEqual(plan["baseline_f1"], 0.847703)
+
+
+class AggregateTests(unittest.TestCase):
+    """Every cited number is rebuilt from the journal and receipt, never transcribed."""
+
+    def aggregate(self):
+        import importlib
+        import sys
+        sys.path[:0] = [str(ROOT/"scripts"), str(ROOT/"src"), str(ROOT/"src"/"tetris_vision")]
+        module = importlib.import_module("exp039_aggregate")
+        return module, module.build(
+            json.loads((ROOT/"runs"/"exp039-read.json").read_text(encoding="utf-8")),
+            json.loads((ROOT/"runs"/"exp039-read-job.json").read_text(encoding="utf-8")),
+            json.loads((ROOT/"docs"/"evidence"/"exp037-basis"/"result.json").read_text(encoding="utf-8")))
+
+    def written(self):
+        return json.loads((ROOT/"docs"/"evidence"/"exp039-consistency"/"result.json")
+                          .read_text(encoding="utf-8"))
+
+    def test_the_aggregate_equals_its_inputs_field_for_field(self):
+        _module, rebuilt = self.aggregate()
+        written = dict(self.written())
+        written.pop("verification", None)  # the closing pass rewrites this block
+        rebuilt.pop("verification", None)
+        self.assertEqual(written, rebuilt)
+
+    def test_every_arm_number_is_the_journals_own(self):
+        journal = json.loads((ROOT/"runs"/"exp039-read.json").read_text(encoding="utf-8"))
+        body = self.written()
+        self.assertEqual(body["arms"], journal["arms"])
+        self.assertEqual(body["gates"], journal["gates"])
+        self.assertEqual(body["checkpoint"], journal["checkpoint"])
+
+    def test_the_identity_cell_is_the_standing_read(self):
+        body = self.written()
+        self.assertEqual(body["arms"]["stage"]["f1_at_zero"], 0.847703)
+        self.assertTrue(body["gates"]["identity"]["passed"])
+
+    def test_the_selection_reports_every_board_and_the_unreachable_one_separately(self):
+        selection = self.written()["selection"]
+        self.assertEqual(len(selection["boards"]), 15)
+        # The card counted one unreachable board; the per-board arithmetic finds three (V-257).
+        self.assertEqual(selection["reachable_boards"], 12)
+        self.assertEqual(selection["unreachable_boards"],
+                         ["dev-6912-v1", "dev-6916-v1", "dev-6917-v0"])
+        for row in selection["boards"]:
+            self.assertEqual(row["inside_grid_reach"],
+                             row["case"] not in selection["unreachable_boards"])
+            if row["inside_grid_reach"]:
+                self.assertIsInstance(row["moved_closer"], bool)
+            else:
+                self.assertIsNone(row["moved_closer"])
+
+    def test_the_next_hypothesis_is_the_one_its_verdict_names(self):
+        body = self.written()
+        module, _rebuilt = self.aggregate()
+        self.assertEqual(body["next_hypothesis"],
+                         module.next_hypothesis(body["decision"]["verdict"]))
+        if body["decision"]["verdict"] == "consistent-fails":
+            self.assertIn("occupancy head", body["next_hypothesis"]["name"])
+            self.assertIsNotNone(body["decision"]["margin"])
 
 
 if __name__ == "__main__":

@@ -1,14 +1,49 @@
 # Contributor handoff - 2026-11-21
 
+**Verification of the EXP-039 head (2026-11-23).** Pending: both gates are re-issued at the head that
+holds the instrument, its card, its aggregate, its receipts and this checkpoint.
+
+## EXP-039: the per-board self-consistency selection is refused, and the lattice line closes (2026-11-23)
+
+**State at this checkpoint:** the one hypothesis EXP-038's refusal left has been applied and scored, and
+it is refused. Choosing each board's shift by the confidence of the reader's own decision costs
+`0.183971` F1 (`0.847703 -> 0.663732`, margin `0.203971`). With EXP-037 and EXP-038, every shape the
+record admitted for the stage's basis error is now refused on held-out measurement. Narrative:
+[docs/EXP039_CONSISTENCY.md](EXP039_CONSISTENCY.md); aggregate
+[docs/evidence/exp039-consistency/result.json](evidence/exp039-consistency/result.json).
+
+- **What was run.** `81` candidate shifts (`+-2.0` cells, `0.5`-cell steps) per held-out board, scored by
+  the mean log-likelihood of the reader's own `0.0`-crossing decision under a uniform prior, at the same
+  checkpoint, detector and crossing that produced `0.847703`. Receipt `runs/exp039-read-job.json`
+  `passed`, exit `0`, `914.715` s, clean head `1f71825`, `git_dirty: false`.
+- **What it read.** Identity `0.847703` (`identity` gate green), consistent `0.663732`; per-cell error
+  `0.063 -> 0.127333`; `0` exact boards in both arms.
+- **Why it failed, measured.** Nine of fifteen boards chose a shift on the grid boundary and ten chose
+  `>= 2` cells, while the twelve reachable boards' mean measured offset is `0.492981` cells: the chosen
+  mean is `1.96999` cells, about four times the offset it should remove. Only `2` of `12` reachable
+  boards move closer and the sign agrees on `4` of `12`. Confidence is not a registration signal - the
+  larger the shift, the more of the board the reader calls confidently empty.
+- **Where the search stands.** Three selection rules are refused on the same protocol and all three fail
+  the same way: the correction's magnitude comes from the procedure, not from the board (`2.369728x` for
+  EXP-038's ridge, about `4x` here). The lattice line is worth at most `0.051191` F1 to the oracle read,
+  and exactness needs `0.026%` per-cell error against the reader's `6.3%` - so **the lattice line is
+  closed** and the one next hypothesis is the reader's occupancy head, at the `0.063`-cell read.
+- **Standing rule.** `AGENTS.md` "Error corrections do not transfer across populations" covers this
+  third refusal; no lattice card may be re-proposed without a new decomposition and the pre-flight
+  magnitude arithmetic.
+- **Operational note.** V-257 records the card's own reach arithmetic: it named one board as outside the
+  grid's reach and there are three (`13.005`, `3.191`, `3.165` cells against a `2.828427`-cell reach).
+  The card is kept unedited; the aggregate reports the measured `12` reachable boards.
+
 **Verification of the EXP-038 head (2026-11-22).** Both gates are admitted from the same clean tree
 at `9d8c16c`, after the instrument, its card, its aggregate, its receipts and its documents.
 
 - **Full suite:** `2,912` tests `OK` (`349.643` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp038-suite-r8-job.json` at `9d8c16c`
+  `git_dirty: false`. `runs/exp038-suite-r8-job.json` at `9d8c16c`
 - **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
   (`557.569` s), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp038-corpus-r8-job.json` at `9d8c16c`
-
+  `runs/exp038-corpus-r8-job.json` at `9d8c16c`
+Both are historical: EXP-039 moved `scripts/`, so the gates are re-issued at the EXP-039 head above.
 
 ## EXP-038: the per-board basis refinement does not transfer (2026-11-22)
 

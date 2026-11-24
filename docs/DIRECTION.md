@@ -177,7 +177,14 @@ Retired as *research directions* (their receipts remain evidence):
   pixels - the per-board self-consistency refinement named in addendum seven - and if that fails the
   stage basis is at its information limit and the next work is the reader's occupancy head, not the
   lattice. AGENTS.md states this as a standing rule, with the pre-flight arithmetic that would have
-  refused EXP-038 before its run.
+  refused EXP-038 before its run. EXP-039 then refused the last shape the two left: a per-board shift
+  chosen from the board's own raster by the confidence of the reader's own decision (`81` candidates,
+  uniform prior), which cost `0.183971` F1 (`0.847703 -> 0.663732`, margin `0.203971`) by moving the
+  reachable boards about four times further than their `0.492981`-cell mean offset. **The lattice line
+  is therefore closed on measurement**: three selection rules refused, all three setting the
+  correction's magnitude by procedure rather than by the board, and the line's whole remaining worth is
+  the `0.051191` F1 to the oracle read. No further lattice card is admitted; the next work is the
+  reader's occupancy head.
 - **structured decoding (EXP-035) and the coverage/abstention product (EXP-036), as measured nulls at
   the standing read.** Structure over the reader's own probabilities gained `0` exact boards in every
   arm and cost F1 at both real lattices (`0.847703 -> 0.837730` at the stage's, `0.898894 -> 0.894654`

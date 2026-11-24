@@ -5191,6 +5191,24 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-257 - OPEN: EXP-039's card counted the grid's reach against one board, not all fifteen
+
+- **Symptom:** the EXP-039 card states that its `+-2.0`-cell grid reaches `14` of `15` held-out boards and
+  names only `dev-6912-v1` (`13.005` cells) as out of reach. The aggregate measures `12` reachable
+  boards; `dev-6917-v0` (`3.191` cells) and `dev-6916-v1` (`3.165`) also exceed the `2.828427`-cell reach.
+- **Root cause:** the pre-flight arithmetic compared the grid's reach with the *largest* offset only,
+  instead of every board's magnitude. The two extra boards sit just over the diagonal reach, so an
+  eyeball comparison with the extreme missed them.
+- **Detection class:** prose arithmetic in a pre-registered card, caught by the aggregate's own per-board
+  `inside_grid_reach` field - V-036's denominator lesson applied to a grid.
+- **Repair:** the card is kept unedited, because no card is edited after its run; the aggregate reports
+  `12` reachable boards and names all three, the narrative states the correction, and
+  `tests/test_reader_consistency_039.py` pins the measured split so the record cannot drift back to the
+  card's figure. The defect stays OPEN as the record of an arithmetic error the measurement corrected.
+- **Named green run:** `runs/exp039-read-job.json` (`passed`, exit `0`, clean head `1f71825`).
+- **Standing rule:** the pre-flight magnitude check is computed *per board*, never against the
+  population's extreme.
+
 ## V-256 - CLOSED: EXP-038's fit read a field the training rows do not carry, then broadcast shapes
 
 Two repairs before EXP-038's read could run. `training_population()` rows carry `name`, `split`,

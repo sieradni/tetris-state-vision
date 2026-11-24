@@ -1,0 +1,361 @@
+{
+  "arms": {
+    "consistent": {
+      "boards": 15,
+      "cell_error": 0.127333,
+      "exact_boards": 0,
+      "f1_at_zero": 0.663732,
+      "known_cells": 3000
+    },
+    "stage": {
+      "boards": 15,
+      "cell_error": 0.063,
+      "exact_boards": 0,
+      "f1_at_zero": 0.847703,
+      "known_cells": 3000
+    }
+  },
+  "checkpoint": {
+    "run": "runs/exp026-fit",
+    "status": "complete",
+    "steps": 1024,
+    "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+  },
+  "decision": {
+    "bar": 0.867703,
+    "baseline_f1": 0.847703,
+    "gain": -0.183971,
+    "margin": 0.203971,
+    "rule": "confirmed only when the consistent arm reaches 0.867703 against 0.847703",
+    "verdict": "consistent-fails"
+  },
+  "dropped": [],
+  "gates": {
+    "grid": {
+      "detail": "81 declared candidates, every choice inside the grid",
+      "passed": true
+    },
+    "identity": {
+      "detail": "stage arm 0.847703 against 0.847703",
+      "passed": true
+    },
+    "population": {
+      "detail": "15 of 15 boards read, 0 excluded",
+      "passed": true
+    }
+  },
+  "grid": {
+    "candidates": 81,
+    "half_cells": 2.0,
+    "step_cells": 0.5
+  },
+  "limitations": "Synthetic generators only, one checkpoint, one raster per board, one seed. The shift is chosen per board from that board's own raster by a label-free self-consistency score; no held-out label, offset or client identity enters the selection, and the grid is fixed on the card.",
+  "next_hypothesis": {
+    "name": "the reader's occupancy head",
+    "statement": "the per-client constant, the cross-board regression and the per-board self-consistency selection are all refused on held-out measurement, so no lattice correction is left to try: the residual is per-cell label error in the reader's occupancy head (EXP-035), and the next card addresses that head rather than the basis",
+    "target": "the 0.063-cell-error read must fall below the 6.3% per-cell error the standing stage leaves, without moving the lattice"
+  },
+  "populations": {
+    "heldout": 15
+  },
+  "question": "Does a per-board shift, chosen from the board's own raster by the reader's self-consistency and never fitted across boards, lift the held-out read above the standing 0.847703?",
+  "read_head": "1f71825",
+  "receipts": {
+    "read": "runs/exp039-read-job.json",
+    "read_copy": "docs/evidence/exp039-consistency/exp039-read-job.json"
+  },
+  "seed": 20261026,
+  "selection": {
+    "boards": [
+      {
+        "case": "dev-6912-v0",
+        "chosen_cells": [
+          0.5,
+          1.0
+        ],
+        "chosen_magnitude": 1.118034,
+        "client": "mobile_dark_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 0.026668,
+        "measured_offset": [
+          0.025641,
+          -0.007327
+        ],
+        "moved_closer": false,
+        "score": -0.040985,
+        "stage_score": -0.047289
+      },
+      {
+        "case": "dev-6912-v1",
+        "chosen_cells": [
+          2.0,
+          2.0
+        ],
+        "chosen_magnitude": 2.828427,
+        "client": "mobile_light_v4",
+        "inside_grid_reach": false,
+        "measured_magnitude": 13.00513,
+        "measured_offset": [
+          3.206215,
+          12.603714
+        ],
+        "moved_closer": null,
+        "score": -0.115556,
+        "stage_score": -0.157592
+      },
+      {
+        "case": "dev-6912-v2",
+        "chosen_cells": [
+          1.5,
+          2.0
+        ],
+        "chosen_magnitude": 2.5,
+        "client": "console_tv_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 2.021229,
+        "measured_offset": [
+          -0.099322,
+          2.018787
+        ],
+        "moved_closer": true,
+        "score": -0.082127,
+        "stage_score": -0.116443
+      },
+      {
+        "case": "dev-6913-v0",
+        "chosen_cells": [
+          -2.0,
+          -0.5
+        ],
+        "chosen_magnitude": 2.061553,
+        "client": "mobile_light_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 0.043596,
+        "measured_offset": [
+          -0.029817,
+          0.031805
+        ],
+        "moved_closer": false,
+        "score": -0.055778,
+        "stage_score": -0.076712
+      },
+      {
+        "case": "dev-6913-v1",
+        "chosen_cells": [
+          -0.5,
+          0.0
+        ],
+        "chosen_magnitude": 0.5,
+        "client": "console_tv_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 1.010973,
+        "measured_offset": [
+          -1.009294,
+          -0.058251
+        ],
+        "moved_closer": true,
+        "score": -0.030665,
+        "stage_score": -0.031164
+      },
+      {
+        "case": "dev-6914-v0",
+        "chosen_cells": [
+          2.0,
+          -2.0
+        ],
+        "chosen_magnitude": 2.828427,
+        "client": "console_tv_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 0.162102,
+        "measured_offset": [
+          -0.143905,
+          -0.07462
+        ],
+        "moved_closer": false,
+        "score": -0.041535,
+        "stage_score": -0.050766
+      },
+      {
+        "case": "dev-6914-v2",
+        "chosen_cells": [
+          2.0,
+          2.0
+        ],
+        "chosen_magnitude": 2.828427,
+        "client": "mobile_dark_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 0.196936,
+        "measured_offset": [
+          -0.196347,
+          -0.015221
+        ],
+        "moved_closer": false,
+        "score": -0.104843,
+        "stage_score": -0.142124
+      },
+      {
+        "case": "dev-6915-v1",
+        "chosen_cells": [
+          -0.5,
+          0.0
+        ],
+        "chosen_magnitude": 0.5,
+        "client": "mobile_dark_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 0.053895,
+        "measured_offset": [
+          0.010707,
+          -0.052821
+        ],
+        "moved_closer": false,
+        "score": -0.024108,
+        "stage_score": -0.028511
+      },
+      {
+        "case": "dev-6915-v2",
+        "chosen_cells": [
+          0.0,
+          2.0
+        ],
+        "chosen_magnitude": 2.0,
+        "client": "mobile_light_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 0.066606,
+        "measured_offset": [
+          0.052011,
+          -0.041607
+        ],
+        "moved_closer": false,
+        "score": -0.09567,
+        "stage_score": -0.109447
+      },
+      {
+        "case": "dev-6916-v0",
+        "chosen_cells": [
+          -2.0,
+          1.0
+        ],
+        "chosen_magnitude": 2.236068,
+        "client": "mobile_dark_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 1.01572,
+        "measured_offset": [
+          -0.00885,
+          -1.015681
+        ],
+        "moved_closer": false,
+        "score": -0.039378,
+        "stage_score": -0.056701
+      },
+      {
+        "case": "dev-6916-v1",
+        "chosen_cells": [
+          0.5,
+          1.0
+        ],
+        "chosen_magnitude": 1.118034,
+        "client": "mobile_light_v4",
+        "inside_grid_reach": false,
+        "measured_magnitude": 3.16464,
+        "measured_offset": [
+          0.025482,
+          3.164537
+        ],
+        "moved_closer": null,
+        "score": -0.027826,
+        "stage_score": -0.037656
+      },
+      {
+        "case": "dev-6916-v2",
+        "chosen_cells": [
+          1.5,
+          2.0
+        ],
+        "chosen_magnitude": 2.5,
+        "client": "console_tv_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 1.098619,
+        "measured_offset": [
+          -1.098137,
+          -0.032532
+        ],
+        "moved_closer": false,
+        "score": -0.090919,
+        "stage_score": -0.136678
+      },
+      {
+        "case": "dev-6917-v0",
+        "chosen_cells": [
+          1.5,
+          -0.5
+        ],
+        "chosen_magnitude": 1.581139,
+        "client": "mobile_light_v4",
+        "inside_grid_reach": false,
+        "measured_magnitude": 3.191453,
+        "measured_offset": [
+          0.036812,
+          3.191241
+        ],
+        "moved_closer": null,
+        "score": -0.028412,
+        "stage_score": -0.041803
+      },
+      {
+        "case": "dev-6917-v1",
+        "chosen_cells": [
+          1.5,
+          -1.5
+        ],
+        "chosen_magnitude": 2.12132,
+        "client": "console_tv_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 0.116318,
+        "measured_offset": [
+          -0.104697,
+          -0.050679
+        ],
+        "moved_closer": false,
+        "score": -0.041697,
+        "stage_score": -0.054791
+      },
+      {
+        "case": "dev-6918-v2",
+        "chosen_cells": [
+          2.0,
+          2.0
+        ],
+        "chosen_magnitude": 2.828427,
+        "client": "mobile_dark_v4",
+        "inside_grid_reach": true,
+        "measured_magnitude": 0.103116,
+        "measured_offset": [
+          -0.098182,
+          -0.031515
+        ],
+        "moved_closer": false,
+        "score": -0.094744,
+        "stage_score": -0.111618
+      }
+    ],
+    "mean_chosen_magnitude": 1.96999,
+    "mean_measured_magnitude": 1.685133,
+    "mean_reachable_measured_magnitude": 0.492981,
+    "moved_closer": 2,
+    "reachable_boards": 12,
+    "sign_agreement": 4,
+    "unreachable_boards": [
+      "dev-6912-v1",
+      "dev-6916-v1",
+      "dev-6917-v0"
+    ],
+    "zero_shift_boards": 0
+  },
+  "space": "v4b",
+  "trial": "EXP-039",
+  "verification": {
+    "git_dirty": false,
+    "head": "1f71825",
+    "note": "The read ran on one clean tree; the receipt is committed verbatim beside this aggregate."
+  }
+}
