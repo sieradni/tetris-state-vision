@@ -262,6 +262,13 @@
  "trial": "EXP-042",
  "verification": {
   "git_dirty": false,
-  "head": "055f5c7"
+  "head": "13bad4f",
+  "suite": {
+   "elapsed_seconds": 289.958,
+   "exit_code": 0,
+   "path": "runs/exp042-suite-r7-job.json",
+   "status": "passed",
+   "tests": 3045
+  }
  }
 }

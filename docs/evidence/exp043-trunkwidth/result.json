@@ -289,6 +289,7 @@
  },
  "question": "at a matched fresh start in the v4-native space, does a 240-wide decision path reach 0.862637 on the fifteen held-out boards where the 192-wide path did not?",
  "receipts": {
+  "corpus": "runs/exp042-corpus-r5-job.json",
   "fit_base": "runs/exp043-base-fit-job.json",
   "fit_d240": "runs/exp043-d240-fit-job.json",
   "profile_base": "runs/exp043-base-profile-job.json",
@@ -310,5 +311,15 @@
   240
  ],
  "variable": "trunk_dimension",
- "verification": {}
+ "verification": {
+  "git_dirty": false,
+  "head": "13bad4f",
+  "suite": {
+   "elapsed_seconds": 299.978,
+   "exit_code": 0,
+   "path": "runs/exp043-suite-r1-job.json",
+   "status": "passed",
+   "tests": 3045
+  }
+ }
 }
