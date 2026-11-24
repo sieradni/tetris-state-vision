@@ -5191,6 +5191,18 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-256 - CLOSED: EXP-038's fit read a field the training rows do not carry, then broadcast shapes
+
+Two repairs before EXP-038's read could run. `training_population()` rows carry `name`, `split`,
+`group_index` and `view` but no `client`, so the fit's first attempt died on `KeyError: 'client'`
+(`runs/exp038-fit-job.json`, exit `1`); the instrument now derives the label from the row name. The
+read then dropped all `15` boards because the coefficient matrix `(11, 2)` was multiplied
+element-wise with the feature vector `(11,)`; it is now the matrix-vector product `weight.T @ x`,
+pinned by `test_predict_reads_the_two_cell_correction_from_a_coefficient_matrix`. Two further
+receipts are history, not evidence: `runs/exp038-read-r1-job.json` (the broadcast bug) and
+`runs/exp038-fit-r3-job.json` (green, but admitted from a dirty tree); both are superseded by
+`runs/exp038-read-r3-job.json` and `runs/exp038-fit-r4-job.json` at clean head `4a9a6f6`.
+
 ## V-255 - CLOSED: the decomposition's geometry gate refused two wrong-base attempts
 
 - Symptom: the first two EXP-037 runs (`runs/exp037-read-job.json`, `runs/exp037-read-r2-job.json`,

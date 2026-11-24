@@ -131,7 +131,16 @@ class AggregateTests(unittest.TestCase):
 
     def test_the_aggregate_equals_its_journals_field_for_field(self):
         _module, rebuilt = self.aggregate()
-        self.assertEqual(self.written(), rebuilt)
+        written = dict(self.written())
+        written.pop("verification", None)  # added by the closing pass, checked separately
+        rebuilt.pop("verification", None)
+        self.assertEqual(written, rebuilt)
+
+    def test_the_closing_verification_names_its_head(self):
+        verification = self.written()["verification"]
+        self.assertEqual(verification["head"], "4a9a6f6")
+        self.assertFalse(verification["git_dirty"])
+        self.assertIn("corpus_gate", verification)
 
     def test_every_arm_number_is_the_journals_own(self):
         body = self.written()

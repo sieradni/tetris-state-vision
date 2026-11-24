@@ -35,10 +35,11 @@ destroys the held-out read (`0.847703 -> 0.504889`, margin `0.362814`). Narrativ
 `29510fa`, after the decomposition instrument, its card, its aggregate and its documents
 were committed.
 
-- **Full suite:** `2,896` tests `OK` (`269.295` s child, `272.495` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp037-suite-r5-job.json` at `59f8e86`
-- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases (`180.403` s), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp037-corpus-r33-job.json` at `59f8e86`
+- **Full suite:** `2,896` tests `OK` (`269.295` s child, `272.495` s job), exit `0` at `59f8e86`
+  (`runs/exp037-suite-r5-job.json`).
+- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases (`180.403` s), exit `0` at `59f8e86`
+  (`runs/exp037-corpus-r33-job.json`). Both are historical: EXP-038 moved `scripts/`, so the gates
+  are re-issued at the EXP-038 head below.
 
 ## EXP-037: the per-client basis correction is refused; the error is per board (2026-11-22)
 
