@@ -18,9 +18,21 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "docs" / "CONTINUATION_STATE.md"
 RESULT = ROOT / "docs" / "evidence" / "exp042-v4native" / "result.json"
 SUITE = ROOT / "runs" / "exp042-suite-r1-job.json"
-CORPUS = ROOT / "runs" / "exp042-corpus-r1-job.json"
 SUITE_LOG = ROOT / "runs" / "exp042-suite.log"
-CORPUS_RECEIPT = ROOT / "runs" / "exp042-corpus-receipt.json"
+CORPUS = None      # resolved by newest_corpus(): the r-number is not part of the contract
+CORPUS_RECEIPT = None
+
+
+def newest_corpus():
+    """The newest corpus job that passed, with the receipt it wrote."""
+    jobs = sorted(ROOT.glob("runs/exp042-corpus-r*-job.json"),
+                  key=lambda p: p.stat().st_mtime)
+    passed = [p for p in jobs if json.loads(p.read_text(encoding="utf-8")).get("status") == "passed"]
+    if not passed:
+        raise SystemExit("no passed corpus job")
+    job = passed[-1]
+    stem = job.name.replace("-job.json", "")
+    return job, ROOT / "runs" / f"{stem}-receipt.json"
 
 
 def load(path):
@@ -58,6 +70,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
+    global CORPUS, CORPUS_RECEIPT
+    CORPUS, CORPUS_RECEIPT = newest_corpus()
     suite, corpus = load(SUITE), load(CORPUS)
     tests = suite_tests()
     document = STATE.read_text(encoding="utf-8", newline="")
