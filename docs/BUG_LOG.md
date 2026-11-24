@@ -5191,6 +5191,38 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-260 - CLOSED (measured finding): the reader's occupancy readout is saturated, not mis-crossed
+
+- **Finding:** no decision rule on the checkpoint's one `Linear(dim, 1)` occupancy head reaches
+  `0.867703`. With the labels choosing the threshold the head admits `0.862637` F1 at `0.05` per-cell
+  error against its `0.0` crossing's `0.847703` - margin `0.005066`, gap `0.014934` - and `109` occupied
+  cells remain ranked below `41` empty ones, so the shortfall is the head's ordering rather than the
+  placement of the crossing.
+- **Card arithmetic:** held on every row. Predicted `readout-saturated` and a bound in `[0.850, 0.880]`;
+  measured `0.862637`. No card-versus-measurement contradiction exists, and the aggregate's
+  `card_outcome.contradiction` is `null` for that reason.
+- **What must not be repeated:** a calibrated-crossing card on this head, a per-board crossing (one
+  global threshold collapses `dev-6912-v1` from `0.830769` to `0.105263`), and any exactness claim from
+  the single exact board at the bound (`(1 - 0.05)^200 = 0.000035` per board). The next object is
+  `component_capacity > 0`, scored against `0.862637`, not `0.847703` (AGENTS.md clause 5).
+- **Named green run:** `runs/exp040-read-r2-job.json`; gates `runs/exp040-suite-r2-job.json` and
+  `runs/exp040-corpus-r4-job.json` at `1d36116`.
+## V-259 - CLOSED: the EXP-040 suite gate was launched at a thread policy its own tests refuse
+
+- **Symptom:** the first EXP-040 suite gate (`runs/exp040-suite-r1-job.json`) exited `1` in `825.091` s
+  at clean head `caf8dc8` with five `ImportError`s (`test_accumulation_checkpoint_torch`,
+  `test_accumulation_contract`, `test_accumulation_driver`, `test_training_snapshot`,
+  `test_type_head_optimizer`) and one plan-contract failure.
+- **Root cause:** two gate-recipe mistakes, not code defects. `--threads 2` sets `OMP_NUM_THREADS=2`,
+  and those five modules assert `OMP_NUM_THREADS == "1"` at import, so they cannot be collected; and
+  the state documents cited a gate receipt that did not exist yet while the superseded EXP-039
+  citations still carried markers, which the head rule refuses once `scripts/` has moved.
+- **Detection class:** gate-recipe and host policy, caught by the gate itself before any number was
+  claimed.
+- **Repair:** the suite runs at the default single-thread policy, only the newest verification block
+  carries markers (older citations stay as plain history, as EXP-038's do), and the aggregate holds no
+  verification until a gate has passed. COMPUTE.md carries the thread-policy rule.
+- **Named green run:** `runs/exp040-suite-r2-job.json` (`2,969` tests `OK`, `499.360` s, head `1d36116`).
 ## V-258 - CLOSED: the occupancy read compared an unrounded identity against a six-decimal baseline
 
 - **Symptom:** the first EXP-040 read (`runs/exp040-read-job.json`, `passed`, exit `0`, `28.169` s, clean

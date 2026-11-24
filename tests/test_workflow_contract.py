@@ -167,6 +167,18 @@ class OccupancyReachContractTests(unittest.TestCase):
                        "component_capacity > 0"):
             self.assertIn(phrase, text, phrase)
 
+    def test_the_gate_block_names_the_receipts_the_aggregate_records(self):
+        verification = self.aggregate()["verification"]
+        self.assertEqual(verification["gates_head"], "1d36116")
+        self.assertEqual(verification["suite"]["tests"], 2969)
+        self.assertEqual(verification["suite"]["status"], "passed")
+        self.assertEqual(verification["corpus"]["verdict"], "corpus-valid")
+        self.assertEqual(verification["corpus"]["defects"], 0)
+        self.assertEqual(verification["corpus"]["cases"], 1728)
+        state = read("docs/CONTINUATION_STATE.md")
+        for name in (verification["suite"]["path"], verification["corpus"]["path"]):
+            self.assertIn(f"**Gate receipt:** `{name}` at `1d36116`", state)
+
     def test_the_card_keeps_its_pre_run_arithmetic(self):
         text = read("docs/EXPERIMENT_CARDS.md")
         card = text.split("## EXP-040 ", 1)[1]
