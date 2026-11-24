@@ -782,12 +782,30 @@ def validate_admission(summary, job, *, catalogue, model, config, ceiling, devel
             any(summary.get(key) != value for key, value in {"max_side": max_side, "threads": 1, "workers": 0, "prefetch": 0, "tensor_cache_bytes": 0}.items()) or
             job.get("status") != "passed" or job.get("exit_code") != 0 or job.get("work_items") != profile_work_items):
         raise ValueError("complete two-step square warm-optimizer resource admission required")
-    if (summary["catalogue_sha256"] != catalogue or summary["model_kind"] != model or summary["config"] != config or
-            summary["job_ceiling_bytes"] != ceiling or job["memory_bytes"] != ceiling or
-            summary["development_groups"] < development_groups or not summary["cpu_only"] or
-            summary.get("system_pressure_guard") != "GetPerformanceInfo/0.2s" or job.get("system_pressure_guard") != "GetPerformanceInfo/0.2s" or
-            summary.get("supervisor_script_sha256") != supervisor_sha or job.get("supervisor_script_sha256") != supervisor_sha):
-        raise ValueError("source/config/input/CPU/memory envelope differs from resource admission")
+    differences = []
+    if summary["catalogue_sha256"] != catalogue:
+        differences.append(f"catalogue {summary['catalogue_sha256'][:12]} != {catalogue[:12]}")
+    if summary["model_kind"] != model:
+        differences.append(f"model_kind {summary['model_kind']} != {model}")
+    if summary["config"] != config:
+        keys = sorted(set(summary["config"]) | set(config))
+        changed = [key for key in keys if summary["config"].get(key) != config.get(key)]
+        differences.append("config differs at " + (", ".join(changed) or "missing keys"))
+    if summary["job_ceiling_bytes"] != ceiling or job["memory_bytes"] != ceiling:
+        differences.append(f"ceiling {summary['job_ceiling_bytes']}/{job['memory_bytes']} != {ceiling}")
+    if summary["development_groups"] < development_groups:
+        differences.append(f"development_groups {summary['development_groups']} < {development_groups}")
+    if not summary["cpu_only"]:
+        differences.append("profile is not cpu_only")
+    if (summary.get("system_pressure_guard") != "GetPerformanceInfo/0.2s"
+            or job.get("system_pressure_guard") != "GetPerformanceInfo/0.2s"):
+        differences.append("system pressure guard differs")
+    if (summary.get("supervisor_script_sha256") != supervisor_sha
+            or job.get("supervisor_script_sha256") != supervisor_sha):
+        differences.append("supervisor script digest differs")
+    if differences:
+        raise ValueError("source/config/input/CPU/memory envelope differs from resource admission: "
+                         + "; ".join(differences))
 
 
 def atomic_json(path, value):
