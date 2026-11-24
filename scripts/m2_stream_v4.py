@@ -321,13 +321,13 @@ def sample_case_v4(group_index, view, split, seed, *, holdout_policy=HOLDOUT, sp
         if type(square_side) is not int or not 64 <= square_side <= 1536:
             raise ValueError("native capture side must be 64..1536")
         source_capture, source_cell = client.capture, client.cell
-        cell = max(6, round(source_cell * min(1.0, square_side / source_capture)))
+        cell = max(10, round(source_cell * min(1.0, square_side / source_capture)))
         attempts = 0
         while True:
             attempts += 1
             trial = replace(client, capture=min(source_capture, square_side), cell=cell)
             rendered = render_case_v4(world, trial, world_seed ^ 0x5EED)
-            if max(rendered.image.size) <= square_side or cell <= 6 or attempts >= 32:
+            if max(rendered.image.size) <= square_side or cell <= 10 or attempts >= 32:
                 break
             cell -= 1
         if max(rendered.image.size) > square_side:
