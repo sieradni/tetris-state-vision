@@ -38,7 +38,12 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   existing one-head readout admits at most `0.862637` F1 even with a label-chosen threshold (`0.05`
   per-cell error, margin `0.005066` under `0.867703`); `109` occupied cells still rank below `41` empty
   ones, so the next object is a rebuilt head with `component_capacity > 0` at the measured `1,024`-step /
-  `2,254.717` s price, and it must beat `0.862637`, not `0.847703` |
+  `2,254.717` s price, and it must beat `0.862637`, not `0.847703`. **Measured and refused
+  (EXP-041):** the capacity arm read `0.639409` at `0.211667` per-cell error (`-0.223228`), its
+  label-chosen bound `0.744388` also under the bar, so the lever is refused in its own space;
+  `component_capacity` is not a wider occupancy head (V-082) and cannot train on `v4m` at the
+  published capture size (V-261), so the next object is a v4-native capture path plus a declared
+  trunk-width lever, not another capacity arm |
 | **3. Real honesty** | What does it do on the captures it was never trained on? | Unsupervised adaptation measured by reconstruction/cycle consistency; plausibility review at its declared bar | Step 3 partial goals 3a-3b |
 | **4. Answer** | What is the release verdict? | The gate reported as written, or the coverage/abstention product plus the measured wall | Step 4a-4b |
 

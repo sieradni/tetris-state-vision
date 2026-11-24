@@ -218,3 +218,12 @@ to transfers its fit population's error *scale*, not its signal.
    next object is `component_capacity > 0`, priced at the measured `1,024`-step fit (`2,254.717` s). A
    card that proposes a rebuilt head must beat `0.862637`, the existing head's best possible read; a card
    scored against `0.847703` is refusing to compete with the head already in the checkpoint.
+   EXP-041 then measured the object that clause prices and refused it, and it corrects the clause's
+   premise: `component_capacity` is not a wider occupancy head. V-082 measured it parameter-identical
+   across `10..64`, it adds M3 queue/hold decoders beside the unchanged `Linear(dim, 1)` occupancy
+   head, and it cannot train on `v4m` at the published capture size at all (V-261). Continued in the
+   lever's own `v3` space, at sixteen times the budget its twelve priors were refused at, the arm read
+   `0.639409` F1 at `0.211667` per-cell error, `-0.223228` to `0.862637`, and its label-chosen bound
+   `0.744388` is also below the replacement bar. **No further capacity arm on `v3` is admitted**: the
+   next head is a declared trunk-width lever, or the capacity lever first gains a v4-native capture
+   path and its own corpus gate.

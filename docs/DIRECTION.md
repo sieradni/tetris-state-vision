@@ -191,6 +191,22 @@ Retired as *research directions* (their receipts remain evidence):
   the existing head reaches the release path and the next object is a rebuilt head with
   `component_capacity > 0`, whose price is the measured `1,024`-step fit (`2,254.717` s) plus its own
   corpus gate. A replacement head is scored against `0.862637`, never against the `0.847703` crossing, a gap of `0.014934` over it, and a figure of `109` occupied cells that still rank below `41` empty ones at the bound.
+
+  EXP-041 then measured the object that sentence prices and **refused it, and it corrects the
+  sentence's premise**: `component_capacity` is not a wider occupancy head. V-082 measured it
+  parameter-identical across `10..64`; it adds M3 queue/hold decoders beside the unchanged
+  `Linear(dim, 1)` occupancy head and switches the input policy to `M3-final-capture-v1`; and it cannot
+  train on `v4m` at the published capture size at all (V-261), because its targets require unchanged
+  fully valid pixels. Continued in the lever's own `v3` space with the cross-space confound declared
+  before the fit, at sixteen times the budget its twelve priors were refused at, the arm read
+  `0.639409` F1 at `0.211667` per-cell error (`0` exact boards) - `-0.223228` to `0.862637` and
+  `-0.228294` to a claim - and its label-chosen bound `0.744388` is also below the replacement bar, so
+  no threshold rescues it. The failure is not a displaced crossing: `15.0%` of cells at `|logit| >= 2`
+  were wrong (the M2 head errs on `2.1%`), and every confidence band is at or above `15%`. That is a
+  model that does not represent the scored population, not an ordering that picks the wrong cut.
+  **No further capacity arm on `v3` is admitted.** The next object is a v4-native capture path (or a
+  `v4` render at or below `512` with full validity) plus its own corpus gate, and then a declared
+  trunk-width lever, which capacity cannot express.
 - **structured decoding (EXP-035) and the coverage/abstention product (EXP-036), as measured nulls at
   the standing read.** Structure over the reader's own probabilities gained `0` exact boards in every
   arm and cost F1 at both real lattices (`0.847703 -> 0.837730` at the stage's, `0.898894 -> 0.894654`
@@ -415,3 +431,31 @@ is a per-board estimate computed from the board itself: a MAP over a small fixed
 the reader's occupancy likelihood, grid and steps fixed on the card and validated on the mix. If that
 fails, the stage basis is at its information limit and the next work is the reader's occupancy head,
 not the lattice.
+
+## Addendum eight - the priced capacity object is refused, and EXP-040's premise is corrected (2026-11-24)
+
+EXP-041 was pre-registered at `1cacbd6` as the head with `component_capacity > 0`, a `1,024`-step fit
+priced at `2,254.717` s, scored against `0.862637` (the head it replaces) and `0.867703` (a claim). Two
+facts discovered before its fit changed what could be measured. First, `component_capacity` is not a
+rebuilt occupancy head: it is parameter-identical across `10..64` (V-082), it adds M3 queue/hold
+decoders beside the unchanged `Linear(dim, 1)` occupancy head, and it switches the input policy to
+`M3-final-capture-v1`. Second, it cannot train on the `v4` corpora at the published capture size at all
+(V-261): its targets require unchanged, fully valid pixels, and no existing M3 fit had ever exercised
+the path. The card was amended at `3a99db0` before any study receipt: continue the curated M3 start in
+the lever's own `v3` space, declare the cross-space confound, and predict `refused` at `0.45-0.75`.
+
+The measurement is `refused`. The arm read `0.639409` F1 at `0.211667` per-cell error with `0` exact
+boards - `-0.223228` to the replacement bar and `-0.228294` to a claim - and its label-chosen bound
+`0.744388` is also below `0.862637`, so no threshold rescues it. The distribution is the finding: every
+confidence band is at or above `15%` error, and `15.0%` of cells at `|logit| >= 2` were wrong where the
+M2 head errs on `2.1%`. That is not a displaced crossing; it is a model that does not represent the
+scored population, which the card had to accept as the cross-space price of testing the lever in its
+own space. The capacity lever is therefore refused as a route to the release path, and the like-for-like
+test it was supposed to run is impossible until a v4-native capture path exists.
+
+This retires two pieces of the programme's own reasoning, not just a lever. EXP-040's closing sentence -
+"the next object is a rebuilt head with `component_capacity > 0`" - priced an object the architecture
+cannot express, and the sentence is corrected in section 4 and in AGENTS clause 5. And "the reader's
+occupancy head" is not one lever but two: a declared trunk-width lever (which capacity cannot express)
+and a v4-native capture path for the capacity lever (which must exist before any capacity card can claim
+a replacement test). Those two, in that order, are the recorded next objects.

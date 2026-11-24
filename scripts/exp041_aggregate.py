@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 READ = ROOT / "runs" / "exp041-read.json"
-READ_RECEIPT = ROOT / "runs" / "exp041-read-job.json"
+READ_RECEIPT = ROOT / "runs" / "exp041-read-r3-job.json"
 OUT = ROOT / "docs" / "evidence" / "exp041-capacity" / "result.json"
 
 TRIAL = "EXP-041"

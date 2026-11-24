@@ -72,6 +72,33 @@ class BarsTests(unittest.TestCase):
             self.assertIn("reasons", decision)
 
 
+class MeasuredTests(unittest.TestCase):
+    def test_the_verdict_is_a_refusal_with_both_distances(self):
+        decision = aggregate()["decision"]
+        self.assertEqual(decision["verdict"], "refused")
+        self.assertEqual(decision["identity_f1"], 0.639409)
+        self.assertEqual(decision["vs_replacement"], -0.223228)
+        self.assertEqual(decision["vs_claim"], -0.228294)
+
+    def test_the_bound_is_also_below_the_replacement_bar(self):
+        document = aggregate()
+        self.assertEqual(document["arms"]["bound"]["f1"], 0.744388)
+        self.assertLess(document["arms"]["bound"]["f1"], document["bars"]["replacement"])
+        self.assertEqual(document["arms"]["bound"]["exact_boards"], 0)
+
+    def test_the_per_cell_error_is_recorded_for_both_arms(self):
+        arms = aggregate()["arms"]
+        self.assertEqual(arms["identity"]["cell_error"], 0.211667)
+        self.assertEqual(arms["bound"]["cell_error"], 0.117667)
+        self.assertEqual(arms["identity"]["exact_boards"], 0)
+
+    def test_the_card_prediction_held(self):
+        outcome = aggregate()["card_outcome"]
+        self.assertTrue(outcome["prediction_held"])
+        self.assertIsNone(outcome["contradiction"])
+        self.assertEqual(outcome["measured_f1"], 0.639409)
+
+
 class PopulationTests(unittest.TestCase):
     def test_fit_and_scored_populations_are_disjoint_and_counted(self):
         populations = aggregate()["populations"]

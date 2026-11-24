@@ -5191,6 +5191,48 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-264 - CLOSED: the admission profile's job receipt must sit at `<output>-job.json`, which a refused attempt had left occupied
+
+- **Symptom:** the first two EXP-041 fit launches died in `4.5-4.8` s (`runs/exp041-fit-job.json` and
+  `runs/exp041-fit-r2-job.json`, failed, head `3eb2328`/`c08665b`) with `ValueError: staged refinement
+  mode differs from resource admission` and then `ValueError: complete two-step square warm-optimizer
+  resource admission required`, although the profile itself had passed.
+- **Root cause:** `train_m2_stream.validate_admission` reads the profile's job receipt from
+  `admit.parent / (admit.name + "-job.json")`, a name fixed by the *output directory*, while receipts
+  are deliberately opened with mode `"x"` so every attempt gets a fresh `-rN` name. The refused first
+  profile therefore held `runs/exp041-profile-job.json`, and the passed `r5` receipt could not be found
+  under the canonical name. The first launch also omitted `--init-weights-from`, which the profile had
+  declared - the reader's own command error, not a tree defect.
+- **Detection class:** provenance - a receipt's canonical name is derived from an artifact path, so a
+  refused attempt at that path silently hides the run that succeeded.
+- **Instrument:** the trainer's own admission check, which refused rather than training from an
+  unadmitted profile.
+- **Repair:** the refused receipt was preserved at
+  `runs/attempts/exp041-profile-refused-r1-job.json`, the passed `r5` receipt was copied to the
+  canonical `runs/exp041-profile-job.json` (its content untouched), and the refused fit directories were
+  moved to `runs/attempts/exp041-fit-refused-r1`/`-r2`. Standing rule: after a refused profile attempt,
+  move its receipt into `runs/attempts/` before re-issuing, and name the profile directory for the
+  receipt it will leave behind.
+- **Named green run:** `runs/exp041-fit-r3-job.json`.
+
+## V-263 - CLOSED: the capacity read's gates read the manifest, not the training summary
+
+- **Symptom:** the first complete read (`runs/exp041-read-r2-job.json`, `passed`, exit `0`, clean head
+  `ef954a2`) returned `refused` with its `capacity` gate at `capacity None, steps 1024, seed None` and
+  its checkpoint block naming `accuracy`, although the fit had run capacity `64` and seed `20261026`.
+- **Root cause:** `reader_capacity_read.score_run` took `config`, the seed and the model name from
+  `base.identity(run)`, which is the run's *manifest* identity: it carries `architecture` and the
+  checkpoint hash but neither the training config nor the arguments. The gate had never been exercised
+  on a capacity run before EXP-041, so the mismatch surfaced as a refusal, not as a wrong number - the
+  measured arms were unaffected.
+- **Detection class:** instrument-protocol (an instrument that validates a different document than the
+  one its declaration lives in). The same class as V-254.
+- **Instrument:** the card's own `capacity` gate, which refused instead of reporting a verdict; the
+  repair is pinned by `tests/test_reader_capacity_041.py` and the aggregate pins every measured numeral.
+- **Repair:** the gate reads `_summary(run)` for `config` and `arguments`, and the checkpoint block reads
+  the manifest's `architecture`. Re-run `runs/exp041-read-r3-job.json` (`passed`, `59.340` s, clean head
+  `014b05e`) reproduces both arms exactly (`0.639409` / `0.744388`) with all four gates green.
+- **Named green run:** `runs/exp041-read-r3-job.json`.
 ## V-262 - CLOSED: the v3 final-capture resize called `Resampling` on the image instance
 
 - **Symptom:** the re-issued EXP-041 admission died in `6.600` s (`runs/exp041-profile-r3-job.json`,
@@ -5207,7 +5249,8 @@ steps fixed on the card and validated on the mix. Aggregate:
   `FinalCaptureResizeTests`, which samples a v3 render larger than the declared side and requires the
   resize and the transformed lattice, so a future edit cannot reintroduce an instance call or a
   missing lattice.
-- **Named green run:** `runs/exp041-profile-r4-job.json`.
+- **Named green run:** `runs/exp041-profile-r5-job.json` (`passed`, exit `0`, `112.532` s, head `3eb2328`);
+  the `r4` attempt failed too, at the capacity admission (V-261), and is preserved.
 ## V-261 - CLOSED: the capacity lever cannot train on the v4 corpora at the published capture size
 
 - **Symptom:** the EXP-041 admission profile died in `5.072` s (`runs/exp041-profile-job.json`, failed,
@@ -5222,8 +5265,8 @@ steps fixed on the card and validated on the mix. Aggregate:
   cross-space confound declared in the card before the fit, and the missing piece is priced: a `v4`
   capture path that preserves native pixels (or a `v4` render at or below `512` with full validity)
   plus its own corpus gate, before any capacity card may claim a like-for-like replacement test.
-- **Named green run:** the amended admission and fit are `runs/exp041-profile-job.json` (re-issued) and
-  `runs/exp041-fit-job.json`.
+- **Named green run:** the amended admission and fit are `runs/exp041-profile-r5-job.json` (`passed`,
+  `112.532` s, head `3eb2328`) and `runs/exp041-fit-r3-job.json` (`passed`, `2,286.741` s, head `c08665b`).
 ## V-260 - CLOSED (measured finding): the reader's occupancy readout is saturated, not mis-crossed
 
 - **Finding:** no decision rule on the checkpoint's one `Linear(dim, 1)` occupancy head reaches

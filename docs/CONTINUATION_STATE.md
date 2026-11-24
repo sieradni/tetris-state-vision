@@ -1,5 +1,14 @@
 # Contributor handoff - 2026-11-21
 
+**Verification of the EXP-041 head (2026-11-24).** Both gates are admitted from the same clean tree
+at `PENDING`, after the instrument, its card, its aggregate, its receipts and its documents.
+
+- **Full suite:** `PENDING` tests `OK` (`PENDING` s job), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp041-suite-r1-job.json` at `PENDING`
+- **Corpus gate:** `corpus-valid` (`PENDING` s), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp041-corpus-r1-job.json` at `PENDING`
+
+
 **Verification of the EXP-040 head (2026-11-23).** Both gates are admitted from the same clean tree
 at `1d36116`, after the instrument, its card, its aggregate, its receipts and its documents.
 
@@ -18,6 +27,41 @@ at `946277a`, after the instrument, its card, its aggregate, its receipts and it
   (`573.245` s), exit `0`, `git_dirty: false`.
   `runs/exp039-corpus-r5-job.json` at `946277a`
 
+
+## EXP-041: the capacity lever is refused in its own space, and EXP-040's premise is corrected (2026-11-24)
+
+**State at this checkpoint:** the head EXP-040's closing named has been pre-registered, admitted,
+trained at the priced budget and scored, and its verdict is `refused`. The arm reads `0.639409` F1 at
+`0.211667` per-cell error against the `0.862637` replacement bar - `-0.223228` - and its label-chosen
+bound `0.744388` is also below that bar. Two facts found before the fit changed what could be measured:
+`component_capacity` is not a wider occupancy head (V-082), and it cannot train on `v4m` at the
+published capture size (V-261). Narrative: [docs/EXP041_CAPACITY.md](EXP041_CAPACITY.md); aggregate
+[docs/evidence/exp041-capacity/result.json](evidence/exp041-capacity/result.json).
+
+- **What was run.** A `1,024`-step continuation of the curated M3 start `runs/m3-percell-balance-r1`
+  (checkpoint `735db1e3f78e`, `128` steps, seed `20261026`) at the published M3 objective
+  (`component_capacity 64`, positional identity readout, length endpoint term, occupancy
+  `4/4/1`), in the lever's own `v3` space with the cross-space confound declared in the card at
+  `3a99db0` before any study receipt. Fit `runs/exp041-fit-r3-job.json` `passed`, exit `0`,
+  `2,286.741` s (priced `2,254.717` s), clean head `c08665b`. Read
+  `runs/exp041-read-r3-job.json` `passed`, exit `0`, `59.340` s, clean head `014b05e`, re-scoring
+  `runs/exp026-fit` to `0.847703` on the same pass (`reference` gate green), `15` of `15` boards.
+- **What it read.** `0.639409` at the `0.0` crossing, `0.211667` per-cell error, `0` exact boards;
+  bound `0.744388` at `0.117667`, `0` exact.
+- **Why it is refused, measured.** `-0.223228` to `0.862637` and `-0.228294` to `0.867703`; the bound
+  is under the replacement bar too, so no threshold rescues it. The errors are not at the crossing:
+  every confidence band is `>= 15%` and `15.0%` of cells at `|logit| >= 2` are wrong where the M2 head
+  errs on `2.1%` - a model that does not represent the scored population, priced as the cross-space
+  cost of training in `v3` and scoring in `v4b`.
+- **What it refused.** The capacity lever as a replacement path (at `16x` the budget its twelve priors
+  were refused at); a like-for-like test against the M2 trunk until a v4-native capture path exists; a
+  threshold story; and EXP-040's premise that `component_capacity` is a wider occupancy head.
+- **Where the search stands.** The next objects are, in order, **a v4-native capture path for the
+  capacity lever** (or a `v4` render at or below `512` with full validity) plus its own corpus gate, and
+  **a declared trunk-width lever**, which capacity cannot express. No further capacity arm on `v3` is
+  admitted.
+- **Standing rules.** AGENTS clause 5 now carries the correction and the refusal; V-263 (the read's
+  gates read the manifest) and V-264 (the admission receipt's canonical name) are the new instruments.
 
 ## EXP-040: the existing occupancy head's readout is saturated (2026-11-24)
 
