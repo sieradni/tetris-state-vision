@@ -1,18 +1,18 @@
 {
-  "supervisor_pid": 19088,
+  "supervisor_pid": 8480,
   "command": [
     ".venv\\Scripts\\python.exe",
     "scripts/corpus_audit_v4.py",
     "--groups",
     "192",
     "--output",
-    "runs/corpus-v4-audit-r38.json",
+    "runs/corpus-v4-audit-r38c.json",
     "--summary",
     "docs/corpus-v4-audit.json",
     "--receipt",
     "docs/corpus-v4-audit-receipt.json"
   ],
-  "git_head": "4ff9176f56cd8aca6cabb28fd218376a4c75734b",
+  "git_head": "31157654637b75bf38d9102f6a593a5c33c14475",
   "git_dirty": false,
   "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
   "memory_bytes": 2147483648,
@@ -33,15 +33,15 @@
     "gpu_mib": null
   },
   "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
-  "job_name": "Local\\TetrisStateVision-cfd17a94ce95485593a9be7f82413c90",
+  "job_name": "Local\\TetrisStateVision-59c9b5a168bb4b66b0ee9623adcb326d",
   "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
   "supervisor_script_sha256": "2b3b9598b24f878170cad1e3fd417c449efcd1b1de19eeae61f469b1e593cee8",
   "system_pressure_guard": "GetPerformanceInfo/0.2s",
   "system_at_admission": {
-    "commit_bytes": 11599876096,
+    "commit_bytes": 23888187392,
     "commit_limit_bytes": 45863866368,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 23014686720,
+    "available_physical_bytes": 17180573696,
     "counter_source": "GetPerformanceInfo"
   },
   "system_pressure": {
@@ -52,14 +52,14 @@
   },
   "status": "passed",
   "exit_code": 0,
-  "elapsed_seconds": 179.71,
-  "child_pid": 17844,
+  "elapsed_seconds": 750.636,
+  "child_pid": 18572,
   "last_system_memory": {
-    "commit_bytes": 13570973696,
+    "commit_bytes": 27358871552,
     "commit_limit_bytes": 45863866368,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 20974346240,
+    "available_physical_bytes": 15359369216,
     "counter_source": "GetPerformanceInfo"
   },
-  "peak_job_commit_bytes": 130478080
+  "peak_job_commit_bytes": 129417216
 }
