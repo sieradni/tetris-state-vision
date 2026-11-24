@@ -200,8 +200,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--plan", action="store_true")
     parser.add_argument("--trial", default="EXP-030")
-    parser.add_argument("--run", default=DECLARED["source_run"])
-    parser.add_argument("--source", default=DECLARED["source_read"])
+    parser.add_argument("--run", default=None)
+    parser.add_argument("--source", default=None)
     parser.add_argument("--output", default=None)
     parser.add_argument("--profile", action="store_true")
     args = parser.parse_args(argv)
@@ -211,6 +211,10 @@ def main(argv=None):
     JOURNAL = DECLARED["journal"]
     if args.output is None:
         args.output = str(JOURNAL)
+    if args.run is None:
+        args.run = DECLARED["source_run"]
+    if args.source is None:
+        args.source = DECLARED["source_read"]
 
     if args.plan:
         print(json.dumps(plan(), indent=2, sort_keys=True))
