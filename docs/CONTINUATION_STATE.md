@@ -31,6 +31,17 @@ over the final `scripts/` state: corpus `corpus-valid`, 1,728 cases, 0 defects a
 (`runs/exp042-corpus-r4-job.json`) and the full suite `3,014` tests `OK` at `42348f0`
 (`runs/exp042-suite-r6-job.json`). EXP-042's numbers, verdict and aggregate contents are unchanged.
 
+**Checkpoint 2026-11-24 - EXP-043: the width lever is rejected at the pilot budget.** The declared
+`192`/`240` pair ran at a matched fresh start in `v4m` with `--native-capture` (256 steps each,
+seed `20261026`, ceiling `4,096` MiB): control `0.663170` (`0.192667` per-cell error), lever
+`0.683138` (`0.171`), a paired delta of `+0.019968` that is `-0.179499` short of `0.862637` and
+below the programme's own `0.020` claim floor. Both arms pass every gate, including the new `width`
+gate and `native`; the control reproduces EXP-042 to the digit. The declared prediction held. The
+next object is a longer v4-native schedule at both widths (1,024 steps, two arms), as a new card;
+no third width and no seed-hunting. Receipts `runs/exp043-read-base-job.json` and
+`runs/exp043-read-d240-job.json`; aggregate `docs/evidence/exp043-trunkwidth/result.json`;
+narrative `docs/EXP043_WIDTH.md`.
+
 **Verification of the EXP-041 head (2026-11-24).** Both gates are admitted from the same clean tree
 at `81b1144`, after the instrument, its card, its aggregate, its receipts and its documents.
 

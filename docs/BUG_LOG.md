@@ -5191,6 +5191,21 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-268 - CLOSED: a pre-registered card's field labels did not match the workflow contract
+
+- **Symptom:** EXP-043's first card used bold field labels (`- **Population:**`), and the pre-commit
+  run of `tests/test_workflow_contract.py` and `tests/test_reader_width_043.py` failed on the missing
+  `- Population:`/`- Kill:`/`- Cost:`/`- Disk:` prefixes before any receipt existed.
+- **Root cause:** the labels were written from memory of other cards rather than from the contract's
+  own matcher; many older cards are bold, so the convention was ambiguous in the file itself.
+- **Detection class:** pre-registration - the card is the first artifact and the tests refuse it
+  before a run can be admitted on a malformed declaration.
+- **Instrument:** `tests/test_reader_width_043.py::CardTests` and `tests/test_workflow_contract.py`,
+  both green at `91c4ec1` before either arm was launched.
+- **Fix:** the EXP-043 card now uses the plain `- Population:`/`- Admission:`/`- Kill:`/`- Cost:`/
+  `- Disk:` prefixes and the `**mechanism**`-style seven answers the contract reads.
+- **Named green run:** the closing suite at the final head; the card never ran in its malformed form.
+
 ## V-267 - CLOSED: the closing tool's corpus group would violate the evidence contract
 
 - **Symptom:** `scripts/exp042_close.py` writes the corpus receipt into the aggregate's `verification`

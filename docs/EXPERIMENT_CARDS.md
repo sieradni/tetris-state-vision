@@ -4206,3 +4206,25 @@ and stays unedited; the expectations it declared are compared below.*
   **kill criterion** the numeric rule above; **cost** priced above; **learning-path check** the width
   fork is the recorded next object in CONTINUATION_STATE and AGENTS clause 5, and V-082 shows
   `component_capacity` cannot express it.
+
+### Result (2026-11-24) - `rejected`: width moves the read by less than the claim floor
+
+*Recorded after the declared reads at clean heads `688a579` (control) and `965129c` (lever). The card
+body above is the pre-registration and stays unedited.*
+
+- **Verdict of record: rejected.** The `240` lever reads `0.683138` F1 at the `0.0` crossing
+  (`0.171` per-cell error) against `0.663170` for the `192` control: a paired delta of `+0.019968`,
+  `-0.179499` to `0.862637` and `-0.184565` to `0.867703`. Both arms `refused`; the bound
+  (`0.713351`) is also below the bar. All gates pass on both arms, including `width` and `native`.
+- **The declared prediction held**: `refused`, lever inside `0.63-0.72`, delta inside `0.000-0.020`.
+- **The size matters.** `+0.019968` is below the programme's own `0.020` claim floor, so the lever is
+  not merely short of the bar: at this budget it is not a claimable improvement at all. It is positive
+  on `11` of `15` boards, so the direction is real but small.
+- **The control is an instrument check**: it reproduces EXP-042's `0.663170` / `0.192667` /
+  bound `0.808950` to the digit.
+- **Cost against the ceilings.** Profiles `63.391` s and `70.950` s of `420`; fits `470.020` s and
+  `553.849` s of `1,500`; reads under `900` s each; both inside the `4,096` MiB ceiling and the
+  `<= 0.8` GiB disk budget.
+- **Receipts.** `runs/exp043-read-base-job.json`, `runs/exp043-read-d240-job.json`, the four
+  profile/fit receipts, aggregate `docs/evidence/exp043-trunkwidth/result.json`, narrative
+  `docs/EXP043_WIDTH.md`.
