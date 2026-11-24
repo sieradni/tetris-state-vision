@@ -1,13 +1,13 @@
 # Contributor handoff - 2026-11-21
 
 **Verification of the EXP-041 head (2026-11-24).** Both gates are admitted from the same clean tree
-at `PENDING`, after the instrument, its card, its aggregate, its receipts and its documents.
+at `81b1144`, after the instrument, its card, its aggregate, its receipts and its documents.
 
-- **Full suite:** `PENDING` tests `OK` (`PENDING` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp041-suite-r3-job.json` at `PENDING`
-- **Corpus gate:** `corpus-valid` (`PENDING` s), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp041-corpus-r1-job.json` at `PENDING`
-
+- **Full suite:** `2,995` tests `OK` (`382.767` s job), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp041-suite-r3-job.json` at `81b1144`
+- **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
+  (`510.45` s), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp041-corpus-r2-job.json` at `81b1144`
 
 **Verification of the EXP-040 head (2026-11-23).** Both gates are admitted from the same clean tree
 at `1d36116`, after the instrument, its card, its aggregate, its receipts and its documents.

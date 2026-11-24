@@ -246,5 +246,25 @@
   "f1": 0.744388
  },
  "trial": "EXP-041",
- "verification": {}
+ "verification": {
+  "corpus": {
+   "cases": 1728,
+   "committed_copy": "docs/evidence/exp041-capacity/exp041-corpus-r2-job.json",
+   "defects": 0,
+   "elapsed_seconds": 510.45,
+   "exit_code": 0,
+   "path": "runs/exp041-corpus-r2-job.json",
+   "status": "passed",
+   "verdict": "corpus-valid"
+  },
+  "gates_head": "81b1144",
+  "suite": {
+   "committed_copy": "docs/evidence/exp041-capacity/exp041-suite-r3-job.json",
+   "elapsed_seconds": 382.767,
+   "exit_code": 0,
+   "path": "runs/exp041-suite-r3-job.json",
+   "status": "passed",
+   "tests": 2995
+  }
+ }
 }

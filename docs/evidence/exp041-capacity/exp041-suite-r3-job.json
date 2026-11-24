@@ -1,0 +1,63 @@
+{
+  "supervisor_pid": 22820,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py"
+  ],
+  "git_head": "81b114489f8bb8557a8ac0b635215def2f1f26a6",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 6442450944,
+  "wall_seconds": 1800.0,
+  "work_items": 1,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-a7b6bcd365b2479daa8aef6f6766ce27",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "2b3b9598b24f878170cad1e3fd417c449efcd1b1de19eeae61f469b1e593cee8",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 22850191360,
+    "commit_limit_bytes": 45863866368,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 16886951936,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 41277479731,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 382.767,
+  "child_pid": 10968,
+  "last_system_memory": {
+    "commit_bytes": 21930573824,
+    "commit_limit_bytes": 45863866368,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 16997560320,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 863252480
+}
