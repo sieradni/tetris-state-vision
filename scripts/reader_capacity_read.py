@@ -140,7 +140,10 @@ def main(argv=None):
             local[key] = None if value is None else round(float(value), 6)
         per_board.append(local)
 
-    config = identity.get("config") or {}
+    summary = read._summary(args.run)
+    config = summary.get("config") or {}
+    arguments = summary.get("arguments") or {}
+    architecture = read.identity(args.run).get("architecture")
     gates = {
         "population": {"passed": len(records) == len(read.heldout_population(trial=TRIAL)) and not dropped,
                        "detail": f"{len(records)} of 15 boards read, {len(dropped)} excluded"},
@@ -150,9 +153,9 @@ def main(argv=None):
                                 f"{DECLARED['reference_f1']}"},
         "capacity": {"passed": config.get("component_capacity") == DECLARED["component_capacity"]
                      and identity.get("steps") == read.TRIALS[TRIAL]["steps"]
-                     and identity.get("seed") == DECLARED["seed"],
+                     and arguments.get("seed") == DECLARED["seed"],
                      "detail": f"capacity {config.get('component_capacity')}, steps {identity.get('steps')}, "
-                               f"seed {identity.get('seed')}, corpus {identity.get('corpus') or 'v3 (default)'}"},
+                               f"seed {arguments.get('seed')}, corpus {arguments.get('corpus') or 'v3 (default)'}"},
         "bound": {"passed": best["f1"] is not None and best["f1"] <= DECLARED["instrument_ceiling"],
                   "detail": f"bound {best['f1']} against the declared instrument ceiling "
                             f"{DECLARED['instrument_ceiling']}"},
@@ -166,7 +169,7 @@ def main(argv=None):
         "trial": TRIAL, "stage": "read", "space": read.SPACE, "seed": DECLARED["seed"],
         "checkpoint": {"run": args.run, "weights_sha256": identity.get("weights_sha256"),
                        "steps": identity.get("steps"), "status": identity.get("status"),
-                       "model": identity.get("architecture"),
+                       "model": architecture,
                        "component_capacity": config.get("component_capacity"),
                        "corpus": identity.get("corpus")},
         "reference": {"run": args.reference, "weights_sha256": reference_identity.get("weights_sha256"),
