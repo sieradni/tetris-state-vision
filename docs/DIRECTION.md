@@ -166,6 +166,26 @@ Retired as *research directions* (their receipts remain evidence):
   The ranked next stage is the canonicalizer, with MODEL_DESIGN section 6's S1 fallback (a declared
   deterministic geometry stage) as its first candidate mechanism.
 
+- **the per-client basis constant (EXP-037) and the cross-board regression of the basis error
+  (EXP-038), and with them every cross-board function of basis, scale or client features.** The
+  stage's error is not a per-client constant: the between-client share of the squared offset is
+  `0.386758` against a declared `0.50`, and `61.3%` of it lies inside a client. It is not predictable
+  from board features either: a ridge fitted on the `36`-board training mix cut its own RMSE
+  `3.761328 -> 2.183322` cells, then predicted `3.993308`-cell corrections on held-out boards whose
+  measured offsets average `1.685133` (`2.369728x`, margin `0.362814`) and took the read
+  `0.847703 -> 0.504889`. The only admitted shape left is an estimate computed from a board's own
+  pixels - the per-board self-consistency refinement named in addendum seven - and if that fails the
+  stage basis is at its information limit and the next work is the reader's occupancy head, not the
+  lattice. AGENTS.md states this as a standing rule, with the pre-flight arithmetic that would have
+  refused EXP-038 before its run.
+- **structured decoding (EXP-035) and the coverage/abstention product (EXP-036), as measured nulls at
+  the standing read.** Structure over the reader's own probabilities gained `0` exact boards in every
+  arm and cost F1 at both real lattices (`0.847703 -> 0.837730` at the stage's, `0.898894 -> 0.894654`
+  at the granted one), its best arm `+0.017991` under the `0.02` floor; board-level abstention
+  reproduced `0.847703` at full coverage, read `0.833898` at `0.533333` coverage, and cleared the bar
+  only on one board at `0.066667` coverage. Neither may be re-run as a route past `0.847703` without a
+  new measured mechanism: the residual `0.051191` is per-cell label error, not structure or confidence.
+
 ## 5. The wall protocol
 
 A promising direction is not abandoned after one arm. The record's most expensive mistake was

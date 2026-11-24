@@ -181,3 +181,33 @@ by the instrument rather than by the data.
    `tests/test_evidence_contract.py` enforces this over every aggregate in `docs/evidence/`, including
    its own run, and the one tolerated card deviation is the V-252-keyed allowance that the test
    itself asserts. A new exemption is an entry in that table plus a defect, never a skip.
+
+## Error corrections do not transfer across populations (2026-11-22)
+
+Binding with [docs/EXP038_REFINE.md](docs/EXP038_REFINE.md),
+[docs/EXP037_BASIS.md](docs/EXP037_BASIS.md) and [docs/DIRECTION.md](docs/DIRECTION.md) section 4.
+Six arms (EXP-019, EXP-032, EXP-033, EXP-034, EXP-037, EXP-038) were spent learning one rule, and the
+last two learned it the expensive way: a correction fitted on boards other than the ones it is applied
+to transfers its fit population's error *scale*, not its signal.
+
+1. **A correction is fitted on the population it decides, or computed from the board itself.** EXP-037
+   refused the per-client constant: the between-client share of the squared basis error is `0.386758`
+   against its declared `0.50`, and `61.3%` of the error lies inside a client. EXP-038 refused its
+   per-board successor, a `lambda = 1.0` ridge over eleven label-free basis and scale features. No card
+   may re-propose a cross-board regression of the basis error, or another cross-client constant,
+   without a new decomposition showing the signal exists at the new feature set.
+2. **In-sample improvement is not evidence.** The refused ridge cut its own correction RMSE
+   `3.761328 -> 2.183322` cells and then took the held-out read `0.847703 -> 0.504889` (margin
+   `0.362814`). Only the
+   held-out protocol scores; a fit number is a diagnostic and cannot decide a direction.
+3. **The pre-flight arithmetic is stated before the run.** Compare the fit's mean predicted magnitude
+   with the deciding population's already-measured mean offset - both are prior record, so this is
+   arithmetic, not tuning - and refuse a correction that exceeds it. EXP-038 predicted `3.993308`
+   cells against `1.685133` measured (`2.369728x`), and `11` of `15` held-out boards were under `2`
+   cells to begin with, so the shift could only damage them.
+4. **State the ceiling before spending.** The whole lattice line is worth at most the `0.051191` F1
+   between the standing stage read `0.847703` and the oracle read `0.898894`. The release gate needs
+   `0.026%` per-cell error against the reader's `6.3%`, and EXP-035 measured that residual as per-cell
+   label error, so no lattice correction moves it. A card that cannot move per-cell error does not move
+   the release gate, and a card that chases the `0.051191` must say so and price itself against that
+   ceiling.

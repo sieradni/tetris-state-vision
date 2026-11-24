@@ -46,7 +46,11 @@ Two of them are hygiene rather than enforcement, and are labelled so:
 
 - **Heavy jobs in flight.** One at a time for CPU contention, with one exception: a GPU job and a
   CPU job may run together when their declared limits do not overlap. This is not a cap on
-  throughput and the runner does not police it.
+  throughput and the runner does not police it. Contention from outside this repository counts too:
+  the neighbouring `tetrguide` eval sweep once held the host at `100%` with `14`-`18` Python workers,
+  and a timing-sensitive suite test then failed because a child could not start inside its `0.8` s
+  wall cap - the test was right and the host was busy. Read a timing failure as host evidence until
+  an idle re-run says otherwise, and never widen a wall cap to make a loaded host pass.
 - **Retained artifacts.** A per-card budget for what a run keeps, not a job memory limit.
 
 One sizing rule follows from the limits rather than adding to them: **an accelerator job's ceiling

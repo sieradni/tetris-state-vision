@@ -31,6 +31,12 @@ destroys the held-out read (`0.847703 -> 0.504889`, margin `0.362814`). Narrativ
   (EXP-038) are refused on held-out measurement. The cited best is unchanged at `0.847703`. The one
   next hypothesis is a per-board self-consistency refinement - a MAP over a fixed `+-1`-cell grid
   scored by the reader's occupancy likelihood, grid fixed on the card, validated on the mix.
+- **Standing rule, not only a verdict.** `AGENTS.md` now carries "Error corrections do not transfer
+  across populations": fitted on the deciding population or computed from the board itself, an
+  in-sample gain is not evidence, the predicted-versus-measured magnitude check is arithmetic stated
+  before the run, and the whole lattice line is priced against its `0.051191`-F1 ceiling and the
+  release gate's `0.026%` per-cell requirement. `tests/test_workflow_contract.py` fails any edit that
+  drops the clause or lets its numerals drift from the committed aggregate.
 - **Operational note.** V-256 records the fit's missing `client` field, the `(11,2)`-against-`(11,)`
   broadcast that dropped all fifteen boards, and both repairs.
 

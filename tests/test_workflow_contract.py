@@ -5,6 +5,7 @@ normative clauses and the experiment-card fields have not gone missing. They are
 mechanical so a later edit cannot quietly drop a rule or a numeric kill criterion.
 """
 
+import json
 import re
 from pathlib import Path
 import unittest
@@ -59,6 +60,50 @@ class WorkflowContractTests(unittest.TestCase):
         review = read("docs/DIRECTION_REVIEW.md")
         self.assertIn("REVIEW_NUMBERS.md", review)
         self.assertIn("CORNER_AUDIT.md", review)
+
+
+class ErrorTransferContractTests(unittest.TestCase):
+    """AGENTS.md must carry the rule the last two refusals bought, with the aggregate's numerals.
+
+    EXP-037 and EXP-038 are the same measurement from two sides: a correction fitted off the
+    deciding population transfers its fit population's error scale, not its signal. The rule lives
+    in AGENTS.md because that is the file read before work is proposed, and its numerals are read
+    from the committed aggregate so the clause cannot drift from the measurement that produced it.
+    """
+
+    AGGREGATE = ROOT / "docs" / "evidence" / "exp038-refine" / "result.json"
+
+    def test_agents_states_the_error_transfer_rule(self):
+        text = " ".join(read("AGENTS.md").lower().split())
+        for phrase in ("fitted on the population it decides",
+                       "in-sample improvement is not evidence",
+                       "no card may re-propose a cross-board regression",
+                       "state the ceiling before spending"):
+            self.assertIn(phrase, text, phrase)
+
+    def test_the_clause_numerals_match_the_committed_aggregate(self):
+        data = json.loads(self.AGGREGATE.read_text(encoding="utf-8"))
+        text = read("AGENTS.md")
+        mechanism = data["mechanism"]
+        for value in (mechanism["mean_predicted_magnitude"],
+                      mechanism["mean_measured_magnitude"],
+                      mechanism["overshoot_ratio"],
+                      data["decision"]["margin"],
+                      data["arms"]["stage"]["f1_at_zero"],
+                      data["arms"]["refined"]["f1_at_zero"],
+                      data["fit"]["baseline_rmse_cells"],
+                      data["fit"]["train_rmse_cells"]):
+            self.assertIn(f"{value:.6f}", text, f"{value}")
+        # The ceiling is EXP-029's oracle read minus this aggregate's stage arm, not a memory of it.
+        ceiling = round(0.898894 - data["arms"]["stage"]["f1_at_zero"], 6)
+        self.assertAlmostEqual(ceiling, 0.051191, places=6)
+        self.assertIn(f"{ceiling:.6f}", text)
+
+    def test_direction_retires_the_cross_board_correction(self):
+        text = read("docs/DIRECTION.md")
+        section = text.split("## 4. What is retired", 1)[1].split("## 5. The wall protocol", 1)[0]
+        for phrase in ("EXP-035", "EXP-036", "EXP-037", "EXP-038", "cross-board"):
+            self.assertIn(phrase, section, phrase)
 
 
 if __name__ == "__main__":
