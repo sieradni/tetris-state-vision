@@ -1,0 +1,279 @@
+{
+ "aggregate": "exp045-canonicalizer",
+ "answer": "refused: the learned lattice reads 0.675567 at the 0.0 crossing against the deterministic stage's 0.75672, a paired delta of -0.081153 (1 of 15 boards positive), so the rule calls the pair `stage-over-learned`; the lever is rejected against the replacement bar 0.862637 (-0.187070) and the claim bar 0.867703 (-0.192136). The granted lattice remains the ceiling at 0.797222 and never decides.",
+ "arms": {
+  "control": {
+   "condition": "stage",
+   "elapsed_seconds": 61.851,
+   "exact_boards": 0,
+   "f1": 0.75672,
+   "read": "runs/exp044-read-d240.json",
+   "receipt": "runs/exp044-read-d240-job.json"
+  },
+  "lever": {
+   "condition": "own",
+   "elapsed_seconds": 34.942,
+   "exact_boards": 0,
+   "f1": 0.675567,
+   "read": "runs/exp045-read.json",
+   "receipt": "runs/exp045-read-job.json"
+  }
+ },
+ "boards": {
+  "dev-6912-v0": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.813953,
+   "delta": -0.109408,
+   "lever_exact": false,
+   "lever_f1": 0.704545
+  },
+  "dev-6912-v1": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.598131,
+   "delta": 0.129142,
+   "lever_exact": false,
+   "lever_f1": 0.727273
+  },
+  "dev-6912-v2": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.784,
+   "delta": -0.061311,
+   "lever_exact": false,
+   "lever_f1": 0.722689
+  },
+  "dev-6913-v0": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.857143,
+   "delta": -0.142857,
+   "lever_exact": false,
+   "lever_f1": 0.714286
+  },
+  "dev-6913-v1": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.60241,
+   "delta": -0.023463,
+   "lever_exact": false,
+   "lever_f1": 0.578947
+  },
+  "dev-6914-v0": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.675325,
+   "delta": -0.217494,
+   "lever_exact": false,
+   "lever_f1": 0.457831
+  },
+  "dev-6914-v2": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.803571,
+   "delta": -0.105158,
+   "lever_exact": false,
+   "lever_f1": 0.698413
+  },
+  "dev-6915-v1": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.571429,
+   "delta": -0.063492,
+   "lever_exact": false,
+   "lever_f1": 0.507937
+  },
+  "dev-6915-v2": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.777778,
+   "delta": -0.048048,
+   "lever_exact": false,
+   "lever_f1": 0.72973
+  },
+  "dev-6916-v0": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.791209,
+   "delta": -0.033314,
+   "lever_exact": false,
+   "lever_f1": 0.757895
+  },
+  "dev-6916-v1": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.817204,
+   "delta": -0.089931,
+   "lever_exact": false,
+   "lever_f1": 0.727273
+  },
+  "dev-6916-v2": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.792079,
+   "delta": -0.057385,
+   "lever_exact": false,
+   "lever_f1": 0.734694
+  },
+  "dev-6917-v0": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.88,
+   "delta": -0.260952,
+   "lever_exact": false,
+   "lever_f1": 0.619048
+  },
+  "dev-6917-v1": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.634146,
+   "delta": -0.176315,
+   "lever_exact": false,
+   "lever_f1": 0.457831
+  },
+  "dev-6918-v2": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.82963,
+   "delta": -0.06704,
+   "lever_exact": false,
+   "lever_f1": 0.76259
+  }
+ },
+ "card_outcome": {
+  "measured": {
+   "delta": -0.081153,
+   "lever_f1": 0.675567,
+   "oracle_f1": 0.797222,
+   "positive_boards": 1,
+   "preference": "stage-over-learned",
+   "verdict": "refused"
+  },
+  "missed_clauses": [
+   "oracle 0.797222 below the predicted floor 0.86"
+  ],
+  "predicted": {
+   "delta": [
+    -0.1,
+    0.0
+   ],
+   "oracle_min": 0.86,
+   "positive_boards_max": 4,
+   "preference": "stage-over-learned",
+   "range": [
+    0.66,
+    0.76
+   ],
+   "verdict": "refused"
+  },
+  "prediction_held": false
+ },
+ "conditions": {
+  "control": "stage",
+  "lever": "own"
+ },
+ "cross_budget": {
+  "learned_at_1024": 0.675567,
+  "source": [
+   "runs/exp043-read-d240.json",
+   "runs/exp044-read-d240.json"
+  ],
+  "stage_at_1024": 0.75672,
+  "stage_at_256": 0.683138,
+  "stage_gain_256_to_1024": 0.073582
+ },
+ "decision": {
+  "accepted": false,
+  "gates_green": false,
+  "preference": "stage-over-learned",
+  "rule": "the lever is claimed at or above 0.867703 and replaced at or above 0.862637, else refused; separately the learned lattice is preferred iff its paired delta is at or above 0.02 and the stage iff it is at or below -0.02",
+  "verdict": "refused"
+ },
+ "displacement": {
+  "oracle": 0.0,
+  "own": 2.88836,
+  "stage": 1.695097
+ },
+ "gates": {
+  "corpus_valid": {
+   "detail": "corpus-v4b-audit.json: corpus-valid",
+   "passed": true
+  },
+  "label_integrity": {
+   "detail": "0 boards excluded",
+   "passed": true
+  },
+  "population_identity": {
+   "detail": "15 held-out boards over ['console_tv_v4', 'mobile_dark_v4', 'mobile_light_v4']",
+   "passed": true
+  },
+  "run_complete": {
+   "detail": "source status complete at 1024 steps",
+   "passed": true
+  },
+  "source_identity": {
+   "detail": "stage held-out 0.75672 against the committed 0.75672",
+   "passed": true
+  },
+  "stage_sane": {
+   "detail": "the stage's own mean displacement is 1.695097 cells; above 1.5 a basis convention error is more likely than a geometry error",
+   "passed": false
+  }
+ },
+ "limitations": [
+  "Synthetic generators only, one frozen checkpoint, one seed, one raster per board: a canonicalizer comparison between two placements of the same weights, not real captures.",
+  "The deterministic stage's constants were declared for an earlier population; a loss here is evidence about this pair at this baseline, not about deterministic detection as a family.",
+  "The learned lattice is the checkpoint's own decode_lattice, a by-product of the occupancy objective rather than a lattice-trained head.",
+  "The oracle (granted) arm is a ceiling and never decides."
+ ],
+ "next_object": {
+  "object": "the occupancy head at the stage lattice, at the 240/1,024 baseline",
+  "price": {
+   "note": "a head card at the priced 1,024-step v4-native budget"
+  },
+  "reason": "the learned lattice loses to the stage by more than the floor, and the granted-lattice ceiling is itself below the bar: even perfect geometry reads 0.797222, -0.065415 to the bar, so the binding term is the head rather than the canonicalizer",
+  "requires": "a pre-registered card with the seven answers; the deterministic stage stays the standing read and the oracle is the head's ceiling"
+ },
+ "oracle": {
+  "delta_over_control": 0.040502,
+  "delta_over_lever": 0.121655,
+  "f1": 0.797222,
+  "note": "the granted lattice is a ceiling, never a decision"
+ },
+ "paired": {
+  "boards": 15,
+  "boards_with_positive_delta": 1,
+  "control_f1": 0.75672,
+  "delta_f1": -0.081153,
+  "delta_vs_claim": -0.192136,
+  "delta_vs_replacement": -0.18707,
+  "floor": 0.02,
+  "lever_f1": 0.675567,
+  "preference": "stage-over-learned",
+  "stage_per_board_matches_live": true,
+  "stage_reproduced": true,
+  "unpaired": []
+ },
+ "populations": {
+  "fit": 36,
+  "heldout": 15
+ },
+ "question": "at the measured 240/1,024 baseline, is the checkpoint's own learned lattice a better canonicalizer than the deterministic stage's anchors, and does either reach 0.862637 on the fifteen held-out boards?",
+ "receipts": {
+  "control_read": "runs/exp044-read-d240-job.json",
+  "fit": "runs/exp044-d240-fit-job.json",
+  "lever_read": "runs/exp045-read-r3-job.json"
+ },
+ "reference": {
+  "control_f1": 0.75672,
+  "run": "runs/exp044-d240-fit",
+  "weights_sha256": "f2c7bbd165466c4af554857ca359c74279a2511bd0e64c6a65fdd3e13c3f9f8c"
+ },
+ "seed": 20261026,
+ "space": "v4b",
+ "steps": 1024,
+ "trial": "EXP-045",
+ "variable": "canonicalizer",
+ "verification": {}
+}

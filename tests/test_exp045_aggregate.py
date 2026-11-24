@@ -42,5 +42,40 @@ class PredictionTests(unittest.TestCase):
         self.assertIn("lattice-regression", agg.next_object(False, "stage-over-learned")["object"])
 
 
+class CommittedResultTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import json
+        cls.body = json.loads((ROOT/"docs"/"evidence"/"exp045-canonicalizer"/"result.json")
+                              .read_text(encoding="utf-8"))
+
+    def test_the_pair_is_the_two_committed_reads(self):
+        paired = self.body["paired"]
+        self.assertAlmostEqual(paired["control_f1"], 0.756720, places=6)
+        self.assertAlmostEqual(paired["lever_f1"], 0.675567, places=6)
+        self.assertAlmostEqual(paired["delta_f1"], -0.081153, places=6)
+        self.assertEqual(paired["boards"], 15)
+        self.assertEqual(paired["boards_with_positive_delta"], 1)
+        self.assertEqual(paired["unpaired"], [])
+        self.assertTrue(paired["stage_reproduced"])
+        self.assertTrue(paired["stage_per_board_matches_live"])
+
+    def test_the_rule_refuses_the_learned_lattice_and_the_stage_keeps_rank(self):
+        decision = self.body["decision"]
+        self.assertFalse(decision["accepted"])
+        self.assertEqual(decision["verdict"], "refused")
+        self.assertEqual(decision["preference"], "stage-over-learned")
+        self.assertAlmostEqual(self.body["paired"]["delta_vs_replacement"], -0.187070, places=6)
+
+    def test_the_oracle_clause_is_recorded_as_missed(self):
+        outcome = self.body["card_outcome"]
+        self.assertFalse(outcome["prediction_held"])
+        self.assertTrue(any("oracle" in clause for clause in outcome["missed_clauses"]))
+        self.assertAlmostEqual(self.body["oracle"]["f1"], 0.797222, places=6)
+
+    def test_the_next_object_follows_the_measured_ceiling(self):
+        self.assertIn("occupancy head", self.body["next_object"]["object"])
+
+
 if __name__ == "__main__":
     unittest.main()

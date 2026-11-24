@@ -21,7 +21,7 @@ TRIAL = "EXP-045"
 CONTROL_READ = ROOT/"runs"/"exp044-read-d240.json"
 CONTROL_JOB = ROOT/"runs"/"exp044-read-d240-job.json"
 LEVER_READ = ROOT/"runs"/"exp045-read.json"
-LEVER_JOB = ROOT/"runs"/"exp045-read-job.json"
+LEVER_JOB = ROOT/"runs"/"exp045-read-r3-job.json"
 PREVIOUS = {256: ROOT/"runs"/"exp043-read-d240.json", 1024: CONTROL_READ}
 
 sys.path[:0] = [str(ROOT/"scripts"), str(ROOT/"src"), str(ROOT/"src"/"tetris_vision")]
@@ -73,7 +73,7 @@ def prediction_outcome(lever_f1, delta, positive, preference, oracle_f1, verdict
                                                  "preference": preference, "oracle_f1": oracle_f1}}
 
 
-def next_object(accepted, preference):
+def next_object(accepted, preference, oracle_f1, bar):
     if accepted:
         return {"object": "the standard gate path at the learned-lattice baseline",
                 "reason": "the learned lattice cleared the head it replaces, so it becomes the read",
@@ -85,6 +85,15 @@ def next_object(accepted, preference):
                            "still misses 0.862637, so the remaining term is the head, not the "
                            "canonicalizer"),
                 "requires": "a pre-registered head card scored at the learned-lattice baseline"}
+    if oracle_f1 is not None and oracle_f1 < bar:
+        return {"object": "the occupancy head at the stage lattice, at the 240/1,024 baseline",
+                "reason": ("the learned lattice loses to the stage by more than the floor, and the "
+                           "granted-lattice ceiling is itself below the bar: even perfect geometry "
+                           f"reads {oracle_f1}, {round(oracle_f1-bar, 6):+0.6f} to the bar, so the "
+                           "binding term is the head rather than the canonicalizer"),
+                "price": {"note": "a head card at the priced 1,024-step v4-native budget"}, 
+                "requires": ("a pre-registered card with the seven answers; the deterministic stage "
+                             "stays the standing read and the oracle is the head's ceiling")}
     return {"object": "a dedicated lattice-regression head trained on synthetic geometry targets",
             "reason": ("the checkpoint's end-to-end lattice loses to the deterministic stage by more "
                        "than the floor at 4x the pilot budget, so the learned canonicalizer needs its "
@@ -176,7 +185,8 @@ def build():
         "displacement": lever["displacement"],
         "card_outcome": prediction_outcome(identity, delta, positive, preference, oracle_f1,
                                            decision["verdict"]),
-        "next_object": next_object(bool(decision.get("accepted")), preference),
+        "next_object": next_object(bool(decision.get("accepted")), preference, oracle_f1,
+                                   DECLARED["replacement_bar"]),
         "limitations": [
             "Synthetic generators only, one frozen checkpoint, one seed, one raster per board: a "
             "canonicalizer comparison between two placements of the same weights, not real captures.",
@@ -186,7 +196,7 @@ def build():
             "objective rather than a lattice-trained head.",
             "The oracle (granted) arm is a ceiling and never decides.",
         ],
-        "receipts": {"lever_read": "runs/exp045-read-job.json",
+        "receipts": {"lever_read": "runs/exp045-read-r3-job.json",
                      "control_read": "runs/exp044-read-d240-job.json",
                      "fit": "runs/exp044-d240-fit-job.json"},
         "verification": {},

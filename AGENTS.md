@@ -243,3 +243,8 @@ to transfers its fit population's error *scale*, not its signal.
    budget-gated (the control *fell* `0.031708` from its 256-step read while the lever gained
    `0.073582`). No third width, no seed-hunting and no schedule-length arm at `192`; the next object
    is the canonicalizer, scored at the measured `240`/`1,024` baseline.
+   **EXP-045 measured that canonicalizer pair and refused the learned lattice:** at the same frozen
+   checkpoint the stage reads `0.756720` and the checkpoint's own placement `0.675567` (`stage-over-learned`,
+   `-0.081153`, 1 of 15 boards positive), and the granted-lattice oracle falls to `0.797222`, below the bar
+   even with perfect geometry. The occupancy head, not the lattice, is the binding term at this baseline; the
+   next object is a head card at the stage lattice, and the deterministic stage stays the standing read.

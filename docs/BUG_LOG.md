@@ -5191,6 +5191,41 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-272 - CLOSED: an eager dict default killed the stage reader before its first board
+
+- Symptom: `reader_stage_read` died after `31.6` s with `KeyError: 'own_f1'` on EXP-045's first
+  read; nothing was scored and the receipt recorded `failed`.
+- Root cause: `DECLARED.get("reference_f1", DECLARED["own_f1"])` evaluates the default before
+  the lookup, so a trial that declares `reference_f1` and no `own_f1` raises.
+- Detection class: tooling-harness. Instrument: `reference_f1()` resolves lazily and the card
+  test asserts the value for EXP-045.
+- Named green run: `runs/exp045-suite-r4-job.json`.
+
+## V-273 - CLOSED: the parameterised stage reader kept EXP-030's run and source as defaults
+
+- Symptom: EXP-045's second read (`runs/exp045-read-r2-job.json`) scored `runs/exp026-fit` and
+  reported `own 0.656766 / stage 0.847703 / oracle 0.898894` - EXP-030's numbers - with
+  `source_identity` red (`0.847703` against the declared `0.756720`).
+- Root cause: `--run` and `--source` were bound from the module-level `DECLARED` (EXP-030) in
+  `add_argument` defaults, before `--trial` was applied.
+- Detection class: provenance. Instrument: `resolve(args)` binds the trial first; the stage
+  instrument's `source_identity` gate refused the wrong checkpoint, and
+  `tests/test_reader_stage_045.py` pins the selected trial's run, source and output.
+- Named green run: `runs/exp045-suite-r4-job.json`.
+
+## V-274 - CLOSED (measured finding): the canonicalizer is paid down, and the head is the wall
+
+- Symptom: EXP-045 measured the learned lattice against the deterministic stage at the
+  `240`/`1,024` baseline: `0.675567` against `0.756720` (`-0.081153`, `stage-over-learned`, 1 of
+  15 positive), and the granted-lattice oracle at `0.797222`, below `0.862637` by `0.065415`.
+- Measured cause: at EXP-029's checkpoint the granted read was `0.898894`; at this one it is
+  `0.115672` lower, so the remaining deficit is the occupancy head, not the lattice.
+- Record: card Result, `docs/EXP045_CANONICALIZER.md`, aggregate
+  `docs/evidence/exp045-canonicalizer/result.json`, checkpoint in `docs/CONTINUATION_STATE.md`.
+- Named green run: `runs/exp045-suite-r4-job.json`, corpus `runs/exp042-corpus-r9-job.json`.
+- Consequence: the next object is the occupancy head at the stage lattice; no further lattice card
+  without a dedicated lattice objective.
+
 ## V-271 - CLOSED (measured finding): the trunk-width lever is budget-gated, not inert
 
 - Symptom: EXP-043 measured `+0.019968` F1 for `240` over `192` at 256 steps, below the `0.020`

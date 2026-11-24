@@ -222,6 +222,13 @@ Retired as *research directions* (their receipts remain evidence):
   artefact. The remaining measured term is the lattice (`3.53` cells of per-cell error), so the next
   object is the canonicalizer, scored at this measured `240`/`1,024` baseline on the same fifteen
   boards. No third width and no seed-hunting.
+  **EXP-045 ran that canonicalizer card and refused the learned lattice:** the checkpoint's own placement
+  read `0.675567` against the deterministic stage's `0.756720` (reproduced to `1e-9`), a paired `-0.081153` and
+  `stage-over-learned`, while the granted-lattice ceiling fell to `0.797222` from EXP-029's `0.898894` - below
+  the `0.862637` bar by `0.065415`. The lattice term is paid down at this baseline and the occupancy head is now
+  the binding term, so the next object is **the occupancy head at the stage lattice, at the `240`/`1,024`
+  baseline**. A learned canonicalizer may return only with a dedicated lattice objective and its own card; the
+  deterministic stage stays the standing read.
 - **structured decoding (EXP-035) and the coverage/abstention product (EXP-036), as measured nulls at
   the standing read.** Structure over the reader's own probabilities gained `0` exact boards in every
   arm and cost F1 at both real lattices (`0.847703 -> 0.837730` at the stage's, `0.898894 -> 0.894654`

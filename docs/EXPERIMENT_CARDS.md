@@ -4357,3 +4357,36 @@ stays unedited.*
   priced above; **learning-path check** it is the canonicalizer branch EXP-044's Result named, using
   the instrument EXP-030 built rather than a new harness.
 
+### Result (2026-11-24) - `refused`: the learned lattice loses, and the granted-lattice ceiling drops below the bar
+
+*Recorded after the declared read at `a669309` (`runs/exp045-read-r3-job.json`). The card body above
+is the pre-registration and stays unedited.*
+
+- **Verdict of record: refused.** The checkpoint's own learned lattice reads `0.675567` at the `0.0`
+  crossing against the deterministic stage's `0.756720`, a paired delta of `-0.081153`, positive on
+  `1` of `15` boards. Against the bars: `-0.187070` to `0.862637`, `-0.192136` to `0.867703`. The
+  rule's rank call is **`stage-over-learned`**: the deterministic stage remains the canonicalizer.
+- **The control is an instrument check, and it held.** The stage condition reproduces EXP-044's
+  committed `0.756720` to `1e-9`, board for board, on weights `f2c7bbd1` at `1,024` steps.
+- **The oracle ceiling is the new number.** With the target lattice granted, the same frozen weights
+  read `0.797222`, `-0.065415` short of `0.862637`. At EXP-029's checkpoint the granted read was
+  `0.898894`; at this one it is `0.115672` lower. Even perfect geometry no longer reaches the bar,
+  so the binding term has moved from the lattice to the occupancy head.
+- **The prediction is recorded as missed on one clause.** Verdict, lever range (`0.675567` inside
+  `0.66-0.76`), delta (`-0.081153` inside `-0.100` to `0.000`), positive count (`1`, at most `4`)
+  and preference (`stage-over-learned`) all held; the oracle clause missed (`0.797222` against the
+  predicted floor `0.86`), and the aggregate names it in `missed_clauses`.
+- **Gate note, recorded rather than hidden.** `corpus_valid`, `label_integrity`,
+  `population_identity`, `run_complete` and `source_identity` pass; `stage_sane` is red at
+  `1.695097` cells against the inherited `1.5` constant (V-244, open, the same displacement EXP-030
+  and EXP-031 measured). The refusal rests on the bar, not on that gate.
+- **Cost.** Read `34.942` s of the `900` s cap, `45` work items, no fit, `4,096` MiB ceiling; one
+  read JSON, one receipt and one aggregate, well inside the `64` MiB line. The two superseded
+  attempts are history: `r1` died on an eager dict default, `r2` scored the wrong checkpoint and its
+  `source_identity` gate refused it.
+- **Next object, redrawn from the ceiling.** The learned canonicalizer is refused and the oracle says
+  the head is now binding, so the next card is **the occupancy head at the stage lattice, at the
+  `240`/`1,024` baseline**, not another lattice card. Receipts: `runs/exp045-read-r3-job.json`,
+  `runs/exp045-read.json`, `docs/evidence/exp045-canonicalizer/result.json`,
+  `docs/EXP045_CANONICALIZER.md`.
+

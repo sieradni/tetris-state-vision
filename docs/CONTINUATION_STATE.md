@@ -1,5 +1,18 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-24 - EXP-045: the learned canonicalizer loses to the stage, and the granted-lattice ceiling falls below the bar.**
+
+At the measured `240`/`1,024` baseline the frozen checkpoint reads `0.675567` at its own learned lattice
+against the deterministic stage's `0.756720` (EXP-044's control, reproduced to `1e-9`), a paired `-0.081153`,
+positive on `1` of `15` boards: `stage-over-learned`, verdict `refused`, `-0.187070` to `0.862637`.
+The granted-lattice oracle read `0.797222`, itself `0.065415` below the bar and `0.115672` below EXP-029's
+checkpoint's granted read, so the binding term has moved from geometry to the occupancy head. The declared
+prediction missed exactly that clause and the aggregate records it. The inherited `stage_sane` gate is red
+at `1.695097` cells against EXP-030's `1.5` constant (V-244, open); the refusal rests on the bar. Read
+`34.942` s, no fit, disk inside its line. Next object: **the occupancy head at the stage lattice**, at the
+`240`/`1,024` baseline. Receipts `runs/exp045-read-r3-job.json` and `runs/exp045-read.json`; aggregate
+`docs/evidence/exp045-canonicalizer/result.json`; narrative `docs/EXP045_CANONICALIZER.md`.
+
 **Verification of the EXP-044 head (2026-11-24).** The corpus gate is admitted from the clean tree at `66f9df0`,
 and the full suite from `40ddea1`; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
