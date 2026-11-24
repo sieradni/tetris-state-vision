@@ -41,6 +41,10 @@ def arguments(argv=None):
     parser.add_argument("--model", choices=("pilot", "accuracy"), required=True)
     parser.add_argument("--component-capacity", type=int, default=0,
                         help="0 keeps M2;10..64 enables joint heads and final-capture data")
+    parser.add_argument("--head-hidden", type=int, default=0,
+                        help="0 keeps the published Linear(dim,1) occupancy head; a declared width "
+                             "replaces it with Linear(dim,h)-GELU-Linear(h,1), initialized so every "
+                             "other tensor keeps the paired control's initialization")
     parser.add_argument("--component-identity-factor", type=int, choices=(1, 4), default=1,
                         help="declared queue-token/hold-piece loss scale;1 is the published objective")
     parser.add_argument("--component-identity-readout", choices=("separate", "shared", "prototype", "positional"),
@@ -1033,7 +1037,8 @@ def main(argv=None, *, _archive=None, _started=None):
         # The declared data-derived budget is passed through the existing class-budget
         # parameter, so the level comes from the loss and no new loss path is introduced.
         args.occupancy_positive_weight = -1
-    config = replace(config, component_capacity=args.component_capacity, layer_evidence=args.layer_evidence,
+    config = replace(config, component_capacity=args.component_capacity, head_hidden=args.head_hidden,
+                     layer_evidence=args.layer_evidence,
                      component_identity_readout=args.component_identity_readout,
                      component_endpoint_term=args.component_endpoint_term,
                      occupancy_context=args.occupancy_context,

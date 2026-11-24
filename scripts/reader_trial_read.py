@@ -1246,6 +1246,48 @@ TRIALS["EXP-044"] = {
 }
 
 
+TRIALS["EXP-046"] = {
+    "steps": 1024, "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "head",
+    "head": {
+        # The lever is the occupancy head itself: a 64-unit hidden layer between the cell feature
+        # and the published Linear(dim, 1), fitted at the same 240/1,024 budget, seed and corpus
+        # as the committed control. The control is EXP-044's stage-lattice read of that fit.
+        "source_run": "runs/exp046-fit",
+        "control_run": "runs/exp044-d240-fit",
+        "control_read": "runs/exp044-read-d240.json",
+        "control_f1": 0.756720,
+        "trunk_dimension": 240, "head_hidden": 64,
+        "expected_architecture": "TetrisStateNet-M3-W48x96x192x256-D240-H64",
+        "conditions": ["own", "stage", "oracle"],
+        "replacement_bar": 0.862637, "claim_bar": 0.867703, "jump_floor": 0.020,
+        "detector": "box_search.detect_box",
+        "consensus": "column_consensus.anchor_lattice",
+        "expected_mean_cells": 0.329,
+        # V-244: the sanity gate is a collapse guard, not a quality bar. The genuine stage
+        # measures 1.695097 cells; the deliberately wrong-convention control of EXP-031 measures
+        # 9.574522. Five cells separates the two and admits every genuine read.
+        "sanity_ceiling_cells": 5.0,
+        "sanity_control_cells": 9.574522,
+        "predicted": {"verdict": "refused", "range": [0.76, 0.82], "delta": [0.000, 0.060],
+                      "positive_boards_min": 8, "preference": "head-over-control"},
+        "claim": ("a 64-unit hidden occupancy head at the stage lattice reads at or above 0.867703, "
+                  "so the head's capacity - not its training budget or the lattice - was the binding "
+                  "term, and the head becomes the standing read"),
+        "null_hypothesis": ("the added hidden layer fails to clear 0.862637, the label-chosen bound of "
+                            "the head it replaces, so head capacity at this budget is not the wall"),
+        "refutation": ("a read below 0.862637 refuses the lever; a read at or above it replaces the "
+                       "linear head, and only 0.867703 claims"),
+        "seed": 20261026,
+        "journal": "runs/exp046-read.json",
+    },
+    "budgets": {
+        "profile": {"memory_mib": 4096, "wall_seconds": 420, "work_items": 2, "threads": 1},
+        "fit": {"memory_mib": 4096, "wall_seconds": 3400, "work_items": 1024, "threads": 1},
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 30, "threads": 1},
+    },
+}
+
+
 TRIALS["EXP-045"] = {
     "steps": 1024, "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "stage",
     "stage": {

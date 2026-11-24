@@ -69,6 +69,13 @@ TRIALS = {
         "corpus_glob": "runs/exp042-corpus-r*-job.json",
         "embargo": "2026-11-24",
     },
+    "EXP-046": {
+        "header": "**Verification of the EXP-046 head",
+        "aggregate": "docs/evidence/exp046-occupancy-head/result.json",
+        "suite_glob": SUITE_GLOB,
+        "corpus_glob": "runs/exp042-corpus-r*-job.json",
+        "embargo": "2026-11-24",
+    },
 }
 BLOCK_BOUNDS = ("\n**Verification of the EXP-", "\n**Checkpoint ")
 

@@ -29,6 +29,7 @@ class ModelConfig:
     component_identity_readout: str = "separate"
     component_endpoint_term: str = "joint"
     layer_evidence: bool = False
+    head_hidden: int = 0
     occupancy_context: int = 0
     occupancy_pixel_query: int = 0
     pixel_query_level: int = 0
@@ -81,6 +82,9 @@ class ModelConfig:
               "separate or length endpoint term requires the joint heads and a declared identity read-out, "
               "and length requires the positional read-out")
         check(type(self.layer_evidence) is bool, "layer evidence must be an explicit boolean")
+        check(type(self.head_hidden) is int and 0 <= self.head_hidden <= 256 and
+              (not self.head_hidden or self.head_hidden % 8 == 0),
+              "head hidden width is 0 (the published linear head) or a declared width in 8..256")
         check(type(self.occupancy_context) is int and self.occupancy_context in (0, 1),
               "occupancy context is0 (published read-out) or1 (declared neighborhood read-out)")
         check(type(self.occupancy_pixel_query) is int and self.occupancy_pixel_query in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15),
@@ -246,9 +250,10 @@ def column_context(cells, rows, columns):
 def trunk_suffix(config):
     """Empty for the published/pilot shapes, else the declared shape in the name."""
     shape = (tuple(config.widths), config.dimension)
-    if shape in ((PUBLISHED_WIDTHS, PUBLISHED_DIMENSION), (PILOT_WIDTHS, PILOT_DIMENSION)):
-        return ""
-    return "-W"+"x".join(str(channel) for channel in config.widths)+"-D"+str(config.dimension)
+    suffix = ("" if shape in ((PUBLISHED_WIDTHS, PUBLISHED_DIMENSION),
+                              (PILOT_WIDTHS, PILOT_DIMENSION))
+              else "-W"+"x".join(str(channel) for channel in config.widths)+"-D"+str(config.dimension))
+    return suffix + (f"-H{config.head_hidden}" if config.head_hidden else "")
 
 
 def architecture_name(config):
@@ -901,6 +906,16 @@ class TetrisStateNet(nn.Module):
         self.sample_reader = nn.Sequential(nn.Linear(9*dimension, dimension), nn.LayerNorm(dimension))
         self.decoders = nn.ModuleList(AxialDecoder(config) for _ in range(config.blocks))
         self.occupancy = nn.Linear(dimension, 1)
+        # Declared head-capacity lever: a hidden layer between the cell feature and the published
+        # Linear(dim, 1). The published layer is constructed first and unchanged, so it draws the
+        # control's own tensors; the hidden layer is drawn from a rewound stream, so every module
+        # after the head keeps the paired control's initialization. At head_hidden 0 no tensor,
+        # parameter or draw is added and the model is exactly the published one.
+        self.occupancy_hidden = None
+        if config.head_hidden:
+            after_head = torch.get_rng_state()
+            self.occupancy_hidden = nn.Linear(dimension, config.head_hidden)
+            torch.set_rng_state(after_head)
         self.semantic = nn.Linear(dimension, 8)
         self.observability = nn.Linear(dimension, 1)
         self.registration = nn.Linear(dimension, 1)
@@ -1396,6 +1411,8 @@ class TetrisStateNet(nn.Module):
                                             self.pixel_query_edge_offsets)[0]
                     occupancy_features = occupancy_features+self.occupancy_pixel_edge(
                         edges.reshape(edges.shape[0], edges.shape[1], -1))
+            if self.occupancy_hidden is not None:
+                occupancy_features = self.occupancy_hidden(occupancy_features).gelu()
             occupancy_logits = self.occupancy(occupancy_features).reshape(batch, rows, columns)
             if self.read_calibration is not None:
                 occupancy_logits = standardise_board(occupancy_logits, self.config.visible_rows,

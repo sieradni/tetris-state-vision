@@ -4390,3 +4390,56 @@ is the pre-registration and stays unedited.*
   `runs/exp045-read.json`, `docs/evidence/exp045-canonicalizer/result.json`,
   `docs/EXP045_CANONICALIZER.md`.
 
+## EXP-046 - the occupancy head at the stage lattice, at the 240/1,024 baseline
+
+- Trial: EXP-046. One variable: **the occupancy head** of the `240`/`1,024` v4-native fit. Control
+  is the published `Linear(dim, 1)` head, whose stage-lattice read EXP-044 committed at `0.756720`
+  on the fifteen held-out boards (weights `f2c7bbd1`). Lever is the same declared fit with a
+  `64`-unit hidden layer between the cell feature and that same output layer
+  (`Linear(240, 64) - GELU - Linear(64, 1)`), at the same seed `20261026`, `1,024` steps, corpus
+  `v4m`, native capture and trunk dimension.
+- Why the head is the object: EXP-045 measured the canonicalizer and refused it (`0.675567` learned
+  against `0.756720` stage), while the granted-lattice ceiling for that *same* head fell to
+  `0.797222`. That ceiling bounds geometry, not head capacity: it says no lattice reaches the bar
+  with the existing head, so the remaining term is the head (EXP-040's label-chosen bound
+  `0.862637` is that head's own measured saturation).
+- Mechanism: a linear per-cell read cannot represent a nonlinear interaction among the `240` cell
+  features; one hidden layer can gate and combine them before the logit. No feature, pixel, label
+  or teacher is added.
+- Ceilings, stated before the numbers: the **replacement bar `0.862637`** is the best read the head
+  being replaced can produce with any threshold (AGENTS clause 5, EXP-040), and the **claim bar
+  `0.867703`** is one `0.020` above the control. The oracle arm (granted lattice) is this head's
+  geometry ceiling and never decides. EXP-045's `0.797222` is explicitly *not* a ceiling here: it
+  bounds the old head under perfect geometry, not the new head's capacity.
+- Decision rule (fixed now): verdict `claimed` at or above `0.867703`, `replaced` at or above
+  `0.862637`, else `refused`; accepted only when every gate is green. Preference
+  `head-over-control` iff the paired delta is at or above `+0.020`, `control-over-head` iff at or
+  below `-0.020`, else `tie`. The sweep is reported for mechanism and never as the read.
+- Prediction, registered before the fit: the head reads inside `0.76-0.82`, a paired delta inside
+  `0.000` to `+0.060`, positive on at least `8` of `15` boards, preference `head-over-control`, and
+  verdict `refused` (a real capacity gain below the replacement bar).
+- Population and admission: `15` held-out development boards enumerated from the committed sampler;
+  the fit admits `1,024` steps at `240` after a square resource profile, `4,096` MiB, `--threads 1`,
+  seed `20261026`; no new fit beyond the one lever arm.
+- Cheapest instrument: the lever fit itself (`scripts/train_m2_stream.py --head-hidden 64`) then one
+  read at the stage lattice (`scripts/reader_head_read.py --trial EXP-046`), which also proves the
+  paired initialization from `initial-weights.pt`.
+- Cost: profile `<= 420` s, `2` work items; fit `<= 3,400` s runner and `2,800` s internal, `1,024`
+  work items; read `<= 900` s, `30` items; all `4,096` MiB and one thread.
+- Disk: `<= 0.6` GiB retained (one initial state `42` MB, eight snapshots `42` MB, logs and the
+  read), inside the programme's `1.5` GiB ceiling; no optimizer state.
+- Receipts: `runs/exp046-profile-job.json`, `runs/exp046-fit-job.json`,
+  `runs/exp046-read-job.json`; control `runs/exp044-read-d240-job.json`; aggregate
+  `docs/evidence/exp046-occupancy-head/result.json`.
+- V-244 resolution (declared now): the stage-sanity gate is a *collapse guard*, not a quality bar.
+  The genuine stage measures `1.695097` cells; EXP-031's deliberately wrong-convention control
+  measures `9.574522`. This card declares `5.0` cells - above every genuine read and far below the
+  wrong-basis collapse - and keeps the wrong-convention control as the real test. Historical cards
+  keep their recorded gates; nothing is re-scored.
+- Seven answers. **mechanism** a hidden layer can represent feature interactions the linear head
+  cannot; **information** none added (same pixels, labels, trunk and data); **generalization** the
+  deciding population is the held-out client split; **population** `15` held-out boards;
+  **kill criterion** the numeric rule above; **cost** priced above; **learning-path check** it is the
+  object EXP-040's ceiling and EXP-045's next-object clause both name, with the instrument EXP-045
+  already built.
+
