@@ -59,8 +59,15 @@ class Exp043AggregateTests(unittest.TestCase):
     def test_the_next_object_follows_the_declared_branch(self):
         self.assertIn("longer v4-native schedule", self.body["next_object"]["object"])
 
-    def test_the_verification_block_starts_empty_until_the_tool_writes_it(self):
-        self.assertEqual(self.body["verification"], {})
+    def test_the_tool_closed_the_block_with_the_suite_alone(self):
+        verification = self.body["verification"]
+        self.assertEqual(verification["head"], "13bad4f")
+        self.assertFalse(verification["git_dirty"])
+        self.assertEqual(verification["suite"]["path"], "runs/exp043-suite-r1-job.json")
+        self.assertEqual(verification["suite"]["tests"], 3045)
+        # V-267: the corpus closes in its own group, never beside the suite.
+        self.assertNotIn("corpus_gate", verification)
+        self.assertEqual(self.body["receipts"]["corpus"], "runs/exp042-corpus-r5-job.json")
 
 
 if __name__ == "__main__":
