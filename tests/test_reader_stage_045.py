@@ -75,6 +75,21 @@ class RegistryTests(unittest.TestCase):
         json.dumps(resolved)
 
 
+class ResolutionTests(unittest.TestCase):
+    def test_the_defaults_come_from_the_selected_trial_not_the_module_default(self):
+        from types import SimpleNamespace
+        args = SimpleNamespace(trial="EXP-045", output=None, run=None, source=None)
+        resolved = shown.resolve(args)
+        try:
+            self.assertEqual(resolved.run, "runs/exp044-d240-fit")
+            self.assertEqual(resolved.source, "runs/exp044-read-d240.json")
+            self.assertEqual(resolved.output, "runs/exp045-read.json")
+        finally:
+            shown.TRIAL, shown.DECLARED = "EXP-030", read.TRIALS["EXP-030"]["stage"]
+            shown.CONDITIONS = tuple(shown.DECLARED["conditions"])
+            shown.JOURNAL = shown.DECLARED["journal"]
+
+
 class RuleTests(unittest.TestCase):
     def rule(self):
         return {"jump_floor": 0.02, "replacement_bar": 0.862637, "claim_bar": 0.867703}

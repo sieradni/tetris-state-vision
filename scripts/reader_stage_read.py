@@ -195,16 +195,9 @@ def decide_stage(own, stage, gates, floor=None):
             "gates_green": all(block["passed"] for block in gates.values())}
 
 
-def main(argv=None):
+def resolve(args):
+    """Bind the selected trial before any default is read, so no argument keeps EXP-030."""
     global TRIAL, DECLARED, CONDITIONS, JOURNAL
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--plan", action="store_true")
-    parser.add_argument("--trial", default="EXP-030")
-    parser.add_argument("--run", default=None)
-    parser.add_argument("--source", default=None)
-    parser.add_argument("--output", default=None)
-    parser.add_argument("--profile", action="store_true")
-    args = parser.parse_args(argv)
     TRIAL = args.trial
     DECLARED = read.TRIALS[TRIAL]["stage"]
     CONDITIONS = tuple(DECLARED["conditions"])
@@ -215,6 +208,19 @@ def main(argv=None):
         args.run = DECLARED["source_run"]
     if args.source is None:
         args.source = DECLARED["source_read"]
+    return args
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--trial", default="EXP-030")
+    parser.add_argument("--run", default=None)
+    parser.add_argument("--source", default=None)
+    parser.add_argument("--output", default=None)
+    parser.add_argument("--profile", action="store_true")
+    args = parser.parse_args(argv)
+    resolve(args)
 
     if args.plan:
         print(json.dumps(plan(), indent=2, sort_keys=True))
