@@ -181,6 +181,9 @@ by the instrument rather than by the data.
    `tests/test_evidence_contract.py` enforces this over every aggregate in `docs/evidence/`, including
    its own run, and the one tolerated card deviation is the V-252-keyed allowance that the test
    itself asserts. A new exemption is an entry in that table plus a defect, never a skip.
+   An arm's own `receipt` is derived from the job that produced its numbers, never typed: EXP-045's
+   lever cited the failed first attempt while `receipts` held the passing re-issue (V-275), so the
+   same test now refuses any arm receipt that is missing, failed, dirty or unanchored.
 
 ## Error corrections do not transfer across populations (2026-11-22)
 
