@@ -1151,6 +1151,31 @@ TRIALS["EXP-035"] = {
     },
 }
 
+TRIALS["EXP-041"] = {
+    "steps": 1024, "fit_internal_wall": 3200, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "capacity",
+    "capacity": {
+        "source_run": "runs/exp041-fit",
+        "reference_run": "runs/exp026-fit",
+        "reference_f1": 0.847703,
+        "replacement_bar": 0.862637, "claim_bar": 0.867703,
+        "instrument_ceiling": 0.918894,
+        "component_capacity": 64, "corpus": "v4m", "curriculum": "stream-v1",
+        "claim": ("a component-capacity fit at the priced budget replaces the occupancy read iff its "
+                  "0.0-crossing F1 reaches 0.862637, the head it replaces, and claims only at 0.867703"),
+        "null_hypothesis": ("the capacity lever reaches the replacement bar, so the read's shortfall was "
+                            "the head's parameter count"),
+        "refutation": ("an F1 below 0.862637 refuses the lever, and the next object is a declared "
+                       "trunk-width lever, which capacity 64 cannot express (V-082)"),
+        "seed": 20261026, "journal": "runs/exp041-read.json",
+    },
+    "budgets": {
+        "profile": {"memory_mib": 4096, "wall_seconds": 420, "work_items": 2, "threads": 1},
+        "fit": {"memory_mib": 4096, "wall_seconds": 3400, "work_items": 1024, "threads": 1},
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 30, "threads": 1},
+    },
+}
+
 TRIALS["EXP-040"] = {
     "steps": 1024, "fit_internal_wall": 2500, "cell_floor_px": READ_CELL_FLOOR_PX,
     "verdict_rule": "occupancy",

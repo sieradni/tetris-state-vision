@@ -3981,3 +3981,58 @@ next object is a rebuilt head with `component_capacity > 0`, whose price is the 
 fit (`2,254.717` s in `runs/exp026-fit-job.json`) plus its own corpus gate, and that must be its own
 card because a rebuilt head is trained on the mix and the mix is not this card's population.
 
+## EXP-041 - the capacity lever at the priced budget: does joint component structure replace the occupancy read?
+
+Status: **pre-registered before any EXP-041 profile, fit or receipt exists.** EXP-040 closed the
+readout: the checkpoint's one `Linear(dim, 1)` occupancy head admits at most `0.862637` even with a
+label-chosen threshold, so the next object is parameters. This card spends the parameters the
+repository can actually express.
+
+- **Claim under test.** A fit with `component_capacity > 0` at the priced budget replaces the
+  occupancy read iff its `0.0`-crossing F1 reaches `0.862637` (AGENTS clause 5, the head it
+  replaces); it makes a claim iff it reaches `0.867703` (the bar). The two numbers are reported
+  separately and never merged.
+- **Mechanism, measured not assumed.** `component_capacity` is not a wider occupancy head. V-082
+  measured the configuration parameter-identical across `10..64`: it bounds the component decoder's
+  slots, adds M3 queue/hold decoders beside the unchanged `Linear(dim, 1)` occupancy head, and
+  switches the input policy to `M3-final-capture-v1`. Twelve M3 occupancy lever passes
+  (`M3_OCCUPANCY_*`) moved ordering but never the standing `0.0` F1, all at `64` steps. What is
+  genuinely untested is this lever **at `1,024` steps on the `v4m` mix, read at the canonicalized
+  stage lattice under the bar**. A refusal here is a verdict about the lever the checkpoint
+  exposes, not about "a wider head" - the tree has no way to widen the occupancy head, and that
+  absence is itself part of the result.
+- **Pre-run arithmetic, stated before execution.** The lever must find `0.005066` F1 more than the
+  old head's entire label-chosen ordering, plus `0.005066` again to claim: `0.862637` to replace,
+  `0.867703` to claim. It cannot load the M2 trunk (config differs, the trainer refuses), so it
+  starts fresh; the fresh-start confound is declared, not discovered later. Predicted
+  `0.45-0.75` F1 at `0.0`, i.e. `refused`, because (a) a fresh start is weaker than the curated
+  chain, and (b) twelve lever passes at `64` steps never moved this read. **Any F1 above
+  `0.918894`** is refused as instrument error: it is the best number this checkpoint family has
+  produced at any lattice.
+- **Exactness arithmetic.** The release gate needs `0.026%` per-cell error. The card reports the
+  per-cell error at `0.0` beside `(1 - error)**200`, so no exact-board claim follows from a single
+  board. At the old head's `0.05` the per-board exact probability is `3.5e-5`.
+- **Population.** Fit: the `v4m` training mix, `36` boards, `1,024` steps, seed `20261026`, no
+  early stop. Scored: the `15` held-out boards over `console_tv_v4`, `mobile_dark_v4`,
+  `mobile_light_v4` from the committed sampler, disjoint from the fit split. Nothing is fitted on
+  the scored boards. The read also re-scores `runs/exp026-fit` through the same code path and must
+  reproduce `0.847703` to `1e-9`, or the instrument is invalid.
+- Kill: `claimed` iff F1 at `0.0` >= `0.867703`; `replaced` iff >= `0.862637`; otherwise
+  `refused`. Any gate failure yields `refused`. A best threshold chosen with the labels is reported
+  only as a bound and is never the verdict.
+- **Admission:** a two-step `--profile-square` run of the exact fit configuration, then the fit
+  with `--admission` naming it. The profile is refused if corpus, curriculum, config or thread
+  policy differs from the fit.
+- **Cost:** profile `<= 420` s declared, about `40` s expected; fit `1,024` steps at `<= 3,200` s
+  internal (`3,400` s runner), predicted about `2,550` s from the measured `2.478` s/step of the M3
+  arms; read about `40` s. **Disk:** `<= 1.5` GiB - one checkpoint, one summary, snapshots at the
+  declared interval, one journal.
+
+The seven DIRECTION section 2 answers: **mechanism** - M3 component decoders, capacity `64`, the
+only parameter-capacity lever the tree exposes. **information** - the same `v4m` synthetic stream;
+no new input. **generalization** - trained on the mix, scored on the held-out client split.
+**population** - `36` fit boards, `15` scored boards, disjoint. **kill criterion** - numeric above
+(`0.862637` / `0.867703`). **cost** - `3,200` s declared, about `2,550` s expected, `<= 1.5` GiB.
+**learning-path check** - it adds parameters and a fit, so it is its own card; it cannot inherit the
+M2 trunk, and its fresh start is declared in the arithmetic rather than excused after the result.
+
