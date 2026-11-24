@@ -3,6 +3,8 @@
 **Verification of the EXP-038 head (2026-11-22).** Both gates are admitted from the same clean tree
 at `4ff9176`, after the instrument, its card, its aggregate, its receipts and its documents.
 
+- **Full suite:** `2,912` tests `OK` (`388.905` s child, `393.693` s job), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp038-suite-r2-job.json` at `5282846`
 - **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
   (`179.71` s), exit `0`, `git_dirty: false`.
   **Gate receipt:** `runs/exp038-corpus-r1-job.json` at `4ff9176`
