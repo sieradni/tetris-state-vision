@@ -3,8 +3,8 @@
 **Verification of the EXP-039 head (2026-11-23).** Both gates are admitted from the same clean tree at
 this head, after the instrument, its card, its aggregate, its receipts and this checkpoint.
 
-- **Full suite:** **Gate receipt:** `runs/exp039-suite-r3-job.json`
-- **Corpus gate:** **Gate receipt:** `runs/exp039-corpus-r3-job.json`
+- **Full suite:** **Gate receipt:** `runs/exp039-suite-r4-job.json`
+- **Corpus gate:** **Gate receipt:** `runs/exp039-corpus-r4-job.json`
 
 ## EXP-039: the per-board self-consistency selection is refused, and the lattice line closes (2026-11-23)
 
