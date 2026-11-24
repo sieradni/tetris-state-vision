@@ -1180,6 +1180,39 @@ TRIALS["EXP-042"] = {
     },
 }
 
+TRIALS["EXP-043"] = {
+    "steps": 256, "fit_internal_wall": 1500, "cell_floor_px": READ_CELL_FLOOR_PX,
+    "verdict_rule": "width",
+    "width": {
+        "variable": "trunk_dimension",
+        "values": [192, 240], "control": 192, "lever": 240,
+        "arms": {"192": "runs/exp043-base", "240": "runs/exp043-d240"},
+        "reference_run": "runs/exp026-fit", "reference_f1": 0.847703,
+        "replacement_bar": 0.862637, "claim_bar": 0.867703,
+        "instrument_ceiling": 0.918894,
+        "corpus": "v4m", "curriculum": "stream-v1",
+        "native_capture": True, "capture_max_side": 512,
+        "init_weights_from": None, "base_weights_sha256": None, "base_steps": 0,
+        "pollution": None,
+        "predicted": {"verdict": "refused", "range": [0.63, 0.72], "delta": [0.0, 0.02]},
+        "claim": ("at a matched fresh start in the v4-native space, the 240-wide decision path reaches "
+                  "0.862637 on the same fifteen held-out boards where the 192-wide path did not"),
+        "null_hypothesis": ("width does not move the read: the 240 arm stays below 0.862637 and its "
+                            "difference from the control is inside one seed's paired noise"),
+        "refutation": ("a read below 0.862637 rejects the lever; a pair with identical per-board F1 on "
+                       "every board is inactive, and a lever above the control but below the bar is a "
+                       "width effect that does not pay for the bar"),
+        "seed": 20261026,
+        "journal": {"192": "runs/exp043-read-base.json", "240": "runs/exp043-read-d240.json"},
+    },
+    "budgets": {
+        "profile": {"memory_mib": 4096, "wall_seconds": 420, "work_items": 2, "threads": 1},
+        "fit": {"memory_mib": 4096, "wall_seconds": 1600, "work_items": 256, "threads": 1},
+        "read": {"memory_mib": 4096, "wall_seconds": 900, "work_items": 30, "threads": 1},
+    },
+}
+
+
 TRIALS["EXP-041"] = {
     "steps": 1024, "fit_internal_wall": 3200, "cell_floor_px": READ_CELL_FLOOR_PX,
     "verdict_rule": "capacity",

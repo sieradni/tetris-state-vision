@@ -4164,3 +4164,45 @@ and stays unedited; the expectations it declared are compared below.*
   `docs/evidence/exp042-v4native/result.json`; narrative `docs/EXP042_V4NATIVE.md`.
 - **Cost against the declared ceilings.** Profile `170.307` s of `420`; fit `471.206` s of `1,500`
   (`1,600` runner); read `21.766` s. Disk inside the declared `<= 0.8` GiB.
+
+## EXP-043 - the declared trunk-width lever, run against 0.862637 in the v4-native space
+
+- **Trial:** EXP-043. **One variable:** `--trunk-dimension` (`192` control, `240` lever). Every other
+  argument is identical to EXP-042's fitted arm.
+- **Question:** at a matched fresh start in the v4-native space, does a wider decision path reach the
+  occupancy head's best possible read, `0.862637`, on the same `15` held-out boards?
+- **Hypothesis (declared before any receipt):** the residual is a decision-path capacity bound, so the
+  `240` arm clears `0.862637` where the `192` arm did not.
+- **Null hypothesis:** width does not move the read; the `240` arm stays below `0.862637` and its
+  difference from the control is inside the paired noise of one seed.
+- **Prediction:** both arms `refused`; lever F1 in `0.63-0.72`; `lever - control` in `0.000-0.020`
+  F1 (the v3 paired pass was `capacity_null` at this rung, and EXP-042 measured the head, not the
+  space, as the binding term).
+- Population: the same `15` held-out `v4b` boards EXP-042 read, enumerated by
+  `reader_trial_read.heldout_population`; training is `v4m`, disjoint from them.
+- **Candidate values:** exactly `192` and `240`, both admitted; no third rung and no tuning after the
+  numbers. `240` is the declared wider identity (`TetrisStateNet-M3-W48x96x192x256-D240`).
+- Admission: each arm must pass its own 2-step square profile with `--native-capture` at side
+  `512`, and the read's `width` gate must see `config.dimension == arm`, `arguments.trunk_dimension
+  == arm`, the matching architecture name, seed `20261026` and corpus `v4m`.
+- Kill: a read below `0.862637` refuses the lever; a pair whose activation is
+  indistinguishable (identical per-board F1 on all `15` boards) is `inactive`, not a null; a lever
+  above the control but below the bar is reported as a width effect that does not pay for the bar.
+- **Decision rule (fixed now):** the lever is **accepted** iff its `0.0`-crossing F1 on the `15`
+  boards reaches `0.862637` (replacement) or `0.867703` (claim). Otherwise it is **rejected**, and
+  the paired delta `lever - control` is reported as measured, never as a reason to accept.
+- **Cheapest instrument:** the two `256`-step fits and their reads; no third arm, no sweep.
+- Cost: profile `<= 420` s each, fit `<= 1,500` s internal (`1,600` runner) each, read `<= 900` s
+  each, runner ceiling `4,096` MiB, `--threads 1`, one heavy job at a time.
+- Disk: `<= 0.8` GiB for the two arms together (256-step fits keep at most three snapshots and no
+  optimizer state).
+- **Receipts:** profiles `runs/exp043-base-profile-job.json`, `runs/exp043-d240-profile-job.json`;
+  fits `runs/exp043-base-fit-job.json`, `runs/exp043-d240-fit-job.json`; reads
+  `runs/exp043-read-base.json`, `runs/exp043-read-d240.json`; aggregate
+  `docs/evidence/exp043-trunkwidth/result.json`.
+- **Seven answers.** **mechanism** more decision-path capacity at the `Linear(dimension, 1)` head;
+  **information** none added (same pixels, labels and budget); **generalization** the deciding
+  population is the held-out client split, not the training mix; **population** `15` held-out boards;
+  **kill criterion** the numeric rule above; **cost** priced above; **learning-path check** the width
+  fork is the recorded next object in CONTINUATION_STATE and AGENTS clause 5, and V-082 shows
+  `component_capacity` cannot express it.
