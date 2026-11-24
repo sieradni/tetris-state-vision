@@ -10,6 +10,8 @@ from dataclasses import dataclass, replace
 import hashlib
 import struct
 
+from PIL import Image
+
 from tetris_vision.clients import sample_client
 from tetris_vision.holdout import V3, archetype_for, local_group, validate_policy
 from tetris_vision.play import simulate
@@ -93,7 +95,7 @@ def sample_case_v3(group_index, view, split, seed, *, profile_square=False,
         scale = min(1.0, max_side / max(image.size))
         if scale < 1.0:
             size = (max(1, round(image.size[0] * scale)), max(1, round(image.size[1] * scale)))
-            image = image.resize(size, image.Resampling.LANCZOS)
+            image = image.resize(size, Image.Resampling.LANCZOS)
             if state.board is not None and state.board.lattice is not None:
                 lattice = state.board.lattice.transformed(size[0] / rendered.image.size[0],
                                                           size[1] / rendered.image.size[1])

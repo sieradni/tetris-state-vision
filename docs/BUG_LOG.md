@@ -5191,6 +5191,23 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-262 - CLOSED: the v3 final-capture resize called `Resampling` on the image instance
+
+- **Symptom:** the re-issued EXP-041 admission died in `6.600` s (`runs/exp041-profile-r3-job.json`,
+  failed, head `76102b6`) with `AttributeError: 'Image' object has no attribute 'Resampling'` at
+  `scripts/m2_stream_v3.py`, in the final-capture branch.
+- **Root cause:** the branch called `image.resize(size, image.Resampling.LANCZOS)` where the module's
+  own helper above it calls `Image.Resampling.LANCZOS`. The branch is only reached when a render
+  exceeds `max_side`, and every existing M3 arm's v3 render fitted under `512`, so the line had never
+  executed.
+- **Detection class:** a final-capture path never exercised by the population it was written for.
+  Second instance of V-261's class (a lever path that cannot consume the corpus it is given), so the
+  standing instrument is the new test, not another note.
+- **Repair:** use the module constant. `tests/test_capture_side.py` gains
+  `FinalCaptureResizeTests`, which samples a v3 render larger than the declared side and requires the
+  resize and the transformed lattice, so a future edit cannot reintroduce an instance call or a
+  missing lattice.
+- **Named green run:** `runs/exp041-profile-r4-job.json`.
 ## V-261 - CLOSED: the capacity lever cannot train on the v4 corpora at the published capture size
 
 - **Symptom:** the EXP-041 admission profile died in `5.072` s (`runs/exp041-profile-job.json`, failed,

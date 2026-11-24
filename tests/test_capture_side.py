@@ -7,6 +7,17 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from m2_curriculum import replay_case
 from m2_stream_data import sample_case
+from m2_stream_v3 import sample_case_v3
+
+
+class FinalCaptureResizeTests(unittest.TestCase):
+    """The v3 final-capture path must resize through the module, not the instance (V-262)."""
+
+    def test_a_v3_render_larger_than_the_capture_side_is_resized_with_its_lattice(self):
+        case = sample_case_v3(0, 0, "training", 20261026, final_capture=True, max_side=64)
+        self.assertLessEqual(max(case.frame.image.size), 64)
+        self.assertIsNotNone(case.frame.state.board.lattice)
+        self.assertEqual(case.record["capture_max_side"], 64)
 
 
 class CaptureSideTests(unittest.TestCase):
