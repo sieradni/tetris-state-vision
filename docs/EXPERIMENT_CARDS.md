@@ -4442,4 +4442,11 @@ is the pre-registration and stays unedited.*
   **kill criterion** the numeric rule above; **cost** priced above; **learning-path check** it is the
   object EXP-040's ceiling and EXP-045's next-object clause both name, with the instrument EXP-045
   already built.
+- Cost addendum (2026-11-24, before any read). The first admitted fit measured `4.482` s/step over
+  its first `71` steps (`374.5` s), projecting `4,646` s for `1,024` steps - `2.4x` EXP-044's
+  `1.85` s/step on this host. The declared `2,800` s internal / `3,400` s runner wall would have
+  stopped it near `620` steps, so the wall - not the arm - would have truncated the run. The fit is
+  re-issued under `6,800` s internal / `7,200` s runner with the same steps, seed, corpus, head and
+  bars; the failed attempt is retained as history. No read existed when the wall was raised, and
+  nothing in the decision rule or the prediction changes.
 
