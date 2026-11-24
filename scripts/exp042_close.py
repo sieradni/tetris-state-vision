@@ -38,7 +38,7 @@ STATE = ROOT / "docs" / "CONTINUATION_STATE.md"
 # corpus gate is a property of the corpus, not of the trial: EXP-043 cites the same admitted run.
 # The suite is a property of the repository, not of a trial: one run closes every open trial, and
 # every block cites the same receipt at the same head.
-SUITE_GLOB = "runs/exp044-suite-r*-job.json"
+SUITE_GLOB = "runs/exp0[0-9][0-9]-suite-r*-job.json"
 
 TRIALS = {
     "EXP-042": {

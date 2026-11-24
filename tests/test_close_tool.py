@@ -30,7 +30,7 @@ class RegistryTests(unittest.TestCase):
         # The suite proves the repository, not one trial: every block cites the same run at one head.
         globs = {spec["suite_glob"] for spec in close.TRIALS.values()}
         self.assertEqual(globs, {close.SUITE_GLOB})
-        self.assertEqual(close.SUITE_GLOB, "runs/exp044-suite-r*-job.json")
+        self.assertEqual(close.SUITE_GLOB, "runs/exp0[0-9][0-9]-suite-r*-job.json")
 
 
 class BlockTests(unittest.TestCase):

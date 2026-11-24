@@ -1,5 +1,14 @@
 # Contributor handoff - 2026-11-21
 
+**Verification of the EXP-044 head (2026-11-24).** The corpus gate is admitted from the clean tree at `ced59ea`. The full
+suite is re-issued at this head by the run that writes the next
+`runs/exp0[0-9][0-9]-suite-r*-job.json`.
+
+- **Corpus gate:** `corpus-valid` (`265.69` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r7-job.json` at `ced59ea`
+- **Full suite:** pending at this head.
+
+
 **Checkpoint 2026-11-24 - EXP-044: the width signal is real and budget-gated; the lever is still refused.**
 
 The declared longer schedule ran at both widths in `v4m` with `--native-capture` (1,024 steps each, seed
@@ -17,24 +26,22 @@ two fits against `0.8`, eight snapshots each; V-270), recorded without deleting 
 `runs/exp044-read-d240-job.json`; aggregate `docs/evidence/exp044-trunkwidth-longer/result.json`;
 narrative `docs/EXP044_LONGER.md`.
 
-**Verification of the EXP-043 head (2026-11-24).** The corpus gate is admitted from the clean tree at `055f5c7`,
-and the full suite from `13bad4f`; the only commits between them edit documents, so both
-gates and this block share one code state. The aggregate keeps them in separate closing groups.
+**Verification of the EXP-043 head (2026-11-24).** The corpus gate is admitted from the clean tree at `ced59ea`. The full
+suite is re-issued at this head by the run that writes the next
+`runs/exp0[0-9][0-9]-suite-r*-job.json`.
 
-- **Corpus gate:** `corpus-valid` (`186.39` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r5-job.json` at `055f5c7`
-- **Full suite:** `3,045` tests `OK` (`299.978` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp043-suite-r1-job.json` at `13bad4f`
+- **Corpus gate:** `corpus-valid` (`265.69` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r7-job.json` at `ced59ea`
+- **Full suite:** pending at this head.
 
 
-**Verification of the EXP-042 head (2026-11-24).** The corpus gate is admitted from the clean tree at `055f5c7`,
-and the full suite from `13bad4f`; the only commits between them edit documents, so both
-gates and this block share one code state. The aggregate keeps them in separate closing groups.
+**Verification of the EXP-042 head (2026-11-24).** The corpus gate is admitted from the clean tree at `ced59ea`. The full
+suite is re-issued at this head by the run that writes the next
+`runs/exp0[0-9][0-9]-suite-r*-job.json`.
 
-- **Corpus gate:** `corpus-valid` (`186.39` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r5-job.json` at `055f5c7`
-- **Full suite:** `3,045` tests `OK` (`289.958` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp042-suite-r7-job.json` at `13bad4f`
+- **Corpus gate:** `corpus-valid` (`265.69` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r7-job.json` at `ced59ea`
+- **Full suite:** pending at this head.
 
 
 **Checkpoint 2026-11-24 - EXP-042: the lever is refused in its own space, and V-261 is closed.** The
