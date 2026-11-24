@@ -1,5 +1,14 @@
 # Contributor handoff - 2026-11-21
 
+**Verification of the EXP-042 head (2026-11-24).** Both gates are admitted from the same clean tree
+at `PENDING`, after the native-capture path, its card, its aggregate, its receipts and its documents.
+
+- **Full suite:** `PENDING` tests `OK` (`PENDING` s job), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-suite-r1-job.json` at `PENDING`
+- **Corpus gate:** `corpus-valid` (`PENDING` s), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp042-corpus-r1-job.json` at `PENDING`
+
+
 **Verification of the EXP-041 head (2026-11-24).** Both gates are admitted from the same clean tree
 at `81b1144`, after the instrument, its card, its aggregate, its receipts and its documents.
 
