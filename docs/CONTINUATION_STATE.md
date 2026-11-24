@@ -4,7 +4,7 @@
 at `PENDING`, after the instrument, its card, its aggregate, its receipts and its documents.
 
 - **Full suite:** `PENDING` tests `OK` (`PENDING` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp041-suite-r1-job.json` at `PENDING`
+  `git_dirty: false`. **Gate receipt:** `runs/exp041-suite-r2-job.json` at `PENDING`
 - **Corpus gate:** `corpus-valid` (`PENDING` s), exit `0`, `git_dirty: false`.
   **Gate receipt:** `runs/exp041-corpus-r1-job.json` at `PENDING`
 
@@ -13,10 +13,13 @@ at `PENDING`, after the instrument, its card, its aggregate, its receipts and it
 at `1d36116`, after the instrument, its card, its aggregate, its receipts and its documents.
 
 - **Full suite:** `2,969` tests `OK` (`506.567` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp040-suite-r2-job.json` at `1d36116`
+  `git_dirty: false`. `runs/exp040-suite-r2-job.json` at `1d36116`
 - **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
   (`566.203` s), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp040-corpus-r4-job.json` at `1d36116`
+  `runs/exp040-corpus-r4-job.json` at `1d36116`
+
+Both are historical: EXP-041 moved `scripts/` (`m2_stream_v3.py`, V-262), so the gates are re-issued
+at the EXP-041 head above.
 
 **Verification of the EXP-039 head (2026-11-23).** Both gates are admitted from the same clean tree
 at `946277a`, after the instrument, its card, its aggregate, its receipts and its documents.

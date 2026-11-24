@@ -177,7 +177,8 @@ class OccupancyReachContractTests(unittest.TestCase):
         self.assertEqual(verification["corpus"]["cases"], 1728)
         state = read("docs/CONTINUATION_STATE.md")
         for name in (verification["suite"]["path"], verification["corpus"]["path"]):
-            self.assertIn(f"**Gate receipt:** `{name}` at `1d36116`", state)
+            self.assertIn(f"`{name}` at `1d36116`", state)
+        self.assertIn("Both are historical: EXP-041 moved `scripts/`", state)
 
     def test_the_card_keeps_its_pre_run_arithmetic(self):
         text = read("docs/EXPERIMENT_CARDS.md")

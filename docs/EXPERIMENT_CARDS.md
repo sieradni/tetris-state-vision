@@ -4012,7 +4012,7 @@ repository can actually express.
 - **Exactness arithmetic.** The release gate needs `0.026%` per-cell error. The card reports the
   per-cell error at `0.0` beside `(1 - error)**200`, so no exact-board claim follows from a single
   board. At the old head's `0.05` the per-board exact probability is `3.5e-5`.
-- **Population.** Fit: the `v4m` training mix, `36` boards, `1,024` steps, seed `20261026`, no
+- **Population:** Fit: the `v4m` training mix, `36` boards, `1,024` steps, seed `20261026`, no
   early stop. Scored: the `15` held-out boards over `console_tv_v4`, `mobile_dark_v4`,
   `mobile_light_v4` from the committed sampler, disjoint from the fit split. Nothing is fitted on
   the scored boards. The read also re-scores `runs/exp026-fit` through the same code path and must

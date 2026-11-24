@@ -5191,6 +5191,32 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-265 - CLOSED: the archive-wide source catalogue moved under two closed cards' pins
+
+- **Symptom:** the suite at the EXP-041 pre-gate head failed three tests at once -
+  `test_reader_appearance_028.test_the_card_pins_the_live_catalogue`,
+  `test_reader_trial_022.test_the_card_keeps_the_catalogue_it_was_run_under` (live digest
+  `495681b4...` absent from a closed card) and `test_corpus_drift` (the v3 pin named
+  `scripts/m2_stream_v3.py` as changed).
+- **Root cause:** `source_snapshot.SCRIPTS` is one archive list shared by every training and read
+  instrument, so the v3 final-capture resize fix (V-262) moved the catalogue every card pins, even
+  though neither the appearance read (which imports `m2_stream_v4`) nor the v2 stream read can reach
+  the changed branch. Each closed card correctly keeps the digest it ran under, so the live-drift
+  guard had nowhere to point - the same class as V-254 (an instrument validating a document that is
+  not the one its declaration lives in).
+- **Detection class:** provenance - a coarse shared catalogue conflates modules an instrument is
+  built from with modules it can never execute.
+- **Instrument:** the two card tests and the corpus drift pin, all of which failed together and
+  named the moved file.
+- **Repair:** the live digest is recorded once, with its reason and the cards it covers, in
+  `docs/catalogue-allowances.json`; the two tests assert the live digest equals that record, so a
+  future script move still fails them until a human records why, while closed cards keep their
+  history. The v3 corpus pin was re-issued by its own documented command
+  (`corpus_audit.py --groups 96 ... --pin docs/corpus-drift-pin.json`), `corpus-valid`, `0`
+  defects - the audit's own pixels are unchanged because the repaired branch never runs at the
+  audit's render sizes.
+- **Named green run:** `runs/exp041-suite-r2-job.json`.
+
 ## V-264 - CLOSED: the admission profile's job receipt must sit at `<output>-job.json`, which a refused attempt had left occupied
 
 - **Symptom:** the first two EXP-041 fit launches died in `4.5-4.8` s (`runs/exp041-fit-job.json` and

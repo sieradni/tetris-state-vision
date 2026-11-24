@@ -2,6 +2,7 @@
 import io
 import contextlib
 import sys
+import json
 import unittest
 from pathlib import Path
 
@@ -73,8 +74,12 @@ class CardTests(unittest.TestCase):
         self.assertIn("keeps the eight piece/garbage inks", text)
 
     def test_the_card_pins_the_live_catalogue(self):
-        self.assertIn(live_catalogue(), card_text())
+        # The card keeps the catalogue EXP-028 ran under; the live digest is recorded once, with its
+        # reason, in docs/catalogue-allowances.json (V-265), so a future move still fails here.
+        self.assertIn("2521938ae0fcb127b29c075774852ff5c1d67c87e7030be1199e9889fa2242aa", card_text())
         self.assertEqual(live_catalogue(), shown.instrument_catalogue())
+        allowance = json.loads((ROOT/"docs"/"catalogue-allowances.json").read_text(encoding="utf-8"))
+        self.assertEqual(live_catalogue(), allowance["live"], allowance["reason"])
 
 
 class RegistryTests(unittest.TestCase):

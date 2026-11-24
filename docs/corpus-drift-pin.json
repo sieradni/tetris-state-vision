@@ -30,7 +30,7 @@
   },
   "sources": {
     "scripts/corpus_audit.py": "9da8ab73bd64cc1039162b64725e9321b2bd2b68882920e656b368f223d1ccd8",
-    "scripts/m2_stream_v3.py": "7ad1287d2bf7d70d8cc6f8984d20a39cf3d2d9efd35e2c4eb9234097431e6cc0",
+    "scripts/m2_stream_v3.py": "85c87d72305e8771767c66a0ffa3ef0fe7f6af4c5618a516fd283ffa0349d9c3",
     "src/tetris_vision/clients.py": "9600bda00c1fc5a1fc414163bfe4fa22f2603a5dcff9f20b9f5021fb29f3d387",
     "src/tetris_vision/corpus_validity.py": "aee024fc5cc3b26cff90323aad60c5a39b552fada0bd3c0b63e52785685ed2e6",
     "src/tetris_vision/holdout.py": "13e783b55a0129dd1f5347d72a4aa922ef5a0c9a0f40ec7d4a0df930221c181b",

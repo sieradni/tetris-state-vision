@@ -1,0 +1,10 @@
+{
+  "format": "tetris-vision-catalogue-allowance",
+  "version": 1,
+  "live": "495681b4f10de03ae3d9e869aac3e3e78d59a271434e032fd9c6bcff17502883",
+  "covers": [
+    "EXP-022",
+    "EXP-028"
+  ],
+  "reason": "V-265: the archive catalogue covers every script in source_snapshot.SCRIPTS, so the v3 final-capture resize fix (V-262, in m2_stream_v3.py) moved it. That module is not on the appearance or the v2 stream read path; both instruments recompute the same digest and their cards keep the digest they ran under. A future move of live beyond this value fails these tests until a human records why."
+}
