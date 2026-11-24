@@ -1,13 +1,12 @@
 # Contributor handoff - 2026-11-21
 
-**Verification of the EXP-042 head (2026-11-24).** Both gates are admitted from the same clean tree
-at `PENDING`, after the native-capture path, its card, its aggregate, its receipts and its documents.
+**Verification of the EXP-042 head (2026-11-24).** The corpus gate is admitted from the clean tree
+at `0df4da3`; the full suite is re-issued by the run that writes
+`runs/exp042-suite-r4-job.json`, and the only commits between them edit documents.
 
-- **Full suite:** `PENDING` tests `OK` (`PENDING` s job), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-suite-r1-job.json` at `PENDING`
-- **Corpus gate:** `corpus-valid` (`PENDING` s), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp042-corpus-r1-job.json` at `PENDING`
-
+- **Corpus gate:** `corpus-valid` (`516.14` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r3-job.json` at `0df4da3`
+- **Full suite:** `PENDING` tests `OK`, exit `0`, `git_dirty: false`, at the commit that carries this line.
 
 **Checkpoint 2026-11-24 - EXP-042: the lever is refused in its own space, and V-261 is closed.** The
 native capture path is real: `--native-capture` redraws each v4 client at the model side, and a
