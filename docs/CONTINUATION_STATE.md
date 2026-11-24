@@ -1,11 +1,14 @@
 # Contributor handoff - 2026-11-21
 
 **Verification of the EXP-038 head (2026-11-22).** Both gates are admitted from the same clean tree
-at `4ff9176`, after the instrument, its card, its aggregate, its receipts and its documents.
+at `9d8c16c`, after the instrument, its card, its aggregate, its receipts and its documents.
 
+- **Full suite:** `2,912` tests `OK` (`349.643` s job), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp038-suite-r8-job.json` at `9d8c16c`
 - **Corpus gate:** `corpus-valid`, `0` defects, `1,728` cases
-  (`750.636` s under load), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp038-corpus-r3-job.json` at `3115765`
+  (`557.569` s), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp038-corpus-r8-job.json` at `9d8c16c`
+
 
 ## EXP-038: the per-board basis refinement does not transfer (2026-11-22)
 

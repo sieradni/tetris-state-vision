@@ -356,16 +356,25 @@
   "verification": {
     "corpus_gate": {
       "cases": 1728,
-      "committed_copy": "docs/evidence/exp038-refine/exp038-corpus-r3-job.json",
+      "committed_copy": "docs/evidence/exp038-refine/exp038-corpus-r8-job.json",
       "defects": 0,
-      "elapsed_seconds": 750.636,
+      "elapsed_seconds": 557.569,
       "exit_code": 0,
-      "path": "runs/exp038-corpus-r3-job.json",
+      "path": "runs/exp038-corpus-r8-job.json",
       "status": "passed",
       "verdict": "corpus-valid"
     },
+    "gates_head": "9d8c16c",
     "git_dirty": false,
     "head": "4a9a6f6",
-    "note": "Fit and read were re-issued from the same clean tree at this head after the client-field repair was committed; both receipts are committed verbatim beside this aggregate."
+    "note": "Fit and read were re-issued from the same clean tree at this head after the client-field repair was committed; both receipts are committed verbatim beside this aggregate.",
+    "suite": {
+      "committed_copy": "docs/evidence/exp038-refine/exp038-suite-r8-job.json",
+      "elapsed_seconds": 349.643,
+      "exit_code": 0,
+      "path": "runs/exp038-suite-r8-job.json",
+      "status": "passed",
+      "tests": 2912
+    }
   }
 }
