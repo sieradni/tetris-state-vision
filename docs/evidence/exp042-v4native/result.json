@@ -1,0 +1,263 @@
+{
+ "aggregate": "exp042-v4native",
+ "answer": "refused: the fitted head reads 0.66317 at the 0.0 crossing (0.192667 per-cell error) against a replacement bar of 0.862637 and a claim bar of 0.867703; its label-chosen bound is 0.80895 and is never a read. Capture, training and scoring all happen in v4 through the native capture path, so no cross-space confound is part of this result.",
+ "arms": {
+  "bound": {
+   "cell_error": 0.074,
+   "exact_boards": 0,
+   "f1": 0.80895,
+   "known_cells": 3000,
+   "threshold": 4.419709201206732
+  },
+  "identity": {
+   "cell_error": 0.192667,
+   "exact_boards": 0,
+   "f1": 0.66317,
+   "known_cells": 3000,
+   "threshold": 0.0
+  }
+ },
+ "bars": {
+  "claim": 0.867703,
+  "replacement": 0.862637
+ },
+ "boards": [
+  {
+   "bound_f1": 0.853333,
+   "case": "dev-6912-v0",
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.765957
+  },
+  {
+   "bound_f1": 0.355556,
+   "case": "dev-6912-v1",
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.549618
+  },
+  {
+   "bound_f1": 0.8,
+   "case": "dev-6912-v2",
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.671053
+  },
+  {
+   "bound_f1": 0.857143,
+   "case": "dev-6913-v0",
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.705882
+  },
+  {
+   "bound_f1": 0.676471,
+   "case": "dev-6913-v1",
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.58427
+  },
+  {
+   "bound_f1": 0.793651,
+   "case": "dev-6914-v0",
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.55914
+  },
+  {
+   "bound_f1": 0.91954,
+   "case": "dev-6914-v2",
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.671642
+  },
+  {
+   "bound_f1": 0.842105,
+   "case": "dev-6915-v1",
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.484848
+  },
+  {
+   "bound_f1": 0.849057,
+   "case": "dev-6915-v2",
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.746667
+  },
+  {
+   "bound_f1": 0.790123,
+   "case": "dev-6916-v0",
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.685714
+  },
+  {
+   "bound_f1": 0.833333,
+   "case": "dev-6916-v1",
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.830189
+  },
+  {
+   "bound_f1": 0.804124,
+   "case": "dev-6916-v2",
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.634483
+  },
+  {
+   "bound_f1": 0.865672,
+   "case": "dev-6917-v0",
+   "client": "mobile_light_v4",
+   "identity_exact": false,
+   "identity_f1": 0.702128
+  },
+  {
+   "bound_f1": 0.724638,
+   "case": "dev-6917-v1",
+   "client": "console_tv_v4",
+   "identity_exact": false,
+   "identity_f1": 0.509804
+  },
+  {
+   "bound_f1": 0.915888,
+   "case": "dev-6918-v2",
+   "client": "mobile_dark_v4",
+   "identity_exact": false,
+   "identity_f1": 0.732026
+  }
+ ],
+ "card_outcome": {
+  "contradiction": null,
+  "measured_f1": 0.66317,
+  "measured_verdict": "refused",
+  "predicted_range": [
+   0.55,
+   0.8
+  ],
+  "predicted_verdict": "refused",
+  "prediction_held": true
+ },
+ "checkpoint": {
+  "component_capacity": 64,
+  "corpus": "stream-v1",
+  "model": "TetrisStateNet-M3",
+  "run": "runs/exp042-fit",
+  "status": "complete",
+  "steps": 256,
+  "weights_sha256": "8988686a9282eaa1c62fe2d78a2ac33ad5b2f65098aa3b0434872a3c1cce79eb"
+ },
+ "confidence": [
+  {
+   "cells": 216,
+   "error_rate": 0.407407,
+   "errors": 88,
+   "high": 0.5,
+   "low": 0.0
+  },
+  {
+   "cells": 211,
+   "error_rate": 0.246445,
+   "errors": 52,
+   "high": 1.0,
+   "low": 0.5
+  },
+  {
+   "cells": 251,
+   "error_rate": 0.354582,
+   "errors": 89,
+   "high": 2.0,
+   "low": 1.0
+  },
+  {
+   "cells": 2322,
+   "error_rate": 0.150301,
+   "errors": 349,
+   "high": null,
+   "low": 2.0
+  }
+ ],
+ "decision": {
+  "bound": 0.80895,
+  "bound_is_never_a_claim": "the best threshold is chosen with the scored labels, so it is reported for mechanism only and never as the read",
+  "claim_bar": 0.867703,
+  "identity_f1": 0.66317,
+  "reference_f1": 0.847703,
+  "replacement_bar": 0.862637,
+  "rule": "claimed at or above 0.867703; replaced at or above 0.862637 without a claim; refused below 0.862637",
+  "verdict": "refused",
+  "vs_claim": -0.204533,
+  "vs_replacement": -0.199467
+ },
+ "exact_probability_at_identity": 0.0,
+ "gates": {
+  "bound": {
+   "detail": "bound 0.80895 against the declared instrument ceiling 0.918894",
+   "passed": true
+  },
+  "capacity": {
+   "detail": "capacity 64, steps 256, seed 20261026, corpus v4m",
+   "passed": true
+  },
+  "native": {
+   "detail": "native_capture True/True, side 512, max input pixels 262144 <= 262144",
+   "passed": true
+  },
+  "population": {
+   "detail": "15 of 15 boards read, 0 excluded",
+   "passed": true
+  },
+  "reference": {
+   "detail": "reference runs/exp026-fit read 0.847703 against 0.847703",
+   "passed": true
+  }
+ },
+ "limitations": [
+  "Synthetic generators only, one fresh fit, one raster per board, one seed, 256 steps: this is a pilot of the v4-native path and the lever at that budget, not a claim about longer schedules.",
+  "The native capture redraws a client at the model side, so its pixels are drawn at a smaller cell than its own saved capture; that is a declared capture policy, and its per-case record names the redraw.",
+  "The arm starts fresh because the M3 chain is a v3-space artifact; it cannot inherit the M2 trunk, so the comparison is against the head, not a warm start.",
+  "The bound picks its threshold with the labels and is never a read."
+ ],
+ "next_object": {
+  "object": "a declared trunk-width lever, with the v4-native path kept as the standing capture policy",
+  "price": {
+   "fit_seconds": 1600,
+   "fit_steps": 256,
+   "keep": "the native capture policy and its corpus gate are the standing v4 training recipe",
+   "width_lever": "a declared trunk-width lever that capacity cannot express"
+  },
+  "reason": "the lever is refused in the space it scores in, so the shortfall is the head rather than the space: capacity 64 leaves the one Linear(dim, 1) occupancy head unchanged (V-082), and only a head with more capacity can move it",
+  "requires": "its own pre-registered card, scored against 0.862637 on the same fifteen boards"
+ },
+ "populations": {
+  "fit": 36,
+  "heldout": 15
+ },
+ "question": "with capture, training and scoring all in v4, does a component-capacity fit at the pilot budget replace the occupancy read at 0.862637 or claim at 0.867703?",
+ "receipts": {
+  "fit": "runs/exp042-fit-r2-job.json",
+  "profile": "runs/exp042-profile-r2-job.json",
+  "read": "runs/exp042-read-r2-job.json"
+ },
+ "reference": {
+  "f1": 0.847703,
+  "run": "runs/exp026-fit",
+  "threshold": 0.0,
+  "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450"
+ },
+ "seed": 20261026,
+ "space": "v4b",
+ "threshold": {
+  "bound": 4.419709201206732,
+  "counts": {
+   "fn": 110,
+   "fp": 112,
+   "tn": 2308,
+   "tp": 470
+  },
+  "f1": 0.80895
+ },
+ "trial": "EXP-042",
+ "verification": {}
+}

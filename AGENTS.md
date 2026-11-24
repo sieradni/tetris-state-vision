@@ -226,4 +226,9 @@ to transfers its fit population's error *scale*, not its signal.
    `0.639409` F1 at `0.211667` per-cell error, `-0.223228` to `0.862637`, and its label-chosen bound
    `0.744388` is also below the replacement bar. **No further capacity arm on `v3` is admitted**: the
    next head is a declared trunk-width lever, or the capacity lever first gains a v4-native capture
-   path and its own corpus gate.
+   path and its own corpus gate. **EXP-042 built that path and closed V-261**: `--native-capture`
+   draws a v4 client at the model side so prepared pixels are drawn pixels, and a `256`-step `v4m`
+   fit at capacity `64` read `0.663170` (`0.192667` per-cell error, bound `0.808950`) with every gate
+   green. The space move was worth `+0.023761`, not the `0.223228` gap: the shortfall is the head and
+   the budget, so the next object is a declared trunk-width lever, scored against `0.862637` on the
+   same fifteen boards, and the native capture policy is now the standing v4 training recipe.

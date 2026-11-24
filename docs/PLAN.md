@@ -43,7 +43,11 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   label-chosen bound `0.744388` also under the bar, so the lever is refused in its own space;
   `component_capacity` is not a wider occupancy head (V-082) and cannot train on `v4m` at the
   published capture size (V-261), so the next object is a v4-native capture path plus a declared
-  trunk-width lever, not another capacity arm |
+  trunk-width lever, not another capacity arm. **The path exists and the lever is refused in its own
+  space (EXP-042):** `--native-capture` at `512` let a `256`-step `v4m` fit train and score entirely
+  in v4; it read `0.663170` (`0.192667` per-cell error, bound `0.808950`, `-0.199467`) with all five
+  gates green, so the v3-to-v4b confound was worth `+0.023761` and the binding term is the head and
+  the schedule. The next object is a declared trunk-width lever |
 | **3. Real honesty** | What does it do on the captures it was never trained on? | Unsupervised adaptation measured by reconstruction/cycle consistency; plausibility review at its declared bar | Step 3 partial goals 3a-3b |
 | **4. Answer** | What is the release verdict? | The gate reported as written, or the coverage/abstention product plus the measured wall | Step 4a-4b |
 

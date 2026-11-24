@@ -206,7 +206,11 @@ Retired as *research directions* (their receipts remain evidence):
   model that does not represent the scored population, not an ordering that picks the wrong cut.
   **No further capacity arm on `v3` is admitted.** The next object is a v4-native capture path (or a
   `v4` render at or below `512` with full validity) plus its own corpus gate, and then a declared
-  trunk-width lever, which capacity cannot express.
+  trunk-width lever, which capacity cannot express. EXP-042 built that path and used it: `--native-capture`
+  redraws each v4 client at the model side, and a `256`-step `v4m` fit read `0.663170` in the space it
+  was trained in, `+0.023761` over the v3 arm with all five gates green. The confound was real and small;
+  the shortfall is the head and the budget. The native path is now the standing v4 training recipe, and
+  the next object is a declared trunk-width lever.
 - **structured decoding (EXP-035) and the coverage/abstention product (EXP-036), as measured nulls at
   the standing read.** Structure over the reader's own probabilities gained `0` exact boards in every
   arm and cost F1 at both real lattices (`0.847703 -> 0.837730` at the stage's, `0.898894 -> 0.894654`

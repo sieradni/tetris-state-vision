@@ -4134,3 +4134,33 @@ component decoders at capacity `64`; **information** - the v4 synthetic stream, 
 **learning-path check** - it adds parameters and a fit, so it is its own card, and the capture policy
 is a declared pixel recipe rather than a hand-designed statistic: it decides where pixels are drawn,
 never which cell is occupied.
+
+### Result (2026-11-24) - `refused`, with the confound removed
+
+*Recorded after the declared read at clean head `0faa968`. The card body above is the pre-registration
+and stays unedited; the expectations it declared are compared below.*
+
+- **Verdict of record: `refused`.** The v4-native head reads `0.663170` F1 at the `0.0` crossing
+  (`0.192667` per-cell error, `0` exact boards): `-0.199467` to `0.862637` and `-0.204533` to
+  `0.867703`. Its label-chosen bound is `0.808950` (threshold `4.419709`), also below the replacement
+  bar. All five gates pass - `population`, `reference`, `capacity`, `bound` and the new `native` gate
+  (`native_capture True/True, side 512, max input pixels 262144 <= 262144`).
+- **Capture, training and scoring all happened in v4.** The fit is `256` steps on `v4m` through
+  `--native-capture` (`786.814` s of the `1,500` priced), the profile `170.307` s, the read `51.868` s
+  on the same `15` held-out `v4b` boards, re-scoring `runs/exp026-fit` to `0.847703` on the same pass.
+  V-261 is closed by this run.
+- **The declared prediction held.** Predicted `refused` at `0.55-0.80`; `0.663170` sits inside it.
+- **What the path changed, measured.** The v3 arm read `0.639409`; the v4-native arm reads `0.663170`,
+  `+0.023761`. The space was therefore worth about `0.024` F1, not the `0.223228` gap: the cross-space
+  confound was real but small, and the shortfall is the head and the `256`-step budget, not the space.
+  The confidence profile agrees - `0.407407` below `0.5`, `0.246445` at `0.5-1`, `0.354582` at `1-2`
+  and `0.150301` at `>= 2`, against the M2 head's `2.1%` in the most confident band.
+- **What it refuses.** The capacity lever in its own space at the pilot budget; a claim that the
+  v3-to-v4b transfer was the whole story; and EXP-040's "rebuilt occupancy head" reading of
+  `component_capacity` (V-082) for good.
+- **Receipts.** Profile `runs/exp042-profile-r2-job.json` (`passed`, `170.307` s); fit
+  `runs/exp042-fit-r2-job.json` (`passed`, `786.814` s, checkpoint `8988686a9282`); read
+  `runs/exp042-read-r2-job.json` (`passed`, `51.868` s, head `0faa968`); aggregate
+  `docs/evidence/exp042-v4native/result.json`; narrative `docs/EXP042_V4NATIVE.md`.
+- **Cost against the declared ceilings.** Profile `170.307` s of `420`; fit `786.814` s of `1,500`
+  (`1,600` runner); read `51.868` s. Disk inside the declared `<= 0.8` GiB.

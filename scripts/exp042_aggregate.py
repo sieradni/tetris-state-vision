@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 READ = ROOT / "runs" / "exp042-read.json"
-READ_RECEIPT = ROOT / "runs" / "exp042-read-job.json"
+READ_RECEIPT = ROOT / "runs" / "exp042-read-r2-job.json"
 OUT = ROOT / "docs" / "evidence" / "exp042-v4native" / "result.json"
 
 TRIAL = "EXP-042"
@@ -96,11 +96,9 @@ def build(read, receipt, verification):
             "The bound picks its threshold with the labels and is never a read.",
         ],
         "receipts": {
-            "read": {"path": "runs/exp042-read-job.json",
-                     "head": receipt["git_head"][:7], "status": receipt["status"],
-                     "exit_code": receipt["exit_code"], "elapsed_seconds": receipt["elapsed_seconds"]},
-            "fit": {"path": "runs/exp042-fit-job.json"},
-            "profile": {"path": "runs/exp042-profile-r2-job.json"},
+            "read": "runs/exp042-read-r2-job.json",
+            "fit": "runs/exp042-fit-r2-job.json",
+            "profile": "runs/exp042-profile-r2-job.json",
         },
         "verification": verification,
     }

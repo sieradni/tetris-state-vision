@@ -9,6 +9,20 @@ at `PENDING`, after the native-capture path, its card, its aggregate, its receip
   **Gate receipt:** `runs/exp042-corpus-r1-job.json` at `PENDING`
 
 
+**Checkpoint 2026-11-24 - EXP-042: the lever is refused in its own space, and V-261 is closed.** The
+native capture path is real: `--native-capture` redraws each v4 client at the model side, and a
+`256`-step `v4m` fit at capacity `64` (`runs/exp042-fit-r2-job.json`, `passed`, `786.814` s, `512 x 512`
+inputs, checkpoint `8988686a9282`) trained and scored entirely in v4. The read
+(`runs/exp042-read-r2-job.json`, `passed`, head `0faa968`) is **`refused`**: `0.663170` F1 at the `0.0`
+crossing, `0.192667` per-cell error, `0` exact boards, `-0.199467` to `0.862637` and `-0.204533` to
+`0.867703`, bound `0.808950`. All five gates pass, including `native` (`262144 <= 262144`, side `512`,
+policy `True/True`). The v3 arm read `0.639409`, so the space move was worth `+0.023761`: the confound
+was real and small, and the binding term is the head and the `256`-step budget. The card's prediction
+(`refused` at `0.55-0.80`) held. The native policy is the standing v4 training recipe; the next object
+is a declared trunk-width lever (V-082), pre-registered against `0.862637` on the same fifteen boards.
+Aggregate `docs/evidence/exp042-v4native/result.json`, narrative `docs/EXP042_V4NATIVE.md`. V-261 is
+closed; V-266 records the redraw's cell-floor defect and its fix.
+
 **Verification of the EXP-041 head (2026-11-24).** Both gates are admitted from the same clean tree
 at `81b1144`, after the instrument, its card, its aggregate, its receipts and its documents.
 
