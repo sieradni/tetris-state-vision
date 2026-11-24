@@ -4934,7 +4934,7 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
 - Green run: `runs/exp029-read-r3-job.json` `passed`; the arithmetic is pinned by
   `tests/test_reader_lattice_029.py`.
 
-## V-244 - OPEN: a basis-sanity ceiling written as a constant refused a genuine transfer result
+## V-244 - CLOSED (decision): a basis-sanity ceiling written as a constant refused a genuine transfer result
 
 - Symptom: EXP-030's declared `stage_sane` gate (`<= 1.5` cells) failed at `1.695097`, so the card
   returns `stage-fails` while the same read moved the held-out F1 `0.656766` -> `0.847703`
@@ -4950,6 +4950,13 @@ type-unknown-by-occlusion / **9,063** occupancy-unknown, against the previously 
   `gap_captured` and the diagnosis, and EXP-031 replaces the constant with a wrong-convention arm.
 - Green run: `runs/exp030-read-job.json` `passed`, `19.947` s, `docs/evidence/exp030-stage/result.json`
   committed with all five other gates green.
+- Resolution (2026-11-24, EXP-046): closed by decision, not by re-scoring. The gate is a *collapse
+  guard*, not a quality bar: the genuine stage's displacement is `1.695097` cells (EXP-030, EXP-031,
+  EXP-045), while EXP-031's deliberately wrong-convention control measures `9.574522`. EXP-046
+  declares the guard at `5.0` cells - above every genuine read and far below the wrong-basis
+  collapse - and keeps the wrong-convention control as the real test (AGENTS clause 5). Historical
+  cards keep their recorded gates: EXP-030 stays `stage-fails`, EXP-045 stays `refused` on the bar,
+  and neither is re-scored.
 
 ## V-245 - CLOSED: a documented gate receipt predated three sampler changes, so the plan contract refused it
 
@@ -5190,6 +5197,20 @@ steps fixed on the card and validated on the mix. Aggregate:
   `e365100`) reproduces `0.847703` exactly at full coverage. The refused attempt is kept in the
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
+
+## V-276 - CLOSED: the hidden head's activation was called as a tensor method
+
+- Symptom: EXP-046's first square profile died after `5.774` s with
+  `AttributeError: 'Tensor' object has no attribute 'gelu'`; no optimizer step ran and the receipt
+  records `failed`.
+- Root cause: the forward path wrote `.gelu()` on the hidden layer's output. Torch exposes the
+  activation as `torch.nn.functional.gelu`, not as a Tensor method.
+- Detection class: tooling-harness. Instrument: the profile is the admission gate, so the defect
+  cost `5.8` s instead of a `1,024`-step fit; `tests/test_head_capacity_046.py` now exercises the
+  head's forward and paired initialization before any run.
+- Fix: `F.gelu`, committed at `f7c6504`; the failed profile is retained as
+  `runs/exp046-profile-job.json`.
+- Named green run: `runs/exp046-profile-r2-job.json` (`passed`, `193.835` s, exit `0`, clean tree).
 
 ## V-275 - CLOSED: an arm's cited receipt was the failed attempt, not the read
 
