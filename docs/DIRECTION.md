@@ -214,6 +214,14 @@ Retired as *research directions* (their receipts remain evidence):
   `0.683138` against `192`'s `0.663170`, a paired `+0.019968` that is below the `0.020` claim floor
   and `-0.179499` short of `0.862637`, with every gate green on both arms. The declared branch's next
   object is a longer v4-native schedule at both widths; no third width and no seed-hunting.
+  **EXP-044 ran that schedule and refused the lever while confirming the axis:** at `1,024` steps the
+  `240` arm read `0.756720` (`0.117667` per-cell error) against the `192` control's `0.631462`
+  (`0.221`), a paired `+0.125258` that clears the `0.020` floor six times over but is `-0.105917`
+  short of `0.862637`. The control *fell* `0.031708` from its 256-step read while the lever gained
+  `0.073582`, so width is budget-gated rather than inert and the 256-step null was a budget
+  artefact. The remaining measured term is the lattice (`3.53` cells of per-cell error), so the next
+  object is the canonicalizer, scored at this measured `240`/`1,024` baseline on the same fifteen
+  boards. No third width and no seed-hunting.
 - **structured decoding (EXP-035) and the coverage/abstention product (EXP-036), as measured nulls at
   the standing read.** Structure over the reader's own probabilities gained `0` exact boards in every
   arm and cost F1 at both real lattices (`0.847703 -> 0.837730` at the stage's, `0.898894 -> 0.894654`

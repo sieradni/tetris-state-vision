@@ -4272,3 +4272,38 @@ body above is the pre-registration and stays unedited.*
   **population** `15` held-out boards; **kill criterion** the numeric rule above; **cost** priced
   above; **learning-path check** it is the exact object EXP-043's declared branch named, at the same
   two widths.
+
+### Result (2026-11-24) - `refused`: the width signal is real and budget-gated, the lever still short
+
+*Recorded after the declared reads at clean heads (`runs/exp044-read-base-job.json`,
+`runs/exp044-read-d240-job.json`, both at `08e7e72`). The card body above is the pre-registration and
+stays unedited.*
+
+- **Verdict of record: refused.** The `240` lever reads `0.756720` F1 at the `0.0` crossing
+  (`0.117667` per-cell error) against `0.631462` for the `192` control (`0.221`): a paired delta of
+  `+0.125258`, `-0.105917` to `0.862637` and `-0.110983` to `0.867703`. Both arms `refused`; the
+  bounds (`0.792880` lever, `0.817494` control) are below the bar too. All gates pass on both arms,
+  including `width` and `native`.
+- **The width signal is above the floor**: `+0.125258 >= 0.020`, positive on `13` of `15` boards.
+  The width axis is not inert at this budget; the 256-step `+0.019968` was a budget artefact.
+- **The declared prediction is recorded as missed, not as held.** The verdict, the lever's range
+  (`0.756720` inside `0.70-0.78`) and the positive count (13, predicted at least 9) held. The
+  control missed low (`0.631462` against `0.68-0.76`) and the delta missed high (`+0.125258` against
+  `+0.005` to `+0.040`). Both misses are in the aggregate's `missed_clauses`.
+- **The control regressed with the budget.** `192` reads `0.631462` at 1,024 steps against
+  `0.663170` at 256 (`-0.031708`), while the lever gained `+0.073582` (`0.683138 -> 0.756720`).
+  Longer training is not uniformly better; it helps only the arm with the capacity to use it.
+- **Cost against the ceilings.** Profiles `64.365` s and `71.033` s of `420`; fits `1,699.586` s and
+  `1,899.184` s of the `2,800` s internal wall (`3,200` s runner); reads `23.323` s and `61.851` s of
+  `900`; both inside the `4,096` MiB ceiling and the `<= 0.8` GiB disk budget.
+- **Receipts.** `runs/exp044-read-base-job.json`, `runs/exp044-read-d240-job.json`, the four
+  profile/fit receipts, aggregate `docs/evidence/exp044-trunkwidth-longer/result.json`, narrative
+  `docs/EXP044_LONGER.md`; pre-registration commit `08e7e72`.
+- **Disk deviation, recorded (V-270).** The card priced `<= 0.8` GiB on three snapshots, but
+  `--checkpoint-every 128` retained eight training snapshots per fit: `815` MiB (`192`) and
+  `1.1` GiB (`240`), `1.9` GiB for the two arms, plus `256`/`335` MiB for the admission profiles.
+  No evidence was deleted. The claim and the reads are unaffected; the cost model is corrected.
+- **Next object as the declared branch names it.** A signal above the floor with a read below the bar
+  is the canonicalizer branch: scored at this measured `240`/`1,024` baseline on the same fifteen
+  boards. No third width, no seed change, no schedule-length arm at `192`.
+

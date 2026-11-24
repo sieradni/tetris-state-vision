@@ -5191,6 +5191,32 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-270 - CLOSED: a card's disk line was priced on a snapshot count the cadence does not deliver
+
+- Symptom: EXP-044 declared `<= 0.8` GiB for its two arms on the assumption of three snapshots; the
+  declared `--checkpoint-every 128` over `1,024` steps retained eight, so the fits hold `1.9` GiB and
+  the two admission profiles another `0.6` GiB. Any future card that copies "three snapshots" as a
+  constant would under-price the same way.
+- Root cause: the disk line was derived from the retention policy in prose rather than from the
+  declared checkpoint cadence times the measured snapshot size.
+- Detection class: resource-profile (cost model). Instrument: the card's disk line must name the
+  cadence (`steps / checkpoint-every + 1`) and multiply by the run's snapshot bytes; EXP-044's Result
+  records the miss, the retained bytes and the fact that no evidence was deleted.
+- Named green run: `runs/exp044-suite-r1-job.json`.
+
+## V-269 - CLOSED: the width gate's budget check resolved against the selected trial, not the asked one
+
+- Symptom: `reader_capacity_read.width_gate` compared a read's `steps` with
+  `reader_trial_read.TRIALS[TRIAL]["steps"]`, where `TRIAL` is the reader's module-level selection.
+  A direct caller could not state the trial it meant: EXP-044's card test asked the gate about the
+  `1,024`-step lever and the gate answered against `EXP-042`'s `256`, failing a correct read.
+- Root cause: the gate bound its expectation to a process global. The first two width trials had the
+  same step count, so the defect could not surface until a trial changed the budget.
+- Detection class: test-instrument (gate identity). Instrument: the gate takes an explicit
+  `expected_steps` and the production call passes the trial's own budget;
+  `tests/test_reader_width_044.py` asserts `1,024` passes while `256` fails.
+- Named green run: `runs/exp044-suite-r1-job.json`.
+
 ## V-268 - CLOSED: a pre-registered card's field labels did not match the workflow contract
 
 - **Symptom:** EXP-043's first card used bold field labels (`- **Population:**`), and the pre-commit

@@ -20,6 +20,8 @@ TRIAL = "EXP-044"
 READS = {"192": ROOT/"runs"/"exp044-read-base.json", "240": ROOT/"runs"/"exp044-read-d240.json"}
 READ_JOBS = {"192": ROOT/"runs"/"exp044-read-base-job.json",
              "240": ROOT/"runs"/"exp044-read-d240-job.json"}
+PREVIOUS = {"192": ROOT/"runs"/"exp043-read-base.json",
+            "240": ROOT/"runs"/"exp043-read-d240.json"}
 
 sys.path[:0] = [str(ROOT/"scripts"), str(ROOT/"src"), str(ROOT/"src"/"tetris_vision")]
 import reader_trial_read as read  # noqa: E402
@@ -39,10 +41,11 @@ def next_object(accepted, delta, floor):
         }
     if delta >= floor:
         return {
-            "object": "a head that can use the width: structured decoding or the canonicalizer",
+            "object": "the canonicalizer, scored at the measured 240/1,024 baseline",
             "reason": (f"the paired width signal ({delta:+.6f}) clears the {floor} claim floor while "
                        "the read stays below the bar, so the remaining term is the decision rule or "
-                       "the lattice, not the trunk"),
+                       "the lattice, not the trunk; DIRECTION section 4 ranks the canonicalizer first "
+                       "at a 0.242 F1 term, and this read's per-cell error is the measured lattice cost"),
             "price": {"note": "DIRECTION section 4 ranks the canonicalizer first; its term is 0.242 F1"},
             "requires": "a pre-registered card scored at the predicted lattice, with its control arm",
         }
@@ -86,11 +89,20 @@ def build():
     floor = DECLARED["width_floor"]
     positive = sum(1 for e in boards.values() if (e.get("delta") or 0) > 0)
     identical = all(entry.get("delta") == 0 for entry in boards.values() if entry.get("delta") is not None)
-    held = (PREDICTED["verdict"] == verdict
-            and PREDICTED["range"][0] <= identity["240"]["f1"] <= PREDICTED["range"][1]
-            and PREDICTED["control_range"][0] <= identity["192"]["f1"] <= PREDICTED["control_range"][1]
-            and PREDICTED["delta"][0] <= delta <= PREDICTED["delta"][1]
-            and positive >= PREDICTED["positive_boards"])
+    previous = {arm: json.loads(path.read_text(encoding="utf-8")) for arm, path in PREVIOUS.items()}
+    at_256 = {arm: previous[arm]["arms"]["identity"]["f1"] for arm in previous}
+    missed = []
+    if not PREDICTED["control_range"][0] <= identity["192"]["f1"] <= PREDICTED["control_range"][1]:
+        missed.append(f"control {identity['192']['f1']} outside {PREDICTED['control_range']}")
+    if not PREDICTED["delta"][0] <= delta <= PREDICTED["delta"][1]:
+        missed.append(f"delta {delta:+0.6f} outside {PREDICTED['delta']}")
+    if PREDICTED["verdict"] != verdict:
+        missed.append(f"verdict {verdict} is not the predicted {PREDICTED['verdict']}")
+    if PREDICTED["range"][0] > identity["240"]["f1"] or identity["240"]["f1"] > PREDICTED["range"][1]:
+        missed.append(f"lever {identity['240']['f1']} outside {PREDICTED['range']}")
+    if positive < PREDICTED["positive_boards"]:
+        missed.append(f"{positive} positive boards, predicted at least {PREDICTED['positive_boards']}")
+    held = not missed
 
     return {
         "aggregate": "exp044-trunkwidth-longer",
@@ -132,6 +144,11 @@ def build():
                    "boards_with_positive_delta": positive,
                    "boards": len(boards),
                    "width_signal": "above_floor" if delta >= floor else "below_floor",
+                   "at_256_steps": {"control_f1": at_256["192"], "lever_f1": at_256["240"],
+                                    "delta_f1": round(at_256["240"]-at_256["192"], 6),
+                                    "source": "runs/exp043-read-base.json and -d240.json"},
+                   "budget_effect": {"control": round(identity["192"]["f1"]-at_256["192"], 6),
+                                     "lever": round(identity["240"]["f1"]-at_256["240"], 6)},
                    "one_step_longer_than": "EXP-043"},
         "decision": {"accepted": accepted, "verdict": verdict,
                      "rule": ("accepted iff the lever's 0.0-crossing F1 reaches 0.862637 (replacement) "
@@ -154,9 +171,8 @@ def build():
                          "measured_verdict": verdict, "measured_f1": identity["240"]["f1"],
                          "measured_control_f1": identity["192"]["f1"],
                          "measured_delta": delta, "measured_positive_boards": positive,
-                         "prediction_held": held,
-                         "contradiction": None if held else "the measured outcome is outside the "
-                                                            "pre-registered range"},
+                         "prediction_held": held, "missed_clauses": missed,
+                         "contradiction": None if held else "; ".join(missed)},
         "next_object": next_object(accepted, delta, floor),
         "limitations": [
             "Synthetic generators only, one fresh fit per arm, one raster per board, one seed: a paired "

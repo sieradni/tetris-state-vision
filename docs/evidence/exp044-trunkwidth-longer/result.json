@@ -1,0 +1,339 @@
+{
+ "aggregate": "exp044-trunkwidth-longer",
+ "answer": "refused: the 240 lever reads 0.75672 at the 0.0 crossing (0.117667 per-cell error) against 0.631462 for the 192 control at 1024 steps, a paired delta of +0.125258 (13 of 15 boards positive). The lever is rejected against the pre-registered rule (replacement 0.862637, claim 0.867703), and the width signal is above the 0.02 claim floor. The label-chosen bound is 0.79288 and is never a read.",
+ "arms": {
+  "192": {
+   "bound": {
+    "cell_error": 0.072333,
+    "exact_boards": 0,
+    "f1": 0.817494,
+    "known_cells": 3000,
+    "threshold": 2.7089812728484906
+   },
+   "elapsed_seconds": 23.323,
+   "identity": {
+    "cell_error": 0.221,
+    "exact_boards": 0,
+    "f1": 0.631462,
+    "known_cells": 3000,
+    "threshold": 0.0
+   },
+   "read": "runs/exp044-read-base.json",
+   "receipt": "runs/exp044-read-base-job.json",
+   "run": "runs/exp044-base"
+  },
+  "240": {
+   "bound": {
+    "cell_error": 0.085333,
+    "exact_boards": 0,
+    "f1": 0.79288,
+    "known_cells": 3000,
+    "threshold": 1.198853014699805
+   },
+   "elapsed_seconds": 61.851,
+   "identity": {
+    "cell_error": 0.117667,
+    "exact_boards": 0,
+    "f1": 0.75672,
+    "known_cells": 3000,
+    "threshold": 0.0
+   },
+   "read": "runs/exp044-read-d240.json",
+   "receipt": "runs/exp044-read-d240-job.json",
+   "run": "runs/exp044-d240"
+  }
+ },
+ "bars": {
+  "claim": 0.867703,
+  "replacement": 0.862637
+ },
+ "boards": {
+  "dev-6912-v0": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.785714,
+   "delta": 0.028239,
+   "lever_exact": false,
+   "lever_f1": 0.813953
+  },
+  "dev-6912-v1": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.616822,
+   "delta": -0.018691,
+   "lever_exact": false,
+   "lever_f1": 0.598131
+  },
+  "dev-6912-v2": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.6875,
+   "delta": 0.0965,
+   "lever_exact": false,
+   "lever_f1": 0.784
+  },
+  "dev-6913-v0": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.510638,
+   "delta": 0.346505,
+   "lever_exact": false,
+   "lever_f1": 0.857143
+  },
+  "dev-6913-v1": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.541667,
+   "delta": 0.060743,
+   "lever_exact": false,
+   "lever_f1": 0.60241
+  },
+  "dev-6914-v0": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.45614,
+   "delta": 0.219185,
+   "lever_exact": false,
+   "lever_f1": 0.675325
+  },
+  "dev-6914-v2": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.621622,
+   "delta": 0.181949,
+   "lever_exact": false,
+   "lever_f1": 0.803571
+  },
+  "dev-6915-v1": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.680851,
+   "delta": -0.109422,
+   "lever_exact": false,
+   "lever_f1": 0.571429
+  },
+  "dev-6915-v2": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.625698,
+   "delta": 0.15208,
+   "lever_exact": false,
+   "lever_f1": 0.777778
+  },
+  "dev-6916-v0": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.705882,
+   "delta": 0.085327,
+   "lever_exact": false,
+   "lever_f1": 0.791209
+  },
+  "dev-6916-v1": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.698413,
+   "delta": 0.118791,
+   "lever_exact": false,
+   "lever_f1": 0.817204
+  },
+  "dev-6916-v2": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.613333,
+   "delta": 0.178746,
+   "lever_exact": false,
+   "lever_f1": 0.792079
+  },
+  "dev-6917-v0": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.702128,
+   "delta": 0.177872,
+   "lever_exact": false,
+   "lever_f1": 0.88
+  },
+  "dev-6917-v1": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.577778,
+   "delta": 0.056368,
+   "lever_exact": false,
+   "lever_f1": 0.634146
+  },
+  "dev-6918-v2": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.695652,
+   "delta": 0.133978,
+   "lever_exact": false,
+   "lever_f1": 0.82963
+  }
+ },
+ "card_outcome": {
+  "contradiction": "control 0.631462 outside [0.68, 0.76]; delta +0.125258 outside [0.005, 0.04]",
+  "measured_control_f1": 0.631462,
+  "measured_delta": 0.125258,
+  "measured_f1": 0.75672,
+  "measured_positive_boards": 13,
+  "measured_verdict": "refused",
+  "missed_clauses": [
+   "control 0.631462 outside [0.68, 0.76]",
+   "delta +0.125258 outside [0.005, 0.04]"
+  ],
+  "predicted_control_range": [
+   0.68,
+   0.76
+  ],
+  "predicted_delta": [
+   0.005,
+   0.04
+  ],
+  "predicted_positive_boards": 9,
+  "predicted_range": [
+   0.7,
+   0.78
+  ],
+  "predicted_verdict": "refused",
+  "prediction_held": false
+ },
+ "checkpoint": {
+  "192": {
+   "component_capacity": 64,
+   "corpus": "stream-v1",
+   "model": "TetrisStateNet-M3",
+   "run": "runs/exp044-base-fit",
+   "status": "complete",
+   "steps": 1024,
+   "trunk_dimension": 192,
+   "weights_sha256": "58c47043a3731902efe1af63ed49e877c91c261f5cb820044c42444339eeb0bc"
+  },
+  "240": {
+   "component_capacity": 64,
+   "corpus": "stream-v1",
+   "model": "TetrisStateNet-M3-W48x96x192x256-D240",
+   "run": "runs/exp044-d240-fit",
+   "status": "complete",
+   "steps": 1024,
+   "trunk_dimension": 240,
+   "weights_sha256": "f2c7bbd165466c4af554857ca359c74279a2511bd0e64c6a65fdd3e13c3f9f8c"
+  }
+ },
+ "decision": {
+  "accepted": false,
+  "rule": "accepted iff the lever's 0.0-crossing F1 reaches 0.862637 (replacement) or 0.867703 (claim); separately, the width signal is above_floor iff lever - control >= 0.020; a read that misses the bar is rejected regardless of the signal",
+  "verdict": "refused",
+  "vs_claim": -0.110983,
+  "vs_replacement": -0.105917
+ },
+ "gates": {
+  "192": {
+   "bound": {
+    "detail": "bound 0.817494 against the declared instrument ceiling 0.918894",
+    "passed": true
+   },
+   "native": {
+    "detail": "native_capture True/True, side 512, max input pixels 262144 <= 262144",
+    "passed": true
+   },
+   "population": {
+    "detail": "15 of 15 boards read, 0 excluded",
+    "passed": true
+   },
+   "reference": {
+    "detail": "reference runs/exp026-fit read 0.847703 against 0.847703",
+    "passed": true
+   },
+   "width": {
+    "detail": "dimension 192, knob 192, identity TetrisStateNet-M3 (expected TetrisStateNet-M3), steps 1024, seed 20261026, corpus v4m",
+    "passed": true
+   }
+  },
+  "240": {
+   "bound": {
+    "detail": "bound 0.79288 against the declared instrument ceiling 0.918894",
+    "passed": true
+   },
+   "native": {
+    "detail": "native_capture True/True, side 512, max input pixels 262144 <= 262144",
+    "passed": true
+   },
+   "population": {
+    "detail": "15 of 15 boards read, 0 excluded",
+    "passed": true
+   },
+   "reference": {
+    "detail": "reference runs/exp026-fit read 0.847703 against 0.847703",
+    "passed": true
+   },
+   "width": {
+    "detail": "dimension 240, knob 240, identity TetrisStateNet-M3-W48x96x192x256-D240 (expected TetrisStateNet-M3-W48x96x192x256-D240), steps 1024, seed 20261026, corpus v4m",
+    "passed": true
+   }
+  }
+ },
+ "limitations": [
+  "Synthetic generators only, one fresh fit per arm, one raster per board, one seed: a paired 1,024-step pilot of the width lever, not a claim about longer schedules.",
+  "Both arms start from the same seeded random initialization, so neither inherits the curated trunk; the comparison is against the replacement head and the control arm.",
+  "The bound picks its threshold with the labels and is never a read."
+ ],
+ "next_object": {
+  "object": "the canonicalizer, scored at the measured 240/1,024 baseline",
+  "price": {
+   "note": "DIRECTION section 4 ranks the canonicalizer first; its term is 0.242 F1"
+  },
+  "reason": "the paired width signal (+0.125258) clears the 0.02 claim floor while the read stays below the bar, so the remaining term is the decision rule or the lattice, not the trunk; DIRECTION section 4 ranks the canonicalizer first at a 0.242 F1 term, and this read's per-cell error is the measured lattice cost",
+  "requires": "a pre-registered card scored at the predicted lattice, with its control arm"
+ },
+ "paired": {
+  "at_256_steps": {
+   "control_f1": 0.66317,
+   "delta_f1": 0.019968,
+   "lever_f1": 0.683138,
+   "source": "runs/exp043-read-base.json and -d240.json"
+  },
+  "boards": 15,
+  "boards_with_positive_delta": 13,
+  "budget_effect": {
+   "control": -0.031708,
+   "lever": 0.073582
+  },
+  "control_f1": 0.631462,
+  "delta_f1": 0.125258,
+  "delta_vs_claim": -0.110983,
+  "delta_vs_replacement": -0.105917,
+  "identical_on_every_board": false,
+  "lever_f1": 0.75672,
+  "one_step_longer_than": "EXP-043",
+  "width_signal": "above_floor"
+ },
+ "populations": {
+  "fit": 36,
+  "heldout": 15
+ },
+ "question": "was EXP-043's +0.019968 a budget artefact? At 1,024 steps in the v4-native space, do the 192 and 240 widths separate by more than the 0.020 claim floor, and does either reach 0.862637 on the fifteen held-out boards?",
+ "receipts": {
+  "fit_base": "runs/exp044-base-fit-job.json",
+  "fit_d240": "runs/exp044-d240-fit-job.json",
+  "profile_base": "runs/exp044-base-profile-job.json",
+  "profile_d240": "runs/exp044-d240-profile-job.json",
+  "read_base": "runs/exp044-read-base-job.json",
+  "read_d240": "runs/exp044-read-d240-job.json"
+ },
+ "reference": {
+  "both_arms": true,
+  "f1": 0.847703,
+  "run": "runs/exp026-fit",
+  "threshold": 0.0
+ },
+ "seed": 20261026,
+ "space": "v4b",
+ "steps": 1024,
+ "trial": "EXP-044",
+ "values": [
+  192,
+  240
+ ],
+ "variable": "trunk_dimension",
+ "verification": {},
+ "width_floor": 0.02
+}

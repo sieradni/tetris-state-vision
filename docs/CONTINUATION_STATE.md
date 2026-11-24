@@ -1,5 +1,22 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-24 - EXP-044: the width signal is real and budget-gated; the lever is still refused.**
+
+The declared longer schedule ran at both widths in `v4m` with `--native-capture` (1,024 steps each, seed
+`20261026`, `2,800` s internal wall, `4,096` MiB ceiling): control `0.631462` (`0.221` per-cell error),
+lever `0.756720` (`0.117667`), a paired delta of `+0.125258`, positive on `13` of `15` boards, which
+clears the `0.020` claim floor six times over but is `-0.105917` short of `0.862637`. The pre-registered
+rule rejects the lever (a read below the bar is a rejection however large the signal), and the declared
+prediction is recorded as missed on two clauses (control below `0.68`, delta above `+0.040`). The control
+**regressed** `-0.031708` from its 256-step read while the lever gained `+0.073582`: the 256-step null was
+a budget artefact, and longer training is not uniformly better. Fits `1,699.586` s and `1,899.184` s of
+the `2,800` s wall; every gate green on both arms. Next object: the canonicalizer, scored at this measured
+`240`/`1,024` baseline on the same fifteen boards. Disk missed its declared line (`1.9` GiB for the
+two fits against `0.8`, eight snapshots each; V-270), recorded without deleting evidence. Receipts
+`runs/exp044-read-base-job.json` and
+`runs/exp044-read-d240-job.json`; aggregate `docs/evidence/exp044-trunkwidth-longer/result.json`;
+narrative `docs/EXP044_LONGER.md`.
+
 **Verification of the EXP-043 head (2026-11-24).** The corpus gate is admitted from the clean tree at `055f5c7`,
 and the full suite from `13bad4f`; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
