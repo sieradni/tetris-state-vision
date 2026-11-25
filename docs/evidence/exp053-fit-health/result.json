@@ -1,0 +1,629 @@
+{
+  "aggregate": "exp053-fit-health",
+  "trial": "EXP-053",
+  "replaces": "EXP-051",
+  "step": "0c fit-health audit (re-issue of EXP-051)",
+  "question": "Is each committed fit's residual the budget's, the fit's, or the held-out corpus's - measured in the per-cell error, the committed evaluation trajectory, and the calibration the price curve consumes?",
+  "answer": "incumbent-m2-192-1024: mix 0.052222222 vs held-out 0.138666667 (159.2667x the requirement), development accuracy 0.841944 -> 0.862778 with a peak of 0.878611 at step 384, ECE 0.054672 -> corpus-limited; d240-1024: mix 0.113333333 vs held-out 0.162 (186.066384x the requirement), development accuracy 0.755556 -> 0.707778 with a peak of 0.823889 at step 512, ECE 0.133337 -> overfitting",
+  "requirement": 0.000870657,
+  "requirement_interval": [
+    0.00072104,
+    0.001087281
+  ],
+  "fits": [
+    {
+      "name": "incumbent-m2-192-1024",
+      "run": "runs/exp026-fit",
+      "role": "the standing reader: M2, trunk 192, 1,024 steps, v4m corpus",
+      "requirement": 0.000870657,
+      "identity": {
+        "weights_sha256": "a9fcba2c124b6bb1ab6bdc6954b97553bb30ec2febff45737a939214816e9450",
+        "architecture": "accuracy",
+        "steps": 1024,
+        "status": "complete",
+        "sha_prefix_ok": true
+      },
+      "mix": {
+        "cases": 36,
+        "known_cells": 7200,
+        "cells_wrong": 376,
+        "per_cell_error": 0.052222222,
+        "exact_boards": 0,
+        "f1_at_zero": 0.82397,
+        "log_loss": 0.117995
+      },
+      "heldout": {
+        "cases": 15,
+        "known_cells": 3000,
+        "cells_wrong": 416,
+        "per_cell_error": 0.138666667,
+        "exact_boards": 0,
+        "f1_at_zero": 0.656766,
+        "log_loss": 0.33879
+      },
+      "mix_calibration": {
+        "bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "count": 5612,
+            "mean_probability": 0.004145,
+            "observed_rate": 0.002673
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "count": 151,
+            "mean_probability": 0.141271,
+            "observed_rate": 0.066225
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "count": 98,
+            "mean_probability": 0.246918,
+            "observed_rate": 0.193878
+          },
+          {
+            "low": 0.3,
+            "high": 0.4,
+            "count": 94,
+            "mean_probability": 0.350585,
+            "observed_rate": 0.223404
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "count": 75,
+            "mean_probability": 0.450675,
+            "observed_rate": 0.28
+          },
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "count": 82,
+            "mean_probability": 0.555432,
+            "observed_rate": 0.378049
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "count": 123,
+            "mean_probability": 0.651629,
+            "observed_rate": 0.479675
+          },
+          {
+            "low": 0.7,
+            "high": 0.8,
+            "count": 133,
+            "mean_probability": 0.74972,
+            "observed_rate": 0.578947
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "count": 224,
+            "mean_probability": 0.853249,
+            "observed_rate": 0.6875
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "count": 608,
+            "mean_probability": 0.953908,
+            "observed_rate": 0.919408
+          }
+        ],
+        "count": 7200,
+        "base_rate": 0.134167,
+        "expected_calibration_error": 0.023064
+      },
+      "heldout_calibration": {
+        "bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "count": 1989,
+            "mean_probability": 0.009556,
+            "observed_rate": 0.031171
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "count": 141,
+            "mean_probability": 0.143859,
+            "observed_rate": 0.22695
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "count": 100,
+            "mean_probability": 0.24843,
+            "observed_rate": 0.3
+          },
+          {
+            "low": 0.3,
+            "high": 0.4,
+            "count": 67,
+            "mean_probability": 0.347697,
+            "observed_rate": 0.283582
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "count": 71,
+            "mean_probability": 0.454809,
+            "observed_rate": 0.549296
+          },
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "count": 101,
+            "mean_probability": 0.557865,
+            "observed_rate": 0.544554
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "count": 111,
+            "mean_probability": 0.64788,
+            "observed_rate": 0.567568
+          },
+          {
+            "low": 0.7,
+            "high": 0.8,
+            "count": 101,
+            "mean_probability": 0.754838,
+            "observed_rate": 0.544554
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "count": 160,
+            "mean_probability": 0.850016,
+            "observed_rate": 0.69375
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "count": 159,
+            "mean_probability": 0.947457,
+            "observed_rate": 0.716981
+          }
+        ],
+        "count": 3000,
+        "base_rate": 0.193333,
+        "expected_calibration_error": 0.054672
+      },
+      "trajectory": {
+        "present": true,
+        "points": 9,
+        "first_step": 0,
+        "last_step": 1024,
+        "series": [
+          {
+            "step": 0,
+            "development": 0.841944,
+            "training": 0.877778
+          },
+          {
+            "step": 128,
+            "development": 0.869444,
+            "training": null
+          },
+          {
+            "step": 256,
+            "development": 0.863611,
+            "training": null
+          },
+          {
+            "step": 384,
+            "development": 0.878611,
+            "training": null
+          },
+          {
+            "step": 512,
+            "development": 0.848611,
+            "training": null
+          },
+          {
+            "step": 640,
+            "development": 0.852778,
+            "training": null
+          },
+          {
+            "step": 768,
+            "development": 0.845278,
+            "training": null
+          },
+          {
+            "step": 896,
+            "development": 0.854167,
+            "training": null
+          },
+          {
+            "step": 1024,
+            "development": 0.862778,
+            "training": null
+          }
+        ],
+        "first": 0.841944,
+        "last": 0.862778,
+        "peak": 0.878611,
+        "peak_step": 384,
+        "delta_from_peak": -0.015833,
+        "last_delta": 0.008611,
+        "cells": 4800,
+        "standard_error": 0.004966,
+        "last_z": 1.7339,
+        "descending": false
+      },
+      "decision": {
+        "verdict": "corpus-limited",
+        "mix_per_cell_error": 0.052222222,
+        "heldout_per_cell_error": 0.138666667,
+        "gap_ratio": 2.655319,
+        "delta_from_peak": -0.015833,
+        "last_delta": 0.008611,
+        "peak": 0.878611,
+        "last": 0.862778,
+        "standard_error": 0.004966,
+        "expected_calibration_error": 0.054672,
+        "ratio_to_requirement": 159.2667,
+        "rule": "`overfitting` iff the last development accuracy is at least 0.02 below the run's peak; else `budget-limited` iff the last evaluation gains at least 0.01 over the previous one; else `fit-limited` iff the mix per-cell error exceeds half the held-out error; else `corpus-limited`"
+      },
+      "head_structure": {
+        "boards_with_errors": 15,
+        "errors_per_errored_board": 27.733333,
+        "worst_board_errors": 45
+      }
+    },
+    {
+      "name": "d240-1024",
+      "run": "runs/exp044-d240-fit",
+      "role": "trunk 240 at 1,024 steps, the measured stage-lattice baseline",
+      "requirement": 0.000870657,
+      "identity": {
+        "weights_sha256": "f2c7bbd165466c4af554857ca359c74279a2511bd0e64c6a65fdd3e13c3f9f8c",
+        "architecture": "accuracy",
+        "steps": 1024,
+        "status": "complete",
+        "sha_prefix_ok": true
+      },
+      "mix": {
+        "cases": 36,
+        "known_cells": 7200,
+        "cells_wrong": 816,
+        "per_cell_error": 0.113333333,
+        "exact_boards": 0,
+        "f1_at_zero": 0.67696,
+        "log_loss": 0.30406
+      },
+      "heldout": {
+        "cases": 15,
+        "known_cells": 3000,
+        "cells_wrong": 486,
+        "per_cell_error": 0.162,
+        "exact_boards": 0,
+        "f1_at_zero": 0.675567,
+        "log_loss": 0.442129
+      },
+      "mix_calibration": {
+        "bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "count": 3865,
+            "mean_probability": 0.039095,
+            "observed_rate": 0.001552
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "count": 997,
+            "mean_probability": 0.141197,
+            "observed_rate": 0.019057
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "count": 365,
+            "mean_probability": 0.242977,
+            "observed_rate": 0.084932
+          },
+          {
+            "low": 0.3,
+            "high": 0.4,
+            "count": 212,
+            "mean_probability": 0.348423,
+            "observed_rate": 0.127358
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "count": 201,
+            "mean_probability": 0.449917,
+            "observed_rate": 0.139303
+          },
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "count": 186,
+            "mean_probability": 0.55206,
+            "observed_rate": 0.27957
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "count": 195,
+            "mean_probability": 0.650195,
+            "observed_rate": 0.34359
+          },
+          {
+            "low": 0.7,
+            "high": 0.8,
+            "count": 187,
+            "mean_probability": 0.754236,
+            "observed_rate": 0.497326
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "count": 269,
+            "mean_probability": 0.853553,
+            "observed_rate": 0.475836
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "count": 723,
+            "mean_probability": 0.963146,
+            "observed_rate": 0.71231
+          }
+        ],
+        "count": 7200,
+        "base_rate": 0.134167,
+        "expected_calibration_error": 0.121574
+      },
+      "heldout_calibration": {
+        "bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "count": 1313,
+            "mean_probability": 0.045181,
+            "observed_rate": 0.021325
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "count": 467,
+            "mean_probability": 0.143366,
+            "observed_rate": 0.029979
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "count": 163,
+            "mean_probability": 0.245646,
+            "observed_rate": 0.07362
+          },
+          {
+            "low": 0.3,
+            "high": 0.4,
+            "count": 83,
+            "mean_probability": 0.346719,
+            "observed_rate": 0.072289
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "count": 56,
+            "mean_probability": 0.440243,
+            "observed_rate": 0.25
+          },
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "count": 83,
+            "mean_probability": 0.553941,
+            "observed_rate": 0.373494
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "count": 104,
+            "mean_probability": 0.654904,
+            "observed_rate": 0.432692
+          },
+          {
+            "low": 0.7,
+            "high": 0.8,
+            "count": 153,
+            "mean_probability": 0.75474,
+            "observed_rate": 0.496732
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "count": 217,
+            "mean_probability": 0.853101,
+            "observed_rate": 0.589862
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "count": 361,
+            "mean_probability": 0.957286,
+            "observed_rate": 0.626039
+          }
+        ],
+        "count": 3000,
+        "base_rate": 0.193333,
+        "expected_calibration_error": 0.133337
+      },
+      "trajectory": {
+        "present": true,
+        "points": 9,
+        "first_step": 0,
+        "last_step": 1024,
+        "series": [
+          {
+            "step": 0,
+            "development": 0.755556,
+            "training": 0.727143
+          },
+          {
+            "step": 128,
+            "development": 0.786111,
+            "training": null
+          },
+          {
+            "step": 256,
+            "development": 0.766667,
+            "training": null
+          },
+          {
+            "step": 384,
+            "development": 0.775556,
+            "training": null
+          },
+          {
+            "step": 512,
+            "development": 0.823889,
+            "training": null
+          },
+          {
+            "step": 640,
+            "development": 0.805,
+            "training": null
+          },
+          {
+            "step": 768,
+            "development": 0.823889,
+            "training": null
+          },
+          {
+            "step": 896,
+            "development": 0.803889,
+            "training": null
+          },
+          {
+            "step": 1024,
+            "development": 0.707778,
+            "training": null
+          }
+        ],
+        "first": 0.755556,
+        "last": 0.707778,
+        "peak": 0.823889,
+        "peak_step": 512,
+        "delta_from_peak": -0.116111,
+        "last_delta": -0.096111,
+        "cells": 4800,
+        "standard_error": 0.006564,
+        "last_z": -14.6416,
+        "descending": true
+      },
+      "decision": {
+        "verdict": "overfitting",
+        "mix_per_cell_error": 0.113333333,
+        "heldout_per_cell_error": 0.162,
+        "gap_ratio": 1.429412,
+        "delta_from_peak": -0.116111,
+        "last_delta": -0.096111,
+        "peak": 0.823889,
+        "last": 0.707778,
+        "standard_error": 0.006564,
+        "expected_calibration_error": 0.133337,
+        "ratio_to_requirement": 186.066384,
+        "rule": "`overfitting` iff the last development accuracy is at least 0.02 below the run's peak; else `budget-limited` iff the last evaluation gains at least 0.01 over the previous one; else `fit-limited` iff the mix per-cell error exceeds half the held-out error; else `corpus-limited`"
+      },
+      "head_structure": {
+        "boards_with_errors": 15,
+        "errors_per_errored_board": 32.4,
+        "worst_board_errors": 45
+      }
+    }
+  ],
+  "excluded": [],
+  "work": {
+    "board_reads": 102,
+    "declared_board_reads": 102,
+    "mix_cases": 36,
+    "heldout_cases": 15
+  },
+  "gates": {
+    "population": true,
+    "identity": true,
+    "trajectory_present": true,
+    "trend_resolved": true,
+    "accounting": true,
+    "verdict_populated": true,
+    "requirement_priced": true
+  },
+  "gate_detail": {
+    "population": "102 board reads (declared 102), 0 exclusions, mix/held-out [(36, 15), (36, 15)]",
+    "identity": "incumbent-m2-192-1024 a9fcba2c124b; d240-1024 f2c7bbd16546",
+    "trajectory_present": "incumbent-m2-192-1024 9 evaluations to step 1024 vs 1024 trained; d240-1024 9 evaluations to step 1024 vs 1024 trained",
+    "trend_resolved": "incumbent-m2-192-1024 last delta 0.008611 against a standard error of 0.004966 over 4800 cells; d240-1024 last delta -0.096111 against a standard error of 0.006564 over 4800 cells",
+    "accounting": "0 accounting failures",
+    "verdict_populated": "every headline quantity is measured",
+    "requirement_priced": "held-out error priced against 0.000870657, arithmetic consistent"
+  },
+  "gate_green": true,
+  "elapsed_seconds": 165.87,
+  "plan": {
+    "trial": "EXP-053",
+    "replaces": "EXP-051",
+    "checkpoints": [
+      "incumbent-m2-192-1024",
+      "d240-1024"
+    ],
+    "mix_cases": 36,
+    "heldout_cases": 15,
+    "declared_board_reads": 102,
+    "requirement": 0.000870657,
+    "requirement_interval": [
+      0.00072104,
+      0.001087281
+    ],
+    "bins": 10,
+    "trajectory_source": "evaluations.jsonl",
+    "trajectory": {
+      "cells_per_image": 200,
+      "peak_drop": 0.02,
+      "last_delta": 0.01
+    },
+    "verdict_rule": {
+      "overfitting": "the last development accuracy sits more than `peak_drop` below the run's own peak - the budget moved the fit away from its best generalization",
+      "budget-limited": "the last evaluation gains at least `last_delta` over the one before it - steps are still buying generalization",
+      "fit-limited": "the trajectory is flat and the mix per-cell error exceeds half the held-out error - the fit cannot reproduce what it was shown",
+      "corpus-limited": "the trajectory is flat and the fit reproduces its mix well below the held-out error - the wall is the held-out corpus"
+    },
+    "no_fit": true,
+    "no_checkpoint_produced": true
+  },
+  "limits": [
+    "one forward per board at the model's own lattice; no stage read and no constraint",
+    "the mix is the declared training population (12 groups x 3 views), not the exact per-step draw sequence, so 'mix error' evaluates the corpus, not the steps",
+    "the trajectory is the run's committed evaluation record over its declared probe images, which is not the same population as the 15 held-out boards",
+    "the standard error treats images x 200 as the cell count, an upper bound, so it is a lower bound on the true error of a development point",
+    "no fit is run and no checkpoint is produced; this instrument reads committed artifacts"
+  ],
+  "receipts": {
+    "instrument": "runs/exp053-health-job.json"
+  },
+  "verification": {
+    "git_dirty": false,
+    "head": "ffc7749",
+    "suite": {
+      "path": "runs/exp052-suite-r5-job.json",
+      "status": "passed",
+      "exit_code": 0,
+      "tests": 3172,
+      "elapsed_seconds": 373.954
+    }
+  },
+  "reading": "docs/EXP053_FIT_HEALTH.md"
+}
