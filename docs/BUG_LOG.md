@@ -68,8 +68,8 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 - Detection class: `test-instrument` (a card-completeness contract, as V-288).
 - Instrument: the same regex; the two cards' kill lines are distinguishable only by their continuation.
 - Fix: EXP-054's kill line now states the `3.55x` floor it would have had to beat, and its card is
-  otherwise untouched. It cannot take the `CARD_ALLOWANCES` path V-288 uses for EXP-055, because that
-  table is asserted against the trials that have evidence aggregates and EXP-054 is a failed
+  otherwise untouched. It cannot take the allowance path EXP-055 uses, because that table is
+  asserted against the trials that have evidence aggregates and EXP-054 is a failed
   instrument with none; the card edit is recorded here instead, and no gate or measurement in the
   frozen report depends on it. EXP-054's run, report and receipt are unedited.
 - Green run: `runs/exp055-suite-r4-job.json` (`passed`, `3,195` tests `OK`, `272.092` s,
