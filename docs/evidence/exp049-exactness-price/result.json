@@ -323,13 +323,13 @@
   },
   "verification": {
     "git_dirty": false,
-    "head": "4e775ec",
+    "head": "81d58ab",
     "suite": {
-      "path": "runs/exp049-suite-r2-job.json",
+      "path": "runs/exp049-suite-r3-job.json",
       "status": "passed",
       "exit_code": 0,
       "tests": 3128,
-      "elapsed_seconds": 482.826
+      "elapsed_seconds": 712.412
     }
   },
   "reading": "docs/EXP049_EXACTNESS_PRICE.md"
