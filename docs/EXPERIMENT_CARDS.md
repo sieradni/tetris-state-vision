@@ -4872,3 +4872,48 @@ is the pre-registration and stays unedited.*
   check** the price list already measured what the floor invariant is worth (`3.55x`) and the audit
   measured that a real reader's errors are invisible to it (`0` of `416` repaired), so this card
   tests the one mechanism the record has priced but never run, on the population that priced it.
+## EXP-055 - the validity prior re-issued: the zero-noise gate asks the controls, and the attempt is reproduced
+
+- Trial: EXP-055, **replaces EXP-054** (V-287). The prior, the population, the reader, the draws, the
+  negation families, the `lambda` sweep, the decoder, the four verdict bands and nine of the ten gates
+  are EXP-054's, unedited. One gate changes: `zero_noise_exact`, which required every arm to
+  reproduce the truth at zero noise, becomes `zero_noise_control`, which requires it of the three
+  control arms only (`identity`, `support`, `shuffled_prior`) and records the prior arm's rate as a
+  diagnostic - a `lambda`-weighted decoder trades `+-1` nats of margin against prior confidence by
+  construction, so asking it to be an identity fails a correct instrument. One gate is added:
+  `reproduction_of_the_attempt`, because the report is deterministic, so the re-issue must measure
+  EXP-054's four crossings, its chosen `lambda` and its three validation AUCs to `1e-12`.
+- Decision rule (fixed now, unchanged from EXP-054): the `prior` arm's `95%` exact crossing.
+  `prior-reaches-target` iff it is at or above `0.0054` per-cell error, which is `>= 6.2` times the
+  support crossing `0.000870657`; `prior-beats-support` iff above that crossing but below `0.0054`;
+  `prior-below-support` iff above the identity crossing `0.000244949` and at or below support;
+  `prior-inert` iff at or below identity or never reaching `95%`. Eleven gates green required;
+  the verdict bands and their numerals are not touched by this re-issue.
+- Population: the `15` held-out development boards of the `EXP-046` trial, all `3` clients of the
+  admitted split, `200` known cells each; training boards are played games only over all `14`
+  archetypes and `24` declared seeds, with three declared negation families split `75/25` into fit
+  and validation.
+- Admission: the same population, `2,048` MiB, `--threads 1`, `<= 1,800` s; no checkpoint produced,
+  no fit of the reader, no corpus written; admitted at the clean head that registers this card.
+- Kill: `prior-inert` or `prior-below-support` is the declared negative outcome, in which case the
+  prior is dropped from decoding and kept as a diagnostic (MODEL_DESIGN S3's own kill criterion). A
+  gate red still refuses the run, and any further re-issue is a new card naming this one - no edited
+  gate, no re-tuned `lambda` and no re-chosen negation family after the crossings are read.
+- Prediction, registered before the run: the re-issue reproduces EXP-054 exactly - crossings
+  `identity 0.000262074`, `support 0.001260731`, `prior 0.000884007`, `shuffled_prior 0.000262074`,
+  `lambda 0.2`, AUCs `0.961106`/`0.985066`/`0.935393` - reads `prior-below-support` (`0.701x` the
+  support crossing, `3.373x` the identity crossing, against the `6.2x` target and the `3.55x` floor),
+  and turns the ten green gates for `passed`. The measurement is not re-tuned: the prior arm stays
+  below the hand-written floor rule even though the supplied error structure predicated it would.
+- Cost: `<= 1,800` s wall, `2,048` MiB, `--threads 1`; `28,800` declared decodes, `<= 20,000,000`
+  prior scores, `900` fit steps at batch `64`.
+- Disk: `<= 8` MiB, one report JSON plus a weight digest; no weights retained.
+- Receipts: `runs/exp055-prior-job.json`; report `runs/exp055-prior.json`; aggregate
+  `docs/evidence/exp055-validity-prior/result.json`; replaced instrument `runs/exp054-prior.json`.
+- Seven answers. **mechanism** as EXP-054's: a learned score over the `20x10` occupancy grid inside
+  decoding, `argmax_y [ sum(margins) + lambda*E(y) ]`, decoder and `lambda` declared before the run;
+  **information** none added; **generalization** held-out client boards, the prior split by board;
+  **population** `15` deciding boards, `988` fit and `330` validation boards; **kill criterion** the
+  four-band rule and eleven gates; **cost** priced above; **learning-path check** a re-issue that
+  changes only a gate and asserts the same numbers is the cheapest way to separate "the instrument
+  measured something" from "the gate was wrong", exactly as EXP-052 separated the audit from its gate.

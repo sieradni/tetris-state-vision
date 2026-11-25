@@ -57,6 +57,31 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   the same measurements; that is the check the re-issue is for.
 - Green run: `runs/exp052-audit-job.json` (the same run closes V-284's population defect: the re-issued prelude admits the declared population).
 
+## V-287 - OPEN: EXP-054's zero-noise gate asked a prior-weighted decoder to be an identity
+
+- Symptom: `runs/exp054-prior-job.json` (`failed`, exit `1`, clean head `b625b1f`, `211.010` s) read
+  nine of ten gates green and refused the tenth: `zero_noise_exact` requires every arm to reproduce
+  the truth on every board at zero noise. `identity`, `support` and the untrained `shuffled_prior`
+  control all read `1.0`; the `prior` arm read `0.6`.
+- Root cause: the prior arm is not an identity instrument. It maximises `sum(margins) + lambda*E(y)`,
+  and at zero noise the instrument's margins are only `+-1` per cell, so a prior confident enough to
+  be worth `0.2` nats per cell legitimately decides a cell on six of fifteen boards. The gate was
+  written beside the policy arms and then applied to an arm with a different objective: a gate that
+  fails a correct instrument is a refusal, the same defect as V-285's gate that could not pass.
+- Detection class: `instrument-protocol` (a gate asserting of an arm a property the arm's own
+  objective does not promise).
+- Instrument: the report's own zero-noise row, which separates the three control arms (`1.0`, `1.0`,
+  `1.0`) from the prior arm (`0.6`) and shows the discrepancy is the arm's objective rather than a
+  corrupt board.
+- Fix: EXP-055 - a new card that names EXP-054 - replaces the gate with `zero_noise_control`, which
+  asserts the property the instrument's identity actually requires (the controls reproduce the truth
+  at zero noise, so the decode machinery never corrupts a clean board) and records the prior arm's
+  rate beside it as a diagnostic. It also adds `reproduction_of_the_attempt`: because the instrument
+  is deterministic, the re-issue must reproduce EXP-054's four crossings, its `lambda` and its three
+  validation AUCs exactly. EXP-054's card, script, report and receipt stay unedited and are retained
+  as the failed instrument.
+- Green run: pending EXP-055.
+
 ## V-286 - CLOSED: EXP-051 estimated its trend from one board's loss per step
 
 - Symptom: `runs/exp051-health-job.json` (`passed`, exit `0`, clean head `553bac5`, `168.552` s)
