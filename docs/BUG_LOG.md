@@ -57,6 +57,27 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   the same measurements; that is the check the re-issue is for.
 - Green run: `runs/exp052-audit-job.json` (the same run closes V-284's population defect: the re-issued prelude admits the declared population).
 
+## V-288 - OPEN: EXP-055's kill line carried no numeral, so the card contract refused it
+
+- Symptom: the full suite at `4fceb43` (`runs/exp055-suite-r1-job.json`, `failed`, exit `1`) failed
+  `test_workflow_contract.test_every_experiment_card_is_complete`: `a card kill must be numeric`, on
+  EXP-055's `- Kill:` line, which named the two negative bands but no number.
+- Root cause: the kill line was written to name the verdict bands and left the numerals to the
+  decision-rule line. The workflow contract requires a numeral on every card's kill, because a card
+  whose kill cannot be confused with a preference is the whole point of the pre-registration.
+- Detection class: `test-instrument` (a card-completeness contract caught a pre-registration that
+  named its outcome but not its quantity).
+- Instrument: `tests/test_workflow_contract.py::test_every_experiment_card_is_complete`, which regexes
+  each card section for `Population:`, `Admission:`, `Kill:`, `Cost:`, `Disk:` and a digit in the kill.
+- Fix: the kill line now states the `3.55x` support floor it would have to beat, which is the numeral
+  the decision rule already used. EXP-055's registration commit (`ec4be39`) therefore differs from the
+  current card text in exactly that numeral, so `CARD_ALLOWANCES` carries an `EXP-055` entry keyed to
+  this defect, the same asserted-deviation mechanism V-252 and V-280 use: the allowance names the
+  registration commit, the added numeral set and an empty removed set, and `check_card` refuses it if
+  the drift is anything else. The card's decision rule, population, admission, cost and disk lines are
+  unchanged, and the run is not re-issued: no gate and no measurement depends on this prose.
+- Green run: the suite at the commit that carries this entry.
+
 ## V-287 - OPEN: EXP-054's zero-noise gate asked a prior-weighted decoder to be an identity
 
 - Symptom: `runs/exp054-prior-job.json` (`failed`, exit `1`, clean head `b625b1f`, `211.010` s) read

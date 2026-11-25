@@ -1,5 +1,39 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-25 - EXP-055: the learned validity prior is worth `3.37x`, under the `3.55x` floor and `6.11x` short of the `6.2x` target.**
+
+The recorded next object is measured and refused. `scripts/exp055_validity_prior.py` (the re-issue of
+EXP-054, V-287) fits a `5,241`-parameter `16/16/8` convolution over the `20x10` grid on `988` played
+boards and a `330`-board validation split, chooses `lambda = 0.2` on that split, and reads the `95%`
+exact crossing on the same `15` held-out boards, reader and paired draws as the closed price list:
+`214.167` s, peak `366.5` MiB, clean head `4fceb43`, eleven of eleven gates, and every EXP-054
+crossing, its `lambda` and all three AUCs reproduced exactly.
+
+- `identity 0.000262074` `[0.000158740, 0.000404141]`; `support 0.001260731` `[0.001094287, 0.001611849]`;
+  `prior 0.000884007` `[0.000612369, 0.001132873]`; the untrained control is exactly identity.
+- Verdict `prior-below-support`: `3.374x` over identity, `0.701x` the support crossing on the same
+  draws, `1.015x` the support crossing on record. The `6.2x` target needs `0.0054`, so the prior is
+  `6.11x` short; at `0.0054` it reads `0.725` exact boards against support's `0.792`.
+- What it says: a prior trained on structural negations separates real from corrupted boards
+  (`AUC 0.961106`/`0.985066`/`0.935393`) but not correct from decoded, and the errors EXP-052 measured
+  are clusters on occupied cells - plausible by construction. MODEL_DESIGN S3's kill criterion fires:
+  the prior is dropped from decoding and kept as a diagnostic.
+- **Next object: the capacity ladder re-derived from a converged `240` fit.** EXP-053 measured that the
+  `240`/`1,024` baseline is not converged (development accuracy falls `11.6` points from its step-`512`
+  peak, `z = -14.64`), so the ladder's `240` point is not a capacity point and the `0.6`-point-order
+  shortfall is a fitting question, not a decoding one. The named fallback stays the owner's re-scope
+  (column heights or a coarse state), never silently taken.
+- Instruments replaced and retained: EXP-054 (`runs/exp054-prior.json`, `failed`, V-287); card defect
+  V-288. Narrative `docs/EXP055_VALIDITY_PRIOR.md`; aggregate
+  `docs/evidence/exp055-validity-prior/result.json`.
+
+**Verification of the EXP-055 head.** Both gates are admitted from a clean tree at the head named by the
+receipts below, after the instrument, its card, the defect entries, the narrative and the aggregate.
+
+- **Instrument:** `passed`, exit `0`, `git_dirty: false`, `214.167` s, `28,800` decodes, `6,506,600`
+  prior scores. **Gate receipt:** `runs/exp055-prior-job.json` at `4fceb43`
+- **Full suite:** **Gate receipt:** `runs/exp055-suite-r2-job.json`
+
 **Checkpoint 2026-11-25 - EXP-052 and EXP-053: both deferred audits are measured, and the incumbent's price is `72.4x`.**
 
 The two audit instruments the price list deferred (plan steps `0b` and `0c`) are registered, run,
@@ -48,9 +82,9 @@ head named by the receipts below, after the instruments, their cards, the ledger
 evidence aggregates.
 
 - **Corpus gate:** `corpus-valid` (`589.641` s, `1728` cases, `0` defects, `1417` accepted), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
+  `git_dirty: false`. **Closing receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,172` tests `OK` (`281.332` s job, `277.701` s test clock), exit `0`, `git_dirty: false`,
-  at `465eeab`, the commit that holds both aggregates. **Gate receipt:** `runs/exp052-suite-r6-job.json`
+  at `465eeab`, the commit that holds both aggregates. **Closing receipt:** `runs/exp052-suite-r6-job.json`
 
 **Checkpoint 2026-11-25 - EXP-049: the gate needs `0.087%` per-cell error, and no read is within `6.2x`.**
 
@@ -82,9 +116,9 @@ Instruments replaced and retained: EXP-047 (V-282), EXP-048 (V-283), and `runs/e
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
+  `git_dirty: false`. **Closing receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r6-job.json`
+  **Closing receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Checkpoint 2026-11-24 - EXP-046: the hidden occupancy head is refused, and head capacity is not the wall.**
@@ -107,9 +141,9 @@ another head shape. Receipts `runs/exp046-fit-r4-job.json`, `runs/exp046-read-jo
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
+  `git_dirty: false`. **Closing receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r6-job.json`
+  **Closing receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Checkpoint 2026-11-24 - EXP-045: the learned canonicalizer loses to the stage, and the granted-lattice ceiling falls below the bar.**
@@ -129,9 +163,9 @@ at `1.695097` cells against EXP-030's `1.5` constant (V-244, open); the refusal 
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
+  `git_dirty: false`. **Closing receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r6-job.json`
+  **Closing receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Checkpoint 2026-11-24 - EXP-044: the width signal is real and budget-gated; the lever is still refused.**
@@ -155,18 +189,18 @@ narrative `docs/EXP044_LONGER.md`.
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
+  `git_dirty: false`. **Closing receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r6-job.json`
+  **Closing receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Verification of the EXP-042 head (2026-11-24).** The corpus gate and the full suite are admitted from the clean tree at the closing head named by the receipts below; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
+  `git_dirty: false`. **Closing receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r6-job.json`
+  **Closing receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Checkpoint 2026-11-24 - EXP-042: the lever is refused in its own space, and V-261 is closed.** The

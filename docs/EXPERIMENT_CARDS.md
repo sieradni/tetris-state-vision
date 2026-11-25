@@ -4895,8 +4895,8 @@ is the pre-registration and stays unedited.*
   and validation.
 - Admission: the same population, `2,048` MiB, `--threads 1`, `<= 1,800` s; no checkpoint produced,
   no fit of the reader, no corpus written; admitted at the clean head that registers this card.
-- Kill: `prior-inert` or `prior-below-support` is the declared negative outcome, in which case the
-  prior is dropped from decoding and kept as a diagnostic (MODEL_DESIGN S3's own kill criterion). A
+- Kill: `prior-inert` or `prior-below-support` - a relaxation at or below the `3.55x` support
+  floor - is the declared negative outcome, in which case the prior is dropped from decoding and kept as a diagnostic (MODEL_DESIGN S3's own kill criterion). A
   gate red still refuses the run, and any further re-issue is a new card naming this one - no edited
   gate, no re-tuned `lambda` and no re-chosen negation family after the crossings are read.
 - Prediction, registered before the run: the re-issue reproduces EXP-054 exactly - crossings
