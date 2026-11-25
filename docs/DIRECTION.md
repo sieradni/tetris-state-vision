@@ -512,3 +512,45 @@ the read, and it retained eight snapshots at `121.6` MiB each - `2.14` GiB for t
 `0.6` GiB line and the `1.5` GiB ceiling. Section 6 now carries the launch arithmetic, and a card
 whose declared bytes cannot cover its cadence is refused before launch rather than reconciled
 after (V-279).
+
+## Addendum ten - the exactness price list is measured, and it moves the target off `0.026%` (2026-11-25)
+
+EXP-047 to EXP-049 measured the one number every reader card has been missing: **the per-cell error
+at which boards stop being exact.** One instrument, no model, no fit: the committed labels of the
+`15` held-out boards, a declared Gaussian-margin reader whose error rate is exactly `e`, and three
+decoders over the same margins - the reader's own `m > 0` crossing, a maximum-likelihood solve under
+the corpus's own support invariant (every occupied component touches the floor), and EXP-035's column
+prefix as the **wrong-constraint control**. `runs/exp049-price.json`, clean head `24205d1`, all seven
+gates green; `docs/EXP049_EXACTNESS_PRICE.md`.
+
+The result, and it is arithmetic rather than a lever: the crossing is `0.000244949` without structure
+(clustered interval `[0.000211110, 0.000289752]`) and `0.000870657` with it (`[0.000721040,
+0.001087281]`) - a `3.55x` relaxation, reproduced as `3.81x` on the overconfident margin arm. The
+unconstrained arm reproduces `(1-e)^200` to within `0.001` at **every** grid point, so
+EXACTNESS_ARITHMETIC's independence assumption is measured, not assumed, and its `0.026%` is
+vindicated as the *no-structure* law.
+
+Three consequences bind the next cards.
+
+1. **The gate is a per-cell accuracy problem, and structure is a robustness gain.** The floor invariant
+   multiplies exact boards by `2.2x` at the information ceiling's `0.54%` and by `211x` at the
+   incumbent's granted `4.27%`, yet in the gate's own currency it buys only `3.55x`, because at
+   `<= 0.09%` a single wrong cell kills a board and a constraint that only sees floats has almost
+   nothing to catch.
+2. **No measured read is within one order of magnitude.** The best read anyone has is `0.54%` (a fixed
+   statistic at the *true* lattice), which is `6.2x` above the structural requirement; the incumbent
+   granted read is `49x`, the current baseline `135x`. The programme has been climbing a per-cell hill
+   whose summit is two orders of magnitude below the goal in the goal's own metric.
+3. **`0.026%` is retired as a target and replaced by the curve.** A card that proposes a reader now
+   states the per-cell error it expects and prices it against `0.000871`, never against a constant.
+
+**The next object is the second wall-protocol mechanism: a learned validity prior over reachable
+boards (MODEL_DESIGN S3), priced by this curve.** Its bar is `6.2x` on the crossing - the gap to the
+information ceiling - because anything less still needs a per-cell read better than any measured. The
+column prefix is measured as a control that had to lose (it never reaches `95%` at any rate and
+reproduces only `1` of `15` boards at zero noise, since the other `14` carry a covered hole), so
+EXP-035's null is scoped to that decoder: it is not evidence that constrained decoding is empty. If
+the learned prior cannot move the crossing into the ceiling's reach, the gate as written is
+information-limited on this family and section 1's declared fallback - coverage product plus
+re-scoped output - is the deliverable. No lattice, head, capacity or appearance card is admitted
+against the old bar in the meantime.

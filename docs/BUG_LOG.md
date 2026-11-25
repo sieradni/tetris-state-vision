@@ -52,7 +52,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 - Fix: EXP-049 - a new card naming EXP-048 - selects the last passing point, interpolates in log `e`,
   refines the grid around both arms' crossings (`0.0002`-`0.001`) and adds a board-clustered
   bootstrap interval. EXP-048's card, script and report stay unedited.
-- Green run: `runs/exp049-price-job.json`.
+- Green run: `runs/exp049-price-r2-job.json` (`passed`, exit `0`, clean head `24205d1`).
 
 ## V-280 - CLOSED: EXP-047's price list could not localise its own crossing
 

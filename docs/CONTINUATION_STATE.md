@@ -1,5 +1,29 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-25 - EXP-049: the gate needs `0.087%` per-cell error, and no read is within `6.2x`.**
+
+The exactness price list is measured (`scripts/exp049_exactness_price.py`, `runs/exp049-price.json`,
+receipt `runs/exp049-price-r2-job.json`, `61.566` s, peak `282.3` MiB, clean head `24205d1`, all seven
+gates green). On the `15` held-out boards, with a declared Gaussian-margin reader whose error rate is
+exactly `e`, the `95%` exact crossing is `0.000244949` (`identity`, interval `[0.000211110,
+0.000289752]`) and `0.000870657` (`support`, interval `[0.000721040, 0.001087281]`): the corpus's own
+support invariant is worth `3.55x` in required per-cell accuracy, and `3.81x` on the overconfident arm.
+The unconstrained arm reproduces `(1-e)^200` within `0.001` everywhere, so EXACTNESS_ARITHMETIC's
+`0.026%` is the measured no-structure law rather than an assumption. The prefix control never reaches
+`95%` at any rate and reproduces `1` of `15` boards at zero noise - `14` boards carry a covered hole -
+so EXP-035's null is scoped to that decoder, not to constrained decoding.
+
+Interpretation, and it is the reason this checkpoint matters: the best per-cell read anyone has is
+`0.54%` (M48 at the true lattice), `6.2x` above the structural requirement; the incumbent granted read
+is `49x`, the `240`/`1,024` baseline `135x`. Structure buys robustness (`2.2x` exactness at `0.54%`,
+`211x` at `4.27%`) but only `3.55x` in the gate's currency, so the next object is the second
+wall-protocol mechanism - a learned validity prior over reachable boards, bar `6.2x` on the crossing -
+and `0.026%` is retired as a target. Narrative `docs/EXP049_EXACTNESS_PRICE.md`; addendum ten in
+`docs/DIRECTION.md`; the analysis that motivated the card is `docs/NEXT_STEPS_ANALYSIS.md`.
+Instruments replaced and retained: EXP-047 (V-280), EXP-048 (V-281), and `runs/exp049-price-job.json`
+(the failed first admission, grid omission).
+
+
 **Verification of the EXP-046 head (2026-11-24).** The corpus gate is admitted from the clean tree at `7ad0633`,
 and the full suite from `8d3a2a8`; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
