@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,8 +46,17 @@ def build():
     report = load(REPORT)
     instrument = load(INSTRUMENT_JOB)
     suite, suite_job = suite_block()
+    # The instrument may predate the closing suite (it ran before the aggregate generator froze), but
+    # only if the instrument's own source did not move in between: the number belongs to the code that
+    # produced it, and the evidence contract keeps the two runs in separate closing groups for this.
     if suite_job["git_head"] != instrument["git_head"]:
-        raise SystemExit("the suite and the instrument ran at different heads")
+        moved = subprocess.run(
+            ("git", "diff", "--name-only", instrument["git_head"], suite_job["git_head"],
+             "--", "scripts/exp055_validity_prior.py"),
+            cwd=ROOT, capture_output=True, text=True)
+        if moved.returncode != 0 or moved.stdout.strip():
+            raise SystemExit("the instrument source moved between the two heads: "
+                             + (moved.stdout.strip() or moved.stderr.strip()))
     crossings = report["crossings"]
     gains = report["gains"]
     prior_crossing = crossings["prior"]["per_cell_error"]
