@@ -1,5 +1,14 @@
 # Contributor handoff - 2026-11-21
 
+**Verification of the EXP-046 head (2026-11-24).** The corpus gate is admitted from the clean tree at `9d9714d`. The full
+suite is re-issued at this head by the run that writes the next
+`runs/exp0[0-9][0-9]-suite-r*-job.json`.
+
+- **Corpus gate:** `corpus-valid` (`206.34` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r12-job.json` at `9d9714d`
+- **Full suite:** pending at this head.
+
+
 **Checkpoint 2026-11-24 - EXP-046: the hidden occupancy head is refused, and head capacity is not the wall.**
 
 At the measured `240`/`1,024` baseline the published linear head reads `0.756720` at the deterministic stage
