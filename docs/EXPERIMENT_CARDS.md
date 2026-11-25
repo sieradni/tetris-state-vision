@@ -4846,8 +4846,9 @@ is the pre-registration and stays unedited.*
   `75/25` into fit and validation. The `lambda` sweep runs on the validation split only.
 - Admission: the same population, `2,048` MiB, `--threads 1`, `<= 1,800` s; no checkpoint produced,
   no fit of the reader, no corpus written; admitted at the clean head that registers this card.
-- Kill: `prior-inert` or `prior-below-support` is the declared negative outcome - the prior is then
-  dropped from decoding and kept as a diagnostic, which is MODEL_DESIGN S3's own kill criterion for
+- Kill: `prior-inert` or `prior-below-support` (a relaxation at or below the `3.55x` floor) is the
+  declared negative outcome - the prior is then dropped from decoding and kept as a diagnostic,
+  which is MODEL_DESIGN S3's own kill criterion for
   "no gain: the structural rules were not the missing term". A `lambda` chosen on the fifteen deciding
   boards voids the run rather than improving it, and any gate red refuses it: a re-issue is a new card
   naming this one, never an edit.

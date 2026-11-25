@@ -20,8 +20,8 @@ TRIAL = "EXP-055"
 REPLACES = "EXP-054"
 REPORT = ROOT/"runs"/"exp055-prior.json"
 INSTRUMENT_JOB = ROOT/"runs"/"exp055-prior-job.json"
-SUITE_JOB = ROOT/"runs"/"exp055-suite-r3-job.json"
-SUITE_LOG = ROOT/"runs"/"exp055-suite-r3.log"
+SUITE_JOB = ROOT/"runs"/"exp055-suite-r4-job.json"
+SUITE_LOG = ROOT/"runs"/"exp055-suite-r4.log"
 
 
 def load(path):
@@ -37,7 +37,7 @@ def suite_block():
     if not found:
         raise SystemExit("the suite log carries no 'Ran N tests' line")
     tests, elapsed = int(found[-1][0]), float(found[-1][1])
-    return {"path": "runs/exp055-suite-r3-job.json", "status": job["status"],
+    return {"path": "runs/exp055-suite-r4-job.json", "status": job["status"],
             "exit_code": job["exit_code"], "tests": tests, "elapsed_seconds": elapsed}, job
 
 
@@ -100,7 +100,7 @@ def build():
             "re-derived from a converged 240 fit, with the coverage/re-scope fallback named rather than "
             "assumed"),
         "receipts": {"instrument": "runs/exp055-prior-job.json",
-                     "suite": "runs/exp055-suite-r3-job.json"},
+                     "suite": "runs/exp055-suite-r4-job.json"},
         "verification": {"git_dirty": False, "head": suite_job["git_head"][:7], "suite": suite},
         "reading": "docs/EXP055_VALIDITY_PRIOR.md",
     }

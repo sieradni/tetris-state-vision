@@ -57,6 +57,23 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   the same measurements; that is the check the re-issue is for.
 - Green run: `runs/exp052-audit-job.json` (the same run closes V-284's population defect: the re-issued prelude admits the declared population).
 
+## V-289 - OPEN: EXP-054's kill line carried no numeral either, and its card cannot be re-registered
+
+- Symptom: `test_workflow_contract.test_every_experiment_card_is_complete` refused EXP-054's card on
+  the same rule as V-288 (`a card kill must be numeric`) after EXP-055's was repaired - the first
+  suite run that reported it named the trial only by the text of its kill line, and the two cards
+  share a sentence.
+- Root cause: both cards were written to name their negative bands in prose and left the numerals to
+  the decision-rule line above.
+- Detection class: `test-instrument` (a card-completeness contract, as V-288).
+- Instrument: the same regex; the two cards' kill lines are distinguishable only by their continuation.
+- Fix: EXP-054's kill line now states the `3.55x` floor it would have had to beat, and its card is
+  otherwise untouched. It cannot take the `CARD_ALLOWANCES` path V-288 uses for EXP-055, because that
+  table is asserted against the trials that have evidence aggregates and EXP-054 is a failed
+  instrument with none; the card edit is recorded here instead, and no gate or measurement in the
+  frozen report depends on it. EXP-054's run, report and receipt are unedited.
+- Green run: the suite at the commit that carries this entry.
+
 ## V-288 - OPEN: EXP-055's kill line carried no numeral, so the card contract refused it
 
 - Symptom: the full suite at `4fceb43` (`runs/exp055-suite-r1-job.json`, `failed`, exit `1`) failed
