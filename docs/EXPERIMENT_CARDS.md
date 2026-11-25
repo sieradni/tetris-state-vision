@@ -4538,3 +4538,42 @@ is the pre-registration and stays unedited.*
   **learning-path check** it prices condition 3 (identifiability and `unknown`) and condition 1
   (registration) into one currency - the per-cell error a reader must reach - which is the number
   every future card has been missing.
+
+## EXP-048 - the exactness price list, localised: the per-cell error the release gate needs
+
+- Trial: EXP-048, **replaces EXP-047** (V-280). EXP-047 measured the exactness curve but its grid
+  stopped at `0.0026` per-cell error where the support decoder already read `0.855`, so its own
+  question - "at what per-cell error does the gate open?" - fell in an unmeasured gap, and its
+  monotonicity gate compared a Monte Carlo estimate for exact inequality at `600` samples a point.
+- What changes, and only this: the grid is refined below `0.0026` (`0.0001, 0.00025, 0.0005, 0.001,
+  0.0015, 0.002`) so the `95%` crossing is localised; the standard draws are **paired across rates**
+  (one `z` per board/width/draw/cell, scaled by `mu = s*Phi^-1(e)`), which makes the curve a paired
+  titration rather than independent Monte Carlo points; the sample count rises to `1,800` a point;
+  and monotonicity is asserted within two binomial standard errors instead of against zero.
+- Unchanged and unedited: the three decoders (`identity`, `support`, `prefix`), the noise model, the
+  population, the exactness rule and EXP-047's three-way verdict rule
+  (`support-reaches-gate` at `e >= 0.02`, `support-marginal` at `0.0054 <= e < 0.02`,
+  `support-short` below `0.0054`). `scripts/exp047_exactness_price.py` and
+  `runs/exp047-price.json` stay frozen as the failed instrument.
+- Population: the same `15` held-out development boards of `EXP-046`'s trial, `3` clients, `15`
+  distinct pixel digests, labels from the committed sampler's own targets.
+- Decision rule (fixed now): the verdict rule above, applied to the width-`1.0` `support` crossing;
+  plus `ceiling_agrees_with_the_record` (the support rate at `0.0054` must reproduce EXP-047's
+  `0.726667` within `0.03`, so the paired draws are known not to have moved the population) and
+  `monotone_in_noise` within two binomial standard errors.
+- Prediction, registered before the run: the crossing lands between `0.001` and `0.002` per-cell
+  error, verdict `support-short`, with the support rate at `0.0054` reproduced near `0.727` and the
+  support-over-identity gain at that point near `2.5x` - because the floor invariant only sees cells
+  that float, while most single-cell errors produce a legal hole. A `support-short` verdict retires
+  this decoder, not the constraint family.
+- Cost: `<= 600` s wall, `1,024` MiB, `--threads 1`; `194,400` declared decodes
+  (`18` rates x `2` widths x `120` draws x `3` arms x `15` boards), counted and refused above budget.
+- Disk: `<= 4` MiB, one report JSON, no artifact and no snapshot.
+- Receipts: `runs/exp048-price-job.json`; report `runs/exp048-price.json`; aggregate
+  `docs/evidence/exp048-exactness-price/result.json`; replaced instrument `runs/exp047-price.json`.
+- Seven answers. **mechanism** a maximum-likelihood solve over a legal-constraint set against a
+  wrong-constraint control, at a localised error grid; **information** none added; **generalization**
+  the constraint is the game's rule, on held-out clients; **population** `15` held-out boards;
+  **kill criterion** the numeric rule above; **cost** priced above; **learning-path check** it fixes
+  the number every future reader card needs - the per-cell error at which the gate opens - which is
+  the currency EXP-047's memo showed the programme had never priced.

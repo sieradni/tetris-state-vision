@@ -35,6 +35,27 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
+## V-280 - CLOSED: EXP-047's price list could not localise its own crossing
+
+- Symptom: `runs/exp047-price.json` (`failed`, class `instrument`, exit `1`, clean head `8bf1352`)
+  measured the exactness curve correctly but reported `crossing_95.reaches_gate: false` with a best
+  value of `0.855`, and its own `monotone_in_noise` gate was red on the width-`3.0` arm between the
+  rates `0.005` (`0.715`) and `0.0054` (`0.750`).
+- Root cause: two instrument defects, not one. (a) The declared grid stopped at `0.0026` per-cell
+  error, where the support decoder already read `0.855`, so the `95%` crossing fell inside an
+  unmeasured gap and the instrument could not answer the question its card registered. (b) The
+  monotonicity gate compared a Monte Carlo estimate at `600` samples a point for exact inequality,
+  while an `8%` rate step carries about `1.8%` of sampling error: the gate tested the estimator, not
+  the property.
+- Detection class: `instrument-protocol` (a gate whose assertion is stricter than its measurement).
+- Instrument: the gate's own `monotone_in_noise` block, which prints the violation's two rates and
+  values, and `crossing_95`'s fallback, which reports `best` when no crossing is localised.
+- Fix: EXP-048 - a new card that names EXP-047 - refines the grid below `0.0026`, pairs the standard
+  draws across rates, raises the sample count to `1,800` a point, and asserts monotonicity within two
+  binomial standard errors. EXP-047's card, script and report stay unedited and are retained as the
+  failed instrument.
+- Green run: `runs/exp048-price-job.json`.
+
 ## V-224 — CLOSED: a garbage hole pattern stranded one occupied cell at full scale
 
 - Symptom: the declared `1,728`-case v4 audit (`runs/corpus-v4-audit-r3.json`) returned

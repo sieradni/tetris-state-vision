@@ -135,3 +135,42 @@ def margins_to_board(margins):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PairedDrawTests(unittest.TestCase):
+    """EXP-048's paired design: the same standard draws, scaled to every rate."""
+
+    def setUp(self):
+        from exp048_exactness_price import paired_margins, standards_for
+        self.paired_margins = paired_margins
+        self.standards = standards_for("board|1.0", CELLS, 8)
+
+    def test_lower_rate_shrinks_the_noise_term_monotonically(self):
+        truth = stack_board()
+        known = [True]*CELLS
+        standards = self.standards[0]
+        previous = None
+        for rate in (0.15, 0.10, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001):
+            margins = self.paired_margins(truth, known, rate, 1.0, standards)
+            if previous is not None:
+                for cell in range(CELLS):
+                    if truth[cell]:
+                        self.assertGreaterEqual(margins[cell], previous[cell]-1e-12)
+                    else:
+                        self.assertLessEqual(margins[cell], previous[cell]+1e-12)
+            previous = margins
+
+    def test_the_paired_rate_is_the_measured_rate(self):
+        truth = stack_board()
+        known = [True]*CELLS
+        from exp048_exactness_price import standards_for
+        rate, trials = 0.05, 300
+        errors = 0
+        for draw in range(trials):
+            # Independent standard draws per trial: reusing a fixed pool would make the check's own
+            # samples dependent and its tolerance meaningless.
+            standards = standards_for(f"rate-check|{draw}", CELLS, 1)[0]
+            margins = self.paired_margins(truth, known, rate, 1.0, standards)
+            errors += sum(1 for cell in range(CELLS) if (margins[cell] > 0) != truth[cell])
+        observed = errors/(trials*CELLS)
+        self.assertLess(abs(observed-rate), 4*math.sqrt(rate*(1-rate)/(trials*CELLS)))
