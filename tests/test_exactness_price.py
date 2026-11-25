@@ -174,3 +174,33 @@ class PairedDrawTests(unittest.TestCase):
             errors += sum(1 for cell in range(CELLS) if (margins[cell] > 0) != truth[cell])
         observed = errors/(trials*CELLS)
         self.assertLess(abs(observed-rate), 4*math.sqrt(rate*(1-rate)/(trials*CELLS)))
+
+
+class CrossingSelectorTests(unittest.TestCase):
+    """V-281: the crossing is the LAST error still reaching the gate, never the first."""
+
+    def setUp(self):
+        from exp049_exactness_price import crossing
+        self.crossing = crossing
+
+    def test_the_crossing_is_the_last_passing_point_not_the_first(self):
+        block = self.crossing([(0.0001, 0.99), (0.0002, 0.96), (0.0003, 0.94)])
+        self.assertTrue(block["reaches"] and block["localised"])
+        self.assertGreater(block["per_cell_error"], 0.0002)
+        self.assertLess(block["per_cell_error"], 0.0003)
+
+    def test_a_curve_that_never_falls_through_is_unlocalised(self):
+        block = self.crossing([(0.0001, 0.99), (0.0002, 0.97)])
+        self.assertTrue(block["reaches"])
+        self.assertFalse(block["localised"])
+
+    def test_a_curve_that_never_reaches_reports_no_crossing(self):
+        block = self.crossing([(0.001, 0.90), (0.002, 0.80)])
+        self.assertFalse(block["reaches"])
+        self.assertIsNone(block["per_cell_error"])
+
+    def test_the_interpolation_is_monotone_in_the_target(self):
+        points = [(0.0001, 0.99), (0.0002, 0.96), (0.0003, 0.94)]
+        high = self.crossing(points, 0.98)["per_cell_error"]
+        low = self.crossing(points, 0.95)["per_cell_error"]
+        self.assertLess(high, low)

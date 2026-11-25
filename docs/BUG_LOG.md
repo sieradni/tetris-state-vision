@@ -35,6 +35,25 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
+## V-281 - CLOSED: EXP-048's crossing reported the grid's first point, not the crossing
+
+- Symptom: `runs/exp048-price.json` (`passed`, exit `0`, clean head `af67253`) reports every gate
+  green and a full 18-point curve, but its `crossings` block reads `0.0001` for both the `identity`
+  and `support` arms, and its verdict prose inherits that number.
+- Root cause: the selector returned the **first** grid point whose rate cleared the target. On a
+  decreasing curve that is the least informative point in the grid; the committed curve shows
+  `identity` falling through `0.95` between `0.00025` (`0.953333`) and `0.0005` (`0.901111`) and
+  `support` between `0.0005` (`0.972222`) and `0.001` (`0.946111`). The curve was right; the number
+  the card is named for was taken at the wrong end of it.
+- Detection class: `instrument-protocol` (a selector whose direction contradicts the quantity).
+- Instrument: EXP-049's `crossing_localised` gate, which requires a measured passing point and a
+  measured failing neighbour on both sides of every reported crossing, plus `tests/test_exactness_price.py`'s
+  `CrossingSelectorTests`.
+- Fix: EXP-049 - a new card naming EXP-048 - selects the last passing point, interpolates in log `e`,
+  refines the grid around both arms' crossings (`0.0002`-`0.001`) and adds a board-clustered
+  bootstrap interval. EXP-048's card, script and report stay unedited.
+- Green run: `runs/exp049-price-job.json`.
+
 ## V-280 - CLOSED: EXP-047's price list could not localise its own crossing
 
 - Symptom: `runs/exp047-price.json` (`failed`, class `instrument`, exit `1`, clean head `8bf1352`)

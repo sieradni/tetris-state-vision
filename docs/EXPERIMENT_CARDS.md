@@ -4577,3 +4577,41 @@ is the pre-registration and stays unedited.*
   **kill criterion** the numeric rule above; **cost** priced above; **learning-path check** it fixes
   the number every future reader card needs - the per-cell error at which the gate opens - which is
   the currency EXP-047's memo showed the programme had never priced.
+
+## EXP-049 - the crossing selected correctly: the per-cell error the gate needs, and what structure is worth
+
+- Trial: EXP-049, **replaces EXP-048** (V-281), which measured a clean curve but selected its
+  crossing at the grid's first point. Three changes, nothing else: the crossing is the **last**
+  per-cell error still reaching `0.95`, interpolated in log `e` between the last passing and first
+  failing measured point; the grid is refined around both arms' crossings (`0.0002, 0.0003, 0.0004,
+  0.0005, 0.0006, 0.00075, 0.0009, 0.001, 0.00125`); and each crossing carries a `400`-replicate
+  board-clustered bootstrap interval over the `15` held-out boards.
+- Unchanged and unedited: the decoders (`identity`, `support`, `prefix`), the noise model, the
+  population, the paired draws, the exactness rule and EXP-047's three-way verdict rule.
+  `scripts/exp047_exactness_price.py`, `scripts/exp048_exactness_price.py` and their reports stay
+  frozen as the failed instruments.
+- Decision rule (fixed now): the verdict rule above, applied to the width-`1.0` `support` crossing;
+  plus `crossing_localised` (every reported crossing must have a measured passing point and a
+  measured failing neighbour, so a grid-edge answer is refused rather than reported),
+  `identity_matches_the_product` (the unconstrained arm must reproduce `(1-e)^n` within `0.03` at
+  `0.0054`, which is what licenses EXACTNESS_ARITHMETIC's independence assumption),
+  `ceiling_agrees_with_the_record` (support at `0.0054` reproduces EXP-048's `0.745556` within
+  `0.03`) and `monotone_in_noise` within two binomial standard errors.
+- Prediction, registered before the run: the `identity` crossing lands at `0.00026` - the product's
+  own `0.026%` - and the `support` crossing at `0.0009`, a `3.5x` relaxation of the per-cell
+  requirement; verdict `support-short`. The floor invariant is worth `2.2x` in exact boards at the
+  information ceiling's `0.54%` error but only a few-fold in required per-cell accuracy, because the
+  gate lives in the regime where a single wrong cell kills a board and the floor rule cannot see it.
+- Cost: `<= 600` s wall, `1,024` MiB, `--threads 1`; `259,200` declared decodes
+  (`24` rates x `2` widths x `120` draws x `3` arms x `15` boards), counted and refused above budget.
+- Disk: `<= 4` MiB, one report JSON; no artifact and no snapshot.
+- Receipts: `runs/exp049-price-job.json`; report `runs/exp049-price.json`; aggregate
+  `docs/evidence/exp049-exactness-price/result.json`; replaced instruments `runs/exp047-price.json`,
+  `runs/exp048-price.json`.
+- Seven answers. **mechanism** maximum-likelihood decoding over a legal-constraint set against a
+  wrong-constraint control, with the crossing localised; **information** none added;
+  **generalization** the constraint is the game's rule, on held-out clients; **population** `15`
+  held-out boards with a clustered interval; **kill criterion** the numeric rule above; **cost**
+  priced above; **learning-path check** it converts the release gate into the one number a reader can
+  be held to - the per-cell error at which boards stop being exact - and prices what structure is
+  worth in that currency.
