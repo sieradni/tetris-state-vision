@@ -99,7 +99,7 @@ a board count.
 
 - Card: `docs/EXPERIMENT_CARDS.md`, `## EXP-049` (registered at `80e7f5c`, grid addendum at `24205d1`)
 - Instrument: `runs/exp049-price.json`, receipt `runs/exp049-price-r2-job.json` (clean head `24205d1`)
-- Replaced instruments, retained: `runs/exp047-price.json` (V-280), `runs/exp048-price.json` (V-281),
+- Replaced instruments, retained: `runs/exp047-price.json` (V-282), `runs/exp048-price.json` (V-283),
   `runs/exp049-price-job.json` (the failed first admission, grid omission)
 - Aggregate: `docs/evidence/exp049-exactness-price/result.json`
 

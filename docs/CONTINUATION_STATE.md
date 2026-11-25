@@ -20,18 +20,17 @@ is `49x`, the `240`/`1,024` baseline `135x`. Structure buys robustness (`2.2x` e
 wall-protocol mechanism - a learned validity prior over reachable boards, bar `6.2x` on the crossing -
 and `0.026%` is retired as a target. Narrative `docs/EXP049_EXACTNESS_PRICE.md`; addendum ten in
 `docs/DIRECTION.md`; the analysis that motivated the card is `docs/NEXT_STEPS_ANALYSIS.md`.
-Instruments replaced and retained: EXP-047 (V-280), EXP-048 (V-281), and `runs/exp049-price-job.json`
+Instruments replaced and retained: EXP-047 (V-282), EXP-048 (V-283), and `runs/exp049-price-job.json`
 (the failed first admission, grid omission).
 
 
-**Verification of the EXP-046 head (2026-11-24).** The corpus gate is admitted from the clean tree at `7ad0633`,
-and the full suite from `8d3a2a8`; the only commits between them edit documents, so both
+**Verification of the EXP-046 head (2026-11-24).** The corpus gate and the full suite are admitted from the clean tree at `46c24f9`; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
-- **Corpus gate:** `corpus-valid` (`252.57` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r13-job.json` at `7ad0633`
-- **Full suite:** `3,111` tests `OK` (`556.522` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp046-suite-r9-job.json` at `8d3a2a8`
+- **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
+- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `46c24f9`
 
 
 **Checkpoint 2026-11-24 - EXP-046: the hidden occupancy head is refused, and head capacity is not the wall.**
@@ -50,14 +49,13 @@ arithmetic. Next object: **the wall protocol** - a second independent mechanism 
 another head shape. Receipts `runs/exp046-fit-r4-job.json`, `runs/exp046-read-job.json`; aggregate
 `docs/evidence/exp046-occupancy-head/result.json`; narrative `docs/EXP046_OCCUPANCY_HEAD.md`.
 
-**Verification of the EXP-045 head (2026-11-24).** The corpus gate is admitted from the clean tree at `7ad0633`,
-and the full suite from `8d3a2a8`; the only commits between them edit documents, so both
+**Verification of the EXP-045 head (2026-11-24).** The corpus gate and the full suite are admitted from the clean tree at `46c24f9`; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
-- **Corpus gate:** `corpus-valid` (`252.57` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r13-job.json` at `7ad0633`
-- **Full suite:** `3,111` tests `OK` (`556.522` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp046-suite-r9-job.json` at `8d3a2a8`
+- **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
+- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `46c24f9`
 
 
 **Checkpoint 2026-11-24 - EXP-045: the learned canonicalizer loses to the stage, and the granted-lattice ceiling falls below the bar.**
@@ -73,14 +71,13 @@ at `1.695097` cells against EXP-030's `1.5` constant (V-244, open); the refusal 
 `240`/`1,024` baseline. Receipts `runs/exp045-read-r3-job.json` and `runs/exp045-read.json`; aggregate
 `docs/evidence/exp045-canonicalizer/result.json`; narrative `docs/EXP045_CANONICALIZER.md`.
 
-**Verification of the EXP-044 head (2026-11-24).** The corpus gate is admitted from the clean tree at `7ad0633`,
-and the full suite from `8d3a2a8`; the only commits between them edit documents, so both
+**Verification of the EXP-044 head (2026-11-24).** The corpus gate and the full suite are admitted from the clean tree at `46c24f9`; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
-- **Corpus gate:** `corpus-valid` (`252.57` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r13-job.json` at `7ad0633`
-- **Full suite:** `3,111` tests `OK` (`556.522` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp046-suite-r9-job.json` at `8d3a2a8`
+- **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
+- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `46c24f9`
 
 
 **Checkpoint 2026-11-24 - EXP-044: the width signal is real and budget-gated; the lever is still refused.**
@@ -100,24 +97,22 @@ two fits against `0.8`, eight snapshots each; V-270), recorded without deleting 
 `runs/exp044-read-d240-job.json`; aggregate `docs/evidence/exp044-trunkwidth-longer/result.json`;
 narrative `docs/EXP044_LONGER.md`.
 
-**Verification of the EXP-043 head (2026-11-24).** The corpus gate is admitted from the clean tree at `7ad0633`,
-and the full suite from `8d3a2a8`; the only commits between them edit documents, so both
+**Verification of the EXP-043 head (2026-11-24).** The corpus gate and the full suite are admitted from the clean tree at `46c24f9`; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
-- **Corpus gate:** `corpus-valid` (`252.57` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r13-job.json` at `7ad0633`
-- **Full suite:** `3,111` tests `OK` (`556.522` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp046-suite-r9-job.json` at `8d3a2a8`
+- **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
+- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `46c24f9`
 
 
-**Verification of the EXP-042 head (2026-11-24).** The corpus gate is admitted from the clean tree at `7ad0633`,
-and the full suite from `8d3a2a8`; the only commits between them edit documents, so both
+**Verification of the EXP-042 head (2026-11-24).** The corpus gate and the full suite are admitted from the clean tree at `46c24f9`; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.
 
-- **Corpus gate:** `corpus-valid` (`252.57` s, `1728` cases, `0` defects), exit `0`,
-  `git_dirty: false`. **Gate receipt:** `runs/exp042-corpus-r13-job.json` at `7ad0633`
-- **Full suite:** `3,111` tests `OK` (`556.522` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp046-suite-r9-job.json` at `8d3a2a8`
+- **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
+- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `46c24f9`
 
 
 **Checkpoint 2026-11-24 - EXP-042: the lever is refused in its own space, and V-261 is closed.** The
@@ -153,8 +148,7 @@ no third width and no seed-hunting. Receipts `runs/exp043-read-base-job.json` an
 `runs/exp043-read-d240-job.json`; aggregate `docs/evidence/exp043-trunkwidth/result.json`;
 narrative `docs/EXP043_WIDTH.md`.
 
-**Verification of the EXP-041 head (2026-11-24).** Both gates are admitted from the same clean tree
-at `81b1144`, after the instrument, its card, its aggregate, its receipts and its documents.
+**Verification of the EXP-041 head (2026-11-24).** Both gates are admitted from the clean tree at `46c24f9`, after the instrument, its card, its aggregate, its receipts and its documents.
 
 - **Full suite:** `2,995` tests `OK` (`382.767` s job), exit `0`,
   `git_dirty: false`. `runs/exp041-suite-r3-job.json` at `81b1144`

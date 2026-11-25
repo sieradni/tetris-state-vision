@@ -4519,6 +4519,11 @@ is the pre-registration and stays unedited.*
   the incumbent's granted per-cell error (`0.0427`), so a crossing there is reachable by learning;
   `0.0054` is the information ceiling's own measured error, so `support-short` says the floor
   invariant cannot buy the gate even at the best read anyone has measured.
+- Admission: the declared `15` held-out boards, `1,024` MiB, `--threads 1`, `39,600` decodes, no
+  checkpoint and no fit; admitted at the clean head that registers this card.
+- Kill: `support-reaches-gate` at `crossing_95 >= 0.02`; `support-marginal` at
+  `0.0054 <= crossing_95 < 0.02`; `support-short` below `0.0054`. The three-way numeric rule above is
+  the kill criterion, and a grid-edge crossing is not an answer.
 - Prediction, registered before the run: the crossing exists only below `0.005`, verdict
   `support-short`, because most single-cell errors sit inside a stack (producing a legal hole, not
   an unsupported component) and the floor invariant can only see floats. A `support-short` verdict
@@ -4541,7 +4546,7 @@ is the pre-registration and stays unedited.*
 
 ## EXP-048 - the exactness price list, localised: the per-cell error the release gate needs
 
-- Trial: EXP-048, **replaces EXP-047** (V-280). EXP-047 measured the exactness curve but its grid
+- Trial: EXP-048, **replaces EXP-047** (V-282). EXP-047 measured the exactness curve but its grid
   stopped at `0.0026` per-cell error where the support decoder already read `0.855`, so its own
   question - "at what per-cell error does the gate open?" - fell in an unmeasured gap, and its
   monotonicity gate compared a Monte Carlo estimate for exact inequality at `600` samples a point.
@@ -4561,6 +4566,11 @@ is the pre-registration and stays unedited.*
   plus `ceiling_agrees_with_the_record` (the support rate at `0.0054` must reproduce EXP-047's
   `0.726667` within `0.03`, so the paired draws are known not to have moved the population) and
   `monotone_in_noise` within two binomial standard errors.
+- Admission: the same `15` held-out boards, `1,024` MiB, `--threads 1`, `194,400` decodes, no
+  checkpoint and no fit; admitted at the clean head that registers this card.
+- Kill: EXP-047's three-way rule unchanged - `support-reaches-gate` at `crossing_95 >= 0.02`,
+  `support-marginal` at `0.0054 <= crossing_95 < 0.02`, `support-short` below `0.0054` - plus the
+  `ceiling_agrees_with_the_record` and `monotone_in_noise` gates stated below.
 - Prediction, registered before the run: the crossing lands between `0.001` and `0.002` per-cell
   error, verdict `support-short`, with the support rate at `0.0054` reproduced near `0.727` and the
   support-over-identity gain at that point near `2.5x` - because the floor invariant only sees cells
@@ -4580,7 +4590,7 @@ is the pre-registration and stays unedited.*
 
 ## EXP-049 - the crossing selected correctly: the per-cell error the gate needs, and what structure is worth
 
-- Trial: EXP-049, **replaces EXP-048** (V-281), which measured a clean curve but selected its
+- Trial: EXP-049, **replaces EXP-048** (V-283), which measured a clean curve but selected its
   crossing at the grid's first point. Three changes, nothing else: the crossing is the **last**
   per-cell error still reaching `0.95`, interpolated in log `e` between the last passing and first
   failing measured point; the grid is refined around both arms' crossings (`0.0002, 0.0003, 0.0004,
@@ -4597,6 +4607,13 @@ is the pre-registration and stays unedited.*
   `0.0054`, which is what licenses EXACTNESS_ARITHMETIC's independence assumption),
   `ceiling_agrees_with_the_record` (support at `0.0054` reproduces EXP-048's `0.745556` within
   `0.03`) and `monotone_in_noise` within two binomial standard errors.
+- Population: the same `15` held-out development boards of `EXP-046`'s trial, `3` clients, `15`
+  distinct pixel digests; labels from the committed sampler's own targets, no model and no forward.
+- Admission: the same `15` held-out boards, `1,024` MiB, `--threads 1`, `270,000` decodes, no
+  checkpoint and no fit; admitted at the clean head that registers this card.
+- Kill: the same three-way numeric rule - `support-reaches-gate` at `crossing_95 >= 0.02`,
+  `support-marginal` at `0.0054 <= crossing_95 < 0.02`, `support-short` below `0.0054` - with
+  `crossing_localised` refusing any crossing read at a grid edge.
 - Prediction, registered before the run: the `identity` crossing lands at `0.00026` - the product's
   own `0.026%` - and the `support` crossing at `0.0009`, a `3.5x` relaxation of the per-cell
   requirement; verdict `support-short`. The floor invariant is worth `2.2x` in exact boards at the

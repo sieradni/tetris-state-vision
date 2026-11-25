@@ -35,7 +35,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
-## V-281 - CLOSED: EXP-048's crossing reported the grid's first point, not the crossing
+## V-283 - CLOSED: EXP-048's crossing reported the grid's first point, not the crossing
 
 - Symptom: `runs/exp048-price.json` (`passed`, exit `0`, clean head `af67253`) reports every gate
   green and a full 18-point curve, but its `crossings` block reads `0.0001` for both the `identity`
@@ -54,7 +54,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   bootstrap interval. EXP-048's card, script and report stay unedited.
 - Green run: `runs/exp049-price-r2-job.json` (`passed`, exit `0`, clean head `24205d1`).
 
-## V-280 - CLOSED: EXP-047's price list could not localise its own crossing
+## V-282 - CLOSED: EXP-047's price list could not localise its own crossing
 
 - Symptom: `runs/exp047-price.json` (`failed`, class `instrument`, exit `1`, clean head `8bf1352`)
   measured the exactness curve correctly but reported `crossing_95.reaches_gate: false` with a best
@@ -67,6 +67,9 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   while an `8%` rate step carries about `1.8%` of sampling error: the gate tested the estimator, not
   the property.
 - Detection class: `instrument-protocol` (a gate whose assertion is stricter than its measurement).
+- Numbering: reissued as V-282 because the id it was first written under is already an OPEN
+  entry (the EXP-046 cost addendum). The instrument's own docstrings still carry the id they
+  were authored with, since a frozen execution source is not re-edited for prose.
 - Instrument: the gate's own `monotone_in_noise` block, which prints the violation's two rates and
   values, and `crossing_95`'s fallback, which reports `best` when no crossing is localised.
 - Fix: EXP-048 - a new card that names EXP-047 - refines the grid below `0.0026`, pairs the standard
