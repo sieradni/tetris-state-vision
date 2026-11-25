@@ -23,7 +23,7 @@ CONTROL_READ = ROOT/"runs"/"exp044-read-d240.json"
 CONTROL_JOB = ROOT/"runs"/"exp044-read-d240-job.json"
 LEVER_READ = ROOT/"runs"/"exp046-read.json"
 LEVER_JOB = ROOT/"runs"/"exp046-read-job.json"
-FIT_JOB = ROOT/"runs"/"exp046-fit-job.json"
+FIT_JOB = ROOT/"runs"/"exp046-fit-r4-job.json"
 
 sys.path[:0] = [str(ROOT/"scripts"), str(ROOT/"src"), str(ROOT/"src"/"tetris_vision")]
 import reader_trial_read as read  # noqa: E402
@@ -96,7 +96,8 @@ def next_object(decision, delta, per_cell):
 def build():
     control = json.loads(CONTROL_READ.read_text(encoding="utf-8"))
     lever = json.loads(LEVER_READ.read_text(encoding="utf-8"))
-    control_rows = control["per_board"]["stage"]
+    control_rows = [{"case": row["case"], "client": row["client"], "f1": row["identity_f1"],
+                     "exact": row["identity_exact"]} for row in control["boards"]]
     lever_rows = lever["per_board"]["stage"]
     boards, unpaired = pair(control_rows, lever_rows)
     identity = lever["stage_geometry"]["f1_at_zero"]

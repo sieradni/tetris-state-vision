@@ -47,5 +47,50 @@ class NextObjectTests(unittest.TestCase):
         self.assertLess(0.79, bar)
 
 
+class CommittedResultTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import json
+        cls.body = json.loads((ROOT/"docs"/"evidence"/"exp046-occupancy-head"/"result.json")
+                              .read_text(encoding="utf-8"))
+
+    def test_the_pair_is_the_two_committed_reads(self):
+        paired = self.body["paired"]
+        self.assertAlmostEqual(paired["control_f1"], 0.756720, places=6)
+        self.assertAlmostEqual(paired["lever_f1"], 0.667463, places=6)
+        self.assertAlmostEqual(paired["delta_f1"], -0.089257, places=6)
+        self.assertEqual(paired["boards"], 15)
+        self.assertEqual(paired["boards_with_positive_delta"], 2)
+        self.assertEqual(paired["unpaired"], [])
+        self.assertTrue(paired["paired_initialization"]["passed"])
+        self.assertEqual(paired["paired_initialization"]["differing"], [])
+
+    def test_the_rule_refuses_the_hidden_head_and_the_linear_head_keeps_rank(self):
+        decision = self.body["decision"]
+        self.assertFalse(decision["accepted"])
+        self.assertEqual(decision["verdict"], "refused")
+        self.assertEqual(decision["preference"], "control-over-head")
+        self.assertTrue(self.body["decision"]["gates_green"])
+        self.assertAlmostEqual(self.body["paired"]["delta_f1"],
+                               self.body["paired"]["lever_f1"]-self.body["paired"]["control_f1"],
+                               places=6)
+
+    def test_the_prediction_is_recorded_as_missed_on_four_clauses(self):
+        outcome = self.body["card_outcome"]
+        self.assertFalse(outcome["prediction_held"])
+        missed = " ".join(outcome["missed_clauses"])
+        for phrase in ("head 0.667463", "delta -0.089257", "positive boards", "preference"):
+            self.assertIn(phrase, missed)
+
+    def test_the_hidden_head_is_worse_at_every_lattice(self):
+        self.assertAlmostEqual(self.body["oracle"]["f1"], 0.683636, places=6)
+        self.assertLess(self.body["oracle"]["f1"], 0.756720)
+        self.assertAlmostEqual(self.body["arithmetic"]["stage"]["per_cell_error"], 0.185667,
+                               places=6)
+
+    def test_the_next_object_is_the_declared_wall_branch(self):
+        self.assertIn("wall protocol", self.body["next_object"]["object"])
+
+
 if __name__ == "__main__":
     unittest.main()

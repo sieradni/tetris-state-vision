@@ -1,0 +1,294 @@
+{
+ "aggregate": "exp046-occupancy-head",
+ "answer": "refused: the hidden head reads 0.667463 at the 0.0 crossing against the published head's 0.75672, a paired delta of -0.089257 (2 of 15 boards positive), so the rule calls the pair `control-over-head`; against the replacement bar 0.862637 it is -0.195174 and against the claim bar 0.867703 it is -0.200240. The granted-lattice read is 0.683636, a geometry ceiling and never a decision.",
+ "arithmetic": {
+  "oracle": {
+   "cases": 15,
+   "exact_boards": 0,
+   "labelled_cells_per_board": 200.0,
+   "per_cell_error": 0.174
+  },
+  "own": {
+   "cases": 15,
+   "exact_boards": 0,
+   "labelled_cells_per_board": 200.0,
+   "per_cell_error": 0.217333
+  },
+  "stage": {
+   "cases": 15,
+   "exact_boards": 0,
+   "labelled_cells_per_board": 200.0,
+   "per_cell_error": 0.185667
+  }
+ },
+ "arms": {
+  "control": {
+   "condition": "published-linear",
+   "elapsed_seconds": 61.851,
+   "exact_boards": 0,
+   "f1": 0.75672,
+   "read": "runs/exp044-read-d240.json",
+   "receipt": "runs/exp044-read-d240-job.json"
+  },
+  "lever": {
+   "condition": "hidden-64",
+   "elapsed_seconds": 35.743,
+   "exact_boards": 0,
+   "f1": 0.667463,
+   "read": "runs/exp046-read.json",
+   "receipt": "runs/exp046-read-job.json"
+  }
+ },
+ "boards": {
+  "dev-6912-v0": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.813953,
+   "delta": -0.074823,
+   "lever_exact": false,
+   "lever_f1": 0.73913
+  },
+  "dev-6912-v1": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.598131,
+   "delta": -0.11491,
+   "lever_exact": false,
+   "lever_f1": 0.483221
+  },
+  "dev-6912-v2": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.784,
+   "delta": -0.094811,
+   "lever_exact": false,
+   "lever_f1": 0.689189
+  },
+  "dev-6913-v0": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.857143,
+   "delta": -0.203297,
+   "lever_exact": false,
+   "lever_f1": 0.653846
+  },
+  "dev-6913-v1": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.60241,
+   "delta": -0.040612,
+   "lever_exact": false,
+   "lever_f1": 0.561798
+  },
+  "dev-6914-v0": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.675325,
+   "delta": -0.185129,
+   "lever_exact": false,
+   "lever_f1": 0.490196
+  },
+  "dev-6914-v2": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.803571,
+   "delta": -0.136904,
+   "lever_exact": false,
+   "lever_f1": 0.666667
+  },
+  "dev-6915-v1": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.571429,
+   "delta": 0.124223,
+   "lever_exact": false,
+   "lever_f1": 0.695652
+  },
+  "dev-6915-v2": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.777778,
+   "delta": -0.059829,
+   "lever_exact": false,
+   "lever_f1": 0.717949
+  },
+  "dev-6916-v0": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.791209,
+   "delta": -0.14256,
+   "lever_exact": false,
+   "lever_f1": 0.648649
+  },
+  "dev-6916-v1": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.817204,
+   "delta": 0.034281,
+   "lever_exact": false,
+   "lever_f1": 0.851485
+  },
+  "dev-6916-v2": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.792079,
+   "delta": -0.130208,
+   "lever_exact": false,
+   "lever_f1": 0.661871
+  },
+  "dev-6917-v0": {
+   "client": "mobile_light_v4",
+   "control_exact": false,
+   "control_f1": 0.88,
+   "delta": -0.037895,
+   "lever_exact": false,
+   "lever_f1": 0.842105
+  },
+  "dev-6917-v1": {
+   "client": "console_tv_v4",
+   "control_exact": false,
+   "control_f1": 0.634146,
+   "delta": -0.031736,
+   "lever_exact": false,
+   "lever_f1": 0.60241
+  },
+  "dev-6918-v2": {
+   "client": "mobile_dark_v4",
+   "control_exact": false,
+   "control_f1": 0.82963,
+   "delta": -0.067725,
+   "lever_exact": false,
+   "lever_f1": 0.761905
+  }
+ },
+ "card_outcome": {
+  "measured": {
+   "delta": -0.089257,
+   "head_f1": 0.667463,
+   "positive_boards": 2,
+   "preference": "control-over-head",
+   "verdict": "refused"
+  },
+  "missed_clauses": [
+   "head 0.667463 outside [0.76, 0.82]",
+   "delta -0.089257 outside [0.0, 0.06]",
+   "2 positive boards, predicted at least 8",
+   "preference control-over-head is not the predicted head-over-control"
+  ],
+  "predicted": {
+   "delta": [
+    0.0,
+    0.06
+   ],
+   "positive_boards_min": 8,
+   "preference": "head-over-control",
+   "range": [
+    0.76,
+    0.82
+   ],
+   "verdict": "refused"
+  },
+  "prediction_held": false
+ },
+ "conditions": {
+  "control": "published Linear(dim, 1)",
+  "lever": "Linear(dim, 64)-GELU-Linear(64, 1)"
+ },
+ "decision": {
+  "accepted": false,
+  "gates_green": true,
+  "preference": "control-over-head",
+  "rule": "the head is claimed at or above 0.867703 and replaces the linear head at or above 0.862637, else refused; the head is preferred over the control iff its paired delta is at or above 0.02, the control iff at or below -0.02",
+  "verdict": "refused"
+ },
+ "gates": {
+  "corpus_valid": {
+   "detail": "the read scores only through the admitted v4m sampler; the close re-issues the corpus gate at this head and cites its receipt",
+   "passed": true
+  },
+  "label_integrity": {
+   "detail": "0 boards excluded",
+   "passed": true
+  },
+  "paired_initialization": {
+   "detail": "269 shared tensors, 0 differ",
+   "differing": [],
+   "passed": true,
+   "tensors": 269
+  },
+  "population_identity": {
+   "detail": "15 held-out boards over ['console_tv_v4', 'mobile_dark_v4', 'mobile_light_v4']",
+   "passed": true
+  },
+  "run_complete": {
+   "detail": "source status complete at 1024 steps",
+   "passed": true
+  },
+  "source_identity": {
+   "detail": "architecture TetrisStateNet-M3-W48x96x192x256-D240-H64 (expected TetrisStateNet-M3-W48x96x192x256-D240-H64), head_hidden 64, trunk 240, steps 1024, status complete",
+   "passed": true
+  },
+  "stage_sane": {
+   "detail": "stage mean displacement 1.695097 cells, collapse guard 5.0 (V-244: the wrong-convention control measures 9.574522); this is a sanity bound, not a quality bar",
+   "passed": true
+  }
+ },
+ "head_hidden": 64,
+ "limitations": [
+  "Synthetic generators only: a head delta is label integrity on generated clients, not real-screenshot accuracy.",
+  "One checkpoint pair, one seed, one raster per board. The pair shares every non-head initial tensor (the paired-initialization gate proves it), so the contrast is the head and its own optimisation path.",
+  "The control read is a different run of the same declared budget; a difference is the head plus its optimisation, not head capacity in isolation.",
+  "The replacement bar is the old head's label-chosen bound at its own lattice; the sweep of the new head is reported for mechanism only and never as the read.",
+  "The oracle arm is a geometry ceiling for this head and never decides the card."
+ ],
+ "next_object": {
+  "object": "the wall protocol: a second independent mechanism or a declared capacity bound",
+  "reason": "the hidden layer moved the read -0.089257, so more of the same head capacity is not admitted without a new mechanism (DIRECTION section 5)",
+  "requires": "two independent mechanisms with a measured cause before any further head arm"
+ },
+ "oracle": {
+  "delta_over_control": -0.073084,
+  "delta_over_lever": 0.016173,
+  "f1": 0.683636,
+  "note": "the granted lattice is a geometry ceiling for this head, never a decision"
+ },
+ "paired": {
+  "boards": 15,
+  "boards_with_positive_delta": 2,
+  "control_f1": 0.75672,
+  "delta_f1": -0.089257,
+  "floor": 0.02,
+  "lever_f1": 0.667463,
+  "paired_initialization": {
+   "detail": "269 shared tensors, 0 differ",
+   "differing": [],
+   "passed": true,
+   "tensors": 269
+  },
+  "preference": "control-over-head",
+  "unpaired": []
+ },
+ "populations": {
+  "fit": 36,
+  "heldout": 15
+ },
+ "question": "at the measured 240/1,024 baseline and the deterministic stage's lattice, does a 64-unit hidden occupancy head read at or above 0.862637 on the fifteen held-out boards?",
+ "receipts": {
+  "control_read": "runs/exp044-read-d240-job.json",
+  "fit": "runs/exp046-fit-r4-job.json",
+  "lever_read": "runs/exp046-read-job.json"
+ },
+ "reference": {
+  "control_f1": 0.75672,
+  "head_hidden": 0,
+  "read": "runs/exp044-read-d240.json",
+  "run": "runs/exp044-d240-fit"
+ },
+ "seed": 20261026,
+ "space": "v4b",
+ "steps": 1024,
+ "trial": "EXP-046",
+ "trunk_dimension": 240,
+ "variable": "occupancy_head",
+ "verification": {}
+}

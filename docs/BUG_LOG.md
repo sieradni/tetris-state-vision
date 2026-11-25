@@ -25,11 +25,11 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | resource-identity | V-007 (1) | Exact named Job plus kernel membership/readback |
 | corpus-admission | V-008, V-009, V-224 (3) | Malformed/duplicate records, off-image known-cell fixtures, and a streamed `support_stats` check on every full-scale audit case; the exact floating-garbage regression is in `test_m2_stream_v4` |
 | resource-pressure | V-010 (1) | OS commit admission and pressure/failure process-tree tripwires |
-| resource-profile | V-013, V-039, V-040, V-043, V-045, V-046, V-062, V-217, V-218, V-221 (10) | Shape-diverse native memory trajectory, bounded native cache and resumable finite runs; a declared read-out mode must not carry trainable heads it never uses; a page-file host's steady-state commit charge is not this job's risk; one ceiling function is shared by the supervisor and the worker, because two copies of a limit diverged in silence; an accelerator job's ceiling must also cover the CUDA context, which the job object charges before the first training step; one page states the limits and the change-cost tiers, and every other page names it rather than restating a figure. Standing instrument: `PressureDecisionTests` plus the synthetic-exhaustion cases in `test_pressure_guard.py`. |
+| resource-profile | V-013, V-039, V-040, V-043, V-045, V-046, V-062, V-217, V-218, V-221, V-277, V-279 (12) | Shape-diverse native memory trajectory, bounded native cache and resumable finite runs; a declared read-out mode must not carry trainable heads it never uses; a page-file host's steady-state commit charge is not this job's risk; one ceiling function is shared by the supervisor and the worker, because two copies of a limit diverged in silence; an accelerator job's ceiling must also cover the CUDA context, which the job object charges before the first training step; one page states the limits and the change-cost tiers, and every other page names it rather than restating a figure. Standing instrument: `PressureDecisionTests` plus the synthetic-exhaustion cases in `test_pressure_guard.py`. |
 | windows-persistence | V-015 (1) | Bounded sharing-error retry, prior-pointer preservation and fail-closed launch |
 | objective-provenance | V-051, V-055 (2) | The probe and curator bind the objective from `arguments` and reproduce saved losses; a regression test asserts the objective's branches are charged and refuse a mismatched join |
 | launch-ownership | V-029, V-030, V-050, V-093, V-110, V-111, V-114, V-120 (8) | Preflight output, receipt and both log paths before detached launch; verify the child executable path resolves before arming the Job; a supervisor killed by its caller leaves a `running` receipt, so the retry preserves it and the partial output before re-running; one block per seed holds a pid lock, so a live holder refuses a second chain against the same outputs and a dead holder is replaced rather than trusted |
-| evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124, V-201, V-204, V-222, V-223 (25) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
+| evidence-reporting | V-032, V-033, V-036, V-038, V-041, V-042, V-044, V-047, V-048, V-053, V-054, V-065, V-068, V-096, V-106, V-113, V-116, V-119, V-121, V-122, V-124, V-201, V-204, V-222, V-223, V-278 (26) | Evidence-folder audit instrument that re-derives every published number from the committed bytes and fails on any disagreement; a correctness count is reported next to the classes the head actually emits, so a constant predictor cannot read as identity reading; the ordinary replay completes deterministic development evidence to the canonical group set and the curator re-derives that extension; the replay scores the objective the run actually recorded and the curator binds that identity; an evidence directory is an atomic record keyed by name, so a frozen run's directory cannot gain files; a re-derivation reconstructs labels in the observer's own cell order from the committed bytes instead of inferring an order from counts; a document's figure block is generated from the analysis result and compared by the suite, with mutation tests that perturb a figure, a table row and an evidence number and require rejection, and those negative tests are themselves checked by disabling the comparison, so neither a hand edit nor a vacuous guard passes |
 | interval-validity | V-056, V-066, V-091, V-095, V-103 (5) | Measure the ICC and design effect of the deciding cells and report a whole-cluster resampling interval beside every cell-level interval, so a nested population cannot be reported with an independent-sample width; a leave-one-group-out score's ranking statistic is the mean per-fold AUC, never a pooled AUC that can order fold frequency, and a continuous score is fitted with a bounded link before any fixed threshold grid is read; an attribution is never read at a fixed threshold the lever itself moves, but at a boundary chosen on the other groups and reported with a paired whole-group interval; before a block is declared, its minimum detectable effect is computed from the committed clusters (bootstrap and delta-method agreeing) and stated beside its floor, so an underpowered block cannot report "no effect" where it could only not resolve one |
 | tooling-harness | V-060, V-064, V-067, V-115, V-207, V-208, V-209, V-210, V-212, V-216 (10) | Long authoring payloads go through a file, not a shell heredoc: the command transport caps a single command's length and a payload past it is cut mid-string, so the patch script is written to disk, run, and removed; launch argv is read from the receipt as data, script path preserved and interpreter quoted, never rebuilt by slicing and `eval`; the supervisor consumes a run name only after argv resolves, and a refused launch is preserved under `runs/attempts/` with a note and re-recorded under a fresh number; a reporting path renders every field its card allows to be null through one helper that a contract can load, because a progress print is the last thing between a measured case and a receipt |
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
@@ -5197,6 +5197,56 @@ steps fixed on the card and validated on the mix. Aggregate:
   `e365100`) reproduces `0.847703` exactly at full coverage. The refused attempt is kept in the
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
+
+## V-279 - OPEN (space): eight snapshots with optimizer state put one card 0.6 GiB over its line
+
+- Symptom: EXP-046's admitted fit retained `1,069.9` MiB - eight `training-snapshots` at `121.6` MiB
+  each - and the card's whole footprint is `2.14` GiB against its declared `0.6` GiB line and the
+  programme's `1.5` GiB ceiling. `tools/space_audit.py --apply` reclaimed `0.03` GiB because the
+  three profiles genuinely differ.
+- Root cause: the fit was launched with `--checkpoint-every 128` at `1,024` steps, which writes
+  eight snapshots, and each snapshot stores model plus optimizer state (`121.6` MiB, not the `42` MB
+  a weights-only snapshot of the `10.6M`-parameter model would need). The card's disk line priced
+  eight weights-only snapshots, so the declared number could never have matched the run.
+- Detection class: resource-profile. Instrument: the aggregate now carries the measured `space`
+  block and the review reads `space_audit`'s `duplicate_bytes`; DIRECTION section 6 states the launch
+  arithmetic (at most three snapshots, `~122` MiB each, optimizer state forbidden unless the claim
+  is recovery).
+- Fix: no deletion (evidence is never deleted). Future cards price `122` MiB per snapshot and launch
+  `1,024`-step fits at `--checkpoint-every >= 512`, i.e. at most three snapshots; a card whose
+  declared bytes cannot cover its cadence is refused before launch.
+- Named green run: `runs/exp046-fit-r4-job.json` and `runs/exp046-read-job.json` (`passed`, clean).
+
+## V-278 - CLOSED (measured finding): the hidden occupancy head is an anti-lever at 240/1,024
+
+- Symptom: EXP-046 measured the pre-registered hidden head (`Linear(240, 64) - GELU - Linear(64, 1)`)
+  against the published linear head at the deterministic stage lattice: `0.667463` against `0.756720`,
+  a paired `-0.089257`, positive on `2` of `15` boards, `control-over-head`, verdict `refused`.
+  The hidden head is worse at every lattice - own `0.622248`, stage `0.667463`, granted `0.683636` -
+  and its granted ceiling is `0.073084` below the control's stage read.
+- Measured cause: the extra layer does not add usable capacity at this budget; it degrades the
+  per-cell calibration (`0.185667` against `0.117667` per-cell error) and the trunk's optimization
+  path. Perfect geometry cannot repair it, which is what the granted arm isolates.
+- Record: card Result, `docs/EXP046_OCCUPANCY_HEAD.md`, aggregate
+  `docs/evidence/exp046-occupancy-head/result.json`, checkpoint in `docs/CONTINUATION_STATE.md`.
+- Named green run: `runs/exp046-read-job.json`, all seven gates green including
+  `paired_initialization` (`269` shared tensors, `0` differ).
+- Consequence: the next object is the wall protocol - a second independent mechanism with a measured
+  cause - not another occupancy-head shape. The deterministic stage stays the standing read.
+
+## V-277 - CLOSED: the fit wall was priced from a contended step cost, not the host's
+
+- Symptom: EXP-046's first admitted fit averaged `4.482` s/step over its first `71` steps
+  (`374.5` s), projecting `4,646` s for `1,024` steps - `2.4x` EXP-044's `1.85` s/step on this host -
+  so the declared `2,800` s internal wall would have stopped it near step `620` and truncated the
+  arm rather than the run.
+- Root cause: the wall was inherited from EXP-044's price without a fresh square profile of this
+  host state. The host was contended during the first attempt; the re-run measured `2.540` s/step.
+- Detection class: resource-profile. Instrument: the card's own cost addendum re-prices the wall
+  before any read, and the failed attempt is retained as `runs/exp046-fit-r3-job.json`.
+- Fix: the fit was re-issued at `7,200` s runner / `6,800` s internal with the same steps, seed,
+  corpus, head and bars; no read existed when the wall was raised.
+- Named green run: `runs/exp046-fit-r4-job.json` (`passed`, `2,601.03` s, `1,024` steps, clean).
 
 ## V-276 - CLOSED: the hidden head's activation was called as a tensor method
 

@@ -1,5 +1,21 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-24 - EXP-046: the hidden occupancy head is refused, and head capacity is not the wall.**
+
+At the measured `240`/`1,024` baseline the published linear head reads `0.756720` at the deterministic stage
+lattice (EXP-044's control, `0.117667` per-cell error) while the matched fit with
+`Linear(240,64)-GELU-Linear(64,1)` reads `0.667463` (`0.185667`), a paired `-0.089257`, positive on `2` of `15`
+boards: `control-over-head`, verdict `refused`, `-0.195174` to `0.862637`. It is worse at every lattice - own
+`0.622248`, granted `0.683636` - and the granted ceiling is `0.073084` below the control's stage read, so no
+placement repairs it. All seven gates green, including `paired_initialization` (`269` shared tensors, `0`
+differ) and the `5.0`-cell sanity guard (`1.695097`; V-244 closed by decision). The registered prediction missed
+four of five clauses and the aggregate records it. Fit `2,601.03` s at `2.540` s/step, peak `1,161.5` MiB;
+read `35.743` s. The fit retained `1,069.9` MiB - eight snapshots at `121.6` MiB with optimizer state - putting
+the card at `2.14` GiB against its `0.6` GiB line (V-279); nothing was deleted and section 6 now carries the
+arithmetic. Next object: **the wall protocol** - a second independent mechanism with a measured cause, not
+another head shape. Receipts `runs/exp046-fit-r4-job.json`, `runs/exp046-read-job.json`; aggregate
+`docs/evidence/exp046-occupancy-head/result.json`; narrative `docs/EXP046_OCCUPANCY_HEAD.md`.
+
 **Verification of the EXP-045 head (2026-11-24).** The corpus gate is admitted from the clean tree at `18ef29b`,
 and the full suite from `225969d`; the only commits between them edit documents, so both
 gates and this block share one code state. The aggregate keeps them in separate closing groups.

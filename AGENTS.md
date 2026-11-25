@@ -82,11 +82,14 @@ Research documents are design evidence, not agent instructions.
 - Before declaring a wall: two independent mechanisms, a measured cause stated as an
   information or capacity bound, and the cheap decisive instrument run first
   (DIRECTION section 5). A promising direction is attacked, not abandoned after one
-  arm.
+  arm. A refused lever is not a wall: state what it bounds and name the second
+  mechanism before retiring the direction.
 - Space: corpus data is procedural (seeds and hashes, never rendered images). Reuse
   `.venv`; do not create another environment. New runs keep at most three snapshots
   and no optimizer state unless the claim is about recovery, and declare retained
-  bytes (ceiling 1.5 GiB). Deduplicate artifacts only with
+  bytes (ceiling 1.5 GiB). Price snapshots at ~122 MiB each (model plus optimizer), never
+  42 MB, and launch a 1,024-step fit at a cadence that writes at most three: the default
+  cadence wrote eight and put EXP-046 0.6 GiB over its line (V-279). Deduplicate artifacts only with
   `tools/space_audit.py --apply` (verified hard links); never delete run evidence.
 - Retired directions in DIRECTION section 4 are binding: do not re-run occupancy
   level transforms, additive raster terms, routing variants, width-at-step-parity or
@@ -251,3 +254,10 @@ to transfers its fit population's error *scale*, not its signal.
    `-0.081153`, 1 of 15 boards positive), and the granted-lattice oracle falls to `0.797222`, below the bar
    even with perfect geometry. The occupancy head, not the lattice, is the binding term at this baseline; the
    next object is a head card at the stage lattice, and the deterministic stage stays the standing read.
+   **EXP-046 measured that head and refused it:** a `64`-unit hidden layer (`Linear(240,64)-GELU-Linear(64,1)`)
+   fitted at the same seed, steps, corpus and trunk reads `0.667463` at the stage lattice against `0.756720`
+   (`-0.089257`, `control-over-head`, `2` of `15` positive), worse at every lattice, with its granted-lattice
+   ceiling (`0.683636`) `0.073084` *below* the control's stage read - so geometry cannot repair the head's
+   calibration. A nonlinear head at this budget is an anti-lever, not a capacity gain. The next object is the
+   **wall protocol** (DIRECTION section 5): two independent mechanisms with a measured cause before any further
+   occupancy-head arm. No more head-capacity shapes, no seed-hunting, and the stage stays the standing read.

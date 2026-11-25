@@ -4450,3 +4450,30 @@ is the pre-registration and stays unedited.*
   bars; the failed attempt is retained as history. No read existed when the wall was raised, and
   nothing in the decision rule or the prediction changes.
 
+### Result (2026-11-24) - `refused`: the hidden head reads below the linear head at every lattice
+
+- Verdict `refused`, preference `control-over-head`, accepted `false`. The lever reads `0.667463`
+  at the stage lattice against the control's `0.756720`, paired delta `-0.089257`, positive on `2`
+  of `15` boards, `0` unpaired. It is `0.195174` short of the replacement bar and `0.200240` short
+  of a claim. All seven gates green, including `paired_initialization` (`269` shared tensors, `0`
+  differ) and `stage_sane` (`1.695097 <= 5.0`).
+- The lever is worse at every lattice: own `0.622248` (`0.217333` per-cell error), stage `0.667463`
+  (`0.185667`), granted `0.683636` (`0.174000`); `0` exact boards in all arms. The granted ceiling
+  is `0.073084` below the control's stage read, so perfect geometry cannot repair this head.
+- The prediction missed four of five clauses - head range, delta, positive count, preference - and
+  the verdict clause held. Recorded as missed, not rewritten.
+- Scope: the head changes the loss's gradient path from step 1, so this is the whole training path
+  with the head changed, not one fixed trunk decoded two ways; the granted arm isolates the head's
+  representational ceiling. No follow-up head arm is admitted on this result.
+- Cost and disk: profile `182.802` s; fit `2,601.03` s (`2.540` s/step), peak commit `1,161.5` MiB;
+  read `35.743` s. The fit retained `1,069.9` MiB because `--checkpoint-every 128` wrote eight
+  snapshots at `121.6` MiB (model plus optimizer), against the rule of at most three and none; the
+  card's `0.6` GiB line and the programme's `1.5` GiB ceiling were both exceeded (total `2.14` GiB,
+  V-279). Nothing was deleted; future cards price `122` MiB per snapshot and launch at most three.
+- Next object, from the pre-declared branch: **the wall protocol** - a second independent mechanism
+  with a measured cause before any further occupancy-head arm (`docs/DIRECTION.md` section 5). The
+  deterministic stage remains the standing read.
+- Receipts: `runs/exp046-profile-r4-job.json`, `runs/exp046-fit-r4-job.json`,
+  `runs/exp046-read-job.json`; control `runs/exp044-read-d240-job.json`; aggregate
+  `docs/evidence/exp046-occupancy-head/result.json`; narrative `docs/EXP046_OCCUPANCY_HEAD.md`.
+

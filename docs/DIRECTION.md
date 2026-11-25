@@ -276,6 +276,9 @@ across arms. The directory cannot grow substantially, so:
   digest and receipt stays valid; the volume stores one copy.
 - **New runs keep at most three snapshots** (initial, one mid, final) and no optimizer state
   unless the claim is about recovery. Every new arm declares retained bytes; ceiling 1.5 GiB.
+  A snapshot is priced at `~122` MiB for this model (weights plus optimizer), never `42` MB.
+  At `1,024` steps a cadence of `128` writes eight snapshots and one card cost `2.14` GiB, so the
+  cadence must be chosen from the declared byte line before launch, not after (V-279).
 - **Data is procedural.** The corpus stores seeds, generator identity and manifests, never
   rendered images. A milestone may keep one bounded montage (<= 64 images) for human review.
 - **One environment.** Reuse `.venv`; do not create a second virtual environment. `.venv-cuda` is
@@ -481,3 +484,31 @@ cannot express, and the sentence is corrected in section 4 and in AGENTS clause 
 occupancy head" is not one lever but two: a declared trunk-width lever (which capacity cannot express)
 and a v4-native capture path for the capacity lever (which must exist before any capacity card can claim
 a replacement test). Those two, in that order, are the recorded next objects.
+
+## Addendum nine - the occupancy head is refused, and the wall protocol is the next object (2026-11-24)
+
+EXP-045 refused the learned lattice and named the occupancy head as the binding term at the
+`240`/`1,024` baseline: the stage read `0.756720`, the checkpoint's own placement `0.675567`, and the
+granted-lattice ceiling `0.797222`. EXP-046 built the head lever the ceiling named - a `64`-unit
+hidden layer, `Linear(240,64)-GELU-Linear(64,1)`, fitted at the same seed, steps, corpus, native
+capture and trunk - and it is **refused**: `0.667463` at the stage lattice against `0.756720`, a
+paired `-0.089257`, positive on `2` of `15` boards, `control-over-head`. It is worse at its own
+lattice (`0.622248`) and at the granted one (`0.683636`); that granted ceiling is `0.073084` *below*
+the control's stage read, so no placement repairs the head. All seven gates were green and the
+paired initialization was exact (`269` shared tensors, `0` differ), so the refusal is the mechanism,
+not the measurement.
+
+The lesson is not "the head is the wall" - it is that **a head at this budget is an anti-lever**:
+the extra layer degrades per-cell calibration (`0.185667` against `0.117667` per-cell error) and the
+trunk's optimization path, and the programme has now refused both a nonlinear head and EXP-041's
+capacity object. More parameters in this shape are not the residual's cause. The next object is the
+**wall protocol** of section 5: a second independent mechanism with a measured cause (a per-cell
+objective or a structured decoder trained on this checkpoint's features, or a capacity bound stated
+from measurements), run before any further occupancy-head arm. The deterministic stage remains the
+standing read at `0.756720`, and no lattice or head card is admitted on the strength of this result.
+
+The cost record is part of the lesson: the fit was re-priced from `4.482` to `2.540` s/step before
+the read, and it retained eight snapshots at `121.6` MiB each - `2.14` GiB for the card against its
+`0.6` GiB line and the `1.5` GiB ceiling. Section 6 now carries the launch arithmetic, and a card
+whose declared bytes cannot cover its cadence is refused before launch rather than reconciled
+after (V-279).
