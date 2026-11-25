@@ -1,5 +1,13 @@
 # Contributor handoff - 2026-11-21
 
+**Verification of the EXP-049 head (2026-11-25).** Both gates are admitted from the clean tree at
+`4e775ec`, after the instruments, their cards, the ledger entries and the documents.
+
+- **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
+  `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
+- **Full suite:** `3,128` tests `OK` (`482.826` s job), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `4e775ec`
+
 **Checkpoint 2026-11-25 - EXP-049: the gate needs `0.087%` per-cell error, and no read is within `6.2x`.**
 
 The exactness price list is measured (`scripts/exp049_exactness_price.py`, `runs/exp049-price.json`,
@@ -29,8 +37,8 @@ gates and this block share one code state. The aggregate keeps them in separate 
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
-- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp049-suite-r2-job.json`
+- **Full suite:** `3,128` tests `OK` (`482.826` s job), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `4e775ec`
 
 
 **Checkpoint 2026-11-24 - EXP-046: the hidden occupancy head is refused, and head capacity is not the wall.**
@@ -54,8 +62,8 @@ gates and this block share one code state. The aggregate keeps them in separate 
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
-- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp049-suite-r2-job.json`
+- **Full suite:** `3,128` tests `OK` (`482.826` s job), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `4e775ec`
 
 
 **Checkpoint 2026-11-24 - EXP-045: the learned canonicalizer loses to the stage, and the granted-lattice ceiling falls below the bar.**
@@ -76,8 +84,8 @@ gates and this block share one code state. The aggregate keeps them in separate 
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
-- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp049-suite-r2-job.json`
+- **Full suite:** `3,128` tests `OK` (`482.826` s job), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `4e775ec`
 
 
 **Checkpoint 2026-11-24 - EXP-044: the width signal is real and budget-gated; the lever is still refused.**
@@ -102,8 +110,8 @@ gates and this block share one code state. The aggregate keeps them in separate 
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
-- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp049-suite-r2-job.json`
+- **Full suite:** `3,128` tests `OK` (`482.826` s job), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `4e775ec`
 
 
 **Verification of the EXP-042 head (2026-11-24).** The corpus gate and the full suite are admitted from the clean tree at `46c24f9`; the only commits between them edit documents, so both
@@ -111,8 +119,8 @@ gates and this block share one code state. The aggregate keeps them in separate 
 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp049-corpus-r2-job.json` at `46c24f9`
-- **Full suite:** the full selection `OK`, exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp049-suite-r2-job.json`
+- **Full suite:** `3,128` tests `OK` (`482.826` s job), exit `0`, `git_dirty: false`.
+  **Gate receipt:** `runs/exp049-suite-r2-job.json` at `4e775ec`
 
 
 **Checkpoint 2026-11-24 - EXP-042: the lever is refused in its own space, and V-261 is closed.** The

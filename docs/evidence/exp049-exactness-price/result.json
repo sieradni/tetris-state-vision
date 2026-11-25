@@ -1,0 +1,336 @@
+{
+  "aggregate": "exp049-exactness-price",
+  "trial": "EXP-049",
+  "replaces": "EXP-048",
+  "space": "v4b",
+  "seed": 20261026,
+  "question": "At a declared per-cell error, what fraction of held-out boards is exact, and what per-cell error does the 95% exact release gate require - with no structure and with the corpus's own support invariant?",
+  "answer": "support-short: the 95% exact crossing is 0.000244949 with no structure (clustered interval [0.000211110, 0.000289752]) and 0.000870657 with the support constraint ([0.000721040, 0.001087281]), a 3.55x relaxation reproduced as 3.81x on the overconfident margin arm. The unconstrained arm reproduces (1-e)^200 within 0.001 at every grid point, so EXACTNESS_ARITHMETIC's independence assumption is measured and its 0.026% is the no-structure law. The best per-cell read anyone has is 0.54% (M48 at the true lattice), 6.2x above the structural requirement; the incumbent granted read is 49x and the 240/1,024 baseline 135x. The floor invariant is a robustness gain (2.2x exact boards at 0.54%, 211x at 4.27%) but only a 3.55x relaxation of the per-cell requirement, so it does not buy the gate. The column-prefix control never reaches 95% at any rate and reproduces 1 of 15 boards at zero noise, because 14 boards carry a covered hole.",
+  "card_outcome": "prediction held on all four clauses: identity crossing near 0.00026, support near 0.0009, a 3.5x relaxation, verdict support-short",
+  "verdict": "support-short",
+  "verdict_rule": "95% exact requires per-cell error at or below 0.000871: below the information ceiling's own 0.0054, so the floor invariant does not buy the gate at any read the pixels have been shown to support",
+  "conditions": {
+    "identity": "board = margin > 0 (the reader's own 0.0 crossing)",
+    "support": "maximum likelihood under 'every 4-connected component of occupied cells touches the floor', by deterministic descent",
+    "prefix": "EXP-035's per-column prefix decoder, the wrong-constraint control",
+    "noise": "per cell, N(+mu, s) on occupied and N(-mu, s) on empty truth with mu = s*Phi^-1(e); standard draws paired across rates",
+    "exact": "every known cell correct; unknown cells are neither scored nor changed",
+    "arms_are_instruments": "no decoder here is a product path"
+  },
+  "crossings": {
+    "identity": {
+      "per_cell_error": 0.0002449489742783178,
+      "between": [
+        0.0002,
+        0.0003
+      ],
+      "rates": [
+        0.960556,
+        0.939444
+      ]
+    },
+    "support": {
+      "per_cell_error": 0.0008706570022370536,
+      "between": [
+        0.00075,
+        0.0009
+      ],
+      "rates": [
+        0.955,
+        0.948889
+      ]
+    },
+    "prefix": {
+      "reaches": false,
+      "reason": "the lowest measured rate is already below the target"
+    },
+    "width_3.0": {
+      "identity": 0.0002727031854190705,
+      "support": 0.0010378879205048448
+    },
+    "relaxation_width_1.0": 3.554442,
+    "relaxation_width_3.0": 3.805925
+  },
+  "intervals": {
+    "identity": {
+      "low": 0.00021111,
+      "high": 0.000289752,
+      "replicates": 400
+    },
+    "support": {
+      "low": 0.00072104,
+      "high": 0.001087281,
+      "replicates": 400
+    }
+  },
+  "measured_points": {
+    "information_ceiling_m48": {
+      "per_cell_error": 0.0054,
+      "exact_rate": {
+        "identity": 0.337778,
+        "support": 0.745556,
+        "prefix": 0.061111
+      },
+      "arithmetic_product": 0.338603138
+    },
+    "incumbent_granted": {
+      "per_cell_error": 0.0427,
+      "exact_rate": {
+        "identity": 0.000556,
+        "support": 0.117222,
+        "prefix": 0.028333
+      },
+      "arithmetic_product": 0.000162036
+    },
+    "incumbent_stage": {
+      "per_cell_error": 0.063,
+      "exact_rate": {
+        "identity": 0.0,
+        "support": 0.053889,
+        "prefix": 0.017778
+      },
+      "arithmetic_product": 2.228e-06
+    },
+    "baseline_240_1024_stage": {
+      "per_cell_error": 0.117667,
+      "exact_rate": {
+        "identity": 0.0,
+        "support": 0.004444,
+        "prefix": 0.002778
+      },
+      "arithmetic_product": 0.0
+    }
+  },
+  "gap_to_the_requirement": {
+    "structural_requirement": 0.0008706570022370536,
+    "information_ceiling_m48": {
+      "per_cell_error": 0.0054,
+      "ratio": 6.202213
+    },
+    "incumbent_granted": {
+      "per_cell_error": 0.0427,
+      "ratio": 49.043423
+    },
+    "incumbent_stage": {
+      "per_cell_error": 0.063,
+      "ratio": 72.359149
+    },
+    "baseline_240_1024_stage": {
+      "per_cell_error": 0.117667,
+      "ratio": 135.147365
+    }
+  },
+  "populations": {
+    "cases": 15,
+    "clients": [
+      "console_tv_v4",
+      "mobile_dark_v4",
+      "mobile_light_v4"
+    ],
+    "known_cells": 3000,
+    "boards_with_holes": [
+      "dev-6912-v0",
+      "dev-6912-v1",
+      "dev-6912-v2",
+      "dev-6913-v0",
+      "dev-6914-v0",
+      "dev-6914-v2",
+      "dev-6915-v1",
+      "dev-6915-v2",
+      "dev-6916-v0",
+      "dev-6916-v1",
+      "dev-6916-v2",
+      "dev-6917-v0",
+      "dev-6917-v1",
+      "dev-6918-v2"
+    ],
+    "hole_cells": 35,
+    "draws_per_board": 120,
+    "samples_per_point": 1800,
+    "per_board": [
+      {
+        "name": "dev-6912-v0",
+        "client": "mobile_dark_v4",
+        "pixels_sha256": "e3917041e7b7c89c53ce0774f1ba87bccc6a5d26329ba5268c03d69726b6a880",
+        "known_cells": 200,
+        "holes": 3
+      },
+      {
+        "name": "dev-6912-v1",
+        "client": "mobile_light_v4",
+        "pixels_sha256": "b3db35cc41b6e6d9ab6fca9ca3d2251dc7ae6b35931b826f08dd750b05d11557",
+        "known_cells": 200,
+        "holes": 1
+      },
+      {
+        "name": "dev-6912-v2",
+        "client": "console_tv_v4",
+        "pixels_sha256": "45ecea3a9330ba3fd1675d5e4cd22db86f9f3649d5cfd28873888282c4949e8a",
+        "known_cells": 200,
+        "holes": 3
+      },
+      {
+        "name": "dev-6913-v0",
+        "client": "mobile_light_v4",
+        "pixels_sha256": "b6ca764b0a8c0104839f6c4f4325dca0b93587c3921ce827e0fc813bf1180bc9",
+        "known_cells": 200,
+        "holes": 1
+      },
+      {
+        "name": "dev-6913-v1",
+        "client": "console_tv_v4",
+        "pixels_sha256": "d7cab634a24283cb678456cbd7005720f88faf6fd21c50a1640af1976d3b16a8",
+        "known_cells": 200,
+        "holes": 0
+      },
+      {
+        "name": "dev-6914-v0",
+        "client": "console_tv_v4",
+        "pixels_sha256": "f485420acf08e099ba7ea3e5d15861031a913c1e61771548d73276814c4ba053",
+        "known_cells": 200,
+        "holes": 2
+      },
+      {
+        "name": "dev-6914-v2",
+        "client": "mobile_dark_v4",
+        "pixels_sha256": "e7deafd01856cdd9b7099171573aca97e4782c117465c945f979cd14dcbb3ca3",
+        "known_cells": 200,
+        "holes": 2
+      },
+      {
+        "name": "dev-6915-v1",
+        "client": "mobile_dark_v4",
+        "pixels_sha256": "425f48eccb27780036f0cf72577f79a1129fae605bd20e785b7492c00cfcee4b",
+        "known_cells": 200,
+        "holes": 1
+      },
+      {
+        "name": "dev-6915-v2",
+        "client": "mobile_light_v4",
+        "pixels_sha256": "a6e12e023386b01840e2951cc8d8f37dce6b8970901e47a1b11183bfbec13a30",
+        "known_cells": 200,
+        "holes": 6
+      },
+      {
+        "name": "dev-6916-v0",
+        "client": "mobile_dark_v4",
+        "pixels_sha256": "8908e85680733a92fd88e483548b094abcb75cb842132ad437a64e2c5d8d24d0",
+        "known_cells": 200,
+        "holes": 1
+      },
+      {
+        "name": "dev-6916-v1",
+        "client": "mobile_light_v4",
+        "pixels_sha256": "aac7c136184ffe5212f9d9ef71a86bf9e2cb1c05312751d240cd7c0f69419bfa",
+        "known_cells": 200,
+        "holes": 3
+      },
+      {
+        "name": "dev-6916-v2",
+        "client": "console_tv_v4",
+        "pixels_sha256": "39b775567e4d955077c804484b55d58db3e85f6c4add54477fed07cec44bac45",
+        "known_cells": 200,
+        "holes": 4
+      },
+      {
+        "name": "dev-6917-v0",
+        "client": "mobile_light_v4",
+        "pixels_sha256": "c14cea11934cfcf5bba64f36c9416e2cece3aba1042e0c302f674c28cade653e",
+        "known_cells": 200,
+        "holes": 1
+      },
+      {
+        "name": "dev-6917-v1",
+        "client": "console_tv_v4",
+        "pixels_sha256": "ce2aa75f1d84558c70213efd6b4d1649117cacf2516bcdd64a4dd3572dbddceb",
+        "known_cells": 200,
+        "holes": 3
+      },
+      {
+        "name": "dev-6918-v2",
+        "client": "mobile_dark_v4",
+        "pixels_sha256": "ae5a6842d13d8c14f0cf1ae3c463310106abb05888230f23e5829a3f30ebacef",
+        "known_cells": 200,
+        "holes": 4
+      }
+    ],
+    "label_source": "the committed sampler's own targets"
+  },
+  "gates": {
+    "run_complete": true,
+    "population_identity": true,
+    "instrument_identity": true,
+    "monotone_in_noise": true,
+    "crossing_localised": true,
+    "ceiling_agrees_with_the_record": true,
+    "identity_matches_the_product": true
+  },
+  "gate_detail": {
+    "run_complete": {
+      "passed": true,
+      "detail": "270000 decodes of 270000"
+    },
+    "population_identity": {
+      "passed": true,
+      "detail": "15 boards, 3 clients"
+    },
+    "instrument_identity": {
+      "passed": true,
+      "detail": "zero-noise exact: identity 1.0, support 1.0, prefix 0.066667 (14 of 15 boards carry a covered hole)"
+    },
+    "monotone_in_noise": {
+      "passed": true,
+      "detail": "violations {'1.0': [], '3.0': []}"
+    },
+    "crossing_localised": {
+      "passed": true,
+      "detail": {
+        "1.0": {
+          "identity": 0.0002449489742783178,
+          "support": 0.0008706570022370536,
+          "prefix": null
+        },
+        "3.0": {
+          "identity": 0.0002727031854190705,
+          "support": 0.0010378879205048448,
+          "prefix": null
+        }
+      }
+    },
+    "ceiling_agrees_with_the_record": {
+      "passed": true,
+      "detail": "support exact at 0.0054 is 0.745556 against EXP-048's 0.745556"
+    },
+    "identity_matches_the_product": {
+      "passed": true,
+      "detail": "identity 0.337778 against the product 0.338603138 at 0.0054"
+    }
+  },
+  "work_items": 270000,
+  "source_sha256": "3d826e09a81d9154f51c282fe3568f21bfcae162cb6f5f537e4f44193cbdb94b",
+  "limitations": [
+    "synthetic generators only; one population of 15 held-out boards; one raster per board",
+    "the margin model is the instrument's assumption: a real reader's errors are not Gaussian in log-odds and cluster spatially, so the crossing is a ceiling on what structure can buy, not an estimate of a checkpoint's exactness",
+    "two declared margin shapes and one constraint family with one wrong-constraint control",
+    "15 boards cannot resolve a 95% rate directly, so the crossing is interpolated from 1800 Monte Carlo samples per point and carries a board-clustered interval",
+    "no decoder here is a product path; MODEL_DESIGN S3's learned validity prior is the admitted form"
+  ],
+  "next_object": "the second wall-protocol mechanism: a learned validity prior over reachable boards, bar 6.2x on the crossing (the gap to the information ceiling); if it cannot move the crossing into the ceiling's reach, the release gate as written is information-limited on this family and the declared coverage/re-scope fallback is the deliverable",
+  "relation_to_earlier": "decoders, noise model, population and draw pairing are EXP-047/EXP-048's; the crossing selector is corrected and the grid refined around both arms' crossings. EXP-047 (V-282) and EXP-048 (V-283) are retained unedited as the failed instruments.",
+  "receipts": {
+    "instrument": "runs/exp049-price-r2-job.json",
+    "corpus": "runs/exp049-corpus-r2-job.json"
+  },
+  "verification": {
+    "git_dirty": false,
+    "head": "4e775ec",
+    "suite": {
+      "path": "runs/exp049-suite-r2-job.json",
+      "status": "passed",
+      "exit_code": 0,
+      "tests": 3128,
+      "elapsed_seconds": 482.826
+    }
+  },
+  "reading": "docs/EXP049_EXACTNESS_PRICE.md"
+}

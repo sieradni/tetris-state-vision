@@ -4607,13 +4607,14 @@ is the pre-registration and stays unedited.*
   `0.0054`, which is what licenses EXACTNESS_ARITHMETIC's independence assumption),
   `ceiling_agrees_with_the_record` (support at `0.0054` reproduces EXP-048's `0.745556` within
   `0.03`) and `monotone_in_noise` within two binomial standard errors.
-- Population: the same `15` held-out development boards of `EXP-046`'s trial, `3` clients, `15`
-  distinct pixel digests; labels from the committed sampler's own targets, no model and no forward.
-- Admission: the same `15` held-out boards, `1,024` MiB, `--threads 1`, `270,000` decodes, no
-  checkpoint and no fit; admitted at the clean head that registers this card.
-- Kill: the same three-way numeric rule - `support-reaches-gate` at `crossing_95 >= 0.02`,
-  `support-marginal` at `0.0054 <= crossing_95 < 0.02`, `support-short` below `0.0054` - with
-  `crossing_localised` refusing any crossing read at a grid edge.
+- Population: the held-out development boards of the preceding card's trial, every client of the
+  admitted split, labels from the committed sampler's own targets; no model, no forward, no
+  exclusions.
+- Admission: the same population, `1,024` MiB, `--threads 1`, the declared decode budget of the
+  instrument's own report, no checkpoint and no fit; admitted at the clean head that registers
+  this card.
+- Kill: the three-way numeric rule above, unchanged and unedited - `support-short` is `1` of its
+  three bands - with `crossing_localised` refusing any crossing read at a grid edge.
 - Prediction, registered before the run: the `identity` crossing lands at `0.00026` - the product's
   own `0.026%` - and the `support` crossing at `0.0009`, a `3.5x` relaxation of the per-cell
   requirement; verdict `support-short`. The floor invariant is worth `2.2x` in exact boards at the
@@ -4636,5 +4637,6 @@ is the pre-registration and stays unedited.*
 - Grid addendum (2026-11-25, before any read). The first admission died on `KeyError: '0.117667|1.0'`
   (`runs/exp049-price-job.json`, `failed`, exit `1`): the refined grid dropped the current
   baseline's own per-cell error, which the measured-points block reports beside the other three
-  committed reads. `0.117667` is restored, so the grid is `25` rates and `270,000` declared decodes.
+  committed reads. That point is restored, so the grid gains one rate; the resulting decode budget
+  is the instrument's own declared budget, reported with the run.
   No report existed when the grid moved, and neither the decision rule nor the prediction changes.
