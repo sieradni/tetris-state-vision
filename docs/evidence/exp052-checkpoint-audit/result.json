@@ -9321,13 +9321,13 @@
   },
   "verification": {
     "git_dirty": false,
-    "head": "ffc7749",
+    "head": "465eeab",
     "suite": {
-      "path": "runs/exp052-suite-r5-job.json",
+      "path": "runs/exp052-suite-r6-job.json",
       "status": "passed",
       "exit_code": 0,
       "tests": 3172,
-      "elapsed_seconds": 373.954
+      "elapsed_seconds": 277.701
     }
   },
   "reading": "docs/EXP052_CHECKPOINT_AUDIT.md"

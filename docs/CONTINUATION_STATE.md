@@ -38,16 +38,19 @@ boards are exact (`0.000870657` with the corpus's support invariant).
   an error structure that is `91.3%` clustered and `100%` invisible to support.
 - Instruments replaced and retained, unedited: EXP-050 (`runs/exp050-audit.json`, `gate_green: false`,
   V-284 and V-285) and EXP-051 (`runs/exp051-health.json`, V-286). Narratives
-  `docs/EXP052_CHECKPOINT_AUDIT.md` and `docs/EXP053_FIT_HEALTH.md`; addendum eleven in
+  `docs/EXP052_CHECKPOINT_AUDIT.md` and `docs/EXP053_FIT_HEALTH.md`; aggregates
+  `docs/evidence/exp052-checkpoint-audit/result.json` and
+  `docs/evidence/exp053-fit-health/result.json`; addendum eleven in
   `docs/DIRECTION.md`; memo section 9 in `docs/NEXT_STEPS_ANALYSIS.md`.
 
-**Verification of the EXP-049 head (2026-11-25).** Both gates are admitted from the clean tree at the closing
-head named by the receipts below, after the instruments, their cards, the ledger entries and the documents.
+**Verification of the EXP-052/EXP-053 head (2026-11-25).** Both gates are admitted from the clean tree at the closing
+head named by the receipts below, after the instruments, their cards, the ledger entries, the documents and the two
+evidence aggregates.
 
-- **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
+- **Corpus gate:** `corpus-valid` (`589.641` s, `1728` cases, `0` defects, `1417` accepted), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
-- **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r5-job.json`
+- **Full suite:** `3,172` tests `OK` (`281.332` s job, `277.701` s test clock), exit `0`, `git_dirty: false`,
+  at `465eeab`, the commit that holds both aggregates. **Gate receipt:** `runs/exp052-suite-r6-job.json`
 
 **Checkpoint 2026-11-25 - EXP-049: the gate needs `0.087%` per-cell error, and no read is within `6.2x`.**
 
@@ -81,7 +84,7 @@ gates and this block share one code state. The aggregate keeps them in separate 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r5-job.json`
+  **Gate receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Checkpoint 2026-11-24 - EXP-046: the hidden occupancy head is refused, and head capacity is not the wall.**
@@ -106,7 +109,7 @@ gates and this block share one code state. The aggregate keeps them in separate 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r5-job.json`
+  **Gate receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Checkpoint 2026-11-24 - EXP-045: the learned canonicalizer loses to the stage, and the granted-lattice ceiling falls below the bar.**
@@ -128,7 +131,7 @@ gates and this block share one code state. The aggregate keeps them in separate 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r5-job.json`
+  **Gate receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Checkpoint 2026-11-24 - EXP-044: the width signal is real and budget-gated; the lever is still refused.**
@@ -154,7 +157,7 @@ gates and this block share one code state. The aggregate keeps them in separate 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r5-job.json`
+  **Gate receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Verification of the EXP-042 head (2026-11-24).** The corpus gate and the full suite are admitted from the clean tree at the closing head named by the receipts below; the only commits between them edit documents, so both
@@ -163,7 +166,7 @@ gates and this block share one code state. The aggregate keeps them in separate 
 - **Corpus gate:** `corpus-valid` (`298.188` s, `1728` cases, `0` defects), exit `0`,
   `git_dirty: false`. **Gate receipt:** `runs/exp052-corpus-job.json` at `a0a14e1`
 - **Full suite:** `3,128` tests `OK` (`712.412` s job), exit `0`, `git_dirty: false`.
-  **Gate receipt:** `runs/exp052-suite-r5-job.json`
+  **Gate receipt:** `runs/exp052-suite-r6-job.json`
 
 
 **Checkpoint 2026-11-24 - EXP-042: the lever is refused in its own space, and V-261 is closed.** The
