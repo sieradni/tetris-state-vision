@@ -1248,6 +1248,9 @@ TRIALS["EXP-044"] = {
 
 TRIALS["EXP-046"] = {
     "steps": 1024, "cell_floor_px": READ_CELL_FLOOR_PX, "verdict_rule": "head",
+    # The fit was re-priced before any read from 4.482 s/step to 2.540 s/step (V-277), so the
+    # internal stop is 6,800 s under the 7,200 s runner cap. The field bound must admit it.
+    "fit_internal_wall": 6800,
     "head": {
         # The lever is the occupancy head itself: a 64-unit hidden layer between the cell feature
         # and the published Linear(dim, 1), fitted at the same 240/1,024 budget, seed and corpus

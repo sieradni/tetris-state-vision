@@ -5198,6 +5198,23 @@ steps fixed on the card and validated on the mix. Aggregate:
   aggregate as `superseded_attempt`.
 - Green run: `runs/exp036-read-r2-job.json` `passed`.
 
+## V-280 - OPEN: the pre-registered cost addendum and the Result moved EXP-046's card gate numerals
+
+- Symptom: `tests/test_evidence_contract.py::check_card` refuses EXP-046 because its card gate
+  lines gained `['1,161.5', '24', '182.802', '2,601.03', '2.540', '4.482']` against registration
+  `f7b0456`, with no removals.
+- Root cause: the wall addendum (committed at `5658273`, before any fit) and the Result's measured
+  cost bullets both begin with `- Cost`, and the gate-line rule reads every numeral on a
+  `Kill|Admission|Population|Cost|Disk` line as a card gate. The registration commit predates the
+  pre-run addendum, so the contract sees a move. No gate, population, kill or bar numeral moved.
+- Detection class: pre-registration-metric. Instrument: `check_card` plus the `CARD_ALLOWANCES`
+  entry, which asserts this defect exists and is OPEN, the registration commit, and the exact
+  added/removed set; the Result restates Population, Admission and Kill using only numerals the
+  registration already carried.
+- Fix: the allowance is recorded with the exact six numerals; the bars (`0.862637`, `0.867703`),
+  prediction and decision rule are unchanged and nothing measured is re-scored.
+- Named green run: `runs/exp046-suite-r9-job.json`.
+
 ## V-279 - OPEN (space): eight snapshots with optimizer state put one card 0.6 GiB over its line
 
 - Symptom: EXP-046's admitted fit retained `1,069.9` MiB - eight `training-snapshots` at `121.6` MiB

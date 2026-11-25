@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "b080d5caf032c9a70a0abf245bf96b6ae291851aeda2a8061e438420a0609d6a",
+  "live": "d2bd26a3bc8c2847cf6984a32c15d07ec8f8ee8e4ea8c97a98980a4ad63e6c9f",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "V-265: the archive catalogue covers every script in source_snapshot.SCRIPTS, so the v3 final-capture resize fix (V-262) and the v4-native capture path (V-261) both moved it. Neither module is on the appearance read's path; every instrument recomputes the same digest and closed cards keep the digest they ran under. A future move of live beyond this value fails these tests until a human records why."
+  "reason": "V-265: the archive catalogue covers every script in source_snapshot.SCRIPTS, so the v3 final-capture resize fix (V-262) and the v4-native capture path (V-261) both moved it. The EXP-046 head read (scripts/reader_head_read.py), its aggregate (scripts/exp046_aggregate.py) and the fit-wall field in scripts/reader_trial_read.py moved it again. None is on the appearance read's path; every instrument recomputes the same digest and closed cards keep the digest they ran under. A future move of live beyond this value fails these tests until a human records why."
 }

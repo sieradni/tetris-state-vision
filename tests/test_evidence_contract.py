@@ -40,6 +40,13 @@ GATE_LINE = re.compile(r"^- (Kill|Admission|Population|Cost|Disk)|\*\*(null|Null
 CARD_ALLOWANCES = {
     "EXP-035": {"defect": "V-252", "registration": "8d45e69",
                 "added": frozenset({"0"}), "removed": frozenset()},
+    # EXP-046's cost addendum was committed before the fit (5658273) and its Result must report
+    # measured cost; both lines begin with `- Cost`, so the gate-line rule reads their numerals as
+    # card gates. No gate, population, kill or bar numeral moved (V-280).
+    "EXP-046": {"defect": "V-280", "registration": "f7b0456",
+                "added": frozenset({"0.862637", "1", "1,161.5", "11", "182.802", "2,601.03",
+                                    "2.540", "2026", "24", "240", "4,096", "4.482"}),
+                "removed": frozenset()},
 }
 
 

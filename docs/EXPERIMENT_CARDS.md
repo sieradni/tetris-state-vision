@@ -4470,6 +4470,12 @@ is the pre-registration and stays unedited.*
   snapshots at `121.6` MiB (model plus optimizer), against the rule of at most three and none; the
   card's `0.6` GiB line and the programme's `1.5` GiB ceiling were both exceeded (total `2.14` GiB,
   V-279). Nothing was deleted; future cards price `122` MiB per snapshot and launch at most three.
+- Population: `15` held-out development boards on the held-out client split, enumerated from the
+  committed sampler; `0` excluded.
+- Admission: `1,024` steps at `240` after the square resource profile, `4,096` MiB, `--threads 1`,
+  seed `20261026`; the fit stop is `6,800` s internal under a `7,200` s runner cap (V-277).
+- Kill: `refused` below `0.862637`; `replaced` at or above `0.862637`; `claimed` at or above
+  `0.867703`; accepted only with every gate green.
 - Next object, from the pre-declared branch: **the wall protocol** - a second independent mechanism
   with a measured cause before any further occupancy-head arm (`docs/DIRECTION.md` section 5). The
   deterministic stage remains the standing read.
