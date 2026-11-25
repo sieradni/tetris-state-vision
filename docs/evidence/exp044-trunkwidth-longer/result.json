@@ -337,7 +337,14 @@
  "variable": "trunk_dimension",
  "verification": {
   "git_dirty": false,
-  "head": "7ad0633"
+  "head": "8d3a2a8",
+  "suite": {
+   "elapsed_seconds": 556.522,
+   "exit_code": 0,
+   "path": "runs/exp046-suite-r9-job.json",
+   "status": "passed",
+   "tests": 3111
+  }
  },
  "width_floor": 0.02
 }
