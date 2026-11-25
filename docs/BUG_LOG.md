@@ -72,7 +72,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 - Fix: the kill line now states the `3.55x` support floor it would have to beat, which is the numeral
   the decision rule already used. EXP-055's registration commit (`ec4be39`) therefore differs from the
   current card text in exactly that numeral, so `CARD_ALLOWANCES` carries an `EXP-055` entry keyed to
-  this defect, the same asserted-deviation mechanism V-252 and V-280 use: the allowance names the
+  this defect, the same asserted-deviation mechanism the earlier card allowances use: the allowance names the
   registration commit, the added numeral set and an empty removed set, and `check_card` refuses it if
   the drift is anything else. The card's decision rule, population, admission, cost and disk lines are
   unchanged, and the run is not re-issued: no gate and no measurement depends on this prose.
