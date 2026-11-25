@@ -35,6 +35,26 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
+## V-284 - OPEN: EXP-050's prelude fabricated a trial registration and admitted the wrong population
+
+- Symptom: the first admission of the checkpoint audit (`runs/exp050-audit-job.json`, `failed`,
+  class `instrument`, exit `1`, clean head `785cda6`, `0.524` s) refused before reading a board:
+  `held-out population is 20, declared 15`.
+- Root cause: the instrument needed a `reader_trial_read.TRIALS` entry to resolve the admitted read
+  population, and instead of naming an existing rule it copied the reader's *default* trial into its
+  own id. That default rule admits four clients of five boards, so the population arrived at twenty
+  boards while the card declared fifteen - three clients, the population the price list measured on.
+  The instrument's own population check caught it, which is the gate doing its job; the defect is in
+  the prelude that the gate could only report.
+- Detection class: `instrument-protocol` (a prelude that constructs the population it is supposed to
+  receive).
+- Instrument: the population gate's own refusal, which prints the admitted count against the
+  declared count before any forward pass.
+- Fix: the fabricated registration is removed and the instrument names the preceding card trial's
+  rule explicitly, which admits the declared three clients of five boards each. No report existed
+  when the prelude moved; the decision rule, the gates and the registered prediction are unchanged.
+- Green run: pending.
+
 ## V-283 - CLOSED: EXP-048's crossing reported the grid's first point, not the crossing
 
 - Symptom: `runs/exp048-price.json` (`passed`, exit `0`, clean head `af67253`) reports every gate

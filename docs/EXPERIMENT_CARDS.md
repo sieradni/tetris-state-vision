@@ -4687,3 +4687,61 @@ is the pre-registration and stays unedited.*
   above; **cost** priced above; **learning-path check** it converts "the incumbent is far from the
   gate" from an inference over F1 into a direct measurement of the readers's per-cell error and of
   what the corpus's own rule can repair.
+
+- Admission addendum (2026-11-25, before any read). The first admission died on its own population
+  check (`runs/exp050-audit-job.json`, `failed`, exit `1`): the instrument fabricated a trial entry by
+  copying the reader's default trial, whose read rule admits one client more than this card declares,
+  so the population arrived larger than registered and the run refused it before reading a board. The
+  fix removes the fabricated entry and names the preceding trial's rule explicitly, which admits the
+  declared population - three clients of five boards each, the population the price list measured on.
+  A ledger entry records the defect. No report existed when the prelude moved, and neither the
+  decision rule, the gates nor the registered prediction changes.
+
+## EXP-051 - the fit-health audit: is the residual the budget's, the fit's, or the corpus's
+
+- Trial: EXP-051, plan step `0c`. New instrument; nothing replaced, nothing edited. It measures the
+  three quantities the price curve consumes and the programme has never measured for a committed fit
+  in one place: the per-cell error on the `36` cases the fit was shown, the per-cell error on the
+  `15` held-out boards, and the occupancy term's own trajectory from the run's committed `curve.jsonl`
+  - plus a `10`-bin reliability table, because the curve prices a *nominal* per-cell error and a
+  miscalibrated head is one whose crossing does not sit where its nominal error says.
+- Decision rule (fixed now): per fit, `budget-limited` iff the occupancy term falls by more than
+  `-2.0` percent over the last tenth of the budget (steps are still buying accuracy);
+  `fit-limited` iff the term is flat and the mix per-cell error exceeds half the held-out error (the
+  reader cannot fit what it was shown); `corpus-limited` otherwise (it fits its mix well below the
+  held-out error, so the wall is the held-out corpus). Seven gates, all green required:
+  `population` (exactly `102` declared board reads, no exclusion, `36` mix and `15` held-out cases
+  per fit), `identity` (weights sha against the declared prefix), `trajectory_present` (the term is
+  present at every recorded step and the record length equals the checkpoint's trained steps),
+  `accounting` (no null per-cell error, no exact board carrying wrong cells, every reliability table's
+  bin counts closing to its cell count, every calibration error in `[0, 1]`), `verdict_populated`
+  (**every** headline quantity is measured - a null report is refused), `requirement_priced` (the
+  held-out error is stated as a ratio to `0.000870657` whose arithmetic is re-derived) and the
+  two-checkpoint identity block.
+- Population: the `36` declared training cases (twelve groups by three views) and the `15` held-out
+  development boards of the preceding card's trial, at `max_side = 512`, on two committed fits - the
+  standing reader (`runs/exp026-fit`, M2, trunk `192`, `1,024` steps) and the stage-lattice baseline
+  (`runs/exp044-d240-fit`, trunk `240`, `1,024` steps).
+- Admission: the same populations, `4,096` MiB, `--threads 1`, one own-lattice forward per board, no
+  checkpoint produced and no fit; admitted at the clean head that registers this card.
+- Kill: `corpus-limited` and `budget-limited` are `2` of its `3` bands; any gate above refuses the
+  run, and `verdict_populated` refuses a run whose mix, held-out, trajectory, calibration or price
+  quantity is missing.
+- Prediction, registered before the run: both fits reproduce their `36`-case mix far better than the
+  held-out boards - the mix is what the fit was shown - so the verdict lands `corpus-limited` for
+  both unless the occupancy term is still falling faster than the band, in which case `budget-limited`
+  is the answer and the next step is a longer budget rather than a decoder. The reliability table is
+  expected to be close in aggregate (the head is fit on cell labels) while the crossing is not, which
+  is the gap between a nominal per-cell error and the one the gate reads.
+- Cost: `<= 1,200` s wall, `4,096` MiB, `--threads 1`; `102` declared board reads (two fits x
+  fifty-one cases), counted and refused above budget.
+- Disk: `<= 2` MiB, one report JSON; no artifact and no snapshot.
+- Receipts: `runs/exp051-health-job.json`; report `runs/exp051-health.json`; aggregate
+  `docs/evidence/exp051-fit-health/result.json`.
+- Seven answers. **mechanism** a committed-artifact audit: mix-versus-held-out error, the occupancy
+  term's trajectory, and a reliability table, each a declared number; **information** none added;
+  **generalization** the mix/held-out contrast is the generalization measurement itself;
+  **population** `36` mix and `15` held-out cases, two fits; **kill criterion** the three-band rule
+  and seven gates above; **cost** priced above; **learning-path check** it decides whether the next
+  card is a decoding card or a fitting card, which is the question the learned-validity-prior card
+  cannot answer for itself.

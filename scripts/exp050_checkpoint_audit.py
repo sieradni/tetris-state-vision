@@ -45,6 +45,8 @@ import reader_structured_decode as sdec  # noqa: E402
 import reader_trial_read as read  # noqa: E402
 
 TRIAL = "EXP-050"
+# The admitted read population is the preceding card trial's rule: three clients of five boards each.
+POPULATION_TRIAL = "EXP-046"
 ROWS, COLUMNS = 20, 10
 CELLS = ROWS*COLUMNS
 
@@ -383,9 +385,7 @@ def main(argv=None):
         return 0
 
     started = time.time()
-    if not read.TRIALS.get(TRIAL):
-        read.TRIALS[TRIAL] = read.TRIALS[read.TRIAL]
-    heldout = read.heldout_population(trial=TRIAL)
+    heldout = read.heldout_population(trial=POPULATION_TRIAL)
     if len(heldout) != DECLARED["boards"]:
         raise SystemExit(f"held-out population is {len(heldout)}, declared {DECLARED['boards']}")
 
