@@ -184,3 +184,22 @@ Either branch is decided by one bounded job. Nothing currently in the queue is c
 It does not re-open a retired family, propose a lattice or head shape, or claim a number it did not
 cite. It does not admit a run, and it does not change direction; if 0a/0b are accepted as cards, the
 entry-point documents change only when a result does.
+
+## 8. Resolved 2026-11-25: the first instrument ran, and it moved the target
+
+Section 4's `0a` was executed as EXP-047, re-issued as EXP-048 (V-283) and closed as EXP-049
+(`docs/EXP049_EXACTNESS_PRICE.md`, aggregate `docs/evidence/exp049-exactness-price/result.json`, all
+seven gates green). The answer, in the currency this memo argued for:
+
+- the `95%` exact crossing is `0.000244949` with no structure and `0.000870657` with the corpus's own
+  support invariant - a `3.55x` relaxation, not the order of magnitude the `6.2x` gap needs;
+- the unconstrained arm reproduces `(1-e)^200` to within `0.001` at every point, so section 3's
+  arithmetic is confirmed rather than replaced;
+- the column-prefix control reproduces `1` of `15` boards at zero noise, because `14` carry a covered
+  hole, which scopes EXP-035's null to that decoder and not to constrained decoding.
+
+So the fork in section 5 did not resolve to either declared branch: the floor constraint is real,
+`3.55x`-real, and insufficient. That is the argument for the one mechanism the curve has not priced -
+a learned validity prior over *reachable* boards - and it is the recorded next object in DIRECTION
+addendum ten. `0b` and `0c` (the checkpoint audit and the fit-health instrument) remain unrun and are
+now more valuable, not less: `0b` is what prices a reader against `0.000871` instead of against F1.

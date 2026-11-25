@@ -80,3 +80,25 @@ and they are not exclusive:
 Neither route is admitted until the canonicalizer stage is measured: EXP-029 shows that `0.242` of
 the held-out F1 is registration, so a structured decoder built at the predicted lattice would be
 scoring a `0.657`-ceiling read. Order: lattice, then structure.
+
+## 4. The relation is measured, and the constant is only half the price (2026-11-25)
+
+Section 1's `(1-e)^n` was an assumption until EXP-049 measured it. On the `15` held-out boards, a
+declared Gaussian-margin reader whose per-cell error is exactly `e`, decoded at its own crossing,
+reproduces the product at **every** grid point to within `0.001` (`0.337778` measured against
+`0.338603` predicted at `e = 0.0054`), and the `95%` crossing lands at `0.000244949` - the analytic
+`0.026%` to two significant figures. The relation stands.
+
+What does not stand is the constant as a *target*. The corpus's own support invariant (every occupied
+component touches the floor), applied as a maximum-likelihood decoder over the same margins, moves the
+crossing to `0.000870657` (clustered interval `[0.000721040, 0.001087281]`), a `3.55x` relaxation
+reproduced as `3.81x` on an overconfident margin arm. So the release gate needs `<= 0.087%` per-cell
+error with the strongest structure the corpus guarantees, not `0.026%`; and the best per-cell read
+anyone has measured is `0.54%` (M48 at the true lattice), `6.2x` above that. Section 3's "constrain the
+output" route is therefore real but small in this currency: structure multiplies exact boards (`2.2x`
+at `0.54%`, `211x` at `4.27%`) while moving the *requirement* by only `3.55x`, because the gate lives
+where one wrong cell kills a board and the floor rule cannot see a wrong cell that does not float.
+
+A card that quotes `0.026%` as its target is quoting the no-structure law; the price with a decoder is
+the curve in `docs/EXP049_EXACTNESS_PRICE.md`, and it must be re-measured for any stronger constraint
+before that constraint is trusted.
