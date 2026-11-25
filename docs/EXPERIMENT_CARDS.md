@@ -4615,3 +4615,9 @@ is the pre-registration and stays unedited.*
   priced above; **learning-path check** it converts the release gate into the one number a reader can
   be held to - the per-cell error at which boards stop being exact - and prices what structure is
   worth in that currency.
+
+- Grid addendum (2026-11-25, before any read). The first admission died on `KeyError: '0.117667|1.0'`
+  (`runs/exp049-price-job.json`, `failed`, exit `1`): the refined grid dropped the current
+  baseline's own per-cell error, which the measured-points block reports beside the other three
+  committed reads. `0.117667` is restored, so the grid is `25` rates and `270,000` declared decodes.
+  No report existed when the grid moved, and neither the decision rule nor the prediction changes.
