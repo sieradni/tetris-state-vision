@@ -4640,3 +4640,50 @@ is the pre-registration and stays unedited.*
   committed reads. That point is restored, so the grid gains one rate; the resulting decode budget
   is the instrument's own declared budget, reported with the run.
   No report existed when the grid moved, and neither the decision rule nor the prediction changes.
+
+## EXP-050 - the checkpoint audit: every committed reader priced against the measured requirement
+
+- Trial: EXP-050, plan step `0b`. New instrument; nothing replaced, nothing edited. It reads every
+  committed reader identity once and scores it in the currency EXP-049 measured, because no read in
+  the programme has ever been scored there: the standing reads are F1 at `0.0` and exact boards
+  against a head bar, and both are blind to the regime the release gate lives in.
+- Decision rule (fixed now): on the incumbent's **own learned lattice**, `incumbent-meets-requirement`
+  iff its per-cell error is at or below the measured requirement `0.000870657` **and** the priced
+  support decoder rewrites enough of its errors to reach a `0.95` exact rate;
+  `incumbent-constraint-reaches` iff the decoder alone reaches `0.95`; `incumbent-short` otherwise.
+  Seven gates, all green required: `population` (exactly `90` declared board reads, no exclusion),
+  `identity` (every checkpoint's weights sha matches its declared prefix), `reproduction`
+  (the `d240-1024` read reproduces EXP-045's committed `0.675567` own and `0.756720` stage F1 within
+  `0.01`), `threshold_consistency` (TP+FP+FN closes to `cells_wrong` on every record),
+  `support_feasible` (every decoded board satisfies the support invariant), `structure_reported`
+  (every board's error account closes as `after = before - repaired + introduced`, and a board with
+  errors has a non-empty cluster block - a null report is refused) and `incumbent_priced` (every
+  checkpoint carries a ratio whose arithmetic is re-derived from its own numbers).
+- Population: the `15` held-out development boards of the preceding card's trial, every client of the
+  admitted split, read blind at `max_side = 512` on two lattices (the checkpoint's own learned
+  lattice and the deterministic stage's); labels from the committed sampler's own targets; six
+  committed checkpoints (`exp026`, `exp042`, `exp043-d240`, `exp044-base`, `exp044-d240`,
+  `exp046-r4`), the incumbent named `incumbent-m2-192-1024`.
+- Admission: the same population, `4,096` MiB, `--threads 1`, no checkpoint produced and no fit; the
+  support decoder is imported from EXP-047 rather than reimplemented, so the audit's decoder is the
+  one the crossing was measured with; admitted at the clean head that registers this card.
+- Kill: `incumbent-short` is `1` of its three bands; the gates above refuse a run whose population,
+  identity, reproduction, arithmetic, feasibility, structure account or price does not close.
+- Prediction, registered before the run: the incumbent reads near `0.09` per-cell error at its own
+  lattice - about `100x` the requirement - and the support decoder repairs only the subset of its
+  errors that floats, a minority at a `9%` error rate, so verdict `incumbent-short`; the audit's
+  structural finding is that the floor rule is blind to most of a real reader's errors, which is the
+  measured input a learned validity prior needs.
+- Cost: `<= 1,800` s wall, `4,096` MiB, `--threads 1`; `270` declared forwards (`6` checkpoints x
+  `15` boards x `3` lattices), `90` recorded board reads, counted and refused above budget.
+- Disk: `<= 4` MiB, one report JSON; no artifact and no snapshot.
+- Receipts: `runs/exp050-audit-job.json`; report `runs/exp050-audit.json`; aggregate
+  `docs/evidence/exp050-checkpoint-audit/result.json`.
+- Seven answers. **mechanism** a blind read of committed checkpoints scored in the gate's currency,
+  with the priced constraint applied to the reader's real logits and its repair accounting closed;
+  **information** none added (no labels reach a threshold, no board sets another's threshold);
+  **generalization** held-out clients, six checkpoint identities; **population** `15` boards, so an
+  exact rate is quantised in `1/15` steps; **kill criterion** the three-band rule and seven gates
+  above; **cost** priced above; **learning-path check** it converts "the incumbent is far from the
+  gate" from an inference over F1 into a direct measurement of the readers's per-cell error and of
+  what the corpus's own rule can repair.
