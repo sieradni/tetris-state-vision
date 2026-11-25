@@ -203,3 +203,31 @@ So the fork in section 5 did not resolve to either declared branch: the floor co
 a learned validity prior over *reachable* boards - and it is the recorded next object in DIRECTION
 addendum ten. `0b` and `0c` (the checkpoint audit and the fit-health instrument) remain unrun and are
 now more valuable, not less: `0b` is what prices a reader against `0.000871` instead of against F1.
+
+## 9. Resolved 2026-11-25: both deferred audits ran, and they name the next object's target
+
+Section 4's `0b` and `0c` are closed (`docs/EXP052_CHECKPOINT_AUDIT.md`,
+`docs/EXP053_FIT_HEALTH.md`, aggregates under `docs/evidence/`, all gates green, clean head
+`31056af`).
+
+- **`0b` prices the programme in the gate's currency for the first time.** The standing reader is
+  `0.063` per-cell at the stage lattice (`72.4x` the requirement) and `0.138667` at its own
+  (`159.3x`); the best committed reader in the audit is that same incumbent, and no checkpoint
+  produces a single exact board out of `15`. The `49x` figure was a granted-lattice read and is
+  retired as an incumbent figure.
+- **`0b` also says what the errors look like**: `77` clusters over `15` boards, `91.3%` of errors
+  adjacent to another, largest cluster `43` cells, and the priced support decoder repairing `0` of
+  `416`. The floor rule is not a weak decoder here; it is blind, because the errors do not float.
+  That is the target a learned validity prior has to hit, and it is a harder target than EXP-049's
+  `3.55x` suggests.
+- **`0c` says the fit is not the constraint for the standing reader** (`corpus-limited`, flat curve,
+  mix error `2.66x` below held-out) **and that the `240`/`1,024` baseline is not converged**
+  (`overfitting`: development accuracy falls `11.6` points from a step-`512` peak, `z = -14.64`). The
+  capacity ladder that used that checkpoint as its `240` point has to be re-derived; the `135x`
+  baseline figure is withdrawn pending a converged run.
+
+So the fork in section 5 resolves to `0a`'s mechanism after all, but with a sharper bar: the next card
+is the learned validity prior over reachable boards, and it is priced at `6.2x` on the crossing with
+`3.55x` (the support decoder's own measured worth) as the floor it must beat, against an error
+structure that is `91.3%` clustered and `100%` invisible to support.
+

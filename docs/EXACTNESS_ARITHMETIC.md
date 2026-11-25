@@ -102,3 +102,21 @@ where one wrong cell kills a board and the floor rule cannot see a wrong cell th
 A card that quotes `0.026%` as its target is quoting the no-structure law; the price with a decoder is
 the curve in `docs/EXP049_EXACTNESS_PRICE.md`, and it must be re-measured for any stronger constraint
 before that constraint is trusted.
+
+## 5. The arithmetic is now checked against real readers (2026-11-25)
+
+Section 1's product was a prediction about synthetic margins. EXP-052 read six committed checkpoints
+blind on the `15` held-out boards and compared: the standing reader's `0.063` per-cell error at the
+stage lattice yields `(1-0.063)^200 = 2.2e-6` per board, and it produces `0` of `15` exact boards; the
+`240`/`1,024` checkpoint at `0.117667` yields `1.4e-11` and also produces `0`. Every checkpoint, at
+every lattice, is `0` of `15`. The law is not merely consistent with the readers, it is why the gate
+is where it is: at a real reader's error rate, exactness is arithmetically zero long before it is
+statistically measurable.
+
+The requirement that follows is `0.000871` per-cell error with the corpus's own support invariant
+(EXP-049, section 4), and the audits' contribution is the *shape* of the distance: the incumbent's
+errors are `91.3%` clustered and `100%` invisible to the floor rule (EXP-052), so the arithmetic of
+"constrain the output" is only as good as the constraint's coverage of the error, not its strength.
+Section 3's table should therefore be read as a statement about the *no-structure* reader; a table
+entry for a real reader has to name its decoder and its lattice as well.
+

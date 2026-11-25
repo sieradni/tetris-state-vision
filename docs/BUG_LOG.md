@@ -35,7 +35,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
-## V-285 - OPEN: EXP-050's consistency gate added the true positives into the error count
+## V-285 - CLOSED: EXP-050's consistency gate added the true positives into the error count
 
 - Symptom: `runs/exp050-audit-r2-job.json` (`failed`, class `instrument`, exit `1`, clean head
   `553bac5`, `361.025` s) wrote a complete report and then refused it: `threshold_consistency` red on
@@ -55,9 +55,9 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   EXP-050's card, script and report (`runs/exp050-audit.json`, `gate_green: false`) stay unedited and
   are retained as the failed instrument. The read is deterministic, so the re-issue must reproduce
   the same measurements; that is the check the re-issue is for.
-- Green run: pending.
+- Green run: `runs/exp052-audit-job.json` (the same run closes V-284's population defect: the re-issued prelude admits the declared population).
 
-## V-286 - OPEN: EXP-051 estimated its trend from one board's loss per step
+## V-286 - CLOSED: EXP-051 estimated its trend from one board's loss per step
 
 - Symptom: `runs/exp051-health-job.json` (`passed`, exit `0`, clean head `553bac5`, `168.552` s)
   reported an occupancy term changing by `+5.048191` percent for the incumbent and `+77.49105` percent
@@ -79,9 +79,9 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   binomial standard error of the last point and the drop from the run's own peak, and declares a
   four-band rule with a `0.02` absolute threshold on the peak drop and a `0.01` on the last delta.
   EXP-051's card, script and report stay unedited and are retained as the failed instrument.
-- Green run: pending.
+- Green run: `runs/exp053-health-job.json`.
 
-## V-284 - OPEN: EXP-050's prelude fabricated a trial registration and admitted the wrong population
+## V-284 - CLOSED: EXP-050's prelude fabricated a trial registration and admitted the wrong population
 
 - Symptom: the first admission of the checkpoint audit (`runs/exp050-audit-job.json`, `failed`,
   class `instrument`, exit `1`, clean head `785cda6`, `0.524` s) refused before reading a board:
@@ -99,7 +99,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 - Fix: the fabricated registration is removed and the instrument names the preceding card trial's
   rule explicitly, which admits the declared three clients of five boards each. No report existed
   when the prelude moved; the decision rule, the gates and the registered prediction are unchanged.
-- Green run: pending.
+- Green run: `runs/exp052-audit-job.json`.
 
 ## V-283 - CLOSED: EXP-048's crossing reported the grid's first point, not the crossing
 

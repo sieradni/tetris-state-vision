@@ -105,6 +105,10 @@ not the plan. The program is:
    because `4.27%` per-cell error makes board exactness arithmetic zero
    ([EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md)), so the canonicalizer is necessary and not
    sufficient.
+   **Measured 2026-11-25:** that `4.27%` is the *granted-lattice* read; blind, the same standing
+   reader is `6.30%` at the deterministic stage's lattice and `13.87%` at its own, i.e. `72.4x`
+   and `159.3x` the `0.000871` requirement EXP-049 measured, and no committed reader produces a
+   single exact board out of `15` at either lattice (`EXP052_CHECKPOINT_AUDIT.md`).
    **Measured 2026-11-18:** the stiffer search over the five-parameter affine family reaches `0.735`
    cells mean / `2.797` p95 with `18/32` cases inside `0.25` and `10/10` on `mobile_dark`, so the
    family's width is not the wall either (`family-stalls`,

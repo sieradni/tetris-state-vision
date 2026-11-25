@@ -1,5 +1,46 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-25 - EXP-052 and EXP-053: both deferred audits are measured, and the incumbent's price is `72.4x`.**
+
+The two audit instruments the price list deferred (plan steps `0b` and `0c`) are registered, run,
+closed and gate-verified. Neither fits anything and neither produces a checkpoint; both read
+committed artifacts and both are priced in EXP-049's currency, the per-cell error at which `95%` of
+boards are exact (`0.000870657` with the corpus's support invariant).
+
+- **`0b` - EXP-052, the checkpoint audit** (`scripts/exp052_checkpoint_audit.py`,
+  `runs/exp052-audit.json`, receipt `runs/exp052-audit-job.json`, `362.210` s, peak `533.1` MiB, clean
+  head `31056af`, seven of seven gates). Six committed checkpoint identities, `15` held-out boards,
+  blind, at the reader's own lattice and the deterministic stage's. The standing reader is `0.063`
+  per-cell at the stage lattice (F1 `0.847703`) - **`72.4x` the requirement** - and `0.138667` at its
+  own (`159.3x`). **No checkpoint produces one exact board out of `15`, at either lattice.** The audit
+  reproduces EXP-045's `0.675567`/`0.756720` and EXP-049's `0.063`/`0.117667` grid points to the digit.
+  Its structural result is the one the next card is designed against: the incumbent's `416` errors sit
+  in `77` clusters with `91.3%` of them touching another error, and the priced support decoder repairs
+  **`0` of `416`** - the corpus's own invariant is blind to essentially all of a real reader's error.
+- **`0c` - EXP-053, the fit-health audit** (`scripts/exp053_fit_health.py`,
+  `runs/exp053-health.json`, receipt `runs/exp053-health-job.json`, `167.160` s, clean head
+  `31056af`, seven of seven gates). Mix against held-out error, the runs' committed evaluation
+  trajectories, and a reliability table. The standing reader is `corpus-limited` (mix `0.052222`,
+  held-out `0.138667`, flat trajectory, calibration error `0.0547`); the `240`/`1,024` checkpoint is
+  `overfitting` (development accuracy `0.8239` at step `512` falling to `0.7078` at `1024`,
+  `z = -14.64`, mix `0.113333`, held-out `0.162`, calibration error `0.1333`). The fit side is not
+  where the `6.2x` lives; and the `240`/`1,024` baseline's `11.77%` stage read is a property of an
+  unstable fit, not of capacity.
+- Three framing corrections, applied wherever the old wording appeared: the requirement is
+  `0.000871` (support-constrained, width `1.0`); the incumbent's gap is `72.4x` blind at the stage
+  lattice (`159.3x` at its own), and `49x` is a **granted-lattice** figure (`4.27%`, EXP-029) that no
+  longer stands as "the incumbent"; the `240`/`1,024` baseline's `135x` is withdrawn as a capacity
+  reading pending a converged run. EXP-035's prefix null stays scoped to skyline/column-prefix
+  decoding and is not evidence against constrained decoding generally.
+- **The recorded next object is unchanged and now has its target measured**: the second
+  wall-protocol mechanism, a learned validity prior over reachable boards (MODEL_DESIGN S3), priced
+  at `6.2x` on the crossing with the support decoder's own `3.55x` as the floor it must beat, against
+  an error structure that is `91.3%` clustered and `100%` invisible to support.
+- Instruments replaced and retained, unedited: EXP-050 (`runs/exp050-audit.json`, `gate_green: false`,
+  V-284 and V-285) and EXP-051 (`runs/exp051-health.json`, V-286). Narratives
+  `docs/EXP052_CHECKPOINT_AUDIT.md` and `docs/EXP053_FIT_HEALTH.md`; addendum eleven in
+  `docs/DIRECTION.md`; memo section 9 in `docs/NEXT_STEPS_ANALYSIS.md`.
+
 **Verification of the EXP-049 head (2026-11-25).** Both gates are admitted from the clean tree at
 `81d58ab`, after the instruments, their cards, the ledger entries and the documents.
 
@@ -23,7 +64,9 @@ so EXP-035's null is scoped to that decoder, not to constrained decoding.
 
 Interpretation, and it is the reason this checkpoint matters: the best per-cell read anyone has is
 `0.54%` (M48 at the true lattice), `6.2x` above the structural requirement; the incumbent granted read
-is `49x`, the `240`/`1,024` baseline `135x`. Structure buys robustness (`2.2x` exactness at `0.54%`,
+is `49x`, the `240`/`1,024` baseline `135x`. **Superseded by the checkpoint above:** the
+standing reader's blind price is `72.4x` at the stage lattice, `49x` is a granted-lattice
+figure, and the `135x` baseline is an unstable fit rather than a capacity reading. Structure buys robustness (`2.2x` exactness at `0.54%`,
 `211x` at `4.27%`) but only `3.55x` in the gate's currency, so the next object is the second
 wall-protocol mechanism - a learned validity prior over reachable boards, bar `6.2x` on the crossing -
 and `0.026%` is retired as a target. Narrative `docs/EXP049_EXACTNESS_PRICE.md`; addendum ten in

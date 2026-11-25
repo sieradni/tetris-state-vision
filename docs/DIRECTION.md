@@ -554,3 +554,54 @@ the learned prior cannot move the crossing into the ceiling's reach, the gate as
 information-limited on this family and section 1's declared fallback - coverage product plus
 re-scoped output - is the deliverable. No lattice, head, capacity or appearance card is admitted
 against the old bar in the meantime.
+
+## Addendum eleven - the two audits are measured: the incumbent is `72x` away, its errors cluster, and one baseline is not converged (2026-11-25)
+
+The two audit instruments the price list deferred (plan steps `0b` and `0c`) are run, closed and
+gate-verified. Both read committed artifacts; neither fits anything; both are priced in EXP-049's
+currency.
+
+**`0b` - EXP-052, the checkpoint audit** (`runs/exp052-audit.json`, receipt `runs/exp052-audit-job.json`,
+clean head `31056af`, seven of seven gates, `362.210` s). Six committed checkpoint identities, `15`
+held-out boards, blind, at the reader's own learned lattice and at the deterministic stage's.
+
+- The standing reader's price is **`72.4x`** the requirement blind at the stage lattice (`0.063`,
+  F1 `0.847703`) and **`159.3x`** at its own lattice (`0.138667`). The `49x` figure this programme has
+  been quoting is a **granted-lattice** number (`4.27%`, EXP-029): geometry handed to the reader. The
+  blind gap is larger, and from here a per-cell claim names its lattice or is not admitted.
+- **No committed reader gets one exact board out of `15`, at either lattice.** At `6.3%` the
+  independence law gives `2.2e-6` a board, so this is the curve's prediction, not a new wall.
+- The audit reproduces EXP-045's `0.675567`/`0.756720` to the digit and EXP-049's `0.063`/`0.117667`
+  grid points to the digit. Two instruments and the price list agree; that is what licenses pricing
+  everything else against `0.000871`.
+- **The structural result, and the reason the next card can be designed at all:** the incumbent's
+  `416` errors are `77` clusters (`36` isolated, largest `43` cells), `91.3%` of them touching another
+  error, and the priced support decoder repairs **`0` of `416`**. Across all six checkpoints repairs
+  run `0`-`12` of `486`-`760` errors. The corpus's own invariant - the strongest constraint it
+  guarantees - is blind to essentially all of a real reader's error, because that error is hollows,
+  overfills and misplaced boundaries: wrong cells that do not float.
+
+**`0c` - EXP-053, the fit-health audit** (`runs/exp053-health.json`, receipt `runs/exp053-health-job.json`,
+clean head `31056af`, seven of seven gates, `167.160` s), on the `36`-case mix and the `15` held-out
+boards plus each run's committed `evaluations.jsonl`.
+
+- The standing reader is **`corpus-limited`**: mix error `0.052222` against held-out `0.138667`
+  (`2.66x`), development accuracy flat (`0.8419 -> 0.8628`, peak `0.8786` at step `384`, `1.7`
+  standard errors on the last delta), calibration error `0.0547`. More steps on this architecture is
+  not the move.
+- The `240`/`1,024` checkpoint is **`overfitting`**: development accuracy peaks at `0.8239` at step
+  `512` and falls to `0.7078` by step `1024` (`z = -14.64`), mix error `0.113333` against held-out
+  `0.162`, calibration error `0.1333`. Its `11.77%` stage read - quoted as the width lever's evidence
+  and as the `135x` baseline - is a property of an **unstable fit**, not of capacity. That reading is
+  withdrawn as a capacity estimate until a converged run replaces it.
+- Verdict for the programme: the next card is a **decoding** card. The fit side is not where the
+  `6.2x` lives, and the residual on the standing reader is the corpus's.
+
+**What this changes in the plan.** The requirement stays `0.000871` (support-constrained, width
+`1.0`); the gap is `6.2x` best-read and `72.4x` incumbent (blind, stage lattice; `49x` only with
+granted geometry); EXP-035's prefix null stays scoped to skyline/column-prefix decoding only; the
+`240`/`1,024` baseline is an unstable fit rather than a capacity point. The learned validity prior
+(MODEL_DESIGN S3) is the admitted next object, and EXP-052 gives it its target: it must repair the
+`91.3%`-clustered, non-floating error that the floor rule cannot see, and it is priced at `6.2x` on
+the crossing with the support decoder's `3.55x` as the number it has to beat.
+
