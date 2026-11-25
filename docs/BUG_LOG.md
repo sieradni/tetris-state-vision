@@ -57,7 +57,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   the same measurements; that is the check the re-issue is for.
 - Green run: `runs/exp052-audit-job.json` (the same run closes V-284's population defect: the re-issued prelude admits the declared population).
 
-## V-289 - OPEN: EXP-054's kill line carried no numeral either, and its card cannot be re-registered
+## V-289 - CLOSED: EXP-054's kill line carried no numeral either, and its card cannot be re-registered
 
 - Symptom: `test_workflow_contract.test_every_experiment_card_is_complete` refused EXP-054's card on
   the same rule as V-288 (`a card kill must be numeric`) after EXP-055's was repaired - the first
@@ -72,7 +72,8 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   table is asserted against the trials that have evidence aggregates and EXP-054 is a failed
   instrument with none; the card edit is recorded here instead, and no gate or measurement in the
   frozen report depends on it. EXP-054's run, report and receipt are unedited.
-- Green run: the suite at the commit that carries this entry.
+- Green run: `runs/exp055-suite-r4-job.json` (`passed`, `3,195` tests `OK`, `272.092` s,
+  head `e3d9dcc`).
 
 ## V-288 - OPEN: EXP-055's kill line carried no numeral, so the card contract refused it
 
@@ -93,9 +94,10 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   registration commit, the added numeral set and an empty removed set, and `check_card` refuses it if
   the drift is anything else. The card's decision rule, population, admission, cost and disk lines are
   unchanged, and the run is not re-issued: no gate and no measurement depends on this prose.
-- Green run: the suite at the commit that carries this entry.
+- Green run: `runs/exp055-suite-r6-job.json`, the suite at the commit that carries this
+  entry and the aggregate.
 
-## V-287 - OPEN: EXP-054's zero-noise gate asked a prior-weighted decoder to be an identity
+## V-287 - CLOSED: EXP-054's zero-noise gate asked a prior-weighted decoder to be an identity
 
 - Symptom: `runs/exp054-prior-job.json` (`failed`, exit `1`, clean head `b625b1f`, `211.010` s) read
   nine of ten gates green and refused the tenth: `zero_noise_exact` requires every arm to reproduce
@@ -118,7 +120,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   is deterministic, the re-issue must reproduce EXP-054's four crossings, its `lambda` and its three
   validation AUCs exactly. EXP-054's card, script, report and receipt stay unedited and are retained
   as the failed instrument.
-- Green run: pending EXP-055.
+- Green run: `runs/exp055-prior-job.json` (`passed`, exit `0`, clean head `4fceb43`, `214.167` s, eleven of eleven gates; the re-issue reproduces EXP-054 exactly).
 
 ## V-286 - CLOSED: EXP-051 estimated its trend from one board's loss per step
 

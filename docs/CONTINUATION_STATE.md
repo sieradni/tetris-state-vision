@@ -33,7 +33,8 @@ receipts below, after the instrument, its card, the defect entries, the narrativ
 - **Instrument:** `passed`, exit `0`, `git_dirty: false`, `214.167` s, `28,800` decodes, `6,506,600`
   prior scores. **Receipt:** `runs/exp055-prior-job.json` at `4fceb43` (its instrument is unchanged
   since; the aggregate generator was re-pointed after it)
-- **Full suite:** `3,176` tests at the frozen head. **Gate receipt:** `runs/exp055-suite-r4-job.json`
+- **Full suite:** `3,195` tests `OK` (`272.092` s) at the frozen head, repeating at this one.
+  **Gate receipt:** `runs/exp055-suite-r6-job.json`
 
 **Checkpoint 2026-11-25 - EXP-052 and EXP-053: both deferred audits are measured, and the incumbent's price is `72.4x`.**
 

@@ -122,4 +122,4 @@ are far below the `6.2x` the release gate needs, and the second does not beat th
 
 Receipts: `runs/exp055-prior.json`; aggregate `docs/evidence/exp055-validity-prior/result.json`;
 replaced instrument EXP-054 (`runs/exp054-prior.json`, `failed`, V-287).
-**Gate receipt:** `runs/exp055-prior-job.json`.
+**Receipt:** `runs/exp055-prior-job.json`; the closing suite is cited in the checkpoint.
