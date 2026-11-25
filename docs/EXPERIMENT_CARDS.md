@@ -4745,3 +4745,83 @@ is the pre-registration and stays unedited.*
   and seven gates above; **cost** priced above; **learning-path check** it decides whether the next
   card is a decoding card or a fitting card, which is the question the learned-validity-prior card
   cannot answer for itself.
+
+## EXP-052 - the checkpoint audit re-issued: one gate expression, everything else EXP-050's
+
+- Trial: EXP-052, plan step `0b`, **replaces EXP-050** (V-285). The read was sound and the gate was
+  not: `threshold_consistency` asserted `true_positive + false_positive + false_negative ==
+  cells_wrong`, which counts correct cells as errors and can never pass. One expression changes, to
+  `false_positive + false_negative == cells_wrong`. The population, the six checkpoints, the two
+  lattices, the priced decoder, the error-structure account, the pricing against `0.000870657`, the
+  three-band verdict and the other six gates are EXP-050's, unedited.
+- Decision rule (fixed now): as EXP-050's - on the incumbent's own learned lattice,
+  `incumbent-meets-requirement` iff its per-cell error is at or below the measured requirement
+  `0.000870657` **and** the priced support decoder reaches a `0.95` exact rate;
+  `incumbent-constraint-reaches` iff the decoder alone reaches `0.95`; `incumbent-short` otherwise.
+  Seven gates green required: `population`, `identity`, `reproduction`, `threshold_consistency`
+  (the corrected expression), `support_feasible`, `structure_reported`, `incumbent_priced`.
+- Population: the `15` held-out development boards of the preceding card's trial, every client of the
+  admitted split, blind at `max_side = 512` on the checkpoint's own lattice and the deterministic
+  stage's; six committed checkpoints, the incumbent named `incumbent-m2-192-1024`.
+- Admission: the same population, `4,096` MiB, `--threads 1`, no checkpoint produced and no fit;
+  admitted at the clean head that registers this card.
+- Kill: `incumbent-short` is `1` of its three bands; any gate red refuses the run. Because the read is
+  deterministic, the re-issue is also required to **reproduce EXP-050's measurements** - a different
+  number would mean the failed run and the green run measured different things.
+- Prediction, registered before the run: identical numbers to EXP-050's report on every checkpoint
+  and both lattices, including the incumbent's `0.138666667` per-cell error at its own lattice, its
+  `0.063` at the stage lattice, and the support decoder repairing `0` of its `416` errors; verdict
+  `incumbent-short`; all seven gates green.
+- Cost: `<= 1,800` s wall, `4,096` MiB, `--threads 1`; `270` declared forwards, `90` recorded board
+  reads.
+- Disk: `<= 4` MiB, one report JSON.
+- Receipts: `runs/exp052-audit-job.json`; report `runs/exp052-audit.json`; aggregate
+  `docs/evidence/exp052-checkpoint-audit/result.json`; replaced instrument `runs/exp050-audit.json`.
+- Seven answers. **mechanism** as EXP-050's, with a gate that now tests the property it names and
+  unit fixtures that exercise it before the run; **information** none added; **generalization**
+  held-out clients, six identities; **population** `15` boards; **kill criterion** the three-band rule
+  and seven gates; **cost** priced above; **learning-path check** a deterministic instrument that
+  failed only on its own arithmetic is the cheapest possible place to learn that gates need tests.
+
+## EXP-053 - the fit-health audit re-issued: the trajectory comes from the run's own evaluations
+
+- Trial: EXP-053, plan step `0c`, **replaces EXP-051** (V-286). The mix-versus-held-out read and the
+  reliability table are EXP-051's, unedited. The trajectory is not: EXP-051 took it from
+  `curve.jsonl`, which records one board's loss per step, and branched a verdict on the sign of a
+  window difference whose noise it never measured. This card reads the trajectory from the run's
+  **committed evaluation record** (`evaluations.jsonl`: a real evaluation every `128` steps over `24`
+  development images and the training branch, with a cell accuracy), reports the binomial standard
+  error of the last point and the drop from the run's own peak, and declares a four-band rule.
+- Decision rule (fixed now): `overfitting` iff the last development accuracy sits at least `0.02`
+  below the run's own peak; else `budget-limited` iff the last evaluation gains at least `0.01` over
+  the previous one; else `fit-limited` iff the mix per-cell error exceeds half the held-out error;
+  else `corpus-limited`. Seven gates green required: `population` (`102` declared board reads, `36`
+  mix and `15` held-out cases per fit), `identity`, `trajectory_present` (at least `3` evaluations,
+  the last at the checkpoint's trained step), `trend_resolved` (a measured standard error over a
+  non-zero cell count, so the band cannot branch on an unmeasured quantity), `accounting` (`no null
+  per-cell error`, no exact board carrying wrong cells, every reliability table closing to its cell
+  count, every calibration error in `[0, 1]`), `verdict_populated` (every headline quantity
+  measured) and `requirement_priced` (the held-out error stated as a ratio to `0.000870657`).
+- Population: the `36` declared training cases (twelve groups by three views) and the `15` held-out
+  development boards of the preceding card's trial, at `max_side = 512`, on two committed fits - the
+  standing reader (`runs/exp026-fit`) and the stage-lattice baseline (`runs/exp044-d240-fit`).
+- Admission: the same populations, `4,096` MiB, `--threads 1`, one own-lattice forward per board, no
+  checkpoint produced and no fit; admitted at the clean head that registers this card.
+- Kill: any gate red refuses the run; `overfitting` and `corpus-limited` are `2` of its `4` bands.
+- Prediction, registered before the run: the standing reader's development accuracy will be flat and
+  within `0.02` of its peak with a mix error about half its held-out error, so `corpus-limited`; the
+  `240`/`1,024` fit's development accuracy will sit below its peak by more than `0.02`, so
+  `overfitting`, which is a different finding from EXP-051's `fit-limited` and the reason this card
+  exists. Both are priced: the incumbent's held-out error stays near `0.138666667` (`159x` the
+  requirement).
+- Cost: `<= 1,200` s wall, `4,096` MiB, `--threads 1`; `102` declared board reads.
+- Disk: `<= 2` MiB, one report JSON.
+- Receipts: `runs/exp053-health-job.json`; report `runs/exp053-health.json`; aggregate
+  `docs/evidence/exp053-fit-health/result.json`; replaced instrument `runs/exp051-health.json`.
+- Seven answers. **mechanism** a committed-artifact audit whose trajectory is the run's own
+  evaluation record and whose band is a declared numeric rule with a measured standard error;
+  **information** none added; **generalization** the mix/held-out contrast plus the development
+  trajectory are the generalization measurements; **population** `36` mix, `15` held-out, `24`
+  development probe images, two fits; **kill criterion** the four-band rule and seven gates;
+  **cost** priced above; **learning-path check** it decides whether the next card is a decoding card
+  or a fitting card, and an overfitting fit is a different instruction from a flat one.

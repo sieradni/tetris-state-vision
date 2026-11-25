@@ -35,6 +35,52 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
+## V-285 - OPEN: EXP-050's consistency gate added the true positives into the error count
+
+- Symptom: `runs/exp050-audit-r2-job.json` (`failed`, class `instrument`, exit `1`, clean head
+  `553bac5`, `361.025` s) wrote a complete report and then refused it: `threshold_consistency` red on
+  `180` of `180` board records, first `incumbent-m2-192-1024/own/dev-6912-v0`. Every other gate was
+  green - population `90` of `90` reads, all six identities, the reproduction at gap `0.0` on both
+  lattices, the invariant on every decoded board, the repair account closed on every board.
+- Root cause: the gate asserted `true_positive + false_positive + false_negative == cells_wrong`. The
+  true positives are the *correct* cells, so the left side exceeds the right by the occupied-cell
+  count on any board with occupancy. The reading code was right and the gate was wrong, which is the
+  reverse of V-284 and just as fatal: a gate that cannot pass is not a check, it is a refusal.
+- Detection class: `instrument-protocol` (gate arithmetic that does not test the property named).
+- Instrument: the gate's own record list, which named every failing board; a synthetic reproduction
+  of the two formulas showed `142` against `108` wrong cells on a random board, and the `gates()`
+  unit fixture added with the re-issue fails on the old expression.
+- Fix: EXP-052 - a new card that names EXP-050 - asserts `false_positive + false_negative ==
+  cells_wrong`, and adds unit tests for `gates()` so a gate's arithmetic is exercised before a run.
+  EXP-050's card, script and report (`runs/exp050-audit.json`, `gate_green: false`) stay unedited and
+  are retained as the failed instrument. The read is deterministic, so the re-issue must reproduce
+  the same measurements; that is the check the re-issue is for.
+- Green run: pending.
+
+## V-286 - OPEN: EXP-051 estimated its trend from one board's loss per step
+
+- Symptom: `runs/exp051-health-job.json` (`passed`, exit `0`, clean head `553bac5`, `168.552` s)
+  reported an occupancy term changing by `+5.048191` percent for the incumbent and `+77.49105` percent
+  for the `240`/`1,024` fit over the last tenth of the budget. The second number is not a trend: the
+  run's own decile values for that fit read `1.396, 0.141, 0.232, 0.303, 0.118, 0.102, 0.473, 0.053,
+  0.193, 0.459` - a single board's loss per step, sampled without smoothing.
+- Root cause: `curve.jsonl` records one training sample's loss at each step, so its series carries the
+  full between-board variance of the corpus and a mean over any window is dominated by which boards
+  landed in it. The instrument compared two adjacent window means with no significance test and then
+  branched a verdict on the sign, so the band could not separate a trend from sampling noise. It also
+  ignored `evaluations.jsonl`, which each run already commits every `128` steps: a real evaluation of
+  `24` development images with a cell accuracy, i.e. the generalization trajectory the audit wanted.
+- Detection class: `instrument-measurement` (an estimator whose variance was never compared with the
+  effect it was asked to resolve).
+- Instrument: the decile table in the report itself, which shows the series wandering by a factor of
+  nine inside one decade.
+- Fix: EXP-053 - a new card that names EXP-051 - reads the trajectory from the run's committed
+  evaluation record (development and training cell accuracy at every declared evaluation), reports the
+  binomial standard error of the last point and the drop from the run's own peak, and declares a
+  four-band rule with a `0.02` absolute threshold on the peak drop and a `0.01` on the last delta.
+  EXP-051's card, script and report stay unedited and are retained as the failed instrument.
+- Green run: pending.
+
 ## V-284 - OPEN: EXP-050's prelude fabricated a trial registration and admitted the wrong population
 
 - Symptom: the first admission of the checkpoint audit (`runs/exp050-audit-job.json`, `failed`,
