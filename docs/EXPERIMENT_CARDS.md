@@ -4825,3 +4825,50 @@ is the pre-registration and stays unedited.*
   development probe images, two fits; **kill criterion** the four-band rule and seven gates;
   **cost** priced above; **learning-path check** it decides whether the next card is a decoding card
   or a fitting card, and an overfitting fit is a different instruction from a flat one.
+## EXP-054 - the learned validity prior: can it buy the `6.2x` the support rule could not?
+
+- Trial: EXP-054, the second wall-protocol mechanism and the recorded next object of DIRECTION
+  addendum eleven: **a learned validity prior over reachable boards** (MODEL_DESIGN S3), scored on the
+  same `15` boards, the same declared Gaussian-margin reader and the same paired draws as the closed
+  price list (EXP-047 to EXP-049), against the target and floor it was priced at.
+- Decision rule (fixed now): the deciding quantity is the `prior` arm's `95%` exact crossing.
+  `prior-reaches-target` iff it is at or above `0.0054` per-cell error, which is `>= 6.2` times the
+  support crossing `0.000870657` and makes the best read on record (`0.54%`, M48) feasible at the
+  gate; `prior-beats-support` iff above `0.000870657` but below `0.0054`; `prior-below-support` iff
+  above the identity crossing `0.000244949` and at or below support; `prior-inert` iff at or below
+  identity, or the arm never reaches `95%` in the grid. Ten gates green required: `run_complete`,
+  `population_identity`, `prior_identity`, `prior_discriminates`, `lambda_declared`,
+  `zero_noise_exact`, `reproduction`, `monotone_in_noise`, `crossing_localised`, `verdict_populated`.
+- Population: the `15` held-out development boards of the `EXP-046` trial, all `3` clients of the
+  admitted split, `200` known cells each. Training boards are **played games only**
+  (`tetris_vision.play.simulate`) over all `14` archetypes and `24` declared seeds; negatives are
+  three declared families (`flips`, `floating`, `cluster`) generated from those boards and split
+  `75/25` into fit and validation. The `lambda` sweep runs on the validation split only.
+- Admission: the same population, `2,048` MiB, `--threads 1`, `<= 1,800` s; no checkpoint produced,
+  no fit of the reader, no corpus written; admitted at the clean head that registers this card.
+- Kill: `prior-inert` or `prior-below-support` is the declared negative outcome - the prior is then
+  dropped from decoding and kept as a diagnostic, which is MODEL_DESIGN S3's own kill criterion for
+  "no gain: the structural rules were not the missing term". A `lambda` chosen on the fifteen deciding
+  boards voids the run rather than improving it, and any gate red refuses it: a re-issue is a new card
+  naming this one, never an edit.
+- Prediction, registered before the run: the prior beats identity and **does not** beat the support
+  floor - relaxation over identity in `[1.0, 3.55]`, verdict `prior-below-support` - because `91.3%`
+  of a real reader's errors are adjacent to another error and the corpus's own support rule is blind
+  to them, while a prior trained on structural negations sees the same property. Validation AUC
+  `>= 0.90` on all three negation families; the `identity` and `support` crossings reproduce
+  EXP-049's `0.000244949` and `0.000870657` inside the declared tolerances.
+- Cost: `<= 1,800` s wall, `2,048` MiB, `--threads 1`; `28,800` declared decodes, `<= 20,000,000`
+  prior scores, `900` fit steps at batch `64`.
+- Disk: `<= 8` MiB, one report JSON plus a weight digest; no weights retained.
+- Receipts: `runs/exp054-prior-job.json`; report `runs/exp054-prior.json`; aggregate
+  `docs/evidence/exp054-validity-prior/result.json`.
+- Seven answers. **mechanism** a learned score over the `20x10` occupancy grid replaces the
+  hand-written floor rule inside decoding (`argmax_y [ sum(margins) + lambda*E(y) ]`), with the
+  decoder and `lambda` declared before the run; **information** no new pixels - it adds a prior over
+  states, the only term the lattice work and the head work both left fixed; **generalization** the
+  deciding boards are the held-out client boards the price list used, and the prior's own split is by
+  board; **population** `15` deciding boards, `988` fit and `330` validation boards from played
+  games; **kill criterion** the four-band rule and ten gates; **cost** priced above; **learning-path
+  check** the price list already measured what the floor invariant is worth (`3.55x`) and the audit
+  measured that a real reader's errors are invisible to it (`0` of `416` repaired), so this card
+  tests the one mechanism the record has priced but never run, on the population that priced it.
