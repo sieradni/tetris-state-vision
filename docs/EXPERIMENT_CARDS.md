@@ -4483,3 +4483,58 @@ is the pre-registration and stays unedited.*
   `runs/exp046-read-job.json`; control `runs/exp044-read-d240-job.json`; aggregate
   `docs/evidence/exp046-occupancy-head/result.json`; narrative `docs/EXP046_OCCUPANCY_HEAD.md`.
 
+
+## EXP-047 - the exactness price list: what per-cell error does the release gate actually need?
+
+- Trial: EXP-047. One variable: **the decision layer**, at a fixed reader error. Three declared
+  decoders read the same margin field - the reader's own `m > 0` crossing (`identity`), a
+  maximum-likelihood solve under the corpus's own support invariant (`support`), and EXP-035's
+  column-prefix decoder reproduced exactly as the **wrong-constraint control** (`prefix`). No model,
+  no forward pass, no training: the labels come from the committed sampler's own targets.
+- Why this is the object. EXACTNESS_ARITHMETIC section 1 converts the gate into `0.026%` per-cell
+  error by assuming `200` independent bits. The best per-cell read *anyone* has measured out of
+  these pixels is `0.54%` (M48, at the true lattice), which the product prices at `34%` exact -
+  three times short of the gate before a learned reader is involved. So the binding question is not
+  "can the reader improve", it is "does any legal structure convert a per-cell average into a
+  per-board tail", and that has never been measured. The only prior attempt (EXP-035) used a column
+  prefix, which is not a legal constraint: the probe run for this card found covered holes on the
+  held-out boards (`runs/exp047-probe-r2-job.json`), and a prefix decoder cannot represent them.
+- Mechanism: none is added to the reader. The instrument prices the decision layer: for a declared
+  per-cell error `e`, what fraction of boards is exact after a maximum-likelihood solve restricted to
+  boards in which every 4-connected component of occupied cells touches the floor - the invariant
+  `corpus_validity.support_stats` already enforces and `scripts/corpus_audit.py` already fails. The
+  reader is modelled as a Gaussian margin `N(+mu, s)` on occupied truth and `N(-mu, s)` on empty
+  truth with `mu = s*Phi^-1(e)`, so the error rate is exactly `e`; widths `1.0` (primary) and `3.0`
+  (an overconfident reader, whose errors sit further from the crossing and are harder to recover)
+  are both declared.
+- Information: none. This reads committed labels and adds a constraint, not evidence.
+- Generalization: the constraint is the game's own rule, not a per-client constant, so its transfer
+  argument is the physics; the deciding population is the held-out client split as always.
+- Population: the `15` held-out development boards of `EXP-046`'s trial, enumerated from the
+  committed sampler, `3` clients, `15` distinct pixel digests, every board with known cells.
+- Decision rule (fixed now, by the measured `crossing_95` at width `1.0` - the per-cell error at
+  which the support decoder first reaches `0.95` exact, interpolated in log `e`):
+  `support-reaches-gate` at `e >= 0.02`; `support-marginal` at `0.0054 <= e < 0.02`;
+  `support-short` when no crossing exists at or above `0.0054`. `0.02` is three and a half times
+  the incumbent's granted per-cell error (`0.0427`), so a crossing there is reachable by learning;
+  `0.0054` is the information ceiling's own measured error, so `support-short` says the floor
+  invariant cannot buy the gate even at the best read anyone has measured.
+- Prediction, registered before the run: the crossing exists only below `0.005`, verdict
+  `support-short`, because most single-cell errors sit inside a stack (producing a legal hole, not
+  an unsupported component) and the floor invariant can only see floats. A `support-short` verdict
+  retires **this decoder**, not the constraint family: it is the floor of the family, and the
+  learned validity prior (MODEL_DESIGN S3) is the mechanism this curve prices the gap for.
+- Cheapest instrument: this card itself - `scripts/exp047_exactness_price.py`, one bounded CPU job,
+  no checkpoint, no fit, no snapshot.
+- Cost: `<= 300` s wall, `1,024` MiB, `--threads 1`; `39,600` declared decodes
+  (`11` rates x `2` widths x `40` draws x `3` arms x `15` boards), counted and refused above budget.
+- Disk: `<= 4` MiB (one report JSON); no artifact of any kind is written.
+- Receipts: `runs/exp047-price-job.json`; report `runs/exp047-price.json`; probe
+  `runs/exp047-probe-r2-job.json`; aggregate `docs/evidence/exp047-exactness-price/result.json`.
+- Seven answers. **mechanism** a maximum-likelihood solve over a legal-constraint set, contrasted
+  against the wrong-constraint control; **information** none added; **generalization** the constraint
+  is the game's rule, tested on held-out clients; **population** `15` held-out boards, declared;
+  **kill criterion** the three-way numeric rule above; **cost** `300` s / `1,024` MiB / `4` MiB;
+  **learning-path check** it prices condition 3 (identifiability and `unknown`) and condition 1
+  (registration) into one currency - the per-cell error a reader must reach - which is the number
+  every future card has been missing.
