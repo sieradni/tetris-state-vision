@@ -275,7 +275,7 @@
  "question": "at the measured 240/1,024 baseline and the deterministic stage's lattice, does a 64-unit hidden occupancy head read at or above 0.862637 on the fifteen held-out boards?",
  "receipts": {
   "control_read": "runs/exp044-read-d240-job.json",
-  "corpus": "runs/exp042-corpus-r12-job.json",
+  "corpus": "runs/exp042-corpus-r13-job.json",
   "fit": "runs/exp046-fit-r4-job.json",
   "lever_read": "runs/exp046-read-job.json"
  },
@@ -293,6 +293,6 @@
  "variable": "occupancy_head",
  "verification": {
   "git_dirty": false,
-  "head": "9d9714d"
+  "head": "7ad0633"
  }
 }
