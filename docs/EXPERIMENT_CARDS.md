@@ -5233,3 +5233,57 @@ retained. Narrative `docs/EXP059_REGIME_AUDIT.md`.
   `1.388407` (`-0.003652`); `correctable_boards` is empty across all `28` boards
   although `21` are near-ties and `5` flip. The `x` phase stays at `+1.907372` with
   the edge-phase reason and `columns: 0`.
+
+## EXP-061 - candidate coverage: the true-basis frame emitted, against the `-v1` locked pair
+
+- Mechanism. r4 measured that the committed detector never generates the board's
+  true-basis frame while the committed objective already scores it above the
+  winning frame: `-v1` `1.375646` vs `1.297856`, `20261035-v2` `1.393477` vs
+  `1.388407` (`scripts/box_search.py`: `score = wall+grid+(1-uniformity)+0.5*stack`,
+  `scored.sort(key=-score)`, so higher wins). The hypothesis is that the two
+  `20261030-v1` locked FNs at `42/52` are a **candidate-coverage** defect, not a
+  scoring, pitch or ink defect: emit the origin grid around the granted basis and
+  the committed rule will select the true frame.
+- Fix. A committed module `scripts/regime_origin_emission.py` emits every frame on
+  a declared origin grid (`ORIGIN_STEPS` = `-1.0, -0.5, -0.25, 0, 0.25, 0.5, 1.0`
+  cells on both axes, identical for every board) around the granted lattice, keeps
+  the granted `u`/`v`, scores each with `score_box`, and returns the winner.
+  `scripts/regime_origin_audit.py` (r5) selects `max(detector winner, emitted best)`
+  per board, re-reads the fixed head at that lattice, and refits the declared
+  far tie-break on the resulting logits. Nothing keys on a board id; the granted
+  lattice makes this an instrument and a teacher, never an inference path.
+- Population. The r3/r4 population unchanged: `28` boards, `2,986` anchored fixed
+  cells (`35` active, `28` ghost, `309` locked), `12` ancestry groups, the four
+  23 px boards and all `28` for the regression rule.
+- Admission. `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay,
+  `scripts/run_bounded.py`; every r3 and r4 gate green before any verdict is written
+  (fixed `7`/`32`/`16`, strict `3`/`26` at the far tie, head `8`/`23`/`21`).
+- Kill, numeric and first. The candidate-coverage hypothesis is **falsified** if the
+  emission read's fixed locked errors are `>= 3` (no improvement on r4's `3`), or any
+  of the `28` boards' fixed errors increase against r4, or fixed exact falls below
+  `26/28`. It is **accepted** only if fixed `< 3`, exact `>= 26`, every per-board
+  error is `<=` r4's, head `<= 8` and joint `>= 21/28`.
+- Prediction, registered before the run. The emitted true frame wins on `-v1`
+  (`+0.077790`) and on `20261035-v2` (`+0.005070`). At `-v1`'s true basis `42/52`
+  become TPs (true logits `+2.918732`/`+7.369772`) and `161/162` become FPs
+  (`+0.311084`/`+0.883272`), so that board's fixed errors stay `2` at offset `(0,0)`
+  and the emitted read is predicted **not** to reach `< 3` unless a non-zero
+  neighbour separates the two cell groups; `20261035-v2`’s `33` is cleared at its
+  true basis while three active cells appear, so that board is predicted to regress
+  `1 -> 3`. Predicted verdict: **falsified**, fixed `>= 3`, with the miss recorded.
+- Cheapest instrument. The emission grid alone (28 x 49 frames) scored with the
+  committed objective, before any head is read; the fixed re-read follows only the
+  selected frame.
+- Cost. `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay.
+- Disk. `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Receipts. `runs/regime-origin-r5-job.json`, report `runs/regime-origin-r5.json`;
+  narrative `docs/EXP061_ORIGIN_EMISSION.md`; r4 remains the baseline.
+- Seven answers. **mechanism** the committed generators never emit the frame the
+  committed objective prefers; **information** no new pixels, labels, head or
+  feature - the granted basis, the objective and the fixed head are already
+  committed; **generalization** the same `12` groups and folds, all `28` boards for
+  the regression rule; **population** `2,986` fixed cells, `711` in the 23 px group;
+  **kill criterion** fixed `< 3` / exact `>= 26` / no regression / head `<= 8` /
+  joint `>= 21`; **cost** priced above; **learning-path check** r4 killed the
+  registration at fixed `3` and named the generator's coverage as the implicated
+  assumption, so this is the one arm that tests it before any new detector family.
