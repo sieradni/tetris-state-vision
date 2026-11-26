@@ -120,3 +120,31 @@ errors are `91.3%` clustered and `100%` invisible to the floor rule (EXP-052), s
 Section 3's table should therefore be read as a statement about the *no-structure* reader; a table
 entry for a real reader has to name its decoder and its lattice as well.
 
+
+## 6. The `0.54%` ceiling is a layer-separation artefact, and the `6.2x` sentence is withdrawn (2026-11-26)
+
+Section 4 said "the best per-cell read anyone has measured is `0.54%` (M48 at the true lattice),
+`6.2x` above" the `0.000871` requirement, and section 5 built the gate's distance on it. That
+sentence is now measured to be about the wrong quantity. All `16` of M48's false positives are
+**active-piece cells** drawn over empty locked cells; the read has no layer model, so it calls the
+active piece's ink locked occupancy. With the active footprint accounted for, the same read has
+**`0` errors on the `2,986` scored cells** and `28/28` scored boards exact (`runs/m48-fp-layers-r7.json`,
+receipt `runs/m48-fp-layers-r7-job.json`, `scripts/m48_fp_layers.py`; `35` active and `28` ghost cells
+are in the scored population, the read misreads `16` of the `35` active and `0` of the `28` ghost).
+
+What this does and does not change:
+
+- **Withdrawn:** `0.54%` as an *information* ceiling, and the inference that a learned reader which
+  perfectly imitated the best fixed statistic would still be `6.2x` short. The fixed read's error on
+  cells not occupied by the active piece is zero on this population at the true lattice.
+- **Unchanged:** the exactness law, the `0.000871` requirement with the support decoder, and the
+  observation that no *deployable* read has been scored in this currency. This measurement is at the
+  **true** lattice, on `28` v3 training-mix boards, over the committed anchored subset (`2,986` of
+  `5,600` cells), with a hand statistic; it is not a deployable-lattice result, not a complete-state
+  result and not a real-image result.
+- **The binding term is now the layer separation plus the deployable lattice**, not the per-cell
+  information. The component oracle is an upper bound: it assumes the active piece is identified
+  perfectly. The next measurement is a learned *joint* active/locked read at the stage lattice,
+  scored by the active head's precision/recall and the locked error it induces. A post-hoc mask is
+  not an admissible mechanism, because AGENTS forbids deleting a guessed active footprint from
+  locked predictions.

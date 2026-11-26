@@ -35,6 +35,40 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
+## V-290 - CLOSED (measured finding): the `0.54%` pixel "ceiling" is 16 active-piece cells, not an information bound
+
+- Symptom: the record's best per-cell read, the committed 30-statistic logistic read-out at the true
+  lattice, is reported as `0.54%` per-cell error and used as the pixel information ceiling
+  (`0.974763` F1, `16` false positives of `2,986` cells; DIRECTION addendum ten, EXACTNESS_ARITHMETIC
+  sections 4-5, EXP-049). Its false positives are all in rows `15`-`19`, have a margin median of
+  `1.01` against the true positives' `6.41`, and there is no false negative anywhere - a pattern the
+  record never decomposed.
+- Root cause: the read has no layer model. It sees the same piece ink whether a cell is locked,
+  active or ghost, so the active piece drawn over empty locked cells is read as locked occupancy.
+  The `0.54%` is a **layer-separation artefact**, not a limit of what the pixels determine. It also
+  violates the standing separation contract (AGENTS: locked, active and ghost stay separate) to
+  score *locked* occupancy with a read that cannot tell them apart.
+- Detection class: `evidence-reporting` / `pre-registration-metric` (a ceiling measured on a
+  population that contains a component the read cannot separate).
+- Instrument: `scripts/m48_fp_layers.py`. It replays the ceiling artifact's own recipes through the
+  committed sweep's frozen code, verifies the replayed locked labels equal the committed ones,
+  reproduces the committed `309/16/0` operating point exactly, and joins every false positive to the
+  state's `(column,row)` active and ghost cells.
+- Measurement (`runs/m48-fp-layers-r7.json`, receipt `runs/m48-fp-layers-r7-job.json`, `passed`, exit
+  `0`, `0.924` s, peak `52,178,944` B): `16` of `16` false positives are **active-piece cells**
+  (`active_only 16`, `ghost_only 0`, `neither 0`); `35` active and `28` ghost cells are in the scored
+  population, so the read misreads `16` of `35` active cells and `0` of `28` ghost cells. With the
+  active footprint accounted for, the locked read has **`0` errors on `2,986` cells** and `28/28`
+  scored boards exact (raw: `16` errors, `19/28` exact). The scored subset is the committed anchored
+  population, not all `200` cells per board; the component oracle is an upper bound, not a model.
+- Fix: the "best read is `6.2x` above the requirement" sentence is withdrawn as an information-ceiling
+  claim (EXACTNESS_ARITHMETIC section 6, DIRECTION addendum twelve). The per-cell requirement
+  `0.000871` is unchanged, and no deployable, layer-separated read has been measured yet. The next
+  object is a **learned joint** active/locked read at the deployable lattice, scored by the active
+  head's precision/recall and the locked error it induces - never a post-hoc mask, because a guessed
+  active footprint may not delete locked cells.
+- Green run: `runs/m48-fp-layers-r7-job.json`.
+
 ## V-285 - CLOSED: EXP-050's consistency gate added the true positives into the error count
 
 - Symptom: `runs/exp050-audit-r2-job.json` (`failed`, class `instrument`, exit `1`, clean head

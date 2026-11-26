@@ -605,3 +605,35 @@ granted geometry); EXP-035's prefix null stays scoped to skyline/column-prefix d
 `91.3%`-clustered, non-floating error that the floor rule cannot see, and it is priced at `6.2x` on
 the crossing with the support decoder's `3.55x` as the number it has to beat.
 
+
+## Addendum twelve - the `0.54%` "information ceiling" is 16 active-piece cells, and the next object is a joint layer read (2026-11-26)
+
+Addendum ten priced the programme against EXP-049's `0.000871` requirement on the argument that the
+best measured per-cell read is `0.54%` (`6.2x` above it) and therefore the gate was likely
+information-limited. That argument rests on a number nobody had decomposed. The committed M48
+read-out's `16` false positives are **all active-piece cells**: `35` active and `28` ghost cells are
+in the scored `2,986`-cell population, the read misreads `16` of the `35` active and `0` of the `28`
+ghost, and with the active footprint accounted for the same read has **`0` errors and `28/28` scored
+boards exact** at the true lattice (`runs/m48-fp-layers-r7.json`, receipt
+`runs/m48-fp-layers-r7-job.json`, `scripts/m48_fp_layers.py`). The read has no layer model, so the
+active piece's ink is read as locked occupancy - exactly the separation the standing contract
+already requires.
+
+Consequences, stated as narrowly as the measurement supports:
+
+- **The `0.54%` figure is not a pixel information ceiling** and the `6.2x` inference is withdrawn
+  (EXACTNESS_ARITHMETIC section 6). What remains true is that no *deployable, layer-separated* read
+  has been scored in the gate's currency. The measurement is at the **true** lattice, on `28` v3
+  training-mix boards, over the committed anchored subset (`2,986` of `5,600` cells), with a hand
+  statistic; the component oracle is an upper bound, not a model.
+- **The binding terms are narrowed to the layer separation and the deployable lattice**, not the
+  per-cell information. The next object is a **learned joint active/locked read at the stage lattice**,
+  scored by the active head's precision/recall and the locked error that prediction induces. It must
+  be a joint head: AGENTS forbids deleting locked predictions from a guessed active footprint, so a
+  post-hoc mask is not an admissible mechanism.
+- **The coarse-product hedge is not adopted.** It was justified by an information wall this
+  measurement removes. The rung ladder remains a useful diagnostic, but the exact-state gate stays
+  primary until the deployable, layer-separated read is measured and the component heads are read
+  on the same boards.
+- No retired family is reopened: the lattice line stays closed, and the fixed statistic remains a
+  teacher and instrument, never the shipped reader.

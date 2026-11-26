@@ -1,5 +1,34 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-26 - the `0.54%` pixel ceiling is 16 active-piece cells, and the `6.2x` gap is withdrawn as an information bound.**
+
+The number the last two checkpoints priced the programme against was never decomposed. A read-only
+join (`scripts/m48_fp_layers.py`, artifact `runs/m48-fp-layers-r7.json`, receipt
+`runs/m48-fp-layers-r7-job.json`, `passed`, exit `0`, `0.924` s, peak `52,178,944` B) replays the
+M48 ceiling artifact's own recipes through the committed sweep's frozen code, verifies the replayed
+locked labels against the committed ones, reproduces M48's `309/16/0` operating point exactly, and
+classifies every false positive against the replayed state's `(column,row)` active and ghost cells.
+
+- **All `16` false positives are active-only** (`ghost_only 0`, `neither 0`). `35` active and `28`
+  ghost cells are in the `2,986`-cell scored population: the read misreads `16` of the `35` active and
+  `0` of the `28` ghost cells.
+- **With the active footprint accounted for, the locked read has `0` errors on `2,986` cells and
+  `28/28` scored boards exact** (raw: `16` errors, `19/28`). The `0.54%` is a layer-separation
+  artefact of a read with no component model, not a pixel information ceiling.
+- What this does not change: the exactness law, the `0.000871` requirement with the support decoder,
+  and the fact that no *deployable, layer-separated* read has been scored in the gate's currency.
+  The measurement is at the **true** lattice, on `28` v3 training-mix boards, over the committed
+  anchored subset (`2,986` of `5,600` cells), with a hand statistic; the component oracle is an upper
+  bound, not a model.
+- **Next object: a learned joint active/locked read at the stage lattice**, scored by the active
+  head's precision/recall and the locked error that prediction induces. No post-hoc mask: AGENTS
+  forbids deleting locked predictions from a guessed active footprint. The coarse-product hedge is
+  not adopted; the rung ladder stays a diagnostic and the exact-state gate stays primary.
+- Recorded as V-290; EXACTNESS_ARITHMETIC section 6, DIRECTION addendum twelve and the M48 addendum
+  carry the correction. Verification is one bounded read (`--memory-mib 2048`, `900` s cap,
+  `28` work items, `--threads 1`); nothing was trained and no model number moved, so no corpus or
+  full-suite gate is claimed for this pass.
+
 **Checkpoint 2026-11-25 - EXP-055: the learned validity prior is worth `3.37x`, under the `3.55x` floor and `6.11x` short of the `6.2x` target.**
 
 The recorded next object is measured and refused. `scripts/exp055_validity_prior.py` (the re-issue of

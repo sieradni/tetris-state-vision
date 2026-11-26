@@ -203,3 +203,23 @@ its own number (`2.479843` cells of measured displacement) is the reason.
 V-181), `runs/m48-geometry-read-r2{,-job.json}`, `docs/evidence/m48-geometry-read-r2/{scope,diagnosis}.json`,
 `runs/m48-lattice-displacement-profile{,-job.json}`, `runs/m48-lattice-displacement{,-job.json}`,
 `docs/evidence/m48-lattice-displacement/scope.json`.
+
+## Addendum (2026-11-26): the sixteen false positives are the active piece
+
+The measured section's `16` false positives at the target lattice were never decomposed. A
+read-only join (`scripts/m48_fp_layers.py`, `runs/m48-fp-layers-r7.json`, receipt
+`runs/m48-fp-layers-r7-job.json`) replays this arm's own recipes through the committed sweep's
+frozen code, verifies the replayed locked labels against the committed ones, reproduces the
+committed `309/16/0` operating point exactly, and classifies every false positive against the
+state's `(column,row)` active and ghost cells. The result:
+
+- all `16` are **active-only** (`ghost_only 0`, `neither 0`); `35` active and `28` ghost cells are
+  in the scored population, so `16` of `35` active cells and `0` of `28` ghost cells are misread;
+- with the active footprint accounted for, the locked read has `0` errors on the `2,986` cells and
+  `28/28` scored boards exact; raw, `19/28`.
+
+The `0.54%` figure is therefore a layer-separation artefact of a read with no component model, not
+a pixel information ceiling. This addendum does not edit the measured section or its scope; the
+correction and its consequences are in EXACTNESS_ARITHMETIC section 6 and DIRECTION addendum twelve.
+The scored subset is the committed anchored population (`2,986` of `5,600` cells), and the component
+oracle is an upper bound, not a model.
