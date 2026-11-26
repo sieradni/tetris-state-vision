@@ -644,19 +644,17 @@ def main():
         "fixed_stage_group": {sample: fixed_summary["stage"]["per_board"][sample] for sample in group},
         "fixed_strict_group": {sample: fixed_summary["strict"]["per_board"][sample] for sample in group},
         "fixed_true_group": {sample: fixed_summary["true"]["per_board"][sample] for sample in group},
-        "rule": ("r4 accepted iff fixed < 5, exact >= 25/28, head <= 8, joint >= 21/28 and no board's "
-                 "fixed errors increase against the r3 candidate; a registration frame is correctable "
-                 "iff its true-basis frame is a near-tie (relative <= 0.10) and a detector candidate "
-                 "at that frame exists"),
+        "rule": ("admit the granted-frame read for a cell iff its strict patch is background "
+                 "(interior std <= 0.25 board std) and its granted patch is filled (>= 0.50 board std); "
+                 "accepted iff fixed < 3, -v1 at 0, exact >= 26, no board regresses, head <= 8, joint >= 21"),
         "plain": (f"admission: fixed {tie_block['errors']} -> {admission_block['errors']}, "
                   f"exact {tie_block['exact']} -> {admission_block['exact']}, "
                   f"admitted {admission_counts['admitted']}/{admission_counts['differing']}; "
-                  f"{'accepted' if admission_accepted else 'falsified'}; registration "
                   f"{'accepted' if admission_accepted else 'falsified'}"),
     }
     report = {
         "status": "passed",
-        "instrument": "regime-registration-audit",
+        "instrument": "regime-admission-audit",
         "question": ("Can a cell be admitted at the granted frame from local ink evidence alone - strict "
                      "patch background, granted patch filled - clearing the two 20261030-v1 locked false "
                      "negatives at 42/52 with no board regressing, or is that possibility falsified?"),
@@ -700,13 +698,7 @@ def main():
                       "fixed_errors": tie_block["errors"], "fixed_exact": tie_block["exact"],
                       "false_positive": tie_block["false_positive"], "false_negative": tie_block["false_negative"],
                       "no_regress": tie_no_regress, "accepted": tie_accepted, "kill": not tie_accepted,
-                      "oracle": oracle, "oracle_group": oracle_group_spec,
-                      "oracle_all": oracle_all_spec,
-                      "v2": {"oracle_threshold": oracle["training-20261030-v2"]["threshold"],
-                             "oracle_errors": oracle["training-20261030-v2"]["errors"],
-                             "general_threshold": tie_thresholds["training-20261030-v2"]["threshold"],
-                             "general_target_errors": tie_thresholds["training-20261030-v2"]["target_errors_at_new"],
-                             "admitted_rule_selects_045": False}},
+                      },
         "verdict": verdict,
         "limits": ["the threshold candidate is one calibration; no new head, feature or label",
                    "the 23 px group is four boards / 711 anchored cells; the exact control is one board",
