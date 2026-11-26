@@ -4918,3 +4918,58 @@ is the pre-registration and stays unedited.*
   four-band rule and eleven gates; **cost** priced above; **learning-path check** a re-issue that
   changes only a gate and asserts the same numbers is the cheapest way to separate "the instrument
   measured something" from "the gate was wrong", exactly as EXP-052 separated the audit from its gate.
+
+## EXP-056 - attributing the joint head's loss: lattice, ghost layer, weighting or local feature support
+
+- Trial: EXP-056, an extension of the `joint-layer-read` instrument that measured EXP-055's successor
+  (the stage-lattice joint head, `runs/joint-layer-read-r6.json`, V-291). It replaces no card because
+  the joint head was run without one; that omission is the first thing this card fixes. The r6 arm is
+  retained unchanged as the control and must reproduce to the digit before any new number is written.
+- Decision rule (fixed now): the primary arm is **`stage_4_uniform`** - one linear `30 -> 4` softmax
+  over `empty/locked/active/ghost` at the M55 stage lattice, fitted with **uniform** (maximum-
+  likelihood) weights, leave-one-ancestry-group-out on the same `12` groups, same seed, steps and
+  features as r6. `beat` iff its locked errors are `< 16`, `tie` iff `16`, `lose` otherwise, against
+  the fixed true-lattice read's `16` and against r6's `25`. The seven remaining arms are declared
+  attribution arms and may not be promoted after their numbers are read: `stage_3_uniform` isolates
+  the weighting, `stage_4_inverse` isolates the ghost class, `true_*` isolates the lattice, and
+  `true_3_inverse` re-runs the r3 pairing under the same gate. Three diagnostics are declared:
+  the share of r6's `67` false actives that are ghost cells, the mean per-fold AUC of the
+  active-vs-locked probe from the same thirty local features at each lattice, and that probe's
+  shuffled-label control.
+- Population: the same `28` v3 training-mix boards and committed anchored `2,986`-cell subset as r6
+  (`2,986` of `5,600` cells), with `35` scored active and `28` scored ghost cells and `309` locked
+  cells; `12` ancestry groups, `3` of which hold no active cell.
+- Admission: the same population, `1,200` MiB, `<= 900` s wall, `--work-items 28`, `--threads 1`;
+  no checkpoint, no corpus write, no reader fit, no label or threshold change; admitted at the clean
+  head that registers this card.
+- Kill: any red gate refuses the run before its report is written - the `11` r6 reproduction gates
+  (locked errors, active TP/FP/FN, legacy false-on-empty/locked, exact and joint-exact boards,
+  confusion, fixed `309/16/0`, fixed-stage `32`), the `28/28` feature hashes, the committed
+  `0.329292`-cell stage mean and the label-equality replay. A primary arm at `>= 25` locked errors is
+  the declared negative: no recovery from r6. If the true-lattice active-vs-locked mean per-fold AUC
+  is `<= 0.65` and its shuffled control is within `0.05` of `0.50`, the cell-local feature support is
+  the measured cause for this population and no further per-cell head on these thirty statistics is
+  admitted.
+- Prediction, registered before the run: r6's `67` false actives split with `20`-`28` on ghost cells,
+  leaving `39`-`47` on genuinely empty cells; `stage_4_uniform` reads `17`-`23` locked errors with
+  active recall `<= 0.50`, so the verdict is `lose` but better than r6; `stage_3_uniform` lands within
+  `2` locked errors of `stage_4_uniform` (the weighting matters more than the ghost class); the
+  true-lattice active-vs-locked mean per-fold AUC is `0.70`-`0.85` and the stage-lattice value
+  `0.60`-`0.80`, with both shuffled controls in `[0.45, 0.55]`.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, `--threads 1`; `8` arms x `12` folds of
+  `300`-step LBFGS plus `6` separability probes x `12` folds and their `6` shuffled controls; no
+  accelerator.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Receipts: `runs/joint-layer-read-r7-job.json`; report `runs/joint-layer-read-r7.json`; control
+  `runs/joint-layer-read-r6.json`; narrative `docs/EXP056_JOINT_ATTRIBUTION.md`.
+- Seven answers. **mechanism** an eight-arm factorial on one committed population separates the four
+  candidate terms (lattice, ghost layer, class weighting, cell-local support) that the r6 negative
+  conflated; **information** no new pixels and no new labels - the ghost cells were always in the
+  population, previously forced into `empty`; **generalization** leave-one-ancestry-group-out on the
+  same `12` groups, and the separability probe uses the same split; **population** the fixed
+  `2,986`-cell anchored subset of the `28` v3 boards; **kill criterion** the `11`-gate r6
+  reproduction plus the `0.65` / `0.05` separability floor; **cost** priced above; **learning-path
+  check** r6 measured a loss but could not name its cause, and every successor it named (a
+  target-lattice extractor or a displacement-robust separation) is priced differently depending on
+  whether the cause is geometry, the missing ghost class, the weighting, or the local feature
+  support - so this is the cheapest decisive instrument before either successor is built.

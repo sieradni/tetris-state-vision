@@ -57,6 +57,17 @@ ITERATIONS = 40
 CLIP = 8.0
 SEED = 20261126
 STEPS = 300
+REFERENCE_RUN = "joint-layer-read-r6.json"
+ARMS = (("stage_3_inverse", "stage", 3, "inverse"),
+        ("stage_3_uniform", "stage", 3, "uniform"),
+        ("stage_4_inverse", "stage", 4, "inverse"),
+        ("stage_4_uniform", "stage", 4, "uniform"),
+        ("true_3_inverse", "true", 3, "inverse"),
+        ("true_3_uniform", "true", 3, "uniform"),
+        ("true_4_inverse", "true", 4, "inverse"),
+        ("true_4_uniform", "true", 4, "uniform"))
+PRIMARY_ARM = "stage_4_uniform"
+CLASS_NAMES = ("empty", "locked", "active", "ghost")
 SOURCES = ("scripts/joint_layer_read.py", "scripts/pixel_ceiling.py", "scripts/column_consensus.py",
            "scripts/m48_geometry_read.py", "scripts/pixel_query_deciding_read.py")
 
@@ -92,9 +103,9 @@ def displacement(source, target):
     return round(float(np.mean(values)), 6)
 
 
-def fit_head(torch, x, y, weights):
+def fit_head(torch, x, y, weights, classes):
     torch.manual_seed(SEED)
-    model = torch.nn.Linear(x.shape[1], 3)
+    model = torch.nn.Linear(x.shape[1], classes)
     x = torch.tensor(x, dtype=torch.float32)
     y = torch.tensor(y)
     weights = torch.tensor(weights, dtype=torch.float32)
@@ -121,25 +132,58 @@ def errors(predicted, labels):
             "false_negative": int((~predicted & labels).sum())}
 
 
-def active_metrics(prediction, active_flags, y):
-    predicted = np.asarray(prediction) == 2
+def layer_metrics(prediction, active_flags, ghost_flags, locked_flags):
+    """Active and ghost metrics by truth layer; empty is the residual of the three layers."""
+    prediction = np.asarray(prediction, dtype=int)
+    predicted_active, predicted_ghost = prediction == 2, prediction == 3
     active_flags = np.asarray(active_flags).astype(bool)
-    truth = np.asarray(y, dtype=int)
-    tp, fp, fn = int((predicted & active_flags).sum()), int((predicted & ~active_flags).sum()), int(
-        (~predicted & active_flags).sum())
-    return {"true_positive": tp, "false_positive": fp, "false_negative": fn,
-            "precision": tp/max(1, tp+fp), "recall": tp/max(1, tp+fn),
-            "missed_as_empty": int((~predicted & active_flags & (np.asarray(prediction) == 0)).sum()),
-            "missed_as_locked": int((~predicted & active_flags & (np.asarray(prediction) == 1)).sum()),
-            "false_on_empty": int((predicted & ~active_flags & (truth == 0)).sum()),
-            "false_on_locked": int((predicted & ~active_flags & (truth == 1)).sum())}
+    ghost_layer = np.asarray(ghost_flags).astype(bool) & ~active_flags
+    locked_flags = np.asarray(locked_flags).astype(bool)
+    empty_layer = ~(active_flags | ghost_layer | locked_flags)
+
+    def block(predicted, truth_flags):
+        tp = int((predicted & truth_flags).sum())
+        fp = int((predicted & ~truth_flags).sum())
+        fn = int((~predicted & truth_flags).sum())
+        return {"true_positive": tp, "false_positive": fp, "false_negative": fn,
+                "precision": tp/max(1, tp+fp), "recall": tp/max(1, tp+fn),
+                "missed_as_empty": int((~predicted & truth_flags & (prediction == 0)).sum()),
+                "missed_as_locked": int((~predicted & truth_flags & (prediction == 1)).sum()),
+                "missed_as_active": int((~predicted & truth_flags & (prediction == 2)).sum()),
+                "missed_as_ghost": int((~predicted & truth_flags & (prediction == 3)).sum()),
+                "false_on_empty": int((predicted & empty_layer).sum()),
+                "false_on_locked": int((predicted & locked_flags).sum()),
+                "false_on_active": int((predicted & active_flags).sum()),
+                "false_on_ghost": int((predicted & ghost_layer).sum())}
+
+    return {"active": block(predicted_active, active_flags),
+            "ghost": block(predicted_ghost, ghost_layer),
+            "forbidden_active_on_locked": int((predicted_active & locked_flags).sum()),
+            "layers": {"empty": int(empty_layer.sum()), "locked": int(locked_flags.sum()),
+                       "active": int(active_flags.sum()), "ghost": int(ghost_layer.sum())}}
 
 
-def confusion(prediction, y):
-    matrix = [[0, 0, 0] for _ in range(3)]
+def confusion(prediction, y, classes):
+    matrix = [[0]*classes for _ in range(classes)]
     for truth, guess in zip(np.asarray(y, dtype=int), np.asarray(prediction, dtype=int)):
         matrix[truth][guess] += 1
-    return {"labels": ["empty", "locked", "active"], "rows_true_columns_pred": matrix}
+    return {"labels": list(CLASS_NAMES[:classes]), "rows_true_columns_pred": matrix}
+
+
+def layer_table(prediction, active_flags, ghost_flags, locked_flags, classes):
+    """Predictions cross-tabulated by truth layer, independent of the arm's class count."""
+    prediction = np.asarray(prediction, dtype=int)
+    active_flags = np.asarray(active_flags).astype(bool)
+    ghost_layer = np.asarray(ghost_flags).astype(bool) & ~active_flags
+    locked_flags = np.asarray(locked_flags).astype(bool)
+    empty_layer = ~(active_flags | ghost_layer | locked_flags)
+    rows = {}
+    for name, mask in (("empty", empty_layer), ("ghost", ghost_layer), ("locked", locked_flags),
+                       ("active", active_flags)):
+        rows[name] = {"cells": int(mask.sum()),
+                      "predicted": {CLASS_NAMES[index]: int((prediction[mask] == index).sum())
+                                    for index in range(classes)}}
+    return rows
 
 
 def distances(indices, rows, active_cells):
@@ -160,7 +204,8 @@ def distances(indices, rows, active_cells):
             "cells": len(values)}
 
 
-def joint_predictions(torch, x, y, groups):
+def joint_predictions(torch, x, y, groups, classes, weighting):
+    """One softmax per cell, leave-one-group-out; the weighting is the arm's declared objective."""
     prediction = np.zeros(len(x), dtype=int)
     folds = []
     for name in sorted(set(np.asarray(groups).tolist())):
@@ -170,17 +215,77 @@ def joint_predictions(torch, x, y, groups):
         scale[scale < 1e-9] = 1.
         train_x = np.clip((x[train]-mean)/scale, -CLIP, CLIP)
         test_x = np.clip((x[test]-mean)/scale, -CLIP, CLIP)
-        counts = np.bincount(y[train], minlength=3)
-        weights = np.where(counts > 0, len(y[train])/(3*np.maximum(counts, 1)), 0.)
-        model, history = fit_head(torch, train_x, y[train], weights)
+        counts = np.bincount(y[train], minlength=classes)
+        if weighting == "inverse":
+            weights = np.where(counts > 0, len(y[train])/(classes*np.maximum(counts, 1)), 0.)
+        elif weighting == "uniform":
+            weights = np.ones(classes)
+        else:
+            raise ValueError(f"unknown weighting {weighting}")
+        model, history = fit_head(torch, train_x, y[train], weights, classes)
         with torch.no_grad():
             prediction[test] = model(torch.tensor(test_x, dtype=torch.float32)).argmax(-1).numpy()
         folds.append({"group": name, "seed": SEED, "optimizer": "LBFGS strong_wolfe", "steps": STEPS,
                       "train_cells": int(train.sum()), "held_cells": int(test.sum()),
                       "train_class_counts": counts.tolist(),
                       "loss_first": history[0], "loss_last": history[-1],
-                      "held_class_counts": np.bincount(y[test], minlength=3).tolist()})
+                      "held_class_counts": np.bincount(y[test], minlength=classes).tolist()})
     return prediction, folds
+
+
+def binary_probe(torch, x, labels, groups, name):
+    """Active-vs-layer separability from the same thirty local features, leave-one-group-out.
+
+    A diagnostic, not a shipped read: it measures whether the cell's own patch carries the class
+    distinction at all. The ranking statistic is the mean per-fold AUC over folds that hold both
+    classes (V-056/V-091), with the pooled AUC reported beside it as a diagnostic.
+    """
+    from pixel_ceiling import tie_aware_auc
+
+    labels = np.asarray(labels).astype(bool)
+    groups = np.asarray(groups)
+    score = np.full(len(labels), np.nan)
+    folds = []
+    for value in sorted(set(groups.tolist())):
+        train, test = groups != value, groups == value
+        if len(set(labels[train].tolist())) < 2 or not test.any():
+            continue
+        mean = x[train].mean(0)
+        scale = x[train].std(0)
+        scale[scale < 1e-9] = 1.
+        train_x = np.clip((x[train]-mean)/scale, -CLIP, CLIP)
+        test_x = np.clip((x[test]-mean)/scale, -CLIP, CLIP)
+        torch.manual_seed(SEED)
+        model = torch.nn.Linear(x.shape[1], 1)
+        optimizer = torch.optim.LBFGS(model.parameters(), max_iter=STEPS, history_size=10,
+                                      line_search_fn="strong_wolfe", tolerance_grad=1e-10,
+                                      tolerance_change=1e-12)
+        target = torch.tensor(labels[train].astype(np.float32))
+
+        def closure():
+            optimizer.zero_grad()
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(
+                model(torch.tensor(train_x, dtype=torch.float32)).squeeze(-1), target)
+            loss.backward()
+            return loss
+
+        optimizer.step(closure)
+        with torch.no_grad():
+            score[test] = torch.sigmoid(model(torch.tensor(test_x, dtype=torch.float32)).squeeze(-1)).numpy()
+        held = labels[test]
+        folds.append({"group": value, "held_cells": int(test.sum()),
+                      "held_positive": int(held.sum()),
+                      "auc": (tie_aware_auc(score[test], held)
+                              if 0 < int(held.sum()) < int(test.sum()) else None)})
+    scored = ~np.isnan(score)
+    defined = [fold["auc"] for fold in folds if fold["auc"] is not None]
+    return {"name": name, "positive_cells": int(labels.sum()), "negative_cells": int((~labels).sum()),
+            "scored_cells": int(scored.sum()), "defined_folds": len(defined),
+            "mean_fold_auc": float(np.mean(defined)) if defined else None,
+            "pooled_auc": (tie_aware_auc(score[scored], labels[scored]) if scored.any() else None),
+            "accuracy_at_half": (float(((score[scored] > .5) == labels[scored]).mean())
+                                 if scored.any() else None),
+            "folds": folds}
 
 
 def exact_boards(rows, predicted_locked):
@@ -290,6 +395,7 @@ def main():
         flat_groups.extend([groups[sample]]*EXPECTED_CELLS)
     if not all(hashes.values()):
         raise ValueError("a replayed true-lattice feature matrix differs from the committed artifact")
+    true_features = {sample: matrices[index] for index, sample in enumerate(order)}
     features = np.vstack(matrices)
     flat_labels, flat_groups = np.array(flat_labels), np.array(flat_groups)
     folds, target_logits = fit_folds(features, flat_labels, flat_groups)
@@ -355,53 +461,135 @@ def main():
         raise ValueError("an active cell is also a locked cell: the joint classes are ambiguous")
     if np.any(ghost_flags & locked_flags):
         raise ValueError("a ghost cell carries a locked label: the joint classes are ambiguous")
-    y[ghost_flags & ~active_flags] = 0
+    ghost_layer = ghost_flags & ~active_flags
+    y3 = np.where(active_flags, 2, np.where(locked_flags, 1, 0))
+    y4 = np.where(active_flags, 2, np.where(locked_flags, 1, np.where(ghost_layer, 3, 0)))
 
     import torch
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
     group_names = sorted(set(row["group_id"] for row in rows))
-    prediction, fold_records = joint_predictions(torch, x, y, fixed_groups)
-    if not np.all(np.isin(prediction, (0, 1, 2))):
-        raise ValueError("the head did not predict every cell")
 
-    predicted_locked = prediction == 1
-    predicted_active = prediction == 2
-    head_locked = errors(predicted_locked, [row["locked"] for row in rows])
-    active = active_metrics(prediction, active_flags, y)
-    active["false_on_empty_distance"] = distances(
-        np.where(predicted_active & ~active_flags & (y == 0))[0], rows, active_cells)
-    active["false_on_locked_distance"] = distances(
-        np.where(predicted_active & ~active_flags & (y == 1))[0], rows, active_cells)
-    locked = {"false_positive": head_locked["false_positive"], "false_negative": head_locked["false_negative"],
-              "errors": head_locked["false_positive"]+head_locked["false_negative"],
-              "per_cell_error": (head_locked["false_positive"]+head_locked["false_negative"])/len(rows)}
+    # --- the declared eight-arm grid: lattice x layer classes x weighting ----------------------
+    board_indices = [[index for index, row in enumerate(rows) if row["sample_id"] == sample]
+                     for sample in order]
+    predictions, arms = {}, {}
+    for name, lattice, classes, weighting in ARMS:
+        matrix = x if lattice == "stage" else x_true
+        target = y3 if classes == 3 else y4
+        prediction, fold_records = joint_predictions(torch, matrix, target, fixed_groups, classes,
+                                                     weighting)
+        if not np.all(np.isin(prediction, tuple(range(classes)))):
+            raise ValueError(f"{name}: the head did not predict every cell")
+        predictions[name] = prediction
+        predicted_locked = prediction == 1
+        predicted_active = prediction == 2
+        head_locked = errors(predicted_locked, [row["locked"] for row in rows])
+        layers = layer_metrics(prediction, active_flags, ghost_flags, locked_flags)
+        active_block = layers["active"]
+        active_block["false_on_empty_distance"] = distances(
+            np.where(predicted_active & (y3 == 0) & ~ghost_layer)[0], rows, active_cells)
+        active_block["false_on_ghost_distance"] = distances(
+            np.where(predicted_active & ghost_layer)[0], rows, active_cells)
+        active_block["false_on_locked_distance"] = distances(
+            np.where(predicted_active & locked_flags)[0], rows, active_cells)
+        exact_head = exact_boards(rows, predicted_locked)
+        joint_exact = int(sum(all(prediction[index] == target[index] for index in indices)
+                              for indices in board_indices))
+        arms[name] = {
+            "lattice": lattice, "classes": classes, "weighting": weighting,
+            "locked": {"false_positive": head_locked["false_positive"],
+                       "false_negative": head_locked["false_negative"],
+                       "errors": head_locked["false_positive"]+head_locked["false_negative"],
+                       "per_cell_error": (head_locked["false_positive"]
+                                          + head_locked["false_negative"])/len(rows)},
+            "active": active_block, "ghost": layers["ghost"] if classes == 4 else None,
+            "forbidden_active_on_locked": layers["forbidden_active_on_locked"],
+            "layer_cells": layers["layers"],
+            "exact_locked_boards": exact_head, "joint_exact_boards": joint_exact,
+            "confusion": confusion(prediction, target, classes),
+            "layer_table": layer_table(prediction, active_flags, ghost_flags, locked_flags, classes),
+            "held_class_counts": np.bincount(target, minlength=classes).tolist(),
+            "fold_loss_last": [fold["loss_last"] for fold in fold_records],
+        }
 
-    exact_head = exact_boards(rows, predicted_locked)
+    # --- the r6 arm must reproduce the committed r6 artifact before any new number is written -----
+    reference_run = read(ROOT/"runs"/REFERENCE_RUN)
+    r6 = arms["stage_3_inverse"]
+    committed_head = reference_run["head"]
+    committed_active = committed_head["active"]
+    legacy_false_on_empty = int(np.sum((predictions["stage_3_inverse"] == 2) & ~active_flags
+                                       & (y3 == 0)))
+    legacy_false_on_locked = int(np.sum((predictions["stage_3_inverse"] == 2) & ~active_flags
+                                        & (y3 == 1)))
+    r6_gate = {
+        "locked_errors": r6["locked"]["errors"] == committed_head["locked"]["errors"],
+        "active_true_positive": r6["active"]["true_positive"] == committed_active["true_positive"],
+        "active_false_positive": r6["active"]["false_positive"] == committed_active["false_positive"],
+        "active_false_negative": r6["active"]["false_negative"] == committed_active["false_negative"],
+        "legacy_false_on_empty": legacy_false_on_empty == committed_active["false_on_empty"],
+        "legacy_false_on_locked": legacy_false_on_locked == committed_active["false_on_locked"],
+        "exact_locked_boards": r6["exact_locked_boards"] == committed_head["exact_locked_boards"],
+        "joint_exact_boards": r6["joint_exact_boards"] == committed_head["joint_exact_boards"],
+        "confusion": r6["confusion"]["rows_true_columns_pred"]
+                     == committed_head["confusion"]["rows_true_columns_pred"],
+        "fixed_true_operating": fixed_true == reference_run["reproduction"]["fixed_true_operating"],
+        "fixed_stage_errors": (fixed_stage["false_positive"]+fixed_stage["false_negative"])
+                              == reference_run["fixed_stage"]["error_count"],
+    }
+    if not all(r6_gate.values()):
+        raise ValueError(f"the stage 3-class arm does not reproduce r6: {r6_gate}")
+
+    # --- is active separable from locked by the cell's own patch at all? -------------------------
+    separability = {}
+    for lattice_name, matrix in (("stage", x), ("true", x_true)):
+        for probe, mask, labels_for_probe in (
+                ("active_vs_locked", active_flags | locked_flags, active_flags),
+                ("ghost_vs_locked", ghost_layer | locked_flags, ghost_layer),
+                ("active_vs_ghost", active_flags | ghost_layer, active_flags)):
+            if not mask.any():
+                continue
+            result = binary_probe(torch, matrix[mask], labels_for_probe[mask], fixed_groups[mask],
+                                  f"{lattice_name}_{probe}")
+            shuffled = np.random.default_rng(SEED).permutation(labels_for_probe[mask])
+            result["shuffled_control"] = binary_probe(torch, matrix[mask], shuffled,
+                                                      fixed_groups[mask],
+                                                      f"{lattice_name}_{probe}_shuffled")
+            separability[f"{lattice_name}_{probe}"] = result
+
+    primary = arms[PRIMARY_ARM]
+    primary_prediction = predictions[PRIMARY_ARM]
+    primary_target = y4
     exact_fixed_stage = exact_boards(rows, np.array([value > 0 for value in fixed_stage_logits]))
     exact_fixed_true = exact_boards(rows, np.array([value > 0 for value in fixed_true_logits]))
-    joint_exact = int(sum(all(prediction[index] == y[index] for index in indices)
-                          for indices in [[i for i, row in enumerate(rows) if row["sample_id"] == sample]
-                                          for sample in order]))
+    r6_active = r6["active"]
+    false_active_layers = {"total": r6_active["false_positive"],
+                           "on_empty": r6_active["false_on_empty"],
+                           "on_ghost": r6_active["false_on_ghost"],
+                           "on_locked": r6_active["false_on_locked"]}
 
     board_rows = []
-    for sample in order:
-        indices = [index for index, row in enumerate(rows) if row["sample_id"] == sample]
+    for sample, indices in zip(order, board_indices):
         own = [rows[index] for index in indices]
         board_rows.append({
             "sample_id": sample, "group_id": groups[sample], "cells": len(indices),
-            "head_locked_errors": int(sum((predicted_locked[index] != bool(rows[index]["locked"]))
+            "head_locked_errors": int(sum((primary_prediction[index] == 1) != bool(rows[index]["locked"])
                                           for index in indices)),
-            "head_exact_locked": bool(all(predicted_locked[index] == bool(rows[index]["locked"])
+            "head_exact_locked": bool(all((primary_prediction[index] == 1) == bool(rows[index]["locked"])
                                           for index in indices)),
-            "head_joint_exact": bool(all(prediction[index] == y[index] for index in indices)),
+            "head_joint_exact": bool(all(primary_prediction[index] == primary_target[index]
+                                         for index in indices)),
+            "r6_locked_errors": int(sum((predictions["stage_3_inverse"][index] == 1)
+                                        != bool(rows[index]["locked"]) for index in indices)),
             "fixed_stage_locked_errors": int(sum((bool(fixed_stage_logits[index] > 0) != bool(rows[index]["locked"]))
                                                  for index in indices)),
             "fixed_stage_exact_locked": bool(all(bool(fixed_stage_logits[index] > 0) == bool(rows[index]["locked"])
                                                  for index in indices)),
             "active_true": int(active_flags[indices].sum()),
-            "active_predicted": int(predicted_active[indices].sum()),
+            "ghost_true": int(ghost_layer[indices].sum()),
+            "active_predicted": int((primary_prediction[indices] == 2).sum()),
+            "ghost_predicted": int((primary_prediction[indices] == 3).sum()),
             "displacement_cells": displacements[sample],
             "cells_locked": int(sum(row["locked"] for row in own)),
         })
@@ -409,12 +597,14 @@ def main():
     report = {
         "status": "passed",
         "instrument": "joint-layer-read",
-        "question": ("Can one learned head predict active and locked occupancy jointly at the stage "
-                     "lattice, and what locked error does its active prediction induce?"),
-        "scope": ("Read-only w.r.t. the corpus and the model. One linear 30->3 softmax trained on the "
-                  "same 28 v3 boards' anchored cells; leave-one-ancestry-group-out; fixed statistic "
-                  "as teacher/control. Not a deployable-lattice claim, not a complete-state result, "
-                  "not a real-image result."),
+        "question": ("Which term makes the learned joint active/locked head lose the 16-error baseline "
+                     "at the stage lattice - the lattice, the ghost layer it cannot express, its class "
+                     "weighting, or the cell-local feature support - and does a ghost-aware head recover it?"),
+        "scope": ("Read-only w.r.t. the corpus and the model. One linear 30->n softmax over the same 28 "
+                  "v3 boards' anchored cells; leave-one-ancestry-group-out; an eight-arm attribution grid "
+                  "(stage/true lattice x 3/4 classes x inverse/uniform weights) plus a cell-local "
+                  "separability probe. The fixed statistic is teacher/control only. Not a deployable-"
+                  "lattice claim, not a complete-state result, not a real-image result."),
         "provenance": {"pixel_ceiling": args.pixel_ceiling, "sweep": args.sweep, "run": sweep["run"],
                        "reference_population": args.reference, "stage_geometry": args.stage,
                        "weights_sha256": ceiling["weights_sha256"],
@@ -432,36 +622,55 @@ def main():
                          "stage_mean_displacement_source": STAGE_MEAN_DISPLACEMENT},
         "stage_geometry": {"mean_magnitude": stage_mean,
                            "per_board": {sample: displacements[sample] for sample in order}},
-        "head": {"definition": ("one linear 30->3 softmax over empty/locked/active, trained with "
-                                "inverse-frequency class weights; locked and active are the argmax of "
-                                "the same distribution, never a post-hoc mask"),
+        "head": {"definition": ("one linear 30->n softmax per cell; the primary arm is 4-class "
+                                "empty/locked/active/ghost with uniform (maximum-likelihood) weights; "
+                                "locked, active and ghost are the argmax of the same distribution, "
+                                "never a post-hoc mask"),
+                 "primary_arm": PRIMARY_ARM,
                  "optimizer": {"name": "LBFGS", "line_search": "strong_wolfe", "steps": STEPS, "seed": SEED},
-                 "split": {"design": "leave-one-ancestry-group-out", "groups": group_names,
-                           "folds": fold_records},
-                 "active": active, "locked": locked, "confusion": confusion(prediction, y),
-                 "exact_locked_boards": exact_head, "joint_exact_boards": joint_exact},
+                 "split": {"design": "leave-one-ancestry-group-out", "groups": group_names},
+                 "arms": arms,
+                 "active": primary["active"], "locked": primary["locked"],
+                 "ghost": primary["ghost"], "confusion": primary["confusion"],
+                 "layer_table": primary["layer_table"],
+                 "exact_locked_boards": primary["exact_locked_boards"],
+                 "joint_exact_boards": primary["joint_exact_boards"],
+                 "r6_reproduction": {"run": REFERENCE_RUN, "gates": r6_gate}},
         "fixed_true": {"error_count": 16, "errors": fixed_true, "exact_locked_boards": exact_fixed_true,
                        "component_oracle_boards": 28},
         "fixed_stage": {"errors": fixed_stage,
                         "error_count": fixed_stage["false_positive"]+fixed_stage["false_negative"],
                         "per_cell_error": (fixed_stage["false_positive"]+fixed_stage["false_negative"])/len(rows),
                         "exact_locked_boards": exact_fixed_stage},
-        "verdict": {"head_locked_errors": locked["errors"], "fixed_true_errors": 16,
+        "attribution": {
+            "primary_arm": PRIMARY_ARM,
+            "r6_false_active_layers": false_active_layers,
+            "r6_false_active_share_on_ghost": (false_active_layers["on_ghost"]
+                                               / max(1, false_active_layers["total"])),
+            "separability": separability,
+            "arms": arms,
+        },
+        "verdict": {"primary_arm": PRIMARY_ARM,
+                    "head_locked_errors": primary["locked"]["errors"], "fixed_true_errors": 16,
                     "fixed_stage_errors": fixed_stage["false_positive"]+fixed_stage["false_negative"],
-                    "versus_fixed_true": ("beat" if locked["errors"] < 16 else "tie" if locked["errors"] == 16 else "lose"),
-                    "versus_fixed_stage_cells": ("beat" if locked["errors"] < fixed_stage["false_positive"]+fixed_stage["false_negative"]
-                                                 else "tie" if locked["errors"] == fixed_stage["false_positive"]+fixed_stage["false_negative"]
+                    "r6_locked_errors": r6["locked"]["errors"],
+                    "versus_fixed_true": ("beat" if primary["locked"]["errors"] < 16 else "tie"
+                                          if primary["locked"]["errors"] == 16 else "lose"),
+                    "versus_r6": ("beat" if primary["locked"]["errors"] < r6["locked"]["errors"] else "tie"
+                                  if primary["locked"]["errors"] == r6["locked"]["errors"] else "lose"),
+                    "versus_fixed_stage_cells": ("beat" if primary["locked"]["errors"] < fixed_stage["false_positive"]+fixed_stage["false_negative"]
+                                                 else "tie" if primary["locked"]["errors"] == fixed_stage["false_positive"]+fixed_stage["false_negative"]
                                                  else "lose"),
-                    "versus_fixed_stage_exact_boards": ("beat" if exact_head > exact_fixed_stage else "tie"
-                                                        if exact_head == exact_fixed_stage else "lose"),
-                    "versus_raw_exact_boards": ("beat" if exact_head > 19 else "tie" if exact_head == 19 else "lose"),
-                    "versus_component_oracle_boards": ("beat" if exact_head > 28 else "tie" if exact_head == 28 else "lose"),
+                    "versus_fixed_stage_exact_boards": ("beat" if primary["exact_locked_boards"] > exact_fixed_stage else "tie"
+                                                        if primary["exact_locked_boards"] == exact_fixed_stage else "lose"),
+                    "versus_raw_exact_boards": ("beat" if primary["exact_locked_boards"] > 19 else "tie"
+                                                if primary["exact_locked_boards"] == 19 else "lose"),
+                    "versus_component_oracle_boards": ("beat" if primary["exact_locked_boards"] > 28 else "tie"
+                                                       if primary["exact_locked_boards"] == 28 else "lose"),
                     "active_has_no_fixed_counterpart": True,
-                    "plain": (f"loses the specified 16-error locked baseline ({locked['errors']} vs 16); "
-                              f"beats the raw exact-board baseline ({exact_head}/28 vs 19/28) but is below the "
-                              f"28/28 component oracle; beats the same-lattice fixed control on cell errors "
-                              f"({locked['errors']} vs {fixed_stage['false_positive']+fixed_stage['false_negative']}) "
-                              f"but not on exact boards ({exact_head} vs {exact_fixed_stage})")},
+                    "plain": (f"primary {PRIMARY_ARM} reads {primary['locked']['errors']} locked errors vs the "
+                              f"16-error fixed read and r6's {r6['locked']['errors']}; active precision "
+                              f"{primary['active']['precision']:.3f}, recall {primary['active']['recall']:.3f}")},
         "boards": board_rows,
         "abandoned": [
             {"arm": "true-lattice head diagnostic, anchored-cell feature pairing", "run": "runs/joint-layer-read-r3.json",
@@ -475,19 +684,30 @@ def main():
                           "loss_last": 0.873, "exact_locked_boards": 3},
              "reason": ("LBFGS did not fit this pairing (weighted loss 0.87 against 0.14 for the stage head); "
                         "the run is retained and not used")}],
-        "limits": ["one linear head, one seed per fold, 12 groups; no nonlinear or seed spread",
+        "limits": ["one linear head per arm, one seed per fold, 12 groups; no nonlinear or seed spread",
                    "the stage lattice is the M55 instrument, recomputed from committed boxes",
-                   "ghost cells are scored as empty for this read; only 28 are in the population",
+                   "the ghost class is declared by the active piece's drop projection; overlapping active cells take the active label",
                    "the anchored subset is 2,986 of 5,600 cells, so a board's exactness is over its scored cells",
                    "three of the twelve held-out groups contain no active cell; active recall is measured on the other nine groups",
-                   "the active false positives are not local to the active piece: 57 of 60 false-on-empty cells sit at Chebyshev distance 3 or more (median 6)"],
+                   "the separability probes are diagnostics over the same thirty local colour features; they are not a shipped read"],
         "elapsed_seconds": time.monotonic()-started,
     }
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps({"population": report["population"], "reproduction": report["reproduction"],
-                      "head": report["head"], "fixed_true": report["fixed_true"],
-                      "fixed_stage": report["fixed_stage"],
-                      "verdict": report["verdict"]}, indent=2))
+                      "fixed_true": report["fixed_true"], "fixed_stage": report["fixed_stage"],
+                      "r6_gate": r6_gate, "verdict": report["verdict"],
+                      "arms": {name: {"locked_errors": block["locked"]["errors"],
+                                      "active_precision": block["active"]["precision"],
+                                      "active_recall": block["active"]["recall"],
+                                      "forbidden": block["forbidden_active_on_locked"],
+                                      "exact_boards": block["exact_locked_boards"],
+                                      "joint_exact": block["joint_exact_boards"]}
+                               for name, block in arms.items()},
+                      "separability": {name: {"mean_fold_auc": block["mean_fold_auc"],
+                                              "pooled_auc": block["pooled_auc"],
+                                              "control": block["shuffled_control"]["mean_fold_auc"]}
+                                       for name, block in separability.items()}},
+                     indent=2))
 
 
 if __name__ == "__main__":
