@@ -5082,3 +5082,54 @@ is the pre-registration and stays unedited.*
   / `23/28` / `21/28`, v0 `25 -> 0` at y-origin `0`, no fixed regression. The fixed prediction is
   exact; the head prediction `3` / `26/28` / `18`-`19/28` is missed (`8` / `23/28` / `21/28`) by the
   fold-refit redistribution on `20261030-v0`/`-v2` (`0 -> 2` each) and `20261035-v2` (`0 -> 1`).
+
+## EXP-059 - the 23 px residual: a threshold calibration against the fixed read's seven errors
+
+- Trial: EXP-059, the per-cell audit of the strict `floor_snap` fixed read's residual `7` locked
+  errors on the four `cell_size 23` boards (`training-20261030-v0`, `-v1`, `-v2`,
+  `training-20261035-v2`; `711` anchored cells, `5` locked). It is an instruments-only audit: no
+  checkpoint, no label or corpus write; the fixed read and the declared `4`-class uniform head are
+  the r3 versions.
+- Decision rule (fixed now): the candidate is **`regime_threshold`**. The fixed read's logits are
+  unchanged; for each of the three error-bearing 23 px boards, choose one decision threshold from a
+  grid spanning the 23 px logits (step `0.05`) that minimises the fixed locked errors on the other
+  three 23 px boards (leave-one-board-out), tie to the threshold closest to `0`; apply it to the
+  held-out board; all other boards keep threshold `0`. This is an instrument calibration, not a new
+  head, weighting, capacity, label policy or feature.
+- Acceptance: fixed locked errors `< 7`, fixed exact `>= 25/28`, the declared primary head's locked
+  errors `<= 8`, its joint exact `>= 21/28`, and no board's fixed errors increase.
+- Kill: the candidate is killed if the fixed read remains at `>= 7` errors, any of the `28` boards'
+  fixed errors increases, the exact count falls below `25/28`, the head exceeds `8`, or joint falls
+  below `21/28`. The pitch/phase/aperture hypothesis is separately killed if the five FPs persist at
+  the true basis and the `20261030-v0`/`-v2` control (same detected geometry and appearance) keeps
+  `0` vs `2` fixed errors; the false-grid hypothesis is killed if `20261030-v1`'s stage box is not
+  the source of its two FNs.
+- Population: the same `28` v3 boards and `2,986` anchored cells (`35` active, `28` ghost, `309`
+  locked) over the `12` ancestry groups; the 23 px group is four boards (`180/180/180/171` anchored
+  cells) with `5` locked cells and the fixed read's `7` errors (`2` FN on `-v1`, `2` FP on `-v2`,
+  `3` FP on `20261035-v2`).
+- Admission: the same population, `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`; no
+  checkpoint, no corpus or label write.
+- Prediction, registered before the run: the five FPs are not locked cells (active/bevel, ghost or
+  empty); the two FNs are the only two locked cells on `20261030-v1`, whose stage box is a false
+  grid at `4.885` cells in y while its true basis is isotropic `17.42` px; the true fixed read
+  catches those two but adds two FPs, so the count persists; the `20261030-v0`/`-v2` pair shares the
+  same detected geometry and appearance (`0` vs `2` fixed errors); the stage pitch anisotropy
+  (`0.976`-`1.013`) is an estimator effect, not the true board (`u_t = v_t`). The leave-one-board-out
+  threshold will be `0` or will trade one board for another; the fixed read will stay at `7` or lose
+  the v0 exact board; the head stays `8` / `23/28` / `21/28`; the candidate is killed.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, `--threads 1`; one replay, three head fits
+  (stage, strict, true), the per-cell rows and the threshold sweep; no accelerator.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Receipts: `runs/regime-audit-r1-job.json`; report `runs/regime-audit-r1.json`; narrative
+  `docs/EXP059_REGIME_AUDIT.md`.
+- Seven answers. **mechanism** the fixed read's binary locked threshold cannot separate the active
+  bevel/ghost/empty cells from locked, and one board's false grid supplies the two FNs; the
+  threshold is the only candidate that can touch true-basis errors; **information** no new pixels or
+  labels - the per-cell logits, classes and patch geometry are already in the committed replay;
+  **generalization** the same `12` groups and folds, with a leave-one-board-out threshold on the
+  four 23 px boards; **population** the fixed `28` boards / `2,986` cells and the `4`-board / `711`
+  cell group; **kill criterion** fixed `< 7`, exact `>= 25/28`, head `<= 8`, joint `>= 21/28`, no
+  board regression; **cost** priced above; **learning-path check** r3 left the `7` as the named
+  residual; this audit measures whether a threshold, a pitch/phase fix or the fold refit can explain
+  them before any new head or detector is admitted.
