@@ -207,8 +207,8 @@ V-181), `runs/m48-geometry-read-r2{,-job.json}`, `docs/evidence/m48-geometry-rea
 ## Addendum (2026-11-26): the sixteen false positives are the active piece
 
 The measured section's `16` false positives at the target lattice were never decomposed. A
-read-only join (`scripts/m48_fp_layers.py`, `runs/m48-fp-layers-r7.json`, receipt
-`runs/m48-fp-layers-r7-job.json`) replays this arm's own recipes through the committed sweep's
+read-only join (`scripts/m48_fp_layers.py`, `runs/m48-fp-layers-r8.json`, receipt
+`runs/m48-fp-layers-r8-job.json` at clean head `7bfcd1c`) replays this arm's own recipes through the committed sweep's
 frozen code, verifies the replayed locked labels against the committed ones, reproduces the
 committed `309/16/0` operating point exactly, and classifies every false positive against the
 state's `(column,row)` active and ghost cells. The result:

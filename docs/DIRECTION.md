@@ -614,8 +614,8 @@ information-limited. That argument rests on a number nobody had decomposed. The 
 read-out's `16` false positives are **all active-piece cells**: `35` active and `28` ghost cells are
 in the scored `2,986`-cell population, the read misreads `16` of the `35` active and `0` of the `28`
 ghost, and with the active footprint accounted for the same read has **`0` errors and `28/28` scored
-boards exact** at the true lattice (`runs/m48-fp-layers-r7.json`, receipt
-`runs/m48-fp-layers-r7-job.json`, `scripts/m48_fp_layers.py`). The read has no layer model, so the
+boards exact** at the true lattice (`runs/m48-fp-layers-r8.json`, receipt
+`runs/m48-fp-layers-r8-job.json` at clean head `7bfcd1c`, `scripts/m48_fp_layers.py`). The read has no layer model, so the
 active piece's ink is read as locked occupancy - exactly the separation the standing contract
 already requires.
 

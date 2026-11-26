@@ -54,8 +54,9 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   committed sweep's frozen code, verifies the replayed locked labels equal the committed ones,
   reproduces the committed `309/16/0` operating point exactly, and joins every false positive to the
   state's `(column,row)` active and ghost cells.
-- Measurement (`runs/m48-fp-layers-r7.json`, receipt `runs/m48-fp-layers-r7-job.json`, `passed`, exit
-  `0`, `0.924` s, peak `52,178,944` B): `16` of `16` false positives are **active-piece cells**
+- Measurement (`runs/m48-fp-layers-r8.json`, receipt `runs/m48-fp-layers-r8-job.json` at clean head
+  `7bfcd1c`, `git_dirty: false`, `passed`, exit `0`, `1.522` s, peak `51,834,880` B; the dirty first
+  pass `runs/m48-fp-layers-r7.json` reproduces to the digit): `16` of `16` false positives are **active-piece cells**
   (`active_only 16`, `ghost_only 0`, `neither 0`); `35` active and `28` ghost cells are in the scored
   population, so the read misreads `16` of `35` active cells and `0` of `28` ghost cells. With the
   active footprint accounted for, the locked read has **`0` errors on `2,986` cells** and `28/28`
@@ -67,7 +68,7 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   object is a **learned joint** active/locked read at the deployable lattice, scored by the active
   head's precision/recall and the locked error it induces - never a post-hoc mask, because a guessed
   active footprint may not delete locked cells.
-- Green run: `runs/m48-fp-layers-r7-job.json`.
+- Green run: `runs/m48-fp-layers-r8-job.json`.
 
 ## V-285 - CLOSED: EXP-050's consistency gate added the true positives into the error count
 

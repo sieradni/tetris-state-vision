@@ -3,8 +3,9 @@
 **Checkpoint 2026-11-26 - the `0.54%` pixel ceiling is 16 active-piece cells, and the `6.2x` gap is withdrawn as an information bound.**
 
 The number the last two checkpoints priced the programme against was never decomposed. A read-only
-join (`scripts/m48_fp_layers.py`, artifact `runs/m48-fp-layers-r7.json`, receipt
-`runs/m48-fp-layers-r7-job.json`, `passed`, exit `0`, `0.924` s, peak `52,178,944` B) replays the
+join (`scripts/m48_fp_layers.py`, artifact `runs/m48-fp-layers-r8.json`, receipt
+`runs/m48-fp-layers-r8-job.json` at clean head `7bfcd1c`, `git_dirty: false`, `passed`, exit `0`,
+`1.522` s, peak `51,834,880` B) replays the
 M48 ceiling artifact's own recipes through the committed sweep's frozen code, verifies the replayed
 locked labels against the committed ones, reproduces M48's `309/16/0` operating point exactly, and
 classifies every false positive against the replayed state's `(column,row)` active and ghost cells.

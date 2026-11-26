@@ -128,8 +128,8 @@ Section 4 said "the best per-cell read anyone has measured is `0.54%` (M48 at th
 sentence is now measured to be about the wrong quantity. All `16` of M48's false positives are
 **active-piece cells** drawn over empty locked cells; the read has no layer model, so it calls the
 active piece's ink locked occupancy. With the active footprint accounted for, the same read has
-**`0` errors on the `2,986` scored cells** and `28/28` scored boards exact (`runs/m48-fp-layers-r7.json`,
-receipt `runs/m48-fp-layers-r7-job.json`, `scripts/m48_fp_layers.py`; `35` active and `28` ghost cells
+**`0` errors on the `2,986` scored cells** and `28/28` scored boards exact (`runs/m48-fp-layers-r8.json`,
+receipt `runs/m48-fp-layers-r8-job.json` at clean head `7bfcd1c`, `scripts/m48_fp_layers.py`; `35` active and `28` ghost cells
 are in the scored population, the read misreads `16` of the `35` active and `0` of the `28` ghost).
 
 What this does and does not change:
