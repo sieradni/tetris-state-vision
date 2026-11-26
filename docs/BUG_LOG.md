@@ -89,6 +89,41 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   appearance arm is admitted; the fixed statistic remains the teacher and instrument.
 - Green run: `runs/stage-basis-audit-r3-job.json`.
 
+## V-296 - CLOSED (measured kill): candidate coverage fixes `-v1`'s locked pair and is still refused; plus r4's inverted near-tie rule and impossible per-board delta
+
+- Symptom: r4 shipped `near_tie = relative <= 0.10`, which labelled `21/28` boards
+  near-ties (down to a `-0.518873` margin) instead of the declared `9`, and its
+  `verdict.per_board_delta` printed `-2` for `20261035-v2` where both its own per-board
+  tables read `1 -> 1`. r4 also left the `20261030-v1` `42/52` pair unexplained beyond
+  "not a detector candidate".
+- Detection class: claim-versus-receipt / test-instrument.
+- Instrument: `scripts/regime_origin_audit.py` (r5/r6), module
+  `scripts/regime_origin_emission.py`, receipts `runs/regime-origin-r5-job.json`
+  (`passed`, `43.227` s, head `522d862`) and `runs/regime-origin-r6-job.json`
+  (`passed`, `42.66` s, peak `427,888,640` B, head `6706780`, `git_dirty: false`).
+- Root cause, measured: `near_tie` tested a signed margin; the delta subtracted the raw
+  `logit>0` table (`7` errors) from the thresholded one (`5`). Both are one-line
+  definition errors; r5's summary string then printed the emission exact count where the
+  r4 count belonged, so r5 is retained and r6 (identical numbers) is the closing receipt.
+- The substantive result: emitting the granted frame clears `20261030-v1`'s two locked
+  FNs (`2 -> 0`, its best possible read) but costs `20261030-v0` `0 -> 2` - the same
+  lattice, the same active `161/162` cells, no locked pair to win back - plus `+1` on
+  `20261026-v2` and `20261034-v1`. Zero-offset read `5` / `24/28`, no regression false;
+  the full grid arm `73` / `16/28`, of which `72` survives at the r4 thresholds, so the
+  damage is the lattice shift and not the threshold refit.
+- Fix: `near_tie = |relative| <= 0.10`; `per_board_delta` now subtracts the baseline it
+  prints and asserts its sum equals its own before/after totals. The emission arm is
+  kept as a committed instrument and teacher; it is refused as a repair because
+  `score_box` is not label-aligned (it prefers the granted frame on `-v0` by
+  `+0.286643`, where the fixed read is worse).
+- Gate: r4 reproduced exactly (fixed `3` / `26`, head `8` / `23` / `21`); emission
+  falsified on its own `fixed < 3` / `exact >= 26` / no-regression criteria; contract
+  suites green.
+- Discriminators: origin-only emission with granted `u`/`v` (not pitch), no ink edge read
+  on `no_grid` boards (not aperture/stroke), `-v0`/`-v1` identical ink reading `0->2` vs
+  `2->0` (not ink), unchanged folds and head (not refit), unclamped interior patches
+  (not edge/clamp).
+
 ## V-295 - CLOSED (measured kill): the 23 px false-grid and x-phase registrations are not correctable under the admitted rule, and the far tie-break cuts the fixed read 5 -> 3
 
 - Symptom: r3 left five strict fixed errors on the four 23 px boards: two

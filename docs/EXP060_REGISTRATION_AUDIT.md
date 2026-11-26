@@ -88,6 +88,16 @@ because the true frame was never generated. `raster_candidate` is `false`
 (no board-generic raster-only generator places it), `wall_support_guard` is
 `false` (no wall support to guard on), and `correctable` is `false`.
 
+**Correction (EXP-061).** The counts `21` near-ties and `5` flips above were
+produced by the r4 instrument's rule `near_tie = relative <= 0.10`, which admits any
+margin in the true frame's favour however large (margins down to `-0.518873`). The
+declared band is on the absolute margin, `|relative| <= 0.10`; under it the corrected
+counts are `9` near-ties and `2` flips (`20261030-v1`, `20261035-v2`), and
+`correctable_boards` is still empty. The substantive claim is unaffected and now proven
+from code: `score_box` is additive and higher wins (`scored.sort(key=-score)`), the
+audit's `margin` is `winner - true`, and both true frames genuinely outscore their
+winners (`-0.077790` and `-0.005070`). Only the "near-tie" label was wrong.
+
 Across the 23 px group the displaced lattice is not a single-board accident:
 `training-20261031-v0` (`-0.179447`, relative `-0.117879`), `20261031-v1` and
 `20261031-v2` also flip to a false frame; `near_tie_boards` lists `21` of `28`

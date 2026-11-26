@@ -6351,3 +6351,26 @@ narrative [EXP060_REGISTRATION_AUDIT.md](EXP060_REGISTRATION_AUDIT.md); defect V
   coverage: the scoring rule already prefers the true frame, but the admitted
   generators never emit it. The next free regime-audit receipt is r5; the granted
   head stays diagnostic and no new head, weighting or capacity arm is admitted.
+
+## EXP-061 / EXP-062 checkpoint: candidate coverage clears the pair and is refused (2026-11-26)
+
+**State.** The strict fixed read is still r4's `3` / `26/28` (head `8` / `23/28` /
+`21/28`, diagnostic). Two receipts were added: `runs/regime-origin-r5-job.json`
+(`passed`, `43.227` s, head `522d862`, retained, summary string defective) and
+`runs/regime-origin-r6-job.json` (`passed`, `42.66` s, peak `427,888,640` B, head
+`6706780`), both under `1,200` MiB / `900` s / `28` items / one thread. Narrative
+[EXP061_ORIGIN_EMISSION.md](EXP061_ORIGIN_EMISSION.md); defect V-296.
+
+- **Convention, from code.** `score = wall+grid+(1-uniformity)+0.5*stack`, higher wins
+  (`sort(key=-score)`), `margin = winner - true`, so both true frames genuinely outscore
+  (`-0.077790` on `-v1`, `-0.005070` on `20261035-v2`).
+- **The repair attempt.** The 49-frame origin grid reads fixed `73` / `16` exact
+  (`72` at the r4 thresholds; `8/21` selected frames on the grid edge). Zero-offset
+  reads `5` / `24`: `-v1` clears `2 -> 0`, but `-v0` pays `0 -> 2` on the same
+  `161/162` cells and two boards pay `+1`. Refused.
+- **Corrected reporting.** `near_tie` is now `|relative| <= 0.10` (`9` near-ties,
+  `2` flips, `0` correctable, replacing r4's `21`/`5`), and `per_board_delta` subtracts
+  the baseline it prints.
+- **Next.** A per-cell or per-region criterion for the granted frame, admissible only as
+  a teacher or a declared head; no frame-level reader-side switch, no new head,
+  weighting or capacity arm. The next free regime receipt is r7.

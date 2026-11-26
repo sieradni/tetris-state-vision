@@ -340,3 +340,13 @@ reason and `columns: 0`. Detected spacing stays within `0.2` px of true and the
 `-v0`/`-v2` pair shares the ink yet reads `walls`, so pitch, aperture/stroke, ink,
 fold refit and clamp stay excluded; the implicated assumption is the generator's
 frame-origin coverage.
+
+**Addendum (EXP-061 / EXP-062).** The withheld frame is confirmed as the cause of the
+`20261030-v1` pair and refused as a repair. At the granted basis the pair clears
+(`2 -> 0`, best possible on that board), but `20261030-v0` shares the lattice and the
+`161/162` active cells and pays `0 -> 2`, with `+1` on `20261026-v2` and
+`20261034-v1`: fixed `3 -> 5` / `24/28`, no regression false. The full 49-frame origin
+grid reads `73` / `16/28` (`72` at the r4 thresholds), with `8/21` argmaxes on the grid
+edge. The objective is additive and higher-wins but not label-aligned, so the next
+object is a per-cell or per-region criterion for the granted frame, admissible only as
+a teacher or declared head. `near_tie` is corrected to `|relative| <= 0.10`.

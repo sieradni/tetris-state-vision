@@ -831,3 +831,22 @@ the implicated assumption is the candidate generator's frame-origin coverage.
 Fixed read `3/2,986 = 0.1005%` (`1.15x` the `0.0871%` gate), head
 `8/2,986 = 0.2679%` (`3.08x`, diagnostic only). V-295; narrative
 [docs/EXP060_REGISTRATION_AUDIT.md](EXP060_REGISTRATION_AUDIT.md).
+
+**Addendum eighteen (EXP-061 / EXP-062).** Candidate coverage is real and refused as a
+repair. r6 (`runs/regime-origin-r6-job.json` `passed`, exit `0`, `42.66` s, peak
+`427,888,640` B, head `6706780`) emits the declared origin grid around the granted
+basis and selects `max(detector, emitted)`. The full grid arm reads fixed `73`
+(`38` FP / `35` FN) / `16` exact, and `72` survives at the r4 thresholds, so the damage
+is the lattice shift, not the threshold: `8` of `21` selected boards take an argmax on
+the grid edge and two collapse to `25` errors. The zero-offset reading is the decisive
+one: `20261030-v1`'s two locked FNs at `42/52` **clear** (`2 -> 0`, its best possible
+read), but `20261030-v0` - same lattice, same active `161/162` cells, no locked pair to
+win back - pays `0 -> 2`, and `20261026-v2`/`20261034-v1` each pay `+1`: fixed
+`3 -> 5`, exact `26 -> 24`, no regression false. `score_box` is additive and higher
+wins; it prefers the granted frame on `-v1` by `0.077790` and also on `-v0` by
+`0.286643`, where the read is worse, so it is not label-aligned and no frame-level rule
+can choose when to use the frame. The r4 `near_tie` rule is corrected to
+`|relative| <= 0.10` (`9` near-ties, `2` flips, `0` correctable, not `21`/`5`), and
+`per_board_delta` no longer contradicts its tables. Next object: a per-cell or
+per-region criterion for the granted frame, admissible only as a teacher or a declared
+head. The fixed read stays r4's `3/2,986 = 0.1005%`; the head remains diagnostic.

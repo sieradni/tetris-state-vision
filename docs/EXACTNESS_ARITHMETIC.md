@@ -302,3 +302,14 @@ from the detector's candidate set, with `correctable_boards` empty over all `28`
 boards. The target-local oracles are `2` (v1), `0` (v2 at `0.45`) and `0` (v35 at
 `9.25`); the admitted general rule selects `1.5` on all three and needs no oracle.
 No exactness or complete-state claim moves; the granted head remains diagnostic.
+
+## 12. Candidate coverage clears the `-v1` pair and still raises the tail
+
+At the granted frame `20261030-v1` reads `0` fixed errors (its `42/52` locked cells
+become `+2.918732`/`+7.369772` and its `161/162` active cells fall under the `1.5`
+threshold). The emission arm nevertheless reads fixed `5` / `24/28` exact, because the
+same selection costs `20261030-v0` `0 -> 2` on the identical `161/162` cells and
+`+1` each on `20261026-v2` and `20261034-v1`, and the full grid arm reads `73` /
+`16/28` with `72` surviving at the r4 thresholds. `e = 0.001674` is unchanged; the
+three-error tail remains the measured shape, and no exactness claim moves. The head
+stays `8` / `23/28` / `21/28`, diagnostic only.

@@ -5252,13 +5252,13 @@ retained. Narrative `docs/EXP059_REGIME_AUDIT.md`.
   per board, re-reads the fixed head at that lattice, and refits the declared
   far tie-break on the resulting logits. Nothing keys on a board id; the granted
   lattice makes this an instrument and a teacher, never an inference path.
-- Population. The r3/r4 population unchanged: `28` boards, `2,986` anchored fixed
+- Population: the r3/r4 population unchanged: `28` boards, `2,986` anchored fixed
   cells (`35` active, `28` ghost, `309` locked), `12` ancestry groups, the four
   23 px boards and all `28` for the regression rule.
-- Admission. `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay,
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay,
   `scripts/run_bounded.py`; every r3 and r4 gate green before any verdict is written
   (fixed `7`/`32`/`16`, strict `3`/`26` at the far tie, head `8`/`23`/`21`).
-- Kill, numeric and first. The candidate-coverage hypothesis is **falsified** if the
+- Kill: fixed `>= 3` errors, registered before the run. The candidate-coverage hypothesis is **falsified** if the
   emission read's fixed locked errors are `>= 3` (no improvement on r4's `3`), or any
   of the `28` boards' fixed errors increase against r4, or fixed exact falls below
   `26/28`. It is **accepted** only if fixed `< 3`, exact `>= 26`, every per-board
@@ -5268,14 +5268,14 @@ retained. Narrative `docs/EXP059_REGIME_AUDIT.md`.
   become TPs (true logits `+2.918732`/`+7.369772`) and `161/162` become FPs
   (`+0.311084`/`+0.883272`), so that board's fixed errors stay `2` at offset `(0,0)`
   and the emitted read is predicted **not** to reach `< 3` unless a non-zero
-  neighbour separates the two cell groups; `20261035-v2`’s `33` is cleared at its
+  neighbour separates the two cell groups; `20261035-v2`â€™s `33` is cleared at its
   true basis while three active cells appear, so that board is predicted to regress
   `1 -> 3`. Predicted verdict: **falsified**, fixed `>= 3`, with the miss recorded.
 - Cheapest instrument. The emission grid alone (28 x 49 frames) scored with the
   committed objective, before any head is read; the fixed re-read follows only the
   selected frame.
-- Cost. `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay.
-- Disk. `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
 - Receipts. `runs/regime-origin-r5-job.json`, report `runs/regime-origin-r5.json`;
   narrative `docs/EXP061_ORIGIN_EMISSION.md`; r4 remains the baseline.
 - Seven answers. **mechanism** the committed generators never emit the frame the
@@ -5310,12 +5310,14 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   (iii) **argmax at the grid edge**: how many boards' emitted argmax has
   `|dx| = 1` or `|dy| = 1`, i.e. how often the objective is still rising at the
   edge of the declared grid rather than peaking at the granted origin.
-- Kill, numeric and first. The candidate-coverage mechanism is **falsified** if
+- Kill: fixed `< 3` required, registered before the run. The candidate-coverage mechanism is **falsified** if
   any of the three readings fails to reach fixed `< 3` with exact `>= 26` and zero
   per-board regressions against r4. It is **accepted** only if one of them reaches
   fixed `< 3`, exact `>= 26`, no board regresses, head `<= 8`, joint `>= 21`.
-- Population, admission, cost, disk. Unchanged from EXP-061: `28` boards, `2,986`
-  fixed cells, `1,200` MiB, `<= 900` s, `28` items, one thread.
+- Population: `28` boards, `2,986` fixed cells, `711` in the 23 px group.
+- Admission: `1,200` MiB, `<= 900` s, `28` items, one thread, one report.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread.
+- Disk: `<= 8` MiB, one report JSON and one receipt.
 - Prediction, registered before the run. Zero-offset is predicted to read `3`
   (`-v1` `2`, `-v2` `0`, `20261035-v2` `3`, others as r4) - the `-v1` pair clears
   but the board does not improve, and `20261035-v2` regresses `1 -> 3`. The
@@ -5324,3 +5326,16 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   verdict: **falsified** on all three.
 - Receipts. `runs/regime-origin-r6-job.json`, report `runs/regime-origin-r6.json`;
   r5 retained; narrative `docs/EXP061_ORIGIN_EMISSION.md`.
+
+- Result (EXP-061, r5 `runs/regime-origin-r5-job.json` `passed`, exit `0`, `43.227` s,
+  head `522d862`). **Falsified.** Fixed `3 -> 73` (`38` FP / `35` FN), exact `16`,
+  `accepted: false`; `21` boards selected an emitted frame. The summary string garbled
+  the emission exact count, so r5 is retained and EXP-062 re-runs it.
+- Result (EXP-062, r6 `runs/regime-origin-r6-job.json` `passed`, exit `0`, `42.66` s,
+  peak `427,888,640` B, head `6706780`, `git_dirty: false`). **Falsified on all three
+  readings.** Grid arm `73` / `16`, r4-threshold `72` / `17`, zero-offset `5` / `24`.
+  Zero-offset per-board: `-v0 2`, `-v1 0`, `-v2 0`, `20261035-v2 1`, plus `+1` on
+  `20261026-v2` and `20261034-v1`; `no_regress: false`. The `-v1` pair clears exactly
+  as the mechanism predicts, and the arm is still refused. Predictions missed: expected
+  zero-offset `3` with `-v1 2` / `v35 3`; measured `5` with `-v1 0` / `v35 1`; expected
+  more than half of the selected frames on the grid edge, measured `8/21`.
