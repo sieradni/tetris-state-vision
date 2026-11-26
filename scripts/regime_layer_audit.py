@@ -783,13 +783,23 @@ def main():
         indices = board_indices[sample]
         truth = np.asarray([int(y3[index]) for index in indices])
         if not (truth == 1).any() or not (truth == 2).any():
+            board_layer[sample] = {"cells": len(indices),
+                                   "occupied": int(((truth == 1) | (truth == 2)).sum()),
+                                   "locked": int((truth == 1).sum()),
+                                   "active": int((truth == 2).sum()), "scored": 0,
+                                   "accuracy": None, "active_recall": None,
+                                   "locked_recall": None, "disputed_calls": [],
+                                   "reason": "one class absent on this board"}
             continue
         values = layer_arms[PRIMARY_ARM][indices]
         mean, spread = values.mean(0), values.std(0)
         spread[spread < 1e-9] = 1.
         z = (values-mean)/spread
-        calls, correct = [], 0
+        occupied = (truth == 1) | (truth == 2)
+        calls, correct, scored, active_correct, locked_correct = [], 0, 0, 0, 0
         for position, index in enumerate(indices):
+            if not occupied[position]:
+                continue
             other = np.delete(z, position, axis=0)
             other_truth = np.delete(truth, position)
             if not (other_truth == 1).any() or not (other_truth == 2).any():
@@ -798,14 +808,22 @@ def main():
             active_centre = other[other_truth == 2].mean(0)
             call = 2 if (np.linalg.norm(z[position]-active_centre)
                          < np.linalg.norm(z[position]-locked_centre)) else 1
+            scored += 1
             correct += int(call == truth[position])
+            active_correct += int(call == 2 and truth[position] == 2)
+            locked_correct += int(call == 1 and truth[position] == 1)
             if (sample, rows[index]["target"]) in disputed:
                 calls.append({"target": rows[index]["target"],
                               "truth": CLASSES[int(truth[position])], "call": CLASSES[int(call)]})
-        board_layer[sample] = {"cells": len(indices), "locked": int((truth == 1).sum()),
-                               "active": int((truth == 2).sum()),
-                               "accuracy": round(correct/len(indices), 6),
-                               "disputed_calls": calls}
+        too_small = scored < 2 or not (truth == 1).any() or not (truth == 2).any()
+        board_layer[sample] = {
+            "cells": len(indices), "occupied": int(occupied.sum()),
+            "locked": int((truth == 1).sum()), "active": int((truth == 2).sum()),
+            "scored": scored,
+            "accuracy": (None if too_small else round(correct/scored, 6)),
+            "active_recall": (None if too_small else round(active_correct/int((truth == 2).sum()), 6)),
+            "locked_recall": (None if too_small else round(locked_correct/int((truth == 1).sum()), 6)),
+            "disputed_calls": calls}
 
     features = {
         "strict_ink": [row["strict_ink"] for row in differing],
