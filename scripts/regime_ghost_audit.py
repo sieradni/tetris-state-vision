@@ -918,9 +918,9 @@ def main():
     def profile(sample, column):
         key = (sample, column)
         if key not in profiles:
-            origin, u, v = targets[sample]
+            lattice = truth_lattices[sample]
             profiles[key] = column_profile(rasters[sample], papers[sample], scales[sample],
-                                           origin, u, v, column)
+                                           lattice.origin, lattice.u, lattice.v, column)
         return profiles[key]
 
     ghost_records, ghost_matrix = [], []
