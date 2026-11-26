@@ -1,5 +1,46 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-26 - v0's stage-lattice loss is the one-pixel floor gap the whole-row correction discards; the strict snap reads 7 fixed / 25/28 exact and 8 head / 23/28 / 21/28, up from 32 / 24/28 and 28 / 25/28 / 17/28.**
+
+EXP-057/058's stage-basis audit (`runs/stage-basis-audit-r3.json`, receipt
+`runs/stage-basis-audit-r3-job.json` at clean head
+`cc753582470020672474f403dbd2ccd9c5fca5f1`, `git_dirty: false`, `passed`, exit `0`, `20.127` s,
+peak `421,228,544` B; narrative `docs/EXP057_STAGE_BASIS.md`) replays the r8 population with every
+reproduction gate green: labels, `28/28` feature hashes, fixed `309/16/0`, logit difference
+`4.98282851424392e-07`, stage mean `0.329292`, and the r8 before-numbers `32`/`24/28`,
+`28`/`25/28`/`17/28`.
+
+- **Mechanism:** v0's detected box bottom is `396`, its consensus floor ink bottom is `397`, and its
+true origin is `[132, 398]`. M55's `row_correction` rounds the one-pixel gap to `0` rows and keeps
+the origin at `396`, so every patch samples `2` px high. The offset is `(+0.076923, +0.153846)`
+  cells at u/v `(1,0)`/`(0,1)` and zero spread over `200` cells - not thin ink (`clean/flat/dense`,
+  `layer_cues`, cell `13`), not orientation, not anisotropic scale, not column drift. The `25`
+  missed locked logits are `-45.685878` to `-23.470463` at the stage basis and `+1.823356` to
+  `+10.418967` at the true/snapped basis.
+- **Boundary:** the first candidate (`floor.bottom >= box.bottom`) corrects v0 (`25 -> 0`) but
+  overshoots the three flush-floor `training-20261034` boards (`445 == 445`, the frame's line; true
+  origin one pixel above the box) from `0` to `1` fixed each; it reads `10` / `22/28` fixed and `11`
+  / `20/28` / `18/28` head. The strict rule (`floor.bottom > box.bottom`) excludes the flush case and
+  is the committed fix (`scripts/floor_snap.py`; `column_consensus.py` frozen).
+- **Read:** fixed `32` (`5`/`27`) / `24/28` -> `7` (`5`/`2`) / `25/28`; primary `28` / `25/28` /
+  `17/28` -> `8` / `23/28` / `21/28`; v0 `25 -> 0` fixed and `25 -> 0` head, y-origin error
+  `0.153846 -> 0`, total displacement `0.172005 -> 0.076923` (the `1` px x remains); no fixed board
+  regresses. The true basis reads `16` / `19/28` fixed and `11` / `19/28` / `15/28` head.
+- **Residual:** the strict read's `7` are `20261030-v1` `2`, `-v2` `2`, `20261035-v2` `3`, all
+  `23` px anisotropic-pitch boards with the same `2`/`2`/`3` at the true basis - not the stage
+  basis. The head's `8` includes a fold-refit redistribution (`20261030-v0`/`-v2` `0 -> 2`,
+  `20261035-v2` `0 -> 1`; fixed read unchanged), so its exact is `23/28` against the predicted
+  `26/28`; its joint `21/28` beats the predicted `18`-`19/28`. The r1 report's total-offset
+  acceptance check is missed (`0.076923 > 0.05`); the card's y-origin criterion (`0`) is met.
+- **Next object:** the `23` px anisotropic cell-size/pitch regime, read with the same fixed
+  statistic at the true and stage bases - not another head, weighting or capacity arm. The
+  granted-lattice head remains diagnostic; the fixed statistic remains the teacher and instrument;
+  no exactness or complete-state claim moves, and the coarse column-height product is not adopted.
+- **Documents:** V-293; EXACTNESS_ARITHMETIC section 9; DIRECTION addendum fifteen; the M48
+  addendum; `docs/EXP057_STAGE_BASIS.md`; EXP-057/058 cards. Verification runs the two contract
+  suites after these edits; no corpus or model run changed, so the full suite is not claimed. Commit
+  locally only; no push.
+
 **Checkpoint 2026-11-26 - the joint head's loss is the stage lattice: it reads 8 locked errors at the granted lattice against the fixed read's 16, and 25-32 at the stage lattice.**
 
 The attribution grid named by addendum thirteen is measured (`runs/joint-layer-read-r8.json`,

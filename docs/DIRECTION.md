@@ -729,3 +729,54 @@ their appearance interaction (the board's committed cell spacing is `12.8` px, a
 `wall_support 0.0`). No head, weighting, capacity or appearance arm is admitted on this result, the
 fixed statistic remains the teacher and instrument, and the coarse column-height product is not
 adopted. Scope: this population, this anchored subset, these thirty statistics, this head.
+
+## Addendum fifteen - the stage lattice's concentrated loss is v0's discarded sub-row floor gap, and the strict snap cuts 32 to 7 (2026-11-26)
+
+Addendum fourteen named a per-board stage-basis audit as the next object. It is measured on the same
+`28` boards and `2,986` anchored cells (`runs/stage-basis-audit-r3.json`, receipt
+`runs/stage-basis-audit-r3-job.json` at clean head
+`cc753582470020672474f403dbd2ccd9c5fca5f1`, `git_dirty: false`, `passed`, exit `0`, `20.127` s,
+peak `421,228,544` B; EXP-057/058; narrative `docs/EXP057_STAGE_BASIS.md`). All r8 reproduction gates
+are green before the numbers: labels, `28/28` feature hashes, fixed `309/16/0`, logit difference
+`4.98282851424392e-07`, stage mean `0.329292`, and the r8 before-numbers.
+
+**v0's loss is a one-pixel sub-row floor gap, not its appearance or its scale.** The M55
+`row_correction` rounds the floor offset to whole rows. v0's detected box bottom is `396`, the
+consensus floor's ink bottom is `397` and the true origin is `[132, 398]`; the gap rounds to `0`
+rows, the origin stays `396`, and every patch samples `2` px high. The offset is a pure translation
+`(+0.076923, +0.153846)` cells at u/v `(1,0)`/`(0,1)` and pitch `(1,1)`, with zero spread across the
+board. The `25` missed locked logits are `-45.685878` to `-23.470463` at the stage basis and
+`+1.823356` to `+10.418967` at the true/snapped basis. The board is `clean/flat/dense` with
+`layer_cues`, cell `13`; the thin-ink, orientation, axis-flip and column-drift explanations are
+excluded by measurement.
+
+**The boundary matters.** The first candidate - the inset whenever the kept floor is at or below
+the box - corrects v0 (`25 -> 0`) but moves the three `training-20261034` boards, whose floors are
+exactly flush with their boxes (`445 == 445`, the frame's line) and whose true origin is one pixel
+above the box, from `0` to `1` fixed errors each; it reads `10` / `22/28` fixed and head `11` /
+`20/28` / `18/28`. The strict rule applies the inset only to a floor strictly below the box, leaving
+the flush frame lines alone. It reads **`7` fixed errors / `25/28` exact and head `8` / `23/28` /
+`21/28`**, against the stage `32` / `24/28` and `28` / `25/28` / `17/28`; v0 is `0` fixed and `0`
+head, with y-origin error `0.153846 -> 0` and total displacement `0.172005 -> 0.076923` (the `1` px x
+remains). No fixed board regresses from exact.
+
+**The residual is not the stage basis.** The strict read's `7` fixed errors are
+`training-20261030-v1` `2`, `-v2` `2` and `training-20261035-v2` `3`; those boards read the same
+`2`/`2`/`3` at the true basis. They are `23` px, anisotropic-pitch boards (`20261030-v1` u `0.982247`
+/ v `1.012907`; `20261030-v2` u `0.975869` / v `0.994282`; `20261035-v2` u `1.013233` / v
+`0.998014`) where the fixed statistic itself errs. The head's `8` also carries a fold-refit
+redistribution: the head refits each leave-one-group-out fold on the candidate matrix, so changing
+v0 moves `20261030-v0` and `-v2` `0 -> 2` and `20261035-v2` `0 -> 1` head errors while the fixed
+read stays exact; its exact count is `23/28` against the predicted `26/28`, its joint `21/28` above
+the predicted `18`-`19/28`. The x residual on v0 is one pixel; the refined-x diagnostic does not
+improve the fixed read (`10` / `22/28`) and lowers head joint to `16/28`, so it is not adopted.
+
+**What this changes and what it does not.** The stage-lattice read improves measurably on the
+declared population and the fix is committed (`scripts/floor_snap.py`; `column_consensus.py` stays
+frozen). It does not produce a deployable read: `7/2,986 = 0.234%` per cell is `2.69x` the `0.0871%`
+requirement, the head is `8/2,986 = 0.268%` (`3.08x`), and the true basis's fixed read is still `16`
+/ `19/28`. The next admissible object is the `23` px anisotropic cell-size/pitch regime, read with
+the same fixed statistic at the true and stage bases - not another head, weighting or capacity arm;
+the granted-lattice head remains diagnostic; the fixed statistic remains the teacher and instrument;
+the coarse column-height product is not adopted; no exactness or complete-state claim moves.
+V-293 records the fix; EXACTNESS_ARITHMETIC section 9 carries the arithmetic.

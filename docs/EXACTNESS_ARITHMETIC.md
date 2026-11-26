@@ -215,5 +215,39 @@ head is still `3.08x` above the gate.
 What this fixes in the arithmetic: section 6's "the binding term is the layer separation plus the
 deployable lattice" now has its split measured - the layer separation is worth `16 -> 8` when the
 lattice is granted, and the stage lattice costs `25`-`32` errors across the four stage arms. The
-`0.000871` requirement, the support decoder's `3.55x`, and the `0.026%`-retirement all stand. No
-deployable read has been scored in this currency; the true-lattice arm cannot be shipped.
+`0.000871` requirement, the support decoder's `3.55x`, and the `0.026%`-retirement all stand. No deployable read has been scored in this currency; the true-lattice arm cannot be shipped.
+
+## 9. The strict floor snap cuts the stage fixed read to 7 errors and 25/28 exact; the remaining 7 are the fixed statistic's own (2026-11-26)
+
+The stage-basis audit (`runs/stage-basis-audit-r3.json`, receipt
+`runs/stage-basis-audit-r3-job.json`, clean head `cc75358`, EXP-057/058) corrects the one-pixel floor
+gap on `training-20261031-v0` and re-reads the same `2,986` cells and `12` groups. The strict fixed
+read is **`7` errors (`5` FP / `2` FN)**, `25/28` exact; the declared `4`-class uniform head is
+`8` errors, `23/28` exact and `21/28` joint. The stage basis was `32` (`5`/`27`) / `24/28` and `28` /
+`25/28` / `17/28`; the first candidate (`floor_snap`, `>=`) is `10` (`8`/`2`) / `22/28` and `11` /
+`20/28` / `18/28`.
+
+The per-cell prices: the requirement is `0.000871` (`0.0871%`). The strict fixed read is
+`7/2,986 = 0.002344` (`0.2344%`), **`2.69x`** the requirement; the head is `8/2,986 = 0.002679`
+(`0.2679%`), **`3.08x`**; the first candidate is `10/2,986 = 0.003349` (`0.3349%`, `3.85x`); the
+stage is `32/2,986 = 0.010717` (`1.0717%`, `12.30x`); the true-basis fixed read is `16/2,986 =
+0.005358` (`0.5358%`, `6.15x`); the true-basis head is `11/2,986 = 0.003684` (`0.3684%`, `4.23x`).
+The strict fixed read is below the true-basis fixed read because the snapped basis is a shifted
+sampling, not the true basis; the true read remains the fixed statistic's own board-level limit, and
+the strict number is not a claim that the detected basis is better than the board's.
+
+Exactness is still a tail statistic. At the anchored subset's mean `106.6` scored cells a board,
+the strict rate `e = 0.002344` predicts `(1-e)^106.6 = 0.7786`, or `21.8/28` independent-cell exact
+boards; the strict read keeps `25/28`, because its `7` errors sit on three boards
+(`20261030-v1` `2`, `-v2` `2`, `20261035-v2` `3`) and `25` boards carry none. The head's
+`e = 0.002679` predicts `21.0/28`; it keeps `23/28` exact and `21/28` joint. The stage control's
+`0.010717` predicts `8.9/28` and it keeps `24/28`. The independent-cell law is not a target; the
+clustering is the measured fact.
+
+The remaining `7` are not the stage basis's: `training-20261030-v1` (`2`), `-v2` (`2`) and
+`training-20261035-v2` (`3`) read the same counts at the true basis. They are `23` px boards with
+anisotropic fitted pitch (`20261030-v1` `0.982247`/`1.012907`, `20261030-v2` `0.975869`/`0.994282`,
+`20261035-v2` `1.013233`/`0.998014`). The `20261030-v1` stage offset is `(+0.937068, +4.885190)`
+cells, so its `2` is not a sub-row story; the fixed statistic errs there at the true basis. The next
+object is that cell-size/pitch regime, not another threshold or head. The gate is still unmet at
+`2.69x`; no exactness or complete-state claim moves.

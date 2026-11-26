@@ -35,6 +35,60 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
+## V-293 - CLOSED (measured finding): M55's whole-row floor correction discards v0's one-pixel sub-row gap; a strict continuous snap cuts the fixed stage read from 32 to 7
+
+- Symptom: r8 localized `25` of the fixed stage read's `32` locked errors and `25` of the primary
+  head's `28` to `training-20261031-v0`, at a committed mean displacement of `0.172` cells - below
+  the `0.329` population mean - while `24` boards carried `0`. The aggregate said v0 was close; the
+  cells said it was misregistered.
+- Root cause (measured): the committed M55 `column_consensus.row_correction` returns
+  `int(round((floor.bottom - box.bottom)/pitch))`, so the y origin can only move in whole rows. On v0
+  the detected box bottom is `396`, the consensus floor's ink bottom is `397` and the board's true
+  lattice origin is `[132, 398]`; the one-pixel gap rounds to `0` rows and every sampled patch sits
+  `2` px high. The stage offset is `(+0.076923, +0.153846)` cells - a pure translation of `(+1, +2)`
+  px - at u/v components `(1, 0)`/`(0, 1)`, pitch ratio `(1, 1)`, with zero spread across all `200`
+  cells: not an axis flip, orientation change, anisotropic scale or column drift. The `25` missed
+  locked logits run `-45.685878` to `-23.470463` at the stage basis and `+1.823356` to `+10.418967`
+  at the true/snapped basis. v0 is `clean/flat/dense` with `layer_cues` (alpha `235/255/255/110`,
+  cell `13`), so thin ink and appearance are excluded.
+- Boundary (measured): the first candidate, `floor_snap` (`floor.bottom >= box.bottom`), corrects v0
+  (`25 -> 0`) but overshoots the three `training-20261034` boards, whose floors are exactly flush
+  with their box bottoms (`445 == 445`, the frame's own line) and whose true origin is one pixel
+  above the box; it adds the inset there and costs one fixed cell each (`0 -> 1`). The strict rule
+  excludes the flush case: only a floor strictly below the box gets the inset. It applies to v0 and
+  leaves the flush boards on their stage origin; a floor above the box (a pinned row) is still
+  rejected.
+- Detection class: `test-instrument` (the stage basis's whole-row floor rounding discarded a
+  measured sub-row offset; the audit recomputed the basis on the failing board before another head
+  was admitted).
+- Instrument: `scripts/stage_basis_audit.py` replays the r8 population with labels, `28/28` feature
+  hashes, fixed `309/16/0`, `4.98282851424392e-07`, stage mean `0.329292` and the r8 before-numbers
+  (`32`/`24/28`, `28`/`25/28`/`17/28`) green; it fits the fixed read once on the true lattice and
+  applies it unchanged at each basis, and refits the declared `4`-class uniform head at each. The
+  fix is `scripts/floor_snap.py`; `scripts/column_consensus.py` is untouched (its digest is checked
+  against the M55 scope).
+- Measurement (`runs/stage-basis-audit-r3.json`, receipt `runs/stage-basis-audit-r3-job.json` at
+  clean head `cc753582470020672474f403dbd2ccd9c5fca5f1`, `git_dirty: false`, `passed`, exit `0`,
+  `20.127` s, peak `421,228,544` B): fixed stage `32` (`5` FP / `27` FN) / `24/28`; fixed strict
+  `7` (`5` FP / `2` FN) / `25/28`; primary stage `28` / `25/28` / `17/28`; primary strict `8` /
+  `23/28` / `21/28`; v0 `25 -> 0` fixed and `25 -> 0` head, y-origin error `0.153846 -> 0`, total
+  displacement `0.172005 -> 0.076923` (the `1` px x remains); no board regresses from exact. The
+  first candidate reads `10` (`8`/`2`) / `22/28` fixed and `11` / `20/28` / `18/28` head with the
+  three `20261034` regressions; the true basis reads fixed `16` (`16`/`0`) / `19/28` and head `11` /
+  `19/28` / `15/28`; the refined-x diagnostic reads `10` / `22/28` and head `11` / `20/28` / `16/28`.
+- Residual: the strict read's `7` fixed errors are `training-20261030-v1` `2`, `-v2` `2` and
+  `training-20261035-v2` `3`, all `23` px boards that carry the same `2`/`2`/`3` counts at the true
+  basis - the fixed statistic's own board-level errors, not the stage basis's. The head's `8` also
+  contains a fold-refit redistribution (`20261030-v0` and `-v2` `0 -> 2` head errors, `20261035-v2`
+  `0 -> 1`, with the fixed read unchanged); its exact count is `23/28` against the predicted `26/28`.
+  The `23` px anisotropic pitch regime is the named next object.
+- Scope: the fixed `28`-board, `2,986`-cell, `12`-group anchored population; the committed fixed
+  read and the declared `4`-class uniform head. The strict read is `7/2,986 = 0.234%` per cell
+  (`2.69x` the `0.0871%` requirement) and the head `8/2,986 = 0.268%` (`3.08x`); neither is
+  deployable, and the granted-lattice head remains a diagnostic. No head, weighting, capacity or
+  appearance arm is admitted; the fixed statistic remains the teacher and instrument.
+- Green run: `runs/stage-basis-audit-r3-job.json`.
+
 ## V-292 - CLOSED (measured finding): the joint head's stage-lattice loss is the lattice, and at the granted lattice it beats the 16-error baseline
 
 - Symptom: V-291 measured the joint active/locked head at `25` locked errors against the fixed

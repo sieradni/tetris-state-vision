@@ -273,3 +273,31 @@ exit `0`, `49.103` s, peak `411,205,632` B; EXP-056) refines that conclusion in 
 This addendum does not edit the measured section or its scope; the consequences are in
 EXACTNESS_ARITHMETIC section 8, DIRECTION addendum fourteen and V-292. The fixed statistic remains the
 teacher and instrument; the lattice line is not closed.
+
+## Addendum (2026-11-26): the M55 whole-row floor correction's sub-row loss, and the strict snap
+
+The per-board audit EXP-057/058 (`runs/stage-basis-audit-r3.json`, receipt
+`runs/stage-basis-audit-r3-job.json`, clean head `cc75358`, `passed`, exit `0`, `20.127` s, peak
+`421,228,544` B) measures the stage basis on the r8 error boards and corrects it. The M55
+`column_consensus.row_correction` rounds the consensus-floor offset to whole rows. On
+`training-20261031-v0` the detected box bottom is `396`, the floor ink bottom is `397` and the true
+origin is `[132, 398]`; the gap rounds to `0`, the origin stays `396`, and the sampled patch is `2`
+px high. The offset is a pure translation `(+0.076923, +0.153846)` cells at `u`/`v` components
+`(1,0)`/`(0,1)`, zero spread over `200` cells; the `25` missed locked logits are `-45.685878` to
+`-23.470463` at the stage basis and `+1.823356` to `+10.418967` at the true/snapped basis. The board
+is `clean/flat/dense` with `layer_cues`, `13` px, so the thin-ink explanation is excluded.
+
+The boundary is measured too: the first candidate (`floor.bottom >= box.bottom`) corrects v0 but
+overshoots the three `training-20261034` boards, whose floors are flush with their boxes (`445 ==
+445`, the frame's line) and whose true origin is one pixel above the box, costing one fixed cell
+each. The strict rule (`floor.bottom > box.bottom`) leaves them alone. It reads **`7` fixed errors /
+`25/28` exact and head `8` / `23/28` / `21/28`**, against the stage `32` / `24/28` and `28` / `25/28`
+/ `17/28`; v0 is `0` fixed and `0` head at y-origin `0` (total displacement `0.076923`, the `1` px x
+remains); no fixed board regresses. The strict read's `7` sit on `20261030-v1` `2`, `-v2` `2` and
+`20261035-v2` `3`, all `23` px anisotropic boards with the same `2`/`2`/`3` at the true basis; the
+head's `8` also carries a fold-refit redistribution (`20261030-v0`/`-v2` `0 -> 2`, `20261035-v2` `0
+-> 1`), so its exact count is `23/28`. The fix is `scripts/floor_snap.py`; the frozen estimator is
+untouched. This does not edit the measured section or its scope; the consequences are in
+EXACTNESS_ARITHMETIC section 9, DIRECTION addendum fifteen and V-293. The granted-lattice head
+remains diagnostic; the fixed statistic remains the teacher and instrument; no exactness or
+complete-state claim moves.

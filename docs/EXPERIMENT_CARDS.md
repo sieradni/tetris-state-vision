@@ -5021,6 +5021,12 @@ is the pre-registration and stays unedited.*
   board at a `0.172`-cell mean offset and named a per-board basis audit; this is that audit, and it
   decides between the sub-row floor offset and an x/pitch or appearance residual before any new head
   or lattice card is admitted.
+- Result (r1, post-run): `runs/stage-basis-audit-r1.json` at head `9ef72da`, `passed`, exit `0`,
+  `19.697` s, peak `417,902,592` B. The fixed read is `10` errors / `22/28` exact and the head `11`
+  / `20/28` / `18/28`; v0 is `0` fixed and `0` head. It fails the no-regression rule: the three
+  flush-floor `training-20261034` boards move `0 -> 1` fixed and `0 -> 1` head each. The r1 report's
+  acceptance predicate used the total v0 displacement (`0.076923 > 0.05`); the card's y-origin
+  criterion was `0`. EXP-058 registers the strict boundary.
 
 ## EXP-058 - the flush-floor boundary: a strict sub-row snap on the same population
 
@@ -5069,3 +5075,10 @@ is the pre-registration and stays unedited.*
   the `>= 10` v0 floor; **cost** priced above; **learning-path check** EXP-057 measured the
   flush-floor collateral, so this card changes only the basis boundary, not the read, the head or
   the population.
+- Result (r2/r3, post-run): `runs/stage-basis-audit-r2.json` at head `e9fbd34` and
+  `runs/stage-basis-audit-r3.json` at head `cc75358`, both `passed`, exit `0` (`20.314` s /
+  `421,453,824` B and `20.127` s / `421,228,544` B); r3 is the same candidate after the rule was
+  extracted into `scripts/floor_snap.py`. Accepted: fixed `32 -> 7` / `25/28` exact, head `28 -> 8`
+  / `23/28` / `21/28`, v0 `25 -> 0` at y-origin `0`, no fixed regression. The fixed prediction is
+  exact; the head prediction `3` / `26/28` / `18`-`19/28` is missed (`8` / `23/28` / `21/28`) by the
+  fold-refit redistribution on `20261030-v0`/`-v2` (`0 -> 2` each) and `20261035-v2` (`0 -> 1`).
