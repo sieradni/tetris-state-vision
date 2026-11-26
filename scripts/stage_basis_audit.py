@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT/"scripts"))
 
 from probe_model import require_bounded_job  # noqa: E402
 from joint_layer_read import Lattice, joint_predictions  # noqa: E402
+from floor_snap import floor_snap  # noqa: E402
 
 NONEMPTY_CASES = 28
 FIXED_CELLS = 2986
@@ -47,13 +48,13 @@ FALSE_NEGATIVES = 0
 ANCESTRY_GROUPS = 12
 EXPECTED_CELLS = 200
 STAGE_MEAN_DISPLACEMENT = 0.329292
-FLOOR_INSET = 1.0
 BEFORE_FIXED_ERRORS = 32
 BEFORE_FIXED_EXACT = 24
 BEFORE_HEAD_ERRORS = 28
 BEFORE_HEAD_EXACT = 25
 BEFORE_HEAD_JOINT = 17
-SOURCES = ("scripts/stage_basis_audit.py", "scripts/joint_layer_read.py",
+SOURCES = ("scripts/stage_basis_audit.py", "scripts/floor_snap.py",
+           "scripts/joint_layer_read.py",
            "scripts/pixel_ceiling.py", "scripts/column_consensus.py",
            "scripts/m48_geometry_read.py", "scripts/pixel_query_deciding_read.py")
 
@@ -118,44 +119,6 @@ def basis(stage, truth):
         "per_cell": [[round(float(a), 6), round(float(b), 6)] for a, b in offsets],
     }
 
-
-def floor_snap(stage, strict=False):
-    """The declared candidate: snap the y origin to the consensus floor's ink bottom plus one pixel.
-
-    The committed M55 `row_correction` can only move the box by whole rows, so a sub-row shortfall
-    against the floor is discarded. The one-sided rule is preserved: a pinned row above the box
-    (the bottom row is empty) keeps the box. `strict` additionally excludes a floor that is exactly
-    flush with the box bottom: the audit measured those as the frame's own bottom line, where the
-    one-pixel mino inset does not apply.
-    """
-    fit = stage.get("fit", {})
-    y = fit.get("y", {})
-    floor = y.get("floor", {})
-    report = {"applied": False, "reason": None, "floor_kept": bool(floor.get("kept")),
-              "strict": strict, "box_bottom": None, "floor_bottom": floor.get("bottom"),
-              "floor_gap_px": None, "target_y": None, "shift_px": None}
-    if not y.get("kept") or not floor.get("kept"):
-        report["reason"] = "no kept consensus floor"
-        return stage, report
-    pitch = float(y["pitch"])
-    rows = int(y.get("rows_corrected", 0))
-    box_bottom = float(y["origin"])-rows*pitch
-    target = float(floor["bottom"])+FLOOR_INSET
-    report.update({"box_bottom": round(box_bottom, 6), "target_y": round(target, 6),
-                   "shift_px": round(target-float(y["origin"]), 6),
-                   "floor_gap_px": round(float(floor["bottom"])-box_bottom, 6)})
-    if strict and float(floor["bottom"]) <= box_bottom+1e-9:
-        report["reason"] = "floor is flush with the box bottom: the frame line, not a mino inset"
-        return stage, report
-    if target < box_bottom-1e-9:
-        report["reason"] = "pinned row is above the box bottom: the bottom row is empty"
-        return stage, report
-    corrected = copy.deepcopy(stage)
-    corrected["origin"][1] = target
-    corrected["frame"]["bottom"] = target
-    corrected["frame"]["top"] = target-20*pitch
-    report["applied"] = True
-    return corrected, report
 
 
 def errors(predicted, labels):
