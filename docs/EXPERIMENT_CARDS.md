@@ -5339,3 +5339,43 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   as the mechanism predicts, and the arm is still refused. Predictions missed: expected
   zero-offset `3` with `-v1 2` / `v35 3`; measured `5` with `-v1 0` / `v35 1`; expected
   more than half of the selected frames on the grid edge, measured `8/21`.
+
+## EXP-063 - per-cell frame admission from local ink evidence
+
+- Mechanism. Frame-level selection is closed (`EXP-061`/`EXP-062`: the granted frame
+  clears `20261030-v1`'s pair but costs `-v0` `0 -> 2` and `+1` on two boards). The
+  remaining question is narrower: is a *cell* admissible at the granted frame when its
+  strict-frame patch is background and its granted-frame patch is filled? That is the
+  signature of misregistration, and it is local, label-free and already computed.
+- Fix. A committed module `scripts/regime_cell_admission.py` decides per cell from the
+  two `cell_features` vectors and the board's own grey standard deviation: admit iff
+  `strict interior std <= 0.25 * board std` and `granted interior std >= 0.50 * board
+  std`. Shares of the board's own scale, no fitted value, no board id, and no read of
+  the locked or error lists. `scripts/regime_admission_audit.py` applies it to every
+  cell whose two-frame prediction differs, keeps the committed far-tie thresholds, and
+  records the separability of the gain and loss cells per feature.
+- Population: the r3/r4 population unchanged - `28` boards, `2,986` anchored fixed
+  cells (`35` active, `28` ghost, `309` locked), `12` ancestry groups, all `28` boards
+  for the regression rule.
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay via
+  `scripts/run_bounded.py`; r4's read reproduced as a gate (fixed `3` / `26`, head
+  `8` / `23` / `21`) before any verdict is written.
+- Kill: fixed `>= 3` errors, registered before the run. The cell-admission mechanism is
+  **falsified** if the admitted read's fixed locked errors are not strictly below `3`,
+  or any of the `28` boards' fixed errors increase against r4, or exact falls below
+  `26/28`. It is **accepted** only if fixed `< 3`, the `20261030-v1` per-board count is
+  `0`, exact `>= 26`, no board regresses, head `<= 8` and joint `>= 21/28`.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Prediction, registered before the run. `20261030-v1`'s strict frame is `4.885190`
+  cells off in y, so its `42/52` patches are background while their granted patches are
+  filled: admitted. `20261030-v0` is `0.063179` cells off, so its `161/162` patches are
+  filled at the strict frame and are **not** admitted; the same is predicted for the
+  `20261026-v2` and `20261034-v1` gain cells. Predicted read: fixed `3 -> 1`
+  (`-v1` `0`, `-v2` `0`, `20261035-v2` `1`), exact `27/28`, no regression, head
+  unchanged `8` / `23/21` - **accepted**.
+- Separability. The receipt reports, for the gain cells (`-v1`'s `42/52`) and the loss
+  cells (`-v0`'s `161/162` and the two `+1` boards' cells), each candidate feature's
+  per-class range and the best single-threshold accuracy, so a refusal is a measurement.
+- Receipts. `runs/regime-admission-r7-job.json`, report `runs/regime-admission-r7.json`;
+  narrative `docs/EXP063_CELL_ADMISSION.md`; r4 and r6 remain the baselines.
