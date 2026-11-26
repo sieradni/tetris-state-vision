@@ -5563,5 +5563,10 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   ranges and the best single-threshold accuracy over the `19` differing cells, beside the
   EXP-065 table, plus the supply counts and every supplied cell's `fall_distance`,
   `paper_gap`, `shadow_gap` and `faint_ratio`.
-- Receipts. `runs/regime-ghost-r15-job.json`, report `runs/regime-ghost-r15.json`;
-  narrative `docs/EXP066_GHOST_SHADOW.md`; r4, r11 and r14 remain the baselines.
+- Receipts. `runs/regime-ghost-r16-job.json`, report `runs/regime-ghost-r16.json`;
+  narrative `docs/EXP066_GHOST_SHADOW.md`; r4, r11 and r14 remain the baselines. The
+  r15 receipt is a retained instrument failure (`failed`, exit `1`, `16.958` s, head
+  `69913a9`, `git_dirty: false`): the ghost block read the granted lattice from
+  `targets`, which an earlier block in the same harness rebinds to the list of threshold
+  targets (V-300). No report was written; the card is amended here, before any study
+  receipt exists, and the deciding run is r16.
