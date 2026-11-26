@@ -5487,5 +5487,9 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   probabilities under all three arms, the controls (`ink_only`, `layer_only`,
   `layer_and_ink`) and a within-board leave-one-out nearest-centroid layer accuracy for
   every board that carries both classes, so a refusal states what the statistics can carry.
-- Receipts. `runs/regime-layer-r12-job.json`, report `runs/regime-layer-r12.json`;
-  narrative `docs/EXP065_LAYER_ADMISSION.md`; r4 and r11 remain the baselines.
+- Receipts. `runs/regime-layer-r13-job.json`, report `runs/regime-layer-r13.json`;
+  narrative `docs/EXP065_LAYER_ADMISSION.md`; r4 and r11 remain the baselines. The r12
+  receipt is a retained launch refusal (`launch_refused`, exit `1`, `0.129` s, head
+  `32b3bd9`, `git_dirty: false`): the runner's V-030 rule refuses a relative child
+  executable with forward slashes, so no study ran under it. The card is amended here,
+  before any study receipt exists, and the deciding run is r13.
