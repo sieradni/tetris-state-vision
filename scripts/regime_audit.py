@@ -31,6 +31,8 @@ from probe_model import require_bounded_job  # noqa: E402
 from joint_layer_read import Lattice, joint_predictions  # noqa: E402
 from floor_snap import floor_snap  # noqa: E402
 from stage_basis_audit import basis, displacement, errors, exact_boards, lock_errors  # noqa: E402
+from regime_threshold import (apply_thresholds, errors_at, oracle_threshold,  # noqa: E402
+                              select_thresholds, threshold_grid)
 
 NONEMPTY_CASES = 28
 FIXED_CELLS = 2986
@@ -59,9 +61,9 @@ GROUP_TRUE_FIXED = {"training-20261030-v0": 2, "training-20261030-v1": 2,
                     "training-20261030-v2": 2, "training-20261035-v2": 3}
 GROUP_TRUE_HEAD = {"training-20261030-v0": 0, "training-20261030-v1": 0,
                    "training-20261030-v2": 0, "training-20261035-v2": 1}
-THRESHOLD_STEP = 0.05
 CLASS_NAMES = {0: "empty", 1: "locked", 2: "active", 3: "ghost"}
-SOURCES = ("scripts/regime_audit.py", "scripts/floor_snap.py", "scripts/stage_basis_audit.py",
+SOURCES = ("scripts/regime_audit.py", "scripts/regime_threshold.py", "scripts/floor_snap.py",
+           "scripts/stage_basis_audit.py",
            "scripts/joint_layer_read.py", "scripts/pixel_ceiling.py",
            "scripts/column_consensus.py", "scripts/m48_geometry_read.py",
            "scripts/pixel_query_deciding_read.py")
@@ -457,46 +459,24 @@ def main():
     same_cells = sum(1 for row in strict_rows if row["true_error"])
     true_fp_group = sum(true_fp_by_board[sample] for sample in group)
 
-    # --- the candidate threshold ---------------------------------------------------------------
-    per_board_logits = {sample: [float(fixed_logits["strict"][index]) for index in board_indices[sample]]
-                        for sample in group}
-    per_board_labels = {sample: [bool(rows[index]["locked"]) for index in board_indices[sample]]
-                        for sample in group}
+    # --- the candidate threshold (committed module) -------------------------------------------
+    all_board_logits = {sample: [float(fixed_logits["strict"][index]) for index in board_indices[sample]]
+                        for sample in order}
+    all_board_labels = {sample: [bool(rows[index]["locked"]) for index in board_indices[sample]]
+                        for sample in order}
+    per_board_logits = {sample: all_board_logits[sample] for sample in group}
+    per_board_labels = {sample: all_board_labels[sample] for sample in group}
     all_group_logits = np.concatenate([per_board_logits[sample] for sample in group])
-    low = float(np.floor((all_group_logits.min()-0.1)/THRESHOLD_STEP)*THRESHOLD_STEP)
-    high = float(np.ceil((all_group_logits.max()+0.1)/THRESHOLD_STEP)*THRESHOLD_STEP)
-    grid = tuple(round(low+THRESHOLD_STEP*k, 6) for k in range(int(round((high-low)/THRESHOLD_STEP))+1))
-
-    def errors_at(sample, threshold):
-        return int(sum((logit > threshold) != label
-                       for logit, label in zip(per_board_logits[sample], per_board_labels[sample])))
-
     targets = [sample for sample in group if GROUP_FIXED[sample] > 0]
-    thresholds = {}
-    for target in targets:
-        others = [sample for sample in group if sample != target]
-        scored = sorted((sum(errors_at(sample, threshold) for sample in others), abs(threshold), threshold)
-                        for threshold in grid)
-        fit_errors, _, threshold = scored[0]
-        thresholds[target] = {
-            "threshold": threshold, "fit_errors": fit_errors, "fit_boards": others,
-            "target_errors_at_new": errors_at(target, threshold),
-            "target_errors_at_zero": errors_at(target, 0.0),
-            "fit_tie_count": sum(1 for entry in scored if entry[0] == fit_errors),
-        }
+    thresholds = select_thresholds(per_board_logits, per_board_labels, targets)
     candidate_thresholds = {sample: 0.0 for sample in order}
     candidate_thresholds.update({target: thresholds[target]["threshold"] for target in targets})
-    candidate_pred = [float(fixed_logits["strict"][index]) > candidate_thresholds[row["sample_id"]]
-                      for index, row in enumerate(rows)]
-    candidate_per_board = {sample: int(sum(candidate_pred[index] != bool(rows[index]["locked"])
-                                           for index in indices))
-                           for sample, indices in board_indices.items()}
-    candidate_fp = int(sum(1 for index, row in enumerate(rows)
-                           if candidate_pred[index] and not row["locked"]))
-    candidate_fn = int(sum(1 for index, row in enumerate(rows)
-                           if not candidate_pred[index] and row["locked"]))
-    candidate_errors = candidate_fp+candidate_fn
-    candidate_exact = exact_boards(rows, candidate_pred)
+    candidate_block = apply_thresholds(candidate_thresholds, all_board_logits, all_board_labels)
+    candidate_per_board = candidate_block["per_board"]
+    candidate_fp = candidate_block["false_positive"]
+    candidate_fn = candidate_block["false_negative"]
+    candidate_errors = candidate_block["errors"]
+    candidate_exact = candidate_block["exact"]
     no_regress = all(candidate_per_board[sample] <= fixed_summary["strict"]["per_board"][sample]
                      for sample in order)
     head_ok = heads["strict"]["locked_errors"] <= STRICT_HEAD_ERRORS
@@ -506,24 +486,32 @@ def main():
 
     oracle = {}
     for target in targets:
-        scored = sorted((errors_at(target, threshold), abs(threshold), threshold) for threshold in grid)
-        count, _, threshold = scored[0]
-        oracle[target] = {"threshold": threshold, "errors": count,
-                          "errors_at_zero": errors_at(target, 0.0),
-                          "per_board": {sample: errors_at(sample, threshold) for sample in group}}
-    oracle_group = sorted((sum(errors_at(sample, threshold) for sample in group), abs(threshold), threshold)
-                          for threshold in grid)[0]
+        best = oracle_threshold(per_board_logits[target], per_board_labels[target])
+        threshold = best["threshold"]
+        oracle[target] = {"threshold": threshold, "errors": best["errors"],
+                          "errors_at_zero": errors_at(per_board_logits[target], per_board_labels[target], 0.0),
+                          "per_board": {sample: errors_at(per_board_logits[sample], per_board_labels[sample],
+                                                          threshold) for sample in group}}
+    grid = threshold_grid(all_group_logits)
+    oracle_group = sorted((sum(errors_at(per_board_logits[sample], per_board_labels[sample], threshold)
+                               for sample in group), abs(threshold), threshold) for threshold in grid)[0]
     oracle_group_spec = {"threshold": oracle_group[2], "errors": oracle_group[0],
-                         "per_board": {sample: errors_at(sample, oracle_group[2]) for sample in group},
-                         "no_regress": all(errors_at(sample, oracle_group[2]) <= GROUP_FIXED[sample]
-                                           for sample in group)}
-    oracle_all = sorted((sum(errors_at(sample, threshold) for sample in group)
-                         + sum(1 for index, row in enumerate(rows) if row["sample_id"] not in group
-                               and (float(fixed_logits["strict"][index]) > threshold) != bool(row["locked"])),
-                         abs(threshold), threshold) for threshold in grid)[0]
+                         "per_board": {sample: errors_at(per_board_logits[sample], per_board_labels[sample],
+                                                         oracle_group[2]) for sample in group},
+                         "no_regress": all(errors_at(per_board_logits[sample], per_board_labels[sample],
+                                                     oracle_group[2]) <= GROUP_FIXED[sample] for sample in group),
+                         "exact": sum(errors_at(per_board_logits[sample], per_board_labels[sample],
+                                                oracle_group[2]) == 0 for sample in group)}
+    oracle_all = sorted((apply_thresholds({sample: threshold for sample in order}, all_board_logits,
+                                          all_board_labels)["errors"], abs(threshold), threshold)
+                        for threshold in grid)[0]
+    oracle_all_block = apply_thresholds({sample: oracle_all[2] for sample in order}, all_board_logits,
+                                         all_board_labels)
     oracle_all_spec = {"threshold": oracle_all[2], "errors": oracle_all[0],
-                       "no_regress": all(errors_at(sample, oracle_all[2]) <= GROUP_FIXED[sample]
-                                         for sample in group)}
+                       "per_board": oracle_all_block["per_board"],
+                       "no_regress": all(oracle_all_block["per_board"][sample]
+                                         <= fixed_summary["strict"]["per_board"][sample] for sample in order),
+                       "exact": oracle_all_block["exact"]}
 
     # --- the report ----------------------------------------------------------------------------
     group_pitch = {
