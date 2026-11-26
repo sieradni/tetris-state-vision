@@ -72,6 +72,12 @@ only the locked label differs - a distinction the patch does not carry. Per-boar
 delta is exactly `{-v1: -2, 20261035-v2: +1}`, summing to the `-1` change in the fixed
 total.
 
+The run is re-issued as r11 (`runs/regime-admission-r11-job.json` `passed`, exit `0`,
+`13.802` s, peak `418,177,024` B, head `5b01659`) so the receipt itself carries the
+registered prediction beside its measurement (`prediction.misses` =
+`["fixed_errors", "v35", "no_regress"]`); every admission number, per-board table and
+separability row is identical to r10's.
+
 Verdict against the pre-registered criteria: fixed `< 3` met (`2`), `-v1` at `0` met,
 exact `>= 26` met (`27`), head `<= 8` met (`8`, `23/28`, joint `21/28`), **no board
 regresses failed** (v35 `+1`). The mechanism is therefore **refused as a repair**:
@@ -82,7 +88,8 @@ regresses failed** (v35 `+1`). The mechanism is therefore **refused as a repair*
 Registered: fixed `3 -> 1`, `-v1` `0`, `-v0` `0`, `-v2` `0`, v35 `1` (unaffected),
 exact `27`, no regression. Measured: fixed `3 -> 2`, `-v1` `0`, `-v0` `0`, `-v2` `0`,
 **v35 `2`**, exact `27`, no regression false. Two of the five per-board predictions and
-the fixed count were wrong; the pair prediction and the `-v0`/`-v2` predictions held.
+the fixed count were wrong; the r11 receipt states this block and names the three
+misses in `prediction.misses`; the pair prediction and the `-v0`/`-v2` predictions held.
 
 ## 5. Separability: why no local rule can finish this
 
