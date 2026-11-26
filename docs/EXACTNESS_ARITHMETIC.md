@@ -193,3 +193,27 @@ it beats the same-lattice fixed control on cell errors (`25` vs `32`) but not on
 vs `24`). It is not a deployable-lattice result, not a complete-state result and not a real-image
 result; the scope is this population, this lattice, this anchored subset, this head.
 
+## 8. The granted-lattice joint head halves the fixed read's error, and the stage lattice still misses the gate (2026-11-26)
+
+Section 7's head is re-read at the fixed population's own true-lattice pairing, in an eight-arm grid
+(`runs/joint-layer-read-r8.json`, receipt `runs/joint-layer-read-r8-job.json` at clean head
+`174104f`, `git_dirty: false`, `passed`, exit `0`, `49.103` s, peak `411,205,632` B; EXP-056). The
+same `30 -> 3` softmax with uniform weights, leave-one-ancestry-group-out, reads **`8` locked
+errors** at the true lattice - `22/28` locked-exact, `22/28` joint-exact, active precision `0.966` /
+recall `0.800` - against the fixed read's `16` and `19/28`. It is the first read on this population
+to beat the `16`-error baseline, and it is a **diagnostic with granted geometry**: the basis is the
+board's, not one the inference path found.
+
+The per-cell prices are `8/2,986 = 0.2679%` (`3.08x` the `0.0871%` requirement), the fixed read's
+`16/2,986 = 0.5358%` (`6.15x`), section 7's head's `25/2,986 = 0.8372%` (`9.62x`) and the primary
+stage arm's `28/2,986 = 0.9377%` (`10.77x`). At the mean `106.6` scored cells a board, the
+independent-cell law predicts `21.0/28` exact boards for the `8`-error read and it keeps `22/28`; for
+the stage primary it predicts `10.3/28` and the arm keeps `25/28`, because its errors cluster on one
+board. The law is unchanged and is not a target: exactness remains a tail event, and the granted
+head is still `3.08x` above the gate.
+
+What this fixes in the arithmetic: section 6's "the binding term is the layer separation plus the
+deployable lattice" now has its split measured - the layer separation is worth `16 -> 8` when the
+lattice is granted, and the stage lattice costs `25`-`32` errors across the four stage arms. The
+`0.000871` requirement, the support decoder's `3.55x`, and the `0.026%`-retirement all stand. No
+deployable read has been scored in this currency; the true-lattice arm cannot be shipped.

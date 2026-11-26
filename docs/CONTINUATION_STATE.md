@@ -1,5 +1,42 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-26 - the joint head's loss is the stage lattice: it reads 8 locked errors at the granted lattice against the fixed read's 16, and 25-32 at the stage lattice.**
+
+The attribution grid named by addendum thirteen is measured (`runs/joint-layer-read-r8.json`,
+receipt `runs/joint-layer-read-r8-job.json` at clean head `174104fe6991c224025c368a08f55a2c0e5dd48b`,
+`git_dirty: false`, `passed`, exit `0`, `49.103` s, peak `411,205,632` B; card EXP-056). Eight arms
+cross `{stage, true} x {3,4} classes x {inverse, uniform}` on the fixed `28` boards and `2,986`
+anchored cells, with all `11` r6 reproduction gates, `28/28` feature hashes, label equality and the
+`0.329292`-cell stage mean green before the report was written.
+
+- **Primary (`stage_4_uniform`, ghost-aware, uniform):** `28` locked errors (`0` FP / `28` FN),
+  active precision `0.564` / recall `0.629`, `11` locked cells called active, `25/28` locked-exact,
+  `17/28` joint-exact. It **loses** the `16`-error baseline and r6's `25`; the card's `>= 25` negative
+  fires and nothing is promoted.
+- **Granted lattice, same head family:** `true_3_uniform` reads **`8` locked errors**, `22/28`
+  locked-exact, `22/28` joint-exact, active precision `0.966` / recall `0.800` - a beat of the fixed
+  read's `16` and `19/28`, diagnostic only because the basis is granted.
+- **The swing is the lattice:** `stage_3_uniform` reads `31`; the fixed read moves `16 -> 32`. The
+  inverse weighting is good at the stage lattice (`25`) and bad at the true lattice (`34`, `22`
+  forbidden); uniform reverses both. The ghost class is a `22.4%` minority of r6's false actives (`45`
+  plain empty / `15` ghost / `7` locked), and the stage active-vs-locked probe reads mean per-fold AUC
+  `0.928` (pooled `0.939`, control `0.498`), so neither the ghost nor the features is the wall.
+- **Concentration:** `training-20261031-v0` carries `25` of the fixed stage read's `32` and `25` of
+  the primary's `28` at a mean displacement of `0.172` cells, below the `0.329` population mean; the
+  board's committed cell spacing is `12.8` px and `wall_support 0.0`.
+- **Next object:** a per-board stage-lattice audit starting with `training-20261031-v0` - is the basis
+  wrong in scale, orientation, or its interaction with the thin-ink appearance? No head, weighting,
+  capacity or appearance arm is admitted; the fixed statistic remains the teacher, the granted-lattice
+  `8` is not a deployable read, and the coarse column-height product is not adopted.
+- **Correction:** r3 was not unattributable - `true_3_inverse` reproduces its `34`, `P 0.476`/`R
+  0.571` and `16/28` exactly; its bad number was the inverse weighting. r4's untrained pairing stays
+  abandoned. The first attribution launch (`runs/joint-layer-read-r7-job.json`) failed on an undefined
+  name before any fit and is retained.
+- Documents: V-292; EXACTNESS_ARITHMETIC section 8; DIRECTION addendum fourteen; the M48 third
+  addendum; `docs/EXP056_JOINT_ATTRIBUTION.md`. Verification runs the two contract suites after these
+  edits; no corpus or model run changed, so the full suite is not claimed. Commit locally only; no
+  push.
+
 **Checkpoint 2026-11-26 - the joint active/locked head at the stage lattice loses the 16-error baseline (25) and leaves the lattice line open.**
 
 The object named by the `0.54%` checkpoint is built and measured. `scripts/joint_layer_read.py`

@@ -249,3 +249,27 @@ section or its scope; the consequences are in EXACTNESS_ARITHMETIC section 7, DI
 thirteen and V-291. The lattice line is not closed, and the fixed statistic remains the teacher and
 instrument, never the shipped reader.
 
+## Addendum (2026-11-26): the joint head beats the fixed read at the true lattice and loses at the stage lattice
+
+The previous addendum measured the stage-lattice joint head at `25` locked errors and concluded it
+does not replace the fixed read. The eight-arm attribution grid (`runs/joint-layer-read-r8.json`,
+receipt `runs/joint-layer-read-r8-job.json` at clean head `174104f`, `git_dirty: false`, `passed`,
+exit `0`, `49.103` s, peak `411,205,632` B; EXP-056) refines that conclusion in both directions.
+
+- At the fixed population's own true-lattice pairing, the same `30 -> 3` uniform head reads `8`
+  locked errors, `22/28` locked-exact and `22/28` joint-exact, active precision `0.966` / recall
+  `0.800`; the fixed read at the same lattice reads `16` and `19/28`. It is a diagnostic with
+  granted geometry, not a shipped reader.
+- At the stage lattice the four stage arms read `25`, `28`, `31` and `32` locked errors; the fixed
+  stage control reads `32`. The stage cost belongs to the sampled basis: the same head moves `8 -> 31`
+  between the true and stage lattices, and the fixed read moves `16 -> 32`.
+- The r6 false positives decompose `45` plain empty / `15` ghost / `7` locked, so the ghost layer is a
+  `22.4%` minority of the loss; a ghost-aware 4-class head is worse on locked errors (`28` vs `25`) and
+  calls `188` empty cells ghost at the stage lattice.
+- The stage errors concentrate on `training-20261031-v0` (`25` of `32` fixed, `25` of `28` primary,
+  mean displacement `0.172` cells, committed cell spacing `12.8` px, `wall_support 0.0`), so the next instrument is
+  a per-board basis audit, not another head.
+
+This addendum does not edit the measured section or its scope; the consequences are in
+EXACTNESS_ARITHMETIC section 8, DIRECTION addendum fourteen and V-292. The fixed statistic remains the
+teacher and instrument; the lattice line is not closed.

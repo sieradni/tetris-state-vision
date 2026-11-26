@@ -35,6 +35,55 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
+## V-292 - CLOSED (measured finding): the joint head's stage-lattice loss is the lattice, and at the granted lattice it beats the 16-error baseline
+
+- Symptom: V-291 measured the joint active/locked head at `25` locked errors against the fixed
+  read's `16`, named the loss as the head's, and left two successors: a target-lattice feature
+  extractor with a resolved pairing, or a displacement-robust head. It also abandoned the r3/r4
+  true-lattice arms as unattributable because the registration mapping is a full permutation. That
+  left the next object open to another head arm without a measured cause.
+- Root cause (measured): the loss is the stage lattice, not the head, the weighting, the ghost layer
+  or the cell-local feature support. On the fixed population's own `target` pairing - the cell the
+  fixed read scores, so no unresolved model-cell pairing is involved - the same `30 -> 3` head with
+  uniform weights reads **`8` locked errors, `22/28` locked-exact and `22/28` joint-exact, active
+  precision `0.966` and recall `0.800`** at the true lattice; the same head at the stage lattice
+  reads `31`. The fixed read moves `16 -> 32` on the same pair. r6's `67` false actives split `45`
+  plain empty, `15` ghost and `7` locked, so the missing ghost class is a `22.4%` minority, not the
+  loss; and the active-vs-locked probe from the same thirty statistics reads mean per-fold AUC
+  `0.928` at the stage lattice (`0.939` pooled, shuffled control `0.498`), so the feature support is
+  not the wall either. **r3 was not unattributable:** `true_3_inverse` reproduces its `34` errors,
+  `P 0.476`/`R 0.571` and `16/28` exactly under the same gates, and r3's bad number was the
+  inverse-frequency weighting (`22` locked cells called active), not the pairing. r4's `352`-error
+  model-cell pairing remains a genuinely untrained fit and stays abandoned.
+- The stage cost is concentrated, not the population mean: `training-20261031-v0` carries `25` of the
+  fixed read's `32` stage errors and `25` of the primary head's `28` at a committed mean displacement
+  of `0.172` cells, below the `0.329` population mean; `training-20261030-v1` (`5.086` cells) carries
+  `2`, and `24` boards carry `0`. A per-board basis audit, not the mean displacement, is the next
+  instrument.
+- Detection class: `claim-versus-receipt` (a record declared a valid pairing unattributable and
+  assigned the loss to a new head before measuring the cause).
+- Instrument: `scripts/joint_layer_read.py`, the eight-arm grid `{stage, true} x {3,4} classes x
+  {inverse, uniform}` on the fixed `2,986`-cell anchored population, leave-one-ancestry-group-out
+  over the `12` groups, `300`-step LBFGS, seed `20261126`, with `11` r6 reproduction gates, `28/28`
+  feature hashes, label equality and the committed `0.329292` stage mean green before the report is
+  written. The declared primary (`stage_4_uniform`, ghost-aware, uniform weights) reads `28` locked
+  errors, so the card's `>= 25` negative fires; it is not promoted.
+- Measurement (`runs/joint-layer-read-r8.json`, receipt `runs/joint-layer-read-r8-job.json` at clean
+  head `174104fe6991c224025c368a08f55a2c0e5dd48b`, `git_dirty: false`, `passed`, exit `0`, `49.103` s,
+  peak `411,205,632` B): `stage_3_inverse` `25` (r6); `stage_3_uniform` `31`; `stage_4_inverse` `32`;
+  `stage_4_uniform` `28`; `true_3_inverse` `34` (r3); `true_3_uniform` `8`; `true_4_inverse` `34`;
+  `true_4_uniform` `11`. The granted-lattice `8/2,986 = 0.268%` per cell is `3.08x` the `0.0871%`
+  requirement; the primary's `0.938%` is `10.77x`; the fixed read's `0.536%` is `6.15x`.
+- Abandoned: the first attribution launch (`runs/joint-layer-read-r7-job.json`) failed on an
+  undefined name before any fit (`18.855` s, exit `1`) and is retained; the r8 re-issue is the
+  measurement. r3/r4 history is retained as above.
+- Consequence: no head, weighting or capacity arm is admitted on this result; the next object is a
+  per-board stage-lattice audit starting with `training-20261031-v0`, measuring whether its basis is
+  wrong in scale, orientation or thin-ink interaction. The granted-lattice head is a diagnostic with
+  oracle geometry, never a shipped reader; the fixed statistic remains the teacher and instrument.
+  The lattice line is not closed, and no coarse column-height product is adopted.
+- Green run: `runs/joint-layer-read-r8-job.json`.
+
 ## V-291 - CLOSED (measured finding): the joint active/locked head at the stage lattice loses the 16-error baseline
 
 - Symptom: the next object named by V-290 - a single learned head that predicts active and locked

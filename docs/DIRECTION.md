@@ -684,3 +684,48 @@ primary.
 Scope: this population, this lattice, this anchored subset, this head. Not a deployable-lattice
 result, not a complete-state result, not a real-image result.
 
+## Addendum fourteen - the joint head's loss is the stage lattice, and at the granted lattice it beats the `16`-error baseline (2026-11-26)
+
+Addendum thirteen measured the joint head at `25` locked errors and left two possible successors: a
+target-lattice extractor with a resolved pairing, or a displacement-robust head. The eight-arm grid
+that separates the candidate causes is now measured on the same fixed population
+(`runs/joint-layer-read-r8.json`, receipt `runs/joint-layer-read-r8-job.json` at clean head
+`174104f`, `git_dirty: false`, `passed`, exit `0`, `49.103` s, peak `411,205,632` B; all `11` r6
+reproduction gates, `28/28` feature hashes, label equality and the `0.329292`-cell stage mean green).
+The card is EXP-056; the narrative is `docs/EXP056_JOINT_ATTRIBUTION.md`.
+
+**The head is not the residual; the lattice is.** Under the fixed population's own `target` pairing -
+the cell the fixed read scores - a `30 -> 3` uniform head reads `8` locked errors, `22/28`
+locked-exact and `22/28` joint-exact with active precision `0.966` / recall `0.800`. The same head at
+the stage lattice reads `31`. The fixed read moves `16 -> 32` on the same pair, so the `23`-error
+swing belongs to the sampled basis, not to the learned head. Three candidate causes are excluded by
+measurement:
+
+- **the ghost layer is a minority**: r6's `67` false actives are `45` plain empty, `15` ghost and `7`
+  locked (`22.4%` ghost). A 4-class ghost-aware head reads `28` locked errors at the stage lattice,
+  worse than r6's `25`, and calls `188` empty cells ghost (`0` at the true lattice). The ghost is a
+  required output and an identifiable class; it is not the `16`-error gap.
+- **the weighting is conditional on the lattice**: uniform beats inverse `8` to `34` at the true
+  lattice and `1` to `22` on forbidden active-on-locked calls; at the stage lattice inverse beats
+  uniform `25` to `31`. Neither weighting repairs geometry.
+- **the feature support is not the wall**: the same thirty local statistics separate active from
+  locked at the stage lattice with mean per-fold AUC `0.928` (pooled `0.939`, accuracy `0.910`,
+  shuffled control `0.498`). The layer cue survives the stage sampling; the joint threshold does not.
+
+Two corrections to addendum thirteen follow. First, the granted-lattice arm was never unattributable:
+`true_3_inverse` reproduces r3's `34` errors, `P 0.476`/`R 0.571` and `16/28` exactly, and the
+pairing is the fixed read's own `target` cell; r3's number was the inverse weighting, not a pairing
+error. Second, the granted-lattice head is the first read on this population to beat the `16`-error
+fixed read - and it is a diagnostic, not a deployable result: `8/2,986 = 0.268%` per cell is still
+`3.08x` the `0.0871%` requirement, and the stage arms are `9.6x`-`12.3x`. No exactness or
+complete-state claim moves.
+
+**The next object is the stage lattice's per-board audit, not another head.** The stage errors are
+concentrated: `training-20261031-v0` carries `25` of the fixed stage read's `32` and `25` of the
+primary head's `28` at a committed mean displacement of `0.172` cells - below the `0.329` population
+mean - while `training-20261030-v1` (`5.086` cells) carries `2` and `24` boards carry `0`. A mean
+displacement does not locate this failure; the audit must recompute the failing boards' basis and
+their appearance interaction (the board's committed cell spacing is `12.8` px, and
+`wall_support 0.0`). No head, weighting, capacity or appearance arm is admitted on this result, the
+fixed statistic remains the teacher and instrument, and the coarse column-height product is not
+adopted. Scope: this population, this anchored subset, these thirty statistics, this head.
