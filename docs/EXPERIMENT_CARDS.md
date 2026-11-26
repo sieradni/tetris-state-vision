@@ -5146,3 +5146,76 @@ eight of the nine at the granted basis (`20261035-v2` target `182` is its one he
 proving run is `runs/regime-audit-r3-job.json` at clean head `e94e7ef`, with
 `scripts/regime_threshold.py` digest `582d1382...`; r1 (exit `1`, interface) and the inline r2 are
 retained. Narrative `docs/EXP059_REGIME_AUDIT.md`.
+## EXP-060 - the false-grid frame and the 23 px tie: a far tie-break against the residual five
+
+- Trial: EXP-060, a second pre-registered read of the same `28` v3 boards / `2,986` anchored cells
+  as r3, with two objects. (1) The strict fixed read's residual `5` after EXP-059: can a
+  label-free, board-generic tie-break in the committed leave-one-board-out calibration clear the
+  `-v2` active pair (and possibly the `20261035-v2` `33` empty) without a regression? (2) The
+  `-v1` false-grid frame and the `20261035-v2` x/phase registration: score every candidate the
+  committed `box_search` detector generated, score the true-basis frame under the identical
+  objective, and decide whether the wrong frame is a clear win, a tie, or a near-tie and whether a
+  board-generic raster-only candidate can select it. No head, weighting or capacity arm is run;
+  the granted-lattice head remains diagnostic.
+- Decision rule (fixed now): the candidate is **`regime_tie_far`**. The committed
+  `regime_threshold` calibration chooses, for each of the three error-bearing 23 px boards, one
+  threshold from the `0.05` grid that minimises the fixed locked errors on the *other* three 23 px
+  boards; the committed tie-break is the threshold closest to `0`. The candidate keeps the grid and
+  the leave-one-board-out fit and changes only the tie-break: **the largest threshold in the fit
+  tie**, the far positive member, with the target board's labels unread. This is an instrument
+  calibration on the fixed read, not a per-board constant, not the oracle, not a new head.
+  For the registration object the diagnostic is fixed too: the true-basis frame is scored with the
+  detector's own `score_box` objective; the winner, every candidate, the true frame's score and the
+  signed margin are reported. A wrong frame is **correctable** only if its true-basis frame is a
+  near-tie or better (relative margin `<= 0.10`), the detector's own generators already contain a
+  candidate at that frame, and a label-free guard selects it; otherwise the wrong frame is the
+  best candidate the admitted rule can produce and the object is a measured kill.
+- Acceptance: fixed locked errors `< 5` (i.e. at most `4`), fixed exact `>= 25/28`, the declared
+  primary head's locked errors `<= 8`, its joint exact `>= 21/28`, and no board's fixed errors
+  increase against the r3 candidate's per-board read.
+- Kill: the candidate is killed if the fixed read stays at `>= 5` errors, any of the `28` boards'
+  fixed errors increases, exact falls below `25/28`, the head exceeds `8`, or joint falls below
+  `21/28`. The false-grid registration hypothesis is killed if the true-basis frame's relative
+  score margin is `> 0.10` (a clear win for the wrong grid) **or** the true frame is not in the
+  detector's candidate set and no board-generic raster-only generator can place it; a near-tie
+  that no admitted candidate can select is a kill of the selectable defect, not of the scoring
+  rule. The `0.45`-specific question is answered separately: `0.45` is the `-v2` target-local
+  oracle; a general fit-tie rule may select another member (the far tie), and that is reported as
+  the rule it is, never as `0.45`.
+- Population: the same `28` v3 boards and `2,986` anchored cells (`35` active, `28` ghost, `309`
+  locked) over the `12` ancestry groups; the 23 px group is four boards (`180/180/180/171` anchored
+  cells, `5` locked) with the r3 candidate's `5` errors (`-v1` `42/52` FN, `-v2` `161/162` FP,
+  `20261035-v2` `33` FP).
+- Admission: the same population, `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`; no
+  checkpoint, no corpus or label write; every r3 gate green before the report is written.
+- Prediction, registered before the run: the far thresholds are `9.35` (`-v1`), `9.35` (`-v2`)
+  and `1.45` (`20261035-v2`); `-v2`'s two active cells (`0.393559`/`0.407509`) fall below `9.35`
+  and the `-v2` locked cell is read at its own logit (predicted `1` FN if it is below `9.35`);
+  `20261035-v2`'s `33` (`9.232493`) stays above `1.45` (predicted `1` FP); `-v1`'s two locked FNs
+  are below every threshold (predicted `2` FN). Fixed read predicted `4` (`1` FP / `3` FN) /
+  `25/28` exact, against r3's `5`; no board regresses; head `8` / `23/28` / `21/28`; joint `21/28`.
+  For the registration: the `-v1` and `20261035-v2` winning frames have `wall_support 0.0` and win
+  on the `cell_uniformity` term (`0.959`/`0.978`), not on grid/wall support; the true-basis frame is
+  predicted to be a near-tie (relative margin `<= 0.10`) but is **not** one of the two generated
+  candidates, so the wrong frame is the best frame the admitted generators can produce; the
+  near-tie is a kill of the selectable defect. The `20261035-v2` `x` fit is predicted to remain
+  unplaceable from the block edges (the committed reason is "the edge phase sits outside the
+  drawing band: not resolvable from block edges") at a signed `+1.907372`-cell x offset.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, `--threads 1`; one replay, the fixed read at
+  stage/strict/true, the declared 4-class head at strict, the r3 threshold reconstruction, the
+  `tie_far` sweep and the 28-frame score.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Receipts: `runs/regime-audit-r4-job.json`; report `runs/regime-audit-r4.json`; narrative
+  `docs/EXP060_REGISTRATION_AUDIT.md`; the r3 receipt remains the baseline.
+- Seven answers. **mechanism** the committed calibration's tie-break is arbitrary closest-to-zero;
+  the fit-error tie also contains far thresholds that clear the `-v2` active pair, and the
+  false-grid frame is a content-driven candidate on a `no_grid`/`no_border` board, not a pitch or
+  phase failure; **information** no new pixels, labels, head or feature - the fixed logits, the
+  detector candidates and the true-basis score are already committed; **generalization** the same
+  `12` groups and folds, leave-one-board-out on the four 23 px boards, and all `28` boards for the
+  regression rule; **population** the fixed `2,986` cells and the `711`-cell 23 px group;
+  **kill criterion** fixed `< 5` / exact `>= 25` / head `<= 8` / joint `>= 21` / no regression, and
+  the `0.10` true-frame margin with the candidate-set condition; **cost** priced above;
+  **learning-path check** r3 measured the five and named the false grid, the `-v2` pair and the
+  `33` empty; this read separates a tie-break calibration from a registration repair before any
+  new detector or head is admitted.
