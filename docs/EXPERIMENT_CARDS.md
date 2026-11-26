@@ -5021,3 +5021,51 @@ is the pre-registration and stays unedited.*
   board at a `0.172`-cell mean offset and named a per-board basis audit; this is that audit, and it
   decides between the sub-row floor offset and an x/pitch or appearance residual before any new head
   or lattice card is admitted.
+
+## EXP-058 - the flush-floor boundary: a strict sub-row snap on the same population
+
+- Trial: EXP-058, the registered refinement of EXP-057 after its audit (`runs/stage-basis-audit-r1.json`,
+  receipt `runs/stage-basis-audit-r1-job.json`). EXP-057's `floor_snap` (`floor.bottom >= box.bottom`)
+  corrected v0 (`25 -> 0` fixed errors, `28 -> 11` head) but moved the three `training-20261034` boards,
+  whose consensus floor is flush with the detected box bottom (`445 == 445`), from `0` to `1` fixed
+  errors each; the population read was `10` errors / `22/28` exact (head `11`, `20/28` exact, `18/28`
+  joint), so the candidate failed the card's no-regression rule. This card tests the strict boundary:
+  a floor that only touches the box is the frame's own bottom line, not a mino inset.
+- Decision rule (fixed now): the candidate is **`floor_snap_strict`**. When the consensus floor is kept
+  and its ink bottom is **strictly below** the M55 box bottom (`floor.bottom > box.bottom`), set the y
+  origin to `floor.bottom + 1.0` px - the renderer's one-pixel mino inset; when the floor is flush with
+  the box (`==`) or above it, keep the M55 origin. This is the same one-sided sub-row correction, with
+  the flush case excluded because the audit measured it as the frame line. No other change: same fixed
+  read, same declared `4`-class uniform head, same population, folds and ancestry groups; no new head,
+  weighting or capacity arm.
+- Acceptance: fixed locked errors `< 32`, fixed exact `> 19/28`, head locked errors `< 28`, no board
+  regresses from exact, and v0's y-origin error `<= 0.05` cells. The total v0 displacement (including
+  the untouched x) is reported separately; the x residual is not a registration acceptance gate.
+- Population: the same `28` v3 boards and `2,986` anchored cells (`35` active, `28` ghost, `309`
+  locked) over the `12` ancestry groups.
+- Admission: the same population, `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`; no
+  checkpoint, corpus or label write.
+- Kill: any red gate refuses the run before the report is written (labels, `28/28` hashes, fixed
+  `309/16/0` and `4.98e-7`, stage mean `0.329292`, r8 before-numbers). The sub-row floor offset is
+  killed as the mechanism if the strict candidate leaves `training-20261031-v0` at `>= 10` fixed
+  locked errors or the population fixed read at `>= 32`; the report then carries the residual signed
+  x/y offsets and per-cell logits that separate an x/pitch residual from an appearance residual.
+- Prediction, registered before the run: the strict snap applies to v0 among the boards that change
+  the read; v0's y origin `396 -> 398`, y-origin error `0.154 -> 0`, total displacement `0.172 ->
+  0.077` (the `1` px x remains), fixed v0 `25 -> 0`; the population fixed read `7` errors with
+  `25/28` exact; the primary head `3` errors with `26/28` exact and `18`-`19/28` joint; the three
+  `20261034` boards stay exact. The remaining fixed errors are the anisotropic `23` px boards
+  (`20261030-v1` `2`, `-v2` `2`, `20261035-v2` `3`).
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, `--threads 1`; one replay, four candidate
+  bases and the declared `4`-class uniform head at each; no accelerator.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Receipts: `runs/stage-basis-audit-r2-job.json`; report `runs/stage-basis-audit-r2.json`; narrative
+  `docs/EXP057_STAGE_BASIS.md` (extended).
+- Seven answers. **mechanism** the whole-row `row_correction` discards v0's `1` px floor shortfall;
+  the strict continuous snap restores it and leaves the flush frame lines alone; **information** no
+  new pixels or labels - the consensus floor is already computed on every board; **generalization**
+  the same `12` groups and folds, and the population before/after; **population** the fixed
+  `2,986`-cell anchored subset; **kill criterion** `< 32` / `> 19/28` / `< 28` / no regression and
+  the `>= 10` v0 floor; **cost** priced above; **learning-path check** EXP-057 measured the
+  flush-floor collateral, so this card changes only the basis boundary, not the read, the head or
+  the population.

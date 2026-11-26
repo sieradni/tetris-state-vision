@@ -119,19 +119,21 @@ def basis(stage, truth):
     }
 
 
-def floor_snap(stage):
+def floor_snap(stage, strict=False):
     """The declared candidate: snap the y origin to the consensus floor's ink bottom plus one pixel.
 
     The committed M55 `row_correction` can only move the box by whole rows, so a sub-row shortfall
     against the floor is discarded. The one-sided rule is preserved: a pinned row above the box
-    (the bottom row is empty) keeps the box.
+    (the bottom row is empty) keeps the box. `strict` additionally excludes a floor that is exactly
+    flush with the box bottom: the audit measured those as the frame's own bottom line, where the
+    one-pixel mino inset does not apply.
     """
     fit = stage.get("fit", {})
     y = fit.get("y", {})
     floor = y.get("floor", {})
     report = {"applied": False, "reason": None, "floor_kept": bool(floor.get("kept")),
-              "box_bottom": None, "floor_bottom": floor.get("bottom"),
-              "target_y": None, "shift_px": None}
+              "strict": strict, "box_bottom": None, "floor_bottom": floor.get("bottom"),
+              "floor_gap_px": None, "target_y": None, "shift_px": None}
     if not y.get("kept") or not floor.get("kept"):
         report["reason"] = "no kept consensus floor"
         return stage, report
@@ -140,7 +142,11 @@ def floor_snap(stage):
     box_bottom = float(y["origin"])-rows*pitch
     target = float(floor["bottom"])+FLOOR_INSET
     report.update({"box_bottom": round(box_bottom, 6), "target_y": round(target, 6),
-                   "shift_px": round(target-float(y["origin"]), 6)})
+                   "shift_px": round(target-float(y["origin"]), 6),
+                   "floor_gap_px": round(float(floor["bottom"])-box_bottom, 6)})
+    if strict and float(floor["bottom"]) <= box_bottom+1e-9:
+        report["reason"] = "floor is flush with the box bottom: the frame line, not a mino inset"
+        return stage, report
     if target < box_bottom-1e-9:
         report["reason"] = "pinned row is above the box bottom: the bottom row is empty"
         return stage, report
@@ -349,13 +355,16 @@ def main():
     candidate_lattices, candidate_features, snap_reports = {}, {}, {}
     for sample in order:
         yes, report = floor_snap(stage_lattices[sample])
+        strict, strict_report = floor_snap(stage_lattices[sample], strict=True)
         lifted = copy.deepcopy(yes)
         if refined.get(sample) and refined[sample].get("origin"):
             lifted["origin"][0] = float(refined[sample]["origin"][0])
-        candidate_lattices[sample] = {"floor_snap": yes, "floor_snap_refined_x": lifted}
-        snap_reports[sample] = report
+        candidate_lattices[sample] = {"floor_snap": yes, "floor_snap_strict": strict,
+                                      "floor_snap_refined_x": lifted}
+        snap_reports[sample] = {"floor_snap": report, "floor_snap_strict": strict_report}
         candidate_features[sample] = {}
         for name, lattice in (("stage", stage_lattices[sample]), ("floor_snap", yes),
+                              ("floor_snap_strict", strict),
                               ("floor_snap_refined_x", lifted)):
             candidate_features[sample][name] = cell_features(
                 raster(images[sample]), Lattice(lattice["origin"], lattice["u"], lattice["v"]))
@@ -365,7 +374,7 @@ def main():
         return np.vstack([candidate_features[row["sample_id"]][name][row["target"]] for row in rows])
 
     fixed_logits = {"stage": list(fixed_stage_logits)}
-    for name in ("floor_snap", "floor_snap_refined_x", "true"):
+    for name in ("floor_snap", "floor_snap_strict", "floor_snap_refined_x", "true"):
         fixed_logits[name] = list(apply_folds(folds, matrix_for(name), fixed_groups))
     if lock_errors(fixed_logits["true"], rows) != fixed_true:
         raise ValueError("the true-basis fixed read does not reproduce 309/16/0")
@@ -387,7 +396,7 @@ def main():
         raise ValueError("the stage fixed read does not reproduce 24 exact boards")
 
     heads = {}
-    for name in ("stage", "true", "floor_snap", "floor_snap_refined_x"):
+    for name in ("stage", "true", "floor_snap", "floor_snap_strict", "floor_snap_refined_x"):
         prediction, fold_records = joint_predictions(torch, matrix_for(name), y4, fixed_groups, 4,
                                                      "uniform")
         block = errors([value == 1 for value in prediction], [row["locked"] for row in rows])
@@ -457,6 +466,7 @@ def main():
                 "true_logit": round(float(fixed_logits["true"][index]), 6),
                 "head_stage": int(heads["stage"]["prediction"][index]),
                 "head_floor_snap": int(heads["floor_snap"]["prediction"][index]),
+                "head_floor_snap_strict": int(heads["floor_snap_strict"]["prediction"][index]),
                 "offset_cells": basis(stage_lattices[sample], truth_lattices[sample])["per_cell"][row["target"]],
             })
             entry["missed_rows"][line] = entry["missed_rows"].get(line, 0)+1
@@ -464,34 +474,39 @@ def main():
         detail[sample] = entry
 
     # --- the declared verdict ------------------------------------------------------------------
-    after = fixed_summary["floor_snap"]
-    after_head = heads["floor_snap"]
+    after = fixed_summary["floor_snap_strict"]
+    after_head = heads["floor_snap_strict"]
     stage_exact_board = {sample: fixed_summary["stage"]["per_board"][sample] == 0 for sample in order}
     after_exact_board = {sample: after["per_board"][sample] == 0 for sample in order}
     regressed = [sample for sample in order if stage_exact_board[sample] and not after_exact_board[sample]]
-    after_offset = displacement(candidate_lattices["training-20261031-v0"]["floor_snap"],
-                                truth_lattices["training-20261031-v0"])
+    v0 = "training-20261031-v0"
+    v0_truth = truth_lattices[v0]
+    v0_y_before = abs(float(stage_lattices[v0]["origin"][1])-float(v0_truth.origin[1]))/abs(float(v0_truth.v[1]))
+    v0_y_after = abs(float(candidate_lattices[v0]["floor_snap_strict"]["origin"][1])
+                     -float(v0_truth.origin[1]))/abs(float(v0_truth.v[1]))
+    after_offset = displacement(candidate_lattices[v0]["floor_snap_strict"], v0_truth)
     verdict = {
-        "mechanism": "sub-row floor offset",
+        "candidate": "floor_snap_strict",
+        "mechanism": "sub-row floor offset (strict floor gap only)",
         "after_fixed_errors": after["errors"], "after_fixed_exact": after["exact"],
         "after_head_errors": after_head["locked_errors"],
         "after_head_exact": after_head["exact"], "after_head_joint": after_head["joint_exact"],
-        "v0_fixed_before": fixed_summary["stage"]["per_board"].get("training-20261031-v0"),
-        "v0_fixed_after": after["per_board"].get("training-20261031-v0"),
-        "v0_origin_before": stage_lattices["training-20261031-v0"]["origin"][1],
-        "v0_origin_after": candidate_lattices["training-20261031-v0"]["floor_snap"]["origin"][1],
-        "v0_offset_before": displacements["training-20261031-v0"],
-        "v0_offset_after": after_offset,
+        "v0_fixed_before": fixed_summary["stage"]["per_board"].get(v0),
+        "v0_fixed_after": after["per_board"].get(v0),
+        "v0_origin_before": stage_lattices[v0]["origin"][1],
+        "v0_origin_after": candidate_lattices[v0]["floor_snap_strict"]["origin"][1],
+        "v0_y_before": round(v0_y_before, 6), "v0_y_after": round(v0_y_after, 6),
+        "v0_offset_before": displacements[v0], "v0_offset_after": after_offset,
         "regressed_exact_boards": regressed,
         "accepted": bool(after["errors"] < BEFORE_FIXED_ERRORS
                          and after["exact"] > 19
                          and after_head["locked_errors"] < BEFORE_HEAD_ERRORS
-                         and len(regressed) <= 1
-                         and after_offset <= 0.05),
-        "kill": bool(after["per_board"].get("training-20261031-v0", 99) >= 10
+                         and len(regressed) == 0
+                         and v0_y_after <= 0.05),
+        "kill": bool(after["per_board"].get(v0, 99) >= 10
                      or after["errors"] >= BEFORE_FIXED_ERRORS),
-        "rule": ("accepted iff fixed < 32, fixed exact > 19, head < 28, at most one exact-board "
-                 "regression, and the v0 offset <= 0.05 cells; killed if v0 remains >= 10 or the "
+        "rule": ("accepted iff fixed < 32, fixed exact > 19, head < 28, no exact-board regression, "
+                 "and the v0 y-origin error <= 0.05 cells; killed if v0 remains >= 10 or the "
                  "population fixed read remains >= 32"),
     }
     verdict["plain"] = (
@@ -500,9 +515,8 @@ def main():
         f"head {heads['stage']['locked_errors']} -> {after_head['locked_errors']} "
         f"({heads['stage']['exact']}/{heads['stage']['joint_exact']} -> "
         f"{after_head['exact']}/{after_head['joint_exact']}); "
-        f"v0 {fixed_summary['stage']['per_board'].get('training-20261031-v0')} -> "
-        f"{after['per_board'].get('training-20261031-v0')} at "
-        f"{displacements['training-20261031-v0']} -> {after_offset} cells")
+        f"v0 {fixed_summary['stage']['per_board'].get(v0)} -> {after['per_board'].get(v0)} "
+        f"at y {round(v0_y_before, 6)} -> {round(v0_y_after, 6)} cells (total {displacements[v0]} -> {after_offset})")
 
     report = {
         "status": "passed",
@@ -530,9 +544,13 @@ def main():
                                        "head_joint": BEFORE_HEAD_JOINT}},
         "before": {"fixed": fixed_summary["stage"], "head": {k: heads["stage"][k] for k in
                                                              ("locked_errors", "exact", "joint_exact")}},
+        "candidate": "floor_snap_strict",
         "candidates": {"floor_snap": {"fixed": fixed_summary["floor_snap"],
                                       "head": {k: heads["floor_snap"][k] for k in
                                                ("locked_errors", "exact", "joint_exact")}},
+                       "floor_snap_strict": {"fixed": fixed_summary["floor_snap_strict"],
+                                             "head": {k: heads["floor_snap_strict"][k] for k in
+                                                      ("locked_errors", "exact", "joint_exact")}},
                        "floor_snap_refined_x": {"fixed": fixed_summary["floor_snap_refined_x"],
                                                 "head": {k: heads["floor_snap_refined_x"][k] for k in
                                                          ("locked_errors", "exact", "joint_exact")}},
@@ -543,7 +561,7 @@ def main():
         "boards": board_rows,
         "error_boards": detail,
         "error_boards_order": error_boards,
-        "limits": ["one declared candidate; the x origin is not placed from the blocks (the M55 design)",
+        "limits": ["the strict snap excludes the flush-floor frame lines; the x origin is untouched (the M55 design)",
                    "the true basis is granted geometry and is an upper bound, not a shipped reader",
                    "the anchored subset is 2,986 of 5,600 cells, so a board's exactness is over its scored cells",
                    "the primary head is the declared stage_4_uniform re-read at each basis; no new arm",
