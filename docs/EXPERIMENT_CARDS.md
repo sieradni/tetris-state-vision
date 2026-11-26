@@ -5437,3 +5437,55 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   `0`, `13.802` s, peak `418,177,024` B, head `5b01659`) with the registered prediction
   and `prediction.misses = [\"fixed_errors\", \"v35\", \"no_regress\"]` in the receipt;
   every admission number is identical to r10's.
+
+## EXP-065 - per-cell frame admission from a learned locked-vs-active layer head
+
+- Mechanism. `EXP-064` was refused at r11 for one reason: its hand ink rule cannot tell a
+  locked cell from an active one, so it clears `20261030-v1`'s pair (`2 -> 0`) and also
+  admits `20261035-v2`'s three real active cells (`1 -> 2`). The record's next object is
+  the one mechanism that can carry that distinction - a head that models locked and active
+  occupancy jointly - and `EXP-056` measured the layer cue to exist in the same thirty
+  statistics (active-vs-locked mean per-fold AUC `0.928`, pooled `0.939`). This card asks
+  whether that cue survives at the granted frame on exactly the five disputed cells.
+- Fix. A committed module `scripts/regime_layer_head.py` holds the declared, label-free
+  part: board-normalised feature vectors (block means against the board's own paper colour
+  and grey scale, in board-std units) and the admission predicate. The head is one linear
+  `3`-class softmax over `empty / locked / active` (ghost scored as empty, as in EXP-056),
+  fitted by the committed `joint_layer_read.fit_head` (LBFGS, `300` iterations, one seed
+  per fold, uniform class weights), leave-one-ancestry-group out over the `12` groups. Rule,
+  fixed before the run: admit the granted-frame read for a cell iff its strict patch is
+  background (`ink <= 0.15`), its granted patch is filled (`ink >= 0.35`) - both EXP-064's
+  committed bounds - and the held-out head's granted-frame argmax is `locked` at the `0.0`
+  crossing. Three arms are declared: `board_both` (primary, `60` board-normalised features),
+  `raw_both` (`60` raw features) and `board_granted` (`30` granted-frame features). The
+  EXP-064 ink rule is recomputed in the same receipt as the control.
+- Population: the r3/r4 population unchanged - `28` boards, `2,986` anchored fixed cells
+  (`35` active, `28` ghost, `309` locked), `12` ancestry groups, all `28` boards for the
+  regression rule; r4's read reproduced as a gate (fixed `3` / `26`, head `8` / `23` / `21`)
+  and r11's ink control reproduced as a gate (fixed `2` / `27`, v35 `2`).
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay through
+  `scripts/run_bounded.py`; no checkpoint, corpus or image is written.
+- Kill: fixed `>= 3` errors, registered before the run. **Falsified** if the admitted read's
+  fixed locked errors are not strictly below `3`, or any of the `28` boards' fixed errors
+  increase against r4, or exact falls below `26/28`. **Accepted** only if fixed `< 3`,
+  `20261030-v1` at `0`, exact `>= 26`, no board regresses, head `<= 8` and joint `>= 21/28`.
+  The head is an admission gate only: its own whole-population read is expected to be worse
+  than the fixed read (`EXP-056` measured `8` locked errors at the granted frame), and a
+  head read is never substituted for the fixed statistic.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay, three head
+  fits of `12` folds each.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Prediction, registered before the run. `-v1`'s `42/52` are locked cells whose granted
+  patches are filled, and `20261035-v2`'s `172/182/192` are that board's active piece at its
+  own frame, so the layer feature should separate them: predicted admitted read fixed
+  `3 -> 1` (`-v1` `0`, `-v0` `0`, `-v2` `0`, `20261035-v2` `1`), exact `27/28`, no
+  regression, head unchanged `8` / `23/21` - **accepted**. Registered risk, stated as part
+  of the prediction: if the head pools palettes across boards it may call all five cells
+  `locked`, reproducing r11's shape (fixed `2`, v35 `2`, `no_regress: false`) and killing
+  the card.
+- Separability. The receipt reports, per differing cell, the ink readings, the head's class
+  probabilities under all three arms, the controls (`ink_only`, `layer_only`,
+  `layer_and_ink`) and a within-board leave-one-out nearest-centroid layer accuracy for
+  every board that carries both classes, so a refusal states what the statistics can carry.
+- Receipts. `runs/regime-layer-r12-job.json`, report `runs/regime-layer-r12.json`;
+  narrative `docs/EXP065_LAYER_ADMISSION.md`; r4 and r11 remain the baselines.
