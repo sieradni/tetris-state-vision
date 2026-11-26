@@ -447,6 +447,7 @@ def main():
     ghost_cells = {sample: (set(states[sample].ghost.cells) if states[sample].ghost.status == "observed"
                             else set()) for sample in order}
     x = np.vstack([row["feature"] for row in rows])
+    x_true = np.vstack([true_features[row["sample_id"]][row["target"]] for row in rows])
     y, active_flags, ghost_flags = [], [], []
     for row in rows:
         column, index = row["target"] % 10, row["target"]//10
