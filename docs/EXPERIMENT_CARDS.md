@@ -5414,8 +5414,9 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   moves the board's error to cell `182`).
 - Separability. The receipt reports both the std and ink readings per gain and loss
   cell with per-feature ranges and the best single-threshold accuracy.
-- Receipts. `runs/regime-admission-r10-job.json`, report
-  `runs/regime-admission-r10.json`; r9 (`0/19` admitted, fixed `3`) is retained as the
+- Receipts. `runs/regime-admission-r10-job.json` and
+  `runs/regime-admission-r11-job.json`, reports `runs/regime-admission-r10.json` and
+  `runs/regime-admission-r11.json`; r9 (`0/19` admitted, fixed `3`) is retained as the
   falsified first rule; r4 and r6 remain the baselines.
 
 - Result (EXP-063, r9). **Falsified by its own admission test**: `0` of `19` differing
@@ -5432,4 +5433,7 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   `kill: true`. Head unchanged `8` / `23/28` / `21/28`. Best single-feature separation
   `0.894737` (`strict_ink`, `strict_logit`), so the gain and loss classes are not
   separable by local evidence; the pair is correctable per cell but only at the cost of
-  the active cells at the same true frame.
+  the active cells at the same true frame. Re-issued as r11 (`runs/regime-admission-r11-job.json` `passed`, exit
+  `0`, `13.802` s, peak `418,177,024` B, head `5b01659`) with the registered prediction
+  and `prediction.misses = [\"fixed_errors\", \"v35\", \"no_regress\"]` in the receipt;
+  every admission number is identical to r10's.

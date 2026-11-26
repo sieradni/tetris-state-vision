@@ -856,7 +856,8 @@ of the `20261030-v1` pair and refused as a per-cell repair. r9's spread rule adm
 `0/19` cells (a solid block is flat, so the patch std cannot read occupancy). r10's ink
 rule (`strict ink <= 0.15` and `granted ink >= 0.35` against the board's own paper
 colour, `runs/regime-admission-r10-job.json` `passed`, exit `0`, `14.116` s, peak
-`418,439,168` B, head `49101cf`) admits `5/19`: the pair clears (`-v1` `2 -> 0`, fixed
+`418,439,168` B, head `49101cf`; re-issued as r11 at head `5b01659` with
+identical numbers) admits `5/19`: the pair clears (`-v1` `2 -> 0`, fixed
 `3 -> 2`, exact `26 -> 27`) but `20261035-v2` regresses `1 -> 2` through cell `182`,
 because its `172/182/192` are real active cells at that board's true frame and the
 patch cannot tell locked from active. No feature separates the classes (best

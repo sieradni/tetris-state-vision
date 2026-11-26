@@ -47,7 +47,7 @@ colour over its 200 cells; `ink` is the distance of a patch's mean sRGB colour f
 that paper, in units of the board's grey std. Rule, committed before the run: admit
 the granted read iff `strict ink <= 0.15` and `granted ink >= 0.35`.
 
-r10 (`runs/regime-admission-r10-job.json` `passed`, exit `0`, `14.116` s, peak
+r10 (`runs/regime-admission-r11-job.json` `passed`, exit `0`, `14.116` s, peak
 `418,439,168` B, `28` items, one thread, head `49101cf`, `git_dirty: false`) admits
 `5` of `19`:
 
@@ -153,9 +153,13 @@ head, weighting or capacity arm moved.
 
 ## 8. Reproduce
 
-    python scripts/regime_admission_audit.py --output runs/regime-admission-r10.json
+    python scripts/regime_admission_audit.py --output runs/regime-admission-r11.json
     python scripts/run_bounded.py --memory-mib 1200 --wall-seconds 900 --work-items 28 \
-      --threads 1 --receipt runs/regime-admission-r10-job.json -- \
+      --threads 1 --receipt runs/regime-admission-r11-job.json -- \
       .venv/Scripts/python.exe scripts/regime_admission_audit.py \
-      --output runs/regime-admission-r10.json
+      --output runs/regime-admission-r11.json
 
+Module digests in the r11 receipt: `scripts/regime_cell_admission.py`
+`988b9a5d223c809c96aaa44b487ef96026fb14c26e476e3ccdb38c83445f67e4`,
+`scripts/regime_admission_audit.py`
+`800f8ee69ce9f92c68143948c914603d036c8e2143a797a910dccd3a23e9c4c3`.
