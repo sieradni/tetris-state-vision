@@ -850,3 +850,17 @@ can choose when to use the frame. The r4 `near_tie` rule is corrected to
 `per_board_delta` no longer contradicts its tables. Next object: a per-cell or
 per-region criterion for the granted frame, admissible only as a teacher or a declared
 head. The fixed read stays r4's `3/2,986 = 0.1005%`; the head remains diagnostic.
+
+**Addendum nineteen (EXP-063 / EXP-064).** The granted frame is confirmed as the cause
+of the `20261030-v1` pair and refused as a per-cell repair. r9's spread rule admitted
+`0/19` cells (a solid block is flat, so the patch std cannot read occupancy). r10's ink
+rule (`strict ink <= 0.15` and `granted ink >= 0.35` against the board's own paper
+colour, `runs/regime-admission-r10-job.json` `passed`, exit `0`, `14.116` s, peak
+`418,439,168` B, head `49101cf`) admits `5/19`: the pair clears (`-v1` `2 -> 0`, fixed
+`3 -> 2`, exact `26 -> 27`) but `20261035-v2` regresses `1 -> 2` through cell `182`,
+because its `172/182/192` are real active cells at that board's true frame and the
+patch cannot tell locked from active. No feature separates the classes (best
+`0.894737`; `granted_ink` ranges overlap across `10.449111` units), so no admissible
+local rule clears the pair with zero regressions. The coverage line is closed; the
+fixed read stays `3/2,986 = 0.1005%`, the head `8/2,986 = 0.2679%` diagnostic only.
+Narrative [docs/EXP063_CELL_ADMISSION.md](EXP063_CELL_ADMISSION.md); V-297, V-298.

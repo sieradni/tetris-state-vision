@@ -6079,3 +6079,42 @@ receipts are history, not evidence: `runs/exp038-read-r1-job.json` (the broadcas
   norms exactly as the scorer does. The re-run (`runs/exp037-read-r3-job.json`, `passed`, clean head
   `5983693`) passes all three gates.
 - Green run: `runs/exp037-read-r3-job.json` `passed`.
+
+## V-297 - patch spread was read as occupancy
+
+**Symptom.** EXP-063's admission rule admitted `0` of `19` differing cells
+(`runs/regime-admission-r9.json`), including the two `20261030-v1` cells the mechanism
+was registered to catch, so the read could not move.
+**Root cause.** `cell_features`' last three numbers are the *spread* of one patch. A
+solidly filled block face is as uniform as bare paper, so both read `interior std 0.0`
+and the "strict patch is background" test is false exactly where it had to be true.
+Spread measures texture; occupancy is a mean against the paper colour.
+**Fix.** `scripts/regime_cell_admission.py` gains `paper_colour` and `ink` (the patch
+mean's distance from the board's median block colour, in board-std units) and the
+declared rule `strict ink <= 0.15`, `granted ink >= 0.35`.
+**Detection class.** test-instrument.
+**Instrument.** The `separability` block in `scripts/regime_admission_audit.py`
+reports each feature's per-class range and best single-threshold accuracy, so the
+equivalence of the two classes is measured rather than asserted.
+**Named green run.** `runs/regime-admission-r9-job.json` (`passed`, `0/19`) then
+`runs/regime-admission-r10-job.json` (`passed`, `5/19`, fixed `3 -> 2`).
+**Status.** CLOSED for the spread defect; the mechanism itself is refused in EXP-064.
+
+## V-298 - the r7 instrument kept dead references after the emission cut
+
+**Symptom.** `runs/regime-admission-r7-job.json` failed with `NameError:
+registration_summary` (head `9c2fdc2`, exit `1`, `13.648` s) and
+`runs/regime-admission-r8-job.json` with `NameError: oracle` (head `de1f8eb`, exit
+`1`, `13.441` s); both receipts are retained.
+**Root cause.** The r7 instrument was generated from the r6 emission audit by cutting
+the emission block, and the cut's end anchor also removed the registration objects the
+verdict and report still read. The cut was textual, so nothing checked the deleted
+names.
+**Fix.** The remaining references are removed; the verdict carries the admission rule
+instead of the emission oracle, and the instrument's undefined-name scan is part of
+this pass. No decision logic changed between r8's head and r9.
+**Detection class.** test-instrument.
+**Instrument.** An AST pass over the instrument's loaded names, plus `py_compile`,
+before each bounded run.
+**Named green run.** `runs/regime-admission-r9-job.json` (`passed`, exit `0`).
+**Status.** CLOSED.

@@ -5417,3 +5417,19 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
 - Receipts. `runs/regime-admission-r10-job.json`, report
   `runs/regime-admission-r10.json`; r9 (`0/19` admitted, fixed `3`) is retained as the
   falsified first rule; r4 and r6 remain the baselines.
+
+- Result (EXP-063, r9). **Falsified by its own admission test**: `0` of `19` differing
+  cells admitted, read unchanged at fixed `3` / exact `26`, deltas `{}`, group
+  `{-v0 0, -v1 2, -v2 0, 20261035-v2 1}`. Cause: a solidly filled patch and flat
+  background share an interior std of `0.0`, so the spread rule cannot read occupancy.
+  Two earlier receipts failed inside the instrument (r7, r8; V-298) and are retained.
+
+- Result (EXP-064, r10). `passed`, exit `0`, `14.116` s, peak `418,439,168` B, head
+  `49101cf`, `git_dirty: false`; `5` of `19` cells admitted. Fixed `3 -> 2`, exact
+  `26 -> 27`, FP `1 -> 2`, FN `2 -> 0`; `20261030-v1` reaches `0` (its `42/52` clear),
+  `-v0` / `-v2` unchanged at `0`, and `20261035-v2` regresses `1 -> 2` through cell
+  `182`: `delta {-v1: -2, 20261035-v2: +1}`, `no_regress: false`, `accepted: false`,
+  `kill: true`. Head unchanged `8` / `23/28` / `21/28`. Best single-feature separation
+  `0.894737` (`strict_ink`, `strict_logit`), so the gain and loss classes are not
+  separable by local evidence; the pair is correctable per cell but only at the cost of
+  the active cells at the same true frame.

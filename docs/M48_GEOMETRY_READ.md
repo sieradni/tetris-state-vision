@@ -350,3 +350,13 @@ grid reads `73` / `16/28` (`72` at the r4 thresholds), with `8/21` argmaxes on t
 edge. The objective is additive and higher-wins but not label-aligned, so the next
 object is a per-cell or per-region criterion for the granted frame, admissible only as
 a teacher or declared head. `near_tie` is corrected to `|relative| <= 0.10`.
+
+**Addendum (EXP-063 / EXP-064).** Per-cell admission is measured and refused. At the
+granted frame a cell whose strict patch is paper and whose granted patch carries ink
+reads `-v1` `42/52` correctly (`-v1 2 -> 0`), and the fixed total reaches `2`; the same
+evidence admits `20261035-v2`'s `172/182/192`, which are active cells at that board's
+true frame, so the board moves `1 -> 2` and the rule is refused. Both classes present
+`strict_ink 0.0` and overlapping granted ink, so the locked-versus-active distinction
+is not in the patch. Pitch/scale, aperture/stroke and ink appearance stay excluded by
+the same numbers; fold and clamp are untouched (`-v2` group `0`, the regression is an
+interior cell).

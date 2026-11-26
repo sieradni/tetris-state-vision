@@ -313,3 +313,16 @@ same selection costs `20261030-v0` `0 -> 2` on the identical `161/162` cells and
 `16/28` with `72` surviving at the r4 thresholds. `e = 0.001674` is unchanged; the
 three-error tail remains the measured shape, and no exactness claim moves. The head
 stays `8` / `23/28` / `21/28`, diagnostic only.
+
+## 13. Per-cell admission clears the pair and still raises the tail
+
+The ink rule of EXP-064 reaches the granted frame where the pair's strict patches are
+paper: `20261030-v1` reads `0` fixed errors and the total `3 -> 2`. That is the first
+read at or below the r4 `3`, and it is refused because `20261035-v2` moves `1 -> 2`:
+its `172/182/192` are active cells at the granted (true) frame, admitted by the same
+evidence, and cell `182` clears the `1.5` threshold at `+3.981924`. Exact boards rise
+`26 -> 27` while the tail moves from `{v1 2, v35 1}` to `{v1 0, v35 2}`. No single
+feature separates the gain and loss cells (best `0.894737`), and both classes present
+`strict_ink 0.0`, so the distinction is the label, not the ink. `e` stays at the fixed
+read's `0.001005`; the head stays `8` / `23/28` / `21/28`, diagnostic only, and no
+exactness claim moves.

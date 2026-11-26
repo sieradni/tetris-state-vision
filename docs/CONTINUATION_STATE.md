@@ -6374,3 +6374,28 @@ narrative [EXP060_REGISTRATION_AUDIT.md](EXP060_REGISTRATION_AUDIT.md); defect V
 - **Next.** A per-cell or per-region criterion for the granted frame, admissible only as
   a teacher or a declared head; no frame-level reader-side switch, no new head,
   weighting or capacity arm. The next free regime receipt is r7.
+
+## EXP-063 / EXP-064 checkpoint: per-cell admission clears the pair and is refused (2026-11-26)
+
+**State.** The fixed read is still r4's `3` / `26/28` (head `8` / `23/28` / `21/28`,
+diagnostic). Receipts: `runs/regime-admission-r7-job.json` and `-r8-job.json` (failed
+inside the instrument, retained, V-298), `runs/regime-admission-r9-job.json`
+(`passed`, head `4510151`, `0/19` admitted) and `runs/regime-admission-r10-job.json`
+(`passed`, exit `0`, `14.116` s, peak `418,439,168` B, head `49101cf`, `5/19`
+admitted), all under `1,200` MiB / `900` s / `28` items / one thread. Narrative
+[EXP063_CELL_ADMISSION.md](EXP063_CELL_ADMISSION.md); defects V-297, V-298.
+
+- **Rule.** Admit the granted-frame read for a cell iff its strict patch is background
+  (`ink <= 0.15` board std from the board's median block colour) and its granted patch
+  is filled (`ink >= 0.35`). Committed in `scripts/regime_cell_admission.py`, applied by
+  `scripts/regime_admission_audit.py`; no board id, no locked/error list at inference.
+- **Measured.** Fixed `3 -> 2`, exact `26 -> 27`, FP `1 -> 2`, FN `2 -> 0`, deltas
+  `{-v1: -2, 20261035-v2: +1}`; `-v1` `0`, `-v0` `0`, `-v2` `0`, v35 `2`;
+  `no_regress: false`, `accepted: false`, `kill: true`. Head unchanged.
+- **Why refused.** Separation is `0.894737` at best and both classes present
+  `strict_ink 0.0`: the admitted `20261035-v2` cells are active, not locked, and the
+  patch does not carry that distinction. No local rule clears the pair with zero
+  regressions.
+- **Next.** The coverage line is closed. Any further move on the `-v1` pair needs a
+  head that models locked-versus-active occupancy, not a reader-side frame switch; the
+  next free regime receipt is r11 and the granted head stays diagnostic.

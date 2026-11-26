@@ -597,6 +597,25 @@ def main():
         "per_board": admission_per_board, "delta": admission_delta,
         "no_regress": admission_no_regress, "accepted": admission_accepted,
         "kill": not admission_accepted,
+        "prediction": {
+            "registered": {"fixed_errors": 1, "v1": 0, "v0": 0, "v2": 0, "v35": 1,
+                           "exact": 27, "no_regress": True},
+            "measured": {"fixed_errors": admission_block["errors"],
+                         "v1": admission_per_board["training-20261030-v1"],
+                         "v0": admission_per_board["training-20261030-v0"],
+                         "v2": admission_per_board["training-20261030-v2"],
+                         "v35": admission_per_board["training-20261035-v2"],
+                         "exact": admission_block["exact"],
+                         "no_regress": admission_no_regress},
+            "misses": [name for name, hit in
+                       (("fixed_errors", admission_block["errors"] == 1),
+                        ("v1", admission_per_board["training-20261030-v1"] == 0),
+                        ("v0", admission_per_board["training-20261030-v0"] == 0),
+                        ("v2", admission_per_board["training-20261030-v2"] == 0),
+                        ("v35", admission_per_board["training-20261035-v2"] == 1),
+                        ("exact", admission_block["exact"] == 27),
+                        ("no_regress", admission_no_regress))
+                       if not hit]},
         "group": {sample: admission_per_board[sample] for sample in group},
         "separability": separability_table,
         "gain_cells": [{"sample_id": row["sample_id"], "target": row["target"],
@@ -726,7 +745,7 @@ def main():
         "reproduction": report["reproduction"],
         "admission": {key: admission_summary[key] for key in
                       ("counts", "errors", "exact", "false_positive", "false_negative",
-                       "delta", "no_regress", "accepted", "group")},
+                       "delta", "no_regress", "accepted", "prediction", "group")},
         "separability": {name: row["best_accuracy"] for name, row in separability_table.items()},
         "verdict": {"plain": verdict["plain"], "before": verdict["before"], "after": verdict["after"]}},
         indent=2))
