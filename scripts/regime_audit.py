@@ -86,8 +86,11 @@ def patch_bounds(centre, extent, width, height):
 
 def cell_centre(lattice, target):
     column, row = target % 10, target//10
-    return (np.asarray(lattice.origin, dtype=float) + (column+.5)*np.asarray(lattice.u, dtype=float)
-            + (row+.5)*np.asarray(lattice.v, dtype=float))
+    origin = lattice.origin if hasattr(lattice, "origin") else lattice["origin"]
+    u = lattice.u if hasattr(lattice, "u") else lattice["u"]
+    v = lattice.v if hasattr(lattice, "v") else lattice["v"]
+    return (np.asarray(origin, dtype=float) + (column+.5)*np.asarray(u, dtype=float)
+            + (row+.5)*np.asarray(v, dtype=float))
 
 
 def main():
