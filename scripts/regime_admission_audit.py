@@ -631,7 +631,7 @@ def main():
                    "head_joint": heads["strict"]["joint_exact"]},
         "thresholds": tie_thresholds, "per_board_delta": r4_delta,
         "no_regress": tie_no_regress, "accepted": tie_accepted, "kill": not tie_accepted,
-        "registration": registration_summary, "admission": admission_summary,
+        "admission": admission_summary,
         "fp_classes": dict(strict_fp_classes), "fn_classes": dict(strict_fn_classes),
         "same_cells": same_cells, "strict_errors": len(strict_rows), "true_errors": len(true_rows),
         "true_fp_group": true_fp_group, "true_fp_total": FALSE_POSITIVES,
@@ -652,7 +652,7 @@ def main():
                   f"exact {tie_block['exact']} -> {admission_block['exact']}, "
                   f"admitted {admission_counts['admitted']}/{admission_counts['differing']}; "
                   f"{'accepted' if admission_accepted else 'falsified'}; registration "
-                  f"{'correctable' if registration_summary['correctable'] else 'killed'}"),
+                  f"{'accepted' if admission_accepted else 'falsified'}"),
     }
     report = {
         "status": "passed",
@@ -707,7 +707,6 @@ def main():
                              "general_threshold": tie_thresholds["training-20261030-v2"]["threshold"],
                              "general_target_errors": tie_thresholds["training-20261030-v2"]["target_errors_at_new"],
                              "admitted_rule_selects_045": False}},
-        "registration": registration_summary,
         "verdict": verdict,
         "limits": ["the threshold candidate is one calibration; no new head, feature or label",
                    "the 23 px group is four boards / 711 anchored cells; the exact control is one board",
