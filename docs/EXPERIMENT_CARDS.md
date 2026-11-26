@@ -5509,3 +5509,59 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   with identical decision numbers and the V-299 diagnostic denominator; r12 is retained
   as a `launch_refused` receipt (V-030 rule). Narrative
   `docs/EXP065_LAYER_ADMISSION.md`.
+
+## EXP-066 - per-cell frame admission from the ghost shadow under the active piece
+
+- Mechanism. The three refused mechanisms (spread, ink, learned layer head) all read the
+  cell's own patch. This card tests evidence none of them can express: the corpus draws the
+  active piece's hard-drop ghost at `ghost_alpha` (`110` of `255`) as a tint of the piece's
+  own colour, in the piece's columns, beyond a paper gap. A locked cell has stack or paper
+  below it; a falling active cell has paper and then that faint tint; a piece that rests on
+  its landing position has no visible ghost at all, because the tint coincides with the
+  opaque piece. That precondition is the object of the card as much as the head is.
+- Fix. `scripts/regime_ghost_shadow.py` builds eight label-free column statistics per cell
+  at the granted frame - `own_ink`, `shadow_peak` (largest `ink * hue_match` below),
+  `shadow_gap`, `shadow_mass`, `faint_ratio` (peak ink over own ink), `paper_gap` (rows
+  under the committed empty bound immediately below), `ink_offset` and `under_ink` - and the
+  declared admission predicate. `scripts/regime_ghost_audit.py` fits the committed head
+  family (one linear `3`-class softmax, uniform weights, leave-one-ancestry-group out) on
+  two arms: `ghost` (the eight statistics, primary) and `ghost_ink` (the eight plus the two
+  committed ink readings).
+- Population: the r3/r4 population unchanged - `28` boards, `2,986` anchored fixed cells
+  (`35` active, `28` ghost, `309` locked), `12` ancestry groups, all `28` boards for the
+  regression rule. The `35` anchored active cells are the supply population: the run counts
+  how many of them have a ghost strictly below in their own column and paper under them,
+  because a mechanism whose precondition is absent is a different finding from one that
+  reads and fails.
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay through
+  `scripts/run_bounded.py`; no checkpoint, corpus, image or model run.
+- Gates, before this arm's verdict: r4's read (fixed `3` / `26`, head `8` / `23` / `21`),
+  the EXP-064 ink control (`5` admitted, fixed `2`, exact `27`, v35 `2`) and the EXP-065
+  layer arms (`layer_only` `4` / `4` / `25`, `layer_and_ink` `3` / `3` / `26`, `board_both`
+  head `11` / `22`). Any deviation raises before a report is written.
+- Kill: fixed `>= 3` errors, registered before the run. **Falsified** if the admitted read's
+  fixed locked errors are not strictly below `3`, or any of the `28` boards' fixed errors
+  increase against r4, or exact falls below `26/28`. **Accepted** only if fixed `< 3`,
+  `20261030-v1` at `0`, exact `>= 26`, no board regresses, head `<= 8` and joint `>= 21/28`.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay; three head
+  fits (the layer `board_both` control and the two ghost arms) of `12` folds each.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Prediction, registered before the run. The ghost cue is absent exactly where it would
+  have to work. `20261035-v2`'s three active cells are at rows `17`/`18`/`19` of column `2`
+  and row `19` is the floor, so the piece rests on its landing position: the ghost coincides
+  with it and no tint is drawn below, giving `paper_gap 0`, `shadow_peak 0` and the same
+  profile as a cell at the bottom of a stack. `20261030-v1`'s locked pair is at rows `4`/`5`
+  of column `2` while that board's active piece is at row `16`, so any ghost is at least
+  `11` rows below, past stack or paper, and belongs to the piece rather than to those cells.
+  Predicted read: the head calls the five disputed cells `locked` (as the r14 primary did on
+  `182`/`192` and the ink rule did on all five) and admits all five, so fixed `3 -> 2`,
+  exact `26 -> 27`, `-v1` `0`, `-v0` `0`, `-v2` `0`, `20261035-v2` `2`, `no_regress: false`
+  - **falsified**. Registered risk: if the far shadow in `-v1`'s column is read as evidence
+  of active, the head refuses `42`/`52`, the read stays `3` / `26` with `0`-`1` admitted,
+  and the patient is falsified in a different shape - the misses list says which.
+- Separability. The receipt reports, for each of the eight statistics, the gain and loss
+  ranges and the best single-threshold accuracy over the `19` differing cells, beside the
+  EXP-065 table, plus the supply counts and every supplied cell's `fall_distance`,
+  `paper_gap`, `shadow_gap` and `faint_ratio`.
+- Receipts. `runs/regime-ghost-r15-job.json`, report `runs/regime-ghost-r15.json`;
+  narrative `docs/EXP066_GHOST_SHADOW.md`; r4, r11 and r14 remain the baselines.
