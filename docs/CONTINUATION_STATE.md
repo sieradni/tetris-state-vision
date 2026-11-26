@@ -6329,3 +6329,25 @@ Narrative [EXP035_STRUCTURED_DECODING.md](EXP035_STRUCTURED_DECODING.md), aggreg
 
 The measured table: `docs/evidence/teacher-mix-v4.json` (`runs/teacher-mix-table-job.json` `passed`, `20` clients, training mean `2.612290` cells, held-out mean `1.695097`, worst client `arcade_neon_v4` at `13.144084`). EXP-032, EXP-033 and EXP-034 declare no `teacher_mix_table` and are rejected by the check - they are the cards that motivated it.
 
+## EXP-060 checkpoint: the far tie-break is accepted; the 23 px registrations are a measured kill (2026-11-26)
+
+**State.** r4 is the current strict fixed read. Receipt `runs/regime-audit-r4-job.json`
+`passed`, exit `0`, `16.266` s, peak `417,763,328` B, `28` items, `--threads 1`,
+`git_head 0033f97`, `git_dirty: false`; report `runs/regime-audit-r4.json`;
+narrative [EXP060_REGISTRATION_AUDIT.md](EXP060_REGISTRATION_AUDIT.md); defect V-295.
+
+- **Fixed read.** `5 -> 3` (`1` FP / `2` FN), exact `25 -> 26`, head `8` / `23/28` /
+  `21/28` and joint `21/28` unchanged, `no_regress: true`, per-board delta `-2` on
+  `20261030-v2` only. `3/2,986 = 0.1005%`.
+- **The tie-break.** All three targets select `1.5` from fit ties of `22`/`25`/`22`,
+  not the card's predicted `9.35`/`9.35`/`1.45` - recorded as a prediction miss.
+  The `-v2` oracle `0.45` gives `0`, and the admitted rule's `1.5` also gives `0`;
+  `admitted_rule_selects_045` is `false`.
+- **The kill.** `-v1` true `1.375646` vs winner `1.297856` (relative `-0.059937`);
+  `20261035-v2` true `1.393477` vs `1.388407` (`-0.003652`); `21/28` near-ties, `5`
+  flips, `correctable_boards` empty. `20261035-v2` `x` offset `+1.907372`, columns
+  unplaceable. Pitch/scale, aperture/stroke, ink, fold refit and clamp excluded.
+- **Next.** The implicated assumption is the candidate generator's frame-origin
+  coverage: the scoring rule already prefers the true frame, but the admitted
+  generators never emit it. The next free regime-audit receipt is r5; the granted
+  head stays diagnostic and no new head, weighting or capacity arm is admitted.

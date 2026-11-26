@@ -327,3 +327,16 @@ changes (`0/2/0/0 -> 2/2/2/1`) are fold-refit redistribution. The remaining five
 pair, the two `-v2` active cells and the v35 `33` stage empty. The next object is a false-grid
 validity guard and the 23 px x registration, not another head; the fixed read is `1.92x` and the
 head `3.08x` the release gate; no exactness or complete-state claim moves.
+
+**Addendum (EXP-060 / r4).** The 23 px fixed read is `3` (`1` FP / `2` FN) /
+`26/28` after the far tie-break (`1.5` on all three targets), with head `8` /
+`23/28` / `21/28` and joint `21/28` unchanged and no board regressing. The two
+remaining geometry objects are a measured kill: `-v1`'s true frame scores
+`1.375646` against its `1.297856` winner and `20261035-v2`'s `1.393477` against
+`1.388407`, relative margins `-0.059937` and `-0.003652`, but neither frame is a
+detector candidate; `21/28` boards are near-ties and `5` flip while
+`correctable_boards` is empty. The `x` phase is `+1.907372` with the edge-phase
+reason and `columns: 0`. Detected spacing stays within `0.2` px of true and the
+`-v0`/`-v2` pair shares the ink yet reads `walls`, so pitch, aperture/stroke, ink,
+fold refit and clamp stay excluded; the implicated assumption is the generator's
+frame-origin coverage.

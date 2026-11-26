@@ -815,3 +815,19 @@ another head, weighting or capacity arm. The fixed read is `5/2,986 = 0.1674%` (
 `0.0871%` release requirement) and the head `8/2,986 = 0.2679%` (`3.08x`); no exactness or
 complete-state claim moves. V-294 records the interface defect and the true-basis correction;
 EXACTNESS_ARITHMETIC section 10 carries the arithmetic.
+
+**Addendum seventeen (EXP-060, r4).** The far tie-break is accepted and the two
+registration objects are killed by number. r4 (`runs/regime-audit-r4-job.json` `passed`, exit `0`, `16.266` s, peak `417,763,328` B, `28` items, one thread, `git_head 0033f97`, `git_dirty: false`) selects `1.5` on all
+three 23 px targets from their fit ties (`22`/`25`/`22`), not the predicted
+`9.35`/`9.35`/`1.45`, and lands fixed `5 -> 3` (`1` FP / `2` FN), exact `25 -> 26`,
+head `8` / `23/28` / `21/28` and joint `21/28` unchanged, `no_regress`. The `-v2`
+cells clear under the general rule without the `0.45` oracle. `-v1`'s true frame
+outscores its winner `1.375646` vs `1.297856` and `20261035-v2`'s `1.393477` vs
+`1.388407`; `21` of `28` boards are near-ties, `5` flip, and `correctable_boards`
+is empty, so no admitted non-board-specific rule selects any true frame. The `x`
+phase stays at `+1.907372` with `columns: 0`. Pitch/scale, aperture/stroke, ink,
+fold refit and edge/clamp are excluded by the same numbers as addendum fifteen;
+the implicated assumption is the candidate generator's frame-origin coverage.
+Fixed read `3/2,986 = 0.1005%` (`1.15x` the `0.0871%` gate), head
+`8/2,986 = 0.2679%` (`3.08x`, diagnostic only). V-295; narrative
+[docs/EXP060_REGISTRATION_AUDIT.md](EXP060_REGISTRATION_AUDIT.md).

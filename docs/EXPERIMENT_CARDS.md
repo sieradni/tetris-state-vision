@@ -5219,3 +5219,17 @@ retained. Narrative `docs/EXP059_REGIME_AUDIT.md`.
   **learning-path check** r3 measured the five and named the false grid, the `-v2` pair and the
   `33` empty; this read separates a tie-break calibration from a registration repair before any
   new detector or head is admitted.
+
+- Result (r4 (`runs/regime-audit-r4-job.json` `passed`, exit `0`, `16.266` s, peak `417,763,328` B, `28` items, one thread, `git_head 0033f97`, `git_dirty: false`)). **Accepted.** The far tie selects `1.5` for all three
+  targets (fit ties `22`/`25`/`22`), not the predicted `9.35`/`9.35`/`1.45` - a
+  recorded prediction miss. Fixed `5 -> 3` (`1` FP / `2` FN), exact `25 -> 26`,
+  head `8` / `23/28` / `21/28` and joint `21/28` unchanged, `no_regress: true`,
+  per-board delta `-2` on `20261030-v2` and `0` elsewhere. The `-v2` oracle `0.45`
+  also gives `0`, but the admitted general rule selects `1.5` and gives `0` without
+  it (`admitted_rule_selects_045: false`). **Registration killed:** `-v1`'s true
+  frame outscores the winner `1.375646` vs `1.297856` (relative `-0.059937`,
+  near-tie) yet is not a detector candidate (`raster_candidate: false`,
+  `wall_support_guard: false`); `20261035-v2` is the analogue at `1.393477` vs
+  `1.388407` (`-0.003652`); `correctable_boards` is empty across all `28` boards
+  although `21` are near-ties and `5` flip. The `x` phase stays at `+1.907372` with
+  the edge-phase reason and `columns: 0`.

@@ -89,6 +89,42 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   appearance arm is admitted; the fixed statistic remains the teacher and instrument.
 - Green run: `runs/stage-basis-audit-r3-job.json`.
 
+## V-295 - CLOSED (measured kill): the 23 px false-grid and x-phase registrations are not correctable under the admitted rule, and the far tie-break cuts the fixed read 5 -> 3
+
+- Symptom: r3 left five strict fixed errors on the four 23 px boards: two
+  `20261030-v1` locked FNs on a lattice displaced `+4.885190` cells in y, two
+  `20261030-v2` active FPs, and the `20261035-v2` `33` stage-basis empty FP at
+  `9.232493` with an `x` offset of `+1.907372` cells.
+- Detection class: claim-versus-receipt / interval-validity.
+- Instrument: `scripts/regime_registration_audit.py` (r4), module
+  `scripts/regime_tie_threshold.py`, receipt `runs/regime-audit-r4-job.json`
+  (`passed`, exit `0`, `16.266` s, peak `417,763,328` B, `28` items, one thread,
+  `git_head 0033f97`, `git_dirty: false`), report `runs/regime-audit-r4.json`.
+- Root cause, measured: the committed tie-break (closest to zero) left the `-v2`
+  active pair above every selected threshold; the far member of the same fit tie
+  clears them. The two remaining objects are **not** calibration: the `-v1` true
+  frame outscores its winner (`1.375646` vs `1.297856`, relative `-0.059937`) and
+  the `20261035-v2` true frame scores `1.393477` vs `1.388407` (`-0.003652`), yet
+  neither is in the detector's candidate set (`raster_candidate: false`,
+  `wall_support_guard: false`); `correctable_boards` is empty over all `28` boards
+  while `21` are near-ties and `5` flip.
+- Discriminators: detected spacing within `0.2` px of true (`17.8` vs `17.420370`;
+  `16.6` vs `16.531250`) so not pitch/scale; `no_grid`/`no_border` appearance with
+  a synthesised `grid` candidate and true-frame `grid_alignment` `0.086`/`0.064` so
+  not aperture/stroke; the `-v0`/`-v2` pair shares the ink and detected `u/v` yet
+  reads `walls`; `group_stage_features_equal` is true on all four boards so not the
+  fold refit; all fourteen patches are unclamped and `96+` px from the edge. The
+  implicated assumption is the candidate generator's frame-origin coverage.
+- Fix: none admissible at this head. The only accepted change is the far tie-break,
+  an instrument calibration, not a registration repair.
+- Field caveat: `verdict.per_board_delta` prints `-2` for `20261035-v2`; the per-board
+  tables read `2 -> 0` (`-v2`) and `1 -> 1` (`20261035-v2`), which is what the
+  `5 -> 3` total requires. The subtotal field is a reporting defect, recorded, not
+  silently repaired by re-running the receipt.
+- Gate: r4 `accepted`, `no_regress: true`; fixed `3` (`1` FP / `2` FN) / `26/28`,
+  head `8` / `23/28` / `21/28`, joint `21/28`. `tests/test_workflow_contract` and
+  `tests/test_evidence_contract` green. Head remains diagnostic only.
+
 ## V-294 - CLOSED (measured finding): the 23 px audit's first run crashed on a dict/Lattice interface; the passing re-issue measures the threshold calibration and corrects the true-basis count
 
 - Symptom: `runs/regime-audit-r1-job.json` (`failed`, exit `1`, `30.272` s, clean head

@@ -288,3 +288,17 @@ cells coincide with the strict seven. The true basis catches the `-v1` FNs and a
 `161/162` active FPs; the fixed true read is `16` / `19/28`, and the granted-basis head resolves
 eight of the nine active FPs. The granted head remains diagnostic; no deployable read changes, and
 no exactness or complete-state claim moves.
+
+## 11. The far tie-break, and why the tail is now `3`
+
+At `e = 0.001005` the independent-cell law predicts `(1-e)^106.6 = 0.8988`, or
+`25.2/28` exact boards; the read keeps `26/28` because its three errors sit on two
+boards (`20261030-v1` `2`, `20261035-v2` `1`). The head keeps `23/28` exact and
+`21/28` joint at `e = 0.002679`. The far tie-break removed the two `20261030-v2`
+active cells; the `20261030-v1` false-grid pair and the `20261035-v2` `33` empty
+remain, and neither is a threshold question: their true-basis frames score
+`1.375646` and `1.393477` against winners `1.297856` and `1.388407` but are absent
+from the detector's candidate set, with `correctable_boards` empty over all `28`
+boards. The target-local oracles are `2` (v1), `0` (v2 at `0.45`) and `0` (v35 at
+`9.25`); the admitted general rule selects `1.5` on all three and needs no oracle.
+No exactness or complete-state claim moves; the granted head remains diagnostic.
