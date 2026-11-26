@@ -637,3 +637,50 @@ Consequences, stated as narrowly as the measurement supports:
   on the same boards.
 - No retired family is reopened: the lattice line stays closed, and the fixed statistic remains a
   teacher and instrument, never the shipped reader.
+
+## Addendum thirteen - the joint active/locked head is measured: it loses the 16-error baseline and does not close the lattice line (2026-11-26)
+
+Addendum twelve named the object and this pass built it. `scripts/joint_layer_read.py` fits one
+linear `30 -> 3` softmax over empty/locked/active on the fixed `2,986`-cell anchored population,
+leave-one-ancestry-group-out over the `12` groups, and reads it at the M55 stage lattice. The same
+frozen replay gates hold: replayed labels equal the committed ones, the fixed read reproduces
+`309/16/0` and `19/28`, all `28` feature hashes match, and the stage lattice's mean displacement is
+`0.329292` cells. The receipt is `runs/joint-layer-read-r6-job.json` at clean head `f74be42`
+(`git_dirty: false`, `passed`, exit `0`, `15.617` s, peak `410,755,072` B); the artifact is
+`runs/joint-layer-read-r6.json`.
+
+The result is a measured negative, not a substitute deliverable:
+
+- The head has `25` locked errors (`2` FP, `23` FN) against the committed `16`-error raw baseline, so
+  it **loses** the specified comparison. It beats the raw exact-board count (`23/28` vs `19/28`) but
+  is below the `28/28` component oracle. Against the fixed statistic forced onto the same stage
+  lattice it wins on cell errors (`25` vs `32`) but loses on exact boards (`23` vs `24`).
+- Its active read is `0.247` precision and `0.629` recall: `89` predicted active cells for `35` true,
+  `67` false (`60` on empty, `7` on truly locked). The `7` active-on-locked cells are the
+  AGENTS-forbidden outcome in effect, even though the head is one argmax and no post-hoc mask was
+  used. The false-on-empty cells are not local to the active piece (`57/60` at Chebyshev distance
+  `3` or more, median `6`), so this is not a one-cell footprint bleed.
+- The stage lattice is a real cost: the fixed read goes from `16` errors and `19/28` exact at the true
+  lattice to `32` errors and `24/28` at the stage lattice. The head recovers `7` of those locked
+  errors net (`25` vs `32`) but pays `67` false active cells and `9` more locked errors than the
+  true-lattice fixed read. The jointness is not free.
+- Two true-lattice diagnostic arms are recorded and **not used**: `runs/joint-layer-read-r3.json`
+  (anchored-cell pairing, `34` locked errors, active P/R `0.476`/`0.571`, `16/28`) and
+  `runs/joint-layer-read-r4.json` (model-cell pairing, the weighted LBFGS loss stayed at `0.873`,
+  `352` locked errors, `3/28`). The registration's mapping is a full permutation (`0/200` identity),
+  so neither pairing can be attributed to geometry. The specific missing capability is a committed
+  target-lattice feature extractor with a resolved model-cell to anchored-cell pairing; until that
+  exists, the true-lattice head diagnostic cannot separate geometry from the head.
+
+What changes in the plan: **nothing is promoted.** The fixed statistic remains the better locked
+reader and the teacher/instrument, never the shipped reader. The lattice line is **not closed**: the
+stage control's `32` errors show the geometric cost is still live, and the joint head's active errors
+are broad rather than local. The next object is either the target-lattice feature/pairing work above
+or a head with a declared active/locked separation that is robust to the `0.329292`-cell displacement,
+measured on this same fixed population and against this same `16`-error baseline. The coarse
+column-height product is not adopted; no retired family is reopened; the exact-state gate stays
+primary.
+
+Scope: this population, this lattice, this anchored subset, this head. Not a deployable-lattice
+result, not a complete-state result, not a real-image result.
+

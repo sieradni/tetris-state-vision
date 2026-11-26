@@ -35,6 +35,54 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
 | tap-composition | V-063 (1) | A composition of two declared residual taps is tested both-on, not only one at a time: the stack is their sum, it differs from each half once trained, zeroing one projection reproduces that half's arm exactly, and the single-tap arms keep the published composition |
 | pre-registration-metric | V-199, V-200, V-213, V-214, V-215 (5) | A card's metric isolates its claim: recovery is scored over the perturbation sites the instrument claims to restore, never over the cells the perturbation leaves untouched, with the pooled denominator derived from identifiability (`tests/test_exp003_receipt.py`); and an information claim is scored without the search whose strength it would otherwise measure, so identifiability and optimizer recovery are two readings with two rules (`tests/test_exp005_receipt.py`) |
 
+## V-291 - CLOSED (measured finding): the joint active/locked head at the stage lattice loses the 16-error baseline
+
+- Symptom: the next object named by V-290 - a single learned head that predicts active and locked
+  occupancy together at the stage lattice - is measured and does not clear the fixed read. It lands
+  at `25` locked errors (`2` false positives, `23` false negatives) against the committed `16`-error
+  raw baseline, active precision `0.247` (`22/89`) and recall `0.629` (`22/35`), and `23/28`
+  locked-exact boards against the raw `19/28` and the component oracle's `28/28`.
+- Root cause (measured, not assumed): the joint three-class head must separate active from locked as
+  well as occupied from empty, and at the stage lattice it over-predicts active broadly: `67` false
+  active cells, `60` on empty and `7` on truly locked cells. The `7` active-on-locked cells are `7` of the `23` locked false negatives; the other `16`
+  are locked cells read empty. The
+  false-on-empty cells are not local to the active piece - `57` of `60` are at Chebyshev distance `3`
+  or more (median `6`) - so a local footprint-bleed explanation is not supported. The `7`
+  active-on-locked cells are the AGENTS-forbidden outcome in effect (a locked cell erased by an
+  active call), even though the head is a single argmax and no post-hoc mask was used.
+- Detection class: `pre-registration-metric` / `claim-versus-receipt` (a joint head measured on the
+  specified baseline it was asked to beat).
+- Instrument: `scripts/joint_layer_read.py`, one linear `30 -> 3` softmax over empty/locked/active
+  with inverse-frequency class weights, fitted leave-one-ancestry-group-out over the `12` groups on
+  the fixed `2,986`-cell anchored population; the same frozen replay gates as V-290 (label equality
+  and exact `309/16/0`), the committed `28/28` feature hashes, and the M55 stage lattice's committed
+  `0.329292`-cell mean displacement. The fixed statistic is applied at the same stage lattice with
+  the same folds fitted on true-lattice features (no refit) as the fair control.
+- Measurement (`runs/joint-layer-read-r6.json`, receipt `runs/joint-layer-read-r6-job.json` at clean
+  head `f74be42`, `git_dirty: false`, `passed`, exit `0`, `15.617` s, peak `410,755,072` B):
+  active `22` TP / `67` FP / `13` FN (precision `0.247191`, recall `0.628571`; `12` missed as empty,
+  `1` as locked; `60` false on empty, `7` on locked); locked `2` FP / `23` FN, `25` errors,
+  `0.008372` per cell; `23/28` locked-exact, `15/28` joint-exact; confusion
+  `empty [2581,1,60] / locked [16,286,7] / active [12,1,22]`. Fixed read at the true lattice:
+  `309/16/0`, `19/28` exact. Fixed read at the stage lattice: `282` TP / `5` FP / `27` FN, `32`
+  errors, `24/28` exact. Verdict: **loses** the specified `16`-error baseline (`25` vs `16`); beats
+  the raw exact-board baseline (`23/28` vs `19/28`) but not the `28/28` component oracle; beats the
+  same-lattice fixed control on cell errors (`25` vs `32`) but not on exact boards (`23` vs `24`).
+- Abandoned: no run of the shipped stage head was abandoned. Two true-lattice diagnostic arms were:
+  `runs/joint-layer-read-r3.json` (anchored-cell feature pairing; `34` locked errors, active P/R
+  `0.476`/`0.571`, `16/28` exact) and `runs/joint-layer-read-r4.json` (model-cell pairing; the LBFGS
+  fit did not train, weighted loss `0.873`, `352` locked errors, `3/28` exact). The registration's
+  mapping is a full permutation (`0/200` identity), so neither pairing can be attributed to geometry;
+  both are retained, not used. The first supervisor launch (`runs/joint-layer-read-r1-job.json`) was
+  refused by V-030's forward-slash path check; `r2`-`r5` are dirty passes, kept.
+- Consequence: the lattice line is not closed. The fixed statistic remains the better locked reader;
+  the joint head is a measured negative on the specified baseline, not a substitute deliverable. The
+  next object is either a committed target-lattice feature extractor with a resolved model-cell to
+  anchored-cell pairing (to run the true-lattice diagnostic) or a head with a declared active/locked
+  separation that is robust to the `0.329292`-cell stage displacement; the fixed statistic stays the
+  teacher/instrument, never the shipped reader.
+- Green run: `runs/joint-layer-read-r6-job.json`.
+
 ## V-290 - CLOSED (measured finding): the `0.54%` pixel "ceiling" is 16 active-piece cells, not an information bound
 
 - Symptom: the record's best per-cell read, the committed 30-statistic logistic read-out at the true

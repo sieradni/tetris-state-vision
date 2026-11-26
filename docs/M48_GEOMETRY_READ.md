@@ -223,3 +223,29 @@ a pixel information ceiling. This addendum does not edit the measured section or
 correction and its consequences are in EXACTNESS_ARITHMETIC section 6 and DIRECTION addendum twelve.
 The scored subset is the committed anchored population (`2,986` of `5,600` cells), and the component
 oracle is an upper bound, not a model.
+
+## Addendum (2026-11-26): the joint head at the stage lattice does not replace the fixed read
+
+The previous addendum measured that the sixteen false positives are the active piece. The next object
+was a single learned joint active/locked head at the stage lattice; it is now measured
+(`runs/joint-layer-read-r6.json`, receipt `runs/joint-layer-read-r6-job.json` at clean head
+`f74be42`, `git_dirty: false`, `passed`, exit `0`, `15.617` s, peak `410,755,072` B). The head is one
+linear `30 -> 3` softmax over empty/locked/active, fitted leave-one-ancestry-group-out on the same
+`28` boards and `2,986` anchored cells, with the fixed read's `309/16/0` replay gate and the
+committed `28/28` feature hashes intact.
+
+- Head at the stage lattice: `25` locked errors (`2` FP, `23` FN), active precision `0.247`
+  (`22/89`), active recall `0.629` (`22/35`), `23/28` locked-exact, `15/28` joint-exact.
+- Fixed read at the true lattice (this arm's number): `16` errors, `19/28` exact, `28/28` with the
+  component oracle.
+- Fixed read at the stage lattice (same folds, no refit): `32` errors, `24/28` exact.
+
+The head beats the raw exact-board count (`23/28` vs `19/28`) and beats the same-lattice fixed
+control on cell errors (`25` vs `32`), but it **loses** the specified `16`-error baseline and does not
+reach the `28/28` oracle. Seven of its `23` locked false negatives are active calls on truly locked
+cells (the forbidden outcome in effect), and its `60` false active cells on empty are broad rather
+than local (`57/60` at Chebyshev distance `3` or more). This addendum does not edit the measured
+section or its scope; the consequences are in EXACTNESS_ARITHMETIC section 7, DIRECTION addendum
+thirteen and V-291. The lattice line is not closed, and the fixed statistic remains the teacher and
+instrument, never the shipped reader.
+

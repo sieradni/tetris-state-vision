@@ -148,3 +148,48 @@ What this does and does not change:
   scored by the active head's precision/recall and the locked error it induces. A post-hoc mask is
   not an admissible mechanism, because AGENTS forbids deleting a guessed active footprint from
   locked predictions.
+
+## 7. The joint active/locked head at the stage lattice: 25 locked errors, active precision 0.247 (2026-11-26)
+
+Section 6 named the learned joint active/locked read as the next measurement. It now exists on the
+same fixed population and is measured (`runs/joint-layer-read-r6.json`, receipt
+`runs/joint-layer-read-r6-job.json` at clean head `f74be42`, `git_dirty: false`, `passed`, exit `0`,
+`15.617` s, peak `410,755,072` B). The head is one linear `30 -> 3` softmax over empty/locked/active
+with inverse-frequency class weights, fitted leave-one-ancestry-group-out over the `12` groups; the
+`30` pixel statistics, the `28` v3 boards, the `2,986`-cell anchored subset and the `309/16/0` replay
+gate are the committed ones. It is a genuinely joint head: locked and active are the argmax of one
+distribution, and no locked prediction is deleted by a guessed active footprint.
+
+The numbers, against the fixed statistic and against the fixed statistic forced onto the same stage
+lattice:
+
+| read | active precision | active recall | locked errors | locked-exact | joint-exact |
+|---|---|---|---|---|---|
+| joint head, stage lattice | `0.247` (`22/89`) | `0.629` (`22/35`) | `25` (`2` FP, `23` FN) | `23/28` | `15/28` |
+| fixed read, true lattice | - | - | `16` (`16` FP, `0` FN) | `19/28` | - |
+| fixed read, stage control | - | - | `32` (`5` FP, `27` FN) | `24/28` | - |
+| component oracle | - | - | `0` | `28/28` | - |
+
+The head predicts `89` active cells for `35` true active cells: `22` are right, `67` are false (`60`
+on empty, `7` on truly locked cells). The `7` active-on-locked cells are `7` of the `23` locked false
+negatives; the other `16` are locked cells read empty. The false-on-empty cells are not local to the
+active piece: `57` of `60` are at Chebyshev distance `3` or more (median `6`), so the loss is not a
+one-cell footprint bleed. The head's `25` locked errors are `0.008372` per cell (`0.8372%`) on the
+`2,986` cells; the fixed read's `16` are `0.005358` (`0.5358%`), the stage control's `32` are
+`0.010717` (`1.0717%`). The head's active output has no fixed counterpart: the fixed statistic cannot
+express active at all.
+
+The exactness arithmetic is the reason the exact-board counts do not follow the per-cell rate. At
+`0.008372` per cell over the anchored subset's mean `106.6` scored cells per board, the independent-
+cell law `(1-e)^n` predicts `0.408` (`11.4/28`) exact boards; the head keeps `23/28`, because its `25`
+errors sit on five boards. The stage control's `32` errors predict `0.318` (`8.9/28`) and it keeps
+`24/28`; the fixed read's `16` predict `0.564` (`15.8/28`) and it keeps `19/28`. Exactness is a
+clustering statistic here, not a smooth function of the per-cell rate; the head's rate is `9.6x` the
+`0.000871` requirement, so the gate is still unmet.
+
+Verdict, stated plainly: the joint head **loses** the specified `16`-error baseline (`25` vs `16`);
+it beats the raw exact-board baseline (`23/28` vs `19/28`) but is below the `28/28` component oracle;
+it beats the same-lattice fixed control on cell errors (`25` vs `32`) but not on exact boards (`23`
+vs `24`). It is not a deployable-lattice result, not a complete-state result and not a real-image
+result; the scope is this population, this lattice, this anchored subset, this head.
+

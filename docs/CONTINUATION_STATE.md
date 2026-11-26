@@ -1,5 +1,38 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-26 - the joint active/locked head at the stage lattice loses the 16-error baseline (25) and leaves the lattice line open.**
+
+The object named by the `0.54%` checkpoint is built and measured. `scripts/joint_layer_read.py`
+fits one linear `30 -> 3` softmax over empty/locked/active on the fixed `28` v3 boards and `2,986`
+anchored cells, leave-one-ancestry-group-out over the `12` groups, and reads it at the M55 stage
+lattice. The frozen replay gates hold (labels equal the committed ones, fixed read `309/16/0`,
+`28/28` feature hashes, stage mean displacement `0.329292`). Receipt
+`runs/joint-layer-read-r6-job.json` at clean head `f74be42`, `git_dirty: false`, `passed`, exit `0`,
+`15.617` s, peak `410,755,072` B; artifact `runs/joint-layer-read-r6.json`.
+
+- **Head, stage lattice:** active precision `0.247` (`22/89`), recall `0.629` (`22/35`), `13` missed
+  (`12` as empty, `1` as locked), `67` false active (`60` on empty, `7` on locked); locked `2` FP /
+  `23` FN, `25` errors (`0.008372` per cell); `23/28` locked-exact, `15/28` joint-exact.
+- **Verdict:** **loses** the specified `16`-error raw baseline (`25` vs `16`); beats the raw exact
+  boards (`23/28` vs `19/28`) but is below the `28/28` component oracle; beats the same-lattice fixed
+  control on cell errors (`25` vs `32`) but not on exact boards (`23` vs `24`). The `7`
+  active-on-locked cells are the AGENTS-forbidden outcome in effect even though the head is one
+  argmax and no post-hoc mask was used. The `60` false-on-empty cells are not local (`57/60` at
+  Chebyshev distance `3` or more, median `6`).
+- **The lattice line is not closed.** The stage control's `32` errors show the geometric cost is
+  still live; the head recovers `7` of them net but pays `67` false active cells and `9` more locked
+  errors than the true-lattice fixed read. The fixed statistic remains the better locked reader and
+  the teacher/instrument, never the shipped reader.
+- **Abandoned diagnostics:** `runs/joint-layer-read-r3.json` (anchored-cell true-lattice pairing,
+  `34` locked errors, active P/R `0.476`/`0.571`, `16/28`) and `runs/joint-layer-read-r4.json`
+  (model-cell pairing, LBFGS did not train, loss `0.873`, `352` errors, `3/28`). The registration
+  mapping is a full permutation (`0/200` identity), so neither can be attributed to geometry. The
+  missing capability is a committed target-lattice feature extractor with a resolved model-cell to
+  anchored-cell pairing. The r1 launch refusal (V-030) and dirty passes r2-r5 are retained.
+- **Documents:** V-291; EXACTNESS_ARITHMETIC section 7; DIRECTION addendum thirteen; the M48
+  addendum. Verification runs the two contract suites after these edits; no corpus or model run
+  changed, so the full suite is not claimed. Commit locally only; no push.
+
 **Checkpoint 2026-11-26 - the `0.54%` pixel ceiling is 16 active-piece cells, and the `6.2x` gap is withdrawn as an information bound.**
 
 The number the last two checkpoints priced the programme against was never decomposed. A read-only
