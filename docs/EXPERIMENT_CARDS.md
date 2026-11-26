@@ -5379,3 +5379,41 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   per-class range and the best single-threshold accuracy, so a refusal is a measurement.
 - Receipts. `runs/regime-admission-r7-job.json`, report `runs/regime-admission-r7.json`;
   narrative `docs/EXP063_CELL_ADMISSION.md`; r4 and r6 remain the baselines.
+
+## EXP-064 - per-cell admission from ink mass against the board's paper
+
+- Mechanism. `EXP-063` was falsified at r9: the std rule admitted `0/19` differing
+  cells, because a solidly filled patch is as *flat* as background - the interior std is
+  `0.0` on both the `-v1` gain cells and the `-v0` loss cells. The mechanism still
+  stands (the `-v1` pair is misregistered into background), but occupancy has to be
+  read from the patch *mean* against the board's own paper colour, not from its spread.
+- Fix. The same committed module gains `ink`: the distance between a patch's mean sRGB
+  colour and the board's paper colour (median block colour over its 200 cells), in units
+  of the board's grey std. Declared rule: admit the granted-frame read for a cell iff
+  `strict ink <= 0.15` and `granted ink >= 0.35`. Both are shares of the board's own
+  scale; no board id, no fitted value, no read of the locked or error lists.
+- Population: the r3/r4 population unchanged - `28` boards, `2,986` anchored fixed
+  cells (`35` active, `28` ghost, `309` locked), `12` ancestry groups, all `28` boards.
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay via
+  `scripts/run_bounded.py`; r4's read reproduced as a gate (fixed `3` / `26`, head
+  `8` / `23` / `21`) before any verdict is written.
+- Kill: fixed `>= 3` errors, registered before the run. **Falsified** if the admitted
+  read's fixed locked errors are not strictly below `3`, or any of the `28` boards'
+  fixed errors increase against r4, or exact falls below `26/28`. **Accepted** only if
+  fixed `< 3`, `20261030-v1` at `0`, exact `>= 26`, no board regresses, head `<= 8` and
+  joint `>= 21/28`.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Prediction, registered before the run. `-v1`'s `42/52` have strict ink `0.0` (their
+  strict patches are flat paper) and filled granted patches, so they are admitted; the
+  `-v0` pair reads `strict ink` at or above the empty bound because its strict lattice
+  is only `0.063179` cells off and its patches sit on a block. Predicted read: fixed
+  `3 -> 1` (`-v1` `0`, `-v0` `0`, `-v2` `0`, `20261035-v2` `1`), exact `27/28`, no
+  regression, head unchanged `8` / `23/21` - **accepted**. The `20261035-v2` cell `33`
+  is not harvestable by this rule (the granted patch is empty there, and granting it
+  moves the board's error to cell `182`).
+- Separability. The receipt reports both the std and ink readings per gain and loss
+  cell with per-feature ranges and the best single-threshold accuracy.
+- Receipts. `runs/regime-admission-r10-job.json`, report
+  `runs/regime-admission-r10.json`; r9 (`0/19` admitted, fixed `3`) is retained as the
+  falsified first rule; r4 and r6 remain the baselines.

@@ -50,3 +50,38 @@ def evidence(strict_feature, granted_feature, board_scale):
 def admit(record):
     """The declared decision, from a record carrying the two boolean tests."""
     return bool(record.get("strict_empty") and record.get("granted_filled"))
+
+
+#: The ink test replaces the std test: a solid block and flat background have the same
+#: interior *std* (zero), so occupancy has to be read from the patch mean against the
+#: board's own paper colour. `ink` is that distance in units of the board's grey std.
+INK_EMPTY_SHARE = 0.15
+INK_FILLED_SHARE = 0.35
+
+
+def patch_mean(feature):
+    """The mean sRGB colour of one cell's patch, from its 27 block means."""
+    return np.asarray(feature, dtype=float)[:27].reshape(9, 3).mean(0)
+
+
+def paper_colour(features):
+    """The board's paper colour: the median block colour over all 200 cells."""
+    blocks = np.asarray(features, dtype=float)[:, :27].reshape(-1, 3)
+    return np.median(blocks, axis=0)
+
+
+def ink(feature, paper, board_scale):
+    """Distance of one patch's mean colour from the board's paper, in board-std units."""
+    return float(np.linalg.norm(patch_mean(feature)-np.asarray(paper, dtype=float))/max(float(board_scale), 1e-9))
+
+
+def ink_evidence(strict_feature, granted_feature, paper, board_scale):
+    """Local, label-free occupancy evidence from patch means rather than patch spread."""
+    strict = ink(strict_feature, paper, board_scale)
+    granted = ink(granted_feature, paper, board_scale)
+    empty = bool(strict <= INK_EMPTY_SHARE)
+    filled = bool(granted >= INK_FILLED_SHARE)
+    return {"strict_ink": round(strict, 6), "granted_ink": round(granted, 6),
+            "board_scale": round(max(float(board_scale), 1e-9), 6),
+            "strict_empty": empty, "granted_filled": filled,
+            "admitted": bool(empty and filled)}

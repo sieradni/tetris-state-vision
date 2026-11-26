@@ -1,4 +1,4 @@
-"""EXP-063: per-cell frame admission from local ink evidence.
+"""EXP-064: per-cell frame admission from ink mass against the paper.
 
 r3's committed threshold calibration (`regime_threshold`) reads fixed `5` / `25/28` and leaves the
 `-v1` false-grid FNs, the `-v2` active pair and the `20261035-v2` `33` empty. This instrument
@@ -34,7 +34,7 @@ from regime_threshold import (apply_thresholds, errors_at, oracle_threshold,  # 
                               select_thresholds, threshold_grid)
 from regime_tie_threshold import select_thresholds_far  # noqa: E402
 from box_search import score_box  # noqa: E402
-from regime_cell_admission import admit, evidence  # noqa: E402
+from regime_cell_admission import admit, evidence, ink_evidence, paper_colour  # noqa: E402
 
 NONEMPTY_CASES = 28
 FIXED_CELLS = 2986
@@ -512,11 +512,18 @@ def main():
     for sample in order:
         pixels = np.asarray(raster(images[sample]), dtype=np.float64)
         scale = float(pixels.mean(2).std())
+        paper = paper_colour(strict_features[sample])
         for index in board_indices[sample]:
             target = rows[index]["target"]
             strict_pred = float(fixed_logits["strict"][index]) > 0
             granted_pred = float(fixed_logits["true"][index]) > 0
-            row = evidence(strict_features[sample][target], true_features[sample][target], scale)
+            spread = evidence(strict_features[sample][target], true_features[sample][target], scale)
+            row = ink_evidence(strict_features[sample][target], true_features[sample][target],
+                               paper, scale)
+            row["strict_interior_std"] = spread["strict_interior_std"]
+            row["granted_interior_std"] = spread["granted_interior_std"]
+            row["strict_share"] = spread["strict_share"]
+            row["granted_share"] = spread["granted_share"]
             row.update({"sample_id": sample, "target": target,
                         "strict_logit": round(float(fixed_logits["strict"][index]), 6),
                         "granted_logit": round(float(fixed_logits["true"][index]), 6),
@@ -570,6 +577,8 @@ def main():
         "granted_interior_std": [row["granted_interior_std"] for row in differing],
         "strict_share": [row["strict_share"] for row in differing],
         "granted_share": [row["granted_share"] for row in differing],
+        "strict_ink": [row["strict_ink"] for row in differing],
+        "granted_ink": [row["granted_ink"] for row in differing],
         "board_scale": [row["board_scale"] for row in differing],
         "strict_logit": [row["strict_logit"] for row in differing],
         "granted_logit": [row["granted_logit"] for row in differing],
@@ -578,9 +587,9 @@ def main():
     separability_table = {name: separability(values, outcomes) for name, values in features.items()}
     admission_summary = {
         "rule": ("admit the granted-frame read for a cell iff its strict patch is background "
-                 "(interior std <= 0.25 board std) and its granted patch is filled (>= 0.50 board std); "
+                 "(ink <= 0.15 board std) and its granted patch is filled (ink >= 0.35 board std); "
                  "accepted iff fixed < 3, -v1 at 0, exact >= 26, no board regresses, head <= 8, joint >= 21"),
-        "thresholds": {"empty_share": 0.25, "filled_share": 0.50},
+        "thresholds": {"empty_ink_share": 0.15, "filled_ink_share": 0.35},
         "counts": admission_counts,
         "errors": admission_block["errors"], "exact": admission_block["exact"],
         "false_positive": admission_block["false_positive"],
@@ -591,12 +600,12 @@ def main():
         "group": {sample: admission_per_board[sample] for sample in group},
         "separability": separability_table,
         "gain_cells": [{"sample_id": row["sample_id"], "target": row["target"],
-                        "strict": row["strict_interior_std"], "granted": row["granted_interior_std"],
+                        "strict_ink": row["strict_ink"], "granted_ink": row["granted_ink"],
                         "strict_share": row["strict_share"], "admitted": row["admitted"],
                         "strict_logit": row["strict_logit"], "granted_logit": row["granted_logit"]}
                        for row in differing if row["outcome"] == "gain"],
         "loss_cells": [{"sample_id": row["sample_id"], "target": row["target"],
-                        "strict": row["strict_interior_std"], "granted": row["granted_interior_std"],
+                        "strict_ink": row["strict_ink"], "granted_ink": row["granted_ink"],
                         "strict_share": row["strict_share"], "admitted": row["admitted"],
                         "strict_logit": row["strict_logit"], "granted_logit": row["granted_logit"]}
                       for row in differing if row["outcome"] == "loss"],
