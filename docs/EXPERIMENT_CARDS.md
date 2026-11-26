@@ -5493,3 +5493,19 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   `32b3bd9`, `git_dirty: false`): the runner's V-030 rule refuses a relative child
   executable with forward slashes, so no study ran under it. The card is amended here,
   before any study receipt exists, and the deciding run is r13.
+- Result (EXP-065, r14). `passed`, exit `0`, `17.568` s, peak `418,758,656` B, head
+  `2f62ed5`, `git_dirty: false`; `3` of `19` differing cells admitted. Fixed `3 -> 3`,
+  exact `26 -> 26`, FP `2`, FN `1`; delta `{-v1: -1, 20261035-v2: +1}`, group
+  `{-v0 0, -v1 1, -v2 0, v35 2}`, `no_regress: false`, `accepted: false`, `kill: true`.
+  The head admits `-v1` `52` (locked probability `1.0`) and refuses `-v1` `42` as
+  `active` (`0.0`), while admitting `20261035-v2` `182`/`192` as `locked` (`1.0`) and
+  refusing `172` as `active` (`0.000007`). Its whole-population read is `11` locked
+  errors / `22` exact, with locked recall `0.993528` and active recall `0.742857`; the
+  `raw_both` and `board_granted` arms read `9` / `22` and `9` / `21`. The EXP-064 ink
+  control reproduces r11 inside the run (`5` admitted, fixed `2`, exact `27`).
+  Prediction miss: measured fixed `3` / v1 `1` / v35 `2` / exact `26` against the
+  registered `1` / `0` / `1` / `27`, so `prediction.misses` names five entries. r13
+  (`runs/regime-layer-r13-job.json`, `passed`, head `03ccee8`) is the superseded attempt
+  with identical decision numbers and the V-299 diagnostic denominator; r12 is retained
+  as a `launch_refused` receipt (V-030 rule). Narrative
+  `docs/EXP065_LAYER_ADMISSION.md`.

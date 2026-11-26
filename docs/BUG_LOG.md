@@ -6118,3 +6118,23 @@ this pass. No decision logic changed between r8's head and r9.
 before each bounded run.
 **Named green run.** `runs/regime-admission-r9-job.json` (`passed`, exit `0`).
 **Status.** CLOSED.
+## V-299 - the within-board layer diagnostic divided by the wrong denominator
+
+**Symptom.** `runs/regime-layer-r13.json` reported within-board nearest-centroid layer
+accuracies of `0.011111` to `0.293651` on boards whose occupied cells it calls correctly,
+so the diagnostic read as a total failure of the layer geometry.
+**Root cause.** The loop scores only the `locked`/`active` cells whose leave-one-out
+training set still carries both classes, but the accuracy divided by every anchored cell
+on the board, so `148`-`180` never-scored `empty` cells entered the denominator. This is
+the V-036 denominator lesson recurring in a new instrument.
+**Fix.** `scripts/regime_layer_audit.py` counts the cells it actually scores, divides by
+that count, reports `active_recall`/`locked_recall` beside it, and records `scored: 0`
+with a reason on boards that carry one class only - which includes `20261035-v2`, the
+board whose three active cells are the disputed ones.
+**Detection class.** test-instrument.
+**Instrument.** The block reports its own denominator (`occupied`, `scored`) beside every
+accuracy, and the re-issue is compared field by field against the superseded receipt.
+**Named green run.** `runs/regime-layer-r14-job.json` (`passed`, exit `0`) reproduces every
+decision number of r13 and reports the corrected accuracies (`-v1` `0.5` over `4` scored
+cells, `active` recall `1.0`, `locked` recall `0.0`).
+**Status.** CLOSED; r13 is retained as the superseded attempt.

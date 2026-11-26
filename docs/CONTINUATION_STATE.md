@@ -1,4 +1,45 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-11-26 - the learned layer head is refused: the residual three cells are walled at three mechanisms and the fixed read stays at 3 errors and 26/28 exact.**
+
+EXP-065's receipt (`runs/regime-layer-r14-job.json`, `passed`, exit `0`, `17.568` s, peak
+`418,758,656` B, head `2f62ed5`, `git_dirty: false`, `28` items, one thread; report
+`runs/regime-layer-r14.json`; narrative `docs/EXP065_LAYER_ADMISSION.md`) replays the r3/r4
+population with every gate green (`28/28` feature hashes, fixed logit difference
+`4.98282851424392e-07`, `309/16/0`, stage mean `0.329292`, fixed `32`/`24`, strict `7`/`25`,
+true `16`/`19`, head `28`/`25`/`17`, `8`/`23`/`21`, `11`/`19`/`15`) and recomputes the
+EXP-064 ink rule as its control (r11 reproduced: `5` admitted, fixed `2`, exact `27`, v35 `2`).
+
+- **Read:** the declared admission (`scripts/regime_layer_head.py`; strict ink `<= 0.15`,
+  granted ink `>= 0.35`, held-out 3-class argmax `locked`) admits `3` of `19` differing
+  cells. Fixed `3 -> 3`, exact `26 -> 26`, FP `2`, FN `1`, delta
+  `{-v1: -1, 20261035-v2: +1}`, group `{-v0 0, -v1 1, -v2 0, v35 2}`,
+  `no_regress: false`, `accepted: false`, `kill: true`.
+- **Cells:** `-v1` `52` admitted (locked p `1.0`), `-v1` `42` refused as `active` (p `0.0`);
+  `v35` `182`/`192` admitted as `locked` (p `1.0`), `v35` `172` refused as `active`
+  (`0.000007`). The head's whole-population read is `11` locked errors / `22` exact with
+  locked recall `0.993528` and active recall `0.742857`; `raw_both` `9`/`22`/`0.800`,
+  `board_granted` `9`/`21`/`0.800`.
+- **Controls:** `ink_only` `5` admitted / fixed `2` / exact `27`; `layer_only` `4` / `4` / `25`;
+  `layer_and_ink` (the rule) `3` / `3` / `26`. Sensitivity: `raw_both` `2` admitted, `3`/`26`;
+  `board_granted` `3` admitted, `2`/`27` with `-v1` at `0` and v35 at `2` - it clears both locked
+  cells only by dropping the strict frame, so no arm clears the pair without the active cells.
+- **Separability:** best single-threshold accuracy `0.894737` (`strict_ink`, `strict_logit`);
+  head probabilities `0.736842`. Within board `-v1` the nearest-centroid layer read is `0.5`
+  (`active` recall `1.0`, `locked` recall `0.0`); `v35` carries `0` locked cells so the
+  within-board test is undefined there.
+- **Prediction miss:** registered `1` / `-v1 0` / v35 `1` / exact `27` / no regress; measured
+  `3` / `1` / `2` / `26` / false. The receipt names five misses.
+- **Retained receipts:** r12 `launch_refused` (head `32b3bd9`, V-030 forward-slash rule);
+  r13 `passed` (head `03ccee8`) with identical decisions and the V-299 denominator defect.
+- **Wall:** three independent mechanisms now refuse the same three cells (spread r9 `0/19`,
+  ink r11 `5/19`, layer head r14 `3/19`), with the cause in the receipt; the fixed read stays
+  `3/2,986 = 0.1005%` (`1.15x` the `0.0871%` requirement), head `8/2,986 = 0.2679%` diagnostic
+  only. Next: a head with evidence these statistics do not hold (an information claim, own
+  card) or the converged-fit capacity ladder; no lattice, head, weighting or appearance arm is
+  reopened here.
+- **Documents:** V-299; DIRECTION addendum twenty; EXP-065 card and result; the narrative.
+  Verification runs the two contract suites after these edits; no corpus or model run changed.
+  Commit locally only; no push.
 
 **Checkpoint 2026-11-26 - the 23 px threshold calibration cuts the strict fixed read from 7 to 5 and 25/28 exact; the head is unchanged at 8 / 23/28 / 21/28; the residual five are the false-grid pair, two active cells and one stage-basis empty.**
 

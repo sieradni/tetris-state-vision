@@ -865,3 +865,54 @@ patch cannot tell locked from active. No feature separates the classes (best
 local rule clears the pair with zero regressions. The coverage line is closed; the
 fixed read stays `3/2,986 = 0.1005%`, the head `8/2,986 = 0.2679%` diagnostic only.
 Narrative [docs/EXP063_CELL_ADMISSION.md](EXP063_CELL_ADMISSION.md); V-297, V-298.
+## Addendum twenty (EXP-065, r14): the layer head is refused, and the residual three cells are walled
+
+Addendum nineteen left exactly one route to the `20261030-v1` locked pair - "a head modelling
+locked-vs-active occupancy (next free regime receipt r12)". That head is built and measured, and
+it does not clear the pair. `runs/regime-layer-r14-job.json` (`passed`, exit `0`, `17.568` s, peak
+`418,758,656` B, head `2f62ed5`, `git_dirty: false`, one thread, `28` items) replays the same
+`28` boards and `2,986` anchored cells with every r3/r4 gate green, recomputes the EXP-064 ink
+rule as its control (`5` admitted, fixed `2`, exact `27`, v35 `2` - r11 reproduced), and admits
+`3` of `19` differing cells with a linear `3`-class softmax over the committed thirty statistics,
+leave-one-ancestry-group out, in three declared feature arms.
+
+- **The head reads the layer, just not there.** Locked recall is `0.993528` in every arm; active
+  recall is `0.800` (`raw_both`), `0.742857` (`board_both`, primary) and `0.800`
+  (`board_granted`). As a whole read it is worse than the fixed statistic (`11` locked errors
+  against `3`), so it is an admission gate only.
+- **The admission is exactly neutral.** It admits `-v1` `52` and refuses `-v1` `42` as `active`
+  (probability `1.0`), admits `20261035-v2` `182`/`192` as `locked` (probability `1.0`) and
+  refuses `172` as `active` (`0.000007`): delta `{-v1: -1, 20261035-v2: +1}`, fixed `3 -> 3`,
+  exact `26 -> 26`, `no_regress: false`, `accepted: false`, `kill: true`.
+- **The sensitivity arms only move the loss.** `board_granted` clears both `-v1` cells (fixed
+  `2`, exact `27`) and still pays v35 `2`; `raw_both` admits `2` and reads `3` / `26`. No arm
+  clears the pair with zero regressions, and the only arm that clears both locked cells is the
+  one that discards the strict frame, so its choice on cell `42` is a feature-set accident.
+- **The within-board geometry points the wrong way.** On `-v1` (`2` locked, `2` active) the
+  leave-one-out nearest-centroid layer read scores `0.5`, calls both locked cells `active`, and
+  `20261035-v2` cannot host the test at all (`3` active, `0` locked cells in the anchored
+  subset).
+- **Separability is still absent.** Best single-threshold accuracy over the `19` differing cells
+  is `0.894737` (`strict_ink`, `strict_logit`); the head's own probabilities sit at `0.736842`.
+
+**The residual line is closed at three mechanisms.** Patch spread (EXP-063, r9, `0/19`), ink
+mass against the board's paper (EXP-064, r11, `5/19`, v35 `+1`) and a learned layer head
+(EXP-065, r14, `3/19`, v35 `+1`) all fail on the same three cells, and the cause is now measured
+in the receipt: at those cells the two classes are separated by the label, not by the thirty
+local statistics, and the only arm that clears both locked cells drops the strict frame. That is
+an information bound at this feature set, and it closes the question as the record framed it. The
+fixed read stays `3/2,986 = 0.1005%` (`1.15x` the `0.0871%` structural requirement), the head
+`8/2,986 = 0.2679%` and diagnostic only.
+
+**What this does not change.** Nothing is promoted: the fixed statistic remains the teacher and
+instrument, the granted frame remains an instrument, no exactness or complete-state claim moves,
+and the population is the training mix, so every number here is a diagnostic (section 7). No
+lattice, head, weighting, capacity or appearance card is reopened.
+
+**The next object is named, not implied.** A head that separates these cells would need evidence
+the thirty statistics do not carry - the ghost shadow under an active piece is the obvious
+candidate - and that is a new information claim with its own card and invariance argument, not a
+re-run of this one. On the model side the standing object is unchanged: EXP-053 measured the
+`240`/`1,024` baseline as an unstable fit rather than a capacity point, so the capacity ladder has
+to be re-derived from a converged fit. V-299 records the within-board denominator defect and its
+re-issue; narrative `docs/EXP065_LAYER_ADMISSION.md`.
