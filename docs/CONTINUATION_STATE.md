@@ -1,4 +1,46 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-11-26 - the ghost shadow is never rendered: the fourth mechanism is refused at its precondition, the read stays 3 errors / 26 exact, and the bound is restated as a corpus bound.**
+
+EXP-066's receipt (`runs/regime-ghost-r16-job.json`, `passed`, exit `0`, `19.955` s, peak
+`565,530,624` B, head `40fb869`, `git_dirty: false`, `28` items, one thread; report
+`runs/regime-ghost-r16.json`; narrative `docs/EXP066_GHOST_SHADOW.md`) replays the r3/r4 population
+with every gate green and every earlier control reproduced exactly: `28/28` feature hashes, fixed
+logit difference `4.98282851424392e-07`, `309/16/0`, stage mean `0.329292`, fixed `32`/`24`, strict
+`7`/`25`, true `16`/`19`, head `28`/`25`/`17`, `8`/`23`/`21`, `11`/`19`/`15`; EXP-064 ink `5`
+admitted / `2` / `27`; EXP-065 `layer_only` `4`/`4`/`25`, `layer_and_ink` `3`/`3`/`26`,
+`board_both` head `11`/`22`.
+
+- **New statistic:** `scripts/regime_ghost_shadow.py`, eight label-free column statistics over the
+  twenty rows below each cell at the granted frame (`own_ink`, `shadow_peak`, `shadow_gap`,
+  `shadow_mass`, `faint_ratio`, `paper_gap`, `ink_offset`, `under_ink`), read by the committed head
+  family leave-one-group out. Not a reparameterisation of the thirty per-cell features.
+- **Supply:** `0` of `35` anchored active cells have a ghost cell strictly below them in their own
+  column and `0` have paper immediately below. Every anchored active cell sits on ink, so the
+  hard-drop ghost is hidden under the opaque piece wherever it would have to be read.
+- **Read:** the `ghost` head calls all five disputed cells `active` and admits `0` of `19`; fixed
+  `3 -> 3`, exact `26 -> 26`, `1` FP / `2` FN, delta `{}`, group `{-v0 0, -v1 2, -v2 0, v35 1}`,
+  `no_regress: true`, `accepted: false`, `kill: true`. Arms: `ghost` `27` locked errors / `10`
+  exact (locked recall `0.964401`, active `0.6`); `ghost_ink` `13` / `19` (`0.980583`, `0.8`).
+- **Controls:** `ghost_only` admits `5` / `8` / `22`; `ghost_and_ink` admits `0` / `3` / `26`.
+  Sensitivity: `ghost_ink` admits `-v1` `42`, reads `2` / `26` with `-v1` at `1` and v35 at `1` -
+  a partial, unattributable gain, not a promotion.
+- **Separability:** best single-threshold accuracy `0.894737` (`faint_ratio`), the same ceiling as
+  `strict_ink`/`strict_logit`; `shadow_gap` and `ink_offset` `0.842105`; `paper_gap` `0.789474`;
+  no statistic separates the classes.
+- **Prediction miss:** registered `2` / `-v1 0` / v35 `2` / exact `27` / no regress false; measured
+  `3` / `2` / `1` / `26` / true. The registered risk fired; `prediction.misses` has four entries.
+- **Retained:** r15 `failed` (head `69913a9`, `16.958` s, the `targets` shadowing of V-300); the card
+  was amended to r16 before any study receipt existed.
+- **Bound:** four mechanisms now refuse the same three cells (spread r9 `0/19`, ink r11 `5/19`,
+  layer head r14 `3/19`, ghost shadow r16 `0/19`). What this rules out is any per-cell function of
+  the visible local raster on this population; what it does not rule out is a capture that renders
+  the ghost. The fixed read stays `3/2,986 = 0.1005%` (`1.15x` the `0.0871%` requirement), the head
+  `8/2,986 = 0.2679%` and diagnostic only; nothing is promoted.
+- **Next:** a capture policy that draws the active piece above its landing position (generator axis,
+  own card and `corpus_audit` gate, bar `0` of `35` today), then the converged-fit capacity ladder.
+- **Documents:** V-300; DIRECTION addendum twenty-one; EXP-066 card and result; the narrative.
+  Verification runs the two contract suites after these edits; no corpus or model run changed.
+  Commit locally only; no push.
 **Checkpoint 2026-11-26 - the learned layer head is refused: the residual three cells are walled at three mechanisms and the fixed read stays at 3 errors and 26/28 exact.**
 
 EXP-065's receipt (`runs/regime-layer-r14-job.json`, `passed`, exit `0`, `17.568` s, peak

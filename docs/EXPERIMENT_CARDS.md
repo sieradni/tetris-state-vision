@@ -5570,3 +5570,17 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   `targets`, which an earlier block in the same harness rebinds to the list of threshold
   targets (V-300). No report was written; the card is amended here, before any study
   receipt exists, and the deciding run is r16.
+- Result (EXP-066, r16). `passed`, exit `0`, `19.955` s, peak `565,530,624` B, head
+  `40fb869`, `git_dirty: false`; the ghost admission admits `0` of `19` differing cells and
+  the read is unchanged at fixed `3` / exact `26` (delta `{}`, `no_regress: true`,
+  `accepted: false`, `kill: true`). The supply count is the finding: `0` of `35` anchored
+  active cells have a ghost cell below them in their own column and `0` have paper
+  immediately below, so the reduced-alpha ghost is never rendered where it would have to be
+  read, and the primary head calls all five disputed cells `active`. The `ghost_ink`
+  sensitivity arm admits `1` cell (`-v1` `42`) and reads `2` / `26` with no regression, but
+  it does not clear the pair and its single admission is not attributable between the ghost
+  statistics and the two ink readings. Best single-threshold separation on the disputed
+  cells is `0.894737` (`faint_ratio`) - the same ceiling the thirty statistics had.
+  Prediction miss: measured `3` / `2` / `1` / `26` / `true` against the registered
+  `2` / `0` / `2` / `27` / `false`; `prediction.misses` names four entries. r15 is the
+  retained instrument failure (V-300). Narrative `docs/EXP066_GHOST_SHADOW.md`.

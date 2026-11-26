@@ -916,3 +916,52 @@ re-run of this one. On the model side the standing object is unchanged: EXP-053 
 `240`/`1,024` baseline as an unstable fit rather than a capacity point, so the capacity ladder has
 to be re-derived from a converged fit. V-299 records the within-board denominator defect and its
 re-issue; narrative `docs/EXP065_LAYER_ADMISSION.md`.
+## Addendum twenty-one (EXP-066, r16): the ghost channel is never rendered, so the bound is a corpus bound
+
+Addendum twenty named the next object as "a head that separates these cells would need evidence the
+thirty statistics do not carry - the ghost shadow under an active piece is the obvious candidate".
+That head is built and measured, and it is the fourth mechanism refused, but for a reason the
+earlier three could not distinguish: the evidence is not in the pixels at all. The new statistic is
+a column profile - `scripts/regime_ghost_shadow.py`'s eight label-free features over the twenty rows
+below the cell, including the reduced-alpha tint of the piece's own colour beyond a paper gap - so it
+is not a reparameterisation of the thirty per-cell statistics.
+
+`runs/regime-ghost-r16-job.json` (`passed`, exit `0`, `19.955` s, peak `565,530,624` B, head
+`40fb869`, `git_dirty: false`, one thread, `28` items) replays the same `28` boards and `2,986`
+anchored cells with every gate green - `28/28` feature hashes, fixed logit difference
+`4.98282851424392e-07`, `309/16/0`, stage mean `0.329292`, and the r11 and r14 controls reproduced
+exactly (`ink_only` `5` / `2` / `27`, `layer_only` `4` / `4` / `25`, `layer_and_ink` `3` / `3` /
+`26`, `board_both` head `11` / `22`).
+
+- **The supply count is the finding.** `0` of `35` anchored active cells have a ghost cell strictly
+  below them in their own column, and `0` have paper immediately below. Every anchored active cell
+  sits on ink, so the ghost's landing cell for its column is occupied and the tint is hidden under
+  the opaque piece. The mechanism was never given its evidence in this population.
+- **The arm returns the read unchanged.** The primary `ghost` head calls all five disputed cells
+  `active` and admits `0` of `19`: fixed `3 -> 3`, exact `26 -> 26`, delta `{}`, `no_regress: true`,
+  `accepted: false`, `kill: true`. Controls: `ghost_only` admits `5` and reads `8` / `22`;
+  `ghost_and_ink` admits `0` and reads `3` / `26`.
+- **One sensitivity moves by one cell, and it is not a gain.** `ghost_ink` admits `-v1` `42` and
+  reads fixed `2` / exact `26` with `-v1` still at `1`; it does not clear the pair and the receipt
+  cannot attribute the admission between the ghost statistics and the two ink readings it carries.
+- **Separability does not move.** The best single-threshold accuracy over the `19` differing cells
+  is `0.894737` (`faint_ratio`), the same ceiling as `strict_ink` and `strict_logit`; `paper_gap`
+  has no range overlap and still reaches only `0.789474`, because its one positive gain is an empty
+  cell refused for a different reason.
+
+**What a fourth mechanism actually rules out.** It rules out any per-cell function of the *visible*
+local raster on this population, including one that looks outside the cell's patch. It does not rule
+out a capture in which the ghost renders: with `0` of `35` active cells carrying a ghost below them,
+the absence is a property of the capture policy, not of a reader. The earlier "separated by the
+label, not by these statistics" phrasing is therefore narrowed to what was measured - the classes
+are not separated by the statistics *and* the one layer-specific channel is occluded.
+
+**Next object, in order.** First, a capture policy that draws the active piece above its landing
+position in enough boards to put a ghost under it; that is a generator axis, so it needs the seven
+answers, its own card and a `corpus_audit` gate, and this receipt supplies the count it must move
+(`0` of `35`). Second, the converged-fit capacity ladder, which EXP-053 left as the model-side
+object when it measured the `240`/`1,024` baseline as an unstable fit. Nothing else is reopened: the
+fixed read stays `3/2,986 = 0.1005%` (`1.15x` the `0.0871%` requirement), the head stays
+`8/2,986 = 0.2679%` and diagnostic only, no exactness or complete-state claim moves, and the granted
+frame remains an instrument and a teacher. V-300 records the r15 lattice-lookup defect; narrative
+`docs/EXP066_GHOST_SHADOW.md`.

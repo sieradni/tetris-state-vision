@@ -6138,3 +6138,27 @@ accuracy, and the re-issue is compared field by field against the superseded rec
 decision number of r13 and reports the corrected accuracies (`-v1` `0.5` over `4` scored
 cells, `active` recall `1.0`, `locked` recall `0.0`).
 **Status.** CLOSED; r13 is retained as the superseded attempt.
+## V-300 - the ghost block read the granted lattice from a rebound name
+
+**Symptom.** `runs/regime-ghost-r15-job.json` `failed` (exit `1`, `16.958` s, head
+`69913a9`, `git_dirty: false`) with `TypeError: list indices must be integers or slices,
+not str` at the first column profile. No report was written; the receipt is retained.
+
+**Root cause.** The new ghost block read the granted lattice from `targets`, the per-board
+mapping the replay loop builds, but an earlier block in the same harness rebinds `targets`
+to the list of threshold-target board ids. Both are live in one function scope, so the
+lookup hit a list. The layer block above the ghost block never referenced `targets`, so the
+shadowing was not visible in review of the new code.
+
+**Fix.** The ghost block reads `truth_lattices[sample]`, the committed per-board lattice map
+that the 23 px block already builds. No measurement, decision or gate changed.
+
+**Detection class.** test-instrument.
+
+**Instrument.** `py_compile`, plus the harness's own gates; the re-issue is compared number
+by number with the retained failure and the card records the amendment to r16.
+
+**Named green run.** `runs/regime-ghost-r16-job.json` (`passed`, exit `0`, every control
+reproducing r11 and r14 exactly).
+
+**Status.** CLOSED; r15 retained as the failed attempt.
