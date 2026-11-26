@@ -325,10 +325,14 @@ def main():
 
     # --- EXP-061: admitted frame-origin emission around the granted basis ----------------------
     emission_frames, emission_lattices, emission_features = {}, {}, {}
+    emission_zero, emission_winner = {}, {}
     for sample in order:
         pixels = np.asarray(raster(images[sample]), dtype=np.float64)
         emitted = emit_origins(pixels, pixels.mean(2), Lattice(*targets[sample]), steps=EMISSION_STEPS)
         winner = float(boards[sample]["objective"]["score"])
+        emission_winner[sample] = winner
+        emission_zero[sample] = float(next(row for row in emitted["candidates"]
+                                            if row["offset_cells"] == [0.0, 0.0])["score"])
         chosen = emitted["best"] if emitted["best"]["score"] > winner else None
         emission_frames[sample] = {
             "selected": "emitted" if chosen is not None else "detected",
@@ -553,6 +557,16 @@ def main():
                       for sample in order if emission_per_board[sample] != tie_per_board[sample]}
     if sum(emission_delta.values()) != emission_block["errors"]-tie_block["errors"]:
         raise ValueError("the emission per-board delta does not sum to its own before/after totals")
+    emission_at_r4 = apply_thresholds(tie_all, emission_board_logits, all_board_labels)
+    zero_logits = [float(fixed_logits["true" if emission_zero[row["sample_id"]] > emission_winner[row["sample_id"]]
+                                   else "strict"][index]) for index, row in enumerate(rows)]
+    zero_block = apply_thresholds(tie_all, {sample: [zero_logits[index] for index in board_indices[sample]]
+                                            for sample in order}, all_board_labels)
+    zero_delta = {sample: zero_block["per_board"][sample]-tie_per_board[sample]
+                  for sample in order if zero_block["per_board"][sample] != tie_per_board[sample]}
+    zero_no_regress = all(zero_block["per_board"][sample] <= tie_per_board[sample] for sample in order)
+    edge = [sample for sample in order if emission_frames[sample]["selected"] == "emitted"
+            and max(abs(value) for value in emission_frames[sample]["offset_cells"]) >= 1.0]
     emission_summary = {
         "rule": ("emit every frame on the declared origin grid around the granted basis, keep the "
                  "granted u/v, score with the committed score_box, select max(detector, emitted); "
@@ -570,6 +584,19 @@ def main():
         "group": {sample: emission_per_board[sample] for sample in group},
         "thresholds": emission_thresholds,
         "read": emission_read,
+        "at_r4_threshold": {"errors": emission_at_r4["errors"], "exact": emission_at_r4["exact"],
+                            "false_positive": emission_at_r4["false_positive"],
+                            "false_negative": emission_at_r4["false_negative"],
+                            "per_board": emission_at_r4["per_board"]},
+        "zero_offset": {"errors": zero_block["errors"], "exact": zero_block["exact"],
+                        "false_positive": zero_block["false_positive"],
+                        "false_negative": zero_block["false_negative"],
+                        "per_board": zero_block["per_board"], "delta": zero_delta,
+                        "no_regress": zero_no_regress,
+                        "accepted": bool(zero_block["errors"] < tie_block["errors"]
+                                         and zero_block["exact"] >= tie_block["exact"]
+                                         and zero_no_regress and head_ok and joint_ok)},
+        "argmax_at_grid_edge": edge,
     }
 
     oracle = {}
@@ -725,9 +752,10 @@ def main():
                  "at that frame exists"),
         "plain": (f"emission: fixed {tie_block['errors']} -> {emission_block['errors']}, "
                   f"exact {candidate_exact} -> {tie_block['exact']}, head "
-                  f"exact {tie_block['exact']} -> {emission_block['exact']}, head "
-                  f"{STRICT_HEAD_ERRORS}/{STRICT_HEAD_EXACT}/{STRICT_HEAD_JOINT} unchanged; "
-                  f"{'accepted' if tie_accepted else 'killed'}; registration "
+                  f"exact {tie_block['exact']} -> {emission_block['exact']}; zero-offset "
+                  f"{zero_block['errors']}/{zero_block['exact']}, r4-threshold "
+                  f"{emission_at_r4['errors']}/{emission_at_r4['exact']}, edge-argmax {len(edge)}; "
+                  f"{'accepted' if emission_accepted else 'falsified'}; registration "
                   f"{'correctable' if registration_summary['correctable'] else 'killed'}"),
     }
     report = {

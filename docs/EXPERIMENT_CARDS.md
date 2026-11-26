@@ -5287,3 +5287,40 @@ retained. Narrative `docs/EXP059_REGIME_AUDIT.md`.
   joint `>= 21`; **cost** priced above; **learning-path check** r4 killed the
   registration at fixed `3` and named the generator's coverage as the implicated
   assumption, so this is the one arm that tests it before any new detector family.
+
+## EXP-062 - the emission arm's decomposition: zero-offset truth, neighbour argmax, threshold collateral
+
+Replaces EXP-061 (which it names, as the failed first pass it repairs).
+
+- Why a successor. r5 (`runs/regime-origin-r5-job.json`, `passed`, exit `0`,
+  `43.227` s, peak `428,806,144` B) measured the emission arm at fixed `3 -> 73`
+  (`38` FP / `35` FN), exact `16`, `accepted: false`. Its two numeric fields agree
+  with its tables, but its one-line `plain` summary garbled the emission exact
+  count (`exact 25 -> 26`, `head exact 26 -> 16`), so it is retained and not cited
+  as closing evidence. r5's outcome also confounds two effects: the emitted grid's
+  argmax sits on the grid edge on several boards (the objective does not peak at the
+  granted origin), and the far tie-break refits to `10.35` on the emission logits,
+  which manufactures false negatives population-wide.
+- Change. The same instrument with three declared diagnostics computed before any
+  verdict, and a summary string that prints only the figures its tables carry.
+- Diagnostics. (i) **zero-offset**: select the granted frame only (`offset (0,0)`),
+  which is the mechanism in its cleanest form, and read the fixed head there;
+  (ii) **at the r4 thresholds**: the emission logits read at the r4 far-tie
+  thresholds instead of the refitted ones, isolating threshold collateral;
+  (iii) **argmax at the grid edge**: how many boards' emitted argmax has
+  `|dx| = 1` or `|dy| = 1`, i.e. how often the objective is still rising at the
+  edge of the declared grid rather than peaking at the granted origin.
+- Kill, numeric and first. The candidate-coverage mechanism is **falsified** if
+  any of the three readings fails to reach fixed `< 3` with exact `>= 26` and zero
+  per-board regressions against r4. It is **accepted** only if one of them reaches
+  fixed `< 3`, exact `>= 26`, no board regresses, head `<= 8`, joint `>= 21`.
+- Population, admission, cost, disk. Unchanged from EXP-061: `28` boards, `2,986`
+  fixed cells, `1,200` MiB, `<= 900` s, `28` items, one thread.
+- Prediction, registered before the run. Zero-offset is predicted to read `3`
+  (`-v1` `2`, `-v2` `0`, `20261035-v2` `3`, others as r4) - the `-v1` pair clears
+  but the board does not improve, and `20261035-v2` regresses `1 -> 3`. The
+  r4-threshold reading is predicted below `73` but still `> 3`. More than half of
+  the `21` selected boards are predicted to sit on the grid edge. Predicted
+  verdict: **falsified** on all three.
+- Receipts. `runs/regime-origin-r6-job.json`, report `runs/regime-origin-r6.json`;
+  r5 retained; narrative `docs/EXP061_ORIGIN_EMISSION.md`.
