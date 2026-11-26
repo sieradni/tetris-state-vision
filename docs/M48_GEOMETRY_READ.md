@@ -301,3 +301,29 @@ untouched. This does not edit the measured section or its scope; the consequence
 EXACTNESS_ARITHMETIC section 9, DIRECTION addendum fifteen and V-293. The granted-lattice head
 remains diagnostic; the fixed statistic remains the teacher and instrument; no exactness or
 complete-state claim moves.
+
+## Addendum (2026-11-26): the 23 px group's per-cell audit and the threshold calibration
+
+EXP-059 (`runs/regime-audit-r3.json`, receipt `runs/regime-audit-r3-job.json`, clean head
+`e94e7ef`, `passed`, exit `0`, `42.039` s, peak `417,775,616` B; module
+`scripts/regime_threshold.py`) measures the four `23` px boards and names the residual. The true
+pitch is isotropic on the `20261030` three (`17.420370`/`17.420118`) and near-isotropic on
+`20261035-v2` (`16.531250`/`16.516129`); the detected `u/v` are `17.2`/`17.35` for `-v0`/`-v2`,
+`17.8` for `-v1` and `16.6` for `20261035-v2`. The stage offset is `(+0.018603, +0.063179)` cells
+on `-v0`/`-v2`, `(+0.937068, +4.885190)` on `-v1` and `(+1.907372, -0.029976)` on
+`20261035-v2`; the 23 px strict features equal the stage features because the strict snap is not
+applied to any of the four.
+
+The strict seven are `-v1` `42/52` locked FNs (false grid; stage `-10.619449`, true
+`+2.918732`/`+7.369772`), `-v2` `161/162` active FPs (`+0.393559`/`+0.407509`) and
+`20261035-v2` `33/170/190` empty FPs (`+9.232493`/`+0.288640`/`+0.042836`). The leave-one-board-out
+threshold (`0.45`/`0.30`/`0.45`) removes `170/190`, leaving fixed `5` (`3`/`2`) / `25/28`; the head
+is `8` / `23/28` / `21/28`; no board regresses. The true basis reads `-v0 2`, `-v1 2`, `-v2 2`,
+`20261035-v2 3` (nine), all active cells; only the `-v2` pair coincides with the strict seven.
+This corrects the earlier "same `2`/`2`/`3`" phrasing: the true basis fixes the `-v1` FNs and adds
+the `-v1` `161/162` active FPs. The `-v0`/`-v2` pair shares detected `u/v` and appearance but reads
+`0` vs `2`; the fourteen error patches are unclamped and `96`+ px from the edge; the head's strict
+changes (`0/2/0/0 -> 2/2/2/1`) are fold-refit redistribution. The remaining five are the false-grid
+pair, the two `-v2` active cells and the v35 `33` stage empty. The next object is a false-grid
+validity guard and the 23 px x registration, not another head; the fixed read is `1.92x` and the
+head `3.08x` the release gate; no exactness or complete-state claim moves.

@@ -162,5 +162,20 @@ object.
 
 All three receipts are `git_dirty: false`, `28` work items, `1,200` MiB ceiling, one thread. The
 fix is `scripts/floor_snap.py` (strict rule; `column_consensus.py` frozen, its digest checked against
-the M55 scope in the audit). The cards are EXP-057 (r1) and EXP-058 (strict); the r1 miss and the
-r2/r3 head miss are above.
+the M55 scope in the audit). The cards are EXP-057 (r1) and EXP-058 (strict); the r1 miss and the r2/r3 head miss are above.
+
+## Addendum (2026-11-26): EXP-059 measures the 23 px residual and cuts it from 7 to 5
+
+EXP-059 (`runs/regime-audit-r3.json`, receipt `runs/regime-audit-r3-job.json`, clean head
+`e94e7ef`, `passed`, exit `0`, `42.039` s, peak `417,775,616` B) reads the four `23` px boards cell
+by cell and imports the committed `scripts/regime_threshold.py`. The strict seven are `-v1`
+`42/52` locked FNs on the false grid, `-v2` `161/162` active FPs and `20261035-v2` `33/170/190`
+empty FPs; the leave-one-board-out threshold (`0.45`/`0.30`/`0.45`) removes `170/190` and leaves
+fixed `5` (`3`/`2`) / `25/28`, head `8` / `23/28` / `21/28`, no board regression. The true basis
+reads `-v0 2`, `-v1 2`, `-v2 2`, `20261035-v2 3` (nine), all active; this corrects the scope's
+"same `2`/`2`/`3` at the true basis" - the true basis fixes the `-v1` FNs and adds the `-v1`
+`161/162` active FPs, so only the `-v2` pair coincides with the strict seven. The fixed read is
+`5/2,986 = 0.1674%` (`1.92x` the requirement) and the head `8/2,986 = 0.2679%` (`3.08x`); the
+residual is the false-grid pair, the two `-v2` active cells and the v35 `33` stage empty. The next
+object is a false-grid validity guard and the 23 px x registration, not another head; the
+granted-lattice head remains diagnostic.

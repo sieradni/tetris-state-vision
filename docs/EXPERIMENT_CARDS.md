@@ -5133,3 +5133,16 @@ is the pre-registration and stays unedited.*
   board regression; **cost** priced above; **learning-path check** r3 left the `7` as the named
   residual; this audit measures whether a threshold, a pitch/phase fix or the fold refit can explain
   them before any new head or detector is admitted.
+
+**Result (measured 2026-11-26, r3): the predicted kill was missed - the candidate passed.** The
+leave-one-board-out thresholds were `0.45` (`-v1`), `0.30` (`-v2`) and `0.45` (`20261035-v2`), not
+`0`; the fixed read moved `7 -> 5` (`3` FP / `2` FN), exact stayed `25/28`, no board regressed, and
+the head stayed `8` / `23/28` / `21/28`. The `-v1` false grid supplies the two FNs (no threshold
+repairs them; the target-local oracle is `2` errors at `-1.45` or `0.0`), the `-v2` two active
+cells remain (`0.393559`/`0.407509` above the selected `0.30`; the target oracle is `0.45`), and the
+`20261035-v2` threshold removes two of three stage-basis empty FPs, leaving the `9.232493` cell.
+The true basis's nine group FPs are all active cells, not the same seven; the 4-class head resolves
+eight of the nine at the granted basis (`20261035-v2` target `182` is its one head error). The
+proving run is `runs/regime-audit-r3-job.json` at clean head `e94e7ef`, with
+`scripts/regime_threshold.py` digest `582d1382...`; r1 (exit `1`, interface) and the inline r2 are
+retained. Narrative `docs/EXP059_REGIME_AUDIT.md`.

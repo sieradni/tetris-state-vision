@@ -89,6 +89,32 @@ the block lock, which is what every surviving cross-reference (CONTINUATION_STAT
   appearance arm is admitted; the fixed statistic remains the teacher and instrument.
 - Green run: `runs/stage-basis-audit-r3-job.json`.
 
+## V-294 - CLOSED (measured finding): the 23 px audit's first run crashed on a dict/Lattice interface; the passing re-issue measures the threshold calibration and corrects the true-basis count
+
+- Symptom: `runs/regime-audit-r1-job.json` (`failed`, exit `1`, `30.272` s, clean head
+  `d1d48f5`) reached the per-cell row builder after every reproduction gate had passed and died on
+  `AttributeError: 'dict' object has no attribute 'origin'`.
+- Root cause: the stage lattice is an `anchor_lattice` dict while the true lattice is a `Lattice`;
+  the new `cell_centre` helper assumed the object interface. The fix accepts either, and the r2
+  re-issue passed; the r3 re-issue imports the committed calibration module.
+- Detection class: `test-instrument` (an interface mismatch in the audit, not a read result; the
+  gates had already reproduced fixed `309/16/0`, strict `7/25` and head `8/23/21`).
+- Instrument: `scripts/regime_audit.py`; the calibration is `scripts/regime_threshold.py`; the r3
+  report's provenance carries the module digest `582d1382...`. The passing receipt is
+  `runs/regime-audit-r3-job.json` at clean head `e94e7ef`, exit `0`, `42.039` s, peak
+  `417,775,616` B, `28` work items, `1,200` MiB, one thread.
+- Measurement: the candidate reads fixed `5` (`3` FP / `2` FN) / `25/28` exact against the strict
+  `7` (`5`/`2`) / `25/28`; the head is unchanged at `8` / `23/28` / `21/28`; no board regresses.
+  The repaired cells are `20261035-v2` targets `170` and `190`; the residual five are the two
+  `20261030-v1` false-grid FNs, the two `20261030-v2` active cells and the `20261035-v2` target
+  `33` empty stage FP at `9.232493`.
+- Correction: V-293's phrasing that the three 23 px boards carry "the same `2`/`2`/`3` counts at
+  the true basis" is not exact. The r3 true-basis group counts are `-v0 2`, `-v1 2`, `-v2 2`,
+  `20261035-v2 3` - nine, not the same seven - and all nine are active cells; only the two `-v2`
+  cells coincide with the strict seven, and the true basis fixes the two `-v1` FNs while adding
+  the `-v1` `161/162` active FPs. EXP-059 and the addenda carry the corrected figures.
+- Green run: `runs/regime-audit-r3-job.json`.
+
 ## V-292 - CLOSED (measured finding): the joint head's stage-lattice loss is the lattice, and at the granted lattice it beats the 16-error baseline
 
 - Symptom: V-291 measured the joint active/locked head at `25` locked errors against the fixed

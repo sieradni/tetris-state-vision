@@ -1,5 +1,45 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-11-26 - the 23 px threshold calibration cuts the strict fixed read from 7 to 5 and 25/28 exact; the head is unchanged at 8 / 23/28 / 21/28; the residual five are the false-grid pair, two active cells and one stage-basis empty.**
+
+EXP-059's per-cell audit (`runs/regime-audit-r3.json`, receipt `runs/regime-audit-r3-job.json` at
+clean head `e94e7ef68a00f713e149ea236d83511025724311`, `git_dirty: false`, `passed`, exit `0`,
+`42.039` s, peak `417,775,616` B; narrative `docs/EXP059_REGIME_AUDIT.md`) replays the r3 population
+with every gate green and imports the committed `scripts/regime_threshold.py` (sha256
+`582d1382...` in provenance).
+
+- **Read:** strict fixed `7` (`5`/`2`) / `25/28` -> `5` (`3`/`2`) / `25/28`; head `8` / `23/28` /
+  `21/28` unchanged; no per-board regression (`20261035-v2` `3 -> 1`, all others unchanged). The
+  accepted thresholds are `0.45` (`-v1`), `0.30` (`-v2`) and `0.45` (`20261035-v2`).
+- **Cells:** the strict seven are `-v1` `42/52` locked FNs on the false grid (`+4.885190` y; stage
+  `-10.619449`, true `+2.918732`/`+7.369772`), `-v2` `161/162` active FPs
+  (`+0.393559`/`+0.407509`) and `20261035-v2` `33/170/190` empty FPs
+  (`+9.232493`/`+0.288640`/`+0.042836`). The threshold removes `170/190`, leaving `33`; the v1 pair
+  and the v2 pair remain.
+- **True basis:** the group reads `-v0 2`, `-v1 2`, `-v2 2`, `20261035-v2 3` (nine), all active
+  cells; only the two `-v2` cells coincide with the strict seven. This corrects the "same `2`/`2`/`3`"
+  phrasing in the previous checkpoint and V-293; the fixed true read is `16` / `19/28` and the
+  4-class head at the granted basis resolves eight of the nine active FPs (`20261035-v2` `182` is
+  its one error).
+- **Discriminators:** the `-v0`/`-v2` pair shares detected `u/v` and appearance and reads `0` vs
+  `2`; the true pitch is `17.420370`/`17.420118` (the `20261030` three) and
+  `16.531250`/`16.516129` (`20261035-v2`); the stage ratios are `0.975869`-`1.013233`; all fourteen
+  error patches are unclamped, `96`+ px from the edge; the 23 px strict features equal the stage
+  features and the fixed per-board `0/2/2/3` is unchanged while the head moves `0/2/0/0 ->
+  2/2/2/1`. Pitch, aperture/stroke, edge/clamp and the fold refit are excluded by number.
+- **Prediction miss:** the card predicted the candidate would be killed; it was accepted. The
+  thresholds were not `0`, the fixed read did not stay `7`, and v0 did not lose exactness. The
+  card's other predictions held.
+- **Next:** a false-grid validity guard for the v1 box and the 23 px x registration, not another
+  head, weighting or capacity arm. The fixed read is `5/2,986 = 0.1674%` (`1.92x` the `0.0871%`
+  requirement), the head `8/2,986 = 0.2679%` (`3.08x`); no exactness or complete-state claim moves.
+  The granted-lattice head remains diagnostic; the fixed statistic remains the teacher and
+  instrument.
+- **Documents:** V-294; EXACTNESS_ARITHMETIC section 10; DIRECTION addendum sixteen; the M48
+  addendum; `docs/EXP059_REGIME_AUDIT.md`; EXP-059 card result. Verification runs the two contract
+  suites after these edits; no corpus or model run changed, so the full suite is not claimed.
+  Commit locally only; no push.
+
 **Checkpoint 2026-11-26 - v0's stage-lattice loss is the one-pixel floor gap the whole-row correction discards; the strict snap reads 7 fixed / 25/28 exact and 8 head / 23/28 / 21/28, up from 32 / 24/28 and 28 / 25/28 / 17/28.**
 
 EXP-057/058's stage-basis audit (`runs/stage-basis-audit-r3.json`, receipt

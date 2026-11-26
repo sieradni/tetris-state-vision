@@ -780,3 +780,38 @@ the same fixed statistic at the true and stage bases - not another head, weighti
 the granted-lattice head remains diagnostic; the fixed statistic remains the teacher and instrument;
 the coarse column-height product is not adopted; no exactness or complete-state claim moves.
 V-293 records the fix; EXACTNESS_ARITHMETIC section 9 carries the arithmetic.
+
+## Addendum sixteen (2026-11-26): the 23 px residual is a threshold/phase mix; the calibration cuts 7 to 5 and leaves the false grid
+
+EXP-059 (`runs/regime-audit-r3.json`, receipt `runs/regime-audit-r3-job.json` at clean head
+`e94e7ef68a00f713e149ea236d83511025724311`, `git_dirty: false`, `passed`, exit `0`, `42.039` s,
+peak `417,775,616` B; module `scripts/regime_threshold.py` sha256 `582d1382...` in provenance;
+narrative `docs/EXP059_REGIME_AUDIT.md`) measures the four `23` px boards cell by cell. The strict
+seven are two locked FNs on `20261030-v1`'s false grid (`+4.885190` cells y; stage logits
+`-10.619449`, true `+2.918732`/`+7.369772`), two active `20261030-v2` cells (`+0.393559`/
+`+0.407509`) and three stage-basis empty `20261035-v2` cells (`+9.232493`, `+0.288640`,
+`+0.042836`). The pre-registered leave-one-board-out threshold (`0.45`/`0.30`/`0.45`) removes the
+two v35 `170`/`190` FPs and nothing else: fixed `7 -> 5` (`3` FP / `2` FN), exact `25/28`, no board
+regression, head `8` / `23/28` / `21/28` unchanged. The card predicted a kill; the prediction was
+missed and is recorded as a miss.
+
+**Correction.** Addendum fifteen's "the same `2`/`2`/`3` at the true basis" is not exact: the
+true-basis group counts are `-v0 2`, `-v1 2`, `-v2 2`, `20261035-v2 3` (nine), all active cells;
+only the two `-v2` cells coincide with the strict seven. The true basis fixes the two `-v1` FNs and
+adds the `-v1` `161/162` active FPs; the fixed true read is `16` / `19/28`. The 4-class head at the
+granted basis resolves eight of the nine active FPs (`20261035-v2` `182` is its one error) and
+remains diagnostic only.
+
+**What is settled and what is next.** Pitch/scale, aperture/stroke, edge/clamp and the fold refit
+are excluded by number: the `-v0`/`-v2` pair shares detected `u/v` (`17.2`/`17.35`) and appearance
+but reads `0` vs `2`; the true pitch is `17.420370`/`17.420118` for the `20261030` three and
+`16.531250`/`16.516129` for `20261035-v2`, while the stage ratios are `0.975869`-`1.013233`; all
+fourteen error patches are unclamped and `96`+ px from the raster edge; the 23 px strict features
+equal the stage features and the fixed per-board `0/2/2/3` is unchanged, while only the head moves
+`0/2/0/0 -> 2/2/2/1`. The residual five are the false-grid FN pair, the two `-v2` active cells the
+leave-one-out threshold leaves, and the `20261035-v2` `33` stage empty at `9.232493`. The next
+admissible object is a false-grid validity guard for the v1 box and the 23 px x registration, not
+another head, weighting or capacity arm. The fixed read is `5/2,986 = 0.1674%` (`1.92x` the
+`0.0871%` release requirement) and the head `8/2,986 = 0.2679%` (`3.08x`); no exactness or
+complete-state claim moves. V-294 records the interface defect and the true-basis correction;
+EXACTNESS_ARITHMETIC section 10 carries the arithmetic.

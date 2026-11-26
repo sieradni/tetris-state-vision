@@ -251,3 +251,40 @@ anisotropic fitted pitch (`20261030-v1` `0.982247`/`1.012907`, `20261030-v2` `0.
 cells, so its `2` is not a sub-row story; the fixed statistic errs there at the true basis. The next
 object is that cell-size/pitch regime, not another threshold or head. The gate is still unmet at
 `2.69x`; no exactness or complete-state claim moves.
+
+## 10. The 23 px threshold calibration cuts the strict fixed read from 7 to 5; the residual five are the false grid, two active cells and one stage-basis empty (2026-11-26)
+
+EXP-059 (`runs/regime-audit-r3.json`, receipt `runs/regime-audit-r3-job.json`, clean head
+`e94e7ef`, `passed`, exit `0`, `42.039` s, peak `417,775,616` B; module
+`scripts/regime_threshold.py`) measures the four `23` px boards cell by cell. The pre-registered
+leave-one-board-out threshold (`0.45`/`0.30`/`0.45`) reads **`5` errors (`3` FP / `2` FN)**, `25/28`
+exact; the declared `4`-class uniform head is unchanged at `8` errors, `23/28` exact and `21/28`
+joint. The stage was `32` / `24/28` and `28` / `25/28` / `17/28`; the strict was `7` (`5`/`2`) /
+`25/28`.
+
+The per-cell prices: the requirement is `0.000871` (`0.0871%`). The calibrated fixed read is
+`5/2,986 = 0.001674` (`0.1674%`), **`1.92x`** the requirement; the head is `8/2,986 = 0.002679`
+(`0.2679%`), **`3.08x`**; the stage is `32/2,986 = 0.010717` (`1.0717%`, `12.30x`); the true-basis
+fixed read is `16/2,986 = 0.005358` (`0.5358%`, `6.15x`); the prior strict read was `7/2,986 =
+0.002344` (`0.2344%`, `2.69x`). The calibration moves the fixed read below the strict baseline but
+not to the gate; the head's price is unchanged.
+
+Exactness is still a tail statistic. At the anchored subset's mean `106.6` scored cells a board,
+the calibrated rate `e = 0.001674` predicts `(1-e)^106.6 = 0.8364`, or `23.4/28` independent-cell
+exact boards; the read keeps `25/28`, because its five errors sit on three boards
+(`20261030-v1` `2`, `-v2` `2`, `20261035-v2` `1`) and `25` boards carry none. The head's
+`e = 0.002679` predicts `21.0/28`; it keeps `23/28` exact and `21/28` joint. The independent-cell law
+is not a target; the clustering is the measured fact.
+
+The five residual are the two `20261030-v1` locked FNs on the false grid (stage `-10.619449`, true
+`+2.918732`/`+7.369772`), the two `20261030-v2` active cells (`+0.393559`/`+0.407509` above the
+selected `0.30`) and the `20261035-v2` `33` empty stage FP at `9.232493`; the threshold removes v35
+`170`/`190`. The target-local oracles are `2` (v1), `0` (v2 at `0.45`) and `0` (v35 at `9.25`); the
+all-board `0.45` oracle is `3` / `26/28` and is label-selected, not the pre-registered candidate.
+
+**Correction.** Section 9's "the same counts at the true basis" is not exact. The true-basis group
+counts are `-v0 2`, `-v1 2`, `-v2 2`, `20261035-v2 3` (nine), all active cells; only the two `-v2`
+cells coincide with the strict seven. The true basis catches the `-v1` FNs and adds the `-v1`
+`161/162` active FPs; the fixed true read is `16` / `19/28`, and the granted-basis head resolves
+eight of the nine active FPs. The granted head remains diagnostic; no deployable read changes, and
+no exactness or complete-state claim moves.
