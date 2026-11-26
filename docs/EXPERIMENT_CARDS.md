@@ -4973,3 +4973,51 @@ is the pre-registration and stays unedited.*
   target-lattice extractor or a displacement-robust separation) is priced differently depending on
   whether the cause is geometry, the missing ghost class, the weighting, or the local feature
   support - so this is the cheapest decisive instrument before either successor is built.
+
+## EXP-057 - the stage basis on the error-carrying boards: does the sub-row floor offset explain v0?
+
+- Trial: EXP-057, an audit of the M55 stage basis on the four boards that carry any r8 stage error,
+  with one declared estimator correction. It adds no model arm: the control is the committed M55
+  `column_consensus.anchor_lattice` applied to the same detected boxes (r8: fixed read `32` locked
+  errors, `24/28` exact; declared primary head `28`, `25/28` exact, `17/28` joint).
+- Decision rule (fixed now): the candidate is **`floor_snap`**. When the consensus floor is kept and
+  its ink bottom is at or below the M55 box bottom, set the y origin to `floor.bottom + 1.0` px - the
+  renderer's one-pixel mino inset - instead of `box.bottom + rows*pitch`, which can only move whole
+  rows; otherwise keep the M55 origin. The fix is accepted iff, on the declared population and the
+  same folds, the fixed read's locked errors are `< 32`, its exact boards are `> 19/28`, the declared
+  primary head's locked errors are `< 28`, and no board loses more than one exact board. The y-origin
+  error on `training-20261031-v0` must fall from `0.154` to `<= 0.05` cells. A candidate that reduces
+  v0 but regresses the population is not admissible as a global fix.
+- Population: the same `28` v3 boards and `2,986` committed anchored cells (`35` active, `28` ghost,
+  `309` locked) over the `12` ancestry groups; the four error-carrying boards are
+  `training-20261030-v1`, `-v2`, `training-20261031-v0` and `training-20261035-v2`.
+- Admission: the same population, `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`; no
+  checkpoint, no corpus or label write, no new head, weighting or capacity arm; the only change is
+  the stage basis.
+- Kill: any red gate refuses the run before the report is written - label equality, `28/28` feature
+  hashes, the fixed `309/16/0` and `4.98e-7` logit reproduction, the committed `0.329292` stage mean,
+  and the r8 before-numbers (`32`/`24/28`, `28`/`25/28`/`17/28`). The sub-row floor offset is killed as
+  the mechanism if the candidate leaves `training-20261031-v0` at `>= 10` fixed locked errors or the
+  population fixed read at `>= 32`; the audit then reports the residual signed x/y offsets and the
+  per-cell logits that separate an x/pitch residual from an appearance residual.
+- Prediction, registered before the run: v0's fitted origin moves `396 -> 398`, its displacement
+  `0.172 -> 0.077` cells, and its `25` fixed errors fall to `0`-`2`; the population fixed read reads
+  `15`-`20` errors with `21`-`24/28` exact; the primary head reads `10`-`16` with `22`-`25/28` exact
+  and `20`-`24/28` joint; no board loses an exact board. The appearance is `clean/flat/dense` with
+  `layer_cues`, so any residual is the `1` px x offset, not thin ink.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, `--threads 1`; one replay, three candidate
+  bases (`floor_snap`, `floor_snap + refined x`, true) and the declared `4`-class uniform head at the
+  primary basis; no accelerator.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Receipts: `runs/stage-basis-audit-r1-job.json`; report `runs/stage-basis-audit-r1.json`;
+  narrative `docs/EXP057_STAGE_BASIS.md`.
+- Seven answers. **mechanism** the M55 `row_correction` rounds the floor offset to whole rows, so
+  v0's `1` px shortfall is discarded while v1/v2's `12` px shortfall snaps to `398`; a continuous
+  floor snap removes the sub-row offset; **information** no new pixels or labels - the consensus
+  floor is already computed on every board; **generalization** the same `12` groups and folds, and
+  the population before/after; **population** the fixed `2,986`-cell anchored subset; **kill
+  criterion** the `< 32` / `> 19/28` / `< 28` / no-regression rule and the `>= 10` v0 floor;
+  **cost** priced above; **learning-path check** r8 localized `25` of `32` fixed stage errors to one
+  board at a `0.172`-cell mean offset and named a per-board basis audit; this is that audit, and it
+  decides between the sub-row floor offset and an x/pitch or appearance residual before any new head
+  or lattice card is admitted.
