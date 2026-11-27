@@ -6412,3 +6412,53 @@ criteria and the lattice line's raster-only criteria are closed (narrative
 - Retained: `runs/exp074-gates-job.json`, `runs/exp074-read-job.json`, `runs/exp074-ceiling.json`,
   `runs/exp074-granted-logits.npz`. The knot this card unties is kept: the union is `26.417x` the
   requirement on every board and every client, which is the arithmetic the re-issued card decides on.
+
+## EXP-075 - the wall receipt, re-issued: the pointwise ceiling decides exactness
+
+- Mechanism. The decision EXP-074 could not make, with a rule that can only be falsified by the
+  arm's own reachable set. The measurement is EXP-074's, retained and unchanged: the cells every
+  committed lever checkpoint misclassifies at the granted lattice, re-derived from
+  `runs/exp074-granted-logits.npz` and `runs/exp073-logits-240.npz` by digest. No model is loaded and
+  nothing is re-read from disk weights, so the union cannot move between the two cards. The single
+  change is the decision rule, which now uses only the union's per-cell error against EXP-049's
+  requirement; the union's oracle bound F1 is reported and explicitly excluded from the decision by a
+  `criterion_check` block (V-310).
+- Information. None is added and none is re-measured: the same committed logits, the same `15`
+  boards, the same labels. This card decides; it does not measure.
+- Generalization. The wall is stated on the held-out client split for these committed weights, at
+  perfect geometry, and for pointwise read-out rules. It is not an accuracy claim and not a release
+  claim; constrained decoding is bounded separately by EXP-049's measured `3.55x` structure ceiling
+  against the `6.2x` gap and EXP-055's `3.37x` validity prior.
+- Population: the same `15` held-out boards (`reader_trial_read.heldout_population`), three admitted
+  development clients, `5` each, `3,000` known cells, read from the committed logits.
+- Admission: `4,096` MiB; `--work-items 1` for the gate job, `18` for the decide job; `--threads 1`;
+  wall caps `900` s and `120` s. Two bounded receipts.
+- Gates. (i) The ghost audit must equal `runs/regime-ghost-r28.json` block for block except
+  `elapsed_seconds`. (ii) The granted-logit cache must carry `8 x 15 x 200` entries and its own
+  digest, and the per-checkpoint granted F1 recomputed from it must equal EXP-074's committed rows and
+  `0.797222` at step `1,024` to `1e-6`. (iii) EXP-072's ladder report and EXP-073's ensemble report
+  must be unchanged by digest and by number (`0.737637`, `0.756720`, `+0.019083`, `0.703611`,
+  `0.766714`, `+0.009994`). (iv) Every count is over `15` boards, `3` clients and `3,000` cells.
+- Kill: the wall is **refused** if and only if the union's per-cell error is at or below
+  `0.000870657`, EXP-049's measured `95%` support crossing, because then a pointwise read-out rule
+  over these committed weights could in principle reach the exactness gate. It is **accepted**
+  otherwise, and the factor by which every such rule is short is the union error divided by that
+  requirement. The union's oracle bound F1 is never a reachability test, and the report asserts it.
+- Cheapest instrument. Arithmetic on two committed logit caches; no model load, no board read.
+- Cost: `<= 1,020` s across two jobs (`900` gate + `120` decide), `4,096` MiB, `18` work items,
+  `1` thread, `0` model loads.
+- Disk: `<= 2` MiB: one report, one gate block and the receipts; no weights, no snapshots, no new
+  logits.
+- Prediction, registered before the run. The wall is **accepted**: union `69` cells of `3,000`
+  (`2.300%`), `26.417x` the support requirement and `93.897x` the identity requirement, above it on
+  `15` of `15` boards and in `3` of `3` clients, implying `(1-e)^200 = 0.009526`; the stage-lattice
+  union `77` cells (`2.567%`); the union's oracle bound `0.943857` reported and ignored. The factor
+  the wall states is `26.4x`.
+- Separability. Union cells and errors, per-cell error, both ratios, the implied exact probability,
+  per-board and per-client rows, the per-checkpoint granted F1 list, and the `criterion_check` block;
+  the decision reads only the union error against `0.000870657`.
+- Receipts. `runs/exp075-gates-job.json`, `runs/exp075-read-job.json`; report `runs/exp075-wall.json`;
+  narrative `docs/EXP075_WALL_RECEIPT.md`.
+- Why this card now. EXP-074's measurement is valid and its criterion is retracted (V-310); the
+  record's rule is that a re-run gets a new card naming the one it replaces, and this card does that
+  with no new measurement, no re-tuning and no second read of the same weights.
