@@ -85,3 +85,30 @@ applied. `m2_curriculum.replay_case` rebuilds each scene from its stored recipe,
 recipe bit for bit or the run aborts. The 28 non-empty boards are identified from the registration's
 own committed `occupied`/`known` cells, which remain a verification pin, never a scoring route.
 Scoring is section 1-4 unchanged: same instrument, same stage lattice, same `0.0` crossing.
+
+## 9. Scope note: the constraint-decoded board component (appended 2026-11-27, before any value)
+
+An **additional** board component, measured beside - never in place of - section 1's `0.0` crossing.
+The identity control, the population (`15` held-out boards, `2,986` known cells, reproduction hash
+`ae42ef2087cdd01f...`), the per-cell denominators and every threshold above are unchanged.
+
+- **Definition.** The board is the occupancy set produced by decoding the committed checkpoint's own
+  per-cell occupancy logits at the deterministic stage lattice under the corpus support invariant
+  (`corpus_validity.support_stats`): every 4-connected component of occupied cells contains a cell on
+  row `0`. Holes are allowed, gravity is the support rule, no column prefix is imposed, and no cell
+  type is used. Cells unreadable by the parser are never flipped.
+- **Decoder.** EXP-049's committed `support` decoder (`scripts/exp047_exactness_price.py`), which
+  descends from the `0.0` crossing by emptying an unsupported component or filling the cheapest
+  single-column run beneath it, followed by a deterministic one-flip closure: repeat, for every free
+  cell in bottom-first order, any flip that keeps the board supported and lowers the energy
+  (`-sum(margin)` over occupied cells), until no flip qualifies. This is a local optimum of the
+  support-constrained energy, not a proof of global optimality; that limitation is reported, not
+  hidden.
+- **Validity must be proven before scoring.** The run is `void` unless (a) all `15` ground-truth boards
+  satisfy the invariant, (b) margins fixed at `+12` on truth and `-12` off it decode back to the truth
+  on `15` of `15` boards, and (c) at least one board whose truth is corrupted by flipping a single
+  free cell decodes to a valid board that differs from the corruption - a decoder that only echoes its
+  input or emits no valid board is an instrument failure, never a result.
+- **Go rule, fixed in advance.** `go` if the decoded arm produces at least one exact board on the
+  population; otherwise `no-go`, with the failure mode reported as the number itself. No threshold is
+  chosen after the number.
