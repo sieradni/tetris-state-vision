@@ -6001,3 +6001,11 @@ was harmed by them.
   a list with a sample id (V-304). The granted lattice is read from `truth_lattices`, which the
   ghost section does not rebind. No sweep bound, score, tie rule, prediction or gate changes. The
   deciding run is r25.
+- Instrument amendment, second (before the deciding receipt). `runs/regime-ghost-r25-job.json` is
+  retained (`failed`, exit `1`, `21.021` s, peak `567,971,840` B, head `71233b6`, `git_dirty:
+  false`): the sweep was based on the *fitted* anchor pitch (`anchor_lattice`'s `u`/`v`) rather
+  than the detector's emitted box, so the block's own base-score gate refused it on
+  `training-20261026-v2` - the gate did its job (V-305). The base box is now the emitted
+  `boards[sample]` (frame, `origin`, `u`, `v`), whose score reproduces the detector's recorded
+  score on all `28` boards (checked offline before this amendment). No bound, step, tie rule,
+  prediction or acceptance term changes. The deciding run is r26.

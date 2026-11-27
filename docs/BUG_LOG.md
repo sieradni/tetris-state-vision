@@ -6266,3 +6266,28 @@ standing scope check over `main()`, per the repository rule.
 **Named green run.** `runs/regime-ghost-r25-job.json` (`passed`, exit `0`).
 
 **Status.** CLOSED; r23 and r24 are retained as the failed attempts.
+## V-305 - the sweep was based on the fitted pitch, not the emitted box
+
+**Symptom.** `runs/regime-ghost-r25-job.json` (`failed`, exit `1`, `21.021` s, peak
+`567,971,840` B, head `71233b6`, `git_dirty: false`) raised the new block's own
+`ValueError: training-20261026-v2: the sweep's base box is not the detector's own box`.
+
+**Root cause.** The EXP-071 block built its base box from `stage_lattices`, which is
+`column_consensus.anchor_lattice`'s *fitted* frame: its pitch can differ from the pitch the
+detector emitted (`boards[sample]["u"]`), so scoring the constructed box did not reproduce the
+detector's recorded objective score. EXP-060's object is the emitted candidate, so the fitted
+pitch is the wrong base.
+
+**Fix.** The base is the emitted box (`frame`, `origin`, `u`, `v`) and the recovered lattice is
+that box translated. Verified offline before the re-issue: the base score reproduces the recorded
+score on all `28` boards (max difference `0`). No bound, step, tie rule, prediction or acceptance
+term changed.
+
+**Detection class.** instrument-construction.
+
+**Instrument.** A base-score equality gate, written before the sweep ran, against the detector's
+own committed objective score.
+
+**Named green run.** `runs/regime-ghost-r26-job.json` (`passed`, exit `0`).
+
+**Status.** CLOSED; r25 is retained as the failed attempt.

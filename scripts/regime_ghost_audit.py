@@ -1317,7 +1317,7 @@ def main():
         pixels, grey = rasters[sample], rasters[sample].mean(axis=2)
         granted = truth_lattices[sample]
         stage = stage_lattices[sample]
-        u, v = tuple(stage["u"]), tuple(stage["v"])
+        u, v = tuple(boards[sample]["u"]), tuple(boards[sample]["v"])
         base = {"frame": {key: float(boards[sample]["frame"][key])
                           for key in ("left", "right", "top", "bottom")},
                 "u": u, "v": v}
@@ -1328,21 +1328,21 @@ def main():
         fine_x = tuple(round(coarse_x+step, 3) for step in SWEEP_FINE)
         fine_y = tuple(round(coarse_y+step, 3) for step in SWEEP_FINE)
         best_x, best_y, best_score = sweep(pixels, grey, base, u, v, fine_x, fine_y)
-        origin = [float(stage["origin"][0])+best_x*u[0]+best_y*v[0],
-                  float(stage["origin"][1])+best_x*u[1]+best_y*v[1]]
+        origin = [float(boards[sample]["origin"][0])+best_x*u[0]+best_y*v[0],
+                  float(boards[sample]["origin"][1])+best_x*u[1]+best_y*v[1]]
         recovered_lattices[sample] = {"origin": origin, "u": u, "v": v}
 
         # the wrong-convention control: the same coarse sweep on a swapped basis (EXP-031's control)
         swap_u, swap_v = (abs(float(v[1])), 0.0), (0.0, -abs(float(u[0])))
-        swapped = {"frame": {"left": float(stage["origin"][0]),
-                             "right": float(stage["origin"][0])+10*swap_u[0],
-                             "top": float(stage["origin"][1])-20*abs(swap_v[1]),
-                             "bottom": float(stage["origin"][1])},
+        swapped = {"frame": {"left": float(boards[sample]["origin"][0]),
+                             "right": float(boards[sample]["origin"][0])+10*swap_u[0],
+                             "top": float(boards[sample]["origin"][1])-20*abs(swap_v[1]),
+                             "bottom": float(boards[sample]["origin"][1])},
                    "u": swap_u, "v": swap_v}
         control_x, control_y, _ = sweep(pixels, grey, swapped, swap_u, swap_v, SWEEP_X, SWEEP_Y)
         control_lattices[sample] = {
-            "origin": [float(stage["origin"][0])+control_x*swap_u[0]+control_y*swap_v[0],
-                       float(stage["origin"][1])+control_x*swap_u[1]+control_y*swap_v[1]],
+            "origin": [float(boards[sample]["origin"][0])+control_x*swap_u[0]+control_y*swap_v[0],
+                       float(boards[sample]["origin"][1])+control_x*swap_u[1]+control_y*swap_v[1]],
             "u": swap_u, "v": swap_v}
         registration_rows.append({
             "sample_id": sample, "stratum": stratum_of[sample],
