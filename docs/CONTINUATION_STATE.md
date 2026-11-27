@@ -6482,3 +6482,31 @@ admitted), all under `1,200` MiB / `900` s / `28` items / one thread. Narrative
 - **Next.** The coverage line is closed. Any further move on the `-v1` pair needs a
   head that models locked-versus-active occupancy, not a reader-side frame switch; the
   next free regime receipt is r11 and the granted head stays diagnostic.
+
+## EXP-067 checkpoint: the ghost column was read upward; the corrected arm is walled (2026-11-27)
+
+**State.** The fixed read is still r4's `3` / `26/28` (head `8` / `23/28` / `21/28`,
+diagnostic). Receipts: `runs/regime-ghost-r17-job.json` (failed instrument, retained, V-302) and
+`runs/regime-ghost-r18-job.json` (`passed`, exit `0`, `62.635` s, peak `564,977,664` B, head
+`07eca0b`, `git_dirty: false`, `28` items), both under `1,200` MiB / `900` s / one thread.
+Narrative [EXP067_GHOST_DIRECTION.md](EXP067_GHOST_DIRECTION.md); defects V-301, V-302.
+
+- **The defect.** `regime_ghost_shadow.py` read `range(row+1, ...)` and the audit counted
+  `ghost_row > line`; the lattice is bottom-first, so both walked *up* the board. The corpus
+  spawns the piece at the top and draws its ghost at the landing below, which is why r16's
+  mirrored profile reported `0` of `35` and `paper_gap 0.0` everywhere.
+- **Corrected supply.** `19` of `35` anchored active cells have a ghost below, on `11` of `28`
+  boards; `with_paper_below` is `0` at the committed `0.15` bound, so `paper_gap`/`ink_offset`
+  are near-degenerate. Both disputed boards (`20261030-v1`, `20261035-v2`) draw no ghost.
+- **Corrected arm.** The primary `ghost` head admits `-v1` `42` and reads fixed `3 -> 2`
+  (FP `1`, FN `1`), exact `26 -> 26`, delta `{-v1: -1}`, `no_regress: true`, `accepted: false`.
+  The card's kill does not fire; acceptance fails on `-v1` at `1`. Active recall `0.857143`, split
+  `0.842105` on ghost boards versus `0.875` without; best single-threshold separation `0.842105`,
+  below the mirrored `0.894737`.
+- **Sensitivity, not promoted.** `ghost_ink` admits `2`, fixed `1` / exact `27`, `-v1` `0`,
+  v35 `1`; it was registered as a sensitivity and has no per-board block in this report, so the
+  combined configuration needs its own card.
+- **Next.** EXP-068: the combined ghost-plus-ink head as primary, same gates, its own prediction
+  and acceptance, decided by the next free receipt (r19). Then the ghost-style capture axis
+  (`11` of `28`) and the converged-fit capacity ladder (EXP-053). No reading, weighting or
+  capacity arm is reopened.

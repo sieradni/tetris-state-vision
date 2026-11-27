@@ -5652,3 +5652,34 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   fixed population, which carries only `locked`/`active` flags, so the run raised `KeyError`
   at report assembly and wrote no report (V-302). The split now reads `active_flags`; no
   feature, arm, gate, prediction or decision rule changes. The deciding run is r18.
+- Result (EXP-067, r18). `passed`, exit `0`, `62.635` s, peak `564,977,664` B, head `07eca0b`,
+  `git_dirty: false`; every gate reproduced (`28/28` feature hashes, logit difference
+  `4.98282851424392e-07`, `309/16/0`, stage mean `0.329292`, fixed `32`/`24`, strict `7`/`25`,
+  true `16`/`19`, heads `28`/`25`/`17`, `8`/`23`/`21`, `11`/`19`/`15`, and the `ink_only`
+  `5`/`2`/`27`, `layer_only` `4`/`4`/`25`, `layer_and_ink` `3`/`3`/`26`, `board_both` `11`/`22`
+  controls exactly). The corrected direction finds a ghost below `19` of the `35` anchored
+  active cells (r16's mirrored profile found `0`), on `11` of the `28` boards; `with_paper_below`
+  is `0`, because the committed `0.15` empty bound admits no grid-lined empty row, so `paper_gap`
+  and `ink_offset` are near-degenerate at that bound. The primary `ghost` arm admits `1` cell
+  (`-v1` `42`), reads fixed `3 -> 2` (false positive `1`, false negative `1`) with exact
+  `26 -> 26`, delta `{-v1: -1}`, `no_regress: true`, `accepted: false`. This is the first
+  mechanism in the line to move the fixed count without regressing a board, and it is the first
+  that is neither accepted nor killed by its own numeric criterion: fixed `2 < 3`, no board
+  rises, exact `26` does not fall below `26` (the report's `kill` field is the code's
+  `not accepted`, not this criterion). The wall is `-v1` `52`, whose corrected below
+  profile is stack (`under_ink 9.404787`, `paper_gap 0.0`, `faint_ratio 1.147568`) and which the
+  head still calls `active`; neither disputed board draws a ghost at all (`20261030-v1` and
+  `20261035-v2` replay with `ghost.status == "absent"`), so the ghost cue is absent exactly where
+  the read needs it. The head's active recall is `0.857143` (`0.6` mirrored), but it is no higher
+  on the ghost-bearing boards than on the others (`0.842105` over `19` cells versus `0.875` over
+  `16`), so the gain is not attributable to the ghost. Best single-threshold accuracy on the
+  `19` differing cells is `0.842105` (`shadow_gap`, `ink_offset`, `faint_ratio`), below the
+  `0.894737` the mirrored profile reached; `paper_gap` still has zero range overlap and reaches
+  only `0.789474`. Prediction misses: supply `19` against the registered `16`, paper `0` against
+  `30`, and the read's `v1` (`1`) and `exact` (`26`) against `0` and `27`; `fixed_errors` `2`,
+  v35 `1` and `no_regress: true` hit. The `ghost_ink` sensitivity (eight statistics plus the two
+  committed ink readings) admits `2` and reads fixed `1` / exact `27` with `-v1` `0` and v35 `1`;
+  it is not promoted here - it was registered as a sensitivity, it carries two ink features that
+  the card cannot attribute, and its per-board regression block is not in this report - so the
+  combined configuration needs its own card. r17 is the retained instrument failure (V-302).
+  Narrative `docs/EXP067_GHOST_DIRECTION.md`.

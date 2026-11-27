@@ -6162,3 +6162,57 @@ by number with the retained failure and the card records the amendment to r16.
 reproducing r11 and r14 exactly).
 
 **Status.** CLOSED; r15 retained as the failed attempt.
+## V-301 - the ghost column statistics were read upward
+
+**Symptom.** `runs/regime-ghost-r16.json` reported `0` of `35` anchored active cells with a ghost
+below them, `0` with paper below, and `paper_gap 0.0`, `under_ink` equal to the neighbouring
+active cell's `own_ink` at every active cell - on a corpus whose renderer always draws the
+hard-drop ghost at the landing.
+
+**Root cause.** The board lattice is bottom-first (`Lattice` in `src/tetris_vision/state.py`: the
+origin is the bottom-left boundary, `v` points toward upper rows, `v = (0, -16)` on the training
+captures), so the cell below a cell at row `r` is `r-1`. `scripts/regime_ghost_shadow.py` scanned
+`range(row+1, ...)` and `scripts/regime_ghost_audit.py` counted a ghost with `ghost_row > line`;
+both walked up the board. The corpus spawns the active piece at the top (rows `16`-`17` on
+`training-20261029-v0`) and its ghost at the landing (rows `10`-`11`), so the upward profile saw
+the piece's own body and the supply test found nothing.
+
+**Fix.** `scripts/regime_ghost_shadow.py` reads `row-1 .. 0`, with distances `row-peak_row` and
+`under_ink = inks[row-1]`; `scripts/regime_ghost_audit.py` counts `ghost_row < line` and
+`fall_distance = line-ghost_row`. The docstrings now state the bottom-first convention. No other
+instrument in the repository reads a column profile (grep for `row+1`/`row-1` over the regime
+audits: only these two sites).
+
+**Detection class.** test-instrument.
+
+**Instrument.** A replayed-state inspection of the active and ghost cells on
+`training-20261029-v0` (active rows `16`-`17`, ghost rows `10`-`11`), plus the supply count in
+the re-issued receipt; the r16 numbers are retained unedited and labelled as the mirrored profile.
+
+**Named green run.** `runs/regime-ghost-r18-job.json` (`passed`, exit `0`, head `07eca0b`, every
+gate and control reproducing r11/r14 exactly), report `runs/regime-ghost-r18.json`.
+
+**Status.** CLOSED; EXP-067 and narrative `docs/EXP067_GHOST_DIRECTION.md`.
+
+## V-302 - the ghost-board recall split read a class key off the fixed population
+
+**Symptom.** `runs/regime-ghost-r17-job.json` `failed` (exit `1`, `62.442` s, peak
+`565,620,736` B, head `751b929`, `git_dirty: false`) with `KeyError: 'class'` inside
+`recall_split`, at report assembly. No report was written; the receipt is retained.
+
+**Root cause.** The new diagnostic split - active recall on boards that do and do not draw a
+ghost - indexed `rows`, the fixed population, which carries `sample_id`, `target`, `locked` and
+`feature` only. `class` belongs to the admission rows, a different list. The same codebase
+already has two row types with overlapping names, which is how the mistake passed review.
+
+**Fix.** The split reads `active_flags[index]`, the same boolean array the head and the error
+counts use, so no key is invented. No feature, arm, gate, prediction or decision rule changed.
+
+**Detection class.** test-instrument.
+
+**Instrument.** `py_compile`, the harness's own gates, and the re-issue compared number by number
+with the retained failure.
+
+**Named green run.** `runs/regime-ghost-r18-job.json` (`passed`, exit `0`).
+
+**Status.** CLOSED; r17 is retained as the failed attempt.

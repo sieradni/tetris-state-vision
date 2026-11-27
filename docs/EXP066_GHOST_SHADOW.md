@@ -186,3 +186,14 @@ Module digests in the r16 receipt: `scripts/regime_ghost_shadow.py`
 `scripts/pixel_ceiling.py`, `scripts/column_consensus.py`, `scripts/m48_geometry_read.py`
 and `scripts/pixel_query_deciding_read.py` at the digests the receipt records. Weight identity
 `c0b5b783fc117078ddb5e26246b31c1feaabf633512c87b945df9219e334ab49`.
+
+## Errata (2026-11-27): the column was read upward
+
+EXP-067 (V-301) found that this instrument's `below` was the rows *above* the cell: the board
+lattice is bottom-first (`v` points up the image), so `range(row+1, ...)` walks up the board and
+the supply test `ghost_row > line` counts ghosts above. The corpus spawns the active piece at the
+top with its hard-drop ghost at the landing below it, so the "never rendered" conclusion of
+sections 1 and 5 is wrong for this population: r18 measures a ghost below `19` of the `35`
+anchored active cells. The r16 numbers are retained unedited as the mirrored-profile measurement
+(a statistic of the column above each cell); no decision, gate or count in this page changes, and
+the direction-corrected result is in [EXP067_GHOST_DIRECTION.md](EXP067_GHOST_DIRECTION.md).

@@ -965,3 +965,44 @@ fixed read stays `3/2,986 = 0.1005%` (`1.15x` the `0.0871%` requirement), the he
 `8/2,986 = 0.2679%` and diagnostic only, no exactness or complete-state claim moves, and the granted
 frame remains an instrument and a teacher. V-300 records the r15 lattice-lookup defect; narrative
 `docs/EXP066_GHOST_SHADOW.md`.
+## Addendum twenty-two (EXP-067, r18): the fourth refusal was read upward, and the corrected arm is walled rather than starved
+
+Addendum twenty-one named a capture policy that draws the active piece above its landing position
+as the next object, on the strength of EXP-066's `0` of `35`. That `0` was an instrument defect,
+not a corpus property: the board lattice is bottom-first, `regime_ghost_shadow.py` scanned
+`range(row+1, ...)` and the supply test compared `ghost_row > line`, so both walked up the board.
+The corpus always spawns the piece at the top and draws its hard-drop ghost at the landing below
+it. V-301 records the defect; EXP-067 (receipt `runs/regime-ghost-r18-job.json`, `passed`, exit
+`0`, `62.635` s, peak `564,977,664` B, head `07eca0b`, `git_dirty: false`, every r11/r14 control
+exact) re-runs the same eight statistics toward the floor.
+
+- **Supply moves.** `19` of the `35` anchored active cells have a ghost strictly below in their
+  own column, on `11` of the `28` boards; `paper_gap` stays `0` at the committed `0.15` empty
+  bound because grid-lined empty rows exceed it, so two of the eight statistics are near-degenerate
+  and the effective statistic is six.
+- **The fixed read moves and exactness does not.** The primary admits `-v1` `42`, taking fixed
+  `3 -> 2` with `no_regress: true` and exact `26 -> 26`; `-v1` `52` is still called `active`. The
+  card's numeric kill does not fire (fixed below `3`, no board rising, exact not below `26`) and
+  acceptance fails on `-v1` at `1`, so the channel is walled rather than retired - the first such
+  outcome in the admission line.
+- **The cue is not the cause of the gain.** Active recall rises to `0.857143`, but it is
+  `0.842105` on ghost-bearing boards and `0.875` on the `17` that draw none, and both disputed
+  boards are ghost-free: the admitted cell comes from the stack-below signature.
+- **The corpus bound survives in a sharper, smaller form.** The population does draw ghosts; it
+  draws them on `11` of `28` boards and not on the two that decide the read. A ghost-style capture
+  axis still has an object, with a measured count to move (`11` of `28`) rather than an absolute.
+- **The lead is the combined arm, and it is not promoted from a sensitivity.** `ghost_ink` admits
+  `2` and reads fixed `1` / exact `27` with `-v1` `0` and v35 `1`. That would be the best fixed
+  count of the campaign, but it was registered as a sensitivity, carries two ink features the
+  receipt cannot separate from the ghost statistics, and has no per-board regression block in this
+  report. It therefore gets its own card, pre-registered with the same gates, its own prediction
+  and its own acceptance, before any run - not a promotion.
+
+**The next object is named.** First, the combined ghost-plus-ink head as a *primary* arm (EXP-068),
+because it is the first configuration that can clear the acceptance rule the primary missed, and
+the record may not take it from a sensitivity. Second, and unchanged, the ghost-style capture axis
+for the deciding clients, now measured as `11` of `28`; third, the converged-fit capacity ladder
+(EXP-053). Nothing else is reopened: the fixed read is `3/2,986 = 0.1005%` until a re-issued
+receipt says otherwise, the head stays `8/2,986` and diagnostic, the granted frame remains an
+instrument and a teacher, and r16 is retained as the mirrored-profile measurement with an errata
+note, not re-scored.
