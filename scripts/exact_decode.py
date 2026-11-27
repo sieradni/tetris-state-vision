@@ -222,6 +222,7 @@ def accuracy(boards, prefix):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--population", choices=("held_out", "certified"), default="held_out")
     parser.add_argument("--run", default=str(ROOT / "runs" / "exp044-d240-fit"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -237,9 +238,45 @@ def main(argv=None):
     _, model = base.identity(args.run)
     model.eval()
     capacity = int(model.config.component_capacity)
-    rows = read.heldout_population(trial=TRIAL)
-    cases = [sample_case_v4(row["group_index"], row["view"], row["split"], SEED, space=read.SPACE)
-             for row in rows]
+    if args.population == "held_out":
+        rows = read.heldout_population(trial=TRIAL)
+        cases = [sample_case_v4(row["group_index"], row["view"], row["split"], SEED, space=read.SPACE)
+                 for row in rows]
+        population = {"label": "held-out development population (EXP-045 trial)",
+                      "boards": len(rows), "clients": sorted({row["client"] for row in rows}),
+                      "reproduction_sha256_prefix": "ae42ef2087cdd01f"}
+    else:
+        import fullparse_certified as certified
+        from m2_curriculum import replay_case, sample_for
+
+        summary, recipes = certified.recipes_for(certified.SOURCE_RUN)
+        source_capacity = summary["config"].get("component_capacity", 0)
+        curriculum = summary.get("curriculum", "stream-v1")
+        max_side = summary.get("max_side", 512)
+        stored = len(certified.ledger_recipes(certified.SOURCE_RUN))
+        rows, cases = [], []
+        for index, recipe in enumerate(recipes):
+            if index < stored:
+                case = replay_case(recipe, split="training", curriculum=curriculum,
+                                   component_capacity=source_capacity, max_side=max_side)
+                if json.loads(json.dumps(case.record)) != recipe:
+                    raise SystemExit("replayed recipe does not close on the stored recipe")
+            else:
+                case = sample_for(recipe["group_index"], recipe["view"], "training", recipe["base_seed"],
+                                  curriculum=curriculum, component_capacity=source_capacity,
+                                  max_side=max_side)
+                recipe = json.loads(json.dumps(case.record))
+            if recipe["sample_id"] not in certified.NONEMPTY:
+                continue
+            rows.append({"name": recipe["sample_id"], "client": case.record.get("client", "")})
+            cases.append(case)
+        population = {"label": "EXP-068/069 fixed anchored population (replayed scenes)",
+                      "boards": len(rows), "clients": sorted({row["client"] for row in rows}),
+                      "replay": {"source_run": "runs/m3-occscale-lever-r1",
+                                 "ledger": "runs/m3-occscale-lever-r1/training-probe.jsonl",
+                                 "widening": "probe_population.training_extension_specs(base_seed, 3, 12)",
+                                 "reconstruction": "m2_curriculum.replay_case / sample_for",
+                                 "registration_pin": "runs/m3-occscale-registration-r2/result.json"}}
 
     boards, margins, truths = [], [], []
     checks = {"token_rank": True, "token_width": True, "token_classes": True,
@@ -333,9 +370,14 @@ def main(argv=None):
         "scope_commit": RULE_SCOPE_COMMIT,
         "trial": TRIAL,
         "checkpoint": args.run,
-        "population": {"boards": len(boards), "cells": known_cells,
-                       "clients": sorted({entry["client"] for entry in boards}),
-                       "reproduction_sha256_prefix": "ae42ef2087cdd01f"},
+        "population": {**population, "boards": len(boards), "cells": known_cells,
+                       "clients": sorted({entry["client"] for entry in boards})},
+        "provenance": {"board": "exact DP over the checkpoint's occupancy logits under the support "
+                                "invariant (FULLPARSE_RULE scope note 9)",
+                       "queue": "component-head read: queue_tokens argmax over capacity+1 classes, "
+                                "whole observed visible queue (scope note 2/1)",
+                       "hold": "component-head read: hold_piece argmax over 7 classes",
+                       "all_three": "conjunction of the board decode and the two component-head reads"},
         "decoder": {"name": "exact maximum of sum(margin) over supported boards",
                     "method": "broken-profile DP over the 10x20 board, admissible-bound pruning",
                     "support_rule": "every 4-connected occupied component contains a row-0 cell",
