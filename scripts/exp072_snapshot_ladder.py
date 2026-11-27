@@ -312,15 +312,17 @@ def level_clients(arm, step, name=None):
     return None
 
 
+def peak_row(rows):
+    """The development-selected checkpoint: highest committed accuracy, ties earlier."""
+    scored = [row for row in rows if row["dev_accuracy"] is not None]
+    if not scored:
+        return None
+    return max(scored, key=lambda row: (row["dev_accuracy"], -row["step"]))
+
+
 def level_dev(rows, key):
-    if key == "step":
-        peak = select(rows, "dev_accuracy")
-        return None if peak is None else peak["step"]
-    if key == "dev_accuracy":
-        peak = select(rows, "dev_accuracy")
-        return None if peak is None else peak["dev_accuracy"]
-    peak = select(rows, "dev_accuracy")
-    return None if peak is None else peak["f1"]
+    top = peak_row(rows)
+    return None if top is None else top[key]
 
 
 def predictions(ladder, decision):
