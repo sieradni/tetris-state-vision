@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "d2bd26a3bc8c2847cf6984a32c15d07ec8f8ee8e4ea8c97a98980a4ad63e6c9f",
+  "live": "8a4711178ddac081a96ee4a17874ebd57bb568c5dbac009eea7e96dea83615f7",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "V-265: the archive catalogue covers every script in source_snapshot.SCRIPTS, so the v3 final-capture resize fix (V-262) and the v4-native capture path (V-261) both moved it. The EXP-046 head read (scripts/reader_head_read.py), its aggregate (scripts/exp046_aggregate.py) and the fit-wall field in scripts/reader_trial_read.py moved it again. None is on the appearance read's path; every instrument recomputes the same digest and closed cards keep the digest they ran under. A future move of live beyond this value fails these tests until a human records why."
+  "reason": "V-265: the archive catalogue covers every script in source_snapshot.SCRIPTS, so the v3 final-capture resize fix (V-262) and the v4-native capture path (V-261) both moved it. The EXP-046 head read (scripts/reader_head_read.py), its aggregate (scripts/exp046_aggregate.py) and the fit-wall field in scripts/reader_trial_read.py moved it again. EXP-078 (2026-11-27) then moved it from d2bd26a3 by a declared read-path change: src/tetris_vision/model.py gained the default-off cell_evidence head (a five-by-five patch buffer and the wider occupancy head) and src/tetris_vision/losses.py gained require_cell_evidence, with scripts/train_m2_stream.py carrying only its flag, refusal, config and admission pass-throughs. Nothing on the appearance read's path changed: EXP-078's own control read reproduces 0.756720 at the stage lattice and 0.797222 at the granted one to the digit, and every closed card keeps the digest it ran under. A future move of live beyond this value fails these tests until a human records why."
 }

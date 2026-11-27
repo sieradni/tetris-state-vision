@@ -31,7 +31,11 @@ EXP-078's chain is clean: `runs/exp078-profile-r4-job.json` (`69.2` s), `runs/ex
 - **Unsupervised adaptation**: not worth building now - the deficit survives the granted lattice and
   adaptation can only move confidence and the operating point.
 - **Documents**: EXP-078 card and result, `docs/EXP078_CELL_EVIDENCE.md`, DIRECTION addendum
-  thirty-three, this checkpoint. No corpus, digest, population or floating-cell prior was touched.
+  thirty-three, this checkpoint. No corpus, population or floating-cell prior was touched; the
+  catalogue allowance records the one digest move this card's declared change caused.
+- **Full suite at this head**: the receipt below is the gate and carries its own status, count and
+  elapsed time; the numbers are read there rather than restated before the run.
+  **Gate receipt:** `runs/exp078-suite-r2-job.json`
 
 **Checkpoint 2026-11-27 - the read is global, not per-cell; the wall is per-cell evidence, and column contiguity is a false prior.**
 
@@ -359,7 +363,10 @@ receipts below, after the instrument, its card, the defect entries, the narrativ
   since; the aggregate generator was re-pointed after it)
 - **Full suite:** `3,195` tests `OK` (`269.956` s test clock, `273.442` s job) at this head, which
   holds the aggregate.
-  **Gate receipt:** `runs/exp055-suite-r8-job.json`
+  Receipt, historical and no longer a live gate: `runs/exp055-suite-r8-job.json`. It proves the
+  EXP-055 head only; `src/` and `scripts/` have moved since (EXP-072 to EXP-078), so the standing
+  full-suite gate for the live tree is the EXP-078 checkpoint's receipt, and this one is retained as
+  the record of what ran then rather than as a claim about now.
 
 **Checkpoint 2026-11-25 - EXP-052 and EXP-053: both deferred audits are measured, and the incumbent's price is `72.4x`.**
 
