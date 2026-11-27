@@ -107,14 +107,21 @@ runs/fullparse/certified.json`; the card `docs/fullparse-read-r1.json` carries `
 `cell_pin` and `hand_check`. The earlier "missing artifact" note is retired: the ledger plus
 `training_extension_specs` supplies the `group_index` the registration did not store.
 
-## Constraint-decoded board (scope note 9, held-out only)
+## Constraint-decoded board (scope notes 9 and 10)
 
 The board was re-scored from the same committed margins under the corpus support invariant with an
-exact DP over supported boards (`docs/EXP082_EXACT_DECODE.md`, head `ccedb99`): the decode is proven to
-return valid complete states (`15/15` ground-truth boards supported, `15/15` zero-noise boards
-reproduced, `13/13` single-cell corruptions repaired to a valid board), and it still reads **`0/15`**
-exact boards at `0.885000` per-cell accuracy, with queue `0/12` (3 unscored), hold `0/15` and all-three
-`0/12`. The certified population is not re-decoded in that arm and keeps the numbers above.
+exact DP over supported boards (`docs/EXP082_EXACT_DECODE.md`, head `ceb3405`). On the `15` held-out
+boards the decode is proven to return valid complete states (`15/15` truth boards supported, `15/15`
+zero-noise boards reproduced, `13/13` corruptions repaired) and still reads **`0/15`** exact boards at
+`0.885000` per-cell, with queue `0/12` (3 unscored), hold `0/15` and all-three `0/12`.
+
+The `28`-board certified population is **not** decodable under that constraint: its truth boards are
+sparse probes (0-53 occupied cells), `27` of `28` place material above empty cells (`314` floating
+cells), and the pre-registered gates therefore report `truth_supported 1/28` and
+`zero_noise_truth_reproduced 1/28` - `status: void`, `verdict: instrument-failure`, no certified decode
+rate. What the same run measures on certified is the component-head half, which reproduces the
+carried-over read exactly: board `0/28` (`0.0`-crossing, carried over), queue `0/25` (`3` not scored),
+hold `1/25`, all-three `0/22` (`6` not scored). Queue and hold are head reads, never decoder outputs.
 
 ## Held-out numbers reproduce unchanged
 

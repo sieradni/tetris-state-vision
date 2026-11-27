@@ -1,101 +1,129 @@
 # EXP-082 - the constraint-decoded board: exact, valid, and still `0/15`
 
-**Verdict: `no-go`.** An exact maximum-likelihood decode under the corpus support invariant - every
-4-connected component of occupied cells reaches the floor, holes allowed, no column prefix - produces
-**`0` exact boards on the `15` held-out boards**, `0` visible queues, `0` holds and `0` all-three, at
+**Verdict: `no-go` on held-out, `instrument-failure` on certified.** An exact maximum-likelihood decode
+under the corpus support invariant - every 4-connected component of occupied cells reaches the floor,
+holes allowed, no column prefix - produces **`0` exact boards on the `15` held-out boards** at
 `0.885000` per-cell accuracy against the committed crossing's `0.882667`. The constraint set is proven
-to decode known-good boards to valid complete states, so this is a property of the read, not of the
-solver. Run at clean head `ccedb99`; scope note `0648b3d` fixed the decoder, its validity checks and
-this go rule before any number existed.
+to decode known-good held-out boards to valid complete states, so that zero is a property of the read.
+On the certified population the same gates fail: `27` of its `28` truth boards are not supported at all
+(`314` floating cells), because those scenes are sparse probe boards rather than play-reachable stacks,
+so the arm is void there by its own pre-registered rule. Run at clean head `ceb3405`; scope notes
+`0648b3d` and `e5f85ca` fixed the decoders, gates, provenance labels and go rules before any value.
 
-## 1. What was decoded
+## 1. What was decoded, and what each column is
 
-The committed `runs/exp044-d240-fit/checkpoint` was read on the same `15` held-out development boards
-(`3` clients, `2,986` known cells) and the same deterministic stage lattice as the `0.882667` read, and
-its per-cell occupancy logits were decoded three ways:
-
-| arm | rule | per-cell accuracy | exact boards |
-|---|---|---|---|
-| **identity** (control) | `margin >= 0`, unchanged | `0.882667` | `0` / `15` |
-| **descent** | EXP-049's committed support descent | `0.886000` | `0` / `15` |
-| **exact** | maximum of `sum(margin)` over supported boards, by DP | `0.885000` | `0` / `15` |
-
-For reference, the two committed per-cell baselines are `0.856333` (arm A, the deterministic ink read)
-and `0.882667` (arm B, the learned reader); the identity arm below reproduces the latter and `0/15`
-exactly, so the population, lattice and
-labels are the ones behind `ae42ef2087cdd01f...`. The exact decoder is a broken-profile dynamic program
-over the `10x20` board: the state is the canonical partition of the frontier into components with a
-sign carrying "contains a row-0 cell", a component may not close before it is grounded, and pruning uses
-only the admissible bound `score + remaining positive weights >= descent score`. Its optimum is
-therefore the true maximum over supported occupancy boards, not a descent.
-
-## 2. The instrument is proven before it is believed
-
-| check | required | measured |
+| column | production | population |
 |---|---|---|
-| ground-truth boards satisfy the invariant | `15` / `15` | **`15` / `15`** |
-| margins fixed at `+12`/`-12` around the truth decode back to the truth | `15` / `15` | **`15` / `15`** |
-| one-cell truth corruption decodes to a valid board different from the corruption | all | **`13` / `13`** (two boards have no single removal that breaks support) |
-| decoded boards are supported | `15` / `15` | **`15` / `15`** |
-| queue/hold plumbing (rank, width, classes, shapes) | all | all `true` |
+| **board** | **exact DP** over the checkpoint's own occupancy logits, maximising `sum(margin)` over boards whose occupied components all reach row 0 | held-out: measured. certified: **void** (gate failed); the certified board figure quoted here is the pre-existing `0.0`-crossing read, carried over and reproduced exactly by this run's identity arm |
+| **queue** | **component-head read**: `queue_tokens` argmax over `capacity+1` classes, compared on the whole observed visible queue | held-out and certified: measured in this run |
+| **hold** | **component-head read**: `hold_piece` argmax over `7` classes | held-out and certified: measured in this run |
+| **all three** | conjunction of the board decode and the two component-head reads | as above |
 
-The `13` corruption repairs are the non-triviality test: a decoder that echoed its input or emitted no
-valid board would fail here, which is exactly how EXP-035's column-prefix constraint set died. `1` of
-the `13` also restores the truth cell; the other `12` repair the board a different valid way, which is
-allowed - the check is validity, not label agreement.
+The DP consumes occupancy margins only: it **cannot condition on queue or hold**, so those two columns
+are never decoder outputs and are labelled as head reads throughout. Their plumbing checks (rank `3`,
+width `capacity+1`, `8` classes, `(1,7)` and `(1,)` shapes) pass in both runs.
 
-## 3. Why the exact decode is `0` as well
+The exact decoder is a broken-profile dynamic program over the `10x20` board: state = canonical frontier
+partition with a sign carrying "contains a row-0 cell", a component may not close before it is grounded,
+pruning only by the admissible bound `score + remaining positives >= descent score`. Its optimum is the
+true maximum over supported occupancy boards, not a descent.
 
-The support invariant almost never binds on this reader's errors. Across the whole population the exact
-optimum sits only `0.352212` above the committed descent's score, and the decoded board differs from the
-identity board by `9` cells in total. The reader's error is interior boundary noise - a cell or two off
-at stack edges - not floating junk that a support decoder can remove:
+## 2. Held-out: measured, valid, `0/15`
 
-- the decoded board misses between `9` and `43` cells on every one of the `15` boards, so the error is
-  spread over the whole population rather than concentrated on a few repairable boards;
-- the release gate needs `0.087%` per-cell error with this structure (EXP-049's measured crossing
+| arm | per-cell accuracy | exact boards |
+|---|---|---|
+| identity (control) | `0.882667` | `0` / `15` |
+| EXP-049 descent | `0.886000` | `0` / `15` |
+| **exact DP** | **`0.885000`** | **`0` / `15`** |
+
+| gate | required | measured |
+|---|---|---|
+| ground-truth boards supported | `15` / `15` | **`15` / `15`** |
+| `±12` margins around the truth decode back to the truth | `15` / `15` | **`15` / `15`** |
+| single-cell corruption → valid board differing from the corruption | all | **`13` / `13`** (`1` also restores the truth) |
+| decoded boards supported | `15` / `15` | **`15` / `15`** |
+| queue/hold plumbing | all | all `true` |
+
+The identity arm reproduces the committed `0.882667` and `0/15` exactly. The two committed per-cell
+baselines are `0.856333` (arm A, deterministic ink) and `0.882667` (arm B, learned).
+
+Components on held-out: board `0/15`, queue `0/12` (`3` unscored), hold `0/15`, all three `0/12`.
+
+## 3. Certified: the gate fails before a rate exists
+
+The `28` boards are the same replayed scenes behind the certified read
+(`runs/m3-occscale-lever-r1/training-probe.jsonl` plus
+`probe_population.training_extension_specs(base_seed, 3, 12)`, rebuilt by `m2_curriculum.replay_case` /
+`sample_for`, selected by the registration's own `occupied`/`known`).
+
+| gate | required | measured |
+|---|---|---|
+| ground-truth boards supported | `28` / `28` | **`1` / `28`** - `27` boards carry `314` floating cells |
+| `±12` margins around the truth decode back to the truth | `28` / `28` | **`1` / `28`** (only the one supported board) |
+| single-cell corruption → valid and different | all tested | `22` / `22` valid and different |
+| decoded boards supported | `28` / `28` | `28` / `28` |
+| queue/hold plumbing | all | all `true` |
+
+`failed_gates: ["truth_supported", "zero_noise_truth_reproduced"]`, `status: void`,
+`verdict: instrument-failure`. The cause is the population, not the solver: these certified scenes are
+probe boards with `0`-`53` occupied cells, and `27` of them place material above empty cells, so no
+sample of the corpus's play invariant exists to decode against. A constraint decode of these boards is
+undefined; the arm reports the failure instead of a number.
+
+What the same run does measure on certified is the component-head half, and it reproduces the
+carried-over read exactly:
+
+| certified column | source | exact | scored | not scored | rate |
+|---|---|---|---|---|---|
+| board | **carried over** - pre-existing `0.0`-crossing read, reproduced by this run's identity arm | `0` | `28` | `0` | `0.000000` |
+| queue | component-head read, this run | `0` | `25` | `3` | `0.000000` |
+| hold | component-head read, this run | `1` | `25` | `3` | `0.040000` |
+| all three | conjunction, this run | `0` | `22` | `6` | `0.000000` |
+
+The identity arm's per-cell accuracy on certified is `0.853571` (descent `0.858214`, exact DP
+`0.859643`); the DP figures are **diagnostic only** - `void`, outside the constraint's domain, and never
+a certified board result.
+
+## 4. Why the exact decode is `0` on held-out
+
+The support invariant almost never binds on this reader's errors. Across the held-out population the
+exact optimum sits only `0.352212` above the committed descent's score and changes `9` cells in total.
+The reader misses between `9` and `43` cells on every one of the `15` boards, so the error is interior
+boundary noise rather than floating junk:
+
+- the release gate needs `0.087%` per-cell error with this structure (EXP-049's crossing
   `0.000870657`); this read is `0.115`, about `132x` above it;
 - at `0.115` per-cell error the exact-board product is about `2.6e-11` per board, so `0` of `15` is the
   expected outcome, not a near miss.
 
-So the constraint route is real but far too small a lever here: it changes a handful of cells and cannot
-move a tail event whose input error is two orders of magnitude above the gate.
-
-## 4. Components
-
-| component | exact | scored | not scored | rate |
-|---|---|---|---|---|
-| exact board (all arms) | `0` | `15` | `0` | `0.000000` |
-| visible queue tokens | `0` | `12` | `3` | `0.000000` |
-| hold slot | `0` | `15` | `0` | `0.000000` |
-| all three exact | `0` | `12` | `3` | `0.000000` |
-
-The `3` unscored queue boards carry no observed queue token, exactly as in `docs/FULLPARSE_RESULT.md`.
-Certified population, for comparison, is the pre-existing crossing read, **not re-decoded in this pass**:
-board `0/28`, queue `0/25` (`3` not scored), hold `1/25` (`0.040000`), all-three `0/22` (`6` not
-scored) - `docs/fullparse-read-r1.json`. The exact-decode arm is held-out only and makes no certified
-claim.
-
 ## 5. What this settles
 
 - **The failure is upstream of decoding.** A provably exact, provably valid decoder under the real
-  generator constraint set does not buy one exact board at `88.5%` per-cell accuracy. The wall is the
-  per-cell read, as `EXACTNESS_ARITHMETIC` section 4 said; this is now measured on the committed
-  margins rather than simulated ones.
-- **The constraint is not the unlocked lever.** Its whole effect is `9` cells and `0.352212` of
-  objective across `15` boards.
-- **No threshold, checkpoint, corpus, label or scoring definition moved**; no training; nothing pushed.
+  generator constraint set does not buy one exact board at `88.5%` per-cell accuracy.
+- **The certified population cannot carry a constraint claim.** Its boards are probes, not play-reachable
+  stacks; the support gate fails `27` of `28`. This is a fact about the population that the certified
+  read never surfaced, and it is why the certified board column stays carried over.
+- **Queue and hold are not decode results.** They are component-head reads, measured here on both
+  populations, and on certified they reproduce the carried-over `0/25`, `1/25`, `0/22` exactly - so the
+  carried-over values are verified, not assumed.
+- No threshold, checkpoint, corpus, label or scoring definition moved; no training; nothing pushed.
 
 ## 6. Rerun
 
 ```
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 3072 --wall-seconds 900 --work-items 15 \
-  --receipt runs/exact-decode-job-r8.json -- ".venv\\Scripts\\python.exe" \
-  scripts/exact_decode.py --output runs/exact-decode/read-r8.json
+  --receipt runs/exact-decode-job-r12.json -- ".venv\\Scripts\\python.exe" \
+  scripts/exact_decode.py --population held_out --output runs/exact-decode/read-r12.json
+
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 3072 --wall-seconds 1200 --work-items 28 \
+  --receipt runs/exact-decode-job-r13.json -- ".venv\\Scripts\\python.exe" \
+  scripts/exact_decode.py --population certified --output runs/exact-decode/certified-r2.json
 ```
 
-Receipts: `runs/exact-decode-job-r8.json` (`passed`, exit `0`, `13.5` s, peak `529,743,872` B,
-`git_dirty: false`, head `ccedb99`), `runs/exact-decode/read-r8.json`
-(`sha256 93331f3b41444763...`). A second execution under the same command produced
-`runs/exact-decode/read-r9.json` **byte-identically** (`sha256` equal). `runs/` is gitignored; the
-figures above are the report's own.
+Receipts (both `passed`, exit `0`, `git_dirty: false`, head `ceb3405`):
+`runs/exact-decode-job-r12.json` (`13.3` s, peak `541,925,376` B) and `runs/exact-decode-job-r13.json`
+(`200.9` s, peak `1,060,200,448` B). Artifacts: `runs/exact-decode/read-r12.json`
+(`sha256 4b4075d14b23684d...`) and `runs/exact-decode/certified-r2.json`
+(`sha256 8841fd5380df56fe...`). Earlier `read-r8.json` carries the same measured held-out numbers with a
+smaller schema (no provenance or gate-failure fields); `runs/` is gitignored and the figures above are
+this report's own.
