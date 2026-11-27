@@ -74,3 +74,14 @@ as zero and never as an estimate. The missing artifacts are named in the card:
 `docs/evidence/`-committed case reconstructions (or the pixels plus states) for
 `runs/m3-occscale-registration-r2/result.json`'s `36` cases, carrying `group_index`, `view`, `split`,
 `space` and seed per `sample_id`. No threshold, denominator or scoring definition above changes.
+
+## 8. Certified population: scenes replayed from committed recipes (2026-11-27, before any certified value)
+
+The 28 boards are reconstructed, not guessed. `runs/m3-occscale-lever-r1/training-probe.jsonl`
+carries the source run's recorded recipes, and `probe_population.training_extension_specs(base_seed,
+3, 12)` widens them to the twelve ancestry groups - the same widening the registration instrument
+applied. `m2_curriculum.replay_case` rebuilds each scene from its stored recipe, and
+`m2_curriculum.sample_for` rebuilds the widened ones; every replayed recipe must equal its stored
+recipe bit for bit or the run aborts. The 28 non-empty boards are identified from the registration's
+own committed `occupied`/`known` cells, which remain a verification pin, never a scoring route.
+Scoring is section 1-4 unchanged: same instrument, same stage lattice, same `0.0` crossing.
