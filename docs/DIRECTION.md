@@ -1361,3 +1361,79 @@ read, no threshold or checkpoint subset. The wall is untouched at `26.417x`, the
 granted-frame read is untouched, the granted-frame dependency is unchanged, and no release or held-out
 claim is made. The refusal also does not license a claim that the reader is finished: it says what
 cannot be bought from this baseline, which is the same thing the wall says.
+
+## Addendum thirty-two - the read is not per-cell; the wall is what a cell's own evidence buys (2026-11-27)
+
+The owner asked three questions this record has answered only in pieces: whether the architecture reads each
+cell in isolation, what unsupervised adaptation would actually adjust and against which metric, and whether
+floating cells - a godspin overhang, a row mid-clear - falsify a structural prior the programme has leaned on.
+No card is opened and no run is admitted by this note. It records what committed evidence already says, so the
+next card cannot re-propose a refused mechanism under a new name.
+
+**The architecture is not per-cell, and the arm that made it so was already measured.** Every cell latent
+passes through six `AxialDecoder` blocks, and each block attends over its own row (ten cells), over its own
+column (twenty-six rows), and over the encoder's pooled image tokens, with a feed-forward layer after each
+(`src/tetris_vision/model.py`). The occupancy head is `Linear(240, 1)` applied pointwise to that latent, which
+is not the same thing as reading a cell alone: by the time the head sees a cell, its latent has already
+summarised the row it sits in, the column it sits in and the whole frame. The explicit version of the same idea
+was then built and measured - EXP-077's `--occupancy-column 1` adds the mean decoder feature strictly below and
+above each cell plus two span fractions - and it is worse at every lattice, `0.744620` against `0.756720`. The
+form of that summary is why: a mean over "below" says the column holds material, not which row is filled, and
+the row is exactly what averaging removes. More context for a latent that already attends globally is not more
+information; it is more capacity spent on an aggregate.
+
+**What limits the read is per-cell evidence, and the numbers are already on one ladder.** The pixels support
+`0.974763` F1 at `0.54%` per-cell error from thirty deterministic colour statistics read at the true lattice
+(M48). The standing head's best possible readout at a label-chosen threshold is `0.862637`, at `5%` per-cell
+error (EXP-040). The v4-native checkpoint reads `0.756720` at the stage lattice, and at the **granted** lattice
+`0.797222` with `11.7667%` per-cell error - about `24` of `200` cells wrong per board against `~1` for the
+thirty statistics on the same truth. Two conclusions follow, and neither is about isolation. First, the frame
+is not the tail at this read: granting the true lattice buys `+0.04` F1 at the *same* per-cell error. Second,
+the distance from `0.797222` to `0.974763` is what the latent costs against the pixels it was computed from -
+same cell, same image, same boundary, `11.7%` against `0.54%`. A cell's occupancy is decided by the step inside
+that cell and at its boundary; the architecture's route to it is a pooled `240`-dimensional embedding, while
+the statistic that reaches `0.974763` is twenty-seven colour values plus three spreads taken at the cell. The
+`1.695`-cell stage displacement multiplies that, and the exact-board rule raises both factors to the two
+hundredth power, which is why this ladder runs from `1e-11` exact boards at the current read to `34%` at the
+information ceiling.
+
+**Unsupervised adaptation has no implementation here, and its metric would be confidence, not correctness.**
+Searching `src/tetris_vision` for any adaptation path returns nothing but `adapter.py`, the solver request
+contract. What exists is a deferred card (EXP-004) and candidate D of the direction review, plus one measured
+result that is *not* this mechanism: EXP-023 adapted on the held-out clients' appearance with their labels in
+the training stream and read `0.833458` against a `0.70` bar - supervised exposure, an upper bound, never a
+transfer claim. A TENT-style pass would freeze the reader and update only per-channel affine scale and bias on
+the normalisation layers (this model is GroupNorm, so the original batch-statistic recipe does not apply) plus
+the declared read-level scalars, minimising the per-cell Bernoulli entropy of the read on unlabelled frames,
+optionally with frame-to-frame consistency. That objective measures how confident the read is: it is minimised
+by making a wrong boundary sharper, it cannot see that a cell is wrong, and the quantity it would move is the
+operating point - the one thing the fifteen-arm block has already shown is not the wall. It cannot repair the
+`1.695`-cell displacement either, because a misregistered read is confidently wrong and entropy rewards the
+confidence. That is why its declared kill is a negative-transfer test (synthetic exact boards `-0.02`,
+consistency `+0.02`, ECE `+0.02`) rather than an accuracy claim, and why real captures would have to be spent
+on a lock/clear state-consistency test rather than on entropy.
+
+**Floating cells are the correct objection, and stronger than stated.** `stack_contiguous` (M15) asserts that
+a column is one run from the floor; EXP-035's column-prefix decoder asserts the same. A hole is exactly
+material above empty space, so ordinary play violates the prior constantly; a supported overhang violates it in
+one column without any component being unsupported; and a genuinely unsupported cell - the godspin-style case
+named here - violates it absolutely. The project already wrote this down: research section 3.3 states that
+arbitrary boards can contain floating blocks and that clears and garbage break tetromino partitioning,
+`stack_contiguous`'s own docstring declares the downward projection of material above empty space as its
+failure mode, and `NEXT_STEPS_ANALYSIS` section 1(c) records EXP-035 as a false constraint rather than a null
+mechanism. M15's gain (row error `7.819` to `1.255` rows) is therefore a measurement *of a population where the
+prior was nearly true* and must not be exported: the v4 gate certifies `0` floating cells in `29,120`, so a
+real frame carrying unsupported locked material is not an appearance shift but a state the reader has never
+been shown. Any structural prior admitted later has to be two-dimensional - support and reachability over the
+board, or a learned energy over states (MODEL_DESIGN S3) - and has to tolerate a cell that is momentarily
+unsupported during a clear.
+
+**What this changes.** The next card cannot be another column, context or aggregation arm, and it cannot be an
+entropy-adaptation arm scored on consistency alone. The two admissible paths are unchanged but sharper: if the
+`166` captures unblock, adaptation is a lock/clear state-consistency test with a negative-transfer kill; if the
+new predicted quantity is freed by the `60`-artifact pass, it should be per-cell boundary evidence or a
+state-space energy over boards, not another summary of the same latent.
+
+**What this does not license.** No mechanism from a question, no re-read of committed logs, no threshold or
+checkpoint subset. The wall of EXP-075 is untouched at `26.417x`, the certified `0/2,986` granted-frame read is
+untouched, the granted-frame dependency is unchanged, and no release, accuracy or held-out claim is made.

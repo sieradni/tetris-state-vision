@@ -1,4 +1,30 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-11-27 - the read is global, not per-cell; the wall is per-cell evidence, and column contiguity is a false prior.**
+
+Answering the owner's three questions from committed numbers, not a new run (DIRECTION addendum thirty-two; no
+card, no receipt, no code change).
+
+- **Architecture:** six `AxialDecoder` blocks give every cell latent row attention (`10`), column attention
+  (`26` rows) and cross-attention over the image tokens before the pointwise `Linear(240, 1)` head, so EXP-077's
+  explicit column tap was context added to a latent that already carried it, and read `0.744620` against
+  `0.756720` - worse at every lattice.
+- **Where the evidence goes:** granted lattice `0.797222` at `11.7667%` per-cell error against `0.974763` /
+  `0.54%` for thirty deterministic statistics at the true lattice (M48): same cell, same boundary, about `24`
+  wrong cells against `~1`. Stage and granted share the per-cell error, so the frame is not the tail at this
+  read; the latent is. That is the `1.695`-cell displacement's second multiplier, exponentiated by exactness.
+- **Adaptation:** no unsupervised path exists in `src/tetris_vision` (the only match is the solver
+  `adapter.py`). EXP-004 is deferred, and EXP-023's `0.833458` is supervised appearance exposure, not this
+  mechanism. A TENT-style pass would update GroupNorm affine scale/bias and the read-level scalars against
+  per-cell entropy - a confidence metric that sharpens a wrong boundary, rewards a confidently misregistered
+  read, and moves the operating point the fifteen-arm block already closed. Its kill stays negative transfer.
+- **Floating cells:** holes are ordinary, supported overhangs are legal, and unsupported cells (godspin,
+  mid-clear) are absolute counterexamples to `stack_contiguous` and EXP-035's column prefix. M15's
+  `7.819 -> 1.255` row error is a property of a population where the prior was nearly true; the v4 gate
+  certifies `0` floating cells in `29,120`, so the exception is outside the training distribution by
+  construction. Any later prior must be two-dimensional and tolerate transient non-support.
+- **Documents:** DIRECTION addendum thirty-two; this checkpoint. Contract suites re-run after the edits; no
+  corpus, model or digest change; commit locally only, no push.
+
 **Checkpoint 2026-11-26 - the ghost shadow is never rendered: the fourth mechanism is refused at its precondition, the read stays 3 errors / 26 exact, and the bound is restated as a corpus bound.**
 
 EXP-066's receipt (`runs/regime-ghost-r16-job.json`, `passed`, exit `0`, `19.955` s, peak
