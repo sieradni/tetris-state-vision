@@ -7,7 +7,7 @@ holes allowed, no column prefix - produces **`0` exact boards on the `15` held-o
 to decode known-good held-out boards to valid complete states, so that zero is a property of the read.
 On the certified population the same gates fail: `27` of its `28` truth boards are not supported at all
 (`314` floating cells), because those scenes are sparse probe boards rather than play-reachable stacks,
-so the arm is void there by its own pre-registered rule. Run at clean head `ceb3405`; scope notes
+so the arm is void there by its own pre-registered rule. Run at clean head `82894a1`; scope notes
 `0648b3d` and `e5f85ca` fixed the decoders, gates, provenance labels and go rules before any value.
 
 ## 1. What was decoded, and what each column is
@@ -134,10 +134,10 @@ being left behind; the only later change is the prose below.
 
 | receipt | artifact | head | diff against final HEAD |
 |---|---|---|---|
-| `runs/exact-decode-job-r14.json` (`passed`, `13.4` s) | `runs/exact-decode/read-r14.json`, `sha256 4b4075d14b23684d...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
-| `runs/exact-decode-job-r16.json` (`passed`, `201.2` s) | `runs/exact-decode/certified-r3.json`, `sha256 8841fd5380df56fe...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
-| `runs/exp082-audit-job-r3.json` (`passed`, `6.0` s) | `runs/exp082-audit/audit-r3.json`, `sha256 84a619235251e00c...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
-| `runs/exp082-suite-r16-job.json` (`passed`, `3,214` tests `OK`, `520.2` s) | full suite | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
+| `runs/exact-decode-job-r14.json` (`passed`, `38.6` s) | `runs/exact-decode/read-r14.json`, `sha256 4b4075d14b23684d...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
+| `runs/exact-decode-job-r16.json` (`passed`, `325.3` s) | `runs/exact-decode/certified-r3.json`, `sha256 8841fd5380df56fe...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
+| `runs/exp082-audit-job-r3.json` (`passed`, `5.4` s) | `runs/exp082-audit/audit-r3.json`, `sha256 84a619235251e00c...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
+| `runs/exp082-suite-r16-job.json` (`passed`, `3,214` tests `OK`, `525.1` s) | full suite | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
 
 The two decode runs were repeated at `82894a1` even though `scripts/exact_decode.py` had not changed
 since `ceb3405`: the file-level diff between that earlier head and this one includes
