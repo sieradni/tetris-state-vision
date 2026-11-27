@@ -84,6 +84,22 @@ The identity arm's per-cell accuracy on certified is `0.853571` (descent `0.8582
 `0.859643`); the DP figures are **diagnostic only** - `void`, outside the constraint's domain, and never
 a certified board result.
 
+### 3a. The certified failure is the population, checked off the registration
+
+`scripts/exp082_audit.py` (`runs/exp082-audit/audit-r2.json`, head `d078c24`) never calls this arm or
+its population switch. It reads the registration's committed `occupied` cells and walks 4-adjacency
+from row 0: **`27` of the `28` non-empty boards carry `314` cells that cannot reach the floor** - the
+same board names and total the arm reports (`names_equal: true`, `registration_unreachable_cells 314`,
+`report_unreachable_cells 314`). One rejected board, `training-20261030-v0`, has exactly two occupied
+cells, at `(row 1, col 6)` and `(row 2, col 4)`, with row 0 empty; no play can leave that behind. On
+held-out the gate predicate and the same independent walk agree on `15/15` boards and both report
+supported, so the gate path is correct where it passes.
+
+The audit also records a helper defect it found rather than hiding it: `corpus_validity.support_stats`
+accepts a component when any of its cells has material directly below inside the same component, so a
+floating vertical stack counts as grounded; on these boards it accepts `4` the rule rejects, reporting
+`23` instead of `27` (V-311, OPEN). The arm and the audit use floor reachability, not that helper.
+
 ## 4. Why the exact decode is `0` on held-out
 
 The support invariant almost never binds on this reader's errors. Across the held-out population the
@@ -120,7 +136,14 @@ boundary noise rather than floating junk:
   scripts/exact_decode.py --population certified --output runs/exact-decode/certified-r2.json
 ```
 
-Receipts (both `passed`, exit `0`, `git_dirty: false`, head `ceb3405`):
+Audit:
+
+```
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 2048 --wall-seconds 600 --work-items 15   --receipt runs/exp082-audit-job-r2.json -- ".venv\Scripts\python.exe"   scripts/exp082_audit.py --output runs/exp082-audit/audit-r2.json
+```
+
+Receipts (all `passed`, exit `0`, `git_dirty: false`, head `ceb3405` for the two decode runs and
+`d078c24` for the audit):
 `runs/exact-decode-job-r12.json` (`13.3` s, peak `541,925,376` B) and `runs/exact-decode-job-r13.json`
 (`200.9` s, peak `1,060,200,448` B). Artifacts: `runs/exact-decode/read-r12.json`
 (`sha256 4b4075d14b23684d...`) and `runs/exact-decode/certified-r2.json`

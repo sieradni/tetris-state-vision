@@ -16,6 +16,11 @@ whose occupied components all reach row 0 (holes allowed, no column prefix): exa
 - **Verdict.** `no-go`: at `11.5%` per-cell error the gate's `0.087%` structural requirement is `132x`
   away, and no constraint decode can close that. The wall is the per-cell read, measured on real
   margins rather than simulated ones (`docs/EXP082_EXACT_DECODE.md`).
+- **Audit.** `runs/exp082-audit/audit-r2.json` reads the registration's own cells and walks to row 0
+  independently: `27/28` boards and `314` cells are unreachable, the same names the arm rejects;
+  held-out agrees `15/15`. It also found `corpus_validity.support_stats` undercounts these boards
+  (`23`), because it accepts a floating stack whose upper cell has material below inside the same
+  component - recorded as V-311, OPEN.
 - **Certified.** The same arm on the `28` replayed scenes is an **instrument failure, not a result**:
   `27` of `28` truth boards place material above empty cells (`314` floating cells; these are probe
   boards of `1`-`53` occupied cells), so `truth_supported 1/28` and `zero_noise 1/28` - `status: void`,
@@ -111,7 +116,7 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp082-suite-r15-job.json` (earlier suite receipts are historical: the full-parse instruments landed after them)
+  **Gate receipt:** `runs/exp082-suite-r16-job.json` (earlier suite receipts are historical: the full-parse instruments landed after them)
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 

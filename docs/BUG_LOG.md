@@ -6418,3 +6418,27 @@ so the union cannot move between the two cards.
 **Named green run.** `runs/exp075-read-job.json` (`passed`, exit `0`).
 
 **Status.** CLOSED; `runs/exp074-read-job.json` is retained as the failed card's receipt.
+
+## V-311 - the corpus support helper accepts a floating stack as grounded (OPEN)
+
+**Symptom.** `corpus_validity.support_stats` reports a certified probe board with occupied cells at
+`(row 1, col 6)` and `(row 2, col 4)` as supported, although neither cell can reach row 0. On the
+`28`-board certified population the helper reports `23` unsupported boards where the documented rule -
+every 4-connected occupied component contains a row-0 cell - rejects `27`, a four-board undercount with
+`314` unreachable cells in total.
+
+**Root cause.** The component test is `any(r == 0 or (c, r - 1) in cells for c, r in component)`. The
+second clause is true whenever *any* cell of the component has another cell of the same component
+directly below it, so a vertical stack that rests on nothing passes. Grounding is a property of the
+component's path to the floor, not of a single vertical neighbour.
+
+**Detection class.** corpus-admission (the helper gates `corpus_audit` and the V-224 streamed check).
+
+**Instrument.** `scripts/exp082_audit.py` walks 4-adjacency from row 0 independently of the helper and
+of the exact-decode gate; `runs/exp082-audit/audit-r2.json` records the `27`/`23` disagreement, the
+four boards, and the held-out agreement (`15/15`) between that walk and `exp047_exactness_price.supported`.
+
+**Named green run.** `runs/exp082-audit-job-r2.json` (`passed`, exit `0`, `git_dirty: false`).
+
+**Status.** OPEN - the helper is not changed in this pass; the exact-decode arm and this audit use the
+floor-reachability rule. A fix needs its own green corpus audit before the entry can close.
