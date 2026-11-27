@@ -6838,3 +6838,92 @@ corpus, seed, lattice or threshold.*
   Retained non-evidence, all named in `docs/EXP079_TRUNK_FROZEN.md`: `runs/exp079-profile` (job
   identity), `-r2` (snapshot signature), `runs/exp079-fit` and `-profile-r3` (declared work-item
   shape).
+
+## EXP-083 - the pixel channel: is `0.54%` the ceiling, and how much frame error does it tolerate?
+
+*Entered 2026-11-27 before any EXP-083 receipt exists. Read-only: no training of the reader, no
+corpus, no label policy, no checkpoint. Three arms, three controls, one displacement sweep.*
+
+- Question: the whole programme rests on one sentence - "the task is not information-limited",
+  because thirty colour statistics reach `0.974763` F1 (`0.54%` per-cell error) at the true lattice
+  (M48). Two things about that sentence have never been measured. (1) `0.54%` is the accuracy of
+  thirty *crude* statistics on `28` training-mix boards; it is not an information-theoretic ceiling,
+  and EXP-049 showed that at `0.0871%` the release gate becomes reachable under support decoding. So
+  does more of the same raster carry less error than `0.54%`? (2) The frame the read needs is priced
+  in the record by a single M48 point (`2.48` cells takes `0.974763` to `0.037152`) and a `0.25`-cell
+  bar with no measured basis. How much lattice error does this channel actually tolerate, on the
+  population the claims are made on?
+- Hypothesis: per-cell error at a granted lattice is a property of the *statistic*, not of the
+  pixels. A statistic that samples a `7x7` grid of the cell's own interior, the step across each of
+  its four boundaries, its four neighbours and its pixel spread sees strictly more of the same raster
+  than a `3x3` mean, so if the channel is richer than `0.54%` this arm finds it; and if the errors are
+  boundary/anti-aliasing events rather than missing resolution, no amount of extra sampling moves
+  them, which is the honest form of "ceiling".
+- Population. **Fit**: the `v4b` *training* split, groups `0..63` x views `0/1/2` = `192` boards,
+  every known cell, seed `20261026`. **Deciding, primary**: EXP-045's `15` held-out boards (the same
+  population every committed read reports, so the numbers sit beside `0.856333` / `0.882667` /
+  `0.885000`). **Deciding, extended**: a declared census of the `v4b` *development* split, the first
+  `200` development groups x `3` views = `600` boards, `3` held-out clients, reported as its own block
+  and never pooled with the primary. No training board is a read board; no read board selects a
+  constant.
+- Admission: `docs/corpus-v4b-audit.json` reports `corpus-valid`; a `2`-board profile under the
+  declared ceiling; no source under `src/tetris_vision` changes, so no catalogue allowance moves.
+  The read-out is fitted on the training split only, at the **granted** lattice, and applied
+  unchanged to every held-out sampling - no parameter is fitted on a scanned board.
+- Mechanism: three declared per-cell statistics over the same raster and lattice.
+  **A30** is the committed instrument, `pixel_ceiling.cell_features` (3x3 interior sRGB means plus
+  per-channel interior spread, `30` values), reproduced byte-for-byte so the record's own read is in
+  the comparison rather than beside it. **A158** adds, per cell and in the cell's own `(a, b)` frame:
+  a `7x7` grid of interior sRGB means at `+-0.45` cell (`147`), the grey step across each of the four
+  cell boundaries (inner strip `0.75..1.00` against outer strip `1.00..1.25`, `4`), the grey mean of
+  each of the four neighbouring cells (`4`), and a `9x9` pixel spread (`3`). **A158-N** is the same
+  features through a declared `158 -> 64 -> 1` GELU network (`2,000` full-batch Adam steps, lr
+  `1e-3`, seed `20261026`) so a linear read-out is not mistaken for the statistic's limit. Two
+  estimators, one declared ridge (`1.0`, `40` IRLS iterations, standardisation clipped at `+-8`) -
+  `pixel_ceiling.logistic_fit`'s own, unchanged.
+- Information: A158 reads `128` more raster values per cell than A30 from the same patch; A158-N adds
+  no information and only tests whether the added values are used linearly.
+- Generalization: every score is on held-out clients; the fit population is the training split and
+  the deciding population the development split, by construction. A30 is the record's own statistic,
+  so an A158 gain is a gain against the instrument that defines the ceiling, not against a baseline
+  chosen here.
+- Decision rule, pre-registered on ONE number - the best arm's per-cell error at the granted lattice
+  on the `15`-board primary population, `e*`:
+  - **`gate-reachable`** if the support-decoded exact-board rate for that arm is `>= 0.95`;
+  - **`channel-expands`** if `e* <= 0.00486` (`0.54%` less a declared `10%`) and the decode is below
+    `0.95`: the pixels carry strictly more than the record credits, and the gap to the gate is now a
+    measured number rather than the `6.2x` extrapolation;
+  - **`ceiling-confirmed`** if `e* > 0.00486`: extra sampling of the same raster does not buy `10%`
+    of the error, so `0.54%` is earned as this channel's limit rather than assumed.
+  Reported beside the branches and never deciding: `A30`'s own error (the reproduction), the
+  stage-lattice error of every arm (the frame cost), and the support-decode rate of every arm.
+- Kill / controls, all numeric. **`instrument-invalid`** and no branch published if (a) the
+  within-group label-shuffled fit does not collapse to an error above `0.90` on the primary
+  population, (b) any arm is more accurate at the stage lattice than at the granted one, or (c) the
+  truth boards are not all supported under the decode invariant. No retuning of a statistic, ridge,
+  seed, step count or population after a number exists; a re-run gets a new card and names this one.
+- Frame sweep, declared before the run: on the `15`-board primary population and the winning arm,
+  the lattice origin is displaced by `d` cells along `+u` and along `+v`, `d` in
+  `{0, 0.25, 0.5, ..., 2.5}` (`11` displacements per axis, `d = 0` shared), and the read is reported
+  at each. The declared quantity is `d_90` - the largest `d` at which the per-cell error stays within
+  `10%` of its `d = 0` value - and `d_gate`, the largest `d` at which support decoding still holds the
+  `0.95` exact rate. This is the approved EXP-016 curve (`OWNER_DECISIONS.md` section 3, D2 "yes"),
+  run on the deciding population instead of the M3 training boards; the population difference is
+  declared rather than papered over, and no bar is changed by it.
+- Cheapest instrument: the features are deterministic and the fit is `192` boards; the whole
+  instrument is one script and one bounded job. The cheap decisive test was the A30 reproduction, and
+  it is inside the run rather than a separate card.
+- Cost: profile `~60` s; fit `~90` s (`192` boards, three arms, plus the shuffle control); primary
+  read `~60` s; the sweep `~60` s; the `600`-board census `~1,200` s. Declared envelope
+  `--memory-mib 3072 --wall-seconds 5400 --work-items 615`, one thread, CPU.
+- Disk: `<= 0.05` GiB retained - one report JSON per pass and no features and no weights (the
+  features are procedural from seeds, so they are never stored).
+- Expected outcome, written before the run so the result can falsify it: **`ceiling-confirmed`**, with
+  `e*` in `0.0050`-`0.0065` for A158 and A158-N, `A30` within `0.0010` of it, the stage-lattice error
+  `0.10`-`0.16`, and `0` exact boards for every arm. The declared reason: a `3x3` grid already resolves
+  the interior of a `23`-px cell at `~5` px, the inks are flat, and the residual errors are boundary
+  and anti-aliasing events rather than missing resolution - so the thirty statistics are near this
+  channel's limit and the record's sentence is right for the wrong reason. The frame prediction, in
+  the same spirit: `d_90` between `0.25` and `0.50` cells, i.e. the deterministic stage's `1.695`
+  cells on these clients is `3`-`7x` outside what the channel tolerates, which would make the frame
+  the binding term by measurement rather than by assumption.
