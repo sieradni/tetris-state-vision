@@ -1,4 +1,4 @@
-"""EXP-066: per-cell frame admission from the ghost shadow under the active piece.
+"""EXP-067: per-cell frame admission from the ghost shadow under the active piece.
 
 The three mechanisms already refused for the residual cells all read the cell's own patch. This
 instrument tests a genuinely new statistic: the column below the cell, where the corpus draws the
@@ -6,6 +6,12 @@ active piece's hard-drop ghost as a reduced-alpha tint of the piece's colour bey
 The statistics are `scripts/regime_ghost_shadow.py`'s eight column features, and the head is the
 same committed family (one linear 3-class softmax over `empty / locked / active`, ghost scored as
 empty, uniform weights, leave-one-ancestry-group out), so the new arm sits beside the old ones.
+
+EXP-066 ran this instrument with the column read *upward*: the board lattice is bottom-first
+(`v` points up the image), so its `row+1` profile and its `ghost_row > line` supply test both
+looked above the cell (V-301). This run reads the rows strictly below (`row-1 .. 0`) and counts a
+ghost at `ghost_row < line`, which is the side the corpus draws the ghost on: the active piece
+spawns at the top and its hard-drop ghost sits at the landing, below it.
 
 Every earlier number is gated before this arm's verdict: the r3/r4 fixed read (`3` / `26`), the
 EXP-064 ink control (`5` admitted, fixed `2`, exact `27`) and the EXP-065 layer arms
@@ -1010,12 +1016,13 @@ def main():
                 continue
             target = rows[index]["target"]
             column, line = target % 10, target//10
-            heights = sorted(ghost_row-line for ghost_column, ghost_row in ghost_cells[sample]
-                             if ghost_column == column and ghost_row > line)
+            heights = sorted(line-ghost_row for ghost_column, ghost_row in ghost_cells[sample]
+                             if ghost_column == column and ghost_row < line)
             record = ghost_records[index]
             supply_rows.append({
                 "sample_id": sample, "target": target, "column": column, "row": line,
                 "ghost_in_column_below": heights,
+                "ghost_board": bool(states[sample].ghost.status == "observed"),
                 "fall_distance": heights[0] if heights else None,
                 "own_ink": record["own_ink"], "paper_gap": record["paper_gap"],
                 "shadow_gap": record["shadow_gap"], "faint_ratio": record["faint_ratio"],
@@ -1039,6 +1046,18 @@ def main():
         name: separability([row["ghost_features"][name] for row in ghost_cell_rows],
                            [row["outcome"] for row in ghost_cell_rows])
         for name in FEATURES}
+    def recall_split(drawn):
+        """The ghost head's active recall on boards that do or do not draw a ghost."""
+        hits = total = 0
+        for index, row in enumerate(rows):
+            if row["class"] != "active":
+                continue
+            if (states[row["sample_id"]].ghost.status == "observed") != drawn:
+                continue
+            total += 1
+            hits += int(ghost_primary["prediction"][index] == 2)
+        return {"cells": total, "recall": (round(hits/total, 6) if total else None)}
+
     ghost_summary = {
         "rule": ("admit the granted-frame read for a cell iff its strict patch is background "
                  "(ink <= 0.15), its granted patch is filled (ink >= 0.35) and the held-out "
@@ -1060,8 +1079,8 @@ def main():
         "no_regress": ghost_no_regress, "accepted": ghost_accepted,
         "kill": not ghost_accepted,
         "prediction": {
-            "registered": {"fixed_errors": 2, "v1": 0, "v0": 0, "v2": 0, "v35": 2,
-                           "exact": 27, "no_regress": False},
+            "registered": {"fixed_errors": 2, "v1": 0, "v0": 0, "v2": 0, "v35": 1,
+                           "exact": 27, "no_regress": True},
             "measured": {"fixed_errors": ghost_block["errors"],
                          "v1": ghost_per_board["training-20261030-v1"],
                          "v0": ghost_per_board["training-20261030-v0"],
@@ -1074,7 +1093,7 @@ def main():
                         ("v1", ghost_per_board["training-20261030-v1"] == 0),
                         ("v0", ghost_per_board["training-20261030-v0"] == 0),
                         ("v2", ghost_per_board["training-20261030-v2"] == 0),
-                        ("v35", ghost_per_board["training-20261035-v2"] == 2),
+                        ("v35", ghost_per_board["training-20261035-v2"] == 1),
                         ("exact", ghost_block["exact"] == 27),
                         ("no_regress", ghost_no_regress))
                        if not hit]},
@@ -1084,7 +1103,14 @@ def main():
                    "with_ghost_below": len(with_fall),
                    "with_paper_below": sum(1 for row in supply_rows if row["pixel_paper_below"]),
                    "with_fall_and_paper": sum(1 for row in with_fall if row["pixel_paper_below"]),
+                   "boards_with_ghost": sum(1 for sample in order
+                                            if states[sample].ghost.status == "observed"),
+                   "boards_without_ghost": sum(1 for sample in order
+                                               if states[sample].ghost.status != "observed"),
+                   "active_cells_on_ghost_boards": sum(1 for row in supply_rows if row["ghost_board"]),
                    "cells": supply_rows},
+        "ghost_board_split": {"active_recall": {"with_ghost": recall_split(True),
+                                                "without_ghost": recall_split(False)}},
         "cells": ghost_cell_rows, "separability": ghost_features_table,
     }
     # --- the report ----------------------------------------------------------------------------

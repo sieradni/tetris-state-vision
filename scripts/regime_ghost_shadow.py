@@ -4,6 +4,8 @@ Every mechanism tried so far on the residual three cells reads the cell's own pa
 spread (EXP-063), its ink mass (EXP-064) or the thirty committed statistics around it
 (EXP-065). This module measures evidence those cannot express: the column *below* the cell,
 where the corpus draws the active piece's hard-drop ghost at reduced alpha over the paper.
+Rows are bottom-first: the board lattice's `v` points up the image, so the cell below a
+cell at row `r` is at `r-1`, and the floor is row `0`.
 The ghost is a tint of the piece's own colour and sits beyond a paper gap, which is a
 different signature from stack (ink immediately below, full strength) and from background
 (nothing below at all).
@@ -75,7 +77,11 @@ def extent_for(u, v):
 
 
 def column_profile(pixels, paper, scale, origin, u, v, column):
-    """Per-row patch means and their ink for one column, top row first."""
+    """Per-row patch means and their ink for one column, indexed by board row.
+
+    Row `0` is the floor, because the board lattice is bottom-first (`v` points up the
+    image and `row+1` is one row *higher* on the board).
+    """
     paper = np.asarray(paper, dtype=float)
     scale = max(float(scale), 1e-9)
     extent = extent_for(u, v)
@@ -95,7 +101,8 @@ def shadow_features(own_mean, own_ink, means, inks, row, paper):
     own_mean = np.asarray(own_mean, dtype=float)
     own_ink = float(own_ink)
     own_direction = _unit(own_mean-paper) if own_ink > EMPTY_INK_SHARE else np.zeros(3)
-    below = list(range(row+1, len(means)))
+    # Rows are bottom-first, so the cells strictly below this one are `row-1 .. 0`.
+    below = list(range(row-1, -1, -1))
     scores = []
     peak, peak_ink, peak_row = 0.0, 0.0, None
     for line in below:
@@ -105,7 +112,7 @@ def shadow_features(own_mean, own_ink, means, inks, row, paper):
         scores.append(score)
         if score > peak:
             peak, peak_ink, peak_row = score, ink, line
-    shadow_gap = (peak_row-row)/len(means) if peak_row is not None else 0.0
+    shadow_gap = (row-peak_row)/len(means) if peak_row is not None else 0.0
     faint_ratio = peak_ink/max(own_ink, 1e-9) if peak_row is not None else 0.0
     paper_gap = 0
     for line in below:
@@ -113,8 +120,8 @@ def shadow_features(own_mean, own_ink, means, inks, row, paper):
             paper_gap += 1
         else:
             break
-    offset = max(0, (peak_row-row-paper_gap)) if peak_row is not None else 0
-    under_ink = float(inks[row+1]) if row+1 < len(means) else 0.0
+    offset = max(0, (row-peak_row-paper_gap)) if peak_row is not None else 0
+    under_ink = float(inks[row-1]) if row > 0 else 0.0
     mass = float(sum(scores))/len(means) if below else 0.0
     return {
         "own_ink": round(own_ink, 6),

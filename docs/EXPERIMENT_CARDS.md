@@ -5584,3 +5584,65 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   Prediction miss: measured `3` / `2` / `1` / `26` / `true` against the registered
   `2` / `0` / `2` / `27` / `false`; `prediction.misses` names four entries. r15 is the
   retained instrument failure (V-300). Narrative `docs/EXP066_GHOST_SHADOW.md`.
+
+## EXP-067 - the same ghost shadow read toward the floor (the EXP-066 direction defect)
+
+- Mechanism. EXP-066's eight column statistics are computed on the wrong side of the cell.
+  `Lattice` in `src/tetris_vision/state.py` is bottom-first: the origin is the bottom-left
+  boundary and `v` points toward upper rows (`v = (0, -16)` on every training capture), so
+  the cell physically below a cell at row `r` is `r-1`, not `r+1`.
+  `scripts/regime_ghost_shadow.py` scanned `range(row+1, ...)` and its supply test compared
+  `ghost_row > line`; both walk up the board while the module's docstring, its feature names
+  and the EXP-066 card say below. The corpus spawns the active piece at the top of the well
+  and draws its hard-drop ghost at the landing: on `training-20261029-v0` the active cells
+  are rows `16`-`17` and the ghost cells rows `10`-`11`. The corrected statistic is the same
+  eight numbers read toward the floor (`row-1 .. 0`, `ghost_row < line`); no feature, arm,
+  gate or decision rule changes. V-301 records the defect and retains r16 unedited.
+- Information. No new feature and no new parameter: the same eight statistics, now a function
+  of the raster on the side the corpus draws the ghost. What changes is the evidence they can
+  see. For an active cell the rows below are paper and then a reduced-alpha tint of the
+  piece's own colour at the landing; for a locked cell they are stack (full-strength ink in
+  any hue) or the floor. EXP-066 measured the mirror image, where the neighbour above an
+  active cell is another active cell, which is why `under_ink` equalled `own_ink` and
+  `paper_gap` was `0.0` at every active cell it reported.
+- Generalization. The ghost is a client-appearance axis in `render_v4`
+  (`alpha`/`outline`/`dotted`/`shadow`/`none`), and only some boards draw it, so the receipt
+  splits the head's active recall by whether the board draws a ghost and reports the split as
+  a diagnostic. The features are colour distance from the board's own paper and a hue match,
+  both normalised by the board's own scale, and the held-out split is unchanged
+  (leave-one-ancestry-group out).
+- Population. r3/r4 unchanged: `28` boards, `2,986` anchored fixed cells (`35` active, `28`
+  ghost, `309` locked), `12` ancestry groups, training mix, so every number is a diagnostic
+  (DIRECTION section 7). The `35` anchored active cells remain the supply population.
+- Admission. `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay through
+  `scripts/run_bounded.py`; no checkpoint, corpus, image or model run. The r11 ink control
+  (`5` / `2` / `27`), the r14 layer arms (`4` / `4` / `25`, `3` / `3` / `26`, `board_both`
+  head `11` / `22`), the r4 fixed read (`3` / `26`) and the EXP-066 `ghost_only` control
+  (`5` / `8` / `22`) gate the arm before its verdict.
+- Kill. Retire the ghost channel if the admitted read's fixed errors are not strictly below
+  `3`, any of the `28` boards' fixed errors increase, or exact falls below `26`. **Accepted**
+  only if fixed `< 3`, `20261030-v1` at `0`, exact `>= 26`, no board regresses, head `<= 8`
+  and joint `>= 21/28` - unchanged from EXP-066 so the two receipts are directly comparable.
+- Cost. `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay; three head
+  fits of `12` folds each.
+- Disk. `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Prediction, registered before the run. (1) Supply: the corrected test finds a ghost below
+  `16` of the `35` anchored active cells - only cells on the nonempty boards whose client
+  draws a ghost can supply one - with `30` of `35` showing paper immediately below and `15`
+  showing both. (2) Read: the head reads the five disputed cells `locked` and admits `2` of
+  them (`-v1` `42`/`52`, whose below-profile is stack rather than paper), giving fixed
+  `3 -> 2`, exact `26 -> 27`, `-v1` `0`, `-v0` `0`, `-v2` `0`, v35 `1`, no regression,
+  **accepted**. (3) Separability: `under_ink` reaches `>= 0.947368` on the `19` differing
+  cells, above the `0.894737` ceiling the mirrored profile produced. Registered risk: the two
+  disputed boards draw no ghost (`20261030-v1` and `20261035-v2` both replay with
+  `ghost.status == "absent"`), so any admission on them would come from the stack-below
+  signature rather than the ghost; if that signature cannot separate locked from active - the
+  EXP-063/064 lesson - the head admits `0`, the read stays `3` / `26`, and the falsification
+  is the mirror's equal: the cue the correction supplies is not present where the read needs
+  it.
+- Separability. Per statistic, the gain and loss ranges and the best single-threshold
+  accuracy over the `19` differing cells, plus the supply counts, per-board ghost status and
+  the head's active recall split by whether the board draws a ghost.
+- Receipts. `runs/regime-ghost-r17-job.json`, report `runs/regime-ghost-r17.json`; narrative
+  `docs/EXP067_GHOST_DIRECTION.md`. r4, r11 and r14 remain the baselines; r16 is retained as
+  the mirrored-profile measurement and is not re-scored.
