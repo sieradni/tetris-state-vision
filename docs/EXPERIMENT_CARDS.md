@@ -6069,7 +6069,7 @@ criteria and the lattice line's raster-only criteria are closed (narrative
 
 - Mechanism. No new model and no training. The two EXP-044 fits (`runs/exp044-base-fit`, trunk
   `192`, the control; `runs/exp044-d240-fit`, trunk `240`, the lever; same seed, corpus and
-  `1,024`-step budget) retained all nine checkpoints at steps `0, 128, ..., 1,024`. Each snapshot's
+  `1,024`-step budget) retained every checkpoint from step `128` to `1,024`, eight each. Each snapshot's
   `tensors.pt` is verified against its own manifest digest and its model tensor signature, loaded
   into the model its fit's checkpoint config declares, and read at the stage lattice on the same
   `15` held-out boards with the same declared path EXP-044 used (`reader_convention_read.score_case`,
@@ -6083,9 +6083,10 @@ criteria and the lattice line's raster-only criteria are closed (narrative
 - Population: the same `15` held-out boards (`reader_trial_read.heldout_population`) across the
   three admitted development clients, `5` each, plus the `36`-case training mix only as the fits'
   own committed context. The deterministic fixed read is untouched.
-- Admission: `4,096` MiB, `<= 2,400` s, `--work-items 20`, `--threads 4` (declared; this card makes
-  no timing claim). The job runs, in order: the EXP-071 gate instrument
-  (`regime_ghost_audit.py`) once, then `18` checkpoint reads (`9` per arm).
+- Admission: `4,096` MiB, `<= 2,400` s, `--work-items 18`, `--threads 1` (the fits' own declared thread
+  count, so the final-step read reproduces EXP-044 exactly; this card makes no timing claim).
+  The job runs, in order: the EXP-071 gate instrument (`regime_ghost_audit.py`) once, then `16`
+  checkpoint reads (`8` per arm).
 - Gates. (i) The ghost-audit report must equal r28's block for block except `elapsed_seconds` -
   which carries r4 `3`/`26`, EXP-068 `1`/`27`, EXP-069 `0`/`28`, both EXP-070 strata at `0` with
   the `11`/`194` and `17`/`115` split, and EXP-071 refused with `recovered_mean` `1.911356`.
@@ -6097,9 +6098,9 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   reported as `unsettled-by-budget` only if `240` clears both at a checkpoint that is not the
   final step. Either way the card is refused unless the gates above hold, because a read whose
   instrument does not reproduce cannot decide anything.
-- Cheapest instrument. The `18` committed-checkpoint reads; no fit, no search, no new data.
-- Cost: `<= 2,400` s wall, `4,096` MiB, `20` work items, `4` declared threads, `18` model loads and
-  `270` board reads (`18 x 15`), plus the `371` s gate instrument.
+- Cheapest instrument. The `16` committed-checkpoint reads; no fit, no search, no new data.
+- Cost: `<= 2,400` s wall, `4,096` MiB, `18` work items, `1` declared thread, `16` model loads and
+  `240` board reads (`16 x 15`), plus the `371` s gate instrument.
 - Disk: `<= 8` MiB, one report and one receipt; no weights written, no snapshots added.
 - Prediction, registered before the run. EXP-053 measured that the final step is a regression for
   the lever (development accuracy peaks at step `512`, `0.823889`, and ends at `1024`, `0.707778`)
