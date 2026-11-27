@@ -16,8 +16,10 @@ Read-only: no training, no weights written, no threshold is chosen per board.
 """
 import argparse
 import copy
+import faulthandler
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -40,6 +42,7 @@ DEV_FIELD = "development.cell_accuracy"
 FITS = {"192": ROOT/"runs/exp044-base-fit", "240": ROOT/"runs/exp044-d240-fit"}
 PUBLISHED_FINAL = {"192": 0.631462, "240": 0.756720}
 GATE_REPORT = ROOT/"runs/exp072-gates.json"
+ROWS = ROOT/"runs/exp072-ladder-rows.jsonl"
 COMMITTED_GATE = ROOT/"runs/regime-ghost-r28.json"
 
 
@@ -184,7 +187,28 @@ def score_model(model, cases):
             "clients": per_client, "boards": boards}
 
 
-def read_arm(arm):
+def load_rows():
+    """Every checkpoint row already committed to the ledger, keyed by arm and step."""
+    rows = {}
+    if ROWS.exists():
+        for line in ROWS.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                item = json.loads(line)
+                rows[(item["arm"], item["step"])] = item["row"]
+    return rows
+
+
+def append_row(arm, step, row):
+    """One durable row per checkpoint: a killed job resumes here instead of restarting."""
+    payload = json.dumps({"arm": arm, "step": step, "row": row}, sort_keys=True)
+    with ROWS.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(payload + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
+def read_arm(arm, cache=None):
+    cache = cache or {}
     run = FITS[arm]
     manifest = json.loads((run/"checkpoint"/"manifest.json").read_text(encoding="utf-8"))
     expected = "TetrisStateNet-M3" if arm == "192" else "TetrisStateNet-M3-W48x96x192x256-D240"
@@ -200,18 +224,31 @@ def read_arm(arm):
     rows = []
     source = copy.deepcopy(model)
     for snapshot in snapshots(run):
+        kept = cache.get((arm, snapshot["step"]))
+        if kept is not None and kept.get("tensors_sha256") == snapshot["digest"]:
+            rows.append(kept)
+            print(f"[{TRIAL}] arm {arm} step {snapshot['step']} f1 {kept['f1']} (ledger)", flush=True)
+            continue
         fresh = copy.deepcopy(source)
         fresh.load_state_dict(snapshot["state"], strict=True)
         fresh.eval()
         scored = score_model(fresh, cases)
-        rows.append({"step": snapshot["step"], "tensors_sha256": snapshot["digest"],
-                     "dev_accuracy": curve.get(snapshot["step"]), **scored})
+        row = {"step": snapshot["step"], "tensors_sha256": snapshot["digest"],
+               "dev_accuracy": curve.get(snapshot["step"]), **scored}
+        append_row(arm, snapshot["step"], row)
+        rows.append(row)
         print(f"[{TRIAL}] arm {arm} step {snapshot['step']} f1 {scored['f1']}", flush=True)
     final_identity, final_model = base.identity(run)
     final_model.eval()
-    final = {"steps": final_identity.get("steps"),
-             "weights_sha256": final_identity.get("weights_sha256"),
-             **score_model(final_model, cases)}
+    kept = cache.get((arm, "final"))
+    if kept is not None and kept.get("weights_sha256") == final_identity.get("weights_sha256"):
+        final = kept
+        print(f"[{TRIAL}] arm {arm} final f1 {kept['f1']} (ledger)", flush=True)
+    else:
+        final = {"steps": final_identity.get("steps"),
+                 "weights_sha256": final_identity.get("weights_sha256"),
+                 **score_model(final_model, cases)}
+        append_row(arm, "final", final)
     if abs((final["f1"] or 0.0)-PUBLISHED_FINAL[arm]) > 1e-6:
         raise ValueError(f"arm {arm} final read {final['f1']} does not reproduce "
                          f"{PUBLISHED_FINAL[arm]}")
@@ -348,6 +385,7 @@ def main(argv=None):
                         help="run the EXP-071 gate instrument and stop; the reads are their own job")
     args = parser.parse_args(argv)
 
+    faulthandler.enable()
     started = time.time()
     if args.gates_only:
         report = gate_block()
@@ -369,7 +407,8 @@ def main(argv=None):
     if problems:
         raise SystemExit(f"gate block differs from the record: {problems}")
 
-    ladder = {arm: read_arm(arm) for arm in ("192", "240")}
+    cache = load_rows()
+    ladder = {arm: read_arm(arm, cache) for arm in ("192", "240")}
     decision = decide(ladder)
     payload = {
         "trial": TRIAL, "stage": "read", "space": read.SPACE, "seed": DECLARED["seed"],
