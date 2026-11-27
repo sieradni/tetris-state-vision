@@ -1,4 +1,38 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
+
+EXP-078's chain is clean: `runs/exp078-profile-r4-job.json` (`69.2` s), `runs/exp078-fit-r2-job.json`
+(`2,619.0` s, peak `1,148.3` MiB, `1,024` steps, checkpoint round-trip exact, head `750174c`,
+`git_dirty: false`), `runs/exp078-gates-r2-job.json` (`445.8` s, `0` problems), and the two reads
+(`41.4` s and `41.8` s); report `runs/exp078-read.json`, aggregate `runs/exp078-result.json`, narrative
+`docs/EXP078_CELL_EVIDENCE.md`.
+
+- **The mechanism**: `--cell-evidence 1` samples a fixed `5x5` raster grid over each cell's interior at
+  the stage's own predicted lattice, projects `75 -> 240 -> 240`, and concatenates it with the decoder
+  latent before the head, which widens to `Linear(480, 1)`. `0` adds no tensor, parameter or draw and is
+  byte-identical to the published model; `tests/test_cell_evidence.py` asserts that, the gradient path,
+  and the parser/join pair.
+- **The control reproduces the record exactly**: stage `0.756720`, granted `0.797222`, `source_identity`
+  green.
+- **The arm is worse at every lattice**: stage `0.680823` (`-0.075897`), granted `0.697706`
+  (`-0.099516`), granted ceiling `0.709210` against the `0.862637` bar (`-0.153427`) and `0.974763`
+  (`-0.265553`); cells wrong per `200` `19.47` -> `29.87` granted and `32.40` -> `37.80` at its own
+  lattice; paired `-0.076500`, `1` of `15` positive, `0` exact boards.
+- **Not placement**: the arm's own displacement *improved* (`2.888360` -> `2.714031` cells), and the
+  granted condition, where no registration error remains, still fell. Two readings survive - budget
+  (EXP-046's nonlinear-head anti-lever) and overlap (the detail tap already carries those pixels); the
+  cheap discriminator is a trunk-frozen head-only fit, not another trunk fit, and no card is opened.
+- **Prediction miss**: registered refused with ceiling `0.780`-`0.860` and stage read `0.730`-`0.790`;
+  measured `0.709210` and `0.680823`. Held: refused, zero exact boards. The card expected a redundant
+  patch and measured a harmful one; the miss is recorded rather than reframed.
+- **Retained, not evidence**: `runs/exp078-profile` (failed child path), `runs/exp078-profile-r2`
+  (exclusive-open refusal), `runs/exp078-profile-r3` (`git_dirty`), `runs/exp078-fit` (admission join),
+  and `runs/exp078-gates-job.json` (killed with its supervisor at the tool's synchronous ceiling).
+- **Unsupervised adaptation**: not worth building now - the deficit survives the granted lattice and
+  adaptation can only move confidence and the operating point.
+- **Documents**: EXP-078 card and result, `docs/EXP078_CELL_EVIDENCE.md`, DIRECTION addendum
+  thirty-three, this checkpoint. No corpus, digest, population or floating-cell prior was touched.
+
 **Checkpoint 2026-11-27 - the read is global, not per-cell; the wall is per-cell evidence, and column contiguity is a false prior.**
 
 Answering the owner's three questions from committed numbers, not a new run (DIRECTION addendum thirty-two; no

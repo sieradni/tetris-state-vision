@@ -6716,3 +6716,38 @@ reached by the statistics, not by the trunk.
 exactly is void; a checkpoint whose config differs from the run's declared arguments is void; a fit
 that stops short of `1,024` steps for any reason other than its wall is not evidence; a re-run gets a
 new card and names this one.
+
+### Result (2026-11-27) - `refused`, granted ceiling `0.709210` against the `0.862637` bar
+
+- **The control reproduces the record exactly**: stage `0.756720` and granted `0.797222`, with the
+  `source_identity` gate green; three snapshots, `1,024` steps, checkpoint round-trip exact.
+- **The arm is worse at every lattice.** Stage `0.680823` (`-0.075897`), stage ceiling `0.689705`,
+  granted `0.697706` (`-0.099516`), and the deciding number - the granted-lattice label-chosen
+  ceiling - `0.709210`, which is `-0.153427` from `0.862637` and `-0.265553` from the `0.974763`
+  pixel bound. Cells wrong per `200`: `29.87` granted against `19.47`, `37.80` at the checkpoint's
+  own lattice against `32.40`.
+- **Paired at the stage lattice**: mean `-0.076500`, `1` of `15` boards positive, worst
+  `dev-6913-v0` `-0.197349`, best `dev-6916-v1` `+0.031281`; worse on all three clients
+  (`0.633734` / `0.691897` / `0.690472` against `0.697592` / `0.761958` / `0.786051`).
+- **Gates**: the standing block is `passed` with `0` problems; `control_reproduced` true;
+  `source_identity` red by construction and `stage_sane` red as a trial property, in both reads.
+- **The loss is not placement.** The arm's own predicted-lattice displacement improved
+  (`2.714031` against `2.888360` cells), and the granted condition - where no registration error
+  remains - still fell `0.099516`. Giving the head the cell's raw patch made the decision worse.
+- **Prediction check**: registered refused, ceiling `0.780`-`0.860`, stage read `0.730`-`0.790`,
+  zero exact boards. Held: refused, zero exact boards. Missed: both bands - the ceiling by
+  `0.070790`, the stage read by `0.049177`. The card expected a redundant-but-harmless patch and
+  measured a harmful one; the miss is recorded, not reframed.
+- **Retained, not evidence**: `runs/exp078-profile` (its receipt pairs with a launch that failed on a
+  forward-slash child path, V-030), `runs/exp078-profile-r2` (refused by the runner's exclusive
+  receipt open), `runs/exp078-profile-r3` (`git_dirty: true`, aggregate uncommitted),
+  `runs/exp078-fit` (refused by the admission join at `4.2` s), and `runs/exp078-gates-job.json`
+  (killed with its supervisor at the tool's `295` s synchronous ceiling; receipt stuck at `running`).
+  The clean chain is `profile-r4` -> `fit-r2` -> `gates-r2` -> the two reads.
+- **What it licenses**: nothing on the read side. It closes the "give the head more input" family at
+  this baseline and leaves the pixel bound unreached by raw evidence; it does not license a claim
+  that the bound is unreachable in general. For unsupervised adaptation the implication is one line:
+  not worth building now, because the deficit survives the granted lattice and adaptation can only
+  move confidence and the operating point.
+- **Documents**: `docs/EXP078_CELL_EVIDENCE.md`, `docs/DIRECTION.md` addendum thirty-three, the
+  continuation checkpoint, `runs/exp078-result.json`.

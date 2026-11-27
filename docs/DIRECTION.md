@@ -1437,3 +1437,49 @@ state-space energy over boards, not another summary of the same latent.
 **What this does not license.** No mechanism from a question, no re-read of committed logs, no threshold or
 checkpoint subset. The wall of EXP-075 is untouched at `26.417x`, the certified `0/2,986` granted-frame read is
 untouched, the granted-frame dependency is unchanged, and no release, accuracy or held-out claim is made.
+
+## Addendum thirty-three - per-cell raster evidence is refused, and the head's input is not the wall (2026-11-27)
+
+Addendum thirty-two named the read path as the wall and said the next object should be per-cell boundary
+evidence, not another summary of the latent. EXP-078 built exactly that and measured it end to end.
+
+Measured. `--cell-evidence 1` samples a fixed `5x5` grid over the cell's interior (`+-0.45` cell units,
+`75` raster values) at the stage's own predicted lattice, projects it through a learned `75 -> 240 -> 240`
+map, and concatenates it with the decoder latent before the head, which widens to `Linear(480, 1)`. At the
+`240`/`1,024` baseline, read with the standing instrument and paired against a control read taken in the
+same pass: stage `0.756720` -> `0.680823` (`-0.075897`), granted `0.797222` -> `0.697706`
+(`-0.099516`), and the deciding number - the granted-lattice label-chosen ceiling - `0.837174` ->
+`0.709210`, which is `-0.153427` from the `0.862637` bar and `-0.265553` from the `0.974763` pixel bound.
+Paired at the stage lattice the mean is `-0.076500` with `1` of `15` boards positive. Cells wrong per
+`200` rose `19.47` -> `29.87` granted and `32.40` -> `37.80` at the arm's own lattice.
+
+The loss is not placement. The arm's own predicted-lattice displacement *improved* (`2.888360` ->
+`2.714031` cells), and the granted condition - where no registration error remains - still fell `0.099516`.
+So giving the head the cell's raw raster made the decision worse on its own terms, which is the opposite of
+what the read-path hypothesis predicted.
+
+What this establishes. The head's input is not the binding term at this budget. Two readings survive and
+this pass does not separate them: **budget** - a `480`-wide head over a new high-variance input is the same
+shape of result EXP-046 measured when a nonlinear head at this budget was an anti-lever; and **overlap** -
+the detail tap already feeds the stride-2 feature of the same pixels into the latent, so the patch may be a
+noisier duplicate of what the latent carries, EXP-077's failure with the sign reversed. Both say the wall
+sits downstream of the head's input: what the trunk keeps, not what the head may look at.
+
+What this changes. The "give the head more input" family is closed at this baseline. Capacity, head shape,
+width, budget, lattice, canonicalization, aggregation, structure, coverage, vertical context and now
+per-cell raster evidence are each refused with a receipt. Addendum thirty-two's recommendation is amended
+accordingly: the per-cell boundary evidence it named has been tried at the head, and the object it leaves
+is whether the trunk can be made to *keep* that evidence, not whether the head can be shown it. The cheap
+discriminator is a trunk-frozen, head-only fit of the same path, which separates budget from overlap without
+another trunk fit; no card is opened for it here.
+
+Unsupervised adaptation. **Not worth building now.** The deficit is representational and survives the
+granted lattice, and adaptation cannot add labelled boundary evidence - it can only move confidence and the
+operating point, which fifteen arms have already measured as not the wall.
+
+What this does not license. Nothing on the read side, no re-tuning of this arm, no third head variant. The
+wall of EXP-075 is untouched at `26.417x`, the certified `0/2,986` granted-frame read is untouched, the
+granted-frame dependency is unchanged, and no release, accuracy or held-out claim is made. It also does not
+license "the pixel bound is unreachable": `0.974763` is measured from a deterministic read at the true
+lattice, so the bound exists in these pixels; this pass shows only that handing the head the raw patch does
+not reach it.
