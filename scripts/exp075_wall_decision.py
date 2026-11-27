@@ -117,6 +117,12 @@ def main(argv=None):
     if stage_union["errors"] != committed["stage_union"]["errors"]:
         raise SystemExit("the stage union does not reproduce EXP-074's measurement")
 
+    ladder_check = ceiling.verify_ladder(stage, labels_flat, names)
+    ensemble_check = ceiling.verify_ensemble()
+    if ladder_check["problems"] or ensemble_check["problems"]:
+        raise SystemExit(f"the refused arms do not reproduce: {ladder_check['problems']} "
+                         f"{ensemble_check['problems']}")
+
     error = granted_union["union_error"]
     refused = error <= REQUIREMENT_SUPPORT
     payload = {
@@ -124,6 +130,8 @@ def main(argv=None):
         "population": {"heldout": len(names), "clients": sorted(set(clients)),
                        "cells": granted_union["cells"]},
         "gates": {**block["gates"],
+                  "exp072_ladder": ladder_check,
+                  "exp073_ensemble": ensemble_check,
                   "exp074_measurement": {"reproduced": True, "rows": arms,
                                          "granted_sha256": ladder.digest(GRANTED),
                                          "stage_sha256": ladder.digest(STAGE)}},
