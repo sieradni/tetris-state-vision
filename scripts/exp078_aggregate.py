@@ -32,16 +32,21 @@ def condition(read, name):
     """One population's read, with the cell error recomputed from its own counts.
 
     `population_report` stores counts, not a rate, so the rate and the per-200 count are derived
-    here from the same block the F1 comes from; nothing is copied from another population.
+    here from the same block the F1 comes from; nothing is copied from another population. The
+    stage condition is stored under `stage_geometry`, and its `0.0` value is the report's own
+    reference, which the `source_identity` gate has already compared with the committed constant.
     """
-    block = read.get(name) or {}
+    block = read.get({"stage": "stage_geometry"}.get(name, name)) or {}
     if not block:
         return None
     known = block.get("known_cells")
     errors = int(block.get("false_positive") or 0)+int(block.get("false_negative") or 0)
     error = round(errors/known, 6) if known else None
+    at_zero = block.get("f1_at_zero")
+    if name == "stage":
+        at_zero = (read.get("reference") or {}).get("f1_at_zero", at_zero)
     return {
-        "f1_at_zero": block.get("f1_at_zero"),
+        "f1_at_zero": at_zero,
         "f1_best_swept": block.get("f1_best_swept"),
         "swept_threshold": block.get("swept_threshold"),
         "per_cell_error": error,
