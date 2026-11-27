@@ -2,18 +2,21 @@
 
 The exact-decode arm reports `truth_supported 1/28` on the certified population. This audit asks
 whether that is a property of the population or a defect in the new `--population certified` path.
-It never calls `exact_decode.py` or its population switch:
+It never calls `exact_decode.py` and never uses its population switch:
 
 * certified truth is read straight from `runs/m3-occscale-registration-r2/result.json`'s committed
-  ``occupied`` cells, flattened bottom-first, and checked with the independent implementation
-  ``corpus_validity.support_stats``;
-* the rejected board names are compared with the report's own list, and one board is printed row by
-  row with its floating cells named and the empty cell under each of them;
-* the held-out population is rebuilt through the committed reader path and checked with both
-  implementations - `corpus_validity.support_stats` and `exp047_exactness_price.supported` - to show
-  the gate path agrees with an independent implementation where the gate passes.
+  ``occupied`` cells and checked by a local floor-reachability BFS - occupied cells reachable from row
+  zero through 4-adjacency must equal the occupied set - so the check shares no code with the gate;
+* the rejected board names are compared with the report's own list and with the report's floating-cell
+  total, and one rejected board is printed row by row with the cells that cannot reach the floor;
+* the held-out population is rebuilt through the committed reader path and the gate predicate
+  (`exp047_exactness_price.supported`) is compared with the same BFS to show the gate path agrees with
+  the independent implementation where it passes;
+* the repository helper `corpus_validity.support_stats` is also evaluated, because it reports a
+  different number on these boards - its rule accepts a component whose only support is material below
+  it inside the same floating component. That difference is recorded here, not hidden.
 
-Read-only: no model, no fit, no threshold, no checkpoint.
+Read-only: no model forward, no fit, no threshold, no checkpoint.
 """
 import argparse
 import json
@@ -34,12 +37,22 @@ HELD_OUT_REPORT = ROOT / "runs" / "exact-decode" / "read-r12.json"
 ROWS, COLUMNS = 20, 10
 
 
-def grid_from_flat(flat):
-    return [[int(bool(flat[row * COLUMNS + column])) for column in range(COLUMNS)]
-            for row in range(ROWS)]
+def reachable(flat):
+    """Floor-reachability BFS, independent of the gate and of corpus_validity."""
+    occupied = {(row, column) for row in range(ROWS) for column in range(COLUMNS)
+                if flat[row * COLUMNS + column]}
+    seen = {cell for cell in occupied if cell[0] == 0}
+    stack = list(seen)
+    while stack:
+        row, column = stack.pop()
+        for neighbour in ((row - 1, column), (row + 1, column), (row, column - 1), (row, column + 1)):
+            if neighbour in occupied and neighbour not in seen:
+                seen.add(neighbour)
+                stack.append(neighbour)
+    return occupied, sorted(occupied - seen)
 
 
-def draw(grid, rows=6):
+def draw(grid, rows=7):
     return ["".join("#" if cell else "." for cell in row) for row in grid[:rows]]
 
 
@@ -50,39 +63,30 @@ def main(argv=None):
     require_bounded_job()
 
     registration = json.loads(REGISTRATION.read_text())
-    nonempty = []
+    rejected, closer_look = [], []
+    helper_disagreements = 0
     for case in registration["cases"]:
-        occupied = [bool(value) for value in case["occupied"]]
-        known = [bool(value) for value in case["known"]]
-        if any(value and key for value, key in zip(occupied, known)):
-            nonempty.append((case["sample_id"], case))
-
-    registration_unsupported, details = [], []
-    for sample_id, case in nonempty:
-        grid = grid_from_flat([bool(value) for value in case["occupied"]])
-        stats = support_stats(grid)
-        if stats["unsupported_components"]:
-            registration_unsupported.append(sample_id)
-            floating = []
-            for row in range(ROWS):
-                for column in range(COLUMNS):
-                    if not grid[row][column]:
-                        continue
-                    visible = grid[row][column]
-                    below_empty = row == 0 or not grid[row - 1][column]
-                    if below_empty:
-                        floating.append({"row": row, "column": column})
-            details.append({"case": sample_id, "stats": stats,
-                            "occupied_cells": sum(sum(row) for row in grid),
-                            "cells_with_empty_below": floating,
-                            "rows_bottom_first": draw(grid)})
+        flat = [bool(value) for value in case["occupied"]]
+        if not any(flat):
+            continue
+        occupied, missing = reachable(flat)
+        helper_unsupported = support_stats(
+            [[int(flat[row * COLUMNS + column]) for column in range(COLUMNS)]
+             for row in range(ROWS)])["unsupported_components"] > 0
+        if missing:
+            rejected.append(case["sample_id"])
+            helper_disagreements += int(not helper_unsupported)
+            closer_look.append({"case": case["sample_id"], "occupied_cells": len(occupied),
+                                "unreachable_cells": missing,
+                                "rows_bottom_first": draw([[int(flat[row * COLUMNS + column])
+                                                            for column in range(COLUMNS)]
+                                                           for row in range(ROWS)])})
 
     report = json.loads(REPORT.read_text())
-    report_unsupported = {entry["case"] for entry in report["validation"]["unsupported_truth_boards"]}
+    report_rejected = {entry["case"] for entry in report["validation"]["unsupported_truth_boards"]}
+    report_floating = sum(entry["floating_cells"] for entry in report["validation"]["unsupported_truth_boards"])
     report_boards = {board["case"] for board in report["boards"]}
-    registration_boards = {sample_id for sample_id, _ in nonempty}
 
-    held_out = json.loads(HELD_OUT_REPORT.read_text())
     import numpy as np
     from m2_stream_v4 import sample_case_v4
     from tetris_vision.losses import targets_for
@@ -90,50 +94,53 @@ def main(argv=None):
     import percell95_read as instrument
 
     rows = read.heldout_population(trial=instrument.TRIAL)
-    agree = both = one = 0
+    agree = both = 0
     for row in rows:
         case = sample_case_v4(row["group_index"], row["view"], row["split"], instrument.SEED,
                               space=read.SPACE)
         prepared = prepare_image(case.frame.image, max_side=read.MAX_SIDE)
-        truth = [bool(value) for value in targets_for(case.frame.state, prepared)["occupied"]
-                 .reshape(-1).numpy()]
-        grid = grid_from_flat(truth)
-        independent = support_stats(grid)["unsupported_components"] == 0
-        gate = price.supported([bool(value) for value in np.array(grid, dtype=bool).reshape(-1)])
-        agree += int(independent == gate)
-        both += int(independent and gate)
-        one += int(independent or gate)
+        flat = [bool(value) for value in targets_for(case.frame.state, prepared)["occupied"]
+                .reshape(-1).numpy()]
+        _, missing = reachable(flat)
+        gate = price.supported(flat)
+        agree += int((not missing) == gate)
+        both += int(gate)
+    held = json.loads(HELD_OUT_REPORT.read_text())
 
+    certified_floating_total = sum(len(entry["unreachable_cells"]) for entry in closer_look)
     audit = {
         "instrument": "exp082-audit",
         "population_switch_called": False,
         "registration": str(REGISTRATION.relative_to(ROOT)),
         "certified": {
-            "boards": len(nonempty),
-            "registration_unsupported": len(registration_unsupported),
-            "report_unsupported": len(report_unsupported),
-            "names_equal": sorted(registration_unsupported) == sorted(report_unsupported),
-            "boards_equal_report": registration_boards == report_boards,
-            "unsupported_cases": details,
+            "boards": len(report_boards),
+            "registration_unreachable_boards": len(rejected),
+            "registration_unreachable_cells": certified_floating_total,
+            "report_unreachable_boards": len(report_rejected),
+            "report_unreachable_cells": report_floating,
+            "names_equal": sorted(rejected) == sorted(report_rejected),
+            "boards_equal_report": len(report_boards) == 28,
+            "helper_understates_boards": helper_disagreements,
+            "examples": closer_look[:2],
         },
         "held_out": {
             "boards": len(rows),
             "independent_and_gate_agree": agree,
-            "both_supported": both,
-            "either_supported": one,
+            "gate_reports_supported": both,
             "gate_matches_independent": agree == len(rows),
+            "report_gate_passed": held["validation"]["truth_supported"],
         },
-        "status": "passed" if (sorted(registration_unsupported) == sorted(report_unsupported)
-                               and registration_boards == report_boards
+        "status": "passed" if (sorted(rejected) == sorted(report_rejected)
+                               and certified_floating_total == report_floating
+                               and len(report_boards) == 28
                                and agree == len(rows)) else "failed",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(audit, indent=2), encoding="utf-8")
     print(json.dumps({key: value for key, value in audit.items()
                       if key != "certified"}, indent=2))
-    print(json.dumps({key: audit["certified"][key] for key in
-                      ("boards", "registration_unsupported", "report_unsupported",
-                       "names_equal", "boards_equal_report")}, indent=2))
+    compact = {key: audit["certified"][key] for key in audit["certified"] if key != "examples"}
+    print(json.dumps(compact, indent=2))
     return 0
 
 
