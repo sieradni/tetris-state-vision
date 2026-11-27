@@ -81,26 +81,31 @@ exactness and per-cell accuracy are far apart, and the queue/hold half is at a f
 component table, the per-board rows, the receipt path and sha256, and the report sha256, so every
 number traces to that command.
 
-## The 28-board certified population: unscored, not estimated
+## The 28-board certified population: scored from replayed committed recipes
 
-Scope note appended at `3f63490` (`2026-11-27T02:33:11-08:00`), before this block was written; the
-rule of `6a71115` is unchanged.
+Scope notes `3f63490` (hitherto unscored) and `13983b5` (the replay derivation), both committed before
+any certified value; the rule of `6a71115` is unchanged.
 
 | component | exact | scored | not scored | rate | gap to `0.950000` |
 |---|---|---|---|---|---|
-| exact `10x20` locked board | `unscored` | `0` | `28` | `null` | `null` |
-| visible queue tokens | `unscored` | `0` | `28` | `null` | `null` |
-| hold slot | `unscored` | `0` | `28` | `null` | `null` |
-| all three exact | `unscored` | `0` | `28` | `null` | `null` |
+| exact `10x20` locked board | `0` | `28` | `0` | `0.000000` | `27` boards / `0.950000` |
+| visible queue tokens | `0` | `25` | `3` | `0.000000` | `24` boards / `0.950000` |
+| hold slot | `1` | `25` | `3` | `0.040000` | `23` boards / `0.910000` |
+| **all three exact** | **`0`** | `22` | `6` | `0.000000` | `21` boards / `0.950000` |
 
-**Missing artifact, named:** `runs/m3-occscale-registration-r2/result.json` carries `36` cases with
-`sample_id`, string `group_id`, `split: training`, and per-cell `mapping`/`known`/`occupied`/`offsets`
-and logits - but no pixels and no `state.queue`/`state.hold`. The queue and hold comparisons must be
-against `component_tensors` on the state, and `m2_stream_v4.sample_case_v4` takes an integer
-`group_index` that the registration did not store alongside the cases, so the scenes cannot be
-reconstructed from this workspace. To produce the block: a committed case list for those `36`
-`sample_id`s carrying `group_index`, `view`, `split`, `space` and base seed per case (or the prepared
-pixels plus states), then the same instrument with `--population certified`.
+**The scenes are the registered ones, cell for cell.** The `28` boards are replayed from the committed
+recipe ledger `runs/m3-occscale-lever-r1/training-probe.jsonl` (stored entries by `replay_case`, widened
+entries by `sample_for`) and pinned against the registration's own cells: `28` of `28` boards and
+`2,986` of `2,986` known cells reproduce `occupied`/`known` exactly, orientation `bottom-first`, no
+partial overlap accepted. Three boards were hand-decoded: committed tokens `Z T T T O J EOS`,
+`S Z L I I J EOS`, `S Z L I I J EOS` against scenes `Z T T T O J`, `S Z L I I J`, `S Z L I I J`, and
+committed holds `S`/`J`/`J` against the scenes' own holds - all agree, so the near-zero rates are the
+model, not the plumbing.
+
+Rerun: `OMP_NUM_THREADS=1 .venv/Scripts/python.exe scripts/fullparse_certified.py --output
+runs/fullparse/certified.json`; the card `docs/fullparse-read-r1.json` carries `components`,
+`cell_pin` and `hand_check`. The earlier "missing artifact" note is retired: the ledger plus
+`training_extension_specs` supplies the `group_index` the registration did not store.
 
 ## Held-out numbers reproduce unchanged
 
