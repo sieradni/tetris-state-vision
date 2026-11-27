@@ -6642,8 +6642,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `0`/`28`, EXP-070 strata `11`/`194`/`0` and `17`/`115`/`0` with aggregate
   `0`/`28`/`2,986`, EXP-071 refused at `1.911356` against stage `0.329292` and control
   `1.216648` with `2` read errors.
-- **Receipts.** Deciding pair `runs/exp072-gates-job-r6.json` and
-  `runs/exp072-read-job-r6.json`, both `passed`, exit `0`, at head `a4ba47a` with
+- **Receipts.** Deciding pair `runs/exp072-gates-job-r7.json` and
+  `runs/exp072-read-job-r7.json`, both `passed`, exit `0`, at head `52ed74d` with
   `git_dirty: false`; report `runs/exp072-ladder.json`, gate report
   `runs/exp072-gates.json`, gate block `runs/exp072-gate-block.json`, ledger
   `runs/exp072-ladder-rows.jsonl`. Narrative `docs/EXP072_SNAPSHOT_LADDER.md`; card
@@ -6652,7 +6652,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   path), r2 (gate reproduced r28 but refused my quoted EXP-068 `1`/`27`; measured
   `2`/`27`), r3 (V-309, host restart killed the job and its memory-only rows), r4
   (V-308, selector dropped the columns it did not sort on), r5 (passed but superseded
-  because the gate receipt cited a different head).
+  because its gate receipt cited a different head), r6 (read job recorded
+  `git_dirty: true` because the card was edited while it started).
 - **Next.** Per-cell error is now the only term standing between the record and the
   release gate: both the read side and the model-side ladder are refused, and the
   `0.026%` gate is bound by per-cell label error (EXP-035). The next card is a

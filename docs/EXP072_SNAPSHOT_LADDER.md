@@ -1,8 +1,8 @@
 # EXP-072 - the width ladder read at every retained checkpoint
 
-**Status.** Run and refused. Detecting receipts: the gate job
-`runs/exp072-gates-job-r6.json` (`passed`, exit `0`) and the read job
-`runs/exp072-read-job-r6.json` (`passed`, exit `0`), both at head `a4ba47a` with
+**Status.** Run and refused. Deciding receipts: the gate job
+`runs/exp072-gates-job-r7.json` (`passed`, exit `0`) and the read job
+`runs/exp072-read-job-r7.json` (`passed`, exit `0`), both at head `52ed74d` with
 `git_dirty: false`; report `runs/exp072-ladder.json`, gate report
 `runs/exp072-gates.json`, gate block `runs/exp072-gate-block.json`, row ledger
 `runs/exp072-ladder-rows.jsonl`. The card is EXP-072 in
@@ -104,7 +104,7 @@ seed.
 
 ## 6. Prediction against measurement
 
-Five of ten registered predictions held.
+Six of ten registered predictions held.
 
 | claim | registered | measured | held |
 | --- | --- | --- | --- |
@@ -152,8 +152,9 @@ longer schedule at `192` is licensed by this result.
 | r2 | `runs/exp072-gates-job.json` | gate report identical to r28 but refused on my pre-registered EXP-068 quote (`1`/`27`); the measured count is `2`/`27` |
 | r3 | `runs/exp072-read-job-r3.json` | interrupted at `340.697` s by the desktop restart, fifteen reads lost because the report was memory-only (V-309) |
 | r4 | `runs/exp072-read-job-r4.json` | failed at report assembly after all eighteen rows (`KeyError: 'f1'`, V-308); no read lost, the ledger held them |
-| r5 | `runs/exp072-read-job-r5.json` | passed, `20.407` s ledger replay, report written; superseded only because the gate receipt cited a different head |
-| r6 | `runs/exp072-gates-job-r6.json`, `runs/exp072-read-job-r6.json` | the deciding pair, both at `a4ba47a` |
+| r5 | `runs/exp072-read-job-r5.json` | passed, `20.407` s ledger replay, report written; superseded because its gate receipt cited a different head |
+| r6 | `runs/exp072-gates-job-r6.json`, `runs/exp072-read-job-r6.json` | gate passed and clean at `a4ba47a`, read passed but recorded `git_dirty: true` (this card was edited while it started), so the pair cannot close the experiment |
+| r7 | `runs/exp072-gates-job-r7.json`, `runs/exp072-read-job-r7.json` | the deciding pair, both `passed`, both clean at `52ed74d`, identical numbers |
 
 ## 9. Limitations
 
@@ -168,13 +169,13 @@ EXP-044/EXP-045.
 
     .venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 \
       --wall-seconds 900 --work-items 1 --threads 1 \
-      --receipt runs/exp072-gates-job-r6.json -- \
+      --receipt runs/exp072-gates-job-r7.json -- \
       ".venv\Scripts\python.exe" scripts/exp072_snapshot_ladder.py \
       --gates-only --output runs/exp072-gate-block.json
 
     .venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 \
       --wall-seconds 600 --work-items 18 --threads 1 \
-      --receipt runs/exp072-read-job-r6.json -- \
+      --receipt runs/exp072-read-job-r7.json -- \
       ".venv\Scripts\python.exe" scripts/exp072_snapshot_ladder.py \
       --output runs/exp072-ladder.json
 
