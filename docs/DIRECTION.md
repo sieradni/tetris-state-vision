@@ -1241,3 +1241,43 @@ two mechanisms, its bound and its own arithmetic. This addendum does not touch t
 `0/2,986` granted-frame read, is not a release or held-out claim, and changes nothing about the
 granted-frame dependency. No second aggregation rule, no checkpoint subset and no threshold search
 on this read; training-time averaging (EMA, SWA) is a different mechanism and needs its own card.
+
+## Addendum twenty-nine - the wall is stated, and the read side is closed at this baseline (2026-11-27)
+
+EXP-073 licensed the wall protocol and named it as the next card. EXP-074 built the instrument and
+measured the right quantity - the cells every committed lever checkpoint misclassifies at the
+granted lattice - but decided with an invalid clause: it let an oracle bound that knows the union act
+as a reachability test, and wrote `refused` against a measurement of `2.300%` per-cell error. The
+measurement is kept; the criterion is retracted (V-310) and EXP-075 re-issued the decision on the only
+falsifiable term.
+
+Measured. On the fifteen held-out boards, three admitted clients, `3,000` known cells, the eight
+retained checkpoints of the `240` trajectory at `1,024` steps, at perfect geometry: `69` cells are
+misclassified by **every** checkpoint. That is `2.300%` per-cell error, above EXP-049's `0.000870657`
+support requirement on `15` of `15` boards and in `3` of `3` clients (`2.300%`, `2.500%`, `2.100%`),
+`26.417x` the support requirement and `93.897x` the identity requirement, implying a `(1-e)^200`
+exact-board probability of `0.009526`. The stage-lattice union is `77` cells (`2.567%`). The
+union's oracle bound F1 (`0.943857`) is reported and excluded by a `criterion_check` block.
+
+The wall, stated. Any pointwise read-out rule over these committed weights is wrong on at least
+`2.300%` of cells, `26.417x` outside the exactness gate, even with the frame granted. Constrained
+decoding does not close it either: the validity prior measured `3.37x` against a `6.2x` gap
+(EXP-055) and the structure ceiling `3.55x` in the gate's currency (EXP-049). Section 5's four
+clauses are met - two independent mechanisms, a measured cause, the bound in arithmetic, and the
+cheap decisive instrument bought and run first - and the release verdict is now a measured wall
+rather than an unreached target.
+
+What this changes. The programme's read side is closed at this baseline. Capacity, width, lattice,
+canonicalization, structure, coverage and aggregation are each refused with a receipt, and this wall
+says why none of them can return: they are all pointwise functions of these logs. No further card
+may read these weights. The next card must bring a **new information source or a new objective**:
+P3's unlabelled real captures for unsupervised adaptation and plausibility review only (EXP-017
+scope), or a fit that changes what the model is trained to predict. The three entry points keep their
+statements; what changes is the next object, which is no longer an experiment in this space.
+
+What this does not license. It is not a wall on reading in general - it binds these weights, this
+corpus, this head, this budget and this population, and it is measured at a granted lattice no
+product may use. It does not touch the certified `0/2,986` granted-frame read, which is a teacher and
+instrument; it is not a release, accuracy or held-out claim; and it changes nothing about the
+granted-frame dependency. No new threshold, aggregation, checkpoint subset, seed or schedule is
+licensed by it, and no re-read of these logs may be dressed as a new mechanism.

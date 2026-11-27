@@ -6685,3 +6685,33 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   (capacity, geometry), and the bound is arithmetic (granted-lattice oracle `0.898894` F1 is about
   `6.3%` per-cell error against a `0.026%` release gate, with EXP-035's per-cell label error as the
   residual). Stating that wall, with its own kill criterion, is the next card.
+
+- **EXP-074, failed card (measurement retained).** The pointwise read-out ceiling was measured at the
+  granted lattice over the eight lever checkpoints: `69` of `3,000` cells misclassified by all eight
+  (`2.300%`). The card's second kill clause was invalid - it used the union's oracle bound F1
+  (`0.943857`) as a reachability test - and fired against the measurement (V-310). Receipts
+  `runs/exp074-gates-job.json` (`764.1` s) and `runs/exp074-read-job.json` (`107.0` s), both `passed`,
+  exit `0`, at head `c5a3fe8` with `git_dirty: false`; retained unmodified.
+- **EXP-075, run and accepted: the wall is stated.** Re-issued decision on EXP-074's measurement,
+  re-derived from `runs/exp074-granted-logits.npz` and `runs/exp073-logits-240.npz` by digest with no
+  model load. Union `69` of `3,000` cells (`2.300%`), `26.417x` EXP-049's `0.000870657` support
+  requirement and `93.897x` its `0.000244949` identity requirement; above the requirement on `15` of
+  `15` boards and in `3` of `3` clients; implied `(1-e)^200 = 0.009526`; stage union `77` cells
+  (`2.567%`). Decision: **wall accepted**, factor `26.4x`; the oracle bound is reported and excluded
+  by `criterion_check`. Predictions: `8` of `8` held.
+- **Gates.** Ghost audit identical to `runs/regime-ghost-r28.json` except elapsed (r4 `3`/`26`,
+  EXP-068 `2`/`27` accepted, EXP-069 `0`/`28`, EXP-070 `11`/`194`/`0` and `17`/`115`/`0` with
+  aggregate `0`/`28`/`2,986`, EXP-071 refused at `1.911356`); EXP-072's eight ladder rows and
+  decision reproduced (`0.737637`@`768`, `0.756720`@`1,024`, `+0.019083`, `refused`); EXP-073's
+  ensemble unchanged (`0.703611`, `0.766714`, `+0.009994`); EXP-074's measurement reproduced exactly,
+  step `1,024` at `0.797222`.
+- **Receipts.** `runs/exp075-gates-job-r2.json` (`712.3` s) and `runs/exp075-read-job-r2.json`
+  (`0.7` s), both `passed`, exit `0`, at head `ea159f5` with `git_dirty: false`; report
+  `runs/exp075-wall.json`; narrative `docs/EXP075_WALL_RECEIPT.md`; card EXP-075; direction
+  addendum twenty-nine. The first pair (`-r1`) is kept: it passed but predated the EXP-072/EXP-073
+  checks the card requires.
+- **Next.** The read side is closed at this baseline: no card may read these weights again. The next
+  card must bring a new information source or a new objective - P3's unlabelled real captures for
+  unsupervised adaptation and plausibility review only (EXP-017 scope), or a fit that changes what the
+  model is trained to predict. The certified `0/2,986` granted-frame read is untouched, as is the
+  granted-frame dependency.

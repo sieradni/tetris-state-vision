@@ -6354,8 +6354,8 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   (iv) The step-`1,024` granted-lattice read must reproduce EXP-045's committed `0.797222` to
   `1e-6` - the source-identity check for this instrument. (v) Every read scores `15` boards, `3`
   clients and `3,000` cells.
-- Kill: the wall is **refused** (not declared) if the union's per-cell error is at or below the
-  exactness requirement, `0.000870657` (EXP-049's measured `95%` support crossing), or if the union
+- Kill: the wall is **refused** (not declared) if the union error is at or below `0.000870657`,
+  the exactness requirement (EXP-049's measured `95%` support crossing), or if the union
   implies an F1 at or above `0.862637`, because then some pointwise rule over these committed
   weights could reach the gate and the wall would be false. The wall is **accepted** otherwise, and
   in that case the number that must hold is stated as arithmetic: the union error divided by
@@ -6439,9 +6439,9 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   `0.797222` at step `1,024` to `1e-6`. (iii) EXP-072's ladder report and EXP-073's ensemble report
   must be unchanged by digest and by number (`0.737637`, `0.756720`, `+0.019083`, `0.703611`,
   `0.766714`, `+0.009994`). (iv) Every count is over `15` boards, `3` clients and `3,000` cells.
-- Kill: the wall is **refused** if and only if the union's per-cell error is at or below
-  `0.000870657`, EXP-049's measured `95%` support crossing, because then a pointwise read-out rule
-  over these committed weights could in principle reach the exactness gate. It is **accepted**
+- Kill: the wall is **refused** if and only if the union error is at or below `0.000870657`, the
+  threshold of EXP-049's measured `95%` support crossing, because then a pointwise read-out
+  rule over these committed weights could in principle reach the exactness gate. It is **accepted**
   otherwise, and the factor by which every such rule is short is the union error divided by that
   requirement. The union's oracle bound F1 is never a reachability test, and the report asserts it.
 - Cheapest instrument. Arithmetic on two committed logit caches; no model load, no board read.
@@ -6462,3 +6462,43 @@ criteria and the lattice line's raster-only criteria are closed (narrative
 - Why this card now. EXP-074's measurement is valid and its criterion is retracted (V-310); the
   record's rule is that a re-run gets a new card naming the one it replaces, and this card does that
   with no new measurement, no re-tuning and no second read of the same weights.
+
+- Result (r2, `runs/exp075-gates-job-r2.json` and `runs/exp075-read-job-r2.json`, both `passed`,
+  exit `0`, at head `ea159f5` with `git_dirty: false`; gate `712.3` s, decide `0.7` s, `0` model
+  loads). Verdict: **wall accepted**, at `26.417x` the requirement.
+- What the deciding report verifies, in order. (i) The ghost audit equals
+  `runs/regime-ghost-r28.json` block for block: r4 `3`/`26`, EXP-068 accepted with the mirrored arm
+  at `2`/`27`, EXP-069 combined `0`/`28`, EXP-070 strata `11`/`194`/`0` and `17`/`115`/`0` with
+  aggregate `0`/`28`/`2,986`, EXP-071 refused at `1.911356`. (ii) EXP-072's ladder: all eight lever
+  rows recomputed from the committed stage logits match the report with no problem, and the decision
+  still reads `0.737637` at step `768`, `0.756720` at step `1,024`, paired `+0.019083`, `refused`.
+  (iii) EXP-073's ensemble: `0.703611` (control, `-0.034026`) and `0.766714` (lever, `+0.009994`),
+  both refused as mechanism and replacement. (iv) EXP-074's measurement: every granted row
+  recomputed from `runs/exp074-granted-logits.npz` matches, step `1,024` is exactly `0.797222`, and
+  the whole union block compares equal to the retained report.
+- The bound, in the gate's own currency. The cells every committed lever checkpoint misclassifies at
+  the granted lattice: `69` of `3,000` (`2.300%`), above EXP-049's `0.000870657` support requirement
+  on `15` of `15` boards and in `3` of `3` clients (`2.300%`, `2.500%`, `2.100%`), `26.417x` that
+  requirement and `93.897x` its `0.000244949` identity requirement; the implied `(1-e)^200` exact
+  board probability is `0.009526`. Per-board union errors: `2, 7, 5, 6, 3, 7, 7, 5, 4, 3, 3, 3, 1,
+  5, 8` of `200`. The stage-lattice union is `77` cells (`2.567%`). The oracle bound F1 `0.943857`
+  is reported and excluded by `criterion_check`, with the reason recorded (V-310).
+- What this licenses. The release verdict can now be stated as a **measured wall** rather than as an
+  unreached target: on this corpus, head, budget and population, no pointwise read-out rule over the
+  eight committed checkpoints can reach the exactness gate even with perfect geometry, and it misses
+  by `26.417x`; the constrained route is bounded separately at `3.37x` measured against the `6.2x`
+  needed (EXP-055) and `3.55x` against the same gap (EXP-049). Together they close section 5's four
+  clauses: two independent mechanisms, a measured cause, the bound as arithmetic, and the cheap
+  instrument run first.
+- What this does not license. Not a wall on reading in general: the bound is for pointwise read-out
+  rules over these committed weights at this budget and population, and it is stated at a granted
+  lattice that no product may use. It does not touch the certified `0/2,986` granted-frame read,
+  which is a teacher and instrument and is unaffected; it is not a release or held-out accuracy
+  claim; and it changes nothing about the granted-frame dependency. No new aggregation, selection,
+  threshold, seed or schedule is licensed by it.
+- Next object. With the wall stated, the record has no licensed read-side or model-side activation
+  lever at this baseline: capacity, width, lattice, structure, coverage and aggregation are each
+  refused, and the wall says why. The next card must therefore bring a **new information source or a
+  new objective**, not another read-out of these weights - P3's unlabelled real captures (EXP-017
+  scope: unsupervised adaptation and plausibility review only) or a card that changes what the model
+  is trained to predict. Anything that reads these logs again is refused before a receipt exists.
