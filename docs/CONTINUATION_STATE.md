@@ -28,8 +28,10 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
 - **Documents**: EXP-079 card and result, `docs/EXP079_TRUNK_FROZEN.md`, DIRECTION addendum
   thirty-four, this checkpoint. Corpus, digests and the floating-cell prior untouched; the catalogue
   allowance moved with its reason.
-- **Full suite at this head**: the receipt below is the gate and carries its own status, count and
-  elapsed time.
+- **Full suite at this head**: `3,214` tests `OK` (`391.647` s test clock, `396.6` s job), exit `0`,
+  `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
+  retired as historical and this checkpoint carries the live one. The env-gated accumulation module
+  is unchanged - it runs inside the bounded policy and still refuses at import outside it.
   **Gate receipt:** `runs/exp079-suite-job.json`
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
