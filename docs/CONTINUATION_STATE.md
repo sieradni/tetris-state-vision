@@ -6698,7 +6698,9 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   requirement and `93.897x` its `0.000244949` identity requirement; above the requirement on `15` of
   `15` boards and in `3` of `3` clients; implied `(1-e)^200 = 0.009526`; stage union `77` cells
   (`2.567%`). Decision: **wall accepted**, factor `26.4x`; the oracle bound is reported and excluded
-  by `criterion_check`. Predictions: `8` of `8` held.
+  by `criterion_check`. Every registered value held: accepted, `69`/`3,000`, `2.300%`, `26.417x`,
+  `93.897x`, `0.009526`, `15` of `15` boards, `3` of `3` clients, stage union `77`, bound reported
+  and ignored.
 - **Gates.** Ghost audit identical to `runs/regime-ghost-r28.json` except elapsed (r4 `3`/`26`,
   EXP-068 `2`/`27` accepted, EXP-069 `0`/`28`, EXP-070 `11`/`194`/`0` and `17`/`115`/`0` with
   aggregate `0`/`28`/`2,986`, EXP-071 refused at `1.911356`); EXP-072's eight ladder rows and
