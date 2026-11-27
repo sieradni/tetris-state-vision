@@ -7018,7 +7018,8 @@ exists. It replaces EXP-084 and changes exactly one thing: the interpolation's s
   reproduces EXP-083's census exact rate on these boards exactly and `d_95` is defined;
   **`unreached`** if no step clears `95%` of the boards; **`control-diverges`** if the reproduction
   fails, in which case nothing is published.
-- Kill: the reproduction gate. No threshold, seed, population or opening state may change after the
+- Kill: the reproduction gate, numeric (`301` of `446`, `1` number). No threshold, seed, population or
+  opening state may change after the
   first number exists.
 - Cheapest instrument: one fit and `8` readings per board, reusing EXP-083's functions unchanged.
 - Cost: fit `~300` s, reads `446 x 8` at `~0.05` s, stage `~90` s. Declared envelope
@@ -7064,7 +7065,8 @@ EXP-083's winning arm changed two things at once and therefore cannot attribute 
     nothing is published.
   Reported beside it: `A30N`'s per-cell error, its exact rate on the `15` deciding boards, and the same
   three numbers for `A158N` in the same pass.
-- Kill: the reproduction gate. No threshold, seed, arm or population may change after the first number.
+- Kill: the reproduction gate, numeric (`301` of `446`). No threshold, seed, arm or population may
+  change after the first number.
 - Cheapest instrument: one fit; the features are the committed function, already digested.
 - Cost: fit `~120` s, census read `~120` s. Envelope `--memory-mib 3072 --wall-seconds 1800
   --work-items 700`, one thread, CPU.
