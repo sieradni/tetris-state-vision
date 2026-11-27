@@ -6618,3 +6618,39 @@ criteria and the lattice line's raster-only criteria are closed (narrative
 - Why this card now. It is the one structural change the record itself names, it costs no code and no
   provenance, and it is the last unmeasured arm at the baseline every bar in this programme is defined
   at. Whatever it returns, the column question is answered at the only budget that matters.
+
+- Result (r5, one clean pass at head `c92f613` with `git_dirty: false`). Verdict: **refused**.
+  Stage-lattice F1 `0.744620` against the control's reproduced `0.756720`: paired delta `-0.012100`
+  (below the `0.020` floor), mean per-board delta `-0.019604`, `5` of `15` boards positive, `-0.118017`
+  to the `0.862637` bar and `-0.123083` to the `0.867703` claim bar. The learned lattice degrades
+  further (`0.571116` against `0.675567`, `-0.104451`) and the granted lattice does not rescue it
+  (`0.793080` against `0.797222`, `-0.004142`; per-cell error `34.289%` against `33.718%`), so the
+  loss is the read and not the placement. Per client at the stage lattice: `0.688131` / `0.759803` /
+  `0.738856` against the control's `0.697592` / `0.761958` / `0.786051` - two clients down, the
+  largest fall on `mobile_light_v4` (`-0.047195`), with the worst board `dev-6917-v0`
+  (`0.764706` against `0.880000`, `-0.115294`) and the best `dev-6915-v2` (`+0.059431`). `0` exact
+  boards in both arms.
+- Receipts. `runs/exp077-profile-r3-job.json` (`passed`, `2` steps), `runs/exp077-fit-r5-job.json`
+  (`passed`, exit `0`, `2,652.7` s, peak `1.14` GiB, `1,024` steps, checkpoint round-trip exact),
+  `runs/exp077-gates-r4-job.json` (`passed`, ghost audit identical to `runs/regime-ghost-r28.json`,
+  `0` problems), `runs/exp077-control-read-job.json` (`45.6` s) and `runs/exp077-read-job.json`
+  (`45.7` s), both `passed` at the same head; report `runs/exp077-read.json`, aggregate
+  `runs/exp077-result.json`, narrative `docs/EXP077_COLUMN_READ.md`.
+- Gates, and the two that are trial properties. The ghost audit, corpus validity, label integrity,
+  population identity, run completeness and the control reproduction (the control read returns
+  exactly `0.756720`) are green. `source_identity` is red for the arm only because the EXP-045
+  trial's reference constant *is* the control's own read - no other checkpoint can equal it - and
+  the paired control read in this pass is what proves the instrument still reproduces; `stage_sane`
+  is red in both reads because the stage's mean displacement on this population sits above the
+  trial's sanity ceiling, which is a property of the trial and the population, not of the arm.
+- Prediction check. Registered: refused, stage F1 in `0.746`-`0.776`, delta in `-0.010`-`+0.010`,
+  zero exact boards. Held: refused, zero exact boards. Missed: the F1 band (the arm landed `0.001380`
+  below it) and the delta band (`-0.012100` against a `-0.010` bound). The miss is recorded rather
+  than reframed: the arm is `0.0021` worse than the registered worst case, in the direction M5's
+  mechanism argument predicts, but outside the band this card set.
+- Attempts retained, not counted as evidence. `runs/exp077-fit` (killed at step `412` when the
+  measured rate projected past the declared `2,800` s; no receipt), `runs/exp077-fit-r2` and
+  `runs/exp077-fit-r3` (the second was refused by the harness admission join at `6.2` s because its
+  `2,048` MiB ceiling did not match the profile's `4,096`; the third never started), and the
+  `memory_pressure` refusals at `4,096` and `2,048` MiB recorded in the card's amendments. The clean
+  r5 chain is the one that decides.

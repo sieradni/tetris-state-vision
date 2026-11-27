@@ -6747,3 +6747,25 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   the `60` artifacts citing `src/tetris_vision/model.py`, then the per-column stack-profile card at
   `1,899.2` s plus its ghost gate. The wall stands; the read side stays closed; the certified read and
   the granted-frame dependency are untouched.
+
+- **EXP-077, run and refused: vertical context at the baseline.** The tap M4 named already existed
+  (`--occupancy-column 1`, M5's zero-initialised column-below/above summary) but had only been measured
+  at `64` steps; this card ran it at the `240`-wide, `1,024`-step, v4-native baseline with no new code
+  and no digest change. Stage-lattice F1 `0.744620` against the control's reproduced `0.756720`
+  (`-0.012100`, mean paired `-0.019604`, `5` of `15` boards positive, `-0.118017` to the `0.862637`
+  bar, `0` exact boards); own lattice `0.571116` against `0.675567`; granted lattice `0.793080`
+  against `0.797222` with per-cell error `34.289%` against `33.718%`. Worse at every lattice, so the
+  cause is the read and not the placement. Prediction: refused and zero exact boards held; the
+  `0.746`-`0.776` F1 band and the `-0.010` delta bound missed by `0.001380` and `0.002100`.
+- **Receipts.** `runs/exp077-profile-r3-job.json`, `runs/exp077-fit-r5-job.json` (`2,652.7` s, peak
+  `1.14` GiB, `1,024` steps), `runs/exp077-gates-r4-job.json` (ghost audit identical to r28),
+  `runs/exp077-control-read-job.json` and `runs/exp077-read-job.json`, all `passed` at head `c92f613`
+  with `git_dirty: false`; report `runs/exp077-read.json`, aggregate `runs/exp077-result.json`,
+  narrative `docs/EXP077_COLUMN_READ.md`, direction addendum thirty-one. Attempts retained and not
+  counted: the fit killed at step `412` past its declared cap, one admission-join refusal, and two
+  `memory_pressure` refusals; no instrument defect, so no bug-log entry.
+- **Next.** The structural route on synthetic data is closed: every named mechanism is now measured at
+  a committed baseline and refused, and the wall bounds what the logs can yield. The two candidates of
+  EXP-076 stand unchanged - the `166` real captures (permission, provenance and workspace) or a new
+  predicted quantity (the `60`-artifact frozen-source pass) - and EXP-077 does not add a third.
+  Certified `0/2,986` read and granted-frame dependency untouched.

@@ -1323,3 +1323,41 @@ What this does not license. No third route is invented from a refusal; a refusal
 No read of the committed logs, no reopening of the wall, no release or accuracy claim, and no
 re-tuning of any refused arm. The next card in this line does not exist until one of the two
 decisions is taken, and saying so is the honest state of the programme.
+
+## Addendum thirty-one - vertical context is refused at the baseline, and the structural route is closed (2026-11-27)
+
+Addendum thirty left the line waiting on two owner decisions. The first was authorized: land the
+structural change M4 names - per-cell vertical context, the column below the cell - and judge it end to
+end. EXP-077 did that, and the answer is a refusal with a clean cause.
+
+Measured. The mechanism already exists as `--occupancy-column 1` (M5's zero-initialised tap: the mean
+decoder cell feature strictly below and strictly above the cell in its own column, plus span
+fractions), and had only ever been measured at `64` steps in the old objective. At the `240`-wide,
+`1,024`-step, v4-native baseline, read with the standing stage-lattice instrument and paired against a
+control read taken in the same pass: `0.744620` against `0.756720`, a paired delta of `-0.012100`,
+below the `0.020` floor, `0.118017` under the `0.862637` bar, `5` of `15` boards positive, `0` exact
+boards. The arm is worse at every lattice - own `0.571116` against `0.675567`, granted `0.793080`
+against `0.797222` with per-cell error up `0.571` points - so the loss is not placement, and it is not
+recoverable from the weights. The fit cost `2,652.7` s, `1.40x` the control's `1,899.2` s: the tap
+buys nothing and costs compute.
+
+What this establishes. Vertical context is not the missing information, now at the baseline as well as
+in M5's small-budget reading: a column summary can express that a column has material and not which
+row is filled, and the head spends capacity on the first. With this, every mechanism the record has
+named is measured at a committed baseline - placement (`0.242` F1, now an instrument), width and budget
+(`+0.125`, still `-0.105917` from the bar), head shape, capacity, lattice, canonicalization, coverage,
+aggregation, validity prior, and now column context. The wall of EXP-075 says why the remaining tail
+cannot be bought from these logs at all.
+
+What this changes. The structural route on synthetic data is closed. There is no further read-out,
+head, target-context or aggregation arm this record will admit, and EXP-076's two candidates remain
+the only paths: the `166` real captures (blocked on permission, provenance and workspace) or a genuinely
+new predicted quantity (blocked on a `60`-artifact frozen-source pass). The line pauses at a decision,
+not at a missing experiment - and that decision is unchanged by this refusal, only better informed: it
+is no longer "try the column tap first".
+
+What this does not license. No third structural variant, no re-tuning of this arm against the same
+read, no threshold or checkpoint subset. The wall is untouched at `26.417x`, the certified `0/2,986`
+granted-frame read is untouched, the granted-frame dependency is unchanged, and no release or held-out
+claim is made. The refusal also does not license a claim that the reader is finished: it says what
+cannot be bought from this baseline, which is the same thing the wall says.
