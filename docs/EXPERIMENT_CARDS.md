@@ -5919,3 +5919,76 @@ cells and all `3` r4 errors are on ghost-free boards, and the ghost-bearing stra
 before and after the admitting arms (`0` errors at r4, `0` after, `0` admissions). The ceiling
 is therefore not carried by the ghost channel, and no ghost-bearing board needed the new heads or
 was harmed by them.
+
+## EXP-071 - a dense origin generator, and the admitted read on a recovered frame
+
+- Mechanism. A per-board candidate generator, not a new score. For each board the committed
+  detector's own box (frame, `u`, `v`) is translated over a declared origin grid - coarse
+  `dx in {-2.0..+2.0}` and `dy in {-6.0..+6.0}` cells at `0.5`-cell steps, then fine
+  `+-0.4` cells at `0.1`-cell steps around the coarse argmax - and every candidate is scored by
+  the **unchanged** committed objective `box_search.score_box` (wall support, grid alignment, cell
+  uniformity, stack containment; no term, weight or constant is added). Selection is the argmax,
+  ties broken to the smaller `|dx|+|dy|` then smaller `dx`, then smaller `dy`. The selected frame
+  becomes the board's recovered lattice, and the accepted read is then scored twice: as it stands,
+  and with the recovered frame taking the granted frame's role for admitted cells. A wrong-
+  convention control repeats the coarse sweep with `u` and `v` swapped, as EXP-031's control did
+  for the stage read. The search bounds are prior-record arithmetic: EXP-060 measured the two
+  offsets this population carries at `(+0.937068, +4.885190)` and `(+1.907372, -0.029976)` cells.
+- Information. None is added: the raster, the committed detector's box and the committed
+  objective only. No label, board id, client id, granted coordinate or previous receipt enters the
+  selection, and no model is fitted or run.
+- Generalization. The granted frame is an instrument: a read that consumes it cannot ship to real
+  captures, which never carry one. This card measures how much of that frame a raster-only
+  generator recovers, on the training mix only. It is a teacher/instrument result under DIRECTION
+  section 3, not a release or held-out claim.
+- Population: the accepted population unchanged - `28` boards, `2,986` anchored fixed cells
+  (`309` locked, `35` active, `28` ghost) and the EXP-070 strata (`11` ghost-bearing, `17`
+  ghost-free). The sweep is per board and uses no population statistic.
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay through
+  `scripts/run_bounded.py`; no training, no checkpoint, no corpus change. The run gates the r4
+  read (`3`/`26`), the EXP-068 combined read (`1`/`27`), the EXP-069 accepted read (`0`/`28`),
+  the EXP-070 stratum split (`11` boards / `194` locked / `0` errors and `17` / `115` / `0`), the
+  r11 ink control (`5`/`2`/`27`), the r14 layer arms (`4`/`4`/`25`, `3`/`3`/`26`, `board_both`
+  `11`/`22`), the ghost-only arm (`3`/`1`/`27`), the ghost supply (`19` of `35` on `11` of `28`)
+  and the recall split (`0.631579`/`0.9375`).
+- Kill: refused if (a) the recovered mean cell displacement is not below `0.15` (stage `0.329292`),
+  or either `20261030-v1` or `20261035-v2` is recovered worse than `0.50` cells, or any board's
+  displacement worsens by more than `0.25` cells; (b) the wrong-convention control does not read
+  at least `0.50` mean displacement, since then the recovery is a convention artefact; (c) the
+  admitted read with the recovered frame in the granted role leaves `0` errors / `28/28`, i.e., it
+  changes any admitted cell's decision; or (d) any prior gate above does not reproduce.
+- Cheapest instrument. The sweep itself, on the committed raster, at the committed detector's own
+  box: `306` candidates a board (`225` coarse, `81` fine) plus `225` for the control, `~20` ms a
+  score.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, `~8.6k` objective evaluations
+  plus `~6.3k` for the control, one extra feature pass and fold application for `2,986` cells.
+- Disk: `<= 8` MiB, one report and one receipt; no weights, no snapshots.
+- Prediction, registered before the run. EXP-060 measured that the true frame *outscores* the
+  emitted candidate on both residual boards (`1.375646` vs `1.297856` on `-v1`, `1.393477` vs
+  `1.388407` on `-v35`), so a generator that emits it should select it: mean displacement
+  `0.329292 -> <= 0.15` (predicted `0.14`); `-v35` recovered within `0.25` cells and `-v1` within
+  `0.50` (its detected pitch `17.8` against `17.42` leaves a scale term a translation cannot
+  remove); no board worsening by more than `0.25`; swapped-convention control `>= 0.50` mean.
+  Read side: with the recovered frame in the granted role, `0` errors / `28/28` exact, because the
+  five admitted cells sit on the two boards the sweep should recover and their granted logits are
+  steep (`9.232493` stage against `-14.764869` granted on `-v35` cell `33`). Secondary and
+  deliberately non-flattering: the *bare* read at the recovered frame will be worse than the
+  strict read's `7` and nearer the true frame's `16`, because the bare head at the granted lattice
+  is already `16` false positives - measured in r22, `fixed_true` `16`/`19` against `fixed_strict`
+  `7`/`25`. A better lattice alone therefore does not improve the bare read; what it can do is let
+  the admitted instrument stand without the granted frame.
+- Separability. Per board: stage offset, recovered offset, stage displacement, recovered
+  displacement, the base score (which must reproduce the detector's own recorded score at offset
+  `0` - an instrument check), the coarse and fine winning scores, and the per-board admitted read
+  before and after. Per stratum: mean stage displacement, mean recovered displacement, and fixed
+  errors under the recovered frame.
+- Receipts. `runs/regime-ghost-r23-job.json`, report `runs/regime-ghost-r23.json`; narrative
+  `docs/EXP071_RECOVERED_FRAME.md`.
+- Why this card and not the capacity ladder. The record's fallback is EXP-053, and it is taken only
+  if the registration object is blocked. It is not: EXP-060 killed the *emitted candidate set* and
+  named the generator's origin coverage as the untested assumption, with the scoring rule already
+  preferring the true frame where it is generated. EXP-029/EXP-045 refused the learned
+  canonicalizer, EXP-037 the per-client constant, EXP-038 the cross-board regression and EXP-039
+  the reader-confidence selection; none of them emitted candidates and scored them with the
+  detector's own objective. This card is that missing arm; the capacity ladder remains next if it
+  is refused.
