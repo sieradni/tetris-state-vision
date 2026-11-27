@@ -1,4 +1,25 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-11-27 (fifth) - the constraint decoder is exact, valid, and still `0/15`.**
+
+EXP-082 decoded the committed held-out margins under the corpus support invariant, not by
+thresholding. Scope note 9 of `docs/FULLPARSE_RULE.md` was committed at `0648b3d` before any value.
+The decoder is a broken-profile DP over the `10x20` board that maximises `sum(margin)` over boards
+whose occupied components all reach row 0 (holes allowed, no column prefix): exact, not a descent.
+
+- **Validity first.** `15/15` ground-truth boards are supported, `+12`/`-12` margins around the truth
+  decode back to the truth on `15/15`, and `13/13` single-cell truth corruptions decode to a valid
+  board that differs from the corruption (two boards have no single removal that breaks support).
+- **Result.** Board `0/15`, queue `0/12` (`3` unscored), hold `0/15`, all-three `0/12`; per-cell
+  `0.885000` against the committed crossing's `0.882667` (which reproduces exactly). The exact optimum
+  sits `0.352212` above EXP-049's descent over the population and changes `9` cells, so the support
+  invariant barely binds at this reader's error.
+- **Verdict.** `no-go`: at `11.5%` per-cell error the gate's `0.087%` structural requirement is `132x`
+  away, and no constraint decode can close that. The wall is the per-cell read, measured on real
+  margins rather than simulated ones (`docs/EXP082_EXACT_DECODE.md`).
+- **Receipts.** `runs/exact-decode-job-r8.json` (`passed`, exit `0`, `13.5` s, `git_dirty: false`,
+  head `ccedb99`), `runs/exact-decode/read-r8.json` (`sha256 93331f3b41444763...`). Nothing trained,
+  no threshold moved, nothing pushed.
+
 **Checkpoint 2026-11-27 (fourth) - the synthetic line closes on an executed certified read.**
 
 EXP-080 re-executed the certified instrument read from a clean tree at `694cd7a`:
@@ -84,7 +105,7 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp081-suite-r8-job.json` (earlier suite receipts are historical: the full-parse instruments landed after them)
+  **Gate receipt:** `runs/exp082-suite-r10-job.json` (earlier suite receipts are historical: the full-parse instruments landed after them)
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
