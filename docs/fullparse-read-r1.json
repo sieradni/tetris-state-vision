@@ -3564,6 +3564,17 @@
      "found": "takes an integer group_index",
      "missing": "the integer group index, view and space per certification sample_id, which no committed manifest carries"
     }
+   ],
+   "replay_attempts": [
+    {
+     "candidates": "sample_case_v4(group=20261026, view=0, split=training, seed in {20261119, 20261026, 0, 1, 4096}, space in {v4, v4b})",
+     "result": "refused by the sampler contract: group must be 0..4095 (v4) or 0..9215 (v4b), so the token integer is not the sampler's group index",
+     "cells_matched": "0 (no case constructed)"
+    },
+    {
+     "derivation": "the sample_id token (training-20261026) names the ancestry seed, and the group index is an integer inside the block space; no committed manifest maps token->group_index/view/space",
+     "result": "candidates exhausted within this pass; a 4,096/9,216-group brute force was not run"
+    }
    ]
   }
  }
