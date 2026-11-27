@@ -16,9 +16,15 @@ whose occupied components all reach row 0 (holes allowed, no column prefix): exa
 - **Verdict.** `no-go`: at `11.5%` per-cell error the gate's `0.087%` structural requirement is `132x`
   away, and no constraint decode can close that. The wall is the per-cell read, measured on real
   margins rather than simulated ones (`docs/EXP082_EXACT_DECODE.md`).
-- **Receipts.** `runs/exact-decode-job-r8.json` (`passed`, exit `0`, `13.5` s, `git_dirty: false`,
-  head `ccedb99`), `runs/exact-decode/read-r8.json` (`sha256 93331f3b41444763...`). Nothing trained,
-  no threshold moved, nothing pushed.
+- **Certified.** The same arm on the `28` replayed scenes is an **instrument failure, not a result**:
+  `27` of `28` truth boards place material above empty cells (`314` floating cells; these are probe
+  boards of `0`-`53` occupied cells), so `truth_supported 1/28` and `zero_noise 1/28` - `status: void`,
+  `verdict: instrument-failure`. The component-head half is measured there and reproduces the carried-over
+  certified read exactly: queue `0/25` (`3` not scored), hold `1/25`, all-three `0/22` (`6` not scored),
+  board `0/28` (`0.0` crossing, carried over). Queue and hold are head reads, never decoder outputs.
+- **Receipts.** `runs/exact-decode-job-r12.json` / `read-r12.json` (held-out, `passed`, `13.3` s) and
+  `runs/exact-decode-job-r13.json` / `certified-r2.json` (certified, `passed`, `200.9` s), both
+  `git_dirty: false` at head `ceb3405`. Nothing trained, no threshold moved, nothing pushed.
 
 **Checkpoint 2026-11-27 (fourth) - the synthetic line closes on an executed certified read.**
 
@@ -105,7 +111,7 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp082-suite-r10-job.json` (earlier suite receipts are historical: the full-parse instruments landed after them)
+  **Gate receipt:** `runs/exp082-suite-r15-job.json` (earlier suite receipts are historical: the full-parse instruments landed after them)
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
