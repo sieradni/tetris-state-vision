@@ -5646,3 +5646,9 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
 - Receipts. `runs/regime-ghost-r17-job.json`, report `runs/regime-ghost-r17.json`; narrative
   `docs/EXP067_GHOST_DIRECTION.md`. r4, r11 and r14 remain the baselines; r16 is retained as
   the mirrored-profile measurement and is not re-scored.
+- Instrument amendment (before the deciding receipt). `runs/regime-ghost-r17-job.json` is a
+  retained instrument failure (`failed`, exit `1`, `62.442` s, peak `565,620,736` B, head
+  `751b929`, `git_dirty: false`): the new ghost-board recall split read `row["class"]` off the
+  fixed population, which carries only `locked`/`active` flags, so the run raised `KeyError`
+  at report assembly and wrote no report (V-302). The split now reads `active_flags`; no
+  feature, arm, gate, prediction or decision rule changes. The deciding run is r18.

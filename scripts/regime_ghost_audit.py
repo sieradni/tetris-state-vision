@@ -1050,7 +1050,7 @@ def main():
         """The ghost head's active recall on boards that do or do not draw a ghost."""
         hits = total = 0
         for index, row in enumerate(rows):
-            if row["class"] != "active":
+            if not active_flags[index]:
                 continue
             if (states[row["sample_id"]].ghost.status == "observed") != drawn:
                 continue
