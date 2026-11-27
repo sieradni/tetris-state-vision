@@ -6444,3 +6444,34 @@ four boards, and the held-out agreement (`15/15`) between that walk and `exp047_
 
 **Status.** OPEN - the helper is not changed in this pass; the exact-decode arm and this audit use the
 floor-reachability rule. A fix needs its own green corpus audit before the entry can close.
+
+## V-312 - a card's reproduction control contradicted its own interpolation
+
+**Symptom.** `EXP-084`'s declared pass returned `control-diverges` (`status: void`): the granted-frame
+step reproduced `98` of `446` exact boards against the `301` its reference card measured, on the same
+boards, the same read and the same seed (`runs/exp084/report-r1.json`,
+`sha256 5e9e6670…`).
+
+**Root cause.** The card declared a displacement interpolation that moves the lattice **origin** while
+holding the basis `(u, v)` at the deterministic stage's, and in the same breath required its `t = 1`
+step - the end of that path - to reproduce the **granted** lattice's exact rate. Those two states differ
+whenever the stage's basis differs from the truth's, so the control could never pass and the fail was
+in the card's arithmetic, not in the instrument. The interpolated pass is therefore void by its own
+rule and no `d_95` from it may be published.
+
+**Detection class.** experiment-contract (a pre-registered control that its own declared population
+cannot satisfy).
+
+**Instrument.** The control itself: the `t = 1` reproduction against the reference card's census
+rate, computed inside the pass rather than asserted (`control.reproduced: false`).
+
+**Named green run.** None yet - the re-issue is `EXP-085`, whose interpolation moves the whole basis so
+that `t = 1` *is* the granted lattice by construction, and whose control is the same reproduction.
+
+**Status.** OPEN. The defect is in the card, not in any committed read: `EXP-083`'s numbers are
+unaffected, and `EXP-084`'s report is retained unmodified as a failed attempt, never as evidence.
+
+The lesson to carry: an interpolation is a path between two states, and a control on its endpoint has
+to name every component of the state the path moves. Moving the origin while holding the basis is a
+legitimate measurement of one term, but then its endpoint is *not* the granted lattice and the
+reproduction has to be written against the stage-basis truth, not against the granted read.

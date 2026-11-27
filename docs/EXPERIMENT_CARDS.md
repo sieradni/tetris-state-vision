@@ -6988,3 +6988,45 @@ the population where the read is actually exact. One read, one interpolation, no
   deterministic stage is `5`-`15x` further out than the bar the read needs. The declared reason:
   EXP-083's sweep lost nine of ten exact boards by a quarter cell, so the curve turns between `0.0`
   and `0.25` and the interpolation lands inside that bracket.
+- **Result (`runs/exp084/report-r1.json`): `control-diverges`, `status: void`.** The declared pass
+  reproduced `98` of `446` exact boards at its endpoint against the reference card's `301`, because the
+  card's interpolation moved the origin alone while its control required the endpoint to be the granted
+  lattice. V-312 records the defect; no `d_95` from this pass is published, and the report is retained
+  as a failed attempt. Superseded by EXP-085, which moves the whole basis.
+
+## EXP-085 - the frame requirement, re-issued: the whole basis is interpolated
+
+*Entered 2026-11-27 after EXP-084 returned `control-diverges` (V-312), before any EXP-085 receipt
+exists. It replaces EXP-084 and changes exactly one thing: the interpolation's state.*
+
+- Question: EXP-084's, unchanged - how close must the frame be before the pixel read passes the
+  release bar, on the boards the read already reaches.
+- Population: EXP-083's declared census, unchanged - the first `200` development groups x `3` views of
+  `v4b` (`446` boards, `89,200` cells, `3` held-out clients). The read is EXP-083's `A158N`, refit
+  identically (same features, seed, `2,000` full-batch steps).
+- Admission: EXP-083's receipt is `scored`; EXP-084's is `void` and is replaced, not repaired.
+- Mechanism: for each board the lattice is interpolated **in all three of its components** - origin,
+  `u` and `v` - along the straight line from the deterministic stage's estimate to the truth, in `8`
+  steps, and the read is re-evaluated at each. At `t = 1` the sampling **is** the granted lattice by
+  construction, which is what makes the reproduction control meaningful. The displacement of a step is
+  the mean over the `200` cell centres of their distance from the truth centres, in cell units.
+- Information: none; it prices geometry.
+- Generalization: held-out clients only.
+- Decision rule, unchanged from EXP-084 and pre-registered on `d_95`: per board that is exact at
+  `t = 1`, the largest displacement at which it is still exact; `d_95` is the `95th` percentile of
+  those per-board reachable displacements. **`frame-requirement-measured`** if the `t = 1` step
+  reproduces EXP-083's census exact rate on these boards exactly and `d_95` is defined;
+  **`unreached`** if no step clears `95%` of the boards; **`control-diverges`** if the reproduction
+  fails, in which case nothing is published.
+- Kill: the reproduction gate. No threshold, seed, population or opening state may change after the
+  first number exists.
+- Cheapest instrument: one fit and `8` readings per board, reusing EXP-083's functions unchanged.
+- Cost: fit `~300` s, reads `446 x 8` at `~0.05` s, stage `~90` s. Declared envelope
+  `--memory-mib 3072 --wall-seconds 3600 --work-items 4000`, one thread, CPU.
+- Disk: `<= 0.01` GiB - one JSON.
+- Expected outcome, written before the run: **`frame-requirement-measured`**, `t = 1` reproducing
+  `301` of `446` exactly, `d_95` between `0.05` and `0.30` cells, and a stage displacement whose mean
+  is `~1.0`-`1.7` cells but whose median is far below it - EXP-083's stage lattice read `2/15` on the
+  deciding boards, and the census's own stage exact rate was `34` of `446` in the void pass's opening
+  step. A wide spread between median and mean is expected and is itself the finding: the stage is exact
+  on most boards and far out on a few.

@@ -157,13 +157,20 @@ these structural checks are not evidence of label correctness or model accuracy.
 The user-approved 166-image folder is retained as an [unlabeled stress set](docs/REAL_STRESS_SET.md),
 with seven local overview pages and no board answers or training admission.
 
-## Current state (2026-11-21)
+## Current state (2026-11-27)
 
-The reader's held-out deficit is the **board lattice**, not its appearance: the frozen checkpoint
-reads `0.656766` F1 at its own predicted lattice (`2.99` cells of registration error against a
-`0.25`-cell bar) and `0.898894` with the target lattice granted, with all three held-out clients
-above the `0.70` bar and no supervision from them. Report
-[docs/EXP029_LATTICE_READ.md](docs/EXP029_LATTICE_READ.md). Exactness is still `0/15` on both
-conditions because a `4.27%` per-cell error makes any board-exact rate arithmetic zero -
-[docs/EXACTNESS_ARITHMETIC.md](docs/EXACTNESS_ARITHMETIC.md). The ranked next stage is a
-canonicalizer; [docs/PLAN.md](docs/PLAN.md) section 2b carries the card.
+The measured wall is the **frame**, not the read. A deterministic per-cell read of the raster at the
+true lattice reads **`301` of `446` held-out boards exactly** (`67.5%`) at `0.3845%` per-cell error on
+`89,200` cells, and `10` of `15` on the standing deciding boards - the first non-zero exact-board
+numbers in the record ([docs/EXP083_PIXEL_CHANNEL.md](docs/EXP083_PIXEL_CHANNEL.md)). The same read
+loses nine of those ten boards to a **quarter cell** of lattice displacement, while the deterministic
+stage supplies `1.695` cells, so geometry is the binding term and
+[docs/EXP084_FRAME_REQUIREMENT.md](docs/EXP084_FRAME_REQUIREMENT.md) prices it.
+
+Two older premises are corrected by that measurement: `0.54%` is a read-out limit rather than an
+information ceiling, and exactness is not a `(1-e)^200` tail -- the measured `67.5%` beats the `46.3%`
+independence predicts. The learned reader's own ceiling (`2.300%` union per-cell, `26.417x` the
+support requirement, [docs/EXP075_WALL_RECEIPT.md](docs/EXP075_WALL_RECEIPT.md)) is unchanged for the
+weights it binds, and the certified `0` of `2,986` read is a granted-frame instrument, never a product
+number: [docs/FRAME_ADMISSIBILITY.md](docs/FRAME_ADMISSIBILITY.md) still records that no admissible
+product frame exists. [docs/PLAN.md](docs/PLAN.md) states the current step.

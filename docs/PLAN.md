@@ -136,6 +136,20 @@ executable form ([EXP080_CERTIFIED_INSTRUMENT_READ.md](EXP080_CERTIFIED_INSTRUME
 synthetic line therefore closes on a receipt, and the next information-bearing step is the owner's
 capture decision.
 
+**Measured 2026-11-27, and the step moves (EXP-083):** the pixel channel is not the wall. A per-cell
+read of the raster at the granted frame reads `301` of `446` held-out census boards exactly (`67.5%`)
+at `0.3845%` per-cell error and `10` of `15` on the deciding boards, against a record whose best image
+read was `0` exact boards; the committed thirty statistics read `0.0249` and `34` of `446` on the same
+split, so `0.54%` was a read-out limit rather than an information ceiling, and exactness is not a
+`(1-e)^200` tail (`67.5%` measured against `46.3%` predicted). The same pass measures the frame: a
+quarter cell takes the deciding reading from `10` exact boards to `1` and half a cell to `0`, while the
+deterministic stage supplies `1.695` cells. **The current step is therefore the frame, priced as `d_95`
+by EXP-084, not another occupancy read-out** ([EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md),
+[EXP084_FRAME_REQUIREMENT.md](EXP084_FRAME_REQUIREMENT.md)). At a perfect frame the read still sits
+`4.4x` above the `0.0871%` support requirement, so both remaining terms are measured: geometry first,
+per-cell error second. EXP-075's wall on the learned weights, the certified granted-frame read and the
+granted-frame dependency are unchanged, and no product claim is made.
+
 ## 3. The deciding measurement, and what it says
 
 The information half of section 1 is now measured on the population EXP-001 and EXP-013 draw from:

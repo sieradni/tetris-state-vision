@@ -1,4 +1,32 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-11-27 (sixth) - the read was never the wall: the pixel channel is measured, the frame binds.**
+
+EXP-083 measured the two premises the programme rests on. Card `EXP-083` at `37c96bb`, with its two
+arithmetic corrections scoped at `afeadfd` before the declared pass; receipt `runs/exp083-job-r1.json`
+(`passed`, exit `0`, `719.5` s, `3` GiB, `1,400` work items, `git_dirty: false` at `afeadfd`); report
+`runs/exp083/report-r1.json` (`sha256 cb3cb493…`), committed as `docs/exp083-pixel-channel-r1.json`;
+report [EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md).
+
+- **The ceiling was a read-out limit.** On the `15` deciding boards a `158`-value per-cell read with a
+  `64`-unit network reads `10`/`15` exactly at `0.4667%` per-cell error (`F1 0.987868`); a declared
+  `446`-board census of the development split reads `301`/`446` exactly (`67.5%`) at `0.3845%` over
+  `89,200` cells, with `mobile_light_v4` exact on all `150` of its boards and `0` error in `30,000`
+  cells. The record's best image read was `0` exact boards (`0/15`, `0/28`).
+- **Two premises move.** `0.54%` (M48) is not the channel's ceiling - the committed thirty statistics
+  read `0.0249` on the same held-out split, and the richer read is `1.4x` better than the figure the
+  record calls the ceiling. And exactness is not `(1-e)^200`: independence predicts `46.3%` at
+  `0.3845%` and the measurement is `67.5%`, because whole boards and whole clients are exactly right.
+- **The frame binds, measured.** A quarter cell takes the primary reading from `10` exact boards to `1`,
+  half a cell to `0` (`0.004667` -> `0.023` -> `0.096` error); support decoding follows it down
+  (`10` -> `4` -> `0`). The stage's own frame reads `0.074333` with `2`/`15` at `1.695` cells, `~7x`
+  outside the channel's tolerance. EXP-084 prices that distance as `d_95`.
+- **Controls green.** The within-board shuffled fit reads `0.193333` against an empty-predictor baseline
+  of `0.146823` (`0.188666` below the winning arm); every arm is better at the granted lattice than at
+  the stage's; all three decode gates hold on the primary population.
+- **Not changed.** EXP-075's wall on the learned weights (`2.300%`, `26.417x`), the certified `0/2,986`
+  granted-frame read, the granted-frame dependency, FRAME_ADMISSIBILITY's "no admissible product frame",
+  and the owner's `166` captures. No product claim; no threshold moved; nothing pushed.
+
 **Checkpoint 2026-11-27 (fifth) - the constraint decoder is exact, valid, and still `0/15`.**
 
 EXP-082 decoded the committed held-out margins under the corpus support invariant, not by

@@ -1570,6 +1570,50 @@ artifact per pass.
 **What this changes.** The synthetic line closes on a receipt instead of on argument: the wall still
 stands at `2.300%` per-cell and `26.417x` (EXP-075), the head still saturates at `0.862637` (EXP-040),
 the pixel instrument still reads `0.974763` (M48), and exactness still needs `0.026%`
-(EXACTNESS_ARITHMETIC). What follows is two choices and no experiment: the profile card, priced at one
-fit and predicted null by construction, or the `166` captures, which are the owner's. No capture was
+(EXACTNESS_ARITHMETIC). What follows is two choices and no experiment:   the profile card, priced at one fit and predicted null by construction, or the `166` captures, which are the owner's. No capture was
 read, copied or permissioned; no head was built; nothing was pushed.
+
+## Addendum thirty-seven - the read was never the wall: the pixel channel is measured, and the frame is what binds (2026-11-27)
+
+Run, not analysis. EXP-083 asked the two questions the programme rests on and had never measured: whether
+`0.54%` is this channel's ceiling, and how much lattice error the channel tolerates. Both are now numbers.
+
+**Measured.** On the `15` deciding boards a per-cell read of the raster at the granted frame reads `10` of
+`15` exactly at `0.4667%` per-cell error (`F1 0.987868`); on a declared `446`-board census of the
+development split it reads `301` of `446` exactly at `0.3845%` (`89,200` cells, three held-out clients,
+one of them exact on all `150` of its boards). The record's best image read was `0` exact boards. The read
+is `192` training boards, `158` per-cell values (a `7x7` interior grid, the four boundary steps, four
+neighbour means, a `9x9` spread) and a declared `64`-unit network; the committed thirty statistics through
+the committed linear read-out, on the same split, read `0.0249` with `34` of `446` exact.
+
+**Two premises corrected.** `0.54%` (M48) is not the information ceiling: the same thirty statistics read
+`4.6x` worse once they are fitted on training clients and scored on unseen ones, and the richer read is
+`1.4x` **better** than the figure the record calls the ceiling - so that number measured a read-out, not
+the pixels. And exactness is not a `(1-e)^200` tail: at `0.3845%` independence predicts `46.3%` exact
+boards and the measurement is `67.5%`, because the read is exactly right on whole boards and whole
+clients. EXACTNESS_ARITHMETIC's and EXP-049's product column is therefore pessimistic at the low-error
+end, which is exactly where the release gate lives.
+
+**The frame is what binds, and it is measured.** A quarter cell of lattice displacement takes the primary
+reading from `10` exact boards to `1`, half a cell to `0`, and the per-cell error `0.004667` -> `0.023` ->
+`0.096`. Support decoding does not rescue it (`10` -> `4` -> `0`). The deterministic stage's own frame
+reads `0.074333` with `2` of `15` exact, at `1.695` cells on these clients and `1.911` for EXP-080's
+recovered frame - roughly `7x` outside what the channel tolerates. The ordering the record has carried
+since EXP-029 is confirmed from the other side: geometry is the largest term, and it is now the only
+large term between this read and the gate. EXP-084 prices it as `d_95`.
+
+**What this does not change.** EXP-075's wall stands for the learned weights it binds (`2.300%` union,
+`26.417x`); every read-out rule over those logits is still refused, and this pass does not re-read them.
+The granted frame is label-derived, so `0/2,986` and `67.5%` are capability statements about a reader
+given the frame, never product numbers, and FRAME_ADMISSIBILITY's verdict - no admissible product frame
+exists - is untouched. The `166` captures remain the owner's and the real-domain question is unmeasured.
+
+**What changes.** The ranked next object is the frame, not another occupancy read-out: a mechanism that
+supplies this read a lattice within a quarter cell. At a perfect frame the read still sits `4.4x` above
+the `0.0871%` support requirement, so both remaining terms are measured, and the product question is a
+frame-admission ruling with a price on it rather than a guess.
+
+**What this does not license.** No product claim on the granted frame, no threshold, no re-tuning of
+EXP-083's arms, no reading of the `166` captures, and no re-opening of the learned read side. The card's
+own expansion margin is `0.000193` per-cell, which is thin; the durable result is the exact-board rate,
+and the report says so.
