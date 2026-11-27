@@ -167,7 +167,10 @@ loses nine of those ten boards to a **quarter cell** of lattice displacement. Ge
 term and it is now priced: `95%` of the boards the read can reach become exact only within **`0.064`
 cells**, while the deterministic stage's median displacement is `0.160` and its mean `1.954`, and no
 frame reaches the `95%` bar because a perfect frame still reads `67.5%`
-([docs/EXP085_FRAME_REQUIREMENT.md](docs/EXP085_FRAME_REQUIREMENT.md)).
+([docs/EXP085_FRAME_REQUIREMENT.md](docs/EXP085_FRAME_REQUIREMENT.md)). The lattice term this makes
+binding was measured long ago and is unchanged: a three-cell misregistration costs `0.242128` F1, taking
+the oracle-lattice read from `0.898894` to `0.656766`, and the exactness arithmetic that turns a per-cell
+rate into a board rate is in [docs/EXACTNESS_ARITHMETIC.md](docs/EXACTNESS_ARITHMETIC.md).
 
 Two older premises are corrected by that measurement: `0.54%` is a read-out limit rather than an
 information ceiling, and exactness is not a `(1-e)^200` tail -- the measured `67.5%` beats the `46.3%`

@@ -6859,7 +6859,7 @@ corpus, no label policy, no checkpoint. Three arms, three controls, one displace
   than a `3x3` mean, so if the channel is richer than `0.54%` this arm finds it; and if the errors are
   boundary/anti-aliasing events rather than missing resolution, no amount of extra sampling moves
   them, which is the honest form of "ceiling".
-- Population. **Fit**: the `v4b` *training* split, groups `0..63` x views `0/1/2` = `192` boards,
+- Population: **Fit**, the `v4b` *training* split, groups `0..63` x views `0/1/2` = `192` boards,
   every known cell, seed `20261026`. **Deciding, primary**: EXP-045's `15` held-out boards (the same
   population every committed read reports, so the numbers sit beside `0.856333` / `0.882667` /
   `0.885000`). **Deciding, extended**: a declared census of the `v4b` *development* split, the first
@@ -6897,7 +6897,7 @@ corpus, no label policy, no checkpoint. Three arms, three controls, one displace
     of the error, so `0.54%` is earned as this channel's limit rather than assumed.
   Reported beside the branches and never deciding: `A30`'s own error (the reproduction), the
   stage-lattice error of every arm (the frame cost), and the support-decode rate of every arm.
-- Kill / controls, all numeric. **`instrument-invalid`** and no branch published if (a) the
+- Kill: three controls and three branches, all numeric (`3` controls, `2` thresholds). **`instrument-invalid`** and no branch published if (a) the
   within-group label-shuffled fit does not collapse to an error above `0.90` on the primary
   population, (b) any arm is more accurate at the stage lattice than at the granted one, or (c) the
   truth boards are not all supported under the decode invariant. No retuning of a statistic, ridge,
@@ -7030,3 +7030,47 @@ exists. It replaces EXP-084 and changes exactly one thing: the interpolation's s
   deciding boards, and the census's own stage exact rate was `34` of `446` in the void pass's opening
   step. A wide spread between median and mean is expected and is itself the finding: the stage is exact
   on most boards and far out on a few.
+- **Result (`runs/exp085/report-r1.json`): `unreached`, control reproduced.** `t = 1` reads `301` of
+  `446` exactly, matching EXP-083. `d_95 = 0.064041` cells; the median reachable board is exact only at
+  `t = 1`; no displacement reaches `95%` because the perfect frame reads `67.5%`. Report
+  [EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md).
+
+## EXP-086 - which half of the win was the win: the committed statistic through the same network
+
+*Entered 2026-11-27 after EXP-083's declared pass, before any EXP-086 receipt exists. It exists because
+EXP-083's winning arm changed two things at once and therefore cannot attribute its own result.*
+
+- Question: EXP-083's `A158N` beat the committed instrument by `6.5x` in per-cell error and took the
+  census exact rate from `34` of `446` to `301` of `446`. It changed the statistic (`30` values to `158`)
+  **and** the read-out (linear to a `64`-unit network). Which half carries the gain? If the committed
+  thirty statistics through the same network also read `301` of `446`, then the pixels were always
+  enough, the `3x3`-statistic line failed because of its *linear read-out*, and the feature work in
+  EXP-083 is not the contribution.
+- Population: EXP-083's, unchanged - fit `192` training boards (`38,400` cells), score the `15` deciding
+  boards and the `446`-board census, same seed.
+- Admission: EXP-083's receipt is `scored`; the fit split, the census and the read application are the
+  same code path. No new features, no new population.
+- Mechanism: `A30N` - `pixel_ceiling.cell_features` (the committed `30`-value statistic) through the
+  identical declared network (`30 -> 64 -> 1`, GELU, `2,000` full-batch Adam steps, lr `1e-3`, seed
+  `20261026`). The only changed variable is the width of the input layer.
+- Information: none added to `A30`; the network can express interactions between the `30` values that the
+  logistic cannot.
+- Generalization: held-out clients only.
+- Decision rule, pre-registered on one number - `A30N`'s census exact rate:
+  - **`readout-carries`** if it is at least `0.623` (`278` of `446`, within `5` points of `A158N`'s
+    `301`): the committed statistic suffices and the linear read-out was the limit;
+  - **`features-carry`** if it is below `278` while `A158N` reproduces `301`;
+  - **`control-diverges`** if `A158N` does not reproduce `301` of `446` on this pass, in which case
+    nothing is published.
+  Reported beside it: `A30N`'s per-cell error, its exact rate on the `15` deciding boards, and the same
+  three numbers for `A158N` in the same pass.
+- Kill: the reproduction gate. No threshold, seed, arm or population may change after the first number.
+- Cheapest instrument: one fit; the features are the committed function, already digested.
+- Cost: fit `~120` s, census read `~120` s. Envelope `--memory-mib 3072 --wall-seconds 1800
+  --work-items 700`, one thread, CPU.
+- Disk: `<= 0.01` GiB - one JSON.
+- Expected outcome, written before the run: **`features-carry`**, `A30N` between `120` and `230` of `446`.
+  The declared reason: the `3x3` grid cannot see the step across a cell's boundary, and EXP-083 measured
+  that a linear read of the richer statistic is *worse* than the committed one (`0.032276` against
+  `0.024865`), so the richer values are not usable without the network - which cuts both ways, and leaves
+  this genuinely open rather than settled by the earlier pass.
