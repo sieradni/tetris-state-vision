@@ -107,6 +107,15 @@ runs/fullparse/certified.json`; the card `docs/fullparse-read-r1.json` carries `
 `cell_pin` and `hand_check`. The earlier "missing artifact" note is retired: the ledger plus
 `training_extension_specs` supplies the `group_index` the registration did not store.
 
+## Constraint-decoded board (scope note 9, held-out only)
+
+The board was re-scored from the same committed margins under the corpus support invariant with an
+exact DP over supported boards (`docs/EXP082_EXACT_DECODE.md`, head `ccedb99`): the decode is proven to
+return valid complete states (`15/15` ground-truth boards supported, `15/15` zero-noise boards
+reproduced, `13/13` single-cell corruptions repaired to a valid board), and it still reads **`0/15`**
+exact boards at `0.885000` per-cell accuracy, with queue `0/12` (3 unscored), hold `0/15` and all-three
+`0/12`. The certified population is not re-decoded in that arm and keeps the numbers above.
+
 ## Held-out numbers reproduce unchanged
 
 Re-run at clean head `3f63490` (`runs/fullparse-job-r6.json`, `passed`, exit `0`, `12.6 s`) produced
