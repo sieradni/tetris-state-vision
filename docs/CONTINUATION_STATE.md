@@ -6562,3 +6562,33 @@ deciding population, superseding r19's `1` / `27`. Receipt `runs/regime-ghost-r2
   (condition 1), measured at cell level; the next admissible objects are a new registration
   mechanism scored against the `0/2,986` granted-frame ceiling, or the converged-fit capacity
   ladder (EXP-053). The ghost axis stays a corpus question (`11` of `28`).
+
+## EXP-070 checkpoint: the accepted read is stratum-uniform and the ghost axis is spent (2026-11-27)
+
+**State.** The standing fixed locked-cell read is r22's `0` errors / `28/28` exact boards, split
+by the client's ghost state: ghost-bearing `11` boards / `194` locked, `0` errors, `11/11` exact,
+`0` admissions; ghost-free `17` boards / `115` locked, `0` errors, `17/17` exact, `5` admissions;
+aggregate `0` FP / `0` FN over `2,986` cells. Receipt `runs/regime-ghost-r22-job.json` (`passed`,
+exit `0`, `55.684` s, peak `565,825,536` B, head `9f06c41`, `git_dirty: false`), report
+`runs/regime-ghost-r22.json`; narrative
+[EXP070_GHOST_STRATUM.md](EXP070_GHOST_STRATUM.md).
+
+- **The failure first.** `runs/regime-ghost-r21-job.json` is retained (`failed`, exit `1`,
+  `7.487` s, head `bc9cf19`): the stratum block's local `errors` shadowed the imported `errors()`
+  helper, so the fixed-read block raised `UnboundLocalError` before any stratum existed
+  (V-303, closed).
+- **Where the work sits.** All `5` admitted cells (`-v1` `42`/`52` by the combined arm, `-v35`
+  `33` plus the no-op `170`/`190` by the mirror) and all `3` r4 errors are on ghost-free boards.
+  The ghost-bearing stratum is exact before and after, with no admission: the ghost channel
+  carries none of the ceiling.
+- **Power.** Both strata clear the registered criterion (`>= 3` boards, `>= 20` locked cells), so
+  `underpowered` is empty. The repair itself rests on two ghost-free boards and is certified as
+  part of a clean stratum, not across the axis.
+- **Controls.** `r4` `3`/`26`, EXP-068 combined `1`/`27`, EXP-069 combined `0`/`28` (`3`
+  mirrored), `ink_only` `5`/`2`/`27`, `layer_only` `4`/`4`/`25`, `layer_and_ink` `3`/`3`/`26`,
+  `board_both` `11`/`22`, `ghost_only` `3`/`1`/`27`, supply `19`/`35` on `11`/`28`, split
+  `0.631579`/`0.9375`, `28/28` hashes, logit difference `4.98e-07`. The report is
+  block-identical to r20 apart from the new `stratum` key and two text fields.
+- **Next.** No read-side error and no ghost-side error remain. The objects are a registration card
+  with a mechanism not already refused (EXP-029/EXP-045 refused the learned canonicalizer) scored
+  against this granted-frame ceiling, or the converged-fit capacity ladder (EXP-053).

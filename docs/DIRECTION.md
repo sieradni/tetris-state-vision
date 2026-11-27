@@ -1078,3 +1078,43 @@ of `28` boards), not on the read's path.
 deterministic instrument that consumes the granted frame; under section 3 the read is a teacher,
 not a shipped reader, and this is not a release, held-out or transfer claim. No model, corpus or
 exactness result outside the fixed locked-cell count moves.
+
+## Addendum twenty-five (EXP-070, r22): the ghost axis carries none of the ceiling, and it is spent as a read axis
+
+**What was measured.** The accepted read (EXP-068 combined arm plus EXP-069 mirror, granted-frame
+per-cell instrument) split by the renderer's own ghost state on the deciding population:
+
+| stratum | boards | locked | fixed errors | FP / FN | exact | r4 errors | admitted |
+|---|---|---|---|---|---|---|---|
+| ghost-bearing | `11` | `194` | `0` | `0` / `0` | `11/11` | `0` | `0` |
+| ghost-free | `17` | `115` | `0` | `0` / `0` | `17/17` | `3` | `5` |
+| aggregate | `28` | `309` | `0` | `0` / `0` | `28/28` | `3` | `5` |
+
+Both strata clear the registered power criterion (`>= 3` boards, `>= 20` locked cells), so the
+split is reported as a ceiling result, not a limitation.
+
+- **The work sits entirely in the ghost-free stratum.** All five admitted cells and all three r4
+  errors are on the two ghost-free boards (`20261030-v1`, `20261035-v2`); the ghost-bearing
+  stratum is exact at r4 and after, with zero admissions. The ghost channel does not carry the
+  ceiling.
+- **The residual-hiding hypothesis is refused on measurement.** The strata are asserted to sum to
+  the accepted block, the per-cell predictions are recomputed from the same threshold map, and
+  each board's stratum is cross-checked against the anchored ghost cells (`28` across the `11`
+  ghost-bearing boards, `0` across the `17` ghost-free), so a mis-stratified board, a permutation
+  and a cancelled error each have a refusal.
+- **One instrument failure.** r21 is retained: a local count named `errors` shadowed the imported
+  helper (V-303), so the run died at the top before any stratum existed. r22 reproduces r20's
+  every block.
+
+**What may be attempted next.** Not ghost features and not a fourth admission on this population:
+the axis has no error and the read has none left. The two live objects are a registration card
+with a mechanism that has not already been refused (EXP-029 and EXP-045 refused the learned
+canonicalizer; the card needs something new) scored against this granted-frame `0/2,986` ceiling,
+and the converged-fit capacity ladder (EXP-053). The ghost-style capture axis remains a corpus
+question with its measured count (`11` of `28` boards), now with a stated test if a corpus ever
+puts locked cells under a drawn ghost.
+
+**What this does not license.** The population is the training mix; the instrument consumes the
+granted frame; under section 3 the read is a teacher, not a shipped reader. The stratum
+uniformity is a diagnostic on `28` boards, and the five admissions that produce the zero rest on
+two ghost-free boards - a clean stratum, not a certified repair across the appearance axis.

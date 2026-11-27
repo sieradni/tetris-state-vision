@@ -5887,3 +5887,35 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   scope, so the run raised `UnboundLocalError` and wrote no report (V-303). The count is now
   `stratum_errors`; no stratum definition, gate, prediction or read changes. The deciding run is
   r22.
+
+### Result (r22)
+
+`runs/regime-ghost-r22-job.json` `passed`, exit `0`, `55.684` s wall (`54.105` s in the report),
+peak `565,825,536` B, head `9f06c41`, `git_dirty: false`, `28` items, one thread; report
+`runs/regime-ghost-r22.json`. r21 is the retained instrument failure (V-303).
+
+| stratum | boards | anchored cells | locked | active | anchored ghost cells | fixed errors | FP / FN | exact | r4 errors | admitted |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ghost-bearing | `11` | `1,199` | `194` | `19` | `28` | `0` | `0` / `0` | `11/11` | `0` | `0` |
+| ghost-free | `17` | `1,787` | `115` | `16` | `0` | `0` | `0` / `0` | `17/17` | `3` | `5` (`2` combined, `3` mirrored) |
+| aggregate | `28` | `2,986` | `309` | `35` | `28` | `0` | `0` / `0` | `28/28` | `3` | `5` |
+
+`accepted: true`, `kill: false`, `underpowered: []`, registered prediction with zero misses.
+Both strata clear the registered power criterion (`11` boards / `194` locked and `17` boards /
+`115` locked, against `>= 3` boards and `>= 20` locked cells), so neither is reported as
+underpowered. The strata sum to the accepted block by construction and the run refuses if they do
+not; a board whose stratum disagrees with the ghost its client draws also refuses the run.
+
+All prior gates reproduce unchanged: `r4` `3`/`26` (`1` FP / `2` FN), EXP-068 combined `1`/`27`
+with `2` admitted, EXP-069 combined `0`/`28` with the mirror admitting `3`, `ink_only`
+`5`/`2`/`27`, `layer_only` `4`/`4`/`25`, `layer_and_ink` `3`/`3`/`26`, `board_both` `11`/`22`,
+`ghost_only` `3`/`1`/`27`, supply `19` of `35` on `11` of `28` boards, split
+`0.631579`/`0.9375`, `28/28` feature hashes, logit difference `4.98e-07`, `309`/`16`/`0`,
+stage mean `0.329292`. The report is block-identical to r20 apart from the new `stratum` key, the
+audit script's provenance hash and the two extended text fields.
+
+The finding is not only that both strata are clean but where the work sits: all `5` admitted
+cells and all `3` r4 errors are on ghost-free boards, and the ghost-bearing stratum is exact
+before and after the admitting arms (`0` errors at r4, `0` after, `0` admissions). The ceiling
+is therefore not carried by the ghost channel, and no ghost-bearing board needed the new heads or
+was harmed by them.
