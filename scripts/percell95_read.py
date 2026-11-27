@@ -112,9 +112,97 @@ def accuracy(block):
     return (block["true_positive"] + block["true_negative"]) / known if known else None
 
 
+def parse_report(rows, cases, run):
+    """The full parse: board, visible queue tokens and hold, each scored exactly (docs/FULLPARSE_RULE.md)."""
+    import torch
+    from tetris_vision.losses import targets_for, visible_window
+    from tetris_vision.preprocess import prepare_image
+    import tetris_vision.model as model_module
+
+    _, model = base.identity(run)
+    model.eval()
+    capacity = int(model.config.component_capacity)
+    boards, checks = [], {"token_rank": True, "token_width": True, "token_classes": True,
+                          "hold_shape": True, "hold_target": True}
+    for row, case in zip(rows, cases):
+        prepared = prepare_image(case.frame.image, max_side=read.MAX_SIDE)
+        target = targets_for(case.frame.state, prepared)
+        # Queue/hold identity labels are state-derived; the pixel-gated component target path refuses
+        # a downscaled prepare, so the committed component_tensors are read from the state directly.
+        from tetris_vision.components import component_tensors
+
+        component_target = component_tensors([case.frame.state], capacity=capacity)
+        pixels = raster(case.frame.image)
+        snapped, _ = stage_lattice(pixels)
+        width, height = prepared.padded_size
+        axes = []
+        for key in ("origin", "u", "v"):
+            x, y = (float(value) for value in snapped[key][:2])
+            axes.append([x * prepared.scale_x / width, y * prepared.scale_y / height])
+        original = model_module.decode_lattice
+        model_module.decode_lattice = base.force(axes)
+        try:
+            with torch.no_grad():
+                output = model(prepared.pixels[None], prepared.valid[None])
+        finally:
+            model_module.decode_lattice = original
+        raw = visible_window(output["final"]["occupancy"], target, "occupancy")
+        known = target["known"].reshape(-1).numpy().astype(bool)
+        truth = target["occupied"].reshape(-1).numpy().astype(bool)
+        prediction = (raw.reshape(-1) >= 0.0).numpy().astype(bool)
+        fp = int(np.sum(prediction & ~truth & known))
+        fn = int(np.sum(~prediction & truth & known))
+        component_out = output["final"]["components"]
+        tokens = component_out["queue_tokens"]
+        target_tokens = component_target["queue_tokens"]
+        token_known = component_target["queue_token_known"][0].numpy().astype(bool)
+        checks["token_rank"] &= tokens.ndim == 3
+        checks["token_width"] &= tokens.shape[1] == target_tokens.shape[1] == capacity + 1
+        checks["token_classes"] &= tokens.shape[2] == 8
+        predicted_tokens = tokens[0].argmax(-1).numpy()
+        committed_tokens = target_tokens[0].numpy()
+        hold_out = component_out["hold_piece"]
+        hold_known = bool(component_target["hold_piece_known"][0])
+        checks["hold_shape"] &= hold_out.shape == (1, 7)
+        checks["hold_target"] &= component_target["hold_piece"].shape == (1,)
+        predicted_hold = int(hold_out[0].argmax())
+        committed_hold = int(component_target["hold_piece"][0])
+        queue_scored = int(token_known.sum()) > 0
+        queue_exact = bool(queue_scored and np.array_equal(predicted_tokens[token_known],
+                                                           committed_tokens[token_known]))
+        hold_exact = bool(hold_known and predicted_hold == committed_hold)
+        board_exact = fp == 0 and fn == 0
+        boards.append({"case": row["name"], "client": case.record["client"],
+                       "board_exact": board_exact, "board_scored": True, "false_positive": fp, "false_negative": fn,
+                       "queue_scored": queue_scored, "queue_known_tokens": int(token_known.sum()),
+                       "queue_exact": queue_exact, "queue_predicted": predicted_tokens.tolist(),
+                       "queue_committed": committed_tokens.tolist(), "queue_known": token_known.tolist(),
+                       "hold_scored": hold_known, "hold_exact": hold_exact,
+                       "hold_predicted": predicted_hold, "hold_committed": committed_hold,
+                       "all_three_scored": bool(queue_scored and hold_known),
+                       "all_three_exact": bool(board_exact and queue_exact and hold_exact)})
+    def rate(key, scorable):
+        scored = [b for b in boards if b[scorable]]
+        hits = sum(1 for b in boards if b[scorable] and b[key])
+        return {"exact_boards": hits, "scored_boards": len(scored), "not_scored": len(boards) - len(scored),
+                "rate": round(hits / len(scored), 6) if scored else None,
+                "gap_to_0.95_boards": max(0, round(0.95 * len(scored)) - hits) if scored else None}
+    return {"instrument": "percell95-read", "mode": "parse", "trial": TRIAL,
+            "rule": "docs/FULLPARSE_RULE.md", "rule_commit": "6a71115",
+            "capacity": capacity, "plumbing": checks,
+            "population": {"boards": len(boards), "clients": sorted({r["client"] for r in rows}),
+                           "cells": 3000 if len(boards) == 15 else None},
+            "components": {"board": rate("board_exact", "board_scored"),
+                           "queue": rate("queue_exact", "queue_scored"),
+                           "hold": rate("hold_exact", "hold_scored"),
+                           "all_three": rate("all_three_exact", "all_three_scored")},
+            "threshold": 0.95, "boards": boards,
+            "status": "scored" if all(checks.values()) else "void"}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--mode", choices=("read", "timing"), default="read")
+    parser.add_argument("--mode", choices=("read", "timing", "parse"), default="read")
     parser.add_argument("--run", default=str(ROOT / "runs" / "exp044-d240-fit"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repeats", type=int, default=5)
@@ -160,6 +248,8 @@ def main(argv=None):
                                                           for entry in per_board),
             "status": "passed",
         }
+    elif args.mode == "parse":
+        report = parse_report(rows, cases, args.run)
     else:
         import torch
         from tetris_vision.losses import targets_for
