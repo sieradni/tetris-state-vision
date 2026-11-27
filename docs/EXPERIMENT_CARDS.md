@@ -6596,7 +6596,11 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   (`memory_pressure`, `os_commit_reservation`, exit `125`, no child launched). The arm declares
   `2,048` MiB instead, which is `1.8x` this recipe's measured peak (`1.12` GiB at EXP-044, `1.03` GiB
   at this arm's own profile run) and fits the host budget. Admission is a declaration of a ceiling,
-  not a request for the peak, and the measured peak is what the receipts report.
+  not a request for the peak, and the measured peak is what the receipts report. The first fit at
+  `2,048` MiB was refused by the harness itself (`failed`, exit `1`, `6.2` s, peak `0.28` GiB): the
+  admission join compares the fit's declared ceiling with the profile's, and the profile had been
+  taken at `4,096`. A fresh `2`-step profile at `2,048` MiB is therefore taken first - the profile is
+  the arm's declaration, so it must carry the same ceiling - and the fit follows it.
 - Cost: `90` s profile + `~3,300` s fit at the measured rate + `~700` s gate + `~35` s read, one job
   at a time, each at `2,048` MiB.
 - Disk: three snapshots at `--checkpoint-every 384` (V-279's cadence), ~`122` MiB each, `~366` MiB
