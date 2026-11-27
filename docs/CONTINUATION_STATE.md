@@ -17,7 +17,7 @@ committed summary `docs/certified-instrument-read-r1.json`.
   failed, `kill: true`, `accepted: false`) - the certification is instrument-scoped.
 - **Wall unchanged.** `2.300%` per-cell and `26.417x` (EXP-075); head ceiling `0.862637` (EXP-040);
   pixels `0.974763` (M48); exactness `0.026%` (EXACTNESS_ARITHMETIC).
-- **Suite.** `runs/exp081-suite-r4-job.json` `passed`, exit `0`, `3,214` tests at `0a19ebf` with
+- **Suite.** `runs/exp081-suite-r6-job.json` `passed`, exit `0`, `3,214` tests at `13983b5` with
   `git_dirty: false`, which is the head carrying `scripts/percell95_read.py` and the EXP-081 record.
   The earlier `runs/exp080-suite-job.json` is historical: the new script landed after it, and the
   gate-receipt contract correctly refused the stale citation.
