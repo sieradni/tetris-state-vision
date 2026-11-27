@@ -86,7 +86,7 @@ a certified board result.
 
 ### 3a. The certified failure is the population, checked off the registration
 
-`scripts/exp082_audit.py` (`runs/exp082-audit/audit-r2.json`, head `d078c24`) never calls this arm or
+`scripts/exp082_audit.py` (`runs/exp082-audit/audit-r3.json`, head `82894a1`) never calls this arm or
 its population switch. It reads the registration's committed `occupied` cells and walks 4-adjacency
 from row 0: **`27` of the `28` non-empty boards carry `314` cells that cannot reach the floor** - the
 same board names and total the arm reports (`names_equal: true`, `registration_unreachable_cells 314`,
@@ -124,29 +124,37 @@ boundary noise rather than floating junk:
   carried-over values are verified, not assumed.
 - No threshold, checkpoint, corpus, label or scoring definition moved; no training; nothing pushed.
 
-## 6. Rerun
+## 6. Rerun, receipts and the head convention
+
+Every receipt cited here was produced with a clean tree (`git_dirty: false`) at commit `82894a1`, and
+`git diff --name-only 82894a1 HEAD` at the head holding this report prints exactly one path -
+`docs/EXP082_EXACT_DECODE.md`, this file. No script, gate, threshold, label, corpus or checkpoint file
+differs between the receipted commit and the head, so each receipt measures the code state that is
+being left behind; the only later change is the prose below.
+
+| receipt | artifact | head | diff against final HEAD |
+|---|---|---|---|
+| `runs/exact-decode-job-r14.json` (`passed`, `13.4` s) | `runs/exact-decode/read-r14.json`, `sha256 4b4075d14b23684d...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
+| `runs/exact-decode-job-r16.json` (`passed`, `201.2` s) | `runs/exact-decode/certified-r3.json`, `sha256 8841fd5380df56fe...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
+| `runs/exp082-audit-job-r3.json` (`passed`, `6.0` s) | `runs/exp082-audit/audit-r3.json`, `sha256 84a619235251e00c...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
+| `runs/exp082-suite-r16-job.json` (`passed`, `3,214` tests `OK`, `520.2` s) | full suite | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
+
+The two decode runs were repeated at `82894a1` even though `scripts/exact_decode.py` had not changed
+since `ceb3405`: the file-level diff between that earlier head and this one includes
+`scripts/exp082_audit.py`, which is outside `runs/` and `docs/`, so the earlier receipts no longer
+satisfied the no-changed-input condition and are not cited. The repeat reproduced both reports
+byte-identically (`read-r14.json` = `read-r12.json`, `certified-r3.json` = `certified-r2.json`,
+`audit-r3.json` = `audit-r2.json`), so no table value moved. The full suite was not repeated because its
+receipt already names `82894a1` and nothing outside this report changed after it.
 
 ```
-.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 3072 --wall-seconds 900 --work-items 15 \
-  --receipt runs/exact-decode-job-r12.json -- ".venv\\Scripts\\python.exe" \
-  scripts/exact_decode.py --population held_out --output runs/exact-decode/read-r12.json
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 3072 --wall-seconds 900 --work-items 15   --receipt runs/exact-decode-job-r14.json -- ".venv\Scripts\python.exe"   scripts/exact_decode.py --population held_out --output runs/exact-decode/read-r14.json
 
-.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 3072 --wall-seconds 1200 --work-items 28 \
-  --receipt runs/exact-decode-job-r13.json -- ".venv\\Scripts\\python.exe" \
-  scripts/exact_decode.py --population certified --output runs/exact-decode/certified-r2.json
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 3072 --wall-seconds 1200 --work-items 28   --receipt runs/exact-decode-job-r16.json -- ".venv\Scripts\python.exe"   scripts/exact_decode.py --population certified --output runs/exact-decode/certified-r3.json
+
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 2048 --wall-seconds 600 --work-items 15   --receipt runs/exp082-audit-job-r3.json -- ".venv\Scripts\python.exe"   scripts/exp082_audit.py --output runs/exp082-audit/audit-r3.json
 ```
 
-Audit:
-
-```
-.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 2048 --wall-seconds 600 --work-items 15   --receipt runs/exp082-audit-job-r2.json -- ".venv\Scripts\python.exe"   scripts/exp082_audit.py --output runs/exp082-audit/audit-r2.json
-```
-
-Receipts (all `passed`, exit `0`, `git_dirty: false`, head `ceb3405` for the two decode runs and
-`d078c24` for the audit):
-`runs/exact-decode-job-r12.json` (`13.3` s, peak `541,925,376` B) and `runs/exact-decode-job-r13.json`
-(`200.9` s, peak `1,060,200,448` B). Artifacts: `runs/exact-decode/read-r12.json`
-(`sha256 4b4075d14b23684d...`) and `runs/exact-decode/certified-r2.json`
-(`sha256 8841fd5380df56fe...`). Earlier `read-r8.json` carries the same measured held-out numbers with a
-smaller schema (no provenance or gate-failure fields); `runs/` is gitignored and the figures above are
-this report's own.
+`runs/` is gitignored, so the receipts are present locally and cited by path and sha256 rather than
+committed. `corpus_validity.support_stats` remains as recorded in V-311 (OPEN): this pass does not
+change the helper, and the audit and the arm use floor reachability instead.
