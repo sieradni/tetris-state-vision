@@ -5753,3 +5753,58 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   `1/2,986 = 0.0335%` on the deciding population, against r4's `3/2,986 = 0.1005%` and the
   `0.0871%` requirement, with `27/28` exact boards; the head stays `8/2,986` and diagnostic.
   Narrative `docs/EXP068_COMBINED_ARM.md`.
+
+## EXP-069 - the mirrored frame admission: the stage-filled, granted-background cell
+
+- Mechanism. The accepted combined arm admits a cell only when its *stage* patch looks empty and
+  its granted patch looks filled. The one remaining fixed error is the mirror case, and its
+  numbers are in `runs/regime-ghost-r19.json` (`cells`, `training-20261035-v2` target `33`,
+  column `3`, row `3`): at the granted frame the patch is flat paper (`mean rgb` `[10, 15, 24]`,
+  `std` `[0, 0, 0]`, granted logit `-14.764869`), while at the stage frame the same cell's patch
+  is filled (strict logit `9.232493`, `strict_pred 1`). The cause is that board's basis, not the
+  cell: its stage origin is `[130.0, 473.0]` with `u = 16.75` against a true origin
+  `[98.46875, 472.504909]` with `u = 16.53125`, an x offset of `+1.907372` cells, so the stage
+  patch samples an occupied neighbour about two columns to the right. This card adds the mirrored
+  admission: admit the granted-frame read iff the strict patch is filled (`ink >= 0.35`) and the
+  granted patch is background (`ink <= 0.15`). That is EXP-064's two committed bounds with their
+  roles swapped - no new constant, no head, no board id, no ghost state.
+- Information. No new feature and no new parameter. What the rule gains is the ability to act on
+  the frame disagreement in the false-positive direction, which the accepted predicate is
+  structurally unable to see: its first clause requires the stage patch to be background, so a
+  cell whose stage patch is genuinely filled can never be admitted however wrong the frame is.
+- Generalization. The predicate is frame-relative, not board-relative: it fires only where the two
+  frames disagree about occupancy, and it does not name the 23 px group, the board or its offset.
+  The failure it repairs is a registration alias, which any board whose basis is off by more than
+  one cell can produce. Measured on one board here; the acceptance is diagnostic.
+- Population: the r3/r4 population unchanged - `28` boards, `2,986` anchored fixed cells
+  (`35` active, `28` ghost, `309` locked), `12` ancestry groups, training mix, so every number is
+  a diagnostic (DIRECTION section 7). The arm's effect is concentrated on `20261035-v2`.
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay through
+  `scripts/run_bounded.py`; no checkpoint, corpus, image or model run. The run gates the r11 ink
+  control (`5`/`2`/`27`), the r14 layer arms (`4`/`4`/`25`, `3`/`3`/`26`, `board_both` `11`/`22`),
+  the r4 fixed read (`3`/`26`), the EXP-068 combined read (`1`/`27`), the ghost-only arm
+  (`admitted 1`, `2`/`26`), the ghost supply (`19` of `35`, `11` of `28` boards) and the
+  ghost-bearing/ghost-free active-recall split.
+- Kill: retire the mirrored admission unless the combined read reaches fixed `< 1` - that is,
+  `0` - with no board rising above r19 and exact `>= 27`; a combined read at `1` or above, any
+  board rising, or exact `< 27` falsifies it. **Accepted** only if fixed `0`, exact `28/28` and
+  no board regresses.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay; two head fits of
+  `12` folds each and three threshold applications.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Prediction, registered before the run. The mirrored predicate fires on exactly the three
+  `-v35` cells where the stage read says locked and the granted read says empty (`33`, `170`,
+  `190`), and on no others, because admission is restricted to cells where the two frames already
+  disagree; `33` is admitted by the ink bounds and flips to empty, while `170` and `190` are
+  already below the `1.5` tie threshold and are no-ops. Predicted: `mirror_admitted` `3`,
+  combined fixed `1 -> 0`, exact `27 -> 28`, `no_regress: true`, **accepted**; mirror-alone (from
+  the r4 baseline) `3 -> 2` with the same three cells. Registered risk: if `170` or `190` carries
+  grant ink above `0.15` (the well's alpha border inside a 21 px patch), `mirror_admitted` falls
+  to `2` or `1` and only the admitted count misses; if one of the three has a granted logit above
+  the `1.5` threshold, the combined read stays at `1` and the arm is falsified on the criterion it
+  was registered against.
+- Separability. Every mirror cell with both ink readings, both logits and both predictions, the
+  mirror-alone and combined reads with per-board delta against r4 and r19, the overlap with the
+  ghost admission, and the ghost supply split.
+- Receipts. `runs/regime-ghost-r20-job.json`, report `runs/regime-ghost-r20.json`; narrative
+  `docs/EXP069_MIRROR_ADMISSION.md`. r4, r11, r14, r18 and r19 remain the baselines.

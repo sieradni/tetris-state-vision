@@ -1116,6 +1116,81 @@ def main():
                                                 "without_ghost": recall_split(False)}},
         "cells": ghost_cell_rows, "separability": ghost_features_table,
     }
+    # --- EXP-069: the mirrored frame admission, stage filled and granted background --------------
+    # EXP-064's committed ink bounds with their roles swapped. The accepted rule admits a cell only
+    # when the stage patch looks empty and the granted patch looks filled; this arm is the mirror,
+    # for a cell whose stage patch samples an occupied neighbour while the cell itself is paper.
+    INK_EMPTY, INK_FILLED = 0.15, 0.35  # noqa: N806
+
+    def mirror_predicate(row):
+        return (float(row["strict_ink"]) >= INK_FILLED
+                and float(row["granted_ink"]) <= INK_EMPTY)
+
+    mirror_use = granted_keys(mirror_predicate)
+    _, mirror_block = read_with(mirror_use)
+    combined_use = set(ghost_use) | mirror_use
+    _, combined_block = read_with(combined_use)
+
+    def frame_block(block, base):
+        delta = {sample: block["per_board"][sample]-base[sample]
+                 for sample in order if block["per_board"][sample] != base[sample]}
+        return {"errors": block["errors"], "exact": block["exact"],
+                "false_positive": block["false_positive"],
+                "false_negative": block["false_negative"],
+                "per_board": block["per_board"], "delta": delta,
+                "no_regress": all(block["per_board"][sample] <= base[sample]
+                                  for sample in order)}
+
+    mirror_by_key = {(row["sample_id"], row["target"]): row for row in admission_rows}
+    mirror_cells = []
+    for sample in order:
+        for index in board_indices[sample]:
+            target = rows[index]["target"]
+            if (sample, target) not in mirror_use:
+                continue
+            row = mirror_by_key[(sample, target)]
+            mirror_cells.append({"sample_id": sample, "target": target,
+                                 "class": row["class"], "outcome": row["outcome"],
+                                 "strict_ink": row["strict_ink"],
+                                 "granted_ink": row["granted_ink"],
+                                 "strict_logit": row["strict_logit"],
+                                 "granted_logit": row["granted_logit"],
+                                 "strict_pred": row["strict_pred"],
+                                 "granted_pred": row["granted_pred"],
+                                 "in_ghost_admission": (sample, target) in ghost_use})
+    mirror_read = frame_block(mirror_block, tie_per_board)
+    combined_read = frame_block(combined_block, ghost_per_board)
+    if (ghost_block["errors"], ghost_block["exact"]) != (1, 27):
+        raise ValueError("the accepted EXP-068 read does not reproduce its 1 / 27")
+    mirror_summary = {
+        "rule": ("admit the granted-frame read for a cell iff its strict patch is filled "
+                 "(ink >= 0.35) and its granted patch is background (ink <= 0.15) - EXP-064's "
+                 "committed bounds with their roles swapped, no head and no new constant; "
+                 "accepted iff the combined read reaches fixed 0 with exact 28/28 and no board rising"),
+        "admitted": len(mirror_use),
+        "cells": mirror_cells,
+        "overlap_with_ghost": len(mirror_use & ghost_use),
+        "mirror_read": mirror_read,
+        "combined_read": combined_read,
+        "accepted": bool(combined_block["errors"] == 0 and combined_block["exact"] == len(order)
+                         and combined_read["no_regress"]),
+        "kill": bool(combined_block["errors"] >= ghost_block["errors"]
+                     or not combined_read["no_regress"]
+                     or combined_block["exact"] < ghost_block["exact"]),
+        "prediction": {
+            "registered": {"mirror_admitted": 3, "fixed_errors": 0, "exact": 28,
+                           "no_regress": True},
+            "measured": {"mirror_admitted": len(mirror_use),
+                         "fixed_errors": combined_block["errors"],
+                         "exact": combined_block["exact"],
+                         "no_regress": combined_read["no_regress"]},
+            "misses": [name for name, hit in
+                       (("mirror_admitted", len(mirror_use) == 3),
+                        ("fixed_errors", combined_block["errors"] == 0),
+                        ("exact", combined_block["exact"] == len(order)),
+                        ("no_regress", combined_read["no_regress"]))
+                       if not hit]},
+    }
     # --- the report ----------------------------------------------------------------------------
     group_pitch = {
         sample: {"true_pitch": next(row["true_pitch"] for row in board_rows if row["sample_id"] == sample),
@@ -1148,6 +1223,7 @@ def main():
         "no_regress": tie_no_regress, "accepted": tie_accepted, "kill": not tie_accepted,
         "admission": admission_summary,
         "ghost": ghost_summary,
+        "mirror": mirror_summary,
         "fp_classes": dict(strict_fp_classes), "fn_classes": dict(strict_fn_classes),
         "same_cells": same_cells, "strict_errors": len(strict_rows), "true_errors": len(true_rows),
         "true_fp_group": true_fp_group, "true_fp_total": FALSE_POSITIVES,
@@ -1178,14 +1254,16 @@ def main():
                      "per-cell features can express - admit the two 20261030-v1 locked cells at the granted "
                      "frame while refusing the three real active cells of 20261035-v2, collecting the fixed "
                      "read below three errors with no board regressing, or is the information bound "
-                     "reinforced?"),
+                     "reinforced? EXP-069 adds the mirrored frame admission: does a filled stage patch on a "
+                     "background granted patch clear the last 20261035-v2 false positive to zero errors?"),
         "scope": ("Read-only. The r3 population, folds, ancestry groups and fixed read; the committed "
                   "EXP-064 ink rule and the EXP-065 layer arms recomputed in the same run as controls; the "
                   "committed head family (`joint_layer_read.fit_head`, one linear softmax, "
                   "leave-one-ancestry-group out, uniform weights) fitted on the eight new column "
                   "ghost-shadow statistics. The 23 px group and all 28 boards carry the regression rule. "
-                  "The ghost state is read only to count supply. No checkpoint, corpus or image is "
-                  "changed and no model is run."),
+                  "The ghost state is read only to count supply. EXP-069's mirrored admission reuses "
+                  "EXP-064's two ink bounds with their roles swapped and adds no constant. No "
+                  "checkpoint, corpus or image is changed and no model is run."),
         "provenance": {"pixel_ceiling": args.pixel_ceiling, "sweep": args.sweep, "run": sweep["run"],
                        "reference_population": args.reference, "stage_geometry": args.stage,
                        "weights_sha256": ceiling["weights_sha256"],
@@ -1224,6 +1302,7 @@ def main():
                       },
         "verdict": verdict,
         "ghost": ghost_summary,
+        "mirror": mirror_summary,
         "limits": ["the ghost statistics read one column at the granted frame; the ghost of a "
                    "piece resting on its landing position is occluded and cannot be read",
                    "the ghost head is one linear family on eight column statistics; a nonlinear "
