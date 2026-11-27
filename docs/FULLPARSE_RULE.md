@@ -112,3 +112,23 @@ The identity control, the population (`15` held-out boards, `2,986` known cells,
 - **Go rule, fixed in advance.** `go` if the decoded arm produces at least one exact board on the
   population; otherwise `no-go`, with the failure mode reported as the number itself. No threshold is
   chosen after the number.
+
+## 10. Scope note: certified exact decode and the provenance of each column (2026-11-27, before any value)
+
+Section 9's arm is extended to the `28`-board certified population, and every column in the report is
+labelled with how it is produced. No threshold, denominator, scoring definition, checkpoint, label or
+corpus changes; the registration's cells remain a verification pin, never a scoring route.
+
+- **Board.** Exact DP (section 9) over the committed checkpoint's own occupancy logits on the replayed
+  scenes, with the identical validity gates run on the certified truth before scoring: every truth
+  board supported, `±12` margins around the truth decode back to the truth on every board, single-cell
+  corruptions decode to valid boards that differ from them, every decoded board supported. A failed
+  gate voids the arm as an instrument failure.
+- **Queue and hold.** These are **not** decoder outputs and the DP cannot condition on them - it
+  consumes occupancy margins only. They are the committed checkpoint's component heads, read in the
+  same forward pass: `queue_tokens` argmax over `capacity+1` classes (EOS included) compared on the
+  whole observed visible queue, and `hold_piece` argmax over `7` classes. Their plumbing checks
+  (rank `3`, width `capacity+1`, `8` classes, `(1,7)` and `(1,)` shapes) are reported with the run, and
+  the columns are labelled `component-head read`, never `decode`.
+- **Rates.** Board, queue, hold and all-three exact counts, scored denominators and explicitly
+  unscored counts on both populations, in one run per population, with the receipts named.
