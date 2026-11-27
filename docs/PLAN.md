@@ -125,10 +125,16 @@ generation is CPU-only and GPU-independent, CUDA is the training-throughput devi
 is optional basis evidence. The ceiling below prices the first half of the second question and is
 why the plan can say what it says.
 
-**Current step, after the repricing.** Step 2 is closed on appearance and the structural read-out route
-is closed (EXP-077); the one admissible next card is the per-column stack-profile *target*, priced at
-one fit, its gate and one declared catalogue allowance - not at a `60`-artifact re-issue, which the
-executable contract never required ([REISSUE_REPRICING.md](REISSUE_REPRICING.md)).
+**Current step, after the repricing and the certified read.** Step 2 is closed on appearance and the
+structural read-out route is closed (EXP-077); the one admissible next card is the per-column
+stack-profile *target*, priced at one fit, its gate and one declared catalogue allowance - not at a
+`60`-artifact re-issue, which the executable contract never required
+([REISSUE_REPRICING.md](REISSUE_REPRICING.md)). **Measured 2026-11-27:** the certified instrument read
+was re-executed at `694cd7a` - `0` errors over `2,986` cells, `28` of `28` exact boards at the granted
+frame, and `2` errors / `27` exact at a label-free recovered frame, which is the frame boundary in
+executable form ([EXP080_CERTIFIED_INSTRUMENT_READ.md](EXP080_CERTIFIED_INSTRUMENT_READ.md)). The
+synthetic line therefore closes on a receipt, and the next information-bearing step is the owner's
+capture decision.
 
 ## 3. The deciding measurement, and what it says
 

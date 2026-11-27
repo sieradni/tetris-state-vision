@@ -135,6 +135,12 @@ distilling the deterministic stage - is refused by the teacher-mix rule.
 | (b) stage + abstention | yes | **undecided** - deterministic geometry is an instrument by rule; runtime export is an owner ruling | read `0.756720` at `11.7667%`; abstention `coverage-null` | **not admissible today** |
 | (c) learned canonicalizer | yes | yes | `2.06`-`2.61` cells against a `0.25` bar | **refused** |
 
+**Measured 2026-11-27.** The boundary is now executable rather than argued: the certified read
+re-executed at `694cd7a` reads `0` errors / `2,986` cells (`28`/`28` exact) with the granted frame and
+`2` errors / `27` exact with a label-free recovered frame at `1.911356` cells
+([EXP080_CERTIFIED_INSTRUMENT_READ.md](EXP080_CERTIFIED_INSTRUMENT_READ.md),
+[certified-instrument-read-r1.json](certified-instrument-read-r1.json)).
+
 **There is no admissible product frame in this record.** The three candidates close in three different
 currencies - the only frame the reader is certified on is label-derived; the only frame available at
 runtime is a deterministic component the rules admit only as an instrument; and the learned replacement

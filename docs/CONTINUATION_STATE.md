@@ -1,4 +1,25 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-11-27 (fourth) - the synthetic line closes on an executed certified read.**
+
+EXP-080 re-executed the certified instrument read from a clean tree at `694cd7a`:
+`runs/exp080-certified-read-r3-job.json` (`passed`, exit `0`, `633.423` s, wall `900` s, work `28`,
+`1,200` MiB, peak `569,847,808` B, `git_dirty: false`) and `runs/exp080-certified-read-r3.json`, with the
+committed summary `docs/certified-instrument-read-r1.json`.
+
+- **Result.** `0` errors over `2,986` cells and `28`/`28` exact boards at the granted frame; `3` cells
+  admitted by EXP-069's mirrored rule; no board regressed; strata `11`/`1,199` and `17`/`1,787`, both
+  zero. Reproduced `runs/regime-ghost-r20.json` on every measured field (`features_match: 28`, max
+  fixed-logit difference `4.98282851424392e-07`, stage displacement `0.329292`, `7` strict / `32` stage
+  / `8`-`23`-`21` head); the six differing fields are prose, EXP-070's `stratum`/`registration` blocks,
+  and the instrument's own digest.
+- **The frame, in the same artifact.** With a label-free recovered frame the read is `2` errors /
+  `27` exact at `1.911356` cells (`15` boards worse than a quarter cell, control `1.216648`, checks
+  failed, `kill: true`, `accepted: false`) - the certification is instrument-scoped.
+- **Wall unchanged.** `2.300%` per-cell and `26.417x` (EXP-075); head ceiling `0.862637` (EXP-040);
+  pixels `0.974763` (M48); exactness `0.026%` (EXACTNESS_ARITHMETIC).
+- **Next.** Two choices, no experiment: the profile card (one fit, predicted null by structure) or
+  the `166` captures (owner). No capture read; no column-profile head built; nothing pushed.
+
 **Checkpoint 2026-11-27 (third) - the `60`-artifact re-issue is a price, not a barrier.**
 
 Addenda thirty and thirty-one priced the last synthetic path at a re-issue pass over the `60` artifacts

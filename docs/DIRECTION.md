@@ -1545,3 +1545,31 @@ with `--apply` before the snapshots are written.
 wall at `26.417x`, the certified `0/2,986` read and the granted-frame dependency are untouched, and
 FRAME_ADMISSIBILITY still records that no admissible product frame exists. No read of committed logs,
 no release or held-out claim, and no card before its pre-registered rule.
+
+## Addendum thirty-six - the certified read is certified again, and the certification is the frame (2026-11-27)
+
+Run, not analysis: `runs/exp080-certified-read-r3.json` (`passed`, exit `0`, `633.423` s under a
+contended host, peak `569,847,808` B, `28` work items, `git_dirty: false` at `694cd7a`) re-executes
+EXP-069's registered mirrored admission on the committed instrument. The certified read is
+**`0` errors over `2,986` cells and `28` of `28` exact boards**, `3` cells admitted, no board regressed,
+and both strata zero (`11` boards / `1,199` cells ghost-bearing; `17` / `1,787` ghost-free).
+
+**It reproduces.** Every measured field equals `runs/regime-ghost-r20.json`: `features_match: 28`,
+maximum fixed-logit difference `4.98282851424392e-07`, stage displacement `0.329292`, and the same
+`7` strict / `32` stage / `8`-`23`-`21` head counts. Six fields differ and all are prose or additions -
+the `question` and `scope` sentences, EXP-070's `stratum` and `registration` blocks and their gated
+verdict, and the instrument's own digest (`190d80ac…` -> `2ae52f63…`) by exactly those additions.
+
+**The same run states the frame.** With a label-free recovered frame in the granted frame's role the
+read falls to `2` errors and `27` exact boards at `1.911356` cells of mean displacement (`15` of `28`
+boards worse by more than a quarter cell, the wrong-convention control at `1.216648`, checks failed,
+`kill: true`, `accepted: false`). The certification therefore exists at the granted frame and does not
+survive a frame a product could compute - the frame record's conclusion, now executable in one
+artifact per pass.
+
+**What this changes.** The synthetic line closes on a receipt instead of on argument: the wall still
+stands at `2.300%` per-cell and `26.417x` (EXP-075), the head still saturates at `0.862637` (EXP-040),
+the pixel instrument still reads `0.974763` (M48), and exactness still needs `0.026%`
+(EXACTNESS_ARITHMETIC). What follows is two choices and no experiment: the profile card, priced at one
+fit and predicted null by construction, or the `166` captures, which are the owner's. No capture was
+read, copied or permissioned; no head was built; nothing was pushed.

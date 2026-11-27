@@ -1,0 +1,99 @@
+{
+  "instrument": "certified-instrument-read",
+  "reading": "certified and instrument-scoped",
+  "definition": "the fixed locked-cell read over the 2,986-cell anchored population with the granted frame supplied per cell and scored as errors and exact boards; instrument and teacher only, never a product frame",
+  "rule_registered_by": "EXP-069 (docs/EXPERIMENT_CARDS.md), mirrored admission committed at 251985a before any EXP-069 receipt",
+  "run": {
+    "report": "runs/exp080-certified-read-r3.json",
+    "report_sha256": "2d58c90291826c0de974881267b7f0f12d2b53b5c3ffbd119259135c80f3bb6f",
+    "job": "runs/exp080-certified-read-r3-job.json",
+    "job_sha256": "3c454c2485120b1d4fa9a856fa9d767ca268abd228f31ac44209503b75180d2f",
+    "command": ".venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 1200 --wall-seconds 900 --work-items 28 --receipt runs/exp080-certified-read-r3-job.json -- \"C:\\\\Users\\\\micha\\\\Code\\\\tetris-state-vision\\\\.venv\\\\Scripts\\\\python.exe\" scripts/regime_ghost_audit.py --output runs/exp080-certified-read-r3.json",
+    "head": "694cd7a23ff8b9fe3bc697769253a47059f1dfce",
+    "git_dirty": false,
+    "status": "passed",
+    "exit_code": 0,
+    "elapsed_seconds": 633.423,
+    "report_elapsed_seconds": 631.6472141999984,
+    "peak_job_commit_bytes": 569847808,
+    "declared": {
+      "memory_bytes": 1258291200,
+      "wall_seconds": 900.0,
+      "work_items": 28,
+      "threads": 1,
+      "gpu_mib": null
+    }
+  },
+  "population": {
+    "boards": 28,
+    "fixed_cells": 2986,
+    "ancestry_groups": 12,
+    "lattice": "granted (the board's own, label-derived)"
+  },
+  "certified": {
+    "errors": 0,
+    "exact_boards": 28,
+    "false_positive": 0,
+    "false_negative": 0,
+    "no_board_regressed": true,
+    "admitted_cells": 3,
+    "admitted_outcome": "gain",
+    "overlap_with_ghost_admission": 0
+  },
+  "controls_recomputed_in_the_same_run": {
+    "fixed_strict": {"errors": 7, "exact": 25},
+    "fixed_stage": {"errors": 32, "exact": 24},
+    "fixed_true_operating": {"true_positive": 309, "false_positive": 16, "false_negative": 0},
+    "mirror_read_alone": {"errors": 2, "exact": 27, "false_positive": 0, "false_negative": 2},
+    "head_strict": {"locked_errors": 8, "exact": 23, "joint_exact": 21},
+    "head_stage": {"locked_errors": 28, "exact": 25, "joint_exact": 17},
+    "head_true": {"locked_errors": 11, "exact": 19, "joint_exact": 15},
+    "fixed_baseline": {"errors": 5, "exact": 25}
+  },
+  "strata": {
+    "ghost": {"boards": 11, "cells": 1199, "errors": 0, "exact": 11},
+    "ghost_free": {"boards": 17, "cells": 1787, "errors": 0, "exact": 17}
+  },
+  "reproduction": {
+    "baseline": "runs/regime-ghost-r20.json",
+    "features_match": 28,
+    "max_abs_logit_difference": 4.98282851424392e-07,
+    "stage_mean_displacement_cells": 0.329292,
+    "differences_from_baseline": [
+      "question prose: the current instrument revision carries EXP-070's sentence",
+      "scope prose: the current instrument revision carries EXP-070's sentence",
+      "stratum block: EXP-070's ghost/ghost-free split, absent from r20",
+      "registration block: EXP-070's recovered-frame arm, absent from r20",
+      "verdict.stratum: EXP-070's gated strata, absent from r20",
+      "provenance digest of scripts/regime_ghost_audit.py: 190d80ac... -> 2ae52f63..., by those text and block additions"
+    ]
+  },
+  "frame_boundary": {
+    "instrument": "label-free frame recovered from the committed detector's box over a declared origin grid, scored by the unchanged box_search.score_box",
+    "recovered_mean_cells": 1.911356,
+    "control_mean_cells": 1.216648,
+    "stage_mean_cells": 0.329292,
+    "boards_worsened_by_more_than_a_quarter_cell": 15,
+    "read_errors": 2,
+    "read_exact": 27,
+    "kill": true,
+    "accepted": false,
+    "note": "the certified zero does not survive a label-free recovered frame: 2 errors / 27 exact boards, against 0 / 28 with the granted frame"
+  },
+  "wall": {
+    "pointwise_floor_per_cell_error": "2.300%",
+    "ratio_to_support_requirement": "26.417x",
+    "exact_board_probability": 0.009526,
+    "existing_head_ceiling_f1": 0.862637,
+    "pixel_instrument_f1": 0.974763,
+    "exactness_requirement_per_cell_error": "0.026%",
+    "sources": [
+      "docs/EXP075_WALL_RECEIPT.md",
+      "EXP-040 (docs/EXPERIMENT_CARDS.md)",
+      "M48 (docs/M48_GEOMETRY_READ.md)",
+      "docs/EXACTNESS_ARITHMETIC.md"
+    ]
+  },
+  "verdict": "certified: 0 errors over 2,986 cells and 28 of 28 exact boards at the granted frame, reproduced to the digit against runs/regime-ghost-r20.json on every measured field; the same read at a label-free recovered frame reads 2 errors / 27 exact, so the certification is instrument-scoped and no product frame follows from it",
+  "tree": "clean at 694cd7a when the run started"
+}
