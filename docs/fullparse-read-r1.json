@@ -3600,7 +3600,93 @@
      ""
     ],
     "cells": 187
-   }
+   },
+   "cell_pin": {
+    "exact_boards": 28,
+    "boards": 28,
+    "cells": 2986,
+    "agreement": 2986,
+    "orientation": "bottom-first",
+    "statement": "every selected board reproduces the registration's committed occupied/known cells exactly",
+    "command": "OMP_NUM_THREADS=1 .venv/Scripts/python.exe scripts/fullparse_certified.py --output runs/fullparse/certified.json"
+   },
+   "hand_check": [
+    {
+     "case": "training-20261026-v2",
+     "committed_tokens": [
+      "Z",
+      "T",
+      "T",
+      "T",
+      "O",
+      "J",
+      "EOS"
+     ],
+     "scene_queue_items": [
+      "Z",
+      "T",
+      "T",
+      "T",
+      "O",
+      "J"
+     ],
+     "token_order_matches_scene": true,
+     "committed_hold_index": 3,
+     "committed_hold_piece": "S",
+     "scene_hold": "S",
+     "hold_matches_scene": true
+    },
+    {
+     "case": "training-20261027-v0",
+     "committed_tokens": [
+      "S",
+      "Z",
+      "L",
+      "I",
+      "I",
+      "J",
+      "EOS"
+     ],
+     "scene_queue_items": [
+      "S",
+      "Z",
+      "L",
+      "I",
+      "I",
+      "J"
+     ],
+     "token_order_matches_scene": true,
+     "committed_hold_index": 5,
+     "committed_hold_piece": "J",
+     "scene_hold": "J",
+     "hold_matches_scene": true
+    },
+    {
+     "case": "training-20261027-v1",
+     "committed_tokens": [
+      "S",
+      "Z",
+      "L",
+      "I",
+      "I",
+      "J",
+      "EOS"
+     ],
+     "scene_queue_items": [
+      "S",
+      "Z",
+      "L",
+      "I",
+      "I",
+      "J"
+     ],
+     "token_order_matches_scene": true,
+     "committed_hold_index": 5,
+     "committed_hold_piece": "J",
+     "scene_hold": "J",
+     "hold_matches_scene": true
+    }
+   ]
   }
  }
 }

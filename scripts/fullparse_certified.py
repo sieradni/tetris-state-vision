@@ -44,6 +44,55 @@ NONEMPTY = {case["sample_id"] for case in REG["cases"]
             if any(bool(value) for value, known in zip(case["occupied"], case["known"]) if known)}
 
 
+
+def cell_pin(case, registered):
+    """Exact full-cell reproduction of the registration's committed cells."""
+    rows = case.frame.state.board.rows
+    mapping, known, occupied = registered["mapping"], registered["known"], registered["occupied"]
+    def occupancy(cell):
+        return bool(getattr(cell, "occupied", False))
+
+    best = None
+    for orientation in ("bottom-first", "top-first"):
+        agree = total = 0
+        for index, target in enumerate(mapping):
+            if target is None or not known[target]:
+                continue
+            total += 1
+            r, c = target // 10, target % 10
+            row = rows[r] if orientation == "bottom-first" else rows[len(rows) - 1 - r]
+            agree += int(occupancy(row[c]) == bool(occupied[target]))
+        score = (agree, total)
+        if best is None or score > best[0]:
+            best = (score, orientation, total)
+    (agree, total), orientation, _ = best
+    return {"cells": total, "agree": agree, "orientation": orientation,
+            "exact": total > 0 and agree == total}
+
+
+def hand_check(case):
+    """Decode the committed component tokens against the scene's own queue and hold."""
+    from tetris_vision.components import component_tensors
+
+    labels = component_tensors([case.frame.state], capacity=64)
+    tokens = [int(v) for v in labels["queue_tokens"][0]]
+    mask = [bool(v) for v in labels["queue_token_known"][0]]
+    pieces = "IOTSZJL"
+    decoded = ["EOS" if token == 7 else pieces[token] for token, k in zip(tokens, mask) if k]
+    items = [item.piece for item in case.frame.state.queue.items]
+    with_end = decoded + (["EOS"] if decoded and decoded[-1] != "EOS" else [])
+    scene = [str(piece) for piece in items]
+    queue_agree = decoded[:-1] == scene if decoded and decoded[-1] == "EOS" else decoded == scene
+    hold_index = int(labels["hold_piece"][0])
+    hold_piece = str(case.frame.state.hold.piece)
+    return {"case": None, "committed_tokens": decoded, "scene_queue_items": scene,
+            "token_order_matches_scene": queue_agree,
+            "committed_hold_index": hold_index,
+            "committed_hold_piece": pieces[hold_index] if 0 <= hold_index < 7 else None,
+            "scene_hold": hold_piece,
+            "hold_matches_scene": hold_piece in pieces and pieces.index(hold_piece) == hold_index}
+
+
 def main():
     summary, recipes = recipes_for(SOURCE_RUN)
     capacity = summary["config"].get("component_capacity", 0)
@@ -67,7 +116,21 @@ def main():
             continue
         rows.append({"name": recipe["sample_id"], "client": case.record.get("client", "")})
         cases.append(case)
+    registered = {case["sample_id"]: case for case in REG["cases"]}
+    pins, checks = [], []
+    for row, case in zip(rows, cases):
+        pin = cell_pin(case, registered[row["name"]])
+        pin["board"] = row["name"]
+        pins.append(pin)
+        if len(checks) < 3:
+            check = hand_check(case)
+            check["case"] = row["name"]
+            checks.append(check)
     report = instrument.parse_report(rows, cases, str(ROOT / "runs" / "exp044-d240-fit"))
+    report["cell_pin"] = {"boards": len(pins), "exact_boards": sum(int(pin["exact"]) for pin in pins),
+                          "cells": sum(pin["cells"] for pin in pins),
+                          "agreement": sum(pin["agree"] for pin in pins), "per_board": pins}
+    report["hand_check"] = checks
     report["instrument"] = "percell95-read"
     report["mode"] = "parse"
     report["population"] = {"label": "EXP-068/069 fixed anchored population (replayed scenes)",
