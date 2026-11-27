@@ -292,6 +292,13 @@ def arguments(argv=None):
                         help="owned run whose saved inference weights are this run's recorded initial state")
     parser.add_argument("--freeze-backbone", action="store_true",
                         help="staged refinement: train only the shared type head")
+    parser.add_argument("--freeze-trunk", type=int, choices=(0, 1), default=0,
+                        help="declared capacity discriminator (EXP-079);1 loads --init-weights-from as the "
+                             "trunk and trains only the cell-evidence read's head-side parameters "
+                             "(cell_evidence.*, occupancy.*), whose fresh seeded initialization is restored "
+                             "before the first step, so the trunk never moves; refused without "
+                             "--cell-evidence 1")
+
     args = parser.parse_args(argv)
     if not 1 <= args.steps <= 4096 or not 0 <= args.seed <= 2**31-1:
         parser.error("steps 1..4096 and finite nonnegative seed required")
@@ -501,6 +508,12 @@ def arguments(argv=None):
         # The evidence head replaces the decision's form. A second head form, a replacement read or an
         # operating-point transform beside it would leave the read path confounded with them.
         parser.error("the local-evidence head is declared against the published decision rule")
+    if args.freeze_trunk and (not args.cell_evidence or args.init_weights_from is None or
+                              args.freeze_backbone or args.resume_from is not None or
+                              args.accumulation_policy is not None or args.type_head_rate_factor != 1):
+        parser.error("the frozen-trunk fit is the declared cell-evidence discriminator: "
+                     "--cell-evidence 1 and --init-weights-from, with no staged, accumulating or "
+                     "separately scheduled mode")
     if args.init_weights_from is not None and args.resume_from is not None and not args.freeze_backbone:
         parser.error("initial weights define a fresh start; resume an existing run instead")
     # The field bound is the runner's own hard ceiling (``run_bounded.MAX_WALL_SECONDS``, six hours),
@@ -602,6 +615,47 @@ def compatible_config(source, current, allow_absent=()):
     return all(source[key] == current[key] for key in source)
 
 
+# Declared head-side prefixes for the frozen-trunk discriminator (EXP-079). One constant rather
+# than repeated literals, so the freeze, the optimizer and the run's own check cannot disagree.
+HEAD_SIDE_PREFIXES = ("cell_evidence.", "occupancy.")
+
+
+def freeze_trunk(model):
+    """Freeze every parameter except the local-evidence read's head-side path; return the trainable names.
+
+    Refuses a model with no head-side tensor, so the arm cannot silently become a no-op, and refuses
+    to leave a non-head parameter trainable - the failure mode this arm exists to exclude.
+    """
+    named = dict(model.named_parameters())
+    trainable = tuple(sorted(name for name in named if name.startswith(HEAD_SIDE_PREFIXES)))
+    if not any(name.startswith("cell_evidence.") for name in trainable):
+        raise ValueError("the frozen-trunk fit needs the local-evidence read path to train")
+    for name, parameter in named.items():
+        parameter.requires_grad = name.startswith(HEAD_SIDE_PREFIXES)
+    if any(parameter.requires_grad for name, parameter in named.items()
+           if not name.startswith(HEAD_SIDE_PREFIXES)):
+        raise RuntimeError("frozen trunk left a non-head parameter trainable")
+    return trainable
+
+
+def frozen_trunk_report(model, initial_path):
+    """Which frozen tensors moved, and which carry a gradient, since the run's declared start.
+
+    `initial-weights.pt` is captured after the trunk load and the head reset, so this compares the
+    run against the state it actually began from rather than against the model's construction.
+    """
+    import torch
+    saved = torch.load(initial_path, map_location="cpu", weights_only=True)
+    state = model.state_dict()
+    frozen = [name for name, parameter in model.named_parameters() if not parameter.requires_grad]
+    moved = [name for name in frozen if name in saved and not torch.equal(saved[name], state[name])]
+    gradients = [name for name, parameter in model.named_parameters()
+                 if not parameter.requires_grad and parameter.grad is not None]
+    return {"trainable": sorted(name for name, parameter in model.named_parameters()
+                                 if parameter.requires_grad),
+            "frozen": len(frozen), "moved": moved, "gradients": gradients}
+
+
 def staged_mode(summary, *, freeze_backbone, init_weights_from):
     """Resource admission must pin the staged mode, never inherit it by default."""
     arguments = summary.get("arguments", {})
@@ -672,7 +726,8 @@ def owned_initial_source(source, *, output):
 def validate_admission(summary, job, *, catalogue, model, config, ceiling, development_groups, supervisor_sha, curriculum="stream-v1", type_head_rate_factor=1, identity_factor=1, endpoint_term="joint", occupancy_factor=1, positive_weight=1, accumulation_policy=None, profile_work_items=2, freeze_backbone=False, init_weights_from=None, max_side=512, occupancy_context=0, occupancy_pixel_query=0, pixel_query_level=0, occupancy_read_standardise=0, occupancy_read_level=0, occupancy_support_crossing=0, occupancy_column_step_crossing=0, occupancy_pixel_edge=0, occupancy_pixel_contrast=0, occupancy_pixel_edge_gate=0, occupancy_pixel_sole=0, occupancy_balance=0, occupancy_mass=0, occupancy_detail=0, occupancy_detail_stencil=0, occupancy_resolution=0, occupancy_deform=0, geometry_final_only=0, lattice_support=0, box_extent_weight=0.0, support_anchor_weight=0.0,
                    lattice_residual=0, occupancy_lattice_free=0, occupancy_free_stencil=0,
                    lattice_board_refine=0, occupancy_pair_rank=0, occupancy_pair_gap=0,
-                   occupancy_placed=0, occupancy_column=0, cell_evidence=0, occupancy_offset_rows=0,
+                   occupancy_placed=0, occupancy_column=0, cell_evidence=0, freeze_trunk=0,
+                   occupancy_offset_rows=0,
                    occupancy_normalise=0, occupancy_margin_hinge=0, occupancy_anchor=0,
                    occupancy_quantile_anchor=0, occupancy_dense_hinge=0, occupancy_midpoint=0,
                    occupancy_centre=0, occupancy_stack_monotone=0, occupancy_crossing_threshold=0,
@@ -690,6 +745,10 @@ def validate_admission(summary, job, *, catalogue, model, config, ceiling, devel
         raise ValueError("curriculum differs from resource admission")
     if not staged_mode(summary, freeze_backbone=freeze_backbone, init_weights_from=init_weights_from):
         raise ValueError("staged refinement mode differs from resource admission")
+    if (type(freeze_trunk) is not int or freeze_trunk not in (0, 1) or
+            bool(summary.get("arguments", {}).get("freeze_trunk", 0)) is not bool(freeze_trunk) or
+            bool(summary.get("recovery_contract", {}).get("freeze_trunk", 0)) is not bool(freeze_trunk)):
+        raise ValueError("frozen-trunk mode differs from resource admission")
     if "curriculum" in summary and (summary.get("arguments", {}).get("curriculum") != curriculum or
                                     summary.get("recovery_contract", {}).get("curriculum") != curriculum):
         raise ValueError("resource arguments/recovery curriculum identity differs")
@@ -865,6 +924,10 @@ def make_optimizer(model, learning_rate, factor):
     """Keep the original single group by default; isolate exactly the type head otherwise."""
     import torch
     if factor == 1:
+        # Every parameter, frozen or not: the snapshot contract requires the optimizer to own each
+        # named tensor exactly once, and a requires_grad=False tensor is never handed a gradient.
+        if not any(parameter.requires_grad for parameter in model.parameters()):
+            raise ValueError("no trainable parameter for the optimizer")
         return torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=.01)
     if factor != 4:
         raise ValueError("unsupported type-head rate factor")
@@ -1160,11 +1223,21 @@ def main(argv=None, *, _archive=None, _started=None):
                            occupancy_pair_gap=args.occupancy_pair_gap,
                            lattice_board_refine=args.lattice_board_refine,
                            accumulation_policy=args.accumulation_policy,
-                           freeze_backbone=args.freeze_backbone, init_weights_from=args.init_weights_from,
+                           freeze_backbone=args.freeze_backbone, freeze_trunk=args.freeze_trunk,
+                           init_weights_from=args.init_weights_from,
                            max_side=args.capture_max_side,
                            profile_work_items=2*(ACCUMULATION_POLICIES[args.accumulation_policy][0]
                                                  if args.accumulation_policy else 1))
     model = TetrisStateNet(config)
+    # The frozen-trunk fit keeps the declared source's trunk and its own seeded head, so the head's
+    # pre-load state is captured here, before any source tensor overwrites it.
+    head_start = None
+    if args.freeze_trunk:
+        head_start = {name: value.detach().clone()
+                      for name, value in model.state_dict().items()
+                      if name.startswith(HEAD_SIDE_PREFIXES)}
+        if not head_start:
+            raise ValueError("the frozen-trunk fit needs a head-side path to reset")
     initial_origin = None
     if args.init_weights_from is not None:
         source = owned_initial_source(args.init_weights_from, output=args.output)
@@ -1221,6 +1294,18 @@ def main(argv=None, *, _archive=None, _started=None):
                           "weights_sha256": source_summary["checkpoint_sha256"],
                           "steps": source_summary["steps"], "curriculum": source_summary["curriculum"],
                           "seed": source_summary["arguments"]["seed"]}
+    if args.freeze_trunk:
+        # Restore the head to its own seeded initialization, then freeze everything else: the head
+        # learns from scratch on a trunk that never moves, which is the whole of this arm.
+        state = model.state_dict()
+        for name, value in head_start.items():
+            state[name].copy_(value)
+        trainable = freeze_trunk(model)
+        if any(parameter.grad is not None for parameter in model.parameters() if not parameter.requires_grad):
+            raise RuntimeError("a frozen parameter arrived with a gradient")
+        print(json.dumps({"frozen_trunk": {"trainable": list(trainable),
+                                           "trunk_tensors": sum(1 for _ in model.parameters())-len(trainable)}}),
+              flush=True)
     if args.freeze_backbone:
         head_names = {"layer_type.weight", "layer_type.bias"}
         named = dict(model.named_parameters())
@@ -1375,6 +1460,7 @@ occupancy_mass=args.occupancy_mass)
     recovery_contract["occupancy_placed"] = args.occupancy_placed
     recovery_contract["occupancy_column"] = args.occupancy_column
     recovery_contract["cell_evidence"] = args.cell_evidence
+    recovery_contract["freeze_trunk"] = args.freeze_trunk
     recovery_contract["occupancy_offset_rows"] = args.occupancy_offset_rows
     recovery_contract["occupancy_normalise"] = args.occupancy_normalise
     recovery_contract["occupancy_margin_hinge"] = args.occupancy_margin_hinge
@@ -1604,12 +1690,18 @@ occupancy_mass=args.occupancy_mass)
             "contract": accumulation, "journal_sha256": file_digest(args.output/"groups.jsonl"),
             "latest_boundary": latest_snapshot, "resumed_from_update": started_step,
             "images_this_segment": (completed-started_step)*size}
+    frozen_trunk_check = None
+    if args.freeze_trunk:
+        frozen_trunk_check = frozen_trunk_report(model, initial_path)
+        if frozen_trunk_check["moved"] or frozen_trunk_check["gradients"]:
+            raise RuntimeError("the frozen trunk moved or carried a gradient during the fit")
     metadata = {"trained_steps": completed, "catalogue_sha256": archive["catalogue_sha256"],
                 "initial_weights_sha256": initial_sha256,
                 "supervisor_script_sha256": supervisor_sha, "system_pressure_guard": "GetPerformanceInfo/0.2s",
                 "runtime_source_sha256": source_digest(), "model_kind": args.model,
                 "component_capacity": args.component_capacity, "input_policy": recovery_contract["input_policy"],
-                "freeze_backbone": args.freeze_backbone, "initial_weights_from": initial_origin,
+                "freeze_backbone": args.freeze_backbone, "freeze_trunk": args.freeze_trunk,
+                "frozen_trunk": frozen_trunk_check, "initial_weights_from": initial_origin,
                 "arguments": {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
                 "stream_ledger_sha256": file_digest(args.output/"training.jsonl"), "cpu_only": torch.version.cuda is None,
                 "resume": resume_record, "latest_training_snapshot": latest_snapshot,

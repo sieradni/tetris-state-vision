@@ -6809,6 +6809,13 @@ corpus, seed, lattice or threshold.*
   so this arm starts from the most favourable trunk the path has ever had; if a fresh head on that
   trunk still cannot reach what the no-patch trunk already gives, the patch supplies no information
   the trunk lacks rather than too little training.
+- *Amended 2026-11-27, before any EXP-079 receipt exists:* the optimizer owns every parameter, as
+  the run's snapshot contract requires it to sign each named tensor exactly once. The freeze is
+  `requires_grad = False` on every non-head tensor, which is stricter in the way that matters: the run
+  asserts it twice, at the start and again in its own record (`no gradient`, `no moved tensor`), and
+  refuses to publish a checkpoint otherwise. The original wording, "the optimizer is built from the
+  trainable parameters only", described an optimizer the snapshot refuses to sign; the freeze itself
+  is unchanged.
 - Confound, declared with the rule: the frozen trunk is the patch-trained trunk, not the control's,
   so `0.837174` is a cross-trunk comparison while the `0.709210` same-trunk delta is the direct one.
   Both are reported and the branch rule uses the pre-registered thresholds exactly as written.
