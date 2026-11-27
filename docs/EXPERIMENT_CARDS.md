@@ -6695,9 +6695,14 @@ deciding: the stage-lattice `0.0` read against `0.756720`, the per-`200` wrong-c
 lattices, and the distance to the `0.974763` pixel bound.
 - Cheapest instrument: each read is `~46` s at the rate EXP-077 measured; the profile is `2` steps.
 No new instrument is written beyond an aggregate that applies this card's rule.
-- Cost: fit at `2,048` MiB, `2` work items, `1` thread, wall `3,600` s inside the runner's ceiling,
-by analogy with EXP-077's measured `2,652.7` s for a comparable added read; reads `46` s each; ghost
-audit `~20` s. Declared total `4,400` s.
+- Cost: fit at `2,048` MiB, `2` work items, `1` thread, wall `5,400` s inside the runner's ceiling;
+reads `46` s each; ghost audit `~20` s. Declared total `6,200` s. **Amendment before any receipt:**
+the card declared `3,600` s by analogy with EXP-077's `2,652.7` s, and the `2`-step profile measured
+`3.75` s per step after its first step (`68.6` s total for two steps including the initial probes) at
+peak `1,055.4` MiB - `1,024` steps at that rate is about `3,840` s, which does not fit the declared
+cap. The cap is raised to `5,400` s, `1.4x` the projected cost, before the fit is launched. This is
+the same card-ordering lesson EXP-077 recorded: the cap is priced from the profile, not from the
+previous arm.
 - Disk: **`<= 1.5` GiB retained** - one fit directory at three snapshots, two read reports, the
 profile snapshot and the receipts.
 - Expected outcome, written before the run so the result can falsify it: **refused**, granted-lattice
