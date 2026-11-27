@@ -154,7 +154,9 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp082-suite-r16-job.json` (earlier suite receipts are historical: the full-parse instruments landed after them)
+  **Gate receipt:** `runs/exp085-suite-r3-job.json` (earlier suite receipts are
+  historical: EXP-082's full-parse instruments and EXP-083..086's pixel-channel scripts landed after
+  them, and r2 recorded `3,213` passing with this citation as its only failure)
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 

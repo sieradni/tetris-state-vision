@@ -12,24 +12,26 @@ Goal 6 of [CORE_GOALS.md](CORE_GOALS.md): **95% exact complete state on the read
 abstentions counted as failures, certified on the 328 held-out synthetic cases with plausibility on the
 166 captures. One wrong cell out of 200 kills a board.
 
-Two measured facts govern every choice:
+Since EXP-083 the gap is measured on both axes instead of inferred, and it is a **product of two terms**:
 
-- The **information ceiling** for any per-cell read of these pixels is `0.974763` F1 (`0.54%` error,
-  true lattice, 30 statistics). That implies ~`34%` exact boards - still far from 95%
-  ([NEXT_STEPS_ANALYSIS.md](NEXT_STEPS_ANALYSIS.md) section 1).
-- The **best structure the corpus guarantees** (every component touches the floor) moves the gate's
-  requirement only to `0.087%` per-cell, and the best measured read is `0.54%` - `6.2x` short
-  ([EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) section 4).
+- **The read, at a perfect frame**: `67.5%` of held-out boards exact (`301` of `446`) at `0.3845%`
+  per-cell error. That is `27.5` points short of the gate with the frame error set to zero
+  ([EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md)).
+- **The frame**: `95%` of the boards that read can reach are exact only within **`0.064` cells** of the
+  truth lattice, and the deterministic stage supplies a median of `0.160` with a mean of `1.954`
+  ([EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)).
 
-So: more per-cell fitting cannot reach the gate. Only a *true* constraint/decoder that changes the
-board-level exponent can, and the one version tried so far (EXP-035, column prefix from the floor) was
-invalid because the boards contain holes.
+Two premises the record used to rest on are now corrected by measurement rather than by argument:
+`0.54%` is a **read-out** limit, not an information ceiling (the measured `67.5%` beats the `46.3%` that
+`(1 - e) ** 200` predicts at this error); and the `0.25`-cell frame bar the record has used since EXP-001
+is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards, not `95%`.
 
 ## 2. Repo state
 
-- Head `eb03956`, tree clean, nothing pushed (branch far ahead of `origin/main`).
-- Full suite **`3,214` tests `OK`** at this head: `runs/exp081-suite-r8-job.json` (`passed`, exit `0`,
-  272.5 s). Contract trio: `tests.test_plan_contract tests.test_workflow_contract tests.test_limits_policy`.
+- Head `92e9458`, tree clean, nothing pushed (branch far ahead of `origin/main`).
+- Full suite **`3,214` tests** at this head, cited as the live gate receipt in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md). Every earlier suite receipt is historical: EXP-083's
+  and EXP-085's instruments are code, and code invalidates a cited receipt.
 - `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`); everything else is cited by path + sha256 from committed docs.
 - Runner: `.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib N --wall-seconds W --work-items K --receipt runs/<name>-job.json -- ".venv\\Scripts\\python.exe" <cmd>`.
 
@@ -39,27 +41,35 @@ invalid because the boards contain holes.
 |---|---|---|
 | per-cell, deterministic ink read (arm A) | `0.856333`, `0/15` exact boards | `docs/PERCELL95_RESULT.md` |
 | per-cell, learned reader (arm B) | `0.882667`, `0/15` | same |
-| full parse, held-out | board `0/15`, queue `0/12` (3 unscored), hold `0/15`, all three `0/12` | `docs/fullparse-read-r1.json` |
-| full parse, certified | board `0/28`, queue `0/25` (3), hold **`1/25`** (`0.04`), all three `0/22` (6) | same, `populations.certified` |
-| certified scenes pinned | `28/28` boards, `2,986/2,986` cells, exact | `cell_pin` in the card |
+| **pixel channel, granted frame, `446`-board census** | **`301`/`446` exact (`67.5%`), `0.003845` per-cell, `89,200` cells** | `docs/EXP083_PIXEL_CHANNEL.md` |
+| same, `15` deciding boards | `10`/`15` exact, `0.004667` | same |
+| committed `A30` / `A158` / `A158N` census exact | `34` / `60` / `301` of `446` | same |
+| **frame requirement** | **`d_95 = 0.064041` cells** (median `0.0`; `64`/`301` exact only at `t = 1`) | `docs/EXP085_FRAME_REQUIREMENT.md` |
+| deterministic stage displacement, same boards | mean `1.954009`, median `0.159682`, `p95` `7.950348`, max `19.810`; `34`/`446` exact | same |
+| queue / hold | board `0/15`, queue `0/12`, hold `0/15`; certified hold `1/25` | `docs/fullparse-read-r1.json` |
 | certified instrument read (deterministic, granted frame) | `0` errors / `2,986` cells, `28/28` exact | `docs/EXP080_CERTIFIED_INSTRUMENT_READ.md` |
-| same instrument, recovered frame | `2` errors, `27/28` exact at `1.911` cells displacement, `accepted: false` | same |
+| same instrument, recovered frame | `2` errors, `27/28` exact at `1.911` cells, `accepted: false` | same |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
-| head ceiling | `0.862637` F1 (label-chosen threshold) | EXP-040 |
 
-**Read these together:** the board component is `0` exact at `88.3%` per-cell; the queue head's argmax
-is the *active piece* at every scored position; hold is `0/15` held-out and `1/25` certified.
+**Read these together:** the frame is not uniformly bad - `mobile_dark_v4` sits at `0.089714` and
+`mobile_light_v4` at `0.124082` median while `console_tv_v4` is at `1.453517` and contributes almost all
+of the mean. The frame's problem is a **tail plus a last eighth of a cell**, not a global accuracy
+programme.
 
 ## 4. Closed lines - do not spend here again
 
 - Registration search: EXP-010/011/012/013 (`basin-escape` reads, control-invalid re-ranking).
-- Lattice/canonicalizer: EXP-031 to EXP-039 (students fail, basis and per-board refinement refused);
-  the deterministic stage is the standing frame and `detect_box` dominates its cost.
-- Occupancy-head capacity: EXP-040/046; EXP-047/048 ceiling arms.
-- Local evidence / cell evidence / trunk-frozen head-only: EXP-078, EXP-079 - capacity was not binding;
-  the detail tap already carries those pixels. Unsupervised adaptation is not worth building.
-- Column read-out tap: EXP-077 (`0.744620` vs `0.756720`) - a read-out, refused.
+- Lattice/canonicalizer *students*: EXP-031 to EXP-039; the deterministic stage is the standing frame and
+  `detect_box` dominates its cost. (What is *not* closed is repricing the stage against `0.064` cells -
+  see move A.)
+- Occupancy-head capacity and the `3x3` statistic line: EXP-040/046/047/048, EXP-078, EXP-079. **Closed by
+  measurement at EXP-083**: a richer statistic with a non-linear read-out reads `301` of `446` where the
+  committed thirty statistics read `34`, so capacity and the linear read-out were both real limits - do
+  not re-argue that the pixels are the limit, and do not re-run a linear read of a richer statistic
+  (`A158` was `0.032276`, *worse* than `A30`'s `0.024865`).
+- Exact decoder: EXP-082 (`98`/`446` certified at `0.0871%` support). The DP is not the binding term.
+- Queue/hold read-out taps and the column read-out tap: EXP-077 (`0.744620` vs `0.756720`), refused.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -67,32 +77,35 @@ is the *active piece* at every scored position; hold is `0/15` held-out and `1/2
 
 | # | Move | Cost | Why it is the best next idea |
 |---|---|---|---|
-| A | **Exact decoder over committed margins** - take the committed checkpoint's per-cell probabilities on the 15 held-out boards, decode with the *real* generator constraints (gravity/support **with holes**, piece vocabulary, `10x20`, no floating cells), and measure exact boards. No fit, no new pixels, no spend beyond a declared rule. | hours, CPU only | The only untested route that changes the board-level exponent; EXP-035 failed on an invalid constraint set, not on the idea. The cheapest honest probe of the gate's actual shape. |
-| B | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match, the route that beat the network on cells) against the committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and the labels exist; a deterministic reader is a directly measurable alternative. |
-| C | **Per-column stack-profile target card** - the last agreed head card; priced at EXP-044 (`1,899.2` s fit, `660`-`765` s gate, one allowance entry). | 1 fit + gate | Agreed and admissible, but predicted **null by construction** (the tap already carries those pixels). Only worth it if the owner wants the card closed. Run `tools/space_audit.py --apply` first (`1.467` GiB reclaimable). |
-| D | **Owner decisions** - the 166 captures (no labels exist; permission, not compute) and a product-frame ruling (deterministic runtime frame is an owner call; no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
+| A | **Frame tail repair to `0.064` cells** - the deterministic stage's median is already `0.160` and two clients are within `0.12`; the mean is carried by a `p95` of `7.95`. Attack the *outliers* (per-board sanity on `detect_box`, a robust re-fit that refuses rather than misses) and measure against `d_95 = 0.064`, not `0.25`. | ~hours, CPU only, no fit | The largest single term, and the only one whose distribution says the target is reachable by repair rather than by a new architecture. Beats every remaining read-side idea by the size of the tail. |
+| B | **Read from `67.5%` to `95%` at a perfect frame** - needs roughly a `3x` error reduction (`0.003845` -> `0.0013`), which the support decode already tolerates. Attribution first: `EXP-086` asks whether the committed thirty statistics through the same network also reach `301`/`446`; if they do, the gain is the read-out and the feature work is not the contribution. | ~1 pass | Decides whether the next read card is feature engineering or capacity, before spending on either. |
+| C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
+| D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
-Recommended sequence: **A first** (cheap, and it tells you whether exact decoding is worth building),
-then **B** (attacks the two components at flat zero), then decide C.
+Recommended sequence: **A**, then **B** (whose `EXP-086` result may already answer its first half), then
+C.
 
 ## 6. Invariants a new session must not break
 
 1. **Rule before numbers.** A card's rule commits first; any clarification is an appended scope note
    committed *before* the first value, with the `ordering` block proving it.
-2. **No invented boards, no retraining without a card, no thresholds moved after seeing a number.**
+2. **No invented boards, no retraining without a card, no thresholds moved after seeing a number.** A
+   card whose control fires is `void`, not "adjusted" - EXP-084 is the worked example (V-312).
 3. **The M3 pixel-gated `targets_for` path is never a scoring route** - registration cells are a
    verification pin only. Scoring reads `component_tensors` on the state.
 4. **Held-out numbers must reproduce byte-identically** under their documented command
    (`sha256 ae42ef2087cdd01f...` for `runs/fullparse/read-r6.json`).
 5. **Gate-receipt contract:** any code change invalidates a cited suite receipt (`code changed after
-   runs/... ran`); repoint the citations in `docs/CONTINUATION_STATE.md`, then run the suite.
+   runs/... ran`); repoint the citations in `docs/CONTINUATION_STATE.md` *after* the new suite passes,
+   then run the suite again if the repointing touched code.
 6. `runs/` is ignored except the seven EXP-082 evidence files; everything else stays local, cited by path + sha256.
 7. Nothing is pushed without the owner.
 
 ## 7. Known debt (fix opportunistically)
 
-- `docs/CONTINUATION_STATE.md` is 6,900+ lines; it is the log, not the brief. This page is the brief.
+- `docs/CONTINUATION_STATE.md` is 7,300+ lines; it is the log, not the brief. This page is the brief.
+- `docs/EXP084_FRAME_REQUIREMENT.md` is a void record kept for the BUG_LOG entry; its `d_95` is withdrawn.
 - Some older sections of `docs/FULLPARSE_RESULT.md` and of individual EXP cards quote superseded
   "unscored" text; the card `docs/fullparse-read-r1.json` is authoritative where they disagree.
-- `docs/NEXT_STEPS_ANALYSIS.md` (2026-11-25) is the best existing analysis of why the per-cell bar is
-  not the gate; read it before proposing another occupancy head.
+- `docs/NEXT_STEPS_ANALYSIS.md` (2026-11-25) predates EXP-083 and still argues from the `0.54%` premise;
+  read it for the arithmetic, not for the conclusion.
