@@ -6654,3 +6654,60 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   `2,048` MiB ceiling did not match the profile's `4,096`; the third never started), and the
   `memory_pressure` refusals at `4,096` and `2,048` MiB recorded in the card's amendments. The clean
   r5 chain is the one that decides.
+
+## EXP-078 - the local-evidence read path: does a per-cell raster patch beside the latent clear the head's own ceiling?
+
+*Entered 2026-11-27 before any EXP-078 receipt exists. One card, one arm, one control read; no corpus,
+population, digest or threshold change.*
+
+- Hypothesis: **the occupancy decision's limit is what it is allowed to see, not the context it is
+given.** The published head reads a pooled `240`-dimensional decoder latent. The same pixels support
+`0.974763` F1 at `0.54%` per-cell error from thirty deterministic colour statistics at the true
+lattice (M48), the existing head's own label-chosen ceiling is `0.862637` (EXP-040), and the
+`240`/`1,024` read is `0.756720` at the stage lattice and `0.797222` at the granted one (EXP-045).
+If the missing quantity is the step *inside* a cell and at its edges, a raster patch read at the
+cell's own resolution should raise the head's ceiling toward the pixel bound. If it does not, the
+patch is another refused raster term and the read path is not this read's wall.
+- Population: EXP-045's `15` held-out boards, unchanged - development groups `6912..6918` x `3`
+views under the `10`-px admission rule. No training board is a read board; the v4 corpus gate and
+its audit artifact are untouched.
+- Admission: the committed `docs/corpus-v4b-audit.json` reports `corpus-valid`; a `2`-step profile
+through `scripts/run_bounded.py` at the declared `2,048` MiB ceiling; one arm and one control read,
+no second arm, no seed change, no threshold change. The card is registered before the profile, the
+fit and both reads.
+- Mechanism: `--cell-evidence 1` samples a fixed `5x5` grid over the cell's interior (`+-0.45` cell
+units, `75` values per cell) from the prepared raster at the stage's own predicted lattice, projects
+it through a learned `75 -> 240 -> 240` map, and concatenates that embedding with the decoder latent
+before the unchanged pointwise head, which widens to `Linear(480, 1)`. The published head's draw is
+consumed first and the RNG restored, so every other tensor keeps the control's initialization. `0`
+adds no tensor, parameter or draw and is exactly the published function.
+- Information: the raster's in-cell structure at the cell's own placement - the quantity a pooled
+embedding keeps only as an average. No label, population statistic, threshold, prevalence, neighbour
+value or second cell enters it, and no sample moves: the grid is read at the lattice the decoder
+already predicted.
+- Generalization: every number is scored on the held-out client split at both lattice conditions;
+the training mix is never a read population.
+- Kill: **the arm must reach `0.862637` granted-lattice F1, the existing head's own label-chosen
+ceiling, or the read path is refused.** The deciding number is the arm's granted-lattice ceiling
+over the declared `41`-point sweep, which is like for like with `0.862637` because both are chosen
+with the labels; the `0.0` crossing is reported beside it and is not the bar. Secondary and not
+deciding: the stage-lattice `0.0` read against `0.756720`, the per-`200` wrong-cell count at both
+lattices, and the distance to the `0.974763` pixel bound.
+- Cheapest instrument: each read is `~46` s at the rate EXP-077 measured; the profile is `2` steps.
+No new instrument is written beyond an aggregate that applies this card's rule.
+- Cost: fit at `2,048` MiB, `2` work items, `1` thread, wall `3,600` s inside the runner's ceiling,
+by analogy with EXP-077's measured `2,652.7` s for a comparable added read; reads `46` s each; ghost
+audit `~20` s. Declared total `4,400` s.
+- Disk: **`<= 1.5` GiB retained** - one fit directory at three snapshots, two read reports, the
+profile snapshot and the receipts.
+- Expected outcome, written before the run so the result can falsify it: **refused**, granted-lattice
+ceiling in `0.780`-`0.860`, stage `0.0` read in `0.730`-`0.790`, zero exact boards. The declared
+reason: the patch is read at the *predicted* lattice, whose measured `1.695`-cell stage displacement
+corrupts the very in-cell structure the arm adds, so the granted condition is the only clean test of
+the mechanism and the stage condition is expected to fall below the control. If the granted ceiling
+also misses `0.862637`, the read path is not the binding term at this budget and the pixel bound is
+reached by the statistics, not by the trunk.
+- Invalidation: a read whose control does not reproduce `0.756720` (stage) and `0.797222` (granted)
+exactly is void; a checkpoint whose config differs from the run's declared arguments is void; a fit
+that stops short of `1,024` steps for any reason other than its wall is not evidence; a re-run gets a
+new card and names this one.

@@ -330,6 +330,17 @@ def require_occupancy_normalise(value, summary):
         raise ValueError("occupancy normalise differs from resource admission")
 
 
+CELL_EVIDENCE_ARMS = (0, 1)
+
+
+def require_cell_evidence(value, summary):
+    """One declaration of the admission join for the local-evidence read path (EXP-078)."""
+    if (type(value) is not int or value not in CELL_EVIDENCE_ARMS or
+            summary.get("arguments", {}).get("cell_evidence", 0) != value or
+            summary.get("recovery_contract", {}).get("cell_evidence", 0) != value):
+        raise ValueError("cell evidence differs from resource admission")
+
+
 def require_occupancy_column(value, summary):
     """One declaration of the admission join for the column read-out lever."""
     if (type(value) is not int or value not in OCCUPANCY_COLUMN_ARMS or

@@ -54,6 +54,7 @@ class ModelConfig:
     occupancy_lattice_free: int = 0
     occupancy_free_stencil: int = 0
     occupancy_column: int = 0
+    cell_evidence: int = 0
     occupancy_offset_rows: int = 0
     occupancy_normalise: int = 0
     occupancy_centre: int = 0
@@ -87,6 +88,10 @@ class ModelConfig:
               "head hidden width is 0 (the published linear head) or a declared width in 8..256")
         check(type(self.occupancy_context) is int and self.occupancy_context in (0, 1),
               "occupancy context is0 (published read-out) or1 (declared neighborhood read-out)")
+        check(type(self.cell_evidence) is int and self.cell_evidence in (0, 1),
+              "cell evidence is0 (published head) or1 (a local raster patch joined into the head)")
+        check(not self.cell_evidence or not self.head_hidden,
+              "the local-evidence head and the hidden head are two declared head forms, not one")
         check(type(self.occupancy_pixel_query) is int and self.occupancy_pixel_query in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15),
               "occupancy pixel query is 0 (off) or one of the four declared forms: 1 raw, 2 centred, "
               "3 hidden layer, 4 neighbourhood statistics")
@@ -217,6 +222,14 @@ class ModelConfig:
 # any other declared shape is a second architecture identity with its own name.
 PUBLISHED_WIDTHS = (48, 96, 192, 256)
 PUBLISHED_DIMENSION = 192
+
+# Declared local-evidence read (EXP-078): a fixed in-cell sample grid, in cell units, read from the
+# raster at the model's own predicted lattice. The extremes sit at 0.45 rather than 0.5 so no tap
+# lands exactly on the boundary, where the neighbouring cell's ink is ambiguous; the lines at 0.0 and
+# at the quarter cells make a step *inside* the cell representable, which is the quantity a pooled
+# latent keeps only as an average.
+CELL_EVIDENCE_TAPS = 5
+CELL_EVIDENCE_REACH = 0.45
 PILOT_WIDTHS = (16, 32, 64, 96)
 PILOT_DIMENSION = 64
 
@@ -910,12 +923,32 @@ class TetrisStateNet(nn.Module):
         # tensor, so the stream every later module reads is exactly the control's; the head itself
         # is then drawn and that post-head state is restored. At head_hidden 0 no tensor, parameter
         # or draw is added and the model is exactly the published one.
+        # Declared read-path change (EXP-078): the decision sees the cell's own raster patch beside
+        # the latent, projected by a learned map of its own. The fixed sample grid is a buffer, not a
+        # parameter, so it is held out of the state dict; the published head's draw is consumed first
+        # on a throwaway layer, so every other tensor keeps the paired control's initialization and
+        # only the two evidence tensors and the wider head are new.
+        self.cell_evidence = None
         self.occupancy_hidden = None
+        if config.cell_evidence:
+            grid = torch.linspace(-CELL_EVIDENCE_REACH, CELL_EVIDENCE_REACH, CELL_EVIDENCE_TAPS)
+            self.register_buffer("cell_evidence_offsets",
+                                 torch.stack(torch.meshgrid(grid, grid, indexing="ij"), -1)
+                                 .reshape(1, 1, -1, 2), persistent=False)
         if config.head_hidden:
             discard = nn.Linear(dimension, 1)
             after_head = torch.get_rng_state()
             self.occupancy = nn.Sequential(nn.Linear(dimension, config.head_hidden), nn.GELU(),
                                            nn.Linear(config.head_hidden, 1))
+            del discard
+            torch.set_rng_state(after_head)
+        elif config.cell_evidence:
+            discard = nn.Linear(dimension, 1)
+            after_head = torch.get_rng_state()
+            width = CELL_EVIDENCE_TAPS*CELL_EVIDENCE_TAPS*3
+            self.cell_evidence = nn.Sequential(nn.Linear(width, dimension), nn.SiLU(),
+                                               nn.Linear(dimension, dimension))
+            self.occupancy = nn.Linear(2*dimension, 1)
             del discard
             torch.set_rng_state(after_head)
         else:
@@ -1415,6 +1448,15 @@ class TetrisStateNet(nn.Module):
                                             self.pixel_query_edge_offsets)[0]
                     occupancy_features = occupancy_features+self.occupancy_pixel_edge(
                         edges.reshape(edges.shape[0], edges.shape[1], -1))
+            if self.cell_evidence is not None:
+                # The cell's own raster, sampled on the grid at this stage's lattice, flattened and
+                # projected; joined with the latent so the head can weigh a boundary inside the cell
+                # against everything the decoder already carries. Nothing is averaged here.
+                patch = sample_features(pixels, lattice, self.coordinates,
+                                        self.cell_evidence_offsets)[0]
+                occupancy_features = torch.cat((
+                    occupancy_features,
+                    self.cell_evidence(patch.reshape(batch, rows*columns, -1))), -1)
             occupancy_logits = self.occupancy(occupancy_features).reshape(batch, rows, columns)
             if self.read_calibration is not None:
                 occupancy_logits = standardise_board(occupancy_logits, self.config.visible_rows,

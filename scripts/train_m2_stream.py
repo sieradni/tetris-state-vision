@@ -205,6 +205,12 @@ def arguments(argv=None):
                              "zero-initialized projection - so step zero is the published function, "
                              "no sample moves, and the material an occupancy label actually reports "
                              "sits beside the cell instead of being bought as a displacement")
+    parser.add_argument("--cell-evidence", type=int, choices=(0, 1), default=0,
+                        help="declared read-path change (EXP-078);1 samples a fixed five-by-five in-cell "
+                             "raster patch at the cell's own predicted lattice and joins a learned "
+                             "projection of it with the decoder latent inside the occupancy head, so a "
+                             "step *inside* the cell is representable; it is a new head form, not another "
+                             "pooled aggregate, and 0 is exactly the published function")
     parser.add_argument("--occupancy-placed", type=int, choices=OCCUPANCY_PLACED_WEIGHTS, default=0,
                         help="declared placed-target lever;1 adds a term that supervises the "
                              "displacement the detail tap applies against the displacement that would "
@@ -488,6 +494,13 @@ def arguments(argv=None):
         # (stencil, resolution, neighborhood) or move it (deform, placed), because those would leave
         # the read-out confounded with a sampling change.
         parser.error("the column read-out is declared on the published occupancy read-out")
+    if args.cell_evidence and (args.head_hidden or args.occupancy_pixel_sole or
+                               args.occupancy_lattice_free or args.occupancy_normalise or
+                               args.occupancy_centre or args.occupancy_stack_monotone or
+                               args.occupancy_crossing_threshold or args.occupancy_skyline_recovery):
+        # The evidence head replaces the decision's form. A second head form, a replacement read or an
+        # operating-point transform beside it would leave the read path confounded with them.
+        parser.error("the local-evidence head is declared against the published decision rule")
     if args.init_weights_from is not None and args.resume_from is not None and not args.freeze_backbone:
         parser.error("initial weights define a fresh start; resume an existing run instead")
     # The field bound is the runner's own hard ceiling (``run_bounded.MAX_WALL_SECONDS``, six hours),
@@ -659,7 +672,7 @@ def owned_initial_source(source, *, output):
 def validate_admission(summary, job, *, catalogue, model, config, ceiling, development_groups, supervisor_sha, curriculum="stream-v1", type_head_rate_factor=1, identity_factor=1, endpoint_term="joint", occupancy_factor=1, positive_weight=1, accumulation_policy=None, profile_work_items=2, freeze_backbone=False, init_weights_from=None, max_side=512, occupancy_context=0, occupancy_pixel_query=0, pixel_query_level=0, occupancy_read_standardise=0, occupancy_read_level=0, occupancy_support_crossing=0, occupancy_column_step_crossing=0, occupancy_pixel_edge=0, occupancy_pixel_contrast=0, occupancy_pixel_edge_gate=0, occupancy_pixel_sole=0, occupancy_balance=0, occupancy_mass=0, occupancy_detail=0, occupancy_detail_stencil=0, occupancy_resolution=0, occupancy_deform=0, geometry_final_only=0, lattice_support=0, box_extent_weight=0.0, support_anchor_weight=0.0,
                    lattice_residual=0, occupancy_lattice_free=0, occupancy_free_stencil=0,
                    lattice_board_refine=0, occupancy_pair_rank=0, occupancy_pair_gap=0,
-                   occupancy_placed=0, occupancy_column=0, occupancy_offset_rows=0,
+                   occupancy_placed=0, occupancy_column=0, cell_evidence=0, occupancy_offset_rows=0,
                    occupancy_normalise=0, occupancy_margin_hinge=0, occupancy_anchor=0,
                    occupancy_quantile_anchor=0, occupancy_dense_hinge=0, occupancy_midpoint=0,
                    occupancy_centre=0, occupancy_stack_monotone=0, occupancy_crossing_threshold=0,
@@ -709,6 +722,7 @@ def validate_admission(summary, job, *, catalogue, model, config, ceiling, devel
                                      require_occupancy_resolution, require_occupancy_factor,
                                      require_occupancy_deform, require_positive_weight,
                                      require_occupancy_placed, require_occupancy_column,
+                                     require_cell_evidence,
                                      require_occupancy_offset_rows, require_occupancy_normalise,
                                      require_occupancy_margin_hinge, require_occupancy_anchor,
                                      require_occupancy_quantile_anchor, require_occupancy_dense_hinge,
@@ -748,6 +762,7 @@ def validate_admission(summary, job, *, catalogue, model, config, ceiling, devel
     require_occupancy_deform(occupancy_deform, summary)
     require_occupancy_placed(occupancy_placed, summary)
     require_occupancy_column(occupancy_column, summary)
+    require_cell_evidence(cell_evidence, summary)
     require_occupancy_offset_rows(occupancy_offset_rows, summary)
     require_occupancy_normalise(occupancy_normalise, summary)
     require_occupancy_margin_hinge(occupancy_margin_hinge, summary)
@@ -1076,6 +1091,7 @@ def main(argv=None, *, _archive=None, _started=None):
                      occupancy_resolution=args.occupancy_resolution,
                      occupancy_deform=args.occupancy_deform,
                      occupancy_column=args.occupancy_column,
+                     cell_evidence=args.cell_evidence,
                      occupancy_offset_rows=args.occupancy_offset_rows,
                      occupancy_normalise=args.occupancy_normalise,
                      occupancy_centre=args.occupancy_centre,
@@ -1132,6 +1148,7 @@ def main(argv=None, *, _archive=None, _started=None):
                      occupancy_skyline_recovery=args.occupancy_skyline_recovery,
                      occupancy_tap_span=args.occupancy_tap_span,
                            occupancy_column=args.occupancy_column,
+                           cell_evidence=args.cell_evidence,
                            occupancy_offset_rows=args.occupancy_offset_rows,
                            occupancy_normalise=args.occupancy_normalise,
                            geometry_final_only=args.geometry_final_only,
@@ -1357,6 +1374,7 @@ occupancy_mass=args.occupancy_mass)
     recovery_contract["occupancy_deform"] = args.occupancy_deform
     recovery_contract["occupancy_placed"] = args.occupancy_placed
     recovery_contract["occupancy_column"] = args.occupancy_column
+    recovery_contract["cell_evidence"] = args.cell_evidence
     recovery_contract["occupancy_offset_rows"] = args.occupancy_offset_rows
     recovery_contract["occupancy_normalise"] = args.occupancy_normalise
     recovery_contract["occupancy_margin_hinge"] = args.occupancy_margin_hinge
