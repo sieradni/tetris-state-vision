@@ -163,9 +163,11 @@ The measured wall is the **frame**, not the read. A deterministic per-cell read 
 true lattice reads **`301` of `446` held-out boards exactly** (`67.5%`) at `0.3845%` per-cell error on
 `89,200` cells, and `10` of `15` on the standing deciding boards - the first non-zero exact-board
 numbers in the record ([docs/EXP083_PIXEL_CHANNEL.md](docs/EXP083_PIXEL_CHANNEL.md)). The same read
-loses nine of those ten boards to a **quarter cell** of lattice displacement, while the deterministic
-stage supplies `1.695` cells, so geometry is the binding term and
-[docs/EXP084_FRAME_REQUIREMENT.md](docs/EXP084_FRAME_REQUIREMENT.md) prices it.
+loses nine of those ten boards to a **quarter cell** of lattice displacement. Geometry is the binding
+term and it is now priced: `95%` of the boards the read can reach become exact only within **`0.064`
+cells**, while the deterministic stage's median displacement is `0.160` and its mean `1.954`, and no
+frame reaches the `95%` bar because a perfect frame still reads `67.5%`
+([docs/EXP085_FRAME_REQUIREMENT.md](docs/EXP085_FRAME_REQUIREMENT.md)).
 
 Two older premises are corrected by that measurement: `0.54%` is a read-out limit rather than an
 information ceiling, and exactness is not a `(1-e)^200` tail -- the measured `67.5%` beats the `46.3%`

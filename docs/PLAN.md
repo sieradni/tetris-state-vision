@@ -143,9 +143,12 @@ read was `0` exact boards; the committed thirty statistics read `0.0249` and `34
 split, so `0.54%` was a read-out limit rather than an information ceiling, and exactness is not a
 `(1-e)^200` tail (`67.5%` measured against `46.3%` predicted). The same pass measures the frame: a
 quarter cell takes the deciding reading from `10` exact boards to `1` and half a cell to `0`, while the
-deterministic stage supplies `1.695` cells. **The current step is therefore the frame, priced as `d_95`
-by EXP-084, not another occupancy read-out** ([EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md),
-[EXP084_FRAME_REQUIREMENT.md](EXP084_FRAME_REQUIREMENT.md)). At a perfect frame the read still sits
+deterministic stage supplies `1.695` cells. **The current step is therefore the frame, priced as `d_95`,
+not another occupancy read-out**: EXP-084 returned `void` (V-312, its control contradicted its own
+interpolation) and EXP-085 measured **`d_95 = 0.064` cells** with verdict `unreached`, because at a
+perfect frame the read is still `67.5%` exact. The stage's own median displacement is `0.159682` and its
+mean `1.954`, so the frame's problem is a tail plus a last eighth of a cell
+([EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md), [EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)). At a perfect frame the read still sits
 `4.4x` above the `0.0871%` support requirement, so both remaining terms are measured: geometry first,
 per-cell error second. EXP-075's wall on the learned weights, the certified granted-frame read and the
 granted-frame dependency are unchanged, and no product claim is made.

@@ -1600,7 +1600,12 @@ reading from `10` exact boards to `1`, half a cell to `0`, and the per-cell erro
 reads `0.074333` with `2` of `15` exact, at `1.695` cells on these clients and `1.911` for EXP-080's
 recovered frame - roughly `7x` outside what the channel tolerates. The ordering the record has carried
 since EXP-029 is confirmed from the other side: geometry is the largest term, and it is now the only
-large term between this read and the gate. EXP-084 prices it as `d_95`.
+large term between this read and the gate. EXP-084 was **void** (V-312: its control required an endpoint
+its own interpolation could not reach); EXP-085 re-issued it and measured `d_95 = 0.064` cells - `95%` of
+the boards the read can reach are exact only within that - with verdict `unreached`, because a perfect
+frame still reads `67.5%`. The deterministic stage's median displacement on the same `446` boards is
+`0.159682` and its mean `1.954`, so the remaining frame problem is tail repair plus a last eighth of a
+cell, not a global accuracy programme.
 
 **What this does not change.** EXP-075's wall stands for the learned weights it binds (`2.300%` union,
 `26.417x`); every read-out rule over those logits is still refused, and this pass does not re-read them.

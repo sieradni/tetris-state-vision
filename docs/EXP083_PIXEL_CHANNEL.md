@@ -17,7 +17,11 @@ Run at clean head `afeadfd`, card `EXP-083` at `37c96bb` with its scope note at 
 `runs/exp083-job-r1.json` (`passed`, exit `0`, `719.5` s, `3` GiB declared, `1,400` work items,
 `git_dirty: false`); report `runs/exp083/report-r1.json`
 (`sha256 cb3cb49322f32d2a6d1024e64c6ae2288e1fc854c2c6d288c61d402523585c1b`), committed here as
-[exp083-pixel-channel-r1.json](exp083-pixel-channel-r1.json).
+[exp083-pixel-channel-r1.json](exp083-pixel-channel-r1.json) whose repository blob digests
+`46b23ef07cf802f7c9696141c8dea20c194031c4d785bff4405d74c267e3456a` - the two differ only because
+`.gitattributes` normalises line endings on commit, and the JSON content is identical.
+`git show HEAD:docs/exp083-pixel-channel-r1.json | sha256sum` reproduces the blob digest, and every
+figure below is read from that file.
 
 ## 1. The three arms, and what is actually new
 

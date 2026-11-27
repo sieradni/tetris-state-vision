@@ -1,0 +1,140 @@
+{
+  "instrument": "exp085-frame-requirement",
+  "card": "EXP-085",
+  "card_commit": "6c6d182",
+  "seed": 20261026,
+  "space": "v4b",
+  "declared": {
+    "steps": 9,
+    "census_groups": 200,
+    "fit_groups": 64,
+    "exact_gate": 0.95,
+    "interpolation": "origin, u and v moved together; t = 1 is the granted lattice",
+    "displacement": "mean cell-centre distance from truth, in cell units"
+  },
+  "fit": {
+    "boards": 192,
+    "cells": 38400,
+    "prevalence": 0.146823
+  },
+  "control": {
+    "granted_exact": 301,
+    "expected": 301,
+    "boards": 446,
+    "reproduced": true
+  },
+  "curve": [
+    {
+      "fraction": 0.0,
+      "mean_displacement": 1.954009,
+      "exact_boards": 34,
+      "boards": 446,
+      "exact_rate": 0.076233,
+      "mean_error": 0.126491
+    },
+    {
+      "fraction": 0.125,
+      "mean_displacement": 1.709758,
+      "exact_boards": 45,
+      "boards": 446,
+      "exact_rate": 0.100897,
+      "mean_error": 0.110325
+    },
+    {
+      "fraction": 0.25,
+      "mean_displacement": 1.465507,
+      "exact_boards": 55,
+      "boards": 446,
+      "exact_rate": 0.123318,
+      "mean_error": 0.100437
+    },
+    {
+      "fraction": 0.375,
+      "mean_displacement": 1.221256,
+      "exact_boards": 68,
+      "boards": 446,
+      "exact_rate": 0.152466,
+      "mean_error": 0.090314
+    },
+    {
+      "fraction": 0.5,
+      "mean_displacement": 0.977005,
+      "exact_boards": 85,
+      "boards": 446,
+      "exact_rate": 0.190583,
+      "mean_error": 0.076323
+    },
+    {
+      "fraction": 0.625,
+      "mean_displacement": 0.732753,
+      "exact_boards": 109,
+      "boards": 446,
+      "exact_rate": 0.244395,
+      "mean_error": 0.06407
+    },
+    {
+      "fraction": 0.75,
+      "mean_displacement": 0.488502,
+      "exact_boards": 133,
+      "boards": 446,
+      "exact_rate": 0.298206,
+      "mean_error": 0.048812
+    },
+    {
+      "fraction": 0.875,
+      "mean_displacement": 0.244251,
+      "exact_boards": 157,
+      "boards": 446,
+      "exact_rate": 0.352018,
+      "mean_error": 0.032679
+    },
+    {
+      "fraction": 1.0,
+      "mean_displacement": 0.0,
+      "exact_boards": 301,
+      "boards": 446,
+      "exact_rate": 0.674888,
+      "mean_error": 0.003845
+    }
+  ],
+  "stage_displacement": {
+    "mean": 1.954009,
+    "median": 0.159682,
+    "p95": 7.950348,
+    "min": 0.013496,
+    "max": 19.809693
+  },
+  "crossings": {
+    "boards": 301,
+    "d_95": 0.064041,
+    "median": 0.0
+  },
+  "decision": {
+    "verdict": "unreached",
+    "d_95": 0.064041,
+    "best_rate": 0.674888,
+    "best_displacement": 0.0
+  },
+  "by_client": {
+    "console_tv_v4": {
+      "boards": 146,
+      "stage_displacement_median": 1.453517,
+      "exact_at_truth": 107,
+      "exact_at_stage": 0
+    },
+    "mobile_dark_v4": {
+      "boards": 150,
+      "stage_displacement_median": 0.089714,
+      "exact_at_truth": 44,
+      "exact_at_stage": 10
+    },
+    "mobile_light_v4": {
+      "boards": 150,
+      "stage_displacement_median": 0.124082,
+      "exact_at_truth": 150,
+      "exact_at_stage": 24
+    }
+  },
+  "elapsed_seconds": 332.928,
+  "status": "scored"
+}

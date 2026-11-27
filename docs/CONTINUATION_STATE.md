@@ -19,7 +19,17 @@ report [EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md).
 - **The frame binds, measured.** A quarter cell takes the primary reading from `10` exact boards to `1`,
   half a cell to `0` (`0.004667` -> `0.023` -> `0.096` error); support decoding follows it down
   (`10` -> `4` -> `0`). The stage's own frame reads `0.074333` with `2`/`15` at `1.695` cells, `~7x`
-  outside the channel's tolerance. EXP-084 prices that distance as `d_95`.
+  outside the channel's tolerance.
+- **The frame requirement, measured.** `EXP-084` is **void**: its card's control required its own
+  interpolation's endpoint to be the granted lattice while the interpolation moved the origin alone
+  (`V-312`), so `98` of `446` reproduced against `301`. `EXP-085` moves origin, `u` and `v` together and
+  reproduces `301` of `446` exactly, then returns `unreached` with **`d_95 = 0.064041` cells** - the
+  displacement within which `95%` of the `301` reachable boards become exact (median `0.0`, `64` of them
+  exact only at `t = 1`). No displacement reaches `95%` because the perfect frame reads `67.5%`. The
+  stage's own displacement on these boards is mean `1.954009`, median `0.159682`, `p95` `7.950348`, max
+  `19.810`: `console_tv_v4` `1.453517` median with `0`/`146` exact, the other two `0.089714` and `0.124082`
+  with `10`/`150` and `24`/`150`. Receipts `runs/exp085-job-r1.json` (`passed`, `335.2` s,
+  `git_dirty: false` at `273ff0a`); report [EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md).
 - **Controls green.** The within-board shuffled fit reads `0.193333` against an empty-predictor baseline
   of `0.146823` (`0.188666` below the winning arm); every arm is better at the granted lattice than at
   the stage's; all three decode gates hold on the primary population.
