@@ -25,9 +25,14 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   so the `5x5` patch adds nothing the detail tap lacks, and adaptation cannot reach a representational
   deficit because it moves confidence and the operating point. The local-evidence direction is
   **closed, not repriced**, and unsupervised adaptation is not worth building on this read.
+- **The product frame, settled as far as evidence goes**: `docs/FRAME_ADMISSIBILITY.md` records that
+  no admissible product frame exists today - the granted frame is an instrument by its own definition
+  (EXP-069, direction addendum twenty-four), a deterministic runtime frame is an owner ruling the
+  record has not taken and its abstention instrument is `coverage-null` (EXP-036), and a learned
+  canonicalizer is refused (EXP-001b). It reprices EXP-079's successors and runs nothing.
 - **Documents**: EXP-079 card and result, `docs/EXP079_TRUNK_FROZEN.md`, DIRECTION addendum
-  thirty-four, this checkpoint. Corpus, digests and the floating-cell prior untouched; the catalogue
-  allowance moved with its reason.
+  thirty-four, `docs/FRAME_ADMISSIBILITY.md`, this checkpoint. Corpus, digests and the floating-cell
+  prior untouched; the catalogue allowance moved with its reason.
 - **Full suite at this head**: `3,214` tests `OK` (`391.647` s test clock, `396.6` s job), exit `0`,
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module

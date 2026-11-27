@@ -164,6 +164,11 @@ Two honest limits of that number, stated so it is not over-read:
   other way scores a `0.657`-ceiling read and cannot resolve the channel it claims to test.
 - Treating a full suite run as the unit of diligence. The unit is a receipt at a declared head
   ([COMPUTE.md](COMPUTE.md) section 4 says which change needs which gate).
+- A product-frame claim made without a frame. [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md)
+  records that no admissible product frame exists today: the granted frame is an instrument by its own
+  definition (EXP-069), a deterministic runtime stage is an undecided owner question whose abstention
+  instrument is a measured null (EXP-036), and a learned canonicalizer is refused (EXP-001b). Reads at
+  the granted frame are capability claims and are never reported as product numbers.
 
 ## 5. How progress is counted
 
