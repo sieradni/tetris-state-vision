@@ -51,8 +51,9 @@ the same audit on a contended host, with identical inputs.
 | false positives / false negatives | `0` / `0` |
 | admitted cells (mirrored rule) | `3`, all `gain`, `0` overlapping the ghost admission |
 | no board regressed | `true` |
-| fixed read on the stage frame | `7` errors, `25` exact |
-| fixed read on a plain granted lattice | `32` errors, `24` exact |
+| fixed read, strict stage patch | `7` errors, `25` exact |
+| fixed read, stage lattice | `32` errors, `24` exact |
+| fixed read, granted lattice without the admission | `16` errors, `19` exact |
 | head on the granted frame (strict) | `8` locked-cell errors, `23` exact, `21` joint exact |
 | ghost-bearing stratum | `11` boards, `1,199` cells, `0` errors, `11` exact |
 | ghost-free stratum | `17` boards, `1,787` cells, `0` errors, `17` exact |
