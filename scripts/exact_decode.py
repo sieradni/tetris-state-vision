@@ -300,9 +300,9 @@ def main(argv=None):
         exact_board = [bool(value) for value in exact_board]
         truth_array = np.array(truth)
         entry.update({
-            "identity": board_counts(identity),
-            "descent": board_counts(descent),
-            "exact": board_counts(exact_board),
+            "identity": board_counts(identity, truth_array),
+            "descent": board_counts(descent, truth_array),
+            "exact": board_counts(exact_board, truth_array),
             "identity_exact": bool(not np.any(np.array(identity) != truth_array)),
             "descent_exact": bool(not np.any(np.array(descent, dtype=bool) != truth_array)),
             "exact_exact": bool(not np.any(np.array(exact_board) != truth_array)),
