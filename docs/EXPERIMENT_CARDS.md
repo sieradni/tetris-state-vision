@@ -6202,3 +6202,73 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   the read-side axes are closed. No lever on either side moves per-cell error toward the release
   gate (`0.026%`), whose binding term is per-cell label error, so the next card is either a
   per-cell-error object or the wall protocol with two independent mechanisms and a measured cause.
+
+## EXP-073 - the per-cell-error object: checkpoint ensembling over committed weights
+
+- Mechanism. One aggregation over weights that already exist. Each EXP-044 fit retained eight
+  checkpoints, and EXP-072 measured that their held-out F1 swings by up to `0.27` across steps of
+  one trajectory (`0.467206` to `0.737637` for the control, `0.492991` to `0.756720` for the
+  lever) while the development probe does not order them. A swing that large at fixed weights and
+  fixed data is variance, not signal. The arm is the mean logit over all eight checkpoints of an
+  arm, cell by cell, read at the unchanged `0.0` crossing (mean logit `0` is mean probability
+  `0.5`). No parameter is fitted, no threshold is chosen and no checkpoint is selected.
+- Information. None is new: the same committed weights, the same `15` held-out boards, the same
+  labels. The arm adds one declared decision (mean over all eight) and nothing else.
+- Generalization. This is a held-out-split mechanism result and cannot be anything else: variance
+  reduction over a single trajectory's checkpoints is measured on the deciding population, and the
+  training-mix arm is a declared diagnostic in its own job. It cannot move the release gate, which
+  needs `0.026%` per-cell error against the granted-lattice oracle's `0.898894` F1 (about `6.3%`),
+  so its ceiling is stated before the run: **this card can at most approach the granted-lattice
+  oracle and cannot reach the release gate**.
+- Population: the same `15` held-out boards (`reader_trial_read.heldout_population`) across the
+  three admitted development clients, `5` each, `3,000` known cells; the training mix (`36` cases)
+  only in the diagnostic job, on the lever arm.
+- Admission: `4,096` MiB; `--work-items 1` for the gate job and `18` for the read jobs;
+  `--threads 1` (single-thread basis, so the single-checkpoint reads reproduce EXP-072 exactly);
+  wall caps `900` s (gate), `1,200` s (held-out read), `2,400` s (training-mix diagnostic). Three
+  bounded receipts, because V-307 shows the gate instrument cannot share a process with a read.
+- Gates. (i) The ghost audit must equal `runs/regime-ghost-r28.json` block for block except
+  `elapsed_seconds`: r4 `3`/`26`, EXP-068 accepted with the mirrored arm at `2`/`27`, EXP-069
+  combined `0`/`28`, EXP-070 strata `11`/`194`/`0` and `17`/`115`/`0` with aggregate `0`/`28`/
+  `2,986`, EXP-071 refused at `1.911356`. (ii) Each of the `16` single-checkpoint reads must
+  reproduce EXP-072's committed row for that arm and step to `1e-6`, and the derived ladder
+  decision must equal recorded `0.737637` at step `768` (control), `0.756720` at step `1,024`
+  (lever), paired `+0.019083`, verdict `refused`. (iii) Every read must score `15` boards, `3`
+  clients and `3,000` cells, and both arms' client sets must be identical.
+- Kill: the ensemble is refused as a replacement if its F1 is below `0.862637`; it is accepted as
+  a per-cell-error mechanism only if it beats the arm's own best single checkpoint by at least the
+  `0.020` claim floor with at least `2` of `3` clients positive and at least `11` of `15` boards
+  non-negative. Anything else is a retained negative with no re-tuning: no second aggregation
+  rule, no checkpoint subset, no threshold search in this experiment.
+- Cheapest instrument. The `16` committed-checkpoint reads the ladder already needed, one mean per
+  cell. No fit, no search, no new data.
+- Cost: `<= 4,500` s total across three jobs (`900` gate + `1,200` held-out read + `2,400`
+  diagnostic), `4,096` MiB per job, `18` work items, `1` thread, `16` model loads on the deciding
+  population plus `8` on the diagnostic.
+- Disk: `<= 8` MiB: two reports, one gate block, a per-cell logit cache (`15 x 8 x 200` and
+  `36 x 8 x 200` floats) and the receipts; no weights written, no snapshots added.
+- Prediction, registered before the run. Variance across the eight checkpoints is large and mostly
+  independent of the labels, so averaging eight should beat the best single checkpoint: **lever
+  ensemble `0.80`-`0.84` (point `0.82`) against its best single `0.756720`**, control ensemble
+  `0.78`-`0.82` (point `0.80`) against `0.737637`, so both arms clear the `0.020` floor against
+  their own best single (`+0.06` on the lever), positive in `3` of `3` clients and non-negative on
+  at least `11` of `15` boards; per-cell error `0.09`-`0.11` for the lever ensemble against
+  `0.117667`; `0` exact boards (predict `0`, since `0.10` per-cell error makes a 200-cell exact
+  board a `1e-9` event); and **both ensembles still below `0.862637`**, so the object is accepted
+  as a mechanism and refused as a replacement. The diagnostic is predicted to show the same
+  direction on the training mix, `0.03`-`0.06` above the lever's best single there.
+- Separability. Per arm and checkpoint: F1, per-cell error, exact boards, per-client and per-board
+  rows (the EXP-072 reproduction); per arm and ensemble: the same columns plus the delta against
+  that arm's best single, the label-chosen bound of the ensemble (reported only) and its per-cell
+  error. The two registered thresholds are applied to those columns and nothing else.
+- Receipts. `runs/exp073-gates-job.json`, `runs/exp073-read-job.json`,
+  `runs/exp073-train-job.json`; reports `runs/exp073-ensemble.json`,
+  `runs/exp073-train-mix.json`; narrative `docs/EXP073_ENSEMBLE_READ.md`.
+- Why this card now, and not the wall protocol. EXP-072 leaves two candidates: a per-cell-error
+  object with its own ceiling, or the section 5 wall protocol. The wall protocol is not licensed
+  yet, by its own first clause: a cheap decisive instrument has not been run, and checkpoint
+  averaging is exactly that instrument, costing eight committed model loads and no fit. Declaring
+  a wall before running it would violate section 5.4 (buy the measurement before the run) and
+  section 5's converse (a direction with a feasibility argument is attacked first). The
+  per-cell-error object is therefore taken, with the ceiling stated above so that a positive
+  result cannot be mistaken for progress toward the release gate.
