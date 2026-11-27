@@ -6390,3 +6390,25 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   (EXP-049), against a best measured read of `0.54%`. This card measures the pointwise ceiling that
   makes the arithmetic binding for every rule the record has tried, which is exactly what section
   5.3 requires and what EXP-073 could not supply. Nothing here re-tunes a refused arm.
+
+- Result (r1, `runs/exp074-gates-job.json` and `runs/exp074-read-job.json`, both `passed`, exit `0`,
+  at head `c5a3fe8` with `git_dirty: false`). The measurement is valid and reproduced every gate: the
+  ghost audit equals r28 block for block (`764.1` s), the eight stage-lattice rows reproduce
+  EXP-072's lever ladder with no problem, EXP-073's ensemble still reads `0.703611` and `0.766714`
+  (`+0.009994`), and the step-`1,024` granted read is exactly EXP-045's `0.797222`.
+- What was measured. Granted-lattice per-checkpoint F1 across the eight lever checkpoints: `0.544843`
+  (step `128`), `0.700558`, `0.652418`, `0.738386`, `0.775758`, `0.792982` (step `768`), `0.773623`,
+  `0.797222` (step `1,024`). The cells **every** checkpoint misclassifies: `69` of `3,000`
+  (`2.300%` per-cell error), `26.417x` EXP-049's `0.000870657` support requirement and `93.897x` its
+  `0.000244949` identity requirement, above the requirement on `15` of `15` boards and in `3` of `3`
+  clients, implying a `(1-e)^200` exact-board probability of `0.009526`. The stage-lattice union is
+  `77` cells (`2.567%`). The union's oracle bound F1 is `0.943857`.
+- **This card is failed, not decided.** Its second kill clause ("refused if the union implies an F1
+  at or above `0.862637`, because then some pointwise rule could reach the gate") is invalid: the
+  union bound is an oracle that is told which cells are in the union and corrected everywhere else,
+  so no pointwise rule can attain it. The clause fired at `0.943857` and wrote `wall: refused`
+  against a measurement that says the opposite. The measurement stands; the criterion is retracted
+  as V-310, and the decision is re-issued as EXP-075, which is the card that decides the wall.
+- Retained: `runs/exp074-gates-job.json`, `runs/exp074-read-job.json`, `runs/exp074-ceiling.json`,
+  `runs/exp074-granted-logits.npz`. The knot this card unties is kept: the union is `26.417x` the
+  requirement on every board and every client, which is the arithmetic the re-issued card decides on.

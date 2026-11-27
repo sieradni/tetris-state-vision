@@ -6388,3 +6388,33 @@ values, and the r3 reads that did land before the kill are byte-identical to the
 **Named green run.** `runs/exp072-read-job-r5.json` (`passed`, exit `0`).
 
 **Status.** CLOSED; r3 is retained as the interrupted attempt.
+## V-310 - the wall card's kill clause used an oracle bound as a reachability test
+
+**Symptom.** `runs/exp074-read-job.json` (`passed`, exit `0`, `107.0` s, head `c5a3fe8`,
+`git_dirty: false`) wrote a decision of `wall: refused` while the same report measured the pointwise
+union at `69` of `3,000` cells (`2.300%` per-cell error), `26.417x` EXP-049's `0.000870657`
+requirement and above it on `15` of `15` boards and in `3` of `3` clients. The two halves of the
+report contradicted each other.
+
+**Root cause.** The card's second kill clause read "the wall is refused if the union implies an F1
+at or above `0.862637`, because then some pointwise rule could reach the gate". The union bound F1
+(`0.943857`) is computed by an oracle that is told which cells are in the union and corrected
+everywhere else, so it is an upper bound that no pointwise rule can attain - a rule cannot know the
+union. The clause therefore fired on a quantity that is high by construction and could never
+falsify the wall. The measurement is valid; the criterion that consumed it is not.
+
+**Fix.** EXP-074 is retained as the failed card and its measurement stands. The decision is
+re-issued as EXP-075 with a kill rule that uses only the union's per-cell error against
+`0.000870657`, and the union bound is demoted to a reported oracle ceiling with an explicit note
+that it is never a reachability test. No measurement, population, lattice or gate changes.
+
+**Detection class.** criterion validity, first member: a registered decision rule that can fire on
+a quantity outside the arm's own reachability set.
+
+**Instrument.** EXP-075's report carries a `criterion_check` block asserting that the bound F1 is
+reported and that the decision ignores it; the re-derivation reads the committed logits by digest,
+so the union cannot move between the two cards.
+
+**Named green run.** `runs/exp075-read-job.json` (`passed`, exit `0`).
+
+**Status.** CLOSED; `runs/exp074-read-job.json` is retained as the failed card's receipt.
