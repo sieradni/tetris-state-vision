@@ -100,6 +100,19 @@ before any receipt, a head that is default-off and adds no tensor, parameter or 
 catalogue allowance entry carrying the reason, and the card's own receipts and gate. Nothing about the
 wall at `26.417x`, the certified `0/2,986` read, the granted-frame dependency or any refusal changes.
 
+**Value, not just price.** Cheapness is not information. A per-column height is the count of filled
+cells in that column - a deterministic function of the occupancy label - so supervising a profile head
+adds no label the read does not already see. EXP-076 section 3 refused the loss-only variant on exactly
+that ground ("a column-mean match ... is already inside the BCE bias"), and the head variant changes
+the parameterisation, not the information: it is a **generalization bet** (a monotone structural
+constraint could denoise), not an information gain. The record's three structural results lean against
+that bet - structured decoding null (EXP-035, `0` exact boards in every arm), per-board refinement
+refused (EXP-038, predicted `3.993308` against a `1.685133` measured mean), self-consistency selection
+refused (EXP-039, `0.847703` -> `0.663732`). So the corrected price makes the card **affordable, not
+promising**: it is worth one fit only if the owner wants the structural-constraint hypothesis closed on
+measurement, and its prediction must be registered as a structural bet before any receipt. The only
+path that adds *information* is the `166` captures, and that remains the owner's decision.
+
 **One choice is left with the owner.** If the owner prefers the stricter reading of AGENTS.md - that a
 source move obliges the `60`-artifact pass even where no check requires it - the pass remains available
 and this page does not forbid it. What this page establishes is narrower and sufficient for planning:
