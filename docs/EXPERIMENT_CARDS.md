@@ -6819,3 +6819,22 @@ corpus, seed, lattice or threshold.*
 - Confound, declared with the rule: the frozen trunk is the patch-trained trunk, not the control's,
   so `0.837174` is a cross-trunk comparison while the `0.709210` same-trunk delta is the direct one.
   Both are reported and the branch rule uses the pre-registered thresholds exactly as written.
+- **Result (`runs/exp079-result.json`): `overlap-explains`.** The fit's granted-lattice label-chosen
+  ceiling is `0.693038` - below the `0.837174` overlap floor, `0.169599` under the `0.862637` bar and
+  `0.281725` under `0.974763`; the stage ceiling is `0.677914` against control `0.787687` and the joint
+  arm's `0.689705`. Reads at `0.0`: stage `0.655738` (`-0.100982`), granted `0.670549` (`-0.126673`).
+  Cells wrong per `200`: stage `28.00` and granted `26.40`, against control `23.53`/`19.47` and the
+  joint arm's `32.07`/`29.87` - so the freed head repairs `3.07`/`3.47` per `200` and stays `6.93`
+  behind the no-patch control. Same-trunk delta against the joint arm: **`-0.016172`**. Paired stage
+  mean `-0.088381`, `3` of `15` positive, `0` exact boards both conditions. The freeze held (`264`
+  frozen tensors, `0` moved, `0` gradients), the control reproduced `0.756720`/`0.797222` exactly, and
+  the standing gate block is `passed` in `424.5` s with `0` problems. Prediction: the branch held,
+  both bands missed low (`-0.026962` and `-0.044262`), zero exact boards held.
+- **Reading:** capacity was not what bound EXP-078 - freeing it outright made the arm slightly worse
+  than the joint fit - so the `5x5` patch carries nothing the trunk does not already carry through the
+  detail tap, and the local-evidence read direction is **closed, not repriced**. Since the deficit
+  survives with capacity freed, adaptation cannot reach it (it moves confidence and the operating
+  point, not the information before the decision) and unsupervised adaptation is not worth building.
+  Retained non-evidence, all named in `docs/EXP079_TRUNK_FROZEN.md`: `runs/exp079-profile` (job
+  identity), `-r2` (snapshot signature), `runs/exp079-fit` and `-profile-r3` (declared work-item
+  shape).

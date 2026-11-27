@@ -22,7 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL = ROOT/"runs/exp079-control-read.json"
 ARM = ROOT/"runs/exp079-read.json"
-FIT = ROOT/"runs/exp079-fit"
+# r2 is the evidence run; the first attempt was refused at admission because its job carried the
+# wrong declared work-item count, and is retained as non-evidence rather than renamed.
+FIT = ROOT/"runs/exp079-fit-r2"
 EXP078 = ROOT/"runs/exp078-result.json"
 OUT = ROOT/"runs/exp079-result.json"
 

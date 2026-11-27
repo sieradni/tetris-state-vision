@@ -1,4 +1,37 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-11-27 (second) - capacity was not the wall: the local-evidence read path is closed, not repriced.**
+
+The pre-registered discriminator ran end to end: `runs/exp079-profile-r4-job.json` (`59.0` s),
+`runs/exp079-fit-r2-job.json` (`1,089.8` s, `1,024` steps, checkpoint round-trip exact,
+`git_dirty: false`), the standing gate block (`424.5` s, `0` problems), and both reads; report
+`runs/exp079-read.json`, aggregate `runs/exp079-result.json`, narrative `docs/EXP079_TRUNK_FROZEN.md`.
+The rule was committed at `45a48d8` before any EXP-079 receipt existed.
+
+- **The mechanism**: `--freeze-trunk 1` loads `runs/exp078-fit-r2` as the trunk, restores
+  `cell_evidence.*` and `occupancy.*` to the model's own seeded start, and freezes the other `264`
+  tensors. The run refuses to publish if any frozen tensor moved or carries a gradient, and
+  `tests/test_freeze_trunk.py` asserts the same properties a fit produces plus the parser refusals by
+  their own message. The flag stays default-off and the flag-off guarantee is untouched.
+- **The control reproduces the record exactly**: stage `0.756720`, granted `0.797222`.
+- **The head-only arm is worse than the joint one**: granted ceiling `0.693038` (`-0.016172` against
+  EXP-078's `0.709210` on the same trunk; `-0.144136` against the control's `0.837174`; `-0.169599`
+  against `0.862637`), stage ceiling `0.677914`; reads at `0.0` stage `0.655738` (`-0.100982`) and
+  granted `0.670549` (`-0.126673`); cells wrong per `200` `28.00`/`26.40` against control
+  `23.53`/`19.47` and the joint arm's `32.07`/`29.87`; paired stage `-0.088381`, `3` of `15` positive.
+- **The rule selects `overlap-explains`** (below `0.837174`) with no required gate red; the
+  pre-registered prediction's branch held and both its bands missed low (`-0.026962`, `-0.044262`),
+  recorded rather than reframed.
+- **What it settles**: capacity was not binding - freeing it outright made the arm slightly worse -
+  so the `5x5` patch adds nothing the detail tap lacks, and adaptation cannot reach a representational
+  deficit because it moves confidence and the operating point. The local-evidence direction is
+  **closed, not repriced**, and unsupervised adaptation is not worth building on this read.
+- **Documents**: EXP-079 card and result, `docs/EXP079_TRUNK_FROZEN.md`, DIRECTION addendum
+  thirty-four, this checkpoint. Corpus, digests and the floating-cell prior untouched; the catalogue
+  allowance moved with its reason.
+- **Full suite at this head**: the receipt below is the gate and carries its own status, count and
+  elapsed time.
+  **Gate receipt:** `runs/exp079-suite-job.json`
+
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
 EXP-078's chain is clean: `runs/exp078-profile-r4-job.json` (`69.2` s), `runs/exp078-fit-r2-job.json`
@@ -37,8 +70,9 @@ EXP-078's chain is clean: `runs/exp078-profile-r4-job.json` (`69.2` s), `runs/ex
   `git_dirty: false`, at head `84034ea`. The stale EXP-055 citation is retired as historical in its
   own block, and `docs/catalogue-allowances.json` records the one live-catalogue move this card's
   declared change caused. The env-gated accumulation module is unchanged: it runs inside the bounded
-  policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp078-suite-r2-job.json`
+  policy and still refuses at import outside it. Receipt, historical and no longer a live gate:
+  `runs/exp078-suite-r2-job.json`. It proves the EXP-078 head only; `src/` and `scripts/` moved with
+  EXP-079, so the standing full-suite gate for the live tree is the checkpoint above.
 
 **Checkpoint 2026-11-27 - the read is global, not per-cell; the wall is per-cell evidence, and column contiguity is a false prior.**
 

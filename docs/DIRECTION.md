@@ -1483,3 +1483,27 @@ granted-frame dependency is unchanged, and no release, accuracy or held-out clai
 license "the pixel bound is unreachable": `0.974763` is measured from a deterministic read at the true
 lattice, so the bound exists in these pixels; this pass shows only that handing the head the raw patch does
 not reach it.
+
+## Addendum thirty-four - the local-evidence direction closes: capacity was not the constraint
+
+EXP-079 is the discriminator EXP-078 named instead of guessing. It held EXP-078's trunk at its own
+`1,024`-step checkpoint, reset the head-side tensors to their seeded start and gave them the whole
+budget again: the granted-lattice ceiling fell from `0.709210` to `0.693038` (`-0.016172` on the same
+trunk, `-0.144136` against the control's `0.837174`). A head that loses ground when it is handed the
+entire budget, on the most patch-co-adapted trunk this path has ever had, is not short of capacity.
+
+Branch read as registered at `45a48d8`: `overlap-explains`. The `5x5` patch is not new information at
+the decision - the detail tap already supplies those pixels - and that holds at the granted lattice,
+where no registration error remains and the mechanism therefore cannot be blamed on localisation. The
+cells wrong per `200` agree from the other side: the freed head repairs `3.47` against the joint arm
+at the granted lattice and stays `6.93` behind the control that never sees the patch.
+
+Unsupervised adaptation. **Not worth building.** With capacity freed the deficit persists and widens,
+and adaptation moves confidence and the operating point, not the information before the decision.
+
+What this does not license. No third head variant, no re-tuning of this arm, no re-reading of EXP-078.
+The wall of EXP-075 is untouched at `26.417x`, the certified `0/2,986` granted-frame read is
+untouched, the granted-frame dependency is unchanged, and no release, accuracy or held-out claim is
+made. `0.974763` remains reachable in principle from a deterministic read at the true lattice; what is
+now measured is that handing the head the raw patch is not the way to it, and that this is a matter of
+information rather than of how much the head may move.
