@@ -7166,3 +7166,51 @@ One point on the width axis is not a curve, and the next card's choice depends o
   events rather than unresolved interactions. Both of this pass's two predecessors were falsified in the
   direction of *more* capacity helping, so this expectation is written against that recent evidence
   rather than with it.
+
+- **Result (`runs/exp088/report-r1.json`): `ladder-continues`, both controls reproduced.** Widths `64/256/512/1024`
+  read `312`/`334`/`321`/`380` of `446` exactly at `0.004439`/`0.003621`/`0.004518`/`0.001984`, and the
+  deciding boards `10`/`13`/`13`/`14` of `15` at `0.005`/`0.001667`/`0.001667`/`0.001333`. The `512`
+  regression below `256` is the card's own warning realised: one point is not a curve, and one seed is
+  not a result. Report [EXP088_CAPACITY.md](EXP088_CAPACITY.md).
+
+## EXP-089 - three seeds at the ladder's top: is `380` of `446` a result or a draw?
+
+*Entered 2026-11-27 after EXP-088's declared pass (`ladder-continues`), before any EXP-089 receipt
+exists. It exists because the width axis is demonstrably noisy and this programme may not build on the
+best draw from it.*
+
+- Question: EXP-088's top point (`1024` units) reads `380` of `446` and `14` of `15` exactly, but width
+  `512` read `321`, *below* `256`'s `334`, with nothing else changed. Is `380` reproducible across seeds,
+  or is it a favourable draw on a noisy axis?
+- Population: EXP-083/086/087/088's, unchanged - fit `192` training boards (`38,400` cells), score the
+  `15` deciding boards and the `446`-board census, same granted lattice, same statistic (`A30`).
+- Admission: EXP-088's receipt is `scored`, its width-`64` and width-`256` points already reproduced in
+  that pass, and this pass reproduces its width-`1024` point at the declared seed as its control; no new
+  features, no new population, no new pixels.
+- Mechanism: the width-`1024` read (`30 -> 1024 -> 1`, GELU, `2,000` full-batch Adam steps, lr `1e-3`)
+  fitted at three declared seeds - `20261026` (the control, the seed every arm in this line has used),
+  `20261027`, `20261028`. Nothing else varies: same features, same labels, same steps, same lattice.
+- Information: none added; this is a seed axis on an already-declared read, and its only purpose is to
+  measure how much of `380` is the seed.
+- Generalization: held-out clients only; the seeds are declared before the run and the verdict is on the
+  spread, never on the best draw.
+- Decision rule, pre-registered on the three census exact counts (`446` each), with the control green:
+  - **`seed-stable`** if the minimum is at least `360` and the spread (max - min) is at most `20` boards:
+    `380` is then a property of the read rather than of the draw, and the next card may build on it;
+  - **`seed-fragile`** if the minimum is under `360` or the spread exceeds `20`: the top of the ladder is
+    a draw, and no card may cite `380` as the read's number until a width is found whose spread is small;
+  - **`control-diverges`** if seed `20261026` is not `380` of `446`, in which case nothing is published.
+  Reported beside them: every seed's per-cell error, F1, deciding-board count and per-client exact counts.
+- Kill: the control reproduction, numeric (`380` of `446` at seed `20261026`). No threshold, seed, width,
+  step count or population may change after the first number.
+- Cheapest instrument: three fits of one already-declared read on features that are already procedural;
+  no census beyond the one already declared.
+- Cost: three fits (`~1,350` s each, measured at EXP-088) plus three census reads (`~150` s each).
+  Envelope `--memory-mib 3072 --wall-seconds 6600 --work-items 1200`, one thread, CPU. The `2.5x` cost
+  under-estimate that EXP-088's card recorded is corrected here by using its measured fit time.
+- Disk: `<= 0.05` GiB - one JSON, no weights retained.
+- Expected outcome, written before the run: **`seed-stable`**, counts between `368` and `386` with a
+  spread of `6`-`18` boards. The declared reason: `512`'s regression is a single draw on a discrete
+  exactness statistic where one cell flips one board, and the `1024` read's per-cell error (`0.001984`)
+  is low enough that seed noise should move boards by single digits, not tens. If the spread is over
+  `20`, that is itself the finding and it bounds every width claim in this line.

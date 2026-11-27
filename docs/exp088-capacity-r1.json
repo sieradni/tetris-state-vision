@@ -1,0 +1,249 @@
+{
+  "instrument": "exp088-capacity",
+  "card": "EXP-088",
+  "card_commit": null,
+  "seed": 20261026,
+  "space": "v4b",
+  "declared": {
+    "widths": [
+      64,
+      256,
+      512,
+      1024
+    ],
+    "controls": {
+      "w64": 312,
+      "w256": 334
+    },
+    "step_floor": 20,
+    "fit_groups": 64,
+    "census_groups": 200
+  },
+  "fit": {
+    "boards": 192,
+    "cells": 38400,
+    "prevalence": 0.146823,
+    "width": 30
+  },
+  "control": {
+    "exact": {
+      "w64": 312,
+      "w256": 334
+    },
+    "expected": {
+      "w64": 312,
+      "w256": 334
+    },
+    "passed": {
+      "w64": true,
+      "w256": true
+    }
+  },
+  "primary": {
+    "boards": 15,
+    "arms": {
+      "w64": {
+        "height": 64,
+        "cells": 3000,
+        "counts": {
+          "true_positive": 579,
+          "false_positive": 14,
+          "false_negative": 1,
+          "true_negative": 2406,
+          "known_cells": 3000
+        },
+        "error": 0.005,
+        "f1_at_zero": 0.987212,
+        "exact_boards": 10,
+        "boards": 15,
+        "exact_rate": 0.666667
+      },
+      "w256": {
+        "height": 256,
+        "cells": 3000,
+        "counts": {
+          "true_positive": 580,
+          "false_positive": 5,
+          "false_negative": 0,
+          "true_negative": 2415,
+          "known_cells": 3000
+        },
+        "error": 0.001667,
+        "f1_at_zero": 0.995708,
+        "exact_boards": 13,
+        "boards": 15,
+        "exact_rate": 0.866667
+      },
+      "w512": {
+        "height": 512,
+        "cells": 3000,
+        "counts": {
+          "true_positive": 579,
+          "false_positive": 4,
+          "false_negative": 1,
+          "true_negative": 2416,
+          "known_cells": 3000
+        },
+        "error": 0.001667,
+        "f1_at_zero": 0.995701,
+        "exact_boards": 13,
+        "boards": 15,
+        "exact_rate": 0.866667
+      },
+      "w1024": {
+        "height": 1024,
+        "cells": 3000,
+        "counts": {
+          "true_positive": 580,
+          "false_positive": 4,
+          "false_negative": 0,
+          "true_negative": 2416,
+          "known_cells": 3000
+        },
+        "error": 0.001333,
+        "f1_at_zero": 0.996564,
+        "exact_boards": 14,
+        "boards": 15,
+        "exact_rate": 0.933333
+      }
+    },
+    "by_client": {
+      "mobile_dark_v4": {
+        "boards": 5,
+        "exact": {
+          "w64": 4,
+          "w256": 5,
+          "w512": 4,
+          "w1024": 5
+        }
+      },
+      "mobile_light_v4": {
+        "boards": 5,
+        "exact": {
+          "w64": 5,
+          "w256": 5,
+          "w512": 5,
+          "w1024": 5
+        }
+      },
+      "console_tv_v4": {
+        "boards": 5,
+        "exact": {
+          "w64": 1,
+          "w256": 3,
+          "w512": 4,
+          "w1024": 4
+        }
+      }
+    }
+  },
+  "census": {
+    "boards": 446,
+    "arms": {
+      "w64": {
+        "height": 64,
+        "cells": 89200,
+        "counts": {
+          "true_positive": 18534,
+          "false_positive": 380,
+          "false_negative": 16,
+          "true_negative": 70270,
+          "known_cells": 89200
+        },
+        "error": 0.004439,
+        "f1_at_zero": 0.98943,
+        "exact_boards": 312,
+        "boards": 446,
+        "exact_rate": 0.699552
+      },
+      "w256": {
+        "height": 256,
+        "cells": 89200,
+        "counts": {
+          "true_positive": 18549,
+          "false_positive": 322,
+          "false_negative": 1,
+          "true_negative": 70328,
+          "known_cells": 89200
+        },
+        "error": 0.003621,
+        "f1_at_zero": 0.991368,
+        "exact_boards": 334,
+        "boards": 446,
+        "exact_rate": 0.748879
+      },
+      "w512": {
+        "height": 512,
+        "cells": 89200,
+        "counts": {
+          "true_positive": 18382,
+          "false_positive": 235,
+          "false_negative": 168,
+          "true_negative": 70415,
+          "known_cells": 89200
+        },
+        "error": 0.004518,
+        "f1_at_zero": 0.989157,
+        "exact_boards": 321,
+        "boards": 446,
+        "exact_rate": 0.719731
+      },
+      "w1024": {
+        "height": 1024,
+        "cells": 89200,
+        "counts": {
+          "true_positive": 18548,
+          "false_positive": 175,
+          "false_negative": 2,
+          "true_negative": 70475,
+          "known_cells": 89200
+        },
+        "error": 0.001984,
+        "f1_at_zero": 0.995251,
+        "exact_boards": 380,
+        "boards": 446,
+        "exact_rate": 0.852018
+      }
+    },
+    "by_client": {
+      "mobile_dark_v4": {
+        "boards": 150,
+        "exact": {
+          "w64": 100,
+          "w256": 117,
+          "w512": 88,
+          "w1024": 129
+        }
+      },
+      "mobile_light_v4": {
+        "boards": 150,
+        "exact": {
+          "w64": 149,
+          "w256": 148,
+          "w512": 148,
+          "w1024": 148
+        }
+      },
+      "console_tv_v4": {
+        "boards": 146,
+        "exact": {
+          "w64": 63,
+          "w256": 69,
+          "w512": 85,
+          "w1024": 103
+        }
+      }
+    }
+  },
+  "decision": {
+    "verdict": "ladder-continues",
+    "census_exact": {
+      "w64": 312,
+      "w256": 334,
+      "w512": 321,
+      "w1024": 380
+    }
+  },
+  "elapsed_seconds": 1095.233,
+  "status": "scored"
+}
