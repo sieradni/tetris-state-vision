@@ -6272,3 +6272,53 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   section 5's converse (a direction with a feasibility argument is attacked first). The
   per-cell-error object is therefore taken, with the ceiling stated above so that a positive
   result cannot be mistaken for progress toward the release gate.
+
+- Result (gate, read and diagnostic jobs, all `passed`, exit `0`, at head `4850308` with
+  `git_dirty: false`). The gate job reproduced r28 block for block (`identical_to_r28: true`,
+  `574.6` s): r4 `3`/`26`, EXP-068 accepted with the mirrored arm at `2`/`27`, EXP-069 combined
+  `0`/`28`, EXP-070 strata `11`/`194`/`0` and `17`/`115`/`0` with aggregate `0`/`28`/`2,986`,
+  EXP-071 refused at `1.911356`. The read job reproduced EXP-072 exactly: all `16` single-checkpoint
+  rows matched to `1e-6` and the re-derived ladder decision equals the record (`0.737637` at step
+  `768`, `0.756720` at step `1,024`, paired `+0.019083`, `refused`).
+- The arm, mean logit over all eight checkpoints, read at the unchanged `0.0` crossing:
+
+  | arm | best single | ensemble F1 | delta | per-cell error | exact |
+  | --- | --- | --- | --- | --- | --- |
+  | `192` | 0.737637 (step 768) | 0.703611 | -0.034026 | 0.158667 (was 0.127333) | 0 |
+  | `240` | 0.756720 (step 1,024) | 0.766714 | +0.009994 | 0.109333 (was 0.117667) | 0 |
+
+  Per client, lever ensemble against the lever's best single: `console_tv_v4` `0.707424` against
+  `0.709402` (`-0.001978`), `mobile_dark_v4` `0.788671` against `0.783333` (`+0.005338`),
+  `mobile_light_v4` `0.801636` against `0.775348` (`+0.026288`); the control's ensemble is worse in
+  all three clients (`-0.027843`, `-0.031229`, `-0.042282`). The lever ensemble is non-negative on
+  `8` of `15` boards, the control's on `1` of `15`.
+- Verdict: **refused**, as a mechanism and as a replacement. The lever's `+0.009994` is
+  `0.010006` under the `0.020` floor and it is non-negative on `8` of `15` boards, short of the
+  required `11`; the control's ensemble is `0.034026` *below* its best single. Both ensembles are
+  below `0.862637`, and the ensemble's label-chosen bound (`0.773273` for the lever) is *lower* than
+  the best single's (`0.792880`), so this is not a threshold-placement artefact: averaging moves the
+  operating point as well as the ranking.
+- What the refusal measures. The `0.27` F1 swing across checkpoints of one trajectory is not
+  zero-mean jitter that averaging can cancel. The members disagree systematically: the mean of the
+  control's checkpoints sits `0.034` below its best member, and the lever's mean sits just under its
+  final member. The fit is drifting between different estimators rather than sampling one function,
+  so a cheap aggregation cannot raise per-cell error at this budget, and the trajectory's variance
+  is signal about the fit's stability, not an ensemble opportunity.
+- Prediction tally: `3` of `10` held (lever per-cell error `0.109333` against `0.09`-`0.11`, zero
+  exact boards, both below `0.862637`). The seven misses are all size or sign of the ensemble gain:
+  lever `0.766714` against `0.80`-`0.84`, control `0.703611` against `0.78`-`0.82`, neither clearing
+  the floor, `2` of `3` clients, `8` of `15` boards, the "accepted as a mechanism" clause, and the
+  diagnostic, which read `0.627201` against its best single `0.643544` (`-0.016343`) instead of the
+  predicted `+0.03`-`0.06`.
+- What this licenses. The cheap decisive instrument that DIRECTION section 5.4 requires before a
+  wall has now been run for the per-cell-error object, and it is refused on both populations. The
+  record's remaining per-cell-error mechanisms are exhausted: capacity heads (EXP-041/042/046),
+  trunk width (EXP-044/072), lattice and canonicalization (EXP-029-039, EXP-071), structured
+  decoding (EXP-035), coverage (EXP-036) and now checkpoint aggregation. It does not touch the
+  certified `0/2,986` granted-frame read, it is not a release or held-out claim, and it changes
+  nothing about the granted-frame dependency.
+- Next object. The section 5 wall protocol is now the licensed card and no longer premature: a
+  cheap instrument has been bought and run, two independent mechanisms (capacity and geometry) are
+  measured, and the bound is arithmetic rather than narrative (the granted-lattice oracle's
+  `0.898894` F1 is about `6.3%` per-cell error against a `0.026%` release gate). No re-tuning here:
+  no second aggregation rule, no checkpoint subset and no threshold search on this read.

@@ -1204,3 +1204,40 @@ refused here, and no lever in the record moves per-cell error toward the `0.026%
 release gate whose binding term is per-cell label error (EXP-035). The next card is
 therefore either a per-cell-error object with its own ceiling arithmetic, or the wall
 protocol of DIRECTION section 5 with two independent mechanisms and a measured cause.
+
+## Addendum twenty-eight - aggregation is refused, and the wall protocol is now licensed (2026-11-27)
+
+EXP-072 left the programme on per-cell error and named two candidate cards: a per-cell-error
+object with its own ceiling, or the section 5 wall protocol. EXP-073 took the first because section
+5.4 requires a cheap decisive instrument before a wall, and the ladder had already supplied one to
+test: a `0.27` F1 swing across eight checkpoints of a single trajectory at fixed weights and data.
+
+Measured. Mean logit over all eight retained checkpoints of each arm, at the unchanged `0.0`
+crossing: the `192` control reads `0.703611` against its best single `0.737637` (`-0.034026`, worse
+in `3` of `3` clients, non-negative on `1` of `15` boards), and the `240` lever reads `0.766714`
+against `0.756720` (`+0.009994`, `0.010006` under the claim floor, non-negative on `8` of `15`
+boards). Both are below `0.862637`, and the lever ensemble's label-chosen bound (`0.773273`) is
+below the best single's (`0.792880`), so the loss is not threshold placement. The training-mix
+diagnostic agrees in sign against the arm (`0.627201` against `0.643544`). The single-checkpoint
+rows and the ladder decision reproduced EXP-072 exactly, and the ghost audit reproduced r28 block
+for block.
+
+What the refusal measures. The swing across checkpoints is drift, not jitter: the members are
+systematically different estimators, so averaging moves toward the trajectory's centre of mass
+rather than toward the truth. A cheap read-side aggregation therefore cannot lower per-cell error
+at this budget, and the trajectory's variance is evidence about fit stability, not an ensemble
+opportunity.
+
+What this changes. Per-cell-error mechanisms in the record are now exhausted on the cheap side:
+capacity heads, trunk width, lattice and canonicalization, structured decoding, coverage and
+aggregation have each been measured and refused. The section 5 wall protocol is now **licensed**
+rather than premature, because its fourth clause is satisfied - the cheap decisive instrument has
+been bought and run - and two independent mechanisms are measured (capacity, geometry). The bound
+is arithmetic, not narrative: the granted-lattice oracle `0.898894` F1 is about `6.3%` per-cell
+error against a `0.026%` release gate, and EXP-035 measured the residual as per-cell label error.
+
+What this does not license. No wall is declared here: stating it is the next card's job, with its
+two mechanisms, its bound and its own arithmetic. This addendum does not touch the certified
+`0/2,986` granted-frame read, is not a release or held-out claim, and changes nothing about the
+granted-frame dependency. No second aggregation rule, no checkpoint subset and no threshold search
+on this read; training-time averaging (EMA, SWA) is a different mechanism and needs its own card.

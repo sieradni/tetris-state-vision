@@ -6659,3 +6659,29 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `0.026%` gate is bound by per-cell label error (EXP-035). The next card is a
   per-cell-error object with its own ceiling arithmetic, or the section 5 wall
   protocol with two independent mechanisms and a measured cause.
+
+- **EXP-073, run and refused.** Checkpoint ensembling as the per-cell-error object: mean logit over
+  all eight retained checkpoints of each EXP-044 arm, read at the unchanged `0.0` crossing. The
+  `192` control's ensemble reads `0.703611` against its best single `0.737637` (`-0.034026`, `3` of
+  `3` clients worse, `1` of `15` boards non-negative); the `240` lever's reads `0.766714` against
+  `0.756720` (`+0.009994`, `0.010006` under the floor, `2` of `3` clients, `8` of `15` boards).
+  Both below `0.862637`; the lever ensemble's label-chosen bound `0.773273` is *below* the best
+  single's `0.792880`, so the loss is not threshold placement. Per-cell error improves only for the
+  lever (`0.117667 -> 0.109333`). Predictions: `3` of `10` held.
+- **What it measures.** The `0.27` F1 swing across checkpoints is drift, not jitter: the members are
+  systematically different estimators, so their mean sits below the best member on both arms and on
+  the training-mix diagnostic (`0.627201` against `0.643544`). Cheap read-side aggregation cannot
+  lower per-cell error at this budget.
+- **Gates.** Ghost audit identical to `runs/regime-ghost-r28.json` except elapsed (`574.6` s), and
+  all `16` single-checkpoint rows plus the ladder decision reproduced EXP-072 exactly
+  (`0.737637`@`768`, `0.756720`@`1,024`, `+0.019083`, `refused`).
+- **Receipts.** `runs/exp073-gates-job.json`, `runs/exp073-read-job.json`,
+  `runs/exp073-train-job.json`, all `passed`, exit `0`, at head `4850308` with `git_dirty: false`;
+  reports `runs/exp073-ensemble.json`, `runs/exp073-train-mix.json`; narrative
+  `docs/EXP073_ENSEMBLE_READ.md`; card EXP-073; direction addendum twenty-eight. No new defect: all
+  three receipts were green on their first attempt, so no numbered failure and no bug-log entry.
+- **Next.** The section 5 wall protocol is now the licensed card and no longer premature: the cheap
+  decisive instrument has been run (this experiment), two independent mechanisms are measured
+  (capacity, geometry), and the bound is arithmetic (granted-lattice oracle `0.898894` F1 is about
+  `6.3%` per-cell error against a `0.026%` release gate, with EXP-035's per-cell label error as the
+  residual). Stating that wall, with its own kill criterion, is the next card.
