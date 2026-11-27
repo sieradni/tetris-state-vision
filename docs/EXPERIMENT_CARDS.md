@@ -6143,3 +6143,53 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   mirrored arm alone reads `2` errors and `27` exact boards (its admission was
   accepted on the pair of ink bounds, and EXP-069's combined read is the `0`/`28` one).
   The card now carries the measured counts; nothing else in the gate block moved.
+
+- Result (gate r3, read r5). The gate job reproduced r28 block for block except its elapsed time:
+  r4 `3`/`26`, EXP-068 accepted with its mirrored arm at `2`/`27`, EXP-069 combined `0`/`28`, both
+  EXP-070 strata at `0` (`11` boards and `194` locked cells; `17` and `115`), aggregate
+  `0`/`28`/`2,986`, and EXP-071 refused with `recovered_mean` `1.911356` against stage `0.329292`
+  and control `1.216648`, its read at `2` errors and `28`/`28` features. Both final-step reads
+  reproduce EXP-044 to the digit (`0.631462`, `0.756720`) and every checkpoint scores `15` boards,
+  `3` clients and `3,000` cells.
+- The ladder, read at every retained checkpoint (F1 at the `0.0` crossing; dev accuracy is the
+  run's own committed `development.cell_accuracy`):
+
+  | step | `192` dev | `192` F1 | `240` dev | `240` F1 |
+  | --- | --- | --- | --- | --- |
+  | 128 | 0.798333 | 0.621866 | 0.786111 | 0.492991 |
+  | 256 | 0.737778 | 0.663170 | 0.766667 | 0.683138 |
+  | 384 | 0.711111 | 0.588539 | 0.775556 | 0.637844 |
+  | 512 | 0.797778 | 0.683855 | 0.823889 | 0.704341 |
+  | 640 | 0.739444 | 0.644168 | 0.805000 | 0.742594 |
+  | 768 | 0.782778 | 0.737637 | 0.823889 | 0.745530 |
+  | 896 | 0.548333 | 0.467206 | 0.803889 | 0.744837 |
+  | 1,024 | 0.731111 | 0.631462 | 0.707778 | 0.756720 |
+
+- Verdict: **refused**. At its best checkpoint the control reads `0.737637` (step `768`) and the
+  lever `0.756720` (step `1,024`), a paired `+0.019083` that is `0.000917` below the `0.020` floor
+  and `0.105917` below the `0.862637` replacement bar. The lever is ahead in all three clients
+  (`+0.018724`, `+0.026576`, `+0.011929`) and every checkpoint of both arms scores `0` exact
+  boards, with best per-cell error `0.117667` (lever) against `0.127333` (control). The
+  development-selected points are worse than each arm's best for both fits: `0.621866` against
+  `0.737637` for the control, `0.704341` against `0.756720` for the lever.
+- Prediction tally: `5` of `10` held (both development-peak steps, the control's best range, the
+  refusal itself, zero exact boards, `3`/`3` clients positive). The misses are all magnitude
+  errors in the lever's favour: the control peak read `0.621866` against `<= 0.60`, the lever's
+  peak read `0.704341` against `0.75`-`0.82`, its best `0.756720` against `0.78`-`0.84`, and the
+  best-vs-best delta `0.019083` against `>= 0.020`. The registered shape was right and the
+  registered size was too generous by `0.001`-`0.05`.
+- What this licenses. The width rung is refused at every point either fit reached: the highest F1
+  any checkpoint of either arm produces on these `15` boards is `0.756720`, and the best-vs-best
+  gap is below this programme's own `0.020` floor. EXP-044's `+0.125258` was a step-parity reading;
+  once each arm is credited with its own best step the width lever is worth at most `0.019083`, so
+  no further re-reading of these weights can re-open it. The development probe is also measured as
+  a ranking instrument here: it picked steps whose held-out reads are `0.116` and `0.052` worse
+  than each arm's best, so a `9`-scored-board dev accuracy near `0.80` does not order checkpoints.
+- What this does not license. Not a wall on trunk width: one seed, this corpus, this head and this
+  budget. It does not touch the certified `0/2,986` read, which is a granted-frame instrument, it
+  is not a release or held-out claim, and it does not change what the read depends on. It does not
+  license a third width, a seed re-roll or a longer schedule at `192`.
+- Next object. The model-side ladder is now refused at the only points the record can price, and
+  the read-side axes are closed. No lever on either side moves per-cell error toward the release
+  gate (`0.026%`), whose binding term is per-cell label error, so the next card is either a
+  per-cell-error object or the wall protocol with two independent mechanisms and a measured cause.

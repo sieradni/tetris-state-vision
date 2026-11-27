@@ -6318,3 +6318,73 @@ the instrument is demonstrated, not asserted.
 **Named green run.** `runs/regime-ghost-r28-job.json` (`passed`, exit `0`).
 
 **Status.** CLOSED; r26 (interrupted) and r27 are retained.
+## V-307 - the gate instrument purged the read path's module identities
+
+**Symptom.** `runs/exp072-ladder-job.json` (`failed`, exit `1`, `425.36` s) with no diagnostic at
+all: the EXP-071 gate report had been written one second earlier and was identical to r28, and the
+read phase then died without a traceback or a single progress line.
+
+**Root cause.** `scripts/regime_ghost_audit.py` deletes every `tetris_vision*` module from
+`sys.modules` (line 199) and strips its frozen paths from `sys.path` so it can re-import a clean
+copy. The read path had already bound `reader_lattice_read`, `reader_convention_read` and the model
+classes at import time; the purge leaves those bindings orphaned and the re-imported classes are
+different objects, so the first checkpoint load failed in a way the interpreter could not report.
+
+**Fix.** The instrument is split into two bounded jobs: `--gates-only` runs the audit and writes a
+gate block, and the read job consumes that block, refusing to read if any of its numbers differ.
+No gate, bar, population or read path changed.
+
+**Detection class.** cross-instrument process state, first member.
+
+**Instrument.** The phase split plus `check_gates`, which asserts the block's r4, EXP-068, EXP-069,
+EXP-070 and EXP-071 numbers against the record; the read job cannot start on a mismatched block.
+
+**Named green run.** `runs/exp072-gates-job-r3.json` (`passed`, exit `0`, `402.188` s) and
+`runs/exp072-read-job-r5.json` (`passed`, exit `0`).
+
+**Status.** CLOSED; r1 is retained as the failed attempt.
+
+## V-308 - the development-peak selector returned only its own column
+
+**Symptom.** `runs/exp072-read-job-r4.json` (`failed`, exit `1`) at the report step, after all
+eighteen rows had been read: `KeyError: 'f1'` in `level_dev`, on the line that quotes the held-out
+F1 of the development-selected checkpoint.
+
+**Root cause.** `select(rows, key)` built `{step, key: value, dev_accuracy}`, so selecting on
+`dev_accuracy` produced a summary with no `f1`, and the dev-peak block asked for `f1`. The
+measurement was complete and unaffected; only the summary could not be assembled.
+
+**Fix.** `peak_row` returns the whole row and `level_dev` reads the requested column from it. No
+selection rule, bar or read changed.
+
+**Detection class.** aggregation-key loss, first member.
+
+**Instrument.** The durable row ledger plus the report build: r5 re-derived the whole report from
+the ledger in `20.407` s and every checkpoint value reproduced exactly.
+
+**Named green run.** `runs/exp072-read-job-r5.json` (`passed`, exit `0`).
+
+**Status.** CLOSED; r4 is retained as the failed attempt.
+
+## V-309 - the read job kept every checkpoint row in memory
+
+**Symptom.** The r3 read job was terminated at `340.697` s after fifteen of sixteen checkpoint reads
+by the desktop application restart at `18:07:29` (Application log, RestartManager, id `10010`); the
+job object killed the child with it. Nothing had been written: no report, no partial row.
+
+**Root cause.** Rows accumulated in memory and `runs/exp072-ladder.json` was written once, at the
+end, so any interruption discarded every completed read.
+
+**Fix.** Each row is appended to `runs/exp072-ladder-rows.jsonl` and fsynced as it completes, keyed
+by arm and step with the snapshot's tensor digest; a rerun verifies the digest and reuses the row.
+`faulthandler` is enabled so a native fault reports instead of exiting silently.
+
+**Detection class.** durability under host interruption, first member.
+
+**Instrument.** The ledger itself: r5 replayed all eighteen rows in `20.407` s with identical
+values, and the r3 reads that did land before the kill are byte-identical to the replayed ones
+(`0.621866`, `0.663170`, `0.588539`, `0.683855` for steps `128`-`512`).
+
+**Named green run.** `runs/exp072-read-job-r5.json` (`passed`, exit `0`).
+
+**Status.** CLOSED; r3 is retained as the interrupted attempt.
