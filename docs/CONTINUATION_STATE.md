@@ -6717,3 +6717,33 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   unsupervised adaptation and plausibility review only (EXP-017 scope), or a fit that changes what the
   model is trained to predict. The certified `0/2,986` granted-frame read is untouched, as is the
   granted-frame dependency.
+
+- **EXP-076, refused before a receipt: no licensed candidate admits.** The record licensed two
+  candidates - P3's unlabelled captures, or a fit that changes what the model is trained to predict -
+  and both fail admission here. P3: `166` frames in `data/real-pilot-drafts/manifest.jsonl`, `0`
+  training-permitted, `0` evaluation-permitted, `166` draft, `166` unclassified, `0` annotated, group
+  fields unresolved, and the pixels live in the neighbouring `tetrguide` tree (`image_root`), not in
+  this workspace. Objective: every objective-defining flag the harness exposes has a measured verdict
+  (M4 placed `0.762448` AUC against `0.822643`; M3 support anchor; EXP-046 `0.667463` against
+  `0.756720`; EXP-041 `0.639409`; EXP-042 `0.663170`; EXP-043 `+0.019968`; EXP-044 `0.756720`;
+  `legacy-m3` frozen), and a new predicted quantity is a head in `src/tetris_vision/model.py`, cited
+  by `60` of `106` committed evidence aggregates, which needs a re-issue pass first (`losses.py`,
+  cited by `0`, would move no digest but can only re-parameterise the same prediction).
+- **Costs.** No fit, no gate, no read: the audit is `167` manifest lines and `106` evidence aggregates
+  read as files. The fit that would follow a re-issue is priced at `1,899.2` s plus a `660`-`765` s
+  ghost gate and is not spent. Evidence `docs/EXP076_BLOCKED.md`; card EXP-076; direction addendum
+  thirty; no `runs/` artifact and no receipt, by design.
+- **Record verification at the start of this pass.** DIRECTION addendum twenty-nine appears once with
+  a complete tail; the checkpoint carries the deciding numbers (`69` of `3,000` = `2.300%`,
+  `26.417x`, `93.897x`, `0.009526`, `15` of `15` boards, `3` of `3` clients, stage union `77` =
+  `2.567%`, step `1,024` exactly `0.797222`, receipts `-r2` `passed` at `ea159f5` with
+  `git_dirty: false`, certified `0/2,986` untouched); the EXP-074 card records its failure with the
+  kill evidence and V-310 is present and CLOSED with symptom, root cause, detection class, instrument
+  and named green run; the EXP-075 card records the acceptance with the same arithmetic; and
+  `docs/EXP075_WALL_RECEIPT.md` agrees with both. Nothing needed repair.
+- **Next.** Two owner-held decisions, and no card before one of them: (a) review and permission for
+  the `166` captures plus a workspace copy or an authorisation to read them in place, then an
+  unsupervised-adaptation card under the visibility-contract instrument; or (b) a re-issue pass over
+  the `60` artifacts citing `src/tetris_vision/model.py`, then the per-column stack-profile card at
+  `1,899.2` s plus its ghost gate. The wall stands; the read side stays closed; the certified read and
+  the granted-frame dependency are untouched.

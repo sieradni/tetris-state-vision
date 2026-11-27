@@ -6502,3 +6502,45 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   new objective**, not another read-out of these weights - P3's unlabelled real captures (EXP-017
   scope: unsupervised adaptation and plausibility review only) or a card that changes what the model
   is trained to predict. Anything that reads these logs again is refused before a receipt exists.
+
+## EXP-076 - not opened: neither licensed candidate admits in this workspace
+
+- Why a card exists at all. EXP-075 closed the read side and licensed two candidates: P3's unlabelled
+  captures, or a fit that changes what the model is trained to predict. The instruction attached to the
+  choice was to take P3 only if the captures exist here and the card is runnable without inventing data,
+  otherwise the other candidate, and to stop and document if neither is runnable. This card records the
+  measurement that decides that question; it is registered so the refusal has the same shape as every
+  other card, with its population, admission, kill, cost and disk filled in.
+- Population: for P3, the `166` frames named by `data/real-pilot-drafts/manifest.jsonl` - of which `0`
+  carry `permission.training: true`, `0` carry `permission.evaluation: true`, `166` are
+  `review.status: draft`, `166` are `population: unclassified`, `0` carry an annotation, and whose
+  pixels are not in this workspace at all (`image_root` is the neighbouring `tetrguide` tree). For the
+  objective candidate, the usual `15` held-out boards, which is not the binding term.
+- Admission: `0` of `2` licensed arms admit here. P3 fails `population` and `learning-path` - no
+  admissible frame, no permitted scope, no reviewed provenance. The objective arm fails
+  `learning-path` and `information`: every objective-defining flag the harness exposes already has a
+  measured verdict (M4's placed target `0.762448` AUC against `0.822643`; M3's support anchor; EXP-046's
+  head `0.667463` against `0.756720`; EXP-041 `0.639409`; EXP-042 `0.663170`; EXP-043 `+0.019968`;
+  EXP-044 `0.756720`; the `legacy-m3` occupancy farm is frozen), and a genuinely new predicted
+  quantity needs a head or tap in `src/tetris_vision/model.py`, which `60` of the `106` committed
+  aggregates under `docs/evidence/` cite, so the rule demands a re-issue pass over those `60`
+  artifacts before a card may read the new head. A loss-only change needs no re-issue (`0` of `106`
+  cite `losses.py`) but re-parameterises the same prediction and would be null by construction.
+- Kill: the card is refused before any receipt if fewer than `1` licensed arm admits with a numbered
+  cause; the audit returns `0` admissible arms of `2`, so EXP-076 is refused at registration, with no
+  run, no gate and no read.
+- Cheapest instrument. The audit itself: `167` manifest lines and `106` evidence aggregates, read as
+  files, in under a second; no model, no corpus render, no fit.
+- Cost: `0` s of compute and `0` MiB beyond the two documents. The fit that would follow a re-issue is
+  priced at `1,899.2` s (EXP-044's matched `240`/`1,024` receipt) plus a `660`-`765` s ghost gate, and
+  is explicitly not spent here.
+- Disk: `0` MiB of run artifacts; two markdown documents and no weights, snapshots or logits.
+- Prediction, registered before the audit was written down. Both arms refuse, with these counts:
+  `0` training-permitted frames, `0` evaluation-permitted frames, `166` drafts, `60` of `106` evidence
+  aggregates citing the frozen model source. All four held.
+- Receipts. None, by design: this card's decision is a property of committed files, not of a run. The
+  evidence is `docs/EXP076_BLOCKED.md` and the two audit commands recorded there; `runs/` holds nothing
+  for EXP-076 and no job was launched.
+- What it does not do. It does not run a training arm, does not read the committed logs, does not
+  reopen the wall, and does not touch the certified `0/2,986` granted-frame read or the granted-frame
+  dependency. It is a refusal, not a negative result.

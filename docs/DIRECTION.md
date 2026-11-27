@@ -1281,3 +1281,45 @@ product may use. It does not touch the certified `0/2,986` granted-frame read, w
 instrument; it is not a release, accuracy or held-out claim; and it changes nothing about the
 granted-frame dependency. No new threshold, aggregation, checkpoint subset, seed or schedule is
 licensed by it, and no re-read of these logs may be dressed as a new mechanism.
+
+## Addendum thirty - the line pauses at two owner decisions, not at a missing experiment (2026-11-27)
+
+Addendum twenty-nine closed the read side and licensed two candidates: the `166` unlabelled real
+captures (EXP-017 scope, unsupervised adaptation and plausibility review only), or a fit that changes
+what the model is trained to predict. EXP-076 was opened to choose between them and is refused before
+a receipt: neither admits here, for reasons that are properties of committed files rather than of a
+run.
+
+P3 fails on the data itself. `data/real-pilot-drafts/manifest.jsonl` names `166` frames, and none of
+them is an admissible input: `0` carry `permission.training: true`, `0` carry
+`permission.evaluation: true`, all `166` are `review.status: draft` with `population: unclassified`,
+none has an annotation, every group field is `unresolved`, and the pixels are not in this workspace at
+all - the header's `image_root` is the neighbouring `tetrguide` tree, which `AGENTS.md` bars as a
+dependency. Unsupervised adaptation still needs a reviewed provenance and a population decision, and
+both of those are the owner's plausibility review, not an agent action.
+
+The objective candidate fails on the predicted quantity. Every objective-defining flag the training
+harness exposes already has a measured verdict - M4's placed target read `0.762448` AUC against
+`0.822643` (`objective-class-fails`), M3's support anchor was a capacity lever, EXP-046's rebuilt head
+read `0.667463` against `0.756720`, EXP-041 and EXP-042 read `0.639409` and `0.663170`, EXP-043's
+paired width gain was `+0.019968` under the `0.020` floor, EXP-044 read `0.756720` (`-0.105917` to the
+bar), and the `legacy-m3` occupancy family is frozen by `AGENTS.md`. What remains is a genuinely new
+predicted quantity - the per-column stack profile, or a tap that reads the column below the cell,
+which M4's own conclusion names - and that is a head in `src/tetris_vision/model.py`, a frozen
+execution source for `60` of the `106` committed aggregates under `docs/evidence/`. The rule requires
+a re-issue pass over those `60` artifacts, in `14` groups, before any card may read the new head. The
+loss-only alternative moves no digest (`0` of `106` cite `losses.py`) but re-parameterises the same
+prediction and would be null by construction.
+
+What this changes. Nothing in the science: the wall of EXP-075 is untouched at `26.417x`, the
+certified `0/2,986` granted-frame read is untouched, and the granted-frame dependency is unchanged.
+What changes is the shape of the pause. The line is no longer waiting on an experiment that can be
+declared; it is waiting on two decisions only the owner can take - review and permission for the
+`166` captures, or a re-issue pass that frees the model source for a new head. The three entry points
+keep their statements, because what the program is has not changed: a board reader whose frame is a
+dependency, measured against a held-out corpus.
+
+What this does not license. No third route is invented from a refusal; a refusal is not a licence.
+No read of the committed logs, no reopening of the wall, no release or accuracy claim, and no
+re-tuning of any refused arm. The next card in this line does not exist until one of the two
+decisions is taken, and saying so is the honest state of the programme.
