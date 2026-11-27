@@ -323,7 +323,7 @@ def check_gates(gates):
         problems.append("report differs from r28")
     if (gates["r4"]["fixed_errors"], gates["r4"]["fixed_exact"]) != (3, 26):
         problems.append("r4")
-    if not gates["exp068"]["accepted"] or gates["exp068"]["mirror_errors"] != 1:
+    if not gates["exp068"]["accepted"] or gates["exp068"]["mirror_errors"] != 2:
         problems.append("exp068")
     if gates["exp069"]["combined_errors"] != 0 or gates["exp069"]["combined_exact"] != 28:
         problems.append("exp069")

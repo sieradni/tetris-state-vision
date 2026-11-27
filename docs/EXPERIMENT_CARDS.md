@@ -6091,7 +6091,7 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   `--gates-only` as one job and the `16` checkpoint reads (`8` per arm) as another, carrying the
   gate block across as `runs/exp072-gate-block.json` with the gate report's digest.
 - Gates. (i) The ghost-audit report must equal r28's block for block except `elapsed_seconds` -
-  which carries r4 `3`/`26`, EXP-068 `1`/`27`, EXP-069 `0`/`28`, both EXP-070 strata at `0` with
+  which carries r4 `3`/`26`, EXP-068 `2`/`27`, EXP-069 `0`/`28`, both EXP-070 strata at `0` with
   the `11`/`194` and `17`/`115` split, and EXP-071 refused with `recovered_mean` `1.911356`.
   (ii) The final-step reads must reproduce EXP-044's published F1 - `0.631462` for `192` and
   `0.756720` for `240` - to `1e-6`. (iii) Every checkpoint must score all `15` boards and all
@@ -6137,3 +6137,9 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   are different objects. Detection class: cross-instrument process state. Instrument:
   the phase split plus the digest-carrying gate block; closed by the r2 gate and read
   receipts both passing. The failed receipt and its log are kept as the record of r1.
+
+- Correction retained. The gate line above first quoted EXP-068 as `1`/`27`; the r2
+  gate job reproduced r28 exactly and refused on that quoted number, because the
+  mirrored arm alone reads `2` errors and `27` exact boards (its admission was
+  accepted on the pair of ink bounds, and EXP-069's combined read is the `0`/`28` one).
+  The card now carries the measured counts; nothing else in the gate block moved.
