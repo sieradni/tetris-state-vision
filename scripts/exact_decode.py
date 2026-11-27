@@ -189,14 +189,6 @@ def parse_components(output, component_target, checks, capacity):
 
 
 def component_report(boards, prefix):
-    def rate(key, scorable):
-        scored = [board for board in boards if board[scorable]]
-        hits = sum(1 for board in boards if board[scorable] and board[key])
-        return {"exact_boards": hits, "scored_boards": len(scored),
-                "not_scored": len(boards) - len(scored),
-                "rate": round(hits / len(scored), 6) if scored else None,
-                "gap_to_0.95_boards": max(0, round(0.95 * len(scored)) - hits) if scored else None}
-
     rows = []
     for board in boards:
         row = {"board_exact": board[f"{prefix}_exact"], "board_scored": True}
@@ -207,6 +199,15 @@ def component_report(boards, prefix):
         row["all_three_scored"] = bool(row["queue_scored"] and row["hold_scored"])
         row["all_three_exact"] = bool(row["board_exact"] and row["queue_exact"] and row["hold_exact"])
         rows.append(row)
+
+    def rate(key, scorable):
+        scored = [row for row in rows if row[scorable]]
+        hits = sum(1 for row in rows if row[scorable] and row[key])
+        return {"exact_boards": hits, "scored_boards": len(scored),
+                "not_scored": len(rows) - len(scored),
+                "rate": round(hits / len(scored), 6) if scored else None,
+                "gap_to_0.95_boards": max(0, round(0.95 * len(scored)) - hits) if scored else None}
+
     return {"board": rate("board_exact", "board_scored"),
             "queue": rate("queue_exact", "queue_scored"),
             "hold": rate("hold_exact", "hold_scored"),
