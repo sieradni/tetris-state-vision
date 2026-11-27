@@ -127,9 +127,9 @@ boundary noise rather than floating junk:
 ## 6. Rerun, receipts and the head convention
 
 Every receipt cited here was produced with a clean tree (`git_dirty: false`) at commit `82894a1`. At the
-head holding this report, `git diff --name-only 82894a1 HEAD` prints only `.gitignore`,
-`docs/EXP082_EXACT_DECODE.md` and `docs/BUG_LOG.md` - the ignore exception that ships the evidence and
-the prose that cites it; no script, gate, threshold, label, corpus or checkpoint differs between the
+head holding this report, `git diff --name-only 82894a1 HEAD` prints only `.gitattributes`,
+`.gitignore` and `docs/` paths (`EXP082_EXACT_DECODE.md`, `BUG_LOG.md`, `FULLPARSE_RESULT.md`,
+`SESSION_HANDOFF.md`) - the packaging that ships the evidence and the prose that cites it; no script, gate, threshold, label, corpus or checkpoint differs between the
 receipted commit and the head. Each receipt therefore measures the code state being left behind.
 
 All seven evidence files are committed at this head, so a clone can check every figure:
@@ -154,10 +154,10 @@ checkpoint and corpus, which are not shipped either.
 
 | receipt | artifact | head | diff against final HEAD |
 |---|---|---|---|
-| `runs/exact-decode-job-r14.json` (`passed`, `38.6` s) | `runs/exact-decode/read-r14.json` | `82894a1` | `.gitignore`, `docs/` only |
-| `runs/exact-decode-job-r16.json` (`passed`, `325.3` s) | `runs/exact-decode/certified-r3.json` | `82894a1` | `.gitignore`, `docs/` only |
-| `runs/exp082-audit-job-r3.json` (`passed`, `5.4` s) | `runs/exp082-audit/audit-r3.json` | `82894a1` | `.gitignore`, `docs/` only |
-| `runs/exp082-suite-r16-job.json` (`passed`, `3,214` tests `OK`, `525.1` s) | full suite | `82894a1` | `.gitignore`, `docs/` only |
+| `runs/exact-decode-job-r14.json` (`passed`, `38.6` s) | `runs/exact-decode/read-r14.json` | `82894a1` | `.gitattributes`, `.gitignore`, `docs/` only |
+| `runs/exact-decode-job-r16.json` (`passed`, `325.3` s) | `runs/exact-decode/certified-r3.json` | `82894a1` | `.gitattributes`, `.gitignore`, `docs/` only |
+| `runs/exp082-audit-job-r3.json` (`passed`, `5.4` s) | `runs/exp082-audit/audit-r3.json` | `82894a1` | `.gitattributes`, `.gitignore`, `docs/` only |
+| `runs/exp082-suite-r16-job.json` (`passed`, `3,214` tests `OK`, `525.1` s) | full suite | `82894a1` | `.gitattributes`, `.gitignore`, `docs/` only |
 
 The two decode runs were repeated at `82894a1` even though `scripts/exact_decode.py` had not changed
 since `ceb3405`: the file-level diff between that earlier head and this one includes
