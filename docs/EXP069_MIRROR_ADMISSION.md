@@ -58,13 +58,15 @@ split (`0.631579` with a ghost, `0.9375` without).
 | r4 tie baseline | - | `3` | `1` / `2` | `26` | - | - |
 | mirror alone | `3` | `2` | `0` / `2` | `27` | `{v35: -1}` | `true` |
 | EXP-068 combined | `2` | `1` | `1` / `0` | `27` | `{v1: -2}` | `true` |
-| **combined + mirror** | `4` | **`0`** | `0` / `0` | **`28`** | `{v1: -2, v35: -1}` | `true` |
+| **combined + mirror** | `5` | **`0`** | `0` / `0` | **`28`** | `{v1: -2, v35: -1}` | `true` |
 
 The mirrored predicate admits exactly the three `-v35` cells where the stage read says locked and
 the granted read says empty - `33`, `170`, `190` - with stage ink `20.195469` / `18.940218` /
 `18.948121` and granted ink `0.0` at all three, and no overlap with the ghost admission. `170`
 and `190` were already below the `1.5` tie threshold, so admitting them is a no-op; `33` flips to
-empty. Mirror-alone therefore takes the r4 read `3 -> 2` (`0` false positives, the `-v1` pair
+empty. The two arms' cell sets are disjoint (`2` combined, `3` mirrored), so the combined
+admission is `5` cells; an earlier draft of this table printed `4` and is corrected here.
+Mirror-alone therefore takes the r4 read `3 -> 2` (`0` false positives, the `-v1` pair
 still false negatives); combined with the accepted ghost-and-ink arm it takes fixed `1 -> 0`,
 exact `27 -> 28`, and the registered prediction - `mirror_admitted 3`, fixed `0`, exact `28`,
 `no_regress true` - is exact.

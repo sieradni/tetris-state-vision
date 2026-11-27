@@ -5827,3 +5827,56 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   with the granted frame used as a per-cell instrument; the stage frame alone is unchanged at
   `7` strict / `3` post-threshold errors, and the head is unchanged at `8`/`23`/`21`. Narrative
   `docs/EXP069_MIRROR_ADMISSION.md`.
+
+## EXP-070 - the accepted ceiling stratified by the client's ghost axis
+
+- Mechanism. No mechanism is added. The accepted read - EXP-068's combined ghost-plus-ink head and
+  EXP-069's mirrored admission, both on the granted-frame per-cell instrument with EXP-064's
+  committed ink bounds - is evaluated unchanged, and its fixed locked-cell errors, false
+  positives, false negatives and exact boards are reported separately for the boards whose client
+  draws a ghost and the boards whose client draws none. The stratum is the renderer's own state
+  (`state.ghost.status == "observed"`), cross-checked against the anchored ghost cells, so no
+  board id, appearance name or offset enters the rule.
+- Information. None is added. The question is whether the aggregate zero hides where the work was
+  done or whether a stratum is too thin to certify anything: a correct cell cannot offset an
+  error in another stratum, but the five admitted cells could all sit in one stratum, and a
+  stratum with few locked cells cannot support its zero. The card therefore reports per-stratum
+  locked-cell counts and admissions beside the errors.
+- Generalization. The stratum is a client-appearance axis (ghost style), not a board grouping:
+  both strata span the training mix and both are measured from the same replay. No transfer
+  claim is made; the ghost-style axis is the same one EXP-066/067 measured as supply.
+- Population: the accepted population unchanged - `28` boards, `2,986` anchored fixed cells
+  (`35` active, `28` ghost, `309` locked), `12` ancestry groups. r20 measured the split at `11`
+  ghost-bearing and `17` ghost-free boards; the run recomputes it from the replayed state and
+  refuses any other count.
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay through
+  `scripts/run_bounded.py`; no checkpoint, corpus, image or model run. The run gates the r4 read
+  (`3`/`26`), the EXP-068 combined read (`1`/`27`), the EXP-069 accepted read (`0`/`28`), the
+  r11 ink control (`5`/`2`/`27`), the r14 layer arms (`4`/`4`/`25`, `3`/`3`/`26`, `board_both`
+  `11`/`22`), the ghost-only arm (`3` admitted, `1`/`27`), the ghost supply (`19` of `35` on
+  `11` of `28`) and the ghost-bearing/ghost-free recall split (`0.631579`/`0.9375`).
+- Kill: falsify the stratum-uniform hypothesis if either stratum's fixed errors are not `0`, if
+  either stratum's exact boards fall below its board count, if the aggregate leaves `0/2,986`
+  with `28/28`, if the strata do not sum to the accepted read's errors/FP/FN/exact, or if any
+  board's stratum disagrees with the ghost its client draws. A stratum with fewer than `3` boards
+  or fewer than `20` locked cells is declared **underpowered**, not robust.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay; two head fits of
+  `12` folds each and three threshold applications, exactly as r20.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Prediction, registered before the run. The accepted read is unchanged, so both strata are
+  clean by arithmetic: ghost-bearing `11` boards, `0` errors (`0` FP / `0` FN), `11/11` exact,
+  `0` admitted cells; ghost-free `17` boards, `0` errors (`0` FP / `0` FN), `17/17` exact, `5`
+  admitted cells (`2` by the combined arm on `20261030-v1`, `3` by the mirrored arm on
+  `20261035-v2`); aggregate `0/2,986`, `28/28`. The r4 baseline errors sit entirely in the
+  ghost-free stratum (`3`: the `-v1` pair and the `-v35` cell), the ghost stratum starts and
+  ends at `0`. Registered risk: the ghost stratum's cross-check fails if a ghost is drawn outside
+  the anchored cells, in which case the receipt is a retained instrument failure and the check is
+  corrected before a deciding run; the only prediction that can miss on the mechanism is the
+  admitted split, which would relocate the work to one stratum and change what the line may
+  attempt next.
+- Separability. Per stratum: boards, anchored cells, locked and active cells, drawn anchored ghost
+  cells, fixed errors with FP/FN, exact boards, r4 baseline errors, admissions by arm, and the
+  certifying flag; the aggregate block is asserted against the accepted read before the strata
+  are reported.
+- Receipts. `runs/regime-ghost-r21-job.json`, report `runs/regime-ghost-r21.json`; narrative
+  `docs/EXP070_GHOST_STRATUM.md`. r4, r11, r14, r18, r19 and r20 remain the baselines.

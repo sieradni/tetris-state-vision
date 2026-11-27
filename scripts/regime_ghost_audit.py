@@ -1129,7 +1129,7 @@ def main():
     mirror_use = granted_keys(mirror_predicate)
     _, mirror_block = read_with(mirror_use)
     combined_use = set(ghost_use) | mirror_use
-    _, combined_block = read_with(combined_use)
+    combined_logits, combined_block = read_with(combined_use)
 
     def frame_block(block, base):
         delta = {sample: block["per_board"][sample]-base[sample]
@@ -1191,6 +1191,100 @@ def main():
                         ("no_regress", combined_read["no_regress"]))
                        if not hit]},
     }
+    # --- EXP-070: the accepted read stratified by the client's ghost axis ------------------------
+    stratum_of = {sample: ("ghost" if states[sample].ghost.status == "observed" else "ghost_free")
+                  for sample in order}
+    if sum(1 for value in stratum_of.values() if value == "ghost") != 11:
+        raise ValueError("the ghost stratum does not reproduce r20's 11 boards")
+    stratum_rows = {}
+    for name in ("ghost", "ghost_free"):
+        members = [sample for sample in order if stratum_of[sample] == name]
+        cells = sum(len(board_indices[sample]) for sample in members)
+        locked = sum(int(locked_flags[index]) for sample in members for index in board_indices[sample])
+        active = sum(int(active_flags[index]) for sample in members for index in board_indices[sample])
+        ghost_cells = sum(int(ghost_flags[index]) for sample in members for index in board_indices[sample])
+        errors = sum(combined_block["per_board"][sample] for sample in members)
+        false_positive = false_negative = 0
+        for sample in members:
+            threshold = tie_all.get(sample, 0.0)
+            for index, logit in zip(board_indices[sample], combined_logits[sample]):
+                prediction = float(logit) > threshold
+                label = bool(rows[index]["locked"])
+                false_positive += int(prediction and not label)
+                false_negative += int(label and not prediction)
+        exact = sum(1 for sample in members if combined_block["per_board"][sample] == 0)
+        admitted = sum(1 for sample, _ in combined_use if stratum_of[sample] == name)
+        ghost_admitted = sum(1 for sample, _ in ghost_use if stratum_of[sample] == name)
+        mirror_admitted = sum(1 for sample, _ in mirror_use if stratum_of[sample] == name)
+        if false_positive+false_negative != errors:
+            raise ValueError(f"the {name} stratum's cell errors do not sum to its board errors")
+        drawn = sum(1 for sample in members if states[sample].ghost.cells)
+        if name == "ghost" and drawn != len(members):
+            raise ValueError("a ghost-stratum board draws no ghost")
+        if name == "ghost_free" and (drawn != 0 or ghost_cells != 0):
+            raise ValueError("a ghost-free board draws a ghost")
+        stratum_rows[name] = {
+            "boards": len(members), "cells": cells, "locked": locked, "active": active,
+            "drawn_ghost_cells": ghost_cells,
+            "errors": errors, "false_positive": false_positive,
+            "false_negative": false_negative, "exact": exact,
+            "r4_errors": sum(tie_per_board[sample] for sample in members),
+            "admitted": admitted, "ghost_admitted": ghost_admitted,
+            "mirror_admitted": mirror_admitted,
+            "certifying": bool(len(members) >= 3 and locked >= 20),
+            "members": members}
+    if (sum(value["errors"] for value in stratum_rows.values()) != combined_block["errors"]
+            or sum(value["false_positive"] for value in stratum_rows.values())
+            != combined_block["false_positive"]
+            or sum(value["exact"] for value in stratum_rows.values()) != combined_block["exact"]):
+        raise ValueError("the strata do not sum to the accepted read")
+    if (combined_block["errors"], combined_block["exact"]) != (0, len(order)):
+        raise ValueError("the accepted EXP-069 read does not reproduce 0 / 28")
+    stratum_summary = {
+        "rule": ("the accepted read (EXP-068 combined arm plus EXP-069 mirrored admission) split by "
+                 "whether the client draws a ghost; no constant, head or threshold is added and the "
+                 "read itself is unchanged"),
+        "strata": stratum_rows,
+        "aggregate": {"errors": combined_block["errors"], "exact": combined_block["exact"],
+                      "fixed_cells": len(rows), "boards": len(order),
+                      "false_positive": combined_block["false_positive"],
+                      "false_negative": combined_block["false_negative"]},
+        "accepted": bool(combined_block["errors"] == 0 and combined_block["exact"] == len(order)
+                         and all(value["errors"] == 0 and value["exact"] == value["boards"]
+                                 for value in stratum_rows.values())),
+        "kill": bool(any(value["errors"] > 0 or value["exact"] < value["boards"]
+                         for value in stratum_rows.values())
+                     or combined_block["errors"] != 0
+                     or combined_block["exact"] != len(order)),
+        "underpowered": [name for name, value in stratum_rows.items() if not value["certifying"]],
+        "prediction": {
+            "registered": {"ghost_boards": 11, "ghost_errors": 0, "ghost_exact": 11,
+                           "ghost_admitted": 0, "free_boards": 17, "free_errors": 0,
+                           "free_exact": 17, "free_admitted": 5,
+                           "aggregate_errors": 0, "aggregate_exact": 28},
+            "measured": {"ghost_boards": stratum_rows["ghost"]["boards"],
+                         "ghost_errors": stratum_rows["ghost"]["errors"],
+                         "ghost_exact": stratum_rows["ghost"]["exact"],
+                         "ghost_admitted": stratum_rows["ghost"]["admitted"],
+                         "free_boards": stratum_rows["ghost_free"]["boards"],
+                         "free_errors": stratum_rows["ghost_free"]["errors"],
+                         "free_exact": stratum_rows["ghost_free"]["exact"],
+                         "free_admitted": stratum_rows["ghost_free"]["admitted"],
+                         "aggregate_errors": combined_block["errors"],
+                         "aggregate_exact": combined_block["exact"]},
+            "misses": [name for name, hit in
+                       (("ghost_boards", stratum_rows["ghost"]["boards"] == 11),
+                        ("ghost_errors", stratum_rows["ghost"]["errors"] == 0),
+                        ("ghost_exact", stratum_rows["ghost"]["exact"] == 11),
+                        ("ghost_admitted", stratum_rows["ghost"]["admitted"] == 0),
+                        ("free_boards", stratum_rows["ghost_free"]["boards"] == 17),
+                        ("free_errors", stratum_rows["ghost_free"]["errors"] == 0),
+                        ("free_exact", stratum_rows["ghost_free"]["exact"] == 17),
+                        ("free_admitted", stratum_rows["ghost_free"]["admitted"] == 5),
+                        ("aggregate_errors", combined_block["errors"] == 0),
+                        ("aggregate_exact", combined_block["exact"] == len(order)))
+                       if not hit]},
+    }
     # --- the report ----------------------------------------------------------------------------
     group_pitch = {
         sample: {"true_pitch": next(row["true_pitch"] for row in board_rows if row["sample_id"] == sample),
@@ -1224,6 +1318,7 @@ def main():
         "admission": admission_summary,
         "ghost": ghost_summary,
         "mirror": mirror_summary,
+        "stratum": stratum_summary,
         "fp_classes": dict(strict_fp_classes), "fn_classes": dict(strict_fn_classes),
         "same_cells": same_cells, "strict_errors": len(strict_rows), "true_errors": len(true_rows),
         "true_fp_group": true_fp_group, "true_fp_total": FALSE_POSITIVES,
@@ -1255,15 +1350,20 @@ def main():
                      "frame while refusing the three real active cells of 20261035-v2, collecting the fixed "
                      "read below three errors with no board regressing, or is the information bound "
                      "reinforced? EXP-069 adds the mirrored frame admission: does a filled stage patch on a "
-                     "background granted patch clear the last 20261035-v2 false positive to zero errors?"),
+                     "background granted patch clear the last 20261035-v2 false positive to zero errors? "
+                     "EXP-070 asks whether that zero is uniform across the client's ghost axis: the "
+                     "accepted read is reported per ghost-bearing and ghost-free stratum, with the same "
+                     "instrument and no new constant, head or threshold."),
         "scope": ("Read-only. The r3 population, folds, ancestry groups and fixed read; the committed "
                   "EXP-064 ink rule and the EXP-065 layer arms recomputed in the same run as controls; the "
                   "committed head family (`joint_layer_read.fit_head`, one linear softmax, "
                   "leave-one-ancestry-group out, uniform weights) fitted on the eight new column "
                   "ghost-shadow statistics. The 23 px group and all 28 boards carry the regression rule. "
                   "The ghost state is read only to count supply. EXP-069's mirrored admission reuses "
-                  "EXP-064's two ink bounds with their roles swapped and adds no constant. No "
-                  "checkpoint, corpus or image is changed and no model is run."),
+                  "EXP-064's two ink bounds with their roles swapped and adds no constant. EXP-070 "
+                  "splits the accepted read by the client's ghost axis and gates the strata against "
+                  "the aggregate; the read itself is unchanged. No checkpoint, corpus or image is "
+                  "changed and no model is run."),
         "provenance": {"pixel_ceiling": args.pixel_ceiling, "sweep": args.sweep, "run": sweep["run"],
                        "reference_population": args.reference, "stage_geometry": args.stage,
                        "weights_sha256": ceiling["weights_sha256"],
@@ -1303,6 +1403,7 @@ def main():
         "verdict": verdict,
         "ghost": ghost_summary,
         "mirror": mirror_summary,
+        "stratum": stratum_summary,
         "limits": ["the ghost statistics read one column at the granted frame; the ghost of a "
                    "piece resting on its landing position is occluded and cannot be read",
                    "the ghost head is one linear family on eight column statistics; a nonlinear "
