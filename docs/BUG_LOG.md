@@ -6241,3 +6241,28 @@ by number with the retained failure and the r20 baseline.
 **Named green run.** `runs/regime-ghost-r22-job.json` (`passed`, exit `0`).
 
 **Status.** CLOSED; r21 is retained as the failed attempt.
+## V-304 - the new block read a name an earlier section had rebound
+
+**Symptom.** `runs/regime-ghost-r23-job.json` and `runs/regime-ghost-r24-job.json` both `failed`
+(exit `1`, `20.757` s / `20.967` s, peak `568,803,328` B / `568,483,840` B, head `aafcf15`,
+`git_dirty: true`), each with `TypeError: list indices must be integers or slices, not str` at
+`Lattice(*targets[sample])` in the EXP-071 registration block. No report was written; both
+receipts are retained (r24 was re-issued only to print the full traceback, and failed identically).
+
+**Root cause.** `targets` is the granted-lattice dict built with the replay, but the EXP-066 ghost
+section rebinds it to `[sample for sample in group if GROUP_FIXED[sample] > 0]`, a four-board list.
+The new block, written after that section, assumed the dict. The type error is the only symptom;
+the dangerous variant of the same mistake would silently index a list of the right length.
+
+**Fix.** The granted lattice is read from `truth_lattices`, which no later section rebinds. No
+sweep bound, score, tie rule, prediction, feature or gate changed.
+
+**Detection class.** scope-rebinding (second member of the class after V-303's shadowing).
+
+**Instrument.** `py_compile` cannot see it, and the fixed-read gates pass before the block runs, so
+the block's own first statement is the instrument; a third instance in this class requires a
+standing scope check over `main()`, per the repository rule.
+
+**Named green run.** `runs/regime-ghost-r25-job.json` (`passed`, exit `0`).
+
+**Status.** CLOSED; r23 and r24 are retained as the failed attempts.

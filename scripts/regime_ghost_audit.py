@@ -747,8 +747,8 @@ def main():
         return {(row["sample_id"], row["target"]) for row in admission_rows
                 if row["strict_pred"] != row["granted_pred"] and predicate(row)}
 
-    def read_with(keys):
-        logits = {sample: [float(fixed_logits["true" if (sample, rows[index]["target"]) in keys
+    def read_with(keys, frame="true"):
+        logits = {sample: [float(fixed_logits[frame if (sample, rows[index]["target"]) in keys
                                          else "strict"][index]) for index in board_indices[sample]]
                   for sample in order}
         return logits, apply_thresholds(tie_all, logits, all_board_labels)
@@ -1285,6 +1285,170 @@ def main():
                         ("aggregate_exact", combined_block["exact"] == len(order)))
                        if not hit]},
     }
+    # --- EXP-071: a dense origin generator, and the read on a recovered frame --------------------
+    from box_search import score_box
+    SWEEP_X = tuple(round(index*0.5, 3) for index in range(-4, 5))
+    SWEEP_Y = tuple(round(index*0.5, 3) for index in range(-12, 13))
+    SWEEP_FINE = tuple(round(index*0.1, 3) for index in range(-4, 5))
+
+    def moved_box(base, u, v, dx, dy):
+        move = (dx*u[0]+dy*v[0], dx*u[1]+dy*v[1])
+        frame = {key: float(base["frame"][key]) + (move[0] if key in ("left", "right") else move[1])
+                 for key in ("left", "right", "top", "bottom")}
+        return {"frame": frame, "u": tuple(u), "v": tuple(v)}
+
+    def sweep(pixels, grey, base, u, v, xs, ys):
+        best = None
+        for dx in xs:
+            for dy in ys:
+                value = score_box(pixels, grey, moved_box(base, u, v, dx, dy))["score"]
+                key = (value, -(abs(dx)+abs(dy)), -dx, -dy)
+                if best is None or key > best[0]:
+                    best = (key, dx, dy)
+        return best[1], best[2], best[0][0]
+
+    def cell_offset(origin, granted):
+        delta = np.asarray(origin, dtype=np.float64) - np.asarray(granted.origin, dtype=np.float64)
+        u, v = np.asarray(granted.u, dtype=np.float64), np.asarray(granted.v, dtype=np.float64)
+        return [round(float(delta @ u/(u @ u)), 6), round(float(delta @ v/(v @ v)), 6)]
+
+    registration_rows, recovered_lattices, control_lattices = [], {}, {}
+    for sample in order:
+        pixels, grey = rasters[sample], rasters[sample].mean(axis=2)
+        granted = truth_lattices[sample]
+        stage = stage_lattices[sample]
+        u, v = tuple(stage["u"]), tuple(stage["v"])
+        base = {"frame": {key: float(boards[sample]["frame"][key])
+                          for key in ("left", "right", "top", "bottom")},
+                "u": u, "v": v}
+        base_score = score_box(pixels, grey, base)["score"]
+        if abs(base_score - float(boards[sample]["objective"]["score"])) > 1e-6:
+            raise ValueError(f"{sample}: the sweep's base box is not the detector's own box")
+        coarse_x, coarse_y, coarse_score = sweep(pixels, grey, base, u, v, SWEEP_X, SWEEP_Y)
+        fine_x = tuple(round(coarse_x+step, 3) for step in SWEEP_FINE)
+        fine_y = tuple(round(coarse_y+step, 3) for step in SWEEP_FINE)
+        best_x, best_y, best_score = sweep(pixels, grey, base, u, v, fine_x, fine_y)
+        origin = [float(stage["origin"][0])+best_x*u[0]+best_y*v[0],
+                  float(stage["origin"][1])+best_x*u[1]+best_y*v[1]]
+        recovered_lattices[sample] = {"origin": origin, "u": u, "v": v}
+
+        # the wrong-convention control: the same coarse sweep on a swapped basis (EXP-031's control)
+        swap_u, swap_v = (abs(float(v[1])), 0.0), (0.0, -abs(float(u[0])))
+        swapped = {"frame": {"left": float(stage["origin"][0]),
+                             "right": float(stage["origin"][0])+10*swap_u[0],
+                             "top": float(stage["origin"][1])-20*abs(swap_v[1]),
+                             "bottom": float(stage["origin"][1])},
+                   "u": swap_u, "v": swap_v}
+        control_x, control_y, _ = sweep(pixels, grey, swapped, swap_u, swap_v, SWEEP_X, SWEEP_Y)
+        control_lattices[sample] = {
+            "origin": [float(stage["origin"][0])+control_x*swap_u[0]+control_y*swap_v[0],
+                       float(stage["origin"][1])+control_x*swap_u[1]+control_y*swap_v[1]],
+            "u": swap_u, "v": swap_v}
+        registration_rows.append({
+            "sample_id": sample, "stratum": stratum_of[sample],
+            "stage_offset": cell_offset(stage["origin"], granted),
+            "recovered_offset": cell_offset(origin, granted),
+            "stage_displacement": displacements[sample],
+            "recovered_displacement": displacement(recovered_lattices[sample], granted),
+            "control_displacement": displacement(control_lattices[sample], granted),
+            "base_score": base_score, "coarse": [coarse_x, coarse_y, coarse_score],
+            "fine": [best_x, best_y, best_score]})
+
+    recovered_features = {sample: cell_features(rasters[sample],
+                                                Lattice(recovered_lattices[sample]["origin"],
+                                                        recovered_lattices[sample]["u"],
+                                                        recovered_lattices[sample]["v"]))
+                          for sample in order}
+    fixed_logits["recovered"] = list(apply_folds(folds, matrix_for(recovered_features), fixed_groups))
+    recovered_logits, recovered_frame_read = read_with(combined_use, "recovered")
+    recovered_bare = lock_errors(fixed_logits["recovered"], rows)
+    recovered_bare_per_board = {sample: int(sum((float(fixed_logits["recovered"][index]) > 0)
+                                                != bool(rows[index]["locked"])
+                                                for index in board_indices[sample])) for sample in order}
+
+    stage_displacement = {sample: displacements[sample] for sample in order}
+    recovered_displacement = {row["sample_id"]: row["recovered_displacement"] for row in registration_rows}
+    control_displacement = {row["sample_id"]: row["control_displacement"] for row in registration_rows}
+    worsened = sorted(sample for sample in order
+                      if recovered_displacement[sample]-stage_displacement[sample] > 0.25)
+    strata_registration = {}
+    for name in ("ghost", "ghost_free"):
+        members = [sample for sample in order if stratum_of[sample] == name]
+        strata_registration[name] = {
+            "boards": len(members),
+            "stage_mean": round(float(np.mean([stage_displacement[s] for s in members])), 6),
+            "recovered_mean": round(float(np.mean([recovered_displacement[s] for s in members])), 6),
+            "errors_at_recovered_frame": sum(recovered_frame_read["per_board"][s] for s in members),
+            "bare_errors_at_recovered_frame": sum(recovered_bare_per_board[s] for s in members)}
+    registration_summary = {
+        "stage_mean": round(float(np.mean([stage_displacement[s] for s in order])), 6),
+        "recovered_mean": round(float(np.mean([recovered_displacement[s] for s in order])), 6),
+        "control_mean": round(float(np.mean([control_displacement[s] for s in order])), 6),
+        "recovered_within_quarter": int(sum(1 for s in order if recovered_displacement[s] <= 0.25)),
+        "worsened_by_more_than_quarter": worsened,
+        "v1": {"stage": stage_displacement["training-20261030-v1"],
+               "recovered": recovered_displacement["training-20261030-v1"],
+               "offset": next(row["recovered_offset"] for row in registration_rows
+                              if row["sample_id"] == "training-20261030-v1")},
+        "v35": {"stage": stage_displacement["training-20261035-v2"],
+                "recovered": recovered_displacement["training-20261035-v2"],
+                "offset": next(row["recovered_offset"] for row in registration_rows
+                               if row["sample_id"] == "training-20261035-v2")},
+        "strata": strata_registration}
+    registration_read = {
+        "errors": recovered_frame_read["errors"], "exact": recovered_frame_read["exact"],
+        "false_positive": recovered_frame_read["false_positive"],
+        "false_negative": recovered_frame_read["false_negative"],
+        "per_board": recovered_frame_read["per_board"],
+        "bare_errors": recovered_bare["false_positive"]+recovered_bare["false_negative"],
+        "bare_false_positive": recovered_bare["false_positive"],
+        "bare_false_negative": recovered_bare["false_negative"],
+        "bare_per_board": recovered_bare_per_board,
+        "strict_bare_errors": fixed_summary["strict"]["errors"],
+        "true_bare_errors": fixed_summary["true"]["errors"]}
+    registration_checks = {
+        "mean_below_015": registration_summary["recovered_mean"] < 0.15,
+        "big_boards_within_050": (registration_summary["v1"]["recovered"] <= 0.50
+                                  and registration_summary["v35"]["recovered"] <= 0.50),
+        "no_board_worse": not worsened,
+        "control_at_least_050": registration_summary["control_mean"] >= 0.50,
+        "read_at_recovered_frame": (recovered_frame_read["errors"] == 0
+                                    and recovered_frame_read["exact"] == len(order)),
+        "prior_gates": bool(stratum_summary["accepted"] and mirror_summary["accepted"]
+                            and ghost_summary["accepted"])}
+    registration = {
+        "rule": ("emit candidate frames by translating the committed detector's own box over a declared "
+                 "origin grid (coarse -2.0..2.0 cells in x and -6.0..6.0 in y at 0.5, then fine +-0.4 at "
+                 "0.1), score each with the unchanged box_search.score_box, take the argmax with the "
+                 "declared tie rule, and score the accepted read with the recovered frame in the granted "
+                 "frame's role; the wrong-convention control repeats the coarse sweep on a swapped basis"),
+        "grid": {"x": list(SWEEP_X), "y": list(SWEEP_Y), "fine": list(SWEEP_FINE),
+                 "tie": "largest score, then smaller |dx|+|dy|, then smaller dx, then smaller dy"},
+        "boards": registration_rows, "summary": registration_summary, "read": registration_read,
+        "checks": registration_checks,
+        "accepted": bool(all(registration_checks.values())),
+        "kill": bool(not all(registration_checks.values())),
+        "prediction": {
+            "registered": {"mean_at_most": 0.15, "v35_at_most": 0.25, "v1_at_most": 0.50,
+                           "control_at_least": 0.50, "read_errors": 0, "read_exact": 28,
+                           "bare_between": [7, 16]},
+            "measured": {"mean": registration_summary["recovered_mean"],
+                         "v35": registration_summary["v35"]["recovered"],
+                         "v1": registration_summary["v1"]["recovered"],
+                         "control": registration_summary["control_mean"],
+                         "read_errors": recovered_frame_read["errors"],
+                         "read_exact": recovered_frame_read["exact"],
+                         "bare": registration_read["bare_errors"]},
+            "misses": [name for name, hit in
+                       (("mean", registration_summary["recovered_mean"] <= 0.15),
+                        ("v35", registration_summary["v35"]["recovered"] <= 0.25),
+                        ("v1", registration_summary["v1"]["recovered"] <= 0.50),
+                        ("control", registration_summary["control_mean"] >= 0.50),
+                        ("read_errors", recovered_frame_read["errors"] == 0),
+                        ("read_exact", recovered_frame_read["exact"] == len(order)),
+                        ("bare", 7 <= registration_read["bare_errors"] <= 16))
+                       if not hit]},
+    }
     # --- the report ----------------------------------------------------------------------------
     group_pitch = {
         sample: {"true_pitch": next(row["true_pitch"] for row in board_rows if row["sample_id"] == sample),
@@ -1404,6 +1568,7 @@ def main():
         "ghost": ghost_summary,
         "mirror": mirror_summary,
         "stratum": stratum_summary,
+        "registration": registration,
         "limits": ["the ghost statistics read one column at the granted frame; the ghost of a "
                    "piece resting on its landing position is occluded and cannot be read",
                    "the ghost head is one linear family on eight column statistics; a nonlinear "

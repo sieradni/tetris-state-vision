@@ -5992,3 +5992,12 @@ was harmed by them.
   the reader-confidence selection; none of them emitted candidates and scored them with the
   detector's own objective. This card is that missing arm; the capacity ladder remains next if it
   is refused.
+- Instrument amendment (before the deciding receipt). Two receipts are retained as failed attempts:
+  `runs/regime-ghost-r23-job.json` (`failed`, exit `1`, `20.757` s, peak `568,803,328` B, head
+  `aafcf15`, `git_dirty: true`) and `runs/regime-ghost-r24-job.json` (`failed`, exit `1`,
+  `20.967` s, peak `568,483,840` B), both with `TypeError: list indices must be integers or
+  slices, not str` at the new block's granted-lattice lookup. The block read `targets`, which the
+  ghost section rebinds from the granted-lattice dict to a four-board list, so the lookup indexed
+  a list with a sample id (V-304). The granted lattice is read from `truth_lattices`, which the
+  ghost section does not rebind. No sweep bound, score, tie rule, prediction or gate changes. The
+  deciding run is r25.
