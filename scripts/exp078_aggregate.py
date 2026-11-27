@@ -28,22 +28,24 @@ PIXEL = 0.974763        # M48: thirty deterministic statistics at the true latti
 REQUIRED_GATES = ("corpus_valid", "run_complete", "population_identity", "label_integrity")
 
 
-def wrong_cells(block):
-    """The arithmetic block's per-cell error as a count of cells wrong out of 200."""
-    error = (block.get("per_cell_error"))
-    return None if error is None else round(float(error)*200, 2)
-
-
 def condition(read, name):
+    """One population's read, with the cell error recomputed from its own counts.
+
+    `population_report` stores counts, not a rate, so the rate and the per-200 count are derived
+    here from the same block the F1 comes from; nothing is copied from another population.
+    """
     block = read.get(name) or {}
     if not block:
         return None
+    known = block.get("known_cells")
+    errors = int(block.get("false_positive") or 0)+int(block.get("false_negative") or 0)
+    error = round(errors/known, 6) if known else None
     return {
         "f1_at_zero": block.get("f1_at_zero"),
         "f1_best_swept": block.get("f1_best_swept"),
         "swept_threshold": block.get("swept_threshold"),
-        "per_cell_error": block.get("per_cell_error"),
-        "wrong_cells_per_200": wrong_cells(block),
+        "per_cell_error": error,
+        "wrong_cells_per_200": None if error is None else round(error*200, 2),
         "exact_boards": block.get("exact_boards"),
         "board_exact_rate": block.get("board_exact_rate"),
         "known_cells": block.get("known_cells"),
