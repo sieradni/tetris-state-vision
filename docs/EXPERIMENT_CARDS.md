@@ -6544,3 +6544,61 @@ criteria and the lattice line's raster-only criteria are closed (narrative
 - What it does not do. It does not run a training arm, does not read the committed logs, does not
   reopen the wall, and does not touch the certified `0/2,986` granted-frame read or the granted-frame
   dependency. It is a refusal, not a negative result.
+
+## EXP-077 - the column-context read-out at the committed baseline
+
+- Why this card, and what it moves. M4's conclusion named the structural change the evidence points
+  at: "the occupancy head needs cell-relative vertical context - a per-column stack profile, or a tap
+  that sees the column below the cell". That mechanism exists in the tree as `--occupancy-column 1`:
+  each cell's occupancy feature additionally sees the mean decoder cell feature strictly below and
+  strictly above it in its own column plus the two span fractions, through a `2*dimension+2 ->
+  dimension` projection that is zero-initialised, so step zero is exactly the published function. It
+  was measured once, by M5, at `64` steps in the M3-era objective and read through an AUC/F1 sweep
+  whose arm sat at `0.312087` F1: AUC rose `+0.017048`, F1 and precision fell, and the pass concluded
+  the vertical structure was not the missing information. It has **never** been measured at the
+  committed baseline the current bar is defined at - the `240`-wide, `1,024`-step, v4-native,
+  stage-lattice read of EXP-044/EXP-045 - which is where `0.756720` and `0.862637` live. This card
+  puts the same mechanism at that baseline and reads it with the same instrument. No code changes: the
+  tap is a frozen, zero-initialised flag, so no digest moves and no evidence needs re-issuing.
+- What is deliberately not built, and why. The arm as first described also named "supervised by a
+  per-column stack profile". That half is not implemented, because the verdict does not need it and
+  its only path is the one thing that would break the comparison: a profile target is a new loss term
+  or head, the training entry point is a single `main()` with no injection seam, and `losses.joint_loss`
+  is frozen and cited by committed evidence. A new loss path would either edit frozen sources or
+  replace the training loop, and a different loop confounds the paired comparison with the `0.756720`
+  control. The tap is the information path the profile would have supervised; if the tap does not pay
+  at this baseline, the profile has nothing to organise, and if it does, the profile becomes its own
+  card. Dropping the profile is a stated decision, not an omission.
+- Population: the EXP-045 held-out population - `15` boards, `3` admitted development clients
+  (`console_tv_v4`, `mobile_dark_v4`, `mobile_light_v4`), `3,000` known cells - read at the
+  deterministic stage's lattice, which is the standing instrument.
+- Admission: `4,096` MiB; profile job `400` s wall at `2` steps; fit `2,800` s wall at `1,024` steps,
+  `--threads 1`, seed `20261026`; ghost gate `900` s; read `400` s. Four bounded receipts, one
+  process each.
+- Gates. (i) The corpus report must still read `corpus-valid`. (ii) The fit's declared identity must
+  be `complete` at `1,024` steps with its checkpoint at the declared step. (iii) The ghost audit must
+  equal `runs/regime-ghost-r28.json` block for block except `elapsed_seconds` - the r4 baseline,
+  EXP-068, EXP-069, the EXP-070 stratum split, EXP-071's structural reproduction. (iv) The read's own
+  `own`/`stage`/`oracle` conditions must all be present on `15` of `15` boards.
+- Kill: the lever is refused if its stage-lattice F1 is below `0.862637`, the replacement bar, or if
+  its paired delta against the control `0.756720` is below the `0.020` claim floor; it is accepted
+  only if it reaches `0.862637`. There is no tuning after the read.
+- Cheapest instrument. The tap already exists; the cheapest decisive arm is one fit at the matched
+  recipe with the flag on, and the same read EXP-045 used.
+- Cost: `71` s profile + `1,899` s fit (EXP-044's measured time for this recipe at this seed) + `~700`
+  s gate + `~35` s read, one job at a time.
+- Disk: three snapshots at `--checkpoint-every 384` (V-279's cadence), ~`122` MiB each, `~366` MiB
+  total plus logs, against `1.5` GiB per card and `2.34` GiB tree headroom.
+- Prediction, registered before the profile job exists. The arm is **refused**: stage-lattice F1 in
+  `0.746`-`0.776`, paired delta `-0.010` to `+0.010` (below the `0.020` floor either way), per-cell
+  error unchanged within `1` point of the control's `9.7%`, and `0` exact boards. The reason is M5's
+  measured shape: the column summary can say a column has material but not which row is filled, so at
+  a `1,024`-step budget it should move recall more than precision and end below the floor.
+- Separability. Stage/own/oracle F1, per-board rows, per-client means, per-cell error, exact-board
+  count, and the paired delta against `0.756720`; the verdict reads only the stage-lattice F1 and the
+  floor.
+- Receipts. `runs/exp077-profile-job.json`, `runs/exp077-fit-job.json`, `runs/exp077-gates-job.json`,
+  `runs/exp077-read-job.json`; report `runs/exp077-read.json`; narrative `docs/EXP077_COLUMN_READ.md`.
+- Why this card now. It is the one structural change the record itself names, it costs no code and no
+  provenance, and it is the last unmeasured arm at the baseline every bar in this programme is defined
+  at. Whatever it returns, the column question is answered at the only budget that matters.
