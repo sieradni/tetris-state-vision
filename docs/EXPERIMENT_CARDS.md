@@ -6585,8 +6585,14 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   only if it reaches `0.862637`. There is no tuning after the read.
 - Cheapest instrument. The tap already exists; the cheapest decisive arm is one fit at the matched
   recipe with the flag on, and the same read EXP-045 used.
-- Cost: `71` s profile + `1,899` s fit (EXP-044's measured time for this recipe at this seed) + `~700`
-  s gate + `~35` s read, one job at a time.
+- Amendment before any receipt. The first fit attempt was launched with a `2,800` s cap on EXP-044's
+  measured `1,899` s for this recipe. The arm runs slower - the column projection adds a
+  `2*dimension+2 -> dimension` read per cell - and the observed rate (`0.311`-`0.373` steps/s over
+  steps `211`-`412`) projected `2,750`-`3,300` s, so the attempt was stopped at step `412` rather than
+  let it die at its own wall, and the cap is raised to `3,600` s. No receipt exists from that attempt
+  and it is not evidence; the declared cost below is corrected to the measured rate.
+- Cost: `90` s profile + `~3,300` s fit at the measured rate + `~700` s gate + `~35` s read, one job
+  at a time.
 - Disk: three snapshots at `--checkpoint-every 384` (V-279's cadence), ~`122` MiB each, `~366` MiB
   total plus logs, against `1.5` GiB per card and `2.34` GiB tree headroom.
 - Prediction, registered before the profile job exists. The arm is **refused**: stage-lattice F1 in
