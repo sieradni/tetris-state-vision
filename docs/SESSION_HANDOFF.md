@@ -30,7 +30,7 @@ invalid because the boards contain holes.
 - Head `eb03956`, tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3,214` tests `OK`** at this head: `runs/exp081-suite-r8-job.json` (`passed`, exit `0`,
   272.5 s). Contract trio: `tests.test_plan_contract tests.test_workflow_contract tests.test_limits_policy`.
-- `runs/` is gitignored by design; results are cited by path + sha256 from committed docs.
+- `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`); everything else is cited by path + sha256 from committed docs.
 - Runner: `.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib N --wall-seconds W --work-items K --receipt runs/<name>-job.json -- ".venv\\Scripts\\python.exe" <cmd>`.
 
 ## 3. The number table (all committed)
@@ -86,7 +86,7 @@ then **B** (attacks the two components at flat zero), then decide C.
    (`sha256 ae42ef2087cdd01f...` for `runs/fullparse/read-r6.json`).
 5. **Gate-receipt contract:** any code change invalidates a cited suite receipt (`code changed after
    runs/... ran`); repoint the citations in `docs/CONTINUATION_STATE.md`, then run the suite.
-6. `runs/` is gitignored; commit docs and scripts, cite receipts by path + sha256.
+6. `runs/` is ignored except the seven EXP-082 evidence files; everything else stays local, cited by path + sha256.
 7. Nothing is pushed without the owner.
 
 ## 7. Known debt (fix opportunistically)

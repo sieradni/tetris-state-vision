@@ -1,0 +1,71 @@
+{
+  "instrument": "exp082-audit",
+  "population_switch_called": false,
+  "registration": "runs\\m3-occscale-registration-r2\\result.json",
+  "certified": {
+    "boards": 28,
+    "registration_unreachable_boards": 27,
+    "registration_unreachable_cells": 314,
+    "report_unreachable_boards": 27,
+    "report_unreachable_cells": 314,
+    "names_equal": true,
+    "boards_equal_report": true,
+    "helper_understates_boards": 4,
+    "examples": [
+      {
+        "case": "training-20261027-v0",
+        "occupied_cells": 2,
+        "unreachable_cells": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "rows_bottom_first": [
+          "..........",
+          "......#...",
+          "....#.....",
+          "..........",
+          "..........",
+          "..........",
+          ".........."
+        ]
+      },
+      {
+        "case": "training-20261027-v1",
+        "occupied_cells": 2,
+        "unreachable_cells": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "rows_bottom_first": [
+          "..........",
+          "......#...",
+          "....#.....",
+          "..........",
+          "..........",
+          "..........",
+          ".........."
+        ]
+      }
+    ]
+  },
+  "held_out": {
+    "boards": 15,
+    "independent_and_gate_agree": 15,
+    "gate_reports_supported": 15,
+    "gate_matches_independent": true,
+    "report_gate_passed": 15
+  },
+  "status": "passed"
+}

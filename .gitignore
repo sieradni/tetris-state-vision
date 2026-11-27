@@ -5,7 +5,19 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
-runs/
+# runs/ stays ignored; only the evidence EXP-082 ships is excepted.
+runs/*
+!runs/exact-decode/
+runs/exact-decode/*
+!runs/exact-decode/read-r14.json
+!runs/exact-decode/certified-r3.json
+!runs/exp082-audit/
+runs/exp082-audit/*
+!runs/exp082-audit/audit-r3.json
+!runs/exact-decode-job-r14.json
+!runs/exact-decode-job-r16.json
+!runs/exp082-audit-job-r3.json
+!runs/exp082-suite-r16-job.json
 data/
 checkpoints/
 .handoff/

@@ -77,7 +77,7 @@ exactness and per-cell accuracy are far apart, and the queue/hold half is at a f
   scripts/percell95_read.py --mode parse --output runs/fullparse/read-r5.json
 ```
 
-`runs/` is gitignored by design; the committed artifact `docs/fullparse-read-r1.json` carries the
+`runs/` is ignored except the EXP-082 evidence files; the committed artifact `docs/fullparse-read-r1.json` carries the
 component table, the per-board rows, the receipt path and sha256, and the report sha256, so every
 number traces to that command.
 
