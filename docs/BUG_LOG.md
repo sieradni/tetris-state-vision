@@ -6291,3 +6291,30 @@ own committed objective score.
 **Named green run.** `runs/regime-ghost-r26-job.json` (`passed`, exit `0`).
 
 **Status.** CLOSED; r25 is retained as the failed attempt.
+## V-306 - the sweep helper shadowed the committed sweep artifact
+
+**Symptom.** `runs/regime-ghost-r27-job.json` (`failed`, exit `1`, `635.723` s, peak
+`568,934,400` B, head `5ec610c`, `git_dirty: false`) with `TypeError: 'function' object is not
+subscriptable` at `sweep["run"]` in the report's provenance block, after the sweep, the control
+and the recovered-frame read had all completed. No report was written.
+
+**Root cause.** The EXP-071 block defined a nested helper `def sweep(...)`, while `main()` already
+holds the committed sweep artifact in a local named `sweep`. The nested `def` rebinds the name for
+the whole scope, so the report could no longer subscript the artifact. The measurement was
+unaffected; only serialisation failed, 635 s in.
+
+**Fix.** The helper is `search_box`. No bound, step, tie rule, prediction, gate or acceptance term
+changed.
+
+**Detection class.** scope-rebinding, third member after V-303 (import shadowed by an assignment)
+and V-304 (dict rebound to a list).
+
+**Instrument.** The class now has a standing instrument: `tests/test_scope_contract.py` parses
+`scripts/regime_ghost_audit.py` and fails on a nested `def` that shares a name with a value bound
+in the same function, on a container rebound from mapping to sequence, and on a local assignment
+that shadows a module-level name. Its two self-tests reproduce the V-303/V-304/V-306 patterns, so
+the instrument is demonstrated, not asserted.
+
+**Named green run.** `runs/regime-ghost-r28-job.json` (`passed`, exit `0`).
+
+**Status.** CLOSED; r26 (interrupted) and r27 are retained.

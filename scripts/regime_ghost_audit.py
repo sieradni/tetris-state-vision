@@ -1297,7 +1297,7 @@ def main():
                  for key in ("left", "right", "top", "bottom")}
         return {"frame": frame, "u": tuple(u), "v": tuple(v)}
 
-    def sweep(pixels, grey, base, u, v, xs, ys):
+    def search_box(pixels, grey, base, u, v, xs, ys):
         best = None
         for dx in xs:
             for dy in ys:
@@ -1324,10 +1324,10 @@ def main():
         base_score = score_box(pixels, grey, base)["score"]
         if abs(base_score - float(boards[sample]["objective"]["score"])) > 1e-6:
             raise ValueError(f"{sample}: the sweep's base box is not the detector's own box")
-        coarse_x, coarse_y, coarse_score = sweep(pixels, grey, base, u, v, SWEEP_X, SWEEP_Y)
+        coarse_x, coarse_y, coarse_score = search_box(pixels, grey, base, u, v, SWEEP_X, SWEEP_Y)
         fine_x = tuple(round(coarse_x+step, 3) for step in SWEEP_FINE)
         fine_y = tuple(round(coarse_y+step, 3) for step in SWEEP_FINE)
-        best_x, best_y, best_score = sweep(pixels, grey, base, u, v, fine_x, fine_y)
+        best_x, best_y, best_score = search_box(pixels, grey, base, u, v, fine_x, fine_y)
         origin = [float(boards[sample]["origin"][0])+best_x*u[0]+best_y*v[0],
                   float(boards[sample]["origin"][1])+best_x*u[1]+best_y*v[1]]
         recovered_lattices[sample] = {"origin": origin, "u": u, "v": v}
@@ -1339,7 +1339,7 @@ def main():
                              "top": float(boards[sample]["origin"][1])-20*abs(swap_v[1]),
                              "bottom": float(boards[sample]["origin"][1])},
                    "u": swap_u, "v": swap_v}
-        control_x, control_y, _ = sweep(pixels, grey, swapped, swap_u, swap_v, SWEEP_X, SWEEP_Y)
+        control_x, control_y, _ = search_box(pixels, grey, swapped, swap_u, swap_v, SWEEP_X, SWEEP_Y)
         control_lattices[sample] = {
             "origin": [float(boards[sample]["origin"][0])+control_x*swap_u[0]+control_y*swap_v[0],
                        float(boards[sample]["origin"][1])+control_x*swap_u[1]+control_y*swap_v[1]],

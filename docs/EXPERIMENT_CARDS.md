@@ -6009,3 +6009,15 @@ was harmed by them.
   `boards[sample]` (frame, `origin`, `u`, `v`), whose score reproduces the detector's recorded
   score on all `28` boards (checked offline before this amendment). No bound, step, tie rule,
   prediction or acceptance term changes. The deciding run is r26.
+- Instrument amendment, third (before the deciding receipt). Two more receipts are retained and
+  neither is evidence: `runs/regime-ghost-r26-job.json` is an interrupted execution (the tool's
+  `295` s wait cap killed the supervisor while the report was still being written; its receipt
+  reads `running` with no report) and `runs/regime-ghost-r27-job.json` `failed` (exit `1`,
+  `635.723` s, peak `568,934,400` B, head `5ec610c`, `git_dirty: false`) at report time with
+  `TypeError: 'function' object is not subscriptable`: the block's nested `def sweep` shadowed the
+  committed `sweep` artifact that the provenance block reads, after the whole measurement had
+  already run (V-306). The helper is now `search_box`, and the third member of the
+  scope-rebinding class triggers the standing instrument `tests/test_scope_contract.py`, which
+  fails any nested `def` that shares a name with a value in the same function. No bound, step, tie
+  rule, prediction, gate or acceptance term changes. The deciding run is r28, launched detached
+  with a log under the same declared ceiling.
