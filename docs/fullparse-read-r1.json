@@ -3523,8 +3523,48 @@
     "path": "runs/m3-occscale-registration-r2/result.json",
     "missing": "per-sample_id scene reconstruction: integer group_index, view, split, corpus space and base seed, or the prepared pixels plus state.queue/state.hold",
     "why": "component_tensors requires the state; the registration carries only mapping/known/occupied/offsets/logits, and sample_case_v4 takes an integer group_index that was not stored",
-    "to_produce": "a committed case list for the 36 sample_ids, then rerun the parse instrument with --population certified"
-   }
+    "to_produce": "a committed case list for the 36 sample_ids, then rerun the parse instrument with --population certified",
+    "searched_paths": [
+     "runs/m3-occscale-registration-r2/result.json",
+     "runs/m3-occscale-registration-r2/progress.json",
+     "docs/corpus-v4b-audit.json",
+     "docs/evidence/*.json",
+     "runs/*/training-probe/*.json",
+     "scripts/m2_stream_v4.py: sample_case_v4"
+    ]
+   },
+   "searched": [
+    {
+     "path": "runs/m3-occscale-registration-r2/result.json",
+     "found": "36 cases with sample_id, string group_id, split=training, mapping/known/occupied/offsets/logits",
+     "missing": "pixels and state.queue/state.hold; no integer group_index, view seed or corpus space per case"
+    },
+    {
+     "path": "runs/m3-occscale-registration-r2/progress.json",
+     "found": "progress counters only",
+     "missing": "cases"
+    },
+    {
+     "path": "docs/corpus-v4b-audit.json",
+     "found": "corpus audit summary and coverage blocks",
+     "missing": "per-board scenes for the certified sample_ids"
+    },
+    {
+     "path": "docs/evidence/*.json",
+     "found": "no file containing a queue field",
+     "missing": "certified case scenes"
+    },
+    {
+     "path": "runs/*/training-probe/*.json",
+     "found": "per-case read-outs named training-20261026-v0.json etc. carrying board/active/ghost/queue/hold",
+     "missing": "these are model read-outs (producer/model_id fields), not simulator ground truth, and carry no pixels; they cannot label the certified scenes"
+    },
+    {
+     "path": "scripts/m2_stream_v4.py: sample_case_v4",
+     "found": "takes an integer group_index",
+     "missing": "the integer group index, view and space per certification sample_id, which no committed manifest carries"
+    }
+   ]
   }
  }
 }
