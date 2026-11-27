@@ -5880,3 +5880,10 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   are reported.
 - Receipts. `runs/regime-ghost-r21-job.json`, report `runs/regime-ghost-r21.json`; narrative
   `docs/EXP070_GHOST_STRATUM.md`. r4, r11, r14, r18, r19 and r20 remain the baselines.
+- Instrument amendment (before the deciding receipt). `runs/regime-ghost-r21-job.json` is a
+  retained instrument failure (`failed`, exit `1`, `7.487` s, peak `341,753,856` B, head
+  `bc9cf19`, `git_dirty: false`): the stratum block's local `errors` count shadowed the imported
+  `errors()` helper from `stage_basis_audit`, which earlier blocks call in the same function
+  scope, so the run raised `UnboundLocalError` and wrote no report (V-303). The count is now
+  `stratum_errors`; no stratum definition, gate, prediction or read changes. The deciding run is
+  r22.

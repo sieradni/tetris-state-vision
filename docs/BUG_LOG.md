@@ -6216,3 +6216,28 @@ with the retained failure.
 **Named green run.** `runs/regime-ghost-r18-job.json` (`passed`, exit `0`).
 
 **Status.** CLOSED; r17 is retained as the failed attempt.
+## V-303 - the stratum count shadowed the imported errors helper
+
+**Symptom.** `runs/regime-ghost-r21-job.json` `failed` (exit `1`, `7.487` s, peak
+`341,753,856` B, head `bc9cf19`, `git_dirty: false`) with `UnboundLocalError: cannot access local
+variable 'errors' where it is not associated with a value`, raised in the fixed-read block that
+runs long before the stratum block. No report was written; the receipt is retained.
+
+**Root cause.** The new EXP-070 stratum block assigned `errors = sum(...)` inside `main()`. Python
+decides localness for a whole function scope at compile time, so every earlier call to the
+imported `errors()` helper from `stage_basis_audit` in the same function became a reference to
+the not-yet-bound local. The helper is called when the fixed read is scored, so the failure
+appeared at the top of the run and pointed away from the code that caused it.
+
+**Fix.** The local is `stratum_errors`; the helper keeps its name. No stratum definition, gate,
+prediction, feature or read changed.
+
+**Detection class.** test-instrument.
+
+**Instrument.** `py_compile` cannot catch a scope-shadowing defect; the harness's own fixed-read
+gates do, because they call the helper before any new block runs. The re-issue is compared number
+by number with the retained failure and the r20 baseline.
+
+**Named green run.** `runs/regime-ghost-r22-job.json` (`passed`, exit `0`).
+
+**Status.** CLOSED; r21 is retained as the failed attempt.

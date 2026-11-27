@@ -1203,7 +1203,7 @@ def main():
         locked = sum(int(locked_flags[index]) for sample in members for index in board_indices[sample])
         active = sum(int(active_flags[index]) for sample in members for index in board_indices[sample])
         ghost_cells = sum(int(ghost_flags[index]) for sample in members for index in board_indices[sample])
-        errors = sum(combined_block["per_board"][sample] for sample in members)
+        stratum_errors = sum(combined_block["per_board"][sample] for sample in members)
         false_positive = false_negative = 0
         for sample in members:
             threshold = tie_all.get(sample, 0.0)
@@ -1216,7 +1216,7 @@ def main():
         admitted = sum(1 for sample, _ in combined_use if stratum_of[sample] == name)
         ghost_admitted = sum(1 for sample, _ in ghost_use if stratum_of[sample] == name)
         mirror_admitted = sum(1 for sample, _ in mirror_use if stratum_of[sample] == name)
-        if false_positive+false_negative != errors:
+        if false_positive+false_negative != stratum_errors:
             raise ValueError(f"the {name} stratum's cell errors do not sum to its board errors")
         drawn = sum(1 for sample in members if states[sample].ghost.cells)
         if name == "ghost" and drawn != len(members):
@@ -1226,7 +1226,7 @@ def main():
         stratum_rows[name] = {
             "boards": len(members), "cells": cells, "locked": locked, "active": active,
             "drawn_ghost_cells": ghost_cells,
-            "errors": errors, "false_positive": false_positive,
+            "errors": stratum_errors, "false_positive": false_positive,
             "false_negative": false_negative, "exact": exact,
             "r4_errors": sum(tie_per_board[sample] for sample in members),
             "admitted": admitted, "ghost_admitted": ghost_admitted,
