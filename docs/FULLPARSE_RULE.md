@@ -55,3 +55,22 @@ with its distance to `0.950000` in boards and in points; no arm is retuned.
 No real-domain claim, no capture read, no training or fitting in this pass, no change to the shipping
 gate (exact board + visible queue + hold is now *measured*, not adopted). A component that cannot be
 scored because its decoder or target is absent is reported by path, never estimated.
+
+## 7. Scope note: the 28-board certified population (appended 2026-11-27, before any number)
+
+The card also covers the fixed `28`-board / `2,986`-cell anchored population of EXP-068/069. Reading it
+requires, per board, the committed scene (prepared pixels plus `state.queue`/`state.hold`), because
+section 1's queue and hold comparisons are against `component_tensors` on the state.
+
+The committed registration `runs/m3-occscale-registration-r2/result.json` carries `36` cases with
+`sample_id` (`training-20261026-v0`), string `group_id`, `split: training`, and per-cell `mapping`,
+`known`, `occupied`, `offsets` and logits - but no pixels and no scene state, so `component_tensors`
+cannot be formed from it. `m2_stream_v4.sample_case_v4` takes an integer `group_index`; the
+registration's integer group index, base seed and corpus space were not stored with the cases, so the
+scenes are not reconstructable from the committed workspace.
+
+**Consequence, fixed in advance:** the certified block reports each component as **`unscored`**, never
+as zero and never as an estimate. The missing artifacts are named in the card:
+`docs/evidence/`-committed case reconstructions (or the pixels plus states) for
+`runs/m3-occscale-registration-r2/result.json`'s `36` cases, carrying `group_index`, `view`, `split`,
+`space` and seed per `sample_id`. No threshold, denominator or scoring definition above changes.
