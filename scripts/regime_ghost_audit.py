@@ -1,4 +1,4 @@
-"""EXP-067: per-cell frame admission from the ghost shadow under the active piece.
+"""EXP-068: per-cell frame admission from the combined ghost-shadow and ink head.
 
 The three mechanisms already refused for the residual cells all read the cell's own patch. This
 instrument tests a genuinely new statistic: the column below the cell, where the corpus draws the
@@ -80,6 +80,8 @@ GROUP_TRUE_HEAD = {"training-20261030-v0": 0, "training-20261030-v1": 0,
                    "training-20261030-v2": 0, "training-20261035-v2": 1}
 CLASS_NAMES = {0: "empty", 1: "locked", 2: "active", 3: "ghost"}
 PRIMARY_ARM = "board_both"
+#: EXP-068 promotes the combined arm to primary; the ghost-only arm is reported beside it.
+GHOST_PRIMARY_ARM = "ghost_ink"
 LAYER_ARMS = ("raw_both", "board_both", "board_granted")
 SOURCES = ("scripts/regime_ghost_audit.py", "scripts/regime_ghost_shadow.py",
            "scripts/regime_layer_audit.py", "scripts/regime_layer_head.py",
@@ -960,7 +962,7 @@ def main():
                                          if (y3 == position).any() else None)}
                        for position, name in enumerate(CLASSES)},
             "prediction": prediction, "logits": values}
-    ghost_primary = ghost_head["ghost"]
+    ghost_primary = ghost_head[GHOST_PRIMARY_ARM]
 
     for index, row in enumerate(admission_rows):
         if row["sample_id"] != rows[index]["sample_id"] or row["target"] != rows[index]["target"]:
@@ -1059,11 +1061,12 @@ def main():
         return {"cells": total, "recall": (round(hits/total, 6) if total else None)}
 
     ghost_summary = {
-        "rule": ("admit the granted-frame read for a cell iff its strict patch is background "
+                "rule": ("admit the granted-frame read for a cell iff its strict patch is background "
                  "(ink <= 0.15), its granted patch is filled (ink >= 0.35) and the held-out "
-                 "3-class head over the eight column ghost-shadow statistics reads locked; "
-                 "accepted iff fixed < 3, -v1 at 0, exact >= 26, no board regresses, head <= 8 "
-                 "and joint >= 21"),
+                 "3-class head over the eight column ghost-shadow statistics plus the two "
+                 "committed ink readings reads locked; the ghost-only arm is reported beside "
+                 "it; accepted iff fixed < 3, -v1 at 0, exact >= 26, no board regresses, head "
+                 "<= 8 and joint >= 21"),
         "features": list(FEATURES),
         "arms": {name: {key: value[key] for key in ("locked_errors", "false_positive",
                                                    "false_negative", "exact", "recall")}
@@ -1079,7 +1082,7 @@ def main():
         "no_regress": ghost_no_regress, "accepted": ghost_accepted,
         "kill": not ghost_accepted,
         "prediction": {
-            "registered": {"fixed_errors": 2, "v1": 0, "v0": 0, "v2": 0, "v35": 1,
+            "registered": {"fixed_errors": 1, "v1": 0, "v0": 0, "v2": 0, "v35": 1,
                            "exact": 27, "no_regress": True},
             "measured": {"fixed_errors": ghost_block["errors"],
                          "v1": ghost_per_board["training-20261030-v1"],
@@ -1089,7 +1092,7 @@ def main():
                          "exact": ghost_block["exact"],
                          "no_regress": ghost_no_regress},
             "misses": [name for name, hit in
-                       (("fixed_errors", ghost_block["errors"] == 2),
+                       (("fixed_errors", ghost_block["errors"] == 1),
                         ("v1", ghost_per_board["training-20261030-v1"] == 0),
                         ("v0", ghost_per_board["training-20261030-v0"] == 0),
                         ("v2", ghost_per_board["training-20261030-v2"] == 0),

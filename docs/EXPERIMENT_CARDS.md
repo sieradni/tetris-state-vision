@@ -5611,21 +5611,21 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   a diagnostic. The features are colour distance from the board's own paper and a hue match,
   both normalised by the board's own scale, and the held-out split is unchanged
   (leave-one-ancestry-group out).
-- Population. r3/r4 unchanged: `28` boards, `2,986` anchored fixed cells (`35` active, `28`
+- Population: r3/r4 unchanged: `28` boards, `2,986` anchored fixed cells (`35` active, `28`
   ghost, `309` locked), `12` ancestry groups, training mix, so every number is a diagnostic
   (DIRECTION section 7). The `35` anchored active cells remain the supply population.
-- Admission. `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay through
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay through
   `scripts/run_bounded.py`; no checkpoint, corpus, image or model run. The r11 ink control
   (`5` / `2` / `27`), the r14 layer arms (`4` / `4` / `25`, `3` / `3` / `26`, `board_both`
   head `11` / `22`), the r4 fixed read (`3` / `26`) and the EXP-066 `ghost_only` control
   (`5` / `8` / `22`) gate the arm before its verdict.
-- Kill. Retire the ghost channel if the admitted read's fixed errors are not strictly below
-  `3`, any of the `28` boards' fixed errors increase, or exact falls below `26`. **Accepted**
-  only if fixed `< 3`, `20261030-v1` at `0`, exact `>= 26`, no board regresses, head `<= 8`
-  and joint `>= 21/28` - unchanged from EXP-066 so the two receipts are directly comparable.
-- Cost. `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay; three head
+- Kill: retire the ghost channel unless the admitted read reaches fixed `< 3` errors with no
+  board rising and exact `>= 26`. **Accepted** only if fixed `< 3`, `20261030-v1` at `0`, exact
+  `>= 26`, no board regresses, head `<= 8` and joint `>= 21/28` - unchanged from EXP-066 so the
+  two receipts are directly comparable.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay; three head
   fits of `12` folds each.
-- Disk. `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
 - Prediction, registered before the run. (1) Supply: the corrected test finds a ghost below
   `16` of the `35` anchored active cells - only cells on the nonempty boards whose client
   draws a ghost can supply one - with `30` of `35` showing paper immediately below and `15`
@@ -5683,3 +5683,54 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   the card cannot attribute, and its per-board regression block is not in this report - so the
   combined configuration needs its own card. r17 is the retained instrument failure (V-302).
   Narrative `docs/EXP067_GHOST_DIRECTION.md`.
+
+## EXP-068 - the combined ghost-shadow and ink head as the primary arm
+
+- Mechanism. EXP-067 read the eight column statistics toward the floor and refused them on `-v1`
+  `52`, but its registered sensitivity - the eight statistics plus the strict and granted ink
+  readings - admitted `2` and read fixed `1` with `-v1` `0`. A sensitivity is not promoted from a
+  report, so this card re-registers that configuration as the primary arm with its own gate,
+  prediction and acceptance. Nothing is added or retuned: the matrix is the eight column
+  statistics concatenated with `strict_ink` and `granted_ink`, the head is the same linear
+  3-class softmax with uniform weights and leave-one-ancestry-group-out folds, and the admission
+  predicate is unchanged. The ghost-only arm is still computed and reported beside it.
+- Information. The two patch readings say how far the cell's own patch sits from the board's paper
+  at the strict and the granted frames; the column statistics say what is below it. EXP-064's
+  ink-only rule reached fixed `2` with v35 paying `+1`; EXP-067's ghost-only arm reached fixed `2`
+  with `-v1` still at `1`. The combination is the first configuration measured to reach both
+  `-v1` `0` and v35 `1`, and this card exists to test whether that survives its own per-board
+  block rather than a sensitivity summary.
+- Generalization. Both terms are the same committed instruments applied to the same raster: the
+  ink readings are EXP-064's `0.15`/`0.35` bounds on patch means, the column statistics are
+  normalised by the board's own paper and scale, and the split remains leave-one-ancestry-group
+  out. The ghost term is only available on the `11` of `28` boards that draw a ghost, so the
+  card reports the arm's recall split and does not claim the ghost is what carries the gain.
+- Population: r3/r4 unchanged - `28` boards, `2,986` anchored fixed cells (`35` active, `28`
+  ghost, `309` locked), `12` ancestry groups, training mix, so every number is a diagnostic
+  (DIRECTION section 7).
+- Admission: `1,200` MiB, `<= 900` s, `--work-items 28`, `--threads 1`, one replay through
+  `scripts/run_bounded.py`; no checkpoint, corpus, image or model run. The r11 ink control
+  (`5` / `2` / `27`), the r14 layer arms (`4` / `4` / `25`, `3` / `3` / `26`, `board_both` head
+  `11` / `22`), the r4 fixed read (`3` / `26`) and the r18 ghost-only arm (admitted `1`, fixed
+  `2`, exact `26`, `-v1` `1`) gate the combined arm before its verdict.
+- Kill: falsify the combination if its fixed errors are not strictly below the ghost-only arm's
+  `2` - that is, if fixed `>= 2` - or any of the `28` boards' fixed errors rise above r4, or
+  exact falls below `26`. **Accepted** only if fixed `<= 1`, `20261030-v1` at `0`, exact `>= 27`,
+  no board regresses, head `<= 8` and joint `>= 21/28`.
+- Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay; two head fits of
+  `12` folds each.
+- Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
+- Prediction, registered before the run. The r18 sensitivity reproduces: admitted `2`, fixed
+  `1` (one false positive, no false negative), exact `27`, `-v1` `0`, `-v0` `0`, `-v2` `0`,
+  v35 `1`, `no_regress: true`, **accepted**; active recall on the `35` anchored active cells
+  `>= 0.77`; supply unchanged at `19` of `35` with a ghost below. Registered risk: the r18
+  report carries only `-v1` and v35 for its sensitivity, so the two admitted cells may include
+  one whose granted read is wrong on a board the summary did not show; if any board rises, or if
+  fixed stays at `2`, the card is falsified and the combination stays a lead rather than a
+  reading. A second risk is attribution: the gain may come entirely from the two ink readings,
+  which this card can only measure as a difference between the combined and ghost-only arms.
+- Separability. Both arms in full (locked errors, false positives/negatives, exact, per-class
+  recall, per-board delta), the admitted cell list with both arms' classes, and the ghost supply
+  with its per-board split.
+- Receipts. `runs/regime-ghost-r19-job.json`, report `runs/regime-ghost-r19.json`; narrative
+  `docs/EXP068_COMBINED_ARM.md`. r4, r11, r14 and r18 remain the baselines.
