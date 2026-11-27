@@ -20,7 +20,9 @@ its per-cell occupancy logits were decoded three ways:
 | **descent** | EXP-049's committed support descent | `0.886000` | `0` / `15` |
 | **exact** | maximum of `sum(margin)` over supported boards, by DP | `0.885000` | `0` / `15` |
 
-The identity arm reproduces the committed `0.882667` and `0/15` exactly, so the population, lattice and
+For reference, the two committed per-cell baselines are `0.856333` (arm A, the deterministic ink read)
+and `0.882667` (arm B, the learned reader); the identity arm below reproduces the latter and `0/15`
+exactly, so the population, lattice and
 labels are the ones behind `ae42ef2087cdd01f...`. The exact decoder is a broken-profile dynamic program
 over the `10x20` board: the state is the canonical partition of the frontier into components with a
 sign carrying "contains a row-0 cell", a component may not close before it is grounded, and pruning uses
@@ -94,4 +96,6 @@ claim.
 
 Receipts: `runs/exact-decode-job-r8.json` (`passed`, exit `0`, `13.5` s, peak `529,743,872` B,
 `git_dirty: false`, head `ccedb99`), `runs/exact-decode/read-r8.json`
-(`sha256 93331f3b41444763...`). `runs/` is gitignored; the figures above are the report's own.
+(`sha256 93331f3b41444763...`). A second execution under the same command produced
+`runs/exact-decode/read-r9.json` **byte-identically** (`sha256` equal). `runs/` is gitignored; the
+figures above are the report's own.
