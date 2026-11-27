@@ -6591,8 +6591,14 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   steps `211`-`412`) projected `2,750`-`3,300` s, so the attempt was stopped at step `412` rather than
   let it die at its own wall, and the cap is raised to `3,600` s. No receipt exists from that attempt
   and it is not evidence; the declared cost below is corrected to the measured rate.
+- Second amendment before any receipt. The `4,096` MiB reservation is refused at admission: the host's
+  commit stood at `36.7` GB against a `40.79` GB stop threshold, so a `4` GiB reservation crosses it
+  (`memory_pressure`, `os_commit_reservation`, exit `125`, no child launched). The arm declares
+  `2,048` MiB instead, which is `1.8x` this recipe's measured peak (`1.12` GiB at EXP-044, `1.03` GiB
+  at this arm's own profile run) and fits the host budget. Admission is a declaration of a ceiling,
+  not a request for the peak, and the measured peak is what the receipts report.
 - Cost: `90` s profile + `~3,300` s fit at the measured rate + `~700` s gate + `~35` s read, one job
-  at a time.
+  at a time, each at `2,048` MiB.
 - Disk: three snapshots at `--checkpoint-every 384` (V-279's cadence), ~`122` MiB each, `~366` MiB
   total plus logs, against `1.5` GiB per card and `2.34` GiB tree headroom.
 - Prediction, registered before the profile job exists. The arm is **refused**: stage-lattice F1 in
