@@ -127,17 +127,17 @@ boundary noise rather than floating junk:
 ## 6. Rerun, receipts and the head convention
 
 Every receipt cited here was produced with a clean tree (`git_dirty: false`) at commit `82894a1`, and
-`git diff --name-only 82894a1 HEAD` at the head holding this report prints exactly one path -
-`docs/EXP082_EXACT_DECODE.md`, this file. No script, gate, threshold, label, corpus or checkpoint file
+`git diff --name-only 82894a1 HEAD` at the head holding this report prints only `docs/` paths -
+`docs/EXP082_EXACT_DECODE.md` (this file) and `docs/BUG_LOG.md` (the V-311 record it cites). No script, gate, threshold, label, corpus or checkpoint file
 differs between the receipted commit and the head, so each receipt measures the code state that is
 being left behind; the only later change is the prose below.
 
 | receipt | artifact | head | diff against final HEAD |
 |---|---|---|---|
-| `runs/exact-decode-job-r14.json` (`passed`, `38.6` s) | `runs/exact-decode/read-r14.json`, `sha256 4b4075d14b23684d...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
-| `runs/exact-decode-job-r16.json` (`passed`, `325.3` s) | `runs/exact-decode/certified-r3.json`, `sha256 8841fd5380df56fe...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
-| `runs/exp082-audit-job-r3.json` (`passed`, `5.4` s) | `runs/exp082-audit/audit-r3.json`, `sha256 84a619235251e00c...` | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
-| `runs/exp082-suite-r16-job.json` (`passed`, `3,214` tests `OK`, `525.1` s) | full suite | `82894a1` | `docs/EXP082_EXACT_DECODE.md` only |
+| `runs/exact-decode-job-r14.json` (`passed`, `38.6` s) | `runs/exact-decode/read-r14.json`, `sha256 4b4075d14b23684d...` | `82894a1` | `docs/` only |
+| `runs/exact-decode-job-r16.json` (`passed`, `325.3` s) | `runs/exact-decode/certified-r3.json`, `sha256 8841fd5380df56fe...` | `82894a1` | `docs/` only |
+| `runs/exp082-audit-job-r3.json` (`passed`, `5.4` s) | `runs/exp082-audit/audit-r3.json`, `sha256 84a619235251e00c...` | `82894a1` | `docs/` only |
+| `runs/exp082-suite-r16-job.json` (`passed`, `3,214` tests `OK`, `525.1` s) | full suite | `82894a1` | `docs/` only |
 
 The two decode runs were repeated at `82894a1` even though `scripts/exact_decode.py` had not changed
 since `ceb3405`: the file-level diff between that earlier head and this one includes

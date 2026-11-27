@@ -6435,10 +6435,12 @@ component's path to the floor, not of a single vertical neighbour.
 **Detection class.** corpus-admission (the helper gates `corpus_audit` and the V-224 streamed check).
 
 **Instrument.** `scripts/exp082_audit.py` walks 4-adjacency from row 0 independently of the helper and
-of the exact-decode gate; `runs/exp082-audit/audit-r2.json` records the `27`/`23` disagreement, the
+of the exact-decode gate; `runs/exp082-audit/audit-r3.json` (re-run at `82894a1`, identical output)
+records the `27`/`23` disagreement, the
 four boards, and the held-out agreement (`15/15`) between that walk and `exp047_exactness_price.supported`.
 
-**Named green run.** `runs/exp082-audit-job-r2.json` (`passed`, exit `0`, `git_dirty: false`).
+**Named green run.** `runs/exp082-audit-job-r3.json` (`passed`, exit `0`, `git_dirty: false`, head
+`82894a1`).
 
 **Status.** OPEN - the helper is not changed in this pass; the exact-decode arm and this audit use the
 floor-reachability rule. A fix needs its own green corpus audit before the entry can close.
