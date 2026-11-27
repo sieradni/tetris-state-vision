@@ -1,0 +1,150 @@
+{
+  "instrument": "exp086-attribution",
+  "card": "EXP-086",
+  "card_commit": null,
+  "seed": 20261026,
+  "space": "v4b",
+  "declared": {
+    "fit_groups": 64,
+    "census_groups": 200,
+    "readout_carries_floor": 0.623
+  },
+  "fit": {
+    "boards": 192,
+    "cells": 38400,
+    "prevalence": 0.146823,
+    "widths": {
+      "base": 30,
+      "rich": 158
+    }
+  },
+  "control": {
+    "census_A158N_exact": 301,
+    "expected": 301,
+    "boards": 446,
+    "reproduced": true
+  },
+  "primary": {
+    "boards": 15,
+    "arms": {
+      "A30N": {
+        "cells": 3000,
+        "counts": {
+          "true_positive": 579,
+          "false_positive": 14,
+          "false_negative": 1,
+          "true_negative": 2406,
+          "known_cells": 3000
+        },
+        "error": 0.005,
+        "f1_at_zero": 0.987212,
+        "exact_boards": 10,
+        "boards": 15,
+        "exact_rate": 0.666667
+      },
+      "A158N": {
+        "cells": 3000,
+        "counts": {
+          "true_positive": 570,
+          "false_positive": 4,
+          "false_negative": 10,
+          "true_negative": 2416,
+          "known_cells": 3000
+        },
+        "error": 0.004667,
+        "f1_at_zero": 0.987868,
+        "exact_boards": 10,
+        "boards": 15,
+        "exact_rate": 0.666667
+      }
+    },
+    "by_client": {
+      "mobile_dark_v4": {
+        "boards": 5,
+        "exact": {
+          "A30N": 4,
+          "A158N": 2
+        }
+      },
+      "mobile_light_v4": {
+        "boards": 5,
+        "exact": {
+          "A30N": 5,
+          "A158N": 5
+        }
+      },
+      "console_tv_v4": {
+        "boards": 5,
+        "exact": {
+          "A30N": 1,
+          "A158N": 3
+        }
+      }
+    }
+  },
+  "census": {
+    "boards": 446,
+    "arms": {
+      "A30N": {
+        "cells": 89200,
+        "counts": {
+          "true_positive": 18534,
+          "false_positive": 380,
+          "false_negative": 16,
+          "true_negative": 70270,
+          "known_cells": 89200
+        },
+        "error": 0.004439,
+        "f1_at_zero": 0.98943,
+        "exact_boards": 312,
+        "boards": 446,
+        "exact_rate": 0.699552
+      },
+      "A158N": {
+        "cells": 89200,
+        "counts": {
+          "true_positive": 18323,
+          "false_positive": 116,
+          "false_negative": 227,
+          "true_negative": 70534,
+          "known_cells": 89200
+        },
+        "error": 0.003845,
+        "f1_at_zero": 0.990727,
+        "exact_boards": 301,
+        "boards": 446,
+        "exact_rate": 0.674888
+      }
+    },
+    "by_client": {
+      "mobile_dark_v4": {
+        "boards": 150,
+        "exact": {
+          "A30N": 100,
+          "A158N": 44
+        }
+      },
+      "mobile_light_v4": {
+        "boards": 150,
+        "exact": {
+          "A30N": 149,
+          "A158N": 150
+        }
+      },
+      "console_tv_v4": {
+        "boards": 146,
+        "exact": {
+          "A30N": 63,
+          "A158N": 107
+        }
+      }
+    }
+  },
+  "decision": {
+    "verdict": "readout-carries",
+    "A30N_exact_rate": 0.699552,
+    "A158N_exact_rate": 0.674888
+  },
+  "elapsed_seconds": 203.989,
+  "status": "scored"
+}

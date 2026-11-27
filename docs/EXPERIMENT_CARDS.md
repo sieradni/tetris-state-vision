@@ -7076,3 +7076,47 @@ EXP-083's winning arm changed two things at once and therefore cannot attribute 
   that a linear read of the richer statistic is *worse* than the committed one (`0.032276` against
   `0.024865`), so the richer values are not usable without the network - which cuts both ways, and leaves
   this genuinely open rather than settled by the earlier pass.
+
+## EXP-087 - the union of the two statistics, and whether the read-out's width is now the limit
+
+*Entered 2026-11-27 after EXP-086's declared pass (`readout-carries`), before any EXP-087 receipt
+exists. EXP-086 says the two statistics invert per client, which is the fingerprint of complementary
+information; this card asks the two questions that follow from it in one pass.*
+
+- Question: (1) `A30N` wins `mobile_dark_v4` by `56` boards and `A158N` wins `console_tv_v4` by `44`, so
+does a read over the **union** of the two statistics (`188` values) beat both? (2) `A30N`'s read-out is
+`64` units fitted on `192` boards; EXP-086 took the committed statistic from `34` to `312` of `446` by
+changing the estimator alone, so is the next term the read-out's **width** rather than its non-linearity?
+- Population: EXP-083's and EXP-086's, unchanged - fit `192` training boards (`38,400` cells), score the
+  `15` deciding boards and the `446`-board census, same seed, same granted lattice.
+- Admission: EXP-086's receipt is `scored` and its two arms reproduce in this pass; no new features, no
+  new population, no new pixels.
+- Mechanism: four declared reads over the same raster and the same lattice. **`A30N`** and **`A158N`**
+  exactly as declared in EXP-083/086 (`64` units, GELU, `2,000` full-batch Adam steps, lr `1e-3`, seed
+  `20261026`) - these are the controls and must reproduce `312` and `301` of `446`. **`A188N`** is the
+  concatenation `[A30 | A158]` through the same `64`-unit net. **`A30W`** is `A30` through a `256`-unit
+  net with everything else identical.
+- Information: `A188N` adds no new pixels - it is the union of two statistics already measured on this
+  population, and its gain, if any, is the interaction between them. `A30W` adds no information at all;
+  it adds parameters.
+- Generalization: held-out clients only; the fit population is the training split and the deciding
+  population the development split, by construction.
+- Decision rule, pre-registered on the census exact count (denominator `446`) with both controls green:
+  - **`union-expands`** if `A188N >= 332` (`max(312, 301) + 20`);
+  - **`width-expands`** if `A188N < 332` and `A30W >= 332`;
+  - **`readout-saturated`** if `A188N < 332` and `A30W < 332`: neither union nor width moves it by `20`
+    boards, so the next increment is the statistic or the population, not the estimator;
+  - **`control-diverges`** if `A30N != 312` or `A158N != 301`, in which case nothing is published.
+  Reported beside them: every arm's per-cell error and per-client exact counts, because EXP-086 showed
+  exactness and mean error disagree and the client split is where the information is.
+- Kill: the two reproductions, numeric (`312` and `301` of `446`). No threshold, seed, arm, width or
+  population may change after the first number.
+- Cheapest instrument: one pass, four fits over the same `38,400` fit cells; the features are already
+  procedural and the two control arms are already declared.
+- Cost: four fits (`~250` s), one census read (`~150` s). Envelope `--memory-mib 3072
+  --wall-seconds 1800 --work-items 900`, one thread, CPU.
+- Disk: `<= 0.05` GiB - one JSON, no weights retained.
+- Expected outcome, written before the run: **`union-expands`**, `A188N` at `355`-`385` of `446`,
+  `A30W` at `315`-`325`. The declared reason: the per-client inversion is too clean to be noise and a
+  `64`-unit net over `188` inputs is not obviously under-parameterised for `38,400` fit cells, so the
+  union should win and the width should not. This card is where that belief is falsifiable.
