@@ -17,10 +17,10 @@ committed summary `docs/certified-instrument-read-r1.json`.
   failed, `kill: true`, `accepted: false`) - the certification is instrument-scoped.
 - **Wall unchanged.** `2.300%` per-cell and `26.417x` (EXP-075); head ceiling `0.862637` (EXP-040);
   pixels `0.974763` (M48); exactness `0.026%` (EXACTNESS_ARITHMETIC).
-- **Suite.** `runs/exp080-suite-job.json` `passed`, exit `0`, `457.867` s (`3,214` tests, `453.057` s
-  test clock, peak `911,126,528` B, wall `2,400` s, work `2`) at `5e0d6db` with `git_dirty: false`.
-  The commit after it relabels one table row in `docs/EXP080_CERTIFIED_INSTRUMENT_READ.md` and adds
-  this sentence; both are docs-only, and the documentation contracts are re-run at that head.
+- **Suite.** `runs/exp081-suite-r3-job.json` `passed`, exit `0`, `3,214` tests at `63d250e` with
+  `git_dirty: false`, which is the head carrying `scripts/percell95_read.py` and the EXP-081 record.
+  The earlier `runs/exp080-suite-job.json` is historical: the new script landed after it, and the
+  gate-receipt contract correctly refused the stale citation.
 - **Next.** Two choices, no experiment: the profile card (one fit, predicted null by structure) or
   the `166` captures (owner). No capture read; no column-profile head built; nothing pushed.
 
@@ -84,7 +84,7 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp079-suite-job.json`
+  **Gate receipt:** `runs/exp081-suite-r3-job.json` (the EXP-079 suite receipt is historical: `scripts/percell95_read.py` landed after it)
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
