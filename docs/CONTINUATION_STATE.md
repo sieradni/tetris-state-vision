@@ -33,8 +33,11 @@ EXP-078's chain is clean: `runs/exp078-profile-r4-job.json` (`69.2` s), `runs/ex
 - **Documents**: EXP-078 card and result, `docs/EXP078_CELL_EVIDENCE.md`, DIRECTION addendum
   thirty-three, this checkpoint. No corpus, population or floating-cell prior was touched; the
   catalogue allowance records the one digest move this card's declared change caused.
-- **Full suite at this head**: the receipt below is the gate and carries its own status, count and
-  elapsed time; the numbers are read there rather than restated before the run.
+- **Full suite at this head**: `3,207` tests `OK` (`369.967` s test clock, `374.2` s job), exit `0`,
+  `git_dirty: false`, at head `84034ea`. The stale EXP-055 citation is retired as historical in its
+  own block, and `docs/catalogue-allowances.json` records the one live-catalogue move this card's
+  declared change caused. The env-gated accumulation module is unchanged: it runs inside the bounded
+  policy and still refuses at import outside it.
   **Gate receipt:** `runs/exp078-suite-r2-job.json`
 
 **Checkpoint 2026-11-27 - the read is global, not per-cell; the wall is per-cell evidence, and column contiguity is a false prior.**
