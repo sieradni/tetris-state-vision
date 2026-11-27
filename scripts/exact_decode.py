@@ -311,6 +311,16 @@ def main(argv=None):
                        "queue": parse_components(output, component_target, checks, capacity)})
 
     truth_supported = sum(1 for truth in truths if price.supported(truth))
+    unsupported = []
+    for row, truth in zip(rows, truths):
+        if price.supported(truth):
+            continue
+        floating = [comp for comp in price.components(truth)
+                    if not any(cell // W == 0 for cell in comp)]
+        unsupported.append({"case": row["name"],
+                            "components": len(price.components(truth)),
+                            "unsupported_components": len(floating),
+                            "floating_cells": sum(len(comp) for comp in floating)})
     zero_exact = 0
     corrupt = {"tested": 0, "valid": 0, "differs": 0, "restored": 0, "cases": []}
     for truth in truths:
@@ -358,6 +368,15 @@ def main(argv=None):
     identity_block = component_report(boards, "identity")
     descent_block = component_report(boards, "descent")
     exact_block = component_report(boards, "exact")
+    failed = []
+    if truth_supported != len(boards):
+        failed.append("truth_supported")
+    if zero_exact != len(boards):
+        failed.append("zero_noise_truth_reproduced")
+    if not (corrupt["tested"] > 0 and corrupt["valid"] == corrupt["tested"]):
+        failed.append("corruption_repaired")
+    if not (corrupt["tested"] > 0 and corrupt["differs"] == corrupt["tested"]):
+        failed.append("corruption_changed")
     valid = (truth_supported == len(boards) and zero_exact == len(boards)
              and corrupt["tested"] > 0 and corrupt["valid"] == corrupt["tested"]
              and corrupt["differs"] == corrupt["tested"]
@@ -384,13 +403,15 @@ def main(argv=None):
                     "comparison": "EXP-049 support descent, same margins"},
         "validation": {"truth_boards": len(boards), "truth_supported": truth_supported,
                        "zero_noise_truth_reproduced": zero_exact, "corruption": corrupt,
-                       "queue_plumbing": checks, "passed": bool(valid)},
+                       "unsupported_truth_boards": unsupported, "queue_plumbing": checks,
+                       "failed_gates": failed, "passed": bool(valid)},
         "per_cell": {"identity": identity_accuracy, "descent": descent_accuracy, "exact": exact_accuracy},
         "components": {"identity": identity_block, "descent": descent_block, "exact": exact_block},
         "optimum": {"above_descent_total": round(sum(entry["optimum_above_descent"] for entry in boards), 6),
                     "cells_changed_from_identity": int(sum(entry["cells_changed_from_identity"]
                                                            for entry in boards))},
-        "verdict": ("go" if exact_block["board"]["exact_boards"] > 0 else "no-go"),
+        "verdict": ("instrument-failure" if not valid else
+                    "go" if exact_block["board"]["exact_boards"] > 0 else "no-go"),
         "boards": boards,
         "status": "scored" if valid else "void",
     }
