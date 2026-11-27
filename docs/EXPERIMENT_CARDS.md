@@ -6940,3 +6940,51 @@ corpus, no label policy, no checkpoint. Three arms, three controls, one displace
   estimator or seed changes. The `6`-board plumbing profile (`runs/exp083/smoke-r2.json`) is not a
   value under this card - it declares no population and fits six boards - and is retained only as a
   job identity.
+
+## EXP-084 - the frame requirement, measured in the exactness gate's own currency
+
+*Entered 2026-11-27 before any EXP-084 receipt exists. It opens because EXP-083's declared pass
+measured two things at once: the pixel read is exact on `10` of `15` primary boards and on `301` of
+`446` census boards at the **granted** frame, and it loses `9` of those `10` boards by a quarter of a
+cell of displacement. That makes geometry the binding term, and a bar that has never been priced on
+the population where the read is actually exact. One read, one interpolation, no new statistic.*
+- Question: how close must the frame be before the pixel read passes the release bar, on the boards
+  the read already gets right? The record's only frame number is a bar (`0.25` cells from EXP-001's
+  card) and a single M48 point (`2.48` cells collapses the read); neither is the displacement at
+  which `95%` of boards are exact, and neither was measured on held-out clients.
+- Population: EXP-083's declared census, unchanged - the first `200` development groups x `3` views
+  of `v4b`, boards with all `200` cells known (`446` boards, `89,200` cells, `3` held-out clients).
+  No board trains the read; the read is EXP-083's `A158N` refit identically (same features, seed,
+  `2,000` full-batch steps) and the refit is proved by reproducing EXP-083's census exact rate.
+- Admission: EXP-083's receipt exists and is `scored`; this pass fits the same read once and reads
+  the same boards. No corpus, label, threshold, arm or branch of EXP-083 changes.
+- Mechanism: for each board the lattice **origin** is interpolated along the straight line from the
+  deterministic stage's estimate to the truth in `8` steps (`t = 0, 1/8, ..., 1`), the basis (`u`,
+  `v`) held at the stage's, and the read is re-evaluated at each step. The displacement of each step
+  is measured in cell units against the truth origin. No statistic is refitted per step; only the
+  sampling moves.
+- Information: none. This prices geometry; it adds no per-cell evidence.
+- Generalization: held-out clients only, the same three the census uses.
+- Decision rule, pre-registered on one number - `d_95`, the displacement at which at least `95%` of
+  the boards are exact, read off the displacement-ordered curve by linear interpolation between the
+  last step below and the first step at or above the bar, per board, then taken as the `95th`
+  percentile of those per-board crossings:
+  - **`frame-requirement-measured`** if the `t = 1` step reproduces EXP-083's census exact rate on
+    these boards exactly, and `d_95` is defined;
+  - **`unreached`** if no step at or inside `2.5` cells clears `95%`; the best rate and its
+    displacement are then the result and the gate is out of reach through geometry alone;
+  - **`control-diverges`** if the reproduction fails, in which case nothing is published.
+  Reported beside it and never deciding: the stage's own displacement distribution on these boards
+  (mean, median, p95), the exact rate at `t = 0`, and the per-client breakdown.
+- Kill: the reproduction gate above is the kill; a divergence publishes no `d_95`. No threshold, seed,
+  population or opening state may be changed after the first number exists.
+- Cheapest instrument: one fit and `8` readings per board; the fit is the only cost that is not
+  linear in the population, and it is the same fit EXP-083 already paid for.
+- Cost: fit `~600` s, reads `446 x 8` at `~0.05` s = `~180` s, stage `~90` s. Declared envelope
+  `--memory-mib 3072 --wall-seconds 3600 --work-items 4000`, one thread, CPU.
+- Disk: `<= 0.01` GiB - one JSON, no weights, no features.
+- Expected outcome, written before the run: **`frame-requirement-measured`**, with `d_95` between
+  `0.10` and `0.30` cells and a stage displacement whose median is `~1.0`-`2.0` cells, i.e. the
+  deterministic stage is `5`-`15x` further out than the bar the read needs. The declared reason:
+  EXP-083's sweep lost nine of ten exact boards by a quarter cell, so the curve turns between `0.0`
+  and `0.25` and the interpolation lands inside that bracket.
