@@ -5713,10 +5713,10 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   (`5` / `2` / `27`), the r14 layer arms (`4` / `4` / `25`, `3` / `3` / `26`, `board_both` head
   `11` / `22`), the r4 fixed read (`3` / `26`) and the r18 ghost-only arm (admitted `1`, fixed
   `2`, exact `26`, `-v1` `1`) gate the combined arm before its verdict.
-- Kill: falsify the combination if its fixed errors are not strictly below the ghost-only arm's
-  `2` - that is, if fixed `>= 2` - or any of the `28` boards' fixed errors rise above r4, or
-  exact falls below `26`. **Accepted** only if fixed `<= 1`, `20261030-v1` at `0`, exact `>= 27`,
-  no board regresses, head `<= 8` and joint `>= 21/28`.
+- Kill: falsify the combination unless fixed `< 2` - the ghost-only arm's read - and no board
+  rises above r4 and exact stays `>= 26`; fixed `>= 2`, any board rising, or exact `< 26`
+  retires it. **Accepted** only if fixed `<= 1`, `20261030-v1` at `0`, exact `>= 27`, no board
+  regresses, head `<= 8` and joint `>= 21/28`.
 - Cost: `<= 900` s wall, `1,200` MiB, `28` work items, one thread, one replay; two head fits of
   `12` folds each.
 - Disk: `<= 8` MiB, one report JSON and one receipt; no weights, no snapshots.
@@ -5734,3 +5734,22 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   with its per-board split.
 - Receipts. `runs/regime-ghost-r19-job.json`, report `runs/regime-ghost-r19.json`; narrative
   `docs/EXP068_COMBINED_ARM.md`. r4, r11, r14 and r18 remain the baselines.
+- Result (EXP-068, r19). `passed`, exit `0`, `68.375` s, peak `564,633,600` B, head `40d84a7`,
+  `git_dirty: false`; every gate and control reproduced (`28/28` feature hashes, logit
+  difference `4.98282851424392e-07`, `309/16/0`, stage mean `0.329292`, fixed `32`/`24`,
+  strict `7`/`25`, true `16`/`19`, heads `28`/`25`/`17`, `8`/`23`/`21`, `11`/`19`/`15`,
+  `ink_only` `5`/`2`/`27`, `layer_only` `4`/`4`/`25`, `layer_and_ink` `3`/`3`/`26`,
+  `board_both` `11`/`22`). The combined arm admits `2` cells, both on `-v1` (`42` and `52`), and
+  the fixed read becomes **`1`** error (`1` false positive, `0` false negatives) with exact
+  `26 -> 27`, delta `{training-20261030-v1: -2}`, `no_regress: true`, `accepted: true`. Group:
+  `-v0` `0`, `-v1` `0`, `-v2` `0`, v35 `1`. The prediction was exact (`fixed_errors` `1`, `v1`
+  `0`, `v0` `0`, `v2` `0`, v35 `1`, exact `27`, `no_regress: true`, no misses). Controls:
+  `ghost_only` (the combined head's class without the ink gate) admits `3` and reads `1` / `27`;
+  `ghost_and_ink` admits `2` and reads `1` / `27`. Supply is unchanged (`19` of `35` with a
+  ghost below, `11` of `28` boards; `with_paper_below` `0`), and the combined head's active
+  recall is *lower* on ghost-bearing boards than on the others (`0.631579` over `19` cells
+  versus `0.9375` over `16`), so the ghost term is not what carries the read: the two ink
+  readings plus the stack-below signature are. The standing fixed locked-cell read is therefore
+  `1/2,986 = 0.0335%` on the deciding population, against r4's `3/2,986 = 0.1005%` and the
+  `0.0871%` requirement, with `27/28` exact boards; the head stays `8/2,986` and diagnostic.
+  Narrative `docs/EXP068_COMBINED_ARM.md`.

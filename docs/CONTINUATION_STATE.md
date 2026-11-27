@@ -6510,3 +6510,29 @@ Narrative [EXP067_GHOST_DIRECTION.md](EXP067_GHOST_DIRECTION.md); defects V-301,
   and acceptance, decided by the next free receipt (r19). Then the ghost-style capture axis
   (`11` of `28`) and the converged-fit capacity ladder (EXP-053). No reading, weighting or
   capacity arm is reopened.
+
+## EXP-068 checkpoint: the combined arm is accepted and the fixed read is 1 / 2,986 (2026-11-27)
+
+**State.** The standing fixed locked-cell read is now r19's `1` error / `27/28` exact boards on
+the deciding population (`1/2,986 = 0.0335%`), superseding r4's `3` / `26`. Receipt
+`runs/regime-ghost-r19-job.json` (`passed`, exit `0`, `68.375` s, peak `564,633,600` B, head
+`40d84a7`, `git_dirty: false`, `28` items, one thread), report `runs/regime-ghost-r19.json`;
+narrative [EXP068_COMBINED_ARM.md](EXP068_COMBINED_ARM.md). Head unchanged at `8` / `23/28` /
+`21/28` and diagnostic.
+
+- **The arm.** `GHOST_PRIMARY_ARM = "ghost_ink"` in `scripts/regime_ghost_audit.py`: the eight
+  column statistics plus `strict_ink` and `granted_ink`, the same linear 3-class softmax,
+  uniform weights and leave-one-ancestry-group-out folds; the ghost-only arm is reported beside
+  it. Admission `2` cells (`-v1` `42`, `52`), fixed `3 -> 1`, exact `26 -> 27`,
+  `{-v1: -2}`, `no_regress: true`, `accepted: true`; registered prediction exact.
+- **Controls.** `ink_only` `5`/`2`/`27`, `layer_only` `4`/`4`/`25`, `layer_and_ink`
+  `3`/`3`/`26`, `board_both` `11`/`22`, and the r18 ghost-only arm all reproduce;
+  `ghost_only` (combined class without the ink gate) admits `3` and reads `1`/`27`,
+  `ghost_and_ink` admits `2` and reads `1`/`27`.
+- **Attribution.** The ghost term is not load-bearing: active recall `0.631579` on ghost-bearing
+  boards versus `0.9375` on ghost-free boards, and both admitted cells are ghost-free. The gain
+  is the two ink readings plus the stack-below profile.
+- **Next.** The single remaining fixed error is `training-20261035-v2` (EXP-060 measured its `x`
+  offset unplaceable). Model-side, the converged-fit capacity ladder (EXP-053) is the object; the
+  ghost-style capture axis remains a corpus question with its measured count (`11` of `28`), no
+  longer on the read's path. No reading, weighting or capacity arm is reopened.

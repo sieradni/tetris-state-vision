@@ -1006,3 +1006,33 @@ for the deciding clients, now measured as `11` of `28`; third, the converged-fit
 receipt says otherwise, the head stays `8/2,986` and diagnostic, the granted frame remains an
 instrument and a teacher, and r16 is retained as the mirrored-profile measurement with an errata
 note, not re-scored.
+## Addendum twenty-three (EXP-068, r19): the combined arm is accepted and the fixed read is `1` / `2,986`
+
+Addendum twenty-two named the combined ghost-plus-ink head as a primary arm because the record
+may not take a reading from a sensitivity. EXP-068 registers it, runs it once at head `40d84a7`
+(`runs/regime-ghost-r19-job.json`, `passed`, exit `0`, `68.375` s, peak `564,633,600` B,
+`git_dirty: false`, every r11/r14/r18 gate and control exact) and it is **accepted**: the arm
+admits `-v1` `42` and `52`, fixed locked errors `3 -> 1` (`1` false positive, `0` false
+negatives), exact `26 -> 27`, delta `{training-20261030-v1: -2}`, `no_regress: true`. The
+registered prediction was exact, with no misses.
+
+- **The standing read moves.** `1/2,986 = 0.0335%` on the deciding population, against r4's
+  `0.1005%` and the `0.0871%` requirement, with `27/28` exact boards. r4, r11, r14 and r18
+  remain baselines; the head stays `8/2,986` and diagnostic; nothing about exactness or
+  complete state moves beyond the fixed locked-cell count.
+- **What carries it is not the ghost.** The combined head's active recall is `0.631579` on the
+  `19` active cells of ghost-bearing boards and `0.9375` on the `16` ghost-free cells, and the
+  two admitted cells are on a ghost-free board. The gain is the two committed ink readings plus
+  the stack-below profile. The ghost channel is now direction-corrected, measured, and not
+  load-bearing.
+- **The ghost-style capture axis loses its rank, not its object.** It remains a corpus question
+  with a measured count (`11` of `28` boards draw a ghost; both residual boards draw none), but
+  it is no longer on the path to this read, so the converged-fit capacity ladder (EXP-053) is
+  the model-side object and the corpus card is a background axis rather than the next card.
+
+**What this does not license.** The population is the training mix and the arm uses the granted
+frame, so this is a diagnostic, not a release claim or a held-out claim: no transfer to a second
+skin or client has been measured, the deterministic read remains a teacher and an instrument
+under section 3, and the ghost shadow's transfer question is untouched. `training-20261035-v2`'s
+single remaining fixed false positive is the wall, and it is the same board whose `x` offset
+EXP-060 measured unplaceable - nothing in this line moves it.
