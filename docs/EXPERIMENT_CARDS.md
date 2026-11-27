@@ -6923,7 +6923,20 @@ corpus, no label policy, no checkpoint. Three arms, three controls, one displace
   `0.10`-`0.16`, and `0` exact boards for every arm. The declared reason: a `3x3` grid already resolves
   the interior of a `23`-px cell at `~5` px, the inks are flat, and the residual errors are boundary
   and anti-aliasing events rather than missing resolution - so the thirty statistics are near this
-  channel's limit and the record's sentence is right for the wrong reason. The frame prediction, in
-  the same spirit: `d_90` between `0.25` and `0.50` cells, i.e. the deterministic stage's `1.695`
+  channel's limit and the record's sentence is right for the wrong reason. The frame prediction,   in the same spirit: `d_90` between `0.25` and `0.50` cells, i.e. the deterministic stage's `1.695`
   cells on these clients is `3`-`7x` outside what the channel tolerates, which would make the frame
   the binding term by measurement rather than by assumption.
+- *Scope note 1 (2026-11-27, before the declared pass). Two arithmetic corrections, no scientific
+  change.* (a) **The shuffle clause as written is unattainable.** It asked a shuffled fit to err on
+  more than `0.90` of cells, but an all-empty predictor errs on exactly the occupied cells, so a read
+  that has lost the label-pixel association converges to `error = prevalence`, and on this population
+  that is near `0.21`; `0.90` is above what chance can produce. The clause is corrected to its
+  intended form before the declared pass: the control collapses when the shuffled fit's error is at
+  least `prevalence - 0.05` (no better than the empty baseline) **and** the winning arm is at least
+  `0.10` below the shuffled fit's error. (b) **The work-item cap under-counted the pass.** The sweep
+  is `20` displaced readings x `15` boards and the shuffle control is `2` arms x `15` boards, so the
+  declared work is `192` fit + `15` granted + `15` stage + `300` sweep + `30` shuffle + `600` census
+  = `1,152`, not `615`; the envelope is `1,400`. No branch threshold, arm, population, statistic,
+  estimator or seed changes. The `6`-board plumbing profile (`runs/exp083/smoke-r2.json`) is not a
+  value under this card - it declares no population and fits six boards - and is retained only as a
+  job identity.
