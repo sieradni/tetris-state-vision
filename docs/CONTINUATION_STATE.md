@@ -1,4 +1,26 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-11-27 (third) - the `60`-artifact re-issue is a price, not a barrier.**
+
+Addenda thirty and thirty-one priced the last synthetic path at a re-issue pass over the `60` artifacts
+citing `src/tetris_vision/model.py`. That price is wrong and the contracts say so:
+`docs/frozen-evidence-manifest.json` (`308` directories, `25` root files) pins only the bytes inside
+`docs/evidence` and holds no source reference; `docs/catalogue-allowances.json` pins the one live
+digest, with a reason; and the three tests that read it assert a card keeps its own digest and that
+`live` matches the current sources - none compares a closed artifact to `live`. The practice matches:
+`4fd8d9f` moved `model.py` (`+42`), `losses.py` (`+11`) and `train_m2_stream.py` (`+20`) with no evidence
+file touched, and EXP-079 moved `live` from `8a471117` to `97bbe4ec` for its harness change while its
+control read reproduced `0.756720` and `0.797222` to the digit. What survives is what the rule protects:
+closed artifacts unmodified, no hand-edited digest, no new card citing an old artifact as its receipt.
+
+- **Next.** The per-column stack-profile *target* card, at the EXP-044 price (`1,899.2` s fit, three
+  `122` MiB snapshots, `660`-`765` s ghost gate) plus one allowance entry - no re-issue pass. The audit
+  runs first: `tools/space_audit.py` reports `1.467` GiB reclaimable with `applied: false`. EXP-077's
+  tap refusal stands (a read-out, `0.744620`); this is a target. The wall is untouched at `26.417x`, the
+  certified `0/2,986` read and the granted-frame dependency are unchanged, and
+  `docs/FRAME_ADMISSIBILITY.md` still records that no admissible product frame exists.
+- **Documents.** `docs/REISSUE_REPRICING.md`, direction addendum thirty-five, the amendment on
+  EXP-076's status block, and this checkpoint. No run, no receipt, no card.
+
 **Checkpoint 2026-11-27 (second) - capacity was not the wall: the local-evidence read path is closed, not repriced.**
 
 The pre-registered discriminator ran end to end: `runs/exp079-profile-r4-job.json` (`59.0` s),

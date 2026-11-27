@@ -125,6 +125,11 @@ generation is CPU-only and GPU-independent, CUDA is the training-throughput devi
 is optional basis evidence. The ceiling below prices the first half of the second question and is
 why the plan can say what it says.
 
+**Current step, after the repricing.** Step 2 is closed on appearance and the structural read-out route
+is closed (EXP-077); the one admissible next card is the per-column stack-profile *target*, priced at
+one fit, its gate and one declared catalogue allowance - not at a `60`-artifact re-issue, which the
+executable contract never required ([REISSUE_REPRICING.md](REISSUE_REPRICING.md)).
+
 ## 3. The deciding measurement, and what it says
 
 The information half of section 1 is now measured on the population EXP-001 and EXP-013 draw from:

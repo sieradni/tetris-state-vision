@@ -9,6 +9,13 @@ reproducible from the commands in section 6 and costs seconds; no fit, no gate a
 This document is the record of a refusal, not a negative result: no arm was measured, so nothing here
 is evidence about reading, and the wall of EXP-075 stands untouched.
 
+> **Amended 2026-11-27.** Section 3's price for the objective candidate is repriced by
+> [REISSUE_REPRICING.md](REISSUE_REPRICING.md): the executable contract pins one live catalogue digest
+> (`docs/catalogue-allowances.json`), and the two commits that moved `src/tetris_vision/model.py` and
+> the training harness (`4fd8d9f`, EXP-079) paid one reasoned allowance entry and zero re-issues. The
+> `60`-artifact pass is therefore not what the record enforces. Both refusals in this page stand as
+> written; only the price of the second changes.
+
 ## 1. What the record licensed
 
 EXP-075's closing statement (card, DIRECTION addendum twenty-nine, checkpoint) is explicit: the read

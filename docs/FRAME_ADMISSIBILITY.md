@@ -158,7 +158,9 @@ if the first card shows the target lever has no headroom - which is why the agre
 `2`, not parallel.
 
 **What "worth its cost" means here.** Each is roughly one `1,899` s fit plus a `660`-`765` s gate (the
-prices recorded in [EXP076_BLOCKED.md](EXP076_BLOCKED.md) section 3), plus the re-issue's receipts.
+prices recorded in [EXP076_BLOCKED.md](EXP076_BLOCKED.md) section 3), with no re-issue pass:
+[REISSUE_REPRICING.md](REISSUE_REPRICING.md) records that the executable contract pins one live
+catalogue digest and that the `60`-artifact pass was a pricing error.
 Under frame (a) that buys an answer to "does the target lever have headroom"; it does not buy a product
 frame, and the record must not let the first be reported as the second.
 

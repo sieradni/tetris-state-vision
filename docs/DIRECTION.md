@@ -1507,3 +1507,41 @@ untouched, the granted-frame dependency is unchanged, and no release, accuracy o
 made. `0.974763` remains reachable in principle from a deterministic read at the true lattice; what is
 now measured is that handing the head the raw patch is not the way to it, and that this is a matter of
 information rather than of how much the head may move.
+
+## Addendum thirty-five - the `60`-artifact re-issue is a price, not a barrier (2026-11-27)
+
+Addenda thirty and thirty-one left the last synthetic path priced at "a re-issue pass over the `60`
+artifacts citing `src/tetris_vision/model.py`". That price is wrong, and the tree's own contracts say
+so.
+
+**What is enforced.** `docs/frozen-evidence-manifest.json` (`308` directories, `25` root files) pins
+the sha256 of every file *inside* `docs/evidence` and holds no source reference at all.
+`docs/catalogue-allowances.json` pins one value - `live`, the digest of `src/tetris_vision/**/*.py` plus
+`source_snapshot.SCRIPTS` plus `pyproject.toml`/`uv.lock` - with a `reason` a human writes. Three tests
+read it and each asserts that a closed card keeps the digest it ran under and that `live` equals the
+current catalogue. No test compares a closed artifact's `catalogue_sha256` to `live`.
+
+**What the practice has been, twice.** `4fd8d9f` changed `src/tetris_vision/model.py` (`+42`),
+`losses.py` (`+11`) and `train_m2_stream.py` (`+20`) and touched no evidence file; the allowance
+records the move from `d2bd26a3`. EXP-079 then moved `live` from `8a471117` to `97bbe4ec` for its own
+harness change, with its control read reproducing `0.756720` and `0.797222` to the digit. Both were
+paid at one reasoned allowance entry and zero re-issues.
+
+**What survives of the rule.** Everything it protects: a closed artifact is never modified (the
+manifest enforces it), a digest is never hand-edited into an old artifact, and a new card may not cite
+an old artifact as its own receipt. What does not survive is the claim that a new head must first
+re-issue `60` artifacts: a card's own receipts are produced under the new digest, so there is nothing
+to repoint. The rule's subject is a live claim resting on an artifact built by a different source, and
+no live claim here does that - every closed card is quoted as history under the digest it ran under.
+
+**What this changes.** The remaining card - the per-column stack-profile *target* - is admissible at
+the EXP-044 price (`1,899.2` s fit, three `122` MiB snapshots, a `660`-`765` s ghost gate) plus one
+allowance entry with its reason, and a head that is default-off and adds no tensor, parameter or draw
+when off. `tools/space_audit.py` reports `1.467` GiB reclaimable with `applied: false`; it must run
+with `--apply` before the snapshots are written.
+
+**What it does not change.** EXP-077's refusal stands: the tap is a read-out, measured and refused
+(`0.744620` against `0.756720`); the profile is a target, which is what EXP-076 candidate 2 named. The
+wall at `26.417x`, the certified `0/2,986` read and the granted-frame dependency are untouched, and
+FRAME_ADMISSIBILITY still records that no admissible product frame exists. No read of committed logs,
+no release or held-out claim, and no card before its pre-registered rule.
