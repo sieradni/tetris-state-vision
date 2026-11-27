@@ -6064,3 +6064,60 @@ All prior gates reproduce unchanged: r4 `3`/`26`, EXP-068 `1`/`27` (`accepted`),
 No bound, step, tie rule or gate is changed by this result; the arm is refused at its registered
 criteria and the lattice line's raster-only criteria are closed (narrative
 `docs/EXP071_RECOVERED_FRAME.md`).
+
+## EXP-072 - the width ladder read at every retained checkpoint
+
+- Mechanism. No new model and no training. The two EXP-044 fits (`runs/exp044-base-fit`, trunk
+  `192`, the control; `runs/exp044-d240-fit`, trunk `240`, the lever; same seed, corpus and
+  `1,024`-step budget) retained all nine checkpoints at steps `0, 128, ..., 1,024`. Each snapshot's
+  `tensors.pt` is verified against its own manifest digest and its model tensor signature, loaded
+  into the model its fit's checkpoint config declares, and read at the stage lattice on the same
+  `15` held-out boards with the same declared path EXP-044 used (`reader_convention_read.score_case`,
+  `reader_occupancy_read.pooled`). The read is `identity` F1 at the `0.0` crossing, the label-chosen
+  best-threshold bound (reported, never the verdict), per-cell error, exact boards and per client.
+- Information. None is added: committed weights, committed population, committed labels. The only
+  new decisions are two declared selection rules.
+- Generalization. This is a model-side capacity question on the held-out client split, not the
+  deterministic read. It cannot change `0/2,986`, which is a granted-frame instrument, and it is
+  not a release claim.
+- Population: the same `15` held-out boards (`reader_trial_read.heldout_population`) across the
+  three admitted development clients, `5` each, plus the `36`-case training mix only as the fits'
+  own committed context. The deterministic fixed read is untouched.
+- Admission: `4,096` MiB, `<= 2,400` s, `--work-items 20`, `--threads 4` (declared; this card makes
+  no timing claim). The job runs, in order: the EXP-071 gate instrument
+  (`regime_ghost_audit.py`) once, then `18` checkpoint reads (`9` per arm).
+- Gates. (i) The ghost-audit report must equal r28's block for block except `elapsed_seconds` -
+  which carries r4 `3`/`26`, EXP-068 `1`/`27`, EXP-069 `0`/`28`, both EXP-070 strata at `0` with
+  the `11`/`194` and `17`/`115` split, and EXP-071 refused with `recovered_mean` `1.911356`.
+  (ii) The final-step reads must reproduce EXP-044's published F1 - `0.631462` for `192` and
+  `0.756720` for `240` - to `1e-6`. (iii) Every checkpoint must score all `15` boards and all
+  three clients, with the client set unchanged across arms.
+- Kill. The width lever is refused as a capacity point if its bestcheckpoint F1 is below the
+  replacement bar `0.862637` or below the control's best plus the `0.020` claim floor; it is
+  reported as `unsettled-by-budget` only if `240` clears both at a checkpoint that is not the
+  final step. Either way the card is refused unless the gates above hold, because a read whose
+  instrument does not reproduce cannot decide anything.
+- Cheapest instrument. The `18` committed-checkpoint reads; no fit, no search, no new data.
+- Cost: `<= 2,400` s wall, `4,096` MiB, `20` work items, `4` declared threads, `18` model loads and
+  `270` board reads (`18 x 15`), plus the `371` s gate instrument.
+- Disk: `<= 8` MiB, one report and one receipt; no weights written, no snapshots added.
+- Prediction, registered before the run. EXP-053 measured that the final step is a regression for
+  the lever (development accuracy peaks at step `512`, `0.823889`, and ends at `1024`, `0.707778`)
+  while the control is flatter, so the ladder must be read off-peak. Predicted: the control's
+  development peak is step `128` (committed `development.cell_accuracy` `0.798333`) and is
+  undertrained, so its peak read is *below* its final (`<= 0.60`, point `0.55`); the lever's peak is
+  step `512` and reads above its final (`0.75-0.82`, point `0.79`). Best-over-checkpoints: control
+  `0.68-0.75` (point `0.72`) and lever `0.78-0.84` (point `0.81`), both at steps `512`-`768`, so
+  the lever clears the `0.020` floor against the control (`+0.09`) but stays below `0.862637` and
+  is **refused**; exact boards stay `0` for both, as EXP-044 and EXP-052 measured. Per client the
+  lever is predicted positive in at least `2` of `3` clients at its best checkpoint.
+- Separability. Per arm and checkpoint: step, model digest, dev accuracy from the run's own
+  evaluation ledger, F1 at `0.0`, label-chosen bound, per-cell error, exact boards, per-client F1
+  and per-board rows; the two selection rules are applied to those columns and nothing else.
+- Receipts. `runs/exp072-ladder-job.json`, report `runs/exp072-ladder.json`, gate report
+  `runs/exp072-gates.json`; narrative `docs/EXP072_SNAPSHOT_LADDER.md`.
+- Why this card now. The record's licensed object after EXP-071 is the converged-fit capacity
+  ladder (DIRECTION addendum twenty-six). It is not blocked: both fits and every checkpoint are
+  present and verified, so the ladder can be re-derived from committed artifacts without spending
+  a fit. EXP-053 left it open by disqualifying the final steps as capacity points; this card is
+  the re-derivation it asked for, and it is the last model-side object the record names.
