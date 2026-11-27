@@ -84,7 +84,7 @@ def dev_curve(run):
 
 
 def gate_block():
-    """Re-run the EXP-071 gate instrument and compare it to the committed r28 report."""
+    """Run the EXP-071 gate instrument once and leave its report on disk."""
     import regime_ghost_audit
 
     kept = sys.argv
@@ -93,7 +93,12 @@ def gate_block():
         regime_ghost_audit.main()
     finally:
         sys.argv = kept
-    fresh = json.loads(GATE_REPORT.read_text(encoding="utf-8"))
+    return GATE_REPORT
+
+
+def gate_summary(report, provenance):
+    """The record's own gate numbers, plus the whole-report comparison to r28."""
+    fresh = json.loads(Path(report).read_text(encoding="utf-8"))
     committed = json.loads(COMMITTED_GATE.read_text(encoding="utf-8"))
     fresh.pop("elapsed_seconds", None)
     committed.pop("elapsed_seconds", None)
@@ -101,6 +106,7 @@ def gate_block():
     aggregate = fresh["stratum"]["aggregate"]
     summary = fresh["registration"]["summary"]
     return {
+        "source": provenance,
         "identical_to_r28": fresh == committed,
         "r4": {"fixed_errors": fresh["candidate"]["fixed_errors"],
                "fixed_exact": fresh["candidate"]["fixed_exact"]},
@@ -310,38 +316,58 @@ def predictions(ladder, decision):
     return claimed
 
 
+def check_gates(gates):
+    """The record's numbers, asserted one by one; a mismatch refuses the card."""
+    problems = []
+    if not gates["identical_to_r28"]:
+        problems.append("report differs from r28")
+    if (gates["r4"]["fixed_errors"], gates["r4"]["fixed_exact"]) != (3, 26):
+        problems.append("r4")
+    if not gates["exp068"]["accepted"] or gates["exp068"]["mirror_errors"] != 1:
+        problems.append("exp068")
+    if gates["exp069"]["combined_errors"] != 0 or gates["exp069"]["combined_exact"] != 28:
+        problems.append("exp069")
+    if (not gates["exp070"]["accepted"] or gates["exp070"]["aggregate_errors"] != 0
+            or gates["exp070"]["aggregate_cells"] != 2986
+            or gates["exp070"]["ghost"] != {"boards": 11, "locked": 194, "errors": 0}
+            or gates["exp070"]["ghost_free"] != {"boards": 17, "locked": 115, "errors": 0}):
+        problems.append("exp070")
+    if (gates["exp071"]["accepted"] or abs(gates["exp071"]["recovered_mean"]-1.911356) > 1e-6
+            or abs(gates["exp071"]["control_mean"]-1.216648) > 1e-6
+            or gates["exp071"]["read_errors"] != 2 or gates["exp071"]["features_match"] != 28):
+        problems.append("exp071")
+    return problems
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--output", default=str(ROOT/"runs/exp072-ladder.json"))
-    parser.add_argument("--skip-gates", action="store_true",
-                        help="reuse the committed gate block instead of re-running it")
+    parser.add_argument("--gate-block", default=str(ROOT/"runs/exp072-gate-block.json"),
+                        help="summary of the gate report, written by --gates-only")
+    parser.add_argument("--gates-only", action="store_true",
+                        help="run the EXP-071 gate instrument and stop; the reads are their own job")
     args = parser.parse_args(argv)
 
     started = time.time()
-    if args.skip_gates:
-        gates = {"identical_to_r28": None, "reused": True}
-    else:
-        gates = gate_block()
-        if not gates["identical_to_r28"]:
-            raise SystemExit("the gate instrument does not reproduce r28; no read is claimable")
-        problems = []
-        if (gates["r4"]["fixed_errors"], gates["r4"]["fixed_exact"]) != (3, 26):
-            problems.append("r4")
-        if not gates["exp068"]["accepted"] or gates["exp068"]["mirror_errors"] != 1:
-            problems.append("exp068")
-        if gates["exp069"]["combined_errors"] != 0 or gates["exp069"]["combined_exact"] != 28:
-            problems.append("exp069")
-        if (not gates["exp070"]["accepted"] or gates["exp070"]["aggregate_errors"] != 0
-                or gates["exp070"]["aggregate_cells"] != 2986
-                or gates["exp070"]["ghost"] != {"boards": 11, "locked": 194, "errors": 0}
-                or gates["exp070"]["ghost_free"] != {"boards": 17, "locked": 115, "errors": 0}):
-            problems.append("exp070")
-        if (gates["exp071"]["accepted"] or abs(gates["exp071"]["recovered_mean"]-1.911356) > 1e-6
-                or abs(gates["exp071"]["control_mean"]-1.216648) > 1e-6
-                or gates["exp071"]["read_errors"] != 2 or gates["exp071"]["features_match"] != 28):
-            problems.append("exp071")
-        if problems:
-            raise SystemExit(f"gate block differs from the record: {problems}")
+    if args.gates_only:
+        report = gate_block()
+        gates = gate_summary(report, {"report": str(Path(report).relative_to(ROOT)),
+                                      "sha256": digest(report),
+                                      "instrument": "scripts/regime_ghost_audit.py"})
+        problems = check_gates(gates)
+        payload = {"trial": TRIAL, "stage": "gates", "gates": gates, "problems": problems,
+                   "passed": not problems, "elapsed_seconds": round(time.time()-started, 3)}
+        Path(args.output).write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+        print(json.dumps({"stage": "gates", "passed": payload["passed"], "problems": problems,
+                          "identical_to_r28": gates["identical_to_r28"],
+                          "elapsed_seconds": payload["elapsed_seconds"]}, indent=2, sort_keys=True))
+        return 0 if payload["passed"] else 1
+
+    block = json.loads(Path(args.gate_block).read_text(encoding="utf-8"))
+    gates = block["gates"]
+    problems = check_gates(gates)
+    if problems:
+        raise SystemExit(f"gate block differs from the record: {problems}")
 
     ladder = {arm: read_arm(arm) for arm in ("192", "240")}
     decision = decide(ladder)

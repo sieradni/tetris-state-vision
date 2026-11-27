@@ -6085,8 +6085,11 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   own committed context. The deterministic fixed read is untouched.
 - Admission: `4,096` MiB, `<= 2,400` s, `--work-items 18`, `--threads 1` (the fits' own declared thread
   count, so the final-step read reproduces EXP-044 exactly; this card makes no timing claim).
-  The job runs, in order: the EXP-071 gate instrument (`regime_ghost_audit.py`) once, then `16`
-  checkpoint reads (`8` per arm).
+  Two bounded receipts, not one: r1 tried the gate instrument and the reads in a single job and
+  the read phase died silently one second after the gate block, because `regime_ghost_audit`
+  deletes every `tetris_vision*` module from `sys.modules` and rewrites `sys.path`. r2 runs
+  `--gates-only` as one job and the `16` checkpoint reads (`8` per arm) as another, carrying the
+  gate block across as `runs/exp072-gate-block.json` with the gate report's digest.
 - Gates. (i) The ghost-audit report must equal r28's block for block except `elapsed_seconds` -
   which carries r4 `3`/`26`, EXP-068 `1`/`27`, EXP-069 `0`/`28`, both EXP-070 strata at `0` with
   the `11`/`194` and `17`/`115` split, and EXP-071 refused with `recovered_mean` `1.911356`.
@@ -6115,10 +6118,22 @@ criteria and the lattice line's raster-only criteria are closed (narrative
 - Separability. Per arm and checkpoint: step, model digest, dev accuracy from the run's own
   evaluation ledger, F1 at `0.0`, label-chosen bound, per-cell error, exact boards, per-client F1
   and per-board rows; the two selection rules are applied to those columns and nothing else.
-- Receipts. `runs/exp072-ladder-job.json`, report `runs/exp072-ladder.json`, gate report
-  `runs/exp072-gates.json`; narrative `docs/EXP072_SNAPSHOT_LADDER.md`.
+- Receipts. r1 `runs/exp072-ladder-job.json` (failed, retained); r2 `runs/exp072-gates-job.json`
+  and `runs/exp072-read-job.json`, report `runs/exp072-ladder.json`, gate report
+  `runs/exp072-gates.json`, gate summary `runs/exp072-gate-block.json`; narrative
+  `docs/EXP072_SNAPSHOT_LADDER.md`.
 - Why this card now. The record's licensed object after EXP-071 is the converged-fit capacity
   ladder (DIRECTION addendum twenty-six). It is not blocked: both fits and every checkpoint are
   present and verified, so the ladder can be re-derived from committed artifacts without spending
   a fit. EXP-053 left it open by disqualifying the final steps as capacity points; this card is
   the re-derivation it asked for, and it is the last model-side object the record names.
+
+- Failures retained. r1 (`runs/exp072-ladder-job.json`, `425` s, exit `1`):
+  gate and reads in one job. The gate report was written and is identical to r28, then
+  the read phase exited `1` with no diagnostic at all. Cause measured in the
+  instrument: `regime_ghost_audit` removes every `tetris_vision*` module from
+  `sys.modules` (line 199) and strips its frozen paths from `sys.path`, so the class
+  identities the read path bound at import time are orphaned and the re-imported ones
+  are different objects. Detection class: cross-instrument process state. Instrument:
+  the phase split plus the digest-carrying gate block; closed by the r2 gate and read
+  receipts both passing. The failed receipt and its log are kept as the record of r1.
