@@ -1622,3 +1622,32 @@ frame-admission ruling with a price on it rather than a guess.
 EXP-083's arms, no reading of the `166` captures, and no re-opening of the learned read side. The card's
 own expansion margin is `0.000193` per-cell, which is thin; the durable result is the exact-board rate,
 and the report says so.
+
+## Addendum thirty-eight (2026-11-27) - the ceiling was the read-out, and the read is now near the gate
+
+`0.54%` has governed this programme since M48 as "the information ceiling for any per-cell read of these
+pixels", and every "the channel is exhausted" argument has been built on it. It was measured by fitting a
+ridge-regularised **logistic regression** to thirty statistics. EXP-086 held those thirty statistics
+byte-for-byte identical, changed only the estimator to a `64`-unit network, and measured `0.004439`
+(`5.6x` less error) and `312` of `446` exact boards against the logistic's `34`. EXP-087 added width
+(`334`), and EXP-088 walked the width axis to `1024` units: **`380` of `446` exact (`85.2%`) at
+`0.1984%` per-cell error, `14` of `15` deciding boards at `0.1333%`**. The richer statistic EXP-083
+proposed is not the contribution - its union with the committed thirty at the same width is worse than
+either part (`273` of `446`) - so the record's feature work was mispriced in the same direction as its
+ceiling.
+
+Two things follow. The **support requirement** (`0.0871%`) is now `2.28x` away on the census and `1.53x`
+on the deciding boards rather than `6.2x`, so constrained decoding - refused for years on the grounds that
+exactness was impossible at `4.27%`, marginal at `0.54%` - is worth its own card. And the **frame** is now
+the single largest term: `d_95 = 0.064` cells against a deterministic stage whose median is `0.160` and
+whose `p95` is `7.95` (EXP-085), a tail problem rather than a uniform one.
+
+**What this does not license.** No product claim: every number is granted-frame and synthetic `v4b`, and
+FRAME_ADMISSIBILITY still records no admissible product frame. No claim that `380` is seed-stable - width
+`512` read below `256`, so the ladder's top is one seed until EXP-089 says otherwise. No re-tuning of any
+earlier arm, and no reading of the `166` captures.
+
+**What is now refused.** Further feature engineering on this raster (the union is measured worse), further
+linear or near-linear read-outs of these statistics, and any argument that the *pixels* are the limit for
+this component. The open levers are the frame and, behind it, decoding and the fit population's size -
+`38,400` cells is what limits a `1024`-unit net, and that is a corpus decision with a price.

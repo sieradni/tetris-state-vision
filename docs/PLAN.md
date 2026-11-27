@@ -140,18 +140,23 @@ capture decision.
 read of the raster at the granted frame reads `301` of `446` held-out census boards exactly (`67.5%`)
 at `0.3845%` per-cell error and `10` of `15` on the deciding boards, against a record whose best image
 read was `0` exact boards; the committed thirty statistics read `0.0249` and `34` of `446` on the same
-split, so `0.54%` was a read-out limit rather than an information ceiling, and exactness is not a
-`(1-e)^200` tail (`67.5%` measured against `46.3%` predicted). The same pass measures the frame: a
-quarter cell takes the deciding reading from `10` exact boards to `1` and half a cell to `0`, while the
-deterministic stage supplies `1.695` cells. **The current step is therefore the frame, priced as `d_95`,
-not another occupancy read-out**: EXP-084 returned `void` (V-312, its control contradicted its own
-interpolation) and EXP-085 measured **`d_95 = 0.064` cells** with verdict `unreached`, because at a
-perfect frame the read is still `67.5%` exact. The stage's own median displacement is `0.159682` and its
-mean `1.954`, so the frame's problem is a tail plus a last eighth of a cell
-([EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md), [EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)). At a perfect frame the read still sits
-`4.4x` above the `0.0871%` support requirement, so both remaining terms are measured: geometry first,
-per-cell error second. EXP-075's wall on the learned weights, the certified granted-frame read and the
-granted-frame dependency are unchanged, and no product claim is made.
+split. Two corrections follow from the same pass. First, `0.54%` was a **read-out** limit rather than
+an information ceiling, and exactness is not a `(1-e)^200` tail (`67.5%` measured against `46.3%`
+predicted). Second, and decisively, the commit's own statistic was never the problem: EXP-086 held the
+thirty statistics fixed and changed only the estimator (`5.6x` less per-cell error, `34` -> `312` of `446`
+exact), EXP-087 added width (`334`), and EXP-088 walked the ladder to **`380` of `446` exact (`85.2%`) at
+`0.1984%` per-cell error, with `14` of `15` deciding boards at `0.1333%`**
+([EXP086_ATTRIBUTION.md](EXP086_ATTRIBUTION.md), [EXP087_UNION_WIDTH.md](EXP087_UNION_WIDTH.md),
+[EXP088_CAPACITY.md](EXP088_CAPACITY.md)). The read is now `2.28x` the `0.0871%` support requirement
+rather than `6.2x` above it, so **the current step is the frame, priced as `d_95`, not another feature**:
+EXP-084 returned `void` (V-312, its control contradicted its own interpolation) and EXP-085 measured
+**`d_95 = 0.064` cells** with verdict `unreached`, because at a perfect frame the `67.5%` read of that
+pass is still short of `95%`. The deterministic stage's own median displacement is `0.159682` and its
+mean `1.954`, so the frame's problem is a tail plus a last eighth of a cell, and it is now the only large
+term left ([EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md),
+[EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)). EXP-089 is measuring the seed spread of the
+ladder's top before any card builds on `380`. EXP-075's wall on the learned weights, the certified
+granted-frame read and the granted-frame dependency are unchanged, and no product claim is made.
 
 ## 3. The deciding measurement, and what it says
 

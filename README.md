@@ -159,23 +159,27 @@ with seven local overview pages and no board answers or training admission.
 
 ## Current state (2026-11-27)
 
-The measured wall is the **frame**, not the read. A deterministic per-cell read of the raster at the
-true lattice reads **`301` of `446` held-out boards exactly** (`67.5%`) at `0.3845%` per-cell error on
-`89,200` cells, and `10` of `15` on the standing deciding boards - the first non-zero exact-board
-numbers in the record ([docs/EXP083_PIXEL_CHANNEL.md](docs/EXP083_PIXEL_CHANNEL.md)). The same read
-loses nine of those ten boards to a **quarter cell** of lattice displacement. Geometry is the binding
-term and it is now priced: `95%` of the boards the read can reach become exact only within **`0.064`
-cells**, while the deterministic stage's median displacement is `0.160` and its mean `1.954`, and no
-frame reaches the `95%` bar because a perfect frame still reads `67.5%`
-([docs/EXP085_FRAME_REQUIREMENT.md](docs/EXP085_FRAME_REQUIREMENT.md)). The lattice term this makes
-binding was measured long ago and is unchanged: a three-cell misregistration costs `0.242128` F1, taking
-the oracle-lattice read from `0.898894` to `0.656766`, and the exactness arithmetic that turns a per-cell
-rate into a board rate is in [docs/EXACTNESS_ARITHMETIC.md](docs/EXACTNESS_ARITHMETIC.md).
+The measured wall is the **read-out**, and it has moved. The committed thirty statistics - the same
+`3x3` interior means the record has measured since M48 - read **`380` of `446` held-out boards exactly**
+(`85.2%`) at `0.1984%` per-cell error and **`14` of `15`** of the standing deciding boards at `0.1333%`
+once the read-out is a `1024`-unit network instead of a logistic regression
+([docs/EXP088_CAPACITY.md](docs/EXP088_CAPACITY.md)). The identical statistic under the committed
+logistic reads `34` of `446` at `2.4865%`; under the richer per-cell statistic EXP-083 proposed it reads
+`301` of `446` at `0.3845%` ([docs/EXP083_PIXEL_CHANNEL.md](docs/EXP083_PIXEL_CHANNEL.md),
+[docs/EXP086_ATTRIBUTION.md](docs/EXP086_ATTRIBUTION.md)). **`0.54%` was a read-out artefact, not an
+information ceiling**: these pixels were always enough to read most boards exactly, and what they were
+not enough for was the linear read the record used to measure them.
 
-Two older premises are corrected by that measurement: `0.54%` is a read-out limit rather than an
-information ceiling, and exactness is not a `(1-e)^200` tail -- the measured `67.5%` beats the `46.3%`
-independence predicts. The learned reader's own ceiling (`2.300%` union per-cell, `26.417x` the
-support requirement, [docs/EXP075_WALL_RECEIPT.md](docs/EXP075_WALL_RECEIPT.md)) is unchanged for the
-weights it binds, and the certified `0` of `2,986` read is a granted-frame instrument, never a product
-number: [docs/FRAME_ADMISSIBILITY.md](docs/FRAME_ADMISSIBILITY.md) still records that no admissible
-product frame exists. [docs/PLAN.md](docs/PLAN.md) states the current step.
+Geometry is now the binding term and it is priced: `95%` of the boards a read can reach become exact only
+within **`0.064` cells** of the true lattice, while the deterministic stage's median displacement is
+`0.160` and its mean `1.954` ([docs/EXP085_FRAME_REQUIREMENT.md](docs/EXP085_FRAME_REQUIREMENT.md)). The
+lattice term itself was measured long ago and is unchanged: a three-cell misregistration costs `0.242128`
+F1, taking the oracle-lattice read from `0.898894` to `0.656766`, and the exactness arithmetic that turns
+a per-cell rate into a board rate is in [docs/EXACTNESS_ARITHMETIC.md](docs/EXACTNESS_ARITHMETIC.md).
+
+Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
+own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,
+[docs/EXP075_WALL_RECEIPT.md](docs/EXP075_WALL_RECEIPT.md)) is unchanged for the weights it binds, and
+the certified `0` of `2,986` read is a granted-frame instrument, never a product number:
+[docs/FRAME_ADMISSIBILITY.md](docs/FRAME_ADMISSIBILITY.md) still records that no admissible product frame
+exists. [docs/PLAN.md](docs/PLAN.md) states the current step.

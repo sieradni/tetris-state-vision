@@ -6999,3 +6999,24 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   EXP-076 stand unchanged - the `166` real captures (permission, provenance and workspace) or a new
   predicted quantity (the `60`-artifact frozen-source pass) - and EXP-077 does not add a third.
   Certified `0/2,986` read and granted-frame dependency untouched.
+
+**Checkpoint 2026-11-27 (seventh) - the thirty statistics read `380` of `446`, and the ceiling was the read-out.**
+
+- **What ran.** EXP-083 (pixel channel: `301`/`446` at `0.003845`), EXP-085 (frame requirement,
+  `d_95 = 0.064` cells, `unreached`), EXP-086 (attribution: the committed thirty statistics through the
+  same net read `312`/`446`, the richer statistic is not the gain), EXP-087 (union `273`, width `256`
+  `334`), EXP-088 (ladder `64/256/512/1024` = `312`/`334`/`321`/`380`, deciding boards
+  `10`/`13`/`13`/`14`, error `0.004439`/`0.003621`/`0.004518`/`0.001984`).
+- **The correction.** `0.54%` was a logistic read-out artefact, not an information ceiling: with the
+  statistic fixed and the estimator changed, exactness goes `34` -> `380` of `446` and the deciding boards
+  `0` -> `14` of `15`. Every "the channel is exhausted" argument in this log inherits the old number and
+  is superseded by DIRECTION addendum thirty-eight.
+- **The remaining terms.** Frame: `d_95 = 0.064` cells against a stage median of `0.160` and a `p95` of
+  `7.95`, so the problem is the tail. Read: `0.1984%` census / `0.1333%` deciding against the `0.0871%`
+  support requirement, i.e. `2.28x` and `1.53x`, which makes constrained decoding the first card in years
+  whose predicted effect is not bounded away from the gate.
+- **Attempts retained, not counted.** EXP-084 (`void`, V-312: its control required an endpoint its own
+  origin-only interpolation could not reach) and the suite receipts superseded by the new scripts.
+- **Pending.** EXP-089 (three seeds at width `1024`) is the declared block that decides whether `380` is a
+  result; no card may cite it as the read's number until that receipt is scored. The `166` captures
+  (`0/166` admissible) and the product-frame ruling remain the owner's.
