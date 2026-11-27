@@ -6622,3 +6622,39 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   and the objective argmax (EXP-071). The licensed next card is the model-side converged-fit
   capacity ladder (EXP-053). A future registration card must state why its criterion's maximum
   sits at the granted frame; a pairwise comparison or a proximity band is not that statement.
+
+- **EXP-072, run and refused.** The converged-fit capacity ladder licensed by EXP-053
+  was re-derived from committed weights: both EXP-044 fits were read at all eight
+  retained checkpoints on the fifteen held-out boards (`0`/`15` exact at every
+  checkpoint, `3,000` cells, three clients). Best points: control `0.737637` at step
+  `768`, lever `0.756720` at step `1,024`, paired `+0.019083` - `0.000917` below the
+  `0.020` floor, `0.105917` below the `0.862637` replacement bar; the label-chosen
+  bound at the lever's best is `0.792880`; the lever is positive in `3` of `3` clients
+  by `+0.011929` to `+0.026576`. Both final-step reads reproduce EXP-044
+  (`0.631462`, `0.756720`).
+- **The reading this changes.** EXP-044's `+0.125258` was step parity. At each arm's
+  own best checkpoint the width lever is worth at most `0.019083`, so the width axis
+  is refused and the model-side ladder holds no open item. The development probe is
+  also measured as a poor selector: its peaks read `0.116` (control) and `0.052`
+  (lever) worse than each arm's best.
+- **Gates.** The gate job reproduced `runs/regime-ghost-r28.json` block for block
+  except elapsed: r4 `3`/`26`, EXP-068 mirrored `2`/`27` (accepted), EXP-069 combined
+  `0`/`28`, EXP-070 strata `11`/`194`/`0` and `17`/`115`/`0` with aggregate
+  `0`/`28`/`2,986`, EXP-071 refused at `1.911356` against stage `0.329292` and control
+  `1.216648` with `2` read errors.
+- **Receipts.** Deciding pair `runs/exp072-gates-job-r6.json` and
+  `runs/exp072-read-job-r6.json`, both `passed`, exit `0`, at head `a4ba47a` with
+  `git_dirty: false`; report `runs/exp072-ladder.json`, gate report
+  `runs/exp072-gates.json`, gate block `runs/exp072-gate-block.json`, ledger
+  `runs/exp072-ladder-rows.jsonl`. Narrative `docs/EXP072_SNAPSHOT_LADDER.md`; card
+  EXP-072 in `docs/EXPERIMENT_CARDS.md`; direction addendum twenty-seven.
+- **Retained failures.** r1 (V-307, the audit's `sys.modules` purge orphaned the read
+  path), r2 (gate reproduced r28 but refused my quoted EXP-068 `1`/`27`; measured
+  `2`/`27`), r3 (V-309, host restart killed the job and its memory-only rows), r4
+  (V-308, selector dropped the columns it did not sort on), r5 (passed but superseded
+  because the gate receipt cited a different head).
+- **Next.** Per-cell error is now the only term standing between the record and the
+  release gate: both the read side and the model-side ladder are refused, and the
+  `0.026%` gate is bound by per-cell label error (EXP-035). The next card is a
+  per-cell-error object with its own ceiling arithmetic, or the section 5 wall
+  protocol with two independent mechanisms and a measured cause.

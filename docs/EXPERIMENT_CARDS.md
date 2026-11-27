@@ -6118,10 +6118,13 @@ criteria and the lattice line's raster-only criteria are closed (narrative
 - Separability. Per arm and checkpoint: step, model digest, dev accuracy from the run's own
   evaluation ledger, F1 at `0.0`, label-chosen bound, per-cell error, exact boards, per-client F1
   and per-board rows; the two selection rules are applied to those columns and nothing else.
-- Receipts. r1 `runs/exp072-ladder-job.json` (failed, retained); r2 `runs/exp072-gates-job.json`
-  and `runs/exp072-read-job.json`, report `runs/exp072-ladder.json`, gate report
-  `runs/exp072-gates.json`, gate summary `runs/exp072-gate-block.json`; narrative
-  `docs/EXP072_SNAPSHOT_LADDER.md`.
+- Receipts. Deciding pair `runs/exp072-gates-job-r6.json` and `runs/exp072-read-job-r6.json`,
+  both at one clean head; report `runs/exp072-ladder.json`, gate report
+  `runs/exp072-gates.json`, gate summary `runs/exp072-gate-block.json`, ledger
+  `runs/exp072-ladder-rows.jsonl`; narrative `docs/EXP072_SNAPSHOT_LADDER.md`. Retained attempts:
+  r1 `runs/exp072-ladder-job.json`, r2 `runs/exp072-gates-job.json`, r3
+  `runs/exp072-read-job-r3.json`, r4 `runs/exp072-read-job-r4.json`, r5
+  `runs/exp072-read-job-r5.json`.
 - Why this card now. The record's licensed object after EXP-071 is the converged-fit capacity
   ladder (DIRECTION addendum twenty-six). It is not blocked: both fits and every checkpoint are
   present and verified, so the ladder can be re-derived from committed artifacts without spending
@@ -6144,7 +6147,9 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   accepted on the pair of ink bounds, and EXP-069's combined read is the `0`/`28` one).
   The card now carries the measured counts; nothing else in the gate block moved.
 
-- Result (gate r3, read r5). The gate job reproduced r28 block for block except its elapsed time:
+- Result (gate r6, read r6 - the deciding pair, both at one clean head; r3 and r5 are retained
+  as the phase-validation pair that produced identical numbers at earlier heads). The gate job
+  reproduced r28 block for block except its elapsed time:
   r4 `3`/`26`, EXP-068 accepted with its mirrored arm at `2`/`27`, EXP-069 combined `0`/`28`, both
   EXP-070 strata at `0` (`11` boards and `194` locked cells; `17` and `115`), aggregate
   `0`/`28`/`2,986`, and EXP-071 refused with `recovered_mean` `1.911356` against stage `0.329292`

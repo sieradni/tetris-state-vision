@@ -1167,3 +1167,40 @@ score comparison or a proximity band is not such a statement (clause 5, EXP-030/
 `0/2,986` because the admitted instrument consumes the granted frame as a teacher, not because
 registration was solved, and under section 3 that is an instrument, not a shipped reader. The
 sweep is translation-only at the emitted pitch, and the population is the training mix.
+
+## Addendum twenty-seven - the width ladder is refused at every retained checkpoint (2026-11-27)
+
+EXP-053 left one object open: both EXP-044 fits were being judged at their final steps,
+and the lever's development accuracy peaks at step `512` while its final step is a
+regression. EXP-072 re-read both fits at all eight retained checkpoints each, on the
+same fifteen held-out boards and with the same read path, and the ladder is refused at
+the best point either fit reached.
+
+Measured (F1 at the `0.0` crossing, stage lattice): the control's best is
+`0.737637` at step `768` and the lever's best is `0.756720` at step `1,024`, a paired
+`+0.019083` that is `0.000917` below the `0.020` floor and `0.105917` below
+`0.862637`; the lever is ahead in all three clients by `+0.011929` to `+0.026576`, and
+every checkpoint of both arms produces `0` exact boards. The lever's best *is* its
+final step, so this is not the budget-still-binding case: at convergence the width
+lever is worth `0.019083`.
+
+What this changes. EXP-044's `+0.125258` was a step-parity number. Crediting each arm
+with its own best step reduces the width lever to below this programme's claim floor,
+so the width axis at `192`/`240` on `v4m` with the standing head is refused, and the
+model-side ladder no longer holds an open item. Two smaller consequences bind future
+cards: a `9`-scored-board development probe near `0.80` does not order checkpoints
+(it picked reads `0.052` and `0.116` worse than each arm's best), so development
+accuracy stays a diagnostic; and the ladder's own label-chosen bound at the lever's
+best point is `0.792880`, so no threshold placement could have rescued the arm.
+
+What this does not license. Not a wall on trunk width: one seed, one corpus, one head
+and one `1,024`-step budget. It does not touch the certified `0/2,986` granted-frame
+read, it is not a release or held-out claim, and it does not change what that read
+depends on. No third width, no seed re-roll, no longer schedule at `192`.
+
+Next object. Both sides of the programme now sit on the same term: per-cell error.
+The read side is closed (this addendum's predecessor), the model-side ladder is
+refused here, and no lever in the record moves per-cell error toward the `0.026%`
+release gate whose binding term is per-cell label error (EXP-035). The next card is
+therefore either a per-cell-error object with its own ceiling arithmetic, or the wall
+protocol of DIRECTION section 5 with two independent mechanisms and a measured cause.
