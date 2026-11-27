@@ -6536,3 +6536,29 @@ narrative [EXP068_COMBINED_ARM.md](EXP068_COMBINED_ARM.md). Head unchanged at `8
   offset unplaceable). Model-side, the converged-fit capacity ladder (EXP-053) is the object; the
   ghost-style capture axis remains a corpus question with its measured count (`11` of `28`), no
   longer on the read's path. No reading, weighting or capacity arm is reopened.
+
+## EXP-069 checkpoint: the residual cell is an alias and the fixed read is 0 / 2,986 (2026-11-27)
+
+**State.** The standing fixed locked-cell read is r20's `0` errors / `28/28` exact boards on the
+deciding population, superseding r19's `1` / `27`. Receipt `runs/regime-ghost-r20-job.json`
+(`passed`, exit `0`, `54.983` s, peak `565,223,424` B, head `251985a`, `git_dirty: false`,
+`28` items, one thread), report `runs/regime-ghost-r20.json`; narrative
+[EXP069_MIRROR_ADMISSION.md](EXP069_MIRROR_ADMISSION.md).
+
+- **The arm.** The mirrored frame admission in `scripts/regime_ghost_audit.py`: admit the granted
+  read iff `strict_ink >= 0.35` and `granted_ink <= 0.15` - EXP-064's bounds with their roles
+  swapped. It admits `3` cells, all `-v35` (`33`, `170`, `190`); mirror-alone `3 -> 2` errors,
+  combined with the EXP-068 arm `1 -> 0`, exact `27 -> 28`, delta `{v35: -1}`, `no_regress: true`,
+  `accepted: true`; registered prediction exact.
+- **Controls.** `ink_only` `5`/`2`/`27`, `layer_only` `4`/`4`/`25`, `layer_and_ink` `3`/`3`/`26`,
+  `board_both` `11`/`22`, the r19 combined read `1`/`27` (asserted in the harness), the
+  ghost-only arm `3`/`1`/`27`, supply `19` of `35` on `11` of `28` boards and the ghost split
+  `0.631579`/`0.9375` all reproduce.
+- **The residual, measured now.** `20261035-v2` carries one locked cell at `(5, 3)`; the detected
+  well is `+1.907372` cells in x, so the stage centre of the empty cell `(3, 3)` falls at granted
+  `(5.454, 3.463)` inside that cell, with a stage patch mean of `[129.68, 112.04, 40.50]` against
+  granted paper `[10, 15, 24]`. The stage-frame error is an alias, not an ambiguity.
+- **What is left.** No read-side error on this population. The binding term is registration
+  (condition 1), measured at cell level; the next admissible objects are a new registration
+  mechanism scored against the `0/2,986` granted-frame ceiling, or the converged-fit capacity
+  ladder (EXP-053). The ghost axis stays a corpus question (`11` of `28`).

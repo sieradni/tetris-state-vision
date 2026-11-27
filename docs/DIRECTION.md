@@ -1036,3 +1036,45 @@ skin or client has been measured, the deterministic read remains a teacher and a
 under section 3, and the ghost shadow's transfer question is untouched. `training-20261035-v2`'s
 single remaining fixed false positive is the wall, and it is the same board whose `x` offset
 EXP-060 measured unplaceable - nothing in this line moves it.
+## Addendum twenty-four (EXP-069, r20): the residual cell was an alias, and the fixed read is `0` / `2,986`
+
+Addendum twenty-three left one fixed error: `training-20261035-v2`'s false positive. EXP-069
+pre-registers the mirrored admission - the accepted gate's two committed ink bounds with their
+roles swapped, stage filled and granted background - and runs it once at head `251985a`
+(`runs/regime-ghost-r20-job.json`, `passed`, exit `0`, `54.983` s, peak `565,223,424` B,
+`git_dirty: false`, every r4/r11/r14/r18/r19 gate and control exact). It is **accepted**: the
+mirrored predicate admits the three cells where the stage read says locked and the granted read
+says empty, the one above the tie threshold flips, and the combined read is `0` errors over
+`2,986` cells with `28/28` exact boards and no board regressing. The registered prediction was
+exact, with no misses.
+
+- **The cell was not ambiguous.** The board carries exactly one locked cell, at `(5, 3)`. The
+  detected well is `+1.907372` cells in x (`x = 130.0 .. 296.0`, spacing `16.6`) against the
+  granted origin `[98.46875, 472.504909]` with `u = 16.53125`, so the stage centre of the empty
+  cell `(3, 3)` falls at granted coordinates `(5.454, 3.463)` - inside that single locked cell.
+  The stage patch mean is `[129.68, 112.04, 40.50]` (its ink) and the granted patch mean is
+  `[10.0, 15.0, 24.0]` (the paper, zero spread). At the stage frame the cell's pixels *are* a
+  locked cell's pixels, so no function of them can recover the frame error. That is the measured
+  replacement for EXP-060's "unplaceable in x": an alias of the board's only locked cell, not a
+  corpus property and not an indexing defect.
+- **Why the accepted gate could not reach it.** The admission requires the stage patch to be
+  background, so a genuinely filled stage patch can never be admitted; the residual was the
+  mirror case. The mirrored predicate adds no constant, head, board id or ghost evidence.
+- **What `0 / 2,986` is.** It is the fixed locked-cell read on the deciding population with the
+  granted frame available as a per-cell instrument, `28/28` exact, `0` false positives and `0`
+  false negatives. The stage frame alone is unchanged at `7` strict errors (`3` after the tie
+  threshold) and the head is unchanged at `8`/`23`/`21`.
+
+**What may be attempted next.** Nothing read-side: the read has no error left to remove on this
+population, so a further admission, threshold or ghost arm can only trade cells. The binding term
+is now named and measured at cell level - condition 1, registration - and the honest next objects
+are the ones that move it or the model: a registration card scored against this `0/2,986`
+granted-frame ceiling (the learned canonicalizer line was measured and refused twice, EXP-029 and
+EXP-045, so any new card there needs a new mechanism), or the converged-fit capacity ladder
+(EXP-053). The ghost-style capture axis remains a corpus question with its measured count (`11`
+of `28` boards), not on the read's path.
+
+**What this does not license.** The population is the training mix and the admission is a
+deterministic instrument that consumes the granted frame; under section 3 the read is a teacher,
+not a shipped reader, and this is not a release, held-out or transfer claim. No model, corpus or
+exactness result outside the fixed locked-cell count moves.

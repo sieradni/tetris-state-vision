@@ -5808,3 +5808,22 @@ Replaces EXP-061 (which it names, as the failed first pass it repairs).
   ghost admission, and the ghost supply split.
 - Receipts. `runs/regime-ghost-r20-job.json`, report `runs/regime-ghost-r20.json`; narrative
   `docs/EXP069_MIRROR_ADMISSION.md`. r4, r11, r14, r18 and r19 remain the baselines.
+- Result (EXP-069, r20). `passed`, exit `0`, `54.983` s, peak `565,223,424` B, head `251985a`,
+  `git_dirty: false`; every gate and control reproduced (`28/28` feature hashes, logit difference
+  `4.98282851424392e-07`, `309/16/0`, stage mean `0.329292`, fixed `32`/`24`, strict `7`/`25`,
+  true `16`/`19`, heads `28`/`25`/`17`, `8`/`23`/`21`, `11`/`19`/`15`, `ink_only` `5`/`2`/`27`,
+  `layer_only` `4`/`4`/`25`, `layer_and_ink` `3`/`3`/`26`, `board_both` `11`/`22`, the EXP-068
+  combined read `1`/`27`, the ghost-only arm `3` admitted / `1`/`27`, supply `19` of `35` on
+  `11` of `28` boards, and the ghost split `0.631579` / `0.9375`). The mirrored predicate admits
+  exactly `3` cells, all on `20261035-v2` (`33`, `170`, `190`), with `strict_ink`
+  `20.195469` / `18.940218` / `18.948121` against `granted_ink 0.0` at all three, and no overlap
+  with the ghost admission. Mirror-alone from the r4 baseline reads `3 -> 2` errors (`0` false
+  positives, `2` false negatives - the `-v1` pair remains), exact `26 -> 27`, delta
+  `{v35: -1}`, `no_regress: true`. Combined with the accepted ghost-and-ink admission it reads
+  **fixed `1 -> 0`, exact `27 -> 28`, `0` false positives, `0` false negatives, delta
+  `{v35: -1}`, `no_regress: true`, `accepted: true`**, and the registered prediction is exact
+  with no misses (`mirror_admitted 3`, `fixed 0`, `exact 28`, `no_regress true`). The fixed
+  locked-cell read is therefore `0/2,986` with `28/28` exact boards on the deciding population,
+  with the granted frame used as a per-cell instrument; the stage frame alone is unchanged at
+  `7` strict / `3` post-threshold errors, and the head is unchanged at `8`/`23`/`21`. Narrative
+  `docs/EXP069_MIRROR_ADMISSION.md`.
