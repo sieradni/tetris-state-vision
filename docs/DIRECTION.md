@@ -1118,3 +1118,52 @@ puts locked cells under a drawn ghost.
 granted frame; under section 3 the read is a teacher, not a shipped reader. The stratum
 uniformity is a diagnostic on `28` boards, and the five admissions that produce the zero rest on
 two ghost-free boards - a clean stratum, not a certified repair across the appearance axis.
+
+## Addendum twenty-six (EXP-071, r28): the dense generator is refused, and the objective's maximum is not the granted frame
+
+**What was measured.** The candidate generator EXP-060 named was built and scored: the detector's
+own box translated over a declared origin grid (`+-2.0` cells in x, `+-6.0` in y at `0.5`, then
+`+-0.4` at `0.1`), each candidate scored by the unchanged `box_search.score_box`, the argmax taken
+per board, and the accepted read re-scored with the recovered frame in the granted frame's role.
+
+| | stage | recovered | control (swapped basis) |
+|---|---|---|---|
+| mean cell displacement | `0.329292` | `1.911356` | `1.216648` |
+| boards within `0.25` cells | `26` | `12` | - |
+| `20261030-v1` | `5.085774` | `4.202139` | - |
+| `20261035-v2` | `1.974197` | `2.231336` | - |
+| admitted read, recovered frame | `0` / `28` | `2` / `27` | - |
+
+Receipt `runs/regime-ghost-r28-job.json`, `passed`, exit `0`, `371.352` s, head `303a997`; every
+prior gate reproduces (`r4` `3`/`26`, EXP-068 `1`/`27`, EXP-069 `0`/`28`, both EXP-070 strata `0`).
+
+- **Refused, with its cause measured.** The objective's maximum is displaced vertically: mean
+  `|dy|` `1.704` cells against mean `|dx|` `0.539`, worth `0.082501` score points on average and
+  `0.499739` at most. Boards already registered correctly are moved furthest - `20261027-v1` from
+  `0.054625` to `5.234016` cells, `20261037-v1` from `0.083333` to `5.142038`. Only `3` of `28`
+  winners sit on the grid boundary, so this is an interior, systematic displacement and not a
+  search-extent artefact.
+- **EXP-060's lead was read as an argmax and is not one.** "The true frame outscores the emitted
+  candidate" holds (`1.375646` vs `1.297856`, `1.393477` vs `1.388407`) and is a pairwise fact; on
+  `-v35` the dense argmax still lands `2.231336` cells out although the true frame outscores the
+  emitted one. A score that ranks a small generated candidate set is not a registration criterion.
+- **The control runs backwards.** The swapped-basis sweep is *closer* to the granted lattice
+  (`1.216648`) than the own-basis sweep (`1.911356`), which removes the reading on which the sweep
+  could be called a geometry signal.
+
+**What this closes.** The lattice line's admissible raster-only criteria are exhausted at this
+programme's resolution: reader confidence (EXP-039), cross-board regression (EXP-038), per-client
+constant (EXP-037), the emitted candidate set (EXP-060) and now the detector's objective as an
+argmax. Two independent mechanisms - the reader's confidence and the detector's objective - peak
+away from the granted frame, and the cause is stated: their optima reward content, not the basis.
+
+**What may be attempted next.** The licensed next card is the model-side converged-fit capacity
+ladder (EXP-053); the ghost axis is closed (EXP-070) and the registration axis has no admissible
+raster-only criterion left. A future registration card must state, before its run, why its
+criterion's maximum would sit at the granted frame rather than at a displaced one - a pairwise
+score comparison or a proximity band is not such a statement (clause 5, EXP-030/EXP-031).
+
+**What this does not license.** Not a wall on the pixels and not a transfer claim: the read keeps
+`0/2,986` because the admitted instrument consumes the granted frame as a teacher, not because
+registration was solved, and under section 3 that is an instrument, not a shipped reader. The
+sweep is translation-only at the emitted pitch, and the population is the training mix.

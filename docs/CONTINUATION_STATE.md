@@ -6592,3 +6592,33 @@ exit `0`, `55.684` s, peak `565,825,536` B, head `9f06c41`, `git_dirty: false`),
 - **Next.** No read-side error and no ghost-side error remain. The objects are a registration card
   with a mechanism not already refused (EXP-029/EXP-045 refused the learned canonicalizer) scored
   against this granted-frame ceiling, or the converged-fit capacity ladder (EXP-053).
+
+## EXP-071 checkpoint: the dense generator is refused and the registration axis closes (2026-11-27)
+
+**State.** The standing fixed locked-cell read is unchanged at r28's `0` errors / `28/28` exact
+boards / `2,986` cells, with both EXP-070 strata at `0` (`11` boards / `194` locked and `17` /
+`115`). Receipt `runs/regime-ghost-r28-job.json` (`passed`, exit `0`, `371.352` s, peak
+`569,733,120` B, head `303a997`, `git_dirty: false`), report `runs/regime-ghost-r28.json`;
+narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
+
+- **The refused arm.** A declared origin sweep of the detector's own box, scored by the unchanged
+  `box_search.score_box`, argmax per board, with the recovered frame in the granted frame's role:
+  mean displacement `0.329292 -> 1.911356`, only `12/28` boards within `0.25`, `15` boards worse
+  by more than `0.25`, `-v35` `1.974197 -> 2.231336`, `-v1` `5.085774 -> 4.202139`, admitted read
+  `0/28 -> 2/27`, bare read `189` errors. The swapped-basis control (`1.216648`) beats the
+  own-basis arm, so the sweep is not a geometry signal.
+- **The cause.** The objective's argmax is displaced vertically (mean `|dy|` `1.704` against mean
+  `|dx|` `0.539`), worth up to `0.499739` score points; boards already correct are moved furthest
+  (`20261027-v1` `0.054625 -> 5.234016`). Only `3/28` winners sit on the grid boundary, so the
+  displacement is interior, not a search-extent artefact. EXP-060's pairwise fact ("the true frame
+  outscores the emitted candidate") does not imply an argmax, and did not.
+- **Retained failures.** r23/r24 (V-304, rebound `targets`), r25 (V-305, base built from the
+  fitted pitch), r26 (interrupted, tool wait cap), r27 (V-306, `sweep` shadowed the committed
+  artifact). The third member of the scope-rebinding class triggered the standing instrument
+  `tests/test_scope_contract.py`, which parses `scripts/regime_ghost_audit.py` and whose self-tests
+  reproduce V-303/V-304/V-306.
+- **Next.** The lattice line's raster-only criteria are exhausted: reader confidence (EXP-039),
+  cross-board regression (EXP-038), per-client constant (EXP-037), emitted candidates (EXP-060)
+  and the objective argmax (EXP-071). The licensed next card is the model-side converged-fit
+  capacity ladder (EXP-053). A future registration card must state why its criterion's maximum
+  sits at the granted frame; a pairwise comparison or a proximity band is not that statement.

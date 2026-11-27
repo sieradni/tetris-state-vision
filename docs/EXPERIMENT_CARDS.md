@@ -6021,3 +6021,46 @@ was harmed by them.
   fails any nested `def` that shares a name with a value in the same function. No bound, step, tie
   rule, prediction, gate or acceptance term changes. The deciding run is r28, launched detached
   with a log under the same declared ceiling.
+
+### Result (r28): refused
+
+`runs/regime-ghost-r28-job.json` `passed`, exit `0`, `371.352` s wall, peak `569,733,120` B, head
+`303a997`, `git_dirty: false`, `28` items, one thread; report `runs/regime-ghost-r28.json`.
+r26 (interrupted), r27 (V-306), r23/r24 (V-304) and r25 (V-305) are retained; none is evidence.
+
+| | stage | recovered | control (swapped basis) |
+|---|---|---|---|
+| mean cell displacement | `0.329292` | `1.911356` | `1.216648` |
+| boards within `0.25` cells | `26` | `12` | - |
+| `20261030-v1` | `5.085774` | `4.202139` | - |
+| `20261035-v2` | `1.974197` | `2.231336` | - |
+
+Five of the six registered checks fail: the mean is `1.911356` not below `0.15`, both residual
+boards are far outside `0.50` (`v35` is *worse* than its stage frame), `15` boards worsened by
+more than `0.25`, and the admitted read with the recovered frame in the granted role leaves `2`
+errors / `27` exact (both false negatives on `-v1`). Only the control check passes, and it passes
+in the wrong direction: the swapped-basis sweep's mean (`1.216648`) is *closer* to the granted
+lattice than the own-basis sweep's (`1.911356`).
+
+The registered prediction missed on six of seven terms (mean, `v35`, `v1`, read errors, read
+exact, bare). The bare read at the recovered frame is `189` errors (`90` FP / `99` FN) against the
+strict frame's `7` and the granted frame's `16` - the sweep's frames are not near the granted ones.
+
+**The measured cause, and why the arm was refused rather than re-tuned.** The objective's maximum
+is displaced from the granted basis, mostly vertically: mean `|dy|` is `1.704` cells against mean
+`|dx|` `0.539`, and the winning move is worth `0.082501` objective points on average (`0.499739`
+at most). The worst cases are boards whose stage frame was already right - `20261027-v1` sits at
+`0.054625` cells and is moved to `5.234016`, `20261037-v1` at `0.083333` to `5.142038`, for score
+gains of `0.0541` and `0.4997`. Only `3` of `28` winners sit on the coarse grid boundary, so this
+is not a search-extent artefact: the argmax is interior and systematically displaced. The
+inference the card drew from EXP-060 was invalid - "the true frame outscores the emitted
+candidate" is a pairwise comparison, not an argmax statement, and on `-v35` the dense argmax lands
+`2.231336` cells out while the true frame would have scored `1.393477` against the emitted
+`1.388407`.
+
+All prior gates reproduce unchanged: r4 `3`/`26`, EXP-068 `1`/`27` (`accepted`), EXP-069
+`0`/`28` (`accepted`), the EXP-070 stratum split `11` boards / `194` locked / `0` errors and `17`
+/ `115` / `0` (`accepted`), aggregate `0` / `28/28` / `2,986`, plus the r11/r14/ghost controls.
+No bound, step, tie rule or gate is changed by this result; the arm is refused at its registered
+criteria and the lattice line's raster-only criteria are closed (narrative
+`docs/EXP071_RECOVERED_FRAME.md`).
