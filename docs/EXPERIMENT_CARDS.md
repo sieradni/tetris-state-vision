@@ -6322,3 +6322,71 @@ criteria and the lattice line's raster-only criteria are closed (narrative
   measured, and the bound is arithmetic rather than narrative (the granted-lattice oracle's
   `0.898894` F1 is about `6.3%` per-cell error against a `0.026%` release gate). No re-tuning here:
   no second aggregation rule, no checkpoint subset and no threshold search on this read.
+
+## EXP-074 - the wall receipt: the pointwise read-out ceiling at the granted lattice
+
+- Mechanism. No new model and no training: a measurement over weights that already exist. Every
+  read-out rule the record has tried - threshold, threshold shift, per-client constant, per-board
+  refinement, structured decoding, coverage, width, capacity head, checkpoint aggregation - is a
+  pointwise function of one checkpoint's per-cell logits (or of a selection among them). A ceiling
+  for all of them exists and has never been measured: the set of cells that **every** committed
+  checkpoint of the lever arm misclassifies when the target lattice is granted. No pointwise rule
+  over these weights can classify those cells correctly, whatever threshold, shift, subset or
+  aggregation it uses. The arm is that union, measured once.
+- Information. None is added: the same eight committed checkpoints, the same `15` held-out boards,
+  the same labels, the same read path, with the target lattice granted as an instrument ceiling
+  (never as a product claim).
+- Generalization. The ceiling is stated on the held-out client split and nowhere else. It is a
+  bound on read-out rules at perfect geometry; it cannot be mistaken for an accuracy claim, and it
+  says nothing about what a different corpus, head or budget could do.
+- Population: the same `15` held-out boards (`reader_trial_read.heldout_population`) across the
+  three admitted development clients, `5` each, `3,000` known cells.
+- Admission: `4,096` MiB; `--work-items 1` for the gate job, `18` for the read job; `--threads 1`;
+  wall caps `900` s (gate) and `1,200` s (read). Two bounded receipts, per V-307.
+- Gates. (i) The ghost audit must equal `runs/regime-ghost-r28.json` block for block except
+  `elapsed_seconds`: r4 `3`/`26`, EXP-068 accepted with the mirrored arm at `2`/`27`, EXP-069
+  combined `0`/`28`, EXP-070 strata `11`/`194`/`0` and `17`/`115`/`0` with aggregate `0`/`28`/
+  `2,986`, EXP-071 refused at `1.911356`. (ii) EXP-072's ladder: each of the eight stage-lattice
+  rows in `runs/exp073-logits-240.npz` must equal `runs/exp072-ladder.json` for the lever arm to
+  `1e-6`, and the ladder decision must still read `0.756720` at step `1,024` with `+0.019083`
+  against the control's `0.737637`. (iii) EXP-073's ensemble: `runs/exp073-ensemble.json` must still
+  read `0.703611` (control) and `0.766714` (lever, `+0.009994`) with both refusals recorded.
+  (iv) The step-`1,024` granted-lattice read must reproduce EXP-045's committed `0.797222` to
+  `1e-6` - the source-identity check for this instrument. (v) Every read scores `15` boards, `3`
+  clients and `3,000` cells.
+- Kill: the wall is **refused** (not declared) if the union's per-cell error is at or below the
+  exactness requirement, `0.000870657` (EXP-049's measured `95%` support crossing), or if the union
+  implies an F1 at or above `0.862637`, because then some pointwise rule over these committed
+  weights could reach the gate and the wall would be false. The wall is **accepted** otherwise, and
+  in that case the number that must hold is stated as arithmetic: the union error divided by
+  `0.000870657` is the factor by which every pointwise read-out rule is short.
+- Cheapest instrument. One granted-lattice pass over the eight committed checkpoints (`8 x 15`
+  board reads); the stage-lattice logits are already committed by EXP-073 and are reused by digest.
+- Cost: `<= 2,100` s across two jobs (`900` gate + `1,200` read), `4,096` MiB, `18` work items,
+  `1` thread, `8` model loads and `120` board reads.
+- Disk: `<= 8` MiB: one report, one gate block, one logit cache (`8 x 15 x 200` floats) and the
+  receipts; no weights written, no snapshots added.
+- Prediction, registered before the run. The eight checkpoints disagree cell by cell, so their
+  intersection of errors is much smaller than any single error rate but far above the requirement.
+  Predicted: granted-lattice per-checkpoint F1 `0.74`-`0.80` (step `1,024` exactly `0.797222` by
+  the source-identity gate), union per-cell error `1.0%`-`2.5%` (point `1.8%`, i.e. `30`-`75` cells
+  of `3,000` wrong in every checkpoint), which is `11`-`29x` the `0.000870657` requirement (point
+  `21x`); the union above the requirement on at least `14` of `15` boards and in `3` of `3`
+  clients; the stage-lattice union (reused logits) `3%`-`6%`, larger than the granted one; and the
+  implied `(1-e)^200` exact-board probability at the union error below `10%` (point `2.6%`). The
+  wall is predicted **accepted**, with the pointwise factor at or above `11x`.
+- Separability. Per checkpoint: granted F1, per-cell error, exact boards, per-client and per-board
+  rows. Per union: the cell count, the per-cell error, its ratio to `0.000870657` and to
+  `0.000244949`, the implied exact probability, and the same columns per board and per client.
+  Nothing else enters the decision.
+- Receipts. `runs/exp074-gates-job.json`, `runs/exp074-read-job.json`; report
+  `runs/exp074-ceiling.json`, logits `runs/exp074-granted-logits.npz`; narrative
+  `docs/EXP074_WALL_RECEIPT.md`.
+- Why this card now. The section 5 protocol needs four things and the record now has all four:
+  two independent mechanisms measured and refused (capacity: EXP-041/042/046/072; structure and
+  geometry: EXP-029-039, EXP-054/055/071), a cheapest decisive instrument already run and refused
+  (EXP-073), and a cause stated as a bound. What was missing is the bound itself in the currency
+  that decides it: `0.000870657` per-cell error for a `95%` exact board under the support rule
+  (EXP-049), against a best measured read of `0.54%`. This card measures the pointwise ceiling that
+  makes the arithmetic binding for every rule the record has tried, which is exactly what section
+  5.3 requires and what EXP-073 could not supply. Nothing here re-tunes a refused arm.
