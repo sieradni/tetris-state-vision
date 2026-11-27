@@ -98,3 +98,9 @@ exist and this rule is unrun - by design, the rule precedes the number.
 No change to the shipping gate, no product claim, no threshold tuning after seeing a number, no
 per-board abstention, no exclusion of active cells from the denominator, and no second scoring
 population. If the rule is later amended, the amendment is a new file with the old one kept.
+
+## Execution note (2026-11-27, appended after the fact)
+
+This rule was executed as written, without amendment: `scripts/percell95_read.py` scores both arms,
+and the results are in [PERCELL95_RESULT.md](PERCELL95_RESULT.md) - arm A `0.856333`, arm B `0.882667`,
+both below `0.950000`, exact boards `0` / `15` for each. The rule text above is unchanged.
