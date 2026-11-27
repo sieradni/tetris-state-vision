@@ -172,7 +172,7 @@ def parse_report(rows, cases, run):
                                                            committed_tokens[token_known]))
         hold_exact = bool(hold_known and predicted_hold == committed_hold)
         board_exact = fp == 0 and fn == 0
-        boards.append({"case": row["name"], "client": case.record["client"],
+        boards.append({"case": row["name"], "client": case.record.get("client") or row.get("client", ""),
                        "board_exact": board_exact, "board_scored": True, "false_positive": fp, "false_negative": fn,
                        "queue_scored": queue_scored, "queue_known_tokens": int(token_known.sum()),
                        "queue_exact": queue_exact, "queue_predicted": predicted_tokens.tolist(),
@@ -227,7 +227,7 @@ def main(argv=None):
             median = {key: statistics.median(run[key] for run in runs) for key in samples}
             for key in samples:
                 samples[key].extend(run[key] for run in runs)
-            per_board.append({"case": row["name"], "client": case.record["client"],
+            per_board.append({"case": row["name"], "client": case.record.get("client") or row.get("client", ""),
                               "median": median,
                               "best": min(run["total_s"] for run in runs),
                               "worst": max(run["total_s"] for run in runs)})
@@ -276,7 +276,7 @@ def main(argv=None):
             for name, block in (("a", block_a), ("b", block_b)):
                 for key in totals[name]:
                     totals[name][key] += block[key]
-            boards.append({"case": row["name"], "client": case.record["client"],
+            boards.append({"case": row["name"], "client": case.record.get("client") or row.get("client", ""),
                            "known_cells": int(known.sum()),
                            "occupied_truth": int((truth & known).sum()),
                            "arm_a": block_a, "arm_a_accuracy": round(accuracy(block_a), 6),

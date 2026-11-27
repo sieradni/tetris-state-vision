@@ -11,7 +11,19 @@
    "committed_at": "2026-11-27T02:33:11-08:00",
    "section": "7",
    "subject": "28-board certified population"
-  }
+  },
+  "appended_scope_notes": [
+   {
+    "commit": "3f63490",
+    "section": "7",
+    "subject": "certified population unscored (superseded by section 8)"
+   },
+   {
+    "commit": "PENDING",
+    "section": "8",
+    "subject": "certified scenes replayed from committed recipes"
+   }
+  ]
  },
  "ordering": {
   "rule_recorded_before_results": true,
@@ -3482,41 +3494,37 @@
    }
   },
   "certified": {
-   "label": "EXP-068/069 fixed anchored population (28 boards / 2,986 cells, 12 ancestry groups)",
-   "status": "unscored",
+   "label": "EXP-068/069 fixed anchored population (28 non-empty boards / 2,986 cells)",
+   "status": "scored",
    "label_source": "runs/m3-occscale-registration-r2/result.json (36 cases, 2,986 known cells)",
    "components": {
     "board": {
-     "exact": null,
-     "scored": 0,
-     "not_scored": null,
-     "rate": null,
-     "gap_to_0.95": null,
-     "reason": "no committed scene for the registered cases"
+     "exact_boards": 0,
+     "scored_boards": 28,
+     "not_scored": 0,
+     "rate": 0.0,
+     "gap_to_0.95_boards": 27
     },
     "queue": {
-     "exact": null,
-     "scored": 0,
-     "not_scored": null,
-     "rate": null,
-     "gap_to_0.95": null,
-     "reason": "no committed scene for the registered cases"
+     "exact_boards": 0,
+     "scored_boards": 25,
+     "not_scored": 3,
+     "rate": 0.0,
+     "gap_to_0.95_boards": 24
     },
     "hold": {
-     "exact": null,
-     "scored": 0,
-     "not_scored": null,
-     "rate": null,
-     "gap_to_0.95": null,
-     "reason": "no committed scene for the registered cases"
+     "exact_boards": 1,
+     "scored_boards": 25,
+     "not_scored": 3,
+     "rate": 0.04,
+     "gap_to_0.95_boards": 23
     },
     "all_three": {
-     "exact": null,
-     "scored": 0,
-     "not_scored": null,
-     "rate": null,
-     "gap_to_0.95": null,
-     "reason": "no committed scene for the registered cases"
+     "exact_boards": 0,
+     "scored_boards": 22,
+     "not_scored": 6,
+     "rate": 0.0,
+     "gap_to_0.95_boards": 21
     }
    },
    "missing_artifact": {
@@ -3575,7 +3583,24 @@
      "derivation": "the sample_id token (training-20261026) names the ancestry seed, and the group index is an integer inside the block space; no committed manifest maps token->group_index/view/space",
      "result": "candidates exhausted within this pass; a 4,096/9,216-group brute force was not run"
     }
-   ]
+   ],
+   "replay": {
+    "source_run": "runs/m3-occscale-lever-r1",
+    "ledger": "runs/m3-occscale-lever-r1/training-probe.jsonl",
+    "widening": "probe_population.training_extension_specs(base_seed, 3, 12)",
+    "reconstruction": "m2_curriculum.replay_case",
+    "identity_check": "every replayed recipe equals its stored recipe or the run aborts",
+    "registration_pin": "runs/m3-occscale-registration-r2/result.json (occupied/known, verification only)",
+    "command": "OMP_NUM_THREADS=1 .venv/Scripts/python.exe scripts/fullparse_certified.py --output runs/fullparse/certified.json"
+   },
+   "population": {
+    "label": "EXP-068/069 fixed anchored population (replayed scenes)",
+    "boards": 28,
+    "clients": [
+     ""
+    ],
+    "cells": 187
+   }
   }
  }
 }
