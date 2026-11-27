@@ -92,7 +92,7 @@ def solve(margin, floor=-1e18):
                     if a != b:
                         for index, value in enumerate(filled):
                             if abs(value) == b:
-                                filled[index] = 0
+                                filled[index] = a if grounded else -a
                     for index, value in enumerate(filled):
                         if abs(value) == a:
                             filled[index] = a if grounded else -a
