@@ -1,0 +1,253 @@
+{
+  "instrument": "exp087-union-width",
+  "card": "EXP-087",
+  "card_commit": null,
+  "seed": 20261026,
+  "space": "v4b",
+  "declared": {
+    "fit_groups": 64,
+    "census_groups": 200,
+    "union_floor": 332,
+    "arms": {
+      "A30N": [
+        "base",
+        64
+      ],
+      "A158N": [
+        "rich",
+        64
+      ],
+      "A188N": [
+        "union",
+        64
+      ],
+      "A30W": [
+        "base",
+        256
+      ]
+    }
+  },
+  "fit": {
+    "boards": 192,
+    "cells": 38400,
+    "prevalence": 0.146823,
+    "widths": {
+      "base": 30,
+      "rich": 158,
+      "union": 188
+    }
+  },
+  "control": {
+    "exact": {
+      "A30N": 312,
+      "A158N": 301
+    },
+    "expected": {
+      "A30N": 312,
+      "A158N": 301
+    },
+    "passed": {
+      "A30N": true,
+      "A158N": true
+    }
+  },
+  "primary": {
+    "boards": 15,
+    "arms": {
+      "A30N": {
+        "cells": 3000,
+        "counts": {
+          "true_positive": 579,
+          "false_positive": 14,
+          "false_negative": 1,
+          "true_negative": 2406,
+          "known_cells": 3000
+        },
+        "error": 0.005,
+        "f1_at_zero": 0.987212,
+        "exact_boards": 10,
+        "boards": 15,
+        "exact_rate": 0.666667
+      },
+      "A158N": {
+        "cells": 3000,
+        "counts": {
+          "true_positive": 570,
+          "false_positive": 4,
+          "false_negative": 10,
+          "true_negative": 2416,
+          "known_cells": 3000
+        },
+        "error": 0.004667,
+        "f1_at_zero": 0.987868,
+        "exact_boards": 10,
+        "boards": 15,
+        "exact_rate": 0.666667
+      },
+      "A188N": {
+        "cells": 3000,
+        "counts": {
+          "true_positive": 563,
+          "false_positive": 1,
+          "false_negative": 17,
+          "true_negative": 2419,
+          "known_cells": 3000
+        },
+        "error": 0.006,
+        "f1_at_zero": 0.984266,
+        "exact_boards": 11,
+        "boards": 15,
+        "exact_rate": 0.733333
+      },
+      "A30W": {
+        "cells": 3000,
+        "counts": {
+          "true_positive": 580,
+          "false_positive": 5,
+          "false_negative": 0,
+          "true_negative": 2415,
+          "known_cells": 3000
+        },
+        "error": 0.001667,
+        "f1_at_zero": 0.995708,
+        "exact_boards": 13,
+        "boards": 15,
+        "exact_rate": 0.866667
+      }
+    },
+    "by_client": {
+      "mobile_dark_v4": {
+        "boards": 5,
+        "exact": {
+          "A30N": 4,
+          "A158N": 2,
+          "A188N": 2,
+          "A30W": 5
+        }
+      },
+      "mobile_light_v4": {
+        "boards": 5,
+        "exact": {
+          "A30N": 5,
+          "A158N": 5,
+          "A188N": 5,
+          "A30W": 5
+        }
+      },
+      "console_tv_v4": {
+        "boards": 5,
+        "exact": {
+          "A30N": 1,
+          "A158N": 3,
+          "A188N": 4,
+          "A30W": 3
+        }
+      }
+    }
+  },
+  "census": {
+    "boards": 446,
+    "arms": {
+      "A30N": {
+        "cells": 89200,
+        "counts": {
+          "true_positive": 18534,
+          "false_positive": 380,
+          "false_negative": 16,
+          "true_negative": 70270,
+          "known_cells": 89200
+        },
+        "error": 0.004439,
+        "f1_at_zero": 0.98943,
+        "exact_boards": 312,
+        "boards": 446,
+        "exact_rate": 0.699552
+      },
+      "A158N": {
+        "cells": 89200,
+        "counts": {
+          "true_positive": 18323,
+          "false_positive": 116,
+          "false_negative": 227,
+          "true_negative": 70534,
+          "known_cells": 89200
+        },
+        "error": 0.003845,
+        "f1_at_zero": 0.990727,
+        "exact_boards": 301,
+        "boards": 446,
+        "exact_rate": 0.674888
+      },
+      "A188N": {
+        "cells": 89200,
+        "counts": {
+          "true_positive": 17996,
+          "false_positive": 122,
+          "false_negative": 554,
+          "true_negative": 70528,
+          "known_cells": 89200
+        },
+        "error": 0.007578,
+        "f1_at_zero": 0.981564,
+        "exact_boards": 273,
+        "boards": 446,
+        "exact_rate": 0.612108
+      },
+      "A30W": {
+        "cells": 89200,
+        "counts": {
+          "true_positive": 18549,
+          "false_positive": 322,
+          "false_negative": 1,
+          "true_negative": 70328,
+          "known_cells": 89200
+        },
+        "error": 0.003621,
+        "f1_at_zero": 0.991368,
+        "exact_boards": 334,
+        "boards": 446,
+        "exact_rate": 0.748879
+      }
+    },
+    "by_client": {
+      "mobile_dark_v4": {
+        "boards": 150,
+        "exact": {
+          "A30N": 100,
+          "A158N": 44,
+          "A188N": 21,
+          "A30W": 117
+        }
+      },
+      "mobile_light_v4": {
+        "boards": 150,
+        "exact": {
+          "A30N": 149,
+          "A158N": 150,
+          "A188N": 149,
+          "A30W": 148
+        }
+      },
+      "console_tv_v4": {
+        "boards": 146,
+        "exact": {
+          "A30N": 63,
+          "A158N": 107,
+          "A188N": 103,
+          "A30W": 69
+        }
+      }
+    }
+  },
+  "decision": {
+    "verdict": "width-expands",
+    "census_exact": {
+      "A30N": 312,
+      "A158N": 301,
+      "A188N": 273,
+      "A30W": 334
+    }
+  },
+  "elapsed_seconds": 405.541,
+  "status": "scored"
+}

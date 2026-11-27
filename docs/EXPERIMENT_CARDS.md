@@ -7120,3 +7120,49 @@ changing the estimator alone, so is the next term the read-out's **width** rathe
   `A30W` at `315`-`325`. The declared reason: the per-client inversion is too clean to be noise and a
   `64`-unit net over `188` inputs is not obviously under-parameterised for `38,400` fit cells, so the
   union should win and the width should not. This card is where that belief is falsifiable.
+
+- **Result (`runs/exp087/report-r1.json`): `width-expands`, both controls reproduced.** `A30W` (`256`
+  units) reads `334` of `446` exactly at `0.003621` and `13` of `15` deciding boards at `0.001667`;
+  `A188N` reads `273`, below both of its parts, so the union at the same width dilutes rather than adds.
+  Report [EXP087_UNION_WIDTH.md](EXP087_UNION_WIDTH.md).
+
+## EXP-088 - the capacity ladder: is the read saturating, or still capacity-limited?
+
+*Entered 2026-11-27 after EXP-087's declared pass (`width-expands`), before any EXP-088 receipt exists.
+One point on the width axis is not a curve, and the next card's choice depends on where the curve turns.*
+
+- Question: the committed thirty statistics read `34` of `446` under logistic regression, `312` under a
+  `64`-unit net and `334` under a `256`-unit net, with the deciding set's error falling `0.005` ->
+  `0.001667` over the last step. Does the ladder keep paying at `512` and `1024` units on the same
+  `38,400` fit cells, or has the read saturated at a width the fit population can support?
+- Population: EXP-083/086/087's, unchanged - fit `192` training boards (`38,400` cells), score the `15`
+  deciding boards and the `446`-board census, same seed, same granted lattice, same statistic (`A30`).
+- Admission: EXP-087's receipt is `scored` and its two points reproduce in this pass as controls; no new
+  features, no new population, no new pixels, no new losses.
+- Mechanism: `A30` through `4` nets of width `64`, `256`, `512`, `1024` (`30 -> W -> 1`, GELU,
+  `2,000` full-batch Adam steps, lr `1e-3`, seed `20261026`). The only varied quantity is `W`.
+- Information: none added at any width; this is a parameter-count axis alone, and every width is fitted
+  on the same `38,400` cells, so wider nets can only win by expressing more of what those thirty values
+  already contain.
+- Generalization: held-out clients only; the width is chosen by the declared rule, never by the census.
+- Decision rule, pre-registered on the census exact count (`446`), with both controls green:
+  - **`ladder-continues`** if `width 1024` is at least `20` boards above `width 512`;
+  - **`capacity-saturates`** if that step is under `20` boards - the read is then limited by the fit
+    population or the statistic, not by the estimator's width;
+  - **`control-diverges`** if width `64` is not `312` or width `256` is not `334`, in which case nothing
+    is published.
+  Reported beside them: every width's per-cell error, F1 and per-client exact counts; the step from
+  `256` to `512`; and the deciding-set exact count at each width.
+- Kill: the two reproductions, numeric (`312` at width `64`, `334` at width `256` of `446`). No threshold,
+  seed, width, step count or population may change after the first number.
+- Cheapest instrument: one pass, four fits of the same features; the two control points are already
+  declared and the features are procedural.
+- Cost: four fits (`~400` s), one census read (`~150` s). Envelope `--memory-mib 3072
+  --wall-seconds 2400 --work-items 900`, one thread, CPU.
+- Disk: `<= 0.05` GiB - one JSON, no weights retained.
+- Expected outcome, written before the run: **`capacity-saturates`**, width `512` at `336`-`348` and
+  width `1024` at `338`-`356`. The declared reason: `38,400` fit cells is the same order as a
+  `1024`-unit net's parameter count, and the remaining errors look like boundary and anti-aliasing
+  events rather than unresolved interactions. Both of this pass's two predecessors were falsified in the
+  direction of *more* capacity helping, so this expectation is written against that recent evidence
+  rather than with it.
