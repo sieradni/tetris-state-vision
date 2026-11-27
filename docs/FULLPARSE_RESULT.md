@@ -116,7 +116,7 @@ zero-noise boards reproduced, `13/13` corruptions repaired) and still reads **`0
 `0.885000` per-cell, with queue `0/12` (3 unscored), hold `0/15` and all-three `0/12`.
 
 The `28`-board certified population is **not** decodable under that constraint: its truth boards are
-sparse probes (0-53 occupied cells), `27` of `28` place material above empty cells (`314` floating
+sparse probes (1-53 occupied cells), `27` of `28` place material above empty cells (`314` floating
 cells), and the pre-registered gates therefore report `truth_supported 1/28` and
 `zero_noise_truth_reproduced 1/28` - `status: void`, `verdict: instrument-failure`, no certified decode
 rate. What the same run measures on certified is the component-head half, which reproduces the

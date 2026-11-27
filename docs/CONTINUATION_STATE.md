@@ -18,7 +18,7 @@ whose occupied components all reach row 0 (holes allowed, no column prefix): exa
   margins rather than simulated ones (`docs/EXP082_EXACT_DECODE.md`).
 - **Certified.** The same arm on the `28` replayed scenes is an **instrument failure, not a result**:
   `27` of `28` truth boards place material above empty cells (`314` floating cells; these are probe
-  boards of `0`-`53` occupied cells), so `truth_supported 1/28` and `zero_noise 1/28` - `status: void`,
+  boards of `1`-`53` occupied cells), so `truth_supported 1/28` and `zero_noise 1/28` - `status: void`,
   `verdict: instrument-failure`. The component-head half is measured there and reproduces the carried-over
   certified read exactly: queue `0/25` (`3` not scored), hold `1/25`, all-three `0/22` (`6` not scored),
   board `0/28` (`0.0` crossing, carried over). Queue and hold are head reads, never decoder outputs.

@@ -66,7 +66,7 @@ The `28` boards are the same replayed scenes behind the certified read
 
 `failed_gates: ["truth_supported", "zero_noise_truth_reproduced"]`, `status: void`,
 `verdict: instrument-failure`. The cause is the population, not the solver: these certified scenes are
-probe boards with `0`-`53` occupied cells, and `27` of them place material above empty cells, so no
+probe boards with `1`-`53` occupied cells, and `27` of them place material above empty cells, so no
 sample of the corpus's play invariant exists to decode against. A constraint decode of these boards is
 undefined; the arm reports the failure instead of a number.
 
