@@ -80,3 +80,31 @@ exactness and per-cell accuracy are far apart, and the queue/hold half is at a f
 `runs/` is gitignored by design; the committed artifact `docs/fullparse-read-r1.json` carries the
 component table, the per-board rows, the receipt path and sha256, and the report sha256, so every
 number traces to that command.
+
+## The 28-board certified population: unscored, not estimated
+
+Scope note appended at `3f63490` (`2026-11-27T02:33:11-08:00`), before this block was written; the
+rule of `6a71115` is unchanged.
+
+| component | exact | scored | not scored | rate | gap to `0.950000` |
+|---|---|---|---|---|---|
+| exact `10x20` locked board | `unscored` | `0` | `28` | `null` | `null` |
+| visible queue tokens | `unscored` | `0` | `28` | `null` | `null` |
+| hold slot | `unscored` | `0` | `28` | `null` | `null` |
+| all three exact | `unscored` | `0` | `28` | `null` | `null` |
+
+**Missing artifact, named:** `runs/m3-occscale-registration-r2/result.json` carries `36` cases with
+`sample_id`, string `group_id`, `split: training`, and per-cell `mapping`/`known`/`occupied`/`offsets`
+and logits - but no pixels and no `state.queue`/`state.hold`. The queue and hold comparisons must be
+against `component_tensors` on the state, and `m2_stream_v4.sample_case_v4` takes an integer
+`group_index` that the registration did not store alongside the cases, so the scenes cannot be
+reconstructed from this workspace. To produce the block: a committed case list for those `36`
+`sample_id`s carrying `group_index`, `view`, `split`, `space` and base seed per case (or the prepared
+pixels plus states), then the same instrument with `--population certified`.
+
+## Held-out numbers reproduce unchanged
+
+Re-run at clean head `3f63490` (`runs/fullparse-job-r6.json`, `passed`, exit `0`, `12.6 s`) produced
+`runs/fullparse/read-r6.json` with `sha256 ae42ef2087cdd01f...`, **byte-identical** to the receipted
+`runs/fullparse/read-r4.json`. Same command, same numbers: `0/15` board, `0/12` queue, `0/15` hold,
+`0/12` all three. No threshold moved across this edit.

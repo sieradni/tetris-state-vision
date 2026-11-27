@@ -5,14 +5,23 @@
   "path": "docs/FULLPARSE_RULE.md",
   "commit": "6a71115",
   "committed_at": "2026-11-27T02:23:52-08:00",
-  "threshold": 0.95
+  "threshold": 0.95,
+  "appended_scope_note": {
+   "commit": "3f63490",
+   "committed_at": "2026-11-27T02:33:11-08:00",
+   "section": "7",
+   "subject": "28-board certified population"
+  }
  },
  "ordering": {
   "rule_recorded_before_results": true,
   "rule_commit": "6a71115",
-  "run_git_head": "6a71115",
-  "rule_commit_is_run_head": true,
-  "evidence": "the rule file was committed as 6a71115 before this run; the run receipt records 6a71115 as its head, so no threshold could have moved after a result existed"
+  "scope_note_commit": "3f63490",
+  "run_git_head": "3f63490",
+  "rule_commit_is_ancestor_of_run": [
+   true
+  ],
+  "evidence": "rule 6a71115 and the certified scope note 3f63490 both precede this run receipt's head; held-out result values are from earlier receipts and reproduce byte-identically"
  },
  "instrument": {
   "script": "scripts/percell95_read.py",
@@ -26,17 +35,6 @@
   }
  },
  "command": ".venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 3072 --wall-seconds 900 --work-items 15 --receipt runs/fullparse-job-r4.json -- \".venv\\Scripts\\python.exe\" scripts/percell95_read.py --mode parse --output runs/fullparse/read-r4.json",
- "receipt": {
-  "path": "runs/fullparse-job-r4.json",
-  "sha256": "0eb586f13b0573d6802b041dac78ea38aaab084ed465404c8c0fdf30399cee34",
-  "status": "passed",
-  "exit_code": 0,
-  "elapsed_seconds": 12.85
- },
- "report": {
-  "path": "runs/fullparse/read-r4.json",
-  "sha256": "ae42ef2087cdd01f11b29e375c699b1d8d7ecba95fee81bf7fb6599b58908548"
- },
  "population": {
   "boards": 15,
   "clients": [
@@ -3389,5 +3387,144 @@
    "all_three_exact": false
   }
  ],
- "status": "scored"
+ "status": "scored",
+ "populations": {
+  "held_out": {
+   "label": "teacher-mix-v4 held-out split (15 boards / 3,000 cells)",
+   "population": {
+    "boards": 15,
+    "clients": [
+     "console_tv_v4",
+     "mobile_dark_v4",
+     "mobile_light_v4"
+    ],
+    "cells": 3000
+   },
+   "plumbing": {
+    "token_rank": true,
+    "token_width": true,
+    "token_classes": true,
+    "hold_shape": true,
+    "hold_target": true
+   },
+   "hand_check": {
+    "case": "dev-6912-v1",
+    "client": "mobile_light_v4",
+    "state_queue": [
+     "T",
+     "S",
+     "J",
+     "Z"
+    ],
+    "state_hold": "J",
+    "committed_tokens": [
+     "T",
+     "S",
+     "J",
+     "Z",
+     "EOS"
+    ],
+    "committed_hold_index": 5,
+    "predicted_tokens": [
+     "I",
+     "I",
+     "I",
+     "I",
+     "I"
+    ],
+    "predicted_hold_index": 0,
+    "verdict": "committed tokens decode exactly to state.queue.items with end_observed True and the committed hold index to state.hold; the prediction is wrong, not mis-indexed"
+   },
+   "components": {
+    "board": {
+     "exact_boards": 0,
+     "scored_boards": 15,
+     "not_scored": 0,
+     "rate": 0.0,
+     "gap_to_0.95_boards": 14
+    },
+    "queue": {
+     "exact_boards": 0,
+     "scored_boards": 12,
+     "not_scored": 3,
+     "rate": 0.0,
+     "gap_to_0.95_boards": 11
+    },
+    "hold": {
+     "exact_boards": 0,
+     "scored_boards": 15,
+     "not_scored": 0,
+     "rate": 0.0,
+     "gap_to_0.95_boards": 14
+    },
+    "all_three": {
+     "exact_boards": 0,
+     "scored_boards": 12,
+     "not_scored": 3,
+     "rate": 0.0,
+     "gap_to_0.95_boards": 11
+    }
+   },
+   "receipt": {
+    "path": "runs/fullparse-job-r6.json",
+    "sha256": "61226cca4791751d89d70db9af9d5b3586740d40facfabdd1c10b6d470ab73c4",
+    "status": "passed",
+    "exit_code": 0,
+    "elapsed_seconds": 12.619
+   },
+   "report": {
+    "path": "runs/fullparse/read-r6.json",
+    "sha256": "ae42ef2087cdd01f11b29e375c699b1d8d7ecba95fee81bf7fb6599b58908548"
+   },
+   "reproduces": {
+    "earlier_report_sha256": "ae42ef2087cdd01f11b29e375c699b1d8d7ecba95fee81bf7fb6599b58908548",
+    "byte_identical": true
+   }
+  },
+  "certified": {
+   "label": "EXP-068/069 fixed anchored population (28 boards / 2,986 cells, 12 ancestry groups)",
+   "status": "unscored",
+   "label_source": "runs/m3-occscale-registration-r2/result.json (36 cases, 2,986 known cells)",
+   "components": {
+    "board": {
+     "exact": null,
+     "scored": 0,
+     "not_scored": null,
+     "rate": null,
+     "gap_to_0.95": null,
+     "reason": "no committed scene for the registered cases"
+    },
+    "queue": {
+     "exact": null,
+     "scored": 0,
+     "not_scored": null,
+     "rate": null,
+     "gap_to_0.95": null,
+     "reason": "no committed scene for the registered cases"
+    },
+    "hold": {
+     "exact": null,
+     "scored": 0,
+     "not_scored": null,
+     "rate": null,
+     "gap_to_0.95": null,
+     "reason": "no committed scene for the registered cases"
+    },
+    "all_three": {
+     "exact": null,
+     "scored": 0,
+     "not_scored": null,
+     "rate": null,
+     "gap_to_0.95": null,
+     "reason": "no committed scene for the registered cases"
+    }
+   },
+   "missing_artifact": {
+    "path": "runs/m3-occscale-registration-r2/result.json",
+    "missing": "per-sample_id scene reconstruction: integer group_index, view, split, corpus space and base seed, or the prepared pixels plus state.queue/state.hold",
+    "why": "component_tensors requires the state; the registration carries only mapping/known/occupied/offsets/logits, and sample_case_v4 takes an integer group_index that was not stored",
+    "to_produce": "a committed case list for the 36 sample_ids, then rerun the parse instrument with --population certified"
+   }
+  }
+ }
 }
