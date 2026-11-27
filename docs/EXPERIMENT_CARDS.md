@@ -6751,3 +6751,64 @@ new card and names this one.
   move confidence and the operating point.
 - **Documents**: `docs/EXP078_CELL_EVIDENCE.md`, `docs/DIRECTION.md` addendum thirty-three, the
   continuation checkpoint, `runs/exp078-result.json`.
+
+## EXP-079 - the trunk-frozen discriminator: was EXP-078's loss capacity, or is the patch redundant?
+
+*Entered 2026-11-27 before any EXP-079 receipt exists. One arm, one control read; no new population,
+corpus, seed, lattice or threshold.*
+
+- Question: EXP-078's local-evidence read reached a granted-lattice ceiling of `0.709210` against the
+  `0.862637` bar, with the control at `0.837174`, at the same `1,024` steps that had to train the trunk
+  and the head together. Was the head under-trained - capacity or optimisation - or does the `5x5`
+  patch carry nothing the trunk does not already carry through the detail tap?
+- Hypothesis: hold the trunk fixed at EXP-078's own trained checkpoint and give the head-side
+  parameters the whole budget. If the loss was capacity, the same trunk plus an undivided head must
+  recover; if the patch is redundant, no amount of head capacity recovers it.
+- Population: EXP-045's `15` held-out boards, unchanged - development groups `6912..6918` x `3` views
+  under the `10`-px admission rule. No training board is a read board.
+- Admission: the committed `docs/corpus-v4b-audit.json` reports `corpus-valid`; a `2`-step profile at
+  the declared `2,048` MiB ceiling; one arm and one control read. The trunk is `runs/exp078-fit-r2` -
+  the same trunk the joint arm trained - loaded and frozen; the head-side parameters (`cell_evidence.*`,
+  `occupancy.*`) are restored to the model's own seeded initialization before the first step, so the
+  head learns from scratch and the trunk never moves. Same seed `20261026`, learning rate `.001`,
+  `1,024` steps, corpus `v4m`, native capture at `512`, trunk `240`, and both lattice conditions.
+- Mechanism: `--freeze-trunk 1`, refused without `--cell-evidence 1` and without
+  `--init-weights-from`, and refused beside `--freeze-backbone`. Every parameter outside the two
+  head-side prefixes gets `requires_grad = False`; the optimizer is built from the trainable
+  parameters only; the run refuses to publish if any frozen tensor moved or carries a gradient.
+- Information: none. Same pixels, same `5x5` grid at the same lattice, same `75 -> 240 -> 240`
+  projection and `480`-wide head. Only the set of movable parameters changes.
+- Generalization: scored on the held-out client split at both lattice conditions; the training mix is
+  never a read population.
+- Decision rule, pre-registered and deciding on ONE number - the fit's granted-lattice label-chosen
+  ceiling over the declared `41`-point sweep:
+  - **`budget-binding`** if that ceiling is at or above `0.862637`, the bar the joint arm missed by
+    `0.153427`;
+  - **`overlap-explains`** if it is below `0.837174`, the control checkpoint's own granted ceiling,
+    i.e. what the same pixels already give without the patch;
+  - **`budget-partial`** if it lies in `[0.837174, 0.862637)`: capacity was a real constraint and not
+    a sufficient one, and neither exclusive branch is selected.
+  The same-trunk anchor is reported beside it - EXP-078's joint fit on this exact trunk reached
+  `0.709210`, so the head-only delta against it is the direct capacity measurement - and `0.974763` is
+  reported as the pixel bound and never decides.
+- Kill: the branch rule above is the kill and it is numeric - `budget-binding` at or above `0.862637`,
+  `overlap-explains` below `0.837174`, `budget-partial` between them. A red gate, a control read that
+  does not reproduce `0.756720` / `0.797222`, or a frozen-trunk report naming one moved tensor voids
+  the branch and is published as `void`, never as a branch. No retuning of the rule, the seed, the
+  config or the architecture after the number exists; a re-run gets a new card and names this one.
+- Cheapest instrument: each read is `~46` s at the rate EXP-078 measured; the profile is `2` steps.
+  No new instrument beyond the aggregate that applies this rule.
+- Cost: profile `~70` s, fit wall `5,400` s (`1.5x` EXP-078's measured `2,619.0` s for the same
+  `1,024` steps), reads `46` s each, standing gate block `446` s, suite `375` s. Declared total
+  `6,400` s.
+- Disk: **`<= 1.5` GiB retained** - EXP-078's fit measured `465` MB at three snapshots, so one fit
+  directory, one profile, two read reports and the receipts fit well inside it.
+- Expected outcome, written before the run so the result can falsify it: **`overlap-explains`**,
+  granted ceiling in `0.720`-`0.835`, stage `0.0` read in `0.700`-`0.760`, zero exact boards. The
+  declared reason: the frozen trunk is EXP-078's, which spent `1,024` steps co-adapting to the patch,
+  so this arm starts from the most favourable trunk the path has ever had; if a fresh head on that
+  trunk still cannot reach what the no-patch trunk already gives, the patch supplies no information
+  the trunk lacks rather than too little training.
+- Confound, declared with the rule: the frozen trunk is the patch-trained trunk, not the control's,
+  so `0.837174` is a cross-trunk comparison while the `0.709210` same-trunk delta is the direct one.
+  Both are reported and the branch rule uses the pre-registered thresholds exactly as written.
