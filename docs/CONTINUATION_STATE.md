@@ -7384,9 +7384,10 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `367` oracle count, per-cell error above the committed `0.000871`. The declared bound
   `341 <= E <= 380` was missed by `18` boards.
 - **What needs the owner.** [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md): keep the stage
-  mandate (lever closes), authorize the census-construction control at `1,024` groups (`3,072`
-  boards / `614,200` cells / `1649.9` s) or `2,048` groups (`6,144` boards
-  / `1,228,600` cells / `3065.5` s), or add the frozen-read control that reproduces by
+  mandate (lever closes), authorize the census-construction control at `1,024` groups (board cap `3,072`,
+  `614,400` cells, `1650.48` s, ceiling `1800` s) or
+  `2,048` groups (board cap `6,144`,
+  `1,228,800` cells, `3066.06` s, ceiling `3300` s), or add the frozen-read control that reproduces by
   construction (`~187` s per run). No fit was launched.
 - **Retained failures.** `runs/exp103-score-r1-job.json` (`failed`, fit admission refused `307,000` against a card
   that had written `307,200`), `runs/exp103-suite-r1-job.json` (`failed`, stale citation), and four dirty smoke
@@ -7395,5 +7396,15 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   at `a079228` with `git_dirty: false`, receipt `runs/exp104-suite-r1-job.json` - the suite at the
   adjudication's own head, green on its first attempt because the adjudication and its generators are
   documents and gitignored scripts, so no tracked code moved past the EXP-103 receipt.
+
+- **The prices.** Every option in the [ruling request](RULING_REQUEST_STAGE_CONTROL.md) is one chain -
+  groups -> board cap (`3 x groups`) -> cells (`board cap x 200`) -> seconds (measured features, fit and
+  census) -> declared ceiling (`300` s multiples) -> cache (`158` features x `8` or `4` bytes). The first
+  version printed a declared board count beside the cell count of the population one board smaller (`3,072`
+  boards with `3,071 x 200` cells), the same drift class as the `307,200`-cell card figure; the correction
+  is `3,072 -> 614,400` and `6,144 -> 1,228,800`, priced at `1650.48`
+  s and `3066.06` s under ceilings `1800` s and `3300` s.
+  [scripts/exp103_pricing_audit.py](scripts/exp103_pricing_audit.py) recomputes it and
+  `tests/test_ruling_arithmetic.py` fails on any board/cell pair the lattice does not permit.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling.

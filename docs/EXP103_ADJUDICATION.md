@@ -91,3 +91,22 @@ every enlargement moves the stage arm. The
 [ruling request](RULING_REQUEST_STAGE_CONTROL.md) names three options with their board and cell counts, their
 evidence and their compute cost. No fit was launched in this pass; the `166` captures (`0/166` admissible) and
 the product-frame ruling are untouched.
+
+## 6. The prices, rebuilt as one chain
+
+The first version of the ruling request priced the *projected* population (`3 x groups - 1` boards) and printed the
+*declared cap* beside it, so each option read as a board count one larger than the cell count belonged to - the
+same failure class as the `307,200`-cell figure EXP-103's own admission caught, one board wide instead of two
+hundred cells wide. Every figure is now one derivable chain, recomputed from `exp103-adjudication.json` and the
+measured rates (`0.1161` s/board features, `0.3447` s/board fit, `234.9` s census):
+
+| groups | board cap | cells | seconds (features + fit + census) | declared ceiling | cache MiB (`float64` / `float32`) |
+|---|---|---|---|---|---|
+| `1,024` groups | `3,072` (cap) | `614,400` | `356.66` + `1058.92` + `234.9` = **`1650.48`** | `1800` | `740.6` / `370.3` |
+| `2,048` groups | `6,144` (cap) | `1,228,800` | `713.32` + `2117.84` + `234.9` = **`3066.06`** | `3300` | `1481.2` / `740.6` |
+
+The cap is `3 x groups` because the builder takes at most three views per group; the population it keeps is
+measured at run time and was `1,535` boards (`307,000` cells) for
+a `1,536`-board cap at `512` groups, one incomplete view dropped. Every price is computed
+on the cap, which is the larger number. `runs/_exp103_repair.py` raises if any row's `board cap x 200`
+disagrees with its cell count, and `tests/test_ruling_arithmetic.py` enforces the same relation inside the suite.

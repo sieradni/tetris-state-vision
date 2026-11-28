@@ -201,10 +201,10 @@ at `0.000968` against the committed decode's `0.003502`
 (`+83`), but the authorizing mandate required the stage control `34/446`, the card made that an
 admission, and the arm read `42`. The stage arm is the scored read, so it is read-dependent and
 no refit can satisfy that mandate - that finding stands. The next step is the owner's ruling on the control
-([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)): the census construction at `1,024`
-groups (`3,072` boards / `614,200` cells / `1649.9` s) or `2,048`
-groups (`6,144` boards / `1,228,600` cells / `3065.5` s), or the
-frozen-read control that reproduces by construction. No fit is admitted until then.
+([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)): the census construction at `1,024` groups (board cap `3,072`,
+`614,400` cells, `1650.48` s, ceiling `1800` s) or
+`2,048` groups (board cap `6,144`,
+`1,228,800` cells, `3066.06` s, ceiling `3300` s), or the frozen-read control that reproduces by construction. No fit is admitted until then.
 
 ## 3. The deciding measurement, and what it says
 

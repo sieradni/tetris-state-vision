@@ -3,66 +3,98 @@
 **Why this is a request and not an experiment.** EXP-103 was authorized on the condition that it reproduce the
 stage control `34/446`. It read `42`, and
 [the adjudication](EXP103_ADJUDICATION.md) shows why no refit can do better: the stage arm is the scored read
-counted at the stage lattice, so it is a property of the reader, and every committed `34` since EXP-083 was the
-same `192`-board read counted again. The enlarged fit measured `398` of `444` at
-`0.000968` (`+83` against the committed decode's `315` at
-`0.003502`) but under a control chosen after that number was known, so the record holds it
-as `read103b-unadmitted`. Only the owner can say which control authorizes the next enlargement.
+counted at the stage lattice, so it is a property of the reader, and every committed `34`
+since EXP-083 was the same `192`-board read counted again. The enlarged fit measured `398` of
+`444` at `0.000968` (`+83` against the committed decode's `315` at
+`0.003502`) but under a control chosen after that number was known, so the record holds it as
+`read103b-unadmitted`. Only the owner can say which control authorizes the next enlargement.
 
-Counting rule used for every option: `3` views per training group, `200` cells per board at the granted lattice,
-`158` features per cell, `float64`. Measured rates, from clean receipts only: features `0.1161` s/board
-(`runs/exp103b-probe-job.json`, `24` boards), fit `0.3447` s/board
-(`runs/exp103b-score-r1-job.json`, `1,535` boards), census construction and decode
-`234.9` s (EXP-103's own pass). EXP-103 dropped exactly one incomplete-lattice view of
-`1,536`; the option counts carry that one-drop rate forward and each option would re-derive its true count in
-its own admission before scoring.
+## How every price below is computed
+
+One chain, and every figure in this document is a stage of it:
+
+**groups -> board cap -> cells -> seconds -> declared ceiling -> cache footprint.**
+
+- **Board cap** = `3 x groups`: the fit builder takes at most three views per training group, so this is the most
+  it may build. It is a *declared cap*, never a population.
+- **Cells** = `board cap x 200`: `200` is the granted lattice's cell count (`channel.CELLS`).
+- **Seconds** = `board cap x 0.1161` (features) + `board cap x 0.3447` (fit) + `234.9` (census pass
+  and decode). All three rates are measured, and both per-board rates are published at the precision the price
+  uses, so the multiplication reproduces the printed seconds exactly.
+- **Declared ceiling** = the smallest `300`-second multiple at or above the total. It is a cap, and it is labelled
+  as one everywhere it appears.
+- **Cache** = `cells x 158 features x 8 bytes` (`float64`, the dtype the committed read cache uses) and
+  `cells x 158 x 4` for `float32`.
+
+Sources: features `0.1161` s/board (`runs/exp103b-probe-job.json`, `24` boards), fit `0.3447` s/board
+(`runs/exp103b-score-r1-job.json`, `1,535` boards), census `234.9` s
+(`runs/exp103-score-r2-job.json`).
+
+**Declared cap and measured population are different numbers and are never printed as one.** At `512` groups the
+cap was `1,536` boards (`307,200` cells) and the population
+actually kept was `1,535` boards (`307,000` cells): one view of
+the `1,536` had an incomplete granted lattice and was dropped, exactly as the committed builder drops such views.
+Applied to the two candidate sizes, the same drop projects `3,070` boards
+at `1,024` groups and `6,140` at `2,048`. Those projections are not prices:
+every second and every byte below is computed on the **cap**, the larger number, so a population that comes in
+under it cannot exceed the ceiling.
+
+| groups | board cap | cells | seconds (features + fit + census) | declared ceiling | cache MiB (`float64` / `float32`) |
+|---|---|---|---|---|---|
+| `1,024` groups | `3,072` (cap) | `614,400` | `356.66` + `1058.92` + `234.9` = **`1650.48`** | `1800` | `740.6` / `370.3` |
+| `2,048` groups | `6,144` (cap) | `1,228,800` | `713.32` + `2117.84` + `234.9` = **`3066.06`** | `3300` | `1481.2` / `740.6` |
+
+`runs/_exp103_repair.py` recomputes this table and raises if any row's `board cap x 200` disagrees with its
+cell count; `tests/test_ruling_arithmetic.py` enforces the same relation, and the rest of the chain, inside the
+suite.
 
 ## Option A - keep the stage control as the mandate, and enlarge anyway
 
-Not possible, and worth naming so it is not attempted: at `1,024` groups the fit population would be
-`3,072` boards (`614,200` cells) with a reader fitted there, and the stage arm would
-report whatever that reader makes of the stage lattice - some number other than `34`. **Cost: the experiment is
-unrunnable as specified**, so the cost is zero and the enlargement question stays closed.
+Not possible, and worth naming so it is not attempted: at `1,024` groups the enlarged reader would be fitted on at
+most `3,072` boards (`614,400` cells), and the stage arm would report whatever
+that reader makes of the stage lattice - some number other than `34`. **Cost: the experiment
+is unrunnable as specified**, so its cost is zero and the enlargement question stays closed.
 
-## Option B - authorize the protocol control (census construction) for read-changing arms
+## Option B - authorize the census-construction control for read-changing arms
 
 The control that cannot move: `446` census boards built, `444` reachable, `2` unsupported truths, asserted before
-any arm is scored. Evidence it is a real control: it is the same construction EXP-083 through EXP-102b used, it
-failed nothing in the enlarged pass, and it is the only admitted quantity in the record that does not depend on
-which reader is fitted. Its weakness, stated plainly: it does not test the read at all, so a read that is
-silently mis-wired would still pass it.
+any arm is scored. Evidence it is a real control: it is the construction EXP-083 through EXP-102b used, it failed
+nothing in the enlarged pass, and it is the only admitted quantity in the record that does not depend on which
+reader is fitted. Its weakness, stated plainly: it does not test the read at all, so a silently mis-wired read
+would still pass it.
 
-- **A.1 - `1,024` groups**: `3,072` declared boards / `614,200` cells; features
-  `356.5` s + fit `1058.5` s + census `234.9` s =
-  **`1649.9` s**, declared ceiling `1800` s, cache `740.4` MiB.
-  Tests whether the curve is still climbing past `8.0x` at `16x` the committed read's boards.
-- **A.2 - `2,048` groups**: `6,144` declared boards / `1,228,600` cells; features
-  `713.2` s + fit `2117.4` s + census `234.9` s =
-  **`3065.5` s**, declared ceiling `3300` s, cache `1481.0` MiB
-  (`740.5` MiB in `float32`). At `32x` it is the largest population the retained-bytes ceiling
-  allows without changing the feature dtype.
+- **B.1 - `1,024` groups** (`16x` the committed read's boards): board cap
+  `3,072`, cells `614,400`, seconds `356.66` +
+  `1058.92` + `234.9` = **`1650.48`**, declared ceiling
+  **`1800` s**, cache **`740.6` MiB** (`float64`) or
+  **`370.3` MiB** (`float32`). Asks whether the curve is still climbing past `8x`.
+- **B.2 - `2,048` groups** (`32x`): board cap `6,144`, cells
+  `1,228,800`, seconds `713.32` + `2117.84` + `234.9` =
+  **`3066.06`**, declared ceiling **`3300` s**, cache
+  **`1481.2` MiB** (`float64`) or **`740.6` MiB** (`float32`, which is what
+  keeps it inside the retained-bytes profile the committed caches are sized to).
 
 ## Option C - name a frozen-read control that reproduces by construction
 
 Refit the **committed** `192`-board read from `runs/exp094/cache/read.npz` inside every run and require its stage
-arm to read `34` and its thresholded granted arm to read `301` of `446` before the enlarged read is scored. This
-reproduces by construction (it is the same read those numbers came from), it exercises the census build, the
-stage lattice, the feature path and the counts pipeline, and it is independent of the treatment. It does not
-verify the enlarged reader's own wiring - nothing can, without a second fit - but it does make the protocol
-failure loud.
+arm to read `34` and its granted arm to read the committed `301` of `446` before the
+enlarged read is scored. This reproduces by construction, it exercises the census build, the stage lattice, the
+feature path and the counts pipeline, and it is independent of the treatment. It does not verify the enlarged
+reader's own wiring - nothing can without a second fit - but it makes the protocol failure loud instead of silent.
 
-- Cost: the committed read's refit is `70` s in EXP-102's own measurement, and one extra census stage pass is
-  `117.5` s, so the control adds roughly **`187` s**
-  to a run. It can be added to either size in Option B without changing their ceilings materially.
+- Cost: the committed read's refit is `70` s in EXP-102's own measurement and one extra census stage pass is
+  `117.5` s, so the control adds about **`187` s** to a run, on top of the option it
+  guards. It composes with either size in Option B.
 
 ## What each option costs the programme
 
-- **Option A** closes the enlargement lever by specification. The measured gain stands unadmitted, and the
-  per-cell gap (`0.000968` against `0.000871`) is left with no licensed lever.
-- **Option B** licenses one more enlargement at a declared size. The measured `+83` boards at
-  `512` groups is the prior; the question it answers is whether the per-cell error follows the board count down.
-- **Option C** is compatible with B and is the cheapest of the three in compute (a few hundred seconds on top of
-  a run). It converts the failure mode that voided EXP-103 into an automatic refusal.
+- **Option A** closes the enlargement lever by specification: the measured `+83` stands unadmitted
+  and the per-cell gap (`0.000968` against the required `0.000871`) has no licensed
+  lever left.
+- **Option B** licenses one more enlargement at a declared cap. The `512`-group measurement is the prior; the
+  question it answers is whether per-cell error follows the board count down.
+- **Option C** is the cheapest of the three and composes with B. It converts the failure mode that voided EXP-103
+  into an automatic refusal.
 
 No fit is launched under this request. The `166` captures (`0/166` admissible) and the product-frame ruling are
-untouched, and nothing in this document changes the ruling those two await.
+untouched, and nothing here changes the ruling those two await.

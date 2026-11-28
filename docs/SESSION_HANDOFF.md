@@ -172,9 +172,10 @@ Recommended sequence: **stop for the owner's ruling**
 `0.003502` (`+83`) but the record carries it as `read103b-unadmitted`: the
 mandate required the stage control `34/446`, it read `42`, and the replacement control was chosen
 after the number was known. The stage arm is read-dependent, so no enlargement can satisfy that mandate; the
-options are the census-construction control at `1,024` groups (`3,072` boards /
-`614,200` cells / `1649.9` s) or `2,048` groups (`6,144` boards /
-`1,228,600` cells / `3065.5` s), or the frozen-read control that reproduces by construction
+options are the census-construction control at `1,024` groups (board cap `3,072`,
+`614,400` cells, `1650.48` s, ceiling `1800` s) or
+`2,048` groups (board cap `6,144`,
+`1,228,800` cells, `3066.06` s, ceiling `3300` s), or the frozen-read control that reproduces by construction
 (`~187` s per run). No fit is admissible until that is answered, and the two owner decisions (the
 `166` captures at `0/166` admissible, and the product-frame ruling) are unchanged.
 

@@ -2023,8 +2023,8 @@ framing:
 **What this leaves is an owner decision, not an experiment.** Every enlargement refits the reader and therefore
 moves the stage arm, so no enlargement can satisfy the mandate as written. The
 [ruling request](RULING_REQUEST_STAGE_CONTROL.md) names three options: keep the stage mandate (the lever closes),
-authorize the census-construction control at `1,024` groups (`3,072` boards / `614,200`
-cells, `1649.9` s, ceiling `1800` s) or `2,048` groups (`6,144`
-boards / `1,228,600` cells, `3065.5` s, ceiling `3300` s), or add the
-frozen-read control that reproduces by construction (about `187` s per run). The `166` captures
+authorize the census-construction control at `1,024` groups (board cap `3,072`,
+`614,400` cells, `1650.48` s, ceiling `1800` s) or
+`2,048` groups (board cap `6,144`,
+`1,228,800` cells, `3066.06` s, ceiling `3300` s), or add the frozen-read control that reproduces by construction (about `187` s per run). The `166` captures
 (`0/166` admissible) and the product-frame ruling are untouched by all three.
