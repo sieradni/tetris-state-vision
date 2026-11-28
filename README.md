@@ -203,13 +203,13 @@ selector over a declared lattice alphabet read `34` of `446` at
 alphabets were not the limit - under a truth-chosen class they read
 `34`, `67`, `49`, `195` of `446`, up to
 `195` at the full `1536`-class population alphabet
-([docs/EXP096_GRID_FRAME.md](docs/EXP096_GRID_FRAME.md)). The confidence signal that object implied was
-then tested (EXP-097, `margin-partial`): the reader's own margin chose `55` of `446` at
-`1.977482` cells, `+21` over the stage and every board of it on the
-near population, because the eight declared candidates carry an exact lattice for only
-`1` of the `195` far boards
-([docs/EXP097_MARGIN_SELECT.md](docs/EXP097_MARGIN_SELECT.md)). The statistic ranks; reach is what the next
-card has to widen.
+([docs/EXP096_GRID_FRAME.md](docs/EXP096_GRID_FRAME.md)). The confidence signal that object implied was then tried over eight candidates (EXP-097, `55` of `446`)
+and then over every one of the alphabet's `64` rows: EXP-098 returns `margin-refused` at `55` of `446`,
+`+21` over the stage, because reading all `64` classes measures the set's own ceiling at
+**`69` of `446`** boards - the same `69` the eight rows reached - with
+`1` far board reachable
+([docs/EXP098_ALPHABET_MARGIN.md](docs/EXP098_ALPHABET_MARGIN.md)). The alphabet's coverage, not the decision
+rule, is the binding term at this size.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,

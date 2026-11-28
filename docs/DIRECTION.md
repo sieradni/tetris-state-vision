@@ -1818,3 +1818,34 @@ classes: `446 x 66` reads at the measured `0.09` s/read is about
 `2.6x`-`3.1x` the `0.0871%` support requirement; the certified granted-frame read is `0` of `2,986` cells;
 no product frame is admissible; and the `166` captures (`0/166` admissible) and the product-frame ruling
 remain the owner's.
+
+## Addendum forty-four (2026-11-28) - the whole alphabet is read, and reach is still the bound
+
+EXP-097's record priced this card itself: its eight candidates left `1` of `195` far boards with an exact
+option, while EXP-096's alphabet holds `64` rows containing those eight. EXP-098 read **every** class
+on every census board and chose by the same non-prediction statistic - the reader's mean `|logit|` over the
+known cells - so the question was no longer whether the alphabet is large but whether the signal can use it.
+
+It is **`margin-refused`**: `55` of `446` exact boards at `2.313404`
+cells against the stage's `34` at
+`1.954009`, `+21` over the control and no change against
+the eight-candidate arm, with `55` near and `0` far. The
+oracle-territory bar of `69` was missed and the carry bar of `61` failed on
+`total`, `far`.
+
+The card earned three measured facts that outlive it. **The `64`-class set's ceiling is
+`69` of `446` boards**, identical to the eight-row ceiling - the other `56`
+classes add no exact board, so the alphabet's information was already in its most frequent rows. **The
+nearest-class oracle's `67` is an under-count**, not a ceiling: the nearest class under the alphabet's
+displacement metric need not be an exact one, which is why EXP-096's `67` sat below EXP-097's measured
+`69`. **Far boards remain outside this alphabet**: `1` of `195` carries an
+exact class at `64` rows, exactly as at eight, while EXP-096's `1,536`-row alphabet reaches `195` -
+so the binding term at this size is the alphabet's coverage and not the decision rule.
+
+**What this refuses.** The confidence statistic as a decision over the `64`-class alphabet, and with
+it the family of decision signals at this reach: `55` of `69` reachable boards is `0.797`
+of a ceiling that no ranking can lift. **What this does not refuse.** A wider alphabet - EXP-096 measured
+`195` of `446` at `1,536` rows - and the read side, which is where the gate lies. **What is unchanged.**
+The read is `356`-`380` of `446` at a granted lattice and `2.6x`-`3.1x` the `0.0871%` support requirement;
+the certified granted-frame read is `0` of `2,986` cells; no product frame is admissible; and the `166`
+captures (`0/166` admissible) and the product-frame ruling remain the owner's.

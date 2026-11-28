@@ -7185,3 +7185,27 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   discovery attempt retained above.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
+
+**Checkpoint 2026-11-28 (thirteenth) - the whole alphabet is read, its ceiling is the same as eight rows, and the confidence decision is refused on reach.**
+
+- **What ran.** EXP-098 (`runs/exp098-score-r1-job.json` `passed`, exit `0`, `469.523` s,
+  `1.26` GiB peak, `git_dirty: false` at `4aee51f`; report `runs/exp098/report-r1.json`, committed as
+  [exp098-alphabet-margin-r1.json](exp098-alphabet-margin-r1.json)): verdict **`margin-refused`**, control
+  reproduced exactly, the confidence arm `55` of `446` at
+  `2.313404` cells ([EXP098_ALPHABET_MARGIN.md](EXP098_ALPHABET_MARGIN.md)).
+  No fit; the emitter was proven equal to EXP-094's scalar reference first
+  (`1024` pairs, `0.000e+00`).
+- **The alphabet's ceiling is `69`, not more.** Reading all `64` classes gives
+  `69` of `446` boards with an exact class (`17`
+  with two or more) - the same `69` EXP-097's eight rows reached, so the other `56` classes add none -
+  and EXP-096's nearest-class `67` is an under-count, since the nearest class is not always exact.
+- **Reach is still the bound.** `1` of `195` far boards has an exact class,
+  exactly as at eight candidates; the choices are `55` near and
+  `0` far against the `61`/`34`/`10` carry bars, the
+  `56` floor and the `69` oracle bar (missed). The declared prediction
+  (`margin-partial`, `56`-`60`) missed at the floor, and is recorded as a miss.
+- **Instrument defect found and fixed before the census.** The census-ceiling guard fired on the
+  three-board smoke slice (`runs/exp098-smoke-job.json`, a path check); it is now scoped to the full
+  population (`runs/exp098-smoke-r2-job.json`, `passed`). No number from either smoke run is evidence.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling. Nothing in this pass speaks to either.

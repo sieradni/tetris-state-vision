@@ -174,13 +174,12 @@ form (`grid-refused`: the `64`-class selector `34` of `446` at
 alphabets eliminated as the explanation - under a truth-chosen class they read
 `34`, `67`, `49`, `195` of `446`, up to
 `195` at the full population alphabet ([EXP096_GRID_FRAME.md](EXP096_GRID_FRAME.md)).
-No form of a per-board frame estimate is admitted yet, but EXP-097 found the first signal that moves the
-stage at all: the reader's confidence (`margin-partial`, `55` of `446` at
-`1.977482` cells, `+21` over the stage, `55`
-near against `0` far), bounded by an eight-candidate set that contains an exact
-lattice for only `1` far boards. The next frame card is that statistic over the full
-`64`-class alphabet, priced at about `2649` s with no fit
-([EXP097_MARGIN_SELECT.md](EXP097_MARGIN_SELECT.md)).
+No form of a per-board frame estimate is admitted. EXP-097 found the first signal that moved the stage at
+all (the reader's confidence, `55` of `446`) and EXP-098 spent the step EXP-097 priced: reading all `64`
+classes measured the set's ceiling at **`69` of `446`** boards - the same `69`
+eight rows reached, `1` far board among them - and returned **`margin-refused`** at `55`
+of `446` ([EXP098_ALPHABET_MARGIN.md](EXP098_ALPHABET_MARGIN.md)). The frame is closed as an estimator and as
+a selection problem over this alphabet; the gate is on the read.
 
 ## 3. The deciding measurement, and what it says
 

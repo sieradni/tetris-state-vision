@@ -69,6 +69,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **joint frame map, refused** | `0`/`446` exact at `16.458035` cells (`0.229518` per-cell) against the stage's `34`/`1.954009`; only `95` of `1,535` fit targets outside the widened bound | `docs/EXP095_FRAME_REGRESSION.md` |
 | **discrete grid frame, grid-refused** | selector `34`/`446` at `2.538938` cells (exact set identical to the stage); oracle ceiling `195`/`446` at `K=1535` | `docs/EXP096_GRID_FRAME.md` |
 | **confidence signal, margin-partial** | `55`/`446` at `1.977482` cells (+21 over the stage, all near); `69` boards had an exact candidate, `1` of `195` far | `docs/EXP097_MARGIN_SELECT.md` |
+| **confidence over `64` classes, margin-refused** | `55`/`446` at `2.313404` cells (`+21` over the stage, no change over EXP-097); set ceiling `69`, `1` far | `docs/EXP098_ALPHABET_MARGIN.md` |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -111,6 +112,12 @@ programme.
   eight-candidate set carries an exact lattice for only `1` of the `195` far
   boards, so reach, not the statistic, is the bound; the priced next step is the same statistic over the
   full `64`-class alphabet (`~2649` s, no fit).
+- The whole alphabet: EXP-098 (`margin-refused`, `55` of `446`, `+21` over the stage and
+  no change over EXP-097, `55` near / `0` far). It
+  read every one of the alphabet's `64` classes on every census board and measured the set's ceiling
+  directly: **`69` of `446`** boards with an exact class, the same `69` the eight
+  rows reached, so the other classes add none, and `1` far board carries one - reach, not
+  the signal, is the binding term at this alphabet size.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -123,11 +130,13 @@ programme.
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
-Recommended sequence: the confidence decision over the full `64`-class
-alphabet (`~2649` s, no fit), since EXP-097 shows the statistic ranks and only the eight-candidate set
-bounded it; then **B** (constrained decoding, the only lever whose predicted effect is not bounded away from
-the gate); then C. The frame's continuous form (EXP-095) and its pixel-classifier form (EXP-096) remain
-refused, and `195` of `446` is the territory a wider confidence card must reach.
+Recommended sequence: **B** (constrained decoding, the only lever whose predicted effect is not bounded away
+from the gate), then C. The decision-signal family is measured at both reaches now - eight candidates
+(EXP-097, `55`) and every one of the alphabet's `64` rows (EXP-098, `55`, measured ceiling
+`69`, `1` far board reachable) - so no further ranking arm over this alphabet
+is admitted. The frame's continuous form (EXP-095), its pixel-classifier form (EXP-096) and its decision
+signal (EXP-097, EXP-098) are refused at this reach, and `195` of `446` at the `1,536`-row alphabet is the
+territory a wider-alphabet card would have to enter.
 
 ## 6. Invariants a new session must not break
 

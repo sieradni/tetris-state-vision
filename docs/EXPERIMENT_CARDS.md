@@ -7956,3 +7956,27 @@ This card is that step, and nothing else changes.
   candidates it matched the exact choice on only `0.123` of boards, so the expectation is above `55` and
   short of the `61` carry bar. A miss either way is recorded as a miss.
 - Replaces: nothing. It is the step EXP-097's own record priced, and EXP-097 is neither re-run nor edited.
+
+- **Result (`runs/exp098-score-r1-job.json` `passed`, exit `0`, report `runs/exp098/report-r1.json`):
+  `margin-refused` - the whole alphabet offers the confidence decision no board the eight did not.**
+  Control reproduced exactly (`34` stage, `301`
+  granted, `446` boards). Choosing among all `64` alphabet classes by the
+  reader's mean `|logit|` read `55` of `446` exact boards at
+  `2.313404` cells, `+21` over the stage and no change against EXP-097's eight-candidate `55`, with `55` near and
+  `0` far; the carry bars were `61`/`34`/`10`, the
+  partial floor `56` and the oracle-territory bar `69` (missed). The
+  set's ceiling, measured here directly for the first time by reading every class, is `69` of
+  `446` boards - the same `69` the eight rows reached, so the other `56` classes add
+  no exact board - with `17` boards offering two or more, and
+  `1` of `195` far boards offering one. The nearest-class oracle's committed
+  `67` under-counts because the nearest class under the alphabet metric is not always exact. The
+  statistic's margin gap is `+4.819078` (`11.498178` exact against
+  `6.679100` wrong), its choice matching the exact one on `0.123`
+  of boards, converting `30` onto an exact non-identity class while still choosing identity on
+  `131`. Emitter agreement with EXP-094's scalar reference:
+  `1024` pairs, maximum absolute difference
+  `0.000e+00`, proven before any board was scored.
+  Execution at clean head `4aee51f`: refit `69.479` s, scoring
+  `466.878` s, `1.26` GiB peak, no fit and no weights. The declared prediction
+  (`margin-partial`, `56`-`60`) missed by one board at the floor. Narrative
+  `docs/EXP098_ALPHABET_MARGIN.md`, committed copy `docs/exp098-alphabet-margin-r1.json`.
