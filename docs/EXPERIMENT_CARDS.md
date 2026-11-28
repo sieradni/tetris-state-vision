@@ -7790,3 +7790,71 @@ following is fixed before this card's head exists and before any census value of
   commit. Narrative `docs/EXP096_GRID_FRAME.md`, committed copy `docs/exp096-grid-frame-r1.json`. The frame
   has no admitted instrument and a measured representation ceiling of `195` of `446`; a
   bigger alphabet or a longer schedule on this selector would re-measure the same thing.
+## EXP-097 - the reader's own confidence as the decision signal: can a margin rank lattices?
+
+*Entered 2026-11-28 after EXP-096 (`grid-refused`, `34` of `446`) measured that the alphabet was not the
+wall: with the truth choosing the class, the training population's own `1,536` lattices read `195` of `446`
+(`0.60` of the `267`-board gap), while the trained classifier chose the identity class on `420` of `446`
+boards. The open object it named is a decision signal that is not the read's predicted response. This card
+tests the one family the records leave open, and it fixes its bars before any number of its own exists.*
+
+- Question: does the reader's confidence - how far its logits sit from its own decision boundary - rank
+  candidate lattices well enough to select exact boards above the stage's `34` of `446`?
+- Population: EXP-083/085/090/096's `446`-board development census and the `64`-group training-mix slice
+  (`192` boards), built by the same score stage as EXP-092..096. The cached read features
+  (`runs/exp094/cache/read.npz`) are reused to refit the same `A158N` read identically, and the eight
+  candidate lattices are enumerated from EXP-096's committed alphabet
+  (`runs/exp096/cache/alphabet.npz`, built at `566847f`). No new population, no new pixels, no fit.
+- Admission: EXP-090's control, reproduced by the same declared `A158N` read refit identically - `34` stage,
+  `301` granted, `446` boards. Anything else is `control-diverges`.
+- Mechanism: for each board, eight declared candidate lattices - the stage's own (class `0`, the identity)
+  plus the seven classes the *training* split assigns most boards to in EXP-096's `64`-class alphabet - are
+  read with the same reader, and **the emitted frame is the candidate whose read is most confident**, where
+  confidence is the mean `|logit|` over the board's known cells. The read's predicted state is never
+  compared between candidates and no candidate is scored by agreement with another; only the model's
+  distance from its own decision boundary is used. Ties go to the lower candidate index, identity first.
+- *Why this is not a re-run of a refused form.* EXP-013 refused candidate re-ranking whose criterion was the
+  candidates' predicted states, and EXP-039 refused per-board self-consistency selection over `81`
+  candidates - both score candidates by *what they predict*. EXP-037 refused a per-client constant (the
+  between-client share of the squared basis error is `0.386758`, with `61.3%` of it inside a client) and
+  EXP-038 a per-board ridge over eleven label-free geometric features; both are corrections *to* a lattice,
+  not a decision *among* lattices. EXP-045 and EXP-046 refused lattice heads and occupancy-head shapes;
+  EXP-096's classifier learned the class prior from pixels and collapsed onto it. None of those asks whether
+  the reader's confidence separates a right lattice from a wrong one while the reader's prediction is
+  ignored, which is this card's whole question.
+- Information: the reader's per-cell logits at each candidate, plus the stage's lattice as the identity
+  candidate and the training split's class membership for the seven others. No truth lattice enters the
+  decision, no geometric statistic and no new threshold is introduced.
+- Generalization: the candidates come from the training split's class distribution only; the decision is made
+  per board on held-out development clients, with the training-mix slice as a diagnostic that cannot decide
+  the verdict.
+- Learning-path check: for every board the card reports whether the confidence-chosen candidate is the most
+  exact one available, the candidate set's own exact ceiling (a board counts if *any* of the eight reads it
+  exactly), and the share of boards on which the confidence choice and the exact choice coincide, so a
+  signal that does not rank is visible as selection at chance rather than inferred from the total.
+- Decision rule, pre-registered on exact boards, `S = 34` and `G = 301` fixed by the control:
+  - **`control-diverges`** unless the stage arm reads `34`, the granted arm `301`, and the census `446`;
+  - **`margin-carries`** iff the confidence-chosen arm reads `E >= 54` (control plus `20` boards, this
+    programme's smallest claim) with `E_near >= 34` (never worse than the stage on the boards the stage
+    already reads) and `F >= 10` (of the `195` far boards, the translation arm's count);
+  - **`margin-partial`** iff `E >= 44` (control plus `10`) and the carry conditions do not all hold;
+  - **`margin-refused`** otherwise.
+  Reported beside the verdict: the eight-candidate exact ceiling and the displacement-chosen candidate's own
+  arm, so a refusal that is the candidate set's bound is distinguishable from a refusal that is the signal's.
+- Kill: the control reproduction, numeric (`34` and `301` of `446`, census `446`). No population, candidate
+  set, statistic, seed, tie-break or threshold may change after the first number.
+- Cheapest instrument: no training at all - `10` reads per census board (stage, granted and the eight
+  candidates) on the cached reader and population, with the census and slice built exactly as EXP-092..096
+  built them.
+- Cost: the read refit is the same call EXP-095's score stage made (`149.4` s to the census population
+  line); the scoring pass is `446` boards x `10` reads at the measured `0.17` s/read (`~760` s) plus the
+  declared census build (`~150` s), ceiling `--memory-mib 3072 --wall-seconds 2400 --work-items 446`, one
+  thread, CPU, no `--gpu-mib`. Disk: `<= 0.05` GiB - one JSON with per-board rows and the eight candidate
+  vectors; no weights are written.
+- Expected outcome, written before the run: **`margin-refused`**, `E <= 40`. The declared reason: EXP-096
+  measured that the stage is already exact on `34` near boards and on a wrong grid for the `195` far ones,
+  and the reader was fitted at the granted lattice, so its confidence should be high wherever the ink fills
+  the cells a lattice places - including on a wrong grid that still contains a whole board. Confidence
+  measures how far a cell's logit sits from the boundary, not whether the cell is the right one. If
+  `E >= 44`, confidence carries selection information that no prediction-based criterion did, and the next
+  card is a confidence-ranked search over a wider candidate set.
