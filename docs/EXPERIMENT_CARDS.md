@@ -8063,3 +8063,30 @@ at its largest, `1,536` rows (identity plus every training target), whose truth-
   tie, so half the committed headroom is the optimistic end of the plausible range. A miss either way is
   recorded as a miss.
 - Replaces: nothing. EXP-096, EXP-097 and EXP-098 are cited, not re-run or edited.
+
+- **Result (`runs/exp099-score-r1-job.json` `passed`, exit `0`, report `runs/exp099/report-r1.json`):
+  `margin-refused` - the alphabet's coverage arrives and the confidence decision collapses.**
+  Control reproduced exactly (`34` stage, `301`
+  granted, `446` boards). Choosing among all `1536` alphabet rows by the reader's
+  mean `|logit|` read `3` of `446` exact boards at `7.635197`
+  cells - `-31` against the stage, so `31` boards **below** the control - with
+  `2` near and `1` far, against the `115` /
+  `34` / `10` carry bars, the `70` floor and the `155`
+  oracle-territory bar (missed). Coverage is not the limit here: `283` of
+  `446` boards have an exact row (`256` with two or
+  more, `38` far) and the nearest-row arm reads `195`, reproducing EXP-096's
+  `195`. The margin statistics name the mechanism: mean margin `11.575224` over
+  `10255` exact reads against `8.773122` over `674801` wrong
+  ones, yet the argmax is exact on `0.007` of boards, coincides with the
+  nearest row on `0.002`, never chooses identity (`0` of
+  `446`), and lands at `7.635197` cells on average with `432` of `446` choices
+  (`0.969`) more than `2` cells off - a lattice that falls off the board predicts an empty grid
+  with very large logits and wins the argmax. Both agreements were proven before scoring: emitter
+  `48` pairs at
+  `0.000e+00`, cached read-out
+  `200` logits at
+  `0.000e+00`. Execution at clean head `daef830`: refit
+  `69.285` s, scoring `3653.669` s inside the declared `5,400` s
+  ceiling, `0.98` GiB peak, no fit and no weights. The declared prediction (`margin-partial`,
+  `70`-`114`) missed in the opposite direction. Narrative
+  `docs/EXP099_ROWSET_MARGIN.md`, committed copy `docs/exp099-rowset-margin-r1.json`.

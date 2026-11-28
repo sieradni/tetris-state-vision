@@ -203,13 +203,12 @@ selector over a declared lattice alphabet read `34` of `446` at
 alphabets were not the limit - under a truth-chosen class they read
 `34`, `67`, `49`, `195` of `446`, up to
 `195` at the full `1536`-class population alphabet
-([docs/EXP096_GRID_FRAME.md](docs/EXP096_GRID_FRAME.md)). The confidence signal that object implied was then tried over eight candidates (EXP-097, `55` of `446`)
-and then over every one of the alphabet's `64` rows: EXP-098 returns `margin-refused` at `55` of `446`,
-`+21` over the stage, because reading all `64` classes measures the set's own ceiling at
-**`69` of `446`** boards - the same `69` the eight rows reached - with
-`1` far board reachable
-([docs/EXP098_ALPHABET_MARGIN.md](docs/EXP098_ALPHABET_MARGIN.md)). The alphabet's coverage, not the decision
-rule, is the binding term at this size.
+([docs/EXP096_GRID_FRAME.md](docs/EXP096_GRID_FRAME.md)). The confidence signal that object implied was
+tried over eight candidates (EXP-097, `55` of `446`), over the `64` medoids (EXP-098, `55`, ceiling `69`)
+and then over every one of the alphabet's `1536` rows: EXP-099 reads **`3` of `446`** -
+`31` boards *below* the stage - while that alphabet measures `283` reachable boards with
+its nearest-row arm at `195` ([docs/EXP099_ROWSET_MARGIN.md](docs/EXP099_ROWSET_MARGIN.md)).
+Coverage is not the limit; a margin that never looks at what the read predicts is.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,

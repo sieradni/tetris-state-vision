@@ -7215,3 +7215,27 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   historical because this record's instrument is code that landed after it.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
+
+**Checkpoint 2026-11-28 (fourteenth) - the largest alphabet is reachable and the margin statistic collapses, so its family is refused at every reach.**
+
+- **What ran.** EXP-099 (`runs/exp099-score-r1-job.json` `passed`, exit `0`, `3656.302` s
+  inside a declared `5,400` s ceiling, `0.98` GiB peak, `git_dirty: false` at `daef830`; report
+  `runs/exp099/report-r1.json`, committed as [exp099-rowset-margin-r1.json](exp099-rowset-margin-r1.json)):
+  verdict **`margin-refused`**, control reproduced exactly, the confidence arm `3` of `446` at
+  `7.635197` cells ([EXP099_ROWSET_MARGIN.md](EXP099_ROWSET_MARGIN.md)).
+  No fit; both agreements (emitter `0.000e+00`, cached
+  read-out `0.000e+00`) were proven before scoring.
+- **Coverage arrives.** `283` of `446` boards have an exact row
+  (`256` with two or more, `38` far), and the
+  nearest-row arm reads `195` - EXP-096's `195` reproduced on this run's own
+  rows.
+- **The decision collapses.** `3` exact is `31` boards below the stage's
+  `34`, at `7.635197` cells; identity is
+  chosen `0` times and `0.969` of choices are more than `2` cells off, because an
+  off-board lattice predicts an empty grid with very large logits. The declared prediction
+  (`margin-partial`, `70`-`114`) missed in the opposite direction.
+- **Cost, as declared.** The pricing probe (`runs/exp099-probe-job.json`) measured `2.828` ms of features
+  plus `0.202` ms cached read-out per candidate and projected `2,964.6` s; the run used `3653.669` s
+  against the declared `5,400` s, so no cheaper re-entry was needed.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling. Nothing in this pass speaks to either.

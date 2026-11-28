@@ -1849,3 +1849,39 @@ of a ceiling that no ranking can lift. **What this does not refuse.** A wider al
 The read is `356`-`380` of `446` at a granted lattice and `2.6x`-`3.1x` the `0.0871%` support requirement;
 the certified granted-frame read is `0` of `2,986` cells; no product frame is admissible; and the `166`
 captures (`0/166` admissible) and the product-frame ruling remain the owner's.
+
+## Addendum forty-five (2026-11-28) - coverage arrives at the largest alphabet, and the margin statistic collapses
+
+EXP-098 measured that the `64`-class alphabet's ceiling is `69` boards with `1` of `195` far boards
+reachable, and named the step this card took: read the alphabet EXP-096 measured at its largest, `1,536`
+rows, whose truth-chosen ceiling is `195`. EXP-099 did exactly that - same statistic, same population, same
+reader - so the only thing that moved was coverage.
+
+It is **`margin-refused`**, and not narrowly: `3` of `446` exact boards at
+`7.635197` cells against the stage's `34`
+at `1.954009`, i.e. `31` boards **below** the control, with
+`2` near and `1` far. The oracle bar of `155` was
+missed and the carry bar of `115` failed on
+`total`, `near`, `far`.
+
+Three measurements outlive the verdict. **Coverage is real and larger than the oracle said:** reading all
+`1536` rows, `283` of `446` boards have an exact candidate
+(`38` far), and the nearest-row arm reads `195`, reproducing EXP-096's committed
+`195` - the `283` above it is the nearest-row arm under-counting, the same effect EXP-098 found at
+`64` rows. **The decision inverts with scale:** the choice is exact on
+`0.007` of boards, never chooses identity, and sits `7.635197`
+cells off on average with `0.969` of choices more than `2` cells away, so it is selecting wild
+lattices rather than losing ties. **The mechanism is now named:** the mean margin over exact reads
+(`11.575224`) is higher than over wrong ones (`8.773122`), but a lattice that lands off the
+board predicts an almost empty grid with very large negative logits, and `|logit|` cannot distinguish that
+certainty from being right - a failure invisible at eight or `64` candidates because every candidate was a
+plausible correction.
+
+**What this refuses.** The `|logit|`-magnitude family as a lattice decision, at every reach now tried
+(`8`, `64`, `1536`), and any reading that a wider alphabet rescues a confidence rule. **What it does not
+refuse.** A decision signal that normalises for what the read predicts rather than only the size of its
+margin: the ceiling it would be scored against is measured here (`283` boards,
+`38` far), not inherited. **What is unchanged.** The read is `356`-`380` of `446` at a
+granted lattice, `2.6x`-`3.1x` the `0.0871%` requirement; the certified granted-frame read is `0` of `2,986`
+cells; no product frame is admissible; the `166` captures (`0/166` admissible) and the product-frame ruling
+remain the owner's.

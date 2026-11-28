@@ -70,6 +70,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **discrete grid frame, grid-refused** | selector `34`/`446` at `2.538938` cells (exact set identical to the stage); oracle ceiling `195`/`446` at `K=1535` | `docs/EXP096_GRID_FRAME.md` |
 | **confidence signal, margin-partial** | `55`/`446` at `1.977482` cells (+21 over the stage, all near); `69` boards had an exact candidate, `1` of `195` far | `docs/EXP097_MARGIN_SELECT.md` |
 | **confidence over `64` classes, margin-refused** | `55`/`446` at `2.313404` cells (`+21` over the stage, no change over EXP-097); set ceiling `69`, `1` far | `docs/EXP098_ALPHABET_MARGIN.md` |
+| **confidence over `1536` rows, margin-refused** | `3`/`446` at `7.635197` cells (`-31` against the stage); ceiling `283`, `38` far, nearest row `195` | `docs/EXP099_ROWSET_MARGIN.md` |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -112,12 +113,16 @@ programme.
   eight-candidate set carries an exact lattice for only `1` of the `195` far
   boards, so reach, not the statistic, is the bound; the priced next step is the same statistic over the
   full `64`-class alphabet (`~2649` s, no fit).
-- The whole alphabet: EXP-098 (`margin-refused`, `55` of `446`, `+21` over the stage and
-  no change over EXP-097, `55` near / `0` far). It
-  read every one of the alphabet's `64` classes on every census board and measured the set's ceiling
-  directly: **`69` of `446`** boards with an exact class, the same `69` the eight
-  rows reached, so the other classes add none, and `1` far board carries one - reach, not
-  the signal, is the binding term at this alphabet size.
+- The whole alphabet: EXP-098 (`margin-refused`, `55` of `446`, `+21` over the stage and no change over
+  EXP-097, `55` near / `0` far). It measured the `64`-class ceiling directly at **`69` of `446`** boards,
+  with `1` far board carrying an exact class - the medoids cannot reach the far population.
+- Every training lattice: EXP-099 (`margin-refused`, `3` of `446`, `-31` against the stage). Reading
+  all `1536` rows measured this alphabet's ceiling at **`283` of `446`** boards
+  (`38` of `195` far) with the nearest-row arm at `195`, so coverage is
+  real; the margin choice then collapses to `3` at
+  `7.635197` cells, never choosing identity and landing more than `2`
+  cells off on `0.969` of boards, because an off-board lattice predicts an empty grid with very
+  large logits.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
