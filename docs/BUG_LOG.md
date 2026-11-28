@@ -6475,3 +6475,34 @@ The lesson to carry: an interpolation is a path between two states, and a contro
 to name every component of the state the path moves. Moving the origin while holding the basis is a
 legitimate measurement of one term, but then its endpoint is *not* the granted lattice and the
 reproduction has to be written against the stage-basis truth, not against the granted read.
+
+## V-313 - the frame regression's four-parameter premise was unchecked, and the truth basis is rotated
+
+**Symptom.** `EXP-091` (`runs/exp091-job-r1.json`, `failed`, exit `1`, `90.4` s, head `0ea44cf`) stopped
+before its first value with `a lattice is not axis-aligned; the four-parameter frame does not hold`. The
+pre-run assertion fired on the training split and no report was written.
+
+**Root cause.** The card generalised EXP-090's `angle_error_deg = 0.0` into "the frame is four
+coordinates". That statistic is the *within-lattice* angle between `u` and `v`, which is `90` degrees in
+both lattices whether or not the board is rotated in the image. The stage's lattice is image-axis aligned,
+but the truth's is not on every client: `custom_tile_v4` and `web_glass_v4` place the board at `0.5`-`0.7`
+degrees, and over `20` rows that is `0.18`-`0.24` cells of lateral drift - three times the `0.064`-cell
+requirement. A four-parameter frame (shift plus two pitches) cannot express it; the frame is a general
+affine, six parameters.
+
+**Detection class.** instrument-premise (a parameterisation justified by a statistic that measures a
+different quantity).
+
+**Instrument.** The pre-run alignment assertion in `scripts/exp091_frame_regression.py`, which refused the
+fit rather than training on a target the model could not represent.
+
+**Named green run.** None yet - the re-issue is `EXP-092`, which regresses the full affine and keeps
+`EXP-091`'s population, currency, bars and envelope unchanged.
+
+**Status.** OPEN. `EXP-091`'s card and failed receipt are retained unmodified; it produced no value, so
+nothing downstream depends on it.
+
+The lesson to carry: an invariance in a report is only the invariance that was measured. The angle between
+two basis vectors of the same lattice is not the rotation of that lattice against the image, and a
+parameterisation has to be checked against the object it represents on the declared population, not
+against one summary column.

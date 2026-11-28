@@ -7350,3 +7350,66 @@ per-board frame estimate that may move to a different grid.*
   the requirement needs (`0.064` cells over `10` rows) on `1,536` boards, and the wrong-grid regime is
   multimodal over `5%`-`99%`, which a regression averages rather than selects. If `E <= 98`, the card is
   refused and the fault is the mechanism, not the budget.
+
+## EXP-092 - the joint frame as a general affine: re-issuing EXP-091 after V-313
+
+*Entered 2026-11-27 after `EXP-091` failed before its first value (V-313), before any `EXP-092` value
+exists. It replaces `EXP-091` (`d0510ab`), whose four-parameter premise the truth's rotation falsifies; it
+names that card and keeps its population, currency, bars and envelope unchanged, as a re-issue must.*
+
+- Question: can one feed-forward map from the raster to the lattice - no candidate set, no score, no
+  search - reach the frame's requirement, or does the frame need a selection step that EXP-013 and
+  EXP-039 refused?
+- Population: EXP-091's, unchanged - fit on `512` training groups x `3` views (`1,536` boards); scored on
+  EXP-083/085/090's `446`-board development census and, as the required second report, a declared
+  `64`-group training-mix slice (`192` boards disjoint from the read's and the regressor's fits).
+- Admission: EXP-090's report is `scored` with its control reproduced; this pass refits the declared
+  `A158N` read identically and must reproduce its `34` and `301` of `446` before it publishes anything.
+- Mechanism: one regression over the **six** affine coordinates - the truth origin in stage cells
+  (`a_x`, `a_y`) and the four entries of the truth basis in the stage's coordinates
+  (`X = S^-1 [u_t, v_t]`, regressed as `10 (X - I)`) - from a `192 x 192` grey canvas plus the stage's
+  six lattice values, to one lattice per board: `u = S X[:,0]`, `v = S X[:,1]`,
+  `origin = stage.origin + S a`. `S` is the stage's basis as columns, so rotation, shear and pitch are all
+  expressible. No snapping, no candidate, no search.
+- Why six and not four: the pre-run check found the stage image-axis aligned and the truth rotated by
+  `0.5`-`0.7` degrees on `custom_tile_v4` and `web_glass_v4` - `0.18`-`0.24` cells of drift over the
+  board's `20` rows, against a `0.064`-cell requirement (V-313). The four-parameter form was the fault;
+  the map, its supervision and its bars are unchanged.
+- **The refused ancestors, answered.** EXP-013 refused candidate re-ranking (an enumerated candidate set
+  scored by a learned reader, its own control invalid); EXP-039 refused per-board self-consistency
+  selection over `81` candidates, because the criterion is not maximised at the truth lattice when the
+  read is wrong. This card has no candidate set, no score and no criterion; its supervision is the
+  procedural truth lattice on the training split, never the read's response, and one lattice is emitted
+  per board. If this map cannot reach the bar, the measured finding is that the frame is not recoverable
+  by a single feed-forward estimate at this data scale, so selection would be necessary - and that is the
+  refused class: the card then refuses the mechanism and names that as the fault.
+- Information: the pixels plus the stage's lattice as a prior. No new statistic, threshold or anchor rule.
+- Generalization: fit on the training split only; scored on held-out development clients, with the
+  training-mix slice as a diagnostic that cannot decide the verdict.
+- Decision rule, pre-registered on exact boards, `S = 34` and `G = 301` fixed by the control:
+  - **`control-diverges`** unless the stage arm reads `34`, the granted arm `301`, and the census `446`;
+  - **`joint-carries`** iff `E >= 168` (`0.50` of the `267`-board gap), `E_near >= 89` (strictly above the
+    origin arm's `88` on the `251` near boards) and `F >= 37` (`0.25` of the `145` far boards exact at
+    the truth);
+  - **`joint-partial`** iff `E >= 99` (strictly above both single-factor totals, `98` and `88`) and the
+    grant conditions do not all hold;
+  - **`joint-refused`** otherwise.
+  Reported beside the verdict: per-cell error, mean displacement before and after, every client's exact
+  count before and after, the near/far split, each board's truth-to-stage rotation, and the training-mix
+  diagnostic.
+- Kill: the control reproduction, numeric (`34` and `301` of `446`, census `446`). No resolution, seed,
+  step count, clip, population or threshold may change after the first number. The predicted affine is
+  clipped only as a declared safety bound - shift `+/- 40` cells, matrix entries to `[-2, 6]` - which is
+  non-binding except on the one measured target with `|stage.v| / |truth.v| = 0.005`.
+- Cheapest instrument: one fit of a declared `~53k`-parameter convolutional regressor on geometry that is
+  already procedural, plus three reads of the declared census.
+- Cost: `~1,100` s - `1,536` training boards at `0.22` s/board for the stage (`~340` s), case loads,
+  `3,000` Adam steps at batch `32`, and `638 + 192` census and warm-slice stage reads. Envelope
+  `--memory-mib 3072 --wall-seconds 3600 --work-items 6000`, one thread, CPU.
+- Disk: `<= 0.10` GiB - one JSON with per-board rows, no weights retained.
+- Expected outcome, written before the run: **`joint-partial`**, `E` between `100` and `150`, far
+  conversion under `37`. The declared reason: one joint map should beat either single-factor substitution
+  because it carries every factor, but a `192`-pixel canvas cannot resolve the `~0.6%` pitch the
+  requirement needs on `1,536` boards, and the wrong-grid regime is multimodal over `5%`-`99%`, which a
+  regression averages rather than selects. If `E <= 98`, the card is refused and the fault is the
+  mechanism, not the budget.
