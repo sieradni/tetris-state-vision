@@ -6570,3 +6570,13 @@ a value for the mechanism.
 The lesson to carry: an envelope is a measurement of this machine at this load, not a citation of an
 earlier run - and a job that cannot print where it is turns every too-small ceiling into a two-hour blind
 bet.
+
+**Second instance (EXP-094, fit stage).** The same class repeated one stage later. The fit's ceiling was
+set from a smoke rate measured at light load; at this load the declared schedule cost `1.531` s/step, so
+`3,300` s bought `2,130` of `3,000` steps - and because the stage wrote weights only on completion, it
+bought nothing that could be scored. The instrument that closes the class is chunked execution, not a
+larger number: `EXP-095` checkpoints the net, the Adam state, the batch generator's bit-generator state
+and the step counter at every boundary of at most `600` steps, and a `2 + 2` chunked smoke fit reproduced
+a single-chunk fit exactly (`first_loss` `1.220986`, `last_loss` `3.279789`, `displacement_before`
+`3.162855`, `displacement_after` `3.134748`, identical to six decimals), so a boundary costs a receipt
+and not a trajectory. Status: OPEN, named green run `EXP-095`'s fit receipts.

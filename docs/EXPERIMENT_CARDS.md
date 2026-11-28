@@ -7572,3 +7572,98 @@ batch, optimiser, learning rate, weight decay, bounds, control, currency and bar
   `192` pixels has not shown it can localise a grid to a fraction of a cell, and the near-board failure
   (where the old bound never bound: `0` of `251` outside) is not repaired by widening it. If `E >= 99`,
   the bound was the fault and the mechanism stands for a larger card.
+
+- **Result of the fit stage (`runs/exp094-fit-r1.json`, `runs/exp094-fit-r2.json`): no weights, so no
+  value.** The population stage passed (`runs/exp094-pop-r1.json`, `1,215.444` s, `1,535` boards, `95`
+  fit targets outside the clip). The fit was then attempted twice: r1 was stopped at `188.142` s by the
+  runner's memory guard (`memory_pressure`, exit `125`, our job peaked at `1.08` GiB while the desktop's
+  commit reached `40.80` GB against the guard's `40.79` GB line - ambient pressure, not our footprint),
+  and r2 ran to its ceiling (`wall_timeout`, exit `124`, `3,300.005` s) at step `2,130` of `3,000` at
+  `1.531` s/step, saving nothing because the stage wrote weights only on completion. The card therefore
+  carries no census and no verdict; the mechanism is still neither refused nor admitted by it. Re-issued
+  as `EXP-095` with the fit chunked and every ceiling measured at this load.
+
+## EXP-095 - the same map, fit in chunks that resume exactly, under ceilings measured at this load
+
+*Entered 2026-11-28 after `EXP-094`'s population stage completed and both of its fit attempts wrote no
+weights (V-315, second instance), before any census value exists. It replaces `EXP-094` (`7783e55`, the
+commit that registered it) and changes no part of its computation: population, resolution, architecture,
+seed, step count, optimiser, learning rate, weight decay, bounds, control, currency and bars are EXP-093's,
+unchanged. What changes is that the `3,000`-step schedule may be executed in chunks.*
+
+- Question: can one feed-forward map from the raster to the lattice - no candidate set, no score, no
+  search - reach the frame's requirement, or does the frame need a selection step that EXP-013 and
+  EXP-039 refused?
+- Population: EXP-094's, unchanged and already built: `512` training groups x `3` views (`1,536` boards,
+  `1,535` with a stage prior, `web_sticker_v4` refusing `1`), the `446`-board development census, and the
+  `64`-group training-mix slice (`192` boards). The built population is reused from
+  `runs/exp094-pop-r1.json` (cache `runs/exp094/cache/population.npz`, built at head `7783e55`), because
+  it is the same seeded construction the card declares; the reuse is recorded in the report's `staged`
+  block and its receipt is cited beside this card.
+- Admission: EXP-090's control, reproduced by the same declared `A158N` read refit identically - `34`
+  stage, `301` granted, `446` boards. Anything else is `control-diverges`.
+- Mechanism: EXP-093's six-coordinate affine regression over a `192 x 192` grey canvas plus the stage's
+  six lattice values - unchanged in architecture, resolution, optimiser, learning rate (`1e-3`), weight
+  decay (`1e-4`), seed (`20261026`), step count (`3,000`), batch (`32`), clip (`X` in `[0, 3]`, shift
+  `+/- 30` cells). **The only change is that the schedule may run in chunks:** each bounded job takes at
+  most `600` steps and checkpoints the net, the Adam state, the batch generator's bit-generator state and
+  the step counter; the next chunk restores all four and continues.
+- *Why chunking cannot change the answer.* The trajectory depends on exactly four things - the initial
+  weights (`torch.manual_seed(20261026)` immediately before `build_net`), the batch indices
+  (`np.random.default_rng(20261026)`), the optimiser state, and the order of the steps. A chunk boundary
+  saves and restores all four, so the next chunk draws the same indices and takes the same step from the
+  same state an uninterrupted run would have reached. Measured, not argued: a `2 + 2` chunked smoke fit
+  (`runs/exp094-eq-b1-job.json`, `runs/exp094-eq-b2-job.json`) reproduced a single-chunk fit
+  (`runs/exp094-eq-a-job.json`) exactly - `first_loss 1.220986`, `last_loss 3.279789`,
+  `displacement_before 3.162855`, `displacement_after 3.134748`, all identical to six decimals - and
+  resumed at step `2` of `4` as recorded. The full run's chunk transcripts are kept as receipts, so the
+  schedule can be audited step by step.
+- **The refused ancestors, answered.** EXP-013 refused candidate re-ranking and EXP-039 refused per-board
+  self-consistency selection over `81` candidates. This card has no candidate set, no score and no
+  criterion; its supervision is the procedural truth lattice on the training split, never the read's
+  response, and one lattice is emitted per board. If this map cannot reach the bar, the finding is that
+  the frame is not recoverable by a single feed-forward estimate at this data scale, so selection would be
+  necessary - the refused class - and the card refuses the mechanism and names that as the fault.
+- Information: the pixels plus the stage's lattice as a prior. No new statistic, threshold or anchor rule.
+- Generalization: fit on the training split only; scored on held-out development clients, with the
+  training-mix slice as a diagnostic that cannot decide the verdict.
+- Learning-path check: the fit's own population displacement is reported before and after the schedule
+  (`4.154410` before, measured identically in both `EXP-094` fit attempts and independent of them), so a
+  schedule that learns nothing is visible as a flat displacement rather than inferred from the census.
+- Decision rule, pre-registered on exact boards, `S = 34` and `G = 301` fixed by the control:
+  - **`control-diverges`** unless the stage arm reads `34`, the granted arm `301`, and the census `446`;
+  - **`joint-carries`** iff `E >= 168` (`0.50` of the `267`-board gap), `E_near >= 89` (strictly above the
+    origin arm's `88` on the `251` near boards) and `F >= 37` (`0.25` of the `145` far boards exact at
+    the truth);
+  - **`joint-partial`** iff `E >= 99` (strictly above both single-factor totals, `98` and `88`) and the
+    grant conditions do not all hold;
+  - **`joint-refused`** otherwise.
+  Reported beside the verdict: per-cell error, mean displacement before and after, every client's exact
+  count before and after, the near/far split, each board's truth-to-stage rotation, the count of targets
+  outside the bound in the fit (`95` of `1,535`, measured in the population stage) and in both scoring
+  populations, every chunk's clock, and the training-mix diagnostic.
+- Kill: the control reproduction, numeric (`34` and `301` of `446`, census `446`). No population,
+  resolution, architecture, seed, step count, clip, chunk boundary count or threshold may change after
+  the first number; a chunk boundary is not a parameter, since the equivalence above is measured.
+- Cheapest instrument: the population already built, one `3,000`-step fit in chunks of at most `600`, and
+  three reads of the declared census; no new pixels, no new population, no re-run of the build.
+- Cost, measured at this load, and the ceilings it sets. Population `1,215.444` s for `1,535` boards
+  (`runs/exp094-pop-r1.json`). Fit `1.531` s/step at step `2,000` of the run that timed out
+  (`runs/exp094-fit-r2.json`), so a `600`-step chunk costs `~919` s and the whole schedule `~4,593` s;
+  chunk ceiling `--memory-mib 3072 --wall-seconds 1800 --work-items 600`, `1.96` times the measured chunk
+  cost. Score `1.65` s/board in the smoke path check times `638` boards is `1,053` s at light load, times
+  the `3.0` contention factor this machine showed (`1.531 / 0.51` s per step) is `~3,160` s; ceiling
+  `--memory-mib 3072 --wall-seconds 3600 --work-items 700`. A chunk that exhausts its ceiling keeps its
+  state and is re-run under a fresh receipt with this same card commit, resuming at the recorded step; no
+  parameter changes.
+- Disk: `<= 0.25` GiB - measured `0.16` GiB across the cache: the population (`56.9` MB), its retained
+  partial checkpoint (`56.9` MB), the read features (`48.6` MB), the fit state with Adam (under `1` MB),
+  the weights and one JSON with per-board rows.
+- Expected outcome, written before the run: **`joint-refused`**, `E <= 60`, exactly as EXP-093 and
+  EXP-094 declared before their runs and as no value has since contradicted. The declared reason is
+  unchanged: the bound was binding on the fit, so widening it can only improve the fit's own population,
+  and EXP-092's fit moved that population `4.203262` -> `4.077893` cells in `3,000` steps; a
+  `~53k`-parameter globally pooled map at `192` pixels has not shown it can localise a grid to a fraction
+  of a cell, and the near-board failure (where the old bound never bound: `0` of `251` outside) is not
+  repaired by widening it. If `E >= 99`, the bound was the fault and the mechanism stands for a larger
+  card.

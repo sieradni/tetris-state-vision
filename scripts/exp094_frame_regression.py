@@ -257,7 +257,13 @@ def stage_population(cache):
     return meta
 
 
-def stage_fit(cache):
+def stage_fit(cache, chunk_steps):
+    """Train the declared schedule in chunks, checkpointing the exact state between them.
+
+    The state saved between chunks is the net, the optimiser, the batch generator's bit generator and
+    the step counter, so a chunk boundary is invisible to the trajectory: the next chunk draws the same
+    indices and takes the same steps as an uninterrupted run would have.
+    """
     import torch
     single_thread(torch)
 
@@ -289,17 +295,37 @@ def stage_fit(cache):
                 rows.append(displacement(predicted(stage, out[position].numpy()), truth, unit))
         return rows
 
-    torch.manual_seed(channel.SEED)
-    net = build_net(torch)
-    optimizer = torch.optim.Adam(net.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
-    generator = np.random.default_rng(channel.SEED)
-    before = displacement_of(net, np.arange(count))
-    say(f"before displacement {np.mean(before):.6f} at {time.monotonic() - started:.1f} s")
+    state_path = cache / "fit-state.pt"
+    if state_path.exists():
+        state = torch.load(state_path, weights_only=False)
+        net = build_net(torch)
+        net.load_state_dict(state["net"])
+        optimizer = torch.optim.Adam(net.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
+        optimizer.load_state_dict(state["optimizer"])
+        generator = np.random.default_rng()
+        generator.bit_generator.state = state["rng"]
+        step_done = int(state["step"])
+        first_loss = state["first_loss"]
+        last_loss = state["last_loss"]
+        before_mean = state["displacement_before"]
+        chunks = list(state["chunk_seconds"])
+        say(f"resuming the fit at step {step_done} of {STEPS} after {len(chunks)} chunks")
+    else:
+        torch.manual_seed(channel.SEED)
+        net = build_net(torch)
+        optimizer = torch.optim.Adam(net.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
+        generator = np.random.default_rng(channel.SEED)
+        step_done = 0
+        first_loss = last_loss = None
+        chunks = []
+        before = displacement_of(net, np.arange(count))
+        before_mean = float(np.mean(before))
+        say(f"before displacement {before_mean:.6f} at {time.monotonic() - started:.1f} s")
 
-    first_loss = last_loss = None
+    target_step = min(step_done + chunk_steps, STEPS)
     net.train()
     fitted = time.monotonic()
-    for step in range(STEPS):
+    while step_done < target_step:
         index = generator.integers(0, count, BATCH)
         value = torch.nn.functional.smooth_l1_loss(
             net(tensor_images(images[index]), torch.from_numpy(extras[index]).float()),
@@ -307,25 +333,38 @@ def stage_fit(cache):
         optimizer.zero_grad()
         value.backward()
         optimizer.step()
-        if step == 0:
+        step_done += 1
+        if step_done == 1:
             first_loss = float(value.item())
         last_loss = float(value.item())
-        if (step + 1) % 250 == 0 or step + 1 == STEPS:
+        if step_done % 250 == 0 or step_done == STEPS:
             spent = time.monotonic() - fitted
-            say(f"step {step + 1}/{STEPS}, loss {last_loss:.6f}, {spent:.1f} s, "
-                f"{spent / (step + 1):.3f} s/step")
-    net.eval()
-    after = displacement_of(net, np.arange(count))
-    torch.save(net.state_dict(), cache / "weights.pt")
-    elapsed = time.monotonic() - started
-    meta = {"stage": "fit", "boards": count, "steps": STEPS, "batch": BATCH,
+            say(f"step {step_done}/{STEPS}, loss {last_loss:.6f}, {spent:.1f} s this chunk, "
+                f"{spent / max(1, step_done - (target_step - chunk_steps)):.3f} s/step")
+
+    chunks.append(round(time.monotonic() - fitted, 3))
+    torch.save({"net": net.state_dict(), "optimizer": optimizer.state_dict(),
+                "rng": generator.bit_generator.state, "step": step_done,
+                "first_loss": first_loss, "last_loss": last_loss,
+                "displacement_before": before_mean, "chunk_seconds": chunks}, state_path)
+    elapsed = sum(chunks)
+    complete = step_done == STEPS
+    if complete:
+        net.eval()
+        after = displacement_of(net, np.arange(count))
+        torch.save(net.state_dict(), cache / "weights.pt")
+        after_mean = round(float(np.mean(after)), 6)
+    else:
+        after_mean = None
+    meta = {"stage": "fit", "boards": count, "steps": step_done, "declared_steps": STEPS,
+            "batch": BATCH, "complete": bool(complete),
             "first_loss": round(first_loss, 6), "last_loss": round(last_loss, 6),
-            "displacement_before": round(float(np.mean(before)), 6),
-            "displacement_after": round(float(np.mean(after)), 6),
-            "elapsed_seconds": round(elapsed, 3)}
+            "displacement_before": round(before_mean, 6),
+            "displacement_after": after_mean,
+            "chunks": chunks, "elapsed_seconds": round(elapsed, 3)}
     (cache / "fit-meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    say(f"fit stage done in {elapsed:.1f} s: {meta['displacement_before']} -> "
-        f"{meta['displacement_after']}")
+    say(f"fit chunk done: step {step_done}/{STEPS}, {chunks[-1]:.1f} s this chunk, "
+        f"{elapsed:.1f} s total" + (f", {before_mean:.6f} -> {after_mean}" if complete else ""))
     return meta
 
 
@@ -526,6 +565,8 @@ def main(argv=None):
     parser.add_argument("--cache", type=Path, default=ROOT / "runs" / "exp094" / "cache")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--card-commit", required=True)
+    parser.add_argument("--chunk-steps", type=int, default=None,
+                        help="steps this job may take; the schedule resumes exactly from its state")
     parser.add_argument("--smoke", action="store_true",
                         help="tiny pre-run path check; its report is not evidence")
     args = parser.parse_args(argv)
@@ -537,14 +578,19 @@ def main(argv=None):
         global CHECKPOINT_GROUPS
         READ_GROUPS, FIT_GROUPS, WARM_GROUPS, CENSUS_GROUPS, STEPS, BATCH = 2, 3, 1, 2, 4, 8
         MIN_FIT_BOARDS, CHECKPOINT_GROUPS = 1, 2
-        args.cache = ROOT / "runs" / "exp094" / "smoke-cache"
+        if args.cache == ROOT / "runs" / "exp094" / "cache":
+            args.cache = ROOT / "runs" / "exp094" / "smoke-cache"
 
     args.cache.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     if args.stage in ("population", "all"):
         stage_population(args.cache)
     if args.stage in ("fit", "all"):
-        stage_fit(args.cache)
+        fit_meta = stage_fit(args.cache, args.chunk_steps or STEPS)
+        if not fit_meta.get("complete"):
+            say(json.dumps({"fit": "chunk-incomplete", "steps": fit_meta["steps"],
+                            "declared_steps": fit_meta["declared_steps"]}, indent=2))
+            return 0
     if args.stage in ("score", "all"):
         minimum = MIN_FIT_BOARDS
         population_meta = json.loads((args.cache / "population-meta.json").read_text(encoding="utf-8"))
