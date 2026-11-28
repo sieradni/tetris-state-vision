@@ -8786,3 +8786,20 @@ the control clause.
   `1.51` GiB peak. The declared prediction (`read103b-carries`, `341 <= E <= 380`) missed.
   Narrative `docs/EXP103_ENLARGED_FIT.md`, committed copies `docs/exp103-enlarged-fit-r2.json` and
   `docs/exp103b-enlarged-fit-r1.json`.
+
+- **Adjudication (2026-11-28, `docs/EXP103_ADJUDICATION.md`, generator `runs/_exp103_adjudicate.py`,
+  artifact `docs/exp103-adjudication.json`): `read103b-carries` is not admissible.** The authorizing mandate
+  required the card to reproduce the stage control `34/446`; EXP-103 made that an admission and read
+  `42`, so it closed `control-diverges` by its own rule, and EXP-103b's replacement control was
+  chosen after the measurement was known - a protocol change, not a passed test. The measurement stands as
+  measured and reproducible (`398` of `444` at `0.000968`, `+83`
+  against the committed decode's `315` at `0.003502`), but the record carries it
+  as `read103b-unadmitted`. The finding that stands is arithmetic: the stage arm is the scored read, so it reads
+  `42` with this fit (`0.124122` per-cell) against `34` with the committed one. The
+  enlargement question is now a [ruling request](RULING_REQUEST_STAGE_CONTROL.md) with three options, their board
+  and cell counts, their evidence and their compute cost. The declared prediction bound `341 <= E <= 380` was
+  missed by `18` boards; the board count is above the `367` oracle count
+  while the per-cell error is above the committed `0.000871`, so nothing here reaches the
+  requirement. Two receipts this card cited were `git_dirty: true` (`runs/exp103-probe-job.json`,
+  `runs/exp103-smoke-r4-job.json`); clean re-runs at `9a1e789` (`runs/exp103b-probe-job.json`,
+  `runs/exp103b-smoke-job.json`) supersede them.

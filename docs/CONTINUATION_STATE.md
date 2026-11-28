@@ -7334,16 +7334,17 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
 
-**Checkpoint 2026-11-28 (eighteenth) - the fit population measured; the stage control retired as a control.**
+**Checkpoint 2026-11-28 (eighteenth) - the fit population measured; the enlarged verdict unadmitted.**
 
 - **What ran.** EXP-103 (`runs/exp103-score-r2-job.json` `passed`, `git_dirty: false` at
   `06d251d`) measured the enlarged fit at `398` of `444` and voided itself on a card clause that
   required a read-dependent arm to reproduce `34`. EXP-103b
   (`runs/exp103b-score-r1-job.json` `passed`, `git_dirty: false` at `536e8d3`, `793.841` s inside a
   declared `1,500` s ceiling, `1.51` GiB peak; report `runs/exp103b/report-r1.json`, committed as
-  [exp103b-enlarged-fit-r1.json](exp103b-enlarged-fit-r1.json)) reads **`read103b-carries`**: `398` of `444` at
-  `0.000968` against the committed decode's `0.003502` (`+83`)
-  ([EXP103_ENLARGED_FIT.md](EXP103_ENLARGED_FIT.md)).
+  [exp103b-enlarged-fit-r1.json](exp103b-enlarged-fit-r1.json)) measured `398` of `444` at `0.000968` against the committed decode's
+  `0.003502` (`+83`), and the record carries it as
+  **`read103b-unadmitted`** ([EXP103_ADJUDICATION.md](EXP103_ADJUDICATION.md)): the mandate required the
+  stage control `34/446`, the arm read `42`.
 - **Where the data came from.** The procedural training split, first `512` groups at three
   views (`1,535` boards, `307,000` cells), disjoint from the `1,728`-group
   development split and asserted in the receipt; the `166` captures (`0/166` admissible) untouched; the `444`
@@ -7363,3 +7364,32 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   had written `307,200`, and it scored no board.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
+
+**Checkpoint 2026-11-28 (nineteenth) - EXP-103 adjudicated: unadmitted, and the enlargement goes to the owner.**
+
+- **The adjudication** (`docs/EXP103_ADJUDICATION.md`, generator `runs/_exp103_adjudicate.py`, artifact
+  `docs/exp103-adjudication.json`): both stored verdicts recomputed from their own report and receipt JSON and
+  asserted equal - EXP-103 `control-diverges` (`398` of `444` at `0.000968`, stage arm
+  `42` against the mandated `34`), EXP-103b `read103b-carries` on its own control and
+  `control-diverges` under the mandated one. Every cited receipt asserts `passed`, exit `0`, `git_dirty: false`;
+  the retained failures assert `failed`.
+- **The decision.** `read103b-carries` is **not admissible**: the mandate required the stage control to
+  reproduce, it did not, and the replacement control was chosen after the measurement was known. The record
+  carries `read103b-unadmitted`. The finding that stands is arithmetic - the stage arm is the scored read, so it
+  moves with any refit - and no future card may use it as a control.
+- **What was measured, and is not adopted.** The enlarged fit reads `398` of `444` at
+  `0.000968` against the committed decode's `315` at `0.003502`
+  (`+83`), `228` near and `170` far; its own thresholded read is
+  `381` at `0.001149`. Board count above the
+  `367` oracle count, per-cell error above the committed `0.000871`. The declared bound
+  `341 <= E <= 380` was missed by `18` boards.
+- **What needs the owner.** [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md): keep the stage
+  mandate (lever closes), authorize the census-construction control at `1,024` groups (`3,072`
+  boards / `614,200` cells / `1649.9` s) or `2,048` groups (`6,144` boards
+  / `1,228,600` cells / `3065.5` s), or add the frozen-read control that reproduces by
+  construction (`~187` s per run). No fit was launched.
+- **Retained failures.** `runs/exp103-score-r1-job.json` (`failed`, fit admission refused `307,000` against a card
+  that had written `307,200`), `runs/exp103-suite-r1-job.json` (`failed`, stale citation), and four dirty smoke
+  attempts superseded by `runs/exp103b-smoke-job.json` at `9a1e789`.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling.

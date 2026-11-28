@@ -1,0 +1,109 @@
+{
+  "adjudication": "read103b-unadmitted",
+  "stage_mandate_satisfied": false,
+  "verdict_admissible": false,
+  "exp103": {
+    "verdict_stored": "control-diverges",
+    "stage_error": 0.124122,
+    "stage_near": 42,
+    "stage_far": 0,
+    "verdict_recomputed": "control-diverges",
+    "stage": 42,
+    "required_stage": 34,
+    "total": 398,
+    "error": 0.000968,
+    "receipt": "runs/exp103-score-r2-job.json",
+    "head": "06d251d",
+    "elapsed_seconds": 766.898
+  },
+  "exp103b": {
+    "verdict_stored": "read103b-carries",
+    "verdict_recomputed": "read103b-carries",
+    "thresholded_near": 220,
+    "thresholded_far": 161,
+    "verdict_under_the_mandated_clause": "control-diverges",
+    "total": 398,
+    "error": 0.000968,
+    "thresholded": 381,
+    "thresholded_error": 0.001149,
+    "near": 228,
+    "far": 170,
+    "stage": 42,
+    "receipt": "runs/exp103b-score-r1-job.json",
+    "head": "536e8d3",
+    "elapsed_seconds": 793.841
+  },
+  "baseline": {
+    "total": 315,
+    "error": 0.003502,
+    "head": "fb5d437"
+  },
+  "bars": {
+    "boards": 444,
+    "partial": 321,
+    "carry": 341,
+    "oracle": 367,
+    "requirement": 0.000871,
+    "baseline": 315,
+    "baseline_error": 0.003502
+  },
+  "citation": {
+    "probe": "9a1e789",
+    "smoke": "9a1e789",
+    "probe_receipt": "runs/exp103b-probe-job.json",
+    "smoke_receipt": "runs/exp103b-smoke-job.json",
+    "superseded": {
+      "runs/exp103-probe-job.json": "dirty at fff8ed3; superseded by the clean re-run",
+      "runs/exp103-smoke-r4-job.json": "dirty at fff8ed3; superseded by the clean re-run"
+    },
+    "suite_r2": "7e64d81",
+    "suite_r1": "failed",
+    "fit_r1": "failed"
+  },
+  "measured": {
+    "fit_boards": 1535,
+    "fit_cells": 307000,
+    "fit_rate_seconds_per_board": 0.3447,
+    "feature_rate_seconds_per_board": 0.1161,
+    "census_seconds": 234.9,
+    "features": 158,
+    "cache_bytes_f64": 388048000
+  },
+  "advance": {
+    "groups": 512,
+    "boards": 1535,
+    "cells": 307000,
+    "gain": 83,
+    "error": 0.000968,
+    "committed_error": 0.003502,
+    "oracle": 367
+  },
+  "options": {
+    "a1024": {
+      "groups": 1024,
+      "declared_boards": 3072,
+      "boards": 3071,
+      "cells": 614200,
+      "feature_seconds": 356.5,
+      "fit_seconds": 1058.5,
+      "census_seconds": 234.9,
+      "total_seconds": 1649.9,
+      "declared_ceiling": 1800,
+      "cache_mib": 740.4,
+      "cache_mib_f32": 370.2
+    },
+    "b2048": {
+      "groups": 2048,
+      "declared_boards": 6144,
+      "boards": 6143,
+      "cells": 1228600,
+      "feature_seconds": 713.2,
+      "fit_seconds": 2117.4,
+      "census_seconds": 234.9,
+      "total_seconds": 3065.5,
+      "declared_ceiling": 3300,
+      "cache_mib": 1481.0,
+      "cache_mib_f32": 740.5
+    }
+  }
+}

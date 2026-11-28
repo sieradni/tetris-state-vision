@@ -1977,7 +1977,7 @@ the two levers compose and the decoder cannot see cells the margins get wrong. *
 at a granted lattice, the certified `0` of `2,986` granted-frame read, the `166` captures (`0/166` admissible)
 and the product-frame ruling are untouched by this pass and remain the owner's.
 
-## Addendum fifty-one (2026-11-28) - the fit population is the largest read-side lever measured, and the stage control was never one
+## Addendum fifty-one (2026-11-28) - the fit population was measured, the stage control did not reproduce, and the verdict is unadmitted
 
 EXP-102b priced the read's population as the last read-side lever; this pass measured it. The same features, the
 same `64`-unit head, the same seed, `2,000` steps, granted lattice and EXP-082 decoder, fitted on
@@ -2003,3 +2003,28 @@ exactness law disagree here: the count clears the bar while the per-cell error (
 committed `0.000871`. The remaining work is per-cell, and the priced lever
 is the same one at `1,024` or `2,048` of the split's `6,912` groups. Behind that stand the two owner decisions -
 the `166` captures (`0/166` admissible) and the product-frame ruling - which nothing here touches.
+
+## Addendum fifty-two (2026-11-28) - the stage control is retired, the enlarged verdict is unadmitted, and the enlargement needs the owner
+
+The adjudication of EXP-103 is committed with its generator (`docs/EXP103_ADJUDICATION.md`,
+`runs/_exp103_adjudicate.py`, `docs/exp103-adjudication.json`), and it decides against this record's own earlier
+framing:
+
+- **EXP-103** closed `control-diverges` by its own card, because the authorizing mandate required the card to
+  reproduce the stage control `34/446` and the arm read `42`. Recomputed from
+  `runs/exp103-score-r2-job.json` and its report, the stored verdict is reproduced exactly.
+- **EXP-103b** measured `398` of `444` at `0.000968` against the committed
+  EXP-102b decode's `315` at `0.003502` (`+83`), but its control
+  was chosen after that number was known, so the record carries it as **`read103b-unadmitted`**.
+- **The finding that stands** is arithmetic: the stage arm is the scored read at the stage lattice, so it reads
+  `42` (`0.124122` per-cell) with the `1,535`-board read
+  against `34` with the committed `192`-board one. No future card may use a read-dependent arm as a control.
+
+**What this leaves is an owner decision, not an experiment.** Every enlargement refits the reader and therefore
+moves the stage arm, so no enlargement can satisfy the mandate as written. The
+[ruling request](RULING_REQUEST_STAGE_CONTROL.md) names three options: keep the stage mandate (the lever closes),
+authorize the census-construction control at `1,024` groups (`3,072` boards / `614,200`
+cells, `1649.9` s, ceiling `1800` s) or `2,048` groups (`6,144`
+boards / `1,228,600` cells, `3065.5` s, ceiling `3300` s), or add the
+frozen-read control that reproduces by construction (about `187` s per run). The `166` captures
+(`0/166` admissible) and the product-frame ruling are untouched by all three.

@@ -195,12 +195,16 @@ recovered and `0` broken, with the decode proven exact on every reachable board
 read-side lever rather than a solution: it takes a `0.224` share of the distance to the committed
 `0.000871` requirement. EXP-103/EXP-103b then measured the step that record prices - the read's population - fitting the same reader
 on `1,535` procedural training-split boards instead of `192` with the committed decoder in
-place, and reading **`read103b-carries`**: `398` of `444` at `0.000968` against the committed decode's
-`0.003502` (`+83`, [EXP103_ENLARGED_FIT.md](EXP103_ENLARGED_FIT.md)). The same pass found that
-the stage arm is read-dependent (`42` against the committed `34`) and retired it as a control in favour of
-the census construction. The board count clears the `367` oracle bar while the per-cell error stays above
-the `0.000871` requirement, so the remaining work is per-cell; the next object is the same lever at `1,024`
-or `2,048` of the split's `6,912` training groups, priced by identical probe arithmetic and needing its own card.
+place, and the record carries the result as **`read103b-unadmitted`**
+([EXP103_ADJUDICATION.md](EXP103_ADJUDICATION.md)): the enlarged fit read `398` of `444`
+at `0.000968` against the committed decode's `0.003502`
+(`+83`), but the authorizing mandate required the stage control `34/446`, the card made that an
+admission, and the arm read `42`. The stage arm is the scored read, so it is read-dependent and
+no refit can satisfy that mandate - that finding stands. The next step is the owner's ruling on the control
+([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)): the census construction at `1,024`
+groups (`3,072` boards / `614,200` cells / `1649.9` s) or `2,048`
+groups (`6,144` boards / `1,228,600` cells / `3065.5` s), or the
+frozen-read control that reproduces by construction. No fit is admitted until then.
 
 ## 3. The deciding measurement, and what it says
 

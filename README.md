@@ -220,11 +220,13 @@ Reach is not the limit at any step, so ranking the alphabet is closed. Two read-
 measured on the same census: EXP-102/EXP-102b decoded the granted-lattice margins under the support invariant
 (`read-partial`, `315` of `444` against the thresholded `300`), and EXP-103/EXP-103b fitted the same reader on
 eight times the training population - `1,535` procedural training-split boards instead of
-`192` ([docs/EXP103_ENLARGED_FIT.md](docs/EXP103_ENLARGED_FIT.md)). It is **`read103b-carries`**: `398` of `444`
-at `0.000968` against the committed decode's `0.003502` (`+83`), which clears the oracle
-board count while the per-cell error stays above the committed requirement. The same pass retired the stage
-control: the stage arm is read-dependent and reads `42` with this fit against the committed `34`, so the
-protocol control is the census construction. The read moves when its inputs or its output rule change, not when
+`192` ([docs/EXP103_ENLARGED_FIT.md](docs/EXP103_ENLARGED_FIT.md)). It measured `398` of `444` at `0.000968` against the committed decode's
+`0.003502` (`+83`), but the record carries it as
+**`read103b-unadmitted`** ([docs/EXP103_ADJUDICATION.md](docs/EXP103_ADJUDICATION.md)): the mandate required
+the stage control `34/446`, the arm read `42`, and the replacement control was chosen after the
+number was known. The finding that stands is arithmetic - the stage arm is the scored read, so it is
+read-dependent - and the enlargement is now an owner decision
+([docs/RULING_REQUEST_STAGE_CONTROL.md](docs/RULING_REQUEST_STAGE_CONTROL.md)). The read moves when its inputs or its output rule change, not when
 a candidate is chosen.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
