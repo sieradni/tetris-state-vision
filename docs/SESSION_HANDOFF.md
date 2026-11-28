@@ -31,11 +31,12 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 
 ## 2. Repo state
 
-- Head `99f2c3b` plus the EXP-089 write-up commit, tree clean, nothing pushed (branch far ahead of
+- Head `b819978` plus the EXP-089 receipt commit, tree clean, nothing pushed (branch far ahead of
   `origin/main`).
-- Full suite **`3,214` tests** at this head, cited as the live gate receipt in
+- Full suite **`3,214` tests `OK`** (`582.297` s test clock, `589.3` s job) at `b819978`,
+  `git_dirty: false`, cited as the live gate receipt (`runs/exp089-suite-r1-job.json`) in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md). Every earlier suite receipt is historical: EXP-083's
-  and EXP-085's instruments are code, and code invalidates a cited receipt.
+  to EXP-089's instruments are code, and code invalidates a cited receipt.
 - `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`); everything else is cited by path + sha256 from committed docs.
 - Runner: `.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib N --wall-seconds W --work-items K --receipt runs/<name>-job.json -- ".venv\\Scripts\\python.exe" <cmd>`.
 

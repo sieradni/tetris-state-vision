@@ -7041,5 +7041,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `7.95`, still the largest term. Read: census error now `2.6x`-`3.1x` the `0.0871%` support requirement
   (quoted `2.28x` before this pass), deciding `1.53x`; the `95%` gate is `15.2` points away at the worst
   seed. Constrained decoding remains the card after the frame.
+- **Full suite at this head.** `3,214` tests `OK` (`582.297` s test clock, `589.3` s job, exit `0`,
+  `git_dirty: false`) at `b819978`; `runs/exp089-suite-r1-job.json` is the live gate receipt, which
+  EXP-087..089's scripts moved off r3.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling.
