@@ -7858,3 +7858,24 @@ tests the one family the records leave open, and it fixes its bars before any nu
   measures how far a cell's logit sits from the boundary, not whether the cell is the right one. If
   `E >= 44`, confidence carries selection information that no prediction-based criterion did, and the next
   card is a confidence-ranked search over a wider candidate set.
+
+- **Result (`runs/exp097-score-r1-job.json` `passed`, exit `0`, report `runs/exp097/report-r1.json`):
+  `margin-partial` - confidence ranks lattices on the near boards and cannot reach the far ones.** Control
+  reproduced exactly (`34` stage, `301` granted, `446` boards). The confidence-chosen arm read `55` of
+  `446` exact boards at `1.977482` cells
+  (`0.142724` per-cell), a `+21` move that clears the card's `20`-board margin while staying `43` below EXP-090's origin arm (`98`), with `55` of `251` near and
+  `0` of `195` far - so the carry bar failed only on the far
+  condition (`0` of `10`). The set bounds that: of the eight declared
+  candidates, `69` boards have an exact one (a `+35`
+  ceiling over the control), the truth-nearest choice reads `67`, and
+  only `1` of the `195` far boards have any exact candidate. The statistic is
+  not flat: mean margin over exact candidates `11.498178` against `8.749408` over wrong ones
+  (`+2.748770`), the confidence choice matching the exact one on
+  `0.123` of boards and the truth-nearest one on
+  `0.491`, converting `30` boards onto an exact
+  non-identity candidate while still sending `136` to identity. Execution at clean
+  head `6b0e81f`: read refit `70.303` s, scoring `329.428` s,
+  `329.428` s total, `1.24` GiB peak job commit, no fit and no weights. Narrative
+  `docs/EXP097_MARGIN_SELECT.md`, committed copy `docs/exp097-margin-select-r1.json`. Confidence is the first
+  signal to improve on the stage's frames, and the priced next step is the same statistic over the full
+  `64`-class alphabet.

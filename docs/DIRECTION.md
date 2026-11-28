@@ -1781,3 +1781,39 @@ certified granted-frame read is `0` of `2,986` cells, no product frame is admiss
 captures (`0/166` admissible) and the product-frame ruling remain the owner's. With both frame forms
 refused, the lever not bounded away from the gate is the read side - constrained decoding at
 `2.6x`-`3.1x` the `0.0871%` support requirement.
+
+## Addendum forty-three (2026-11-28) - confidence ranks lattices, and the candidate set is what limits it
+
+EXP-096 left one object open: a decision signal that is not the read's predicted response, because with the
+truth choosing the class the training population's own lattices are worth `195` of `446` exact boards while
+the trained classifier returned the stage's `34`. EXP-097 tested the family the record still left open - the
+reader's own confidence - by reading eight declared candidates per census board (the stage's lattice and the
+seven classes the training split assigns most boards to) and emitting the frame whose mean `|logit|` is
+largest.
+
+It is **`margin-partial`**, and the result is more informative than a flat refusal. The confidence arm read
+`55` of `446` exact boards at `1.977482` cells against the stage's
+`34` and `1.954009` - a `+21`-board
+move that clears the pre-registered `20`-board margin while staying `43` boards below EXP-090's origin arm (`98`) and `33` below its basis arm (`88`) on the same census. The gain is entirely near:
+`34` -> `55` on the `251` near boards and
+`0` on the far ones, so the carry bar failed on its far condition alone.
+
+Two measurements explain the shape. The statistic ranks: mean margin over exact candidates `11.498178`
+against `8.749408` over wrong ones, the confidence choice matching the exact choice on
+`0.123` of boards and the truth-nearest candidate on
+`0.491`, and `30` boards converted onto an exact
+non-identity candidate. And the candidate set is too narrow for the far boards: only
+`1` of the `195` far boards have any exact candidate among the eight, whose
+truth-nearest ceiling is `67` of `446`.
+
+**What this admits.** A confidence decision over lattices: the first signal in this record to improve on the
+stage's own frames (`+21` near boards), which no prediction-based criterion and no pixel
+classifier achieved. **What it refuses.** Reading that gain as a frame solution: it is zero on the far
+boards and the eight-candidate set could not have given more than `69`
+boards in total. **What it prices.** The same statistic over EXP-096's full `64`
+classes: `446 x 66` reads at the measured `0.09` s/read is about
+`2649` s, no fit, against EXP-096's
+`195`-of-`446` ceiling. **What is unchanged.** The read is `356`-`380` of `446` at a granted lattice and
+`2.6x`-`3.1x` the `0.0871%` support requirement; the certified granted-frame read is `0` of `2,986` cells;
+no product frame is admissible; and the `166` captures (`0/166` admissible) and the product-frame ruling
+remain the owner's.

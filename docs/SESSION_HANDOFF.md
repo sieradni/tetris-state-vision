@@ -65,6 +65,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | frame regimes | `251` boards within `0.25` cells, `abs(pitch_u)` p50 `0.65%`, none `>5%`; `195` beyond, median offset `1.09345` cells, `50.8%` pitch `>5%`, `145` exact at truth | same |
 | **joint frame map, refused** | `0`/`446` exact at `16.458035` cells (`0.229518` per-cell) against the stage's `34`/`1.954009`; only `95` of `1,535` fit targets outside the widened bound | `docs/EXP095_FRAME_REGRESSION.md` |
 | **discrete grid frame, grid-refused** | selector `34`/`446` at `2.538938` cells (exact set identical to the stage); oracle ceiling `195`/`446` at `K=1535` | `docs/EXP096_GRID_FRAME.md` |
+| **confidence signal, margin-partial** | `55`/`446` at `1.977482` cells (+21 over the stage, all near); `69` boards had an exact candidate, `1` of `195` far | `docs/EXP097_MARGIN_SELECT.md` |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -101,6 +102,12 @@ programme.
   `34`, `67`, `49`, `195` of `446` up to the full
   `1536`-class population alphabet - so a bigger alphabet or a longer schedule on this
   selector is closed, and the open object is the decision signal.
+- The confidence signal: EXP-097 (`margin-partial`, control exact, `55` of `446`, `+21` over the
+  stage, all of it near: `55` near and `0` far). It ranks -
+  mean margin `11.498178` on exact candidates against `8.749408` on wrong ones - but the
+  eight-candidate set carries an exact lattice for only `1` of the `195` far
+  boards, so reach, not the statistic, is the bound; the priced next step is the same statistic over the
+  full `64`-class alphabet (`~2649` s, no fit).
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -113,12 +120,11 @@ programme.
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
-Recommended sequence: **B** (constrained decoding, the only lever whose predicted effect is not bounded
-away from the gate), then C. The frame is open without an admitted instrument: its continuous form
-(EXP-095) and its discrete form as specified (EXP-096) are both refused, while EXP-096 measures what the
-representation is worth (`195` of `446` with the truth choosing the class), so the frame
-reopens only with a decision signal that is not the read's own response - which EXP-013 and EXP-039 already
-refused - as a new card.
+Recommended sequence: the confidence decision over the full `64`-class
+alphabet (`~2649` s, no fit), since EXP-097 shows the statistic ranks and only the eight-candidate set
+bounded it; then **B** (constrained decoding, the only lever whose predicted effect is not bounded away from
+the gate); then C. The frame's continuous form (EXP-095) and its pixel-classifier form (EXP-096) remain
+refused, and `195` of `446` is the territory a wider confidence card must reach.
 
 ## 6. Invariants a new session must not break
 

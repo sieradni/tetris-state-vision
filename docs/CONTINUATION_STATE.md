@@ -7152,3 +7152,27 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `git_dirty: false`, `0.84` GiB peak job commit) at `0147ccc`; `runs/exp096-suite-r1-job.json` is the
   live gate receipt this document's citation names. No `src/` or `scripts/` file moved after it; the docs
   commits that follow are expected.
+
+**Checkpoint 2026-11-28 (twelfth) - confidence is the first frame signal to move the stage, and the eight-candidate set bounds it.**
+
+- **What ran.** EXP-097 (`runs/exp097-score-r1-job.json` `passed`, exit `0`, `332.101` s,
+  `1.24` GiB peak job commit, `git_dirty: false` at `6b0e81f`; report `runs/exp097/report-r1.json`,
+  committed as [exp097-margin-select-r1.json](exp097-margin-select-r1.json)): verdict **`margin-partial`**,
+  control reproduced exactly, the confidence-chosen arm `55` of `446` at
+  `1.977482` cells ([EXP097_MARGIN_SELECT.md](EXP097_MARGIN_SELECT.md)).
+  No fit: the cached population, reader and EXP-096 alphabet were reused.
+- **The signal ranks, on the near boards.** `+21` boards over the stage (`34` ->
+  `55` near, `0` far), clearing the card's `20`-board margin
+  while staying `43` below EXP-090's origin arm (`98`), and failing the far condition (`0` of `10`);
+  the mean margin over exact candidates is `11.498178` against `8.749408` over wrong ones,
+  and `30` boards were converted onto an exact non-identity candidate.
+- **The set is the bound, not the statistic.** `69` of `446` boards
+  have an exact candidate among the eight, the truth-nearest choice reads
+  `67`, and only `1` of the `195` far
+  boards carry one at all - so the far failure is reach, not ranking.
+- **What is priced next, and what is not done here.** The same statistic over EXP-096's full
+  `64` classes: `446 x 66` reads at the
+  measured `0.09` s/read, about `2649` s, no fit,
+  against EXP-096's `195`-of-`446` ceiling. That card is not pre-registered here.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling. Nothing in this pass speaks to either.
