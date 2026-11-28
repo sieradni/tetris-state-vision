@@ -8090,3 +8090,95 @@ at its largest, `1,536` rows (identity plus every training target), whose truth-
   ceiling, `0.98` GiB peak, no fit and no weights. The declared prediction (`margin-partial`,
   `70`-`114`) missed in the opposite direction. Narrative
   `docs/EXP099_ROWSET_MARGIN.md`, committed copy `docs/exp099-rowset-margin-r1.json`.
+## EXP-100 - the predicted row, not the margin: a content-conditioned decision that conditions on *what* the read predicts
+
+Status: **pre-registered before any EXP-100 receipt exists.** EXP-099 read all `1,536` rows of EXP-096's
+alphabet, measured that `283` of `446` boards have an exact candidate (`38` of `195` far) with the
+nearest-row arm at `195`, and then measured the `|logit|`-magnitude decision collapsing to `3` of `446` -
+`31` boards **below** the stage - because a lattice that lands off the board predicts an almost empty grid
+with very large logits, and a margin cannot tell that certainty from being right. Its record names the next
+signal in one phrase: one that normalises for **what** the read predicts rather than only the size of its
+margin. This card implements exactly that and nothing else.
+
+### Why this is not a rerun of EXP-096, EXP-097, EXP-098 or EXP-099
+
+- **Not EXP-096** (`grid-refused`): that card trained a pixel classifier over the alphabet and it returned
+  the stage's own `34` boards, choosing identity on `420` of `446`. This card trains nothing, and its
+  criterion is not a learned function of the pixels.
+- **Not EXP-097 or EXP-098** (`margin-partial`, `margin-refused`): both selected by the *magnitude* of the
+  reader's margin over `8` then `64` candidate rows. This card's statistic contains no `|logit|` and no
+  threshold on confidence at all; the argmax is over agreement of the *predicted occupancy pattern* with a
+  training-split population prior.
+- **Not EXP-099** (`margin-refused`, `3` of `446` at `1,536` rows): the same reach, a different criterion.
+  EXP-099's failure mode is this card's premise - the quantity it maximised grows when the prediction is
+  empty - so a criterion that ignores magnitude entirely is the direct test of whether the content carries
+  the selection information the magnitude destroyed.
+- **Not EXP-013, not EXP-039.** EXP-013 refused candidate re-ranking by the read's own *predicted response*
+  compared against a target-like quantity, and EXP-039 refused the per-board *self-consistency* of the
+  predictions - one prediction of a board checked against another prediction of the same board. This card
+  does neither: every candidate is scored against one fixed vector measured on the **training split only**
+  before the run (`read.npz`'s `fit_labels`, the occupancy labels the reader was fitted on, `38,400`
+  entries = `384` boards x `100` cells), and no candidate's prediction is compared with another candidate's
+  prediction on the same board. There is no joint constraint for the predictions to satisfy and no target
+  lattice is consulted.
+
+**Which committed records justify the mechanism.**
+
+- EXP-099's census: `283` exact-candidate boards, `38` far, nearest-row arm `195`, and the measured collapse
+  of the magnitude rule to `3` with `0.968` of its choices more than `2` cells off - the failure this card
+  answers.
+- EXP-096's truth-chosen reading of `195` for this alphabet: the order of magnitude a real selection signal
+  would have to reach, and the reason the bars below use `195` rather than the larger measured `283`.
+- EXP-094 and EXP-095 fix the population, the reader, the census protocol and the granted-lattice control
+  this card reuses unchanged, so its arms are comparable to every frame arm since EXP-094.
+- The training-split priors rule in DIRECTION: a population-level prior fitted on the training split only is
+  admissible supervision; this card uses exactly one, `fit_labels`, and reads it from the committed cache.
+
+- Question: with the reach EXP-099 measured (`283` exact-candidate boards, `38` far), does a decision that
+  uses only the **content** of each candidate's predicted row - its agreement with the training population's
+  per-cell occupancy prior - choose exact lattices on more boards than the `34`-board stage, by the declared
+  margin, and reach the oracle-territory threshold?
+- Population: EXP-083/085/090/096/097/098/099's `446`-board development census (first `200` development
+  groups, three views, `CHANNEL_SEED`, `SPACE`, full known mask) and the `191`-board training-mix slice (last
+  `64` training groups, same construction). Reader refit from `runs/exp094/cache/read.npz`. Candidates: all
+  `1,536` rows of `runs/exp096/cache/alphabet.npz` (`classes_1535`, row `0` the identity). Prior: the
+  per-cell mean of `read.npz`'s `fit_labels` reshaped to `384 x 100`, computed once before scoring and
+  recorded in the report; no census or training-mix board enters it.
+- Admission: numeric, checked before the census is spent. The stage arm must read `34` and the granted arm
+  `301` of `446` boards, else `control-diverges` and void. The vectorised `class_displacements` must agree
+  with EXP-094's scalar `displacement` on at least `400` sampled pairs with `max |difference| < 1e-9`, and the
+  cached read-out must agree with the committed `channel.apply_mlp` on the first scored board's `100` logits
+  with `max |difference| < 1e-5`, else the run stops before scoring. The prior must be a proper per-cell
+  frequency vector: `100` values, every one in `(0, 1)`, mean in `(0.10, 0.20)` - the cached `fit_labels`
+  mean is `0.146823`. The measured set ceiling must be `>= 195`, EXP-096's truth-chosen reading for this
+  alphabet.
+- Kill: with `E` the chosen arm's exact boards, `N` its near exact boards (stage displacement `<= 0.25`
+  cells, `251` boards) and `F` its far ones (`195` boards):
+  - **`control-diverges`** unless the stage arm reads `34` and the granted arm `301` of `446` boards;
+  - **`content-oracle`** iff `E >= 155` and `N >= 34` and `F >= 10`, where `155 = 34 + ceil(0.75 * 161)` and
+    `161 = 195 - 34` is the headroom EXP-096's committed truth-chosen reading implies;
+  - **`content-carries`** iff `E >= 115` and `N >= 34` and `F >= 10`, where `115 = 34 + ceil(0.5 * 161)` -
+    the same half-headroom bar EXP-099 was scored against, so the two signals are compared on one arithmetic;
+  - **`content-partial`** iff `E >= 70` (strictly above EXP-098's measured `69`-board ceiling, i.e. the
+    content signal decides boards the magnitude family never could) and the carry conditions do not all hold;
+  - **`content-refused`** otherwise.
+  The verdict vocabulary is `content-*`, distinct from `margin-*`, so no reader can confuse this record with
+  the refused family's.
+- Cheapest instrument: the three-board smoke run through `scripts/run_bounded.py`
+  (`runs/exp100-smoke-job.json`), ~`105` s at the same reach; a path check, never evidence.
+- Cost: no fit and no weights. One read of each of the `1,536` rows on `446` census and `191` training-mix
+  boards - `978,816` reads - at the cadence EXP-099's pricing probe measured
+  (`runs/exp099-probe-job.json`: `2.828` ms of features plus `0.202` ms of cached read-out per read,
+  `2,964.6` s projected) plus the `68` s reader refit and `~180` s of population construction: `~3,215` s.
+  Declared ceiling `--memory-mib 3072 --wall-seconds 5400 --work-items 446`, one thread, CPU. If it exceeds
+  the wall the receipt is recorded as failed and the step is re-entered only with a cheaper declared
+  instrument, never by extending the ceiling in place.
+- Disk: one report JSON with per-board summaries (no per-candidate arrays) and one `100`-value prior, at most
+  `4 MiB` declared, no snapshots or weights. Inside the `2.34` GiB apparent headroom
+  [SPACE_PLAN.md](SPACE_PLAN.md) records.
+- Predicted outcome, declared before the run: **`content-refused`, `E <= 69`.** The prior is a per-cell
+  average over `384` training boards, so it describes the typical board's occupancy profile and not this
+  board's: a candidate whose prediction matches the profile can be exact, but many wrong lattices predict
+  the same profile equally well, and the tie-break is the lower index with the identity first - which floors
+  the arm near the stage's `34` rather than lifting it. A miss either way is recorded as a miss.
+- Replaces: nothing. EXP-096 to EXP-099 are cited, not re-run or edited.
