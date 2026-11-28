@@ -217,6 +217,9 @@ def support_score(card_commit, output, census_groups, warm_groups, reachable_onl
         keep = [index for index, row in enumerate(censused) if row["truth_supported"]]
         census_rows = [censused[index] for index in keep]
         census_blocks = {name: [census_blocks[name][index] for index in keep] for name in ARMS}
+        scored_replay_failures = sum(1 for row in census_rows if not row["replay_exact"])
+    else:
+        scored_replay_failures = replay_failures
     census = summary(census_rows, census_blocks)
     warm = summary(warm_rows, warm_blocks)
     near = [row for row in census_rows if row["stage_displacement"] <= NEAR_CELLS]
@@ -245,7 +248,7 @@ def support_score(card_commit, output, census_groups, warm_groups, reachable_onl
     partial_boards = baseline_boards + int(np.ceil(0.10 * board_gap))
     if not reproduced:
         verdict = "control-diverges"
-    elif replay_failures or (unsupported and not reachable_only):
+    elif scored_replay_failures or (unsupported and not reachable_only):
         verdict = "read-void"
     elif total >= oracle_boards and vertex_error <= REQUIREMENT:
         verdict = "read-oracle"
@@ -277,7 +280,9 @@ def support_score(card_commit, output, census_groups, warm_groups, reachable_onl
                     "granted": census["granted"]["exact_boards"], "boards": len(census_rows),
                     "expected": {"stage": CONTROL_STAGE, "granted": CONTROL_GRANTED,
                                  "boards": CONTROL_BOARDS}},
-        "admission": {"unsupported_truths": unsupported, "replay_failures": replay_failures,
+        "admission": {"unsupported_truths": unsupported,
+                      "replay_failures": scored_replay_failures,
+                      "replay_failures_on_all_boards": replay_failures,
                       "replay_boards": len(census_rows)},
         "census": census, "warm": warm, "split": split,
         "effect": {"boards_changed": changed, "fixed_boards": fixed, "broken_boards": broken,
