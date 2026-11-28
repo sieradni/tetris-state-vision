@@ -8352,3 +8352,103 @@ whether the read's predicted row sits where those pixels show occupancy - and no
   `0.98` GiB peak, no fit. The declared prediction (`pixel-partial`, `70 <= E <= 114`)
   missed. Narrative `docs/EXP101_CELL_AGREEMENT.md`, committed copy
   `docs/exp101-cell-agreement-r1.json`.
+## EXP-102 - the read that feeds a selector: exact support decoding of the granted-lattice read
+
+Status: **pre-registered before any EXP-102 receipt that scores a board exists.** EXP-101 closed every ranking
+of the alphabet and named the one priced step it left open: not another score over candidates, but the read
+that produces them - direction B, constrained decoding toward the support requirement. This card measures
+exactly that and nothing else.
+
+### What is different here: the output of the read changes, and no candidate is ranked
+
+- **No candidate lattice is scorable in this card.** The arm reads the board at the **granted** lattice only -
+  one lattice per board, the truth lattice every read in this programme has been scored at - and the candidate
+  alphabet of EXP-096 to EXP-101 is not loaded, not sampled and not ranked. There is no argmax over rows, no
+  score per candidate, and no selection of any kind.
+- **The change is in what the read outputs.** The standing read thresholds its per-cell logits at zero. This
+  card decodes the same logits at the same lattice under the corpus support invariant with EXP-082's
+  committed broken-profile dynamic program, imported unchanged, and asks how many boards the read then gets
+  exactly right. Same reader, same pixels, same lattice, different output rule.
+- **What this is not.** It is not EXP-082's arm: that card decoded the held-out checkpoint's margins on `15`
+  held-out boards and the `28` certified probe boards and read `0` exact. This card decodes the *stage-era
+  pinned reader* on the `446`-board census at the granted lattice, where the thresholded read already reads
+  `301` exact boards, and its bars are built from that baseline. It does not re-run, re-derive or re-quote
+  EXP-082's numbers; it imports its decoder and cites its validity gates.
+
+### What EXP-096, EXP-097, EXP-098, EXP-099, EXP-100 and EXP-101 rule out, by name and number
+
+- **EXP-096 (`grid-refused`, `34` of `446`):** a learned pixel classifier over a declared lattice alphabet
+  read exactly the stage's own exact set. Refused: learning a selector over the alphabet.
+- **EXP-097 (`margin-partial`, `55` of `446`):** the reader's confidence over `8` candidate rows.
+- **EXP-098 (`margin-refused`, `55` of `446`, measured `64`-class ceiling `69`):** the same statistic over
+  the `64` medoids.
+- **EXP-099 (`margin-refused`, `3` of `446`):** the same statistic over all `1,536` rows, `31` boards below
+  the stage, while that alphabet measured `283` reachable boards with `38` far and a nearest-row arm at
+  `195`. Refused: the whole `|logit|`-magnitude family at reaches `8`, `64` and `1,536`.
+- **EXP-100 (`content-refused`, `0` of `446`):** a candidate's predicted occupancy scored against a
+  training-split prior; the mean-absolute optimum against a frequency is its bare binarisation.
+- **EXP-101 (`pixel-refused`, `2` of `446`):** a candidate's predicted row scored against the board's own
+  pixels at that candidate's own cells. Refused: ranking by prediction-versus-observation, and with it every
+  ranking tried since EXP-096.
+- **Therefore** the population this card measures is not a candidate set. If the constrained read lifts the
+  granted-lattice exact count, the selector problem changes shape - there is more exact output to select from
+  - and that is precisely the lever EXP-101's record prices. If it does not, direction B's constrained-
+  decoding half is refused and the fit-population half is what remains.
+
+- Question: with the reader, the population, the lattice and the census protocol unchanged, does decoding the
+  granted-lattice margins under the corpus support invariant instead of thresholding them at zero read more
+  than the `301` exact boards the thresholded read reads on the same `446` boards, and by how much against the
+  committed support requirement?
+- Population: EXP-083/085/090/096/097/098/099/100/101's `446`-board development census (first `200`
+  development groups, three views, `CHANNEL_SEED`, `SPACE`, full known mask) and the `191`-board training-mix
+  slice (last `64` training groups, same construction). Reader refit from `runs/exp094/cache/read.npz`. Every
+  board is read at its **granted** lattice (plus the stage lattice for the control), so no alphabet is
+  consulted.
+- Admission: numeric, checked before any board's decode is believed.
+  1. The stage arm must read `34` and the granted thresholded arm `301` of `446` boards, else
+     `control-diverges` and void. Both are computed in this run by the EXP-094 census protocol; neither is
+     copied.
+  2. **The truths must be decodable at all:** every one of the `446` census truth boards must satisfy the
+     support invariant, else `read-void` - a decode cannot return an unsupported board, so a board whose truth
+     is unsupported could never be read exactly at this lattice.
+  3. **The decoder must be proven on this population before it is believed:** with margins fixed at `+12` on
+     each known occupied cell and `-12` on each known empty cell, the decode must return the truth on **all
+     `446` census boards**. This is EXP-082's own validity gate, applied to this population, and it is the
+     instrument that separates "the constraint set is wrong" from "the read is wrong".
+  4. The vectorised `class_displacements` must agree with EXP-094's scalar `displacement` on at least `400`
+     sampled pairs (`50` boards x `8` rows) with `max |difference| < 1e-9`, proven inside this receipt.
+  5. The cached read-out must equal the committed `channel.apply_mlp` on the first scored board's `200`
+     logits with `max |difference| < 1e-5`, proven inside this receipt.
+  Any failure stops the run before a board is counted.
+- Kill: with `E` the constrained arm's exact boards of `446`, `e_c` its per-cell error, `L` the same run's
+  thresholded granted-lattice per-cell error, and the near (`251`) and far (`195`) split by the stage's
+  displacement:
+  - **`control-diverges`** unless the stage arm reads `34` and the thresholded granted arm `301`;
+  - **`read-void`** if any census truth is unsupported or the replay gate fails on any board;
+  - **`read-oracle`** iff `E >= 369` and `e_c <= 0.000871`. The oracle bar is committed arithmetic, not a
+    preference: the support-invariant requirement the record carries is `0.000871` per-cell error
+    ([EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) section 1), which over `446 x 200 = 89,200` cells
+    admits at most `77` wrong cells, and a board with any wrong cell is not exact, so at least
+    `446 - 77 = 369` boards must be exact if the requirement is met;
+  - **`read-carries`** iff `E >= 335` and `e_c < L`, where `335 = 301 + ceil(0.5 * 68)` and `68 = 369 - 301`
+    is the distance from this run's own thresholded baseline to that requirement;
+  - **`read-partial`** iff `E >= 308` and `e_c < L`, where `308 = 301 + ceil(0.10 * 68)`;
+  - **`read-refused`** otherwise. The vocabulary is `read-*`, distinct from `margin-*`, `content-*` and
+    `pixel-*`.
+- Cheapest instrument: the three-board smoke run through `scripts/run_bounded.py`
+  (`runs/exp102-smoke-job.json`), ~`110` s; a path check, never evidence.
+- Cost: no fit and no weights. One refit of the pinned reader, the `446`- and `191`-board construction, two
+  reads per board (granted and stage) and one decode plus one truth replay per census board, priced by this
+  card's own probe (`runs/exp102-probe-job.json`: `3.83` ms read, `15.1` ms decode and `34.6` ms replay per
+  board, `282.1` s projected in total including the refit and construction). Declared ceiling
+  `--memory-mib 3072 --wall-seconds 1800 --work-items 446`, one thread, CPU. If the run exceeds the wall the
+  receipt is recorded as failed and the step re-enters only with a cheaper declared instrument.
+- Disk: one report JSON with per-board summaries and one aggregate per arm, at most `4 MiB` declared, inside
+  the headroom [SPACE_PLAN.md](SPACE_PLAN.md) records.
+- Predicted outcome, declared before the run: **`read-refused`, `E <= 307`.** EXP-082's card records that
+  its constrained decode added no exact board on the population it was built for, and the invariant only
+  forbids boards whose components fail to reach the floor: the cells still wrong are the ones the reader is
+  confident about, so a support constraint has nothing to correct unless a confident error happens to float
+  a component. The probe's boards are consistent with that - their truth replays are exact while most of
+  their decoded reads are not. A miss either way is recorded.
+- Replaces: nothing. EXP-082 is imported, cited and not edited; EXP-094 to EXP-101 are cited, not re-run.
