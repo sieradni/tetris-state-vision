@@ -7553,7 +7553,7 @@ batch, optimiser, learning rate, weight decay, bounds, control, currency and bar
   resolution, architecture, seed, step count, clip or threshold may change after the first number.
 - Cheapest instrument: the same one fit of the same `~53k`-parameter regressor plus three reads of the
   declared census, executed as three bounded jobs instead of one; no new pixels, no new population.
-- Cost, measured on this machine, and the ceilings it sets. The smoke path check
+- Cost: measured on this machine, and the ceilings it sets. The smoke path check
   (`runs/exp094/smoke-c-job.json`, a path check and not evidence) measured `0.75` s per population board,
   `0.51` s per step and `1.65` s per scored board here; times the declared `1,535` boards, `3,000` steps
   and `638` scored boards that is `~1,150`, `~1,540` and `~1,050` s, `~3,740` s in total, against
@@ -7647,7 +7647,7 @@ unchanged. What changes is that the `3,000`-step schedule may be executed in chu
   the first number; a chunk boundary is not a parameter, since the equivalence above is measured.
 - Cheapest instrument: the population already built, one `3,000`-step fit in chunks of at most `600`, and
   three reads of the declared census; no new pixels, no new population, no re-run of the build.
-- Cost, measured at this load, and the ceilings it sets. Population `1,215.444` s for `1,535` boards
+- Cost: measured at this load, and the ceilings it sets. Population `1,215.444` s for `1,535` boards
   (`runs/exp094-pop-r1.json`). Fit `1.531` s/step at step `2,000` of the run that timed out
   (`runs/exp094-fit-r2.json`), so a `600`-step chunk costs `~919` s and the whole schedule `~4,593` s;
   chunk ceiling `--memory-mib 3072 --wall-seconds 1800 --work-items 600`, `1.96` times the measured chunk

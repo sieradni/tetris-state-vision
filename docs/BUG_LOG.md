@@ -6580,3 +6580,30 @@ and the step counter at every boundary of at most `600` steps, and a `2 + 2` chu
 a single-chunk fit exactly (`first_loss` `1.220986`, `last_loss` `3.279789`, `displacement_before`
 `3.162855`, `displacement_after` `3.134748`, identical to six decimals), so a boundary costs a receipt
 and not a trajectory. Status: OPEN, named green run `EXP-095`'s fit receipts.
+## V-316 - two cards lost the contract's `Cost:` label, and the suite caught it
+
+**Symptom.** The full suite at `1ef85cb` (`runs/exp095-suite-r1-job.json`, `failed`, exit `1`, `835.638` s)
+ran all `3,214` tests and failed one: `test_every_experiment_card_is_complete` reported that the `EXP-094`
+card has no `Cost:` field. The `EXP-095` card, registered in the same pass, had the same omission.
+
+**Root cause.** Both cards wrote their budget as a prose bullet - `- Cost, measured on this machine, and
+the ceilings it sets...` and `- Cost, measured at this load, ...` - so every number was present but the
+field label the workflow contract reads (`Population:`, `Admission:`, `Kill:`, `Cost:`, `Disk:`) was not.
+The card text was written for a reader and not checked against the mechanical contract before it was
+committed, and no suite ran between `EXP-092`'s card and this pass, so two cards landed with the defect.
+
+**Detection class.** documentation-contract (a normative field written as prose), caught by the suite's
+own card check rather than by a run.
+
+**Instrument.** `tests/test_workflow_contract.py::test_every_experiment_card_is_complete`, which splits
+`docs/EXPERIMENT_CARDS.md` on its card headings and requires all five fields in each section.
+
+**Repair, and why it is an edit to a registered card.** `AGENTS.md` line 120 says no card is edited after
+its run, and both cards had run. The repair therefore touches the label only - `Cost, measured` becomes
+`Cost: measured` - with every clause, number, ceiling, population and rule left byte-identical, and it is
+recorded here rather than presented as a field the card always had. The alternative, weakening the check,
+would have hidden a real contract breach in two cards that came after the last green gate.
+
+**Named green run.** The suite re-run at the same head, `runs/exp095-suite-r2-job.json`, which reads every
+card's five fields and passes.
+

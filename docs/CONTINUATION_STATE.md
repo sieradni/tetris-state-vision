@@ -154,14 +154,15 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp095-suite-r1-job.json`. This line cited r2 (`runs/exp090-suite-r2-job.json`,
-  `passed` at `8164789`) until EXP-091..095 landed: those commits add instruments under `scripts/`, and
-  code invalidates a cited receipt, so r2 is historical now - invalidated by code rather than by any
-  failure of its own. Earlier receipts are historical for the same reason. The citation names the new
-  run's own receipt because no receipt exists before its own run: the checker accepts a citation of the
-  receipt being written by the run executing it for identity only, which is the chicken-and-egg this line
-  has named since EXP-090's first attempt at `f7b4f07` (`runs/exp090-suite-r1-job.json`, `failed`) failed
-  on exactly that)
+  **Gate receipt:** `runs/exp095-suite-r2-job.json`. The first attempt at this head
+  (`runs/exp095-suite-r1-job.json`, `failed`) ran all `3,214` tests and failed one - the EXP-094 and EXP-095
+  cards had lost the contract's `Cost:` label, repaired with no value touched (V-316) - and r2 is the
+  re-run at the same head. `runs/exp090-suite-r2-job.json` was the gate at `8164789` and is historical
+  now, because EXP-091..095 add instruments under `scripts/` and code invalidates a cited receipt; earlier
+  receipts are historical for the same reason. This line names the new run's own receipt because no
+  receipt exists before its own run: the checker accepts a citation of the receipt being written by the
+  run executing it for identity only, the chicken-and-egg it has named since EXP-090's first attempt at
+  `f7b4f07`)
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
@@ -7108,5 +7109,10 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   of `3,000`), recorded in V-315. EXP-095's execution shape - three bounded stages, population reused,
   fit in five `600`-step chunks whose equivalence was measured to six decimals - is recorded in its card
   and in the narrative's section 5.
+- **The gate's first attempt.** `runs/exp095-suite-r1-job.json` (`failed`, exit `1`, `835.638` s) ran all
+  `3,214` tests and failed one documentation check: the EXP-094 and EXP-095 cards wrote their budget as
+  prose, `Cost, measured ...`, instead of the contract's `Cost:`. The label was restored on both cards with
+  every word and number unchanged (V-316) and the suite re-run at the same head; the failure is retained
+  here because a gate that hides its own first attempt is not a receipt.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
