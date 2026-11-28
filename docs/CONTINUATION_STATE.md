@@ -154,10 +154,10 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp104-suite-r3-job.json` (the full suite at the price correction; the numbers on
-  this line are written from that run's own receipt. `runs/exp104-suite-r2-job.json` is retained: it failed
-  on the stale citation below and nothing else, because `scripts/exp103_pricing_audit.py` landed after
-  `runs/exp104-suite-r1-job.json` ran - the exact rule this test enforces.)
+  **Gate receipt:** `runs/exp104-suite-r3-job.json` (`passed`, exit `0`, `3,219` tests `OK` in
+  `315.234` s test clock and `319.589` s job, `0.85` GiB peak job commit, `git_dirty: false` at
+  head `887203c`). `runs/exp104-suite-r2-job.json` is retained: it failed on the stale citation that
+  `scripts/exp103_pricing_audit.py` created, and nothing else.
   `runs/exp099-suite-r1-job.json` through `runs/exp104-suite-r1-job.json` are historical: this record's
   adjudication and its generators landed after them.
   `runs/exp098-suite-r1-job.json` was the gate at the EXP-098 record; EXP-099's probe, instrument and record
@@ -7399,7 +7399,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   price audit and `tests/test_ruling_arithmetic.py` are tracked code, which is what invalidates a receipt.
   `runs/exp104-suite-r2-job.json` (`failed`, exit `1`, `git_dirty: false` at `d9cb5fd`) is retained
   for exactly that: one failure, the stale citation above, and nothing else. The live gate is
-  `runs/exp104-suite-r3-job.json`, cited above with the numbers that run reports.
+  `runs/exp104-suite-r3-job.json`: `3,219` tests `OK`, `319.589` s job, `git_dirty: false` at
+  `887203c`.
 
 - **The prices.** Every option in the [ruling request](RULING_REQUEST_STAGE_CONTROL.md) is one chain -
   groups -> board cap (`3 x groups`) -> cells (`board cap x 200`) -> seconds (measured features, fit and
