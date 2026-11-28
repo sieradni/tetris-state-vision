@@ -154,13 +154,13 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp096-suite-r1-job.json`. r2 (`runs/exp095-suite-r2-job.json`, `passed` at
-  `a48cd68`) was the gate at the EXP-095 record; EXP-096's instrument is code that landed after it, and code
-  invalidates a cited receipt, so r2 is historical now. Earlier receipts are historical for the same reason:
-  EXP-083's to EXP-096's instruments are code. This line names the new run's own receipt because no receipt
-  exists before its own run - the checker accepts a citation of the receipt being written by the run
-  executing it for identity only, the chicken-and-egg it has named since EXP-090's first attempt at
-  `f7b4f07`; EXP-095's own first attempt at `1ef85cb` (`failed`) is retained as V-316.
+  **Gate receipt:** `runs/exp097-suite-r1-job.json` (the full suite at head `d8fc50b`, the EXP-097 record).
+  `runs/exp096-suite-r1-job.json` was the gate at the EXP-096 record; EXP-097's instrument and its docs are code
+  that landed after it, and code invalidates a cited receipt, so it is historical now. Earlier receipts are
+  historical for the same reason: EXP-083's to EXP-097's instruments are code. This line names the new run's
+  own receipt because no receipt exists before its own run - the checker accepts a citation of the receipt
+  being written by the run executing it for identity only, the chicken-and-egg it has named since EXP-090's
+  first attempt at `f7b4f07`; EXP-095's own first attempt at `1ef85cb` (`failed`) is retained as V-316.
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
