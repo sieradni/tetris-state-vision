@@ -8686,3 +8686,78 @@ alphabet row, loads no class vector, and its arm is a *fit population*, not a *s
 If EXP-096 to EXP-101 were right, a candidate-ranking form cannot move the stage; this card does not attempt
 one. If EXP-102b was right, the decode is worth `+15` boards and the read that feeds it is the remaining
 object - which is the one variable, and the only variable, that changes here.
+## EXP-103b - the enlarged fit scored against a protocol control, because the stage is read-dependent
+
+Status: **pre-registered before any EXP-103b receipt exists**, and it replaces `EXP-103`, which stays committed and
+unedited. EXP-103 measured the enlarged fit and its own card voided it: clause 2 required the stage arm to
+reproduce the committed `34` of `446`, and with a refitted reader it reads `42`. The clause was wrong, not the
+measurement - the stage arm is `apply_mlp(model, rich_features(pixels, stage))`, so its exact count is a property
+of *the read being scored*, and every committed `34` since EXP-083 was the same `192`-board read counted again.
+A control that changes when the treatment changes is not a control. This card replaces it with the control that
+does not move, and discloses what is already known.
+
+Disclosure, because it cannot be hidden: EXP-103's scored pass exists
+(`runs/exp103-score-r2-job.json`, `passed`, `git_dirty: false`, report `runs/exp103/report-r2.json`). It read the
+decode arm at `398` of `444` at `0.000968` per-cell error, with the thresholded read of the same fit at `381` at
+`0.001149` and the stage diagnostic at `42`. This card's prediction is therefore a confirmation, not a blind
+test, and says so; what it adds is a pre-registered verdict against a control that survives a refit, with every
+bar fixed before the re-run.
+
+- Question: with the reader fitted on the whole `512`-group training population and EXP-082's decoder in place,
+  does the read clear the committed `read-partial` bar and the `read103-carries` bar - and is the committed
+  `0.000871` per-cell requirement reached, or only the board count?
+- Population: fit on training groups `0..511` at three views - **`1,535` boards / `307,000` cells** (one view of
+  the `1,536` has an incomplete granted lattice and is dropped, as EXP-083/094 drop such views; the count is
+  measured in EXP-103's pass and asserted here). Evaluation on the same `446`-board development census, of which
+  **`444`** are reachable under the support invariant; the two excluded truths are
+  `development-30268021-v1-mobile_dark_v4-v4` (`mobile_dark_v4`) and
+  `development-30268135-v1-console_tv_v4-v4` (`console_tv_v4`). Training split `6,912` groups, development split
+  `1,728` starting at group `6,912`; disjoint, asserted in the receipt. Diagnostics on the split's last `64`
+  groups, outside the fit.
+- Admission: numeric, checked before any census board is believed.
+  1. **Protocol control** - the census construction must reproduce exactly: `446` boards built, `444` reachable,
+     `2` unsupported truths, else `read103b-protocol`.
+  2. The fit population must be exactly `1,535` boards / `307,000` cells at the committed read's `158` feature
+     width, with `max(fit group) = 511 < 6912 = min(census group)`, else `read103b-protocol`.
+  3. The replay gate must hold on every reachable board (`+12`/`-12` margins decode back to the truth), `0`
+     failures on `444`, else `read103b-void`.
+  4. The vectorised emitter must agree with EXP-094's scalar reference on `400` pairs (`< 1e-9`) and the granted
+     read-out must equal the committed `apply_mlp` on the first scored board's `200` logits (`< 1e-5`), both
+     proven inside this receipt.
+  5. The stage arm is reported as a **diagnostic** and conditions nothing. It is read-dependent by construction;
+     its committed `34` is quoted as the historical number and never recomputed into a condition.
+- Kill: with `E` the exact count of the `444` reachable boards and `e_c` its per-cell error, against the
+  committed EXP-102b decode (`315` at `0.003502`, the baseline this arm must beat):
+  - **`read103b-oracle`** iff `E >= 367` and `e_c <= 0.000871` (`444 - floor(0.000871 x 444 x 200) = 367`;
+    [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) section 1);
+  - **`read103b-carries`** iff `E >= 341` and `e_c < 0.003502`, with `341 = 315 + ceil(0.5 x 52)` and
+    `52 = 367 - 315`;
+  - **`read103b-partial`** iff `E >= 321` and `e_c < 0.003502`, with `321 = 315 + ceil(0.10 x 52)`;
+  - **`read103b-refused`** otherwise.
+  A verdict above the oracle board count with an error above the requirement is `carries`, and that is the
+  distinction this ladder exists to make: boards and per-cell error are not interchangeable, and
+  [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) forbids declaring a target whose two halves disagree.
+- Cheapest instrument: the six-board smoke run (`runs/exp103-smoke-r4-job.json`), `6.6` s, which exercises the
+  fit, separation, emitter and read-out paths.
+- Cost: one refit and one scored pass with the fit cache already written; measured `764.255` s in EXP-103's
+  identical pass. Declared ceiling `--memory-mib 3072 --wall-seconds 1500 --work-items 446`, one thread, CPU. If
+  the wall is exceeded the receipt is recorded as failed and the step re-enters only at a smaller declared
+  population with a new card.
+- Disk: the existing fit cache only (`runs/exp103/cache/fit-512.npz`, `388` MiB); no new artifact beyond one
+  report JSON under `4` MiB.
+- Predicted outcome, declared before the re-run and stated as a confirmation: **`read103b-carries`**, with
+  `341 <= E <= 380` and `0.000871 < e_c < 0.003502` - the board count clears the oracle bar while the per-cell
+  error stays above the requirement. A different outcome is recorded as it lands.
+- Replaces: `EXP-103` (`control-diverges`), whose measurement stands in its own receipt and whose control clause
+  this card corrects.
+
+### What this is not
+
+Nothing here ranks a candidate. No alphabet is loaded, no class vector is read, no row is scored, and the
+decoder is EXP-082's committed one, imported unchanged. The refused forms stay refused and are not re-run:
+EXP-096's learned `64`-class grid selector (`34` of `446` at `2.538938` cells), EXP-097's confidence decision
+over the eight-row alphabet (`55` at `1.977482`, `+21`), EXP-098's and EXP-099's `|logit|`-magnitude family at
+`64` classes (`55`) and all `1,536` rows (`3` at `7.635197`), EXP-100's output-content form (`0` at
+`24.333734`, `34` below the stage) and EXP-101's prediction-versus-observation form (`2` at `8.840716`). The
+only variable that differs from EXP-102b is the fit population; the only variable that differs from EXP-103 is
+the control clause.

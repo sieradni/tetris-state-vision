@@ -306,24 +306,29 @@ def enlarged_score(card_commit, output, fit_groups, census_groups, warm_groups):
 
     whole_stage = sum(1 for row in censused if row["stage_exact"])
     whole_granted = sum(1 for row in censused if row["thresholded_exact"])
-    reproduced = (whole_stage == CONTROL_STAGE and len(censused) == CONTROL_BOARDS)
+    whole_unsupported = sum(1 for row in censused if not row["truth_supported"])
+    # The protocol control: the census construction, which does not depend on the read being scored. The stage
+    # arm is a diagnostic - it is `apply_mlp(model, ...)` at the stage lattice, so its count is a property of the
+    # read, and EXP-103 measured that it moves (`42` with this fit against the committed `34`).
+    reproduced = (len(censused) == CONTROL_BOARDS and len(census_rows) == REACHABLE
+                  and whole_unsupported == 2)
     scored_replay_failures = sum(1 for row in census_rows if not row["replay_exact"])
     total = census["decode"]["exact_boards"]
     vertex_error = census["decode"]["error"]
     ceiling_boards = census["granted"]["exact_boards"]
     ceiling_error = census["granted"]["error"]
-    if not reproduced or separation["fit_boards"] != declared_boards or len(census_rows) != REACHABLE:
-        verdict = "control-diverges"
+    if not reproduced or separation["fit_boards"] != declared_boards:
+        verdict = "read103b-protocol"
     elif scored_replay_failures:
-        verdict = "read103-void"
+        verdict = "read103b-void"
     elif total >= ORACLE_BOARDS and vertex_error <= REQUIREMENT:
-        verdict = "read103-oracle"
+        verdict = "read103b-oracle"
     elif total >= CARRY_BOARDS and vertex_error < COMMITTED_DECODE_ERROR:
-        verdict = "read103-carries"
+        verdict = "read103b-carries"
     elif total >= PARTIAL_BOARDS and vertex_error < COMMITTED_DECODE_ERROR:
-        verdict = "read103-partial"
+        verdict = "read103b-partial"
     else:
-        verdict = "read103-refused"
+        verdict = "read103b-refused"
 
     report = {
         "instrument": "exp103-enlarged-fit", "card": "EXP-103", "card_commit": card_commit,
@@ -345,10 +350,12 @@ def enlarged_score(card_commit, output, fit_groups, census_groups, warm_groups):
         "read": {"fit_seconds": fit_seconds, "fit_ready_seconds": round(fit_ready, 3),
                  "features": str((CACHE / f"fit-{fit_groups}.npz").relative_to(ROOT)).replace("\\", "/")},
         "census": census, "warm": warm, "split": split,
-        "control": {"reproduced": reproduced, "stage": whole_stage, "granted": whole_granted,
-                    "boards": len(censused),
-                    "expected": {"stage": CONTROL_STAGE, "granted": CONTROL_GRANTED,
-                                 "boards": CONTROL_BOARDS}},
+        "control": {"reproduced": reproduced, "boards": len(censused),
+                    "reachable": len(census_rows), "unsupported_truths": whole_unsupported,
+                    "stage_diagnostic": whole_stage, "granted_this_fit": whole_granted,
+                    "committed_stage": CONTROL_STAGE, "committed_granted": CONTROL_GRANTED,
+                    "note": "the stage arm is read-dependent and conditions nothing; the protocol control is "
+                            "the census construction"},
         "admission": {"unsupported_truths": unsupported, "replay_failures": scored_replay_failures,
                       "replay_failures_on_all_boards": replay_failures,
                       "replay_boards": len(census_rows)},
