@@ -1950,3 +1950,29 @@ that is a different object from every ranking this programme has tried, not a pa
 **What is unchanged.** The read at a granted lattice, the certified `0` of `2,986` granted-frame read, the
 `166` captures (`0/166` admissible) and the product-frame ruling are untouched by this pass and remain the
 owner's.
+
+## Addendum forty-nine (2026-11-28) - the read's output rule is the first lever that moves it
+
+EXP-101 closed every ranking of the alphabet and priced the read. EXP-102 measured the read's output rule -
+same reader, same pixels, same granted lattice, margins decoded by EXP-082's exact support DP instead of
+thresholded at zero, no candidate loaded - and voided itself: `2` of
+`446` census truths violate the support invariant, so a decode under it can represent only
+`444` boards. EXP-102b re-registered that mechanism on those `444` boards with its bars
+fixed first, and it is **`read-partial`**: `315` exact against the thresholded read's `300` (`+15`),
+per-cell error `0.003502` against `0.003851`, near/far `162`/`153`
+against `156`/`144`.
+
+The decode is exact over the constraint set and the set is proven on every reachable board
+(`0` failures on `444`), so this is a property of the
+decode rather than of a gate: it changed `40` boards, recovered `15`, broke `0` and moved
+wrong cells `342` -> `311`. **Seven experiments that ranked candidates changed nothing;
+the first that changed what the read emits changed `+15` boards.**
+
+**What this leaves.** Not the `read-oracle` bar of `367`: the decode recovers about one board in ten
+of the distance to the committed `0.000871`. A board that a support decode cannot represent
+(`2` of this census) is a population fact every future arm of this family
+inherits. **The priced next step** is direction B's other half - a larger fit population, since the reader is
+fitted on `192` boards and `38,400` cells, which bounds a wider net - scored with this decode in place, because
+the two levers compose and the decoder cannot see cells the margins get wrong. **What is unchanged.** The read
+at a granted lattice, the certified `0` of `2,986` granted-frame read, the `166` captures (`0/166` admissible)
+and the product-frame ruling are untouched by this pass and remain the owner's.

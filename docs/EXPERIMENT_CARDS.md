@@ -8530,3 +8530,31 @@ that can only return supported boards can never read those two exactly. The void
   pre-registered verdict on the population the requirement is stated over, with the bars fixed before the run
   and the reproduction of both of its inputs asserted. A miss either way is recorded.
 - Replaces: `EXP-102` (`read-void`), which stays committed and unedited.
+
+- **Result, EXP-102 (`runs/exp102-score-r2-job.json` `passed`, `git_dirty: false`, report
+  `runs/exp102/report-r2.json`): `read-void` by its own admission rule.** The decode itself measured `315`
+  of `446` exact against the thresholded `301`,
+  recovering `15` boards and breaking `1`, but
+  `2` census truths violate the support invariant, so two boards can never
+  be decoded exactly and the card's rule voids it. Retained, unedited.
+- **Result, EXP-102b (`runs/exp102b-score-r3-job.json` `passed`, exit `0`, report
+  `runs/exp102b/report-r3.json`): `read-partial` on the reachable population.** Control reproduced exactly on all
+  `446` boards (`34` stage, `301`
+  thresholded granted); reachable population `444` with baseline `300` reproduced. The
+  decode reads **`315` of `444`** at error `0.003502` against `0.003851`
+  (`+15`), `162` near and `153` far against the baseline's
+  `156` / `144`, against the `307` /
+  `334` / `367` bars and the committed `0.000871` requirement. The exact
+  optimum changed `40` boards, recovered `15`, broke `0`, wrong cells `342` ->
+  `311`. Replay gate `0` failures on `444`
+  boards; emitter `400` pairs and read-out
+  `200` logits both at `0.0`. Bounded diagnostic (`18` boards):
+  `12` against `11`. Execution at clean head
+  `fb5d437`: `265.779` s inside the declared `1,800` s, `0.97` GiB peak, no fit. The declared prediction
+  (`read-partial`, `307 <= E <= 333`) held. Narrative
+  `docs/EXP102_SUPPORT_DECODE.md`, committed copies `docs/exp102-support-decode-r2.json` and
+  `docs/exp102b-support-decode-r3.json`. A first reachable attempt (`runs/exp102b-score-r1-job.json`,
+  `passed`, retained) voided itself on a scoping bug in the admission counter: it counted the two unreachable
+  boards' replay failures as reachable ones, which the card's clause does not. Fixed before the scored pass;
+  its measurement (`315` of `444`,
+  `0.003502`) is identical to the pass reported here.

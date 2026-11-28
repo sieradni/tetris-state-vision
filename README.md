@@ -216,8 +216,15 @@ does not contain - the board's own pixels at that candidate's own cells - and re
 at `8.840716` cells (`-32` against the stage), with the statistic visibly reading the image
 (chosen agreement `10.153415` against the stage's `6.202085`) yet still unable to pick the
 tail out of `1536` near-duplicate rows ([docs/EXP101_CELL_AGREEMENT.md](docs/EXP101_CELL_AGREEMENT.md)).
-Reach is not the limit at any step - the alphabet carries `283` exact-candidate boards with the
-nearest row at `195` - so ranking the alphabet is closed and the next lever is the read itself.
+Reach is not the limit at any step, so ranking the alphabet is closed. The read that produces candidates
+was then attacked at its output rule: EXP-102 decoded the same granted-lattice margins with EXP-082's exact
+support DP instead of thresholding them, voided itself when `2` census
+truths turned out to sit outside that invariant, and EXP-102b re-registered the mechanism on the `444`
+boards a decode can represent - reading `315` exact against the thresholded `300`, error
+`0.003502` against `0.003851`, `15` boards recovered and `0` broken
+([docs/EXP102_SUPPORT_DECODE.md](docs/EXP102_SUPPORT_DECODE.md)). It is the first read-side lever that moves the
+read, and it takes a `0.224` share of the distance to the committed requirement; the fit population is
+what remains.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,

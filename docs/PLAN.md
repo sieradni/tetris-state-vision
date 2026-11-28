@@ -186,7 +186,15 @@ pixels at that candidate's own cells - and it is **`pixel-refused`**: `2` of `44
 `6.202085` ([EXP101_CELL_AGREEMENT.md](EXP101_CELL_AGREEMENT.md)). Reach is stable at `283`
 of `446` boards with the nearest row at `195` and `38` far, so every arm
 ranked since EXP-096 agrees: the information is in the set and every ranking destroys it. Ranking the
-alphabet is closed. The next object is the read that feeds a selector - the read-side reduction to the support requirement (constrained decoding) - not another score over candidates.
+alphabet is closed. EXP-102 then measured the step the EXP-101 record priced - the read's own output rule - and voided itself
+when `2` census truths proved to sit outside the support invariant; EXP-102b
+re-registered it on the `444` boards a decode can represent and read **`read-partial`**: `315`
+exact against `300` (`+15`), per-cell error `0.003502` against `0.003851`, `15`
+recovered and `0` broken, with the decode proven exact on every reachable board
+([EXP102_SUPPORT_DECODE.md](EXP102_SUPPORT_DECODE.md)). Constrained decoding is therefore a live but partial
+read-side lever rather than a solution: it takes a `0.224` share of the distance to the committed
+`0.000871` requirement. The next object is direction B's other half - a larger fit population,
+scored with this decode in place - which needs its own card and corpus gate.
 
 ## 3. The deciding measurement, and what it says
 

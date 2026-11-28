@@ -73,6 +73,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **confidence over `1536` rows, margin-refused** | `3`/`446` at `7.635197` cells (`-31` against the stage); ceiling `283`, `38` far, nearest row `195` | `docs/EXP099_ROWSET_MARGIN.md` |
 | **content decision over `1536` rows, content-refused** | `0`/`446` at `24.333734` cells (`34` boards below the stage); the argmin is the prior's `0.5`-binarisation, fill `0.069821` | `docs/EXP100_PRIOR_CONTENT.md` |
 | **prediction vs observation over `1536` rows, pixel-refused** | `2`/`446` at `8.840716` cells (`-32` against the stage); chosen agreement `10.153415` against the stage's `6.202085` | `docs/EXP101_CELL_AGREEMENT.md` |
+| **exact support decode on the reachable census, read-partial** | `315`/`444` at error `0.003502` against the thresholded read's `0.003851` (`+15`); `15` recovered, `0` broken; ceiling `444` of `446` | `docs/EXP102_SUPPORT_DECODE.md` |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -139,6 +140,12 @@ programme.
   own `6.202085`. It still does not move the stage - `1.000` candidates tie at best on an
   average board (max `1`) and it prefers denser predictions than the truth (`0.224462`
   against `0.207960`) - so ranking the alphabet is closed at every arm tried since EXP-096.
+- The read's output rule: EXP-102 voided itself (`2` census truths
+  outside the support invariant), EXP-102b re-registered on the `444` reachable boards and read
+  `read-partial` - `315` against the thresholded `300` (`+15`), error `0.003502` against
+  `0.003851`, `15` recovered and `0` broken, with the decode proven exact on every reachable
+  board. It is the first read-side lever that moves the read; it takes a `0.224` share of the distance
+  to the committed requirement.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -151,8 +158,11 @@ programme.
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
-Recommended sequence: **B** (constrained decoding, the only lever whose predicted effect is not bounded
-away from the gate), then C. Ranking the alphabet is closed at every arm and signal family: the margin
+Recommended sequence: **B's remaining half** (a larger fit population, scored with EXP-102b's decode in
+place - the reader is fitted on `192` boards and `38,400` cells, which is what bounds a wider net), then C.
+Constrained decoding is no longer an open lever: EXP-102b measured it at `315` of `444` against
+`300` (`+15`), a live but partial read-side gain, with `2`
+census truths outside its constraint set. Ranking the alphabet is closed at every arm and signal family: the margin
 at eight rows, `64` and all `1536` (EXP-097 `55`, EXP-098 `55`, EXP-099 `3`), a training-split prior
 (EXP-100 `0`) and prediction against the board's own pixels at each candidate's cells (EXP-101 `2`) all
 `283` exact boards and the nearest row

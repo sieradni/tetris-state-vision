@@ -7307,3 +7307,24 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   historical because this record's probe and instrument are code that landed after it.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
+
+**Checkpoint 2026-11-28 (seventeenth) - the read's output rule is the first live read-side lever.**
+
+- **What ran.** EXP-102 (`runs/exp102-score-r2-job.json`, `passed`, `git_dirty: false` at `17c2d34`) voided
+  itself by its own admission rule - `2` of `446` census
+  truths violate the support invariant - while measuring the decode at
+  `315` against `301`. EXP-102b
+  (`runs/exp102b-score-r3-job.json` `passed`, `git_dirty: false` at `fb5d437`, `265.779` s inside a declared
+  `1,800` s ceiling, `0.97` GiB peak) re-registered it on the `444` reachable boards and read
+  **`read-partial`**: `315` exact at `0.003502` against `0.003851` ([EXP102_SUPPORT_DECODE.md](EXP102_SUPPORT_DECODE.md)).
+- **Why it counts.** The decode is the exact optimum over the constraint set, the set is proven on every
+  reachable board (`0` failures on `444`), and it
+  recovered `15` boards while breaking `0` - the first arm since the alphabet was built that moves
+  the read at all.
+- **What it does not reach.** The `read-oracle` bar of `367` and the committed `0.000871`
+  requirement: the decode takes a `0.224` share of the distance from `300`. The priced next
+  step is direction B's other half - a larger fit population - with this decode in place.
+- **A population fact for every future arm of this family:** `2` census
+  truths are outside the support invariant, so a support decode has a ceiling of `444` boards here.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling. Nothing in this pass speaks to either.
