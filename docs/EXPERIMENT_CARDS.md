@@ -8118,7 +8118,7 @@ margin. This card implements exactly that and nothing else.
   predictions - one prediction of a board checked against another prediction of the same board. This card
   does neither: every candidate is scored against one fixed vector measured on the **training split only**
   before the run (`read.npz`'s `fit_labels`, the occupancy labels the reader was fitted on, `38,400`
-  entries = `384` boards x `100` cells), and no candidate's prediction is compared with another candidate's
+  entries = `192` boards x `200` cells), and no candidate's prediction is compared with another candidate's
   prediction on the same board. There is no joint constraint for the predictions to satisfy and no target
   lattice is consulted.
 
@@ -8142,14 +8142,20 @@ margin. This card implements exactly that and nothing else.
   groups, three views, `CHANNEL_SEED`, `SPACE`, full known mask) and the `191`-board training-mix slice (last
   `64` training groups, same construction). Reader refit from `runs/exp094/cache/read.npz`. Candidates: all
   `1,536` rows of `runs/exp096/cache/alphabet.npz` (`classes_1535`, row `0` the identity). Prior: the
-  per-cell mean of `read.npz`'s `fit_labels` reshaped to `384 x 100`, computed once before scoring and
+  per-cell mean of `read.npz`'s `fit_labels` reshaped to `192 x 200`, computed once before scoring and
   recorded in the report; no census or training-mix board enters it.
 - Admission: numeric, checked before the census is spent. The stage arm must read `34` and the granted arm
   `301` of `446` boards, else `control-diverges` and void. The vectorised `class_displacements` must agree
   with EXP-094's scalar `displacement` on at least `400` sampled pairs with `max |difference| < 1e-9`, and the
   cached read-out must agree with the committed `channel.apply_mlp` on the first scored board's `100` logits
-  with `max |difference| < 1e-5`, else the run stops before scoring. The prior must be a proper per-cell
-  frequency vector: `100` values, every one in `[0, 1)`, mean in `(0.10, 0.20)` - the cached `fit_labels`
+  with `max |difference| < 1e-5`, else the run stops before scoring.
+
+  **Second pre-run correction, before any EXP-100 receipt that scores a board:** the shape clauses
+  above first read `384` boards x `100` cells, from treating the reader's board as ten by ten. The
+  reader's cell count is `200` (ten wide, twenty tall), so the prior is `192` boards x `200` cells and
+  `200` values; the three-board smoke printed `192` and `200`. The smoke scored no census board, so the
+  correction is recorded here rather than after a scored run. The prior must be a proper per-cell
+  frequency vector: `200` values, every one in `[0, 1)`, mean in `(0.10, 0.20)` - the cached `fit_labels`
   mean is `0.146823` and the cells the training split never occupies keep a prior of exactly `0`.
   **Pre-run correction, before any EXP-100 receipt that scores a board:** this clause first read `(0, 1)`,
   and the three-board smoke's prior check returned a minimum of `0.0` - the top rows of a tetris stack are
@@ -8181,7 +8187,7 @@ margin. This card implements exactly that and nothing else.
   `4 MiB` declared, no snapshots or weights. Inside the `2.34` GiB apparent headroom
   [SPACE_PLAN.md](SPACE_PLAN.md) records.
 - Predicted outcome, declared before the run: **`content-refused`, `E <= 69`.** The prior is a per-cell
-  average over `384` training boards, so it describes the typical board's occupancy profile and not this
+  average over `192` training boards, so it describes the typical board's occupancy profile and not this
   board's: a candidate whose prediction matches the profile can be exact, but many wrong lattices predict
   the same profile equally well, and the tie-break is the lower index with the identity first - which floors
   the arm near the stage's `34` rather than lifting it. A miss either way is recorded as a miss.
