@@ -1885,3 +1885,37 @@ margin: the ceiling it would be scored against is measured here (`283` boards,
 granted lattice, `2.6x`-`3.1x` the `0.0871%` requirement; the certified granted-frame read is `0` of `2,986`
 cells; no product frame is admissible; the `166` captures (`0/166` admissible) and the product-frame ruling
 remain the owner's.
+
+## Addendum forty-six (2026-11-28) - the predicted row's content does not select either, and binary-versus-frequency is why
+
+EXP-099 refused the `|logit|`-magnitude decision at the largest declared alphabet (`3` of `446`) and named the
+alternative in one phrase: a signal that normalises for **what** the read predicts. EXP-100 implemented that
+literally - every candidate scored by the mean absolute distance between its predicted occupancy on the known
+cells and a per-cell prior measured on the reader's own `192` fit boards, no magnitude anywhere -
+on the same population, the same row set and the same reader.
+
+It is **`content-refused`**, and it does not merely fail to lift the stage: it reads `0` of `446`,
+`34` **below** it, at `24.333734` cells against `1.954009`, with error
+`0.176637` against `0.126491`, `0` near and
+`0` far. The oracle bar of `155` was missed, the carry bar of
+`115` failed, and the declared prediction held with room to spare.
+
+The mechanism is visible in the statistic's own numbers and is not tie-breaking. A thresholded prediction is
+binary while a prior is a frequency, so the mean-absolute optimum against a prior of mean `0.146823` is
+the prior's `0.5`-binarisation, fill `0.069821`; the decision converges there, choosing predictions
+emptier than any board (`0.207960` true fill) and a lattice `24.333734` cells off.
+`1.738` candidates tie at the best mismatch on an average board (max `157`) and the decision
+visits `136` distinct rows, so the failure is not an artefact of the tie-break. **It is the mirror of
+EXP-099:** the margin reward grew as a prediction emptied, and the content reward *is* emptiness. Both are
+functions of the candidate's own output, and a function of a candidate's own output cannot rank candidates at
+a reach where the rows are near-duplicates - which is now measured at `1536` rows, `64` and `8`. Reach is
+unchanged and re-measured exactly: `283` exact-candidate boards, `38` far, nearest
+row `195`, and the granted lattice `301`.
+
+**What this closes.** Ranking candidate lattices by a function of their own outputs - six arms, four
+alphabets, two statistics, all at or below the stage's `34`. **What remains open, and what it now has to be.**
+Evidence the candidate's own output does not contain: per-candidate consistency between the prediction and the
+pixels at that candidate's own cells (the one content form EXP-039's refusal of per-board
+prediction-against-prediction does not cover, and it needs its own card), or a decision that does not rank at
+all. **What is unchanged.** The read at a granted lattice, the certified `0` of `2,986` granted-frame read and
+the `166` captures (`0/166` admissible) with the product-frame ruling are untouched by this pass.

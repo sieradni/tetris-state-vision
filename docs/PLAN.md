@@ -174,13 +174,15 @@ form (`grid-refused`: the `64`-class selector `34` of `446` at
 alphabets eliminated as the explanation - under a truth-chosen class they read
 `34`, `67`, `49`, `195` of `446`, up to
 `195` at the full population alphabet ([EXP096_GRID_FRAME.md](EXP096_GRID_FRAME.md)).
-No form of a per-board frame estimate is admitted. EXP-097 found the first signal that moved the stage at
-all (the reader's confidence, `55` of `446`), EXP-098 measured that the `64` medoids cap at `69` boards, and
-EXP-099 spent the step both priced: reading all `1536` rows measures the ceiling at **`283` of
-`446`** boards with the nearest-row arm at `195`, and the margin choice collapses to
-`3` - **`margin-refused`**, `31` boards below the stage
-([EXP099_ROWSET_MARGIN.md](EXP099_ROWSET_MARGIN.md)). The `|logit|`-magnitude family is closed at every
-reach and the gate is on the read.
+No form of a per-board frame estimate is admitted. Output-ranked selection is measured and refused at
+every reach: the margin at eight rows, `64` and all `1536` (EXP-097 `55`, EXP-098 `55`, EXP-099 `3`), and
+the predicted row's content against a training-split prior (EXP-100 `0` of `446`, `34` boards below the stage, the argmin being the prior's `0.5`-binarisation
+at fill `0.069821`)
+([EXP099_ROWSET_MARGIN.md](EXP099_ROWSET_MARGIN.md), [EXP100_PRIOR_CONTENT.md](EXP100_PRIOR_CONTENT.md)).
+Reach is stable at `283` of `446` boards with the nearest row at `195` and
+`38` far, so four alphabets and two statistics agree: the information is in the set and any
+ranking by a candidate's own output destroys it. A decision now needs evidence the output does not contain -
+per-candidate consistency with the pixels at that candidate's own cells - or must not rank at all.
 
 ## 3. The deciding measurement, and what it says
 

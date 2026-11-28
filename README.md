@@ -203,12 +203,16 @@ selector over a declared lattice alphabet read `34` of `446` at
 alphabets were not the limit - under a truth-chosen class they read
 `34`, `67`, `49`, `195` of `446`, up to
 `195` at the full `1536`-class population alphabet
-([docs/EXP096_GRID_FRAME.md](docs/EXP096_GRID_FRAME.md)). The confidence signal that object implied was
-tried over eight candidates (EXP-097, `55` of `446`), over the `64` medoids (EXP-098, `55`, ceiling `69`)
-and then over every one of the alphabet's `1536` rows: EXP-099 reads **`3` of `446`** -
-`31` boards *below* the stage - while that alphabet measures `283` reachable boards with
-its nearest-row arm at `195` ([docs/EXP099_ROWSET_MARGIN.md](docs/EXP099_ROWSET_MARGIN.md)).
-Coverage is not the limit; a margin that never looks at what the read predicts is.
+([docs/EXP096_GRID_FRAME.md](docs/EXP096_GRID_FRAME.md)). Two ways of ranking those candidates were then
+measured and both refused: the reader's margin, at eight candidates (EXP-097, `55`), the `64` medoids
+(EXP-098, `55`) and all `1536` rows (EXP-099, `3` - below the stage, because an off-board lattice predicts
+an empty grid confidently), and the content of the predicted row against a training-split prior (EXP-100,
+`0` - `34` boards below the stage, because a thresholded prediction is binary and the mean-absolute
+optimum against a prior is its bare binarisation, fill `0.069821` against the boards'
+`0.207960`). Reach was never the limit - the alphabet carries `283` exact-candidate boards
+with the nearest row at `195` ([docs/EXP099_ROWSET_MARGIN.md](docs/EXP099_ROWSET_MARGIN.md),
+[docs/EXP100_PRIOR_CONTENT.md](docs/EXP100_PRIOR_CONTENT.md)). Any decision that ranks a candidate by its own
+output is refused; the next one has to add evidence the output does not contain.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,

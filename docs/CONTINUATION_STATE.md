@@ -7245,3 +7245,32 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   historical because this record's probe and instrument are code that landed after it.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
+
+**Checkpoint 2026-11-28 (fifteenth) - the content signal is refused too, and it lands below the stage.**
+
+- **What ran.** EXP-100 (`runs/exp100-score-r1-job.json` `passed`, exit `0`, `3516.146` s
+  inside a declared `5,400` s ceiling, `0.99` GiB peak, `git_dirty: false` at `0f494f1`; report
+  `runs/exp100/report-r1.json`, committed as [exp100-prior-content-r1.json](exp100-prior-content-r1.json)):
+  verdict **`content-refused`**, control reproduced exactly (`34` stage, `301` granted), the content arm
+  `0` of `446` at `24.333734` cells and error `0.176637`
+  ([EXP100_PRIOR_CONTENT.md](EXP100_PRIOR_CONTENT.md)). No fit; emitter and cached read-out both `0.0` and the
+  prior's range were proven before scoring.
+- **Why it failed.** A thresholded prediction is binary and the prior is a frequency: the mean-absolute optimum
+  is the prior's `0.5`-binarisation, fill `0.069821` against the boards' `0.207960`, so the
+  criterion selects emptiness by construction - the mirror of EXP-099, where the margin reward grew as the
+  prediction emptied. `1.738` candidates tie at best on average and `136` distinct rows are
+  visited, so this is the criterion and not the tie-break.
+- **Reach is stable.** `283` of `446` boards have an exact row (`38` far),
+  nearest row `195`; the arm reads `0` near and
+  `0` far. The declared prediction (`content-refused`, `E <= 69`)
+  held. Six arms over four alphabets and two statistics now sit at or
+  below the stage's `34`, which closes output-ranked selection at this reach.
+- **One card clause needed a follow-up check, reported as a deviation.** The card's `400`-pair emitter clause
+  was exercised on `48` pairs inside the scored run; it was proven separately at `400` pairs, max
+  |difference| `0.0`, in `runs/exp100-check-r3-job.json` (`passed`, `git_dirty: false`). Its two earlier dirty attempts are retained. No scored number depends
+  on it - the census uses the scalar reference throughout.
+- **Two pre-run card corrections, disclosed in the card.** The prior's range is `[0, 1)` (the top rows are
+  never occupied) and the reader's board is `200` cells, not `100`; both were corrected before any scored
+  board existed, and both smoke attempts are retained.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling. Nothing in this pass speaks to either.

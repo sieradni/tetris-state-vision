@@ -71,6 +71,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **confidence signal, margin-partial** | `55`/`446` at `1.977482` cells (+21 over the stage, all near); `69` boards had an exact candidate, `1` of `195` far | `docs/EXP097_MARGIN_SELECT.md` |
 | **confidence over `64` classes, margin-refused** | `55`/`446` at `2.313404` cells (`+21` over the stage, no change over EXP-097); set ceiling `69`, `1` far | `docs/EXP098_ALPHABET_MARGIN.md` |
 | **confidence over `1536` rows, margin-refused** | `3`/`446` at `7.635197` cells (`-31` against the stage); ceiling `283`, `38` far, nearest row `195` | `docs/EXP099_ROWSET_MARGIN.md` |
+| **content decision over `1536` rows, content-refused** | `0`/`446` at `24.333734` cells (`34` boards below the stage); the argmin is the prior's `0.5`-binarisation, fill `0.069821` | `docs/EXP100_PRIOR_CONTENT.md` |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -123,6 +124,13 @@ programme.
   `7.635197` cells, never choosing identity and landing more than `2`
   cells off on `0.969` of boards, because an off-board lattice predicts an empty grid with very
   large logits.
+- The content decision: EXP-100 (`content-refused`, `0` of `446`, `34` against the stage,
+  `0` near / `0` far). Scoring each candidate's predicted
+  occupancy against one training-split prior uses no `|logit|` and is the mirror of EXP-099's failure: a
+  thresholded prediction is binary, so the mean-absolute optimum against a prior of mean `0.146823` is
+  its `0.5`-binarisation, fill `0.069821` against the boards' `0.207960`, and the criterion
+  selects emptiness by construction. Reach re-measured exactly at `283` of `446`
+  (`38` far) with the nearest row at `195`.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -136,12 +144,13 @@ programme.
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
 Recommended sequence: **B** (constrained decoding, the only lever whose predicted effect is not bounded
-away from the gate), then C. The `|logit|`-magnitude decision is measured at all three reaches - eight rows
-(EXP-097, `55`), the `64` medoids (EXP-098, `55`, ceiling `69`) and every training lattice (EXP-099,
-`3`, ceiling `283`, nearest row `195`) - and it collapses as coverage grows
-(`0.969` of choices more than `2` cells off), so that family is closed and the read side is the
-gate. A future frame card needs a signal that normalises for what the read predicts, scored against
-`283`.
+away from the gate), then C. Output-ranked selection is now closed at this reach: the margin at three reaches
+(EXP-097 `55`, EXP-098 `55`, EXP-099 `3`) and the predicted row's content against a population prior
+(EXP-100 `0`, `34` boards below the stage) all sit at or below the stage's `34`, while the set carries
+`283` exact boards and the nearest row `195`. A decision must therefore add evidence the
+candidate's own output does not contain - per-candidate consistency between the prediction and the pixels at
+that candidate's own cells, which EXP-039's refusal of per-board prediction-against-prediction does not cover
+and which needs its own card - or not rank at all.
 
 ## 6. Invariants a new session must not break
 

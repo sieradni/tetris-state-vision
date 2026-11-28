@@ -8192,3 +8192,30 @@ margin. This card implements exactly that and nothing else.
   the same profile equally well, and the tie-break is the lower index with the identity first - which floors
   the arm near the stage's `34` rather than lifting it. A miss either way is recorded as a miss.
 - Replaces: nothing. EXP-096 to EXP-099 are cited, not re-run or edited.
+
+- **Result (`runs/exp100-score-r1-job.json` `passed`, exit `0`, report `runs/exp100/report-r1.json`):
+  `content-refused`, and the arm lands `34` boards below the stage.** Control reproduced exactly (`34`
+  stage, `301` granted, `446` boards). Choosing among all `1536` rows by the predicted
+  occupancy's mean absolute distance from a `192`-board training-split prior - no `|logit|` in
+  the decision - read `0` of `446` exact boards at `24.333734` cells against the
+  stage's `1.954009`, with error `0.176637` against `0.126491`, `0`
+  near and `0` far against the `115` / `34` / `10`
+  bars, the `70` floor and the `155` oracle bar (missed). Reach is present
+  and re-measured exactly - `283` of `446` boards (`38` far), nearest
+  row `195` - so the decision converted `0.000` of it. The statistic's own numbers give the
+  reason: a thresholded prediction is binary and the mean-absolute optimum against a prior of mean
+  `0.146823` is its `0.5`-binarisation, fill `0.069821`, so the criterion selects predictions
+  emptier than any real board (`0.207960` true fill) and a lattice `24.333734` cells off;
+  `1.738` candidates tie at best on average (max `157`) and the decision visits `136`
+  distinct rows, so this is not tie-breaking but the criterion. The training-mix slice is the only place it
+  beats the stage (`20` of `191` against `4`), still below the nearest row's
+  `195`. All three checks were proven before scoring: emitter
+  `48` pairs at `0.000e+00`,
+  cached read-out `200` logits at
+  `0.000e+00`, prior range `[0.000000, 0.822917]`
+  mean `0.146823`. Execution at clean head `0f494f1`: refit `69.313` s, scoring
+  `3513.458` s inside the declared `5,400` s, `0.99` GiB peak, no fit and no weights.
+  The card's `400`-pair emitter clause was met on only `48` pairs inside
+  the scored run and was proven separately at `400` pairs, max |difference| `0.0`, in
+  `runs/exp100-check-r3-job.json` (`passed`, `git_dirty: false`); no scored number depends on it. The declared prediction (`content-refused`, `E <= 69`) held. Narrative
+  `docs/EXP100_PRIOR_CONTENT.md`, committed copy `docs/exp100-prior-content-r1.json`.
