@@ -49,6 +49,7 @@ CONTROL_GRANTED = 301
 CONTROL_BOARDS = 446
 GRANT_TOTAL, GRANT_NEAR, GRANT_FAR = 168, 89, 37
 PARTIAL_TOTAL = 99
+MIN_FIT_BOARDS = 1024
 CELLS = channel.CELLS
 
 
@@ -61,6 +62,14 @@ def centres(lattice):
 
 def displacement(lattice, truth, unit):
     return float(np.linalg.norm(centres(lattice) - centres(truth), axis=1).mean() / unit)
+
+
+def stage_or_none(pixels):
+    """The stage's prior, or `None` where `detect_box` refuses the capture (scope note 1)."""
+    try:
+        return channel.stage_lattice_for(pixels)
+    except ValueError:
+        return None
 
 
 def rotation_degrees(stage, truth):
@@ -177,13 +186,17 @@ def main(argv=None):
 
     # ---- the regressor's fit population --------------------------------------------------------
     images, extras, targets, stage_fields, truth_fields = [], [], [], [], []
-    outside_clip, rotations = 0, []
+    outside_clip, rotations, refusals = 0, [], {}
     for group in list(read._split_groups("training"))[:FIT_GROUPS]:
         for view in (0, 1, 2):
             case = sample_case_v4(group, view, "training", channel.SEED, space=read.SPACE)
             pixels = raster(case.frame.image)
             truth = channel.granted_lattice(case.frame.state)
-            stage = channel.stage_lattice_for(pixels)
+            stage = stage_or_none(pixels)
+            if stage is None:
+                client = case.record.get("client")
+                refusals[client] = refusals.get(client, 0) + 1
+                continue
             value = frame_terms(stage, truth)
             if (np.abs(value[:2]).max() > A_CLIP
                     or np.abs(value[2:]).max() > R_CLIP[1]
@@ -195,6 +208,19 @@ def main(argv=None):
             targets.append(value)
             stage_fields.append(np.concatenate([stage.origin, stage.u, stage.v]))
             truth_fields.append(np.concatenate([truth.origin, truth.u, truth.v]))
+
+    if len(images) < MIN_FIT_BOARDS:
+        report = {"instrument": "exp092-frame-regression", "card": "EXP-092",
+                  "card_commit": args.card_commit, "seed": channel.SEED, "space": read.SPACE,
+                  "fit": {"declared_boards": FIT_GROUPS * 3, "boards_with_prior": len(images),
+                          "stage_refusals": refusals, "floor": MIN_FIT_BOARDS},
+                  "decision": {"verdict": "population-short"}, "status": "void",
+                  "elapsed_seconds": round(time.monotonic() - started, 3)}
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print(json.dumps({"verdict": "population-short", "boards": len(images),
+                          "refusals": refusals}, indent=2))
+        return 0
 
     images = np.stack(images)
     extras = np.stack(extras)
@@ -243,13 +269,19 @@ def main(argv=None):
     after = displacement_of(net, np.arange(count))
 
     # ---- scoring ------------------------------------------------------------------------------
+    unavailable = 0
+
     def evaluate(rows_input):
+        nonlocal unavailable
         arms = {"stage": [], "joint": [], "granted": []}
         rows = []
         for case, target in rows_input:
             pixels = raster(case.frame.image)
             truth = channel.granted_lattice(case.frame.state)
-            stage = channel.stage_lattice_for(pixels)
+            stage = stage_or_none(pixels)
+            if stage is None:
+                unavailable += 1
+                continue
             with torch.no_grad():
                 out = net(tensor_images(canvas(pixels)[None, :, :]),
                           torch.from_numpy(scalars(stage, pixels)[None, :]).float())[0].numpy()
@@ -345,7 +377,8 @@ def main(argv=None):
                      "grant": {"total": GRANT_TOTAL, "near": GRANT_NEAR, "far": GRANT_FAR},
                      "partial_total": PARTIAL_TOTAL,
                      "parameterisation": "truth origin in stage cells and 10 (X - I), X = S^-1 [u_t, v_t]"},
-        "fit": {"boards": count, "targets_outside_clip": outside_clip,
+        "fit": {"boards": count, "declared_boards": FIT_GROUPS * 3, "stage_refusals": refusals,
+                "targets_outside_clip": outside_clip,
                 "rotation_deg_max": round(float(np.max(rotations)), 6),
                 "first_loss": round(first_loss, 6), "last_loss": round(last_loss, 6),
                 "displacement_before": round(float(np.mean(before)), 6),
@@ -362,6 +395,7 @@ def main(argv=None):
                      "gap_share": round((total - CONTROL_STAGE) / (CONTROL_GRANTED - CONTROL_STAGE), 6),
                      "far_share": round(split["far"]["joint"] / max(1, split["far"]["granted"]), 6),
                      "grant": {"total": GRANT_TOTAL, "near": GRANT_NEAR, "far": GRANT_FAR}},
+        "unavailable_boards": unavailable,
         "boards": census_rows, "warm_boards": warm_rows,
         "elapsed_seconds": round(time.monotonic() - started, 3),
         "status": "scored" if reproduced else "void",

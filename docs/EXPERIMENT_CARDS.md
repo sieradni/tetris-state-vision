@@ -7413,3 +7413,16 @@ names that card and keeps its population, currency, bars and envelope unchanged,
   requirement needs on `1,536` boards, and the wrong-grid regime is multimodal over `5%`-`99%`, which a
   regression averages rather than selects. If `E <= 98`, the card is refused and the fault is the
   mechanism, not the budget.
+
+- *Scope note 1 (2026-11-27, before any EXP-092 value). The stage prior is an input condition, and the fit
+  population gets a floor.* (a) **The mechanism's input is the stage's lattice.** `detect_box` raises
+  `the capture carries no structure to register against` on some training captures, and the first
+  EXP-092 attempt (`runs/exp092-job-r1.json`, `failed`, exit `1`, `498.2` s, head `4a2bdca`) stopped on
+  one of them after `0` values were computed. A board without a stage prior cannot be presented to a map
+  whose target is the truth frame *in the stage's basis*, so those boards are skipped and counted, never
+  given a truth-derived prior; the scoring population is untouched, and a census board without a prior
+  would void the control rather than be replaced. (b) **The fit population has a floor.** If fewer than
+  `1,024` of the declared `1,536` training boards carry a stage prior, the population no longer carries
+  the claim and the pass is recorded `void` as `population-short`. No threshold, arm, currency or scoring
+  population changes. The ordering proof is that `runs/exp092-job-r1.json` is `failed` with no report
+  written, so no value informed this note.
