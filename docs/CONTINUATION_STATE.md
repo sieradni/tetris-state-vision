@@ -154,9 +154,9 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp101-suite-r2-job.json` (the full suite at the EXP-101 record; the EXP-099 and
-  EXP-100 receipts are historical because this record's probe and instrument are code that landed after them.
-  The numbers below are written from this run's own receipt when it returns).
+  **Gate receipt:** `runs/exp101-suite-r2-job.json` (`passed`, exit `0`, `3,214` tests `OK` in `316.151` s test clock and `320.396` s job, `0.85` GiB peak job commit, `git_dirty: false` at head `842dcd8`).
+  `runs/exp099-suite-r1-job.json` and `runs/exp100-suite-r2-job.json` are historical: this record's probe
+  and instrument landed after them.
   `runs/exp098-suite-r1-job.json` was the gate at the EXP-098 record; EXP-099's probe, instrument and record
   are code that landed after it, so it is historical now, and `test_plan_contract` refuses a citation once
   code has moved past the receipt.
@@ -7302,5 +7302,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
 - **A pre-run correction, disclosed in the card.** The evidence's centre and spread are the board raster's
   greys, measured once per board, because a per-candidate normalisation fails the sampling's own translation
   check; both smoke attempts are retained.
+- **Gate.** Full suite `3,214` tests `OK` (`316.151` s test clock, `320.396` s job, `0.85` GiB peak)
+  at `842dcd8` with `git_dirty: false`, receipt `runs/exp101-suite-r2-job.json`; EXP-100's is
+  historical because this record's probe and instrument are code that landed after it.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
