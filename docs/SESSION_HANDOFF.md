@@ -38,10 +38,11 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 - Head `d8fc50b` (the EXP-097 record), tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-097's instrument and record landed after it, so the live gate is
-  the full suite re-run at `d8fc50b` (`runs/exp097-suite-r1-job.json`) cited in
+  the full suite re-run at `3e4f776` (`runs/exp097-suite-r2-job.json`) cited in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md). Every earlier suite receipt is historical, because
   EXP-083's to EXP-097's instruments are code and code invalidates a cited receipt; EXP-095's first attempt
-  at `1ef85cb` (`failed`) is retained as V-316.
+  at `1ef85cb` (`failed`) is retained as V-316, as is EXP-097's first suite attempt r1 (`runs/exp097-suite-r1-job.json`,
+  `failed` in `0.372` s on a `discover -t .` argument, no numbers).
 - `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`); everything else is cited by path + sha256 from committed docs.
 - Runner: `.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib N --wall-seconds W --work-items K --receipt runs/<name>-job.json -- ".venv\\Scripts\\python.exe" <cmd>`.
 
