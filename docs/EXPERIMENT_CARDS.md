@@ -7980,3 +7980,86 @@ This card is that step, and nothing else changes.
   `466.878` s, `1.26` GiB peak, no fit and no weights. The declared prediction
   (`margin-partial`, `56`-`60`) missed by one board at the floor. Narrative
   `docs/EXP098_ALPHABET_MARGIN.md`, committed copy `docs/exp098-alphabet-margin-r1.json`.
+## EXP-099 - the confidence decision over every training lattice: does the far population finally get candidates?
+
+Status: **pre-registered before any EXP-099 receipt exists.** EXP-098 read `64` rows on every census board,
+measured that set's ceiling at exactly `69` of `446`, and found `1` of `195` far boards with an exact
+candidate: its medoids are k-medoids of the training targets, and no medoid lands on a far board's lattice.
+Its record and this card's predecessor name the next step in the same words - the alphabet EXP-096 measured
+at its largest, `1,536` rows (identity plus every training target), whose truth-chosen ceiling is `195` of
+`446`. This card runs that step and nothing else: same statistic, same population, same reader, wider set.
+
+**Which committed records justify it, and what the refused forms rule out.**
+
+- EXP-096 (`grid-refused`) measured the alphabet ladder on this population: `34` at `K = 16`, `67` at
+  `K = 64`, `49` at `K = 256`, `195` at `K = 1535`. The largest alphabet is the only one that reaches the
+  far boards, and its `195` is a truth-chosen ceiling - it says what the representation is worth if the
+  right row were chosen, not that any signal can choose it.
+- EXP-097 (`margin-partial`) and EXP-098 (`margin-refused`) measured the confidence statistic at two
+  reaches - eight declared rows (`55` of `446`, `+21` over the stage, all near) and all `64` medoids (`55`
+  again, ceiling `69`, `1` far board reachable). Together they fix the object: the statistic is not the
+  binding term at `64` rows, the alphabet's **coverage** is. This card moves coverage to its measured
+  maximum and keeps the statistic identical.
+- **What EXP-096 rules out:** a *trained classifier* over the alphabet (it returned the stage's `34` and
+  chose identity on `420` of `446`) and any claim that a bigger alphabet or longer schedule on that
+  selector helps. This card trains nothing.
+- **What EXP-097 rules out:** a decision over a hand-picked subset. It is exactly why this card does not
+  choose eight or sixty-four rows on any prior, frequency or otherwise - all `1,536` are read on every
+  board.
+- **What EXP-098 rules out:** the reading that `64` medoids are enough, and the shortcut of trusting a
+  nearest-class arm: reading every class showed the medoid set's ceiling is `69`, while a nearest-class
+  oracle of the same set had read `67`. This card measures its own ceiling the same way, by reading every
+  row, and carries no oracle number into the verdict.
+- EXP-013 refused candidate re-ranking by the read's own predicted response and EXP-039 refused per-board
+  self-consistency of that response: nothing here compares predicted states, imposes a joint constraint, or
+  uses a prediction as a criterion. The decision is the magnitude of each read's own margin.
+- EXP-037 refused a per-client constant and EXP-038 a cross-board regression: nothing is fitted or
+  transferred; each decision comes from that board's own reads.
+
+- Question: with every training lattice as a candidate, does the reader's confidence choose the exact one
+  on enough boards to clear the declared margin over the `34`-board stage - and does the far population,
+  `0` of `195` at the stage, finally get decided rather than merely offered?
+- Population: EXP-083/085/090/096/097/098's `446`-board development census (first `200` development groups,
+  three views, `CHANNEL_SEED`, `SPACE`, full known mask) and the `191`-board training-mix slice (last `64`
+  training groups, same construction). Reader refit from `runs/exp094/cache/read.npz`; candidates are all
+  `1,536` rows of `runs/exp096/cache/alphabet.npz` (`classes_1535`, row `0` the identity). No board, view or
+  row is added or removed, and `labels` is used only to report frequencies.
+- Admission: numeric, checked before the census is spent. The stage arm must read `34` and the granted arm
+  `301` of `446` boards, else `control-diverges` and void. The vectorised emitter must agree with EXP-094's
+  scalar `displacement` on at least `400` sampled (board, class) pairs with `max |difference| < 1e-9`; the
+  cached-module read-out must agree with the committed `channel.apply_mlp` on the first scored board's
+  features with `max |difference| < 1e-5` (the pricing probe measured `0.0`); otherwise the run stops before
+  scoring. The set's own ceiling must be `>= 195` once measured, since EXP-096's truth-chosen arm read `195`
+  for this alphabet and that arm chooses from these rows.
+- Kill: with `E` the chosen arm's exact boards, `N` its near exact boards (stage displacement `<= 0.25`
+  cells, `251` boards) and `F` its far ones (`195` boards):
+  - **`control-diverges`** unless the stage arm reads `34` and the granted arm `301` of `446` boards;
+  - **`margin-oracle`** iff `E >= 155` and `N >= 34` and `F >= 10`, where `155 = 34 + ceil(0.75 * 161)` and
+    `161 = 195 - 34` is the headroom EXP-096's committed truth-chosen ceiling implies;
+  - **`margin-carries`** iff `E >= 115` and `N >= 34` and `F >= 10`, where `115 = 34 + ceil(0.5 * 161)` -
+    half of the committed headroom, so a carry means the wider set is genuinely being used and the far
+    population is decided;
+  - **`margin-partial`** iff `E >= 70` (strictly above EXP-098's measured `69`-board ceiling, so the wider
+    alphabet must add reach) and the carry conditions do not all hold;
+  - **`margin-refused`** otherwise.
+  The oracle and carry conditions are reported separately from the partial floor, so a run that adds reach
+  without deciding far boards cannot be read as either a carry or a failure.
+- Cheapest instrument: the three-board smoke run through `scripts/run_bounded.py`
+  (`runs/exp099-smoke-job.json`) at the same `1,536` rows, ~`95` s including the reader refit; it is a path
+  check and never evidence. The pricing probe (`runs/exp099-probe-job.json`, one board, `400` rows) measured
+  the cadence below and is cited for cost only.
+- Cost: no fit and no weights. `978,816` lattice reads (`446 x 1,536` census, `191 x 1,536` warm) at the
+  measured `2.828` ms of features plus `0.202` ms of cached read-out per read - `2,964.6` s projected -
+  plus the `68` s reader refit and `~180` s of population construction: `~3,215` s, about `54` minutes.
+  Declared ceiling `--memory-mib 3072 --wall-seconds 5400 --work-items 446`, one thread, CPU. If it exceeds
+  the wall the receipt is recorded as failed and the step is re-entered only with a cheaper declared
+  instrument, not by extending the ceiling in place.
+- Disk: one report JSON with per-board summaries (no per-candidate arrays), at most `4 MiB` declared, and
+  no snapshots, weights or boards. Inside the `2.34` GiB apparent headroom [SPACE_PLAN.md](SPACE_PLAN.md)
+  records.
+- Predicted outcome, declared before the run: **`margin-partial`, `70 <= E <= 114`.** The reachable set
+  grows from `69` to `195`, so the count should exceed `69`; but the statistic captured `0.797` of the
+  `64`-row ceiling by choosing among `64` near-ties, and `1,536` rows turn every choice into a much finer
+  tie, so half the committed headroom is the optimistic end of the plausible range. A miss either way is
+  recorded as a miss.
+- Replaces: nothing. EXP-096, EXP-097 and EXP-098 are cited, not re-run or edited.
