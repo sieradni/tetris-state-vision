@@ -7116,3 +7116,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   here because a gate that hides its own first attempt is not a receipt.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
+
+- **Full suite at this head.** `3214` tests `OK` (`835.175` s test clock, `840.335` s job, exit `0`,
+  `git_dirty: false`, `0.85` GiB peak job commit) at `a48cd68`; `runs/exp095-suite-r2-job.json` is the
+  live gate receipt that this document's citation names, and the re-run at the same head as the failed
+  first attempt. No `src/` or `scripts/` file moved after it; the docs commits that follow are expected.
