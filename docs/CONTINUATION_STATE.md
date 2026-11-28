@@ -154,9 +154,9 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp102-suite-r2-job.json` (`passed`, exit `0`, `3,214` tests `OK` in `313.922` s test clock and `318.225` s job, `0.83` GiB peak job commit, `git_dirty: false` at head `edf566c`).
-  `runs/exp099-suite-r1-job.json`, `runs/exp100-suite-r2-job.json` and
-  `runs/exp101-suite-r2-job.json` are historical: this record's instrument landed after them.
+  **Gate receipt:** `runs/exp103-suite-r2-job.json` (the full suite at the EXP-103 record; the EXP-099 to
+  EXP-102b receipts are historical because this record's instrument and probe are code that landed after
+  them. The numbers below are written from this run's own receipt when it returns).
   `runs/exp098-suite-r1-job.json` was the gate at the EXP-098 record; EXP-099's probe, instrument and record
   are code that landed after it, so it is historical now, and `test_plan_contract` refuses a citation once
   code has moved past the receipt.
