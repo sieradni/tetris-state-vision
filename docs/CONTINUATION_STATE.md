@@ -154,18 +154,15 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp104-suite-r5-job.json` (`passed`, exit `0`, `3,219` tests `OK` in
-  `318.164` s test clock and `322.374` s job, `0.83` GiB peak job commit, `git_dirty: false` at
-  head `a6681ca`). That head carries every sentence of this record's prices and the citation text below, so
-  the run read the shipped prose.
-  **The head carrying this citation was itself run.** `runs/exp104-suite-r6-job.json` (`passed`, exit `0`,
-  `3,219` tests `OK` in `316.693` s test clock and `321.638` s job, `0.85` GiB peak job commit,
-  `git_dirty: false` at head `80ff7f7`) executed on exactly this citation text; this commit adds only the
-  sentence that records it.
-  `runs/exp104-suite-r4-job.json` (`passed`, `0`, `314.325` s test clock, `git_dirty: false` at `609cd45`)
-  is retained as the run on the price text alone, `runs/exp104-suite-r3-job.json` is historical (it ran at
-  `887203c`, before the gate numbers were written), and `runs/exp104-suite-r2-job.json` is retained: it
-  failed on the stale citation that `scripts/exp103_pricing_audit.py` created, and nothing else.
+  **Gate receipt:** `runs/exp104-suite-r8-job.json` (`passed`, exit `0`, `3,219` tests `OK`, `git_dirty: false`),
+  the run at the commit that carries this line: one pairing, one head. The line quotes only what a re-run
+  cannot change; the receipt holds the head it started at and its own timings, and the commit after this one
+  writes those onto this same citation and nothing else the suite asserts on.
+  `runs/exp104-suite-r5-job.json` (`0`, `a6681ca`), `runs/exp104-suite-r6-job.json` (`0`, `80ff7f7`) and
+  `runs/exp104-suite-r4-job.json` (`0`, `609cd45`) are superseded by this pairing and kept as history;
+  `runs/exp104-suite-r3-job.json` is historical (it ran at `887203c`, before the price gate numbers were
+  written), and `runs/exp104-suite-r2-job.json` is retained: it failed on the stale citation that
+  `scripts/exp103_pricing_audit.py` created, and nothing else.
   `runs/exp099-suite-r1-job.json` through `runs/exp104-suite-r1-job.json` are historical: this record's
   adjudication and its generators landed after them.
   `runs/exp098-suite-r1-job.json` was the gate at the EXP-098 record; EXP-099's probe, instrument and record
@@ -7407,8 +7404,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   price audit and `tests/test_ruling_arithmetic.py` are tracked code, which is what invalidates a receipt.
   `runs/exp104-suite-r2-job.json` (`failed`, exit `1`, `git_dirty: false` at `d9cb5fd`) is retained
   for exactly that: one failure, the stale citation above, and nothing else. The live gate is
-  `runs/exp104-suite-r5-job.json` at `a6681ca`: `3,219` tests `OK`, `322.374` s job,
-  `git_dirty: false`, run on prose that already carried the price text and the citation before it.
+  `runs/exp104-suite-r8-job.json`: `3,219` tests `OK`, `git_dirty: false`, the run at the commit that carries
+  this checkpoint, with its head and timings in the receipt and on the gate line above.
 
 - **The prices.** Every option in the [ruling request](RULING_REQUEST_STAGE_CONTROL.md) is one chain -
   groups -> board cap (`3 x groups`) -> cells (`board cap x 200`) -> seconds (measured features, fit and
