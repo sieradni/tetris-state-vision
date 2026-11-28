@@ -154,10 +154,12 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp104-suite-r8-job.json` (`passed`, exit `0`, `3,219` tests `OK`, `git_dirty: false`),
-  the run at the commit that carries this line: one pairing, one head. The line quotes only what a re-run
-  cannot change; the receipt holds the head it started at and its own timings, and the commit after this one
-  writes those onto this same citation and nothing else the suite asserts on.
+  **Gate receipt:** `runs/exp104-suite-r8-job.json` (`passed`, exit `0`, `3,219` tests `OK` in
+  `315.734` s test clock and `319.969` s job, `0.85` GiB peak job commit, `git_dirty: false` at
+  head `7d19cbb`): one pairing, one head. `7d19cbb` carries the price prose and the citation in the form that
+  ships, and the run that quotes it here started on that text; this commit copies that run's own head and
+  timings onto the same line and adds nothing else the suite asserts on. The only commit between the run and
+  this citation is this documentation commit, and it touches `docs/` only: no `src/`, `scripts/` or `tests/`.
   `runs/exp104-suite-r5-job.json` (`0`, `a6681ca`), `runs/exp104-suite-r6-job.json` (`0`, `80ff7f7`) and
   `runs/exp104-suite-r4-job.json` (`0`, `609cd45`) are superseded by this pairing and kept as history;
   `runs/exp104-suite-r3-job.json` is historical (it ran at `887203c`, before the price gate numbers were
