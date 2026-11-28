@@ -179,10 +179,14 @@ every reach: the margin at eight rows, `64` and all `1536` (EXP-097 `55`, EXP-09
 the predicted row's content against a training-split prior (EXP-100 `0` of `446`, `34` boards below the stage, the argmin being the prior's `0.5`-binarisation
 at fill `0.069821`)
 ([EXP099_ROWSET_MARGIN.md](EXP099_ROWSET_MARGIN.md), [EXP100_PRIOR_CONTENT.md](EXP100_PRIOR_CONTENT.md)).
-Reach is stable at `283` of `446` boards with the nearest row at `195` and
-`38` far, so four alphabets and two statistics agree: the information is in the set and any
-ranking by a candidate's own output destroys it. A decision now needs evidence the output does not contain -
-per-candidate consistency with the pixels at that candidate's own cells - or must not rank at all.
+EXP-101 measured the last form the record had left - each candidate's predicted row against the board's own
+pixels at that candidate's own cells - and it is **`pixel-refused`**: `2` of `446` at
+`8.840716` cells (`-32` against the stage, `2` near,
+`0` far), with chosen agreement `10.153415` against the stage's
+`6.202085` ([EXP101_CELL_AGREEMENT.md](EXP101_CELL_AGREEMENT.md)). Reach is stable at `283`
+of `446` boards with the nearest row at `195` and `38` far, so every arm
+ranked since EXP-096 agrees: the information is in the set and every ranking destroys it. Ranking the
+alphabet is closed. The next object is the read that feeds a selector - the read-side reduction to the support requirement (constrained decoding) - not another score over candidates.
 
 ## 3. The deciding measurement, and what it says
 

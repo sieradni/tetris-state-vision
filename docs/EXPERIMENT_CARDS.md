@@ -8329,3 +8329,26 @@ whether the read's predicted row sits where those pixels show occupancy - and no
   thresholded, so a candidate whose occupied set is small and lands on the inkiest cells can still score well,
   and at `1,536` near-duplicate rows many candidates share that property. A miss either way is recorded as one.
 - Replaces: nothing. EXP-096 to EXP-100 are cited, not re-run or edited.
+
+- **Result (`runs/exp101-score-r1-job.json` `passed`, exit `0`, report `runs/exp101/report-r1.json`):
+  `pixel-refused`.** Control reproduced exactly (`34` stage, `301` granted, `446` boards).
+  Choosing among all `1536` rows by the board's own pixels at each candidate's own cells - predicted-
+  occupied cells' evidence minus predicted-empty cells', logits used only through their sign - read
+  `2` of `446` exact boards at `8.840716` cells against the stage's
+  `1.954009`, error `0.266435` against `0.126491`, `2` near
+  and `0` far against the `115` / `34` / `10` bars, the
+  `70` floor and the `155` oracle bar (missed); `-32` against the
+  stage. Reach re-measured exactly: `283` of `446` boards (`38` far),
+  nearest row `195`, so the decision converts `0.007` of it. The statistic's own numbers:
+  chosen agreement `10.153415` against the stage's `6.202085`, `1.000` candidates
+  tied at best on average (max `1`), `159` distinct rows visited, chosen fill
+  `0.224462` against the boards' `0.207960`; training-mix `3` of `191`
+  against the stage's `4`. Admissions proven inside the receipt: emitter
+  `400` pairs at `0.000e+00`,
+  read-out `200` logits at
+  `0.000e+00`, sampling `180` cells at
+  share identical `1.000`. Execution at clean head `5312e1f`: refit
+  `70.746` s, scoring `3618.972` s inside the declared `5,400` s,
+  `0.98` GiB peak, no fit. The declared prediction (`pixel-partial`, `70 <= E <= 114`)
+  missed. Narrative `docs/EXP101_CELL_AGREEMENT.md`, committed copy
+  `docs/exp101-cell-agreement-r1.json`.

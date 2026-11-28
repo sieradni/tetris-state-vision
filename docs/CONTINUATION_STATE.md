@@ -7277,3 +7277,29 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   historical because this record's instrument and width check are code that landed after it.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
+
+**Checkpoint 2026-11-28 (sixteenth) - prediction against observation measured, and the alphabet closed as a selection problem.**
+
+- **What ran.** EXP-101 (`runs/exp101-score-r1-job.json` `passed`, exit `0`, `3621.574` s
+  inside a declared `5,400` s ceiling, `0.98` GiB peak, `git_dirty: false` at `5312e1f`; report
+  `runs/exp101/report-r1.json`, committed as [exp101-cell-agreement-r1.json](exp101-cell-agreement-r1.json)):
+  verdict **`pixel-refused`**, control reproduced exactly (`34` stage, `301` granted), the new arm
+  `2` of `446` at `8.840716` cells and error `0.266435`
+  ([EXP101_CELL_AGREEMENT.md](EXP101_CELL_AGREEMENT.md)). No fit; the emitter, the cached read-out and the
+  sampling's translation equivalence were all proven inside the receipt before a board was scored.
+- **What the statistic shows.** Chosen agreement `10.153415` against the stage's `6.202085` -
+  it reads the pixels - with `1.000` candidates tied at best on average (max `1`),
+  `159` distinct rows visited and predictions denser than the truth (`0.224462` against
+  `0.207960`).
+- **Reach is stable.** `283` of `446` boards have an exact row (`38` far),
+  nearest row `195`; the arm reads `2` near and `0`
+  far against `115`/`34`/`10` and the `70` floor. The declared
+  prediction (`pixel-partial`, `70 <= E <= 114`) missed.
+- **The selection problem is closed.** Every ranking tried since EXP-096 - its learned selector, the margin at three reaches, a training-split prior and this record - leaves the stage's set untouched, and the stage's `34` boards stand while the set carries - the margin at three
+  reaches, a training-split prior, and now prediction against observation - leave the stage's `34`
+  untouched. No further ranking variant is admitted; the priced next step is the read itself.
+- **A pre-run correction, disclosed in the card.** The evidence's centre and spread are the board raster's
+  greys, measured once per board, because a per-candidate normalisation fails the sampling's own translation
+  check; both smoke attempts are retained.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling. Nothing in this pass speaks to either.

@@ -211,8 +211,13 @@ an empty grid confidently), and the content of the predicted row against a train
 optimum against a prior is its bare binarisation, fill `0.069821` against the boards'
 `0.207960`). Reach was never the limit - the alphabet carries `283` exact-candidate boards
 with the nearest row at `195` ([docs/EXP099_ROWSET_MARGIN.md](docs/EXP099_ROWSET_MARGIN.md),
-[docs/EXP100_PRIOR_CONTENT.md](docs/EXP100_PRIOR_CONTENT.md)). Any decision that ranks a candidate by its own
-output is refused; the next one has to add evidence the output does not contain.
+[docs/EXP100_PRIOR_CONTENT.md](docs/EXP100_PRIOR_CONTENT.md)). That closed output-ranked selection. EXP-101 then judged each candidate's predicted row against evidence it
+does not contain - the board's own pixels at that candidate's own cells - and read `2` of `446`
+at `8.840716` cells (`-32` against the stage), with the statistic visibly reading the image
+(chosen agreement `10.153415` against the stage's `6.202085`) yet still unable to pick the
+tail out of `1536` near-duplicate rows ([docs/EXP101_CELL_AGREEMENT.md](docs/EXP101_CELL_AGREEMENT.md)).
+Reach is not the limit at any step - the alphabet carries `283` exact-candidate boards with the
+nearest row at `195` - so ranking the alphabet is closed and the next lever is the read itself.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,

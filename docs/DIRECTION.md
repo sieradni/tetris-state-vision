@@ -1919,3 +1919,34 @@ pixels at that candidate's own cells (the one content form EXP-039's refusal of 
 prediction-against-prediction does not cover, and it needs its own card), or a decision that does not rank at
 all. **What is unchanged.** The read at a granted lattice, the certified `0` of `2,986` granted-frame read and
 the `166` captures (`0/166` admissible) with the product-frame ruling are untouched by this pass.
+
+## Addendum forty-seven (2026-11-28) - prediction against observation, and what the alphabet can no longer be asked
+
+EXP-100 left one content form open: per-candidate agreement between a prediction and the pixels at that
+candidate's own cells. EXP-101 measured it on the same `446`-board census, the same `1536`-row
+alphabet and the same reader, with the logits used only through their sign at zero and the board's own grey
+level as the evidence.
+
+It is **`pixel-refused`**: `2` of `446` exact boards at `8.840716` cells against the
+stage's `34` at `1.954009` (`-32`), `2` near and
+`0` far, against a reach of `283` boards re-measured on the same run. The
+oracle bar of `155` was missed and the carry conditions failed on
+`total`, `near`, `far`.
+
+The statistic behaved as designed and still could not separate the tail: its chosen agreement averages
+`10.153415` against the stage's `6.202085`, so it is reading the pixels, but `1.000`
+candidates tie at the best value on an average board (maximum `1`) and it selects predictions denser
+than the truth (`0.224462` against `0.207960`) - a bias, at `1536` rows of near-duplicates,
+between a displaced lattice's dense prediction and the right one's.
+
+**Why it fails.** The statistic is an aggregate over cells, not a per-cell correspondence: a lattice
+displaced by several cells still puts most of its occupied cells on ink when about a fifth of the board is
+occupied, so the sum barely moves under exactly the displacements that decide exactness. Reading the pixels
+is necessary and not sufficient - the statistic has to be localised to the cell to localise the lattice - and
+that is a different object from every ranking this programme has tried, not a parameter of this one.
+
+**What this closes.** Ranking candidate lattices is now measured against everything the record had left: the margin at eight rows, `64` and all `1536` (EXP-097 `55`, EXP-098 `55`, EXP-099 `3`), a training-split prior (EXP-100 `0`), and this record's prediction-versus-observation at each candidate's own cells. Every ranking tried since EXP-096 - its learned selector, the margin at three reaches, a training-split prior and this record - leaves the stage's `34` boards standing while the set carries `283` exact boards, the nearest row reading `195`, so the selection problem over this alphabet is closed: the information is in the set and every ranking destroys it. No further ranking variant is admitted. **The priced next step is therefore not another selector.** It is the read that feeds one: the read-side reduction to the support requirement, the only read-side lever whose effect is not bounded away from the gate (the `B` step [PLAN.md](PLAN.md) already prices, with EXP-082's verified decoder), and behind it the two owner decisions - the `166` captures (`0/166` admissible) and the product-frame ruling, which no experiment can settle.
+
+**What is unchanged.** The read at a granted lattice, the certified `0` of `2,986` granted-frame read, the
+`166` captures (`0/166` admissible) and the product-frame ruling are untouched by this pass and remain the
+owner's.

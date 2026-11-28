@@ -72,6 +72,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **confidence over `64` classes, margin-refused** | `55`/`446` at `2.313404` cells (`+21` over the stage, no change over EXP-097); set ceiling `69`, `1` far | `docs/EXP098_ALPHABET_MARGIN.md` |
 | **confidence over `1536` rows, margin-refused** | `3`/`446` at `7.635197` cells (`-31` against the stage); ceiling `283`, `38` far, nearest row `195` | `docs/EXP099_ROWSET_MARGIN.md` |
 | **content decision over `1536` rows, content-refused** | `0`/`446` at `24.333734` cells (`34` boards below the stage); the argmin is the prior's `0.5`-binarisation, fill `0.069821` | `docs/EXP100_PRIOR_CONTENT.md` |
+| **prediction vs observation over `1536` rows, pixel-refused** | `2`/`446` at `8.840716` cells (`-32` against the stage); chosen agreement `10.153415` against the stage's `6.202085` | `docs/EXP101_CELL_AGREEMENT.md` |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -131,6 +132,13 @@ programme.
   its `0.5`-binarisation, fill `0.069821` against the boards' `0.207960`, and the criterion
   selects emptiness by construction. Reach re-measured exactly at `283` of `446`
   (`38` far) with the nearest row at `195`.
+- The pixel-agreement decision: EXP-101 (`pixel-refused`, `2` of `446`, `-32` against
+  the stage, `2` near / `0` far). Judging each candidate's
+  predicted row against the board's own pixels at that candidate's cells is the first signal that reads
+  evidence the candidate's output does not contain: chosen agreement `10.153415` against the stage's
+  own `6.202085`. It still does not move the stage - `1.000` candidates tie at best on an
+  average board (max `1`) and it prefers denser predictions than the truth (`0.224462`
+  against `0.207960`) - so ranking the alphabet is closed at every arm tried since EXP-096.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -144,13 +152,14 @@ programme.
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
 Recommended sequence: **B** (constrained decoding, the only lever whose predicted effect is not bounded
-away from the gate), then C. Output-ranked selection is now closed at this reach: the margin at three reaches
-(EXP-097 `55`, EXP-098 `55`, EXP-099 `3`) and the predicted row's content against a population prior
-(EXP-100 `0`, `34` boards below the stage) all sit at or below the stage's `34`, while the set carries
-`283` exact boards and the nearest row `195`. A decision must therefore add evidence the
-candidate's own output does not contain - per-candidate consistency between the prediction and the pixels at
-that candidate's own cells, which EXP-039's refusal of per-board prediction-against-prediction does not cover
-and which needs its own card - or not rank at all.
+away from the gate), then C. Ranking the alphabet is closed at every arm and signal family: the margin
+at eight rows, `64` and all `1536` (EXP-097 `55`, EXP-098 `55`, EXP-099 `3`), a training-split prior
+(EXP-100 `0`) and prediction against the board's own pixels at each candidate's cells (EXP-101 `2`) all
+`283` exact boards and the nearest row
+`195`. No further ranking variant is admitted. The priced next step is the read that feeds a
+selector - the read-side reduction to the support requirement, with EXP-082's verified decoder
+already tolerating it - and no experiment settles the two owner decisions (the `166` captures at `0/166`
+admissible, and the product-frame ruling).
 
 ## 6. Invariants a new session must not break
 
