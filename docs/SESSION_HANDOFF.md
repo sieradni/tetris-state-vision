@@ -38,8 +38,9 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 - Head `0543fb5` (the EXP-099 record), tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-099's and EXP-100's instruments landed after it. The live gate is the
-  full suite at the EXP-100 record's head, receipt `runs/exp100-suite-r2-job.json`, cited in
-  [CONTINUATION_STATE.md](CONTINUATION_STATE.md) with the numbers this run's own receipt reports. Every earlier suite receipt is historical, because
+  full suite at `a9b21eb`, **`3214` tests `OK`** (`316.209` s test clock, `320.431` s job),
+  `git_dirty: false`, receipt `runs/exp100-suite-r2-job.json`, cited in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md). Every earlier suite receipt is historical, because
   EXP-083's to EXP-097's instruments are code and code invalidates a cited receipt; EXP-095's first attempt
   at `1ef85cb` (`failed`) is retained as V-316, as is EXP-097's first suite attempt r1 (`runs/exp097-suite-r1-job.json`,
   `failed` in `0.372` s on a `discover -t .` argument, no numbers).

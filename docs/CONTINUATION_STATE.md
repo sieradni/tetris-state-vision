@@ -154,9 +154,8 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp100-suite-r2-job.json` (the full suite at the EXP-100 record; `runs/exp099-suite-r1-job.json`
-  is historical because this record's instrument and check are code that landed after it. The numbers below are
-  written from this run's own receipt when it returns).
+  **Gate receipt:** `runs/exp100-suite-r2-job.json` (`passed`, exit `0`, `3,214` tests `OK` in `316.209` s test clock and `320.431` s job, `0.83` GiB peak job commit, `git_dirty: false` at head `a9b21eb`).
+  `runs/exp099-suite-r1-job.json` is historical: this record's instrument and width check landed after it.
   `runs/exp098-suite-r1-job.json` was the gate at the EXP-098 record; EXP-099's probe, instrument and record
   are code that landed after it, so it is historical now, and `test_plan_contract` refuses a citation once
   code has moved past the receipt.
@@ -7273,5 +7272,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
 - **Two pre-run card corrections, disclosed in the card.** The prior's range is `[0, 1)` (the top rows are
   never occupied) and the reader's board is `200` cells, not `100`; both were corrected before any scored
   board existed, and both smoke attempts are retained.
+- **Gate.** Full suite `3,214` tests `OK` (`316.209` s test clock, `320.431` s job, `0.83` GiB peak)
+  at `a9b21eb` with `git_dirty: false`, receipt `runs/exp100-suite-r2-job.json`; EXP-099's is
+  historical because this record's instrument and width check are code that landed after it.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
