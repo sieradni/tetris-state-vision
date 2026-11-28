@@ -144,18 +144,20 @@ split. Two corrections follow from the same pass. First, `0.54%` was a **read-ou
 an information ceiling, and exactness is not a `(1-e)^200` tail (`67.5%` measured against `46.3%`
 predicted). Second, and decisively, the commit's own statistic was never the problem: EXP-086 held the
 thirty statistics fixed and changed only the estimator (`5.6x` less per-cell error, `34` -> `312` of `446`
-exact), EXP-087 added width (`334`), and EXP-088 walked the ladder to **`380` of `446` exact (`85.2%`) at
-`0.1984%` per-cell error, with `14` of `15` deciding boards at `0.1333%`**
+exact), and EXP-087 added width (`334`); EXP-088's ladder ended at width `1024`, where three declared seeds
+(EXP-089) read **`356`-`380` of `446` exact (`79.8%`-`85.2%`, mean `371`) at `0.1984%`-`0.2724%` per-cell
+error, with `14` of `15` deciding boards at `0.1333%` at every seed**
 ([EXP086_ATTRIBUTION.md](EXP086_ATTRIBUTION.md), [EXP087_UNION_WIDTH.md](EXP087_UNION_WIDTH.md),
-[EXP088_CAPACITY.md](EXP088_CAPACITY.md)). The read is now `2.28x` the `0.0871%` support requirement
-rather than `6.2x` above it, so **the current step is the frame, priced as `d_95`, not another feature**:
+[EXP088_CAPACITY.md](EXP088_CAPACITY.md), [EXP089_SEEDS.md](EXP089_SEEDS.md)). The read is now `2.6x` (mean
+seed) to `3.1x` (worst seed) the `0.0871%` support requirement rather than `6.2x` above it, so **the current
+step is the frame, priced as `d_95`, not another feature**:
 EXP-084 returned `void` (V-312, its control contradicted its own interpolation) and EXP-085 measured
 **`d_95 = 0.064` cells** with verdict `unreached`, because at a perfect frame the `67.5%` read of that
 pass is still short of `95%`. The deterministic stage's own median displacement is `0.159682` and its
 mean `1.954`, so the frame's problem is a tail plus a last eighth of a cell, and it is now the only large
 term left ([EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md),
-[EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)). EXP-089 is measuring the seed spread of the
-ladder's top before any card builds on `380`. EXP-075's wall on the learned weights, the certified
+[EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)). EXP-089 has since measured that seed spread (`24` boards, `seed-fragile`), so `380` is not cited as the
+read's number and the ladder's `512` dip is read as noise rather than as a non-monotonicity. EXP-075's wall on the learned weights, the certified
 granted-frame read and the granted-frame dependency are unchanged, and no product claim is made.
 
 ## 3. The deciding measurement, and what it says

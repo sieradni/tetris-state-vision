@@ -7214,3 +7214,13 @@ best draw from it.*
   exactness statistic where one cell flips one board, and the `1024` read's per-cell error (`0.001984`)
   is low enough that seed noise should move boards by single digits, not tens. If the spread is over
   `20`, that is itself the finding and it bounds every width claim in this line.
+
+- **Result (`runs/exp089/report-r1.json`): `seed-fragile`, control reproduced.** Seeds
+  `20261026`/`20261027`/`20261028` read `380`/`378`/`356` of `446` at
+  `0.001984`/`0.002074`/`0.002724`, a spread of `24` boards with the minimum under the `360` floor; the
+  deciding boards read `14` of `15` at all three seeds, at `0.001333` and with identical counts. The
+  census spread is entirely in the two weak clients (`mobile_dark_v4` moves `14` boards, `console_tv_v4`
+  `11`) while `mobile_light_v4` moves `1`, and the third seed changes failure mode (`2` -> `47` false
+  negatives). `380` is withdrawn as the read's number - it is `356`-`380` of `446` - and `512`'s
+  `321`-against-`334` gap is retracted as a non-monotonicity, because a `24`-board seed spread makes a
+  `13`-board gap between two single draws unreadable. Report [EXP089_SEEDS.md](EXP089_SEEDS.md).

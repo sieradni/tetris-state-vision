@@ -160,10 +160,13 @@ with seven local overview pages and no board answers or training admission.
 ## Current state (2026-11-27)
 
 The measured wall is the **read-out**, and it has moved. The committed thirty statistics - the same
-`3x3` interior means the record has measured since M48 - read **`380` of `446` held-out boards exactly**
-(`85.2%`) at `0.1984%` per-cell error and **`14` of `15`** of the standing deciding boards at `0.1333%`
-once the read-out is a `1024`-unit network instead of a logistic regression
-([docs/EXP088_CAPACITY.md](docs/EXP088_CAPACITY.md)). The identical statistic under the committed
+`3x3` interior means the record has measured since M48 - read **`356`-`380` of `446` held-out boards
+exactly** (`79.8%`-`85.2%`, mean `371`) at `0.1984%`-`0.2724%` per-cell error across three declared seeds,
+and **`14` of `15`** of the standing deciding boards at `0.1333%` - the same count on the same four cells
+at every seed - once the read-out is a `1024`-unit network instead of a logistic regression
+([docs/EXP088_CAPACITY.md](docs/EXP088_CAPACITY.md), [docs/EXP089_SEEDS.md](docs/EXP089_SEEDS.md)). The
+`24`-board seed spread sits in the two weak clients, so the read is quoted at its floor, not its best
+draw. The identical statistic under the committed
 logistic reads `34` of `446` at `2.4865%`; under the richer per-cell statistic EXP-083 proposed it reads
 `301` of `446` at `0.3845%` ([docs/EXP083_PIXEL_CHANNEL.md](docs/EXP083_PIXEL_CHANNEL.md),
 [docs/EXP086_ATTRIBUTION.md](docs/EXP086_ATTRIBUTION.md)). **`0.54%` was a read-out artefact, not an

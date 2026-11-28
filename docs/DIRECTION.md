@@ -1651,3 +1651,32 @@ earlier arm, and no reading of the `166` captures.
 linear or near-linear read-outs of these statistics, and any argument that the *pixels* are the limit for
 this component. The open levers are the frame and, behind it, decoding and the fit population's size -
 `38,400` cells is what limits a `1024`-unit net, and that is a corpus decision with a price.
+
+## Addendum thirty-nine (2026-11-27) - `380` was the best of three seeds, and the ladder's dip was noise
+
+Addendum thirty-eight's headline number does not survive its own follow-up. Three declared seeds at width
+`1024` read `380` / `378` / `356` of `446` exactly at `0.001984` / `0.002074` / `0.002724`, a spread of `24`
+boards with the minimum under the pre-registered `360` floor: verdict **`seed-fragile`**, control reproduced
+cell-for-cell (EXP-089). The read is **`356`-`380` of `446` (`79.8%`-`85.2%`, mean `371`)**, and `356` is
+the number to quote.
+
+Two corrections follow, and one result is preserved. Corrected: `380` may not be cited as the read's number
+by any document, and `512`'s `321` against `256`'s `334` is retracted as a non-monotonicity - a `13`-board
+gap between two single draws is unreadable when the seed axis moves boards by `24`, so the width axis is
+flat-to-rising above `256`, with the top's `+22` over `256` at the worst seed inside the same noise.
+Preserved: EXP-088's `ladder-continues` verdict, because its bar was `+20` over `512` and the worst seed is
+`+35`. The spread lives entirely in `console_tv_v4` (`11` boards) and `mobile_dark_v4` (`14`) while
+`mobile_light_v4` moves `1`, so the census disagreement is a two-client phenomenon, and the third seed's
+`47` false negatives against `2` is a second failure mode rather than a worse version of the first.
+
+Against the requirement, the census error is `2.6x` (mean seed) to `3.1x` (worst) the `0.0871%` support bar
+rather than `2.28x`, and the worst seed is `15.2` points short of the `95%` gate rather than `9.8`. The
+deciding boards are unchanged and now known to be seed-stable: `14` of `15` at `0.001333`, identical counts
+at all three seeds - a real result about a `15`-board slice, and not evidence that the read is.
+
+**What this refuses.** The seed axis as a route to a better headline (three seeds have bounded it, and the
+variance is in the clients, not the draw), any further `1024`-seed work, and any reading of the ladder as
+non-monotone. **What is unchanged.** The frame remains the largest term at `d_95 = 0.064` cells against a
+stage median of `0.160` and a `p95` of `7.95`; constrained decoding remains the one lever not bounded away
+from the gate, now at `2.6x`-`3.1x` rather than `2.28x`. No product claim, and the `166` captures remain the
+owner's.

@@ -14,9 +14,12 @@ abstentions counted as failures, certified on the 328 held-out synthetic cases w
 
 Since EXP-083 the gap is measured on both axes instead of inferred, and it is a **product of two terms**:
 
-- **The read, at a perfect frame**: `67.5%` of held-out boards exact (`301` of `446`) at `0.3845%`
-  per-cell error. That is `27.5` points short of the gate with the frame error set to zero
-  ([EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md)).
+- **The read, at a perfect frame**: `79.8%`-`85.2%` of held-out boards exact (`356`-`380` of `446`, mean
+  `371`) at `0.1984%`-`0.2724%` per-cell error across three declared seeds, using the committed thirty
+  statistics through a `1024`-unit read-out. That is `15.2` points short of the gate at the worst seed
+  with the frame error set to zero, and `356` is the bound to quote
+  ([EXP089_SEEDS.md](EXP089_SEEDS.md)). EXP-083's richer statistic reads `301` of `446` at `0.3845%` and
+  is superseded as the best read.
 - **The frame**: `95%` of the boards that read can reach are exact only within **`0.064` cells** of the
   truth lattice, and the deterministic stage supplies a median of `0.160` with a mean of `1.954`
   ([EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)).
@@ -28,7 +31,8 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 
 ## 2. Repo state
 
-- Head `92e9458`, tree clean, nothing pushed (branch far ahead of `origin/main`).
+- Head `99f2c3b` plus the EXP-089 write-up commit, tree clean, nothing pushed (branch far ahead of
+  `origin/main`).
 - Full suite **`3,214` tests** at this head, cited as the live gate receipt in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md). Every earlier suite receipt is historical: EXP-083's
   and EXP-085's instruments are code, and code invalidates a cited receipt.
@@ -44,6 +48,9 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **pixel channel, granted frame, `446`-board census** | **`301`/`446` exact (`67.5%`), `0.003845` per-cell, `89,200` cells** | `docs/EXP083_PIXEL_CHANNEL.md` |
 | same, `15` deciding boards | `10`/`15` exact, `0.004667` | same |
 | committed `A30` / `A158` / `A158N` census exact | `34` / `60` / `301` of `446` | same |
+| **`A30` through a `1024`-unit read-out, three seeds** | **`356`-`380` of `446` exact (`79.8%`-`85.2%`), `0.001984`-`0.002724`, `seed-fragile`** | `docs/EXP089_SEEDS.md` |
+| same, `15` deciding boards | `14`/`15` at `0.001333`, identical counts at every seed | same |
+| width ladder, one draw each | `64`/`256`/`512` = `312`/`334`/`321`; `1024` = `356`-`380` across seeds, so the `512` dip is inside seed noise | `docs/EXP088_CAPACITY.md` |
 | **frame requirement** | **`d_95 = 0.064041` cells** (median `0.0`; `64`/`301` exact only at `t = 1`) | `docs/EXP085_FRAME_REQUIREMENT.md` |
 | deterministic stage displacement, same boards | mean `1.954009`, median `0.159682`, `p95` `7.950348`, max `19.810`; `34`/`446` exact | same |
 | queue / hold | board `0/15`, queue `0/12`, hold `0/15`; certified hold `1/25` | `docs/fullparse-read-r1.json` |
@@ -67,7 +74,9 @@ programme.
   measurement at EXP-083**: a richer statistic with a non-linear read-out reads `301` of `446` where the
   committed thirty statistics read `34`, so capacity and the linear read-out were both real limits - do
   not re-argue that the pixels are the limit, and do not re-run a linear read of a richer statistic
-  (`A158` was `0.032276`, *worse* than `A30`'s `0.024865`).
+  (`A158` was `0.032276`, *worse* than `A30`'s `0.024865`). The capacity axis is closed at EXP-089 as
+  well: three seeds at width `1024` read `356`-`380` of `446`, so no width or seed figure outside that
+  range may be cited.
 - Exact decoder: EXP-082 (`98`/`446` certified at `0.0871%` support). The DP is not the binding term.
 - Queue/hold read-out taps and the column read-out tap: EXP-077 (`0.744620` vs `0.756720`), refused.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
@@ -78,12 +87,12 @@ programme.
 | # | Move | Cost | Why it is the best next idea |
 |---|---|---|---|
 | A | **Frame tail repair to `0.064` cells** - the deterministic stage's median is already `0.160` and two clients are within `0.12`; the mean is carried by a `p95` of `7.95`. Attack the *outliers* (per-board sanity on `detect_box`, a robust re-fit that refuses rather than misses) and measure against `d_95 = 0.064`, not `0.25`. | ~hours, CPU only, no fit | The largest single term, and the only one whose distribution says the target is reachable by repair rather than by a new architecture. Beats every remaining read-side idea by the size of the tail. |
-| B | **Read from `67.5%` to `95%` at a perfect frame** - needs roughly a `3x` error reduction (`0.003845` -> `0.0013`), which the support decode already tolerates. Attribution first: `EXP-086` asks whether the committed thirty statistics through the same network also reach `301`/`446`; if they do, the gain is the read-out and the feature work is not the contribution. | ~1 pass | Decides whether the next read card is feature engineering or capacity, before spending on either. |
+| B | **Read from `83%` to `95%` at a perfect frame** - needs a `2.6x`-`3.1x` reduction to the `0.0871%` support requirement, which the exact decoder already tolerates (EXP-082). Two levers remain: constrained decoding, and a larger fit population (`38,400` cells is what limits a `1024`-unit net). The attribution question is closed - EXP-086 to EXP-089 show the read-out and capacity were the limits, the statistic was not, and width is now seed-bound. | ~1 pass | The only read-side lever whose predicted effect is not bounded away from the gate. |
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
-Recommended sequence: **A**, then **B** (whose `EXP-086` result may already answer its first half), then
-C.
+Recommended sequence: **A**, then **B** (as constrained decoding, now that EXP-086 to EXP-089 have closed
+attribution and capacity), then C.
 
 ## 6. Invariants a new session must not break
 

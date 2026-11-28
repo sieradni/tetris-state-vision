@@ -154,9 +154,10 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp085-suite-r3-job.json` (earlier suite receipts are
-  historical: EXP-082's full-parse instruments and EXP-083..086's pixel-channel scripts landed after
-  them, and r2 recorded `3,213` passing with this citation as its only failure)
+  **Gate receipt:** `runs/exp089-suite-r1-job.json` (earlier suite receipts are
+  historical: EXP-082's full-parse instruments and EXP-083..089's scripts landed after them, and r2
+  recorded `3,213` passing with this citation as its only failure. r3, cited here until EXP-089's
+  write-up moved this line, is invalidated by EXP-087..089's scripts rather than by a failure)
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
@@ -7017,6 +7018,28 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   whose predicted effect is not bounded away from the gate.
 - **Attempts retained, not counted.** EXP-084 (`void`, V-312: its control required an endpoint its own
   origin-only interpolation could not reach) and the suite receipts superseded by the new scripts.
-- **Pending.** EXP-089 (three seeds at width `1024`) is the declared block that decides whether `380` is a
-  result; no card may cite it as the read's number until that receipt is scored. The `166` captures
+- **Scored, and it answered `seed-fragile`.** EXP-089's three seeds read `356`-`380` of `446`, so `380` is
+  withdrawn as the read's number; the eighth checkpoint below carries the numbers. The `166` captures
   (`0/166` admissible) and the product-frame ruling remain the owner's.
+
+**Checkpoint 2026-11-27 (eighth) - `380` was the best of three seeds; the read is `356`-`380`.**
+
+- **What ran.** EXP-089 (three declared seeds at width `1024`; `runs/exp089-job-r1.json` `passed`, exit `0`,
+  `1,938.5` s, `0.83` GiB peak job commit, `git_dirty: false`; report `runs/exp089/report-r1.json`, committed
+  as [exp089-seeds-r1.json](exp089-seeds-r1.json)): `380` / `378` / `356` of `446` exact at `0.001984` /
+  `0.002074` / `0.002724`, spread `24`, minimum under the `360` floor, control reproduced cell-for-cell.
+  Verdict `seed-fragile` ([EXP089_SEEDS.md](EXP089_SEEDS.md)).
+- **The correction.** `380` is withdrawn as the read's number in every entry point; the read is `356`-`380`
+  (`79.8%`-`85.2%`, mean `371`), and `356` is the quoted bound. Width `512`'s `321` against `256`'s `334` is
+  retracted as a non-monotonicity, because the measured seed spread is larger than the gap. EXP-088's
+  `ladder-continues` verdict survives: its bar was `+20` over `512` and the worst seed is `+35`.
+- **What is now stable.** The deciding boards: `14` of `15` at `0.001333`, identical cell counts at all three
+  seeds - a result about a `15`-board slice, not about the read. The census spread is a two-client
+  phenomenon (`console_tv_v4` `11` boards, `mobile_dark_v4` `14`, `mobile_light_v4` `1`), and the third seed
+  adds a second failure mode (`47` false negatives against `2`).
+- **The remaining terms.** Frame: `d_95 = 0.064` cells against a stage median of `0.160` and a `p95` of
+  `7.95`, still the largest term. Read: census error now `2.6x`-`3.1x` the `0.0871%` support requirement
+  (quoted `2.28x` before this pass), deciding `1.53x`; the `95%` gate is `15.2` points away at the worst
+  seed. Constrained decoding remains the card after the frame.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling.
