@@ -7147,3 +7147,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   read. A bigger alphabet or a longer schedule on this selector is closed by measurement.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
+
+- **Full suite at this head.** `3214` tests `OK` (`319.116` s test clock, `323.98` s job, exit `0`,
+  `git_dirty: false`, `0.84` GiB peak job commit) at `0147ccc`; `runs/exp096-suite-r1-job.json` is the
+  live gate receipt this document's citation names. No `src/` or `scripts/` file moved after it; the docs
+  commits that follow are expected.
