@@ -65,6 +65,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **frame decomposition** | perfect origin `98`/`446` (`0.2397` of gap), perfect basis `88`/`446` (`0.2022`), `coupled` | `docs/EXP090_FRAME_DECOMPOSITION.md` |
 | frame regimes | `251` boards within `0.25` cells, `abs(pitch_u)` p50 `0.65%`, none `>5%`; `195` beyond, median offset `1.09345` cells, `50.8%` pitch `>5%`, `145` exact at truth | same |
 | **joint frame map, refused** | `0`/`446` exact at `16.458035` cells (`0.229518` per-cell) against the stage's `34`/`1.954009`; only `95` of `1,535` fit targets outside the widened bound | `docs/EXP095_FRAME_REGRESSION.md` |
+| **discrete grid frame, grid-refused** | selector `34`/`446` at `2.538938` cells (exact set identical to the stage); oracle ceiling `195`/`446` at `K=1535` | `docs/EXP096_GRID_FRAME.md` |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -95,6 +96,12 @@ programme.
   cells against the stage's `34`/`1.954009`, `0` of `251` near boards exact, and only `95` of `1,535` fit
   targets outside the bound it widened). A continuous pooled map from the `192` px canvas is refused, so
   another clip, seed or step count on it is closed.
+- The discrete grid frame: EXP-096 (`grid-refused`, control exact, the `64`-class selector `34` of `446`
+  at `2.538938` cells with the stage's exact set board for board). The
+  alphabet was not the limit - under a truth-chosen class the declared sizes read
+  `34`, `67`, `49`, `195` of `446` up to the full
+  `1536`-class population alphabet - so a bigger alphabet or a longer schedule on this
+  selector is closed, and the open object is the decision signal.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -108,8 +115,11 @@ programme.
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
 Recommended sequence: **B** (constrained decoding, the only lever whose predicted effect is not bounded
-away from the gate), then the frame as a discrete grid decision - A's continuous pooled form is spent -
-then C.
+away from the gate), then C. The frame is open without an admitted instrument: its continuous form
+(EXP-095) and its discrete form as specified (EXP-096) are both refused, while EXP-096 measures what the
+representation is worth (`195` of `446` with the truth choosing the class), so the frame
+reopens only with a decision signal that is not the read's own response - which EXP-013 and EXP-039 already
+refused - as a new card.
 
 ## 6. Invariants a new session must not break
 

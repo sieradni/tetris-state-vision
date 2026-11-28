@@ -154,15 +154,13 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp095-suite-r2-job.json`. The first attempt at this head
-  (`runs/exp095-suite-r1-job.json`, `failed`) ran all `3,214` tests and failed one - the EXP-094 and EXP-095
-  cards had lost the contract's `Cost:` label, repaired with no value touched (V-316) - and r2 is the
-  re-run at the same head. `runs/exp090-suite-r2-job.json` was the gate at `8164789` and is historical
-  now, because EXP-091..095 add instruments under `scripts/` and code invalidates a cited receipt; earlier
-  receipts are historical for the same reason. This line names the new run's own receipt because no
-  receipt exists before its own run: the checker accepts a citation of the receipt being written by the
-  run executing it for identity only, the chicken-and-egg it has named since EXP-090's first attempt at
-  `f7b4f07`)
+  **Gate receipt:** `runs/exp096-suite-r1-job.json`. r2 (`runs/exp095-suite-r2-job.json`, `passed` at
+  `a48cd68`) was the gate at the EXP-095 record; EXP-096's instrument is code that landed after it, and code
+  invalidates a cited receipt, so r2 is historical now. Earlier receipts are historical for the same reason:
+  EXP-083's to EXP-096's instruments are code. This line names the new run's own receipt because no receipt
+  exists before its own run - the checker accepts a citation of the receipt being written by the run
+  executing it for identity only, the chicken-and-egg it has named since EXP-090's first attempt at
+  `f7b4f07`; EXP-095's own first attempt at `1ef85cb` (`failed`) is retained as V-316.
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
@@ -7121,3 +7119,31 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `git_dirty: false`, `0.85` GiB peak job commit) at `a48cd68`; `runs/exp095-suite-r2-job.json` is the
   live gate receipt that this document's citation names, and the re-run at the same head as the failed
   first attempt. No `src/` or `scripts/` file moved after it; the docs commits that follow are expected.
+
+**Checkpoint 2026-11-28 (eleventh) - the discrete grid frame is refused, and the ceiling says the decision was the wall.**
+
+- **What ran.** EXP-096 (the discrete grid decision carried to a decided result; `runs/exp096-score-r1-job.json`
+  `passed`, exit `0`, `402.795` s, `1.28` GiB peak job commit, `git_dirty: false`
+  at `566847f`; report `runs/exp096/report-r1.json`, committed as
+  [exp096-grid-frame-r1.json](exp096-grid-frame-r1.json)): verdict **`grid-refused`**, control reproduced
+  exactly (`34` stage, `301` granted, `446` boards), the `64`-class selector `34` of `446` at
+  `2.538938` cells ([EXP096_GRID_FRAME.md](EXP096_GRID_FRAME.md)).
+- **The selector did not decide.** Its exact set is the stage's board for board (`34` shared,
+  `0` lost, `0` gained); it chose the identity class on `420` of `446`
+  boards, and its own-label accuracy `0.345928` -> `0.465147` against a
+  `0.345928` base rate bought no exactness.
+- **The alphabet was not the limit.** Oracle ceilings under a truth-chosen class:
+`34` of `446` at `K = 16`, `67` of `446` at `K = 64`, `49` of `446` at `K = 256`, `195` of `446` at `K = 1535`;
+  the largest, `1536` classes, reads `195` (`0.60` of the gap)
+  with `83.4%` of the census inside `0.25` cells and
+  `70.9%` inside `0.064` cells. The ceiling is not monotone in `K`
+  (`67` at `64`, `49` at `256`) because the
+  oracle chooses on mean displacement while exactness is a tail event.
+- **What is closed, and what is not.** The discrete form as specified - a finite alphabet chosen by a
+  classifier - is refused; the continuous pooled map was refused at EXP-095. Joint estimation itself is not
+  refused: the representation reaches `195` of `446` when the truth chooses the class, so
+  the open object is a decision signal that is not the read's own response, which EXP-013 and EXP-039 already
+  refused. With both forms spent, the lever not bounded away from the gate is constrained decoding on the
+  read. A bigger alphabet or a longer schedule on this selector is closed by measurement.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling. Nothing in this pass speaks to either.

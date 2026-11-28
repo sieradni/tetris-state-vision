@@ -197,6 +197,15 @@ and `1.954009`, worse than its own prior on `386` boards, after its answer bound
 median `10.9188` in one `10 (X - I)` coordinate rather than deciding a grid, which leaves a discrete grid
 decision, not another pooled map, as the frame's open form.
 
+That discrete form was then measured and refused (EXP-096, `grid-refused`, control exact): a `64`-class
+selector over a declared lattice alphabet read `34` of `446` at
+`2.538938` cells with exactly the stage's exact set, while the
+alphabets were not the limit - under a truth-chosen class they read
+`34`, `67`, `49`, `195` of `446`, up to
+`195` at the full `1536`-class population alphabet
+([docs/EXP096_GRID_FRAME.md](docs/EXP096_GRID_FRAME.md)). The frame has no admitted instrument, and its
+measured ceiling says the open object is the decision signal, not the alphabet.
+
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,
 [docs/EXP075_WALL_RECEIPT.md](docs/EXP075_WALL_RECEIPT.md)) is unchanged for the weights it binds, and

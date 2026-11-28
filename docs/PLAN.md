@@ -168,7 +168,14 @@ one feed-forward affine map and refused it (`joint-refused`, control exact, `0` 
 cells against the stage's `34`/`1.954009`, with `95` of `1,535` fit targets outside a bound that had
 excluded `541` in EXP-092), so the frame is open with no admitted mechanism: the map's continuous form is
 spent and a discrete grid decision is what remains
-([EXP095_FRAME_REGRESSION.md](EXP095_FRAME_REGRESSION.md)).
+([EXP095_FRAME_REGRESSION.md](EXP095_FRAME_REGRESSION.md)). EXP-096 then measured and refused that discrete
+form (`grid-refused`: the `64`-class selector `34` of `446` at
+`2.538938` cells, its exact set identical to the stage's), with the
+alphabets eliminated as the explanation - under a truth-chosen class they read
+`34`, `67`, `49`, `195` of `446`, up to
+`195` at the full population alphabet ([EXP096_GRID_FRAME.md](EXP096_GRID_FRAME.md)).
+No form of a per-board frame estimate is admitted, and the frame's open object is a decision signal that is
+not the read's own response.
 
 ## 3. The deciding measurement, and what it says
 

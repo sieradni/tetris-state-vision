@@ -7765,3 +7765,28 @@ following is fixed before this card's head exists and before any census value of
   near a *training* frame rather than its own. If `E >= 99`, the discrete form carries selection
   information the continuous map lacked, the fault was the output alphabet, and the next frame card is a
   finer alphabet at a declared resolution.
+
+- **Result (`runs/exp096-score-r1-job.json` `passed`, exit `0`, report `runs/exp096/report-r1.json`):
+  `grid-refused`, and the wall is the decision rather than the alphabet.** Control reproduced exactly
+  (`34` stage, `301` granted, `446` boards). The `64`-class selector read `34` of `446` exact boards at
+  `2.538938` cells (`0.128621` per-cell),
+  `34` of `251` near and `0` of
+  `195` far, against bars of `168` / `89` / `37` and `99` for a partial. Its exact set
+  is the stage's board for board (`34` shared, `0` lost, `0` gained), and it
+  chose the identity class on `420` of `446` boards (`249` near,
+  `171` far). It was not the alphabet: under a truth-chosen class the declared sizes read
+  `34` at `K = 16`, `67` at `K = 64`, `49` at `K = 256`, `195` at `K = 1535`, and
+  the largest (`1536` classes, the whole fit population plus identity) reaches
+  `83.4%` of the census within `0.25` cells and
+  `70.9%` within `0.064` cells — `0.60` of the `267`-board gap,
+  a `grid-partial` ceiling that the selector did not approach. Its own-label accuracy went
+  `0.345928` -> `0.465147` against a `0.345928` base
+  rate, so it learned the class distribution and still chose the prior on held-out boards; agreement with
+  its own alphabet's oracle class was `24.9%`. The ceiling is not monotone in `K`
+  (`67` at `64` against `49` at `256`) because
+  the oracle picks on mean displacement while exactness is a tail event. Execution at clean head `566847f`:
+  alphabet `1.103` s, fit `1432.946` s in three `500`-step chunks
+  (`407.474, 405.774, 696.078` s), score `399.653` s, `1833.702` s total, `1.28` GiB peak job
+  commit. Narrative `docs/EXP096_GRID_FRAME.md`, committed copy `docs/exp096-grid-frame-r1.json`. The frame
+  has no admitted instrument and a measured representation ceiling of `195` of `446`; a
+  bigger alphabet or a longer schedule on this selector would re-measure the same thing.

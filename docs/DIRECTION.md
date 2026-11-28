@@ -1741,3 +1741,43 @@ the grid decision discrete or supervise the basis with a different objective; a 
 another clip or seed is closed. **What is unchanged.** The read is `356`-`380` of `446`, `d_95` is
 `0.064` cells, the certified granted-frame read is `0` of `2,986` cells, no product frame is admissible,
 and the `166` captures (`0/166` admissible) and the product-frame ruling remain the owner's.
+
+## Addendum forty-two (2026-11-28) - the discrete grid frame is refused, and the wall is the decision
+
+EXP-090 admitted one joint per-board frame estimate that can change grid; EXP-092 - EXP-095 built its
+continuous form and refused it (`joint-refused`, `0` of `446` at `16.458035` cells), leaving a discrete grid
+decision as the only named survivor. EXP-096 tested that form by declaring a finite alphabet of lattices in
+the continuous map's own parameterisation - identity as class `0`, k-medoids of the training targets at
+`K = 16`, `64`, `256` and `1,535` - measuring each alphabet's oracle ceiling with the same read, and then
+scoring a `64`-class selector on the same trunk.
+
+It is **`grid-refused`**. The selector read `34` of `446` exact boards at
+`2.538938` cells against the stage's `34` and `1.954009`, with
+`34` of `251` near and `0` of
+`195` far exact; its exact set is the stage's board for board, and it chose the
+identity class on `420` of `446` boards. Its accuracy on its own labels rose
+`0.345928` -> `0.465147` against a `0.345928` base
+rate, so the schedule learned the class distribution and chose the prior where it mattered.
+
+The same run bounds the form. Under a truth-chosen class the declared alphabets read
+`34` at `K = 16`, `67` at `K = 64`, `49` at `K = 256`, `195` at `K = 1535`, and the
+largest - every training frame plus identity, `1536` classes - reads
+`195` of `446`, `0.60` of the `267`-board gap, with
+`83.4%` of the census inside `0.25` cells and
+`70.9%` inside the `0.064`-cell requirement. That ceiling would be a
+`grid-partial` outcome, and the selector reached none of it. The ceiling is also not monotone in `K`
+(`67` at `64` against `49` at `256`) because
+the oracle chooses on mean displacement while exactness is a tail event - EXACTNESS_ARITHMETIC's rule
+appearing inside one alphabet family.
+
+**What this refuses.** A discrete frame as a finite alphabet chosen by a classifier at this data scale: the
+alphabet is not the binding term and the decision collapses to the prior. **What it bounds, and does not
+refuse.** The representation: the training population's own lattices would carry `195` of
+`446` if the right one were chosen per board, so the frame's open question is the *signal* that picks a
+hypothesis. **What cannot be that signal.** The read's own response: EXP-013 refused candidate re-ranking
+and EXP-039 refused per-board self-consistency on exactly that ground, and this card used neither.
+**What is unchanged.** The read is `356`-`380` of `446` at a granted lattice, `d_95` is `0.064` cells, the
+certified granted-frame read is `0` of `2,986` cells, no product frame is admissible, and the `166`
+captures (`0/166` admissible) and the product-frame ruling remain the owner's. With both frame forms
+refused, the lever not bounded away from the gate is the read side - constrained decoding at
+`2.6x`-`3.1x` the `0.0871%` support requirement.
