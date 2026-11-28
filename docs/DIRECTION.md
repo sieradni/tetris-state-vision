@@ -1965,7 +1965,7 @@ against `156`/`144`.
 The decode is exact over the constraint set and the set is proven on every reachable board
 (`0` failures on `444`), so this is a property of the
 decode rather than of a gate: it changed `40` boards, recovered `15`, broke `0` and moved
-wrong cells `342` -> `311`. **Seven experiments that ranked candidates changed nothing;
+wrong cells `342` -> `311`. **Six experiments that ranked candidates changed nothing;
 the first that changed what the read emits changed `+15` boards.**
 
 **What this leaves.** Not the `read-oracle` bar of `367`: the decode recovers about one board in ten
