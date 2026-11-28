@@ -189,6 +189,14 @@ at the median, and the `195` boards beyond `0.25` cells are a second regime - `5
 `5%`-`99%` wrong, `145` of the `195` readable at the truth lattice
 ([docs/EXP090_FRAME_DECOMPOSITION.md](docs/EXP090_FRAME_DECOMPOSITION.md)).
 
+That joint estimate was then built as one feed-forward affine regression and refused (EXP-095,
+`joint-refused`, control exact): `0` of `446` exact boards at `16.458035` cells against the stage's `34`
+and `1.954009`, worse than its own prior on `386` boards, after its answer bound was widened to hold
+`94%` of its fit targets - so the refusal is not EXP-092's clip
+([docs/EXP095_FRAME_REGRESSION.md](docs/EXP095_FRAME_REGRESSION.md)). Its predicted basis drifted to a
+median `10.9188` in one `10 (X - I)` coordinate rather than deciding a grid, which leaves a discrete grid
+decision, not another pooled map, as the frame's open form.
+
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,
 [docs/EXP075_WALL_RECEIPT.md](docs/EXP075_WALL_RECEIPT.md)) is unchanged for the weights it binds, and

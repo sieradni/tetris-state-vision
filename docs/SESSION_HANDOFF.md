@@ -1,4 +1,4 @@
-# Session handoff - 2026-11-27 (for a fresh session)
+# Session handoff - 2026-11-28 (for a fresh session)
 
 **Purpose.** Everything a new session needs to start on ideas rather than archaeology: what is proven,
 what is closed, what the arithmetic says can and cannot reach the gate, and the ranked moves that are
@@ -35,12 +35,12 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 
 ## 2. Repo state
 
-- Head `8164789` plus the EXP-090 receipt commit, tree clean, nothing pushed (branch far ahead of
+- Head `f9fd61e` plus the EXP-095 record commit, tree clean, nothing pushed (branch far ahead of
   `origin/main`).
 - Full suite **`3,214` tests `OK`** (`358.512` s test clock, `364.173` s job) at `8164789`,
-  `git_dirty: false`, cited as the live gate receipt (`runs/exp090-suite-r2-job.json`) in
-  [CONTINUATION_STATE.md](CONTINUATION_STATE.md). Every earlier suite receipt is historical: EXP-083's
-  to EXP-090's instruments are code, and code invalidates a cited receipt. The attempt at `f7b4f07`
+  `git_dirty: false`, receipt `runs/exp090-suite-r2-job.json` - the gate at that head, now historical:
+  every earlier suite receipt is, because EXP-083's to EXP-095's instruments are code and code
+  invalidates a cited receipt. The attempt at `f7b4f07`
   (`runs/exp090-suite-r1-job.json`) failed only on that stale citation and is retained as such.
 - `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`); everything else is cited by path + sha256 from committed docs.
 - Runner: `.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib N --wall-seconds W --work-items K --receipt runs/<name>-job.json -- ".venv\\Scripts\\python.exe" <cmd>`.
@@ -64,6 +64,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | same instrument, recovered frame | `2` errors, `27/28` exact at `1.911` cells, `accepted: false` | same |
 | **frame decomposition** | perfect origin `98`/`446` (`0.2397` of gap), perfect basis `88`/`446` (`0.2022`), `coupled` | `docs/EXP090_FRAME_DECOMPOSITION.md` |
 | frame regimes | `251` boards within `0.25` cells, `abs(pitch_u)` p50 `0.65%`, none `>5%`; `195` beyond, median offset `1.09345` cells, `50.8%` pitch `>5%`, `145` exact at truth | same |
+| **joint frame map, refused** | `0`/`446` exact at `16.458035` cells (`0.229518` per-cell) against the stage's `34`/`1.954009`; only `95` of `1,535` fit targets outside the widened bound | `docs/EXP095_FRAME_REGRESSION.md` |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -90,6 +91,10 @@ programme.
 - Single-factor frame repair: EXP-090 (`coupled`; a perfect origin is `0.2397` of the gap and a perfect
   basis `0.2022`, with `10` and `19` of the `195` far boards). Only a joint per-board estimate that can
   change grid remains admissible.
+- The joint per-board frame map: EXP-095 (`joint-refused`, control exact, `0` of `446` at `16.458035`
+  cells against the stage's `34`/`1.954009`, `0` of `251` near boards exact, and only `95` of `1,535` fit
+  targets outside the bound it widened). A continuous pooled map from the `192` px canvas is refused, so
+  another clip, seed or step count on it is closed.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -97,13 +102,14 @@ programme.
 
 | # | Move | Cost | Why it is the best next idea |
 |---|---|---|---|
-| A | **Joint per-board frame estimate, with a grid decision** - EXP-090 refuses translation-only and basis-only repair (`98`/`88` of `446`, `0.2397`/`0.2022` of the gap) and finds a wrong-grid regime on `50.8%` of the `195` boards beyond `0.25` cells; the ceiling is the granted `301`, and `145` of those `195` are readable. Price it against `d_95 = 0.064` and answer EXP-013/EXP-039's refused candidate-selection ancestors. | ~1 pass, CPU | The largest term, now with a measured mechanism instead of a tail metaphor: a joint estimate plus a discrete grid choice, which no earlier arm tested. |
+| A | **Joint per-board frame estimate, with a grid decision** - EXP-090 refuses translation-only and basis-only repair (`98`/`88` of `446`, `0.2397`/`0.2022` of the gap) and finds a wrong-grid regime on `50.8%` of the `195` boards beyond `0.25` cells; the ceiling is the granted `301`, and `145` of those `195` are readable. Price it against `d_95 = 0.064` and answer EXP-013/EXP-039's refused candidate-selection ancestors. | ~1 pass, CPU | The largest term, now with a measured mechanism instead of a tail metaphor: a joint estimate plus a discrete grid choice, which no earlier arm tested. **Built and refused at EXP-095** (`0` of `446` at `16.458035` cells, with `95` of `1,535` fit targets outside the widened bound), so what remains of A is a discrete grid decision, not another pooled map. |
 | B | **Read from `83%` to `95%` at a perfect frame** - needs a `2.6x`-`3.1x` reduction to the `0.0871%` support requirement, which the exact decoder already tolerates (EXP-082). Two levers remain: constrained decoding, and a larger fit population (`38,400` cells is what limits a `1024`-unit net). The attribution question is closed - EXP-086 to EXP-089 show the read-out and capacity were the limits, the statistic was not, and width is now seed-bound. | ~1 pass | The only read-side lever whose predicted effect is not bounded away from the gate. |
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
-Recommended sequence: **A**, then **B** (as constrained decoding, now that EXP-086 to EXP-089 have closed
-attribution and capacity), then C.
+Recommended sequence: **B** (constrained decoding, the only lever whose predicted effect is not bounded
+away from the gate), then the frame as a discrete grid decision - A's continuous pooled form is spent -
+then C.
 
 ## 6. Invariants a new session must not break
 

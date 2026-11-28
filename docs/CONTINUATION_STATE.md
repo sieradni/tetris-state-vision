@@ -154,14 +154,14 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp090-suite-r2-job.json` (earlier suite receipts are
-  historical: EXP-082's full-parse instruments and EXP-083..089's scripts landed after them, and r2
-  recorded `3,213` passing with this citation as its only failure. r3, cited here until EXP-089's
-  write-up moved this line, is invalidated by EXP-087..089's scripts rather than by a failure;
-  EXP-090's script then invalidated r3 as well, and its first attempt at `f7b4f07`
-  (`runs/exp090-suite-r1-job.json`, `failed`) recorded `3,214` tests with this citation as its only
-  failure - the expected chicken-and-egg, since no receipt exists before its own run. r2 is the
-  re-run at the reporting head)
+  **Gate receipt:** `runs/exp095-suite-r1-job.json`. This line cited r2 (`runs/exp090-suite-r2-job.json`,
+  `passed` at `8164789`) until EXP-091..095 landed: those commits add instruments under `scripts/`, and
+  code invalidates a cited receipt, so r2 is historical now - invalidated by code rather than by any
+  failure of its own. Earlier receipts are historical for the same reason. The citation names the new
+  run's own receipt because no receipt exists before its own run: the checker accepts a citation of the
+  receipt being written by the run executing it for identity only, which is the chicken-and-egg this line
+  has named since EXP-090's first attempt at `f7b4f07` (`runs/exp090-suite-r1-job.json`, `failed`) failed
+  on exactly that)
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
@@ -7080,3 +7080,33 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   receipt. The first attempt at `f7b4f07` recorded the same `3,214` tests with the stale citation as its
   only failure (`runs/exp090-suite-r1-job.json`, `failed`) - the chicken-and-egg the citation line names,
   not a code defect.
+**Checkpoint 2026-11-28 (tenth) - the pooled joint frame map is refused, and the bound was not the fault.**
+
+- **What ran.** EXP-095 (the frame regression carried to a decided result; `runs/exp095-score-r1.json`
+  `passed`, exit `0`, `327.0` s, `1.28` GiB peak job commit, `git_dirty: false` at `f9fd61e`; report
+  `runs/exp095/report-r1.json`, committed as
+  [exp095-frame-regression-r1.json](exp095-frame-regression-r1.json)): verdict **`joint-refused`**,
+  control reproduced exactly (`34` stage, `301` granted, `446` boards), joint `0` of `446` at
+  `16.458035` cells of mean displacement and `0.229518` per-cell error against the stage's `34`,
+  `1.954009` and `0.126491` ([EXP095_FRAME_REGRESSION.md](EXP095_FRAME_REGRESSION.md)).
+- **The confound is closed.** EXP-092 refused the same map while its bound excluded `541` of `1,535` fit
+  targets; EXP-095 widened only that bound (`X` in `[0, 3]`, `+/- 30` cells) and outside-clip targets fell
+  to `95` of `1,535` and `17` of `446`, with the census `2.9x` worse (`5.598` -> `16.458`) rather than
+  better. The `251` near boards - `0` outside the bound, stage `34` - still read `0`, so the refusal no
+  longer rests on the clip.
+- **The mode.** A wrong basis, not a runaway origin: the third `10 (X - I)` entry has median `10.9188`
+  and exceeds `1` on `82.7%` of boards, the origin drifts to a median `11.9622` cells, and displacement
+  correlates `0.85`-`0.89` with those magnitudes; the training-mix slice is worse than the prior too
+  (`3.920169` against `3.733781`). The map's own population improved `0.37` of a cell in `3,000` steps.
+- **What is closed, and what is not.** A continuous pooled joint map from the raster is refused; joint
+  estimation as such is not - EXP-090's `301` ceiling and `0.64%` pitch arithmetic stand, and EXP-013's
+  and EXP-039's refusals of candidate re-ranking and self-consistency selection are untouched. A frame
+  card that survives must make the grid decision discrete or supervise the basis differently; another
+  clip, seed or step count on this map is closed.
+- **Attempts retained, not counted.** EXP-093 (`wall_timeout`, `5,400.004` s, exit `124`) and EXP-094's
+  two fit attempts (`memory_pressure` at `188.142` s from ambient commit; `wall_timeout` at step `2,130`
+  of `3,000`), recorded in V-315. EXP-095's execution shape - three bounded stages, population reused,
+  fit in five `600`-step chunks whose equivalence was measured to six decimals - is recorded in its card
+  and in the narrative's section 5.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling. Nothing in this pass speaks to either.

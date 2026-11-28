@@ -163,7 +163,12 @@ then decomposed the frame on the same `446` boards (`coupled`, control exact to 
 the stage basis reads `98` of `446` (`0.2397` of the `267`-board gap) and truth basis with the stage origin
 `88` (`0.2022`), so the next frame card must estimate both per board and decide a grid, and `0.064` cells
 is arithmetically a `~0.64%` pitch requirement rather than a translation target
-([EXP090_FRAME_DECOMPOSITION.md](EXP090_FRAME_DECOMPOSITION.md)).
+([EXP090_FRAME_DECOMPOSITION.md](EXP090_FRAME_DECOMPOSITION.md)). EXP-095 then built that joint estimate as
+one feed-forward affine map and refused it (`joint-refused`, control exact, `0` of `446` at `16.458035`
+cells against the stage's `34`/`1.954009`, with `95` of `1,535` fit targets outside a bound that had
+excluded `541` in EXP-092), so the frame is open with no admitted mechanism: the map's continuous form is
+spent and a discrete grid decision is what remains
+([EXP095_FRAME_REGRESSION.md](EXP095_FRAME_REGRESSION.md)).
 
 ## 3. The deciding measurement, and what it says
 

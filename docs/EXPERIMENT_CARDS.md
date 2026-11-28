@@ -7667,3 +7667,25 @@ unchanged. What changes is that the `3,000`-step schedule may be executed in chu
   of a cell, and the near-board failure (where the old bound never bound: `0` of `251` outside) is not
   repaired by widening it. If `E >= 99`, the bound was the fault and the mechanism stands for a larger
   card.
+- **Result (`runs/exp095-score-r1.json` `passed`, exit `0`, report `runs/exp095/report-r1.json`): `joint-refused`,
+  `0` of `446`, and the widened bound is not the fault.** Control reproduced exactly (`34` stage, `301`
+  granted, `446` boards). Joint mean displacement `16.458035` against the stage's `1.954009`, per-cell
+  error `0.229518` against `0.126491`, `0` of `251` near and `0` of `195` far boards exact, worse than the
+  stage on `386` of `446` and beyond `10` cells on `298`. The fit's own population moved `4.154410` ->
+  `3.780314` cells (`0.37` of a cell, `9.0%`) while its loss fell `2.554864` -> `1.331555`, and the
+  training-mix diagnostic has the same shape (`4`/`3`/`139` of `192` exact; mean `3.733781` ->
+  `3.920169`, joint worse on `100` of `191`). **EXP-092's clip confound is closed:** `95` of `1,535` fit
+  targets and `17` of `446` census targets fall outside the widened `X` in `[0, 3]`, `+/- 30` bound against
+  `541` and `75` before, and census displacement got `2.9x` worse (`5.598` -> `16.458`) rather than better.
+  The decisive arm needs no bound at all: on the `251` boards within `0.25` cells, where `0` targets fall
+  outside and the stage reads `34`, the map read `0`. The mode is a wrong basis, not a runaway origin:
+  the third `10 (X - I)` entry has median `10.9188` and exceeds `1` on `82.7%` of boards, and displacement
+  correlates `0.85`-`0.89` with the predicted basis and origin magnitudes. Execution at clean head
+  `f9fd61e`: population reused (`1,215.444` s, `512` groups, `resumed: false`), fit `2,916.589` s in five
+  `600`-step chunks (`889.093`, `498.087`, `521.055`, `507.581`, `500.773` s), score `324.037` s,
+  `4,456.07` s total, `1.28` GiB peak job commit. One recording defect: the report's `card` header reads
+  `EXP-094` because the instrument was written for that card, while `card_commit` (`f9fd61e`) and
+  `replaces` name this one. Narrative
+  `docs/EXP095_FRAME_REGRESSION.md`, committed copy `docs/exp095-frame-regression-r1.json`. What this
+  refuses is the continuous pooled joint map; a frame card that survives must decide a grid discretely or
+  supervise the basis differently.

@@ -1706,3 +1706,38 @@ granted read, `301` of `446`, and its hardest population is the `145` readable f
 unchanged.** The granted frame is label-derived and no product frame is admissible; constrained decoding
 remains the lever behind the frame, now at `2.6x`-`3.1x` the support requirement; the `166` captures remain
 the owner's.
+## Addendum forty-one (2026-11-28) - the joint estimate is built, and the clip was never the fault
+
+EXP-090 admitted one joint per-board frame estimate that can change grid, with the granted read as its
+ceiling, and named the `145` readable far boards as its hardest population. EXP-092 - EXP-095 built that
+estimate as the cheapest thing that could be one: a single feed-forward affine regression from the
+`192 x 192` canvas and the stage's lattice to the truth frame, `~53k` parameters, no candidate set, no
+score, no selection. It read **`0` of `446`** exact boards at **`16.458035`** cells of mean displacement,
+against the stage's `34` and `1.954009` and the granted lattice's `301` and `0.000000`, worse than the
+stage on `386` boards and beyond `10` cells on `298`.
+
+The three attempts matter to the reading rather than to the number. EXP-092 was confounded: its safety
+bound excluded `541` of `1,535` fit targets, so its loss trained against unreachable answers (V-314).
+EXP-093 and EXP-094 spent their ceilings without producing weights (V-315). EXP-095 widened that one
+bound - `X` in `[0, 3]`, shift `+/- 30` cells - and ran the same schedule to completion in checkpointed
+chunks whose equivalence was measured, not argued. Outside-clip targets fell to `95` of `1,535` in the
+fit and `17` of `446` in the census, and the census went `2.9x` worse: `5.597819` -> `16.458035` cells.
+Widening the answer space moved the compromise, so the old bound cannot be the explanation.
+
+The explanation is in the predicted frames. The third `10 (X - I)` entry has median `10.9188` and exceeds
+`1` on `82.7%` of boards - a predicted pitch near twice the stage's in one direction - while the other two
+basis entries stay near zero and the in-plane origin drifts to a median of `11.9622` cells inside a
+`+/- 30` shift. Displacement correlates `0.85`-`0.89` with those magnitudes, and the training-mix slice,
+drawn from the groups the fit saw, is worse than the prior too (`3.920169` against `3.733781`). A globally
+pooled continuous map explains loss by moving and scaling, and there is nothing in this architecture that
+makes the grid a discrete decision - which is exactly what EXP-090's far regime needs.
+
+**What this refuses.** The continuous pooled joint map at this resolution and budget: `~0.37` cells of
+improvement on its own population in `3,000` steps, and a frame `8.4x` worse than the prior it was given
+on held-out clients. **What this does not refuse.** Joint estimation as such - EXP-090's ceiling of `301`
+and its `0.64%` pitch arithmetic stand - nor EXP-013's and EXP-039's refusals of candidate re-ranking and
+self-consistency selection, which this card neither used nor needed. A frame card that survives must make
+the grid decision discrete or supervise the basis with a different objective; a re-run of this map with
+another clip or seed is closed. **What is unchanged.** The read is `356`-`380` of `446`, `d_95` is
+`0.064` cells, the certified granted-frame read is `0` of `2,986` cells, no product frame is admissible,
+and the `166` captures (`0/166` admissible) and the product-frame ruling remain the owner's.
