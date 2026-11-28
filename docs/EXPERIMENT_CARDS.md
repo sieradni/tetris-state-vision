@@ -8219,3 +8219,103 @@ margin. This card implements exactly that and nothing else.
   the scored run and was proven separately at `400` pairs, max |difference| `0.0`, in
   `runs/exp100-check-r3-job.json` (`passed`, `git_dirty: false`); no scored number depends on it. The declared prediction (`content-refused`, `E <= 69`) held. Narrative
   `docs/EXP100_PRIOR_CONTENT.md`, committed copy `docs/exp100-prior-content-r1.json`.
+## EXP-101 - evidence the candidate's own output does not contain: the predicted row against the observed pixels at that candidate's own cells
+
+Status: **pre-registered before any EXP-101 receipt that scores a board exists.** EXP-100 closed the second
+of the two content forms the record had named and said what the next one has to be: a decision that adds
+evidence the candidate's own output does not contain. This card implements the one form the record leaves
+open - for each candidate lattice, measure the board's own pixels **at that candidate's own cells** and ask
+whether the read's predicted row sits where those pixels show occupancy - and nothing else.
+
+### Why this is not a rerun or a variant of EXP-096, EXP-097, EXP-098, EXP-099 or EXP-100
+
+- **No `|logit|` term, anywhere.** The reader's logits are used once, through their sign at `0`, to say which
+  of the board's known cells the candidate predicts occupied. No margin, no confidence, no threshold on
+  magnitude enters the statistic. EXP-097 (`55` of `446`), EXP-098 (`55`, ceiling `69`) and EXP-099 (`3`) all
+  ranked by that magnitude and are the family this card does not touch.
+- **The predicted row is never compared with another prediction.** EXP-100 ranked a candidate's predicted
+  occupancy against a training-split *prior* - a second frequency vector, not this board's evidence - and read
+  `0` of `446` at `24.333734` cells because the mean-absolute optimum against a frequency is its bare
+  `0.5`-binarisation (fill `0.069821` against the boards' `0.207960`). This card compares the prediction with
+  **observed input pixels of the board being decided**, sampled at the candidate's own cells, so its reward
+  cannot be satisfied by emptiness: an empty prediction leaves nothing on ink and scores zero separation.
+- **It is not EXP-039's refused self-consistency.** EXP-039 refused a per-board constraint in which one
+  prediction of a board was checked against another prediction of the same board. Here there is one prediction
+  per candidate and one *observation*; the observation is the input image, not a model output, and no pair of
+  predictions is ever compared.
+- **It is not EXP-096's discrete grid frame.** That card trained a pixel classifier over the alphabet and
+  returned the stage's own exact set (`34` of `446`, identity on `420`). This card trains nothing, fits
+  nothing and has no parameters: the evidence is a declared deterministic per-cell statistic of the board's
+  grey levels in the cell's own frame, labelled an instrument, and the decision is an argmax over candidates.
+- **It is not EXP-013.** EXP-013 refused re-ranking by the read's own predicted response against a
+  target-like quantity; the quantity here is neither target-derived nor model-derived.
+- **It is not a margin arm at a new reach.** The reach is the same `1,536` rows EXP-099 and EXP-100 measured,
+  so the three signals are compared on one population, one alphabet and one reader.
+
+**Which committed records justify the mechanism.**
+
+- EXP-099's census: `283` of `446` boards have an exact candidate (`256` with two or more), `38` of the `195`
+  far boards carry one, and the nearest-row arm reads `195`. The information is in the set; what failed was
+  every ranking of it by output.
+- EXP-096's truth-chosen reading of `195` for this alphabet, which is what the bars below are built on.
+- EXP-094 and EXP-095 fix the population, the reader, the census protocol and the granted-lattice control that
+  this card reuses unchanged.
+- EXP-100's record states the open form in its own words: per-candidate consistency between the prediction and
+  the pixels at that candidate's own cells, the one content form EXP-039 does not cover.
+
+- Question: with the reach EXP-099 measured and the two output-ranked signals refused, does a decision that
+  adds evidence the candidate's output does not contain - the board's own pixels at the candidate's own cells -
+  choose exact lattices on more boards than the `34`-board stage, by the declared margin?
+- Population: EXP-083/085/090/096/097/098/099/100's `446`-board development census (first `200` development
+  groups, three views, `CHANNEL_SEED`, `SPACE`, full known mask) and the `191`-board training-mix slice (last
+  `64` training groups, same construction). Reader refit from `runs/exp094/cache/read.npz`. Candidates: all
+  `1,536` rows of `runs/exp096/cache/alphabet.npz` (`classes_1535`, row `0` the identity). No prior, no fit: the
+  only fixed quantity is the sampling grid declared below, and it is not fitted to any label.
+- Admission: numeric, checked before the census is spent.
+  1. The stage arm must read `34` and the granted arm `301` of `446` boards, else `control-diverges` and void.
+  2. The vectorised `class_displacements` must agree with EXP-094's scalar `displacement` on at least `400`
+     sampled pairs (`50` boards x `8` rows) with `max |difference| < 1e-9`, proven inside this receipt.
+  3. The cached read-out must equal the committed `channel.apply_mlp` on the first scored board's `200`
+     logits with `max |difference| < 1e-5`, proven inside this receipt.
+  4. **The sampling itself is checked:** for the first scored board, recomputing the per-cell evidence with the
+     lattice's origin shifted by exactly one `u` must reproduce the original values on at least `90%` of the
+     non-border cells with median absolute difference `< 1e-9`. A sampler that mis-indexes would pass a naive
+     determinism check and fail this one.
+  5. The measured set ceiling must be `>= 195`, EXP-096's truth-chosen reading for this alphabet.
+  Any failure stops the run before a board is scored.
+- Statistic, declared exactly: for a candidate lattice `L` and the board's raster, sample the grey level at a
+  `3 x 3` grid inside each cell (`a, b` in `0.2 .. 0.8`, nearest pixel), average it per cell, take
+  `evidence(c) = |grey(c) - median(grey)| / (MAD(grey) + 1e-9)` over all `200` cells - a board-relative,
+  theme-agnostic measure of how unlike the board's typical cell each cell looks - and score
+  `agreement(L) = mean(evidence over predicted-occupied known cells) - mean(evidence over predicted-empty
+  known cells)`. The decision is the largest `agreement`; ties go to the lower candidate index, identity first.
+  Both terms are observations and predictions of the *same* candidate at the *same* cells, so no candidate is
+  compared with another.
+- Kill: with `E` the chosen arm's exact boards, `N` its near exact boards (stage displacement `<= 0.25` cells,
+  `251` boards) and `F` its far ones (`195` boards):
+  - **`control-diverges`** unless the stage arm reads `34` and the granted arm `301` of `446` boards;
+  - **`pixel-oracle`** iff `E >= 155` and `N >= 34` and `F >= 10`, where `155 = 34 + ceil(0.75 * 161)`;
+  - **`pixel-carries`** iff `E >= 115` and `N >= 34` and `F >= 10`, where `115 = 34 + ceil(0.5 * 161)` and
+    `161 = 195 - 34` is the headroom EXP-096's committed truth-chosen reading implies;
+  - **`pixel-partial`** iff `E >= 70` - strictly above EXP-098's measured `69`-board ceiling - and the carry
+    conditions do not all hold;
+  - **`pixel-refused`** otherwise. The vocabulary is `pixel-*`, distinct from `margin-*` and `content-*`.
+- Cheapest instrument: the three-board smoke run through `scripts/run_bounded.py`
+  (`runs/exp101-smoke-job.json`), ~`110` s at the same reach; a path check, never evidence.
+- Cost: no fit and no weights. One read of each of the `1,536` rows on `446` census and `191` training-mix
+  boards - `978,816` reads - plus the per-cell sampling, priced by this card's own probe
+  (`runs/exp101-probe-job.json`: `2.6537` ms of features, `0.3041` ms of read-out and `0.1867` ms of cell
+  evidence per candidate, `3.1446` ms in total, `3,076.7` s for the reads, `3,326.7` s including the `70` s
+  reader refit and `~180` s of population construction). Declared ceiling
+  `--memory-mib 3072 --wall-seconds 5400 --work-items 446`, one thread, CPU. If the run exceeds the wall the
+  receipt is recorded as failed and the step re-enters only with a cheaper declared instrument, never by
+  extending the ceiling in place.
+- Disk: one report JSON with per-board summaries (no per-candidate arrays) and no weights, at most `4 MiB`
+  declared, inside the headroom [SPACE_PLAN.md](SPACE_PLAN.md) records.
+- Predicted outcome, declared before the run: **`pixel-partial`, `70 <= E <= 114`.** The evidence is measured
+  at the candidate's own cells, so a lattice displaced by a cell or more puts its predicted occupied cells on
+  the board's empty background and loses the separation the right lattice keeps - which is why this signal can
+  move the stage where a prior and a margin could not. It should not reach the carry bar: the prediction is
+  thresholded, so a candidate whose occupied set is small and lands on the inkiest cells can still score well,
+  and at `1,536` near-duplicate rows many candidates share that property. A miss either way is recorded as one.
+- Replaces: nothing. EXP-096 to EXP-100 are cited, not re-run or edited.
