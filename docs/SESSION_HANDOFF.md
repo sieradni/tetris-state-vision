@@ -135,13 +135,13 @@ programme.
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
-Recommended sequence: **B** (constrained decoding, the only lever whose predicted effect is not bounded away
-from the gate), then C. The decision-signal family is measured at both reaches now - eight candidates
-(EXP-097, `55`) and every one of the alphabet's `64` rows (EXP-098, `55`, measured ceiling
-`69`, `1` far board reachable) - so no further ranking arm over this alphabet
-is admitted. The frame's continuous form (EXP-095), its pixel-classifier form (EXP-096) and its decision
-signal (EXP-097, EXP-098) are refused at this reach, and `195` of `446` at the `1,536`-row alphabet is the
-territory a wider-alphabet card would have to enter.
+Recommended sequence: **B** (constrained decoding, the only lever whose predicted effect is not bounded
+away from the gate), then C. The `|logit|`-magnitude decision is measured at all three reaches - eight rows
+(EXP-097, `55`), the `64` medoids (EXP-098, `55`, ceiling `69`) and every training lattice (EXP-099,
+`3`, ceiling `283`, nearest row `195`) - and it collapses as coverage grows
+(`0.969` of choices more than `2` cells off), so that family is closed and the read side is the
+gate. A future frame card needs a signal that normalises for what the read predicts, scored against
+`283`.
 
 ## 6. Invariants a new session must not break
 
