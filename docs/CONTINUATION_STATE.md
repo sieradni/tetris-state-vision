@@ -154,8 +154,10 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp097-suite-r2-job.json` (`passed`, exit `0`, `3,214` tests `OK` in `321.325` s
-  test clock and `326.152` s job, `0.86` GiB peak job commit, `git_dirty: false` at head `3cf3313`).
+  **Gate receipt:** `runs/exp098-suite-r1-job.json` (the full suite at head `163c24d`, the EXP-098 record).
+  `runs/exp097-suite-r2-job.json` was the gate at the EXP-097 record; EXP-098's instrument is code that
+  landed after it, so it is historical now - `test_plan_contract` fails a cited receipt once code has moved
+  past it, which is what happened when this record was written.
   The first attempt, r1, failed in `0.372` s with `ImportError: Start directory is not importable: 'tests'`
   because the runner was given `unittest discover -s tests -t .`; the discovered suite needs `-s tests` with
   no top-level override, so r1 is retained as a failed attempt and carries no numbers.
