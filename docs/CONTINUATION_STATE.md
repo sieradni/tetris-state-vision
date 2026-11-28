@@ -7170,6 +7170,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   while staying `43` below EXP-090's origin arm (`98`), and failing the far condition (`0` of `10`);
   the mean margin over exact candidates is `11.498178` against `8.749408` over wrong ones,
   and `30` boards were converted onto an exact non-identity candidate.
+- **The pre-registered prediction missed.** The card declared `margin-refused` at `E <= 40`; the arm read
+  `55`, `15` boards above the prediction, and its own far condition is what returns `margin-partial`.
 - **The set is the bound, not the statistic.** `69` of `446` boards
   have an exact candidate among the eight, the truth-nearest choice reads
   `67`, and only `1` of the `195` far

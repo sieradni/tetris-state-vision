@@ -1791,7 +1791,8 @@ reader's own confidence - by reading eight declared candidates per census board 
 seven classes the training split assigns most boards to) and emitting the frame whose mean `|logit|` is
 largest.
 
-It is **`margin-partial`**, and the result is more informative than a flat refusal. The confidence arm read
+It is **`margin-partial`**, and the result is more informative than a flat refusal - the card predicted
+`margin-refused` at `E <= 40`, so the measurement beats the pre-registration by `15` boards. The confidence arm read
 `55` of `446` exact boards at `1.977482` cells against the stage's
 `34` and `1.954009` - a `+21`-board
 move that clears the pre-registered `20`-board margin while staying `43` boards below EXP-090's origin arm (`98`) and `33` below its basis arm (`88`) on the same census. The gain is entirely near:
