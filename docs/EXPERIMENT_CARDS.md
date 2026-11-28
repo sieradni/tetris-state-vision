@@ -7689,3 +7689,79 @@ unchanged. What changes is that the `3,000`-step schedule may be executed in chu
   `docs/EXP095_FRAME_REGRESSION.md`, committed copy `docs/exp095-frame-regression-r1.json`. What this
   refuses is the continuous pooled joint map; a frame card that survives must decide a grid discretely or
   supervise the basis differently.
+## EXP-096 - the discrete grid decision: a finite alphabet of frames, its ceiling, and a learned selector
+
+*Entered 2026-11-28 after EXP-095 refused the continuous pooled map (`joint-refused`, `0` of `446` at
+`16.458035` cells against the stage's `1.954009`) and named a discrete grid decision as the one remaining
+form of a per-board frame estimate. It replaces no card: EXP-095's card and result stand as recorded. The
+following is fixed before this card's head exists and before any census value of it.*
+
+- Question: can a per-board frame be decided as one of a finite set of declared lattices - the discrete
+  form EXP-095 left open - or is a finite alphabet arithmetically unable to carry a `0.064`-cell
+  requirement?
+- Population: EXP-094/095's cached fit population, unchanged (`runs/exp094/cache/population.npz`,
+  `1,535` boards with a stage prior built at `7783e55`, `95` targets outside the emitter's clip, cited by
+  `runs/exp094-pop-r1.json`); EXP-083/085/090's `446`-board development census; the `64`-group
+  training-mix slice (`192` boards). The score stage builds the census and the slice exactly as
+  EXP-092..095 did, and nothing else is rendered.
+- Admission: EXP-090's control, reproduced by the same declared `A158N` read refit identically - `34`
+  stage, `301` granted, `446` boards. Anything else is `control-diverges`.
+- Mechanism: a finite alphabet of frame transforms in EXP-095's own parameterisation - the truth origin
+  in stage cells and `10 (X - I)`, `X = S^-1 [u_t, v_t]`. Class `0` is the identity, so "the stage's grid
+  is already right" is always decidable. The remaining classes are k-medoids of the *training* target
+  distribution, clipped exactly as the emitter clips, at `K = 16, 64, 256, 1535`; `K = 1,535` is the
+  whole fit population and is the maximum alphabet this data scale offers. The emitted lattice of class
+  `k` on a board is `predicted(stage, class_k)` - the same construction, clipping and basis as the
+  continuous map, so both forms share an answer space and a metric. A classifier on EXP-095's trunk emits
+  `K_select = 64` logits and the selected class's lattice is the frame. Alphabet, `K_select`, seed and
+  budget are fixed by the training split alone.
+- *What the alphabet can and cannot do, stated before the run.* On the training split, at `180` sampled
+  boards, the identity class displaces `4.0706` cells on average; the oracle (truth-chosen) class
+  displaces `2.0051` at `K=16`, `1.0122` at `64`, `0.4888` at `256` and `0.2863` at `1535`, and the share
+  inside `0.25` cells is `0.300`, `0.400`, `0.744` and `0.933`. The alphabet therefore has real resolution
+  on the population it was built from. Two things remain unknown before the run and are what it decides:
+  whether a *held-out* board lands near a *training* frame, and whether a classifier can pick the class.
+  This is prior arithmetic on the training split, and it cannot decide the verdict.
+- Information: the pixels plus the stage's lattice, as EXP-092..095. No new statistic, threshold, anchor
+  rule or read response enters the decision; the selection is supervised by the procedural truth lattice,
+  never by the read's output, which is what distinguishes this from EXP-013's candidate re-ranking and
+  EXP-039's per-board self-consistency selection.
+- Generalization: fitted on the training split only; scored on held-out development clients, with the
+  training-mix slice as a diagnostic that cannot decide the verdict.
+- Learning-path check: the selector's top-1 accuracy on its own training labels, against the largest-class
+  base rate, is reported before and after the schedule, so a selector that learns nothing is visible as
+  accuracy at the base rate rather than inferred from census exactness. The oracle ceilings are reported
+  beside it, so the selector is never confused with the alphabet's own bound.
+- Decision rule, pre-registered on exact boards, `S = 34` and `G = 301` fixed by the control:
+  - **`control-diverges`** unless the stage arm reads `34`, the granted arm `301`, and the census `446`;
+  - **`grid-carries`** iff the selector reads `E >= 168` (`0.50` of the `267`-board gap), `E_near >= 89`
+    (strictly above the origin arm's `88` on the `251` near boards) and `F >= 37` (`0.25` of the `145` far
+    boards exact at the truth);
+  - **`grid-partial`** iff `E >= 99` (strictly above both single-factor totals, `98` and `88`) and the
+    grant conditions do not all hold;
+  - **`grid-refused`** otherwise.
+  Reported beside the verdict: every arm's exact boards, per-cell error and mean displacement; the oracle
+  ceiling at each `K` in both exact boards and displacement; the selector's fit and census top-1 accuracy
+  against the base rate; every `K`'s nearest-class displacement on the census; the near/far split; and
+  every stage's clock.
+- Kill: the control reproduction, numeric (`34` and `301` of `446`, census `446`). No population, alphabet
+  size, `K_select`, resolution, seed, step count, batch, learning rate, weight decay or threshold may
+  change after the first number; if the fit cannot complete inside its chunks it is resumed from its
+  checkpoint at the same card commit and the reuse is recorded.
+- Cheapest instrument: one classifier fit at `64` classes on the cached population, and `7` reads per
+  census board (stage, granted, selector and four oracle arms); no new population, no re-render of the
+  fit boards.
+- Cost: alphabet under `10` s (k-medoids on `1,535 x 6` at four alphabet sizes); fit
+  `1,500` steps at the measured `0.83`-`1.53` s/step on this machine is `1,245`-`2,295` s, run as three
+  `500`-step chunks with a `--memory-mib 3072 --wall-seconds 1200 --work-items 500` ceiling each; score
+  `446` boards x `7` reads at the measured `0.17` s/read is `~530` s plus the declared census build
+  `~150` s, ceiling `--memory-mib 3072 --wall-seconds 2400 --work-items 446`. Disk: `<= 0.10` GiB - the
+  alphabet arrays under `1` MB, the fit state with Adam under `1` MB, the weights, and one JSON with
+  per-board rows.
+- Expected outcome, written before the run: **`grid-refused`**, `E <= 60`. The declared reason: EXP-095
+  measured that a pooled map cannot localise a grid, and this card changes the output alphabet rather than
+  the inference - a `64`-class selector can only ever emit `1/64` of the frame's possible positions, the
+  training split's own oracle at `K=64` still displaces `1.0122` cells, and a held-out board must land
+  near a *training* frame rather than its own. If `E >= 99`, the discrete form carries selection
+  information the continuous map lacked, the fault was the output alphabet, and the next frame card is a
+  finer alphabet at a declared resolution.
