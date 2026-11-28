@@ -8560,7 +8560,14 @@ that can only return supported boards can never read those two exactly. The void
   `0.003502`) is identical to the pass reported here.
 ## EXP-103 - the reader fitted on eight times the training population, with the exact decode in place
 
-Status: **pre-registered before any EXP-103 receipt exists.** EXP-102/EXP-102b closed the read's output rule:
+Status: **pre-registered before any EXP-103 receipt exists.** One correction was made before any scored
+board and is disclosed here rather than edited away: the fit population is **`1,535` boards / `307,000`
+cells**, not the `1,536` / `307,200` this card first wrote. The count is measured, not chosen - the first
+attempt (`runs/exp103-score-r1-job.json`, `failed`, retained, no board scored) built the fit cache and its
+admission refused `307,000` against the card's `307,200`; one of the `1,536` views has a granted lattice
+that leaves a cell unknown and is dropped, exactly as the committed EXP-083/094 fit builder drops such
+views. Every bar, the requirement, the ceiling and the prediction are unchanged: none of them depends on
+the fit count. EXP-102/EXP-102b closed the read's output rule:
 the granted-lattice read decoded under the support invariant reads `315` of the `444` reachable census boards
 at `0.003502` per-cell error, a `read-partial` carry worth `0.224` of the distance to the committed `0.000871`
 requirement. Their record prices exactly one next step - the other half of direction B, "a larger fit
@@ -8589,8 +8596,8 @@ Sizing arithmetic, all of it prior record plus the split count above:
 | | committed read (EXP-083/094 `runs/exp094/cache/read.npz`) | this card's fit |
 |---|---|---|
 | training groups | `64` (groups `0..63`) | **`512`** (groups `0..511`) |
-| boards (three views each) | `192` | **`1,536`** |
-| cells at the `200`-cell lattice | `38,400` | **`307,200`** |
+| boards (three views each) | `192` | **`1,535`** |
+| cells at the `200`-cell lattice | `38,400` | **`307,000`** |
 | evaluation boards | `446` census, `444` reachable | unchanged |
 | overlap with evaluation | none | none, asserted in the receipt |
 
@@ -8605,7 +8612,7 @@ which lie outside the fit's `0..511`, so the diagnostic is out-of-fit and, as al
   same `446`-board development census EXP-083 through EXP-102b used, of which `444` are reachable under the
   support invariant; diagnostics on the training split's last `64` groups (`192` boards).
 - Admission: numeric, checked before any census board is believed.
-  1. The fit population must be exactly `1,536` boards and `307,200` cells at the committed read's `158`
+  1. The fit population must be exactly `1,535` boards and `307,000` cells at the committed read's `158`
      feature width, with `max(fit group) < min(census group)`, else `control-diverges`.
   2. The stage control must reproduce on all `446` census boards: `34` exact, else `control-diverges`.
   3. The reachable population must be exactly `444` boards, the two unsupported truths named above, else
@@ -8635,13 +8642,13 @@ which lie outside the fit's `0..511`, so the diagnostic is out-of-fit and, as al
   it already proves the feature-width, separation and emitter paths.
 - Cost: one refit and one scored pass, no training of any trunk and no weights beyond the `64`-unit MLP.
   Measured by `runs/exp103-probe-job.json` (report `runs/exp103/cost-probe.json`) on `24` fit boards:
-  `0.1146` s/board for the feature path and `0.35` s/board for the fit, projecting `1,536` boards to
+  `0.1146` s/board for the feature path and `0.35` s/board for the fit, projecting `1,535` boards to
   `176` s of features and `538` s of fitting; with the `446`-board census construction and decode at the
   `268.627` s EXP-102 measured for the same census, the declared ceiling is
   `--memory-mib 3072 --wall-seconds 1500 --work-items 446`, one thread, CPU. If the run exceeds the wall the
   receipt is recorded as failed, the fit cache it wrote is reused, and the step re-enters at
   `--fit-groups 256` (`768` boards, `153,600` cells) with a new card that names this one.
-- Disk: the fit cache `runs/exp103/cache/fit-512.npz` at `307,200 x 158` float64 = `388 MiB`, at most `400`
+- Disk: the fit cache `runs/exp103/cache/fit-512.npz` at `307,000 x 158` float64 = `388 MiB`, at most `400`
   MiB declared, inside the headroom [SPACE_PLAN.md](SPACE_PLAN.md) records; one report JSON under `4` MiB and
   no snapshots.
 - Predicted outcome, declared before the run: **`read103-partial`, `321 <= E <= 340`**, with `e_c < 0.003502`.

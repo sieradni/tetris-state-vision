@@ -34,6 +34,8 @@ import exp047_exactness_price as price  # noqa: E402
 from exact_decode import decode_exact  # noqa: E402
 
 FIT_GROUPS = 512
+DECLARED_FIT_BOARDS = 1535
+DECLARED_FIT_CELLS = 307000
 VIEWS = (0, 1, 2)
 CENSUS_GROUPS = 200
 WARM_GROUPS = 64
@@ -145,7 +147,8 @@ def enlarged_fit(cache, groups, declared_boards, strict=True):
         say(f"fit population built: {fit_rich.shape} at {time.monotonic() - started:.1f} s")
     rows = len(fit_rich)
     if strict:
-        assert rows == declared_boards * channel.CELLS, (rows, declared_boards * channel.CELLS)
+        assert rows == DECLARED_FIT_CELLS and declared_boards == DECLARED_FIT_BOARDS, (
+            rows, declared_boards, DECLARED_FIT_CELLS, DECLARED_FIT_BOARDS)
     else:
         assert 0 < rows <= declared_boards * channel.CELLS, (rows, declared_boards)
     with np.load(POPULATION / "read.npz") as previous:
@@ -166,7 +169,8 @@ def enlarged_score(card_commit, output, fit_groups, census_groups, warm_groups):
     training = list(read._split_groups("training"))
     development = list(read._split_groups("development"))
     groups = training[:fit_groups]
-    declared_boards = len(groups) * len(VIEWS)
+    declared_boards = (DECLARED_FIT_BOARDS if fit_groups >= FIT_GROUPS
+                       else len(groups) * len(VIEWS))
     fit_rich, fit_labels = enlarged_fit(CACHE / f"fit-{fit_groups}.npz", groups, declared_boards,
                                         strict=fit_groups >= FIT_GROUPS)
     fit_ready = time.monotonic() - started
