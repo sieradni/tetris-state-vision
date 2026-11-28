@@ -6534,3 +6534,39 @@ card is not cited as the deciding evidence for the mechanism.
 
 The lesson to carry: a bound is only a safety bound if it is checked against the measured target range on
 the declared population, before the run. "Non-binding" is a claim about data, not a comment about code.
+
+## V-315 - a ceiling sized from a citation, and an instrument that could not say where it was
+
+**Symptom.** `EXP-093`'s one bounded run (`runs/exp093-job-r1.json`, head `87b9fde`, `git_dirty: false`)
+ended `wall_timeout`, exit `124`, elapsed `5,400.004` s, peak job commit `1,454,166,016` B (`1.39` GiB),
+and wrote no report - not the census, not the fit block, nothing. Its population, resolution,
+architecture, seed, step count and batch are `EXP-092`'s, whose run measured `3,355.088` s in its own
+report (`3,357.9` s in its receipt) on this machine at head `fc0dc42`.
+
+**Root cause.** Two defects, and the second is why the first cost a whole run instead of a fraction of
+one. (a) The card set its envelope from EXP-092's measured cost plus sixty percent, which is a citation of
+an earlier run rather than a measurement of this one. The work is single-threaded and the machine is a
+shared desktop, so the same tensors cost more than `1.6` times what they cost then; the ceiling bound and
+the work did not. (b) The instrument printed nothing between its start and its report, so the run died
+without recording whether the population build, the `3,000` steps or the scoring pass had consumed the
+time. An unattributable timeout leaves nothing to repair except the number, and the only recovery is
+another blind ceiling.
+
+**Detection class.** experiment-contract (an envelope that is cited, not measured at run time), joined to
+observability (a job that cannot report its own progress).
+
+**Instrument.** The receipt's `status: wall_timeout` and `elapsed_seconds` against the card's declared
+envelope, plus the absence of any progress line in `runs/exp093-run.log`.
+
+**Named green run.** `EXP-094`: the same computation in three bounded stages, with the population
+checkpointing every `64` groups and resuming from that checkpoint - verified at `cdbfc05` in
+`runs/exp094-smoke-c-job.json`, which printed `resuming population at group 3 of 3` and recorded
+`resumed: true` in `0.7` s - each stage printing a flushed clock, and each stage's ceiling set above twice
+its smoke-measured cost. `EXP-094`'s own run is not yet evidence of the mechanism.
+
+**Status.** OPEN. `EXP-092`'s report and `EXP-093`'s receipt are retained unmodified, and neither carries
+a value for the mechanism.
+
+The lesson to carry: an envelope is a measurement of this machine at this load, not a citation of an
+earlier run - and a job that cannot print where it is turns every too-small ceiling into a two-hour blind
+bet.
