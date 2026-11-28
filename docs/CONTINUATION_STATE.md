@@ -154,7 +154,8 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp099-suite-r1-job.json` (the full suite at head `0543fb5`, the EXP-099 record).
+  **Gate receipt:** `runs/exp099-suite-r1-job.json` (`passed`, exit `0`, `3,214` tests `OK` in `314.723` s
+  test clock and `319.103` s job, `0.85` GiB peak job commit, `git_dirty: false` at head `0b4518c`).
   `runs/exp098-suite-r1-job.json` was the gate at the EXP-098 record; EXP-099's probe, instrument and record
   are code that landed after it, so it is historical now, and `test_plan_contract` refuses a citation once
   code has moved past the receipt.
@@ -7239,5 +7240,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
 - **Cost, as declared.** The pricing probe (`runs/exp099-probe-job.json`) measured `2.828` ms of features
   plus `0.202` ms cached read-out per candidate and projected `2,964.6` s; the run used `3653.669` s
   against the declared `5,400` s, so no cheaper re-entry was needed.
+- **Gate.** Full suite `3,214` tests `OK` (`314.723` s test clock, `319.103` s job, `0.85` GiB peak)
+  at `0b4518c` with `git_dirty: false`, receipt `runs/exp099-suite-r1-job.json`; EXP-098's is
+  historical because this record's probe and instrument are code that landed after it.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
