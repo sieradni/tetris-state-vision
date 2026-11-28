@@ -8437,6 +8437,16 @@ exactly that and nothing else.
     `pixel-*`.
 - Cheapest instrument: the three-board smoke run through `scripts/run_bounded.py`
   (`runs/exp102-smoke-job.json`), ~`110` s; a path check, never evidence.
+
+- **Cost-control amendment, before any scored board exists.** The first launched pass
+  (`runs/exp102-score-r1-job.json`, retained, still marked `running` because it was killed rather than
+  finished) completed the whole `446`-board census decode in `110` s and then stalled in the training-mix
+  diagnostic slice: EXP-082's dynamic program's state count grows with board density, and it did not
+  finish `191` boards. Since the census is the deciding population and the slice is a diagnostic, the
+  cheaper declared instrument is the same census with a bounded diagnostic of `6` training groups
+  (`18` boards, `--warm-groups 6`, recorded in the report's `declared` block). No board was scored in the
+  aborted pass - it wrote no report - so this is a cost decision on a pass that produced no measurement,
+  and it is stated here rather than silently narrowed.
 - Cost: no fit and no weights. One refit of the pinned reader, the `446`- and `191`-board construction, two
   reads per board (granted and stage) and one decode plus one truth replay per census board, priced by this
   card's own probe (`runs/exp102-probe-job.json`: `3.83` ms read, `15.1` ms decode and `34.6` ms replay per

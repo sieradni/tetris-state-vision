@@ -296,9 +296,11 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, default=ROOT / "runs" / "exp102" / "report-r1.json")
     parser.add_argument("--card-commit", required=True)
     parser.add_argument("--smoke", action="store_true", help="a path check at tiny scale, not evidence")
+    parser.add_argument("--warm-groups", type=int, default=WARM_GROUPS,
+                        help="the bounded training-mix diagnostic; the DECLARED cost control")
     args = parser.parse_args(argv)
     require_bounded_job()
-    census_groups, warm_groups = CENSUS_GROUPS, WARM_GROUPS
+    census_groups, warm_groups = CENSUS_GROUPS, args.warm_groups
     if args.smoke:
         census_groups, warm_groups = SMOKE["census"], SMOKE["warm"]
     support_score(args.card_commit, args.output, census_groups, warm_groups)
