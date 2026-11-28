@@ -1998,8 +1998,8 @@ the output rule (EXP-102b, `+15` at `192` boards), the fit population (this pass
 candidate-ranking form (EXP-096 to EXP-101, none of which moved the stage). The read moves when its inputs or
 its output rule change.
 
-**What it leaves.** `-31` boards separate this read from the `367`-board oracle count, but the
-two halves of the exactness law disagree here: the board count clears the bar while the per-cell error
-(`0.000968`) stays above the committed `0.000871`. The remaining work is per-cell, and the priced lever
+**What it leaves.** The board count is `31` past the `367`-board oracle count, but the two halves of the
+exactness law disagree here: the count clears the bar while the per-cell error (`0.000968`) stays above the
+committed `0.000871`. The remaining work is per-cell, and the priced lever
 is the same one at `1,024` or `2,048` of the split's `6,912` groups. Behind that stand the two owner decisions -
 the `166` captures (`0/166` admissible) and the product-frame ruling - which nothing here touches.
