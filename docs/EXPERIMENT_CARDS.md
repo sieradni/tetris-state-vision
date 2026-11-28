@@ -8149,8 +8149,12 @@ margin. This card implements exactly that and nothing else.
   with EXP-094's scalar `displacement` on at least `400` sampled pairs with `max |difference| < 1e-9`, and the
   cached read-out must agree with the committed `channel.apply_mlp` on the first scored board's `100` logits
   with `max |difference| < 1e-5`, else the run stops before scoring. The prior must be a proper per-cell
-  frequency vector: `100` values, every one in `(0, 1)`, mean in `(0.10, 0.20)` - the cached `fit_labels`
-  mean is `0.146823`. The measured set ceiling must be `>= 195`, EXP-096's truth-chosen reading for this
+  frequency vector: `100` values, every one in `[0, 1)`, mean in `(0.10, 0.20)` - the cached `fit_labels`
+  mean is `0.146823` and the cells the training split never occupies keep a prior of exactly `0`.
+  **Pre-run correction, before any EXP-100 receipt that scores a board:** this clause first read `(0, 1)`,
+  and the three-board smoke's prior check returned a minimum of `0.0` - the top rows of a tetris stack are
+  never occupied - so the admitted range is corrected here rather than after a scored run. The smoke
+  scored no census board and its receipt is a path check. The measured set ceiling must be `>= 195`, EXP-096's truth-chosen reading for this
   alphabet.
 - Kill: with `E` the chosen arm's exact boards, `N` its near exact boards (stage displacement `<= 0.25`
   cells, `251` boards) and `F` its far ones (`195` boards):
