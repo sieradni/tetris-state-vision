@@ -154,10 +154,14 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp089-suite-r1-job.json` (earlier suite receipts are
+  **Gate receipt:** `runs/exp090-suite-r2-job.json` (earlier suite receipts are
   historical: EXP-082's full-parse instruments and EXP-083..089's scripts landed after them, and r2
   recorded `3,213` passing with this citation as its only failure. r3, cited here until EXP-089's
-  write-up moved this line, is invalidated by EXP-087..089's scripts rather than by a failure)
+  write-up moved this line, is invalidated by EXP-087..089's scripts rather than by a failure;
+  EXP-090's script then invalidated r3 as well, and its first attempt at `f7b4f07`
+  (`runs/exp090-suite-r1-job.json`, `failed`) recorded `3,214` tests with this citation as its only
+  failure - the expected chicken-and-egg, since no receipt exists before its own run. r2 is the
+  re-run at the reporting head)
 
 **Checkpoint 2026-11-27 - the local-evidence read path is refused: the head's input is not the wall, and the granted lattice falls with it.**
 
@@ -7042,7 +7046,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   (quoted `2.28x` before this pass), deciding `1.53x`; the `95%` gate is `15.2` points away at the worst
   seed. Constrained decoding remains the card after the frame.
 - **Full suite at this head.** `3,214` tests `OK` (`582.297` s test clock, `589.3` s job, exit `0`,
-  `git_dirty: false`) at `b819978`; `runs/exp089-suite-r1-job.json` is the live gate receipt, which
+  `git_dirty: false`) at `b819978`; `runs/exp089-suite-r1-job.json` was the live gate receipt until EXP-090's script moved the citation,
+  which
   EXP-087..089's scripts moved off r3.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling.
