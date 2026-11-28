@@ -7878,4 +7878,5 @@ tests the one family the records leave open, and it fixes its bars before any nu
   `329.428` s total, `1.24` GiB peak job commit, no fit and no weights. Narrative
   `docs/EXP097_MARGIN_SELECT.md`, committed copy `docs/exp097-margin-select-r1.json`. Confidence is the first
   signal to improve on the stage's frames, and the priced next step is the same statistic over the full
-  `64`-class alphabet.
+  `64`-class alphabet. The card's declared prediction (`margin-refused`, `E <= 40`) missed by `15` boards:
+  the signal is stronger than pre-registered, and its own far condition is what returns `margin-partial`.
