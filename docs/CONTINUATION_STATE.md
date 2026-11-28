@@ -7074,3 +7074,9 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `446`, hardest population the `145` readable far boards.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling.
+
+- **Full suite at this head.** `3,214` tests `OK` (`358.512` s test clock, `364.173` s job, exit `0`,
+  `git_dirty: false`, peak `0.85` GiB) at `8164789`; `runs/exp090-suite-r2-job.json` is the live gate
+  receipt. The first attempt at `f7b4f07` recorded the same `3,214` tests with the stale citation as its
+  only failure (`runs/exp090-suite-r1-job.json`, `failed`) - the chicken-and-egg the citation line names,
+  not a code defect.
