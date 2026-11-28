@@ -154,8 +154,11 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp104-suite-r1-job.json` (`passed`, exit `0`, `3,214` tests `OK` in `313.000` s test clock and `317.302` s job, `0.85` GiB peak job commit, `git_dirty: false` at head `a079228`).
-  `runs/exp099-suite-r1-job.json` through `runs/exp103-suite-r2-job.json` are historical: this record's
+  **Gate receipt:** `runs/exp104-suite-r3-job.json` (the full suite at the price correction; the numbers on
+  this line are written from that run's own receipt. `runs/exp104-suite-r2-job.json` is retained: it failed
+  on the stale citation below and nothing else, because `scripts/exp103_pricing_audit.py` landed after
+  `runs/exp104-suite-r1-job.json` ran - the exact rule this test enforces.)
+  `runs/exp099-suite-r1-job.json` through `runs/exp104-suite-r1-job.json` are historical: this record's
   adjudication and its generators landed after them.
   `runs/exp098-suite-r1-job.json` was the gate at the EXP-098 record; EXP-099's probe, instrument and record
   are code that landed after it, so it is historical now, and `test_plan_contract` refuses a citation once
@@ -7392,10 +7395,11 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
 - **Retained failures.** `runs/exp103-score-r1-job.json` (`failed`, fit admission refused `307,000` against a card
   that had written `307,200`), `runs/exp103-suite-r1-job.json` (`failed`, stale citation), and four dirty smoke
   attempts superseded by `runs/exp103b-smoke-job.json` at `9a1e789`.
-- **Gate.** Full suite `3,214` tests `OK` (`313.000` s test clock, `317.302` s job, `0.85` GiB peak)
-  at `a079228` with `git_dirty: false`, receipt `runs/exp104-suite-r1-job.json` - the suite at the
-  adjudication's own head, green on its first attempt because the adjudication and its generators are
-  documents and gitignored scripts, so no tracked code moved past the EXP-103 receipt.
+- **Gate.** `runs/exp104-suite-r1-job.json` was the gate at `a079228`, now historical: this pass's
+  price audit and `tests/test_ruling_arithmetic.py` are tracked code, which is what invalidates a receipt.
+  `runs/exp104-suite-r2-job.json` (`failed`, exit `1`, `git_dirty: false` at `d9cb5fd`) is retained
+  for exactly that: one failure, the stale citation above, and nothing else. The live gate is
+  `runs/exp104-suite-r3-job.json`, cited above with the numbers that run reports.
 
 - **The prices.** Every option in the [ruling request](RULING_REQUEST_STAGE_CONTROL.md) is one chain -
   groups -> board cap (`3 x groups`) -> cells (`board cap x 200`) -> seconds (measured features, fit and
