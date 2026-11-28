@@ -157,7 +157,11 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   **Gate receipt:** `runs/exp104-suite-r5-job.json` (`passed`, exit `0`, `3,219` tests `OK` in
   `318.164` s test clock and `322.374` s job, `0.83` GiB peak job commit, `git_dirty: false` at
   head `a6681ca`). That head carries every sentence of this record's prices and the citation text below, so
-  the run read the shipped prose; this commit moves the citation onto that run and changes nothing else.
+  the run read the shipped prose.
+  **The head carrying this citation was itself run.** `runs/exp104-suite-r6-job.json` (`passed`, exit `0`,
+  `3,219` tests `OK` in `316.693` s test clock and `321.638` s job, `0.85` GiB peak job commit,
+  `git_dirty: false` at head `80ff7f7`) executed on exactly this citation text; this commit adds only the
+  sentence that records it.
   `runs/exp104-suite-r4-job.json` (`passed`, `0`, `314.325` s test clock, `git_dirty: false` at `609cd45`)
   is retained as the run on the price text alone, `runs/exp104-suite-r3-job.json` is historical (it ran at
   `887203c`, before the gate numbers were written), and `runs/exp104-suite-r2-job.json` is retained: it
