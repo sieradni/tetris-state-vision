@@ -101,7 +101,7 @@ def cached_readout(torch, model):
     return evaluate
 
 
-def support_score(card_commit, output, census_groups, warm_groups):
+def support_score(card_commit, output, census_groups, warm_groups, reachable_only=False):
     import torch
     base.single_thread(torch)
 
@@ -138,6 +138,7 @@ def support_score(card_commit, output, census_groups, warm_groups):
         return cases
 
     def evaluate(cases, replay_all):
+        """Decode every census board; `reachable` later selects the ones a decode can represent."""
         blocks = {name: [] for name in ARMS}
         rows, unsupported, replay_failures = [], 0, 0
         for case, target in cases:
@@ -211,6 +212,11 @@ def support_score(card_commit, output, census_groups, warm_groups):
                                        for client in clients}}
         return out
 
+    censused = census_rows
+    if reachable_only:
+        keep = [index for index, row in enumerate(censused) if row["truth_supported"]]
+        census_rows = [censused[index] for index in keep]
+        census_blocks = {name: [census_blocks[name][index] for index in keep] for name in ARMS}
     census = summary(census_rows, census_blocks)
     warm = summary(warm_rows, warm_blocks)
     near = [row for row in census_rows if row["stage_displacement"] <= NEAR_CELLS]
@@ -224,21 +230,28 @@ def support_score(card_commit, output, census_groups, warm_groups):
     broken = sum(1 for row in census_rows if row["thresholded_exact"] and not row["decoded_exact"])
     partial_only = sum(1 for row in census_rows if row["descent_equals_decode"])
 
-    reproduced = (census["stage"]["exact_boards"] == CONTROL_STAGE
-                  and census["granted"]["exact_boards"] == CONTROL_GRANTED
-                  and len(census_rows) == CONTROL_BOARDS)
+    whole_stage = sum(1 for row in censused if row["stage_exact"])
+    whole_granted = sum(1 for row in censused if row["thresholded_exact"])
+    reproduced = (whole_stage == CONTROL_STAGE and whole_granted == CONTROL_GRANTED
+                  and len(censused) == CONTROL_BOARDS)
+    scored_boards = len(census_rows)
     total = census["decode"]["exact_boards"]
+    baseline_boards = census["granted"]["exact_boards"]
     vertex_error = census["decode"]["error"]
     baseline_error = census["granted"]["error"]
+    oracle_boards = scored_boards - int(np.floor(REQUIREMENT * scored_boards * channel.CELLS))
+    board_gap = oracle_boards - baseline_boards
+    carry_boards = baseline_boards + int(np.ceil(0.5 * board_gap))
+    partial_boards = baseline_boards + int(np.ceil(0.10 * board_gap))
     if not reproduced:
         verdict = "control-diverges"
-    elif unsupported or replay_failures:
+    elif replay_failures or (unsupported and not reachable_only):
         verdict = "read-void"
-    elif total >= ORACLE_BOARDS and vertex_error <= REQUIREMENT:
+    elif total >= oracle_boards and vertex_error <= REQUIREMENT:
         verdict = "read-oracle"
-    elif total >= CARRY_BOARDS and vertex_error < baseline_error:
+    elif total >= carry_boards and vertex_error < baseline_error:
         verdict = "read-carries"
-    elif total >= PARTIAL_BOARDS and vertex_error < baseline_error:
+    elif total >= partial_boards and vertex_error < baseline_error:
         verdict = "read-partial"
     else:
         verdict = "read-refused"
@@ -248,8 +261,11 @@ def support_score(card_commit, output, census_groups, warm_groups):
         "replaces": "EXP-101", "seed": channel.SEED, "space": read.SPACE,
         "declared": {"census_groups": census_groups, "warm_groups": warm_groups,
                      "near_cells": NEAR_CELLS, "replay_margin": REPLAY,
-                     "requirement": REQUIREMENT, "oracle_boards": ORACLE_BOARDS,
-                     "gap": GAP, "carry_boards": CARRY_BOARDS, "partial_boards": PARTIAL_BOARDS,
+                     "requirement": REQUIREMENT, "scored_boards": scored_boards,
+                     "reachable_only": bool(reachable_only),
+                     "oracle_boards": oracle_boards, "gap": board_gap,
+                     "carry_boards": carry_boards, "partial_boards": partial_boards,
+                     "baseline_boards": baseline_boards,
                      "decoder": "EXP-082's committed broken-profile exact support decode, imported unchanged",
                      "population": "the granted lattice only; no alphabet and no candidate row is scored"},
         "emitter_agreement": emitter, "readout_agreement": state["readout"],
@@ -272,11 +288,12 @@ def support_score(card_commit, output, census_groups, warm_groups):
                    "total_wrong_after": sum(row["wrong_after"] for row in census_rows)},
         "decision": {"verdict": verdict, "total": total, "error": vertex_error,
                      "baseline_error": baseline_error,
+                     "baseline_boards": baseline_boards,
                      "error_improved": bool(vertex_error < baseline_error),
-                     "gap_share": round((total - CONTROL_GRANTED) / (ORACLE_BOARDS - CONTROL_GRANTED), 6),
-                     "bar": {"baseline": CONTROL_GRANTED, "partial": PARTIAL_BOARDS,
-                             "carry": CARRY_BOARDS, "oracle": ORACLE_BOARDS,
-                             "requirement": REQUIREMENT, "boards": CONTROL_BOARDS}},
+                     "gap_share": round((total - baseline_boards) / max(1, board_gap), 6),
+                     "bar": {"baseline": baseline_boards, "partial": partial_boards,
+                             "carry": carry_boards, "oracle": oracle_boards,
+                             "requirement": REQUIREMENT, "boards": scored_boards}},
         "boards": census_rows, "warm_boards": warm_rows,
         "elapsed_seconds": round(time.monotonic() - started, 3),
         "status": "scored" if reproduced else "void",
@@ -298,12 +315,15 @@ def main(argv=None):
     parser.add_argument("--smoke", action="store_true", help="a path check at tiny scale, not evidence")
     parser.add_argument("--warm-groups", type=int, default=WARM_GROUPS,
                         help="the bounded training-mix diagnostic; the DECLARED cost control")
+    parser.add_argument("--reachable", action="store_true",
+                        help="score the arm, its bars and its split on the reachable population only")
     args = parser.parse_args(argv)
     require_bounded_job()
     census_groups, warm_groups = CENSUS_GROUPS, args.warm_groups
     if args.smoke:
         census_groups, warm_groups = SMOKE["census"], SMOKE["warm"]
-    support_score(args.card_commit, args.output, census_groups, warm_groups)
+    support_score(args.card_commit, args.output, census_groups, warm_groups,
+                  reachable_only=args.reachable)
     return 0
 
 

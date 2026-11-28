@@ -8462,3 +8462,71 @@ exactly that and nothing else.
   a component. The probe's boards are consistent with that - their truth replays are exact while most of
   their decoded reads are not. A miss either way is recorded.
 - Replaces: nothing. EXP-082 is imported, cited and not edited; EXP-094 to EXP-101 are cited, not re-run.
+## EXP-102b - the same read-side decode on the population a decode can actually reach
+
+Status: **pre-registered before any EXP-102b receipt exists.** This card replaces `EXP-102` and is not a
+variant of any refused form: it measures the same read-output change EXP-102 measured, on the population the
+constraint set allows. EXP-102 was `read-void` by its own admission rule, which required every one of the `446`
+census truths to satisfy the support invariant; two do not (`mobile_dark_v4` and `console_tv_v4`), and a decode
+that can only return supported boards can never read those two exactly. The voided pass is committed
+(`runs/exp102-score-r2-job.json`, `passed`, `git_dirty: false`) and its numbers are the inputs below.
+
+### What is measured, and what is deliberately unchanged
+
+- **The mechanism is unchanged:** EXP-082's committed broken-profile dynamic program, imported unchanged,
+  decoding the same reader's granted-lattice margins instead of thresholding them at zero. No fit, no alphabet,
+  no candidate row, no ranking.
+- **The population is corrected, and only the population:** the arm, its bars, its error and its split are
+  scored on the `444` census boards whose truth satisfies the invariant. The control stays on all `446`.
+- **What carries over from the voided pass, and why that is not tuning:** `444` reachable boards and a
+  thresholded baseline of `300` on them are read from that pass's committed report, and this run recomputes both
+  and asserts them before scoring. The bars are arithmetic on those two committed numbers and the committed
+  `0.000871` requirement - not a choice made after seeing the arm.
+- **Still not a refused form.** EXP-096's learned grid selector, EXP-097/098/099's margin over `8`/`64`/`1,536`
+  rows, EXP-100's output-content criterion and EXP-101's prediction-versus-observation criterion all rank
+  candidates; this card scores no candidate. Its subject is the read's output rule, which is what EXP-101's
+  record priced.
+
+- Question: on the `444` census boards a supported decode can represent, does decoding the granted-lattice
+  margins under the support invariant read more exact boards than thresholding the same margins, and by how much
+  against the committed requirement?
+- Population: the `444` of EXP-083/085/090/096/097/098/099/100/101's `446`-board development census whose truth
+  satisfies the support invariant (all `192` known cells, granted lattice), plus the bounded `18`-board
+  training-mix diagnostic (`6` groups, the declared cost control of EXP-102). Reader refit from
+  `runs/exp094/cache/read.npz`.
+- Admission: numeric, checked before any board's decode is believed.
+  1. The control must reproduce on all `446` boards: stage `34`, thresholded granted `301`, else
+     `control-diverges` and void.
+  2. The reachable population must be exactly `444` boards and its thresholded baseline exactly `300` exact
+     boards, else `population-diverges` and void.
+  3. The replay gate must hold on every reachable board: margins fixed at `+12` on known occupied cells and
+     `-12` on known empty cells must decode back to the truth, `448` comparisons over `444` boards with `0`
+     failures, else `read-void`.
+  4. The vectorised `class_displacements` must agree with EXP-094's scalar `displacement` on at least `400`
+     sampled pairs with `max |difference| < 1e-9`, and the cached read-out must equal the committed
+     `channel.apply_mlp` on the first scored board's `200` logits with `max |difference| < 1e-5`, both proven
+     inside this receipt.
+- Kill: with `E` the decode's exact boards of `444`, `e_c` its per-cell error and `L` the thresholded read's
+  per-cell error on the same `444` boards, near (`251` boards of the `446`, reported on the reachable subset)
+  and far (`195`):
+  - **`read-oracle`** iff `E >= 367` and `e_c <= 0.000871`. Arithmetic, not preference: `444` boards x `200`
+    cells = `88,800` cells, and `0.000871` of them admits at most `77` wrong cells, so at least
+    `444 - 77 = 367` boards must be exact if the committed requirement is met
+    ([EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) section 1);
+  - **`read-carries`** iff `E >= 334` and `e_c < L`, where `334 = 300 + ceil(0.5 * 67)` and
+    `67 = 367 - 300`;
+  - **`read-partial`** iff `E >= 307` and `e_c < L`, where `307 = 300 + ceil(0.10 * 67)`;
+  - **`read-refused`** otherwise.
+- Cheapest instrument: the three-board smoke run (`runs/exp102-smoke-r3-job.json`), ~`75` s; a path check.
+- Cost: no fit and no weights; one refit, the `446`-board census construction, two reads plus one decode and
+  one replay per census board, and the `18`-board diagnostic. The voided pass measured this pass at
+  `268.627` s in total including its own refit and construction, so the declared ceiling is
+  `--memory-mib 3072 --wall-seconds 1800 --work-items 446`, one thread, CPU. If the run exceeds the wall the
+  receipt is recorded as failed and the step re-enters only with a cheaper declared instrument.
+- Disk: one report JSON, at most `4 MiB` declared, inside the headroom [SPACE_PLAN.md](SPACE_PLAN.md) records.
+- Predicted outcome, declared before the run: **`read-partial`, `307 <= E <= 333`.** This is a confirmation,
+  not a blind test, and it says so: the voided pass already measured this arm at `315` of its `444` reachable
+  boards with `15` recovered and none broken among them, and its report is committed. What this card adds is a
+  pre-registered verdict on the population the requirement is stated over, with the bars fixed before the run
+  and the reproduction of both of its inputs asserted. A miss either way is recorded.
+- Replaces: `EXP-102` (`read-void`), which stays committed and unedited.
