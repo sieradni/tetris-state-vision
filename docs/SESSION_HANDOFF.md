@@ -37,10 +37,10 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 
 - Head `163c24d` (the EXP-098 record), tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
-  `git_dirty: false`, now historical: EXP-098's instrument landed after it. The live gate is the full suite at
-  `163c24d`, receipt `runs/exp098-suite-r1-job.json`, cited in
-  [CONTINUATION_STATE.md](CONTINUATION_STATE.md); its measured numbers are written below when the run
-  returns. Every earlier suite receipt is historical, because
+  `git_dirty: false`, now historical: EXP-098's instrument landed after it. The live gate is the full suite
+  at `18c0d7c`, **`3214` tests `OK`** (`322.986` s test clock, `327.879` s job), `git_dirty: false`,
+  receipt `runs/exp098-suite-r1-job.json`, cited in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md). Every earlier suite receipt is historical, because
   EXP-083's to EXP-097's instruments are code and code invalidates a cited receipt; EXP-095's first attempt
   at `1ef85cb` (`failed`) is retained as V-316, as is EXP-097's first suite attempt r1 (`runs/exp097-suite-r1-job.json`,
   `failed` in `0.372` s on a `discover -t .` argument, no numbers).

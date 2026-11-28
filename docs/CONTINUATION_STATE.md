@@ -154,7 +154,8 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp098-suite-r1-job.json` (the full suite at head `163c24d`, the EXP-098 record).
+  **Gate receipt:** `runs/exp098-suite-r1-job.json` (`passed`, exit `0`, `3,214` tests `OK` in `322.986` s
+  test clock and `327.879` s job, `0.85` GiB peak job commit, `git_dirty: false` at head `18c0d7c`).
   `runs/exp097-suite-r2-job.json` was the gate at the EXP-097 record; EXP-098's instrument is code that
   landed after it, so it is historical now - `test_plan_contract` fails a cited receipt once code has moved
   past it, which is what happened when this record was written.
@@ -7209,5 +7210,8 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
 - **Instrument defect found and fixed before the census.** The census-ceiling guard fired on the
   three-board smoke slice (`runs/exp098-smoke-job.json`, a path check); it is now scoped to the full
   population (`runs/exp098-smoke-r2-job.json`, `passed`). No number from either smoke run is evidence.
+- **Gate.** Full suite `3,214` tests `OK` (`322.986` s test clock, `327.879` s job, `0.85` GiB peak)
+  at `18c0d7c` with `git_dirty: false`, receipt `runs/exp098-suite-r1-job.json`; EXP-097's r2 is
+  historical because this record's instrument is code that landed after it.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
