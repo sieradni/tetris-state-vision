@@ -1680,3 +1680,29 @@ non-monotone. **What is unchanged.** The frame remains the largest term at `d_95
 stage median of `0.160` and a `p95` of `7.95`; constrained decoding remains the one lever not bounded away
 from the gate, now at `2.6x`-`3.1x` rather than `2.28x`. No product claim, and the `166` captures remain the
 owner's.
+
+## Addendum forty (2026-11-27) - the frame is coupled, and `0.064` cells is a pitch requirement
+
+EXP-085 left the frame as the largest term and called it a tail: mean `1.954` cells against a median of
+`0.160`. EXP-090 decomposed that same displacement on the same `446` boards into the two factors the read
+can feel, by substituting the truth's origin and basis one at a time (verdict `coupled`, control reproduced
+to `1e-6`). A perfect origin with the stage's basis reads `98` of `446` exact (`0.2397` of the `267`-board
+gap to the granted `301`); a perfect basis with the stage's origin reads `88` (`0.2022`); the origin's two
+coordinates interact (`52` + `56` separately, `98` together); and `mobile_light_v4` is the only client whose
+error is mostly pitch (`24` -> `78` under a perfect basis) while `console_tv_v4` gains `7` and `1`.
+
+The distribution underneath is bimodal, not long-tailed. The `251` boards within `0.25` cells have a median
+`abs(pitch_u)` of `0.65%` and **none** above `5%`; the `195` beyond it carry a median origin offset of
+`1.09345` cells and `50.8%` with a pitch error above `5%`, up to `99%` - a wrong-grid detection regime, not
+imprecision - and `145` of those `195` are exact at the truth lattice. Since a pitch ratio `r` displaces a
+board by `10r` cells on average, a `0.064`-cell budget *is* a `0.64%` pitch budget, so the near population
+is at the requirement's edge rather than past it.
+
+**What this refuses.** A per-board translation estimator (ceiling `98` of `446`, `10` of the `195` far
+boards), a per-board basis estimator from the stage origin (`88`, `19` of `195`), and the reading of the
+frame as a tail to be trimmed. **What it admits.** One joint per-board frame estimate that can move to a
+different grid, because the wrong-grid regime is not reachable by continuous refinement; its ceiling is the
+granted read, `301` of `446`, and its hardest population is the `145` readable far boards. **What is
+unchanged.** The granted frame is label-derived and no product frame is admissible; constrained decoding
+remains the lever behind the frame, now at `2.6x`-`3.1x` the support requirement; the `166` captures remain
+the owner's.

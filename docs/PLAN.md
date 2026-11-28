@@ -158,7 +158,12 @@ mean `1.954`, so the frame's problem is a tail plus a last eighth of a cell, and
 term left ([EXP083_PIXEL_CHANNEL.md](EXP083_PIXEL_CHANNEL.md),
 [EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)). EXP-089 has since measured that seed spread (`24` boards, `seed-fragile`), so `380` is not cited as the
 read's number and the ladder's `512` dip is read as noise rather than as a non-monotonicity. EXP-075's wall on the learned weights, the certified
-granted-frame read and the granted-frame dependency are unchanged, and no product claim is made.
+granted-frame read and the granted-frame dependency are unchanged, and no product claim is made. EXP-090
+then decomposed the frame on the same `446` boards (`coupled`, control exact to `1e-6`): truth origin with
+the stage basis reads `98` of `446` (`0.2397` of the `267`-board gap) and truth basis with the stage origin
+`88` (`0.2022`), so the next frame card must estimate both per board and decide a grid, and `0.064` cells
+is arithmetically a `~0.64%` pitch requirement rather than a translation target
+([EXP090_FRAME_DECOMPOSITION.md](EXP090_FRAME_DECOMPOSITION.md)).
 
 ## 3. The deciding measurement, and what it says
 

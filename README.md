@@ -180,6 +180,15 @@ lattice term itself was measured long ago and is unchanged: a three-cell misregi
 F1, taking the oracle-lattice read from `0.898894` to `0.656766`, and the exactness arithmetic that turns
 a per-cell rate into a board rate is in [docs/EXACTNESS_ARITHMETIC.md](docs/EXACTNESS_ARITHMETIC.md).
 
+The frame's error is decomposed rather than summarised (EXP-090, `coupled`, control exact to `1e-6`): a
+perfect origin with the stage's basis recovers `98` of `446` exact boards (`0.2397` of the `267`-board gap
+to `301`) and a perfect basis with the stage's origin `88` (`0.2022`), so the frame is a joint per-board
+estimation problem, not a translation to trim. Because a pitch ratio `r` displaces a board by `10r` cells
+on average, `0.064` cells is a `~0.64%` **pitch** requirement; the stage's near population sits at `0.65%`
+at the median, and the `195` boards beyond `0.25` cells are a second regime - `50.8%` of them on a grid
+`5%`-`99%` wrong, `145` of the `195` readable at the truth lattice
+([docs/EXP090_FRAME_DECOMPOSITION.md](docs/EXP090_FRAME_DECOMPOSITION.md)).
+
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,
 [docs/EXP075_WALL_RECEIPT.md](docs/EXP075_WALL_RECEIPT.md)) is unchanged for the weights it binds, and

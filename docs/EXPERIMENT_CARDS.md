@@ -7279,3 +7279,13 @@ best draw from it.*
   median is that tail. If the origin share alone clears `0.50`, the next card is a per-board translation
   estimator and `E_origin` is its ceiling; if the basis share clears `0.50`, the stage's pitch is the
   object and EXP-037/038's refusal of cross-board basis corrections is what a new card must answer.
+
+- **Result (`runs/exp090/report-r1.json`): `coupled`, control reproduced to `1e-6`.** Truth origin with the
+  stage basis reads `98` of `446` (`0.2397` of the `267`-board gap) and truth basis with the stage origin
+  reads `88` (`0.2022`), so neither single factor carries the frame; `origin_x`/`origin_y` alone read
+  `52`/`56`, `24` boards short of their joint result. The `251` boards within `0.25` cells have median
+  `abs(pitch_u)` `0.00647` and none above `5%`; the `195` beyond carry median origin offset `1.09345` cells
+  and `50.8%` with a pitch error above `5%` (max `99%`), a wrong-grid regime, and `145` of those `195` are
+  exact at the truth lattice. A pitch ratio `r` costs `10r` cells of mean displacement, so `0.064` cells is
+  a `~0.64%` pitch requirement that the near population's `0.65%` median only just meets. Report
+  [EXP090_FRAME_DECOMPOSITION.md](EXP090_FRAME_DECOMPOSITION.md).

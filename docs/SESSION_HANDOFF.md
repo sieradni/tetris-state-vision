@@ -22,7 +22,11 @@ Since EXP-083 the gap is measured on both axes instead of inferred, and it is a 
   is superseded as the best read.
 - **The frame**: `95%` of the boards that read can reach are exact only within **`0.064` cells** of the
   truth lattice, and the deterministic stage supplies a median of `0.160` with a mean of `1.954`
-  ([EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)).
+  ([EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md)). Decomposed at EXP-090 (`coupled`, control
+  to `1e-6`): a perfect origin recovers `98` of the `267`-board gap (`0.2397`), a perfect basis `88`
+  (`0.2022`), and because a pitch ratio `r` costs `10r` cells, `0.064` is a `~0.64%` **pitch** requirement
+  the near population only just meets
+  ([EXP090_FRAME_DECOMPOSITION.md](EXP090_FRAME_DECOMPOSITION.md)).
 
 Two premises the record used to rest on are now corrected by measurement rather than by argument:
 `0.54%` is a **read-out** limit, not an information ceiling (the measured `67.5%` beats the `46.3%` that
@@ -57,6 +61,8 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | queue / hold | board `0/15`, queue `0/12`, hold `0/15`; certified hold `1/25` | `docs/fullparse-read-r1.json` |
 | certified instrument read (deterministic, granted frame) | `0` errors / `2,986` cells, `28/28` exact | `docs/EXP080_CERTIFIED_INSTRUMENT_READ.md` |
 | same instrument, recovered frame | `2` errors, `27/28` exact at `1.911` cells, `accepted: false` | same |
+| **frame decomposition** | perfect origin `98`/`446` (`0.2397` of gap), perfect basis `88`/`446` (`0.2022`), `coupled` | `docs/EXP090_FRAME_DECOMPOSITION.md` |
+| frame regimes | `251` boards within `0.25` cells, `abs(pitch_u)` p50 `0.65%`, none `>5%`; `195` beyond, median offset `1.09345` cells, `50.8%` pitch `>5%`, `145` exact at truth | same |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -80,6 +86,9 @@ programme.
   range may be cited.
 - Exact decoder: EXP-082 (`98`/`446` certified at `0.0871%` support). The DP is not the binding term.
 - Queue/hold read-out taps and the column read-out tap: EXP-077 (`0.744620` vs `0.756720`), refused.
+- Single-factor frame repair: EXP-090 (`coupled`; a perfect origin is `0.2397` of the gap and a perfect
+  basis `0.2022`, with `10` and `19` of the `195` far boards). Only a joint per-board estimate that can
+  change grid remains admissible.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -87,7 +96,7 @@ programme.
 
 | # | Move | Cost | Why it is the best next idea |
 |---|---|---|---|
-| A | **Frame tail repair to `0.064` cells** - the deterministic stage's median is already `0.160` and two clients are within `0.12`; the mean is carried by a `p95` of `7.95`. Attack the *outliers* (per-board sanity on `detect_box`, a robust re-fit that refuses rather than misses) and measure against `d_95 = 0.064`, not `0.25`. | ~hours, CPU only, no fit | The largest single term, and the only one whose distribution says the target is reachable by repair rather than by a new architecture. Beats every remaining read-side idea by the size of the tail. |
+| A | **Joint per-board frame estimate, with a grid decision** - EXP-090 refuses translation-only and basis-only repair (`98`/`88` of `446`, `0.2397`/`0.2022` of the gap) and finds a wrong-grid regime on `50.8%` of the `195` boards beyond `0.25` cells; the ceiling is the granted `301`, and `145` of those `195` are readable. Price it against `d_95 = 0.064` and answer EXP-013/EXP-039's refused candidate-selection ancestors. | ~1 pass, CPU | The largest term, now with a measured mechanism instead of a tail metaphor: a joint estimate plus a discrete grid choice, which no earlier arm tested. |
 | B | **Read from `83%` to `95%` at a perfect frame** - needs a `2.6x`-`3.1x` reduction to the `0.0871%` support requirement, which the exact decoder already tolerates (EXP-082). Two levers remain: constrained decoding, and a larger fit population (`38,400` cells is what limits a `1024`-unit net). The attribution question is closed - EXP-086 to EXP-089 show the read-out and capacity were the limits, the statistic was not, and width is now seed-bound. | ~1 pass | The only read-side lever whose predicted effect is not bounded away from the gate. |
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |

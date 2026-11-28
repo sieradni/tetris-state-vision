@@ -7046,3 +7046,26 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   EXP-087..089's scripts moved off r3.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling.
+
+**Checkpoint 2026-11-27 (ninth) - the frame is coupled, and no single-factor repair carries it.**
+
+- **What ran.** EXP-090 (frame decomposition: six lattices per board mixing the stage's and the truth's
+  origin and basis; `runs/exp090-job-r1.json` `passed`, exit `0`, `265.8` s, `1.07` GiB peak job commit,
+  `git_dirty: false`; report `runs/exp090/report-r1.json`, committed as
+  [exp090-frame-decomposition-r1.json](exp090-frame-decomposition-r1.json)): verdict **`coupled`**, control
+  reproduced to `1e-6` (granted `301`, stage `34`, mean `1.954009`, median `0.159682`, `p95` `7.950348`)
+  ([EXP090_FRAME_DECOMPOSITION.md](EXP090_FRAME_DECOMPOSITION.md)).
+- **The decomposition.** `stage` `34`; `origin_x` `52`; `origin_y` `56`; `origin` `98` (`0.2397` of the
+  `267`-board gap); `basis` `88` (`0.2022`); `granted` `301`. Mean displacement falls `1.954` -> `1.248`
+  under the origin arm and buys only `64` boards, because exactness needs the sub-`0.1`-cell band.
+  `mobile_light_v4` goes `24` -> `78` under a perfect basis while `console_tv_v4` goes `0` -> `1`.
+- **The correction to the tail reading.** The `251` boards within `0.25` cells have median `abs(pitch_u)`
+  `0.65%` and none above `5%`; the `195` beyond it have median origin offset `1.09345` cells and `50.8%`
+  with a pitch error above `5%` (max `99%`), and `145` of the `195` are exact at the truth. A pitch ratio
+  `r` costs `10r` cells of mean displacement, so the `0.064`-cell requirement is a `~0.64%` pitch
+  requirement - calibration plus a wrong-grid regime, not a tail.
+- **What is refused.** Translation-only and basis-only per-board refiners, and the "tail repair" framing of
+  move A. **What is admitted.** One joint per-board frame estimate able to change grid, ceiling `301` of
+  `446`, hardest population the `145` readable far boards.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling.
