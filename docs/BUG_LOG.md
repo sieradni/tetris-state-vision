@@ -6506,3 +6506,31 @@ The lesson to carry: an invariance in a report is only the invariance that was m
 two basis vectors of the same lattice is not the rotation of that lattice against the image, and a
 parameterisation has to be checked against the object it represents on the declared population, not
 against one summary column.
+
+## V-314 - a declared non-binding clip bound 541 of 1,535 training targets
+
+**Symptom.** `EXP-092` (`runs/exp092-job-r2.json`, `passed`, exit `0`, `3,357.9` s, head `fc0dc42`) decided
+`joint-refused` at `0` of `446` exact boards against the stage's `34` and the granted `301`. Its own fit
+block recorded `541` of `1,535` training targets outside the declared clip, and `75` of the `446` census
+targets outside it as well.
+
+**Root cause.** The card declared the clip `X` in `[0.7, 1.5]` - pitch ratios `[-0.3, 0.5]` - and called it
+"non-binding on all but one measured target" without checking the measured target range. EXP-090 had
+already published that range: pitch ratio `-0.995` to `0.787` and origin shift up to `26.656` cells. A
+bound that excludes a third of the fit population and a sixth of the deciding population is not a safety
+bound; it is a constraint on the answer, and it makes the refusal unattributable to the mechanism.
+
+**Detection class.** experiment-contract (a declared bound asserted non-binding without the measured
+range that would show it).
+
+**Instrument.** The report's own `fit.targets_outside_clip` counter, added by scope note 1, which counts
+targets the clip cannot represent.
+
+**Named green run.** None yet - the re-issue is `EXP-093`, which changes only the bound, to the range
+EXP-090 measured (`X` in `[0, 3]`, shift `+/- 30` cells), and records the count on the census as well.
+
+**Status.** OPEN. `EXP-092`'s report is retained unmodified and its `joint-refused` stands as measured; its
+card is not cited as the deciding evidence for the mechanism.
+
+The lesson to carry: a bound is only a safety bound if it is checked against the measured target range on
+the declared population, before the run. "Non-binding" is a claim about data, not a comment about code.

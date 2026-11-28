@@ -7426,3 +7426,66 @@ names that card and keeps its population, currency, bars and envelope unchanged,
   the claim and the pass is recorded `void` as `population-short`. No threshold, arm, currency or scoring
   population changes. The ordering proof is that `runs/exp092-job-r1.json` is `failed` with no report
   written, so no value informed this note.
+
+- **Result (`runs/exp092/report-r2.json`): `joint-refused`, control reproduced (`34` / `301` / `446`).** The
+  map read `0` of `446` exact at `1,535` fit boards and `5.598` cells of mean displacement against the
+  stage's `1.954`, and it destroyed the `34` boards the stage already had (`0` of the `251` near boards).
+  Its own fit population moved only `4.203262` -> `4.077893` cells in `3,000` steps. **Confounded, and not
+  the deciding evidence:** `541` of `1,535` fit targets and `75` of `446` census targets fell outside the
+  declared clip (`X` in `[0.7, 1.5]`), which the card's kill clause called non-binding on all but one
+  measured target - the measured census range is `-0.995` to `0.787` (V-314). Re-issued as `EXP-093` with
+  only the bound corrected. Report [EXP092_FRAME_REGRESSION.md](EXP092_FRAME_REGRESSION.md).
+
+## EXP-093 - the same affine map with a bound the data fits: re-issuing EXP-092 after V-314
+
+*Entered 2026-11-27 after `EXP-092` measured `joint-refused` with a clip that excluded `541` of its
+`1,535` training targets (V-314), before any `EXP-093` value exists. It replaces `EXP-092` (`50acb50`) and
+changes nothing but that clip.*
+
+- Question: can one feed-forward map from the raster to the lattice - no candidate set, no score, no
+  search - reach the frame's requirement, or does the frame need a selection step that EXP-013 and
+  EXP-039 refused?
+- Population: EXP-092's, unchanged - `512` training groups x `3` views (`1,536` boards, of which `1,535`
+  carry a stage prior under scope note 1's input condition), the `446`-board development census, and the
+  declared `64`-group training-mix slice (`192` boards).
+- Admission: EXP-090's control reproduced in EXP-092 (`34` stage, `301` granted, `446` boards); this pass
+  refits the declared `A158N` read identically and must reproduce the same three numerals. EXP-092's
+  refusal is retained as history, not as the deciding evidence, because its bound (V-314) was binding.
+- Mechanism: EXP-092's six-coordinate affine regression, unchanged in architecture, resolution
+  (`192 x 192`), optimiser, learning rate, weight decay, seed (`20261026`), step count (`3,000`) and batch
+  (`32`). The only change is the declared safety bound, set from EXP-090's measured target range on this
+  census - pitch ratio `-0.995` to `0.787` and origin shift to `26.656` cells - so `X` is clipped to
+  `[0, 3]` and the shift to `+/- 30` cells, which represents every measured target.
+- **The refused ancestors, answered.** EXP-013 refused candidate re-ranking and EXP-039 refused
+  per-board self-consistency selection over `81` candidates. This card has no candidate set, no score and
+  no criterion; its supervision is the procedural truth lattice on the training split, never the read's
+  response, and one lattice is emitted per board. If this map cannot reach the bar, the finding is that
+  the frame is not recoverable by a single feed-forward estimate at this data scale, so selection would be
+  necessary - the refused class - and the card refuses the mechanism and names that as the fault.
+- Information: the pixels plus the stage's lattice as a prior. No new statistic, threshold or anchor rule.
+- Generalization: fit on the training split only; scored on held-out development clients, with the
+  training-mix slice as a diagnostic that cannot decide the verdict.
+- Decision rule, pre-registered on exact boards, `S = 34` and `G = 301` fixed by the control:
+  - **`control-diverges`** unless the stage arm reads `34`, the granted arm `301`, and the census `446`;
+  - **`joint-carries`** iff `E >= 168` (`0.50` of the `267`-board gap), `E_near >= 89` (strictly above the
+    origin arm's `88` on the `251` near boards) and `F >= 37` (`0.25` of the `145` far boards exact at
+    the truth);
+  - **`joint-partial`** iff `E >= 99` (strictly above both single-factor totals, `98` and `88`) and the
+    grant conditions do not all hold;
+  - **`joint-refused`** otherwise.
+  Reported beside the verdict: per-cell error, mean displacement before and after, every client's exact
+  count before and after, the near/far split, each board's truth-to-stage rotation, the count of targets
+  outside the bound in the fit and in both scoring populations, and the training-mix diagnostic.
+- Kill: the control reproduction, numeric (`34` and `301` of `446`, census `446`). No population,
+  resolution, architecture, seed, step count, clip or threshold may change after the first number.
+- Cheapest instrument: one fit of the same `~53k`-parameter regressor plus three reads of the declared
+  census; no new pixels, no new population.
+- Cost: `~3,400` s - EXP-092 measured `3,357.9` s at this exact configuration, peak `1.42` GiB. Envelope
+  `--memory-mib 3072 --wall-seconds 5400 --work-items 6000`, one thread, CPU.
+- Disk: `<= 0.10` GiB - one JSON with per-board rows, no weights retained.
+- Expected outcome, written before the run: **`joint-refused`**, `E <= 60`. The declared reason: the bound
+  was binding on the fit, so a fair test can only improve the fit's own population, and EXP-092's fit
+  moved that population `4.203262` -> `4.077893` cells in `3,000` steps; a `~53k`-parameter globally
+  pooled map at `192` pixels has not shown it can localise a grid to a fraction of a cell, and the
+  near-board failure (where the old bound never bound: `0` of `251` outside) is not repaired by widening
+  it. If `E >= 99`, the bound was the fault and the mechanism stands for a larger card.
