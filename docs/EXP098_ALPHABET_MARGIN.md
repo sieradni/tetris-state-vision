@@ -49,7 +49,7 @@ boards have an exact candidate (`17` have two or more), which is
 exactly the `69` EXP-097's eight rows already reached - and, because those rows are inside this alphabet,
 that equality is the whole finding: the other `56` classes add **no** exact board.
 
-That resolves the discrepancy EXP-097 left open. EXP-096's committed nearest-class oracle reads `67` for
+That resolves the discrepancy between EXP-096's committed `67` and EXP-097's measured `69`. EXP-096's committed nearest-class oracle reads `67` for
 this alphabet while the set's ceiling is `69`; the nearest class under the alphabet's own displacement
 metric is not always an exact one, so a nearest-class arm under-counts the set by two boards. The ceiling
 is `69`, and the confidence choice captured `0.797` of it.
