@@ -8558,3 +8558,124 @@ that can only return supported boards can never read those two exactly. The void
   boards' replay failures as reachable ones, which the card's clause does not. Fixed before the scored pass;
   its measurement (`315` of `444`,
   `0.003502`) is identical to the pass reported here.
+## EXP-103 - the reader fitted on eight times the training population, with the exact decode in place
+
+Status: **pre-registered before any EXP-103 receipt exists.** EXP-102/EXP-102b closed the read's output rule:
+the granted-lattice read decoded under the support invariant reads `315` of the `444` reachable census boards
+at `0.003502` per-cell error, a `read-partial` carry worth `0.224` of the distance to the committed `0.000871`
+requirement. Their record prices exactly one next step - the other half of direction B, "a larger fit
+population, scored with this decode in place" - and this card is that step. It changes the *reading population*,
+not the ranking of any candidate: no alphabet is loaded and no candidate row is scored.
+
+### Where a larger fit population comes from, settled before the fit
+
+The obstacle is not whether data exists but which data is admissible. The three exclusions and how each is
+met, with counts measured from the committed sampler (`reader_trial_read._split_groups("v4b")`):
+
+- **No capture is touched.** The fit population is procedural: `sample_case_v4(group, view, "training", SEED,
+  space="v4b")` renders the committed client zoo from seeds. The `166` captures (`0/166` admissible) are not
+  read, referenced or enumerated anywhere in this card's instrument.
+- **No evaluation board enters the fit.** The sampler's training split holds **`6,912`** groups and the
+  development split **`1,728`** groups starting at group index **`6,912`**; the two sets are disjoint and the
+  receipt asserts `max(fit groups) < min(census groups)` before a board is scored.
+- **No support-excluded board is reused as evidence.** EXP-082's invariant constrains what a *decode may
+  return*; it says nothing about which boards may be fit. The fit labels are the granted-lattice occupancy the
+  corpus declares. On the evaluation side the ceiling stands exactly as EXP-102b measured it: **`444`** of
+  `446` census boards are reachable, and the two that are not are named - `development-30268021-v1-
+  mobile_dark_v4-v4` (`mobile_dark_v4`) and `development-30268135-v1-console_tv_v4-v4` (`console_tv_v4`).
+
+Sizing arithmetic, all of it prior record plus the split count above:
+
+| | committed read (EXP-083/094 `runs/exp094/cache/read.npz`) | this card's fit |
+|---|---|---|
+| training groups | `64` (groups `0..63`) | **`512`** (groups `0..511`) |
+| boards (three views each) | `192` | **`1,536`** |
+| cells at the `200`-cell lattice | `38,400` | **`307,200`** |
+| evaluation boards | `446` census, `444` reachable | unchanged |
+| overlap with evaluation | none | none, asserted in the receipt |
+
+The enlargement is `8.0x` in boards and cells and consumes `512` of the training split's `6,912` groups;
+`6,400` groups remain unpriced. The training-mix diagnostic uses the split's *last* `64` groups (`6,848..6,911`),
+which lie outside the fit's `0..511`, so the diagnostic is out-of-fit and, as always, cannot decide anything.
+
+- Question: at the same features, the same `64`-unit MLP, the same seed, the same `2,000` steps, the same
+  granted lattice and the same committed decoder, does fitting on `1,536` training-split boards instead of
+  `192` read more exact census boards than the `315` of `444` EXP-102b committed?
+- Population: fit on training groups `0..511` at three views (`1,536` boards, `307,200` cells); evaluate on the
+  same `446`-board development census EXP-083 through EXP-102b used, of which `444` are reachable under the
+  support invariant; diagnostics on the training split's last `64` groups (`192` boards).
+- Admission: numeric, checked before any census board is believed.
+  1. The fit population must be exactly `1,536` boards and `307,200` cells at the committed read's `158`
+     feature width, with `max(fit group) < min(census group)`, else `control-diverges`.
+  2. The stage control must reproduce on all `446` census boards: `34` exact, else `control-diverges`.
+  3. The reachable population must be exactly `444` boards, the two unsupported truths named above, else
+     `control-diverges`.
+  4. The replay gate must hold on every reachable board: margins fixed at `+12` on known occupied cells and
+     `-12` on known empty cells decode back to the truth on all `444` reachable boards, `0` failures,
+     else `read103-void`.
+  5. The vectorised `class_displacements` must agree with EXP-094's scalar `displacement` on at least `400`
+     sampled pairs with `max |difference| < 1e-9`, and the granted decode read-out must equal the committed
+     `channel.apply_mlp` on the first scored board's `200` logits with `max |difference| < 1e-5`, both proven
+     inside this receipt before scoring.
+- Kill: with `E` the enlarged fit's exact boards of `444`, `e_c` its per-cell error and the committed
+  EXP-102b decode read as the baseline (`315` exact at `0.003502` per-cell error over the same `444` boards):
+  - **`read103-oracle`** iff `E >= 367` and `e_c <= 0.000871`. Arithmetic, not preference: `444` boards x `200`
+    cells = `88,800` cells, and `0.000871` of them admits at most `77` wrong cells, so at least
+    `444 - 77 = 367` boards must be exact if the committed requirement is met
+    ([EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) section 1);
+  - **`read103-carries`** iff `E >= 341` and `e_c < 0.003502`, where `341 = 315 + ceil(0.5 * 52)` and
+    `52 = 367 - 315`;
+  - **`read103-partial`** iff `E >= 321` and `e_c < 0.003502`, where `321 = 315 + ceil(0.10 * 52)`;
+  - **`read103-refused`** otherwise - including a larger fit that *loses* boards, which is a measurement,
+    not a reason to re-run.
+  The thresholded read of the *same* enlarged fit is reported beside the arm as the ceiling this fit reaches
+  without the decoder (`granted` arm). It attributes the decode's contribution; it is not a bar, and the
+  committed `301` of `446` / `300` of `444` stay the historical ceiling it must be read against.
+- Cheapest instrument: the three-board, six-board-fit smoke run (`runs/exp103-smoke-r4-job.json`), `6.6` s;
+  it already proves the feature-width, separation and emitter paths.
+- Cost: one refit and one scored pass, no training of any trunk and no weights beyond the `64`-unit MLP.
+  Measured by `runs/exp103-probe-job.json` (report `runs/exp103/cost-probe.json`) on `24` fit boards:
+  `0.1146` s/board for the feature path and `0.35` s/board for the fit, projecting `1,536` boards to
+  `176` s of features and `538` s of fitting; with the `446`-board census construction and decode at the
+  `268.627` s EXP-102 measured for the same census, the declared ceiling is
+  `--memory-mib 3072 --wall-seconds 1500 --work-items 446`, one thread, CPU. If the run exceeds the wall the
+  receipt is recorded as failed, the fit cache it wrote is reused, and the step re-enters at
+  `--fit-groups 256` (`768` boards, `153,600` cells) with a new card that names this one.
+- Disk: the fit cache `runs/exp103/cache/fit-512.npz` at `307,200 x 158` float64 = `388 MiB`, at most `400`
+  MiB declared, inside the headroom [SPACE_PLAN.md](SPACE_PLAN.md) records; one report JSON under `4` MiB and
+  no snapshots.
+- Predicted outcome, declared before the run: **`read103-partial`, `321 <= E <= 340`**, with `e_c < 0.003502`.
+  The honest alternative is declared too: the same `2,000` steps over eight times the cells can move a
+  `64`-unit head anywhere, so a null or a loss is recorded as `read103-refused` and closes the population
+  lever rather than inviting a re-run at another size.
+- Replaces: nothing. It is the step EXP-102/EXP-102b's record prices, and it keeps that record's `444`-board
+  evaluation population, decoder and requirement unchanged.
+
+### What this is not, by name and number
+
+Every ranking of candidates is closed by committed receipts, and this card reads none of them. It scores no
+alphabet row, loads no class vector, and its arm is a *fit population*, not a *selection rule*:
+
+- **EXP-096** (`grid-refused`, `runs/exp096/report-r1.json`): the learned `64`-class grid selector read `34` of
+  `446` exact boards at `2.538938` cells (`0.128621` per-cell), `34` near and `0` far - the stage's own count,
+  so learning to *choose* a lattice bought nothing. This card never chooses a lattice: the granted lattice is
+  given, as in every EXP-094-to-EXP-102b arm.
+- **EXP-097** (`margin-partial`, `runs/exp097/report-r1.json`): the confidence decision over the same
+  eight-row alphabet read `55` of `446` at `1.977482` cells (`0.142724`) - `+21` over the stage and `43` below
+  EXP-090's origin arm. This card has no confidence statistic and no reach-8 arm.
+- **EXP-098** (`margin-refused`, `runs/exp098/report-r1.json`) and **EXP-099** (`margin-refused`,
+  `runs/exp099/report-r1.json`): the whole `|logit|`-magnitude family, at `64` classes (`55` of `446`) and at
+  all `1,536` rows (`3` of `446` at `7.635197` cells) - the alphabet's coverage arrives and the confidence
+  decision collapses. No `|logit|` aggregate appears in this card's mechanism.
+- **EXP-100** (`content-refused`, `runs/exp100/report-r1.json`): the output-content form over `1,536` rows read
+  `0` of `446` at `24.333734` cells, `34` boards below the stage. This card uses no prior-content distance.
+- **EXP-101** (`pixel-refused`, `runs/exp101/report-r1.json`): prediction-versus-observation over `1,536` rows
+  read `2` of `446` at `8.840716` cells (chosen agreement `10.153415` against the stage's `6.202085`). This
+  card compares no candidate's row to the pixels.
+- **EXP-102/EXP-102b** (`read-partial`, `runs/exp102b/report-r3.json`): the read's output rule, decoded under
+  the support invariant, at `315` of `444` and `0.003502`. That decode is *carried over unchanged* here - this
+  card does not re-test it, and its `315` is the baseline the new fit must beat.
+
+If EXP-096 to EXP-101 were right, a candidate-ranking form cannot move the stage; this card does not attempt
+one. If EXP-102b was right, the decode is worth `+15` boards and the read that feeds it is the remaining
+object - which is the one variable, and the only variable, that changes here.
