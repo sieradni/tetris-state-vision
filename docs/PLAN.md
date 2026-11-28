@@ -193,8 +193,14 @@ exact against `300` (`+15`), per-cell error `0.003502` against `0.003851`, `15`
 recovered and `0` broken, with the decode proven exact on every reachable board
 ([EXP102_SUPPORT_DECODE.md](EXP102_SUPPORT_DECODE.md)). Constrained decoding is therefore a live but partial
 read-side lever rather than a solution: it takes a `0.224` share of the distance to the committed
-`0.000871` requirement. The next object is direction B's other half - a larger fit population,
-scored with this decode in place - which needs its own card and corpus gate.
+`0.000871` requirement. EXP-103/EXP-103b then measured the step that record prices - the read's population - fitting the same reader
+on `1,535` procedural training-split boards instead of `192` with the committed decoder in
+place, and reading **`read103b-carries`**: `398` of `444` at `0.000968` against the committed decode's
+`0.003502` (`+83`, [EXP103_ENLARGED_FIT.md](EXP103_ENLARGED_FIT.md)). The same pass found that
+the stage arm is read-dependent (`42` against the committed `34`) and retired it as a control in favour of
+the census construction. The board count clears the `367` oracle bar while the per-cell error stays above
+the `0.000871` requirement, so the remaining work is per-cell; the next object is the same lever at `1,024`
+or `2,048` of the split's `6,912` training groups, priced by identical probe arithmetic and needing its own card.
 
 ## 3. The deciding measurement, and what it says
 

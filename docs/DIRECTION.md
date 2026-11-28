@@ -1976,3 +1976,30 @@ fitted on `192` boards and `38,400` cells, which bounds a wider net - scored wit
 the two levers compose and the decoder cannot see cells the margins get wrong. **What is unchanged.** The read
 at a granted lattice, the certified `0` of `2,986` granted-frame read, the `166` captures (`0/166` admissible)
 and the product-frame ruling are untouched by this pass and remain the owner's.
+
+## Addendum fifty-one (2026-11-28) - the fit population is the largest read-side lever measured, and the stage control was never one
+
+EXP-102b priced the read's population as the last read-side lever; this pass measured it. The same features, the
+same `64`-unit head, the same seed, `2,000` steps, granted lattice and EXP-082 decoder, fitted on
+`1,535` procedural training-split boards (groups `0..511` of
+the split's `6,912`, disjoint from the census by construction, no capture touched), read **`398` of
+`444`** reachable census boards at `0.000968` per-cell error against the committed decode's `315`
+at `0.003502` (`+83`), near/far `228`/`170` against
+`156`/`144`. This fit's own thresholded read is `381` at `0.001149`.
+
+**The control finding.** EXP-103's card required the *stage arm* to reproduce the committed `34`; with a
+refitted reader it reads `42`, because that arm is `apply_mlp` at the stage lattice and therefore a property of
+the read. Every committed `34` since EXP-083 was the same `192`-board read counted again. EXP-103 voided itself
+on the clause; EXP-103b replaced it with the census construction (`446` boards, `444` reachable, `2` unsupported
+truths) and the measurement stands. No future card may use a read-dependent arm as a control.
+
+**What it establishes.** Three read-side levers have now been measured on one census with one set of controls:
+the output rule (EXP-102b, `+15` at `192` boards), the fit population (this pass, `+83`), and every
+candidate-ranking form (EXP-096 to EXP-101, none of which moved the stage). The read moves when its inputs or
+its output rule change.
+
+**What it leaves.** `-31` boards separate this read from the `367`-board oracle count, but the
+two halves of the exactness law disagree here: the board count clears the bar while the per-cell error
+(`0.000968`) stays above the committed `0.000871`. The remaining work is per-cell, and the priced lever
+is the same one at `1,024` or `2,048` of the split's `6,912` groups. Behind that stand the two owner decisions -
+the `166` captures (`0/166` admissible) and the product-frame ruling - which nothing here touches.

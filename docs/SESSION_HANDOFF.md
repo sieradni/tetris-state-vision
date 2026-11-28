@@ -74,6 +74,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **content decision over `1536` rows, content-refused** | `0`/`446` at `24.333734` cells (`34` boards below the stage); the argmin is the prior's `0.5`-binarisation, fill `0.069821` | `docs/EXP100_PRIOR_CONTENT.md` |
 | **prediction vs observation over `1536` rows, pixel-refused** | `2`/`446` at `8.840716` cells (`-32` against the stage); chosen agreement `10.153415` against the stage's `6.202085` | `docs/EXP101_CELL_AGREEMENT.md` |
 | **exact support decode on the reachable census, read-partial** | `315`/`444` at error `0.003502` against the thresholded read's `0.003851` (`+15`); `15` recovered, `0` broken; ceiling `444` of `446` | `docs/EXP102_SUPPORT_DECODE.md` |
+| **enlarged fit with the exact decode, read103b-carries** | `398`/`444` at error `0.000968` against the committed decode's `0.003502` (`+83`); fit `1,535` boards vs `192` | `docs/EXP103_ENLARGED_FIT.md` |
 | frame cost | `0.2176` s/board (`88%` = `detect_box`) | `runs/frame_cost/timing.json` |
 | runtime wall | `2.300%` union per-cell error, `26.417x` the gate's support requirement | `docs/EXP075_WALL_RECEIPT.md` |
 
@@ -146,6 +147,12 @@ programme.
   `0.003851`, `15` recovered and `0` broken, with the decode proven exact on every reachable
   board. It is the first read-side lever that moves the read; it takes a `0.224` share of the distance
   to the committed requirement.
+- The fit population: EXP-103b (`read103b-carries`) fitted the same reader on `1,535`
+  procedural training-split boards (`512` groups, disjoint from the census) instead of
+  `192` and read `398` at `0.000968` against the committed decode's `315` at
+  `0.003502` (`+83`). The board count clears the `367`-board oracle bar while the
+  per-cell error stays above the `0.000871` requirement, so the remaining work is per-cell. The stage arm
+  is read-dependent (`42` with this fit against the committed `34`) and is no longer a control.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 
@@ -158,18 +165,14 @@ programme.
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
 | D | **Owner decisions** - the 166 captures (`0/166` admissible; no labels exist, permission not compute) and a product-frame ruling (no admissible product frame exists today). | owner | Both block anything that would make the certified read a product claim. |
 
-Recommended sequence: **B's remaining half** (a larger fit population, scored with EXP-102b's decode in
-place - the reader is fitted on `192` boards and `38,400` cells, which is what bounds a wider net), then C.
-Constrained decoding is no longer an open lever: EXP-102b measured it at `315` of `444` against
-`300` (`+15`), a live but partial read-side gain, with `2`
-census truths outside its constraint set. Ranking the alphabet is closed at every arm and signal family: the margin
-at eight rows, `64` and all `1536` (EXP-097 `55`, EXP-098 `55`, EXP-099 `3`), a training-split prior
-(EXP-100 `0`) and prediction against the board's own pixels at each candidate's cells (EXP-101 `2`) all
-`283` exact boards and the nearest row
-`195`. No further ranking variant is admitted. The priced next step is the read that feeds a
-selector - the read-side reduction to the support requirement, with EXP-082's verified decoder
-already tolerating it - and no experiment settles the two owner decisions (the `166` captures at `0/166`
-admissible, and the product-frame ruling).
+Recommended sequence: **the fit population again, at a larger size and aimed at per-cell error** (`1,024`
+or `2,048` of the split's `6,912` training groups; EXP-103b used `512`, `1,535`
+boards, and read `398` of `444` at `0.000968` against the committed decode's `0.003502`,
+`+83`, with the board count above the `367` oracle bar but the per-cell error above the
+`0.000871` requirement), then C. Constrained decoding is closed (EXP-102b: `315` of `444`, `+15`), the fit
+population is the largest live read-side lever, and ranking the alphabet is closed at every form tried since
+EXP-096. No experiment settles the two owner decisions (the `166` captures at `0/166` admissible, and the
+product-frame ruling).
 
 ## 6. Invariants a new session must not break
 

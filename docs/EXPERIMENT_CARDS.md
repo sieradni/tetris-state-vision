@@ -8761,3 +8761,28 @@ over the eight-row alphabet (`55` at `1.977482`, `+21`), EXP-098's and EXP-099's
 `24.333734`, `34` below the stage) and EXP-101's prediction-versus-observation form (`2` at `8.840716`). The
 only variable that differs from EXP-102b is the fit population; the only variable that differs from EXP-103 is
 the control clause.
+
+- **Result, EXP-103 (`runs/exp103-score-r2-job.json` `passed`, `git_dirty: false`, report
+  `runs/exp103/report-r2.json`): `control-diverges`, and the divergence is the finding.** The
+  enlarged fit measured `398` of `444` at `0.000968`, but the card's clause 2 required the stage
+  arm to reproduce `34` and the stage arm is read-dependent: it read `42` with the refitted reader. A control
+  that moves with the treatment is not a control. Retained, unedited.
+- **Result, EXP-103b (`runs/exp103b-score-r1-job.json` `passed`, exit `0`, report
+  `runs/exp103b/report-r1.json`): `read103b-carries` against the protocol control.** Protocol control
+  reproduced (`446` boards, `444` reachable, `2`
+  unsupported truths); fit population exactly `1,535` boards / `307,000`
+  cells (training groups `0..511`, disjoint from the census's first group
+  `6912`). At the same features, head, seed, steps, lattice and committed decoder,
+  the enlarged fit read **`398` of `444`** at `0.000968` against the committed EXP-102b decode's
+  `315` at `0.003502` (`+83`), `228` near and
+  `170` far against `156` / `144`, against the `321` / `341` / `367` bars and
+  the committed `0.000871` requirement. This fit's own thresholded read read `381` at
+  `0.001149`; the decoder changed `29` boards, recovered `17`, broke `0`, wrong
+  cells `102` -> `86`. Stage diagnostic `42` (read-dependent, conditions nothing).
+  Out-of-fit training-mix diagnostic (`191` boards): `164` decoded against `156`
+  thresholded. Replay gate `0` failures on `444` boards;
+  emitter `400` pairs and read-out `200`
+  logits both at `0.0`. Execution at clean head `536e8d3`: `793.841` s inside the declared `1,500` s,
+  `1.51` GiB peak. The declared prediction (`read103b-carries`, `341 <= E <= 380`) missed.
+  Narrative `docs/EXP103_ENLARGED_FIT.md`, committed copies `docs/exp103-enlarged-fit-r2.json` and
+  `docs/exp103b-enlarged-fit-r1.json`.

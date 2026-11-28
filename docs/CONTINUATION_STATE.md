@@ -7333,3 +7333,26 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   nothing else.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
+
+**Checkpoint 2026-11-28 (eighteenth) - the fit population measured; the stage control retired as a control.**
+
+- **What ran.** EXP-103 (`runs/exp103-score-r2-job.json` `passed`, `git_dirty: false` at
+  `06d251d`) measured the enlarged fit at `398` of `444` and voided itself on a card clause that
+  required a read-dependent arm to reproduce `34`. EXP-103b
+  (`runs/exp103b-score-r1-job.json` `passed`, `git_dirty: false` at `536e8d3`, `793.841` s inside a
+  declared `1,500` s ceiling, `1.51` GiB peak; report `runs/exp103b/report-r1.json`, committed as
+  [exp103b-enlarged-fit-r1.json](exp103b-enlarged-fit-r1.json)) reads **`read103b-carries`**: `398` of `444` at
+  `0.000968` against the committed decode's `0.003502` (`+83`)
+  ([EXP103_ENLARGED_FIT.md](EXP103_ENLARGED_FIT.md)).
+- **Where the data came from.** The procedural training split, first `512` groups at three
+  views (`1,535` boards, `307,000` cells), disjoint from the `1,728`-group
+  development split and asserted in the receipt; the `166` captures (`0/166` admissible) untouched; the `444`
+  reachable ceiling and its two excluded truths unchanged.
+- **What it establishes.** The fit population is the largest read-side lever measured (`+83` against the
+  committed decode), and the stage arm is read-dependent: it read `42` with this fit against the committed
+  `34`. The protocol control is the census construction, and no future card may condition on a read-dependent arm.
+- **What it leaves.** The board count clears `367` while the per-cell error stays above `0.000871`, so
+  the remaining work is per-cell; the same lever at `1,024` or `2,048` training groups is priced by identical
+  probe arithmetic.
+- **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
+  ruling. Nothing in this pass speaks to either.

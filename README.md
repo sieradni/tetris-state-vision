@@ -216,15 +216,16 @@ does not contain - the board's own pixels at that candidate's own cells - and re
 at `8.840716` cells (`-32` against the stage), with the statistic visibly reading the image
 (chosen agreement `10.153415` against the stage's `6.202085`) yet still unable to pick the
 tail out of `1536` near-duplicate rows ([docs/EXP101_CELL_AGREEMENT.md](docs/EXP101_CELL_AGREEMENT.md)).
-Reach is not the limit at any step, so ranking the alphabet is closed. The read that produces candidates
-was then attacked at its output rule: EXP-102 decoded the same granted-lattice margins with EXP-082's exact
-support DP instead of thresholding them, voided itself when `2` census
-truths turned out to sit outside that invariant, and EXP-102b re-registered the mechanism on the `444`
-boards a decode can represent - reading `315` exact against the thresholded `300`, error
-`0.003502` against `0.003851`, `15` boards recovered and `0` broken
-([docs/EXP102_SUPPORT_DECODE.md](docs/EXP102_SUPPORT_DECODE.md)). It is the first read-side lever that moves the
-read, and it takes a `0.224` share of the distance to the committed requirement; the fit population is
-what remains.
+Reach is not the limit at any step, so ranking the alphabet is closed. Two read-side levers were then
+measured on the same census: EXP-102/EXP-102b decoded the granted-lattice margins under the support invariant
+(`read-partial`, `315` of `444` against the thresholded `300`), and EXP-103/EXP-103b fitted the same reader on
+eight times the training population - `1,535` procedural training-split boards instead of
+`192` ([docs/EXP103_ENLARGED_FIT.md](docs/EXP103_ENLARGED_FIT.md)). It is **`read103b-carries`**: `398` of `444`
+at `0.000968` against the committed decode's `0.003502` (`+83`), which clears the oracle
+board count while the per-cell error stays above the committed requirement. The same pass retired the stage
+control: the stage arm is read-dependent and reads `42` with this fit against the committed `34`, so the
+protocol control is the census construction. The read moves when its inputs or its output rule change, not when
+a candidate is chosen.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,
