@@ -8283,10 +8283,20 @@ whether the read's predicted row sits where those pixels show occupancy - and no
      determinism check and fail this one.
   5. The measured set ceiling must be `>= 195`, EXP-096's truth-chosen reading for this alphabet.
   Any failure stops the run before a board is scored.
+
+  **Pre-run correction, before any EXP-101 receipt that scores a board:** the statistic's `centre` and
+  `spread` were first taken over the candidate's own `200` cells. That makes the quantity
+  lattice-dependent, and its own translation check refuses it (`180` compared cells, share identical
+  `0.0`, median difference `0.1037`), because the shifted lattice normalises by a different
+  population. They are now the prepared raster's grey median and MAD, measured once per board, and the
+  check compares identical pixel samples: share identical `1.0`, median difference `0.0`. The smoke that
+  found it (`runs/exp101-smoke-job.json`, failed on this check) scored no board and is retained; the
+  passing smoke (`runs/exp101-smoke-r2-job.json`) proves the corrected form.
 - Statistic, declared exactly: for a candidate lattice `L` and the board's raster, sample the grey level at a
   `3 x 3` grid inside each cell (`a, b` in `0.2 .. 0.8`, nearest pixel), average it per cell, take
-  `evidence(c) = |grey(c) - median(grey)| / (MAD(grey) + 1e-9)` over all `200` cells - a board-relative,
-  theme-agnostic measure of how unlike the board's typical cell each cell looks - and score
+  `evidence(c) = |grey(c) - centre| / (spread + 1e-9)`, where `centre` and `spread` are the prepared
+  raster's grey median and MAD **measured once per board** - a board-relative, theme-agnostic measure
+  of how unlike the board's typical pixel each cell looks - and score
   `agreement(L) = mean(evidence over predicted-occupied known cells) - mean(evidence over predicted-empty
   known cells)`. The decision is the largest `agreement`; ties go to the lower candidate index, identity first.
   Both terms are observations and predictions of the *same* candidate at the *same* cells, so no candidate is
