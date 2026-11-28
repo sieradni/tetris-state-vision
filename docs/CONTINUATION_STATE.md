@@ -154,9 +154,9 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp102-suite-r2-job.json` (the full suite at the EXP-102 record; the EXP-099,
-  EXP-100 and EXP-101 receipts are historical because this record's instrument is code that landed after
-  them. The numbers below are written from this run's own receipt when it returns).
+  **Gate receipt:** `runs/exp102-suite-r2-job.json` (`passed`, exit `0`, `3,214` tests `OK` in `313.922` s test clock and `318.225` s job, `0.83` GiB peak job commit, `git_dirty: false` at head `edf566c`).
+  `runs/exp099-suite-r1-job.json`, `runs/exp100-suite-r2-job.json` and
+  `runs/exp101-suite-r2-job.json` are historical: this record's instrument landed after them.
   `runs/exp098-suite-r1-job.json` was the gate at the EXP-098 record; EXP-099's probe, instrument and record
   are code that landed after it, so it is historical now, and `test_plan_contract` refuses a citation once
   code has moved past the receipt.
@@ -7326,5 +7326,10 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   step is direction B's other half - a larger fit population - with this decode in place.
 - **A population fact for every future arm of this family:** `2` census
   truths are outside the support invariant, so a support decode has a ceiling of `444` boards here.
+- **Gate.** Full suite `3,214` tests `OK` (`313.922` s test clock, `318.225` s job, `0.83` GiB peak)
+  at `edf566c` with `git_dirty: false`, receipt `runs/exp102-suite-r2-job.json`; EXP-101's is
+  historical because this record's instrument is code that landed after it. The first attempt
+  `runs/exp102-suite-r1-job.json` is retained: it failed on the stale EXP-101 gate citation and
+  nothing else.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
