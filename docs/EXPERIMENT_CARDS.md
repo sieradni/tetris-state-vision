@@ -7224,3 +7224,58 @@ best draw from it.*
   negatives). `380` is withdrawn as the read's number - it is `356`-`380` of `446` - and `512`'s
   `321`-against-`334` gap is retracted as a non-monotonicity, because a `24`-board seed spread makes a
   `13`-board gap between two single draws unreadable. Report [EXP089_SEEDS.md](EXP089_SEEDS.md).
+
+## EXP-090 - where the frame's error lives: a two-factor decomposition of `1.954` cells into translation and pitch
+
+*Entered 2026-11-27 after EXP-089, before any EXP-090 receipt exists. EXP-085 priced the frame at
+`d_95 = 0.064` cells and left it as the largest term; this card is the decomposition the
+"error corrections do not transfer" clause requires before any frame refiner is proposed.*
+
+- Question: the stage's displacement is mean `1.954` cells with median `0.159682` - a near-compliant
+  population plus a far tail. Is that error **translation** (the board's origin is off, so all `200`
+  cell centres shift together), **pitch** (the basis `u`, `v` is wrong, so the displacement ramps across
+  rows or columns), or **coupled** (neither alone repairs it)? The displacement summary cannot say, and
+  the answer decides which frame mechanism is admissible next.
+- Population: EXP-085's, unchanged - the first `200` development groups x `3` views of `v4b`, the `446`
+  boards with all `200` cells known; fit on the same `192` training boards (`38,400` cells, prevalence
+  `0.146823`). No new pixels, no new sampler shape, no deciding-board slice added.
+- Admission: EXP-085's report is `scored` with `reproduced: true`; this pass refits EXP-083's `A158N`
+  identically and must reproduce EXP-085's published numbers before it publishes anything.
+- Mechanism: the read samples cell `(r, c)` at `origin + (c + 0.5) u + (r + 0.5) v`. A translation error
+  moves every sample by one vector; a pitch error moves row `r` by `r` times the pitch error. The two
+  factors are therefore separable by construction, and separable in the read's exactness by substituting
+  one factor at a time with the truth. Six lattices per board, each a declared mix of the stage's and the
+  truth's three vectors: `stage` (`S`), `origin_x` (truth `origin.x` only), `origin_y` (truth
+  `origin.y` only), `origin` (both), `basis` (truth `u`, `v` with the stage origin), `granted` (`G`,
+  both).
+- Information: none added - the same committed `158`-statistic read at the same scale. This is a
+  decomposition of a measured quantity, and it is the pass the correction clause requires before a
+  per-board frame refiner may be proposed.
+- Generalization: held-out development clients only; every arm is reported by client and no arm is
+  selected by its census number.
+- Decision rule, pre-registered on exact boards of `446`, with `S = 34` and `G = 301` fixed by the
+  control and the gap `G - S = 267`, and shares `(E_arm - 34) / 267`:
+  - **`translation-carries`** if the `origin` share is at least `0.50` and at least the `basis` share;
+  - **`basis-carries`** if the `basis` share is at least `0.50` and at least the `origin` share;
+  - **`coupled`** if neither share reaches `0.50`;
+  - **`control-diverges`** if the control fails, in which case nothing is published.
+  Reported beside the verdict and not decision-bearing: the `origin_x` and `origin_y` shares, every
+  arm's per-cell error and per-client exact count, each board's pitch ratios
+  (`|stage.u| / |truth.u| - 1`, `|stage.v| / |truth.v| - 1`), the angle between `u` and `v` against the
+  truth's, the origin offset in truth cells, and the mean displacement of each five-row band.
+- Kill: the control reproduction, numeric - granted `301` of `446` and stage `34` of `446` exact, stage
+  displacement mean `1.954009`, median `0.159682`, `p95` `7.950348`, each to `1e-6`. No threshold, seed,
+  statistic, population or arm may change after the first number.
+- Cheapest instrument: one refit of an already-declared read plus six reads of the already-declared
+  census; no model training, no new features, no search.
+- Cost: `~330` s - EXP-085 measured `335.2` s for the same fit and nine reads of the same `446` boards,
+  and this pass reads six. Envelope `--memory-mib 3072 --wall-seconds 3600 --work-items 4000`, one
+  thread, CPU.
+- Disk: `<= 0.02` GiB - one JSON with `446` per-board rows, no weights retained.
+- Expected outcome, written before the run: **`coupled`**, with the origin share predicted `0.25`-`0.45`
+  and the basis share `0.10`-`0.30`. The declared reason: the median board is `0.16` cells out and the
+  mean is `1.95`, so the population splits into boards a last eighth of a cell away (which an origin fix
+  can reach) and a tail five to twenty cells out (which it cannot), and `console_tv_v4`'s `1.453517`-cell
+  median is that tail. If the origin share alone clears `0.50`, the next card is a per-board translation
+  estimator and `E_origin` is its ceiling; if the basis share clears `0.50`, the stage's pitch is the
+  object and EXP-037/038's refusal of cross-board basis corrections is what a new card must answer.
