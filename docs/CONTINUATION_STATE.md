@@ -154,9 +154,9 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp103-suite-r2-job.json` (the full suite at the EXP-103 record; the EXP-099 to
-  EXP-102b receipts are historical because this record's instrument and probe are code that landed after
-  them. The numbers below are written from this run's own receipt when it returns).
+  **Gate receipt:** `runs/exp103-suite-r2-job.json` (`passed`, exit `0`, `3,214` tests `OK` in `315.199` s test clock and `319.425` s job, `0.85` GiB peak job commit, `git_dirty: false` at head `7e64d81`).
+  `runs/exp099-suite-r1-job.json` through `runs/exp102-suite-r2-job.json` are historical: this record's
+  instrument and probe landed after them.
   `runs/exp098-suite-r1-job.json` was the gate at the EXP-098 record; EXP-099's probe, instrument and record
   are code that landed after it, so it is historical now, and `test_plan_contract` refuses a citation once
   code has moved past the receipt.
@@ -7354,5 +7354,12 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
 - **What it leaves.** The board count clears `367` while the per-cell error stays above `0.000871`, so
   the remaining work is per-cell; the same lever at `1,024` or `2,048` training groups is priced by identical
   probe arithmetic.
+- **Gate.** Full suite `3,214` tests `OK` (`315.199` s test clock, `319.425` s job, `0.85` GiB peak)
+  at `7e64d81` with `git_dirty: false`, receipt `runs/exp103-suite-r2-job.json`; EXP-102b's is
+  historical because this record's instrument and probe are code that landed after it. The first
+  attempt `runs/exp103-suite-r1-job.json` is retained: it failed on the stale EXP-102b gate
+  citation and nothing else. EXP-103's first scored attempt `runs/exp103-score-r1-job.json`
+  (`failed`) is also retained: its own fit admission refused `307,000` cells against a card that
+  had written `307,200`, and it scored no board.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling. Nothing in this pass speaks to either.
