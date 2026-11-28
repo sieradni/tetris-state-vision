@@ -62,8 +62,9 @@ the first signal in the record to improve on the stage's own frames at all.
 
 ## 4. What this decides
 
-Confidence is **not refused**: it clears the card's total margin (`55` against `54`) and
-both single-factor totals, so the pre-registered rule returns `margin-partial`. It does not carry, because a
+Confidence is **not refused**: it clears the card's total margin (`55` against `54`), though it stays
+`43` boards below EXP-090's origin arm (`98`), so the pre-registered rule returns `margin-partial`. It
+does not carry, because a
 carry required the far boards and the eight-candidate set contains an exact lattice for only
 `1` of them.
 
