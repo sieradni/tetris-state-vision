@@ -14,7 +14,7 @@ stage's error is bimodal: `251` of `446` boards sit within `0.25` cells with a m
 boards are exact at the truth lattice, so the tail is readable and the frame is what loses it.
 
 Run at clean head `a1ed31b`; card `EXP-090` at `9c503a1`; receipt `runs/exp090-job-r1.json` (`passed`,
-exit `0`, `265.8` s, `1.07` GiB peak job commit, `git_dirty: false`); report
+exit `0`, `265.8` s, `0.99` GiB peak job commit, `git_dirty: false`); report
 `runs/exp090/report-r1.json` (`sha256 8ad4025f…`), committed here as
 [exp090-frame-decomposition-r1.json](exp090-frame-decomposition-r1.json).
 

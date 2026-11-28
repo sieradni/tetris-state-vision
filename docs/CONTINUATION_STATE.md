@@ -7055,7 +7055,7 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
 **Checkpoint 2026-11-27 (ninth) - the frame is coupled, and no single-factor repair carries it.**
 
 - **What ran.** EXP-090 (frame decomposition: six lattices per board mixing the stage's and the truth's
-  origin and basis; `runs/exp090-job-r1.json` `passed`, exit `0`, `265.8` s, `1.07` GiB peak job commit,
+  origin and basis; `runs/exp090-job-r1.json` `passed`, exit `0`, `265.8` s, `0.99` GiB peak job commit,
   `git_dirty: false`; report `runs/exp090/report-r1.json`, committed as
   [exp090-frame-decomposition-r1.json](exp090-frame-decomposition-r1.json)): verdict **`coupled`**, control
   reproduced to `1e-6` (granted `301`, stage `34`, mean `1.954009`, median `0.159682`, `p95` `7.950348`)
