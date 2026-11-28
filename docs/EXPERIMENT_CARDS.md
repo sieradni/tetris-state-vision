@@ -7880,3 +7880,79 @@ tests the one family the records leave open, and it fixes its bars before any nu
   signal to improve on the stage's frames, and the priced next step is the same statistic over the full
   `64`-class alphabet. The card's declared prediction (`margin-refused`, `E <= 40`) missed by `15` boards:
   the signal is stronger than pre-registered, and its own far condition is what returns `margin-partial`.
+## EXP-098 - the confidence decision over the whole alphabet: do the far boards get a candidate they can win?
+
+Status: **pre-registered before any EXP-098 receipt exists.** EXP-097 tested the one decision signal the
+record still left open - the reader's mean `|logit|` over a board's known cells - over eight declared
+candidates (the identity and the seven classes the training split assigns most boards to) and read `55` of
+`446` exact boards against the stage's `34`: `margin-partial`, `+21`, every board of it on the near
+population. Its record states the cause and prices this card: only `1` of the `195` far boards had an exact
+candidate among those eight, while EXP-096's alphabet holds `64` rows of which those eight are a subset.
+This card is that step, and nothing else changes.
+
+**Which prior records justify it, and what the refused forms rule out.**
+
+- EXP-096 (`grid-refused`) measured that the alphabet is not the wall: with the truth choosing, its
+  `1,536`-row alphabet reaches `195` of `446`, while the trained `64`-class selector returned exactly the
+  stage's `34` boards and chose identity on `420` of `446`, so the missing object is a decision signal.
+- EXP-097 (`margin-partial`) measured that a confidence statistic ranks: mean margin `11.498178` over exact
+  candidates against `8.749408` over wrong ones, `30` boards moved onto an exact non-identity candidate,
+  `55` of `446` chosen exactly - and that its bound was reach, not ranking, since only `1` far board
+  offered an exact candidate at all.
+- EXP-013 refused candidate re-ranking by the read's *own predicted response*, and EXP-039 refused the
+  per-board self-consistency of that response. This card compares no predicted state with any other and
+  imposes no joint constraint the predictions must satisfy: it orders candidates by the magnitude of each
+  read's margin, a property of how confident the reader is, while what it predicts is ignored. It is
+  therefore not a re-run of either refused form, and no predicted occupancy enters the decision.
+- EXP-037 refused a per-client constant and EXP-038 a cross-board regression of the basis error, so nothing
+  here is fitted or transferred: the decision is computed from the board's own `64` reads, and no
+  correction is carried between boards or clients.
+- EXP-094-096 fix the population, the reader and the alphabet this card reuses unchanged, which is why the
+  control is comparable to every arm since EXP-094.
+
+- Question: does the confidence decision over the alphabet EXP-096 measured choose the exact lattice on
+  enough more boards than the `34`-board stage to clear the declared margin, and does it reach the
+  pre-registered oracle-territory count that EXP-097's eight candidates already proved attainable?
+- Population: EXP-083/085/090/096/097's `446`-board development census (the first `200` development groups
+  in three views, `CHANNEL_SEED`, `SPACE`, boards whose known mask is full) and the `191`-board
+  training-mix slice (the last `64` training groups, the same construction). The reader is refit from
+  `runs/exp094/cache/read.npz` (`fit_rich`, `fit_labels`); the candidates are the committed
+  `runs/exp096/cache/alphabet.npz` rows `classes_64` (`64` rows, row `0` the identity) with `labels` only
+  used to *report* class frequencies, never to choose. No board, view or class is added or removed.
+- Admission: numeric, checked inside the run before the census is spent. The stage arm must read `34` and
+  the granted arm `301` of `446` boards, else the run is `control-diverges` and void. The vectorised
+  `exp096_grid_frame.class_displacements` must agree with EXP-094's scalar `displacement` on at least `400`
+  sampled (board, class) pairs with `max |difference| < 1e-9`, else the run stops before scoring. The
+  candidate set's own ceiling must be `>= 69`, EXP-097's committed eight-candidate ceiling - a bound this
+  set cannot miss, since those eight rows are inside it - else the cached alphabet changed and the run
+  stops.
+- Kill: with `E` the chosen arm's exact boards, `N` its near exact boards (stage displacement `<= 0.25`
+  cells, `251` boards) and `F` its far ones (`195` boards):
+  - **`control-diverges`** unless the stage arm reads `34` and the granted arm `301` of `446` boards;
+  - **`margin-oracle`** iff `E >= 69` (the oracle-territory count: EXP-097's measured `69` boards with an
+    exact candidate among eight rows of this same alphabet, a committed lower bound on this set's ceiling)
+    and `N >= 34` and `F >= 10`;
+  - **`margin-carries`** iff `E >= 61` and `N >= 34` and `F >= 10`, where `61 = 34 + ceil(0.75 * 35)` and
+    `35 = 69 - 34` is the headroom the committed ceiling implies over the control - three quarters of it;
+  - **`margin-partial`** iff `E >= 56` (strictly above EXP-097's measured `55` on one eighth of the
+    candidates, so widening the set must not lose boards) and the carry conditions do not all hold;
+  - **`margin-refused`** otherwise.
+  The oracle-territory and carry conditions are reported separately, so a run that reaches the first but
+  not the second cannot be misread as a carry, and one that misses the first is refused as a solution even
+  if it keeps improving.
+- Cheapest instrument: the three-board smoke run through `scripts/run_bounded.py`
+  (`runs/exp098-smoke-job.json`), which exercises the candidate construction, the emitter check, the four
+  arms and the verdict arithmetic at ~`30` s; it is a path check and never evidence.
+- Cost: no fit and no weights. `446` census and `191` training-mix boards at `64` candidate reads plus the
+  stage and granted controls each - `42,042` lattice reads at the `26` ms/read EXP-097 measured, about
+  `1,093` s, plus the `70` s reader refit and `~180` s of population construction: `~1,350` s declared.
+  Ceiling `--memory-mib 3072 --wall-seconds 3600 --work-items 446`, one thread, CPU.
+- Disk: one report JSON - `446` rows of `64` margins, `64` displacements and `64` exact flags, at most
+  `8 MiB` declared - and no snapshots, weights or boards. That is inside the `2.34` GiB apparent headroom
+  [SPACE_PLAN.md](SPACE_PLAN.md) records against the COMPUTE.md ceiling.
+- Predicted outcome, declared before the run: **`margin-partial`, `56 <= E <= 60`.** EXP-097 converted `55`
+  of the `69` boards its eight-candidate set could reach (`0.797`), so more candidates should not lose
+  boards; but the same statistic must now separate the right row from `56` more near-ties, and at eight
+  candidates it matched the exact choice on only `0.123` of boards, so the expectation is above `55` and
+  short of the `61` carry bar. A miss either way is recorded as a miss.
+- Replaces: nothing. It is the step EXP-097's own record priced, and EXP-097 is neither re-run nor edited.
