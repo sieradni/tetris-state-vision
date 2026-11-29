@@ -110,3 +110,7 @@ measured at run time and was `1,535` boards (`307,000` cells) for
 a `1,536`-board cap at `512` groups, one incomplete view dropped. Every price is computed
 on the cap, which is the larger number. `runs/_exp103_repair.py` raises if any row's `board cap x 200`
 disagrees with its cell count, and `tests/test_ruling_arithmetic.py` enforces the same relation inside the suite.
+
+These are the ruling's prices, not a suite result: the record's spend gate is
+`runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
+covering the commits between that run and this text.

@@ -7405,6 +7405,9 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `2,048` groups (board cap `6,144`,
   `1,228,800` cells, `3066.06` s, ceiling `3300` s), or add the frozen-read control that reproduces by
   construction (`~187` s per run). No fit was launched.
+  These are the ruling's prices, not a suite result: the record's spend gate is
+  `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
+  covering the commits between that run and this text.
 - **Retained failures.** `runs/exp103-score-r1-job.json` (`failed`, fit admission refused `307,000` against a card
   that had written `307,200`), `runs/exp103-suite-r1-job.json` (`failed`, stale citation), and four dirty smoke
   attempts superseded by `runs/exp103b-smoke-job.json` at `9a1e789`.
@@ -7424,6 +7427,7 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   is `3,072 -> 614,400` and `6,144 -> 1,228,800`, priced at `1650.48`
   s and `3066.06` s under ceilings `1800` s and `3300` s.
   [scripts/exp103_pricing_audit.py](scripts/exp103_pricing_audit.py) recomputes it and
-  `tests/test_ruling_arithmetic.py` fails on any board/cell pair the lattice does not permit.
+  `tests/test_ruling_arithmetic.py` fails on any board/cell pair the lattice does not permit. This bullet quotes
+  prices and no suite result; the gate bullet below names the run.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling.

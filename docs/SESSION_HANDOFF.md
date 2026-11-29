@@ -184,6 +184,10 @@ options are the census-construction control at `1,024` groups (board cap `3,072`
 (`~187` s per run). No fit is admissible until that is answered, and the two owner decisions (the
 `166` captures at `0/166` admissible, and the product-frame ruling) are unchanged.
 
+These are the ruling's prices, not a suite result: the record's spend gate is
+`runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
+covering the commits between that run and this text.
+
 ## 6. Invariants a new session must not break
 
 1. **Rule before numbers.** A card's rule commits first; any clarification is an appended scope note

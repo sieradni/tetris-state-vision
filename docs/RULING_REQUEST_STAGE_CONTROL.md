@@ -15,6 +15,10 @@ One chain, and every figure in this document is a stage of it:
 
 **groups -> board cap -> cells -> seconds -> declared ceiling -> cache footprint.**
 
+These are the ruling's prices, not a suite result: the record's spend gate is
+`runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
+covering the commits between that run and this text.
+
 - **Board cap** = `3 x groups`: the fit builder takes at most three views per training group, so this is the most
   it may build. It is a *declared cap*, never a population.
 - **Cells** = `board cap x 200`: `200` is the granted lattice's cell count (`channel.CELLS`).
