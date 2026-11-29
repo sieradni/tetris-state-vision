@@ -440,9 +440,11 @@ def enlarged_score(card_commit, output, fit_groups, census_groups, warm_groups,
         return
 
     fit_started = time.monotonic()
+    fit_cells = int(len(fit_rich))
     model = _fit_float32(fit_rich, fit_labels)
+    del fit_rich, fit_labels
     fit_seconds = round(time.monotonic() - fit_started, 3)
-    say(f"read fitted on {len(fit_rich) // channel.CELLS} boards in {fit_seconds} s")
+    say(f"read fitted on {fit_cells // channel.CELLS} boards in {fit_seconds} s")
 
     emitter = emitter_agreement()
     say(f"emitter agreement: {emitter['pairs']} pairs, max |abs difference| {emitter['max_abs_difference']:.3e}")
@@ -517,7 +519,7 @@ def enlarged_score(card_commit, output, fit_groups, census_groups, warm_groups,
         "replaces": "EXP-103b (read103b-unadmitted)", "seed": channel.SEED, "space": read.SPACE,
         "declared": {"fit_groups": fit_groups, "views": list(VIEWS), "fit_boards": declared_boards,
                      "expected_boards": expect_boards, "expected_cells": expect_cells,
-                     "fit_cells": int(len(fit_rich)), "census_groups": census_groups,
+                     "fit_cells": fit_cells, "census_groups": census_groups,
                      "warm_groups": warm_groups, "near_cells": NEAR_CELLS, "replay_margin": REPLAY,
                      "requirement": REQUIREMENT, "reachable_boards": REACHABLE,
                      "committed_thresholded": COMMITTED_THRESHOLDED,
