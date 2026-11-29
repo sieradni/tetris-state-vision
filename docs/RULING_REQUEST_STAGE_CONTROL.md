@@ -7,7 +7,34 @@ counted at the stage lattice, so it is a property of the reader, and every commi
 since EXP-083 was the same `192`-board read counted again. The enlarged fit measured `398` of
 `444` at `0.000968` (`+83` against the committed decode's `315` at
 `0.003502`) but under a control chosen after that number was known, so the record holds it as
-`read103b-unadmitted`. Only the owner can say which control authorizes the next enlargement.
+`read103b-unadmitted`. Which control, and at which size, the next enlargement may use is the owner's to
+say - for the reason stated below, not because the ruler is unknowable.
+
+## Why this is the owner's, stated correctly
+
+The first version of this page rested the ask on a general claim - only the owner can say which control authorizes
+the next enlargement - which reads as though the ruler a verdict is judged against were the open question. That
+overstates what is open: the technical half is already settled arithmetic. The stage arm is
+`apply_mlp` at the stage lattice, so it conditions on the read - `34` at the committed `192` boards and `42` at
+the enlarged `1,535` - and no choice of control can make a refit reproduce `34`.
+
+The binding reason is the **scope of the authorization that commissioned EXP-103**. That authorization priced one
+enlargement at `8.0x` - `512` of the training split's `6,912` groups - under the stage control. B.1 and B.2 are
+`16x` and `32x`, so an agent that re-registered a better control at either size would be spending outside the
+authorization it was given, whatever the control's merits. The control clause is the owner's because it is a term
+of the owner's grant, not because the ruler is unknowable.
+
+Two consequences follow, and they are stated here rather than left implied:
+
+- **Option C needs no approval.** A frozen-read refit that must read `34` and `301` of `446` before the treatment
+  is scored is a *stricter* control than the mandate, not a replacement for it, so it can be written into a card
+  and pre-registered before any fit - which is exactly what EXP-103b did not do. It is an agent-side instrument.
+- **Option C rescues nothing retroactively and lifts no mandate.** `read103b-unadmitted` stays as adjudicated:
+  that pass chose its control after the measurement was known, and a better control added afterwards cannot make
+  it pre-registered. Option C also does not lift the `8.0x` limit - a run above `512` groups still needs the
+  size decision below.
+
+One question is therefore open - control and size - and it is one line to answer.
 
 ## How every price below is computed
 
@@ -90,6 +117,10 @@ reader's own wiring - nothing can without a second fit - but it makes the protoc
   `117.5` s, so the control adds about **`187` s** to a run, on top of the option it
   guards. It composes with either size in Option B.
 
+**This option needs no approval.** It is stricter than the mandate rather than a substitute for it, so it can
+be pre-registered inside the card of whichever enlargement is licensed. It cannot repair `read103b-unadmitted`
+retroactively, and it does not lift the `8.0x` limit: the size question above is still the owner's.
+
 ## What each option costs the programme
 
 - **Option A** closes the enlargement lever by specification: the measured `+83` stands unadmitted
@@ -98,7 +129,8 @@ reader's own wiring - nothing can without a second fit - but it makes the protoc
 - **Option B** licenses one more enlargement at a declared cap. The `512`-group measurement is the prior; the
   question it answers is whether per-cell error follows the board count down.
 - **Option C** is the cheapest of the three and composes with B. It converts the failure mode that voided EXP-103
-  into an automatic refusal.
+  into an automatic refusal. It also needs no approval of its own: the question this request asks is whether
+  an enlargement is licensed and at which size, and this control rides on either answer.
 
 No fit is launched under this request. The `166` captures (`0/166` admissible) and the product-frame ruling are
 untouched, and nothing here changes the ruling those two await.

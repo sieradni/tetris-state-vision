@@ -204,7 +204,9 @@ no refit can satisfy that mandate - that finding stands. The next step is the ow
 ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)): the census construction at `1,024` groups (board cap `3,072`,
 `614,400` cells, `1650.48` s, ceiling `1800` s) or
 `2,048` groups (board cap `6,144`,
-`1,228,800` cells, `3066.06` s, ceiling `3300` s), or the frozen-read control that reproduces by construction. No fit is admitted until then.
+`1,228,800` cells, `3066.06` s, ceiling `3300` s), or the frozen-read control that reproduces by construction. No fit is admitted until then. The three asks
+are consolidated in [OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md) with their recorded prices and what each
+answer does not buy.
 
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`

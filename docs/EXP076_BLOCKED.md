@@ -58,7 +58,9 @@ Two independent blockers, either of which is sufficient:
   review - presumes a reviewed provenance and a decision about the frame's population; a draft entry
   with both permissions false is not an input under any scope. Setting those fields is the owner's
   provenance and plausibility review, not an agent action, and the rule that human effort stops at
-  "could this board occur" means an agent cannot manufacture them.
+  "could this board occur" means an agent cannot manufacture them. `permission.training` stays false
+  under any grant that keeps `AGENTS.md` rule 1, which confines real captures to unsupervised adaptation
+  and review; the grant this page asks for is therefore **adaptation-only** (section 7).
 
 So P3 is blocked by the workspace and by permission, not by imagination. Copying the frames in, or
 authorising their use in place, plus the owner's review of the `166` drafts, would unblock it; that is
@@ -158,11 +160,15 @@ receipt exists, not after a run.
 
 ## 7. What would unblock each
 
-- **P3**: the owner reviews the `166` drafts for plausibility, sets `permission.training`/`evaluation`
-  (or an explicit adaptation-only permission), and either copies the frames into this workspace or
-  authorises the reads in place. Then a card can be pre-registered for unsupervised adaptation with
-  the standing visibility-contract instrument, since a new hidden-component label policy needs a
-  paired-raster equivalence test.
+- **P3**: the owner reviews the `166` drafts for plausibility - "could this board occur", nothing more -
+  grants **adaptation-only permission** (`permission.evaluation` plus an explicit adaptation-only grant),
+  and either copies the frames into this workspace or authorises the reads in place. Adaptation-only is
+  the only grant on offer: `AGENTS.md` rule 1 states "do not introduce a human-labelled dataset, scrape a
+  labelled corpus, or treat the 166 real captures as training labels", and rule 2 states the review record
+  is not a benchmark, so `permission.training: true` would require rewriting that rule first. This page
+  does not ask for that. Then a card can be pre-registered for unsupervised adaptation with the standing
+  visibility-contract instrument, since a new hidden-component label policy needs a paired-raster
+  equivalence test.
 - **Objective**: a re-issue pass over the `60` artifacts citing `src/tetris_vision/model.py` (new
   revisions with identical figures, contracts repointed), which frees the file for a new head or tap;
   then the card M4 named - per-column stack profile, or a tap that reads the column below the cell -

@@ -7404,7 +7404,9 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `614,400` cells, `1650.48` s, ceiling `1800` s) or
   `2,048` groups (board cap `6,144`,
   `1,228,800` cells, `3066.06` s, ceiling `3300` s), or add the frozen-read control that reproduces by
-  construction (`~187` s per run). No fit was launched.
+  construction (`~187` s per run). No fit was launched. The three asks are consolidated in
+  [OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md), with their recorded prices and what each answer does not
+  buy; that page claims no approval and decides none of them.
   These are the ruling's prices, not a suite result: the record's spend gate is
   `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
   covering the commits between that run and this text.
