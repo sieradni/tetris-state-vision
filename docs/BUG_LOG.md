@@ -6638,21 +6638,24 @@ the card's scientific ceiling (the `3,300` s wall) unchanged.
 **Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,219` tests in `891.6` s at head
 `c10defe`, `git_dirty: false`).
 
-## V-318 - the priced fit was a projection, and the wall it set was below what the instrument cost
+## V-318 - the wall carried a priced total's margin, not this machine's measured spread
 
 **Symptom.** `runs/exp104-score-r2-job.json` (`wall_timeout`, exit `124`, `3,300.005` s at head `c10defe`,
 `git_dirty: false`, `peak_job_commit_bytes` `2,089,988,096`) reproduced the frozen-read control - `stage 34/446
 (required 34), granted 301/446 (required 301) -> passed` in `131.3` s - built the census in `231.4` s, and then had
 not finished the fit after the `2,520` s the ceiling left for it. No report was written and nothing was scored.
 
-**Root cause.** [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)'s table prices the `2,048`-group
-fit at `2,117.84` s by scaling a rate measured on a smaller population, and EXP-104's card took that projection as the
-basis of its `3,300` s ceiling. Two other prices on the same machine had already run above their projections - the
-control's refit `131.3` s against `70` s (`1.87x`) and the suite `891.6` s against `315.7` s (`2.82x`) - so the fit
-was the one number in the plan that had never been measured at this population.
+**Root cause.** The `3,300` s ceiling carried about `4%` over the priced total of `3,066.06` s, and this machine's
+stages vary by more than that. EXP-105's pass times the same fit at `2,015.682` s (`read.fit_seconds`) - under the
+`2,117.84` s [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md) projected - while the census build
+and the control's `446`-board pass cost `218.1` s and about `549` s against the `234.9` s and `~187` s they were
+priced at. Two prices on the same machine had already run above their projections (the control's refit `131.3` s
+against `70` s, `1.87x`; the suite `891.6` s against `315.7` s, `2.82x`), so the price was roughly right and the
+margin was the defect: a wall is a total of prices plus a margin measured at this load, and only the first half had
+been done.
 
-**Detection class.** cost-projection: a ceiling derived from an extrapolated price rather than from the same
-instrument's measured stages.
+**Detection class.** cost-margin: a ceiling set to a priced total plus a nominal margin, on a machine whose stages
+have a measured spread wider than that margin.
 
 **Instrument.** Named and required, not built in this pass: every long stage should print its own step-rate line at a
 fixed boundary (the fit its step count and rate every `250` steps) so a ceiling can be checked against a measured
