@@ -35,17 +35,15 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 
 ## 2. Repo state
 
-- Head `0543fb5` (the EXP-099 record), tree clean, nothing pushed (branch far ahead of `origin/main`).
+- Head: the commit that carries this page, and the live gate below names it. Tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-099's, EXP-100's and EXP-101's instruments landed after it. The live gate is the
-  full suite at `7d19cbb`, **`3219` tests `OK`** (`315.734` s test clock, `319.969` s job),
-  `git_dirty: false`, receipt `runs/exp104-suite-r8-job.json` - the run at the commit that carries this
-  record's price prose, and the same receipt and head the checkpoint quotes
-  (`runs/exp104-suite-r5`, `r6` and `r4` are superseded history; `runs/exp104-suite-r3` is historical because
-  it predates the gate numbers). `runs/exp104-suite-r9-job.json` (`passed`, exit `0`, `3,219` tests `OK`,
-  `git_dirty: false` at `83b1d5d`) is the run at the commit that copied that run's head and timings onto the
-  gate line, and both receipts are tracked, so the pairing is checkable from a clone without the run
-  directory. Every earlier suite receipt is historical, because
+  full suite at `44e54b9`, **`3248` tests `OK`** (`361.294` s test clock, `365.7` s job),
+  `git_dirty: false`, receipt `runs/exp104-suite-r39-job.json` - the run at the commit that carries the
+  default-admission rule and the twenty-fourth checkpoint that quotes it. `runs/exp104-suite-r8-job.json` and
+  `runs/exp104-suite-r9-job.json` (`3219` tests at `7d19cbb` and `83b1d5d`, tracked so the pairing is checkable
+  from a clone) are the earlier gates; `runs/exp104-suite-r5`, `r6` and `r4` are superseded history, and
+  `runs/exp104-suite-r3` is historical because it predates the gate numbers. Every earlier suite receipt is historical, because
   EXP-083's to EXP-097's instruments are code and code invalidates a cited receipt; EXP-095's first attempt
   at `1ef85cb` (`failed`) is retained as V-316, as is EXP-097's first suite attempt r1 (`runs/exp097-suite-r1-job.json`,
   `failed` in `0.372` s on a `discover -t .` argument, no numbers).

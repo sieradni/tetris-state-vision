@@ -6649,11 +6649,11 @@ this entry first carried for the census peak, `1,345,290,240` B, was a transcrip
 that names no record is priced against the one its argv matches, and a launch whose argv matches nothing starts with
 `launch-budget-unpriced` in its receipt rather than with silence.
 
-**Named green run.** `runs/exp104-suite-r36-job.json` (`passed`, exit `0`, `3,242` tests in `322.1` s at head
-`6e88442`, `git_dirty: false`) - the gate at the head that carries the instrument;
-`runs/exp104-suite-r31-job.json` (`3,225` tests at `c10defe`) is the earlier gate this one supersedes, and
-`runs/exp104-suite-r35-job.json` (`failed`, two catalogue pins) is the run that refused the digest move
-before the allowance was recorded.
+**Named green run.** `runs/exp104-suite-r39-job.json` (`passed`, exit `0`, `3,248` tests in `365.7` s at head
+`44e54b9`, `git_dirty: false`) - the gate at the head that carries the default-admission rule;
+`runs/exp104-suite-r36-job.json` (`3,242` tests at `6e88442`) and `runs/exp104-suite-r31-job.json` (`3,225` at
+`c10defe`) are the earlier gates it supersedes, and `runs/exp104-suite-r35-job.json` (`failed`, two catalogue pins)
+is the run that refused the digest move before the allowance was recorded.
 
 ## V-318 - the wall carried a priced total's margin, not this machine's measured spread
 
@@ -6690,6 +6690,7 @@ operator asking for it: `run_bounded` prices every launch against the record its
 ladder and prediction at `--wall-seconds 5400 --memory-mib 3072`, names `EXP-104` as the card it replaces, and states
 the measured floor it is sized from.
 
-**Named green run.** `runs/exp104-suite-r36-job.json` (`passed`, exit `0`, `3,242` tests in `322.1` s at
-`6e88442`, `git_dirty: false`); `runs/exp104-suite-r31-job.json` (`3,225` at `c10defe`) and
-`runs/exp104-suite-r33-job.json` (`3,225` at `9ca2b76`) are the earlier gates it supersedes.
+**Named green run.** `runs/exp104-suite-r39-job.json` (`passed`, exit `0`, `3,248` tests in `365.7` s at
+`44e54b9`, `git_dirty: false`); `runs/exp104-suite-r36-job.json` (`3,242` at `6e88442`),
+`runs/exp104-suite-r31-job.json` (`3,225` at `c10defe`) and `runs/exp104-suite-r33-job.json` (`3,225` at `9ca2b76`)
+are the earlier gates it supersedes.

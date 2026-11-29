@@ -7599,5 +7599,6 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp104-suite-r39-job.json` (`--memory-mib 1536`, `1,800` s wall, `--threads 1`), the full
-suite at the head that carries this page; its count, duration and head are recorded in this section once it ran.
+**Gate receipt:** `runs/exp104-suite-r39-job.json` (`passed`, exit `0`, `3,248` tests in `361.294` s of test clock
+and `365.7` s of job, `913,772,544` B peak, `--memory-mib 1536`, `1,800` s wall, `--threads 1`, `git_dirty: false` at
+`44e54b9`) - one run, one head, at the commit that carries the default-admission rule and this page.
