@@ -7517,3 +7517,10 @@ card that scored: `runs/exp104-score-r3-job.json` is `passed`, exit `0`, `2,862.
 [EXP104_ENLARGED_FIT.md](EXP104_ENLARGED_FIT.md) with its artifact
 [exp104-enlarged-fit.json](exp104-enlarged-fit.json). `read103b-unadmitted` stays unadmitted and the frame
 admission's numbers are untouched (`0.756720` at `11.7667%`, abstention `coverage-null`, wall `26.417x`).
+
+**The suite at the corrected report.** The gate that preceded scoring is `runs/exp104-suite-r31-job.json` at
+`c10defe`. The report that followed it was corrected once the scored numbers were in - a stage bound taken from an
+unprinted timestamp, and `V-318`'s cause, which the pass itself disproved by timing the fit at `2,015.682` s, under
+its `2,117.84` s price - and `runs/exp104-suite-r33-job.json` is the full suite at the corrected head.
+`runs/exp104-suite-r32-job.json` is a stopped run rather than a result: it was halted so the correction landed
+before the documentation contracts read those pages, and its receipt never finalized.
