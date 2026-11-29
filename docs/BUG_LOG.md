@@ -6644,8 +6644,11 @@ naming the `1,282.7` MiB peak that raised `MemoryError` and the fit that overran
 this entry first carried for the census peak, `1,345,290,240` B, was a transcription; the receipt records
 `1,345,028,096` B (`1,282.7` MiB), and the guard reads the receipt.
 
-**Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,225` tests in `891.6` s at head
-`c10defe`, `git_dirty: false`).
+**Named green run.** `runs/exp104-suite-r36-job.json` (`passed`, exit `0`, `3,242` tests in `322.1` s at head
+`6e88442`, `git_dirty: false`) - the gate at the head that carries the instrument;
+`runs/exp104-suite-r31-job.json` (`3,225` tests at `c10defe`) is the earlier gate this one supersedes, and
+`runs/exp104-suite-r35-job.json` (`failed`, two catalogue pins) is the run that refused the digest move
+before the allowance was recorded.
 
 ## V-318 - the wall carried a priced total's margin, not this machine's measured spread
 
@@ -6680,5 +6683,6 @@ armed ([COMPUTE.md](COMPUTE.md) section 2).
 ladder and prediction at `--wall-seconds 5400 --memory-mib 3072`, names `EXP-104` as the card it replaces, and states
 the measured floor it is sized from.
 
-**Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,225` tests in `891.6` s at `c10defe`), and
-`runs/exp104-suite-r33-job.json` at `9ca2b76` after the corrections, `3,225` tests in `323.955` s.
+**Named green run.** `runs/exp104-suite-r36-job.json` (`passed`, exit `0`, `3,242` tests in `322.1` s at
+`6e88442`, `git_dirty: false`); `runs/exp104-suite-r31-job.json` (`3,225` at `c10defe`) and
+`runs/exp104-suite-r33-job.json` (`3,225` at `9ca2b76`) are the earlier gates it supersedes.

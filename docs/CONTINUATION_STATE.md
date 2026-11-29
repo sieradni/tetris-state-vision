@@ -7564,5 +7564,6 @@ refused it before the allowance was recorded - the instrument working, not a tes
 is recorded in `docs/catalogue-allowances.json` with its reason, and the gate is the run at the head that carries
 it.
 
-**Gate receipt:** `runs/exp104-suite-r36-job.json` (`--memory-mib 1536`, `1,800` s wall, `--threads 1`, `3,242`
-declared work items).
+**Gate receipt:** `runs/exp104-suite-r36-job.json` (`passed`, exit `0`, `3,242` tests in `317.547` s of test
+clock and `322.1` s of job, `--memory-mib 1536`, `1,800` s wall, `--threads 1`, `git_dirty: false` at
+`6e88442`) - one run, one head, at the commit that carries the instrument and this page.
