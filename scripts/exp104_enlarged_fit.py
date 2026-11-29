@@ -136,7 +136,17 @@ def _build_shard(shard, groups):
     np.savez(shard, fit_rich=np.vstack(rich), fit_labels=np.concatenate(labels))
 
 
-def _build_population(cache, groups, shard_groups):
+class _BuiltShape:
+    """Shape-only stand-in for the merged population in a build-only probe."""
+
+    def __init__(self, shape):
+        self.shape = shape
+
+    def __len__(self):
+        return int(self.shape[0])
+
+
+def _build_population(cache, groups, shard_groups, load=True):
     """Chunked, resumable build: each shard is written before the next group starts."""
     shards = cache.with_suffix("") / "shards"
     started = time.monotonic()
@@ -152,20 +162,30 @@ def _build_population(cache, groups, shard_groups):
     for part in parts:
         with np.load(part) as data:
             rows += len(data["fit_rich"])
-    rich = np.empty((rows, 158), dtype=np.float32)
+    # Merge through a disk-backed memmap, so the merge never holds the population in private commit.
+    staging = cache.with_suffix(".merge.npy")
+    merged = np.lib.format.open_memmap(staging, mode="w+", dtype=np.float32, shape=(rows, 158))
     labels = np.empty(rows, dtype=bool)
     position = 0
     for part in parts:
         with np.load(part) as data:
             chunk = data["fit_rich"]
-            rich[position:position + len(chunk)] = chunk
+            merged[position:position + len(chunk)] = chunk
             labels[position:position + len(chunk)] = data["fit_labels"]
             position += len(chunk)
+    merged.flush()
+    del merged
     cache.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(cache, fit_rich=rich, fit_labels=labels)
+    np.savez(cache, fit_rich=np.load(staging, mmap_mode="r"), fit_labels=labels)
+    staging.unlink()
     for part in parts:
         part.unlink()
     shards.rmdir()
+    if not load:
+        say(f"fit population built: ({rows}, 158) at {time.monotonic() - started:.1f} s, cached as float32")
+        return _BuiltShape((rows, 158)), labels
+    with np.load(cache) as data:
+        rich = np.asarray(data["fit_rich"], dtype=np.float32)
     say(f"fit population built: {rich.shape} at {time.monotonic() - started:.1f} s, cached as float32")
     return rich, labels
 
@@ -182,9 +202,9 @@ def enlarged_fit(cache, groups, expected_boards, expected_cells, strict=True, bu
             fit_labels = np.asarray(data["fit_labels"], dtype=bool)
         say(f"fit population restored from cache: {fit_rich.shape} ({stored_dtype} stored)")
     else:
-        rich, labels = _build_population(cache, groups, shard_groups)
+        rich, labels = _build_population(cache, groups, shard_groups, load=not build_only)
         stored_dtype = "float32"
-        fit_rich = np.asarray(rich, dtype=np.float32)
+        fit_rich = rich if build_only else np.asarray(rich, dtype=np.float32)
         fit_labels = labels
     rows, boards = len(fit_rich), len(fit_rich) // channel.CELLS
     if strict:
