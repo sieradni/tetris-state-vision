@@ -8803,3 +8803,67 @@ the control clause.
   requirement. Two receipts this card cited were `git_dirty: true` (`runs/exp103-probe-job.json`,
   `runs/exp103-smoke-r4-job.json`); clean re-runs at `9a1e789` (`runs/exp103b-probe-job.json`,
   `runs/exp103b-smoke-job.json`) supersede them.
+
+## EXP-104 - the reader fitted on 2,048 training-split groups, with the frozen-read control inside the run
+
+Status: **pre-registered before any EXP-104 scored receipt exists**, 2026-11-29, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It replaces `EXP-103b`, whose measurement stands and whose verdict stays
+`read103b-unadmitted`: the control that pass used was chosen after its number was known.
+
+The [ruling request](RULING_REQUEST_STAGE_CONTROL.md) priced one further enlargement and named the control that
+does not move. This card takes the `32x` size - `2,048` of the training split's `6,912` groups, cap `6,144`
+boards / `1,228,800` cells - and attaches the frozen-read control, implemented inside the instrument rather than
+beside it.
+
+- Question: with the reader fitted on `2,048` training-split groups and EXP-082's decoder in place, does the read
+  move toward the committed `0.000871` per-cell requirement from EXP-103b's `0.000968` at `1,535` boards - and do
+  the board count and the per-cell error agree about where it stands?
+- Population: fit on training groups `0..2047` at three views. The probe measured **`6138` boards /
+  `1227600` cells** kept of the cap's `6,144` boards / `1,228,800` cells: `6` boards drop to the
+  incomplete-granted-lattice rule EXP-083/094/103 apply, not to a policy change. Cached as float32 (`741.1` MiB,
+  `574.8` s, `runs/exp104/cache/fit-2048.npz`). Evaluation on the same `446`-board development census, `444` reachable, the
+  two unsupported truths named in EXP-103's card; diagnostics on the split's last `64` groups.
+- Dtype: features are cached and fitted as float32, with mean and scale accumulated in float64 over the stored
+  values (`scripts/exp104_enlarged_fit.py::_fit_float32`). EXP-103b fitted a float64 cache. The dtype is the only
+  difference from that pass besides the population and the control, and the report states it beside every
+  comparison.
+- Admission: all of it inside the receipt before any census board is believed.
+  1. **The frozen-read control first.** The committed `192`-board read (`runs/exp094/cache/read.npz`) is refitted
+     inside the run from pixels and must read `34` stage and `301` of `446` granted before the treatment model is
+     scored. A mismatch writes a refusal report with verdict `exp104-frozen-read-refusal`, scores nothing, and is
+     re-entered only after the mis-wiring is found and fixed.
+  2. The fit population must be exactly `6138` boards / `1227600` cells at the committed `158` feature width,
+     with `max(fit group) = 2047 < 6912 = min(census group)`, else `exp104-protocol`.
+  3. The census construction reproduces: `446` boards, `444` reachable, `2` unsupported truths, else
+     `exp104-protocol`.
+  4. The replay gate holds on every reachable board (`+12`/`-12` margins decode back), `0` failures on `444`,
+     else `exp104-void`.
+  5. The emitter agrees with EXP-094's scalar reference on `400` pairs, and the cached read-out equals the
+     committed `apply_mlp` on `200` logits.
+- Kill: with `E` the exact count of the `444` reachable boards and `e_c` its per-cell error, against the committed
+  EXP-102b decode (`315` at `0.003502`):
+  - **`exp104-oracle`** iff `E >= 367` and `e_c <= 0.000871`;
+  - **`exp104-carries`** iff `E >= 341` and `e_c < 0.003502`;
+  - **`exp104-partial`** iff `E >= 321` and `e_c < 0.003502`;
+  - **`exp104-refused`** otherwise, with `exp104-protocol` for a failed admission, `exp104-void` for a failed
+    replay gate, and `exp104-frozen-read-refusal` for a control that does not reproduce.
+- Cheapest instrument: the smoke run (`1` census group, `2` fit groups), which exercises the refit, the control,
+  the read-out agreement and the refusal path.
+- Cost: one refit and one scored pass over the cache. The ruling prices the `2,048`-group pass at `3,066.06` s
+  under a `3,300` s declared ceiling; the frozen-read control measured `136` s in the smoke, which the ceiling
+  absorbs. Declared `--memory-mib 1280 --wall-seconds 3300 --work-items 446`, one thread, CPU. The receipt records
+  elapsed against `3,300` s; a run that exceeds it is recorded as failed host evidence and re-entered, never
+  widened to pass.
+- Disk: the float32 fit cache `741.1` MiB plus one report JSON under `6` MiB; no snapshots and no new
+  population artifact.
+- Predicted outcome, declared before scoring: **`exp104-carries`** - the board count at or above the `341` carry
+  bar while the per-cell error stays above `0.000871`, or the reverse. The prediction is not a claim and is
+  recorded beside the result.
+
+### What this is not
+
+Nothing here ranks a candidate: no alphabet is loaded and no row is scored, and the decoder is EXP-082's
+committed one, imported unchanged. No threshold moves, `read103b-unadmitted` stays unadmitted, and the frame
+admission's measured nulls are untouched by this card (`0.756720` at `11.7667%`, abstention `coverage-null`, wall
+`26.417x`).
+

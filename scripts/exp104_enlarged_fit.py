@@ -16,6 +16,7 @@ import argparse
 import json
 import sys
 import time
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -190,11 +191,27 @@ def _build_population(cache, groups, shard_groups, load=True):
     return rich, labels
 
 
+def _cached_header(cache):
+    """Shape and dtype of the cached population without reading its rows."""
+    with zipfile.ZipFile(cache) as archive:
+        with archive.open("fit_rich.npy") as handle:
+            version = np.lib.format.read_magic(handle)
+            reader = (np.lib.format.read_array_header_1_0 if version == (1, 0)
+                      else np.lib.format.read_array_header_2_0)
+            shape, _, dtype = reader(handle)
+    return tuple(int(part) for part in shape), str(dtype)
+
+
 def enlarged_fit(cache, groups, expected_boards, expected_cells, strict=True, build_only=False,
                  shard_groups=64):
-    """`groups` training-split groups at three views, cached as float32 and fitted after a float64 cast."""
+    """`groups` training-split groups at three views, cached as float32 and fitted in place."""
     stored_dtype = None
-    if cache.exists():
+    fit_labels = None
+    if cache.exists() and build_only:
+        shape, stored_dtype = _cached_header(cache)
+        fit_rich = _BuiltShape(shape)
+        say(f"fit population restored from cache header: {shape} ({stored_dtype} stored)")
+    elif cache.exists():
         with np.load(cache) as data:
             stored = data["fit_rich"]
             stored_dtype = str(stored.dtype)
@@ -282,10 +299,15 @@ def _fit_float32(rich, labels):
     optimizer = torch.optim.Adam(net.parameters(), lr=channel.MLP_LR)
     loss = torch.nn.BCEWithLogitsLoss()
     net.train()
+    # Full-batch Adam, accumulated over micro-batches: the objective is the mean over the whole population, but
+    # one chunk of activations is alive at a time, so the fit stays inside a small commit reservation.
+    batch = 262144
     for _ in range(channel.MLP_STEPS):
         optimizer.zero_grad()
-        value = loss(net(x), y)
-        value.backward()
+        for start in range(0, count, batch):
+            stop = min(start + batch, count)
+            value = loss(net(x[start:stop]), y[start:stop])
+            (value * ((stop - start) / count)).backward()
         optimizer.step()
     net.eval()
     return {"mean": mean, "scale": scale,
@@ -560,8 +582,8 @@ def main():
     parser.add_argument("--fit-groups", type=int, default=FIT_GROUPS)
     parser.add_argument("--census-groups", type=int, default=CENSUS_GROUPS)
     parser.add_argument("--warm-groups", type=int, default=WARM_GROUPS)
-    parser.add_argument("--expect-boards", type=int, default=EXPECTED_BOARDS)
-    parser.add_argument("--expect-cells", type=int, default=EXPECTED_CELLS)
+    parser.add_argument("--expect-boards", type=int, default=None)
+    parser.add_argument("--expect-cells", type=int, default=None)
     parser.add_argument("--declared-ceiling", type=int, default=3300)
     parser.add_argument("--build-only", action="store_true")
     parser.add_argument("--smoke", action="store_true")
@@ -571,15 +593,17 @@ def main():
     census_groups = args.census_groups
     fit_groups = args.fit_groups
     warm_groups = args.warm_groups
+    expect_boards = 0 if args.expect_boards is None else args.expect_boards
+    expect_cells = 0 if args.expect_cells is None else args.expect_cells
     if args.smoke:
         CACHE = CACHE / "smoke"
         census_groups, fit_groups, warm_groups = SMOKE["census"], SMOKE["fit"], 1
-        args.expect_boards, args.expect_cells = 0, 0
+        expect_boards, expect_cells = 0, 0
     if args.build_only:
         started = time.monotonic()
         groups = list(read._split_groups("training"))[:fit_groups]
         fit_rich, _, cache_info = enlarged_fit(CACHE / f"fit-{fit_groups}.npz", groups,
-                                               args.expect_boards, args.expect_cells,
+                                               expect_boards, expect_cells,
                                                strict=False, build_only=True)
         payload = {"instrument": "exp104-enlarged-fit", "probe": "build-only",
                    "fit_groups": fit_groups,
@@ -595,8 +619,11 @@ def main():
             f"{payload['cache_mib']} MiB {payload['cache_dtype']} at {payload['seconds']} s")
         say(f"report {path.as_posix()}")
         return
+    if expect_boards <= 0 or expect_cells <= 0:
+        raise SystemExit("the population must be declared with --expect-boards/--expect-cells; "
+                         "nothing is scored")
     enlarged_score(args.card_commit, args.output, fit_groups, census_groups, warm_groups,
-                   args.expect_boards, args.expect_cells, args.declared_ceiling)
+                   expect_boards, expect_cells, args.declared_ceiling)
 
 
 if __name__ == "__main__":
