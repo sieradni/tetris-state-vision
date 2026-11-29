@@ -7433,3 +7433,22 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   prices and no suite result; the gate bullet below names the run.
 - **The owner's two decisions are unchanged:** the `166` captures (`0/166` admissible) and the product-frame
   ruling.
+
+**Checkpoint 2026-11-29 (twentieth) - asks 1 and 3 are approved; ask 1 has no size, and ask 2 has no answer.**
+
+- **Approved, 2026-11-29.** The owner approved asks **1** and **3** of
+  [OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md). Ask **3** (the product frame) is a yes:
+  [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md) section 7's frame admission is answered, and a card may now
+  be pre-registered against the stage frame under the measured `1.695097` cells on the fifteen held-out boards.
+  It buys no product claim: the abstention instrument is still `coverage-null`, the read at that frame is
+  `0.756720` at `11.7667%`, and the `26.417x` wall is unchanged.
+- **Ask 1 is approved but not sized.** No size was named with the approval, so no enlargement card is opened
+  and no fit is launched, and the agent does not pick one. The request's own prices stand: `1650.48` s under a
+  `1800` s ceiling at `1,024` groups, `3066.06` s under `3300` s at `2,048`; the frozen-read control adds
+  `~187` s on top, which fits under `3300` s at `2,048` groups and would move a `1,024`-group run past the
+  `1800` s ceiling, so that pairing needs the ceiling restated in its card.
+- **Ask 2 (the `166` captures) has no answer, and the silence is not a grant.** `0/166` admissible, every review
+  still `draft`; Step 3a, M3's real-image items 4-5 and P4's real-capture half remain blocked.
+- **Not done, and not claimed.** `DIRECTION` section 3 still reads "instrument or teacher", and the four entry
+  points have not been updated for a product frame: that wording pass belongs with the first stage-frame card,
+  and no product-frame claim is made before it. No price, threshold, receipt or card changed; nothing pushed.

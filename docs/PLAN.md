@@ -204,9 +204,10 @@ no refit can satisfy that mandate - that finding stands. The next step is the ow
 ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)): the census construction at `1,024` groups (board cap `3,072`,
 `614,400` cells, `1650.48` s, ceiling `1800` s) or
 `2,048` groups (board cap `6,144`,
-`1,228,800` cells, `3066.06` s, ceiling `3300` s), or the frozen-read control that reproduces by construction. No fit is admitted until then. The three asks
-are consolidated in [OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md) with their recorded prices and what each
-answer does not buy.
+`1,228,800` cells, `3066.06` s, ceiling `3300` s), or the frozen-read control that reproduces by construction. No fit is admitted until then. **2026-11-29:** the owner approved the control request and the product frame
+([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md), which carries the recorded prices); the size the control
+approval licenses was not named, so no fit is admitted yet, and the frame approval admits a card against the
+stage frame, not a product claim.
 
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
@@ -251,11 +252,13 @@ Two honest limits of that number, stated so it is not over-read:
   other way scores a `0.657`-ceiling read and cannot resolve the channel it claims to test.
 - Treating a full suite run as the unit of diligence. The unit is a receipt at a declared head
   ([COMPUTE.md](COMPUTE.md) section 4 says which change needs which gate).
-- A product-frame claim made without a frame. [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md)
-  records that no admissible product frame exists today: the granted frame is an instrument by its own
-  definition (EXP-069), a deterministic runtime stage is an undecided owner question whose abstention
-  instrument is a measured null (EXP-036), and a learned canonicalizer is refused (EXP-001b). Reads at
-  the granted frame are capability claims and are never reported as product numbers.
+- A product number claimed from an admitted frame. [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md)
+  records that the deterministic stage frame was admitted as a product inference component on 2026-11-29 at
+  `1.695097` cells ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)); its read is `0.756720` at `11.7667%`
+  and its abstention instrument is `coverage-null` (EXP-036), so a product number still needs a
+  pre-registered coverage card. The granted frame is an instrument by its own definition (EXP-069) and a
+  learned canonicalizer is refused (EXP-001b); reads at the granted frame are capability claims and are
+  never reported as product numbers.
 
 ## 5. How progress is counted
 

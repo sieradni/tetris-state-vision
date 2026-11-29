@@ -225,13 +225,18 @@ eight times the training population - `1,535` procedural training-split boards i
 **`read103b-unadmitted`** ([docs/EXP103_ADJUDICATION.md](docs/EXP103_ADJUDICATION.md)): the mandate required
 the stage control `34/446`, the arm read `42`, and the replacement control was chosen after the
 number was known. The finding that stands is arithmetic - the stage arm is the scored read, so it is
-read-dependent - and the enlargement is now an owner decision
-([docs/RULING_REQUEST_STAGE_CONTROL.md](docs/RULING_REQUEST_STAGE_CONTROL.md)). The read moves when its inputs or its output rule change, not when
+read-dependent - and the enlargement is an owner decision, approved on 2026-11-29 with the size it
+licenses not yet named, so no enlargement is admitted
+([docs/RULING_REQUEST_STAGE_CONTROL.md](docs/RULING_REQUEST_STAGE_CONTROL.md),
+[docs/OWNER_ACTION_SHEET.md](docs/OWNER_ACTION_SHEET.md)). The read moves when its inputs or its output rule change, not when
 a candidate is chosen.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's
 own ceiling (`2.300%` union per-cell, `26.417x` the support requirement,
 [docs/EXP075_WALL_RECEIPT.md](docs/EXP075_WALL_RECEIPT.md)) is unchanged for the weights it binds, and
-the certified `0` of `2,986` read is a granted-frame instrument, never a product number:
-[docs/FRAME_ADMISSIBILITY.md](docs/FRAME_ADMISSIBILITY.md) still records that no admissible product frame
-exists. [docs/PLAN.md](docs/PLAN.md) states the current step.
+the certified `0` of `2,986` read is a granted-frame instrument, never a product number. The product
+frame was decided on 2026-11-29: the deterministic stage may ship as a product inference component at its
+measured cross-domain `1.695097` cells
+([docs/FRAME_ADMISSIBILITY.md](docs/FRAME_ADMISSIBILITY.md),
+[docs/OWNER_ACTION_SHEET.md](docs/OWNER_ACTION_SHEET.md)), while its number is still a measured null - the
+read at that frame is `0.756720` at `11.7667%` and its abstention instrument is `coverage-null`. [docs/PLAN.md](docs/PLAN.md) states the current step.

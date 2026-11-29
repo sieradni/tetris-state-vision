@@ -2,19 +2,25 @@
 
 **Status.** Docs-only, written 2026-11-29 against the committed record. This page consolidates the three owner
 asks: each one's single question, its options with the prices already computed for them, the corrected reason it
-is the owner's, what a yes buys and does not buy, and what stays blocked. **No approval is claimed and no decision
-is taken here** - no option is recommended, no answer is implied, and every figure is quoted from a document
+is the owner's, what a yes buys and does not buy, and what stays blocked. **It records the answers the owner
+gives and recommends none of the options** - no answer is invented, and every figure is quoted from a document
 named beside it rather than computed on this page.
+
+**Recorded answers.** **3** was approved on 2026-11-29: yes. **1** was approved on 2026-11-29 as well, but the
+size it licenses was not named with the approval, so no enlargement card is opened and no fit is launched
+until it is; this page does not choose one. **2** has no answer. The frame approval admits a card against the
+stage frame and buys no product claim: the abstention instrument is still `coverage-null` until it is
+re-measured.
 
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
 covering the commits between that run and this text.
 
-| # | Question | Stated in full | Blocked until answered |
-|---|---|---|---|
-| **1** | Which control, and at which size, may the next enlargement use? | [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md) | every fit above the authorized `8.0x`; the enlargement lever |
-| **2** | May the `166` captures support unsupervised adaptation only, after your review, and how may their pixels be reached? | [EXP076_BLOCKED.md](EXP076_BLOCKED.md) section 7 | Step 3a, M3 real-image items 4-5, P4's real-capture half |
-| **3** | May a deterministic geometry stage ship as a product inference component, under the measured `1.695097` cells? | [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md) section 7 | any product-frame claim; the coverage product |
+| # | Question | Stated in full | Recorded answer | Still blocked |
+|---|---|---|---|---|
+| **1** | Which control, and at which size, may the next enlargement use? | [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md) | approved 2026-11-29; **no size named** | every fit above the authorized `8.0x`; the enlargement lever |
+| **2** | May the `166` captures support unsupervised adaptation only, after your review, and how may their pixels be reached? | [EXP076_BLOCKED.md](EXP076_BLOCKED.md) section 7 | **no answer** | Step 3a, M3 real-image items 4-5, P4's real-capture half |
+| **3** | May a deterministic geometry stage ship as a product inference component, under the measured `1.695097` cells? | [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md) section 7 | approved 2026-11-29: **yes** | a product number (coverage re-measurement); the coverage product |
 
 Nothing else in the record is waiting on the owner. Section 4 lists the items that are settled, dormant or
 lapsed and are **not** being re-asked.
@@ -87,6 +93,11 @@ stack-profile target has not been opened either.
 control:  stage / census-construction / census-construction + frozen-read
 size:     1,024 / 2,048 / no enlargement
 ```
+
+**Recorded 2026-11-29: approved; the size was not named with it.** No enlargement is licensed until it is, and
+this page does not choose one. One consequence is already priced: the frozen-read control adds `~187` s on top
+of the option it guards, so attaching it to a `1,024`-group run moves past the `1800` s ceiling the ruling
+declares and the card would have to restate the ceiling; at `2,048` groups it still fits under `3300` s.
 
 ## 2. The `166` captures
 
@@ -162,6 +173,9 @@ captures:  copy in / read in place / no
 grant:     adaptation-only
 ```
 
+**Recorded 2026-11-29: no answer.** The captures stay `0/166` admissible, every review stays `draft`, and this
+page does not treat the silence as a grant.
+
 ## 3. The product frame
 
 ### The single question
@@ -174,8 +188,9 @@ cells on the fifteen held-out boards?**
 `DIRECTION` section 3 admits deterministic geometry only as a measurement *instrument* or a *teacher*, "labelled
 as one", and requires a generalization argument for any hand-built stage that survives. The stage's cross-domain
 figure is `1.695097` cells on the fifteen held-out boards, against `2.612290` on the training mix and up to
-`13.144084` on one training client (`arcade_neon_v4`, V-249). `FRAME_ADMISSIBILITY.md` section 3 calls this "not
-refused; it is undecided": the inference-path wording is what is open, not the measurement.
+`13.144084` on one training client (`arcade_neon_v4`, V-249). `FRAME_ADMISSIBILITY.md` section 3 called this "not
+refused; it is undecided" before the answer: the inference-path wording was what stood open, not the
+measurement.
 
 ### The options
 
@@ -218,6 +233,11 @@ does not close the programme: it fixes the deliverable as the wall plus the cert
 product frame:  yes (stage frame, under 1.695097 cells) / no
 ```
 
+**Recorded 2026-11-29: yes.** The stage frame is admitted as a product inference component under the measured
+`1.695097` cells on the fifteen held-out boards. What that licenses is a pre-registered card against the stage
+frame, with coverage re-measured; it is not a product, accuracy or release claim, and `DIRECTION` section 3's
+instrument-only wording is amended by the pass that writes that card.
+
 ## 4. What the owner is not being asked
 
 **None of these needs anything from the owner.** They are settled, dormant or lapsed, and none is re-opened or
@@ -240,5 +260,5 @@ re-asked here.
 - The docs-only contracts are `tests.test_ruling_arithmetic`, `tests.test_plan_contract`,
   `tests.test_workflow_contract` and `tests.test_evidence_contract`; their result is recorded in the commit that
   adds this page, not in the page.
-- This page describes asks. It records no approval, no answer, and no change to any threshold, price, receipt or
-  card.
+- This page describes asks and records only the answers the owner has given. It changes no threshold, price,
+  receipt or card, and it records no answer to ask 2.

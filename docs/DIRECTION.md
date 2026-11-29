@@ -2032,3 +2032,23 @@ authorize the census-construction control at `1,024` groups (board cap `3,072`,
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
 covering the commits between that run and this text.
+
+## Addendum fifty-three (2026-11-29) - the stage frame is admitted as a product inference component; its number is not
+
+The owner approved ask 3 of [OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md) on 2026-11-29: the deterministic
+stage may ship as a product inference component, under its measured cross-domain figure of `1.695097` cells
+on the fifteen held-out boards, which is the figure section 3's shipping clause asks for. Nothing measured
+moved:
+
+- The product's accuracy is the read at the stage frame, `0.756720` at `11.7667%` per-cell error, and any
+  pointwise read-out of these weights is wrong on at least `2.300%` of cells even with the frame granted -
+  `26.417x` the support requirement (EXP-075). The admission is a permission, not a number.
+- The abstention instrument is still `coverage-null`: full coverage reproduces `0.847703`, dropping the
+  flattest third lowers the read to `0.833898`, and the only point above the bar is one board at `0.925620`
+  on `6.7%` coverage (EXP-036). A re-measurement at the shipped frame would be a new pre-registered card;
+  this addendum opens none.
+- The certified `0` of `2,986` granted-frame read stays an instrument, and the `26.417x` wall is unchanged.
+
+Ask 1 of the same sheet - the control and size of the next enlargement - was approved the same day without a
+size, so no enlargement is admitted: the request's prices stand and the size is the next owner datum. The
+`166` captures (`0/166` admissible) have no answer and remain the owner's.

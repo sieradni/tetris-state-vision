@@ -78,14 +78,16 @@ where the image does not determine the answer), not more scalar levers on the sa
 
 It fails two independent tests, and they must be kept separate because only the first is a decision.
 
-**Test 1, permission - open, and only the owner can take it.** DIRECTION section 3 permits deterministic
+**Test 1, permission - answered yes on 2026-11-29.** DIRECTION section 3 permits deterministic
 geometry as an instrument or teacher and requires a generalization argument for any hand-built stage
 that survives. The stage has a measured cross-domain figure (`1.695097` cells on the fifteen held-out
 boards; `2.612290` on the training mix and up to `13.144084` on a single training client, V-249), but
 the rule's wording governs the *inference path*, and exporting the stage as a runtime component is an
-admission nothing in the record has granted. It is not refused; it is undecided. See section 7.
+admission nothing in the record had granted. The owner took it on 2026-11-29
+([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)): the stage frame may ship as a product inference component,
+so this half is closed and only the measurement half remains.
 
-**Test 2, measurement - closed, and it is a null.** If that ruling were yes, the product's accuracy is
+**Test 2, measurement - closed, and it is a null.** With the ruling yes, the product's accuracy is
 the read at the stage frame and its abstention instrument is already measured:
 
 - **EXP-036, `coverage-null`.** Board-level abstention on the read's own label-free logit gap, over the
@@ -102,9 +104,11 @@ the read at the stage frame and its abstention instrument is already measured:
   abstentions as failures (CORE_GOALS requirement 6), and DIRECTION_REVIEW splits that claim rather than
   letting a synthetic fit stand in for it.
 
-**Verdict: not admissible today.** It is blocked on a frame-admission ruling the owner has not been
-asked for, and if that ruling were yes the product's abstention instrument is a measured null and its
-read is `26.417x`-adjacent to the exactness requirement. It is a decision to take, not a card to run.
+**Verdict: the frame is admitted, the number is not.** The ruling this section was blocked on was taken on
+2026-11-29 ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)), so the permission half is closed. What remains
+is measurement: the product's abstention instrument is a measured null and its read is
+`26.417x`-adjacent to the exactness requirement, so the next object is a pre-registered coverage card, not a
+product.
 
 ## 4. Candidate (c) - any frame that needs a learned canonicalizer
 
@@ -132,7 +136,7 @@ distilling the deterministic stage - is refused by the teacher-mix rule.
 | frame | computable at inference? | permitted by the rules? | measured on the deciding population? | verdict |
 | --- | --- | --- | --- | --- |
 | (a) granted / certified | **no** - label-derived by construction | instrument and teacher only | `0` / `2,986`, `28/28` exact | **certification frame, never product** |
-| (b) stage + abstention | yes | **undecided** - deterministic geometry is an instrument by rule; runtime export is an owner ruling | read `0.756720` at `11.7667%`; abstention `coverage-null` | **not admissible today** |
+| (b) stage + abstention | yes | **admitted 2026-11-29** - the owner admitted a deterministic stage as a product inference component | read `0.756720` at `11.7667%`; abstention `coverage-null` | **frame admitted; no product number yet** |
 | (c) learned canonicalizer | yes | yes | `2.06`-`2.61` cells against a `0.25` bar | **refused** |
 
 **Measured 2026-11-27.** The boundary is now executable rather than argued: the certified read
@@ -141,11 +145,15 @@ re-executed at `694cd7a` reads `0` errors / `2,986` cells (`28`/`28` exact) with
 ([EXP080_CERTIFIED_INSTRUMENT_READ.md](EXP080_CERTIFIED_INSTRUMENT_READ.md),
 [certified-instrument-read-r1.json](certified-instrument-read-r1.json)).
 
-**There is no admissible product frame in this record.** The three candidates close in three different
+**There was no admissible product frame before 2026-11-29.** The three candidates closed in three different
 currencies - the only frame the reader is certified on is label-derived; the only frame available at
-runtime is a deterministic component the rules admit only as an instrument; and the learned replacement
-is refused by measurement. That is not a claim that no product is possible: it is the statement that
-the product goal currently depends on a decision (b) rather than on another experiment.
+runtime was a deterministic component the rules admitted only as an instrument; and the learned replacement
+is refused by measurement. That was not a claim that no product is possible: the product goal depended on a
+decision (b) rather than on another experiment, and the owner took it on 2026-11-29
+([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)): the stage frame is admitted as a product inference component.
+What that leaves is measurement, not permission. The read at that frame is `0.756720` at `11.7667%` per-cell
+error and its abstention instrument is `coverage-null`, so a new pre-registered card has to re-measure coverage
+before any product figure is stated.
 
 ## 6. Repricing options 1 and 2
 
@@ -170,19 +178,21 @@ catalogue digest and that the `60`-artifact pass was a pricing error.
 Under frame (a) that buys an answer to "does the target lever have headroom"; it does not buy a product
 frame, and the record must not let the first be reported as the second.
 
-## 7. The owner-only decisions, left open
+## 7. The owner-only decisions
 
-1. **Frame admission (new, not yet a ledger entry).** May a deterministic geometry stage run as a
-   product inference component, and under which measured cross-domain figure - currently `1.695097`
-   cells on the fifteen held-out boards? No entry authorizes it and this page does not decide it. If
-   yes, the product read target becomes "the read at the stage frame plus whatever abstention survives a
-   re-measurement", and options 1 and 2 change shape as in section 6. If no, there is no product frame,
-   and the honest deliverable is the wall plus the certified instrument read, reported as such.
+1. **Frame admission - answered yes, 2026-11-29** ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)). The
+   question was whether a deterministic geometry stage may run as a product inference component, and under
+   which measured cross-domain figure - currently `1.695097` cells on the fifteen held-out boards. The
+   answer admits it. The product read target is therefore "the read at the stage frame plus whatever
+   abstention survives a re-measurement", and options 1 and 2 change shape as in section 6. The yes admits a
+   card; it does not admit a product claim, because the abstention instrument is `coverage-null` until a
+   re-measurement and the read under that frame is `0.756720` at `11.7667%`.
 2. **The `166` captures** - unchanged from [EXP076_BLOCKED.md](EXP076_BLOCKED.md) section 2: `0` of `166`
    permitted, `0` reviewed, group fields unresolved, pixels outside this workspace. This page adds
    nothing to that and does not touch it.
 
-Neither decision is resolved here. Naming them is the whole of this page's authority.
+The capture decision is not resolved here, and the frame decision was the owner's to take elsewhere; naming
+both was the whole of this page's authority.
 
 ## 8. What this changes, and what it does not
 
