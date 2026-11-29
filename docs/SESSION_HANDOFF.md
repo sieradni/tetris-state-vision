@@ -42,11 +42,14 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
   `git_dirty: false`, receipt `runs/exp104-suite-r8-job.json` - the run at the commit that carries this
   record's price prose, and the same receipt and head the checkpoint quotes
   (`runs/exp104-suite-r5`, `r6` and `r4` are superseded history; `runs/exp104-suite-r3` is historical because
-  it predates the gate numbers). Every earlier suite receipt is historical, because
+  it predates the gate numbers). `runs/exp104-suite-r9-job.json` (`passed`, exit `0`, `3,219` tests `OK`,
+  `git_dirty: false` at `83b1d5d`) is the run at the commit that copied that run's head and timings onto the
+  gate line, and both receipts are tracked, so the pairing is checkable from a clone without the run
+  directory. Every earlier suite receipt is historical, because
   EXP-083's to EXP-097's instruments are code and code invalidates a cited receipt; EXP-095's first attempt
   at `1ef85cb` (`failed`) is retained as V-316, as is EXP-097's first suite attempt r1 (`runs/exp097-suite-r1-job.json`,
   `failed` in `0.372` s on a `discover -t .` argument, no numbers).
-- `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`); everything else is cited by path + sha256 from committed docs.
+- `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`) and the two spend-gate receipts the ruling-request record relies on (`runs/exp104-suite-r8-job.json`, `runs/exp104-suite-r9-job.json`); everything else is cited by path + sha256 from committed docs. [EXP082_EXACT_DECODE.md](EXP082_EXACT_DECODE.md)
 - Runner: `.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib N --wall-seconds W --work-items K --receipt runs/<name>-job.json -- ".venv\\Scripts\\python.exe" <cmd>`.
 
 ## 3. The number table (all committed)

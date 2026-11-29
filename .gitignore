@@ -18,6 +18,9 @@ runs/exp082-audit/*
 !runs/exact-decode-job-r16.json
 !runs/exp082-audit-job-r3.json
 !runs/exp082-suite-r16-job.json
+# The spend gate of the ruling-request record, and the run that covers the commit citing it.
+!runs/exp104-suite-r8-job.json
+!runs/exp104-suite-r9-job.json
 data/
 checkpoints/
 .handoff/

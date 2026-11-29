@@ -157,9 +157,15 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   **Gate receipt:** `runs/exp104-suite-r8-job.json` (`passed`, exit `0`, `3,219` tests `OK` in
   `315.734` s test clock and `319.969` s job, `0.85` GiB peak job commit, `git_dirty: false` at
   head `7d19cbb`): one pairing, one head. `7d19cbb` carries the price prose and the citation in the form that
-  ships, and the run that quotes it here started on that text; this commit copies that run's own head and
-  timings onto the same line and adds nothing else the suite asserts on. The only commit between the run and
-  this citation is this documentation commit, and it touches `docs/` only: no `src/`, `scripts/` or `tests/`.
+  ships, and the run that quotes it here started on that text; `83b1d5d` copied that run's own head and
+  timings onto the same line.
+  The commits between the run and this citation are `83b1d5d`, which copied those timings onto this line, and
+  the commit that tracks both receipts. Neither touches `src/`, `scripts/` or `tests/`, and
+  `runs/exp104-suite-r9-job.json` (`passed`, exit `0`, `3,219` tests `OK`, `git_dirty: false` at `83b1d5d`) is
+  the run at the first of them. Both receipts are tracked - `runs/exp104-suite-r8-job.json` is the gate and
+  `runs/exp104-suite-r9-job.json` covers the commit that cites it - so the pairing can be checked from a clone
+  without the run directory. The tracking commit adds those two files and these sentences, and nothing the
+  suite asserts on.
   `runs/exp104-suite-r5-job.json` (`0`, `a6681ca`), `runs/exp104-suite-r6-job.json` (`0`, `80ff7f7`) and
   `runs/exp104-suite-r4-job.json` (`0`, `609cd45`) are superseded by this pairing and kept as history;
   `runs/exp104-suite-r3-job.json` is historical (it ran at `887203c`, before the price gate numbers were
