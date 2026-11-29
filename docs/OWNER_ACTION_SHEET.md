@@ -6,11 +6,11 @@ is the owner's, what a yes buys and does not buy, and what stays blocked. **It r
 gives and recommends none of the options** - no answer is invented, and every figure is quoted from a document
 named beside it rather than computed on this page.
 
-**Recorded answers.** **3** was approved on 2026-11-29: yes. **1** was approved on 2026-11-29 as well, but the
-size it licenses was not named with the approval, so no enlargement card is opened and no fit is launched
-until it is; this page does not choose one. **2** has no answer. The frame approval admits a card against the
-stage frame and buys no product claim: the abstention instrument is still `coverage-null` until it is
-re-measured.
+**Recorded answers.** **1** and **3** were approved on 2026-11-29; **2** has no answer. Ask 1 is closed rather
+than pending: the owner confirmed the authorization was already given, that resources do not restrict run
+length or size, and that the size is a card parameter - recorded as the standing grant in `AGENTS.md`. The
+frame approval admits a card against the stage frame and buys no product claim: the abstention instrument is
+still `coverage-null` until it is re-measured.
 
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
@@ -18,7 +18,7 @@ covering the commits between that run and this text.
 
 | # | Question | Stated in full | Recorded answer | Still blocked |
 |---|---|---|---|---|
-| **1** | Which control, and at which size, may the next enlargement use? | [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md) | approved 2026-11-29; **no size named** | every fit above the authorized `8.0x`; the enlargement lever |
+| **1** | Which control, and at which size, may the next enlargement use? | [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md) | approved 2026-11-29; size is a **card parameter** | nothing - the enlargement proceeds under a card |
 | **2** | May the `166` captures support unsupervised adaptation only, after your review, and how may their pixels be reached? | [EXP076_BLOCKED.md](EXP076_BLOCKED.md) section 7 | **no answer** | Step 3a, M3 real-image items 4-5, P4's real-capture half |
 | **3** | May a deterministic geometry stage ship as a product inference component, under the measured `1.695097` cells? | [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md) section 7 | approved 2026-11-29: **yes** | a product number (coverage re-measurement); the coverage product |
 
@@ -83,9 +83,9 @@ and it does not lift the `8.0x` limit.
 
 ### What remains blocked
 
-Every fit above `512` of the training split's `6,912` groups, which is the whole enlargement lever - and, under
-the record's own sentence "No fit is admitted until then" ([PLAN.md](PLAN.md) section 2), the per-column
-stack-profile target has not been opened either.
+Nothing on this ask: the control is approved and the size is the card's to declare. What still stands is the
+evidence: `read103b-unadmitted` is unchanged, and no enlargement result is admitted until a pre-registered
+card produces a receipt.
 
 ### Answer
 
@@ -94,10 +94,10 @@ control:  stage / census-construction / census-construction + frozen-read
 size:     1,024 / 2,048 / no enlargement
 ```
 
-**Recorded 2026-11-29: approved; the size was not named with it.** No enlargement is licensed until it is, and
-this page does not choose one. One consequence is already priced: the frozen-read control adds `~187` s on top
-of the option it guards, so attaching it to a `1,024`-group run moves past the `1800` s ceiling the ruling
-declares and the card would have to restate the ceiling; at `2,048` groups it still fits under `3300` s.
+**Recorded 2026-11-29: approved, and settled as a card decision.** The control is approved; the size is chosen
+by the card under the standing grant in `AGENTS.md`, which sets its own ceiling and disk budget. One
+consequence is already priced: the frozen-read control adds `~187` s on top of the option it guards, so at
+`1,024` groups the card must restate the ceiling and at `2,048` groups it fits under `3300` s.
 
 ## 2. The `166` captures
 

@@ -7449,6 +7449,10 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   `1800` s ceiling, so that pairing needs the ceiling restated in its card.
 - **Ask 2 (the `166` captures) has no answer, and the silence is not a grant.** `0/166` admissible, every review
   still `draft`; Step 3a, M3's real-image items 4-5 and P4's real-capture half remain blocked.
+- **The size is not an owner reservation, 2026-11-29.** The owner confirmed that the authorization was already
+  given, that resources do not restrict run length or size, and that the size is a card parameter; that
+  standing grant is recorded in [AGENTS.md](../AGENTS.md) so it is not asked again. What remains the owner's is
+  narrow: thresholds and bars, the real-capture review and permission, a product claim, and any push.
 - **Not done, and not claimed.** `DIRECTION` section 3 still reads "instrument or teacher", and the four entry
   points have not been updated for a product frame: that wording pass belongs with the first stage-frame card,
   and no product-frame claim is made before it. No price, threshold, receipt or card changed; nothing pushed.

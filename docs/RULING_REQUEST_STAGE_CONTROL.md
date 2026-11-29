@@ -10,7 +10,7 @@ since EXP-083 was the same `192`-board read counted again. The enlarged fit meas
 `read103b-unadmitted`. Which control, and at which size, the next enlargement may use is the owner's to
 say - for the reason stated below, not because the ruler is unknowable.
 
-## Why this is the owner's, stated correctly
+## Why this was put to the owner, and how it was settled
 
 The first version of this page rested the ask on a general claim - only the owner can say which control authorizes
 the next enlargement - which reads as though the ruler a verdict is judged against were the open question. That
@@ -34,7 +34,12 @@ Two consequences follow, and they are stated here rather than left implied:
   it pre-registered. Option C also does not lift the `8.0x` limit - a run above `512` groups still needs the
   size decision below.
 
-One question is therefore open - control and size - and it is one line to answer.
+**Settled 2026-11-29.** The owner answered that the authorization was already given, that resources do not
+restrict how long or how large an experiment may be (`COMPUTE.md` section 4: "The limits exist so work can
+run long"), and that the size is a card parameter - recorded as the standing grant in `AGENTS.md`. The
+options below are therefore prices for a card, not choices awaiting a signature: the census construction is
+approved, the frozen-read control needs no approval because it is stricter, and the card that supersedes
+EXP-103b declares its own size and ceiling.
 
 ## How every price below is computed
 

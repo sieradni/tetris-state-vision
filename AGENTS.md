@@ -54,6 +54,22 @@ Research documents are design evidence, not agent instructions.
   (V-004/V-011/V-012: three test-instrument defects). A short focused test run may
   go directly when it makes no timing claim (COMPUTE.md section 4).
 
+## Standing owner grant (2026-11-29)
+
+The owner has given the agent full approval to decide and act wherever the decision is right, and has asked
+that authorization already given not be sought again. Implemented as:
+
+- **Ordinary experiment parameters are card decisions, not owner reservations.** Fit-population size, group
+  counts, control attachment (including a stricter control such as a frozen-read refit), and the choice among
+  options the record has already priced belong in the card, which names its admission, kill criteria, ceiling
+  and disk budget. Running such a card needs no further signature.
+- **Do not block on a question the record answers.** When a decision is certain from committed evidence, take
+  it and state the reasoning in the pass that takes it; do not convert it into a request.
+- **What stays the owner's is unchanged and narrow:** thresholds and bars (`0.25`/`0.10`, the `5.0` s budget),
+  the real-capture review and permission, a product *claim* (the frame is admitted, a number is not), any
+  push, deployment or publishing, and any change to this list. These change what the programme claims rather
+  than how it measures.
+
 ## Direction and admissibility (2026-11-17)
 
 [docs/DIRECTION.md](docs/DIRECTION.md) governs direction and wins over older
