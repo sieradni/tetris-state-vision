@@ -32,7 +32,7 @@ backward + AdamW: **14,003 ms/step** on one CPU thread versus **328 ms/step** on
 | Aggregate commit per job | `min(physical/3, 8 GiB)` | Windows Job Object + worker readback | `run_bounded.arm_job`, `policy_ceiling_bytes`, `probe_model.require_bounded_job` |
 | Wall clock per job | `<= 6 h` | supervisor kills the job tree | `run_bounded.MAX_WALL_SECONDS` |
 | Work/step/sample budget | declared per job | child interface + supervisor receipt | `--work-items` |
-| Declared launch budget | `>= 1.25x` the measured cost of the same command; no record means no admission | `scripts/launch_budget.py` at admission | `run_bounded --price-against` |
+| Declared launch budget | `>= 1.25x` the measured cost of the same command, priced by default; a command with no record is admitted only with an explicit `unpriced` verdict in its receipt | `scripts/launch_budget.py` at admission | `run_bounded`, no flag needed |
 | CPU-library threads | 1 by default, `N` on request | pre-import environment override | `run_bounded.thread_environment` |
 | Accelerator memory | `--gpu-mib`, default none declared | `set_per_process_memory_fraction` before allocation | `probe_model.apply_accelerator_budget` |
 | Ambient system pressure | refuses at 90% of the OS commit limit, or when free physical falls below `min(2 GiB, physical/8)` | 0.2 s supervisor poll + admission | `run_bounded.pressure_status` |
@@ -43,15 +43,20 @@ These nine rows are the whole policy. Everything in the table is either enforced
 declared before a run starts; nothing in it can be discovered to have been violated only after the
 fact.
 
-**A declaration is priced before the job is armed (V-317, V-318).** `scripts/launch_budget.py` reads the runner
-receipts and the instrument report of the same command and admits a budget only at `>= 1.25x` the largest measured
-peak commit and `>= 1.25x` the measured length of the passing pass; `run_bounded --price-against` applies that rule
-at admission and refuses with status `underpriced` and exit `126` before anything is armed. The two recorded
-declarations are the check: EXP-104's `1,280` MiB / `3,300` s is refused - a `1,282.7` MiB census build raised
-`MemoryError` against that cap, and the fit alone measured `2,015.682` s against a `3,578.115` s requirement -
-while EXP-105's `3,072` MiB / `5,400` s is admitted at a `2,069,757,952` B peak and `2,862.492` s. A launch with no
-record is refused rather than priced on a guess. The margin is measured, not chosen: it is the smallest one this
-record supports, so a quieter host lowers the requirement and never the reverse.
+**A declaration is priced before the job is armed, by default (V-317, V-318).** `scripts/launch_budget.py`
+identifies a command by its executable, its script and its workload flags - the path form, the card commit and the
+declared ceiling are ignored, because two attempts at one question differ in exactly those - and reads every runner
+receipt under `runs/` that carries that argv, plus the instrument report named by the `--output` in the receipt's own
+command. A budget is admitted only at `>= 1.25x` the largest measured peak commit and `>= 1.25x` the measured length
+of the passing pass; `run_bounded` applies that rule at admission with no flag and refuses with status `underpriced`
+and exit `126` before anything is armed. The two recorded declarations are the check: EXP-104's `1,280` MiB /
+`3,300` s is refused - a `1,282.7` MiB census build raised `MemoryError` against that cap, and the fit alone measured
+`2,015.682` s against a `3,578.115` s requirement - while EXP-105's `3,072` MiB / `5,400` s is admitted at a
+`2,069,757,952` B peak and `2,862.492` s. A command with no record at all is admitted, and its receipt carries the
+verdict `launch-budget-unpriced` with a reason naming that no receipt under `runs/` carries its argv; the only way
+past a record is `--unpriced REASON`, recorded as `launch-budget-bypassed` with that reason, and an empty reason is a
+parser error. The margin is measured, not chosen: it is the smallest one this record supports, so a quieter host
+lowers the requirement and never the reverse.
 
 Two of them are hygiene rather than enforcement, and are labelled so:
 

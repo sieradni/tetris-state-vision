@@ -51,6 +51,10 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
   `failed` in `0.372` s on a `discover -t .` argument, no numbers).
 - `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`) and the two spend-gate receipts the ruling-request record relies on (`runs/exp104-suite-r8-job.json`, `runs/exp104-suite-r9-job.json`), and the three EXP-104 scored receipts with their stage log (`runs/exp104-score-r1-job.json`, `runs/exp104-score-r2-job.json`, `runs/exp104-score-r3-job.json`, `runs/exp104-score-r3.log`), which are the record `scripts/launch_budget.py` prices a declaration against; everything else is cited by path + sha256 from committed docs. [EXP082_EXACT_DECODE.md](EXP082_EXACT_DECODE.md)
 - Runner: `.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib N --wall-seconds W --work-items K --receipt runs/<name>-job.json -- ".venv\\Scripts\\python.exe" <cmd>`.
+  Pricing is not a flag: the declaration is priced at admission against the record its argv matches
+  (`launch_budget.discover`), and a mismatch refuses with status `underpriced` and exit `126` before
+  the job object exists. A command with no record starts with `launch-budget-unpriced` in its receipt,
+  and `--unpriced REASON` is the only bypass, recorded as `launch-budget-bypassed`.
 
 ## 3. The number table (all committed)
 

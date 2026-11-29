@@ -7496,7 +7496,7 @@ The suite pairing cited above ran at `7d19cbb`, before `scripts/exp104_enlarged_
 here at the instrument's final head.
 
 **Suite receipt at the `c10defe` head (historical):** `runs/exp104-suite-r31-job.json` (`3,225` tests, `--memory-mib 1536`, `1,800` s wall, `--threads 1`). The launch-budget instrument moved `scripts/` after it, so
-the live gate is the twenty-third checkpoint's.
+the live gate is the twenty-fourth checkpoint's.
 Two launch ceilings, not two tests, were the defects. At `768` MiB the job's own cap produced the failure
 (`OpenBLAS: Memory allocation still failed after 10 retries`, `peak_job_commit_bytes` `838,860,800`) because the
 green `r9` run peaked at `875` MiB, so the declaration is `1,536` MiB. At `900` s the suite was still running
@@ -7564,6 +7564,40 @@ refused it before the allowance was recorded - the instrument working, not a tes
 is recorded in `docs/catalogue-allowances.json` with its reason, and the gate is the run at the head that carries
 it.
 
-**Gate receipt:** `runs/exp104-suite-r36-job.json` (`passed`, exit `0`, `3,242` tests in `317.547` s of test
-clock and `322.1` s of job, `--memory-mib 1536`, `1,800` s wall, `--threads 1`, `git_dirty: false` at
-`6e88442`) - one run, one head, at the commit that carries the instrument and this page.
+**Suite receipt at the `6e88442` head (historical):** `runs/exp104-suite-r36-job.json` (`passed`, exit `0`,
+`3,242` tests in `317.547` s of test clock and `322.1` s of job, `--memory-mib 1536`, `1,800` s wall, `--threads 1`,
+`git_dirty: false`). The default-admission change moved `scripts/` after it, so the live gate is the twenty-fourth
+checkpoint's.
+
+### Twenty-fourth checkpoint - 2026-11-29 - the launch budget is the default admission rule
+
+The twenty-third checkpoint shipped the rule behind a flag: `run_bounded --price-against` priced a declaration, and a
+launch that omitted the flag started unpriced. That is the defect `V-317` names, left open in the one place it
+matters, because the operator who types a ceiling from memory is the operator who does not type `--price-against`.
+
+`scripts/launch_budget.py` now identifies a command by its executable, its script and its workload flags - not by the
+script's path form, the card commit or the declared ceiling, which differ between two attempts at one question by
+construction, as `EXP-104`'s `r1`, `r2` and `r3` do - reads every receipt under `runs/` that carries that argv, and
+takes the instrument report from the `--output` in the receipt's own command. `run_bounded.py` prices every launch at
+admission without a flag, and below the margin writes status `underpriced`, exit `126`, and returns before the job
+object exists. Every receipt now carries `launch_budget`, including the two verdicts that are not refusals:
+`launch-budget-unpriced`, for a command with no record at all, whose reason says no receipt under `runs/` carries
+that argv; and `launch-budget-bypassed`, for `--unpriced REASON`, which carries the operator's reason. An empty
+reason is a parser error, so a bypass cannot be an omission wearing an empty string.
+
+Both recorded declarations decide the same way at this default path, with no pricing flag typed. `EXP-104`'s `1,280`
+MiB / `3,300` s exits `126` with `1,280.0 MiB (1,342,177,280 B)` below the `2,491.5 MiB` (`2,612,485,120` B)
+requirement, naming the `1,282.7` MiB peak (`1,345,028,096` B, `runs/exp104-score-r1-job.json`) that raised
+`MemoryError`, and `3,300` s below the `3,578.115` s requirement with `runs/exp104-score-r2-job.json`
+(`wall_timeout`) and the fit's own `2,015.682` s; its receipt has no `child_pid` and no `job_name`. `EXP-105`'s
+`3,072` MiB / `5,400` s is `launch-budget-admitted` with the same `608,740,352` B and `1,821.885` s spare the
+twenty-third checkpoint recorded. `tests/test_launch_budget.py` gained six tests for the default path, the identity
+rule, the unpriced verdict, the bypass and both runner outcomes, and all six failed at `9d10f76` before the change.
+
+The suite citations above are stale for the same reason they always are - `scripts/` moved after them - so the gate
+is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job.json` stays the failed catalogue-pin
+run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
+`docs/catalogue-allowances.json`.
+
+**Gate receipt:** `runs/exp104-suite-r39-job.json` (`--memory-mib 1536`, `1,800` s wall, `--threads 1`), the full
+suite at the head that carries this page; its count, duration and head are recorded in this section once it ran.

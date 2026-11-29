@@ -6628,10 +6628,13 @@ the v4 renderer, so the census build could not composite one image.
 detected by the runner's own receipt fields (`status`, `exit_code`, `elapsed_seconds`, `peak_job_commit_bytes`) and
 by the child's own exception - never by a test failure.
 
-**Instrument.** `scripts/launch_budget.py`, applied at admission by `run_bounded --price-against`
-([COMPUTE.md](COMPUTE.md) section 2). It reads the receipts and the report of the same command and admits a
+**Instrument.** `scripts/launch_budget.py`, applied at admission by `run_bounded` with no flag
+([COMPUTE.md](COMPUTE.md) section 2). It identifies the command by its executable, script and workload flags, reads
+every receipt under `runs/` that carries that argv and the report named by the receipt's own `--output`, and admits a
 declaration only at `>= 1.25x` the largest measured peak commit and `>= 1.25x` the measured length of the passing
-pass, refusing with the numbers that decided it; a launch with no record is refused rather than priced on a guess.
+pass, refusing with the numbers that decided it. A command with no record at all is admitted with the verdict
+`launch-budget-unpriced` and a reason saying no receipt carries its argv; `--unpriced REASON` is the only bypass and
+is recorded as `launch-budget-bypassed` with that reason.
 The `2x` this entry first proposed was not the rule the record supports: `2x` the peak EXP-105's own pass reached
 (`2,069,757,952` B) is `4,139,515,904` B, above the `3,072` MiB that in fact carried the question, so the shipped
 margin is the measured one - `1.25x`, which the fit's own spread supports, since it needed more than `2,520` s where
@@ -6642,7 +6645,9 @@ the passing pass measured `2,015.682` s.
 naming the `1,282.7` MiB peak that raised `MemoryError` and the fit that overran the wall, and
 `tests/test_launch_budget.py` reproduces that refusal and EXP-105's admission from the recorded numbers. The figure
 this entry first carried for the census peak, `1,345,290,240` B, was a transcription; the receipt records
-`1,345,028,096` B (`1,282.7` MiB), and the guard reads the receipt.
+`1,345,028,096` B (`1,282.7` MiB), and the guard reads the receipt. The rule is the default, not a flag: a launch
+that names no record is priced against the one its argv matches, and a launch whose argv matches nothing starts with
+`launch-budget-unpriced` in its receipt rather than with silence.
 
 **Named green run.** `runs/exp104-suite-r36-job.json` (`passed`, exit `0`, `3,242` tests in `322.1` s at head
 `6e88442`, `git_dirty: false`) - the gate at the head that carries the instrument;
@@ -6673,11 +6678,13 @@ have a measured spread wider than that margin.
 the fit` every `FIT_PROGRESS_EVERY = 250` steps (`scripts/exp104_enlarged_fit.py`), so a ceiling can be checked
 against a measured rate inside the stage rather than only against a price written beforehand; and
 `scripts/launch_budget.py` prices the whole declaration against the stages the record measured before the job is
-armed ([COMPUTE.md](COMPUTE.md) section 2).
+armed ([COMPUTE.md](COMPUTE.md) section 2). Both halves run by default: the price is taken before anything is
+armed, and a launch that has no record says so in its receipt instead of passing unpriced.
 
 **Closed.** The same record refuses this entry's `3,300` s (requirement `3,578.115` s) and admits `5,400` s with
 `1,821.885` s spare. `tests/test_launch_budget.py` pins the two decisions and
-`tests/test_exp104_enlarged_fit.py::FitRateTests` pins the boundary line.
+`tests/test_exp104_enlarged_fit.py::FitRateTests` pins the boundary line. The wall is now checked without the
+operator asking for it: `run_bounded` prices every launch against the record its argv matches.
 
 **Repair.** [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) `EXP-105` re-enters the same question, population, control,
 ladder and prediction at `--wall-seconds 5400 --memory-mib 3072`, names `EXP-104` as the card it replaces, and states
