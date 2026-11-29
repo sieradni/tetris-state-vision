@@ -68,6 +68,11 @@ def say(message):
     print(message, flush=True)
 
 
+# The fit's rate line prints every quarter of a `1,000`-step schedule and every eighth of the `2,000`-step one, so
+# a `--wall-seconds` can be checked against measured progress inside the stage (V-318).
+FIT_PROGRESS_EVERY = 250
+
+
 def exact_from_counts(block):
     return block["false_positive"] == 0 and block["false_negative"] == 0
 
@@ -302,13 +307,21 @@ def _fit_float32(rich, labels):
     # Full-batch Adam, accumulated over micro-batches: the objective is the mean over the whole population, but
     # one chunk of activations is alive at a time, so the fit stays inside a small commit reservation.
     batch = 262144
-    for _ in range(channel.MLP_STEPS):
+    fit_started = time.monotonic()
+    for step in range(1, channel.MLP_STEPS + 1):
         optimizer.zero_grad()
         for start in range(0, count, batch):
             stop = min(start + batch, count)
             value = loss(net(x[start:stop]), y[start:stop])
             (value * ((stop - start) / count)).backward()
         optimizer.step()
+        # V-318: a ceiling has to be checkable against a measured rate while the stage runs, not only against the
+        # price written before it. The line is the instrument, so it prints at a fixed boundary rather than at a
+        # wall-clock deadline that a slower machine would never reach in the same place.
+        if step % FIT_PROGRESS_EVERY == 0:
+            rate = (time.monotonic() - fit_started) / step
+            say(f"fit step {step}/{channel.MLP_STEPS} at {rate:.6f} s/step, "
+                f"{rate * channel.MLP_STEPS:.1f} s projected for the fit")
     net.eval()
     return {"mean": mean, "scale": scale,
             "state": {name: tensor.detach().clone() for name, tensor in net.state_dict().items()}}

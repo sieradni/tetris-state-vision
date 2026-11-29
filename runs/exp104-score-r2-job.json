@@ -1,0 +1,69 @@
+{
+  "supervisor_pid": 23464,
+  "command": [
+    "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+    "scripts/exp104_enlarged_fit.py",
+    "--expect-boards",
+    "6138",
+    "--expect-cells",
+    "1227600",
+    "--fit-groups",
+    "2048",
+    "--card-commit",
+    "f50256c",
+    "--declared-ceiling",
+    "3300",
+    "--output",
+    "runs/exp104/score.json"
+  ],
+  "git_head": "c10defe57aa155a4491238dd7041643130073932",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 3221225472,
+  "wall_seconds": 3300.0,
+  "work_items": 446,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-525c6708210f4e9dbb698955c3054658",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "2b3b9598b24f878170cad1e3fd417c449efcd1b1de19eeae61f469b1e593cee8",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 27505016832,
+    "commit_limit_bytes": 44790124544,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 13944135680,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 40311112089,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "wall_timeout",
+  "exit_code": 124,
+  "elapsed_seconds": 3300.005,
+  "child_pid": 26672,
+  "last_system_memory": {
+    "commit_bytes": 32071229440,
+    "commit_limit_bytes": 44790124544,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 11608420352,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 2089988096
+}

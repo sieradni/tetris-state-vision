@@ -56,6 +56,34 @@ class Float32FitTests(unittest.TestCase):
                                                             rich.shape[1]))
 
 
+class FitRateTests(unittest.TestCase):
+    """V-318: a ceiling has to be checkable against a measured rate while the stage runs."""
+
+    def test_the_fit_prints_its_rate_at_the_fixed_boundary(self):
+        import contextlib
+        import io
+        rng = np.random.default_rng(20261130)
+        rich = rng.random((300, 158)).astype(np.float32)
+        labels = (rng.random(300) > 0.5)
+        original = instrument.channel.MLP_STEPS
+        instrument.channel.MLP_STEPS = instrument.FIT_PROGRESS_EVERY
+        stream = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(stream):
+                instrument._fit_float32(rich, labels)
+        finally:
+            instrument.channel.MLP_STEPS = original
+        text = stream.getvalue()
+        self.assertIn(f"fit step {instrument.FIT_PROGRESS_EVERY}/{instrument.FIT_PROGRESS_EVERY}", text)
+        self.assertIn("s/step", text)
+        self.assertIn("projected for the fit", text)
+
+    def test_the_boundary_divides_the_declared_schedule(self):
+        # The line has to land inside the schedule the card declares, not only at its end.
+        self.assertEqual(instrument.FIT_PROGRESS_EVERY, 250)
+        self.assertEqual(instrument.channel.MLP_STEPS % instrument.FIT_PROGRESS_EVERY, 0)
+
+
 class FrozenReadControlTests(unittest.TestCase):
     def setUp(self):
         self.calls = []

@@ -1,0 +1,29 @@
+{
+  "command": "scripts/exp104_enlarged_fit.py",
+  "note": "The measured stages behind EXP-104/EXP-105's launch budget. Every number here is read from the artifact named in its source line, and tests/test_launch_budget.py refuses an entry that disagrees with the receipt, the report or the run log it quotes.",
+  "receipt_notes": {
+    "runs/exp104-score-r1-job.json": "raised MemoryError inside PIL.Image.alpha_composite at the census build",
+    "runs/exp104-score-r2-job.json": "expired at its wall with the treatment fit unfinished",
+    "runs/exp104-score-r3-job.json": "passed"
+  },
+  "stages": [
+    {
+      "stage": "census construction",
+      "seconds": 218.1,
+      "source": "runs/exp104-score-r3.log",
+      "line": "census population 446 boards at 218.1 s"
+    },
+    {
+      "stage": "frozen-read control refit",
+      "seconds": 143.7,
+      "source": "runs/exp104-score-r3.log",
+      "line": "frozen-read control fitted on 192 boards in 143.7 s"
+    },
+    {
+      "stage": "treatment fit",
+      "seconds": 2015.682,
+      "source": "docs/exp104-enlarged-fit.json",
+      "line": "read.fit_seconds"
+    }
+  ]
+}
