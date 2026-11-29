@@ -6615,7 +6615,7 @@ card's five fields and passes.
 against a `768` MiB declaration) both died with `OpenBLAS: Memory allocation still failed after 10 retries` and a
 fan of `E` lines that read like test defects. `runs/exp104-suite-r30-job.json` was stopped at its `900` s wall with
 the suite `82.8` KB into the `94.0` KB of output a full pass writes. `runs/exp104-score-r1-job.json` raised
-`MemoryError` inside `PIL.Image.alpha_composite` at `113.7` s, `peak_job_commit_bytes` `1,345,290,240` against a
+`MemoryError` inside `PIL.Image.alpha_composite` at `113.7` s, `peak_job_commit_bytes` `1,345,028,096` (`1,282.7` MiB, re-read from the receipt) against a
 `1,280` MiB declaration.
 
 **Root cause.** Each ceiling was typed for the run instead of measured from it. The suite's last green receipt
@@ -6628,12 +6628,21 @@ the v4 renderer, so the census build could not composite one image.
 detected by the runner's own receipt fields (`status`, `exit_code`, `elapsed_seconds`, `peak_job_commit_bytes`) and
 by the child's own exception - never by a test failure.
 
-**Instrument.** Required, not built in this pass: a pre-flight that reads the last green receipt for the same
-command and refuses a `--memory-mib` below `2x` its measured `peak_job_commit_bytes`, or a `--wall-seconds` below
-`2x` its `elapsed_seconds`, unless the launch names the lighter load its numbers come from. It lands with the next
-code change, because code cannot move under a cited gate without retiring that gate; the repair here is the
-measurement itself - `1,536` MiB / `1,800` s for the suite and `3,072` MiB / `3,300` s for the scored pass, with
-the card's scientific ceiling (the `3,300` s wall) unchanged.
+**Instrument.** `scripts/launch_budget.py`, applied at admission by `run_bounded --price-against`
+([COMPUTE.md](COMPUTE.md) section 2). It reads the receipts and the report of the same command and admits a
+declaration only at `>= 1.25x` the largest measured peak commit and `>= 1.25x` the measured length of the passing
+pass, refusing with the numbers that decided it; a launch with no record is refused rather than priced on a guess.
+The `2x` this entry first proposed was not the rule the record supports: `2x` the peak EXP-105's own pass reached
+(`2,069,757,952` B) is `4,139,515,904` B, above the `3,072` MiB that in fact carried the question, so the shipped
+margin is the measured one - `1.25x`, which the fit's own spread supports, since it needed more than `2,520` s where
+the passing pass measured `2,015.682` s.
+
+**Closed.** Fed `runs/exp104-score-r1-job.json`, `runs/exp104-score-r2-job.json`, `runs/exp104-score-r3-job.json`
+(all three tracked) and `docs/exp104-enlarged-fit.json`, the guard refuses this entry's `1,280` MiB / `3,300` s,
+naming the `1,282.7` MiB peak that raised `MemoryError` and the fit that overran the wall, and
+`tests/test_launch_budget.py` reproduces that refusal and EXP-105's admission from the recorded numbers. The figure
+this entry first carried for the census peak, `1,345,290,240` B, was a transcription; the receipt records
+`1,345,028,096` B (`1,282.7` MiB), and the guard reads the receipt.
 
 **Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,225` tests in `891.6` s at head
 `c10defe`, `git_dirty: false`).
@@ -6657,10 +6666,15 @@ been done.
 **Detection class.** cost-margin: a ceiling set to a priced total plus a nominal margin, on a machine whose stages
 have a measured spread wider than that margin.
 
-**Instrument.** Named and required, not built in this pass: every long stage should print its own step-rate line at a
-fixed boundary (the fit its step count and rate every `250` steps) so a ceiling can be checked against a measured
-rate while the stage runs, instead of only against a projection made beforehand. It lands with the next code change,
-because code cannot move under the cited gate without retiring it.
+**Instrument.** Built, both halves. The fit prints `fit step <n>/<N> at <rate> s/step, <projected> s projected for
+the fit` every `FIT_PROGRESS_EVERY = 250` steps (`scripts/exp104_enlarged_fit.py`), so a ceiling can be checked
+against a measured rate inside the stage rather than only against a price written beforehand; and
+`scripts/launch_budget.py` prices the whole declaration against the stages the record measured before the job is
+armed ([COMPUTE.md](COMPUTE.md) section 2).
+
+**Closed.** The same record refuses this entry's `3,300` s (requirement `3,578.115` s) and admits `5,400` s with
+`1,821.885` s spare. `tests/test_launch_budget.py` pins the two decisions and
+`tests/test_exp104_enlarged_fit.py::FitRateTests` pins the boundary line.
 
 **Repair.** [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) `EXP-105` re-enters the same question, population, control,
 ladder and prediction at `--wall-seconds 5400 --memory-mib 3072`, names `EXP-104` as the card it replaces, and states

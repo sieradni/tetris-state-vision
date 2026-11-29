@@ -7495,7 +7495,8 @@ The suite pairing cited above ran at `7d19cbb`, before `scripts/exp104_enlarged_
 `test_plan_contract` refuses it (code moved past the receipt). It is retired as history and the gate is re-issued
 here at the instrument's final head.
 
-**Gate receipt:** `runs/exp104-suite-r31-job.json` (`3,225` tests, `--memory-mib 1536`, `1,800` s wall, `--threads 1`).
+**Suite receipt at the `c10defe` head (historical):** `runs/exp104-suite-r31-job.json` (`3,225` tests, `--memory-mib 1536`, `1,800` s wall, `--threads 1`). The launch-budget instrument moved `scripts/` after it, so
+the live gate is the twenty-third checkpoint's.
 Two launch ceilings, not two tests, were the defects. At `768` MiB the job's own cap produced the failure
 (`OpenBLAS: Memory allocation still failed after 10 retries`, `peak_job_commit_bytes` `838,860,800`) because the
 green `r9` run peaked at `875` MiB, so the declaration is `1,536` MiB. At `900` s the suite was still running
@@ -7527,3 +7528,35 @@ before the documentation contracts read those pages, and its receipt never final
 `runs/exp104-suite-r33-job.json` (`passed`, exit `0`, `3,225` tests in `319.492` s test clock and `323.955` s job,
 `910,995,456` B peak, `git_dirty: false` at `9ca2b76`); the same tests took `884.960` s of test clock at `c10defe`,
 which is the load spread `V-317` and `V-318` are about and not a change in the work.
+
+### Twenty-third checkpoint - 2026-11-29 - a launch budget is priced before the job is armed
+
+`scripts/launch_budget.py` closes `V-317` and `V-318`. It reads the runner receipts and the instrument report of the
+same command and admits a declaration only at `>= 1.25x` the largest measured peak commit and `>= 1.25x` the
+measured length of the passing pass, refusing with the numbers that decided it; a launch with no record is refused
+rather than priced on a guess. `run_bounded.py --price-against` applies the rule at admission, before the job object
+is armed, writes status `underpriced` and exits `126`. The fit now prints its own rate line every
+`FIT_PROGRESS_EVERY = 250` steps, so a wall can be checked against measured progress inside the stage. The rule is
+[COMPUTE.md](COMPUTE.md) section 2's ninth row.
+
+The two recorded declarations are the instrument's proof, not a synthetic case:
+
+- EXP-104's `1,280` MiB / `3,300` s is **refused**: `1,280.0 MiB (1,342,177,280 B)` is below the `2,491.5 MiB`
+  (`2,612,485,120 B`) the record requires, naming the `1,282.7` MiB census peak (`1,345,028,096` B in
+  `runs/exp104-score-r1-job.json`) that raised `MemoryError`; and `3,300` s is below the `3,578.115` s the record
+  requires, naming `runs/exp104-score-r2-job.json` (`wall_timeout`) with the fit unfinished and the fit's own
+  `2,015.682` s.
+- EXP-105's `3,072` MiB / `5,400` s is **admitted**: it clears the same `2,491.5 MiB` with `608,740,352` B spare over
+  the `2,069,757,952` B peak, and clears `3,578.115` s with `1,821.885` s spare.
+
+The `2x` margin V-317 first proposed would have refused the declaration that carried the question (`2x` the
+`2,069,757,952` B peak is `4,139,515,904` B, above the `3,072` MiB that ran), so the shipped margin is the measured
+one and both decisions come from `tests/test_launch_budget.py` against tracked receipts. That pass also corrected a
+transcription: `V-317` carried `1,345,290,240` B for the census peak and the receipt records `1,345,028,096` B.
+
+The suite citations above are stale for the same reason they always are - `scripts/` moved after them - so the gate
+is re-issued here at the head that carries this page. `runs/exp104-suite-r32-job.json` was already retired as a
+stopped run; `r31` and `r33` stand as history.
+
+**Gate receipt:** `runs/exp104-suite-r35-job.json` (`--memory-mib 1536`, `1,800` s wall, `--threads 1`, `3,219`
+declared work items).

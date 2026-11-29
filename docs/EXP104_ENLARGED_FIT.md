@@ -18,7 +18,7 @@ The question, population, control, admission ladder, bars and prediction are the
 
 | | card | run | why |
 |---|---|---|---|
-| memory | `1,280` MiB | `3,072` MiB | `1,280` raised `MemoryError` inside `PIL.Image.alpha_composite` at the census build (`runs/exp104-score-r1-job.json`, `peak_job_commit_bytes` `1,345,290,240`) - the `741.1` MiB float32 cache does not share a `1,280` MiB cap with torch and the renderer (`V-317`) |
+| memory | `1,280` MiB | `3,072` MiB | `1,280` raised `MemoryError` inside `PIL.Image.alpha_composite` at the census build (`runs/exp104-score-r1-job.json`, `peak_job_commit_bytes` `1,345,028,096`) - the `741.1` MiB float32 cache does not share a `1,280` MiB cap with torch and the renderer (`V-317`) |
 | wall | `3,300` s | `5,400` s | at `3,300` s the control reproduced and the fit had not finished after `2,520` s (`runs/exp104-score-r2-job.json`, `wall_timeout`): the ceiling carried about `4%` over the priced total of `3,066.06` s, and this machine's stages spread wider than that (`V-318`); `EXP-105` re-registered the same question under a wall sized from measured stages |
 
 The scored pass used `2,858.802` of the `5,400` s it declared (`52.94%`); the receipt's `2,862.492` adds supervisor
