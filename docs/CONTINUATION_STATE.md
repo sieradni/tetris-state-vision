@@ -7456,3 +7456,30 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
 - **Not done, and not claimed.** `DIRECTION` section 3 still reads "instrument or teacher", and the four entry
   points have not been updated for a product frame: that wording pass belongs with the first stage-frame card,
   and no product-frame claim is made before it. No price, threshold, receipt or card changed; nothing pushed.
+
+### Twenty-first checkpoint - 2026-11-29 - the EXP-104 instrument is ready; the host cannot run it yet
+
+`scripts/exp104_enlarged_fit.py` now carries the enlargement end to end: the population is declared
+(`--expect-boards`/`--expect-cells`), `--build-only` measures the kept boards and cells without scoring, features are
+cached as float32 (about `740.6` MiB at the cap) in resumable 64-group shards merged through a disk-backed memmap,
+and the frozen-read control refits the committed `192`-board read inside the run, requiring `34` stage and `301` of
+`446` before the treatment is scored, with `exp104-frozen-read-refusal` as the verdict when it does not reproduce.
+Unit tests pin the declared-population check, the float32 cache, the in-place standardisation and the control's
+pass and refuse paths; the smoke run exercises the refusal path end to end.
+
+The `2,048`-group build itself did not finish. The machine's aggregate commit sits at or above the supervisor's stop
+line (`38.00` GiB of a `42.21` GiB limit; the last measurements read `42.14` to `43.57` GiB), so bounded jobs are
+refused at admission and the ones admitted are stopped mid-run: `runs/exp104-probe-job.json` (stopped at `92` s),
+`runs/exp104-probe-r3-job.json` (`521` s) and `runs/exp104-probe-r11-job.json` (`523` s), with admission refusals
+`r2`, `r4`-`r10` and `r12`-`r17` keeping the same evidence. Peak job commit never exceeded `396` MB, so the pressure
+is the host's, not the job's. What survives is the resumable build: `runs/exp104/cache/fit-2048/shards/` holds `23`
+of `32` shards (`1,472` of `2,048` groups, about `552` MiB).
+
+Resume when the machine is quiet, from the repository root:
+
+    .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 512 --wall-seconds 3000 --work-items 6144 --threads 1 --receipt runs/exp104-probe-r21-job.json -- 'C:\Users\micha\Code\tetris-state-vision\.venv\Scripts\python.exe' scripts/exp104_enlarged_fit.py --build-only --fit-groups 2048 --output runs/exp104/probe-final.json
+
+Then pre-register the card from `runs/exp104/probe-final.json`, commit the card at the clean head with the full
+suite green, and score with `--expect-boards <probe> --expect-cells <probe> --card-commit <card commit>
+--declared-ceiling 3300`. `read103b-unadmitted` stays unadmitted and the frame admission's measured numbers are
+untouched (`0.756720` at `11.7667%`, abstention `coverage-null`, wall `26.417x`).
