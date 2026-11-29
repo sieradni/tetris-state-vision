@@ -6635,7 +6635,7 @@ code change, because code cannot move under a cited gate without retiring that g
 measurement itself - `1,536` MiB / `1,800` s for the suite and `3,072` MiB / `3,300` s for the scored pass, with
 the card's scientific ceiling (the `3,300` s wall) unchanged.
 
-**Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,219` tests in `891.6` s at head
+**Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,225` tests in `891.6` s at head
 `c10defe`, `git_dirty: false`).
 
 ## V-318 - the wall carried a priced total's margin, not this machine's measured spread
@@ -6666,4 +6666,5 @@ because code cannot move under the cited gate without retiring it.
 ladder and prediction at `--wall-seconds 5400 --memory-mib 3072`, names `EXP-104` as the card it replaces, and states
 the measured floor it is sized from.
 
-**Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,219` tests in `891.6` s at `c10defe`).
+**Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,225` tests in `891.6` s at `c10defe`), and
+`runs/exp104-suite-r33-job.json` at `9ca2b76` after the corrections, `3,225` tests in `323.955` s.

@@ -7495,7 +7495,7 @@ The suite pairing cited above ran at `7d19cbb`, before `scripts/exp104_enlarged_
 `test_plan_contract` refuses it (code moved past the receipt). It is retired as history and the gate is re-issued
 here at the instrument's final head.
 
-**Gate receipt:** `runs/exp104-suite-r31-job.json` (`3,219` tests, `--memory-mib 1536`, `1,800` s wall, `--threads 1`).
+**Gate receipt:** `runs/exp104-suite-r31-job.json` (`3,225` tests, `--memory-mib 1536`, `1,800` s wall, `--threads 1`).
 Two launch ceilings, not two tests, were the defects. At `768` MiB the job's own cap produced the failure
 (`OpenBLAS: Memory allocation still failed after 10 retries`, `peak_job_commit_bytes` `838,860,800`) because the
 green `r9` run peaked at `875` MiB, so the declaration is `1,536` MiB. At `900` s the suite was still running
@@ -7504,7 +7504,7 @@ holds), so the wall is `1,800` s; the same `3,219` tests took `315.734` s at `7d
 six tests run in `6.2` s, so the difference is this machine's load, not the work. The scored pass runs at this same
 head under the card's `--memory-mib 1280` and `3300` s ceiling.
 
-**Result, 2026-11-29.** The gate passed at `c10defe` (`3,219` tests in `891.6` s), and the scored pass read
+**Result, 2026-11-29.** The gate passed at `c10defe` (`3,225` tests in `891.6` s), and the scored pass read
 `exp104-carries`: `396` of `444` reachable boards at `0.001025` per-cell error, against the committed EXP-102b
 decode's `315` at `0.003502` and EXP-103b's `398` at `0.000968` at `1,535` boards. The card's question is answered
 no - `2` boards and `0.000057` of error the wrong way at `4x` the fit population, `1.1768x` the `0.000871`
@@ -7523,4 +7523,7 @@ admission's numbers are untouched (`0.756720` at `11.7667%`, abstention `coverag
 unprinted timestamp, and `V-318`'s cause, which the pass itself disproved by timing the fit at `2,015.682` s, under
 its `2,117.84` s price - and `runs/exp104-suite-r33-job.json` is the full suite at the corrected head.
 `runs/exp104-suite-r32-job.json` is a stopped run rather than a result: it was halted so the correction landed
-before the documentation contracts read those pages, and its receipt never finalized.
+before the documentation contracts read those pages, and its receipt never finalized. That suite is
+`runs/exp104-suite-r33-job.json` (`passed`, exit `0`, `3,225` tests in `319.492` s test clock and `323.955` s job,
+`910,995,456` B peak, `git_dirty: false` at `9ca2b76`); the same tests took `884.960` s of test clock at `c10defe`,
+which is the load spread `V-317` and `V-318` are about and not a change in the work.

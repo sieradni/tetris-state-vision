@@ -109,7 +109,7 @@ supplies one candidate mechanism with its number, not a wall. No further enlarge
 
 | receipt | status | what it shows |
 |---|---|---|
-| `runs/exp104-suite-r31-job.json` | `passed`, exit `0`, `891.6` s | `3,219` tests at `c10defe`, `git_dirty: false` - the gate before scoring |
+| `runs/exp104-suite-r31-job.json` | `passed`, exit `0`, `891.6` s | `3,225` tests at `c10defe`, `git_dirty: false` - the gate before scoring |
 | `runs/exp104-score-r1-job.json` | `failed`, exit `1`, `113.7` s | `MemoryError` at the census build under a `1,280` MiB cap (`V-317`) |
 | `runs/exp104-score-r2-job.json` | `wall_timeout`, exit `124`, `3,300.005` s | control passed; fit unfinished at the projected ceiling (`V-318`) |
 | `runs/exp104-score-r3-job.json` | `passed`, exit `0`, `2,862.492` s | the scored pass at `4e73e6c`, `peak_job_commit_bytes` `2,069,757,952` |
