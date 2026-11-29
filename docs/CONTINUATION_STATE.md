@@ -154,7 +154,7 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `git_dirty: false`, at head `a18c96b`. `test_plan_contract` is green: the EXP-078 citation is
   retired as historical and this checkpoint carries the live one. The env-gated accumulation module
   is unchanged - it runs inside the bounded policy and still refuses at import outside it.
-  **Gate receipt:** `runs/exp104-suite-r8-job.json` (`passed`, exit `0`, `3,219` tests `OK` in
+  **Suite receipt at the `7d19cbb` head (historical):** `runs/exp104-suite-r8-job.json` (`passed`, exit `0`, `3,219` tests `OK` in
   `315.734` s test clock and `319.969` s job, `0.85` GiB peak job commit, `git_dirty: false` at
   head `7d19cbb`): one pairing, one head. `7d19cbb` carries the price prose and the citation in the form that
   ships, and the run that quotes it here started on that text; `83b1d5d` copied that run's own head and
@@ -7483,3 +7483,20 @@ Then pre-register the card from `runs/exp104/probe-final.json`, commit the card 
 suite green, and score with `--expect-boards <probe> --expect-cells <probe> --card-commit <card commit>
 --declared-ceiling 3300`. `read103b-unadmitted` stays unadmitted and the frame admission's measured numbers are
 untouched (`0.756720` at `11.7667%`, abstention `coverage-null`, wall `26.417x`).
+
+### Twenty-second checkpoint - 2026-11-29 - the EXP-104 gate is re-issued at the instrument's final head
+
+The `2,048`-group build finished in a quiet window: `runs/exp104/cache/fit-2048.npz` holds `6,138` boards and
+`1,227,600` cells (float32, `741.1` MiB, `574.8` s), and `runs/exp104/probe-final.json` is the probe that sizes the
+card. EXP-104 was pre-registered at `f50256c` from that population with a `3,300` s ceiling, and the population was
+released after the fit so the cache is not held for the scored pass.
+
+The suite pairing cited above ran at `7d19cbb`, before `scripts/exp104_enlarged_fit.py` reached its final form, so
+`test_plan_contract` refuses it (code moved past the receipt). It is retired as history and the gate is re-issued
+here at the instrument's final head.
+
+**Gate receipt:** `runs/exp104-suite-r30-job.json` (`3,219` tests, `--memory-mib 1536`, `900` s wall, `--threads 1`).
+The ceiling is raised from the abandoned attempt's `768` MiB because the green `r9` run peaked at `875` MiB: at
+`768` MiB the job's own cap, not a test, produced the failure - `OpenBLAS: Memory allocation still failed after 10
+retries`, `peak_job_commit_bytes` `838,860,800` - so the declaration was the defect. The scored pass runs at this
+same head under the card's `--memory-mib 1280` and `3300` s ceiling.
