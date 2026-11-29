@@ -6607,3 +6607,60 @@ would have hidden a real contract breach in two cards that came after the last g
 **Named green run.** The suite re-run at the same head, `runs/exp095-suite-r2-job.json`, which reads every
 card's five fields and passes.
 
+
+## V-317 - three launch declarations were sized by guess, and all three refusals were the declarations
+
+**Symptom.** Three refusals with no test and no model in them. `runs/exp104-suite-r11-job.json` (`memory_pressure`,
+`556` s) and `runs/exp104-suite-r13-job.json` (`failed`, exit `1`, `306.9` s, `peak_job_commit_bytes` `838,860,800`
+against a `768` MiB declaration) both died with `OpenBLAS: Memory allocation still failed after 10 retries` and a
+fan of `E` lines that read like test defects. `runs/exp104-suite-r30-job.json` was stopped at its `900` s wall with
+the suite `82.8` KB into the `94.0` KB of output a full pass writes. `runs/exp104-score-r1-job.json` raised
+`MemoryError` inside `PIL.Image.alpha_composite` at `113.7` s, `peak_job_commit_bytes` `1,345,290,240` against a
+`1,280` MiB declaration.
+
+**Root cause.** Each ceiling was typed for the run instead of measured from it. The suite's last green receipt
+(`runs/exp104-suite-r9-job.json`) records a `875.2` MiB peak and `315.7` s at light load; the pass declared `768`
+MiB and `900` s, so the job's own cap produced the allocation failures and the wall expired mid-suite. The scored
+pass took `1,280` MiB from the EXP-104 card's cost line while holding a `741.1` MiB float32 cache beside torch and
+the v4 renderer, so the census build could not composite one image.
+
+**Detection class.** launch-declaration: a ceiling set from a guess or from an earlier run at a lighter load,
+detected by the runner's own receipt fields (`status`, `exit_code`, `elapsed_seconds`, `peak_job_commit_bytes`) and
+by the child's own exception - never by a test failure.
+
+**Instrument.** Required, not built in this pass: a pre-flight that reads the last green receipt for the same
+command and refuses a `--memory-mib` below `2x` its measured `peak_job_commit_bytes`, or a `--wall-seconds` below
+`2x` its `elapsed_seconds`, unless the launch names the lighter load its numbers come from. It lands with the next
+code change, because code cannot move under a cited gate without retiring that gate; the repair here is the
+measurement itself - `1,536` MiB / `1,800` s for the suite and `3,072` MiB / `3,300` s for the scored pass, with
+the card's scientific ceiling (the `3,300` s wall) unchanged.
+
+**Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,219` tests in `891.6` s at head
+`c10defe`, `git_dirty: false`).
+
+## V-318 - the priced fit was a projection, and the wall it set was below what the instrument cost
+
+**Symptom.** `runs/exp104-score-r2-job.json` (`wall_timeout`, exit `124`, `3,300.005` s at head `c10defe`,
+`git_dirty: false`, `peak_job_commit_bytes` `2,089,988,096`) reproduced the frozen-read control - `stage 34/446
+(required 34), granted 301/446 (required 301) -> passed` in `131.3` s - built the census in `231.4` s, and then had
+not finished the fit after the `2,520` s the ceiling left for it. No report was written and nothing was scored.
+
+**Root cause.** [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)'s table prices the `2,048`-group
+fit at `2,117.84` s by scaling a rate measured on a smaller population, and EXP-104's card took that projection as the
+basis of its `3,300` s ceiling. Two other prices on the same machine had already run above their projections - the
+control's refit `131.3` s against `70` s (`1.87x`) and the suite `891.6` s against `315.7` s (`2.82x`) - so the fit
+was the one number in the plan that had never been measured at this population.
+
+**Detection class.** cost-projection: a ceiling derived from an extrapolated price rather than from the same
+instrument's measured stages.
+
+**Instrument.** Named and required, not built in this pass: every long stage should print its own step-rate line at a
+fixed boundary (the fit its step count and rate every `250` steps) so a ceiling can be checked against a measured
+rate while the stage runs, instead of only against a projection made beforehand. It lands with the next code change,
+because code cannot move under the cited gate without retiring it.
+
+**Repair.** [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) `EXP-105` re-enters the same question, population, control,
+ladder and prediction at `--wall-seconds 5400 --memory-mib 3072`, names `EXP-104` as the card it replaces, and states
+the measured floor it is sized from.
+
+**Named green run.** `runs/exp104-suite-r31-job.json` (`passed`, exit `0`, `3,219` tests in `891.6` s at `c10defe`).

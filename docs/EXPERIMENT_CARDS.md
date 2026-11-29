@@ -8867,3 +8867,37 @@ committed one, imported unchanged. No threshold moves, `read103b-unadmitted` sta
 admission's measured nulls are untouched by this card (`0.756720` at `11.7667%`, abstention `coverage-null`, wall
 `26.417x`).
 
+
+## EXP-105 - EXP-104's scored pass re-entered under a wall measured on this machine
+
+Status: **pre-registered before any EXP-105 scored receipt exists**, 2026-11-29, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It replaces `EXP-104`: the question, population, control, admission ladder, kill criteria,
+bars and prediction are EXP-104's unchanged, and only the declared wall and memory move, with the runs that forced
+both named below.
+
+- Question: with the reader fitted on `2,048` training-split groups (`32x`) and EXP-082's decoder in place, does the
+  read move toward the committed `0.000871` per-cell requirement from EXP-103b's `0.000968` at `1,535` boards - and do
+  the board count and the per-cell error agree about where it stands? Unchanged from EXP-104.
+- Population: EXP-104's, measured by the same probe and not re-measured here - `6138` boards / `1227600` cells at
+  width `158` from the float32 cache `runs/exp104/cache/fit-2048.npz` (`777,071,322` B), census `446` boards, `444`
+  reachable, `2` unsupported truths, diagnostics on the split's last `64` groups.
+- Admission: EXP-104's five, verbatim - the frozen-read control first (`34` stage and `301` of `446` granted, else
+  `exp104-frozen-read-refusal` with nothing scored); the fit population exactly `6138`/`1227600` with
+  `max(fit group) = 2047 < 6912`; the census `446`/`444`/`2`; `0` replay failures on `444`; the emitter and read-out
+  agreements.
+- Kill: EXP-104's ladder, verbatim - `exp104-oracle` iff `E >= 367` and `e_c <= 0.000871`; `exp104-carries` iff
+  `E >= 341` and `e_c < 0.003502`; `exp104-partial` iff `E >= 321` and `e_c < 0.003502`; `exp104-refused` otherwise,
+  with `exp104-protocol`, `exp104-void` and `exp104-frozen-read-refusal` for the three admission failures.
+- Cheapest instrument: EXP-104's smoke run, which exercises the refit, the control, the read-out agreement and the
+  refusal path.
+- Cost: `--memory-mib 3072 --wall-seconds 5400 --work-items 446`, one thread, CPU. The measured floor is the control's
+  `131.3` s plus the census build's `231.4` s plus the `446`-board control pass, and the fit did not finish in the
+  `2,520` s that `3,300` s left for it while `2,118` s was the ruling's projection; `5,400` s is `3,300` plus `1,800`,
+  the same `50%` headroom the earlier price carried over its own estimate. Memory is `3,072` because `1,280` raised
+  `MemoryError` inside the census build (`runs/exp104-score-r1-job.json`), and the wall-capped pass peaked at
+  `1,993.2` MiB (`runs/exp104-score-r2-job.json`). A run that exceeds `5,400` s is host evidence and is re-entered,
+  never widened to pass.
+- Disk: no new artifact. The cache is EXP-104's and the report is one JSON under `6` MiB; the spent receipts are
+  retained.
+- Predicted outcome, unchanged: **`exp104-carries`** - the board count at or above the `341` carry bar while the
+  per-cell error stays above `0.000871`, or the reverse. The prediction is not a claim.
