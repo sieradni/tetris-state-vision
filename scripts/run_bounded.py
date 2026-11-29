@@ -262,11 +262,13 @@ def main() -> int:
     parser.add_argument("--gpu-mib", type=int, default=0,
                         help="accelerator memory this job may use; 0 declares no accelerator")
     parser.add_argument("--price-against", type=Path, nargs="+",
-                        help="runner receipts of the same command to price this declaration against")
+                        help="receipts to price against instead of discovering this command's own record")
     parser.add_argument("--price-report", type=Path,
                         help="the instrument report of the same command to price against")
     parser.add_argument("--price-stages", type=Path,
                         help="the measured stage ledger to price against")
+    parser.add_argument("--unpriced", metavar="REASON",
+                        help="launch past this command's measured record and record this reason in the receipt")
     args = parser.parse_args(argv[:boundary])
     command = argv[boundary + 1:]
     if not command or not math.isfinite(args.wall_seconds) or not 0 < args.wall_seconds <= MAX_WALL_SECONDS:
@@ -277,24 +279,26 @@ def main() -> int:
         parser.error("--threads must be >= 1")
     if args.gpu_mib < 0:
         parser.error("--gpu-mib must be >= 0")
-    priced_verdict = None
-    if args.price_against:
-        # V-317 / V-318: a declaration is priced against what the same command measured, before the job is armed.
-        from launch_budget import ADMITTED, price, record
+    if args.unpriced is not None and not args.unpriced.strip():
+        parser.error("--unpriced needs a reason; the receipt carries it, so an empty one is an omission")
+    # V-317 / V-318: a declaration is priced against what the same command measured, before the job is armed, and this
+    # is the default - no flag required. A command with no record at all is admitted carrying that verdict; the only
+    # way past a record is `--unpriced REASON`, which lands in the receipt with its reason.
+    from launch_budget import ADMITTED, REFUSED, admission
 
-        priced = record([*args.price_against, *([args.price_report] if args.price_report else [])],
-                        stages=args.price_stages)
-        verdict = price(args.memory_mib, args.wall_seconds, priced)
-        priced_verdict = verdict
-        if verdict["verdict"] != ADMITTED:
-            args.receipt.parent.mkdir(parents=True, exist_ok=True)
-            with args.receipt.open("x", encoding="utf-8") as output:
-                json.dump({"status": "underpriced", "command": command, "exit_code": 126,
-                           "launch_budget": verdict, **repository_state()}, output, indent=2)
-            print(json.dumps({"status": "underpriced", "launch_budget": verdict}), flush=True)
-            for reason in verdict["reasons"]:
-                print(reason, flush=True)
-            return 126
+    priced_verdict = admission(command, args.memory_mib, args.wall_seconds,
+                               receipts=args.price_against, report=args.price_report, stages=args.price_stages,
+                               unpriced=args.unpriced)
+    if priced_verdict["verdict"] == REFUSED:
+        verdict = priced_verdict
+        args.receipt.parent.mkdir(parents=True, exist_ok=True)
+        with args.receipt.open("x", encoding="utf-8") as output:
+            json.dump({"status": "underpriced", "command": command, "exit_code": 126,
+                       "launch_budget": verdict, **repository_state()}, output, indent=2)
+        print(json.dumps({"status": "underpriced", "launch_budget": verdict}), flush=True)
+        for reason in verdict["reasons"]:
+            print(reason, flush=True)
+        return 126
     args.receipt.parent.mkdir(parents=True, exist_ok=True)
     # Exclusive creation prevents accidental reuse of an earlier receipt.
     with args.receipt.open("x", encoding="utf-8") as output:
@@ -307,9 +311,8 @@ def main() -> int:
              "cpu_library_threads": thread_environment(args.threads),
              "thread_policy": {"threads": args.threads,
                                "mode": "single" if args.threads == 1 else "multi"},
-             "accelerator": {"gpu_mib": args.gpu_mib or None}}
-    if priced_verdict is not None:
-        state["launch_budget"] = priced_verdict
+             "accelerator": {"gpu_mib": args.gpu_mib or None},
+             "launch_budget": priced_verdict}
 
     def receipt(status, code=None):
         state.update(status=status, exit_code=code,

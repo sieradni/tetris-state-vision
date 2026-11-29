@@ -178,6 +178,78 @@ class TheCommandLineTests(unittest.TestCase):
         self.assertIn("launch-budget-admitted", stream.getvalue())
 
 
+class TheDefaultRuleTests(unittest.TestCase):
+    """Pricing is the default: no flag, no silence."""
+
+    def setUp(self):
+        # The argv the receipts themselves record: this is the launch an operator repeats.
+        self.recorded = json.loads(SCORE_RECEIPTS[0].read_text(encoding="utf-8"))["command"]
+
+    def test_a_recorded_command_is_priced_with_no_pricing_flag(self):
+        refused = budget.admission(self.recorded, 1280, 3300)
+        self.assertEqual(refused["verdict"], budget.REFUSED)
+        self.assertIn("1,282.7", " ".join(refused["reasons"]))
+        admitted = budget.admission(self.recorded, 3072, 5400)
+        self.assertEqual(admitted["verdict"], budget.ADMITTED)
+        self.assertIn("runs/exp104-score-r3-job.json", json.dumps(admitted))
+
+    def test_the_command_identity_survives_the_flags_an_attempt_changes(self):
+        keys = [budget.command_key(json.loads(path.read_text(encoding="utf-8"))["command"])
+                for path in SCORE_RECEIPTS]
+        self.assertEqual(len(set(keys)), 1, "r1, r2 and r3 are the same command attempted three times")
+        other = list(self.recorded)
+        other[other.index("--fit-groups") + 1] = "64"
+        self.assertNotEqual(budget.command_key(other), keys[0], "a different population is a different command")
+
+    def test_a_recordless_command_records_that_no_record_existed(self):
+        verdict = budget.admission([sys.executable, "-c", "raise SystemExit(0)"], 1280, 3300)
+        self.assertEqual(verdict["verdict"], budget.UNPRICED)
+        self.assertIn("no measured record", verdict["reason"])
+
+    def test_an_opt_out_is_explicit_and_recorded(self):
+        verdict = budget.admission(self.recorded, 1280, 3300, unpriced="a first run of a repaired command")
+        self.assertEqual(verdict["verdict"], budget.BYPASSED)
+        self.assertEqual(verdict["reason"], "a first run of a repaired command")
+
+    def test_the_runner_refuses_a_recorded_command_with_no_pricing_flag(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as scratch:
+            receipt = Path(scratch) / "default-refusal.json"
+            command = [sys.executable, str(ROOT / "scripts" / "run_bounded.py"),
+                       "--memory-mib", "1280", "--wall-seconds", "3300", "--work-items", "446",
+                       "--receipt", str(receipt), "--", *self.recorded]
+            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 126, result.stdout + result.stderr)
+            body = json.loads(receipt.read_text(encoding="utf-8"))
+            self.assertEqual(body["status"], "underpriced")
+            self.assertEqual(body["launch_budget"]["verdict"], budget.REFUSED)
+            text = json.dumps(body["launch_budget"])
+            self.assertIn("1,282.7", text)
+            self.assertIn("runs/exp104-score-r1-job.json", text)
+            self.assertIn("3,578.115", text)
+            self.assertIn("2,862.492", text)
+            # The child was never armed, so the receipt carries no admission at all.
+            self.assertNotIn("admitted", body["status"])
+            self.assertNotIn("child_pid", body)
+
+    def test_the_runner_launches_a_recordless_command_with_the_verdict_recorded(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as scratch:
+            receipt = Path(scratch) / "unpriced.json"
+            command = [sys.executable, str(ROOT / "scripts" / "run_bounded.py"),
+                       "--memory-mib", "1536", "--wall-seconds", "120", "--work-items", "1",
+                       "--receipt", str(receipt), "--",
+                       sys.executable, "-c", "raise SystemExit(0)"]
+            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            body = json.loads(receipt.read_text(encoding="utf-8"))
+            self.assertEqual(body["status"], "passed")
+            self.assertEqual(body["launch_budget"]["verdict"], budget.UNPRICED)
+            self.assertIn("no measured record", body["launch_budget"]["reason"])
+
+
 class TheRunnerTests(unittest.TestCase):
     """The launch point asks the pre-flight, so the gate cannot be walked past."""
 

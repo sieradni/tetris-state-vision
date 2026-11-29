@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,15 @@ WALL_MARGIN = 1.25
 
 ADMITTED = "launch-budget-admitted"
 REFUSED = "launch-budget-refused"
+# A command with no record is admitted *and says so*; silence is what V-317 records as the defect.
+UNPRICED = "launch-budget-unpriced"
+# The only way past a priced record, and it carries the operator's reason into the receipt.
+BYPASSED = "launch-budget-bypassed"
+
+# Flags that say where a run's outputs go or which card it cites, not what it costs. Two attempts at one question
+# differ in these by construction - EXP-104's `r1`/`r2`/`r3` differ in the script's path form, the card commit and the
+# declared ceiling - and pricing them as different commands would lose the record at exactly the moment it matters.
+IGNORED_FLAGS = ("--output", "--card-commit", "--declared-ceiling")
 
 
 def _relative(path):
@@ -68,6 +78,114 @@ def _seconds(value):
 
 def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def _part(part):
+    """One argv element with the checkout's own paths made relative, so `x.py` and `C:/.../x.py` agree."""
+    part = str(part)
+    candidate = Path(part)
+    try:
+        resolved = candidate if candidate.is_absolute() else ROOT / candidate
+        if resolved.exists():
+            part = resolved.resolve().relative_to(ROOT.resolve()).as_posix()
+    except (OSError, ValueError):
+        pass
+    return os.path.normcase(part)
+
+
+def command_key(command):
+    """What makes two launches the same command: its executable, its script and its workload flags."""
+    parts = [str(part) for part in command]
+    key, skip = [], False
+    for index, part in enumerate(parts):
+        if skip:
+            skip = False
+            continue
+        if index and part in IGNORED_FLAGS and index + 1 < len(parts):
+            skip = True
+            continue
+        key.append(_part(part))
+    return tuple(key)
+
+
+def _receipt_files(root):
+    runs = Path(root) / "runs"
+    return sorted(runs.glob("*-job.json")) + sorted(runs.glob("*/*-job.json"))
+
+
+def discover(command, root=ROOT):
+    """Every measured receipt on disk for this command; a launch with none is unpriced, not silent."""
+    key = command_key(command)
+    script = next((Path(str(part)).name for part in [str(part) for part in command][1:]
+                   if str(part).endswith(".py")), "")
+    found = []
+    for path in _receipt_files(root):
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if script and script not in text:
+            continue
+        try:
+            body = json.loads(text)
+        except ValueError:
+            continue
+        if not body.get("command") or command_key(body["command"]) != key:
+            continue
+        if not (body.get("peak_job_commit_bytes") or body.get("elapsed_seconds")):
+            continue
+        found.append(path)
+    return found
+
+
+def discover_reports(receipts):
+    """The instrument report a matched receipt wrote, read from the `--output` in its own command."""
+    reports = []
+    for path in receipts:
+        try:
+            command = [str(part) for part in (load(path).get("command") or [])]
+        except (OSError, ValueError):
+            continue
+        for index, part in enumerate(command):
+            if part != "--output" or index + 1 >= len(command):
+                continue
+            candidate = Path(command[index + 1])
+            candidate = candidate if candidate.is_absolute() else ROOT / candidate
+            if not candidate.is_file():
+                continue
+            try:
+                body = json.loads(candidate.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            if isinstance(body, dict) and ("read" in body or "instrument" in body):
+                reports.append(candidate)
+    return reports
+
+
+def unpriced_verdict(command, root=ROOT):
+    """The verdict a launch with no record carries: admitted, and explicit about why it is unpriced."""
+    return {"verdict": UNPRICED, "command": [str(part) for part in command],
+            "searched": _relative(Path(root) / "runs"),
+            "reason": ("no measured record for this command: no runner receipt under runs/ carries the same "
+                       "argv, so the declaration could not be priced; the launch is admitted unpriced and this "
+                       "verdict is in the receipt")}
+
+
+def admission(command, memory_mib, wall_seconds, receipts=None, report=None, stages=None, unpriced=None,
+              root=ROOT):
+    """The default rule: price every launch that has a record, and name the verdict when it has none."""
+    if unpriced:
+        return {"verdict": BYPASSED, "command": [str(part) for part in command],
+                "reason": str(unpriced)}
+    paths = [Path(path) for path in (receipts or [])]
+    reports = [Path(report)] if report else []
+    if not paths:
+        paths = discover(command, root=root)
+        if not reports:
+            reports = discover_reports(paths)
+    if not paths:
+        return unpriced_verdict(command, root=root)
+    return price(memory_mib, wall_seconds, record([*paths, *reports], stages=stages))
 
 
 def record(paths, stages=None):
