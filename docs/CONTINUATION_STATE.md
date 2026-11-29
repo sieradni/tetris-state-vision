@@ -164,8 +164,8 @@ The rule was committed at `45a48d8` before any EXP-079 receipt existed.
   `runs/exp104-suite-r9-job.json` (`passed`, exit `0`, `3,219` tests `OK`, `git_dirty: false` at `83b1d5d`) is
   the run at the first of them. Both receipts are tracked - `runs/exp104-suite-r8-job.json` is the gate and
   `runs/exp104-suite-r9-job.json` covers the commit that cites it - so the pairing can be checked from a clone
-  without the run directory. The tracking commit adds those two files and these sentences, and nothing the
-  suite asserts on.
+  without the run directory. The commits after `83b1d5d` add those two files, these sentences and the head on
+  the gate bullet, and nothing the suite asserts on.
   `runs/exp104-suite-r5-job.json` (`0`, `a6681ca`), `runs/exp104-suite-r6-job.json` (`0`, `80ff7f7`) and
   `runs/exp104-suite-r4-job.json` (`0`, `609cd45`) are superseded by this pairing and kept as history;
   `runs/exp104-suite-r3-job.json` is historical (it ran at `887203c`, before the price gate numbers were
@@ -7412,8 +7412,9 @@ narrative [EXP071_RECOVERED_FRAME.md](EXP071_RECOVERED_FRAME.md).
   price audit and `tests/test_ruling_arithmetic.py` are tracked code, which is what invalidates a receipt.
   `runs/exp104-suite-r2-job.json` (`failed`, exit `1`, `git_dirty: false` at `d9cb5fd`) is retained
   for exactly that: one failure, the stale citation above, and nothing else. The live gate is
-  `runs/exp104-suite-r8-job.json`: `3,219` tests `OK`, `git_dirty: false`, the run at the commit that carries
-  this checkpoint, with its head and timings in the receipt and on the gate line above.
+  `runs/exp104-suite-r8-job.json` at `7d19cbb`: `3,219` tests `OK`, `git_dirty: false`, the run at the commit
+  that carries this checkpoint. `runs/exp104-suite-r9-job.json` at `83b1d5d` covers the commits between that
+  run and this text, and both receipts are tracked.
 
 - **The prices.** Every option in the [ruling request](RULING_REQUEST_STAGE_CONTROL.md) is one chain -
   groups -> board cap (`3 x groups`) -> cells (`board cap x 200`) -> seconds (measured features, fit and
