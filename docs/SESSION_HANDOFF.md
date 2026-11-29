@@ -49,7 +49,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
   EXP-083's to EXP-097's instruments are code and code invalidates a cited receipt; EXP-095's first attempt
   at `1ef85cb` (`failed`) is retained as V-316, as is EXP-097's first suite attempt r1 (`runs/exp097-suite-r1-job.json`,
   `failed` in `0.372` s on a `discover -t .` argument, no numbers).
-- `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`) and the two spend-gate receipts the ruling-request record relies on (`runs/exp104-suite-r8-job.json`, `runs/exp104-suite-r9-job.json`); everything else is cited by path + sha256 from committed docs. [EXP082_EXACT_DECODE.md](EXP082_EXACT_DECODE.md)
+- `runs/` is ignored by design except the seven EXP-082 evidence files (`runs/exact-decode-job-r14.json`, `runs/exact-decode-job-r16.json`, `runs/exp082-audit-job-r3.json`, `runs/exp082-suite-r16-job.json`, `runs/exact-decode/read-r14.json`, `runs/exact-decode/certified-r3.json`, `runs/exp082-audit/audit-r3.json`) and the two spend-gate receipts the ruling-request record relies on (`runs/exp104-suite-r8-job.json`, `runs/exp104-suite-r9-job.json`), and the three EXP-104 scored receipts with their stage log (`runs/exp104-score-r1-job.json`, `runs/exp104-score-r2-job.json`, `runs/exp104-score-r3-job.json`, `runs/exp104-score-r3.log`), which are the record `scripts/launch_budget.py` prices a declaration against; everything else is cited by path + sha256 from committed docs. [EXP082_EXACT_DECODE.md](EXP082_EXACT_DECODE.md)
 - Runner: `.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib N --wall-seconds W --work-items K --receipt runs/<name>-job.json -- ".venv\\Scripts\\python.exe" <cmd>`.
 
 ## 3. The number table (all committed)
@@ -203,7 +203,7 @@ covering the commits between that run and this text.
 5. **Gate-receipt contract:** any code change invalidates a cited suite receipt (`code changed after
    runs/... ran`); repoint the citations in `docs/CONTINUATION_STATE.md` *after* the new suite passes,
    then run the suite again if the repointing touched code.
-6. `runs/` is ignored except the seven EXP-082 evidence files; everything else stays local, cited by path + sha256.
+6. `runs/` is ignored except the evidence the record cites from a clone: the seven EXP-082 evidence files, the two EXP-104 suite receipts, and the three EXP-104 scored receipts with the stage log the launch budget is priced from; everything else stays local, cited by path + sha256.
 7. Nothing is pushed without the owner.
 
 ## 7. Known debt (fix opportunistically)
