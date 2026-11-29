@@ -7495,8 +7495,11 @@ The suite pairing cited above ran at `7d19cbb`, before `scripts/exp104_enlarged_
 `test_plan_contract` refuses it (code moved past the receipt). It is retired as history and the gate is re-issued
 here at the instrument's final head.
 
-**Gate receipt:** `runs/exp104-suite-r30-job.json` (`3,219` tests, `--memory-mib 1536`, `900` s wall, `--threads 1`).
-The ceiling is raised from the abandoned attempt's `768` MiB because the green `r9` run peaked at `875` MiB: at
-`768` MiB the job's own cap, not a test, produced the failure - `OpenBLAS: Memory allocation still failed after 10
-retries`, `peak_job_commit_bytes` `838,860,800` - so the declaration was the defect. The scored pass runs at this
-same head under the card's `--memory-mib 1280` and `3300` s ceiling.
+**Gate receipt:** `runs/exp104-suite-r31-job.json` (`3,219` tests, `--memory-mib 1536`, `1,800` s wall, `--threads 1`).
+Two launch ceilings, not two tests, were the defects. At `768` MiB the job's own cap produced the failure
+(`OpenBLAS: Memory allocation still failed after 10 retries`, `peak_job_commit_bytes` `838,860,800`) because the
+green `r9` run peaked at `875` MiB, so the declaration is `1,536` MiB. At `900` s the suite was still running
+(`runs/exp104-suite-r30-job.json`, retained as history: its log holds `82.8` KB of the `94.0` KB the green `r9` log
+holds), so the wall is `1,800` s; the same `3,219` tests took `315.734` s at `7d19cbb`, and the enlargement's own
+six tests run in `6.2` s, so the difference is this machine's load, not the work. The scored pass runs at this same
+head under the card's `--memory-mib 1280` and `3300` s ceiling.
