@@ -7558,5 +7558,11 @@ The suite citations above are stale for the same reason they always are - `scrip
 is re-issued here at the head that carries this page. `runs/exp104-suite-r32-job.json` was already retired as a
 stopped run; `r31` and `r33` stand as history.
 
-**Gate receipt:** `runs/exp104-suite-r35-job.json` (`--memory-mib 1536`, `1,800` s wall, `--threads 1`, `3,219`
+`runs/exp104-suite-r35-job.json` (`failed`, exit `1`) is history rather than a gate: the docs commit it ran at
+moved the archive catalogue by adding `scripts/launch_budget.py`, so the two `EXP-022`/`EXP-028` catalogue pins
+refused it before the allowance was recorded - the instrument working, not a test to work around. The allowance
+is recorded in `docs/catalogue-allowances.json` with its reason, and the gate is the run at the head that carries
+it.
+
+**Gate receipt:** `runs/exp104-suite-r36-job.json` (`--memory-mib 1536`, `1,800` s wall, `--threads 1`, `3,242`
 declared work items).
