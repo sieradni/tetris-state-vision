@@ -7503,3 +7503,17 @@ green `r9` run peaked at `875` MiB, so the declaration is `1,536` MiB. At `900` 
 holds), so the wall is `1,800` s; the same `3,219` tests took `315.734` s at `7d19cbb`, and the enlargement's own
 six tests run in `6.2` s, so the difference is this machine's load, not the work. The scored pass runs at this same
 head under the card's `--memory-mib 1280` and `3300` s ceiling.
+
+**Result, 2026-11-29.** The gate passed at `c10defe` (`3,219` tests in `891.6` s), and the scored pass read
+`exp104-carries`: `396` of `444` reachable boards at `0.001025` per-cell error, against the committed EXP-102b
+decode's `315` at `0.003502` and EXP-103b's `398` at `0.000968` at `1,535` boards. The card's question is answered
+no - `2` boards and `0.000057` of error the wrong way at `4x` the fit population, `1.1768x` the `0.000871`
+requirement - with float32 against EXP-103b's float64 as the declared confound. Two attempts before it were host
+evidence and not results: `runs/exp104-score-r1-job.json` raised `MemoryError` under the card's `1,280` MiB, and
+`runs/exp104-score-r2-job.json` hit the projected `3,300` s wall with the control passed and the fit unfinished
+(`V-317`, `V-318`). `EXP-105` re-registered the same question at `--memory-mib 3072 --wall-seconds 5400` and is the
+card that scored: `runs/exp104-score-r3-job.json` is `passed`, exit `0`, `2,862.492` s, `git_dirty: false` at
+`4e73e6c`, `peak_job_commit_bytes` `2,069,757,952`. The report is
+[EXP104_ENLARGED_FIT.md](EXP104_ENLARGED_FIT.md) with its artifact
+[exp104-enlarged-fit.json](exp104-enlarged-fit.json). `read103b-unadmitted` stays unadmitted and the frame
+admission's numbers are untouched (`0.756720` at `11.7667%`, abstention `coverage-null`, wall `26.417x`).
