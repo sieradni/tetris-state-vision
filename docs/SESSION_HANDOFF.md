@@ -211,22 +211,17 @@ programme.
 | A | **Joint per-board frame estimate, with a grid decision** - EXP-090 refuses translation-only and basis-only repair (`98`/`88` of `446`, `0.2397`/`0.2022` of the gap) and finds a wrong-grid regime on `50.8%` of the `195` boards beyond `0.25` cells; the ceiling is the granted `301`, and `145` of those `195` are readable. Price it against `d_95 = 0.064` and answer EXP-013/EXP-039's refused candidate-selection ancestors. | ~1 pass, CPU | The largest term, now with a measured mechanism instead of a tail metaphor: a joint estimate plus a discrete grid choice, which no earlier arm tested. **Built and refused at EXP-095** (`0` of `446` at `16.458035` cells, with `95` of `1,535` fit targets outside the widened bound), so what remains of A is a discrete grid decision, not another pooled map. |
 | B | **Read from `83%` to `95%` at a perfect frame** - needs a `2.6x`-`3.1x` reduction to the `0.0871%` support requirement, which the exact decoder already tolerates (EXP-082). Two levers remain: constrained decoding, and a larger fit population (`38,400` cells is what limits a `1024`-unit net). The attribution question is closed - EXP-086 to EXP-089 show the read-out and capacity were the limits, the statistic was not, and width is now seed-bound. | ~1 pass | The only read-side lever whose predicted effect is not bounded away from the gate. |
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
-| D | **Owner decisions** - the control and size of the next enlargement: approved `2026-11-29`, size not yet named, so no card is opened; the `166` captures (`0/166` admissible; no labels exist, permission not compute) have no answer; the product frame was admitted `2026-11-29` (the stage, at `1.695097` cells), and its number is still a measured null. | owner | The size blocks the enlargement, the captures block Step 3a, and the frame admits a card rather than a product claim. |
+| D | **Owner decisions** - the `166` captures (`0/166` admissible; no labels exist, permission not compute) have no answer; the product frame was admitted `2026-11-29` (the stage, at `1.695097` cells), and its number is still a measured null. The enlargement is **not** an owner decision: settled `2026-11-29`, its size is a card parameter, and `EXP-111` takes it at `1,024` groups. | owner | The captures block Step 3a, and the frame admits a card rather than a product claim. |
 
-Recommended sequence: **stop for the owner's size**
-([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)). EXP-103 measured the enlarged fit at
-`398` of `444` at `0.000968` against the committed decode's
-`0.003502` (`+83`) but the record carries it as `read103b-unadmitted`: the
-mandate required the stage control `34/446`, it read `42`, and the replacement control was chosen
-after the number was known. The stage arm is read-dependent, so no enlargement can satisfy that mandate; the
-options are the census-construction control at `1,024` groups (board cap `3,072`,
-`614,400` cells, `1650.48` s, ceiling `1800` s) or
-`2,048` groups (board cap `6,144`,
-`1,228,800` cells, `3066.06` s, ceiling `3300` s), or the frozen-read control that reproduces by construction
-(`~187` s per run). The control request was approved on 2026-11-29 and the size it licenses was not named,
-so no fit is admissible until it is; the frame ruling was approved the same day, which admits a card
-against the stage frame and no product number, and the `166` captures (`0/166` admissible) still have no
-answer.
+Recommended sequence: **the enlargement is open, not parked.** Settled `2026-11-29`, the census construction is
+approved, the frozen-read control needs no approval because it is stricter, and the **size is a card
+parameter** ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)); `EXP-111` takes it at `1,024`
+groups. EXP-103 measured the enlarged fit at `398` of `444` at `0.000968` against the committed decode's
+`0.003502` (`+83`) but the record carries that pass as `read103b-unadmitted`: the mandate required the stage
+control `34/446`, it read `42`, and the replacement control was chosen after the number was known. The stage
+arm is read-dependent, so no refit can satisfy that mandate - which is why the control is now a frozen-read
+refit (`~187` s per run) and not the stage arm. The frame ruling was approved the same day, which admits a card
+against the stage frame and no product number, and the `166` captures (`0/166` admissible) still have no answer.
 
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`

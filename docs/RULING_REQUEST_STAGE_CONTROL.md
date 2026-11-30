@@ -7,8 +7,10 @@ counted at the stage lattice, so it is a property of the reader, and every commi
 since EXP-083 was the same `192`-board read counted again. The enlarged fit measured `398` of
 `444` at `0.000968` (`+83` against the committed decode's `315` at
 `0.003502`) but under a control chosen after that number was known, so the record holds it as
-`read103b-unadmitted`. Which control, and at which size, the next enlargement may use is the owner's to
-say - for the reason stated below, not because the ruler is unknowable.
+`read103b-unadmitted`. **Settled 2026-11-29:** the control is the frozen-read refit (Option C, which needs no
+approval because it is stricter) and the size is a **card parameter** under the standing grant in
+[AGENTS.md](../AGENTS.md) - the card declares its own size and ceiling and no signature is sought for the
+size. `EXP-111` is the first card to use the settlement, at `1,024` groups.
 
 ## Why this was put to the owner, and how it was settled
 
@@ -21,8 +23,9 @@ the enlarged `1,535` - and no choice of control can make a refit reproduce `34`.
 The binding reason is the **scope of the authorization that commissioned EXP-103**. That authorization priced one
 enlargement at `8.0x` - `512` of the training split's `6,912` groups - under the stage control. B.1 and B.2 are
 `16x` and `32x`, so an agent that re-registered a better control at either size would be spending outside the
-authorization it was given, whatever the control's merits. The control clause is the owner's because it is a term
-of the owner's grant, not because the ruler is unknowable.
+authorization it was given, whatever the control's merits. The control clause **was** the owner's because it was a term
+of the owner's grant, not because the ruler was unknowable; the settlement of 2026-11-29 now makes it a card
+parameter.
 
 Two consequences follow, and they are stated here rather than left implied:
 
@@ -124,7 +127,9 @@ reader's own wiring - nothing can without a second fit - but it makes the protoc
 
 **This option needs no approval.** It is stricter than the mandate rather than a substitute for it, so it can
 be pre-registered inside the card of whichever enlargement is licensed. It cannot repair `read103b-unadmitted`
-retroactively, and it does not lift the `8.0x` limit: the size question above is still the owner's.
+retroactively, and it does not lift the `8.0x` limit: a fit above `512` groups is a **card decision** that
+declares its own size and ceiling under the standing grant (settled 2026-11-29), so no signature is sought for
+the size.
 
 ## What each option costs the programme
 
@@ -134,8 +139,8 @@ retroactively, and it does not lift the `8.0x` limit: the size question above is
 - **Option B** licenses one more enlargement at a declared cap. The `512`-group measurement is the prior; the
   question it answers is whether per-cell error follows the board count down.
 - **Option C** is the cheapest of the three and composes with B. It converts the failure mode that voided EXP-103
-  into an automatic refusal. It also needs no approval of its own: the question this request asks is whether
-  an enlargement is licensed and at which size, and this control rides on either answer.
+  into an automatic refusal. It also needs no approval of its own: the enlargement is licensed by
+  the standing grant and its size is the card's to declare, and this control rides on either size.
 
 No fit is launched under this request. The `166` captures (`0/166` admissible) and the product-frame ruling are
 untouched, and nothing here changes the ruling those two await.

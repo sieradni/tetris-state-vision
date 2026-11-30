@@ -200,11 +200,9 @@ place, and the record carries the result as **`read103b-unadmitted`**
 at `0.000968` against the committed decode's `0.003502`
 (`+83`), but the authorizing mandate required the stage control `34/446`, the card made that an
 admission, and the arm read `42`. The stage arm is the scored read, so it is read-dependent and
-no refit can satisfy that mandate - that finding stands. The next step is the owner's ruling on the control
-([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)): the census construction at `1,024` groups (board cap `3,072`,
-`614,400` cells, `1650.48` s, ceiling `1800` s) or
-`2,048` groups (board cap `6,144`,
-`1,228,800` cells, `3066.06` s, ceiling `3300` s), or the frozen-read control that reproduces by construction. No fit is admitted until then. **2026-11-29:** the owner approved the control request and the product frame
+no refit can satisfy that mandate - that finding stands, and it is why the control is a frozen-read refit. The
+ruling prices the two sizes (`1,650.48` s at `1,024` groups, `3,066.06` s at `2,048`) and states the size rule
+([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)). **2026-11-29:** the owner approved the control request and the product frame
 ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md), which carries the recorded prices), and confirmed that the
 size is a card parameter under the standing grant in [AGENTS.md](../AGENTS.md) - so the enlargement proceeds
 under a pre-registered card with its own ceiling, and the frame approval admits a card against the stage

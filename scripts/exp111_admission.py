@@ -1,0 +1,361 @@
+"""EXP-111: the enlarged read's admission decision, with a clustered interval over census states.
+
+`read103b-unadmitted` left the enlargement measured but unlicensed: `398` of `444` at `0.000968` under a
+control chosen after the number was known. The ruling settled the control and the size on 2026-11-29 (a
+frozen-read refit needs no approval, the size is a card parameter), and this instrument takes that
+settlement once, at a size no pass has run: `1,024` training-split groups.
+
+What it adds to EXP-104's harness, whose builder, fit, decode, emitter check and frozen-read control it
+imports unchanged:
+
+- **the cluster key.** The census is `~149` states rendered by three held-out clients, so boards are not
+  independent. Every scored row carries its group and view and the interval is a bootstrap over groups, not
+  boards.
+- **the admission rule.** The card decides on `0.000870657` (EXACTNESS_ARITHMETIC section 4's relaxed
+  requirement) by whether the clustered interval covers it: `admitted` only when the upper bound is at or
+  below the requirement, `misses` when the lower bound is above it, `indeterminate` otherwise.
+- **the conjunction terms.** Board exactness is measured here. Queue, hold and `all_three` are reported as
+  **not measured**: this read has no queue or hold head, and the board-only count is never substituted for
+  the gate's complete-state term.
+"""
+import argparse
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src"), str(ROOT / "src" / "tetris_vision")]
+
+from probe_model import require_bounded_job  # noqa: E402
+from pixel_ceiling import raster  # noqa: E402
+import reader_trial_read as read  # noqa: E402
+import exp083_pixel_channel as channel  # noqa: E402
+import exp094_frame_regression as base  # noqa: E402
+import exp047_exactness_price as price  # noqa: E402
+from exact_decode import decode_exact  # noqa: E402
+import exp104_enlarged_fit as harness  # noqa: E402
+
+CARD = "EXP-111"
+FIT_GROUPS = 1024
+CENSUS_GROUPS = 200
+WARM_GROUPS = 64
+VIEWS = (0, 1, 2)
+CONTROL_BOARDS = 446
+REACHABLE = 444
+UNSUPPORTED = 2
+REPLAY = 12.0
+REQUIREMENT = 0.000870657
+COMMITTED_DECODE = 315
+COMMITTED_DECODE_ERROR = 0.003502
+BOOTSTRAP_REPLICATES = 10000
+BOOTSTRAP_SEED = 20261130
+NEAR_CELLS = 0.25
+CACHE = ROOT / "runs" / "exp104" / "cache"
+
+
+def say(message):
+    print(message, flush=True)
+
+
+def exact(row):
+    return row["wrong_after"] == 0
+
+
+def build(split, limit):
+    """`limit` groups of one split at three views, each board carrying its group and view."""
+    from m2_stream_v4 import sample_case_v4
+    from tetris_vision.losses import targets_for
+    from tetris_vision.preprocess import prepare_image
+
+    chosen = list(read._split_groups(split))
+    chosen = chosen[:limit] if split != "training" else chosen[-limit:]
+    cases = []
+    for group in chosen:
+        for view in VIEWS:
+            case = sample_case_v4(group, view, split, channel.SEED, space=read.SPACE)
+            prepared = prepare_image(case.frame.image, max_side=read.MAX_SIDE)
+            target = targets_for(case.frame.state, prepared)
+            known = target["known"].reshape(-1).numpy().astype(bool)
+            if int(known.sum()) == channel.CELLS:
+                cases.append((case, target, int(group), int(view)))
+    return cases
+
+
+def evaluate(cases, model):
+    """Score one model on the granted lattice; every row carries its cluster key."""
+    rows = []
+    for case, target, group, view in cases:
+        pixels = raster(case.frame.image)
+        truth = channel.granted_lattice(case.frame.state)
+        known = target["known"].reshape(-1).numpy().astype(bool)
+        labels = target["occupied"].reshape(-1).numpy().astype(bool)
+        stage = base.stage_or_none(pixels)
+        if stage is None:
+            raise SystemExit("the stage refused a census board; the control cannot reproduce")
+        unit = 0.5 * (float(np.abs(truth.u).max()) + float(np.abs(truth.v).max()))
+        logits_stage = channel.apply_mlp(model, channel.rich_features(pixels, stage))
+        logits_granted = channel.apply_mlp(model, channel.rich_features(pixels, truth))
+        margin = harness.margin_of(logits_granted, known)
+        thresholded = np.asarray(logits_granted > 0.0, dtype=bool)
+        _, decoded, descent, _ = decode_exact(margin)
+        decoded = np.asarray(decoded, dtype=bool)
+        truth_margin = [REPLAY if (cell and label) else (-REPLAY if cell else 0.0)
+                        for cell, label in zip(known, labels)]
+        _, replay_board, _, _ = decode_exact(truth_margin)
+        replay_exact = bool(np.array_equal(np.asarray(replay_board, dtype=bool) & known, labels & known))
+        rows.append({
+            "client": case.record.get("client"),
+            "case": case.record.get("sample_id") or case.record.get("name"),
+            "group": group, "view": view,
+            "stage_displacement": round(base.displacement(stage, truth, unit), 6),
+            "truth_supported": bool(price.supported(list(labels))),
+            "replay_exact": replay_exact,
+            "known": int(known.sum()),
+            "wrong_stage": int(np.sum((np.asarray(logits_stage > 0.0) != labels) & known)),
+            "wrong_thresholded": int(np.sum((thresholded != labels) & known)),
+            "wrong_after": int(np.sum((decoded != labels) & known)),
+            "stage_exact": bool(np.array_equal(np.asarray(logits_stage > 0.0), labels)),
+            "thresholded_exact": bool(np.array_equal(thresholded, labels)),
+            "descent_equals_decode": bool(np.array_equal(np.asarray(descent, dtype=bool), decoded)),
+        })
+        rows[-1]["decoded_exact"] = exact(rows[-1])
+    return rows
+
+
+def clustered(rows, replicates=BOOTSTRAP_REPLICATES, seed=BOOTSTRAP_SEED):
+    """Cluster bootstrap over census groups: resample states, keep every board of a chosen state."""
+    by_group = {}
+    for row in rows:
+        by_group.setdefault(row["group"], []).append((row["wrong_after"], row["known"]))
+    keys = sorted(by_group)
+    rng = np.random.default_rng(seed)
+    means = np.empty(replicates, dtype=np.float64)
+    for index in range(replicates):
+        picked = rng.integers(0, len(keys), len(keys))
+        wrong = known = 0
+        for choice in picked:
+            for wrong_board, known_board in by_group[keys[choice]]:
+                wrong += wrong_board
+                known += known_board
+        means[index] = wrong / known
+    point = sum(row["wrong_after"] for row in rows) / sum(row["known"] for row in rows)
+    return {
+        "point": point,
+        "lower": float(np.percentile(means, 2.5)),
+        "upper": float(np.percentile(means, 97.5)),
+        "ratio_to_requirement": point / REQUIREMENT,
+        "requirement": REQUIREMENT,
+        "method": "cluster bootstrap over census groups (states), 10,000 replicates, seed "
+                  f"{BOOTSTRAP_SEED}, percentile 2.5/97.5",
+        "clusters": len(keys),
+        "boards": len(rows),
+        "replicates": replicates,
+    }
+
+
+def decide(interval, replay_failures, protocol_ok, control_ok):
+    if not control_ok:
+        return "exp111-control-refused"
+    if not protocol_ok:
+        return "exp111-protocol"
+    if replay_failures:
+        return "exp111-void"
+    if interval["upper"] <= REQUIREMENT:
+        return "exp111-admitted"
+    if interval["lower"] > REQUIREMENT:
+        return "exp111-misses"
+    return "exp111-indeterminate"
+
+
+def summary(rows):
+    clients = sorted({row["client"] for row in rows})
+    return {
+        "boards": len(rows),
+        "decoded_exact": sum(1 for row in rows if row["decoded_exact"]),
+        "thresholded_exact": sum(1 for row in rows if row["thresholded_exact"]),
+        "stage_exact": sum(1 for row in rows if row["stage_exact"]),
+        "error": sum(row["wrong_after"] for row in rows) / sum(row["known"] for row in rows),
+        "by_client": {client: {"boards": sum(1 for row in rows if row["client"] == client),
+                               "decoded_exact": sum(1 for row in rows
+                                                    if row["client"] == client and row["decoded_exact"]),
+                               "error": (sum(row["wrong_after"] for row in rows if row["client"] == client)
+                                         / sum(row["known"] for row in rows if row["client"] == client))}
+                      for client in clients},
+    }
+
+
+def complete_state():
+    """The gate's other two terms are not this read's, and are never filled in with the board count."""
+    return {
+        "board": "measured by this pass on the census below",
+        "queue": "not measured: this read has no queue head",
+        "hold": "not measured: this read has no hold head",
+        "all_three": "not measured: the conjunct requires queue and hold, which this read does not produce",
+        "only_measurement_in_record": "runs/fullparse-read-r1.json (15 cases, board 0/15, queue 0/12, "
+                                      "hold 0/15, all_three 0/15) and EXP-080's certified instrument "
+                                      "(board 28/28, hold 1/25) - neither is this population",
+    }
+
+
+def run(card_commit, output, fit_groups, census_groups, warm_groups, expect_boards, expect_cells,
+        declared_ceiling):
+    import torch
+    base.single_thread(torch)
+    started = time.monotonic()
+
+    training = list(read._split_groups("training"))
+    development = list(read._split_groups("development"))
+    groups = training[:fit_groups]
+    if max(groups) >= min(development):
+        raise SystemExit("the fit population overlaps the evaluation split; nothing is scored")
+    fit_rich, fit_labels, cache_info = harness.enlarged_fit(
+        CACHE / f"fit-{fit_groups}.npz", groups, expect_boards, expect_cells, strict=True)
+    fit_boards = int(len(fit_rich) // channel.CELLS)
+    say(f"fit population ready: {fit_boards} boards, {len(fit_rich)} cells "
+        f"at {time.monotonic() - started:.1f} s ({cache_info['stored_dtype']} cache)")
+    separation = {"fit_groups": len(groups), "last_fit_group": int(max(groups)),
+                  "census_groups": census_groups, "first_census_group": int(min(development)),
+                  "disjoint": bool(max(groups) < min(development)),
+                  "fit_boards": fit_boards, "cells": int(len(fit_rich))}
+
+    census_cases = build("development", census_groups)
+    say(f"census population {len(census_cases)} boards at {time.monotonic() - started:.1f} s")
+
+    frozen = harness.frozen_read_control(census_cases, evaluate)
+    if not frozen["passed"]:
+        refusal = {"instrument": "exp111-admission", "card": CARD, "card_commit": card_commit,
+                   "declared": {"fit_groups": fit_groups, "expected_boards": expect_boards,
+                                "expected_cells": expect_cells, "declared_ceiling": declared_ceiling},
+                   "separation": separation, "frozen_read_control": frozen,
+                   "decision": {"verdict": "exp111-control-refused"},
+                   "refusal": "the frozen-read control did not reproduce; no treatment number is reported",
+                   "elapsed_seconds": round(time.monotonic() - started, 3)}
+        Path(output).parent.mkdir(parents=True, exist_ok=True)
+        Path(output).write_text(json.dumps(refusal, indent=2) + "\n", encoding="utf-8")
+        say("REFUSED: the frozen-read control did not reproduce; no number reported")
+        return
+
+    fit_started = time.monotonic()
+    model = harness._fit_float32(fit_rich, fit_labels)
+    fit_seconds = round(time.monotonic() - fit_started, 3)
+    del fit_rich, fit_labels
+    say(f"read fitted on {fit_boards} boards in {fit_seconds} s")
+
+    emitter = harness.emitter_agreement()
+    say(f"emitter agreement: {emitter['pairs']} pairs, max |abs difference| {emitter['max_abs_difference']:.3e}")
+    if not emitter["agrees"]:
+        raise SystemExit("the vectorised emitter disagrees with the scalar reference; nothing is decoded")
+
+    scored = evaluate(census_cases, model)
+    say(f"census decoded at {time.monotonic() - started:.1f} s")
+    supported = [row for row in scored if row["truth_supported"]]
+    unsupported = len(scored) - len(supported)
+    replay_failures = sum(1 for row in supported if not row["replay_exact"])
+    protocol_ok = (len(scored) == CONTROL_BOARDS and len(supported) == REACHABLE
+                   and unsupported == UNSUPPORTED and fit_boards == expect_boards)
+    interval = clustered(supported)
+    census = summary(supported)
+    near = [row for row in supported if row["stage_displacement"] <= NEAR_CELLS]
+    far = [row for row in supported if row["stage_displacement"] > NEAR_CELLS]
+    split = {"near": {"boards": len(near),
+                      "decoded_exact": sum(1 for row in near if row["decoded_exact"])},
+             "far": {"boards": len(far),
+                     "decoded_exact": sum(1 for row in far if row["decoded_exact"])}}
+    verdict = decide(interval, replay_failures, protocol_ok, frozen["passed"])
+    say(f"interval {interval['point']:.9f} [{interval['lower']:.9f}, {interval['upper']:.9f}] over "
+        f"{interval['clusters']} states / {interval['boards']} boards; requirement {REQUIREMENT:.9f}")
+    say(f"verdict {verdict}: {census['decoded_exact']} of {census['boards']} exact at "
+        f"{census['error']:.9f} ({interval['ratio_to_requirement']:.4f}x the requirement)")
+
+    report = {
+        "instrument": "exp111-admission", "card": CARD, "card_commit": card_commit,
+        "replaces": "read103b-unadmitted (EXP-103b's fit population, unlicensed control)",
+        "supersedes_question": "EXP-104's enlargement, re-scored here with a clustered interval",
+        "seed": channel.SEED, "space": read.SPACE,
+        "declared": {"fit_groups": fit_groups, "views": list(VIEWS), "fit_boards": expect_boards,
+                     "fit_cells": expect_cells, "census_groups": census_groups,
+                     "warm_groups": warm_groups, "requirement": REQUIREMENT,
+                     "committed_decode": COMMITTED_DECODE,
+                     "committed_decode_error": COMMITTED_DECODE_ERROR,
+                     "reachable_boards": REACHABLE, "declared_ceiling": declared_ceiling,
+                     "ceiling": {"wall_seconds": declared_ceiling, "memory_mib": 3072,
+                                 "work_items": CONTROL_BOARDS},
+                     "decoder": "EXP-082's committed exact support decode, imported unchanged",
+                     "population": "the granted lattice; no alphabet and no candidate row is scored",
+                     "interval": "cluster bootstrap over census states"},
+        "separation": separation,
+        "emitter_agreement": emitter,
+        "frozen_read_control": frozen,
+        "read": {"fit_seconds": fit_seconds,
+                 "features": str((CACHE / f"fit-{fit_groups}.npz").relative_to(ROOT)).replace("\\", "/"),
+                 "cache": cache_info},
+        "census": census,
+        "split": split,
+        "interval": interval,
+        "complete_state": complete_state(),
+        "admission": {"boards": len(scored), "reachable": len(supported),
+                      "unsupported_truths": unsupported, "replay_failures": replay_failures,
+                      "frozen_read_passed": frozen["passed"]},
+        "boards": supported,
+        "decision": {"verdict": verdict, "admitted": verdict == "exp111-admitted",
+                     "point": interval["point"], "lower": interval["lower"], "upper": interval["upper"],
+                     "requirement": REQUIREMENT, "covers_requirement": bool(
+                         interval["lower"] <= REQUIREMENT <= interval["upper"]),
+                     "ratio_to_requirement": interval["ratio_to_requirement"],
+                     "rule": "admitted only when the clustered upper bound is at or below the requirement; "
+                             "misses when the lower bound is above it; indeterminate otherwise"},
+        "elapsed_seconds": round(time.monotonic() - started, 3),
+        "within_declared_ceiling": bool(time.monotonic() - started <= declared_ceiling),
+    }
+    path = Path(output)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    say(f"report {path.as_posix()}")
+
+
+def probe(fit_groups, output):
+    started = time.monotonic()
+    groups = list(read._split_groups("training"))[:fit_groups]
+    fit_rich, _, cache_info = harness.enlarged_fit(CACHE / f"fit-{fit_groups}.npz", groups,
+                                                  0, 0, strict=False, build_only=True)
+    payload = {"instrument": "exp111-admission", "probe": "build-only", "fit_groups": fit_groups,
+               "boards": int(len(fit_rich) // channel.CELLS), "cells": int(len(fit_rich)),
+               "cache": str((CACHE / f"fit-{fit_groups}.npz").relative_to(ROOT)).replace("\\", "/"),
+               "cache_dtype": cache_info["stored_dtype"], "cache_bytes": int(cache_info["bytes"]),
+               "cache_mib": round(cache_info["bytes"] / 2 ** 20, 1),
+               "seconds": round(time.monotonic() - started, 3)}
+    Path(output).parent.mkdir(parents=True, exist_ok=True)
+    Path(output).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    say(f"probe: {payload['boards']} boards, {payload['cells']} cells, "
+        f"{payload['cache_mib']} MiB {payload['stored_dtype']} at {payload['seconds']} s")
+    say(f"probe report {Path(output).as_posix()}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--card-commit", default="")
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--fit-groups", type=int, default=FIT_GROUPS)
+    parser.add_argument("--census-groups", type=int, default=CENSUS_GROUPS)
+    parser.add_argument("--warm-groups", type=int, default=WARM_GROUPS)
+    parser.add_argument("--expect-boards", type=int, default=0)
+    parser.add_argument("--expect-cells", type=int, default=0)
+    parser.add_argument("--declared-ceiling", type=int, default=2800)
+    parser.add_argument("--build-only", action="store_true")
+    args = parser.parse_args()
+    require_bounded_job()
+    if args.build_only:
+        probe(args.fit_groups, args.output)
+        return
+    if args.expect_boards <= 0 or args.expect_cells <= 0:
+        raise SystemExit("the population must be declared with --expect-boards/--expect-cells")
+    run(args.card_commit, args.output, args.fit_groups, args.census_groups, args.warm_groups,
+        args.expect_boards, args.expect_cells, args.declared_ceiling)
+
+
+if __name__ == "__main__":
+    main()
