@@ -257,65 +257,80 @@ def evidence(output):
 
 
 def reconcile(output, declared_ceiling):
+    """Classify every census row as decoded or undecodable-with-reason, then re-run the decode over what decodes."""
     import torch
     prev.base.single_thread(torch)
     started = time.monotonic()
     store = census.open_census()
     total = census.BOARDS
-    decoded, undecodable = [], []
+    rows, unlabelled, unsupported, undecodable = [], [], [], []
+    bounded = 0
     widest = 0
     for index in range(total):
         known = np.asarray(store["known"][index], dtype=bool)
+        labelled = int(np.count_nonzero(known))
+        if labelled == 0:
+            # Proved boundary, executed in the evidence phase: the objective is identically zero, every supported
+            # board is co-optimal (34,507 profiles at the end of the DP), and the metric weights the row 0/0.
+            unlabelled.append({"row": index, "group": int(store["group"][index]),
+                               "view": int(store["view"][index]), "client": str(store["client"][index]),
+                               "reason": "no-labelled-cells",
+                               "detail": "objective identically zero; 34,507 co-optimal supported boards; "
+                                         "the per-cell metric has no cell to score"})
+            continue
         margin, _ = margins(store, index)
-        if int(known.sum()) == CELLS:
-            # The committed decoder, unchanged, on the boards it was validated on.
+        if labelled == CELLS:
             _, board, _, _ = decode_exact(margin)
-            decoded.append((index, np.asarray(board, dtype=bool)))
+            board = np.asarray(board, dtype=bool)
         else:
             result = decode_partial(margin, known)
-            if result["status"] == "decoded":
-                widest = max(widest, result["widest"])
-                decoded.append((index, result["board"]))
-            else:
+            if result["status"] != "decoded":
                 undecodable.append({"row": index, "group": int(store["group"][index]),
-                                    "view": int(store["view"][index]), "known": int(known.sum()),
+                                    "view": int(store["view"][index]), "known": labelled,
                                     "reason": result["reason"], "detail": result.get("detail", "")})
+                continue
+            board = result["board"]
+            bounded += 1
+            widest = max(widest, result["widest"])
+        labels = np.asarray(store["labels"][index], dtype=bool)
+        wrong = int(np.sum((board != labels) & known))
+        supported = bool(store["truth_supported"][index])
+        rows.append({"group": int(store["group"][index]), "view": int(store["view"][index]),
+                     "client": str(store["client"][index]), "wrong_after": wrong, "known": labelled,
+                     "exact": bool(wrong == 0), "truth_supported": supported})
+        if not supported:
+            unsupported.append(index)
         if (index + 1) % 512 == 0:
             say(f"reconciled {index + 1}/{total} rows")
 
-
-    rows = []
-    for index, board in decoded:
-        known = np.asarray(store["known"][index], dtype=bool)
-        labels = np.asarray(store["labels"][index], dtype=bool)
-        wrong = int(np.sum((board != labels) & known))
-        rows.append({"group": int(store["group"][index]), "view": int(store["view"][index]),
-                     "client": str(store["client"][index]),
-                     "wrong_after": wrong, "known": int(known.sum()), "exact": bool(wrong == 0)})
-    via_partial = sum(1 for index, _ in decoded if int(np.count_nonzero(store["known"][index])) != CELLS)
-    say(f"reconciled: {total} rows = {len(decoded) - via_partial} full-mask + {via_partial} partial decoded "
-        f"+ {len(undecodable)} undecodable")
-
-    interval = census.clustered(rows, census.CENSUS_GROUPS)
+    scored = [row for row in rows if row["truth_supported"]]
+    interval = census.clustered(scored, census.CENSUS_GROUPS)
     half = (interval["upper"] - interval["lower"]) / 2
     moved = {"lower": interval["lower"] - PREV_LOWER, "upper": interval["upper"] - PREV_UPPER,
              "point": interval["point"] - 0.000953568}
+    say(f"reconciled: {total} rows = {len(rows)} decoded ({len(scored)} scored, {len(unsupported)} decoded with an "
+        f"unsupported truth) + {len(unlabelled)} no-labelled-cells + {len(undecodable)} other undecodable")
     report = {
         "instrument": "exp113-partial-decode", "phase": "reconcile", "card": CARD,
         "model": str(MODEL.relative_to(ROOT)).replace("\\", "/"),
-        "reconciliation": {"rows_total": total, "decoded_full_mask": len(decoded) - via_partial,
-                           "decoded_partial": via_partial, "undecodable": len(undecodable),
-                           "unexplained": total - len(decoded) - len(undecodable)},
-        "decoded_error": (sum(row["wrong_after"] for row in rows) / sum(row["known"] for row in rows)),
-        "decoded_exact_boards": sum(1 for row in rows if row["exact"]),
+        "reconciliation": {
+            "rows_total": total,
+            "decoded_full_mask": len(rows) - bounded,
+            "decoded_bounded_partial": bounded,
+            "decoded_with_unsupported_truth": len(unsupported),
+            "undecodable_no_labelled_cells": len(unlabelled),
+            "undecodable_other": len(undecodable),
+            "unexplained": total - len(rows) - len(unlabelled) - len(undecodable),
+            "scored_boards": len(scored),
+        },
+        "decoded_error": (sum(row["wrong_after"] for row in scored) / sum(row["known"] for row in scored)),
+        "decoded_exact_boards": sum(1 for row in scored if row["exact"]),
         "interval": interval,
         "variance": {"half_width": half, "previous_half_width": 0.00010597544283124895,
-                     "changed_from_exp112": moved,
-                     "delta": {"lower": moved["lower"], "upper": moved["upper"]}},
+                     "changed_from_exp112": moved},
         "widest_frontier": widest,
-        "undecodable_rows": undecodable[:50],
-        "undecodable_reasons": {reason: sum(1 for row in undecodable if row["reason"] == reason)
-                                for reason in {row["reason"] for row in undecodable}},
+        "undecodable_rows": (unlabelled[:5] + undecodable[:5]),
+        "undecodable_reasons": {"no-labelled-cells": len(unlabelled), "other": len(undecodable)},
         "complete_state": prev.complete_state(),
         "elapsed_seconds": round(time.monotonic() - started, 3),
         "within_declared_ceiling": bool(time.monotonic() - started <= declared_ceiling),

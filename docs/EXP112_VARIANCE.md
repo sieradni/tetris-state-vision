@@ -74,10 +74,13 @@ half-width difference (`0.000283 → 0.000106`) attributable to variance alone.
   `200` groups did not contain. They are counted and never scored, and the report states `rows_total` and
   `rows_with_full_target` beside the scored count. The declared `1,728` clusters are unaffected: every state
   contributes at least one scored board.
-- **V-333**: the committed exact decoder has no bound on a partial known-cell mask, and the first attempt to score
-  this census died in it (`runs/exp112-score-job.json`, `failed`, `MemoryError`, peak at its own cap). The fix is
-  an index filter that never sends a partial-mask board to the decoder; the decoder itself is frozen evidence and
-  is not edited.
+- **V-333**: the committed exact decoder cannot decode a row whose target names no cell, and the first attempt to
+  score this census died in it (`runs/exp112-score-job.json`, `failed`, `MemoryError`, peak at its own cap). The fix
+  is an index filter that never sends such a row to the decoder; the decoder itself is frozen evidence and is not
+  edited. **Corrected by execution in EXP-113** ([EXP113_BOUNDARY.md](EXP113_BOUNDARY.md)): the frontier is bounded
+  (`34,507` profiles, terminated on `12/12` real boards), the memory fault is the `CELLS x frontier` backtrack
+  trace, and these `1,348` rows are `0`-labelled - `34,507` co-optimal boards, `0/0` cells to score, excluded with
+  that reason rather than decoded.
 - **Cost**: the census was expected at `7,532` s in four shards; measured shards were `1,323.6` s, `1,202.2` s,
   `1,206.5` s and `534.1` s (`1.02` s/board alone, `~1.45` s/board with two shards sharing the host), and the
   score job `340.7` s. Every job stayed inside the declared `2,800` s.

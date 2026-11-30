@@ -1,0 +1,94 @@
+{
+  "instrument": "exp113-partial-decode",
+  "phase": "reconcile",
+  "card": "EXP-113",
+  "model": "runs/exp111/model.npz",
+  "reconciliation": {
+    "rows_total": 5184,
+    "decoded_full_mask": 3836,
+    "decoded_bounded_partial": 0,
+    "decoded_with_unsupported_truth": 24,
+    "undecodable_no_labelled_cells": 1348,
+    "undecodable_other": 0,
+    "unexplained": 0,
+    "scored_boards": 3812
+  },
+  "decoded_error": 0.0009535676810073452,
+  "decoded_exact_boards": 3407,
+  "interval": {
+    "point": 0.0009535676810073452,
+    "lower": 0.0008493788449372147,
+    "upper": 0.0010613297305997126,
+    "requirement": 0.000870657,
+    "ratio_to_requirement": 1.0952277199946077,
+    "method": "cluster bootstrap over census states, 10,000 replicates, seed 20261130, percentile 2.5/97.5",
+    "clusters": 1728,
+    "boards": 3812,
+    "replicates": 10000
+  },
+  "variance": {
+    "half_width": 0.00010597544283124895,
+    "previous_half_width": 0.00010597544283124895,
+    "changed_from_exp112": {
+      "lower": -1.5506278531161877e-10,
+      "upper": -2.6940028745141287e-10,
+      "point": -3.1899265477350336e-10
+    }
+  },
+  "widest_frontier": 0,
+  "undecodable_rows": [
+    {
+      "row": 5,
+      "group": 6913,
+      "view": 2,
+      "client": "console_tiny_v4",
+      "reason": "no-labelled-cells",
+      "detail": "objective identically zero; 34,507 co-optimal supported boards; the per-cell metric has no cell to score"
+    },
+    {
+      "row": 7,
+      "group": 6914,
+      "view": 1,
+      "client": "console_tiny_v4",
+      "reason": "no-labelled-cells",
+      "detail": "objective identically zero; 34,507 co-optimal supported boards; the per-cell metric has no cell to score"
+    },
+    {
+      "row": 9,
+      "group": 6915,
+      "view": 0,
+      "client": "console_tiny_v4",
+      "reason": "no-labelled-cells",
+      "detail": "objective identically zero; 34,507 co-optimal supported boards; the per-cell metric has no cell to score"
+    },
+    {
+      "row": 17,
+      "group": 6917,
+      "view": 2,
+      "client": "console_tiny_v4",
+      "reason": "no-labelled-cells",
+      "detail": "objective identically zero; 34,507 co-optimal supported boards; the per-cell metric has no cell to score"
+    },
+    {
+      "row": 19,
+      "group": 6918,
+      "view": 1,
+      "client": "console_tiny_v4",
+      "reason": "no-labelled-cells",
+      "detail": "objective identically zero; 34,507 co-optimal supported boards; the per-cell metric has no cell to score"
+    }
+  ],
+  "undecodable_reasons": {
+    "no-labelled-cells": 1348,
+    "other": 0
+  },
+  "complete_state": {
+    "board": "measured by this pass on the census below",
+    "queue": "not measured: this read has no queue head",
+    "hold": "not measured: this read has no hold head",
+    "all_three": "not measured: the conjunct requires queue and hold, which this read does not produce",
+    "only_measurement_in_record": "runs/fullparse-read-r1.json (15 cases, board 0/15, queue 0/12, hold 0/15, all_three 0/15) and EXP-080's certified instrument (board 28/28, hold 1/25) - neither is this population"
+  },
+  "elapsed_seconds": 60.501,
+  "within_declared_ceiling": true
+}

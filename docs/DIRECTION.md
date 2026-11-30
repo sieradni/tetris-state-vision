@@ -2380,3 +2380,32 @@ is **negative for this census construction**: `exp112-unresolved`.
    rule, which changes what the programme claims and is therefore the owner's, not a measurement. No threshold,
    bar, decoder, corpus or frame moves; `read103b-unadmitted` and EXP-111's verdict stand as written; queue, hold
    and `all_three` are not measured by this read and the board figure is not substituted for them.
+
+## Addendum sixty-two - the decoder's claim, executed at last (2026-11-30)
+
+V-333 was the one claim in the EXP-111/112 pair that was reasoned rather than run: the exact decoder's frontier
+"grows without bound" on a partial known-cell mask, so `1,348` census rows were excluded from the decode. EXP-113
+ran it. The frontier does not grow without bound, and the rows are undecodable for a sharper reason than memory.
+
+1. **The census is bimodal.** Counted before any decode: `1,348` rows carry **`0`** known cells and `3,836` carry all
+   `200`. There is no intermediate mask in this census at all. "Partial mask" here means *no labelled cell* - a
+   scene with no visible board - not a board seen through holes.
+2. **Executed, the frontier stops.** On `12` real rows the committed DP terminates at `34,507` profiles in
+   `29.2`-`31.0` s and returns a supported board (`0/12` hit the cap). The copy used was checked `12/12` identical
+   to `decode_exact` on real full-mask boards before any partial number was believed. The memory fault EXP-112 met
+   is real but different: `solve` keeps a backtrack trace of `CELLS x frontier` entries, about `1.3` GB for one
+   such row, which is what crossed the `1,536` MiB cap. V-333's mechanism is corrected in the log rather than left
+   standing.
+3. **Why the rows stay undecodable.** With zero labelled cells the objective is identically zero, so all `34,507`
+   supported boards are co-optimal and the returned one is iteration order. There is no unique maximum, so an
+   "exact decode" has no content there, and the per-cell metric has `0/0` cells to score. More memory, a different
+   tie-break or a re-run cannot move that; a tie-break rule would be a claim change.
+4. **Every row is now classified.** `5,184` = `3,836` decoded (`3,812` scored, `24` decoded with an unsupported
+   truth) + `1,348` undecodable, reason `no-labelled-cells` + `0` otherwise, **`0` unexplained**. Re-running the
+   decode over what decodes reproduces the interval exactly: `0.000953568`, `[0.000849379, 0.001061330]`, half
+   `0.000106`, `1,728` states / `3,812` boards, `3,407` exact (bounds agree to `2.7e-10`, summation order).
+5. **The decoder's claim is narrower, and now says so.** "Validated" becomes "validated on full-mask boards, and on
+   partial masks defined only over the labelled cells; a row with no labelled cell is excluded with that reason".
+   No threshold, verdict, bar, corpus, frame or decision rule moves; `exp112-unresolved`, `exp111-indeterminate` and
+   `read103b-unadmitted` stand; queue, hold and `all_three` remain not measured and the board figure is not
+   substituted for them.

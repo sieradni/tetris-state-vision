@@ -7902,9 +7902,36 @@ Record [EXP112_VARIANCE.md](EXP112_VARIANCE.md); report `docs/exp112-variance-r1
   `1,728`: the subset is easier by about `0.00012` per cell. EXP-111's population was declared, so nothing is
   retracted; a subset census of this split overstates the read.
 - **Unsupported truths.** `1,372` of `5,184` rows (`1,348` partial-mask, `24` full-mask outside the support
-  invariant), counted and never scored; `rows_total` / `rows_with_full_target` are in the report. V-333 records
-  the decoder's unbounded frontier on a partial mask.
+  invariant), counted and never scored; `rows_total` / `rows_with_full_target` are in the report. V-333 recorded
+  the decoder's frontier as unbounded on a partial mask; **EXP-113 corrected that by execution** - the frontier
+  stops at `34,507` and the memory fault is the backtrack trace (checkpoint ten).
 - **Complete-state terms.** queue, hold and `all_three` **not measured** - out of scope; the board figure is not
   substituted.
 - **Open.** Resolution needs more states than this split holds, or an owner-level decision-rule change; the frame
   family, the audit split and the three-seed block are untouched; `read103b-unadmitted` and EXP-111 stand.
+
+**Checkpoint 2026-11-30 (ten) - V-333 settled by execution: bounded frontier, `0/0` rows, and a narrower decoder claim.**
+
+- **Card.** `EXP-113` at `2c69829`, before any EXP-113 measurement: settle what the committed decoder does on a
+  partial known-cell mask, by running it, and either decode those rows exactly or prove the boundary and state it.
+- **The census, counted first.** `1,348` rows with `0` known cells, `3,836` with `200`, no intermediate mask. So
+  "partial" here means unlabelled, not partially observed.
+- **Executed.** `runs/exp113-evidence-job.json` (`passed`, `360.4` s, peak `1,600,187,840` B): copy fidelity `12/12`
+  on real full-mask boards, then `12` partial boards all terminate at frontier `34,507` in `29.2`-`31.0` s,
+  `0/12` over the `150,000` cap. The frontier is bounded; the memory fault is the `CELLS x frontier` trace.
+- **Reconciled.** `runs/exp113-reconcile-job.json` (`passed`, `60.5` s, `266,567,680` B): `5,184` = `3,836` decoded
+  (`3,812` scored, `24` with an unsupported truth) + `1,348` `no-labelled-cells` + `0` other, **`0` unexplained**.
+- **Interval.** Unchanged: `0.000953568` `[0.000849379, 0.001061330]`, `1,728` states / `3,812` boards, `3,407`
+  exact; bounds agree with EXP-112 to `2.7e-10` (summation order). The excluded rows carry no labelled cell, so
+  decoding them could not move a per-cell rate.
+- **Claim.** The decoder is now recorded as validated on full-mask boards only, and on partial masks defined over
+  the labelled cells; a `0`-labelled row is undecodable with `34,507` co-optimal boards and `0/0` cells to score.
+  V-333 is corrected in `docs/BUG_LOG.md`; the reasoning is in `docs/EXP113_BOUNDARY.md`.
+- **Deviations.** The card's admission wanted the cap to fire; it did not (`0/12`), because the premise under test
+  was the unboundedness. Both launches are `launch-budget-bypassed` with a written argv reason, unchanged practice.
+- **Complete-state terms.** queue, hold and `all_three` **not measured**; the board figure is not substituted.
+- **Open.** `n* = 2,824` vs `1,728` states, the one-sided/sequential rule, the frame family, the audit split and the
+  three-seed block - all still the owner's; no threshold, verdict or decision rule moved.
+
+**Gate receipt:** `runs/exp113-suite-r1-job.json` - the suite re-issued at the head that carries EXP-113, its record
+and this checkpoint; `runs/exp112-suite-r1-job.json` keeps its number as history.

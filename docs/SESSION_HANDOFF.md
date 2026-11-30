@@ -231,7 +231,12 @@ ran exactly that and reads `exp112-unresolved`: on all `1,728` held-out states t
 the interval `[0.000849379, 0.001061330]` still covers the requirement, the half-width is `0.000106`
 (`0.3745x` EXP-111's), and `2,824` states would be needed to separate the gap against the `1,728` that exist
 ([EXP112_VARIANCE.md](EXP112_VARIANCE.md)). The same pass shows the first `200` states were easier than the
-pool by about `0.00012` per cell, so a subset census of this split overstates the read. The frame ruling was approved the same day, which admits a card
+pool by about `0.00012` per cell, so a subset census of this split overstates the read. **EXP-113** settled the
+`1,348` rows EXP-112 excluded, by execution rather than by argument: those rows carry no labelled cell at all
+(the census is bimodal, `1,348` at `0` and `3,836` at `200`), the committed decoder's frontier is bounded
+(`34,507` profiles, terminated on `12/12` real boards) and the memory fault was the backtrack trace; every one of
+the `5,184` rows is now classified with zero unexplained, and the interval re-runs unchanged
+([EXP113_BOUNDARY.md](EXP113_BOUNDARY.md)). The frame ruling was approved the same day, which admits a card
 against the stage frame and no product number, and the `166` captures (`0/166` admissible) still have no answer.
 
 These are the ruling's prices, not a suite result: the record's spend gate is

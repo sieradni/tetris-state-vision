@@ -1,0 +1,467 @@
+{
+  "instrument": "exp113-partial-decode",
+  "phase": "evidence",
+  "card": "EXP-113",
+  "cap": 150000,
+  "copy_fidelity": {
+    "boards": 12,
+    "identical": 12,
+    "rows": [
+      {
+        "row": 0,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 1,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 2,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 3,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 4,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 6,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 8,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 10,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 11,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 12,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 13,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      },
+      {
+        "row": 14,
+        "same_score": true,
+        "same_board": true,
+        "frontier": 64
+      }
+    ]
+  },
+  "partial": {
+    "boards": 12,
+    "frontier_exceeded": 0,
+    "widest_terminated": 34507,
+    "rows": [
+      {
+        "row": 5,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 29.404,
+        "supported": true
+      },
+      {
+        "row": 7,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 29.415,
+        "supported": true
+      },
+      {
+        "row": 9,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 30.952,
+        "supported": true
+      },
+      {
+        "row": 17,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 30.91,
+        "supported": true
+      },
+      {
+        "row": 19,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 30.232,
+        "supported": true
+      },
+      {
+        "row": 21,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 29.589,
+        "supported": true
+      },
+      {
+        "row": 29,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 29.564,
+        "supported": true
+      },
+      {
+        "row": 31,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 29.458,
+        "supported": true
+      },
+      {
+        "row": 33,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 29.38,
+        "supported": true
+      },
+      {
+        "row": 41,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 29.929,
+        "supported": true
+      },
+      {
+        "row": 43,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 29.318,
+        "supported": true
+      },
+      {
+        "row": 45,
+        "known": 0,
+        "outcome": "terminated",
+        "frontier": 34507,
+        "seconds": 29.196,
+        "supported": true
+      }
+    ]
+  },
+  "full": {
+    "boards": 34,
+    "frontier_exceeded": 0,
+    "widest": 64,
+    "rows": [
+      {
+        "row": 0,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.02,
+        "supported": true
+      },
+      {
+        "row": 1,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.013,
+        "supported": true
+      },
+      {
+        "row": 2,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 3,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.013,
+        "supported": true
+      },
+      {
+        "row": 4,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.013,
+        "supported": true
+      },
+      {
+        "row": 6,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 8,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.018,
+        "supported": true
+      },
+      {
+        "row": 10,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.017,
+        "supported": true
+      },
+      {
+        "row": 11,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.016,
+        "supported": true
+      },
+      {
+        "row": 12,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.015,
+        "supported": true
+      },
+      {
+        "row": 13,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.016,
+        "supported": true
+      },
+      {
+        "row": 14,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.015,
+        "supported": true
+      },
+      {
+        "row": 15,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 16,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.013,
+        "supported": true
+      },
+      {
+        "row": 18,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.012,
+        "supported": true
+      },
+      {
+        "row": 20,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 22,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.013,
+        "supported": true
+      },
+      {
+        "row": 23,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 24,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.013,
+        "supported": true
+      },
+      {
+        "row": 25,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 26,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 27,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.016,
+        "supported": true
+      },
+      {
+        "row": 28,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.016,
+        "supported": true
+      },
+      {
+        "row": 30,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 32,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.015,
+        "supported": true
+      },
+      {
+        "row": 34,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.013,
+        "supported": true
+      },
+      {
+        "row": 35,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 36,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.017,
+        "supported": true
+      },
+      {
+        "row": 37,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.016,
+        "supported": true
+      },
+      {
+        "row": 38,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 39,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 40,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.014,
+        "supported": true
+      },
+      {
+        "row": 42,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.015,
+        "supported": true
+      },
+      {
+        "row": 44,
+        "known": 200,
+        "outcome": "terminated",
+        "frontier": 64,
+        "seconds": 0.016,
+        "supported": true
+      }
+    ]
+  },
+  "note": "the committed algorithm, with its own admissible bound, on real census boards; the cap turns an unbounded frontier into a recorded refusal instead of a job-killing allocation"
+}

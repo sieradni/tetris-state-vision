@@ -6990,3 +6990,22 @@ already excluded from its bar population by a different route; nothing about EXP
 **Guard:** none inside the decoder - it is frozen evidence and is not edited. The check is that only full-mask rows
 reach `decode_exact`, applied by the index filter in `scripts/exp112_variance.py` and stated in the report.
 **Named green run:** `runs/exp112-score-r2-job.json` (`passed`).
+
+**Correction, 2026-11-30 (EXP-113, executed - the entry above was reasoned, not run).** The root-cause sentence is
+wrong. The committed decoder does **not** grow without bound on such a row: executed on `12` real partial-mask
+census boards it terminates at a frontier of **`34,507`** profiles in `29.2`-`31.0` s each and returns a supported
+board (`runs/exp113-evidence.json`, `runs/exp113-evidence-job.json` `passed`, copy fidelity `12/12` against
+`decode_exact` on real full-mask boards first). The frontier is bounded because the objective is identically zero,
+so the admissible prune is vacuous and the DP keeps exactly the supported profiles of a weightless board. What
+crossed EXP-112's cap was the **backtrack trace**: `solve` retains one `{profile: (previous, branch)}` mapping per
+cell, so retention is `CELLS x frontier` = `200 x 34,507` entries ~ `1.3` GB for one row - the `1,611,456,512` B
+peak against a `1,536` MiB cap.
+
+Two further corrections of fact. First, "partial mask" in this census means **no labelled cell at all**: the census
+is bimodal, `1,348` rows with `0` known cells and `3,836` with all `200`, and contains no intermediate mask. Second,
+the rows are undecodable for a *reason*, not for lack of memory: with zero labelled cells every one of the
+`34,507` supported boards is co-optimal, the returned board is decided by iteration order, and the per-cell metric
+has `0/0` cells to score. That is a boundary in what the input expresses; more memory or a tie-break rule would not
+move it, and a tie-break would be a claim change. The decoder's scope is now stated as validated on full-mask
+boards and undefined on a mask with no labelled cell, with the reason
+([EXP113_BOUNDARY.md](EXP113_BOUNDARY.md)). The fix above stands unchanged: such a row is filtered, never decoded.
