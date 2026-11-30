@@ -9175,3 +9175,74 @@ Status: **pre-registered before any EXP-108 receipt exists**, 2026-11-30, under 
 - What it does not touch: EXP-107's ladder, thresholds and verdict; the granted read (`396` of `444` at
   `0.001025`, EXP-104); `read103b-unadmitted`; the `26.417x` wall (EXP-075, scoped to the `240`/`1,024`
   weights); the frame admission's nulls; the `166` captures (`0/166`). No product claim follows from a pass.
+## EXP-108b - the basis-spanning family, re-issued with the census accounting reconciled
+
+Status: **pre-registered before any EXP-108b receipt exists**, 2026-11-30, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It **replaces EXP-108**, which is not edited: that card's mechanism, family, bars and
+cost are unchanged here, and what changes is the population accounting its report printed.
+[EXP-108's report](EXP108_BASIS_SPAN.md) is kept as history with its accounting marked superseded.
+
+- Why a new card: EXP-108's report printed the control as `34`/`446` stage and `301`/`446` granted beside a
+  scored census of `444` boards and per-client granted counts summing to `300`, so a reader could take `301/444`
+  as the baseline (V-324). The committed EXP-106 report resolves it: of `446` rows, `444` are representable under
+  the support invariant and `2` are unsupported truths; **one of those two is granted-exact**, which is why the
+  granted count is `301` over all rows and `300` over the `444`. No instrument can reproduce `301` against `444`,
+  and the control was never failing - it was reported with one numerator and two denominators at once.
+- Question: unchanged, and this card does not re-open it - does a family that scales the stage's basis per
+  axis and shifts its origin in two dimensions recover the tail client's boards, where EXP-107's translation
+  reached `0` of `145`?
+- Population: reconciled and fixed for every arm, table and entry point.
+  `446` rows = `444` representable + `2` unsupported truths. Per client, **rows / representable**:
+  `console_tv_v4` `146` / `145`, `mobile_dark_v4` `150` / `149`, `mobile_light_v4` `150` / `150`. The **scored
+  census is the `444`**, so every exact-board count in the report is over `444`, and the tail client's
+  denominator is `145` of its `146` rows. The bars are drawn from `145` (V-322), unchanged from EXP-108.
+- Mechanism: unchanged, and not re-derived here - `36` declared placements - pitch pairs `(1.000, 1.000)`, `(1.017, 1.007)`,
+  `(1.017, 1.000)`, `(1.000, 1.007)`, the reciprocals of the measured pitch ratios, crossed with the stage's own
+  origin and the eight points at `0.6` cells - read by the frozen committed read and scored by the supervised
+  selector over the placements' per-cell features, which never sees the read's output.
+- Information: unchanged - the `36` placements' per-cell features, `2.77x` EXP-107's feature extraction. No pixel,
+  capture, label or corpus axis added.
+- Generalization: unchanged - read fitted on the committed `192` training boards, selector on `30` further
+  training boards, census on `200` development groups x `3` views with all three clients held out.
+- Arms and controls: **C** the committed read at the stage lattice. It must reproduce, and the admission now
+  names both denominators: `34`/`444` stage and `300`/`444` granted **on the representable census**, which is
+  `34`/`446` and `301`/`446` **over all rows**, with per-client `0`/`10`/`24` stage and `106`/`44`/`150`
+  granted summing to `34` and `300`, and per-client rows `146`/`150`/`150` summing to `446`. Any mismatch is
+  `basis-refusal` and no arm number is admissible. **B** the family's oracle reach over the `36` placements.
+  **S** the selector. **F** the exactness falloff at `0`, `0.03`, `0.06`, `0.12`, `0.25` cells on both axes.
+- Admission: numeric, checked before any arm is scored: the `8` control figures above, both denominators, all
+  four per-client sums, `36` candidate blocks and `5` falloff flags per board, a non-empty selector population,
+  and the committed `channel.fit_mlp` with no step, seed, width or feature moved.
+- Metric: unchanged - exact boards and mean per-board per-cell error at the stage frame per client for `C`, `B`
+  and `S`; the `4 x 9` family tabulated per client so the best pitch pair at each radius is readable; the falloff
+  curve as the density bound. Every stated total is the sum of its parts: the tail client's `145` boards, the
+  census `444`, and the granted `300` on that census.
+- Kill: unchanged, and drawn from board counts - V-322. The `95%` gate is `ceil(0.95 x 145)` = **`138`** and the gap
+  from the control's `0` is `138`. **`basis-carries`** iff `S` reaches `ceil(0.50 x 138)` = **`69`** tail
+  boards **and** neither control client loses a board (`mobile_dark_v4 >= 10`, `mobile_light_v4 >= 24`);
+  **`basis-moves`** iff `S` reaches `ceil(0.10 x 138)` = **`14`** under the same no-regression condition;
+  **`basis-trades`** iff it reaches `14` while regressing a control client; **`basis-inert`** otherwise. A
+  recovery that regresses a control client is a refusal, never a win.
+- Cheapest instrument: `--smoke` on `2` fit groups, `1` selector group and `1` census group.
+- Cost: unchanged ceiling of a `3,900` s wall, `3,072` MiB and `446` work items:
+  `--memory-mib 3072 --wall-seconds 3900 --work-items 446`. EXP-108 measured
+  `967.190` s for the same work, so this pass is re-issued inside the same declared budget and its receipt
+  records the cost actually paid. `36` placements is the largest family the measured `0.0817` s per placement
+  admits; `45` and `54` price at `3,530` s and `4,159` s and stay refused.
+- Disk: one report JSON under `2` MiB and its receipt; no weights retained.
+- Learning-path: the same as EXP-108, with one addition - the record now carries a tested statement of *how* the
+  census is counted, which any later control must reuse rather than re-derive.
+- Rejected directions (unchanged from EXP-108, restated because the card replaces it): frame estimation
+  (EXP-095 to EXP-101) closed, not re-opened; output-only ranking (EXP-099 to EXP-101) closed; board-level abstention
+  (`coverage-null`) closed and not re-run;
+  translation-only families (EXP-107) closed by measurement and not re-run; sub-cell invariance
+  (EXP-106) refused; a wider band inadmissible; per-client constants and cross-board regressions (EXP-037,
+  EXP-038) refused; a continuous estimator is EXP-095's closed family; a `0.15`-cell grid is `484` placements
+  at `21,400` s and refused on cost.
+- Expected outcome, written before the run: **`basis-inert`** with the control passing on both denominators -
+  the family's mean error falls below the stage's without reaching the `14`-board bar, and the selector's
+  per-client regression stands. A recovery of `14` or more tail boards without a control regression is the
+  informative positive.
+- What it does not touch: EXP-107's and EXP-108's numbers and verdicts (both retained as history), the granted
+  read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x` wall, the frame admission's nulls,
+  the `166` captures. No product claim.

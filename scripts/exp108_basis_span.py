@@ -50,13 +50,19 @@ FIT_GROUPS = 64
 SELECT_GROUPS = 10           # 30 boards x 3 views, disjoint from the census
 VIEWS = (0, 1, 2)
 CENSUS_GROUPS = 200
+CARD = "EXP-108b"
+REPLACES = "EXP-108"
 CONTROL_STAGE = 34
-CONTROL_GRANTED = 301
+CONTROL_GRANTED = 301           # over all `446` rows: one granted-exact board has an unsupported truth
+CONTROL_GRANTED_REPRESENTABLE = 300   # over the `444` representable boards, which are the scored census
 CONTROL_BOARDS = 446
+CONTROL_REPRESENTABLE = 444
 # `(stage exact, granted exact)` per client on the `444` representable boards, from the committed EXP-106
 # report; the board count is separate because the bars are drawn from it, not from either count (V-322).
 CONTROL_BY_CLIENT = {"console_tv_v4": (0, 106), "mobile_dark_v4": (10, 44),
                      "mobile_light_v4": (24, 150)}
+# `rows` is every board the client contributes; `CLIENT_BOARDS` is the representable subset that is scored.
+CLIENT_ROWS = {"console_tv_v4": 146, "mobile_dark_v4": 150, "mobile_light_v4": 150}
 CLIENT_BOARDS = {"console_tv_v4": 145, "mobile_dark_v4": 149, "mobile_light_v4": 150}
 REPLAY = 12.0
 GATE_RATE = 0.95
@@ -357,19 +363,53 @@ def evaluate(card_commit, output, fit_groups, select_groups, census_groups, decl
             for key, entry in family[client][name].items():
                 entry["error"] = round(entry["error"] / max(1, entry["placements"]), 6)
 
-    reproduced = all(by_client.get(client, {}).get("c_stage_exact") == control[0]
-                     and by_client.get(client, {}).get("c_granted_exact") == control[1]
-                     for client, control in CONTROL_BY_CLIENT.items())
-    control_stage = sum(1 for row in rows if row["c_stage_exact"])
-    control_granted = sum(1 for row in rows if row["c_granted_exact"])
-    control = {"boards": len(rows), "stage_exact": control_stage, "required_stage": CONTROL_STAGE,
-               "granted_exact": control_granted, "required_granted": CONTROL_GRANTED,
-               "by_client": {client: {"stage_exact": by_client.get(client, {}).get("c_stage_exact"),
-                                      "granted_exact": by_client.get(client, {}).get("c_granted_exact"),
-                                      "required": list(CONTROL_BY_CLIENT[client])}
-                             for client in CONTROL_BY_CLIENT},
-               "passed": bool(len(rows) == CONTROL_BOARDS and control_stage == CONTROL_STAGE
-                              and control_granted == CONTROL_GRANTED and reproduced)}
+    reproduced = all(by_client.get(client, {}).get("c_stage_exact") == pair[0]
+                     and by_client.get(client, {}).get("c_granted_exact") == pair[1]
+                     for client, pair in CONTROL_BY_CLIENT.items())
+    control_stage = sum(1 for row in scored if row["c_stage_exact"])
+    control_granted = sum(1 for row in scored if row["c_granted_exact"])
+    control_stage_all = sum(1 for row in rows if row["c_stage_exact"])
+    control_granted_all = sum(1 for row in rows if row["c_granted_exact"])
+    client_rows = {client: sum(1 for row in rows if row["client"] == client) for client in clients}
+    sums = {"rows": sum(client_rows.values()),
+            "representable": sum(by_client[client]["boards"] for client in clients),
+            "stage_exact": sum(by_client[client]["c_stage_exact"] for client in clients),
+            "granted_exact": sum(by_client[client]["c_granted_exact"] for client in clients)}
+    control = {
+        "denominators": {"all_rows": len(rows), "representable": len(scored)},
+        "stage_exact": control_stage, "stage_exact_all": control_stage_all,
+        "granted_exact": control_granted, "granted_exact_all": control_granted_all,
+        "required": {"stage_exact": CONTROL_STAGE, "stage_exact_all": CONTROL_STAGE,
+                     "granted_exact": CONTROL_GRANTED_REPRESENTABLE,
+                     "granted_exact_all": CONTROL_GRANTED,
+                     "all_rows": CONTROL_BOARDS, "representable": CONTROL_REPRESENTABLE},
+        "by_client": {client: {"rows": client_rows.get(client),
+                               "representable": by_client.get(client, {}).get("boards"),
+                               "stage_exact": by_client.get(client, {}).get("c_stage_exact"),
+                               "granted_exact": by_client.get(client, {}).get("c_granted_exact"),
+                               "stage_exact_all": sum(1 for row in rows
+                                                      if row["client"] == client
+                                                      and row["c_stage_exact"]),
+                               "granted_exact_all": sum(1 for row in rows
+                                                        if row["client"] == client
+                                                        and row["c_granted_exact"]),
+                               "required": list(CONTROL_BY_CLIENT[client])}
+                      for client in CONTROL_BY_CLIENT},
+        "sums": sums,
+        "passed": bool(len(rows) == CONTROL_BOARDS and len(scored) == CONTROL_REPRESENTABLE
+                       and control_stage == CONTROL_STAGE
+                       and control_stage_all == CONTROL_STAGE
+                       and control_granted == CONTROL_GRANTED_REPRESENTABLE
+                       and control_granted_all == CONTROL_GRANTED
+                       and sums["rows"] == CONTROL_BOARDS
+                       and sums["representable"] == CONTROL_REPRESENTABLE
+                       and sums["stage_exact"] == CONTROL_STAGE
+                       and sums["granted_exact"] == CONTROL_GRANTED_REPRESENTABLE
+                       and all(client_rows.get(client) == rows_expected
+                               for client, rows_expected in CLIENT_ROWS.items())
+                       and all(by_client.get(client, {}).get("boards") == boards_expected
+                               for client, boards_expected in CLIENT_BOARDS.items())
+                       and reproduced)}
 
     tail = group_of(TAIL_CLIENT)
     tail_s = sum(1 for row in tail if row["s_exact"])
@@ -389,7 +429,8 @@ def evaluate(card_commit, output, fit_groups, select_groups, census_groups, decl
         verdict = "basis-inert"
 
     report = {
-        "instrument": "exp108-basis-span", "card": "EXP-108", "card_commit": card_commit,
+        "instrument": "exp108-basis-span", "card": CARD, "replaces": REPLACES,
+        "card_commit": card_commit,
         "seed": channel.SEED, "space": read.SPACE, "tail_client": TAIL_CLIENT,
         "declared": {"pitch": [list(pair) for pair in PITCH], "pitch_names": list(PITCH_NAMES),
                      "origins": [list(origin) for origin in ORIGINS], "radius": RADIUS,
@@ -404,7 +445,9 @@ def evaluate(card_commit, output, fit_groups, select_groups, census_groups, decl
                      "control_stage": CONTROL_STAGE, "control_granted": CONTROL_GRANTED,
                      "control_by_client": {client: list(pair)
                                            for client, pair in CONTROL_BY_CLIENT.items()},
-                     "client_boards": dict(CLIENT_BOARDS),
+                     "client_boards": dict(CLIENT_BOARDS), "client_rows": dict(CLIENT_ROWS),
+                     "control_granted_representable": CONTROL_GRANTED_REPRESENTABLE,
+                     "control_representable": CONTROL_REPRESENTABLE,
                      "tail_gate_boards": TAIL_GATE_BOARDS, "tail_gap": TAIL_GAP,
                      "tail_move_boards": TAIL_MOVE_BOARDS,
                      "tail_carry_boards": TAIL_CARRY_BOARDS,
@@ -437,7 +480,9 @@ def evaluate(card_commit, output, fit_groups, select_groups, census_groups, decl
     path = Path(output)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    say(f"control: stage {control_stage}/{len(rows)} granted {control_granted}/{len(rows)} -> "
+    say(f"control: {control_stage}/{len(scored)} stage, {control_granted}/{len(scored)} granted "
+        f"({control_stage_all}/{len(rows)} and {control_granted_all}/{len(rows)} over all rows, "
+        f"the difference being the boards whose truth is unsupported) -> "
         f"{'passed' if control['passed'] else 'REFUSED'}")
     say(f"verdict {verdict}: tail client {tail_s} of {len(tail)} under the selector against the "
         f"control's {sum(1 for row in tail if row['c_stage_exact'])}, reach {tail_reach}; "

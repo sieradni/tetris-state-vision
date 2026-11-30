@@ -24,8 +24,15 @@ DECLARED_WALL = 3900
 
 
 def card_text():
+    """EXP-108b's own text: the card that governs the current pass, not the one it replaces."""
     text = CARDS.read_text(encoding="utf-8")
-    return text[text.index("\n## EXP-108"):]
+    return text[text.index("\n## EXP-108b"):]
+
+
+def replaced_card_text():
+    text = CARDS.read_text(encoding="utf-8")
+    start = text.index("\n## EXP-108 -")
+    return text[start:text.index("\n## EXP-108b")]
 
 
 def committed_rows():
@@ -52,10 +59,21 @@ class CardTests(unittest.TestCase):
     def test_the_card_declares_the_family_and_its_cost(self):
         card = card_text()
         self.assertIn("`36` declared placements", card)
-        self.assertIn("0.1475", card)
         self.assertIn("3,900", card)
         self.assertIn("3,530", card)
         self.assertIn("4,159", card)
+
+    def test_the_card_replaces_exp108_and_says_why(self):
+        card = card_text()
+        self.assertIn("replaces EXP-108", card)
+        self.assertIn("V-324", card)
+        self.assertIn("446", card)
+        self.assertIn("444", card)
+
+    def test_the_replaced_card_is_untouched_history(self):
+        old = replaced_card_text()
+        self.assertIn("## EXP-108 -", old)
+        self.assertNotIn("EXP-108b", old)
 
 
 class FamilyTests(unittest.TestCase):
@@ -120,6 +138,9 @@ class LadderTests(unittest.TestCase):
 
     def test_the_client_board_counts_are_the_reachable_census(self):
         self.assertEqual(sum(instrument.CLIENT_BOARDS.values()), 444)
+        self.assertEqual(sum(instrument.CLIENT_ROWS.values()), 446)
+        self.assertEqual(instrument.CONTROL_REPRESENTABLE, 444)
+        self.assertEqual(instrument.CONTROL_BOARDS, 446)
 
 
 class ControlTests(unittest.TestCase):
@@ -134,7 +155,37 @@ class ControlTests(unittest.TestCase):
         self.assertEqual(sum(pair[0] for pair in instrument.CONTROL_BY_CLIENT.values()),
                          instrument.CONTROL_STAGE)
         self.assertEqual(sum(pair[1] for pair in instrument.CONTROL_BY_CLIENT.values()),
-                         instrument.CONTROL_GRANTED - 1)
+                         instrument.CONTROL_GRANTED_REPRESENTABLE)
+        self.assertEqual(instrument.CONTROL_GRANTED,
+                         instrument.CONTROL_GRANTED_REPRESENTABLE + 1)
+
+    def test_the_two_denominators_are_kept_apart(self):
+        # `301` is an all-rows numerator and `300` its value on the scored census; a report that
+        # prints `301/444` is mixing the two (V-324).
+        rows = committed_rows()
+        report = json.loads(REPORT.read_text(encoding="utf-8"))
+        self.assertEqual(sum(1 for row in report["boards"] if row["c_granted_exact"]),
+                         instrument.CONTROL_GRANTED)
+        self.assertEqual(sum(1 for row in rows if row["c_granted_exact"]),
+                         instrument.CONTROL_GRANTED_REPRESENTABLE)
+        # EXP-106's committed rows carry the stage flag as `c_exact`.
+        self.assertEqual(sum(1 for row in report["boards"] if row["c_exact"]),
+                         instrument.CONTROL_STAGE)
+
+    def test_the_client_rows_are_recomputed_from_the_committed_report(self):
+        rows = json.loads(REPORT.read_text(encoding="utf-8"))["boards"]
+        for client, count in instrument.CLIENT_ROWS.items():
+            self.assertEqual(sum(1 for row in rows if row["client"] == client), count, client)
+        for client, count in instrument.CLIENT_BOARDS.items():
+            self.assertEqual(sum(1 for row in rows
+                                 if row["client"] == client and row["truth_supported"]),
+                             count, client)
+
+    def test_the_report_carries_both_denominators_and_their_sums(self):
+        source = (ROOT / "scripts" / "exp108_basis_span.py").read_text(encoding="utf-8")
+        for key in ('"denominators"', '"representable"', '"stage_exact_all"',
+                    '"granted_exact_all"', '"sums"'):
+            self.assertIn(key, source, key)
 
     def test_the_control_is_refused_before_any_arm_is_scored(self):
         source = (ROOT / "scripts" / "exp108_basis_span.py").read_text(encoding="utf-8")
