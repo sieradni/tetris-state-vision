@@ -7785,3 +7785,8 @@ committed as [exp109-selection-r1.json](exp109-selection-r1.json); record [EXP10
 - **Next.** Either a per-client product claim (the only route that keeps the `2`/`15`/`43` gains, and it must
   declare how the client is known at inference), or a card over the untested covariates. The family's binding
   term remains resolution, as EXP-108b localised it.
+
+**Re-issued as `EXP-109b` (`b4d2da2`).** EXP-109's card was written in a syntax the record's contract rejects and a card
+is not edited after its run, so the design was re-issued unchanged and re-run: `runs/exp109b-job-r1.json` (`passed`,
+`1,793.017` s, `2,884,296,704` B, clean at `b4d2da2`) reproduces the first pass on all `446` board rows, and its
+card is the governing one (V-326).

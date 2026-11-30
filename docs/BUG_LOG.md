@@ -6832,3 +6832,25 @@ correction the premise needed).
 **Named green run:** `runs/exp109-job-r1.json` (`passed`, exit `0`, `1,775.391` s at head `35a8445`, `git_dirty:
 false`, peak `2,912,329,728` B) - control `34`/`444` stage and `300`/`444` granted, arm `S` `2`/`2`/`44` exact
 and `6`/`6`/`77` decoded (a replication), arm `G` `0`/`2`/`3`, oracle `P` `2`/`15`/`43`.
+### V-326 - a card was written in a syntax the record's contract does not accept, and the suite said so after its run
+
+**Found:** 2026-11-30, by `tests/test_workflow_contract.py` immediately after EXP-109's pass had been read.
+**Symptom:** `test_every_experiment_card_is_complete` failed with `unexpectedly None` on the `- Kill:` search: EXP-109's
+card wrote every clause as a bold label (`**Kill:**`) where every other card use `- Field:` bullets, and the
+contract requires the bullet form with a numeric criterion on the same line.
+**Root cause:** the card was written by copying the *content* of EXP-108b's card rather than its *syntax*, and my own
+card test only asserted that the field names were present anywhere in the text - so the defect was invisible until the
+workflow contract, which parses each card out of the ledger, ran. The record's older contract is the one that matters:
+it is what a reader or a script sees.
+**Why it mattered:** cards are immutable after their run, so a malformed card can neither be repaired nor left in a
+ledger that a contract test reads: the pass had to be re-issued as `EXP-109b` at `b4d2da2` and re-run (`1,793.017` s,
+`2,884,296,704` B, `git_dirty: false`), reproducing `EXP-109` on all `446` board rows. `EXP-109`'s text is kept in
+`docs/EXPERIMENT_CARDS.md` with its heading demoted to `####` - withdrawn, not deleted, and not repaired in place.
+**Fix:** `EXP-109b` uses the bullet syntax for every clause and carries a numeric `- Kill:`; the withdrawn card's
+heading no longer parses as a card, so the ledger holds one governing card for the pass.
+**Where it is stated:** `docs/EXP109_SELECTION.md` (re-issue note), `docs/EXPERIMENT_CARDS.md` (both blocks).
+**Guard:** `tests/test_exp109_card.py` - `test_the_card_uses_the_record_field_syntax` (the bullet form and a numeric
+kill), `test_the_replaced_card_is_untouched_history` (the withdrawn text carries no `- Kill:` and no `EXP-109b`).
+**Named green run:** `runs/exp109b-job-r1.json` (`passed`, exit `0`, `1,793.017` s at `b4d2da2`, `git_dirty: false`,
+peak `2,884,296,704` B) - control `34`/`444` and `300`/`444` (`34`/`446`, `301`/`446`), `S` `2`/`2`/`44`, `G`
+`0`/`2`/`3`, oracle `P` `2`/`15`/`43`, verdict `selection-trades`.

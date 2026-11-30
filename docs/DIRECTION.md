@@ -2226,3 +2226,8 @@ Binding consequences:
 5. **Nothing else moves.** Reach `2`/`32`/`75`, the falloff `106`/`76`/`5`/`0`/`0`, the `2`-of-`145` tail, the
    granted read, `read103b-unadmitted`, the `26.417x` wall, the frame admission's nulls and the `166` captures
    are unchanged. No product claim.
+
+**Re-issued as `EXP-109b` (`b4d2da2`).** EXP-109's card was written in a syntax the record's contract rejects and a card
+is not edited after its run, so the design was re-issued unchanged and re-run: `runs/exp109b-job-r1.json` (`passed`,
+`1,793.017` s, `2,884,296,704` B, clean at `b4d2da2`) reproduces the first pass on all `446` board rows, and its
+card is the governing one (V-326).

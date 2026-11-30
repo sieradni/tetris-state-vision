@@ -7,10 +7,17 @@ candidate's own parameters **loses two of the three clients**: `mobile_dark_v4` 
 not reproduce the per-client gains. Only the label-chosen rule holds every client at or above its committed
 count, and that rule is an instrument, not a product: it needs the client.
 
-Card `EXP-109` at `35a8445` (committed before this pass existed); instrument `scripts/exp109_selection.py`;
-contract `tests/test_exp109_card.py`; receipt `runs/exp109-job-r1.json` (`passed`, exit `0`, `1,775.391` s of a
-declared `2,700` s wall, peak `2,912,329,728` B under `3,072` MiB, `git_dirty: false`); report
-`runs/exp109/report-r1.json`, committed as [exp109-selection-r1.json](exp109-selection-r1.json).
+Card `EXP-109b` at `b4d2da2`; instrument `scripts/exp109_selection.py`; contract `tests/test_exp109_card.py`;
+governing receipt `runs/exp109b-job-r1.json` (`passed`, exit `0`, `1,793.017` s of a declared `2,700` s wall, peak
+`2,884,296,704` B under `3,072` MiB, `git_dirty: false` at `b4d2da2`); report `runs/exp109b/report-r1.json`,
+committed as [exp109b-selection-r1.json](exp109b-selection-r1.json).
+
+**Re-issued, not edited (V-326).** The first card, `EXP-109` at `35a8445`, wrote its clauses as bold labels where
+the record's cards use `- Field:` bullets, which `tests/test_workflow_contract.py` requires; a card is not edited
+after its run, so the design was re-issued unchanged as `EXP-109b` and re-run, and `EXP-109`'s text is kept in
+place, withdrawn. The first pass (`runs/exp109-job-r1.json`, `1,775.391` s, `2,912,329,728` B) is its replication:
+**all `446` board rows agree on both arms' choices and counts**, as do the control block, the per-client table, the
+sums and the verdict.
 
 ## The correction the premise needed
 
