@@ -260,10 +260,16 @@ def score(output, declared_ceiling):
     store = open_census()
     count = BOARDS
     say(f"census opened: {count} boards, {len(store)} arrays (memory-mapped)")
-    rows = prev.evaluate((record(store, index) for index in range(count)), model)
+    # A board whose target does not name all `200` cells has no representable decode: the committed decoder
+    # solves over the known mask, and with a partial mask its frontier is unbounded (V-333). Those rows are
+    # counted as unsupported and never decoded, which is what EXP-111 did for its two unsupported truths by
+    # a different route (its census happened to give every board a full mask).
+    indices = [index for index in range(count) if int(np.count_nonzero(store["known"][index])) == CELLS]
+    say(f"boards with a full known-cell target: {len(indices)} of {count}")
+    rows = prev.evaluate((record(store, index) for index in indices), model)
     say(f"census scored at {time.monotonic() - started:.1f} s")
     supported = [row for row in rows if row["truth_supported"]]
-    unsupported = len(rows) - len(supported)
+    unsupported = count - len(rows) + (len(rows) - len(supported))
     replay_failures = sum(1 for row in supported if not row["replay_exact"])
     interval = clustered(supported, CENSUS_GROUPS)
     half_width = (interval["upper"] - interval["lower"]) / 2
@@ -299,7 +305,7 @@ def score(output, declared_ceiling):
             "declared_ceiling": declared_ceiling,
         },
         "frozen_read_control": frozen,
-        "census": summary,
+        "census": dict(summary, rows_total=count, rows_with_full_target=len(indices)),
         "split": {"near": {"boards": len(near), "decoded_exact": sum(1 for r in near if r["decoded_exact"])},
                   "far": {"boards": len(far), "decoded_exact": sum(1 for r in far if r["decoded_exact"])}},
         "interval": interval,

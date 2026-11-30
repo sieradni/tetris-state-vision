@@ -6970,3 +6970,23 @@ exactly once.
 **Guard:** none in code. The check is the receipt's `peak_job_commit_bytes` against the declared memory before a
 number is believed.
 **Named green run:** `runs/exp111-score-r11-job.json` (`passed`, `695,099,392` B peak, `213.205` s).
+### V-333 - the committed exact decoder has no bound on a partial known-cell mask
+
+**Found:** 2026-11-30, by EXP-112's first score job (`runs/exp112-score-job.json`, `failed`, exit `1` at
+`136.0` s, peak `1,611,456,512` B = its own cap). The frozen-read control had already passed.
+**Symptom:** `census opened: 5184 boards` and then `MemoryError` inside `scripts/exact_decode.py:solve`, in the
+frontier-pruning comprehension - not in loading, and not in the control.
+**Root cause:** the decoder solves over the board's `known` mask. With fewer than `200` known cells the support
+constraint stops pruning and the admissible frontier grows without bound. One third of this census's boards carry
+a partial mask (`1,348` of `5,184`); EXP-111 never met one because every board in its `200`-state census had a
+full mask, so the decoder's behaviour on partial masks was never exercised.
+**Why it mattered:** it presents as a memory-capacity failure of the measurement, and the tempting repair is a
+bigger ceiling. The actual fault is decoding an input the read cannot represent; raising memory would have let the
+frontier run until the wall cap instead.
+**Fix:** EXP-112 counts a board without a full known-cell target as an unsupported truth and does not decode it,
+reporting `rows_total` and `rows_with_full_target` beside the scored count. EXP-111's two unsupported truths were
+already excluded from its bar population by a different route; nothing about EXP-111 changes.
+**Where it is stated:** this entry; `docs/EXP112_VARIANCE.md` and the report's `census.rows_with_full_target`.
+**Guard:** none inside the decoder - it is frozen evidence and is not edited. The check is that only full-mask rows
+reach `decode_exact`, applied by the index filter in `scripts/exp112_variance.py` and stated in the report.
+**Named green run:** `runs/exp112-score-r2-job.json` (`passed`).
