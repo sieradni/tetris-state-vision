@@ -9743,3 +9743,38 @@ Status: **pre-registered before any EXP-114 measurement exists**, 2026-11-30, un
 record must say plainly that the requirement is unreachable inside the declared block - with the two owner-level
 routes priced (a larger declared corpus, or a weaker pre-registered rule) and the point estimate that would make
 `2,304` states sufficient. No new generator block is opened under this card.
+
+## EXP-115 - the corpus ceiling, controlled on the bootstrap itself (replaces EXP-114)
+
+Status: **pre-registered before any EXP-115 measurement exists**, 2026-11-30, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It replaces EXP-114, which is retained as a failed pass: EXP-114's admission required its
+closed-form standard error to reproduce EXP-112's recorded percentile half-width within `1%`, and it missed by
+`1.21%` (`0.000107261` vs `0.000105975`, `runs/exp114/report.json`, verdict `exp114-control-failed`). The numbers it
+would have reported are therefore refused, and this card controls on the estimator that produced the record instead
+of on a different one.
+
+- Question: does any allocation inside the declared v4b corpus reach the states the requirement needs, and how far
+  short is it?
+- Mechanism: the same cluster bootstrap EXP-112 ran (states resampled with replacement, `10,000` replicates, seed
+  `20261130`, percentile `2.5/97.5`), first at the committed `1,728` clusters - where it must reproduce the recorded
+  interval - then at the declared ceiling `2,304`, where the same states are resampled at that count so the
+  half-width is measured rather than extrapolated. `n*` is then read from the measured pair, with the exponent
+  checked against the `1/sqrt(n)` prediction instead of assumed.
+- Information: the committed census's per-state totals `(wrong, known)`, the frozen EXP-111 model, the committed
+  requirement, and `holdout_v4.BOARD_BLOCKS`.
+- Generalization: a bound on the corpus as declared, not on any sample.
+- Population: the `1,728` development states and the declared `576`-state audit block, `2,304` in total; metric
+  unchanged.
+- Admission: the `1,728`-cluster bootstrap must reproduce EXP-112's recorded point `0.000953568` and interval
+  `[0.000849379, 0.001061330]` to within `1e-6` relative **before** any ceiling number is used; the declared blocks
+  must sum to `9,216` groups.
+- Kill: **`exp115-corpus-cannot-decide`** iff `n* > 2,304`; **`exp115-corpus-can-decide`** otherwise;
+  **`exp115-control-failed`** if the reproduction misses.
+- Complete state: **queue, hold and `all_three` are not measured**; the board figure is not substituted.
+- Cost: one job, `2,800` s ceiling, `1,536` MiB, one thread - `3,812` committed decodes plus two bootstraps
+  (`~90` s expected).
+- Disk: one JSON report under `10` KB; no arrays, no weights.
+
+**Learning-path:** if the corpus cannot decide, record the shortfall in states and the point estimate that would
+make `2,304` sufficient, and price only owner-level routes (a larger declared corpus, or a weaker pre-registered
+rule). No generator block is opened and no rule is chosen from this data.
