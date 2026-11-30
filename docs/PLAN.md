@@ -241,6 +241,21 @@ translation family this card declared: its ladder carried no diagonal and no pit
 is a basis-spanning candidate set, which is a new card rather than a re-run of this one.
 ([EXP107_TAIL_CLIENT.md](EXP107_TAIL_CLIENT.md))
 
+**Measured 2026-11-30, and the pitch term is real while exactness is capacity-bound (EXP-108).** The basis-spanning
+family - four pitch pairs at the measured reciprocals crossed with nine origins at `0.6` cells, `36` placements -
+reproduced the control exactly (`34`/`446` stage, `301`/`446` granted, `0`/`10`/`24` and `106`/`44`/`150` per
+client) and then refused: **`basis-inert`**, reach `2` of `145` on the tail client against a `14` bar, and the
+selector **regresses `mobile_dark_v4` `10 -> 2`**. The pass is not empty. The scale is the right term - at the
+stage's own origin it lifts `mobile_light_v4` `24 -> 43` and `mobile_dark_v4` `10 -> 15` and halves the tail
+client's error (`0.228310 -> 0.164897`) - and the two tail boards it recovers are its near ones (`0.116`,
+`0.125` cells). What stops it is resolution: the falloff instrument reads `106`/`76`/`5`/`0`/`0` exact at
+`0`/`0.03`/`0.06`/`0.12`/`0.25` cells, so a family must place a candidate within about a twentieth of a cell
+while the admitted rung is `0.6`; a `0.15`-cell grid is `484` placements, `21,400` s, and still five times too
+coarse. The residual is a **capacity bound on discrete families**, the clients want opposite axes (so the
+selector's `10 -> 2` is structural), and the remaining honest route is a per-client product claim or a continuous
+estimator, the latter closed by EXP-095/EXP-038.
+([EXP108_BASIS_SPAN.md](EXP108_BASIS_SPAN.md))
+
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
 covering the commits between that run and this text.
@@ -289,6 +304,10 @@ Two honest limits of that number, stated so it is not over-read:
 - A translation ladder as a route past the tail client's frame (EXP-107: `tail-inert`, reach `0` of `145`, the
   selector regressing both controls), or any claim that this client's occupancy is an information deficit:
   `106` of its `145` boards read exactly at the granted lattice.
+- A larger discrete candidate family as a route past the tail client (EXP-108: `basis-inert`, reach `2` of `145`,
+  the selector regressing `mobile_dark_v4` `10 -> 2`), and any client-conditioned selection that does not
+  declare where the client identity comes from at inference: the exactness radius is `0.03`-`0.06` cells and
+  the affine `0.15`-cell grid is `484` placements at `21,400` s.
 - A product number claimed from an admitted frame. [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md)
   records that the deterministic stage frame was admitted as a product inference component on 2026-11-29 at
   `1.695097` cells ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)); its read is `0.756720` at `11.7667%`

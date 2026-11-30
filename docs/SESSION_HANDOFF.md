@@ -85,6 +85,8 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **prediction vs observation over `1536` rows, pixel-refused** | `2`/`446` at `8.840716` cells (`-32` against the stage); chosen agreement `10.153415` against the stage's `6.202085` | `docs/EXP101_CELL_AGREEMENT.md` |
 | **exact support decode on the reachable census, read-partial** | `315`/`444` at error `0.003502` against the thresholded read's `0.003851` (`+15`); `15` recovered, `0` broken; ceiling `444` of `446` | `docs/EXP102_SUPPORT_DECODE.md` |
 | **enlarged fit with the exact decode, read103b-unadmitted** | `398`/`444` at error `0.000968` against the committed decode's `0.003502` (`+83`); fit `1,535` boards vs `192` | `docs/EXP103_ENLARGED_FIT.md` |
+| **basis-spanning family, refused** | `basis-inert`: reach `2` of `145` at `36` placements; selector `2` of `145` but **`mobile_dark_v4` `10 -> 2`**, so the no-regression clause refuses; `mobile_light_v4` `24 -> 43` under `both-axes` at the stage origin | `docs/EXP108_BASIS_SPAN.md` |
+| **exactness radius** | `106`/`76`/`5`/`0`/`0` exact at `0`/`0.03`/`0.06`/`0.12`/`0.25` cells (tail client); `150`/`144`/`28`/`0`/`0` on `mobile_light_v4` | same |
 | **tail client, refused** | `tail-inert`: reach `0` of `145` under `13` single-axis placements; selector `0` of `145` at `0.259517` against the stage's `0.228310`, and `10 -> 8` / `24 -> 22` on the control clients | `docs/EXP107_TAIL_CLIENT.md` |
 | **tail client's cause** | pitch error median **`1.8645%`** (`p95` `52.00%`), rotation `0.0` deg, `27` of `146` inside the `0.6%` band; `106` of `145` read exactly at the truth | same |
 | **frame-robust read, refused** | `frame-robust-inert`: stage `32`/`444` at `0.128682` against the control's `34` at `0.126599`; granted `230` at `0.010878` against `300` at `0.003851`; curve flat beyond `0.25` cells, `0` far boards exact in any arm | `docs/EXP106_FRAME_ROBUST.md` |
@@ -168,6 +170,11 @@ programme.
   chosen after the number was known ([EXP103_ADJUDICATION.md](EXP103_ADJUDICATION.md)). The stage arm is the
   scored read and is read-dependent; no future card may use it as a control. The enlargement is an owner decision
   ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)).
+- **A discrete basis-spanning family: EXP-108** (`basis-inert`, reach `2` of `145`, selector regressing
+  `mobile_dark_v4` `10 -> 2`). The scale is the right term - `mobile_light_v4` `24 -> 43`, `mobile_dark_v4`
+  `10 -> 15`, tail error `0.228310 -> 0.164897` at the stage origin - but exactness is a threshold at
+  `0.03`-`0.06` cells and the admitted rung is `0.6`, so the bound is candidate count, not axis choice. No
+  larger discrete family; the clients want opposite axes, so an unconditioned selector is structurally unsafe.
 - **A translation ladder at the tail client: EXP-107** (`tail-inert`, reach `0` of `145`, control exact). The
   client's board is determinable (`106` of `145` exact at the granted lattice) and its stage error is a **pitch**
   error (median `1.8645%`, rotation `0.0` degrees, `27` of `146` inside the `0.6%` band), so no origin shift can

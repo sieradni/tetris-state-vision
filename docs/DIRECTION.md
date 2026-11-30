@@ -2128,3 +2128,41 @@ Binding consequences:
 5. **Nothing else moves.** The granted read, `read103b-unadmitted`, the `26.417x` wall (scoped to the
    `240`/`1,024` weights), the frame admission's nulls, board-level abstention (`coverage-null`) and the `166`
    captures (`0/166`) are unchanged. No product claim.
+## Addendum fifty-five - the pitch is the right term and cannot be bought by a grid (2026-11-30)
+
+EXP-108 spanned the basis: four pitch pairs (the measured reciprocals `1.017`/`1.007`, each axis alone, and
+identity) crossed with nine origins at `0.6` cells, `36` placements per board, scored by the same supervised
+selector. The control reproduced `34`/`446` stage and `301`/`446` granted with `0`/`10`/`24` and `106`/`44`/`150`
+per client. Verdict **`basis-inert`**: reach `2` of `145` on the tail client against a `14` board bar, and the
+selector **regresses `mobile_dark_v4` `10 -> 2`**, which the card makes a refusal on its own.
+
+Three measurements carry the result:
+
+1. **The pitch correction works.** At the stage's own origin, scaling lifts `mobile_light_v4` `24 -> 43` and
+   `mobile_dark_v4` `10 -> 15`, and lowers the tail client's mean error `0.228310 -> 0.164897`. The two tail
+   boards that are recovered have stage displacements of `0.116` and `0.125` cells - near boards, recovered at
+   radius `0`. Where EXP-107's translation was inert, the scale is not.
+2. **The clients want opposite axes.** `light` prefers both axes (`43`), `dark` prefers `v` alone (`15`) and is
+   damaged by `u` alone (`6`, below its `10`). A selector without the client cannot represent that, and its
+   `10 -> 2` is structural rather than a tuning miss.
+3. **Exactness is a threshold at about `0.03` cells.** The falloff instrument - the read at the granted lattice
+   displaced by `0`, `0.03`, `0.06`, `0.12`, `0.25` cells on both axes - reads `106`/`76`/`5`/`0`/`0` on the
+   tail client and `150`/`144`/`28`/`0`/`0` on `light`. The admitted family's origin rung is `0.6`, ten to
+   twenty times coarser; a `0.15`-cell grid is `484` placements, `21,400` s, and still `2.5`-`5x` too coarse.
+
+Binding consequences:
+
+1. **No larger discrete family.** The binding term is candidate count against a `0.03`-cell resolution, and the
+   cost is linear in placements at a measured `0.0817` s each. A family that could resolve the threshold costs
+   more than a day, so the direction is retired as a *discrete* route, not as a pitch route.
+2. **The pitch term is now part of the record's account of the tail**, and the next reader must not re-derive it:
+   the tail client's stage basis is scaled `1.7%`/`0.7%` wrong with zero rotation, and correcting the scale
+   halves its mean error without reaching exactness.
+3. **The selector needs an input the product does not have.** Client-conditioned selection would fix
+   `10 -> 2`; client identity at inference is not a source the product has, so a card proposing it must declare
+   the source, its availability at inference and its cost before it runs.
+4. **The honest remaining route is the product claim**, scoped per client, or a continuous estimator - which is
+   closed by EXP-095's pooled affine map and EXP-038's ridge, and is not re-opened by this pass.
+5. **Nothing else moves.** EXP-107's ladder and verdict, the granted read (`396` of `444` at `0.001025`),
+   `read103b-unadmitted`, the `26.417x` wall, the frame admission's nulls, `coverage-null` and the `166`
+   captures are unchanged. No product claim.

@@ -7599,11 +7599,10 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp107-suite-r1-job.json` - the suite re-issued at the head that carries EXP-107, its
-cause probe, this checkpoint and their record. It is re-issued rather than repointed because
-`scripts/exp107_tail_client.py` and `scripts/exp107_cause_probe.py` moved after `runs/exp106-suite-r1-job.json`
-ran at `9d50c33`, and a gate receipt is invalidated by a code change; the earlier receipts keep their own
-numbers as history.
+**Gate receipt:** `runs/exp108-suite-r1-job.json` - the suite re-issued at the head that carries EXP-108, its
+record, this checkpoint and their entry points. It is re-issued rather than repointed because
+`scripts/exp108_basis_span.py` moved after `runs/exp107-suite-r1-job.json` ran at `2320e03`, and a gate receipt
+is invalidated by a code change; the earlier receipts keep their own numbers as history.
 
 **Checkpoint 2026-11-30 - the frame-robust read is refused, and the frame term is one client's tail.**
 
@@ -7683,3 +7682,44 @@ cause report committed as [exp107-tail-cause-r1.json](exp107-tail-cause-r1.json)
 - **Next.** A candidate set spanning the basis (pitch `1.00`-`1.06` crossed with a two-dimensional origin
   offset) scored by the same selector, premised on the `20`-of-`24` in-band reach. That is a new card: this
   pass's ladder was translational by pre-registration.
+**Checkpoint 2026-11-30 (third) - the pitch term is real, and exactness is a capacity bound on discrete families.**
+
+EXP-108 spanned the basis EXP-107 left standing. Card `EXP-108` at `ff69641`, before any receipt existed;
+instrument `scripts/exp108_basis_span.py`; contract `tests/test_exp108_card.py`; receipt
+`runs/exp108-job-r1.json` (`passed`, exit `0`, `967.190` s of a declared `3,900` s wall, `446` work items, peak
+`2,904,186,880` B under `3,072` MiB, `git_dirty: false` at `ff69641`); report
+`runs/exp108/report-r1.json`, committed as [exp108-basis-span-r1.json](exp108-basis-span-r1.json); record
+[EXP108_BASIS_SPAN.md](EXP108_BASIS_SPAN.md).
+
+- **The control reproduced exactly**, so the pass is `scored`: `34` of `446` stage, `301` of `446` granted, per
+  client `0`/`10`/`24` and `106`/`44`/`150`. The `2` replay failures are the `2` unsupported truths, `0` on the
+  `444`.
+- **The pitch term is the right term.** At the stage's own origin, scaling by the measured reciprocals lifts
+  `mobile_light_v4` `24 -> 43` exact and `mobile_dark_v4` `10 -> 15`, and lowers the tail client's mean error
+  `0.228310 -> 0.164897`. A one-cell origin shift is strictly worse everywhere (`0` to `1` exact, errors up to
+  `0.24`), which is the measured reason EXP-107's translation ladder reached nothing.
+- **It does not buy exactness on the tail client**: reach `2` of `145`, and both reached boards have stage
+  displacements of `0.116` and `0.125` cells - they are near boards recovered at radius `0` by the pitch pairs,
+  exactly the population the cause probe named. The bar is `14`, so the verdict is **`basis-inert`**.
+- **The selector is refused by the no-regression clause**: it reads `2` tail boards and `mobile_light_v4`
+  `24 -> 44`, but regresses `mobile_dark_v4` `10 -> 2`. The family table says why: `light` prefers both axes
+  (`43`), `dark` prefers `v` alone (`15`) and is damaged by `u` alone (`6`), so a selector that cannot see the
+  client must average two opposite preferences.
+- **The binding constraint is resolution, and it is now measured.** The falloff instrument reads `106`/`76`/`5`/
+  `0`/`0` exact on the tail client at `0`/`0.03`/`0.06`/`0.12`/`0.25` cells (`150`/`144`/`28`/`0`/`0` on
+  `light`), so exactness needs a placement within about a twentieth of a cell; the admitted family's origin rung
+  is `0.6`. A `0.15`-cell grid is `484` placements at `21,400` s and still `2.5`-`5x` too coarse. **The residual
+  is a capacity bound on discrete families**, not a pitch term left unaddressed.
+- **Cost line, stated against the estimate**: `3,288` s estimated, `967` s measured, because the card priced
+  from EXP-107's `0.1475` s per `13`-placement board and this pass measured `0.0817` s per `41`-placement
+  board. The ceiling was never at risk; the next card prices from the `41`-placement rate.
+- **Scope.** `444` representable boards of the `200`-group census, seed `20261026`, `36` placements plus `5`
+  falloff steps, one read refitted on the committed `192` boards. Nothing here generalises past those.
+- **Not changed.** EXP-107's ladder, thresholds and verdict; the granted read (`396` of `444` at `0.001025`);
+  `read103b-unadmitted`; the `26.417x` wall (scoped to the `240`/`1,024` weights); the frame admission's nulls;
+  the `166` captures (`0/166`). No product claim.
+- **Next.** The measurement names the information source, not the frame: a continuous estimator of the basis is
+  what `0.03` cells demands and is closed by EXP-095/EXP-038; a client-conditioned selector would fix
+  `10 -> 2` but needs client identity, which the product does not have at inference and which would have to be
+  declared as a new source; a per-client product claim is the remaining honest route. No larger discrete family
+  is admissible - `484` placements costs `21,400` s and is still too coarse.
