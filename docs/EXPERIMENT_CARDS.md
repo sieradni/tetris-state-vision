@@ -9450,3 +9450,72 @@ the two cases are distinguishable.
 **What it does not touch:** the granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x`
 wall, the frame admission's nulls, the `166` captures, EXP-107's, EXP-108's and EXP-109's verdicts, and any
 product claim. The `2`-of-`145` tail and the `106`/`76`/`5`/`0`/`0` falloff carry no weight in this verdict.
+## EXP-110b - the full record-observable covariate set, re-issued with a separability table that computes (V-328)
+
+**Replaces EXP-110, and nothing else.** EXP-110's pass ran to completion (`runs/exp110-job-r2.json`, `passed`,
+control `34`/`444` and `300`/`444`, `S` `2`/`2`/`44`, `G4` `0`/`2`/`3`, `G5` `0`/`8`/`8`, verdict
+`covariate-trades`), but its **separability table printed `0.0` for every covariate**: the mobile client list was
+filtered from the per-board label list (`290` entries) instead of the distinct client set, so `len(mobile) == 2` was
+never true and the gap branch never ran. The mechanism numbers are untouched by that defect; the table is the
+pass's stated reason, so the instrument is corrected and the pass re-issued. Recomputed offline from the committed
+rows, the true mobile gaps are `hue_sin` `20.778`, `hue_cos` `4.830`, `blue` `2.493`, `saturation` `1.644` - the
+clients are separable by colour, which is exactly what this re-issue must print from the instrument rather than
+from this paragraph.
+
+- Question: does a selector restricted to **every covariate actually present in the record** - EXP-109b's eleven
+  image covariates, **keypoint scale and spread**, and **per-record colour and skin statistics** - reproduce the
+  oracle per-client gains, and can the no-regression clause (`console` stage `>= 0`, `mobile_dark_v4` not below
+  `10`) hold without naming the client?
+- Mechanism: the same `36` declared placements (four pitch pairs `(1,1)`, `(1.017,1.007)`, `(1.017,1)`,
+  `(1,1.007)` crossed with nine origins at `0.6` cells), the same committed exact support decode, the same
+  `30`-board selector population, `300` steps, learning rate `3e-3` and seed. Arm `G5` is a `32`-input scorer
+  (`26` covariates + the candidate's `6` parameters): size, aspect, cell pitch, anisotropy, board extent and
+  position, cell area; the **grid-line edge profiles against the stage's own lattice** (best-peak offset sd in
+  cells per axis, share of predicted lines found, peak strength over profile mean); and the record's **colour and
+  skin** (mean R/G/B, luma mean and sd, saturation, weighted hue cosine and sine, gradient energy). Arms `S` and
+  `G4` are re-fitted on the same boards, so the three arms differ in inputs and nothing else. The only change from
+  EXP-110 is that the separability table now groups the distinct clients.
+- Information: one run analyses; the census and the selector population are both training-split boards. Not
+  available to any arm: client identity, phase, the post, the truth, the seed, cross-view agreement, and any
+  label-derived quantity. The stage exposes a lattice and not a keypoint list, so "keypoint spread" is measured as
+  the raster's line peaks against that lattice and is named exactly that.
+- Generalization: across the three held-out clients and their `444` representable boards, read per client. A
+  client-free selector is useful only if `console >= 0`, `mobile_dark_v4 >= 10` and `mobile_light_v4 >= 24`.
+- Population: the committed census exactly - `446` rows = `444` representable + `2` unsupported truths, of which
+  one is granted-exact - scored on both denominators: control `34`/`444` stage and `300`/`444` granted,
+  `34`/`446` and `301`/`446` over rows, per-client rows `146`/`150`/`150` and representable `145`/`149`/`150`,
+  per-client stage `0`/`10`/`24` and granted `106`/`44`/`150`. The tail client is `console_tv_v4` at `145` boards
+  (V-322), its gate `138`, its move bar `14`, its carry bar `69`.
+- Admission: the control must reproduce `34`/`444` stage and `300`/`444` granted (`301`/`446` all rows) with every
+  per-client count, both denominators and all six sums closing; `446` census boards must be present with `444`
+  representable; arm `S` must reproduce `2`/`2`/`44` and arm `G4` must reproduce `0`/`2`/`3`, or the instrument is
+  refused as broken; and the separability table must report a non-zero mobile gap for at least the colour family,
+  which is the check that EXP-110 lacked.
+- Kill: selection stays **closed** at the counts `0`/`10`/`24` unless `G5` keeps every client at or above its own
+  committed count (`console >= 0`, `mobile_dark_v4 >= 10`, `mobile_light_v4 >= 24`) and serves at least one client
+  at its label-chosen level (`2`/`15`/`43`). `covariate-trades` if any client falls, `covariate-safe-inert` if none
+  falls and none is served, `covariate-holds` if the clause holds and at least one client reaches its oracle
+  figure, `covariate-refusal` if the control, the `S` replication, the `G4` continuity or the table fails.
+- Cost: declared `17,136` placements (`16,056` census + `1,080` selector population) at the measured `0.0817` s
+  per placement plus `192` control-read fits and three selector fits. The `EXP-110` pass measured `2,414` s and
+  `3,148,062,720` B, so the runner's launch-budget rule prices this family at `1.25x` that - `3,017` s and `3,753`
+  MiB - and the declaration is wall `3,300` s, peak `3,840` MiB. Measured wall, peak RSS and `git_dirty` are
+  recorded in the receipt whatever they are.
+- Disk: about `1.4` MB for the report (one row per board carrying `26` covariates), no other artifact.
+
+**Learning-path:** if `G5` holds no regression and serves a client, the selection route is rescued on covariates
+that exist at inference. If it trades a client, the closure extends to the mission's enumerated covariate families,
+and the table printed by this instrument says which family separates which client pair - including the case where a
+family separates them and the *rule* still fails to transfer from the training clients to the held-out ones.
+
+**Rejected directions, not re-opened:** a continuous estimator of the basis (EXP-095, EXP-038); the client field or a
+case-name lookup (not available at inference); a wider family (`not re-run`); a decoder change (EXP-082, unchanged);
+pooling the clients into one score (V-322); reading `6`/`6`/`77` as a recovery (V-325); `301/444` (V-324).
+
+**Expected outcome:** `covariate-trades` again, on the arms' numbers: `G5` fits its `30` boards better than `G4`
+(`0.633` against `0.500` training accuracy) and still reads `0`/`8`/`8`, so the re-issue's value is the table and
+its admission check, not a changed verdict.
+
+**What it does not touch:** the granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x`
+wall, the frame admission's nulls, the `166` captures, EXP-107's, EXP-108's and EXP-109's verdicts, and any product
+claim. The `2`-of-`145` tail and the `106`/`76`/`5`/`0`/`0` falloff carry no weight in this verdict.

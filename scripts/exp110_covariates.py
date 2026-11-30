@@ -32,8 +32,8 @@ import exp094_frame_regression as base  # noqa: E402
 import exp047_exactness_price as price  # noqa: E402
 from exact_decode import decode_exact  # noqa: E402
 
-CARD = "EXP-110"
-REPLACES = ""
+CARD = "EXP-110b"
+REPLACES = "EXP-110"
 FIT_GROUPS = 64
 SELECT_GROUPS = 10          # 30 boards x 3 views: EXP-109b's population, so arm S is a replication
 VIEWS = (0, 1, 2)
@@ -304,15 +304,19 @@ def choose(selector, inputs):
 def separability(matrix, clients):
     """Per-covariate per-client mean and spread, and the gaps that decide whether a scorer can tell them apart."""
     table, gaps = {}, []
-    for index, name in enumerate(COVARIATE_NAMES):
+    names = COVARIATE_NAMES[:matrix.shape[1]]
+    for index, name in enumerate(names):
         column = matrix[:, index]
         entry = {}
         for client in clients:
             values = matrix[np.asarray(clients) == client, index]
             entry[client] = {"mean": round(float(values.mean()), 6),
                              "sd": round(float(values.std()), 6)}
-        mobile = [client for client in clients if client.startswith("mobile")]
-        console = [client for client in clients if client.startswith("console")]
+        # The distinct client set, not the per-board label list: filtering the labels gave 290 entries, so
+        # `len(mobile) == 2` was never true and every gap printed `0.0` (V-328, EXP-110b).
+        distinct = sorted(set(clients))
+        mobile = [client for client in distinct if client.startswith("mobile")]
+        console = [client for client in distinct if client.startswith("console")]
         table[name] = entry
         if len(mobile) == 2:
             left, right = (np.asarray(matrix[np.asarray(clients) == client, index])
@@ -561,9 +565,10 @@ def evaluate(card_commit, output, fit_groups, select_groups, census_groups, decl
     labels_of = [row["client"] for row in scored]
     separation = separability(matrix, labels_of)
 
+    table_ok = any(item["mobile_gap"] > 0.0 for item in separation["gaps"])
     if not control["passed"]:
         verdict = "covariate-refusal"
-    elif not replication_ok or not continuity_ok:
+    elif not replication_ok or not continuity_ok or not table_ok:
         verdict = "covariate-refusal"
     elif regressed:
         verdict = "covariate-trades"
@@ -614,6 +619,8 @@ def evaluate(card_commit, output, fit_groups, select_groups, census_groups, decl
                      "clients_served": served,
                      "selector_replication": replication, "replication_ok": bool(replication_ok),
                      "geometry_stage": geometry_stage, "continuity_ok": bool(continuity_ok),
+                     "separability_ok": bool(table_ok),
+                     "largest_mobile_gap": separation["gaps"][0] if separation["gaps"] else None,
                      "bars": {"gate": TAIL_GATE_BOARDS, "move": TAIL_MOVE_BOARDS,
                               "carry": TAIL_CARRY_BOARDS}},
         "status": "scored" if control["passed"] else "void",
@@ -635,6 +642,7 @@ def evaluate(card_commit, output, fit_groups, select_groups, census_groups, decl
     say("separable on (mobile gap, console gap): " + ", ".join(
         f"{item['name']} {item['mobile_gap']:.3f}/{item['console_gap']:.3f}"
         for item in separation["gaps"][:6]))
+    say(f"separability table: {'computed' if table_ok else 'BROKEN (every mobile gap is zero)'}")
     say(f"verdict {verdict}: covariates {sums['g5']} exact of {sums['boards']} "
         f"({by_client[TAIL_CLIENT]['g5_exact']} tail), geometry {sums['g4']}, features {sums['s']}, "
         f"oracle {sums['oracle']}; no-regression {no_regression}, regressed {regressed or 'none'}")
