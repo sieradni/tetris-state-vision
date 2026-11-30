@@ -6934,4 +6934,4 @@ same helper is used for the superseded-card slices.
 **Where it is stated:** this entry; `docs/EXP110_COVARIATES.md` names the re-issued suite receipt.
 **Guard:** `tests/test_exp109_card.py` and `tests/test_exp110_card.py` - every card read goes through `section`,
 and neither can see a neighbouring card's text.
-**Named green run:** `runs/exp110b-suite-r2-job.json` (`passed`, `3,351` tests at the head that carries the fix).
+**Named green run:** `runs/exp110b-suite-r3-job.json` (`passed`, `3,351` tests at the head that carries the fix).
