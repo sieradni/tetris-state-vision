@@ -221,14 +221,17 @@ measured on the same census: EXP-102/EXP-102b decoded the granted-lattice margin
 (`read-partial`, `315` of `444` against the thresholded `300`), and EXP-103/EXP-103b fitted the same reader on
 eight times the training population - `1,535` procedural training-split boards instead of
 `192` ([docs/EXP103_ENLARGED_FIT.md](docs/EXP103_ENLARGED_FIT.md)). It measured `398` of `444` at `0.000968` against the committed decode's
-`0.003502` (`+83`), but the record carries it as
+`0.003502` (`+83`), but that pass itself is
 **`read103b-unadmitted`** ([docs/EXP103_ADJUDICATION.md](docs/EXP103_ADJUDICATION.md)): the mandate required
 the stage control `34/446`, the arm read `42`, and the replacement control was chosen after the
 number was known. The finding that stands is arithmetic - the stage arm is the scored read, so it is
-read-dependent - and the enlargement is an owner decision, approved on 2026-11-29 with the size it
-licenses not yet named, so no enlargement is admitted
-([docs/RULING_REQUEST_STAGE_CONTROL.md](docs/RULING_REQUEST_STAGE_CONTROL.md),
-[docs/OWNER_ACTION_SHEET.md](docs/OWNER_ACTION_SHEET.md)). The read moves when its inputs or its output rule change, not when
+read-dependent. `2026-11-29` settled the control (a frozen-read refit needs no approval) and the size (a card
+parameter under the standing grant, [docs/RULING_REQUEST_STAGE_CONTROL.md](docs/RULING_REQUEST_STAGE_CONTROL.md),
+and **EXP-111** then ran the enlargement at `1,024` groups against a frozen-read control that reproduced
+`34/446` stage and `301/446` granted: `404` of `444` at `0.000833333`, clustered interval
+`[0.000564330, 0.001131243]` over `200` states, which **covers** the `0.000870657` requirement instead of
+lying below it - so the enlargement is **not admitted** (`exp111-indeterminate`,
+[docs/EXP111_ADMISSION.md](docs/EXP111_ADMISSION.md)). The read moves when its inputs or its output rule change, not when
 a candidate is chosen.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's

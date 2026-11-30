@@ -92,6 +92,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **prediction vs observation over `1536` rows, pixel-refused** | `2`/`446` at `8.840716` cells (`-32` against the stage); chosen agreement `10.153415` against the stage's `6.202085` | `docs/EXP101_CELL_AGREEMENT.md` |
 | **exact support decode on the reachable census, read-partial** | `315`/`444` at error `0.003502` against the thresholded read's `0.003851` (`+15`); `15` recovered, `0` broken; ceiling `444` of `446` | `docs/EXP102_SUPPORT_DECODE.md` |
 | **enlarged fit with the exact decode, read103b-unadmitted** | `398`/`444` at error `0.000968` against the committed decode's `0.003502` (`+83`); fit `1,535` boards vs `192` | `docs/EXP103_ENLARGED_FIT.md` |
+| **enlarged read at `1,024` groups, `exp111-indeterminate`** | `404`/`444` at error `0.000833333`, clustered interval `[0.000564330, 0.001131243]` over `200` states - covers the `0.000870657` requirement, so not admitted; frozen-read control `34`/`446` stage, `301`/`446` granted | `docs/EXP111_ADMISSION.md` |
 | **census accounting** | `446` rows = `444` representable + `2` unsupported truths, one of them granted-exact: control `34`/`444` stage, **`300`/`444` granted** (`34`/`446`, `301`/`446`); per client rows `146`/`150`/`150`, representable `145`/`149`/`150` | `docs/EXP108B_POPULATION.md` |
 | **full covariate set, closed** | `covariate-trades`: `G5` (26 covariates incl. grid-line spread and R/G/B/luma/saturation/hue) `0`/`8`/`8` exact of `444` against stage `0`/`10`/`24`, so dark `10 -> 8` and light `24 -> 8`; `hue_sin` separates the mobile pair by `20.778` pooled sd yet they want opposite axes, and `G5` fits its 30 boards at `0.633` training accuracy | `docs/EXP110_COVARIATES.md` |
 | **per-client rule, oracle** | `P` `2`/`15`/`43` is chosen on the `444` scored rows - `+2`/`+5`/`+19` over identity and `1`/`5`/`10` over the second-best pair - and the three scored clients are the whole development pool, so the rule cannot be fitted for the clients it scores | `docs/DIRECTION.md` addendum 59 |
@@ -179,8 +180,10 @@ programme.
   `1,535` training-split boards, but the record carries it as **`read103b-unadmitted`**: the
   mandate required the stage control `34/446`, the arm read `42`, and the replacement control was
   chosen after the number was known ([EXP103_ADJUDICATION.md](EXP103_ADJUDICATION.md)). The stage arm is the
-  scored read and is read-dependent; no future card may use it as a control. The enlargement is an owner decision
-  ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)).
+  scored read and is read-dependent; no future card may use it as a control. The enlargement is a card parameter
+  under the standing grant ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)), and EXP-111
+  decided it: `404` of `444` at `0.000833333`, clustered interval `[0.000564330, 0.001131243]` over `200`
+  states, **not admitted** ([EXP111_ADMISSION.md](EXP111_ADMISSION.md)).
 - **A discrete basis-spanning family: EXP-108** (`basis-inert`, reach `2` of `145`, selector regressing
   `mobile_dark_v4` `10 -> 2`). The scale is the right term - `mobile_light_v4` `24 -> 43`, `mobile_dark_v4`
   `10 -> 15`, tail error `0.228310 -> 0.164897` at the stage origin - but exactness is a threshold at
@@ -213,14 +216,17 @@ programme.
 | C | **Queue/hold crop-and-classify** - deterministic read of the queue strip and hold panel (palette/template match) against committed labels. | ~1 day, no fit | Queue is `0` and hold is `0.04`; the learned head reads the active piece. Panel geometry is fixed and labels exist. |
 | D | **Owner decisions** - the `166` captures (`0/166` admissible; no labels exist, permission not compute) have no answer; the product frame was admitted `2026-11-29` (the stage, at `1.695097` cells), and its number is still a measured null. The enlargement is **not** an owner decision: settled `2026-11-29`, its size is a card parameter, and `EXP-111` takes it at `1,024` groups. | owner | The captures block Step 3a, and the frame admits a card rather than a product claim. |
 
-Recommended sequence: **the enlargement is open, not parked.** Settled `2026-11-29`, the census construction is
-approved, the frozen-read control needs no approval because it is stricter, and the **size is a card
-parameter** ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)); `EXP-111` takes it at `1,024`
-groups. EXP-103 measured the enlarged fit at `398` of `444` at `0.000968` against the committed decode's
-`0.003502` (`+83`) but the record carries that pass as `read103b-unadmitted`: the mandate required the stage
-control `34/446`, it read `42`, and the replacement control was chosen after the number was known. The stage
-arm is read-dependent, so no refit can satisfy that mandate - which is why the control is now a frozen-read
-refit (`~187` s per run) and not the stage arm. The frame ruling was approved the same day, which admits a card
+Recommended sequence: **the enlargement is decided, and it is not admitted.** Settled `2026-11-29`, the census
+construction is approved, the frozen-read control needs no approval because it is stricter, and the **size is a
+card parameter** ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)); `EXP-111` took it at
+`1,024` groups and read `404` of `444` at `0.000833333`, clustered interval
+`[0.000564330, 0.001131243]` over `200` census states. That interval covers the `0.000870657` requirement, so
+by the card's rule the read is **`exp111-indeterminate`** - not admitted, and not a miss: the point is under
+the requirement and the interval is too wide to exclude it
+([EXP111_ADMISSION.md](EXP111_ADMISSION.md)). EXP-103b's own pass stays `read103b-unadmitted` as a pass, since
+its replacement control was chosen after its number was known; the stage arm remains read-dependent, which is
+why the control is a frozen-read refit (`~184` s per run) and not the stage arm. The next instrument is
+variance - more census states at a pre-registered cluster count - not a larger fit population. The frame ruling was approved the same day, which admits a card
 against the stage frame and no product number, and the `166` captures (`0/166` admissible) still have no answer.
 
 These are the ruling's prices, not a suite result: the record's spend gate is

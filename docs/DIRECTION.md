@@ -2320,3 +2320,35 @@ Binding consequences:
 5. **Nothing else moves.** EXP-110b's verdict and its separability table, the family's reach `2`/`32`/`75`, the
    falloff `106`/`76`/`5`/`0`/`0`, the granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the
    `26.417x` wall, the `166` captures, and EXP-107's, EXP-108's and EXP-109's verdicts are unchanged.
+
+## Addendum sixty - the enlargement is decided, and the answer is variance not size (2026-11-30)
+
+The ranked follow-up asked for the enlarged per-cell read to be a decision-grade result rather than a proposal.
+It now is, and the decision is **not admitted** (`exp111-indeterminate`).
+
+1. **What was decided and where.** The card is `EXP-111`, registered at `774c489` before any scored output,
+   declaring `1,024` training-split groups (`3,068` boards, `613,600` cells), the `446`-board census at three
+   client views, per-cell error with a cluster bootstrap over census states, the `0.000870657` requirement as
+   the pass line *via the interval's upper bound*, and the frozen-read control as `34/446` stage and `301/446`
+   granted. The control reproduced exactly (`183.6` s); the treatment read is
+   `404` of `444` at `0.000833333`, interval `[0.000564330, 0.001131243]` over `200` states.
+2. **The number, honestly.** The point is `0.9571x` the requirement - under it by `0.000037324`, and better
+   than the `512`-group read (`0.000968`) and the `2,048`-group read (`0.001025`), so the enlargement curve is
+   monotone in the direction the programme predicted. The interval's half-width is `0.000283`, seven times that
+   gap, so it covers the requirement and the card's pass rule is not met. `exp111-indeterminate` is reported as
+   **not admitted**, not as a miss: the lower bound (`0.000564330`) is below the requirement, so the read is
+   not shown to be worse either.
+3. **Diagnosis.** Not per-cell error, not population shift (`444` boards is the committed census, and the
+   result moves monotonically across `512`/`1,024`/`2,048`), not control failure. The binding term is
+   **interval precision**: `200` state clusters cannot separate a `0.000037` gap with a clustered `95%`
+   interval. The card was not widened to chase the number, and no second seed was run.
+4. **What this changes.** `read103b-unadmitted` remains true of that pass - its replacement control was chosen
+   after its number was known - and it is no longer the live status of the enlargement: EXP-111 is. The
+   `2026-11-29` settlement is untouched and is now exercised, not just stated: the control needed no approval,
+   the size was the card's to declare, and neither came to the owner for a signature.
+5. **What it prices, and what is next.** The next instrument on this line is **variance, not size**: more
+   census states (more clusters over the same `444`-board gate), or a pre-registered cluster count that prices
+   the interval width before the run. That is a new card with its own ceiling. The frame-family work, the
+   audit split, the three-seed block and the rest of the ranked follow-ups were not started and are unchanged.
+   No threshold, bar, requirement, decoder, corpus or frame moves; the gate's queue, hold and `all_three`
+   terms are **not measured** by this read and the board figure is not substituted for them.

@@ -6935,3 +6935,38 @@ same helper is used for the superseded-card slices.
 **Guard:** `tests/test_exp109_card.py` and `tests/test_exp110_card.py` - every card read goes through `section`,
 and neither can see a neighbouring card's text.
 **Named green run:** `runs/exp110b-suite-r3-job.json` (`passed`, `3,351` tests at the head that carries the fix).
+### V-331 - the census held every board's pixels and targets, so the pass died on the host's commit guard
+
+**Found:** 2026-11-30, by `EXP-111`'s first scored launch (`runs/exp111-score-r1-job.json`, `memory_pressure`,
+exit `125` at `487.7` s, job peak `1,474,457,600` B).
+**Symptom:** the pass was killed by the supervisor's *system* commit guard while the census was being materialised;
+a later re-entry was refused at admission (`os_commit_reservation`) even with `2,048` MiB declared.
+**Root cause:** `build()` kept `446` case objects with their full-resolution target tensors alive, which cost over
+`1.5` GiB of commit on a host already carrying ~`38` GB. The guard protects the machine, so the failure is the
+instrument's retention, not the guard.
+**Why it mattered:** it turned a measurement into an environment negotiation: ten launches were refused, killed or
+capped before the first scored row existed, and the temptation was to shrink the declared population to fit.
+**Fix:** the census is rendered once, every model-independent quantity (features, labels, replay decode) is cached
+to disk (`runs/exp111/census.npz`), and each pass indexes that cache. Population, metric and rule unchanged.
+**Where it is stated:** this entry; `docs/EXP111_ADMISSION.md` "Deviations".
+**Guard:** none in code - the ceiling is enforced by the runner. The check is that the census is cached and the job's
+peak (`1.14` GB fit, `0.70` GB score) sits well under its declaration.
+**Named green run:** `runs/exp111-score-r11-job.json` (`passed`, `213.205` s, `695,099,392` B).
+
+### V-332 - indexing an npz member re-read the whole array, exhausting the job before the control ran
+
+**Found:** 2026-11-30, by `EXP-111`'s first scoring launch from the cached census (`runs/exp111-score-r10-job.json`,
+`failed`, exit `1` at `3.576` s, `numpy._core._exceptions._ArrayMemoryError: Unable to allocate 108. MiB`).
+**Symptom:** `census restored from runs/exp111/census.npz: 446 boards` was printed, then a `108` MiB allocation
+failed inside a document that had already been loaded - a size the job had a gigabyte of headroom for.
+**Root cause:** `np.load` on an `npz` returns lazily, and `stored["features_stage"][index]` re-reads and
+decompresses the *whole* array on every index access, so `446` boards allocated `446 x 108` MiB of transient
+buffers instead of one `108` MiB array.
+**Why it mattered:** it failed before the control, i.e. it looked like a memory-capacity problem in the measurement
+rather than a loader defect - and it would have been invisible if the job had had a few more gigabytes.
+**Fix:** every cached array is bound to a name once and indexed from that binding; the loader now reads each array
+exactly once.
+**Where it is stated:** this entry; `docs/EXP111_ADMISSION.md` names the pass that carries the fix.
+**Guard:** none in code. The check is the receipt's `peak_job_commit_bytes` against the declared memory before a
+number is believed.
+**Named green run:** `runs/exp111-score-r11-job.json` (`passed`, `695,099,392` B peak, `213.205` s).

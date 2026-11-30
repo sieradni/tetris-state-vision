@@ -1,6 +1,9 @@
 # EXP-103 - unadmitted: the enlarged fit measured, the stage control did not reproduce
 
-**Status: `read103b-unadmitted`.** The enlarged fit was measured on the committed census and it moves the read -
+**Status: `read103b-unadmitted`** as a pass. The enlargement's live status is EXP-111's
+`exp111-indeterminate`: `404` of `444` at `0.000833333` with clustered interval
+`[0.000564330, 0.001131243]`, not admitted ([EXP111_ADMISSION.md](EXP111_ADMISSION.md)).
+The enlarged fit was measured on the committed census and it moves the read -
 `398` of `444` exact boards at `0.000968` per-cell error against the committed
 EXP-102b decode's `315` at `0.003502` (`+83`) - but the
 authorizing mandate required the card to reproduce the stage control `34/446`, the card made that an admission,

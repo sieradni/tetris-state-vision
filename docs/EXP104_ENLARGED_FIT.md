@@ -98,7 +98,10 @@ supplies one candidate mechanism with its number, not a wall. No further enlarge
 - **It buys the enlargement's measurement, under a control that reproduces.** The census read at `4x` the fit
   population is `396` of `444` at `0.001025`, against the committed decode's `315` at `0.003502`.
 - **It buys no product number.** The requirement is `0.000871`; the read is `1.1768x` it, so exactness remains a
-  tail event and no exact-board claim follows from `0.891892`. `read103b-unadmitted` stays unadmitted.
+  tail event and no exact-board claim follows from `0.891892`. `read103b-unadmitted` stays unadmitted as a pass,
+  and the enlargement is now decided at the smaller `1,024`-group card: EXP-111 read `404` of `444` at
+  `0.000833333` with clustered interval `[0.000564330, 0.001131243]`, not admitted
+  ([EXP111_ADMISSION.md](EXP111_ADMISSION.md)).
 - **Nothing else moves.** The frame admission's measured numbers are untouched (`0.756720` at `11.7667%`),
   abstention is still `coverage-null`, the wall is still `26.417x`, and no threshold, bar or claim changed.
 - **The card's prediction held and that is all it held.** `exp104-carries` was predicted as the board count above

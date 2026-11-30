@@ -7599,11 +7599,12 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp110b-suite-r3-job.json` - the suite re-issued at the head that carries EXP-109b, the
-selection record and this checkpoint. It is re-issued rather than repointed because `scripts/exp109_selection.py`
-landed after `runs/exp108b-suite-r1-job.json` ran at `7a0e91e`, and a gate receipt is invalidated by a code change:
-that receipt reports `failed` on exactly this check, which is history now and is retained; the earlier receipts
-keep their own numbers as history too.
+**Gate receipt:** `runs/exp111-suite-r2-job.json` - the suite re-issued at the head that carries EXP-111, its
+admission record and this checkpoint. It is re-issued rather than repointed because `scripts/exp111_admission.py`
+landed after `runs/exp110b-suite-r3-job.json` ran, and a gate receipt is invalidated by a code change: the first
+EXP-111 suite, `runs/exp111-suite-r1-job.json`, reports `failed` on exactly this check (`3,362` tests, one
+failure, `984.0` s), which is history now and is retained; the earlier receipts keep their own numbers as history
+too.
 
 **Checkpoint 2026-11-30 - the frame-robust read is refused, and the frame term is one client's tail.**
 
@@ -7851,3 +7852,31 @@ new run; `tests/test_client_route.py` is its contract.
 - **Next.** The standing client-free read, the granted column as the capability bound, and the frame admission's
   per-client coverage boundary. A per-client arm needs a declared, measured source of per-client labels on the
   client it scores; absent that, none is admitted.
+
+## Checkpoint 2026-11-30 (eighth) - EXP-111: the enlargement is decided, not admitted
+
+The ranked follow-up was executed end to end. Record [EXP111_ADMISSION.md](EXP111_ADMISSION.md); report
+`docs/exp111-admission-r1.json` (`sha256 d1c5b328…`), from `runs/exp111/score.json`.
+
+- **Card.** `EXP-111` at `774c489`, frozen before any scored output: `1,024` fit groups (`3,068` boards,
+  `613,600` cells), `446`-board census at three client views, clustered interval over states, pass line
+  `0.000870657` by the upper bound, frozen-read control `34/446` + `301/446`.
+- **Receipts.** `runs/exp111-fit1-job.json` (`passed`, `1,191.317` s, `1,139,695,616` B, `d1f5f23`),
+  `runs/exp111-fit2-job.json` (`passed`, `1,104.652` s, `1,140,125,696` B, `d1f5f23`),
+  `runs/exp111-score-r11-job.json` (`passed`, `213.205` s, `695,099,392` B, `d44c131`), all clean.
+- **Result.** `exp111-indeterminate`, **not admitted**: `404`/`444` at `0.000833333` (`0.9571x` the
+  requirement), clustered interval `[0.000564330, 0.001131243]` over `200` states, which covers the
+  requirement rather than lying below it. Control passed (`34/446`, `301/446`, `183.6` s), replay failures `0`,
+  two unsupported census truths as committed.
+- **Diagnosis.** Interval precision, not per-cell error, population shift or control failure: the gap is
+  `0.000037` and the half-width is `0.000283`. The next instrument on this line is more census states at a
+  pre-registered cluster count, not a larger fit population.
+- **Complete-state terms.** board `404/444` measured; queue, hold and `all_three` **not measured** - this read
+  has no queue or hold head, and the board figure was not substituted.
+- **Deviations recorded.** Memory `3,072 -> 2,048` MiB (host commit guard), census rendered once and cached
+  (`648.3` s), fit sharded `1,000 + 1,000` steps behind a checkpoint (`2,282.685` s total, `1.05`-`1.16` s/step
+  against the card's extrapolated `0.50`). Size, seed, steps, learning rate, objective and chunking unchanged.
+- **Docs.** `read103b-unadmitted` updated at every live citation (README, PLAN, SESSION_HANDOFF, this file's
+  addenda are dated and stand as written, OWNER_ACTION_SHEET, EXP-103, EXP-104); DIRECTION addendum sixty.
+- **Open.** Queue/hold/all_three remain unmeasured for this read; the frame family, audit split and three-seed
+  block are untouched; the suite gate is stale because code changed after the last suite receipt.

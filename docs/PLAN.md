@@ -206,7 +206,7 @@ ruling prices the two sizes (`1,650.48` s at `1,024` groups, `3,066.06` s at `2,
 ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md), which carries the recorded prices), and confirmed that the
 size is a card parameter under the standing grant in [AGENTS.md](../AGENTS.md) - so the enlargement proceeds
 under a pre-registered card with its own ceiling, and the frame approval admits a card against the stage
-frame, not a product claim.
+frame, not a product claim. **Measured 2026-11-30 (EXP-111, card `774c489`):** the enlargement is decided and **not admitted**. At `1,024` fit groups the read is `404` of `444` at `0.000833333` with clustered interval `[0.000564330, 0.001131243]` over `200` census states, which covers the `0.000870657` requirement rather than lying below it (`exp111-indeterminate`, [EXP111_ADMISSION.md](EXP111_ADMISSION.md)); the frozen-read control reproduced `34/446` stage and `301/446` granted. `read103b-unadmitted` remains unadmitted as a pass, and the enlargement no longer waits on a size: the size was the card's.
 
 **Measured 2026-11-30, and the frame's cheap form is now closed (EXP-106).** The one mechanism no frame arm had
 tried - fitting the read-out inside the measured band instead of estimating the lattice - is measured and

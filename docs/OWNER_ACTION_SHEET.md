@@ -64,7 +64,9 @@ term of the owner's grant.
 
 Option C is the exception, recorded so it is not mistaken for a third ask: a stricter control that can be
 written into a card and pre-registered needs no approval. It cannot repair `read103b-unadmitted` retroactively,
-and it does not lift the `8.0x` limit.
+and it does not lift the `8.0x` limit. That repair has since been made forward rather than backwards: EXP-111 ran
+the enlargement on its own pre-registered card and found it not admitted (`exp111-indeterminate`,
+[EXP111_ADMISSION.md](EXP111_ADMISSION.md)).
 
 ### What a yes buys
 
@@ -76,7 +78,9 @@ and it does not lift the `8.0x` limit.
 
 - It does not admit EXP-103b. `read103b-unadmitted` stands: `398` of `444` at `0.000968` is above the `367`-board
   oracle count but above the committed `0.000871` per-cell requirement, and the `+83` is a measured fact, not a
-  licensed result.
+  licensed result. The enlargement itself is now decided on its own card instead: EXP-111 at `1,024` groups read
+  `404` of `444` at `0.000833333` with clustered interval `[0.000564330, 0.001131243]`, which covers the
+  requirement, so it is **not admitted** (`exp111-indeterminate`).
 - It does not move the `0.000871` requirement, the `34/446` history, or any threshold.
 - It does not turn the projected population into a price.
 - C does not make EXP-103b's pass pre-registered after the fact.
@@ -84,8 +88,8 @@ and it does not lift the `8.0x` limit.
 ### What remains blocked
 
 Nothing on this ask: the control is approved and the size is the card's to declare. What still stands is the
-evidence: `read103b-unadmitted` is unchanged, and no enlargement result is admitted until a pre-registered
-card produces a receipt.
+evidence: `read103b-unadmitted` stands as a pass, the first pre-registered enlargement card (EXP-111) has
+produced its receipt, and that receipt decides the enlargement **not admitted**.
 
 ### Answer
 
