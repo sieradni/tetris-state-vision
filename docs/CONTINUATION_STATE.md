@@ -7599,7 +7599,7 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp112-suite-r1-job.json` - the suite re-issued at the head that carries EXP-112, its
+**Gate receipt (history, superseded by EXP-113's checkpoint ten):** `runs/exp112-suite-r1-job.json` - the suite re-issued at the head that carries EXP-112, its
 variance record and this checkpoint. It is re-issued rather than repointed because `scripts/exp112_variance.py`
 landed after `runs/exp111-suite-r2-job.json` ran, and a gate receipt is invalidated by a code change; the EXP-111
 suites keep their own numbers as history, including `runs/exp111-suite-r1-job.json`'s single failure on exactly
@@ -7933,5 +7933,5 @@ Record [EXP112_VARIANCE.md](EXP112_VARIANCE.md); report `docs/exp112-variance-r1
 - **Open.** `n* = 2,824` vs `1,728` states, the one-sided/sequential rule, the frame family, the audit split and the
   three-seed block - all still the owner's; no threshold, verdict or decision rule moved.
 
-**Gate receipt:** `runs/exp113-suite-r1-job.json` - the suite re-issued at the head that carries EXP-113, its record
+**Gate receipt:** `runs/exp113-suite-r2-job.json` - the suite re-issued at the head that carries EXP-113, its record
 and this checkpoint; `runs/exp112-suite-r1-job.json` keeps its number as history.
