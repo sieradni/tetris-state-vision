@@ -139,6 +139,61 @@ def evaluate(cases, model):
     return rows
 
 
+def fit_read(rich, labels, micro_batch=65536):
+    """`exp104`'s fit, with the same objective and schedule accumulated over a smaller micro-batch.
+
+    The objective is the mean log-loss over the whole population; `exp104` accumulates it in `262,144`-row
+    chunks and that chunk's activations are the job's memory peak. Accumulating in `65,536`-row chunks is the
+    same full-batch gradient (up to float rounding) at a quarter of the activation memory - the host's
+    commit guard will not license the larger reservation, and the micro-batch is not part of the declared
+    schedule (seed, steps, learning rate, initialisation and feature width are).
+    """
+    import torch
+
+    torch.manual_seed(channel.SEED)
+    count, width = rich.shape
+    total = np.zeros(width, dtype=np.float64)
+    square = np.zeros(width, dtype=np.float64)
+    for start in range(0, count, 131072):
+        chunk = np.asarray(rich[start:start + 131072], dtype=np.float64)
+        total += chunk.sum(0)
+        square += (chunk * chunk).sum(0)
+    mean = total / count
+    scale = np.sqrt(np.maximum(square / count - mean * mean, 0.0))
+    scale[scale < 1e-9] = 1.0
+    mean32, scale32 = mean.astype(np.float32), scale.astype(np.float32)
+    for start in range(0, count, 131072):
+        block = rich[start:start + 131072]
+        block -= mean32
+        block /= scale32
+        np.clip(block, -channel.CLIP, channel.CLIP, out=block)
+    x = torch.from_numpy(np.ascontiguousarray(rich))
+    y = torch.tensor(np.asarray(labels, dtype=np.float32)[:, None])
+    net = torch.nn.Sequential(torch.nn.Linear(width, channel.MLP_HIDDEN), torch.nn.GELU(),
+                              torch.nn.Linear(channel.MLP_HIDDEN, 1))
+    with torch.no_grad():
+        net[-1].weight.mul_(0.01)
+        net[-1].bias.zero_()
+    optimizer = torch.optim.Adam(net.parameters(), lr=channel.MLP_LR)
+    loss = torch.nn.BCEWithLogitsLoss()
+    net.train()
+    started = time.monotonic()
+    for step in range(1, channel.MLP_STEPS + 1):
+        optimizer.zero_grad()
+        for start in range(0, count, micro_batch):
+            stop = min(start + micro_batch, count)
+            value = loss(net(x[start:stop]), y[start:stop])
+            (value * ((stop - start) / count)).backward()
+        optimizer.step()
+        if step % 250 == 0:
+            rate = (time.monotonic() - started) / step
+            say(f"fit step {step}/{channel.MLP_STEPS} at {rate:.6f} s/step, "
+                f"{rate * channel.MLP_STEPS:.1f} s projected for the fit")
+    net.eval()
+    return {"mean": mean, "scale": scale,
+            "state": {name: tensor.detach().clone() for name, tensor in net.state_dict().items()}}
+
+
 def clustered(rows, replicates=BOOTSTRAP_REPLICATES, seed=BOOTSTRAP_SEED):
     """Cluster bootstrap over census groups: resample states, keep every board of a chosen state."""
     by_group = {}
@@ -252,7 +307,7 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
         return
 
     fit_started = time.monotonic()
-    model = harness._fit_float32(fit_rich, fit_labels)
+    model = fit_read(fit_rich, fit_labels)
     fit_seconds = round(time.monotonic() - fit_started, 3)
     del fit_rich, fit_labels
     say(f"read fitted on {fit_boards} boards in {fit_seconds} s")
@@ -302,7 +357,10 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
         "separation": separation,
         "emitter_agreement": emitter,
         "frozen_read_control": frozen,
-        "read": {"fit_seconds": fit_seconds,
+        "read": {"fit_seconds": fit_seconds, "micro_batch": 65536,
+                 "fit_note": "same full-batch Adam objective, seed, 2,000 steps and learning rate as the "
+                              "committed channel, accumulated over 65,536-row micro-batches instead of "
+                              "262,144 so the job fits the host's commit guard",
                  "features": str((CACHE / f"fit-{fit_groups}.npz").relative_to(ROOT)).replace("\\", "/"),
                  "cache": cache_info},
         "census": census,
