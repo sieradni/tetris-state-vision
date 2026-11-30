@@ -38,8 +38,12 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 - Head: the commit that carries this page, and the live gate below names it. Tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-099's, EXP-100's and EXP-101's instruments landed after it. The live gate is
-  the full suite at `395fc1b`, **`3,351` tests `OK`** (`383.446` s test clock, `388.531` s job,
-  `955,789,312` B peak), `git_dirty: false`, receipt `runs/exp110b-suite-r3-job.json` -
+  the full suite at `1435814`, **`3,362` tests `OK`** (`811.920` s test clock, `818.729` s job,
+  `940,724,224` B peak under a `2,048` MiB / `2,400` s declaration), `git_dirty: false`, receipt
+  `runs/client-route-suite-r2-job.json` - `runs/exp110b-suite-r3-job.json` (`3,351` at `395fc1b`) is
+  superseded history because this pass added `tests/test_client_route.py`, and
+  `runs/client-route-suite-r1-job.json` is a stopped attempt (status `running`, no numbers: the shell's
+  command cap killed its supervisor, which is named here and never counted) -
   `runs/exp108b-suite-r1-job.json` (`3,311` at `8fe3b7c`, green), `runs/exp109b-suite-r1-job.json`
   (`3,330` at `7a0e91e` and `40b8868`, `failed` on the gate check because `scripts/exp109_selection.py` landed after the receipt
   it cited) are superseded history: an instrument landed after each.
