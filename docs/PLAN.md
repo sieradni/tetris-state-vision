@@ -243,8 +243,9 @@ is a basis-spanning candidate set, which is a new card rather than a re-run of t
 
 **Measured 2026-11-30, and the pitch term is real while exactness is capacity-bound (EXP-108).** The basis-spanning
 family - four pitch pairs at the measured reciprocals crossed with nine origins at `0.6` cells, `36` placements -
-reproduced the control exactly (`34`/`446` stage, `301`/`446` granted, `0`/`10`/`24` and `106`/`44`/`150` per
-client) and then refused: **`basis-inert`**, reach `2` of `145` on the tail client against a `14` bar, and the
+reproduced the control exactly on both denominators (`34`/`444` stage and `300`/`444` granted on the
+representable census; `34`/`446` and `301`/`446` over all rows; per client `0`/`10`/`24` and
+`106`/`44`/`150`) and then refused: **`basis-inert`**, reach `2` of `145` on the tail client against a `14` bar, and the
 selector **regresses `mobile_dark_v4` `10 -> 2`**. The pass is not empty. The scale is the right term - at the
 stage's own origin it lifts `mobile_light_v4` `24 -> 43` and `mobile_dark_v4` `10 -> 15` and halves the tail
 client's error (`0.228310 -> 0.164897`) - and the two tail boards it recovers are its near ones (`0.116`,
@@ -255,6 +256,16 @@ coarse. The residual is a **capacity bound on discrete families**, the clients w
 selector's `10 -> 2` is structural), and the remaining honest route is a per-client product claim or a continuous
 estimator, the latter closed by EXP-095/EXP-038.
 ([EXP108_BASIS_SPAN.md](EXP108_BASIS_SPAN.md))
+
+**Measured 2026-11-30, and the census accounting is now tested (EXP-108b, V-324).** EXP-108's report quoted a
+`301` granted numerator beside a `444` census, which reads as `301/444` - a figure no instrument can produce.
+The census is `446` rows = `444` representable + `2` unsupported truths, and one of those truths is
+granted-exact, so the control is `34`/`444` stage and `300`/`444` granted (`34`/`446`, `301`/`446`), with
+per-client rows `146`/`150`/`150` and representable `145`/`149`/`150`. EXP-108's card was not edited; the pass
+was re-issued as **EXP-108b**, which keeps the verdict (`basis-inert`: reach `2` of `145`, `mobile_dark_v4`
+`10 -> 2`) inside the same `3,900` s / `3,072` MiB declaration at `974.873` s measured, and whose instrument now
+fails its admission unless both denominators and all four per-client sums close.
+([EXP108B_POPULATION.md](EXP108B_POPULATION.md))
 
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`

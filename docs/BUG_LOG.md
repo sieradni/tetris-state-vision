@@ -6779,3 +6779,29 @@ two failures are the two unsupported truths.
 not meet, which is how a refusal gets mistaken for an instrument defect.
 **Fix:** the EXP-106 checkpoint now states the field's value and its two unsupported truths beside the `0` on the
 `444`; EXP-107's report states the same relation for its own census.
+### V-324 - a control numerator was quoted against two denominators at once
+
+**Found:** 2026-11-30, on review of EXP-108's report against the committed EXP-106 report.
+**Symptom:** EXP-108 printed the control as `34`/`446` stage and `301`/`446` granted beside a scored census of
+`444` boards and per-client granted counts `106`/`44`/`150` summing to `300`. A reader reconciling the two would
+conclude the control was `301/444` - a figure no instrument can produce - or that it had failed to reproduce.
+**Root cause:** the census has two denominators. `446` rows contain `444` boards representable under the support
+invariant plus `2` unsupported truths, and **one of those two is granted-exact**. The granted count is therefore
+`301` over rows and `300` over the representable census, while the stage count is `34` either way. The report
+carried the all-rows numerator next to the representable population without stating which was which, and its
+per-client population line named only the representable boards (`145`/`149`/`150`) beside a `446` control
+denominator.
+**Why it mattered:** the control is the gate the whole card stands on. A record that cannot be totalled invites
+either a false "void" or, worse, a later card pre-registering `301/444` and failing an instrument that is correct.
+**Fix:** the instrument reports both denominators (`all_rows` / `representable`), both numerators
+(`granted_exact_all` / `granted_exact`), per-client rows and representable counts, and a `sums` block; its
+admission fails unless `8` control figures, both denominators and all four per-client sums agree. EXP-108's card
+was not edited; the pass was re-issued as `EXP-108b` at `70f5ee0`, which names `EXP-108` as the card it replaces.
+**Where it is stated:** `docs/EXP108B_POPULATION.md` (which value was wrong), the EXP-108b card's Population
+clause, and `docs/EXP108_BASIS_SPAN.md` marked superseded.
+**Guard:** `tests/test_exp108_card.py` - `test_the_two_denominators_are_kept_apart`,
+`test_the_client_rows_are_recomputed_from_the_committed_report`, `test_the_report_carries_both_denominators_and_their_sums`,
+and `test_the_per_client_counts_sum_to_the_pooled_control`.
+**Named green run:** `runs/exp108b-job-r1.json` (`passed`, exit `0`, `977.560` s at head `70f5ee0`,
+`git_dirty: false`, peak `2,902,179,840` B) - control `34`/`444` stage and `300`/`444` granted
+(`34`/`446` and `301`/`446` over rows) with `0`/`10`/`24` and `106`/`44`/`150` per client.

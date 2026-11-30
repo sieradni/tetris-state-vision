@@ -2166,3 +2166,30 @@ Binding consequences:
 5. **Nothing else moves.** EXP-107's ladder and verdict, the granted read (`396` of `444` at `0.001025`),
    `read103b-unadmitted`, the `26.417x` wall, the frame admission's nulls, `coverage-null` and the `166`
    captures are unchanged. No product claim.
+## Addendum fifty-six - the census has two denominators, and every control states both (2026-11-30)
+
+EXP-108b re-issued EXP-108's basis-spanning pass to correct the census accounting, not the mechanism. The
+control reproduced the committed baseline exactly on both denominators: **`34`/`444` stage and `300`/`444`
+granted** on the representable census, which is `34`/`446` and `301`/`446` over all rows, with per-client rows
+`146`/`150`/`150` and representable boards `145`/`149`/`150`, and per-client granted `106`/`44`/`150` = `300`
+(`107`/`44`/`150` = `301` over rows). The verdict is unchanged: **`basis-inert`**, reach `2` of `145`, the
+selector regressing `mobile_dark_v4` `10 -> 2`.
+
+The defect (V-324) was a numerator quoted against two denominators: `301` is an all-rows count and `300` its
+value on the `444`, because one of the two unsupported truths is granted-exact. `301/444` is a figure no
+instrument can produce, and a record that cannot be totalled is how a correct control gets read as a failed one.
+
+Binding consequences:
+
+1. **Every control states both denominators.** A control table reports rows, representable boards, the exact
+   count on each, and the per-client sums; a single `n/m` without its denominator named is not admissible, and
+   the instrument's admission fails unless the sums close.
+2. **The bars are drawn from the representable population** (`145` for the tail client), which is V-322 restated
+   where the census is defined rather than only at the ladder.
+3. **`301/444` must not appear anywhere in the record.** Where the all-rows figure is useful it is written as
+   `301/446`, and beside it `300/444`.
+4. **Nothing else moves.** The mechanism, family, bars and ceiling are EXP-108's; the scale remains the right
+   term, resolution remains the binding one, and the open routes are unchanged (a continuous estimator, closed;
+   client-conditioned selection needing a declared inference-time source; a per-client product claim). The
+   granted read, `read103b-unadmitted`, the `26.417x` wall, the frame admission's nulls and the `166` captures
+   are untouched. No product claim.

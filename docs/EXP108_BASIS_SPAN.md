@@ -1,5 +1,12 @@
 # EXP-108 - the basis-spanning family: the pitch term is real, exactness is capacity-bound
 
+> **Accounting superseded.** This report prints the control with an all-rows numerator (`301`) beside a
+> representable census (`444`), which reads as `301/444` - a figure no instrument can produce, because one of
+> the two unsupported truths is granted-exact. The corrected accounting (`34`/`444` stage, `300`/`444` granted,
+> `34`/`446` and `301`/`446` over rows, per-client rows `146`/`150`/`150` and representable `145`/`149`/`150`)
+> is in [EXP108B_POPULATION.md](EXP108B_POPULATION.md) (V-324). The mechanism, the numbers, the verdict and the
+> card are unchanged; only the denominator statement was wrong. This page is retained as history.
+
 **Verdict: `basis-inert`, with a reach ceiling of `2` of `145`.** The control reproduced the committed read to
 the board, so the pass is scored. The declared family - four pitch pairs crossed with nine origins - **does**
 recover boards where EXP-107's translation could not, but only **two** of the tail client's `145`, and the

@@ -7723,3 +7723,33 @@ instrument `scripts/exp108_basis_span.py`; contract `tests/test_exp108_card.py`;
   `10 -> 2` but needs client identity, which the product does not have at inference and which would have to be
   declared as a new source; a per-client product claim is the remaining honest route. No larger discrete family
   is admissible - `484` placements costs `21,400` s and is still too coarse.
+**Checkpoint 2026-11-30 (fourth) - the census has two denominators, and the control is exact on both.**
+
+EXP-108b re-issued EXP-108's basis-spanning pass with one correction: how the census is counted. Card `EXP-108b`
+at `70f5ee0` (it names EXP-108 as the card it replaces; EXP-108's own card is unedited); instrument
+`scripts/exp108_basis_span.py`; contract `tests/test_exp108_card.py`; receipt `runs/exp108b-job-r1.json`
+(`passed`, exit `0`, `977.560` s of a declared `3,900` s wall, peak `2,902,179,840` B under `3,072` MiB,
+`git_dirty: false` at `70f5ee0`); report `runs/exp108b/report-r1.json`, committed as
+[exp108b-basis-span-r1.json](exp108b-basis-span-r1.json); record [EXP108B_POPULATION.md](EXP108B_POPULATION.md).
+
+- **The reconciliation (V-324).** The census is `446` rows = `444` representable + `2` unsupported truths, and
+  **one unsupported truth is granted-exact**. So the control is `34`/`444` stage (`34`/`446` either way) and
+  **`300`/`444` granted (`301`/`446` over rows)**; per client, rows / representable are `146`/`145`, `150`/`149`,
+  `150`/`150`, and granted is `106`/`44`/`150` = `300` on the representable census (`107`/`44`/`150` = `301` over
+  rows). EXP-108's error was a numerator quoted against two denominators, not a failed control: `301/444` is a
+  figure no instrument can produce.
+- **The control passes on both denominators**, and the instrument's `sums` block reports `446` / `444` / `34` /
+  `300`; its admission requires all `8` control figures, both denominators and all four per-client sums.
+- **The verdict is unchanged: `basis-inert`.** Tail reach `2` of `145`, selector `2` of `145`, `mobile_dark_v4`
+  `10 -> 2` and `mobile_light_v4` `24 -> 44`, so the no-regression clause refuses. The scale remains the right
+  term (`light` `24 -> 43` under both-axes at the stage origin, tail error `0.228310 -> 0.164897`) and the
+  binding term remains resolution: exactness reads `106`/`76`/`5`/`0`/`0` at `0`/`0.03`/`0.06`/`0.12`/`0.25`
+  cells against an admitted rung of `0.6`.
+- **Cost actually paid**: `974.873` s (receipt `977.560` s) and `2,902,179,840` B, inside the unchanged `3,900` s
+  / `3,072` MiB declaration - 25% of the wall, as EXP-108's pass was.
+- **Not changed.** EXP-107's and EXP-108's numbers and verdicts (both retained; EXP-108's report now carries a
+  superseded line), the granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x` wall,
+  the frame admission's nulls, the `166` captures. No product claim.
+- **Next.** Unchanged by the reconciliation: a continuous estimator of the basis (closed by EXP-095/EXP-038), a
+  client-conditioned selection that would have to declare where the client identity comes from at inference, or a
+  per-client product claim. Every later control must reuse the two-denominator accounting rather than re-derive it.

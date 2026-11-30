@@ -38,12 +38,12 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 - Head: the commit that carries this page, and the live gate below names it. Tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-099's, EXP-100's and EXP-101's instruments landed after it. The live gate is the
-  full suite at `b63aa9e`, **`3,306` tests `OK`** (`354.459` s test clock, `358.825` s job,
-  `918,347,776` B peak), `git_dirty: false`, receipt `runs/exp108-suite-r1-job.json` - the run at the commit
-  that carries EXP-108, its record and the checkpoint that quotes it.
-  `runs/exp107-suite-r1-job.json` (`3,286` at `2320e03`) and `runs/exp106-suite-r1-job.json` (`3,265` at
-  `9d50c33`) are superseded history: an instrument landed after each, as `scripts/exp106_frame_robust.py`
-  superseded `runs/exp104-suite-r39-job.json` (`3,248` at `44e54b9`). `runs/exp104-suite-r8-job.json` and
+  full suite at `70f5ee0`, **`3,308` tests `OK`**, `git_dirty: false`, receipt `runs/exp108b-suite-r1-job.json` -
+  the run at the commit that carries EXP-108b, its reconciled accounting and the checkpoint that quotes it.
+  `runs/exp108-suite-r1-job.json` (`3,306` at `b63aa9e`), `runs/exp107-suite-r1-job.json` (`3,286` at
+  `2320e03`) and `runs/exp106-suite-r1-job.json` (`3,265` at `9d50c33`) are superseded history: an instrument
+  landed after each, as `scripts/exp106_frame_robust.py` superseded `runs/exp104-suite-r39-job.json` (`3,248`
+  at `44e54b9`). `runs/exp104-suite-r8-job.json` and
   `runs/exp104-suite-r9-job.json` (`3219` tests at `7d19cbb` and `83b1d5d`, tracked so the pairing is checkable
   from a clone) are the earlier gates; `runs/exp104-suite-r5`, `r6` and `r4` are superseded history, and
   `runs/exp104-suite-r3` is historical because it predates the gate numbers. Every earlier suite receipt is historical, because
@@ -85,6 +85,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **prediction vs observation over `1536` rows, pixel-refused** | `2`/`446` at `8.840716` cells (`-32` against the stage); chosen agreement `10.153415` against the stage's `6.202085` | `docs/EXP101_CELL_AGREEMENT.md` |
 | **exact support decode on the reachable census, read-partial** | `315`/`444` at error `0.003502` against the thresholded read's `0.003851` (`+15`); `15` recovered, `0` broken; ceiling `444` of `446` | `docs/EXP102_SUPPORT_DECODE.md` |
 | **enlarged fit with the exact decode, read103b-unadmitted** | `398`/`444` at error `0.000968` against the committed decode's `0.003502` (`+83`); fit `1,535` boards vs `192` | `docs/EXP103_ENLARGED_FIT.md` |
+| **census accounting** | `446` rows = `444` representable + `2` unsupported truths, one of them granted-exact: control `34`/`444` stage, **`300`/`444` granted** (`34`/`446`, `301`/`446`); per client rows `146`/`150`/`150`, representable `145`/`149`/`150` | `docs/EXP108B_POPULATION.md` |
 | **basis-spanning family, refused** | `basis-inert`: reach `2` of `145` at `36` placements; selector `2` of `145` but **`mobile_dark_v4` `10 -> 2`**, so the no-regression clause refuses; `mobile_light_v4` `24 -> 43` under `both-axes` at the stage origin | `docs/EXP108_BASIS_SPAN.md` |
 | **exactness radius** | `106`/`76`/`5`/`0`/`0` exact at `0`/`0.03`/`0.06`/`0.12`/`0.25` cells (tail client); `150`/`144`/`28`/`0`/`0` on `mobile_light_v4` | same |
 | **tail client, refused** | `tail-inert`: reach `0` of `145` under `13` single-axis placements; selector `0` of `145` at `0.259517` against the stage's `0.228310`, and `10 -> 8` / `24 -> 22` on the control clients | `docs/EXP107_TAIL_CLIENT.md` |
