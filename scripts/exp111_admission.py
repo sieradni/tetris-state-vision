@@ -55,6 +55,9 @@ BOOTSTRAP_SEED = 20261130
 NEAR_CELLS = 0.25
 CACHE = ROOT / "runs" / "exp104" / "cache"
 CENSUS_CACHE = ROOT / "runs" / "exp111" / "census.npz"
+MODEL = ROOT / "runs" / "exp111" / "model.npz"
+CHECKPOINT = ROOT / "runs" / "exp111" / "fit-state.pt"
+FIT_NOTE = ROOT / "runs" / "exp111" / "fit.json"
 
 
 def say(message):
@@ -176,12 +179,15 @@ def evaluate(boards, model):
     return rows
 
 
-def fit_read(rich, labels, micro_batch=262144):
+def fit_read(rich, labels, micro_batch=262144, upto=None, checkpoint=CHECKPOINT):
     """`exp104`'s fit on the float32 cache, accumulating the full-batch objective in `262,144`-row chunks.
 
     The chunk size is `exp104`'s own. It is not part of the declared schedule (seed, steps, learning rate,
     initialisation and feature width are), but it is what the committed pass ran and what the measured rate
-    is priced at.
+    is priced at. The fit costs `~2,714` s on this host, more than one job's declared ceiling, so it is
+    sharded: `upto` stops after that step and writes the net and Adam state, and the next job resumes from
+    it. The schedule, the order of the data and the objective are unchanged, so the resumed fit is the same
+    fit.
     """
     import torch
 
@@ -212,8 +218,16 @@ def fit_read(rich, labels, micro_batch=262144):
     optimizer = torch.optim.Adam(net.parameters(), lr=channel.MLP_LR)
     loss = torch.nn.BCEWithLogitsLoss()
     net.train()
+    first = 1
+    if checkpoint is not None and Path(checkpoint).exists():
+        stored = torch.load(checkpoint, weights_only=False)
+        net.load_state_dict(stored["net"])
+        optimizer.load_state_dict(stored["opt"])
+        first = int(stored["step"]) + 1
+        say(f"fit resumed at step {first} from {Path(checkpoint).name}")
     started = time.monotonic()
-    for step in range(1, channel.MLP_STEPS + 1):
+    last = channel.MLP_STEPS if upto is None else min(int(upto), channel.MLP_STEPS)
+    for step in range(first, last + 1):
         optimizer.zero_grad()
         for start in range(0, count, micro_batch):
             stop = min(start + micro_batch, count)
@@ -221,11 +235,16 @@ def fit_read(rich, labels, micro_batch=262144):
             (value * ((stop - start) / count)).backward()
         optimizer.step()
         if step % 250 == 0:
-            rate = (time.monotonic() - started) / step
+            rate = (time.monotonic() - started) / (step - first + 1)
             say(f"fit step {step}/{channel.MLP_STEPS} at {rate:.6f} s/step, "
-                f"{rate * channel.MLP_STEPS:.1f} s projected for the fit")
+                f"{rate * (last - first + 1):.1f} s for this shard")
     net.eval()
-    return {"mean": mean, "scale": scale,
+    if last < channel.MLP_STEPS:
+        Path(checkpoint).parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"step": last, "net": net.state_dict(), "opt": optimizer.state_dict()}, checkpoint)
+        say(f"fit checkpoint at step {last} written to {Path(checkpoint).name}")
+        return {"partial": True, "step": last, "seconds": round(time.monotonic() - started, 3)}
+    return {"mean": mean, "scale": scale, "partial": False, "seconds": round(time.monotonic() - started, 3),
             "state": {name: tensor.detach().clone() for name, tensor in net.state_dict().items()}}
 
 
@@ -304,11 +323,7 @@ def complete_state():
     }
 
 
-def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_cells, declared_ceiling):
-    import torch
-    base.single_thread(torch)
-    started = time.monotonic()
-
+def prepare_fit(fit_groups, census_groups, expect_boards, expect_cells):
     training = list(read._split_groups("training"))
     development = list(read._split_groups("development"))
     groups = training[:fit_groups]
@@ -317,12 +332,62 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
     fit_rich, fit_labels, cache_info = harness.enlarged_fit(
         CACHE / f"fit-{fit_groups}.npz", groups, expect_boards, expect_cells, strict=True)
     fit_boards = int(len(fit_rich) // channel.CELLS)
-    say(f"fit population ready: {fit_boards} boards, {len(fit_rich)} cells "
-        f"at {time.monotonic() - started:.1f} s ({cache_info['stored_dtype']} cache)")
     separation = {"fit_groups": len(groups), "last_fit_group": int(max(groups)),
                   "census_groups": census_groups, "first_census_group": int(min(development)),
                   "disjoint": bool(max(groups) < min(development)),
                   "fit_boards": fit_boards, "cells": int(len(fit_rich))}
+    return fit_rich, fit_labels, cache_info, fit_boards, separation
+
+
+def fit_phase(fit_groups, census_groups, expect_boards, expect_cells, upto):
+    """One fit shard: run to `upto` and checkpoint, or finish and write the model."""
+    import torch
+    base.single_thread(torch)
+    started = time.monotonic()
+    fit_rich, fit_labels, cache_info, fit_boards, separation = prepare_fit(
+        fit_groups, census_groups, expect_boards, expect_cells)
+    say(f"fit population ready: {fit_boards} boards, {len(fit_rich)} cells "
+        f"at {time.monotonic() - started:.1f} s ({cache_info['stored_dtype']} cache)")
+    model = fit_read(fit_rich, fit_labels, upto=upto)
+    note = {"instrument": "exp111-admission", "card": CARD, "phase": "fit", "upto": upto,
+            "steps": channel.MLP_STEPS, "micro_batch": 262144, "fit_groups": fit_groups,
+            "boards": fit_boards, "cells": int(expect_cells), "separation": separation,
+            "cache": cache_info, "cache_note": "the float32 expanded-fit cache EXP-104 committed",
+            "shards": [], "complete": False}
+    if FIT_NOTE.exists():
+        previous = json.loads(FIT_NOTE.read_text(encoding="utf-8"))
+        note["shards"] = list(previous.get("shards", []))
+    note["shards"].append({"upto": upto, "step_reached": model.get("step", channel.MLP_STEPS),
+                           "seconds": model["seconds"], "partial": bool(model["partial"])})
+    if not model["partial"]:
+        np.savez(MODEL, mean=model["mean"], scale=model["scale"],
+                 **{f"state/{name}": tensor.numpy() for name, tensor in model["state"].items()})
+        note["complete"] = True
+        note["fit_seconds"] = round(sum(shard["seconds"] for shard in note["shards"]), 3)
+        say(f"read fitted on {fit_boards} boards in {note['fit_seconds']} s across "
+            f"{len(note['shards'])} shards")
+        say(f"model {MODEL.relative_to(ROOT).as_posix()}")
+    FIT_NOTE.parent.mkdir(parents=True, exist_ok=True)
+    FIT_NOTE.write_text(json.dumps(note, indent=2) + "\n", encoding="utf-8")
+    say(f"fit note {FIT_NOTE.relative_to(ROOT).as_posix()}")
+
+
+def score_phase(card_commit, output, census_groups, expect_boards, expect_cells, declared_ceiling):
+    import torch
+    base.single_thread(torch)
+    started = time.monotonic()
+    if not FIT_NOTE.exists():
+        raise SystemExit("no fit note: the fit has not run, so there is nothing to score")
+    note = json.loads(FIT_NOTE.read_text(encoding="utf-8"))
+    if not note.get("complete"):
+        raise SystemExit("the fit has not reached its last step; nothing is scored")
+    with np.load(MODEL, allow_pickle=False) as stored:
+        model = {"mean": stored["mean"], "scale": stored["scale"],
+                 "state": {name[len("state/"):]: torch.tensor(stored[name])
+                           for name in stored.files if name.startswith("state/")}}
+    fit_boards = int(note["boards"])
+    separation = note["separation"]
+    cache_info = note["cache"]
 
     census_boards = census("development", census_groups)
     census_seconds = round(time.monotonic() - started, 3)
@@ -330,7 +395,7 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
     frozen = harness.frozen_read_control(census_boards, evaluate)
     if not frozen["passed"]:
         refusal = {"instrument": "exp111-admission", "card": CARD, "card_commit": card_commit,
-                   "declared": {"fit_groups": fit_groups, "expected_boards": expect_boards,
+                   "declared": {"fit_groups": note["fit_groups"], "expected_boards": expect_boards,
                                 "expected_cells": expect_cells, "declared_ceiling": declared_ceiling},
                    "separation": separation, "frozen_read_control": frozen,
                    "decision": {"verdict": "exp111-control-refused"},
@@ -340,12 +405,6 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
         Path(output).write_text(json.dumps(refusal, indent=2) + "\n", encoding="utf-8")
         say("REFUSED: the frozen-read control did not reproduce; no number reported")
         return
-
-    fit_started = time.monotonic()
-    model = fit_read(fit_rich, fit_labels)
-    fit_seconds = round(time.monotonic() - fit_started, 3)
-    del fit_rich, fit_labels
-    say(f"read fitted on {fit_boards} boards in {fit_seconds} s")
 
     emitter = harness.emitter_agreement()
     say(f"emitter agreement: {emitter['pairs']} pairs, max |abs difference| {emitter['max_abs_difference']:.3e}")
@@ -378,7 +437,7 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
         "replaces": "read103b-unadmitted (EXP-103b's fit population, unlicensed control)",
         "supersedes_question": "EXP-104's enlargement, re-scored here with a clustered interval",
         "seed": channel.SEED, "space": read.SPACE,
-        "declared": {"fit_groups": fit_groups, "views": list(VIEWS), "fit_boards": expect_boards,
+        "declared": {"fit_groups": note["fit_groups"], "views": list(VIEWS), "fit_boards": expect_boards,
                      "fit_cells": expect_cells, "census_groups": census_groups,
                      "requirement": REQUIREMENT,
                      "committed_decode": COMMITTED_DECODE,
@@ -399,13 +458,15 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
         "separation": separation,
         "emitter_agreement": emitter,
         "frozen_read_control": frozen,
-        "read": {"fit_seconds": fit_seconds, "micro_batch": 262144, "census_seconds": census_seconds,
+        "read": {"fit_seconds": note["fit_seconds"], "shards": note["shards"],
+                 "micro_batch": note["micro_batch"], "census_seconds": census_seconds,
                  "census_note": "rendered once; features, labels and the replay decode are cached per board on "
                                  "disk and both the control and the treatment score from that cache",
                  "fit_note": "same full-batch Adam objective, seed, 2,000 steps and learning rate as the "
-                              "committed channel, accumulated over 65,536-row micro-batches instead of "
-                              "262,144 so the job fits the host's commit guard",
-                 "features": str((CACHE / f"fit-{fit_groups}.npz").relative_to(ROOT)).replace("\\", "/"),
+                              "committed channel, accumulated in exp104's own 262,144-row chunks, and run in "
+                              "shards that checkpoint the net and Adam state because the whole fit costs "
+                              "more than one job's declared ceiling on this host",
+                 "features": str((CACHE / f"fit-{note['fit_groups']}.npz").relative_to(ROOT)).replace("\\", "/"),
                  "cache": cache_info},
         "census": census_summary,
         "split": split,
@@ -458,6 +519,9 @@ def main():
     parser.add_argument("--expect-boards", type=int, default=0)
     parser.add_argument("--expect-cells", type=int, default=0)
     parser.add_argument("--declared-ceiling", type=int, default=2800)
+    parser.add_argument("--phase", choices=("fit", "score"), default="score")
+    parser.add_argument("--upto", type=int, default=0,
+                        help="fit shard: stop after this step and checkpoint (0 = run to the last step)")
     parser.add_argument("--build-only", action="store_true")
     args = parser.parse_args()
     require_bounded_job()
@@ -466,8 +530,12 @@ def main():
         return
     if args.expect_boards <= 0 or args.expect_cells <= 0:
         raise SystemExit("the population must be declared with --expect-boards/--expect-cells")
-    run(args.card_commit, args.output, args.fit_groups, args.census_groups,
-        args.expect_boards, args.expect_cells, args.declared_ceiling)
+    if args.phase == "fit":
+        fit_phase(args.fit_groups, args.census_groups, args.expect_boards, args.expect_cells,
+                  args.upto or channel.MLP_STEPS)
+        return
+    score_phase(args.card_commit, args.output, args.census_groups, args.expect_boards,
+                args.expect_cells, args.declared_ceiling)
 
 
 if __name__ == "__main__":
