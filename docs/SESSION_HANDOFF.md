@@ -90,6 +90,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **enlarged fit with the exact decode, read103b-unadmitted** | `398`/`444` at error `0.000968` against the committed decode's `0.003502` (`+83`); fit `1,535` boards vs `192` | `docs/EXP103_ENLARGED_FIT.md` |
 | **census accounting** | `446` rows = `444` representable + `2` unsupported truths, one of them granted-exact: control `34`/`444` stage, **`300`/`444` granted** (`34`/`446`, `301`/`446`); per client rows `146`/`150`/`150`, representable `145`/`149`/`150` | `docs/EXP108B_POPULATION.md` |
 | **full covariate set, closed** | `covariate-trades`: `G5` (26 covariates incl. grid-line spread and R/G/B/luma/saturation/hue) `0`/`8`/`8` exact of `444` against stage `0`/`10`/`24`, so dark `10 -> 8` and light `24 -> 8`; `hue_sin` separates the mobile pair by `20.778` pooled sd yet they want opposite axes, and `G5` fits its 30 boards at `0.633` training accuracy | `docs/EXP110_COVARIATES.md` |
+| **per-client rule, oracle** | `P` `2`/`15`/`43` is chosen on the `444` scored rows - `+2`/`+5`/`+19` over identity and `1`/`5`/`10` over the second-best pair - and the three scored clients are the whole development pool, so the rule cannot be fitted for the clients it scores | `docs/DIRECTION.md` addendum 59 |
 | **selection from geometry, closed** | `selection-trades`: `G` `0`/`2`/`3` exact of `444` against stage `0`/`10`/`24`, so dark `10 -> 2` and light `24 -> 3`; `S` replicates EXP-108b (`2`/`2`/`44`, decoded `6`/`6`/`77`); label-chosen `P` holds `2`/`15`/`43`. Governing pass `EXP-109b` at `b4d2da2` (`1,793.017` s, `2,884,296,704` B, clean), which reproduces the first pass on all `446` rows | `docs/EXP109_SELECTION.md` |
 | **basis-spanning family, refused** | `basis-inert`: reach `2` of `145` at `36` placements; selector `2` of `145` but **`mobile_dark_v4` `10 -> 2`**, so the no-regression clause refuses; `mobile_light_v4` `24 -> 43` under `both-axes` at the stage origin | `docs/EXP108_BASIS_SPAN.md` |
 | **exactness radius** | `106`/`76`/`5`/`0`/`0` exact at `0`/`0.03`/`0.06`/`0.12`/`0.25` cells (tail client); `150`/`144`/`28`/`0`/`0` on `mobile_light_v4` | same |
@@ -195,6 +196,7 @@ programme.
   population, and do not widen the band: above half a cell it samples a neighbour's cell under this cell's label.
   The refusal is scoped to the committed `192`-board read; a card at the enlarged `6,138`-board read would be new
   work with `4x` the feature cost, and its cause would still not be the read.
+- **A per-client product claim: addendum fifty-nine.** The only arm that holds every client (`P`, `2`/`15`/`43`) picks its pitch pair on the same `444` scored rows it is counted against, and the three scored clients are the whole development pool, which shares no spec and no board block with training, so identity at inference would still leave the rule without a labelled source. It is an oracle, not a transferable gain; `tests/test_client_route.py` recomputes the table from the committed report.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 

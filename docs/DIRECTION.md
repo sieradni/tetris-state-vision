@@ -2265,3 +2265,58 @@ Binding consequences:
 5. **Nothing else moves.** Reach `2`/`32`/`75`, the falloff `106`/`76`/`5`/`0`/`0`, the `2`-of-`145` tail, the
    granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x` wall, the frame admission's
    nulls, the `166` captures, and EXP-107's, EXP-108's and EXP-109's verdicts. No product claim.
+The pass's record is [EXP110_COVARIATES.md](EXP110_COVARIATES.md).
+## Addendum fifty-nine - the per-client gains are chosen on the boards they are scored on (2026-11-30)
+
+EXP-110b left exactly one route open: a per-client product claim that would keep `2`/`15`/`43`, and it had to
+declare how the client is known at inference (addendum fifty-five, clause 3). The declaration is not the whole of
+it. **Even with the client known, the per-client rule has no source**: the corpus never draws a labelled board of
+a scored client, and the only arm that holds every client chooses its rule on the boards it is scored on.
+
+1. **The scored clients have no labelled training board.** `clients_v4` keeps the pools disjoint by construction
+   and raises on any overlap: the development pool is exactly `mobile_dark_v4`, `mobile_light_v4` and
+   `console_tv_v4` against fourteen training specs, and `holdout_v4` draws development from board block
+   `6912`-`8640`, disjoint from training's `0`-`6912`. A per-client constant for a scored client therefore cannot
+   be fitted on that client's labelled boards - none exist in the corpus - and the product has no labels at
+   inference either.
+2. **`P` chooses on the scored rows.** The instrument (`scripts/exp110_covariates.py`, lines `469`-`480`) groups
+   the `444` scored census rows by client and takes the `max` over the four pitch pairs at the stage origin. Its
+   `2`/`15`/`43` is selection-on-test: the pair is chosen by the same labels the count is reported against.
+3. **The table, recomputed from the committed report** [exp110b-covariates-r1.json](exp110b-covariates-r1.json)
+   (`sha256 9560a173e2ed49388e79f2462ea22c22149143a9c54ed3e6d4402632bce93dff`, `card_commit db27a1d`, `444`
+   scored rows, four pitch pairs at the stage's own origin):
+
+| client | boards | identity | both-axes | u-only | v-only | `P` | second | exact under both | only `P` |
+|---|---|---|---|---|---|---|---|---|---|
+| `console_tv_v4` | `145` | `0` | `2` | `1` | `1` | both-axes `2` | u-only `1` | `1` | `1` |
+| `mobile_dark_v4` | `149` | `10` | `7` | `6` | `15` | v-only `15` | identity `10` | `5` | `10` |
+| `mobile_light_v4` | `150` | `24` | `43` | `33` | `26` | both-axes `43` | u-only `33` | `15` | `28` |
+
+   The identity column is the committed stage (`0`/`10`/`24`), so the table carries its own control on the same
+   rows. `P` buys `+2`/`+5`/`+19` over identity, and best against second is `1`/`5`/`10` boards - less than the
+   family's reach (`2`/`32`/`75`) and not robust: `mobile_dark_v4` under `both-axes` reads `7`, below identity's
+   `10`, so one client misidentified as its neighbour loses three boards. That is the no-regression clause
+   failing on the branch the selector exists to avoid.
+4. **Every signal that could choose the pair without labels is already refused.** The reader's confidence
+   (EXP-097 to EXP-099), the predicted row as content (EXP-100) and the predicted row against the observed
+   pixels at the candidate's own cells (EXP-101) - the one pixel-side signal the record has - are all measured
+   and closed; EXP-039 refused per-board self-consistency; EXP-110 closed the per-record covariate families.
+   Nothing the record retains can pick the pair from the raster.
+
+Binding consequences:
+
+1. **The per-client route is closed as an implementable route, not merely as an undeclared one.** Identity would
+   be necessary and still insufficient: the rule needs a *labelled* sample of the scored client, which the corpus
+   never draws and the product cannot supply.
+2. **`2`/`15`/`43` is an oracle and is never quoted as a product or capability number.** Light's `+19` is a
+   selection effect on the scored population, not a transferable gain.
+3. **A future card may reopen it only with a declared, measured source of per-client labels on the client it
+   scores** - an owner-authorised calibration set, say - and must state that source, its availability at
+   inference and its cost before it runs, as addendum fifty-five required of identity. Absent that, no
+   per-client arm is admitted.
+4. **What remains is the standing client-free read** at the committed stage (`34` of `444`), the granted column
+   as a capability bound (`300` of `444`, per client `106`/`44`/`150`) and the frame admission's per-client
+   coverage boundary. No product claim.
+5. **Nothing else moves.** EXP-110b's verdict and its separability table, the family's reach `2`/`32`/`75`, the
+   falloff `106`/`76`/`5`/`0`/`0`, the granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the
+   `26.417x` wall, the `166` captures, and EXP-107's, EXP-108's and EXP-109's verdicts are unchanged.

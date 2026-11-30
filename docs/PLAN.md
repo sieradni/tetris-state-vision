@@ -351,6 +351,11 @@ Two honest limits of that number, stated so it is not over-read:
   pre-registered coverage card. The granted frame is an instrument by its own definition (EXP-069) and a
   learned canonicalizer is refused (EXP-001b); reads at the granted frame are capability claims and are
   never reported as product numbers.
+- A per-client product claim built on the label-chosen pitch pair. `P` (`2`/`15`/`43`) is chosen on the
+  `444` scored rows - `+2`/`+5`/`+19` over the identity pair and `1`/`5`/`10` over the second-best - and the
+  three scored clients are the whole development pool, which shares no spec and no board block with
+  training, so identity at inference would still leave the rule without a labelled source
+  ([addendum fifty-nine](DIRECTION.md); `tests/test_client_route.py` recomputes the table).
 
 ## 5. How progress is counted
 

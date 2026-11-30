@@ -7824,3 +7824,30 @@ gradient energy) - `26` covariates, all record-observable. Card `EXP-110b` at `d
 - **Next.** Only a per-client product claim can keep `2`/`15`/`43`, and it must declare how the client is known at
   inference. The family's binding term remains resolution, as EXP-108b localised it at the `0.03`-cell rung. No
   further selector over record-observable per-frame covariates is admitted.
+**Checkpoint 2026-11-30 (seventh) - the per-client gains are chosen on the boards they are scored on.**
+
+EXP-110b left one route open - a per-client product claim keeping `2`/`15`/`43`, which would have had to declare how
+the client is known at inference. Addendum fifty-nine closes it, by arithmetic on the committed report rather than a
+new run; `tests/test_client_route.py` is its contract.
+
+- **No scored client has a labelled training board.** `clients_v4` raises on pool overlap: development is exactly
+  `mobile_dark_v4`, `mobile_light_v4` and `console_tv_v4` against fourteen training specs, and `holdout_v4` draws
+  development from board block `6912`-`8640` against training's `0`-`6912`. A per-client rule for a scored client
+  therefore has no labelled board to be fitted on, and the product has no labels at inference either.
+- **`P` chooses on the rows it is scored on** (`scripts/exp110_covariates.py`, lines `469`-`480`): the pitch pair is
+  the `max` over the four pairs at the stage origin, computed per client on the `444` scored census rows. Its
+  `2`/`15`/`43` is selection-on-test.
+- **The table** (`docs/exp110b-covariates-r1.json`, `sha256 9560a173e2ed49388e79f2462ea22c22149143a9c54ed3e6d4402632bce93dff`,
+  `card_commit db27a1d`), exact boards per client at the stage origin for identity/both-axes/u-only/v-only:
+  console `0`/`2`/`1`/`1`, dark `10`/`7`/`6`/`15`, light `24`/`43`/`33`/`26`. The identity column is the committed
+  stage, so the table controls itself. `P` buys `+2`/`+5`/`+19` over identity and `1`/`5`/`10` over the second-best
+  pair; `mobile_dark_v4` under the wrong mobile pair reads `7`, below its `10`.
+- **No label-free chooser is left.** Confidence (EXP-097 to EXP-099), content (EXP-100) and the pixel-side
+  agreement at the candidate's own cells (EXP-101) are measured and closed; EXP-039 closed self-consistency and
+  EXP-110 closed the covariate families.
+- **Not changed.** EXP-110b's verdict and separability table, reach `2`/`32`/`75`, the falloff
+  `106`/`76`/`5`/`0`/`0`, the granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x` wall
+  and the `166` captures. No product claim.
+- **Next.** The standing client-free read, the granted column as the capability bound, and the frame admission's
+  per-client coverage boundary. A per-client arm needs a declared, measured source of per-client labels on the
+  client it scores; absent that, none is admitted.
