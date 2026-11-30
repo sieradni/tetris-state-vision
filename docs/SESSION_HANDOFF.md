@@ -39,7 +39,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-099's, EXP-100's and EXP-101's instruments landed after it. The live gate is
   the full suite at `1f04d3d`, **`3,330` tests `OK`** (`390.067` s test clock, `394.807` s job,
-  `959,426,560` B peak), `git_dirty: false`, receipt `runs/exp109b-suite-r3-job.json` -
+  `959,426,560` B peak), `git_dirty: false`, receipt `runs/exp110b-suite-r1-job.json` -
   `runs/exp108b-suite-r1-job.json` (`3,311` at `8fe3b7c`, green) and `runs/exp109b-suite-r1-job.json`
   (`3,330` at `7a0e91e` and `40b8868`, `failed` on the gate check because `scripts/exp109_selection.py` landed after the receipt
   it cited) are superseded history: an instrument landed after each.
@@ -89,6 +89,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 | **exact support decode on the reachable census, read-partial** | `315`/`444` at error `0.003502` against the thresholded read's `0.003851` (`+15`); `15` recovered, `0` broken; ceiling `444` of `446` | `docs/EXP102_SUPPORT_DECODE.md` |
 | **enlarged fit with the exact decode, read103b-unadmitted** | `398`/`444` at error `0.000968` against the committed decode's `0.003502` (`+83`); fit `1,535` boards vs `192` | `docs/EXP103_ENLARGED_FIT.md` |
 | **census accounting** | `446` rows = `444` representable + `2` unsupported truths, one of them granted-exact: control `34`/`444` stage, **`300`/`444` granted** (`34`/`446`, `301`/`446`); per client rows `146`/`150`/`150`, representable `145`/`149`/`150` | `docs/EXP108B_POPULATION.md` |
+| **full covariate set, closed** | `covariate-trades`: `G5` (26 covariates incl. grid-line spread and R/G/B/luma/saturation/hue) `0`/`8`/`8` exact of `444` against stage `0`/`10`/`24`, so dark `10 -> 8` and light `24 -> 8`; `hue_sin` separates the mobile pair by `20.778` pooled sd yet they want opposite axes, and `G5` fits its 30 boards at `0.633` training accuracy | `docs/EXP110_COVARIATES.md` |
 | **selection from geometry, closed** | `selection-trades`: `G` `0`/`2`/`3` exact of `444` against stage `0`/`10`/`24`, so dark `10 -> 2` and light `24 -> 3`; `S` replicates EXP-108b (`2`/`2`/`44`, decoded `6`/`6`/`77`); label-chosen `P` holds `2`/`15`/`43`. Governing pass `EXP-109b` at `b4d2da2` (`1,793.017` s, `2,884,296,704` B, clean), which reproduces the first pass on all `446` rows | `docs/EXP109_SELECTION.md` |
 | **basis-spanning family, refused** | `basis-inert`: reach `2` of `145` at `36` placements; selector `2` of `145` but **`mobile_dark_v4` `10 -> 2`**, so the no-regression clause refuses; `mobile_light_v4` `24 -> 43` under `both-axes` at the stage origin | `docs/EXP108_BASIS_SPAN.md` |
 | **exactness radius** | `106`/`76`/`5`/`0`/`0` exact at `0`/`0.03`/`0.06`/`0.12`/`0.25` cells (tail client); `150`/`144`/`28`/`0`/`0` on `mobile_light_v4` | same |

@@ -2231,3 +2231,37 @@ Binding consequences:
 is not edited after its run, so the design was re-issued unchanged and re-run: `runs/exp109b-job-r1.json` (`passed`,
 `1,793.017` s, `2,884,296,704` B, clean at `b4d2da2`) reproduces the first pass on all `446` board rows, and its
 card is the governing one (V-326).
+## Addendum fifty-eight - the covariate set separates the clients, and separability is not a rule (2026-11-30)
+
+EXP-109b closed client-free selection on eleven geometry covariates and named keypoint spread and the record's
+colour as untested. EXP-110/EXP-110b tested them: `26` covariates, every one computed from the raster and the stage
+lattice. The verdict is **`covariate-trades`** - `0`/`8`/`8` exact against the committed `0`/`10`/`24`, with
+`mobile_dark_v4` `10 -> 8` and `mobile_light_v4` `24 -> 8` - and the reason is sharper than last time.
+
+- **The information is there.** `hue_sin` separates the two mobile clients by `20.778` pooled standard deviations
+  (`0.1570 +- 0.0305` against `-0.4912 +- 0.0319`); `hue_cos` `4.830`, `blue` `2.493`, `saturation` `1.644`. No
+  geometry covariate comes close (the largest is `0.865`).
+- **The rule is not.** The same two clients want **opposite** pitch pairs (`v-only` `15` for dark, `both-axes` `43`
+  for light). A selector fitted on `30` boards from clients that are not these three learns their boards better
+  (`0.633` training accuracy against `0.500` for geometry) and still displaces `121` of light's `150` boards to
+  radius `0.6`, where identity holds `24` of them.
+- **So the closure is about supervision, not observability.** A per-client rule requires per-client labels; with
+  no client at inference, the labels are unavailable by construction. That is what "a per-client product claim"
+  would have to declare, and it is now the only route that keeps `2`/`15`/`43`.
+
+Binding consequences:
+
+1. **The selection route is closed across the mission's enumerated covariate families**, not merely across geometry:
+   image size and aspect; cell pitch and anisotropy; board extent, position and cell area; grid-line peak spread;
+   mean R/G/B, luma, saturation, hue and gradient energy. No further selector over record-observable per-frame
+   covariates is admitted without a new information source.
+2. **Separation must be printed, not asserted.** A pass whose verdict rests on which covariate separates which
+   client pair must carry the table from its own instrument, and its admission refuses a table that is empty or
+   degenerate (V-328).
+3. **Training accuracy is part of the evidence.** "It cannot express the mapping" and "the mapping does not
+   transfer" are different findings; a selector report states the fit's own accuracy beside its held-out count.
+4. **Two provenance rules tightened.** A receipt's card citation must be read from git, never typed (V-329); and a
+   table of zeros is a defect, not a result.
+5. **Nothing else moves.** Reach `2`/`32`/`75`, the falloff `106`/`76`/`5`/`0`/`0`, the `2`-of-`145` tail, the
+   granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x` wall, the frame admission's
+   nulls, the `166` captures, and EXP-107's, EXP-108's and EXP-109's verdicts. No product claim.

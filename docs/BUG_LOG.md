@@ -6876,3 +6876,43 @@ window, or a guard-side readiness signal), per the AGENTS.md three-defect rule.
 **Guard:** none yet, by design; the detection is the suite itself.
 **Named green run:** `runs/exp109b-suite-r3-job.json` (`passed`, `3,330` tests `OK` in `390.067` s at `1f04d3d`,
 `dirty: false`, peak `959,426,560` B).
+### V-328 - a separability table printed zeros because it grouped boards instead of clients
+
+**Found:** 2026-11-30, reading EXP-110's report (`runs/exp110/report-r1.json`): every covariate's mobile gap was
+`0.0`, and all `26` were ordered exactly as declared, which no real table does.
+**Symptom:** the table that the card names as the pass's *reason* carried no information. The mechanism arms were
+unaffected (`G5` `0`/`8`/`8`, `S` `2`/`2`/`44`, `G4` `0`/`2`/`3`, control `34`/`444` and `300`/`444`).
+**Root cause:** the mobile client list was filtered from the **per-board label list** (`290` mobile entries) instead
+of the distinct client set, so `len(mobile) == 2` was never true and the gap branch never ran; every gap took the
+`else: gap = 0.0` path. Recomputed offline from the committed rows, the true gaps are `hue_sin` `20.778`, `hue_cos`
+`4.830`, `blue` `2.493`, `saturation` `1.644`.
+**Why it mattered:** the pass's verdict is `covariate-trades` either way, but its stated *reason* - which covariate
+family separates the clients - was missing, and a zero table is exactly the kind of figure that gets read as
+"nothing separates them", the opposite of the truth. The distinction is the whole content of this chunk.
+**Fix:** the table groups `sorted(set(clients))`; the admission now refuses (`covariate-refusal`) unless at least
+one mobile gap is non-zero, and the log prints `separability table: computed` beside the verdict. The pass was
+re-issued as `EXP-110b` at `db27a1d` rather than repaired in place, and `EXP-110`'s card is retained.
+**Where it is stated:** `docs/EXP110_COVARIATES.md`, `docs/EXPERIMENT_CARDS.md` (`EXP-110b`'s re-issue clause).
+**Guard:** `tests/test_exp110_card.py` - `test_the_gap_is_computed_over_the_distinct_clients` (60 label entries,
+three clients, non-zero gap), `test_an_identical_pair_has_no_gap`, and
+`test_the_admission_refuses_a_broken_table`.
+**Named green run:** `runs/exp110b-job-r2.json` (`passed`, exit `0`, `2,393.641` s at `db27a1d`, `git_dirty: false`,
+peak `3,147,169,792` B) - table printed, largest mobile gap `hue_sin` `20.778`.
+
+### V-329 - a run was launched citing a card commit that did not exist
+
+**Found:** 2026-11-30, immediately after launch, by comparing the receipt's `--card-commit` with `git rev-parse HEAD`.
+**Symptom:** the first `EXP-110b` launch carried `--card-commit=8f3a0b1`, a hash typed from expectation; the real
+card commit is `db27a1d`. The run itself was healthy, and its numbers would have been valid, but the receipt would
+have anchored the pass to a commit that does not exist - the provenance defect V-252 and V-275 exist to catch.
+**Root cause:** the hash was composed in the command line instead of being read from `git rev-parse HEAD` in the same
+shell, so nothing checked it before the job was armed.
+**Why it mattered:** a receipt is the only evidence a pass ran where it claims; a card citation that cannot be
+resolved is worse than an absent one because it looks complete.
+**Fix:** the mis-cited launch was stopped within a minute, its partial receipt deleted rather than left to be
+mistaken for a result, and the pass relaunched at `db27a1d` with the hash read from git. Nothing from the stopped
+attempt is used anywhere: `runs/exp110b-job-r2.json` is the only receipt for this pass.
+**Where it is stated:** this entry; `docs/EXP110_COVARIATES.md` names only the correct receipt.
+**Guard:** none in code - the runner cannot know a commit exists and is the card's. The check is `git cat-file -e`
+on the cited hash before launch, and it is now part of how I write the command: `card=$(git rev-parse HEAD)`.
+**Named green run:** `runs/exp110b-job-r2.json` (`passed`, `git_head: db27a1d...`, `git_dirty: false`).

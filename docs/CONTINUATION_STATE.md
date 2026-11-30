@@ -7599,7 +7599,7 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp109b-suite-r3-job.json` - the suite re-issued at the head that carries EXP-109b, the
+**Gate receipt:** `runs/exp110b-suite-r1-job.json` - the suite re-issued at the head that carries EXP-109b, the
 selection record and this checkpoint. It is re-issued rather than repointed because `scripts/exp109_selection.py`
 landed after `runs/exp108b-suite-r1-job.json` ran at `7a0e91e`, and a gate receipt is invalidated by a code change:
 that receipt reports `failed` on exactly this check, which is history now and is retained; the earlier receipts
@@ -7791,3 +7791,36 @@ committed as [exp109-selection-r1.json](exp109-selection-r1.json); record [EXP10
 is not edited after its run, so the design was re-issued unchanged and re-run: `runs/exp109b-job-r1.json` (`passed`,
 `1,793.017` s, `2,884,296,704` B, clean at `b4d2da2`) reproduces the first pass on all `446` board rows, and its
 card is the governing one (V-326).
+**Checkpoint 2026-11-30 (sixth) - the covariate set separates the clients and the rule still does not transfer.**
+
+EXP-110b finished the selection chunk: EXP-109b's eleven geometry covariates plus **keypoint spread** (the raster's
+grid-line peaks against the stage's own lattice) and the record's **colour and skin** (R/G/B, luma, saturation, hue,
+gradient energy) - `26` covariates, all record-observable. Card `EXP-110b` at `db27a1d`; instrument
+`scripts/exp110_covariates.py`; contract `tests/test_exp110_card.py`; receipt `runs/exp110b-job-r2.json`
+(`passed`, exit `0`, `2,393.641` s of a declared `3,300` s wall, peak `3,147,169,792` B under a declared
+`3,840` MiB, `git_dirty: false` at `db27a1d`); report `runs/exp110b/report-r1.json`, committed as
+[exp110b-covariates-r1.json](exp110b-covariates-r1.json); record [EXP110_COVARIATES.md](EXP110_COVARIATES.md).
+
+- **Verdict `covariate-trades`.** `G5` `0`/`8`/`8` exact (`16` of `444`) against the committed `0`/`10`/`24`:
+  `mobile_dark_v4` `10 -> 8`, `mobile_light_v4` `24 -> 8`; worse than the committed read's per-cell error on all
+  three clients (`0.232276`/`0.122081`/`0.155933` against `0.228310`/`0.066879`/`0.087600`).
+- **Control on both denominators, again:** `34`/`444` stage and `300`/`444` granted, `34`/`446` and `301`/`446`
+  over rows, rows `146`/`150`/`150`, representable `145`/`149`/`150`, granted `106`/`44`/`150`; arms `S`
+  (`2`/`2`/`44`) and `G4` (`0`/`2`/`3`) reproduced as the admission requires.
+- **The finding is the table, not the arm.** `hue_sin` separates the mobile pair by `20.778` pooled sd
+  (`0.1570 +- 0.0305` vs `-0.4912 +- 0.0319`), `hue_cos` `4.830`, `blue` `2.493`, `saturation` `1.644`; the whole
+  geometry family stays under `0.865`. The clients **are** separable - and they want opposite axes. `G5` fits its
+  `30` boards better than geometry did (`0.633` against `0.500` training accuracy) and still displaces `121` of
+  light's `150` boards to radius `0.6`. Separability is not a rule; the rule needs per-client labels, which is the
+  client identity inference does not have.
+- **Two defects of this pass, both recorded.** V-328: the separability table grouped `290` per-board labels instead
+  of three clients, so EXP-110's table printed zeros - the pass was re-issued as `EXP-110b` and its admission now
+  refuses a degenerate table. V-329: the first `EXP-110b` launch cited a card commit typed from expectation
+  (`8f3a0b1`); it was stopped inside a minute and its partial receipt deleted, and the pass relaunched at the real
+  head, read from git.
+- **Closed arithmetic re-checked.** EXP-109 stays withdrawn (V-326), `301/444` stays an erratum with `300/444` its
+  value on the census (V-324), and `6`/`6`/`77` remain the client-free selector's decoded counts with dark's
+  `10 -> 6` a loss (V-325) - re-measured here as arm `S`.
+- **Next.** Only a per-client product claim can keep `2`/`15`/`43`, and it must declare how the client is known at
+  inference. The family's binding term remains resolution, as EXP-108b localised it at the `0.03`-cell rung. No
+  further selector over record-observable per-frame covariates is admitted.
