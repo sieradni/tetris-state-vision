@@ -9082,3 +9082,96 @@ committed census.
   `read103b-unadmitted` status, the `26.417x` wall (EXP-075, scoped to the `240`/`1,024` weights), the frame
   admission's measured nulls (`0.756720` at `11.7667%`, abstention `coverage-null`), the `166` captures
   (`0/166`) and every threshold in the record. No product claim follows from a pass.
+## EXP-108 - the basis-spanning family: can a declared scale-and-shift recover the tail client?
+
+Status: **pre-registered before any EXP-108 receipt exists**, 2026-11-30, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It opens no new data, no corpus axis and no threshold: it changes the candidate
+*family* - scale as well as shift - and is scored on the committed census.
+
+- Question: EXP-107 refused single-axis **translation** of the stage's basis with reach `0` on
+  `console_tv_v4` and scoped that refusal to translation. Its cause probe measured what is left: rotation
+  exactly `0.0` degrees, a **pitch** error whose per-axis ratios are `0.983017` (`u`) and `0.993072` (`v`) at
+  the median, `1.8645%` / `52.00%` (`median` / `p95`), `27` of `146` boards already inside the `0.6%` band, and
+  `20` of `mobile_light_v4`'s `24` recovered boards in-band. Does a family that **scales the stage's basis and
+  shifts its origin in two dimensions** recover the tail client's boards, where translation alone could not?
+- Mechanism: `36` declared placements per board - four pitch pairs crossed with nine origins - read by the
+  frozen committed read and scored by the supervised selector of EXP-107, unchanged in form. Pitch pairs are
+  the **reciprocal of the measured pitch ratios**, not a widening: `(1.000, 1.000)` identity, `(1.017, 1.007)`
+  both axes, `(1.017, 1.000)` `u` alone, `(1.000, 1.007)` `v` alone. The two single-axis pairs exist so a gain
+  can be attributed to one axis rather than to "pitch" as a block. Origins are the stage's own and the eight
+  points at `0.6` cells (both axes and both diagonals), which is EXP-107's `2`-cell rung replaced by a rung the
+  measured near population actually occupies.
+- Information: the selector's declared source is the `36` placements' per-cell features - `36/13 = 2.77x` the
+  feature extraction of EXP-107 and `36x` that of a single-placement read - and the read's output is never an
+  input. No pixel, capture, label or corpus axis is added: the labels are the corpus's own, used on the training
+  split and to score, exactly as the control uses them.
+- Generalization: the fit population is the committed `64` training groups x `3` views (`192` boards); the
+  selector adds `10` further groups x `3` views (`30` boards), disjoint from the census; the census is the
+  committed `200` development groups x `3` views, whose three clients contribute no fit board.
+- Population: the census EXP-083/089/104/107 fix - `446` boards, `200` groups x `3` views, `444` representable
+  under the support invariant, `2` unsupported truths scored separately. Primary `console_tv_v4` (`145`),
+  no-regression controls `mobile_dark_v4` (`149`) and `mobile_light_v4` (`150`).
+- Arms and controls: **C** the committed read (`158` features, `channel.fit_mlp` unchanged, `2,000` full-batch
+  Adam steps, seed `20261026`) at the stage lattice; it must reproduce `34`/`446` stage, `301`/`446` granted and
+  per client `0`/`10`/`24` and `106`/`44`/`150`, else `basis-refusal` and no arm number is admissible.
+  **B** the family's oracle reach - no fit, no selection - the same read at all `36` placements, reported per
+  pitch pair and per radius; a bound, never a product. **S** the selector above. **F** the exactness falloff:
+  the read at the granted lattice displaced by `{0, 0.03, 0.06, 0.12, 0.25}` cells on both axes at once, which
+  measures the radius a discrete family must resolve.
+- Admission: numeric, checked before any arm is scored. `C` must reproduce the `5` figures above exactly; the
+  census must be `446` boards / `444` representable / `2` unsupported truths, with the same `2` replay failures
+  as the committed pass (both on the unsupported truths, `0` on the `444`); every board must carry exactly `36`
+  candidate blocks and `5` falloff flags; the selector population must be non-empty and the fit is the committed
+  `channel.fit_mlp` with no step, seed, width or feature moved.
+- Metric: exact boards and mean per-board per-cell error at the stage frame, per client, for `C`, `B` and `S`;
+  the whole `4 x 9` family tabulated per client so the best pitch pair at each radius is readable rather than
+  selected after the fact; and the falloff curve as the density bound. The exact support decode is run at the
+  selector's choice.
+- Kill: numeric and arithmetic from the tail client's **board count** (`145`, not its granted count - V-322).
+  The `95%` gate is `ceil(0.95 x 145) = 138` boards and the gap from the control's `0` is `138`.
+  **`basis-carries`** iff `S` reaches `0 + ceil(0.50 x 138)` = **`69`** tail boards **and** neither control
+  client loses a board (`mobile_dark_v4 >= 10`, `mobile_light_v4 >= 24`); **`basis-moves`** iff `S` reaches
+  `0 + ceil(0.10 x 138)` = **`14`** under the same no-regression condition; **`basis-trades`** iff it reaches
+  `14` while regressing a control client; **`basis-inert`** otherwise. A recovery on the tail client that
+  regresses either control client is a refusal, never a win.
+- Cheapest instrument: the `--smoke` pass, which exercises the `36`-placement cube, the falloff cube, the
+  selector's fit and choice, every candidate block and the control-refusal path on `2` fit groups, `1` selector
+  group and `1` census group.
+- Cost: `--memory-mib 3072 --wall-seconds 3900 --work-items 446`, one thread, CPU. Measured rate: EXP-107
+  rendered `13` placements x `444` boards in `191.7` s per `100` boards, i.e. `0.1475` s per board-placement.
+  This card's placements are `36 x 444` census (`15,984`), `36 x 30` selector (`1,080`), the falloff `5 x 444`
+  (`2,220`) and `5 x 30` (`150`): `19,434 x 0.1475` = `2,867` s, plus the read's fit (`87` s), the selector's
+  fit (`30` s), the stage at `0.22` s over `474` boards (`104` s) and the census render (`200` s): `3,288` s.
+  The declared `3,900` s wall is that estimate with an `18%` margin, not a target. **The family was sized by
+  this line**: `45` placements (`5 x 9`, adding a `1.05` rung) price at `3,530` s and `54` at `4,159` s, so
+  `36` is the largest family admitted inside the ceiling - the `1.00`-`1.06` range is covered to `1.017`, and
+  the `1.05`/`1.06` rungs are refused on cost and on cause, because they sit on the `52%` `p95` detection tail
+  that a candidate grid cannot represent anyway.
+- Disk: one report JSON under `2` MiB (`444` boards x `36` candidate flags and errors plus `5` falloff flags)
+  and its receipt. No weights retained; the selector's `645` parameters are reproducible from the seed, the
+  family and the population.
+- Learning-path: this moves condition 1 of [DIRECTION.md](DIRECTION.md) section 1 on the one client where the
+  residue lives, and it is the card EXP-107's scope named. It does not touch the read's granted quality, the
+  wall or the product claim. If it recovers boards the frame term becomes a selection a discrete family can
+  make; if it does not, the falloff curve says whether the exactness radius is finer than the admitted family
+  can resolve - a capacity bound on the family, not on the client.
+- Rejected directions, and why. **Frame estimation** (EXP-095 to EXP-101: pooled affine map, grid selector,
+  read-output ranking, predicted-row agreement, plausibility) - closed, not re-opened: this card estimates no
+  lattice, it scores a declared set. **Output-only ranking** (EXP-099 to EXP-101) - closed: the selector never
+  sees the read's output. **Board-level abstention** (`coverage-null`) - closed. **Translation-only families**
+  (EXP-107) - closed by measurement, reach `0` of `145`, and not re-run: every candidate here carries a scale.
+  **Sub-cell invariance training** (EXP-106) - refused at `2.8x` the granted error. **A wider invariance band** -
+  inadmissible above half a cell. **A per-client constant or a cross-board regression of the basis** (EXP-037,
+  EXP-038 and the standing rule) - refused; the pitch multipliers are fixed population medians, not fitted, and
+  the selector is a selection over placements, not a predictor of the error. **A continuous estimator** of the
+  lattice - that is EXP-095's closed family; the card is a discrete family on purpose. **A finer origin grid**
+  (`0.15` cells) - `11 x 11 x 4` = `484` placements, `21,400` s, refused on cost; the falloff instrument
+  measures whether density or the read is the binding term instead.
+- Expected outcome, written before the run: **`basis-inert`** - the pitch correction should lower the family's
+  mean error below the stage's (the median correction is the measured one) without making boards exact, because
+  the exactness radius measured by EXP-106 (`d_95 = 0.064` cells) is finer than the `0.6`-cell origin rung, and
+  the selector is predicted to choose the identity or the both-axes pair. A recovery of `14` or more tail
+  boards without a control regression is the informative positive.
+- What it does not touch: EXP-107's ladder, thresholds and verdict; the granted read (`396` of `444` at
+  `0.001025`, EXP-104); `read103b-unadmitted`; the `26.417x` wall (EXP-075, scoped to the `240`/`1,024`
+  weights); the frame admission's nulls; the `166` captures (`0/166`). No product claim follows from a pass.
