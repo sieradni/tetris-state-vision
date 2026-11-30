@@ -85,20 +85,23 @@ def census(split, limit, cache_path=CENSUS_CACHE):
     if cache_path.exists():
         with np.load(cache_path, allow_pickle=False) as stored:
             if str(stored["key"]) == key:
-                say(f"census restored from {cache_path.relative_to(ROOT).as_posix()}: "
-                    f"{int(stored['boards'])} boards")
-                return [{"client": str(stored["client"][index]),
-                         "case": str(stored["case"][index]),
-                         "group": int(stored["group"][index]),
-                         "view": int(stored["view"][index]),
-                         "stage_displacement": float(stored["stage_displacement"][index]),
-                         "truth_supported": bool(stored["truth_supported"][index]),
-                         "replay_exact": bool(stored["replay_exact"][index]),
-                         "known": stored["known"][index],
-                         "labels": stored["labels"][index],
-                         "features_stage": stored["features_stage"][index],
-                         "features_granted": stored["features_granted"][index]}
-                        for index in range(int(stored["boards"]))]
+                count = int(stored["boards"])
+                fields = {name: stored[name] for name in
+                          ("client", "case", "group", "view", "stage_displacement", "truth_supported",
+                           "replay_exact", "known", "labels", "features_stage", "features_granted")}
+                say(f"census restored from {cache_path.relative_to(ROOT).as_posix()}: {count} boards")
+                return [{"client": str(fields["client"][index]),
+                         "case": str(fields["case"][index]),
+                         "group": int(fields["group"][index]),
+                         "view": int(fields["view"][index]),
+                         "stage_displacement": float(fields["stage_displacement"][index]),
+                         "truth_supported": bool(fields["truth_supported"][index]),
+                         "replay_exact": bool(fields["replay_exact"][index]),
+                         "known": fields["known"][index],
+                         "labels": fields["labels"][index],
+                         "features_stage": fields["features_stage"][index],
+                         "features_granted": fields["features_granted"][index]}
+                        for index in range(count)]
 
     chosen = list(read._split_groups(split))
     chosen = chosen[:limit] if split != "training" else chosen[-limit:]
