@@ -119,6 +119,15 @@ class BandTests(unittest.TestCase):
         parameters = list(inspect.signature(trial.band_lattice).parameters)
         self.assertEqual(parameters, ["lattice", "du", "dv", "pitch"])
 
+    def test_every_draw_carries_the_same_cell_labels(self):
+        # The band stacks one row per draw per cell; tiling must keep each draw's labels identical,
+        # so a misregistered observation never becomes a differently labelled cell.
+        board = np.arange(200) % 2 == 0
+        stacked = np.tile(board, len(trial.DRAWS))
+        self.assertEqual(len(stacked), 200 * len(trial.DRAWS))
+        for draw in range(len(trial.DRAWS)):
+            np.testing.assert_array_equal(stacked[draw * 200:(draw + 1) * 200], board)
+
     def test_an_origin_draw_moves_the_basis_and_a_pitch_draw_moves_the_pitch(self):
         lattice = self.lattice()
         moved = trial.band_lattice(lattice, 0.35, -0.35, 0.0)

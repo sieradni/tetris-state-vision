@@ -67,6 +67,9 @@ FRAMES = (("stage", 0.0, 0.0), ("stage+0.25u", 0.25, 0.0), ("stage-0.25u", -0.25
 ALL_FRAMES = ("granted",) + tuple(frame for frame, _, _ in FRAMES)
 MARGINAL = ("stage", "stage+0.25u", "stage-0.25u", "stage+0.25v", "stage-0.25v")
 ARMS = ("C", "J", "C_M", "J_M")
+# Marginalisation is defined at the stage frame only, so those arms carry exactly one frame; every
+# other arm carries the whole declared set. A frame an arm does not measure is absent, never empty.
+FRAMES_BY_ARM = {"C": ALL_FRAMES, "J": ALL_FRAMES, "C_M": ("stage",), "J_M": ("stage",)}
 DECODE = {"C": "c", "J": "j", "C_M": "cm", "J_M": "jm"}
 EXACT_KEY = {"C": "c_exact", "J": "j_exact", "C_M": "cm_exact", "J_M": "jm_exact"}
 SMOKE = {"census": 1, "fit": 2}
@@ -106,11 +109,11 @@ def pooled(blocks):
     return round(channel.error_rate(channel.pool(blocks)), 6)
 
 
-def fit_population(load):
+def fit_population(load, fit_groups=FIT_GROUPS):
     """The committed `192`-board fit, once at the granted lattice and once over the declared band."""
-    identity, augmented, labels = [], [], []
+    identity, augmented, labels_identity, labels_band = [], [], [], []
     boards = 0
-    for group in list(read._split_groups("training"))[:FIT_GROUPS]:
+    for group in list(read._split_groups("training"))[:fit_groups]:
         for view in VIEWS:
             case, prepared, target = load(group, view, "training")
             known = target["known"].reshape(-1).numpy().astype(bool)
@@ -118,14 +121,19 @@ def fit_population(load):
                 continue
             pixels = raster(case.frame.image)
             truth = channel.granted_lattice(case.frame.state)
+            board_labels = target["occupied"].reshape(-1).numpy().astype(bool)[known]
             identity.append(channel.rich_features(pixels, truth)[known])
             for lattice in jittered(truth):
                 augmented.append(channel.rich_features(pixels, lattice)[known])
-            labels.append(target["occupied"].reshape(-1).numpy().astype(bool)[known])
+            # The band stacks one feature row per draw per cell, so its labels repeat in that same
+            # order: the label is the cell's own occupancy and no draw may change which cell it is.
+            labels_identity.append(board_labels)
+            labels_band.append(np.tile(board_labels, len(DRAWS)))
             boards += 1
     if not identity:
         raise SystemExit("the fit population is empty")
-    return np.vstack(identity), np.vstack(augmented), np.concatenate(labels), boards
+    return (np.vstack(identity), np.vstack(augmented), np.concatenate(labels_identity),
+            np.concatenate(labels_band), boards)
 
 
 def evaluate(card_commit, output, fit_groups, census_groups, declared_ceiling):
@@ -143,18 +151,21 @@ def evaluate(card_commit, output, fit_groups, census_groups, declared_ceiling):
         prepared = prepare_image(case.frame.image, max_side=read.MAX_SIDE)
         return case, prepared, targets_for(case.frame.state, prepared)
 
-    identity, augmented, labels, fit_boards = fit_population(load)
-    say(f"fit population: {fit_boards} boards at the granted lattice, {fit_boards * len(DRAWS)} "
-        f"under the declared band, {len(labels)} cells at {time.monotonic() - started:.1f} s")
+    identity, augmented, labels_identity, labels_band, fit_boards = fit_population(load, fit_groups)
+    say(f"fit population: {fit_boards} boards at the granted lattice ({len(labels_identity)} cells), "
+        f"{fit_boards * len(DRAWS)} under the declared band ({len(labels_band)} cells) at "
+        f"{time.monotonic() - started:.1f} s")
+    if len(identity) != len(labels_identity) or len(augmented) != len(labels_band):
+        raise SystemExit("the fit features and labels disagree in length; nothing is fitted")
     fit_started = time.monotonic()
-    control_model = channel.fit_mlp(identity, labels)
+    control_model = channel.fit_mlp(identity, labels_identity)
     control_seconds = round(time.monotonic() - fit_started, 3)
     say(f"control read fitted in {control_seconds} s")
     fit_started = time.monotonic()
-    robust_model = channel.fit_mlp(augmented, labels)
+    robust_model = channel.fit_mlp(augmented, labels_band)
     robust_seconds = round(time.monotonic() - fit_started, 3)
     say(f"frame-robust read fitted in {robust_seconds} s")
-    del identity, augmented, labels
+    del identity, augmented, labels_identity, labels_band
 
     cases = []
     for group in list(read._split_groups("development"))[:census_groups]:
@@ -164,8 +175,8 @@ def evaluate(card_commit, output, fit_groups, census_groups, declared_ceiling):
                 cases.append((case, prepared, target))
     say(f"census population {len(cases)} boards at {time.monotonic() - started:.1f} s")
 
-    counts = {arm: {frame: [] for frame in ALL_FRAMES} for arm in ARMS}
-    flags = {arm: {frame: [] for frame in ALL_FRAMES} for arm in ARMS}
+    counts = {arm: {frame: [] for frame in FRAMES_BY_ARM[arm]} for arm in ARMS}
+    flags = {arm: {frame: [] for frame in FRAMES_BY_ARM[arm]} for arm in ARMS}
     rows, unsupported, replay_failures = [], 0, 0
     for case, prepared, target in cases:
         pixels = raster(case.frame.image)
@@ -222,6 +233,11 @@ def evaluate(card_commit, output, fit_groups, census_groups, declared_ceiling):
         if len(rows) % 100 == 0:
             say(f"census {len(rows)}/{len(cases)} boards at {time.monotonic() - started:.1f} s")
 
+    for arm in ARMS:
+        for frame, values in counts[arm].items():
+            if len(values) != len(rows):
+                raise SystemExit(f"arm {arm} frame {frame} holds {len(values)} blocks for {len(rows)} "
+                                 "boards; nothing is summarised")
     selected = [index for index, row in enumerate(rows) if row["truth_supported"]]
     scored = [rows[index] for index in selected]
     counts = {arm: {frame: [blocks[index] for index in selected]
