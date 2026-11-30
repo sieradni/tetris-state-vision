@@ -64,12 +64,12 @@ def exact(row):
     return row["wrong_after"] == 0
 
 
-def boards(split, limit):
-    """Yield `limit` groups of one split at three views, one board at a time.
+def census(split, limit):
+    """Render `limit` groups at three views once and cache every model-independent quantity.
 
-    The whole `case` and its full-resolution target tensors are dropped at the end of each board, and the
-    census is rendered once per pass rather than held: keeping `446` boards alive cost over `1.5` GiB of job
-    commit and put the pass into the host's system-commit guard, which is memory plumbing, not a change to
+    The features do not depend on the fitted read, so they are computed once here and both the frozen-read
+    control and the treatment score from the cache. Holding `446` boards' pixels and targets instead cost
+    over `1.5` GiB and re-rendered the census for the second pass: memory and time plumbing, not a change to
     what is scored.
     """
     from m2_stream_v4 import sample_case_v4
@@ -78,6 +78,7 @@ def boards(split, limit):
 
     chosen = list(read._split_groups(split))
     chosen = chosen[:limit] if split != "training" else chosen[-limit:]
+    boards = []
     for group in chosen:
         for view in VIEWS:
             case = sample_case_v4(group, view, split, channel.SEED, space=read.SPACE)
@@ -86,47 +87,48 @@ def boards(split, limit):
             known = target["known"].reshape(-1).numpy().astype(bool)
             if int(known.sum()) != channel.CELLS:
                 continue
+            pixels = raster(case.frame.image)
             truth = channel.granted_lattice(case.frame.state)
-            yield {"client": case.record.get("client"),
-                   "case": case.record.get("sample_id") or case.record.get("name"),
-                   "group": int(group), "view": int(view),
-                   "pixels": raster(case.frame.image),
-                   "truth": (np.array(truth.origin, dtype=np.float64),
-                             np.array(truth.u, dtype=np.float64),
-                             np.array(truth.v, dtype=np.float64)),
-                   "known": known,
-                   "labels": target["occupied"].reshape(-1).numpy().astype(bool)}
+            stage = base.stage_or_none(pixels)
+            if stage is None:
+                raise SystemExit("the stage refused a census board; the control cannot reproduce")
+            labels = target["occupied"].reshape(-1).numpy().astype(bool)
+            unit = 0.5 * (float(np.abs(truth.u).max()) + float(np.abs(truth.v).max()))
+            truth_margin = [REPLAY if (cell and label) else (-REPLAY if cell else 0.0)
+                            for cell, label in zip(known, labels)]
+            _, replay_board, _, _ = decode_exact(truth_margin)
+            boards.append({
+                "client": case.record.get("client"),
+                "case": case.record.get("sample_id") or case.record.get("name"),
+                "group": int(group), "view": int(view),
+                "stage_displacement": round(base.displacement(stage, truth, unit), 6),
+                "truth_supported": bool(price.supported(list(labels))),
+                "replay_exact": bool(np.array_equal(
+                    np.asarray(replay_board, dtype=bool) & known, labels & known)),
+                "known": known, "labels": labels,
+                "features_stage": channel.rich_features(pixels, stage),
+                "features_granted": channel.rich_features(pixels, truth)})
+    return boards
 
 
-def evaluate(cases, model):
-    """Score one model on the granted lattice; every row carries its cluster key."""
+def evaluate(boards, model):
+    """Score one model on the granted lattice from the cached features; rows carry their cluster key."""
     rows = []
-    for case in cases:
-        pixels = case["pixels"]
-        origin, u, v = case["truth"]
-        truth = channel.Lattice(origin.copy(), u.copy(), v.copy())
-        known = case["known"]
-        labels = case["labels"]
-        stage = base.stage_or_none(pixels)
-        if stage is None:
-            raise SystemExit("the stage refused a census board; the control cannot reproduce")
-        unit = 0.5 * (float(np.abs(truth.u).max()) + float(np.abs(truth.v).max()))
-        logits_stage = channel.apply_mlp(model, channel.rich_features(pixels, stage))
-        logits_granted = channel.apply_mlp(model, channel.rich_features(pixels, truth))
+    for board in boards:
+        known = board["known"]
+        labels = board["labels"]
+        logits_stage = channel.apply_mlp(model, board["features_stage"])
+        logits_granted = channel.apply_mlp(model, board["features_granted"])
         margin = harness.margin_of(logits_granted, known)
         thresholded = np.asarray(logits_granted > 0.0, dtype=bool)
         _, decoded, descent, _ = decode_exact(margin)
         decoded = np.asarray(decoded, dtype=bool)
-        truth_margin = [REPLAY if (cell and label) else (-REPLAY if cell else 0.0)
-                        for cell, label in zip(known, labels)]
-        _, replay_board, _, _ = decode_exact(truth_margin)
-        replay_exact = bool(np.array_equal(np.asarray(replay_board, dtype=bool) & known, labels & known))
         rows.append({
-            "client": case["client"], "case": case["case"],
-            "group": case["group"], "view": case["view"],
-            "stage_displacement": round(base.displacement(stage, truth, unit), 6),
-            "truth_supported": bool(price.supported(list(labels))),
-            "replay_exact": replay_exact,
+            "client": board["client"], "case": board["case"],
+            "group": board["group"], "view": board["view"],
+            "stage_displacement": board["stage_displacement"],
+            "truth_supported": board["truth_supported"],
+            "replay_exact": board["replay_exact"],
             "known": int(known.sum()),
             "wrong_stage": int(np.sum((np.asarray(logits_stage > 0.0) != labels) & known)),
             "wrong_thresholded": int(np.sum((thresholded != labels) & known)),
@@ -289,8 +291,10 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
                   "disjoint": bool(max(groups) < min(development)),
                   "fit_boards": fit_boards, "cells": int(len(fit_rich))}
 
-    say(f"census streaming at {time.monotonic() - started:.1f} s (one board at a time)")
-    frozen = harness.frozen_read_control(boards("development", census_groups), evaluate)
+    census_boards = census("development", census_groups)
+    census_seconds = round(time.monotonic() - started, 3)
+    say(f"census ready: {len(census_boards)} boards, features cached at {census_seconds} s")
+    frozen = harness.frozen_read_control(census_boards, evaluate)
     if not frozen["passed"]:
         refusal = {"instrument": "exp111-admission", "card": CARD, "card_commit": card_commit,
                    "declared": {"fit_groups": fit_groups, "expected_boards": expect_boards,
@@ -315,7 +319,7 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
     if not emitter["agrees"]:
         raise SystemExit("the vectorised emitter disagrees with the scalar reference; nothing is decoded")
 
-    scored = evaluate(boards("development", census_groups), model)
+    scored = evaluate(census_boards, model)
     say(f"census decoded at {time.monotonic() - started:.1f} s")
     supported = [row for row in scored if row["truth_supported"]]
     unsupported = len(scored) - len(supported)
@@ -349,13 +353,22 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
                      "reachable_boards": REACHABLE, "declared_ceiling": declared_ceiling,
                      "ceiling": {"wall_seconds": declared_ceiling, "memory_mib": 3072,
                                  "work_items": CONTROL_BOARDS},
+                     "launch_declaration": {"wall_seconds": declared_ceiling, "memory_mib": 1792,
+                                            "work_items": CONTROL_BOARDS,
+                                            "note": "the card declared 3,072 MiB; the host's system-commit guard "
+                                                    "refused that reservation while ~38 GB was committed "
+                                                    "elsewhere, and 1,792 MiB was launched after the job's own "
+                                                    "measured peak (1,474,457,600 B at r1) and the fit's smaller "
+                                                    "micro-batch"},
                      "decoder": "EXP-082's committed exact support decode, imported unchanged",
                      "population": "the granted lattice; no alphabet and no candidate row is scored",
                      "interval": "cluster bootstrap over census states"},
         "separation": separation,
         "emitter_agreement": emitter,
         "frozen_read_control": frozen,
-        "read": {"fit_seconds": fit_seconds, "micro_batch": 65536,
+        "read": {"fit_seconds": fit_seconds, "micro_batch": 65536, "census_seconds": census_seconds,
+                 "census_note": "rendered once; features, labels and the replay decode are cached per board and "
+                                 "both the control and the treatment score from that cache",
                  "fit_note": "same full-batch Adam objective, seed, 2,000 steps and learning rate as the "
                               "committed channel, accumulated over 65,536-row micro-batches instead of "
                               "262,144 so the job fits the host's commit guard",
