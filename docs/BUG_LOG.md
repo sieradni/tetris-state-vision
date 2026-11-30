@@ -6805,3 +6805,30 @@ and `test_the_per_client_counts_sum_to_the_pooled_control`.
 **Named green run:** `runs/exp108b-job-r1.json` (`passed`, exit `0`, `977.560` s at head `70f5ee0`,
 `git_dirty: false`, peak `2,902,179,840` B) - control `34`/`444` stage and `300`/`444` granted
 (`34`/`446` and `301`/`446` over rows) with `0`/`10`/`24` and `106`/`44`/`150` per client.
+### V-325 - a decoded count was printed beside a stage count and read as a rescue
+
+**Found:** 2026-11-30, while scoping EXP-109 against the delivered EXP-108b report.
+**Symptom:** EXP-108b's per-client table carried a `decoded` column (`6`/`6`/`77` against stage `0`/`10`/`24`)
+and the next chunk's premise read it as "an oracle per-client selector recovers console `0 -> 6`, dark
+`10 -> 6`, light `24 -> 77`". For `mobile_dark_v4` that is a **loss of four boards**, not a recovery, and none
+of the three figures came from an oracle: they are the **client-free** selector's decoded counts
+(`s_decoded_exact`).
+**Root cause:** the decoded column counts boards a per-board decode returns exactly at the *chosen* candidate,
+while the stage count is a property of the committed read. Printed side by side without the committed stage
+count named as the comparison and without a per-client no-regression assertion, the column invites being
+totalled as if it were the same quantity - and an arm that trades one client away can be read as one that
+rescues it. The same shape as V-324 (a figure read against the wrong denominator), one level up: a figure read
+against the wrong *arm*.
+**Why it mattered:** the selection chunk was about to be scoped as a search for something already demonstrated
+to be a regression. The correct question is whether a client-free selector can hold every client, which is what
+EXP-109 measured and what it fails (`mobile_dark_v4` `10 -> 2` under both client-free arms).
+**Fix:** EXP-109's instrument computes `no_regression` per client against a `COMMITTED_STAGE` table pinned to
+the committed report, and reports `regressed_clients` beside `clients_served`; its verdict ladder decides on
+regression before it looks at any gain. EXP-108b's record now carries the comparison that was missing.
+**Where it is stated:** `docs/EXP108B_POPULATION.md` (correction note), `docs/EXP109_SELECTION.md` (the
+correction the premise needed).
+**Guard:** `tests/test_exp109_card.py` - `test_the_committed_stage_counts_are_the_baseline_the_card_names`,
+`test_the_verdict_ladder_is_the_one_the_card_declares`, and `test_arm_s_replicates_the_committed_selector_arm`.
+**Named green run:** `runs/exp109-job-r1.json` (`passed`, exit `0`, `1,775.391` s at head `35a8445`, `git_dirty:
+false`, peak `2,912,329,728` B) - control `34`/`444` stage and `300`/`444` granted, arm `S` `2`/`2`/`44` exact
+and `6`/`6`/`77` decoded (a replication), arm `G` `0`/`2`/`3`, oracle `P` `2`/`15`/`43`.

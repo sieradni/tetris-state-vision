@@ -266,6 +266,19 @@ was re-issued as **EXP-108b**, which keeps the verdict (`basis-inert`: reach `2`
 `10 -> 2`) inside the same `3,900` s / `3,072` MiB declaration at `974.873` s measured, and whose instrument now
 fails its admission unless both denominators and all four per-client sums close.
 ([EXP108B_POPULATION.md](EXP108B_POPULATION.md))
+**Measured 2026-11-30, and the selection route is closed (EXP-109, V-325).** The family's `2`/`2`/`44` exact and
+`6`/`6`/`77` decoded are the **client-free** selector's counts, not an oracle's, and `mobile_dark_v4`'s `10 -> 6`
+there is a *loss*. A selector restricted to inference-observable geometry - image size and aspect, cell pitch and
+anisotropy, board extent and position, cell area, plus the candidate's parameters - **trades two clients away**:
+`mobile_dark_v4` `10 -> 2` and `mobile_light_v4` `24 -> 3`, recovering `5` exact of `444` (`0`/`2`/`3`) against
+the committed `34`, worse than the committed read on all three clients' error. It learns the split its inputs can
+express (console vs mobile: `1.554` aspect against `0.551`) and not the one that decides - the two mobile clients
+overlap in every covariate and want opposite axes (`v-only` `15` for dark, `both-axes` `43` for light). Only the
+label-chosen per-client rule holds every client at or above its committed count (`2`/`15`/`43` exact), and it
+needs the client. Verdict **`selection-trades`**, control `34`/`444` and `300`/`444` reproduced inside a `2,700` s
+/ `3,072` MiB declaration at `1,775.391` s measured, with arm `S` replicating EXP-108b to the board (`2`/`2`/`44`).
+Keypoint *spread* and per-record colour statistics were **not** among the covariates tested.
+([EXP109_SELECTION.md](EXP109_SELECTION.md))
 
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`

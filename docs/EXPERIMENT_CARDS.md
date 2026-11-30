@@ -9246,7 +9246,7 @@ cost are unchanged here, and what changes is the population accounting its repor
 - What it does not touch: EXP-107's and EXP-108's numbers and verdicts (both retained as history), the granted
   read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x` wall, the frame admission's nulls,
   the `166` captures. No product claim.
-## EXP-109 - the selection route: can record geometry choose the placement without the client?
+#### EXP-109 (withdrawn, not a card) - the selection route: can record geometry choose the placement without the client?
 
 **Question:** EXP-108b's family is inert (`basis-inert`, reach `2`/`32`/`75`) and its **client-free**
 selector reads `2`/`2`/`44` exact and `6`/`6`/`77` decoded against committed stage counts `0`/`10`/`24`, so
@@ -9322,3 +9322,68 @@ feature selector dropped `mobile_dark_v4` from `10` to `2`, but it cannot be exp
 product claim. This pass happens at the census only.
 
 **Replaces:** nothing. EXP-108b remains the governing family card and is not edited.
+## EXP-109b - the selection route, re-issued with the record's card syntax: can record geometry choose the placement without the client?
+
+**Replaces EXP-109, and nothing else.** EXP-109's pass (`runs/exp109-job-r1.json`) is a complete run of this
+design; its card wrote its clauses as bold labels rather than the `- Field:` bullets every other card uses, and
+`tests/test_workflow_contract.py` requires the bullet form. Cards are not edited after their run, so the design is
+re-issued unchanged - same arms, same family, same bars, same thresholds - and re-run. No criterion moves: this
+card is a reformat of EXP-109, and if its numbers differ from the EXP-109 pass, that is a determinism finding and
+not a licence to prefer either.
+
+- Question: does a selector restricted to information **observable at inference** reproduce the family's
+  per-client choices without naming the client, and can the no-regression clause hold without it? The family is
+  `basis-inert` (reach `2`/`32`/`75`); its features-only selector reads `2`/`2`/`44` exact and `6`/`6`/`77`
+  decoded against committed stage `0`/`10`/`24`, so `mobile_dark_v4` **falls** `10 -> 6`; the label-chosen
+  per-client rule is `2`/`15`/`43`.
+- Mechanism: the same `36` declared placements as EXP-108/108b (four pitch pairs `(1,1)`, `(1.017,1.007)`,
+  `(1.017,1)`, `(1,1.007)` crossed with nine origins at `0.6` cells), the same committed exact support decode, and
+  a scorer that sees **only record geometry** - image width and height, aspect, the stage's own cell pitch and
+  anisotropy in pixels, the board's pixel extent and position, cell area - together with the candidate's own
+  parameters. Arm `S` is EXP-108b's feature-pooled scorer on the same `30` boards, `300` steps and learning rate,
+  so `S` must replicate `2`/`2`/`44` and the two arms differ only in inputs. Arm `P` is the label-chosen
+  per-client pair: an instrument, never a product.
+- Information: one run analyses; the census and the selector population are both training-split boards; no arm
+  sees a development client. Not available to any arm: client identity, phase, the post, the truth, the seed, any
+  cross-view agreement. A geometry selector that merely re-derives the client is a finding about a proxy.
+- Generalization: across the three held-out clients and their `444` representable boards, read per client: a
+  client-free selector is useful only if `console >= 0`, `mobile_dark_v4` does not fall below `10` and
+  `mobile_light_v4` does not fall below `24`.
+- Population: the committed census exactly - `446` rows = `444` representable + `2` unsupported truths, of which
+  one is granted-exact - scored on both denominators: control `34`/`444` stage and `300`/`444` granted,
+  `34`/`446` and `301`/`446` over rows, per-client rows `146`/`150`/`150` and representable `145`/`149`/`150`,
+  per-client stage `0`/`10`/`24` and granted `106`/`44`/`150`. The tail client is `console_tv_v4` at `145` boards
+  (V-322), its gate `138`, its move bar `14`, its carry bar `69`.
+- Admission: the control must reproduce `34`/`444` stage and `300`/`444` granted (`301`/`446` all rows) with every
+  per-client count and sum closing, all `446` census boards present and all `444` representable, arm `S` must
+  reproduce `2`/`2`/`44`, and both scorers must be fitted on the same `30` boards. `C` is the committed baseline
+  named above.
+- Kill: selection is **closed** at the committed stage counts `0`/`10`/`24` unless a client-free arm keeps every
+  client at or above its own count (`console >= 0`, `mobile_dark_v4 >= 10`, `mobile_light_v4 >= 24`) and serves at
+  least one client at its label-chosen level (`2`/`15`/`43`). `selection-trades` if any client falls below `0`/`10`/`24`,
+  `selection-safe-inert` if none falls and none is served, `selection-holds` if the clause holds and at least one
+  client reaches its oracle figure. A pass that only reproduces `2` of `145` tail boards does not move the family.
+- Cost: declared `17,136` placements (`16,056` census + `1,080` selector population) at the measured `0.0817` s
+  per placement plus the control read's `192` fits: about `1,950` s, declared wall `2,700` s, declared peak
+  `3,072` MiB. The EXP-109 pass paid `1,775.391` s and `2,912,329,728` B; measured wall, peak and `git_dirty` are
+  recorded in the receipt whatever they are.
+- Disk: about `1.0` MB for the report, no other artifact.
+
+**Learning-path:** a client-free selector that holds no regression and serves the clients at their label-chosen
+levels moves the family's binding term from selection to resolution, which EXP-108b localised at the `0.03`-cell
+rung. A selector that trades one client for another closes the selection route and leaves the family where
+EXP-108b left it.
+
+**Rejected directions, not re-opened:** a continuous estimator of the basis (closed by EXP-095 and EXP-038); a
+client field or a case-name lookup (not available at inference, and the point of the pass); a wider family
+(`more pitch pairs or finer origins` re-runs EXP-107's and EXP-108's cost argument - `not re-run`,
+`not re-opened`); a decoder change (EXP-082's decode is imported unchanged); pooling the three clients into one
+score (V-322's board-denominator error, `not re-opened`); the delivered `6`/`6`/`77` read as a recovery (V-325).
+
+**Expected outcome:** `selection-trades` or `selection-safe-inert`: geometry separates console from mobile by
+aspect, so a geometry scorer can plausibly hold the mobile clients where the feature selector dropped
+`mobile_dark_v4` from `10` to `2`, but it cannot reach the label-chosen `15`/`43` without the labels.
+
+**What it does not touch:** the granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x`
+wall, the frame admission's nulls, the `166` captures, EXP-107's and EXP-108's verdicts, and any product claim.
+Keypoint *spread* and per-record colour statistics are not among the covariates and nothing here speaks to them.

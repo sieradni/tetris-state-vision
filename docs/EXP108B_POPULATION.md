@@ -121,3 +121,9 @@ verdicts are untouched.
 ```
 
 The committed copy of the machine report is [exp108b-basis-span-r1.json](exp108b-basis-span-r1.json).
+
+**Correction 2026-11-30 (V-325).** The `decoded` column above is not a recovery: it is compared per client
+against the committed stage count, and `mobile_dark_v4`'s `decoded 6` against its stage `10` is a **loss of four
+boards**. Read as "the oracle recovers 0 -> 6, 10 -> 6, 24 -> 77" it was wrong twice - those are the client-free
+selector's counts, not an oracle's, and one of them regresses. EXP-109 measured the selection route directly: a
+geometry-conditioned selector trades dark `10 -> 2` and light `24 -> 3` ([EXP109_SELECTION.md](EXP109_SELECTION.md)).

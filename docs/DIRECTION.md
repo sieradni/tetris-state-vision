@@ -2193,3 +2193,36 @@ Binding consequences:
    client-conditioned selection needing a declared inference-time source; a per-client product claim). The
    granted read, `read103b-unadmitted`, the `26.417x` wall, the frame admission's nulls and the `166` captures
    are untouched. No product claim.
+## Addendum fifty-seven - selection is closed: the labels are the only thing that holds the per-client gains (2026-11-30)
+
+EXP-109 asked whether the family's per-client gains survive a selector restricted to information observable at
+inference, and whether the no-regression clause can hold without naming the client. **No, and no.** A selector
+over record geometry (image size and aspect, cell pitch and anisotropy, board extent and position, cell area,
+plus the candidate's parameters) reads `0`/`2`/`3` exact - `5` of `444` - against the committed stage's
+`0`/`10`/`24`, so it **trades `mobile_dark_v4` (`10 -> 2`) and `mobile_light_v4` (`24 -> 3`) away**. The
+features-only arm, replicated to the board from EXP-108b (`2`/`2`/`44`), trades dark the same way. The only arm
+that holds every client is the label-chosen per-client pitch pair (`both-axes`/`v-only`/`both-axes`,
+`2`/`15`/`43`), which is an instrument.
+
+The reason is visible in the covariates: console is trivially separable (`1.554` aspect against `0.551`) and has
+nothing to lose (committed stage `0`), while the two mobile clients overlap in aspect, cell area and pitch and
+want **opposite** axes. A scorer that cannot tell them apart must average their preferences, and averaging moves
+light off the rule holding `24` of its boards. The geometry arm's training loss (`2.076`) is lower than the
+feature arm's (`3.089`) while its census count is `5` against `48`: it fitted the partition its inputs express,
+not the choice the census scores.
+
+Binding consequences:
+
+1. **The selection route is closed as a rescue of this family.** No further selector over these covariates is
+   worth a pass; the per-client gains are bought by client identity.
+2. **The no-regression clause is the first thing a selector is scored on**, before any gain: EXP-109's instrument
+   asserts it per client against a committed `COMMITTED_STAGE` table and reports `regressed_clients` beside
+   `clients_served` (V-325).
+3. **A decoded count is never a recovery.** It is compared to the committed stage count for the same client, in
+   the same row, or it is not reported.
+4. **One variant is untested and named.** Keypoint *spread* and per-record colour/skin statistics were not among
+   the covariates. They are record-observable and would need their own card; nothing here forecloses them, and
+   nothing here is evidence for them.
+5. **Nothing else moves.** Reach `2`/`32`/`75`, the falloff `106`/`76`/`5`/`0`/`0`, the `2`-of-`145` tail, the
+   granted read, `read103b-unadmitted`, the `26.417x` wall, the frame admission's nulls and the `166` captures
+   are unchanged. No product claim.

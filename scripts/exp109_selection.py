@@ -35,7 +35,8 @@ import exp094_frame_regression as base  # noqa: E402
 import exp047_exactness_price as price  # noqa: E402
 from exact_decode import decode_exact  # noqa: E402
 
-CARD = "EXP-109"
+CARD = "EXP-109b"
+REPLACES = "EXP-109"
 FIT_GROUPS = 64
 SELECT_GROUPS = 10          # 30 boards x 3 views for BOTH scorers, disjoint from the census
                             # and identical to EXP-108b's population, so arm S is comparable

@@ -7753,3 +7753,35 @@ at `70f5ee0` (it names EXP-108 as the card it replaces; EXP-108's own card is un
 - **Next.** Unchanged by the reconciliation: a continuous estimator of the basis (closed by EXP-095/EXP-038), a
   client-conditioned selection that would have to declare where the client identity comes from at inference, or a
   per-client product claim. Every later control must reuse the two-denominator accounting rather than re-derive it.
+**Checkpoint 2026-11-30 (fifth) - the selection route is closed, and the client is what the gains cost.**
+
+EXP-109 took the selection chunk: does a selector restricted to inference-observable information preserve the
+family's per-client gains? Card `EXP-109` at `35a8445` (committed before any mechanism number existed);
+instrument `scripts/exp109_selection.py`; contract `tests/test_exp109_card.py`; receipt
+`runs/exp109-job-r1.json` (`passed`, exit `0`, `1,775.391` s of a declared `2,700` s wall, peak
+`2,912,329,728` B under `3,072` MiB, `git_dirty: false` at `35a8445`); report `runs/exp109/report-r1.json`,
+committed as [exp109-selection-r1.json](exp109-selection-r1.json); record [EXP109_SELECTION.md](EXP109_SELECTION.md).
+
+- **Verdict `selection-trades`.** Geometry-conditioned selector (`G`): `0`/`2`/`3` exact per client, `5` of
+  `444`, decoded `0`/`9`/`14`. Committed stage: `0`/`10`/`24`. So `mobile_dark_v4` `10 -> 2` and
+  `mobile_light_v4` `24 -> 3`, and `G` is worse than the committed read on **all three** clients' error
+  (`0.240138`/`0.113054`/`0.149967` against `0.228310`/`0.066879`/`0.087600`).
+- **The premise was wrong twice (V-325).** `6`/`6`/`77` are the *client-free* selector's decoded counts, never an
+  oracle's, and dark's `10 -> 6` is a loss. The label-chosen instrument is `2`/`15`/`43`, which does hold every
+  client - and needs the client to exist.
+- **Replication, not a cousin.** Arm `S` here re-fits EXP-108b's selector on the same `30` boards with the same
+  `300` steps and learning rate and reproduces it to the board: `2`/`2`/`44` exact, `6`/`6`/`77` decoded. The
+  only thing that changed between arms is the input set, which is what makes the closure an information result
+  and not a budget one.
+- **Why.** Console is separable in these covariates (aspect `1.554` vs `0.551`) and has nothing to lose (stage
+  `0`); the two mobile clients overlap in aspect, cell area and pitch and want opposite axes (`v-only` `15` for
+  dark, `both-axes` `43` for light). `G`'s training loss (`2.076`) beats `S`'s (`3.089`) while its census count
+  is `5` against `48`: it fitted the partition its inputs express, not the choice being scored.
+- **Control on both denominators, again:** `34`/`444` stage and `300`/`444` granted, `34`/`446` and `301`/`446`
+  over rows, per-client rows `146`/`150`/`150`, representable `145`/`149`/`150`, stage `0`/`10`/`24`, granted
+  `106`/`44`/`150`; the two replay failures are the two unsupported truths.
+- **Not tested, and named:** keypoint *spread* and per-record colour/skin statistics. Nothing here forecloses
+  them; nothing here is evidence for them.
+- **Next.** Either a per-client product claim (the only route that keeps the `2`/`15`/`43` gains, and it must
+  declare how the client is known at inference), or a card over the untested covariates. The family's binding
+  term remains resolution, as EXP-108b localised it.
