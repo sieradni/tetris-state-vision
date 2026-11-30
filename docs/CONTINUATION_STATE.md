@@ -7599,10 +7599,11 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp106-suite-r1-job.json` - the suite re-issued at the head that carries EXP-106, this
-checkpoint and its record. It is re-issued rather than repointed because `scripts/exp106_frame_robust.py` moved
-(`6f0f142`) after `runs/exp104-suite-r39-job.json` ran at `44e54b9`, and a gate receipt is invalidated by a code
-change; the earlier receipt keeps its own numbers as history.
+**Gate receipt:** `runs/exp107-suite-r1-job.json` - the suite re-issued at the head that carries EXP-107, its
+cause probe, this checkpoint and their record. It is re-issued rather than repointed because
+`scripts/exp107_tail_client.py` and `scripts/exp107_cause_probe.py` moved after `runs/exp106-suite-r1-job.json`
+ran at `9d50c33`, and a gate receipt is invalidated by a code change; the earlier receipts keep their own
+numbers as history.
 
 **Checkpoint 2026-11-30 - the frame-robust read is refused, and the frame term is one client's tail.**
 
@@ -7616,7 +7617,8 @@ declared, `peak_job_commit_bytes 2,990,448,640`, `git_dirty: false` at `6f0f142`
 
 - **The control reproduced exactly**, so the pass is `scored`: `34` of `446` exact at the stage lattice and
   `301` of `446` at the granted one, the committed read's own numbers, on `0` replay failures over the `444`
-  representable boards.
+  representable boards (the report's `census.replay_failures` field says `2`, which counts all `446` rows; both
+  failures are the two unsupported truths - V-323).
 - **The arm is inert.** The band-trained read reads `32` of `444` at the stage frame against the control's `34`
   (`0.128682` against `0.126599` per cell) and its granted read falls `300 -> 230` at `0.003851 -> 0.010878`, so
   invariance costs `2.8x` where the frame is perfect and buys nothing where it is not. Marginalisation is inert
@@ -7637,3 +7639,47 @@ declared, `peak_job_commit_bytes 2,990,448,640`, `git_dirty: false` at `6f0f142`
 - **Next.** No further invariance or wider-band card. The frame's remaining object is the stage's tail on
   `console_tv_v4`, or a frame-conditioned read that reports which candidate it reads - and the second is
   inadmissible until a mechanism ranks candidates, which EXP-099 to EXP-101 closed for output-only signals.
+**Checkpoint 2026-11-30 (second) - the tail client is determinable, and its stage error is pitch, not translation.**
+
+EXP-107 asked EXP-106's residue question on the client that carries it. Card `EXP-107` at `02c6939`, before any
+receipt existed; instrument `scripts/exp107_tail_client.py`; cause probe `scripts/exp107_cause_probe.py`;
+contract `tests/test_exp107_card.py`; receipt `runs/exp107-job-r1.json` (`passed`, exit `0`, `1,061.527` s of a
+declared `3,600` s wall, `446` work items, peak `2,996,494,336` B under `3,072` MiB, `git_dirty: false` at
+`02c6939`); report `runs/exp107/report-r1.json`, committed as
+[exp107-tail-client-r1.json](exp107-tail-client-r1.json); record [EXP107_TAIL_CLIENT.md](EXP107_TAIL_CLIENT.md);
+cause report committed as [exp107-tail-cause-r1.json](exp107-tail-cause-r1.json).
+
+- **The control reproduced exactly**, so the pass is `scored`: `34` of `446` at the stage lattice, `301` of `446`
+  at the granted one, and per client `0`/`10`/`24` stage and `106`/`44`/`150` granted on the `444` representable
+  boards. The `2` replay failures are the `2` unsupported truths; on the `444` the count is `0`.
+- **The question is answered in the control's own granted column**: the tail client reads `106` of `145` boards
+  exactly at the truth (`0.003172` per cell) against `0` at the stage (`0.228310`). Its occupancy is present in
+  the granted inputs, so **the tail is not an information deficit**. The same column shows the client whose read
+  is weak is a different one: `mobile_dark_v4` reads `44` of `149` (`29.5%`) even granted, while
+  `mobile_light_v4` reads `150` of `150`.
+- **The mechanism is refused, and so is the ladder.** `R` (no fit, no selection) reaches `0` of `145` tail
+  boards and `0` beyond the stage on the other two clients; the best candidate halves the error (`0.227774` to
+  `0.121918`) without ever reaching exactness. `S` (a `645`-parameter supervised selector over the `13`
+  placements, features only) reads `0` of `145` at `0.259517` against the stage's `0.228310` and **regresses
+  both control clients** (`10 -> 8`, `24 -> 22`), which the card makes a refusal before the bar is reached. It
+  improves only the decoded board on the control clients (`10 -> 17`, `24 -> 50`), which is the support invariant
+  repairing near-misses, not the read recovering boards. Verdict **`tail-inert`**, reach ceiling `0`.
+- **The cause is measured, and it is not the one the card's binary expected.** On the tail client the stage's
+  basis is scaled wrong and not rotated: pitch error median `1.8645%`, `p95` `52.00%`, max `99.36%`, rotation
+  exactly `0.0` at the median and the `p95`, `27` of `146` boards inside the `0.6%` band, median pitch ratios
+  `0.983017`/`0.993072`. A `1.86%` pitch error shears `0.373` cells across `20` rows - more than the `0.35`-cell
+  band EXP-106 could sample and three times `d_95` - so no origin shift can align the board: the `27` in-band
+  boards and the `15` boards within half a cell of the truth all reach `0`. Where the basis is right the ladder
+  works: `20` of `mobile_light_v4`'s `24` reached boards are in-band.
+- **Scope, stated not implied.** Single-axis translation of the stage's own basis at `0.5`, `2` and `8` cells,
+  on the `444` representable boards of the `200`-group census, at seed `20261026`, with the read refitted on the
+  committed `192` boards. The ladder tested **no diagonal and no candidate that changes pitch or rotation**, so
+  this is a refusal of the translation family, not of the client. The selector's loss (`2.011116` against
+  `2.564949` uniform) also makes its null uninformative about selectivity, which is why the record does not claim
+  "no selector exists".
+- **Not changed.** The granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x` wall
+  (scoped to the `240`/`1,024` weights), the frame admission's nulls (`0.756720` at `11.7667%`, abstention
+  `coverage-null`), the `166` captures (`0/166`) and every threshold. No product claim.
+- **Next.** A candidate set spanning the basis (pitch `1.00`-`1.06` crossed with a two-dimensional origin
+  offset) scored by the same selector, premised on the `20`-of-`24` in-band reach. That is a new card: this
+  pass's ladder was translational by pre-registration.

@@ -2089,3 +2089,42 @@ Binding consequences:
    `240`/`1,024` weights), the frame admission's nulls and the `166` captures (`0/166`) are unchanged. The
    product arithmetic narrows rather than closes: the frame is a per-client term, so a coverage boundary drawn by
    client has a measured basis, while board-level abstention stays `coverage-null`.
+## Addendum fifty-four - the tail client's frame is a scale, and its board is not in doubt (2026-11-30)
+
+EXP-107 took EXP-106's residue to the client that carries it. The control reproduced the committed read exactly
+(`34` stage / `301` granted of `446`; per client `0`/`10`/`24` and `106`/`44`/`150`), and the pass is **`tail-inert`
+with a reach ceiling of `0`**: no single-axis translation of the stage's basis at `0.5`, `2` or `8` cells makes
+any of the tail client's `145` boards exact, and the `645`-parameter selector over those placements reads `0` of
+`145` at `0.259517` against the stage's `0.228310` while regressing both control clients (`10 -> 8`, `24 -> 22`).
+
+The measurement that matters is the control's granted column, which answers the question the card asked:
+`console_tv_v4` reads `106` of `145` boards exactly at the granted lattice (`0.003172` per cell). Its occupancy
+is in the granted inputs. **The tail is not an information deficit**, and the client whose read is weak is a
+different one - `mobile_dark_v4` reads `44` of `149` even at the truth, `mobile_light_v4` `150` of `150`.
+
+The cause probe then says what the stage is doing. On the tail client the basis is scaled wrong and not rotated:
+pitch error median `1.8645%` (`p95` `52.00%`, max `99.36%`), rotation `0.0` degrees at the median and the `p95`,
+`27` of `146` boards inside the `0.6%` band, median pitch ratios `0.983017`/`0.993072`. A `1.86%` pitch error
+shears `0.373` cells across `20` rows, which is more than the `0.35`-cell band EXP-106 could sample and three
+times `d_95`; that is why the `27` boards already inside the pitch band reach `0` exactly like the `119` outside
+it, and why the `15` boards within half a cell of the truth do too. Where the basis is right the ladder does
+work: `20` of `mobile_light_v4`'s `24` reached boards are inside the band.
+
+Binding consequences:
+
+1. **Do not re-open the information question for this client.** The board is determinable at the truth; a card
+   that asks whether its occupancy is present in the granted inputs would be measuring a closed thing.
+2. **The frame term on this client is a basis term, not an origin term.** No further translation ladder, and no
+   invariance band: a band cannot sample a `1.86%` pitch error without relabelling above half a cell at the far
+   edge, and the pitch error is larger than the band could ever be.
+3. **The refusal is scoped to the family that was declared.** The ladder carried no diagonal and no candidate
+   changing pitch or rotation, and the selector's loss (`2.011116` against `2.564949` uniform) leaves its null
+   uninformative about selectivity. The record therefore refuses "a translation can recover this client", not
+   "this client is unrecoverable".
+4. **The next object is a basis-spanning candidate set** - pitch multipliers around the stage's own (`1.00` to
+   `1.06`) crossed with a two-dimensional origin offset, scored by the same supervised selector - and it is a new
+   card with its own ceiling, premised on the `20`-of-`24` in-band reach. Moving this pass's ladder after seeing
+   its reach would be the threshold move the record forbids.
+5. **Nothing else moves.** The granted read, `read103b-unadmitted`, the `26.417x` wall (scoped to the
+   `240`/`1,024` weights), the frame admission's nulls, board-level abstention (`coverage-null`) and the `166`
+   captures (`0/166`) are unchanged. No product claim.

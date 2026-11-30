@@ -6755,3 +6755,27 @@ defects in this class now have a standing instrument rather than three separate 
 
 **Named green run.** `runs/exp106-smoke-r6.json` (`passed`, `18.433` s) and `runs/exp106-job-r1.json` (`passed`,
 `1,968.645` s).
+### V-322 - a ladder read the granted count as the board count
+
+**Found:** 2026-11-30, by `tests/test_exp107_card.py` before any EXP-107 receipt existed.
+**Symptom:** `scripts/exp107_tail_client.py` derived the tail client's gate and gap from
+`CONTROL_BY_CLIENT["console_tv_v4"][1]`, which is that client's **granted exact count** (`106`), not its board
+count (`145`). The bars came out `101` / `13` / `51` instead of `138` / `14` / `69`.
+**Why it mattered:** the bar is the card's kill criterion. A wrong board count moves the `95%` gate by `37`
+boards and would have made an inert result look closer to a move than it was.
+**Fix:** a declared `CLIENT_BOARDS` map beside the `(stage, granted)` pairs, and the gate, gap, move and carry
+bars derived from it. The contract asserts the client counts sum to the `444` representable census, and the
+ladder is recomputed from `GATE_RATE` rather than copied.
+**Guard:** `LadderTests.test_the_client_board_counts_are_the_reachable_census` and
+`test_the_ladder_is_recomputed_not_copied`.
+
+### V-323 - a checkpoint stated a diagnostic count without its scope
+
+**Found:** 2026-11-30, while repairing EXP-107's admission.
+**Symptom:** the EXP-106 checkpoint said `0` replay failures "over the `444` representable boards" while the
+receipt's `census.replay_failures` field says `2`; both are true, because the field counts all `446` rows and the
+two failures are the two unsupported truths.
+**Why it mattered:** a later card quoting the checkpoint would pre-register an admission its own instrument could
+not meet, which is how a refusal gets mistaken for an instrument defect.
+**Fix:** the EXP-106 checkpoint now states the field's value and its two unsupported truths beside the `0` on the
+`444`; EXP-107's report states the same relation for its own census.

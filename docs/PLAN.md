@@ -224,6 +224,23 @@ frame-conditioned read that reports which candidate it is reading. No wider band
 mislabel cells above half a cell), and no further invariance card is admitted.
 ([EXP106_FRAME_ROBUST.md](EXP106_FRAME_ROBUST.md))
 
+**Measured 2026-11-30, and the tail client's frame is a scale (EXP-107).** The card took EXP-106's residue to
+the client that carries it, with the control reproducing `34`/`446` stage and `301`/`446` granted and
+`0`/`10`/`24` and `106`/`44`/`150` per client exactly. The control's own granted column answers the question
+before any mechanism does: the tail client reads `106` of `145` boards exactly at the truth at `0.003172` per
+cell, so its occupancy is in the granted inputs and **the tail is not an information deficit**; the client whose
+read is weak is `mobile_dark_v4` (`44` of `149` granted) while `mobile_light_v4` reads `150` of `150`.
+The declared mechanism is refused: the reach instrument reaches `0` of `145` tail boards under `13`
+single-axis placements at `0.5`/`2`/`8` cells, and the `645`-parameter selector reads `0` of `145` at `0.259517`
+against the stage's `0.228310` while regressing both control clients (`10 -> 8`, `24 -> 22`). The cause probe
+measures why: on the tail client the stage's basis is scaled wrong and not rotated - pitch error median
+`1.8645%`, `p95` `52.00%`, rotation `0.0` degrees, `27` of `146` boards inside the `0.6%` band - and a `1.86%`
+pitch error shears `0.373` cells across `20` rows, which no origin shift can remove. Where the basis is right
+the ladder works (`20` of `mobile_light_v4`'s `24` reached boards are in-band). The refusal is scoped to the
+translation family this card declared: its ladder carried no diagonal and no pitch change, so the next object
+is a basis-spanning candidate set, which is a new card rather than a re-run of this one.
+([EXP107_TAIL_CLIENT.md](EXP107_TAIL_CLIENT.md))
+
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
 covering the commits between that run and this text.
@@ -269,6 +286,9 @@ Two honest limits of that number, stated so it is not over-read:
   ([COMPUTE.md](COMPUTE.md) section 4 says which change needs which gate).
 - Invariance training as a route past the frame (EXP-106: `frame-robust-inert`, `32` of `444` against the
   control's `34`, with the far regime untouched at `0` exact in any arm), and any band wider than half a cell.
+- A translation ladder as a route past the tail client's frame (EXP-107: `tail-inert`, reach `0` of `145`, the
+  selector regressing both controls), or any claim that this client's occupancy is an information deficit:
+  `106` of its `145` boards read exactly at the granted lattice.
 - A product number claimed from an admitted frame. [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md)
   records that the deterministic stage frame was admitted as a product inference component on 2026-11-29 at
   `1.695097` cells ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)); its read is `0.756720` at `11.7667%`
