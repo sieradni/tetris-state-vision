@@ -9660,3 +9660,48 @@ question is answered **negatively for this census construction** - no enlargemen
 these states can decide it - and the next lever is a different variance structure (a new generator block with
 more states, i.e. a new split), which is a later card, not this one. Either way no threshold, bar, decoder,
 corpus or frame moves.
+
+## EXP-113 - settling V-333 by execution: the decoder's exact scope on partial known-cell masks
+
+Status: **pre-registered before any EXP-113 measurement exists**, 2026-11-30, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It changes no threshold, no claim status and no declared decision rule: it settles what
+`scripts/exact_decode.py` actually does, which is what V-333 recorded as unproven.
+
+- Question: V-333 asserts the committed exact decoder's frontier is unbounded on a board whose known-cell mask is
+  partial, and EXP-112 therefore never decoded `1,348` of its `5,184` census rows. Is that true when executed on
+  real census boards, and if it is, is exact decoding definable on a partial mask at all - or is the scope of the
+  decoder's exactness statement narrower than "validated"?
+- Mechanism: the committed decoder imported unchanged (`exact_decode.solve` via `decode_exact`), executed on real
+  boards from the committed EXP-112 census with the frozen EXP-111 model. A faithful copy of the committed DP
+  (`solve_pinned`, nothing pinned) adds a frontier cap so an unbounded frontier is a recorded refusal rather than
+  a killed job. Its fidelity is checked first: on real full-mask boards it must return the committed decoder's
+  score and board exactly. Partial-mask rows are then decoded by pinning the unlabelled cells to EXP-047's support
+  descent - the completion rule that instrument has always had ("unknown cells carry `margin == 0` and are never
+  scored, but may be used as support") - and the DP is exact over the labelled cells.
+- Information: the census's cached features, the frozen model, the support invariant. No new rendering, no
+  threshold, no fitted weight, no change to the metric.
+- Generalization: all `5,184` census rows (`1,728` states x `3` clients), full-mask and partial-mask alike; there
+  is no held-out question here, the question is what the code does.
+- Population: every row of the committed EXP-112 census. Reconciliation is exhaustive: `5,184` = decoded +
+  undecodable-with-reason, with **zero unexplained rows**.
+- Metric: the frontier width reached by the committed algorithm at each cell; the count of rows in each class; and
+  the per-cell error with the clustered interval on the reconciled decoded set, compared with EXP-112's
+  `[0.000849379, 0.001061330]` over `3,812` boards.
+- Admission: the copy-fidelity check must reproduce the committed decoder on at least `12` real full-mask boards
+  before any partial-mask number is used (score and board identical); the census must hold `5,184` rows; the
+  frontier cap must fire as a recorded refusal, never as an allocation failure.
+- Kill: **`exp113-bounded`** iff every one of the `5,184` rows is classified as decoded or undecodable with a
+  stated reason and the reconciled interval is reported; **`exp113-unbounded`** if any row resists classification;
+  **`exp113-control-failed`** if copy fidelity fails. No verdict here changes `exp112-unresolved`,
+  `exp111-indeterminate` or `read103b-unadmitted`.
+- Complete state: **queue, hold and `all_three` are not measured** and are out of scope; the board figure is not
+  substituted for them.
+- Cost: two jobs inside the declared **`2,800` s** ceiling - the evidence job (`12` partial + `12` full boards at
+  the `150,000`-state cap) and the reconciliation job (`5,184` rows: `3,836` committed decodes plus `1,348`
+  bounded partial decodes, plus the cluster bootstrap). Memory **`1,536` MiB**, one thread.
+- Disk: two JSON reports, about `1` MB total; no new arrays, no weights, the census is read memory-mapped.
+
+**Learning-path:** if the boundary proves out, the decoder's claim is narrowed in the record from "validated" to
+"validated on full-mask boards, and on partial masks exact over the labelled cells modulo EXP-047's completion",
+with the exponential-co-optimality argument stated beside it; the `1,348` rows gain a class and a reason, and the
+interval is re-reported on whatever decodes.
