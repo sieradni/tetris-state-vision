@@ -9246,3 +9246,77 @@ cost are unchanged here, and what changes is the population accounting its repor
 - What it does not touch: EXP-107's and EXP-108's numbers and verdicts (both retained as history), the granted
   read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x` wall, the frame admission's nulls,
   the `166` captures. No product claim.
+## EXP-109 - the selection route: can record geometry choose the placement without the client?
+
+**Question:** EXP-108b's family is inert (`basis-inert`, reach `2`/`32`/`75`) and its **client-free**
+selector reads `2`/`2`/`44` exact and `6`/`6`/`77` decoded against committed stage counts `0`/`10`/`24`, so
+`mobile_dark_v4` **falls** `10 -> 6`: the delivered selector violates the no-regression clause. The
+label-chosen per-client rule - what a selector that knew the client would pick - is the family's best pitch
+pair at the stage origin, `2`/`15`/`43` exact. Does a selector restricted to information **observable at
+inference** reproduce those per-client choices without naming the client, and can the no-regression clause
+hold without it?
+
+**Mechanism:** the same `36` declared placements as EXP-108/108b (four pitch pairs `(1,1)`, `(1.017,1.007)`,
+`(1.017,1)`, `(1,1.007)` crossed with nine origins at `0.6` cells), the same committed exact support decode,
+and a scorer that sees **only record geometry** - image width and height, aspect, the stage's own cell pitch
+and anisotropy in pixels, the board's pixel extent and position, cell area - together with the candidate's own
+parameters. No client field, no case name, no label and no read output reaches arm `G`. Arm `S` is EXP-108's
+feature-pooled scorer trained on the same boards, so the two arms differ in inputs and not in budget. Arm `P`
+is the label-chosen per-client rule: an instrument, never a product.
+
+**Information:** one run analyses: the census and the selector population are both **training-split** boards,
+so no arm sees a development client; `G`'s inputs are computed from the raster and the stage lattice alone.
+What is **not** available: client identity, phase, the post, the truth, the seed, any cross-view agreement.
+The pass declares up front that a geometry-conditioned selector which merely re-derives the client is a
+finding about a proxy, not about the client, and that is what the report must say if it happens.
+
+**Generalization:** across the three held-out clients and their `444` representable boards. The reading that
+matters is per client, not pooled: a client-free selector is useful only if `console >= 0`, `mobile_dark_v4`
+does not fall below `10` and `mobile_light_v4` does not fall below `24`.
+
+**Population:** the committed census exactly - `446` rows = `444` representable + `2` unsupported truths, of
+which one is granted-exact - scored on both denominators: control `34`/`444` stage and `300`/`444` granted,
+`34`/`446` and `301`/`446` over rows, per-client rows `146`/`150`/`150` and representable `145`/`149`/`150`,
+per-client stage `0`/`10`/`24` and granted `106`/`44`/`150`. Admission fails unless every one of those
+figures and both denominators and all four sums close. The tail client is `console_tv_v4` at `145` boards
+(V-322), its gate `138`, its move bar `14` and its carry bar `69`.
+
+**Admission:** the control must reproduce `34`/`444` stage and `300`/`444` granted (`301`/`446` all rows) with
+every per-client count and sum closing, the replayed decode must return every committed board, and both
+scorers must be fitted on the same `60` boards. `C` is the committed baseline named above; no other number is
+compared to a remembered one.
+
+**Kill:** the selection route is **closed** unless a client-free arm keeps every client at or above its committed
+stage count - `console >= 0`, `mobile_dark_v4 >= 10`, `mobile_light_v4 >= 24` - and serves at least one client at
+its label-chosen level (`2`/`15`/`43`). `selection-trades` if any client falls, `selection-safe-inert` if none
+falls but none is served, `selection-holds` if the no-regression clause holds and at least one client reaches its
+oracle figure. A pass that only reproduces `2` of `145` tail boards does not move the family: the `2-of-145`
+recovery and the `106`/`76`/`5`/`0`/`0` falloff carry no weight the arithmetic does not support.
+
+**Cost:** declared `18,144` placements (`15,984` census + `2,160` selector population) at the measured
+`0.0817` s per placement plus the control read's `60` fits: about `1,950` s, declared wall `2,700` s, declared
+peak `3,072` MiB. Measured wall, peak RSS and `git_dirty` are recorded in the receipt whatever they are.
+
+**Disk:** about `1.1` MB for the report (one row per board), no other artifact.
+
+**Learning-path:** a client-free selector that holds no regression and serves the clients at their label-chosen
+levels moves the family's binding term from selection to resolution, which EXP-108b already localised at the
+`0.03`-cell rung. A selector that trades one client for another closes the selection route and leaves the
+family where EXP-108b left it.
+
+**Rejected directions, not re-opened:** a continuous estimator of the basis (closed by EXP-095 and EXP-038);
+a client field or a case-name lookup (not available at inference, and the point of the pass); a wider family
+(`more pitch pairs or finer origins` would re-run EXP-107's and EXP-108's cost argument - `not re-run`, `not
+re-opened`); a decoder change (EXP-082's decode is imported unchanged); pooling the three clients into one
+score (V-322's board-denominator error, `not re-opened`).
+
+**Expected outcome:** most likely `selection-safe-inert` or `selection-trades`: geometry separates the mobile
+and console families by aspect and pitch, so a geometry scorer can plausibly hold the mobile clients where the
+feature selector dropped `mobile_dark_v4` from `10` to `2`, but it cannot be expected to reach the label-chosen
+`15`/`43` without the labels.
+
+**What it does not touch:** the granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the
+`26.417x` wall, the frame admission's nulls, the `166` captures, EXP-107's and EXP-108's verdicts, and any
+product claim. This pass happens at the census only.
+
+**Replaces:** nothing. EXP-108b remains the governing family card and is not edited.
