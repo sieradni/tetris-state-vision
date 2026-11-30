@@ -6854,3 +6854,25 @@ kill), `test_the_replaced_card_is_untouched_history` (the withdrawn text carries
 **Named green run:** `runs/exp109b-job-r1.json` (`passed`, exit `0`, `1,793.017` s at `b4d2da2`, `git_dirty: false`,
 peak `2,884,296,704` B) - control `34`/`444` and `300`/`444` (`34`/`446`, `301`/`446`), `S` `2`/`2`/`44`, `G`
 `0`/`2`/`3`, oracle `P` `2`/`15`/`43`, verdict `selection-trades`.
+### V-327 - the pressure-guard test raced its own grandchild and failed a suite it had already passed
+
+**Found:** 2026-11-30, on the second suite attempt at `40b8868` (`runs/exp109b-suite-r2-job.json`, `3,330` tests,
+one failure).
+**Symptom:** `test_pressure_guard.test_pressure_stops_child_and_grandchild` failed with
+`AssertionError: 1 != 125` and a grandchild traceback on `grand_file.read_text()`: the child had waited its
+declared `500 x 0.01` s for the grandchild's pid file, not found it, and died on the read. The same test passed in
+the `3,330`-test suite at `7a0e91e` with identical runner and test code, so the run at `40b8868` failed on the
+harness's own timing, not on the change under test.
+**Root cause:** a fixed `5` s sleep-poll against a freshly spawned grandchild under load. When the grandchild is
+scheduled late the parent proceeds and dereferences a missing file, so the test reports a guard defect where the
+guard is behaving correctly.
+**Why it mattered:** a red suite cannot be the gate, and re-running until green without saying why would hide a
+real guard regression if one ever occurred. The attempt is therefore retained and named, not overwritten.
+**Fix:** not repaired in this pass - the test is the record's instrument and a repair is its own card. The suite
+was re-issued at `1f04d3d` (docs-only change since `40b8868`) and passed `3,330` tests `OK`; both receipts are
+kept. A third occurrence in this class needs a standing instrument (a readiness file with a longer declared
+window, or a guard-side readiness signal), per the AGENTS.md three-defect rule.
+**Where it is stated:** `docs/SESSION_HANDOFF.md` (the gate prose names both attempts).
+**Guard:** none yet, by design; the detection is the suite itself.
+**Named green run:** `runs/exp109b-suite-r3-job.json` (`passed`, `3,330` tests `OK` in `390.067` s at `1f04d3d`,
+`dirty: false`, peak `959,426,560` B).
