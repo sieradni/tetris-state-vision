@@ -42,7 +42,6 @@ import exp104_enlarged_fit as harness  # noqa: E402
 CARD = "EXP-111"
 FIT_GROUPS = 1024
 CENSUS_GROUPS = 200
-WARM_GROUPS = 64
 VIEWS = (0, 1, 2)
 CONTROL_BOARDS = 446
 REACHABLE = 444
@@ -201,8 +200,7 @@ def complete_state():
     }
 
 
-def run(card_commit, output, fit_groups, census_groups, warm_groups, expect_boards, expect_cells,
-        declared_ceiling):
+def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_cells, declared_ceiling):
     import torch
     base.single_thread(torch)
     started = time.monotonic()
@@ -278,7 +276,7 @@ def run(card_commit, output, fit_groups, census_groups, warm_groups, expect_boar
         "seed": channel.SEED, "space": read.SPACE,
         "declared": {"fit_groups": fit_groups, "views": list(VIEWS), "fit_boards": expect_boards,
                      "fit_cells": expect_cells, "census_groups": census_groups,
-                     "warm_groups": warm_groups, "requirement": REQUIREMENT,
+                     "requirement": REQUIREMENT,
                      "committed_decode": COMMITTED_DECODE,
                      "committed_decode_error": COMMITTED_DECODE_ERROR,
                      "reachable_boards": REACHABLE, "declared_ceiling": declared_ceiling,
@@ -331,7 +329,7 @@ def probe(fit_groups, output):
     Path(output).parent.mkdir(parents=True, exist_ok=True)
     Path(output).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     say(f"probe: {payload['boards']} boards, {payload['cells']} cells, "
-        f"{payload['cache_mib']} MiB {payload['stored_dtype']} at {payload['seconds']} s")
+        f"{payload['cache_mib']} MiB {payload['cache_dtype']} at {payload['seconds']} s")
     say(f"probe report {Path(output).as_posix()}")
 
 
@@ -341,7 +339,6 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--fit-groups", type=int, default=FIT_GROUPS)
     parser.add_argument("--census-groups", type=int, default=CENSUS_GROUPS)
-    parser.add_argument("--warm-groups", type=int, default=WARM_GROUPS)
     parser.add_argument("--expect-boards", type=int, default=0)
     parser.add_argument("--expect-cells", type=int, default=0)
     parser.add_argument("--declared-ceiling", type=int, default=2800)
@@ -353,7 +350,7 @@ def main():
         return
     if args.expect_boards <= 0 or args.expect_cells <= 0:
         raise SystemExit("the population must be declared with --expect-boards/--expect-cells")
-    run(args.card_commit, args.output, args.fit_groups, args.census_groups, args.warm_groups,
+    run(args.card_commit, args.output, args.fit_groups, args.census_groups,
         args.expect_boards, args.expect_cells, args.declared_ceiling)
 
 
