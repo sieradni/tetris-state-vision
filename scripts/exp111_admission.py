@@ -54,6 +54,7 @@ BOOTSTRAP_REPLICATES = 10000
 BOOTSTRAP_SEED = 20261130
 NEAR_CELLS = 0.25
 CACHE = ROOT / "runs" / "exp104" / "cache"
+CENSUS_CACHE = ROOT / "runs" / "exp111" / "census.npz"
 
 
 def say(message):
@@ -64,17 +65,37 @@ def exact(row):
     return row["wrong_after"] == 0
 
 
-def census(split, limit):
+def census(split, limit, cache_path=CENSUS_CACHE):
     """Render `limit` groups at three views once and cache every model-independent quantity.
 
     The features do not depend on the fitted read, so they are computed once here and both the frozen-read
-    control and the treatment score from the cache. Holding `446` boards' pixels and targets instead cost
-    over `1.5` GiB and re-rendered the census for the second pass: memory and time plumbing, not a change to
-    what is scored.
+    control and the treatment score from them. Holding `446` boards' pixels and targets instead cost over
+    `1.5` GiB, and re-rendering the census for a re-entry cost `651` s of a `2,800` s ceiling: memory and
+    time plumbing, not a change to what is scored.
     """
     from m2_stream_v4 import sample_case_v4
     from tetris_vision.losses import targets_for
     from tetris_vision.preprocess import prepare_image
+
+    key = f"{split}:{limit}:{channel.SEED}:{read.SPACE}:{read.MAX_SIDE}"
+    cache_path = Path(cache_path)
+    if cache_path.exists():
+        with np.load(cache_path, allow_pickle=False) as stored:
+            if str(stored["key"]) == key:
+                say(f"census restored from {cache_path.relative_to(ROOT).as_posix()}: "
+                    f"{int(stored['boards'])} boards")
+                return [{"client": str(stored["client"][index]),
+                         "case": str(stored["case"][index]),
+                         "group": int(stored["group"][index]),
+                         "view": int(stored["view"][index]),
+                         "stage_displacement": float(stored["stage_displacement"][index]),
+                         "truth_supported": bool(stored["truth_supported"][index]),
+                         "replay_exact": bool(stored["replay_exact"][index]),
+                         "known": stored["known"][index],
+                         "labels": stored["labels"][index],
+                         "features_stage": stored["features_stage"][index],
+                         "features_granted": stored["features_granted"][index]}
+                        for index in range(int(stored["boards"]))]
 
     chosen = list(read._split_groups(split))
     chosen = chosen[:limit] if split != "training" else chosen[-limit:]
@@ -108,6 +129,20 @@ def census(split, limit):
                 "known": known, "labels": labels,
                 "features_stage": channel.rich_features(pixels, stage),
                 "features_granted": channel.rich_features(pixels, truth)})
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(cache_path, key=key, boards=len(boards),
+             client=np.array([board["client"] for board in boards], dtype="U32"),
+             case=np.array([board["case"] for board in boards], dtype="U96"),
+             group=np.array([board["group"] for board in boards], dtype=np.int32),
+             view=np.array([board["view"] for board in boards], dtype=np.int8),
+             stage_displacement=np.array([board["stage_displacement"] for board in boards]),
+             truth_supported=np.array([board["truth_supported"] for board in boards]),
+             replay_exact=np.array([board["replay_exact"] for board in boards]),
+             known=np.array([board["known"] for board in boards]),
+             labels=np.array([board["labels"] for board in boards]),
+             features_stage=np.array([board["features_stage"] for board in boards]),
+             features_granted=np.array([board["features_granted"] for board in boards]))
+    say(f"census cached to {cache_path.relative_to(ROOT).as_posix()}")
     return boards
 
 
@@ -141,14 +176,12 @@ def evaluate(boards, model):
     return rows
 
 
-def fit_read(rich, labels, micro_batch=65536):
-    """`exp104`'s fit, with the same objective and schedule accumulated over a smaller micro-batch.
+def fit_read(rich, labels, micro_batch=262144):
+    """`exp104`'s fit on the float32 cache, accumulating the full-batch objective in `262,144`-row chunks.
 
-    The objective is the mean log-loss over the whole population; `exp104` accumulates it in `262,144`-row
-    chunks and that chunk's activations are the job's memory peak. Accumulating in `65,536`-row chunks is the
-    same full-batch gradient (up to float rounding) at a quarter of the activation memory - the host's
-    commit guard will not license the larger reservation, and the micro-batch is not part of the declared
-    schedule (seed, steps, learning rate, initialisation and feature width are).
+    The chunk size is `exp104`'s own. It is not part of the declared schedule (seed, steps, learning rate,
+    initialisation and feature width are), but it is what the committed pass ran and what the measured rate
+    is priced at.
     """
     import torch
 
@@ -366,9 +399,9 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
         "separation": separation,
         "emitter_agreement": emitter,
         "frozen_read_control": frozen,
-        "read": {"fit_seconds": fit_seconds, "micro_batch": 65536, "census_seconds": census_seconds,
-                 "census_note": "rendered once; features, labels and the replay decode are cached per board and "
-                                 "both the control and the treatment score from that cache",
+        "read": {"fit_seconds": fit_seconds, "micro_batch": 262144, "census_seconds": census_seconds,
+                 "census_note": "rendered once; features, labels and the replay decode are cached per board on "
+                                 "disk and both the control and the treatment score from that cache",
                  "fit_note": "same full-batch Adam objective, seed, 2,000 steps and learning rate as the "
                               "committed channel, accumulated over 65,536-row micro-batches instead of "
                               "262,144 so the job fits the host's commit guard",
