@@ -65,7 +65,12 @@ def exact(row):
 
 
 def build(split, limit):
-    """`limit` groups of one split at three views, each board carrying its group and view."""
+    """`limit` groups of one split at three views, holding only what scoring needs.
+
+    The whole `case` and its full-resolution target tensors are dropped at the end of each board: keeping
+    `446` of them alive cost about `1.5` GiB of job commit and put the pass into the host's system-commit
+    guard, which is memory plumbing, not a change to what is scored.
+    """
     from m2_stream_v4 import sample_case_v4
     from tetris_vision.losses import targets_for
     from tetris_vision.preprocess import prepare_image
@@ -80,18 +85,28 @@ def build(split, limit):
             target = targets_for(case.frame.state, prepared)
             known = target["known"].reshape(-1).numpy().astype(bool)
             if int(known.sum()) == channel.CELLS:
-                cases.append((case, target, int(group), int(view)))
+                truth = channel.granted_lattice(case.frame.state)
+                cases.append({"client": case.record.get("client"),
+                              "case": case.record.get("sample_id") or case.record.get("name"),
+                              "group": int(group), "view": int(view),
+                              "pixels": raster(case.frame.image),
+                              "truth": (np.array(truth.origin, dtype=np.float64),
+                                        np.array(truth.u, dtype=np.float64),
+                                        np.array(truth.v, dtype=np.float64)),
+                              "known": known,
+                              "labels": target["occupied"].reshape(-1).numpy().astype(bool)})
     return cases
 
 
 def evaluate(cases, model):
     """Score one model on the granted lattice; every row carries its cluster key."""
     rows = []
-    for case, target, group, view in cases:
-        pixels = raster(case.frame.image)
-        truth = channel.granted_lattice(case.frame.state)
-        known = target["known"].reshape(-1).numpy().astype(bool)
-        labels = target["occupied"].reshape(-1).numpy().astype(bool)
+    for case in cases:
+        pixels = case["pixels"]
+        origin, u, v = case["truth"]
+        truth = channel.Lattice(origin.copy(), u.copy(), v.copy())
+        known = case["known"]
+        labels = case["labels"]
         stage = base.stage_or_none(pixels)
         if stage is None:
             raise SystemExit("the stage refused a census board; the control cannot reproduce")
@@ -107,9 +122,8 @@ def evaluate(cases, model):
         _, replay_board, _, _ = decode_exact(truth_margin)
         replay_exact = bool(np.array_equal(np.asarray(replay_board, dtype=bool) & known, labels & known))
         rows.append({
-            "client": case.record.get("client"),
-            "case": case.record.get("sample_id") or case.record.get("name"),
-            "group": group, "view": view,
+            "client": case["client"], "case": case["case"],
+            "group": case["group"], "view": case["view"],
             "stage_displacement": round(base.displacement(stage, truth, unit), 6),
             "truth_supported": bool(price.supported(list(labels))),
             "replay_exact": replay_exact,
