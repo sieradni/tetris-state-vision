@@ -9283,7 +9283,9 @@ figures and both denominators and all four sums close. The tail client is `conso
 
 **Admission:** the control must reproduce `34`/`444` stage and `300`/`444` granted (`301`/`446` all rows) with
 every per-client count and sum closing, the replayed decode must return every committed board, and both
-scorers must be fitted on the same `60` boards. `C` is the committed baseline named above; no other number is
+scorers must be fitted on the same `30` boards - EXP-108b's selector population, so arm `S` is
+comparable to the delivered `2`/`2`/`44`. (Amended before the run, not after: the selector population was
+declared at `60` boards and cut to `30` to hold the cube inside the `3,072` MiB ceiling.) `C` is the committed baseline named above; no other number is
 compared to a remembered one.
 
 **Kill:** the selection route is **closed** unless a client-free arm keeps every client at or above its committed
@@ -9293,7 +9295,7 @@ falls but none is served, `selection-holds` if the no-regression clause holds an
 oracle figure. A pass that only reproduces `2` of `145` tail boards does not move the family: the `2-of-145`
 recovery and the `106`/`76`/`5`/`0`/`0` falloff carry no weight the arithmetic does not support.
 
-**Cost:** declared `18,144` placements (`15,984` census + `2,160` selector population) at the measured
+**Cost:** declared `17,136` placements (`16,056` census + `1,080` selector population) at the measured
 `0.0817` s per placement plus the control read's `60` fits: about `1,950` s, declared wall `2,700` s, declared
 peak `3,072` MiB. Measured wall, peak RSS and `git_dirty` are recorded in the receipt whatever they are.
 

@@ -37,7 +37,8 @@ from exact_decode import decode_exact  # noqa: E402
 
 CARD = "EXP-109"
 FIT_GROUPS = 64
-SELECT_GROUPS = 20          # 60 boards x 3 views for BOTH scorers, disjoint from the census
+SELECT_GROUPS = 10          # 30 boards x 3 views for BOTH scorers, disjoint from the census
+                            # and identical to EXP-108b's population, so arm S is comparable
 VIEWS = (0, 1, 2)
 CENSUS_GROUPS = 200
 CONTROL_STAGE = 34
@@ -65,7 +66,7 @@ ARMS = ("C", "B", "S", "G")
 SMOKE = {"census": 1, "fit": 2, "select": 1}
 FEATURE_HIDDEN = 4
 GEOMETRY_HIDDEN = 24
-SELECTOR_STEPS = 400
+SELECTOR_STEPS = 300        # EXP-108b's step count, so arm S is a replication and not a cousin
 SELECTOR_LR = 3e-3
 
 TAIL_BOARDS = CLIENT_BOARDS[TAIL_CLIENT]
