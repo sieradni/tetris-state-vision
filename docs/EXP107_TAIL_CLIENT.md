@@ -23,7 +23,7 @@ Card `EXP-107` at `02c6939`, pre-registered before any EXP-107 receipt existed. 
 | memory | peak `2,996,494,336` B under a declared `3,072` MiB (`3,221,225,472` B) |
 | head | `git_dirty: false` at `02c6939` |
 | fits | read `87.431` s on `192` boards; selector `8.213` s, `645` parameters, loss `2.011116` (uniform over `13` is `2.564949`) |
-| cause probe | `runs/exp107-cause-r1.json` - `passed`, `171.836` s, peak `339,517,440` B, head `02c6939` with the probe script untracked when it ran; `runs/exp107-cause-r2.json` is the clean-head re-run |
+| cause probe | `runs/exp107-cause-r2.json` - `passed`, `171.406` s, peak `339,996,672` B, `git_dirty: false` at `2320e03`, output identical board-for-board to `runs/exp107-cause-r1.json` (the first run, whose head had the probe script itself untracked) |
 
 The census is the committed one: `446` boards over `200` development groups x `3` views, `444` representable
 under the support invariant, `2` unsupported truths. The two replay failures are exactly those two truths; on the
