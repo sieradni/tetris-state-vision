@@ -9426,7 +9426,10 @@ Keypoint *spread* and per-record colour statistics are not among the covariates 
   figure, `covariate-refusal` if the control, the `S` replication or the `G4` continuity fails.
 - Cost: declared `17,136` placements (`16,056` census + `1,080` selector population) at the measured `0.0817` s
   per placement plus `192` control-read fits and three selector fits: about `2,000` s, declared wall `2,700` s,
-  declared peak `3,072` MiB. Measured wall, peak RSS and `git_dirty` are recorded in the receipt whatever they are.
+  declared peak `3,584` MiB. Measured wall, peak RSS and `git_dirty` are recorded in the receipt whatever they are.
+  (Amended before this pass ran, not after: the peak was declared at `3,072` MiB, and the runner's launch-budget
+  rule requires `1.25x` the family's largest measured peak - `2,750.7` MiB at `runs/exp109b-job-r1.json`, so
+  `3,438.3` MiB - which `3,072` does not clear. Nothing else moved.)
 - Disk: about `1.4` MB for the report (one row per board carrying `26` covariates), no other artifact.
 
 **Learning-path:** if `G5` holds no regression and serves a client, the selection route is rescued on covariates
