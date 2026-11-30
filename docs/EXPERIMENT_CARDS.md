@@ -8901,3 +8901,71 @@ both named below.
   retained.
 - Predicted outcome, unchanged: **`exp104-carries`** - the board count at or above the `341` carry bar while the
   per-cell error stays above `0.000871`, or the reverse. The prediction is not a claim.
+
+## EXP-106 - the frame-robust read: train the read-out inside the admissible frame band
+
+Status: **pre-registered before any EXP-106 receipt exists**, 2026-11-30, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It opens no new data, no corpus axis and no threshold: it changes one mechanism, the
+distribution the read-out is fitted on, and is scored at the frame a product may use.
+
+- Question: does a read-out fitted on **misregistered** observations of the correct labels tolerate the stage
+  frame's own error, where nine arms that tried to *estimate* that frame (EXP-095 to EXP-101) were refused? The
+  frame is the largest measured term in the product gap: the same read reads `301` of `446` exact at the granted
+  lattice and `34` of `446` at the stage's ([EXP085_FRAME_REQUIREMENT.md](EXP085_FRAME_REQUIREMENT.md),
+  [EXP089_SEEDS.md](EXP089_SEEDS.md)), and `d_95 = 0.064` cells is the displacement within which that read is
+  exact on `95%` of the boards it can reach. Every refused arm chose a lattice and then read at it; none trained
+  the read to survive a wrongly chosen one.
+- Mechanism: the read-out is fitted on per-cell features sampled at lattices drawn from a **declared band** around
+  the true frame - the origin moved up to `0.35` cell on each axis, the pitch scaled by up to `0.6%` - so each
+  cell is seen as it actually appears under a stage-class frame error. At inference the read is unchanged: one
+  lattice in, `200` logits out. The band is measured, not fitted: `251` of the `446` census boards sit within
+  `0.25` cells of the truth and their stage pitch median is `0.65%` (EXP-090), and `0.35` cell is deliberately
+  sub-cell, so a cell's label is never a neighbouring cell's occupancy.
+- Information: the fit sees `5x` the per-cell observations it saw before (`153,600` cells instead of `38,400`)
+  drawn from a distribution the deciding population actually shows, instead of `1x` at a frame the population
+  never shows. It adds no feature, no parameter and no arm-selection.
+- Generalization: every score is on the `v4b` development split's held-out clients, which contribute no fit board;
+  the band is a property of the frame, not of a client, and its per-client effect is reported.
+- Population: the census EXP-083/089/104 fix - the first `200` development groups x `3` views with all `200`
+  cells known, `446` boards, `89,200` cells, `3` held-out clients, `444` representable under the support
+  invariant and `2` unsupported truths excluded from the scored set. Fit population: the committed `192` boards
+  (`64` training groups x `3` views), the same population EXP-104's frozen-read control refits.
+- Arms and controls: **C** the committed recipe (`158` features at the granted lattice, `channel.fit_mlp`
+  unchanged, `2,000` full-batch Adam steps, seed `20261026`); **J** the same recipe on the five declared draws
+  (identity plus the band's four corners); **C_M** and **J_M** the same two models with test-time marginalisation,
+  the mean logit over the frame and its four `0.25`-cell neighbours. **The control is C**: it must reproduce the
+  committed `34` stage / `301` of `446` granted read inside this run, or the pass is `frame-robust-refusal` with
+  every number marked inadmissible.
+- Metric: exact boards and pooled per-cell error at the **stage** frame are the endpoint; the same two at the
+  granted frame are the no-loss check; the displacement curve (`0`, `+/-0.25`, `0.5`, `1.0` cells on both axes)
+  is reported so the mechanism's reach is visible rather than inferred. The exact support decode is run at the
+  stage frame for every arm, because that is the read a product would use.
+- Kill: numeric and arithmetic from the record's own count. The gate is `95%` of `446` = `424` boards; from the
+  control's `34` the gap is `390`. **`frame-robust-carries`** iff J reaches `34 + ceil(0.50 x 390)` = **`229`**;
+  **`frame-robust-moves`** iff J reaches `34 + ceil(0.10 x 390)` = **`73`** **and** keeps the granted read
+  at `286` exact boards or more with error `<= 0.004422` (being `301 - 15` and `0.003845 x 1.15`);
+  **`frame-robust-trades-read`**
+  iff it reaches **`73`** without the granted check; **`frame-robust-inert`** otherwise. The marginalisation arms are
+  judged by the same `73` bar and are reported as secondary, never as the primary.
+- Cheapest instrument: the `--smoke` pass, which exercises the band sampler, both fits, every frame, the decode
+  and the control-refusal path on `2` fit groups and `1` census group.
+- Cost: `--memory-mib 3072 --wall-seconds 2400 --work-items 446`, one thread, CPU. The measured parts it scales
+  from: a `192`-board fit at `2,000` steps is `90` s (EXP-083), so the `5x` band fit is priced at `~450` s; the
+  census render is `~200` s and the frame/decode pass `~400` s. `2,400` s is the ceiling, not a target; a run that
+  exceeds it is host evidence and is re-entered, never widened to pass.
+- Disk: one report JSON under `8` MiB and its receipt. No weights are retained; the two read-outs are
+  `158 -> 64 -> 1` and are reproducible from the seed, the band and the population.
+- Learning-path: this moves condition 1 of [DIRECTION.md](DIRECTION.md) section 1 (registration), which is the
+  only condition measured to cost more than the read. It does not move conditions 2-4, and it cannot make a board
+  exact whose stage error is a whole cell: the band is deliberately sub-cell and the `195` boards beyond `0.25`
+  cells are a second regime (EXP-090), so a null here retires invariance and leaves the far regime to a
+  frame-conditioned read, not to a wider band.
+- Expected outcome, written before the run: **`frame-robust-moves`** or **`frame-robust-inert`** - J at `55`-`85`
+  stage exact boards against the control's `34`, a granted loss of at most `10` boards, and a relative error
+  reduction of at least `15%` at the `0.25`-cell displacements. Marginalisation is predicted to add at most `8`
+  boards over J and not to clear its own bar. The prediction is not a claim, and a null is the more informative
+  result: it would say the frame's last eighth of a cell is not reachable by invariance training.
+- What it does not touch: the read at the granted frame (`396` of `444` at `0.001025`, EXP-104), the
+  `read103b-unadmitted` status, the `26.417x` wall (EXP-075, scoped to the `240`/`1,024` weights), the frame
+  admission's measured nulls (`0.756720` at `11.7667%`, abstention `coverage-null`), the `166` captures
+  (`0/166`) and every threshold in the record. No product claim follows from a pass.
