@@ -8976,3 +8976,109 @@ are the committed `channel.fit_mlp` unchanged - no step, seed, width or feature 
   `read103b-unadmitted` status, the `26.417x` wall (EXP-075, scoped to the `240`/`1,024` weights), the frame
   admission's measured nulls (`0.756720` at `11.7667%`, abstention `coverage-null`), the `166` captures
   (`0/166`) and every threshold in the record. No product claim follows from a pass.
+## EXP-107 - the tail client: is its board determinable at the stage's own lattice?
+
+Status: **pre-registered before any EXP-107 receipt exists**, 2026-11-30, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It opens no new data, no corpus axis and no threshold: it measures one client's
+boards under one declared candidate ladder and one declared mechanism, and it uses no capture outside the
+committed census.
+
+- Question: EXP-106 found the stage frame's residue is a tail (`194` of `444` boards beyond a quarter cell,
+  none exact, `p95` `7.95` cells) concentrated in one client. Is that tail an **information deficit** - the
+  board cannot be determined from the granted inputs, so no read can fix it - or a **stage/read term** a
+  declared mechanism can recover? Re-derived from the committed report's own per-board rows, the same read
+  reads `console_tv_v4` `106` of `145` exact at the granted lattice (`0.003172` per cell) and `0` of `145` at
+  the stage's (`0.228310`), while `mobile_dark_v4` reads `44` of `149` granted (`0.008389`) and `10` of `149`
+  stage (`0.066879`) and `mobile_light_v4` `150` of `150` granted (`0.000000`) and `24` of `150` stage
+  (`0.087600`). So the tail client's occupancy *is* present in the granted inputs, and the client whose read
+  is weak is a different one. The open question is whether a mechanism may select the placement without the
+  labels.
+- Mechanism: one supervised **candidate selector**. For each board the instrument builds `13` declared
+  stage-relative placements (the stage itself, plus `+/-0.5`, `+/-2` and `+/-8` cells along each axis), extracts
+  the same committed `158` per-cell values at each, and a `158 -> 4 -> 8 -> 1` encoder pooled over the board
+  scores the `13` placements jointly; the argmax is read with the frozen committed read. **The selector never
+  sees the read's output**: its input is the multi-candidate feature set, which is the information the read
+  does not have. That is the distinction from the refused label-free rankings (EXP-099 to EXP-101), which
+  scored a candidate by the read's own logits (EXP-099), by the candidate's predicted rows against the pixels
+  (EXP-101) or by board-level plausibility (EXP-100). The trained weights (`645` parameters) are fitted on the
+  training split's own boards through the same stage, with the candidate carrying the fewest wrong cells as the
+  label.
+- Information: the selector's declared source is the `13` placements' per-cell features - `13x` the feature
+  extraction of a single-placement read, and the only new information in the card. It adds no pixel, no
+  capture and no label: the labels are the corpus's own, used on the training split and on the scoring, as the
+  control uses them. The granted lattice is an instrument and is never an input to the selector.
+- Generalization: the fit population is the committed `64` training groups x `3` views (`192` boards); the
+  selector adds `22` further training groups x `3` views (`66` boards), disjoint from the census; the census is
+  the committed `200` development groups x `3` views, whose three clients are held out and contribute no fit
+  board.
+- Population: the census EXP-083/089/104/106 fix - `446` boards, `89,200` cells, `3` held-out clients, `444`
+  representable under the support invariant and `2` unsupported truths scored separately. The primary is
+  `console_tv_v4`'s `145` boards; `mobile_dark_v4` (`149`) and `mobile_light_v4` (`150`) are the no-regression
+  controls and are reported alongside.
+- Arms and controls: **C** the committed read (`158` features at the granted lattice, `channel.fit_mlp`
+  unchanged, `2,000` full-batch Adam steps, seed `20261026`) applied at the stage lattice; it must reproduce
+  `34` of `446` stage and `301` of `446` granted, and per client `0`/`10`/`24` stage and `106`/`44`/`150`
+  granted on the `444` representable boards, or the pass is `tail-refusal` and every arm number is inadmissible.
+  **R** the reach instrument - no fit, no selection - the same read at all `13` candidates, reporting the
+  smallest declared radius at which each board is exact; it is a bound on what any selector over this ladder
+  could win and is never a product mechanism. **S** the selector above.
+- Admission: numeric, checked before any arm is scored. `C` must reproduce `34`/`446` stage, `301`/`446`
+  granted and the per-client `0`/`10`/`24` and `106`/`44`/`150` exactly; the census must be `446` boards,
+  `444` representable, `2` unsupported truths, `0` replay failures on the `444`; each board must carry exactly
+  `13` candidate blocks; the selector population must be non-empty and its features and labels agree in length;
+  and the read's fit is the committed `channel.fit_mlp` with no step, seed, width or feature moved.
+- Metric: exact boards and mean per-board per-cell error at the stage frame, per client, for `C`, `R` and `S`.
+  `R`'s recovery-radius histogram (boards first exact at `0.5`, `2`, `8` cells, or at none) is the cause
+  measurement: a tail that becomes exact at `0.5` is a refinement term; one that needs `8` is a detection
+  failure; one that never becomes exact is an information deficit. The exact support decode is run at the
+  selector's choice so the product read is visible beside the raw read.
+- Kill: numeric and arithmetic from the control's own count. The tail client is at `0` of `145`; the `95%` gate
+  is `138` boards and the gap is `138`. **`tail-carries`** iff `S` reaches `0 + ceil(0.50 x 138)` = **`69`**
+  tail-client boards **and** neither control client loses a board (`mobile_dark_v4 >= 10`,
+  `mobile_light_v4 >= 24`); **`tail-moves`** iff `S` reaches `0 + ceil(0.10 x 138)` = **`14`** under the same
+  no-regression condition; **`tail-trades`** iff it reaches `14` while regressing a control client; and
+  **`tail-inert`** otherwise. A pass that recovers one client and loses another is a refusal, never a win.
+- Cheapest instrument: the `--smoke` pass, which exercises the `13`-candidate cube, the selector's fit and
+  choice, every candidate block, the decode and the control-refusal path on `2` fit groups, `1` selector group
+  and `1` census group.
+- Cost: `--memory-mib 3072 --wall-seconds 3600 --work-items 446`, one thread, CPU. Measured parts it scales
+  from: EXP-106's scored pass rendered `446` boards x `10` placements in `1,300` s, i.e. `0.29` s per
+  board-placement. This card's placements are `13 x 444` census (`5,772`), `13 x 66` selector (`858`) and `192`
+  at the granted lattice for the fit, so `6,822 x 0.29` = `1,978` s, plus the stage at `0.22` s/board over
+  `510` boards (`112` s), the census render (`200` s) and the two fits (`90` s + `30` s): `~2,410` s. The
+  declared `3,600` s is the ceiling with a `1.5x` margin, not a target; a run that exceeds it is host evidence
+  and is re-entered, never widened to pass.
+- Disk: one report JSON under `2` MiB (`444` boards x `13` candidate flags and errors) and its receipt. No
+  weights are retained; the selector's `645` parameters are reproducible from the seed, the ladder and the
+  population.
+- Learning-path: this moves condition 1 of [DIRECTION.md](DIRECTION.md) section 1 (registration) on the one
+  client where the residue lives, and it is the card EXP-106's record asked for: it does not touch the read's
+  granted quality, the wall or the product claim. If it recovers boards it converts the frame term from "a tail
+  no arm reaches" into "a selection the features can see"; if it does not, the radius histogram says whether
+  the next object is a refinement (exact at `0.5`), a detector (exact only at `8`) or the product's coverage
+  boundary (never exact under the ladder).
+- Rejected directions, and why. **Frame estimation** (EXP-095 to EXP-101: pooled affine map, grid selector,
+  read-output ranking, predicted-row agreement, plausibility) - refused, and not re-run as though open.
+  **Sub-cell invariance training** (EXP-106) - refused at `2.8x` the granted error with no stage gain.
+  **A wider invariance band** - inadmissible above half a cell, where a draw reads a neighbour's cell under
+  this cell's label. **A per-client constant or a cross-board regression** (EXP-037, EXP-038 and the standing
+  rule in [AGENTS.md](../AGENTS.md)) - refused, and this client's own spread refutes it before a fit: median
+  `1.454949` cells against a `p95` of `7.95`, with only `15` of `145` boards within a quarter cell, so no
+  constant is closer than the stage already is. **Board-level abstention** (`coverage-null`) - refused.
+  **Higher-resolution capture or multi-scale features** - they change the photometry, not the geometry, and
+  cannot move a `1.45`-cell displacement; the granted-frame read already reaches `0.003172` on this client at
+  the current resolution, so resolution is not the measured deficit. **Re-ranking the detector's own
+  hypotheses** - it needs the stage to expose alternatives it does not currently return, which is a runtime
+  change outside this instrument; it is recorded as the natural follow-up if the ladder fails, not smuggled in
+  here. **Multi-view voting** - the corpus's three views are separate captures of the same state, not a stream,
+  and the read fails on all of them at the stage frame, so there is no view to vote from.
+- Expected outcome, written before the run: **`tail-inert`** or **`tail-moves`** - the reach histogram is
+  predicted to be bimodal, with the near boards recovering at `0.5`-`2` cells and the far ones never exact
+  under the ladder, and the selector is predicted to pick the stage or one of the `2`-cell candidates on most
+  boards. A recovery of `14` or more tail-client boards without a control regression is the informative
+  positive; the more likely null says the tail is a detection failure at a scale the ladder does not reach,
+  and that the honest move is the product's per-client coverage boundary rather than another read.
+- What it does not touch: the read at the granted frame (`396` of `444` at `0.001025`, EXP-104), the
+  `read103b-unadmitted` status, the `26.417x` wall (EXP-075, scoped to the `240`/`1,024` weights), the frame
+  admission's measured nulls (`0.756720` at `11.7667%`, abstention `coverage-null`), the `166` captures
+  (`0/166`) and every threshold in the record. No product claim follows from a pass.
