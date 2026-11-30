@@ -7599,10 +7599,10 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp108-suite-r1-job.json` - the suite re-issued at the head that carries EXP-108, its
-record, this checkpoint and their entry points. It is re-issued rather than repointed because
-`scripts/exp108_basis_span.py` moved after `runs/exp107-suite-r1-job.json` ran at `2320e03`, and a gate receipt
-is invalidated by a code change; the earlier receipts keep their own numbers as history.
+**Gate receipt:** `runs/exp108b-suite-r1-job.json` - the suite re-issued at the head that carries EXP-108b, the
+reconciled census accounting, this checkpoint and their entry points. It is re-issued rather than repointed
+because `scripts/exp108_basis_span.py` moved after `runs/exp108-suite-r1-job.json` ran at `b63aa9e`, and a gate
+receipt is invalidated by a code change; the earlier receipts keep their own numbers as history.
 
 **Checkpoint 2026-11-30 - the frame-robust read is refused, and the frame term is one client's tail.**
 
