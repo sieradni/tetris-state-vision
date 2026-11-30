@@ -2076,9 +2076,12 @@ clients already sit inside a tenth of a cell.
 
 Binding consequences:
 
-1. **No invariance card and no wider band.** Above half a cell a lattice draw reads a neighbouring cell's pixels
-   under this cell's label, which is a relabelling and not an observation; below it, EXP-106 measures the payoff
-   as negative at the endpoint.
+1. **No invariance card at the committed read, and no wider band.** Above half a cell a lattice draw reads a
+   neighbouring cell's pixels under this cell's label, which is a relabelling and not an observation; below it,
+   EXP-106 measures the payoff as negative at the endpoint. The refusal is scoped to the committed `192`-board
+   read it was measured on, and a card at the enlarged `6,138`-board read would have to justify `4x` the feature
+   cost against a `2.8x` granted loss measured at the smaller population - while the reason it cannot move the
+   endpoint (a whole-cell tail, `0` exact far boards in either arm) is not a function of the fit population.
 2. **The frame's next object is the stage's tail on `console_tv_v4`, or a frame-conditioned read.** The second
    needs a mechanism that ranks candidates from something other than its own output, and EXP-099 to EXP-101
    closed every output-only ranking; a card must bring an information source the read does not already contain.

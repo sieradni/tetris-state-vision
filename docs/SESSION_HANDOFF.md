@@ -168,8 +168,10 @@ programme.
   Training the read-out inside the measured band (`0.35` cell, `0.6%` pitch) flattens the error curve beyond
   a quarter cell and still reads `32` of `444` at the stage frame against the control's `34`, at `2.8x` the
   granted error. The endpoint's error is a whole-cell tail (`p95` `7.95` cells, `194` far boards, `0` exact in
-  any arm), not the fraction of a cell a sub-cell band can reach. Do not re-run invariance training, and do not
-  widen the band: above half a cell it samples a neighbour's cell under this cell's label.
+  any arm), not the fraction of a cell a sub-cell band can reach. Do not re-run invariance training at this
+  population, and do not widen the band: above half a cell it samples a neighbour's cell under this cell's label.
+  The refusal is scoped to the committed `192`-board read; a card at the enlarged `6,138`-board read would be new
+  work with `4x` the feature cost, and its cause would still not be the read.
 - Re-issue requirement: retired (`docs/REISSUE_REPRICING.md`); one reasoned allowance entry, no
   artifact rewriting, no hand-edited digests.
 

@@ -90,12 +90,14 @@ read that is exact at `0.09` cells can be exact at `1.45`.
 
 ## 5. What this closes, and what it leaves
 
-- **Closed: invariance training at the read's input.** The cheapest form of frame robustness - see the board
-  under its own error distribution - is measured, works on its own terms, and cannot move the endpoint because
-  the endpoint's error is a tail of whole-cell displacements, not a fraction of a cell. With EXP-095 to EXP-101
-  (every *estimation* form) refused, the frame line now has both a mechanism family refused at the read and a
-  family refused at the estimator. That is the second independent mechanism the wall protocol asks for before a
-  direction is retired.
+- **Closed: invariance training at the read's input, at this population.** The cheapest form of frame robustness
+  - see the board under its own error distribution - is measured, works on its own terms, and cannot move the
+  endpoint because the endpoint's error is a tail of whole-cell displacements, not a fraction of a cell. With
+  EXP-095 to EXP-101 (every *estimation* form) refused, the frame line now has both a mechanism family refused at
+  the read and a family refused at the estimator. The scope is the committed `192`-board read: the tail argument
+  does not depend on the fit population (the far regime is `0` exact in either arm, and no sub-cell band reaches a
+  whole-cell displacement), but the `2.8x` granted cost is measured at this population and a card at the enlarged
+  `6,138`-board read would be a new one with `4x` the feature cost to justify.
 - **Not a wall on the frame, because the cause is a client.** The `195`-board far regime and the
   `console_tv_v4` concentration are measured, and a deterministic stage that reads `1.45` cells on one client
   and `0.09` on another is a stage problem, not an information bound. The next object is the stage's own tail
