@@ -9705,3 +9705,41 @@ Status: **pre-registered before any EXP-113 measurement exists**, 2026-11-30, un
 "validated on full-mask boards, and on partial masks exact over the labelled cells modulo EXP-047's completion",
 with the exponential-co-optimality argument stated beside it; the `1,348` rows gain a class and a reason, and the
 interval is re-reported on whatever decodes.
+
+## EXP-114 - what decision the declared corpus can support: the cluster ceiling on the requirement
+
+Status: **pre-registered before any EXP-114 measurement exists**, 2026-11-30, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It moves no threshold, no claim status and no decision rule; it measures whether the
+*declared corpus* can reach the precision those rules need.
+
+- Question: EXP-112 priced `n* = 2,824` states to separate the `0.000083` gap at a clustered `95%` two-sided
+  interval and found `1,728` available. The declared v4b block (`holdout_v4.BOARD_BLOCKS`) gives development
+  `1,728` and audit `576`. Does **any** allocation inside the declared corpus reach `n*`, and if not, how far short
+  is it and what would the read have to be for `2,304` states to decide?
+- Mechanism: closed-form cluster-robust variance for the per-cell ratio, computed from the committed census's own
+  per-state totals `(wrong, known)` - the same estimator EXP-112's cluster bootstrap approximated. No rendering,
+  no refit, no new checkpoints; the split sizes come from the committed declarations, not from prose.
+- Information: the committed `5,184`-row census (features + the frozen EXP-111 model + labels), `n = 1,728`
+  clusters, the committed requirement `0.000870657`, and `holdout_v4.BOARD_BLOCKS`.
+- Generalization: this is a bound on the corpus as declared, not on any sample. It applies to every future pass
+  that scores the requirement on this split.
+- Population: every state of the committed development split (`1,728`) and the declared audit block (`576`),
+  `2,304` in total; the metric is unchanged (per-cell error over known cells, clustered by state).
+- Metric: cluster-robust standard error of the ratio at `1,728` clusters; `n*` for the two-sided `95%`, one-sided
+  `95%` and one-sided `90%` rules; the maximum attainable `n` (`2,304`); the smallest gap decididable at `2,304`;
+  and the point estimate that would be needed at `2,304` to clear the requirement under the standing rule.
+- Admission: the closed-form standard error must reproduce EXP-112's recorded half-width `0.000105975` (within
+  `1%`) **before** any ceiling number is used; the census must hold `5,184` rows and `1,728` scored states; the
+  declared blocks must sum to `9,216` groups.
+- Kill: **`exp114-corpus-cannot-decide`** iff `n*(95% two-sided) > 2,304`; **`exp114-corpus-can-decide`**
+  otherwise; **`exp114-control-failed`** if the standard-error control misses. No verdict here changes
+  `exp112-unresolved`, `exp111-indeterminate` or `read103b-unadmitted`.
+- Complete state: **queue, hold and `all_three` are not measured**; the board figure is not substituted for them.
+- Cost: one job, declared **`2,800` s** ceiling, `1,536` MiB, one thread - `3,812` committed decodes plus
+  arithmetic (`~70` s expected, measured under the same code path as EXP-113's reconcile).
+- Disk: one JSON report, under `10` KB; no arrays, no weights, the census read memory-mapped.
+
+**Learning-path:** if the corpus cannot decide, the finding is a corpus bound, not a measurement failure, and the
+record must say plainly that the requirement is unreachable inside the declared block - with the two owner-level
+routes priced (a larger declared corpus, or a weaker pre-registered rule) and the point estimate that would make
+`2,304` states sufficient. No new generator block is opened under this card.
