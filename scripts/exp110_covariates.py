@@ -275,7 +275,7 @@ def fit_selector(builder, inputs, targets, width=None, name="selector"):
     import torch
 
     torch.manual_seed(channel.SEED)
-    model = builder()(width) if width is not None else builder()()
+    model = builder()(width)
     x = torch.tensor(inputs, dtype=torch.float32)
     y = torch.tensor(targets, dtype=torch.long)
     optimizer = torch.optim.Adam(model.parameters(), lr=SELECTOR_LR)
@@ -390,8 +390,8 @@ def evaluate(card_commit, output, fit_groups, select_groups, census_groups, decl
     fitted = {}
     for name, builder, inputs, width in (
             ("features", build_feature_selector, np.stack(cubes), channel.RICH_WIDTH),
-            ("geometry", build_covariate_selector, partial_rows, None),
-            ("covariates", build_covariate_selector, full_rows, None)):
+            ("geometry", build_covariate_selector, partial_rows, len(GEOMETRY_NAMES)),
+            ("covariates", build_covariate_selector, full_rows, COVARIATE_WIDTH)):
         began = time.monotonic()
         fitted[name] = fit_selector(builder, inputs, targets, width=width, name=name)
         fitted[name]["seconds"] = round(time.monotonic() - began, 3)
@@ -628,7 +628,8 @@ def evaluate(card_commit, output, fit_groups, select_groups, census_groups, decl
         f"({control_stage_all}/{len(rows)} and {control_granted_all}/{len(rows)} over all rows) -> "
         f"{'passed' if control['passed'] else 'REFUSED'}")
     say("per client, stage / S / G4 / G5 / oracle: " + ", ".join(
-        f"{client.split('_')[0]} {by_client[client]['c_stage_exact']}/{by_client[client]['s_exact']}"
+        f"{client.replace('_v4', '').replace('_tv', '')} "
+        f"{by_client[client]['c_stage_exact']}/{by_client[client]['s_exact']}"
         f"/{by_client[client]['g4_exact']}/{by_client[client]['g5_exact']}"
         f"/{oracle[client]['exact']}" for client in clients))
     say("separable on (mobile gap, console gap): " + ", ".join(
