@@ -9519,3 +9519,83 @@ its admission check, not a changed verdict.
 **What it does not touch:** the granted read (`396` of `444` at `0.001025`), `read103b-unadmitted`, the `26.417x`
 wall, the frame admission's nulls, the `166` captures, EXP-107's, EXP-108's and EXP-109's verdicts, and any product
 claim. The `2`-of-`145` tail and the `106`/`76`/`5`/`0`/`0` falloff carry no weight in this verdict.
+## EXP-111 - the enlarged read's admission, decided by a clustered interval over census states
+
+Status: **pre-registered before any EXP-111 scoring receipt exists**, 2026-11-30, under the standing owner grant
+in [AGENTS.md](../AGENTS.md) and the settlement recorded in
+[RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md) (2026-11-29: the census construction is
+approved, the frozen-read control needs no approval because it is stricter, and the **size is a card parameter**).
+It **supersedes `read103b-unadmitted`** as the enlargement's governing read. EXP-103b, EXP-103 and EXP-104 are not
+edited and their own statuses stand; this card's read is a new, distinct pass.
+
+- Question: with the control question settled and the size a card parameter, does the reader fitted on `1,024`
+  training-split groups - the one priced size no pass has run - meet the relaxed release requirement
+  `0.000870657` per cell on the `444`-board development census, judged by whether a **clustered** interval over
+  census states covers it? May the enlargement be admitted where `read103b-unadmitted` could not be?
+- Mechanism: the committed pixel channel (`158` features, `240`-unit MLP, `2,000` full-batch Adam steps, seed
+  `20261026`) fitted on `1,024` training-split groups x `3` views = **`3,068` boards / `613,600` cells** (measured
+  by the build-only probe `runs/exp111/probe.json`, receipt `runs/exp111-probe-r4-job.json` at `3cbd89b`, cached
+  `370.4` MiB `float32`), read at the **granted** lattice and decoded by EXP-082's exact support decode imported
+  unchanged. No alphabet, no candidate row, no threshold and no frame arm.
+- Information: the census rasters and their granted lattices. Not available: client identity, phase, the truth's
+  provenance and any label-derived quantity. The fit population is disjoint from the census by group block
+  (`max(fit groups) < min(development groups)`), asserted inside the run.
+- Generalization: the three held-out development clients. The interval is drawn over **census states**, not
+  boards, because each state is rendered by all three clients (`~149` groups x `3` views = `446` rows); a
+  board-level interval would treat three views of one state as independent draws.
+- Population: the committed census exactly - `446` rows = `444` representable + `2` unsupported truths, of which
+  one is granted-exact. Per-client rows `146`/`150`/`150`; representable `145`/`149`/`150`. Bar population is the
+  `444`.
+- Metric: per-cell error `e = (FP + FN) / known_cells` over the `444`, with a **clustered percentile interval**
+  (`2.5`/`97.5`) from `10,000` bootstrap replicates that resample census groups (states) and keep every board of
+  a chosen state; seed `20261130`. Beside it: exact boards, per-client error and exact count, and the near/far
+  split at `0.25` cells of stage displacement.
+- Admission: the frozen-read control must reproduce `34`/`446` stage and `301`/`446` granted **before any
+  treatment number is computed** (committed `192`-board read refitted inside the run from
+  `runs/exp094/cache/read.npz`); the census must be `446` boards / `444` representable / `2` unsupported truths;
+  replay must fail on `0` of the `444`; the fit population must equal the declared `3,068` boards / `613,600`
+  cells; the emitter must agree with EXP-094's scalar reference on `400` pairs at `< 1e-9`. A failure is the
+  result, recorded as a refusal, never a number.
+- Kill: numeric and read from the interval. **`exp111-admitted`** iff the clustered upper bound is `<= 0.000870657`;
+  **`exp111-misses`** iff the clustered lower bound is `> 0.000870657`; **`exp111-indeterminate`** iff the interval
+  covers the requirement without its upper bound falling below it. `exp111-void` if replay fails,
+  `exp111-protocol` if the census does not reproduce, `exp111-control-refused` if the frozen read diverges. Only
+  `admitted` licenses a capability sentence; `indeterminate` is reported as **not admitted**.
+- Complete state: **board exactness is measured here; queue, hold and `all_three` are not** - this read has no
+  queue or hold head. The report says `not measured` for those terms and never substitutes the board-only count
+  for the gate's complete-state figure (the only complete-state measurement in the record is
+  `runs/fullparse-read-r1.json`'s `15` cases, `0/15`, and EXP-080's certified `28` cases, hold `1/25`; neither is
+  this population).
+- Cost: declared wall **`2,800` s**, memory **`3,072` MiB**, `446` work items, one CPU thread. Priced from
+  measured stages: the fit at `1,024` groups is `3,068 x 0.3284` s = `1,007.5` s (EXP-104's measured `2,015.682` s
+  for `6,138` boards), the census build `218` s, the frozen-read control `~144` s, the census decode `~410` s -
+  `~1,780` s, and the `813` s fit-population build is already paid and cached. The declared ceiling is that
+  estimate with a `57%` margin, not a target; a run that exceeds it is host evidence and is re-entered, never
+  widened to pass.
+- Disk: the report is about `1` MB (one row per scored board). The fit cache is `370.4` MiB `float32`, retained
+  beside EXP-104's `740.6` MiB `float32` cache, inside the `1.5` GiB retained-bytes line; no weights are kept, and
+  the model reproduces from the cache, the seed and the committed schedule.
+
+**Learning-path:** if the interval admits, the enlargement becomes the record's capability read and its number,
+population and interval are cited together; if it misses or is indeterminate, the three-point curve
+(`512` groups `0.000968`, `1,024` groups this pass, `2,048` groups `0.001025`) says whether the population lever is
+saturated at the dtype it is fitted in - a measurement that bounds the read-side lever rather than a new arm. In
+both directions the gate's other terms (queue, hold) and the frame stay exactly where they were, and no product
+claim follows.
+
+**Rejected directions, not re-opened:** re-scoring `read103b` in place (this is a new labeled read); the stage arm
+as a control (read-dependent, EXP-103's finding); seeding or re-running for a better interval (the rule is fixed
+here); widening the card after the interval is seen; treating the `444` boards as independent draws (the interval
+is clustered over states); substituting board exactness for complete state; three seeds (a separate card); the
+audit split; any frame family.
+
+**Expected outcome, written before the run:** **not admitted**, with a point near `0.00099` - between the
+`512`-group read's `0.000968` and the `2,048`-group read's `0.001025` - and an interval of roughly `+/-0.00012`.
+The informative positive is an upper bound at or below `0.000870657`, which would require the point to land below
+about `0.00075`; the informative negative is a lower bound above the requirement, which would say the lever is
+saturated at every size the record has run.
+
+**What it does not touch:** the granted read (`396` of `444` at `0.001025`, EXP-104), `read103b-unadmitted`'s own
+status as a pass (it remains unadmitted; this card is its successor), the `26.417x` wall (scoped to the
+`240`/`1,024` weights), the frame admission's nulls, `coverage-null`, the `166` captures (`0/166`), and any
+product claim.
