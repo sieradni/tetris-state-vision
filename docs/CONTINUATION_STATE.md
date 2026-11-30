@@ -7933,5 +7933,24 @@ Record [EXP112_VARIANCE.md](EXP112_VARIANCE.md); report `docs/exp112-variance-r1
 - **Open.** `n* = 2,824` vs `1,728` states, the one-sided/sequential rule, the frame family, the audit split and the
   three-seed block - all still the owner's; no threshold, verdict or decision rule moved.
 
-**Gate receipt:** `runs/exp113-suite-r2-job.json` - the suite re-issued at the head that carries EXP-113, its record
+**Gate receipt (history, superseded by checkpoint eleven):** `runs/exp113-suite-r2-job.json` - the suite re-issued at the head that carries EXP-113, its record
 and this checkpoint; `runs/exp112-suite-r1-job.json` keeps its number as history.
+
+**Checkpoint 2026-11-30 (eleven) - the corpus, not the variance, is the binding term.**
+
+- **Cards.** `EXP-114` at `30cfad7` (`exp114-control-failed`: its closed-form standard error missed the recorded
+  percentile half-width by `1.21%`, V-334) and `EXP-115` at `c366198`, pre-registered as its replacement.
+- **Control.** `runs/exp115-job.json` (`passed`, `63.2` s, `265,908,224` B) reproduces EXP-112 exactly at `1,728`
+  clusters: `0.000953568`, `[0.000849379, 0.001061330]`.
+- **Ceiling.** At the declared `2,304` non-training clusters (development `1,728` + audit `576`) the interval is
+  `[0.000865123, 0.001046037]`, half `0.000090457` - it still covers the requirement, by `5.5e-6`.
+- **Shortfall.** `n* = 2,699` with the measured exponent `0.5504`, `2,824` with `1/sqrt(n)`; both exceed `2,304`
+  by `395`/`520` states. Verdict **`exp115-corpus-cannot-decide`**. `2,304` states would decide at a point of
+  `0.000961114` (`0.79%` above the measured one).
+- **Routes (owner's).** A larger declared corpus, or a weaker pre-registered rule - refused now as post-hoc. No
+  generator block was opened, no `GROUP_SPACE`/`BOARD_BLOCKS` change was made, no rule was set from this data.
+- **Complete-state terms.** queue, hold and `all_three` **not measured**; the board figure is not substituted.
+- **Open.** Everything in checkpoint ten's open list, now with a measured corpus bound attached to the states route.
+
+**Gate receipt:** `runs/exp116-suite-r1-job.json` - the suite re-issued at the head that carries EXP-115, its record
+and this checkpoint; `runs/exp113-suite-r2-job.json` keeps its number as history.

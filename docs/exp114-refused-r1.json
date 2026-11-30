@@ -1,0 +1,71 @@
+{
+  "instrument": "exp114-decision-ceiling",
+  "card": "EXP-114",
+  "verdict": "exp114-control-failed",
+  "point": 0.0009535676810073452,
+  "requirement": 0.000870657,
+  "gap": 8.291068100734519e-05,
+  "clusters": 1728,
+  "scored_rows": 3812,
+  "states": 1728,
+  "views_per_state": 2.2060185185185186,
+  "standard_error": 5.472585304064274e-05,
+  "half_width_two_sided_95": 0.00010726070098289156,
+  "control": {
+    "recorded_half_width": 0.000105975,
+    "reproduced": 0.00010726070098289156,
+    "relative_error": 0.012132115903671279,
+    "passes": false
+  },
+  "n_star": {
+    "two_sided_95": 2892.03826736516,
+    "one_sided_95": 2036.865568130549,
+    "one_sided_90": 1236.4598658112086,
+    "recorded_two_sided_95": 2824,
+    "relative_error_vs_recorded": 0.024092870880014237
+  },
+  "corpus": {
+    "training": [
+      0,
+      6912
+    ],
+    "development": 1728,
+    "audit": 576,
+    "declared_total": 9216,
+    "non_training_ceiling": 2304,
+    "shortfall_two_sided_95": 588.0382673651602
+  },
+  "at_ceiling": {
+    "clusters": 2304,
+    "standard_error": 4.739397897697047e-05,
+    "gap_needed_two_sided_95": 9.28904918789106e-05,
+    "point_needed_two_sided_95": 0.0009635474918789107,
+    "current_point": 0.0009535676810073452,
+    "point_would_need_to_rise_by": 9.979810871565443e-06
+  },
+  "alpha_that_decides": {
+    "two_sided": {
+      "1728": 0.12976771352058636,
+      "2304": 0.08022316127066365
+    },
+    "one_sided": {
+      "1728": 0.06488385676029318,
+      "2304": 0.04011158063533182
+    },
+    "z_at_current": 1.5150185223384403,
+    "z_at_ceiling": 1.749392703398735
+  },
+  "routes": {
+    "corpus": "a declared corpus with at least 2893 non-training states (589 more than development plus audit)",
+    "rule_one_sided_95": "one-sided 95% needs 2037 states, inside the declared block; adopting it now would be post-hoc and is refused"
+  },
+  "complete_state": {
+    "board": "measured by this pass on the census below",
+    "queue": "not measured: this read has no queue head",
+    "hold": "not measured: this read has no hold head",
+    "all_three": "not measured: the conjunct requires queue and hold, which this read does not produce",
+    "only_measurement_in_record": "runs/fullparse-read-r1.json (15 cases, board 0/15, queue 0/12, hold 0/15, all_three 0/15) and EXP-080's certified instrument (board 28/28, hold 1/25) - neither is this population"
+  },
+  "elapsed_seconds": 62.554,
+  "within_declared_ceiling": true
+}

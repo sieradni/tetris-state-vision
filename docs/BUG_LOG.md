@@ -7009,3 +7009,23 @@ has `0/0` cells to score. That is a boundary in what the input expresses; more m
 move it, and a tie-break would be a claim change. The decoder's scope is now stated as validated on full-mask
 boards and undefined on a mask with no labelled cell, with the reason
 ([EXP113_BOUNDARY.md](EXP113_BOUNDARY.md)). The fix above stands unchanged: such a row is filtered, never decoded.
+
+### V-334 - an admission tolerance was set on the wrong quantity, refusing a correct ceiling pass
+
+**Found:** 2026-11-30, by EXP-114's own control (`runs/exp114-job.json` `passed`, verdict `exp114-control-failed`).
+**Symptom:** the closed-form cluster-robust standard error (`5.472585e-5`) reproduced EXP-112's recorded
+percentile half-width `0.000105975` to `1.21%` (`0.000107261`), against a card admission that demanded `1%`, so the
+pass reported `exp114-control-failed` although nothing in the computation was wrong.
+**Root cause:** the tolerance compared two different estimators. A percentile-bootstrap half-width is not
+`1.96 x` a delta-method standard error at finite `n`; they agree only asymptotically, and `1,728` clusters is not
+asymptotia. The card's control therefore tested method agreement, not correctness.
+**Why it mattered:** the refused pass would have reported a ceiling that the bootstrap-controlled re-run confirmed
+(`n*` `2,892` vs `2,699`-`2,824`, same verdict). A control calibrated on the wrong target rejects correct work.
+**Fix:** EXP-115 controls on the record's own estimator - the cluster bootstrap at `1,728` clusters must reproduce
+EXP-112's point and interval to `1e-6` relative - and projects by resampling at the declared ceiling rather than
+extrapolating a different variance estimator. It passes exactly (`0.000953568`, `[0.000849379, 0.001061330]`).
+EXP-114 is retained as a failed pass, not edited.
+**Where it is stated:** this entry; `docs/EXP115_CEILING.md`.
+**Guard:** a card whose control names a figure must name the estimator that produced the figure; `EXP-114`'s card is
+the counter-example and `EXP-115`'s the pattern. No test enforces this yet - it is a card-writing rule, not silent.
+**Named green run:** `runs/exp115-job.json` (`passed`).

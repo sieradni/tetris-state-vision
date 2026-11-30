@@ -2409,3 +2409,28 @@ ran it. The frontier does not grow without bound, and the rows are undecodable f
    No threshold, verdict, bar, corpus, frame or decision rule moves; `exp112-unresolved`, `exp111-indeterminate` and
    `read103b-unadmitted` stand; queue, hold and `all_three` remain not measured and the board figure is not
    substituted for them.
+
+## Addendum sixty-three - the corpus, not the variance, is now the binding term (2026-11-30)
+
+EXP-112 said the requirement needed `2,824` states and the split held `1,728`. The next object was "more states from
+a new generator block". Before rendering one, EXP-114/115 asked whether the *declared corpus* can supply them. It
+cannot, and the number is now measured rather than inferred.
+
+1. **The declared block.** `holdout_v4.BOARD_BLOCKS` at `GROUP_SPACE = 9,216`: training `6,912`, development
+   `1,728`, audit `576`. Non-training total **`2,304`**. There is no allocation inside that declaration that reaches
+   `n*`.
+2. **Measured, not extrapolated.** EXP-115 reproduces EXP-112's interval exactly at `1,728` clusters
+   (`0.000953568`, `[0.000849379, 0.001061330]`) with the same bootstrap and seed, then resamples `2,304` clusters:
+   interval `[0.000865123, 0.001046037]`, half-width `0.000090457`. It **still covers** the requirement, by
+   `5.5e-6`. Surrendering the entire audit split does not decide the read.
+3. **The shortfall.** With the exponent measured (`0.5504` against the `0.5` prediction) `n* = 2,699`; with the
+   record's own `1/sqrt(n)` arithmetic `2,824`. Both exceed `2,304`, by `395` and `520` states. The verdict is the
+   same under either extrapolation - `exp115-corpus-cannot-decide`.
+4. **How close it is.** `2,304` states would decide if the point were `0.000961114` or higher - `0.79%` above the
+   measured `0.000953568`. This is a corpus-size finding, not a dead end.
+5. **Two routes, both the owner's.** A larger declared corpus (a `GROUP_SPACE`/`BOARD_BLOCKS` change of the kind D1
+   approved, and it moves the group identities the audit split and receipts depend on), or a weaker pre-registered
+   rule - which cannot be chosen now without being post-hoc, the exact failure that made `read103b-unadmitted` what
+   it is. No rule was chosen from this data and no corpus was widened. `exp112-unresolved` stands, now with a
+   measured cause; `exp111-indeterminate` and `read103b-unadmitted` stand; queue, hold and `all_three` are not
+   measured by this pass and the board figure is not substituted for them.

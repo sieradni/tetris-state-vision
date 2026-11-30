@@ -236,7 +236,12 @@ pool by about `0.00012` per cell, so a subset census of this split overstates th
 (the census is bimodal, `1,348` at `0` and `3,836` at `200`), the committed decoder's frontier is bounded
 (`34,507` profiles, terminated on `12/12` real boards) and the memory fault was the backtrack trace; every one of
 the `5,184` rows is now classified with zero unexplained, and the interval re-runs unchanged
-([EXP113_BOUNDARY.md](EXP113_BOUNDARY.md)). The frame ruling was approved the same day, which admits a card
+([EXP113_BOUNDARY.md](EXP113_BOUNDARY.md)). **EXP-115** priced the route that was left open: the declared
+non-training corpus is `2,304` states, resampling all of them still covers the requirement
+(`[0.000865123, 0.001046037]`, by `5.5e-6`), and `n*` is `2,699`-`2,824`, so the states route is `395`-`520`
+states short of what any allocation inside the declared block can buy - `exp115-corpus-cannot-decide`
+([EXP115_CEILING.md](EXP115_CEILING.md)). The next move on that line is a corpus declaration or a
+pre-registered rule set before a read, both the owner's. The frame ruling was approved the same day, which admits a card
 against the stage frame and no product number, and the `166` captures (`0/166` admissible) still have no answer.
 
 These are the ruling's prices, not a suite result: the record's spend gate is
