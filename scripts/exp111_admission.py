@@ -64,12 +64,13 @@ def exact(row):
     return row["wrong_after"] == 0
 
 
-def build(split, limit):
-    """`limit` groups of one split at three views, holding only what scoring needs.
+def boards(split, limit):
+    """Yield `limit` groups of one split at three views, one board at a time.
 
-    The whole `case` and its full-resolution target tensors are dropped at the end of each board: keeping
-    `446` of them alive cost about `1.5` GiB of job commit and put the pass into the host's system-commit
-    guard, which is memory plumbing, not a change to what is scored.
+    The whole `case` and its full-resolution target tensors are dropped at the end of each board, and the
+    census is rendered once per pass rather than held: keeping `446` boards alive cost over `1.5` GiB of job
+    commit and put the pass into the host's system-commit guard, which is memory plumbing, not a change to
+    what is scored.
     """
     from m2_stream_v4 import sample_case_v4
     from tetris_vision.losses import targets_for
@@ -77,25 +78,24 @@ def build(split, limit):
 
     chosen = list(read._split_groups(split))
     chosen = chosen[:limit] if split != "training" else chosen[-limit:]
-    cases = []
     for group in chosen:
         for view in VIEWS:
             case = sample_case_v4(group, view, split, channel.SEED, space=read.SPACE)
             prepared = prepare_image(case.frame.image, max_side=read.MAX_SIDE)
             target = targets_for(case.frame.state, prepared)
             known = target["known"].reshape(-1).numpy().astype(bool)
-            if int(known.sum()) == channel.CELLS:
-                truth = channel.granted_lattice(case.frame.state)
-                cases.append({"client": case.record.get("client"),
-                              "case": case.record.get("sample_id") or case.record.get("name"),
-                              "group": int(group), "view": int(view),
-                              "pixels": raster(case.frame.image),
-                              "truth": (np.array(truth.origin, dtype=np.float64),
-                                        np.array(truth.u, dtype=np.float64),
-                                        np.array(truth.v, dtype=np.float64)),
-                              "known": known,
-                              "labels": target["occupied"].reshape(-1).numpy().astype(bool)})
-    return cases
+            if int(known.sum()) != channel.CELLS:
+                continue
+            truth = channel.granted_lattice(case.frame.state)
+            yield {"client": case.record.get("client"),
+                   "case": case.record.get("sample_id") or case.record.get("name"),
+                   "group": int(group), "view": int(view),
+                   "pixels": raster(case.frame.image),
+                   "truth": (np.array(truth.origin, dtype=np.float64),
+                             np.array(truth.u, dtype=np.float64),
+                             np.array(truth.v, dtype=np.float64)),
+                   "known": known,
+                   "labels": target["occupied"].reshape(-1).numpy().astype(bool)}
 
 
 def evaluate(cases, model):
@@ -289,10 +289,8 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
                   "disjoint": bool(max(groups) < min(development)),
                   "fit_boards": fit_boards, "cells": int(len(fit_rich))}
 
-    census_cases = build("development", census_groups)
-    say(f"census population {len(census_cases)} boards at {time.monotonic() - started:.1f} s")
-
-    frozen = harness.frozen_read_control(census_cases, evaluate)
+    say(f"census streaming at {time.monotonic() - started:.1f} s (one board at a time)")
+    frozen = harness.frozen_read_control(boards("development", census_groups), evaluate)
     if not frozen["passed"]:
         refusal = {"instrument": "exp111-admission", "card": CARD, "card_commit": card_commit,
                    "declared": {"fit_groups": fit_groups, "expected_boards": expect_boards,
@@ -317,7 +315,7 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
     if not emitter["agrees"]:
         raise SystemExit("the vectorised emitter disagrees with the scalar reference; nothing is decoded")
 
-    scored = evaluate(census_cases, model)
+    scored = evaluate(boards("development", census_groups), model)
     say(f"census decoded at {time.monotonic() - started:.1f} s")
     supported = [row for row in scored if row["truth_supported"]]
     unsupported = len(scored) - len(supported)
