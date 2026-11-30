@@ -9599,3 +9599,64 @@ saturated at every size the record has run.
 status as a pass (it remains unadmitted; this card is its successor), the `26.417x` wall (scoped to the
 `240`/`1,024` weights), the frame admission's nulls, `coverage-null`, the `166` captures (`0/166`), and any
 product claim.
+
+## EXP-112 - the variance read: can per-cell error be resolved against the requirement at all?
+
+Status: **pre-registered before any EXP-112 census row or scoring output exists**, 2026-11-30, under the standing
+owner grant in [AGENTS.md](../AGENTS.md) and the settlement in
+[RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md) (2026-11-29: the census construction is
+approved, the frozen-read control needs no approval because it is stricter, and the sizes are card parameters).
+It **does not revise EXP-111**: `exp111-indeterminate` stands as written, and this card measures the term that
+verdict named as binding - interval precision, not the fit.
+
+- Question: EXP-111's interval `[0.000564330, 0.001131243]` over `200` states covers the `0.000870657`
+  requirement while its point `0.000833333` sits below it. Is that a property of the read or of the census's
+  **cluster count**? With the read frozen and the state population enlarged to the whole held-out pool, does the
+  clustered interval stop covering the requirement - and if not, how many states would it take?
+- Mechanism: the model EXP-111's shards wrote, loaded from `runs/exp111/model.npz` and **not refitted** (no fit
+  population, no seed, no step count and no learning rate is touched by this pass). The census is every
+  development group: `1,728` groups x `3` client views = **`5,184` boards**, read at the granted lattice and
+  decoded by EXP-082's committed exact support decode imported unchanged. No alphabet, no candidate row, no
+  threshold, no frame arm.
+- Information: the census rasters and their granted lattices. Not available: client identity, phase, the truth's
+  provenance and any label-derived quantity. The fit population EXP-111 used is disjoint from this census by
+  group block; this pass spends no fit at all.
+- Generalization: the three held-out development clients, over the **whole** held-out state pool (`1,728`
+  states). The interval is drawn over states, as in EXP-111, because each state is rendered by all three
+  clients; a board-level interval would treat three views of one state as independent draws.
+- Population: `5,184` rows, one per (state, client view). Representable rows are counted, not assumed: EXP-111's
+  rate implies about `23` unsupported truths, and the report states the measured count. Per-client rows are
+  `1,728` each. The bar population is the representable set.
+- Metric: per-cell error `e = (FP + FN) / known_cells` over the representable rows, with a **clustered percentile
+  interval** (`2.5`/`97.5`) from **`10,000`** bootstrap replicates resampling census **states**, seed
+  **`20261130`**. Beside it: the half-width, its ratio to EXP-111's `0.000283`, exact boards, per-client error
+  and the near/far split at `0.25` cells of stage displacement.
+- Admission: the frozen-read control must reproduce `34`/`446` stage and `301`/`446` granted on the committed
+  `200`-state census **before any treatment number is computed**; the census must hold all `5,184` rows; replay
+  must fail on `0` of the representable rows; no fit may run, and the model's sha256 is recorded. A failure is
+  the result, recorded as a refusal, never a number.
+- Kill: numeric and read from the enlarged interval. **`exp112-resolved-admitted`** iff the upper bound is
+  `<= 0.000870657`; **`exp112-resolved-misses`** iff the lower bound is `> 0.000870657`; **`exp112-unresolved`**
+  iff the interval still covers the requirement. `exp112-control-refused` if the frozen read diverges, and
+  `exp112-protocol` if the census does not reproduce. On `unresolved` the report must state the half-width, its
+  ratio to `0.000283`, and the cluster count `n* = clusters x (half_width / |point - requirement|)^2` that would
+  separate the gap, so the record answers the question instead of merely re-measuring it.
+- Complete state: **queue, hold and `all_three` are not measured** - they are out of scope for this pass, which
+  changes only the state population of a board read. The report says `not measured` for those terms and never
+  substitutes the board-only count for the gate's complete-state figure.
+- Cost: the census is `5,184` boards at the measured `1.453` s/board = `7,532` s, so it is sharded into **four**
+  jobs of `432` groups (`1,296` boards, `~1,882` s each); one score job runs the control (`184` s), the decode
+  (`~330` s) and the bootstrap (`~60` s). Declared ceiling **`2,800` s per job**, memory **`2,048` MiB**, one CPU
+  thread. Pre-run arithmetic on variance: `0.000283 x sqrt(200 / 1,728) = 0.0000963` predicted half-width, and a
+  predicted `n* ~ 11,500` states - more than the `1,728` held-out states that exist, which is the answer this
+  card is built to confirm or refute, not to assume.
+- Disk: census arrays `1.31` GB (`float32` features, `1,728 x 3` rows, memory-mapped), inside the `1.5` GiB
+  retained line, beside EXP-104's caches and the EXP-111 report; the score report is about `3` MB. No weights are
+  written by this pass.
+
+**Learning-path:** if the interval resolves, the record gains a decided per-cell number at this census and the
+requirement is either met or missed there. If it stays unresolved at the whole held-out pool, the resolution
+question is answered **negatively for this census construction** - no enlargement of the fit and no re-slicing of
+these states can decide it - and the next lever is a different variance structure (a new generator block with
+more states, i.e. a new split), which is a later card, not this one. Either way no threshold, bar, decoder,
+corpus or frame moves.
