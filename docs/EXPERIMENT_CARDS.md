@@ -8936,6 +8936,13 @@ distribution the read-out is fitted on, and is scored at the frame a product may
   the mean logit over the frame and its four `0.25`-cell neighbours. **The control is C**: it must reproduce the
   committed `34` stage / `301` of `446` granted read inside this run, or the pass is `frame-robust-refusal` with
   every number marked inadmissible.
+- Admission: numeric, checked inside the run before any arm is scored. The control (`C`, the committed recipe at
+the granted lattice on the committed `192` boards) must reproduce `34` of `446` exact at the stage lattice and
+`301` of `446` at the granted one, else `frame-robust-refusal` and every number is inadmissible. The census must be
+`446` boards / `444` representable / `2` unsupported truths with `0` replay failures on the `444`; the fit
+population must be `192` boards (`38,400` identity cells, `192,000` band cells) with `max(fit group) = 63 < 6912`,
+and each fit's features and labels must agree in length or the instrument refuses before fitting. The two fits
+are the committed `channel.fit_mlp` unchanged - no step, seed, width or feature moves.
 - Metric: exact boards and pooled per-cell error at the **stage** frame are the endpoint; the same two at the
   granted frame are the no-loss check; the displacement curve (`0`, `+/-0.25`, `0.5`, `1.0` cells on both axes)
   is reported so the mechanism's reach is visible rather than inferred. The exact support decode is run at the

@@ -140,6 +140,31 @@ class BandTests(unittest.TestCase):
         np.testing.assert_allclose(pitched.origin, lattice.origin)
 
 
+class WiringTests(unittest.TestCase):
+    def test_the_declared_fit_population_is_the_one_that_is_built(self):
+        # V-320: the builder read the module constant, so --smoke fitted the full population. The
+        # declared size is a parameter and this fails if it stops reaching the builder.
+        seen = []
+
+        def load(group, view, split):
+            seen.append((group, view, split))
+            raise RuntimeError("stop after recording the group")
+
+        with self.assertRaises(RuntimeError):
+            trial.fit_population(load, fit_groups=1)
+        self.assertTrue(seen)
+        self.assertEqual({group for group, _, _ in seen}, {seen[0][0]})
+        self.assertTrue(all(split == "training" for _, _, split in seen))
+
+    def test_every_arm_declares_the_frames_it_measures(self):
+        # V-321: arms that measure one frame must not carry empty lists for the others.
+        self.assertEqual(trial.FRAMES_BY_ARM["C"], trial.ALL_FRAMES)
+        self.assertEqual(trial.FRAMES_BY_ARM["J"], trial.ALL_FRAMES)
+        self.assertEqual(trial.FRAMES_BY_ARM["C_M"], ("stage",))
+        self.assertEqual(trial.FRAMES_BY_ARM["J_M"], ("stage",))
+        self.assertEqual(set(trial.FRAMES_BY_ARM), set(trial.ARMS))
+
+
 class PopulationTests(unittest.TestCase):
     def test_the_census_and_fit_populations_are_the_committed_ones(self):
         self.assertEqual((trial.FIT_GROUPS, trial.VIEWS), (64, (0, 1, 2)))

@@ -210,6 +210,20 @@ size is a card parameter under the standing grant in [AGENTS.md](../AGENTS.md) -
 under a pre-registered card with its own ceiling, and the frame approval admits a card against the stage
 frame, not a product claim.
 
+**Measured 2026-11-30, and the frame's cheap form is now closed (EXP-106).** The one mechanism no frame arm had
+tried - fitting the read-out inside the measured band instead of estimating the lattice - is measured and
+refused: `frame-robust-inert`, with the control reproducing `34` stage / `301` granted exactly, the band-trained
+read at `32` of `444` at the stage frame against `34`, and the granted read falling `300 -> 230` (`0.003851 ->
+0.010878`). The curve says why, and it settles what the frame term is: the band flattens the error from a
+quarter cell outward (up to `12` exact boards at `-0.25v` where the control has `0`) but the stage frame's error
+is a tail - `194` boards beyond `0.25` cells with `0` exact in either arm and a `p95` of `7.95` - so a sub-cell
+invariance cannot reach it. Re-derived from the same report's rows, the tail is one client: `console_tv_v4` sits
+at a `1.454949`-cell median with `15` of `145` boards near, against `0.089890` and `0.124082` on the other two.
+That splits the next frame object in two and neither is a read lever: the stage's own tail on that client, or a
+frame-conditioned read that reports which candidate it is reading. No wider band is admissible (it would
+mislabel cells above half a cell), and no further invariance card is admitted.
+([EXP106_FRAME_ROBUST.md](EXP106_FRAME_ROBUST.md))
+
 These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
 covering the commits between that run and this text.
@@ -253,6 +267,8 @@ Two honest limits of that number, stated so it is not over-read:
   other way scores a `0.657`-ceiling read and cannot resolve the channel it claims to test.
 - Treating a full suite run as the unit of diligence. The unit is a receipt at a declared head
   ([COMPUTE.md](COMPUTE.md) section 4 says which change needs which gate).
+- Invariance training as a route past the frame (EXP-106: `frame-robust-inert`, `32` of `444` against the
+  control's `34`, with the far regime untouched at `0` exact in any arm), and any band wider than half a cell.
 - A product number claimed from an admitted frame. [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md)
   records that the deterministic stage frame was admitted as a product inference component on 2026-11-29 at
   `1.695097` cells ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)); its read is `0.756720` at `11.7667%`

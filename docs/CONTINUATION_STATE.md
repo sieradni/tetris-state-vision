@@ -7599,6 +7599,41 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp104-suite-r39-job.json` (`passed`, exit `0`, `3,248` tests in `361.294` s of test clock
-and `365.7` s of job, `913,772,544` B peak, `--memory-mib 1536`, `1,800` s wall, `--threads 1`, `git_dirty: false` at
-`44e54b9`) - one run, one head, at the commit that carries the default-admission rule and this page.
+**Gate receipt:** `runs/exp106-suite-r1-job.json` - the suite re-issued at the head that carries EXP-106, this
+checkpoint and its record. It is re-issued rather than repointed because `scripts/exp106_frame_robust.py` moved
+(`6f0f142`) after `runs/exp104-suite-r39-job.json` ran at `44e54b9`, and a gate receipt is invalidated by a code
+change; the earlier receipt keeps its own numbers as history.
+
+**Checkpoint 2026-11-30 - the frame-robust read is refused, and the frame term is one client's tail.**
+
+EXP-106 is the card that asked the question no frame arm had asked: instead of *estimating* the lattice and
+reading at it (EXP-095 to EXP-101, all refused), fit the read-out inside the band the stage's error actually
+occupies. Card `EXP-106` at `3133941`; instrument repairs at `6f0f142` (V-319 to V-321); receipt
+`runs/exp106-job-r1.json` (`passed`, exit `0`, `1,968.645` s, wall `2,400` s, `446` work items, `3,072` MiB
+declared, `peak_job_commit_bytes 2,990,448,640`, `git_dirty: false` at `6f0f142`); report
+`runs/exp106/report-r1.json`, committed as [exp106-frame-robust-r1.json](exp106-frame-robust-r1.json); record
+[EXP106_FRAME_ROBUST.md](EXP106_FRAME_ROBUST.md).
+
+- **The control reproduced exactly**, so the pass is `scored`: `34` of `446` exact at the stage lattice and
+  `301` of `446` at the granted one, the committed read's own numbers, on `0` replay failures over the `444`
+  representable boards.
+- **The arm is inert.** The band-trained read reads `32` of `444` at the stage frame against the control's `34`
+  (`0.128682` against `0.126599` per cell) and its granted read falls `300 -> 230` at `0.003851 -> 0.010878`, so
+  invariance costs `2.8x` where the frame is perfect and buys nothing where it is not. Marginalisation is inert
+  as predicted (`11` and `23` boards). The card's bars were `73` to move and `229` to carry.
+- **The curve is the finding, not the miss.** From a quarter cell out the band-trained read is flatter and holds
+  boards the control loses (`12` exact at `-0.25v` against `0`, `5` at `-0.25u` against `0`), but the stage
+  frame's error is a tail: `194` of `444` boards are beyond `0.25` cells, `0` of them are exact in either arm,
+  and the `p95` is `7.95`. A sub-cell band cannot reach a whole-cell displacement, and above half a cell it
+  would read a neighbour's cell under this cell's label.
+- **The tail is one client.** Re-derived from the report's own rows: `console_tv_v4` median `1.454949` cells
+  (`15` of `145` near, `0` exact in any arm) against `mobile_dark_v4` `0.089890` (`131` near, `10` control
+  exact) and `mobile_light_v4` `0.124082` (`104` near, `24` control exact). The frame is already inside a
+  tenth of a cell on two of three held-out clients.
+- **Not changed.** The granted read (`396` of `444` at `0.001025`, EXP-104), `read103b-unadmitted`, the
+  `26.417x` wall (scoped to the `240`/`1,024` weights), the frame admission's nulls (`0.756720` at `11.7667%`,
+  abstention `coverage-null`), the certified `0`/`2,986` instrument read, the `166` captures (`0/166`) and every
+  threshold. No product claim.
+- **Next.** No further invariance or wider-band card. The frame's remaining object is the stage's tail on
+  `console_tv_v4`, or a frame-conditioned read that reports which candidate it reads - and the second is
+  inadmissible until a mechanism ranks candidates, which EXP-099 to EXP-101 closed for output-only signals.

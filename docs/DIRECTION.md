@@ -2052,3 +2052,37 @@ moved:
 Ask 1 of the same sheet - the control and size of the next enlargement - was approved the same day without a
 size, so no enlargement is admitted: the request's prices stand and the size is the next owner datum. The
 `166` captures (`0/166` admissible) have no answer and remain the owner's.
+
+## Addendum fifty-three - the frame line now has both mechanism families refused, and its residue is a client (2026-11-30)
+
+EXP-106 fitted the read-out inside the measured frame band (`0.35` cell of origin, `0.6%` of pitch, five declared
+draws) instead of estimating the lattice and reading at it. It is **`frame-robust-inert`**: the control reproduced
+`34` stage / `301` granted of `446` exactly, the band-trained read read `32` of `444` at the stage frame against
+the control's `34` (`0.128682` against `0.126599` per cell), and its granted read fell `300 -> 230` at
+`0.003851 -> 0.010878`. The card's bars were `73` and `229`.
+
+The mechanism worked on its own terms and the endpoint did not move, which is the measurement worth keeping. The
+displacement curve shows the band-trained read flatter than the control from `0.25` cells outward - `12` exact
+boards at `-0.25v` against `0`, `5` at `-0.25u` against `0`, `2` at `+0.5u` against `0` - while the stage frame's
+error is a tail: `194` of `444` boards sit beyond `0.25` cells, none of them are exact in either arm, and the
+`p95` displacement is `7.95` cells. That is why `d_95 = 0.064` and a `0.35`-cell band never met: the band reaches
+the population that was already nearly right.
+
+So the frame term is closed on both mechanism families the wall protocol asks for - estimation (EXP-095 to
+EXP-101) and invariance (EXP-106) - and its residue is not a read term at all. Re-derived from the same report's
+rows, the stage's error is concentrated in one held-out client: `console_tv_v4` at a `1.454949`-cell median with
+`15` of `145` boards within `0.25`, against `0.089890` and `0.124082` with `131` and `104` near. Two of three
+clients already sit inside a tenth of a cell.
+
+Binding consequences:
+
+1. **No invariance card and no wider band.** Above half a cell a lattice draw reads a neighbouring cell's pixels
+   under this cell's label, which is a relabelling and not an observation; below it, EXP-106 measures the payoff
+   as negative at the endpoint.
+2. **The frame's next object is the stage's tail on `console_tv_v4`, or a frame-conditioned read.** The second
+   needs a mechanism that ranks candidates from something other than its own output, and EXP-099 to EXP-101
+   closed every output-only ranking; a card must bring an information source the read does not already contain.
+3. **Nothing else moves.** The granted read, `read103b-unadmitted`, the `26.417x` wall (scoped to the
+   `240`/`1,024` weights), the frame admission's nulls and the `166` captures (`0/166`) are unchanged. The
+   product arithmetic narrows rather than closes: the frame is a per-client term, so a coverage boundary drawn by
+   client has a measured basis, while board-level abstention stays `coverage-null`.

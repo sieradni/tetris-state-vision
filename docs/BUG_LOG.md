@@ -6694,3 +6694,64 @@ the measured floor it is sized from.
 `44e54b9`, `git_dirty: false`); `runs/exp104-suite-r36-job.json` (`3,242` at `6e88442`),
 `runs/exp104-suite-r31-job.json` (`3,225` at `c10defe`) and `runs/exp104-suite-r33-job.json` (`3,225` at `9ca2b76`)
 are the earlier gates it supersedes.
+
+## V-319 - the band fit stacked five feature rows per cell against one label copy
+
+**Symptom.** The first EXP-106 smoke attempt (`runs/exp106-smoke-r2.json`, `failed`, exit `1`, `99.799` s) reached
+the band fit and raised `ValueError: Target size (torch.Size([38400, 1])) must be the same as input size
+(torch.Size([192000, 1]))`. Nothing was scored.
+
+**Root cause.** `fit_population` appended one feature row per draw per cell (`5 x 38,400`) but one label array per
+board (`38,400`), so the treatment fit's features and targets were two different populations. The control fit was
+unaffected, which is why the defect only appeared on the arm being tested.
+
+**Detection class.** instrument-wiring: a new instrument's population bookkeeping, before any number exists.
+
+**Instrument.** The labels are now tiled to the declared draws (`np.tile(board_labels, len(DRAWS))`) and an
+explicit length guard refuses a fit whose features and labels disagree. `tests/test_exp106_card.py`
+(`test_every_draw_carries_the_same_cell_labels`) pins the ordering the mechanism depends on: every draw carries the
+same cell's label, which is what makes a misregistered observation an observation rather than a relabelling.
+
+**Named green run.** `runs/exp106-job-r1.json` (`passed`, exit `0`, `1,968.645` s at clean head `6f0f142`,
+`git_dirty: false`).
+
+## V-320 - `--smoke` did not shrink the fit population, so the cheap instrument was the full price
+
+**Symptom.** `runs/exp106-smoke-r4.json` and its log show `fit population: 192 boards at the granted lattice
+(38400 cells), 960 under the declared band (192000 cells) at 25.1 s` under `--smoke`, which declares `2` fit
+groups. The run was cut by the calling shell at about `295` s, having spent the full population's feature cost on a
+`900` s smoke that was priced at seconds.
+
+**Root cause.** `main` resolved the smoke's sizes and passed them to `evaluate`, but `fit_population` read the
+module constant `FIT_GROUPS` directly and ignored its caller. The declared population reached the census and not
+the fit.
+
+**Detection class.** instrument-wiring, the same class as V-319: a declared parameter that the code path does not
+read.
+
+**Instrument.** `fit_population(load, fit_groups)` and `evaluate` thread the declared size, and
+`tests/test_exp106_card.py::WiringTests.test_the_declared_fit_population_is_the_one_that_is_built` fails if the
+builder goes back to the constant. The smoke is the card's declared cheapest instrument, so this defect made the
+whole cost line unenforceable.
+
+**Named green run.** `runs/exp106-smoke-r6.json` (`passed`, exit `0`, `18.433` s) - the same path at the declared
+`6` boards, and `runs/exp106-job-r1.json` at the full population.
+
+## V-321 - arms that measure one frame carried empty lists into the board selection
+
+**Symptom.** `runs/exp106-smoke-r5.json` (`failed`, exit `1`, `17.294` s) reached the post-census selection and
+raised `IndexError: list index out of range` for a scored board index. The control refusal path was never reached.
+
+**Root cause.** `C_M` and `J_M` are defined at the stage frame only, but the accumulator initialised every arm
+over the global frame tuple, so those arms held nine empty lists; the selection indexed all of them by scored-board
+position. The code assumed a uniform frame set that the arm definition does not have.
+
+**Detection class.** instrument-wiring, the third of the class in one instrument.
+
+**Instrument.** `FRAMES_BY_ARM` declares each arm's frames, and a length invariant refuses to summarise when any
+arm holds a different number of blocks than boards, naming the arm and the frame.
+`tests/test_exp106_card.py::WiringTests.test_every_arm_declares_the_frames_it_measures` pins the map. Three
+defects in this class now have a standing instrument rather than three separate repairs.
+
+**Named green run.** `runs/exp106-smoke-r6.json` (`passed`, `18.433` s) and `runs/exp106-job-r1.json` (`passed`,
+`1,968.645` s).
