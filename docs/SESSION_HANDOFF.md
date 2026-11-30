@@ -38,7 +38,8 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 - Head: the commit that carries this page, and the live gate below names it. Tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-099's, EXP-100's and EXP-101's instruments landed after it. The live gate is the
-  full suite at `70f5ee0`, **`3,308` tests `OK`**, `git_dirty: false`, receipt `runs/exp108b-suite-r1-job.json` -
+  full suite at `8fe3b7c`, **`3,311` tests `OK`** (`355.380` s test clock, `359.925` s job,
+  `917,766,144` B peak), `git_dirty: false`, receipt `runs/exp108b-suite-r1-job.json` -
   the run at the commit that carries EXP-108b, its reconciled accounting and the checkpoint that quotes it.
   `runs/exp108-suite-r1-job.json` (`3,306` at `b63aa9e`), `runs/exp107-suite-r1-job.json` (`3,286` at
   `2320e03`) and `runs/exp106-suite-r1-job.json` (`3,265` at `9d50c33`) are superseded history: an instrument
