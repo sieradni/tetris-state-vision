@@ -38,9 +38,9 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 - Head: the commit that carries this page, and the live gate below names it. Tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-099's, EXP-100's and EXP-101's instruments landed after it. The live gate is
-  the full suite re-issued for EXP-109b at the next head, receipt `runs/exp109b-suite-r2-job.json` -
+  the full suite re-issued for EXP-109b at the next head, receipt `runs/exp109b-suite-r3-job.json` -
   `runs/exp108b-suite-r1-job.json` (`3,311` at `8fe3b7c`, green) and `runs/exp109b-suite-r1-job.json`
-  (`3,330` at `7a0e91e`, `failed` on the gate check because `scripts/exp109_selection.py` landed after the receipt
+  (`3,330` at `7a0e91e` and `40b8868`, `failed` on the gate check because `scripts/exp109_selection.py` landed after the receipt
   it cited) are superseded history: an instrument landed after each.
   `runs/exp108-suite-r1-job.json` (`3,306` at `b63aa9e`), `runs/exp107-suite-r1-job.json` (`3,286` at
   `2320e03`) and `runs/exp106-suite-r1-job.json` (`3,265` at `9d50c33`) are superseded history: an instrument

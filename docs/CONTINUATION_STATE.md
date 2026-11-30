@@ -7599,7 +7599,7 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp109b-suite-r2-job.json` - the suite re-issued at the head that carries EXP-109b, the
+**Gate receipt:** `runs/exp109b-suite-r3-job.json` - the suite re-issued at the head that carries EXP-109b, the
 selection record and this checkpoint. It is re-issued rather than repointed because `scripts/exp109_selection.py`
 landed after `runs/exp108b-suite-r1-job.json` ran at `7a0e91e`, and a gate receipt is invalidated by a code change:
 that receipt reports `failed` on exactly this check, which is history now and is retained; the earlier receipts
