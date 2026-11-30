@@ -38,12 +38,12 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 - Head: the commit that carries this page, and the live gate below names it. Tree clean, nothing pushed (branch far ahead of `origin/main`).
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-099's, EXP-100's and EXP-101's instruments landed after it. The live gate is the
-  full suite at `2320e03`, **`3,286` tests `OK`** (`356.916` s test clock, `361.366` s job,
-  `920,330,240` B peak), `git_dirty: false`, receipt `runs/exp107-suite-r1-job.json` - the run at the commit
-  that carries EXP-107, its cause probe, its record and the checkpoint that quotes it.
-  `runs/exp106-suite-r1-job.json` (`3,265` at `9d50c33`) is superseded history:
-  `scripts/exp107_tail_client.py` landed after it, as `runs/exp104-suite-r39-job.json` (`3,248` at `44e54b9`)
-  was superseded by `scripts/exp106_frame_robust.py`. `runs/exp104-suite-r8-job.json` and
+  full suite at `b63aa9e`, **`3,306` tests `OK`** (`354.459` s test clock, `358.825` s job,
+  `918,347,776` B peak), `git_dirty: false`, receipt `runs/exp108-suite-r1-job.json` - the run at the commit
+  that carries EXP-108, its record and the checkpoint that quotes it.
+  `runs/exp107-suite-r1-job.json` (`3,286` at `2320e03`) and `runs/exp106-suite-r1-job.json` (`3,265` at
+  `9d50c33`) are superseded history: an instrument landed after each, as `scripts/exp106_frame_robust.py`
+  superseded `runs/exp104-suite-r39-job.json` (`3,248` at `44e54b9`). `runs/exp104-suite-r8-job.json` and
   `runs/exp104-suite-r9-job.json` (`3219` tests at `7d19cbb` and `83b1d5d`, tracked so the pairing is checkable
   from a clone) are the earlier gates; `runs/exp104-suite-r5`, `r6` and `r4` are superseded history, and
   `runs/exp104-suite-r3` is historical because it predates the gate numbers. Every earlier suite receipt is historical, because
