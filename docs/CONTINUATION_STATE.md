@@ -7878,5 +7878,8 @@ The ranked follow-up was executed end to end. Record [EXP111_ADMISSION.md](EXP11
   against the card's extrapolated `0.50`). Size, seed, steps, learning rate, objective and chunking unchanged.
 - **Docs.** `read103b-unadmitted` updated at every live citation (README, PLAN, SESSION_HANDOFF, this file's
   addenda are dated and stand as written, OWNER_ACTION_SHEET, EXP-103, EXP-104); DIRECTION addendum sixty.
+- **Suite.** Green at `795c862`: `runs/exp111-suite-r2-job.json` (`passed`, `3,362` tests, `1,018.851` s,
+  `937,791,488` B, `git_dirty: false`), which is the gate receipt this file cites; the first re-issue
+  (`runs/exp111-suite-r1-job.json`) failed only on the stale gate citation and is retained as history.
 - **Open.** Queue/hold/all_three remain unmeasured for this read; the frame family, audit split and three-seed
-  block are untouched; the suite gate is stale because code changed after the last suite receipt.
+  block are untouched.
