@@ -102,5 +102,9 @@ the declared size on this host, and none of them changes what is scored:
   not. The decisive next instrument is variance, not size — either more census states (more clusters at
   the same `444`-board gate) or a declared, pre-registered cluster count that prices the interval width
   before the run. That is a new card, not a wider version of this one.
+- The resolution question this pass priced was measured by EXP-112
+  ([EXP112_VARIANCE.md](EXP112_VARIANCE.md)): scored from this pass's model with no refit over all `1,728`
+  held-out states, it reads `0.000953568` with interval `[0.000849379, 0.001061330]` and half-width
+  `0.000106` - still covering the requirement, so `exp112-unresolved`.
 - Anyone re-reading this number must quote the interval with it. `0.000833333` alone is exactly the kind of
   point estimate the clustered rule exists to stop.

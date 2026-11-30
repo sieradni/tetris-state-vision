@@ -7599,12 +7599,11 @@ is re-issued here at the head that carries this page. `runs/exp104-suite-r35-job
 run, `r36` is history, and the catalogue allowance moved to `eb20827f` with its reason in
 `docs/catalogue-allowances.json`.
 
-**Gate receipt:** `runs/exp111-suite-r2-job.json` - the suite re-issued at the head that carries EXP-111, its
-admission record and this checkpoint. It is re-issued rather than repointed because `scripts/exp111_admission.py`
-landed after `runs/exp110b-suite-r3-job.json` ran, and a gate receipt is invalidated by a code change: the first
-EXP-111 suite, `runs/exp111-suite-r1-job.json`, reports `failed` on exactly this check (`3,362` tests, one
-failure, `984.0` s), which is history now and is retained; the earlier receipts keep their own numbers as history
-too.
+**Gate receipt:** `runs/exp112-suite-r1-job.json` - the suite re-issued at the head that carries EXP-112, its
+variance record and this checkpoint. It is re-issued rather than repointed because `scripts/exp112_variance.py`
+landed after `runs/exp111-suite-r2-job.json` ran, and a gate receipt is invalidated by a code change; the EXP-111
+suites keep their own numbers as history, including `runs/exp111-suite-r1-job.json`'s single failure on exactly
+this check.
 
 **Checkpoint 2026-11-30 - the frame-robust read is refused, and the frame term is one client's tail.**
 
@@ -7883,3 +7882,29 @@ The ranked follow-up was executed end to end. Record [EXP111_ADMISSION.md](EXP11
   (`runs/exp111-suite-r1-job.json`) failed only on the stale gate citation and is retained as history.
 - **Open.** Queue/hold/all_three remain unmeasured for this read; the frame family, audit split and three-seed
   block are untouched.
+
+## Checkpoint 2026-11-30 (ninth) - EXP-112: the variance read, unresolved at the whole held-out pool
+
+Record [EXP112_VARIANCE.md](EXP112_VARIANCE.md); report `docs/exp112-variance-r1.json` (`sha256 004e76bc…`), from
+`runs/exp112/score.json`.
+
+- **Card.** `EXP-112` at `f5b5cb0`, frozen before any census row existed: `1,728` states x `3` views = `5,184`
+  rows, `1,728` clusters, seed `20261130`, `10,000` replicates, requirement `0.000870657`, model
+  `runs/exp111/model.npz` (`sha256 77013a3e…`) with **no refit**.
+- **Receipts.** Census `runs/exp112-census1..4-job.json` (`passed`, `1,323.6` / `1,202.2` / `1,206.5` /
+  `534.1` s) and score `runs/exp112-score-r2-job.json` (`passed`, `340.744` s, `694,919,168` B, `ae0da1a`,
+  clean). The first score attempt failed in the decoder (`runs/exp112-score-job.json`, V-333) and is retained.
+- **Result.** `exp112-unresolved`: `3,812` representable boards (`3,407` exact) at `0.000953568`, clustered
+  interval `[0.000849379, 0.001061330]` over `1,728` states, half-width `0.000106` (`0.3745x` EXP-111's
+  `0.000283`, `1.10x` the card's prediction). `n* = 2,824` states would separate the `0.000083` gap; the pool
+  has `1,728`.
+- **Population finding.** The point moved from `0.000833333` on the first `200` states to `0.000953568` on all
+  `1,728`: the subset is easier by about `0.00012` per cell. EXP-111's population was declared, so nothing is
+  retracted; a subset census of this split overstates the read.
+- **Unsupported truths.** `1,372` of `5,184` rows (`1,348` partial-mask, `24` full-mask outside the support
+  invariant), counted and never scored; `rows_total` / `rows_with_full_target` are in the report. V-333 records
+  the decoder's unbounded frontier on a partial mask.
+- **Complete-state terms.** queue, hold and `all_three` **not measured** - out of scope; the board figure is not
+  substituted.
+- **Open.** Resolution needs more states than this split holds, or an owner-level decision-rule change; the frame
+  family, the audit split and the three-seed block are untouched; `read103b-unadmitted` and EXP-111 stand.

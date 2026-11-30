@@ -231,7 +231,7 @@ and **EXP-111** then ran the enlargement at `1,024` groups against a frozen-read
 `34/446` stage and `301/446` granted: `404` of `444` at `0.000833333`, clustered interval
 `[0.000564330, 0.001131243]` over `200` states, which **covers** the `0.000870657` requirement instead of
 lying below it - so the enlargement is **not admitted** (`exp111-indeterminate`,
-[docs/EXP111_ADMISSION.md](docs/EXP111_ADMISSION.md)). The read moves when its inputs or its output rule change, not when
+[docs/EXP111_ADMISSION.md](docs/EXP111_ADMISSION.md)). **EXP-112** then measured the term EXP-111 named as binding. Scored from the same on-disk model with no refit, over the whole held-out pool (`1,728` states, `5,184` rows), the point is `0.000953568`, the clustered interval `[0.000849379, 0.001061330]` covers the requirement again, the half-width falls to `0.000106` (`0.3745x` EXP-111's), and the read is **`exp112-unresolved`**: separating the `0.000083` gap would need `2,824` states and only `1,728` exist ([docs/EXP112_VARIANCE.md](docs/EXP112_VARIANCE.md)). The read moves when its inputs or its output rule change, not when
 a candidate is chosen.
 
 Every read here is scored at the granted lattice, and that frame is label-derived. The learned reader's

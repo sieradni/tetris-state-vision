@@ -226,7 +226,12 @@ the requirement and the interval is too wide to exclude it
 ([EXP111_ADMISSION.md](EXP111_ADMISSION.md)). EXP-103b's own pass stays `read103b-unadmitted` as a pass, since
 its replacement control was chosen after its number was known; the stage arm remains read-dependent, which is
 why the control is a frozen-read refit (`~184` s per run) and not the stage arm. The next instrument is
-variance - more census states at a pre-registered cluster count - not a larger fit population. The frame ruling was approved the same day, which admits a card
+variance - more census states at a pre-registered cluster count - not a larger fit population. **EXP-112**
+ran exactly that and reads `exp112-unresolved`: on all `1,728` held-out states the point is `0.000953568`,
+the interval `[0.000849379, 0.001061330]` still covers the requirement, the half-width is `0.000106`
+(`0.3745x` EXP-111's), and `2,824` states would be needed to separate the gap against the `1,728` that exist
+([EXP112_VARIANCE.md](EXP112_VARIANCE.md)). The same pass shows the first `200` states were easier than the
+pool by about `0.00012` per cell, so a subset census of this split overstates the read. The frame ruling was approved the same day, which admits a card
 against the stage frame and no product number, and the `166` captures (`0/166` admissible) still have no answer.
 
 These are the ruling's prices, not a suite result: the record's spend gate is

@@ -1,0 +1,132 @@
+{
+  "instrument": "exp112-variance",
+  "card": "EXP-112",
+  "card_commit": "",
+  "replaces": "nothing: it decides the variance question EXP-111 left open",
+  "revises": "nothing: EXP-111's verdict stands as written",
+  "seed": 20261026,
+  "space": "v4b",
+  "declared": {
+    "census": {
+      "groups": 1728,
+      "views": [
+        0,
+        1,
+        2
+      ],
+      "boards": 5184,
+      "first_group": 6912,
+      "last_group": 8639
+    },
+    "clusters": 1728,
+    "replicates": 10000,
+    "bootstrap_seed": 20261130,
+    "requirement": 0.000870657,
+    "previous_half_width": 0.000283,
+    "previous_clusters": 200,
+    "model": "runs/exp111/model.npz",
+    "model_sha256": "77013a3e7c92b18bfe44041ed75c9a23798c810c019fce7c5b64613f2a8f379f",
+    "refit": false,
+    "refit_note": "the read is the model EXP-111's shards wrote; this pass fits nothing",
+    "census_storage": "float32 features, memory-mapped, one board per row",
+    "decoder": "EXP-082's committed exact support decode, imported unchanged",
+    "interval": "cluster bootstrap over census states",
+    "declared_ceiling": 2800
+  },
+  "frozen_read_control": {
+    "boards": 446,
+    "required_boards": 446,
+    "stage_exact": 34,
+    "required_stage": 34,
+    "granted_exact": 301,
+    "required_granted": 301,
+    "seconds": 149.672,
+    "passed": true,
+    "note": "the committed 192-board read is refitted inside the run; a mismatch refuses the treatment rather than reporting a number"
+  },
+  "census": {
+    "boards": 3812,
+    "decoded_exact": 3407,
+    "thresholded_exact": 3219,
+    "stage_exact": 346,
+    "error": 0.0009535676810073452,
+    "by_client": {
+      "console_tv_v4": {
+        "boards": 1237,
+        "decoded_exact": 1065,
+        "error": 0.0015319320937752627
+      },
+      "mobile_dark_v4": {
+        "boards": 1290,
+        "decoded_exact": 1057,
+        "error": 0.0013488372093023256
+      },
+      "mobile_light_v4": {
+        "boards": 1285,
+        "decoded_exact": 1285,
+        "error": 0.0
+      }
+    },
+    "rows_total": 5184,
+    "rows_with_full_target": 3836
+  },
+  "split": {
+    "near": {
+      "boards": 2088,
+      "decoded_exact": 1869
+    },
+    "far": {
+      "boards": 1724,
+      "decoded_exact": 1538
+    }
+  },
+  "interval": {
+    "point": 0.0009535676810073452,
+    "lower": 0.0008493788449372147,
+    "upper": 0.0010613297305997126,
+    "requirement": 0.000870657,
+    "ratio_to_requirement": 1.0952277199946077,
+    "method": "cluster bootstrap over census states, 10,000 replicates, seed 20261130, percentile 2.5/97.5",
+    "clusters": 1728,
+    "boards": 3812,
+    "replicates": 10000
+  },
+  "variance": {
+    "half_width": 0.00010597544283124895,
+    "previous_half_width": 0.000283,
+    "ratio_to_previous": 0.3744715294390422,
+    "gap_to_requirement": 8.291068100734519e-05,
+    "clusters_needed_to_separate": 2824,
+    "held_out_clusters": 1728,
+    "needed_exceeds_pool": true
+  },
+  "complete_state": {
+    "board": "measured by this pass on the census below",
+    "queue": "not measured: this read has no queue head",
+    "hold": "not measured: this read has no hold head",
+    "all_three": "not measured: the conjunct requires queue and hold, which this read does not produce",
+    "only_measurement_in_record": "runs/fullparse-read-r1.json (15 cases, board 0/15, queue 0/12, hold 0/15, all_three 0/15) and EXP-080's certified instrument (board 28/28, hold 1/25) - neither is this population"
+  },
+  "admission": {
+    "boards": 3836,
+    "reachable": 3812,
+    "unsupported_truths": 1372,
+    "replay_failures": 0,
+    "frozen_read_passed": true
+  },
+  "decision": {
+    "verdict": "exp112-unresolved",
+    "resolved": false,
+    "side": "unresolved",
+    "point": 0.0009535676810073452,
+    "lower": 0.0008493788449372147,
+    "upper": 0.0010613297305997126,
+    "requirement": 0.000870657,
+    "covers_requirement": true,
+    "half_width": 0.00010597544283124895,
+    "rule": "resolved iff the enlarged interval no longer covers the requirement; otherwise unresolved, with the half-width and the cluster count needed to separate the gap"
+  },
+  "elapsed_seconds": 337.77,
+  "within_declared_ceiling": true,
+  "head": "ae0da1a0557df46e9d208ab69a11296fa4bfd459"
+}

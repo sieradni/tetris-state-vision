@@ -2352,3 +2352,31 @@ It now is, and the decision is **not admitted** (`exp111-indeterminate`).
    audit split, the three-seed block and the rest of the ranked follow-ups were not started and are unchanged.
    No threshold, bar, requirement, decoder, corpus or frame moves; the gate's queue, hold and `all_three`
    terms are **not measured** by this read and the board figure is not substituted for them.
+
+## Addendum sixty-one - the variance read: the requirement cannot be resolved at this census (2026-11-30)
+
+EXP-111 named interval precision as the binding term. It is now measured rather than asserted, and the answer
+is **negative for this census construction**: `exp112-unresolved`.
+
+1. **What ran.** Card `EXP-112` at `f5b5cb0`, frozen before any row of the enlarged census existed: every
+   development state (`1,728` x `3` views = `5,184` rows), `1,728` pre-registered clusters, seed `20261130`,
+   `10,000` replicates, requirement `0.000870657`, and the model EXP-111's shards wrote - **no refit**, so the
+   only parameter that moved is the number of census states. The frozen-read control reproduced `34/446` and
+   `301/446` before any treatment number (`149.7` s).
+2. **What it read.** Point `0.000953568` over `3,812` representable boards (`3,407` exact), clustered interval
+   `[0.000849379, 0.001061330]` over `1,728` states, half-width `0.000106` - `0.3745x` EXP-111's `0.000283` and
+   `1.10x` the card's `0.0000963` prediction. The interval still covers the requirement, so the read is
+   unresolved; its point is `1.095x` the requirement and its lower bound misses by `0.0000213`, so if forced it
+   leans *miss*, but a point estimate decides nothing.
+3. **The variance is now priced.** `n* = clusters x (half_width / gap)^2 = 2,824` states would separate this
+   `0.000083` gap, and the held-out pool holds `1,728`. Quadrupling the cluster count moved the half-width by
+   `0.37x` as variance predicts, and that was not enough.
+4. **A population finding beside the variance one.** The point moved from `0.000833333` (first `200` states) to
+   `0.000953568` (all `1,728`): the first `200` states are easier than the pool by about `0.00012` per cell, a
+   tenth of the requirement. EXP-111's population was declared and its interval covered both, so nothing there
+   is retracted - but a `200`-state census of this split overstates the read, and that is now measured.
+5. **What is next, and what is not.** Resolving this requirement needs more states than the split has, from a
+   new generator block, priced against `n*` before the run; or a pre-registered one-sided or sequential decision
+   rule, which changes what the programme claims and is therefore the owner's, not a measurement. No threshold,
+   bar, decoder, corpus or frame moves; `read103b-unadmitted` and EXP-111's verdict stand as written; queue, hold
+   and `all_three` are not measured by this read and the board figure is not substituted for them.
