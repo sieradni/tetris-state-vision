@@ -327,7 +327,7 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
     protocol_ok = (len(scored) == CONTROL_BOARDS and len(supported) == REACHABLE
                    and unsupported == UNSUPPORTED and fit_boards == expect_boards)
     interval = clustered(supported)
-    census = summary(supported)
+    census_summary = summary(supported)
     near = [row for row in supported if row["stage_displacement"] <= NEAR_CELLS]
     far = [row for row in supported if row["stage_displacement"] > NEAR_CELLS]
     split = {"near": {"boards": len(near),
@@ -337,8 +337,8 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
     verdict = decide(interval, replay_failures, protocol_ok, frozen["passed"])
     say(f"interval {interval['point']:.9f} [{interval['lower']:.9f}, {interval['upper']:.9f}] over "
         f"{interval['clusters']} states / {interval['boards']} boards; requirement {REQUIREMENT:.9f}")
-    say(f"verdict {verdict}: {census['decoded_exact']} of {census['boards']} exact at "
-        f"{census['error']:.9f} ({interval['ratio_to_requirement']:.4f}x the requirement)")
+    say(f"verdict {verdict}: {census_summary['decoded_exact']} of {census_summary['boards']} exact at "
+        f"{census_summary['error']:.9f} ({interval['ratio_to_requirement']:.4f}x the requirement)")
 
     report = {
         "instrument": "exp111-admission", "card": CARD, "card_commit": card_commit,
@@ -374,7 +374,7 @@ def run(card_commit, output, fit_groups, census_groups, expect_boards, expect_ce
                               "262,144 so the job fits the host's commit guard",
                  "features": str((CACHE / f"fit-{fit_groups}.npz").relative_to(ROOT)).replace("\\", "/"),
                  "cache": cache_info},
-        "census": census,
+        "census": census_summary,
         "split": split,
         "interval": interval,
         "complete_state": complete_state(),
