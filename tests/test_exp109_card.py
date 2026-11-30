@@ -25,10 +25,17 @@ PER_PLACEMENT = 0.0817      # EXP-108b's measured rate
 DECLARED_WALL = 2700
 
 
+def section(text, start_marker):
+    """One card's text: from its heading to the next card's heading, never to end of file (V-330)."""
+    start = text.index(start_marker)
+    rest = text[start + 1:]
+    following = rest.find("\n## EXP-")
+    return rest[:following] if following != -1 else rest
+
+
 def card_text():
     """EXP-109b's own text: the card that governs the pass, not the one it replaces."""
-    text = CARDS.read_text(encoding="utf-8")
-    return text[text.index("\n## EXP-109b"):]
+    return section(CARDS.read_text(encoding="utf-8"), "\n## EXP-109b")
 
 
 def replaced_card_text():

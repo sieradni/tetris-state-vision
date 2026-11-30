@@ -39,7 +39,7 @@ is not the gate's bar - at `0.25` cells this read is exact on `35.2%` of boards,
 - Full suite **`3214` tests `OK`** (`319.116` s test clock, `323.98` s job) at `0147ccc`,
   `git_dirty: false`, now historical: EXP-099's, EXP-100's and EXP-101's instruments landed after it. The live gate is
   the full suite at `1f04d3d`, **`3,330` tests `OK`** (`390.067` s test clock, `394.807` s job,
-  `959,426,560` B peak), `git_dirty: false`, receipt `runs/exp110b-suite-r1-job.json` -
+  `959,426,560` B peak), `git_dirty: false`, receipt `runs/exp110b-suite-r2-job.json` -
   `runs/exp108b-suite-r1-job.json` (`3,311` at `8fe3b7c`, green) and `runs/exp109b-suite-r1-job.json`
   (`3,330` at `7a0e91e` and `40b8868`, `failed` on the gate check because `scripts/exp109_selection.py` landed after the receipt
   it cited) are superseded history: an instrument landed after each.

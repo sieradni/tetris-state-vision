@@ -6916,3 +6916,22 @@ attempt is used anywhere: `runs/exp110b-job-r2.json` is the only receipt for thi
 **Guard:** none in code - the runner cannot know a commit exists and is the card's. The check is `git cat-file -e`
 on the cited hash before launch, and it is now part of how I write the command: `card=$(git rev-parse HEAD)`.
 **Named green run:** `runs/exp110b-job-r2.json` (`passed`, `git_head: db27a1d...`, `git_dirty: false`).
+### V-330 - a card test read to end of file, so the next card's text was checked as this one's
+
+**Found:** 2026-11-30, by the suite re-issued for `EXP-110b` (`runs/exp110b-suite-r1-job.json`, `3,351` tests, one
+failure: `test_exp109_card.CardTests.test_the_card_states_the_two_denominators`).
+**Symptom:** `assertNotIn("301/444", card)` failed on `EXP-109b`'s card, which contains no such string. The text it
+was handed included `EXP-110`'s and `EXP-110b`'s cards, both of which name `301/444` in their rejected-directions
+clause as the erratum.
+**Root cause:** `card_text()` sliced from the card's heading to the **end of the ledger** instead of to the next
+card's heading. That was harmless while the card under test was last, and became a false failure the moment
+another card was appended - so the test measured the ledger's tail rather than the card.
+**Why it mattered:** the check exists to keep a wrong figure out of the governing card; scoped to the whole tail it
+would eventually fail for a *correct* reason (a later card naming the erratum) and invite someone to delete the
+erratum instead of fixing the slice.
+**Fix:** both card tests now take a `section(text, heading)` helper that stops at the next `\n## EXP-` heading; the
+same helper is used for the superseded-card slices.
+**Where it is stated:** this entry; `docs/EXP110_COVARIATES.md` names the re-issued suite receipt.
+**Guard:** `tests/test_exp109_card.py` and `tests/test_exp110_card.py` - every card read goes through `section`,
+and neither can see a neighbouring card's text.
+**Named green run:** `runs/exp110b-suite-r2-job.json` (`passed`, `3,351` tests at the head that carries the fix).

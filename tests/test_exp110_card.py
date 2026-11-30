@@ -27,9 +27,16 @@ DECLARED_WALL = 3300
 DECLARED_PEAK_MIB = 3840
 
 
+def section(text, start_marker):
+    """One card's text: from its heading to the next card's heading, never to end of file (V-330)."""
+    start = text.index(start_marker)
+    rest = text[start + 1:]
+    following = rest.find("\n## EXP-")
+    return rest[:following] if following != -1 else rest
+
+
 def card_text():
-    text = CARDS.read_text(encoding="utf-8")
-    return text[text.index("\n## EXP-110b"):]
+    return section(CARDS.read_text(encoding="utf-8"), "\n## EXP-110b")
 
 
 def replaced_card_text():
