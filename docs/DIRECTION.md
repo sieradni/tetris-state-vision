@@ -2462,3 +2462,26 @@ changes what the states route is *for*: **no corpus size can admit this read.**
    change, no generator block and no rule change can be bought on the strength of "more states". `exp112-unresolved`
    and `exp115-corpus-cannot-decide` stand as written; queue, hold and `all_three` are not measured by this read and
    the board figure is not substituted for them.
+
+## Addendum sixty-five - the residual has an address: `64` cells, at the floor and in the middle (2026-12-01)
+
+EXP-116 left the read with a percentage and no location. EXP-117 turned the gap into cells and found them
+concentrated.
+
+1. **The gap is countable.** `3,812` boards x `200` cells = `762,400` cells, `727` wrong; the requirement admits
+   `663`, so **`64` cells** - `8.8%` of this read's errors - separate it from the point, and `18` more would make it
+   a decisive miss at `1,728`. EXP-116's "`8.7%` better at any corpus" is exactly these `64` cells.
+2. **It is local.** Rows `0`-`4` (the floor) hold `446` (`61.3%`) and columns `3`-`7` hold `593` (`81.6%`);
+   column `4` alone holds `196` (`27.0%`) and row `0` `113` (`15.5%`). `405` of `3,812` boards carry the residual at
+   `1.795` cells each, and the `13` worst boards' complete repair removes exactly the gap.
+3. **It is near-ties, not confident misreads.** `710` of `727` errors (`97.66%`) sit in the lowest `|margin|`
+   quartile (`q2`/`q3`/`q4` = `7`/`8`/`2`), and the support decode already removes `226` of the threshold read's `953`.
+4. **Bounds, not levers.** A single column's free repair would read `0.000696485` and a single row's `0.000805352`,
+   both under the requirement: that prices a targeted change on those cells' features at `196` or `113` cells, and is
+   not such a change. Two of three clients carry the residual (`379` console, `348` dark, `0` light), so it is not one
+   client's own.
+5. **What is not separated, and is next.** The concentration is not yet separable from occupancy density - no
+   `(row x truth)` or `(column x truth)` cross-tabulation was run - and `stage_displacement` is known inexact (`346` of
+   `3,812` boards exact in EXP-112's census). No threshold, rule, verdict, corpus or frame moves;
+   `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit` and
+   `read103b-unadmitted` stand; queue, hold and `all_three` are not measured.

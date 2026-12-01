@@ -1,0 +1,581 @@
+{
+  "instrument": "exp117-cell-residual",
+  "card": "EXP-117",
+  "card_commit": "4c01ccc",
+  "replaces": "nothing: it attributes the read EXP-112 scored",
+  "revises": "nothing: EXP-112's, EXP-115's and EXP-116's verdicts stand as written",
+  "declared": {
+    "census": "runs/exp112/census, all 5,184 rows",
+    "scored_boards": 3812,
+    "clusters": 1728,
+    "requirement": 0.000870657,
+    "model": "runs/exp111/model.npz",
+    "refit": false,
+    "decoder": "EXP-082's committed exact support decode, imported through EXP-113",
+    "local_families": [
+      "position",
+      "row",
+      "column",
+      "board"
+    ],
+    "population_families": [
+      "client",
+      "view",
+      "truth_occupancy",
+      "error_type",
+      "displacement",
+      "margin_quartile"
+    ],
+    "declared_ceiling": 900
+  },
+  "control": {
+    "recorded": {
+      "point": 0.0009535676810073452,
+      "lower": 0.0008493788449372147,
+      "upper": 0.0010613297305997126,
+      "boards": 3812,
+      "clusters": 1728,
+      "decoded_exact": 3407,
+      "known": 762400,
+      "wrong": 727
+    },
+    "reproduced": {
+      "point": 0.0009535676810073452,
+      "lower": 0.0008493788449372147,
+      "upper": 0.0010613297305997126,
+      "boards": 3812,
+      "clusters": 1728,
+      "decoded_exact": 3407,
+      "known": 762400,
+      "wrong": 727
+    },
+    "tolerance": 1e-06,
+    "nested_count_controls": {
+      "skipped_partial_mask_rows": 1348,
+      "unsupported_truth_rows": 24,
+      "scored_plus_skipped_plus_unsupported": 5184,
+      "census_rows": 5184
+    },
+    "passes": true
+  },
+  "arithmetic": {
+    "known_cells": 762400,
+    "wrong_cells": 727,
+    "point": 0.0009535676810073452,
+    "requirement": 0.000870657,
+    "ratio_to_requirement": 1.0952277199946077,
+    "admitted_wrong_cells_at_most": 663,
+    "capacity_point": 0.0008696222455403988,
+    "next_cell_point": 0.0008709338929695698,
+    "gap_cells": 64,
+    "gap_share_of_errors": 0.08803301237964237,
+    "relative_improvement_needed": 0.08803301237964234,
+    "decisive_miss_cells_at_1728": 745,
+    "rule": "a wrong-cell count of `capacity` or fewer puts the point at or below the requirement; `gap_cells` is how many of this read's errors have to go"
+  },
+  "boards": {
+    "scored": 3812,
+    "exact": 3407,
+    "with_at_least_one_wrong_cell": 405,
+    "mean_wrong_per_wrong_board": 1.7950617283950616,
+    "histogram": {
+      "0": 3407,
+      "1": 226,
+      "2": 90,
+      "3": 47,
+      "4": 39,
+      "5": 2,
+      "6+": 1
+    },
+    "worst": [
+      {
+        "board": 511,
+        "group": 7143,
+        "view": 1,
+        "client": "mobile_dark_v4",
+        "wrong": 14
+      },
+      {
+        "board": 302,
+        "group": 7046,
+        "view": 2,
+        "client": "mobile_dark_v4",
+        "wrong": 5
+      },
+      {
+        "board": 1983,
+        "group": 7810,
+        "view": 2,
+        "client": "mobile_dark_v4",
+        "wrong": 5
+      },
+      {
+        "board": 3651,
+        "group": 8566,
+        "view": 0,
+        "client": "console_tv_v4",
+        "wrong": 4
+      },
+      {
+        "board": 761,
+        "group": 7256,
+        "view": 2,
+        "client": "console_tv_v4",
+        "wrong": 4
+      }
+    ],
+    "boards_whose_complete_repair_covers_the_gap": 13,
+    "cells_removed_by_those_boards": 64,
+    "share_of_wrong_in_worst_decile_of_boards": 0.9669876203576341
+  },
+  "local": {
+    "position": {
+      "family": "position",
+      "members": 200,
+      "best": {
+        "stratum": "row4-col4",
+        "cells": 3812,
+        "wrong": 31,
+        "error": 0.00813221406086044,
+        "share_of_wrong": 0.04264099037138927,
+        "oracle_point": 0.000912906610703043,
+        "repairs_gap": false
+      },
+      "top": [
+        {
+          "stratum": "row4-col4",
+          "cells": 3812,
+          "wrong": 31,
+          "error": 0.00813221406086044,
+          "share_of_wrong": 0.04264099037138927,
+          "oracle_point": 0.000912906610703043,
+          "repairs_gap": false
+        },
+        {
+          "stratum": "row3-col4",
+          "cells": 3812,
+          "wrong": 31,
+          "error": 0.00813221406086044,
+          "share_of_wrong": 0.04264099037138927,
+          "oracle_point": 0.000912906610703043,
+          "repairs_gap": false
+        },
+        {
+          "stratum": "row4-col3",
+          "cells": 3812,
+          "wrong": 23,
+          "error": 0.006033578174186778,
+          "share_of_wrong": 0.03163686382393398,
+          "oracle_point": 0.0009233997901364114,
+          "repairs_gap": false
+        },
+        {
+          "stratum": "row2-col4",
+          "cells": 3812,
+          "wrong": 20,
+          "error": 0.005246589716684155,
+          "share_of_wrong": 0.027510316368638238,
+          "oracle_point": 0.0009273347324239245,
+          "repairs_gap": false
+        },
+        {
+          "stratum": "row0-col5",
+          "cells": 3812,
+          "wrong": 18,
+          "error": 0.00472193074501574,
+          "share_of_wrong": 0.024759284731774415,
+          "oracle_point": 0.0009299580272822665,
+          "repairs_gap": false
+        }
+      ],
+      "mean_per_member": 3.635,
+      "members_holding_any": 96
+    },
+    "board": {
+      "family": "board",
+      "members": 3812,
+      "best": {
+        "stratum": "board 511",
+        "cells": 200,
+        "wrong": 14,
+        "error": 0.07,
+        "share_of_wrong": 0.01925722145804677,
+        "oracle_point": 0.0009352046169989507,
+        "repairs_gap": false
+      },
+      "top": [
+        {
+          "stratum": "board 511",
+          "cells": 200,
+          "wrong": 14,
+          "error": 0.07,
+          "share_of_wrong": 0.01925722145804677,
+          "oracle_point": 0.0009352046169989507,
+          "repairs_gap": false
+        },
+        {
+          "stratum": "board 302",
+          "cells": 200,
+          "wrong": 5,
+          "error": 0.025,
+          "share_of_wrong": 0.0068775790921595595,
+          "oracle_point": 0.0009470094438614901,
+          "repairs_gap": false
+        },
+        {
+          "stratum": "board 1983",
+          "cells": 200,
+          "wrong": 5,
+          "error": 0.025,
+          "share_of_wrong": 0.0068775790921595595,
+          "oracle_point": 0.0009470094438614901,
+          "repairs_gap": false
+        },
+        {
+          "stratum": "board 3651",
+          "cells": 200,
+          "wrong": 4,
+          "error": 0.02,
+          "share_of_wrong": 0.005502063273727648,
+          "oracle_point": 0.000948321091290661,
+          "repairs_gap": false
+        },
+        {
+          "stratum": "board 761",
+          "cells": 200,
+          "wrong": 4,
+          "error": 0.02,
+          "share_of_wrong": 0.005502063273727648,
+          "oracle_point": 0.000948321091290661,
+          "repairs_gap": false
+        }
+      ],
+      "mean_per_member": 0.19071353620146905,
+      "members_holding_any": 405
+    },
+    "row": {
+      "family": "row",
+      "members": 20,
+      "best": {
+        "stratum": "0",
+        "cells": 38120,
+        "wrong": 113,
+        "error": 0.0029643231899265476,
+        "share_of_wrong": 0.15543328748280605,
+        "oracle_point": 0.0008053515215110178,
+        "repairs_gap": true
+      },
+      "top": [
+        {
+          "stratum": "0",
+          "cells": 38120,
+          "wrong": 113,
+          "error": 0.0029643231899265476,
+          "share_of_wrong": 0.15543328748280605,
+          "oracle_point": 0.0008053515215110178,
+          "repairs_gap": true
+        },
+        {
+          "stratum": "4",
+          "cells": 38120,
+          "wrong": 96,
+          "error": 0.0025183630640083945,
+          "share_of_wrong": 0.13204951856946354,
+          "oracle_point": 0.0008276495278069255,
+          "repairs_gap": true
+        },
+        {
+          "stratum": "3",
+          "cells": 38120,
+          "wrong": 88,
+          "error": 0.002308499475341028,
+          "share_of_wrong": 0.12104539202200826,
+          "oracle_point": 0.0008381427072402938,
+          "repairs_gap": true
+        },
+        {
+          "stratum": "1",
+          "cells": 38120,
+          "wrong": 78,
+          "error": 0.0020461699895068207,
+          "share_of_wrong": 0.10729023383768914,
+          "oracle_point": 0.0008512591815320042,
+          "repairs_gap": true
+        },
+        {
+          "stratum": "2",
+          "cells": 38120,
+          "wrong": 71,
+          "error": 0.001862539349422875,
+          "share_of_wrong": 0.09766162310866575,
+          "oracle_point": 0.0008604407135362014,
+          "repairs_gap": true
+        }
+      ],
+      "mean_per_member": 36.35,
+      "members_holding_any": 14
+    },
+    "column": {
+      "family": "column",
+      "members": 10,
+      "best": {
+        "stratum": "4",
+        "cells": 76240,
+        "wrong": 196,
+        "error": 0.002570828961175236,
+        "share_of_wrong": 0.2696011004126547,
+        "oracle_point": 0.0006964847848898216,
+        "repairs_gap": true
+      },
+      "top": [
+        {
+          "stratum": "4",
+          "cells": 76240,
+          "wrong": 196,
+          "error": 0.002570828961175236,
+          "share_of_wrong": 0.2696011004126547,
+          "oracle_point": 0.0006964847848898216,
+          "repairs_gap": true
+        },
+        {
+          "stratum": "5",
+          "cells": 76240,
+          "wrong": 143,
+          "error": 0.0018756558237145854,
+          "share_of_wrong": 0.19669876203576342,
+          "oracle_point": 0.0007660020986358867,
+          "repairs_gap": true
+        },
+        {
+          "stratum": "3",
+          "cells": 76240,
+          "wrong": 114,
+          "error": 0.0014952780692549842,
+          "share_of_wrong": 0.15680880330123798,
+          "oracle_point": 0.0008040398740818468,
+          "repairs_gap": true
+        },
+        {
+          "stratum": "6",
+          "cells": 76240,
+          "wrong": 74,
+          "error": 0.0009706190975865687,
+          "share_of_wrong": 0.10178817056396149,
+          "oracle_point": 0.0008565057712486883,
+          "repairs_gap": true
+        },
+        {
+          "stratum": "7",
+          "cells": 76240,
+          "wrong": 66,
+          "error": 0.0008656873032528857,
+          "share_of_wrong": 0.0907840440165062,
+          "oracle_point": 0.0008669989506820566,
+          "repairs_gap": true
+        }
+      ],
+      "mean_per_member": 72.7,
+      "members_holding_any": 10
+    }
+  },
+  "population": {
+    "client": {
+      "console_tv_v4": {
+        "stratum": "console_tv_v4",
+        "cells": 247399,
+        "wrong": 379,
+        "error": 0.0015319382859267823,
+        "share_of_wrong": 0.5213204951856947,
+        "oracle_point": 0.0004564533053515215,
+        "repairs_gap": true,
+        "boards": 1237
+      },
+      "mobile_dark_v4": {
+        "stratum": "mobile_dark_v4",
+        "cells": 258000,
+        "wrong": 348,
+        "error": 0.0013488372093023256,
+        "share_of_wrong": 0.4786795048143054,
+        "oracle_point": 0.0004971143756558237,
+        "repairs_gap": true,
+        "boards": 1290
+      },
+      "mobile_light_v4": {
+        "stratum": "mobile_light_v4",
+        "cells": 257000,
+        "wrong": 0,
+        "error": 0.0,
+        "share_of_wrong": 0.0,
+        "oracle_point": 0.0009535676810073452,
+        "repairs_gap": false,
+        "boards": 1285
+      }
+    },
+    "view": {
+      "0": {
+        "stratum": "0",
+        "cells": 253400,
+        "wrong": 231,
+        "error": 0.0009116022099447514,
+        "share_of_wrong": 0.3177441540577717,
+        "oracle_point": 0.0006505771248688353,
+        "repairs_gap": true
+      },
+      "1": {
+        "stratum": "1",
+        "cells": 253600,
+        "wrong": 215,
+        "error": 0.0008477917981072555,
+        "share_of_wrong": 0.29573590096286106,
+        "oracle_point": 0.0006715634837355719,
+        "repairs_gap": true
+      },
+      "2": {
+        "stratum": "2",
+        "cells": 255400,
+        "wrong": 281,
+        "error": 0.0011002349256068911,
+        "share_of_wrong": 0.38651994497936726,
+        "oracle_point": 0.0005849947534102833,
+        "repairs_gap": true
+      }
+    },
+    "truth_occupancy": {
+      "occupied": {
+        "stratum": "occupied",
+        "cells": 158154,
+        "wrong": 314,
+        "error": 0.0019854066289818786,
+        "share_of_wrong": 0.43191196698762035,
+        "oracle_point": 0.000541710388247639,
+        "repairs_gap": true
+      },
+      "empty": {
+        "stratum": "empty",
+        "cells": 604246,
+        "wrong": 413,
+        "error": 0.0006834964567411287,
+        "share_of_wrong": 0.5680880330123796,
+        "oracle_point": 0.0004118572927597062,
+        "repairs_gap": true
+      }
+    },
+    "error_type": {
+      "false_positive": {
+        "stratum": "false_positive",
+        "cells": 413,
+        "wrong": 413,
+        "error": 1.0,
+        "share_of_wrong": 0.5680880330123796,
+        "oracle_point": 0.0004118572927597062,
+        "repairs_gap": true
+      },
+      "false_negative": {
+        "stratum": "false_negative",
+        "cells": 314,
+        "wrong": 314,
+        "error": 1.0,
+        "share_of_wrong": 0.43191196698762035,
+        "oracle_point": 0.000541710388247639,
+        "repairs_gap": true
+      }
+    },
+    "displacement": {
+      "near": {
+        "stratum": "near",
+        "cells": 417600,
+        "wrong": 344,
+        "error": 0.0008237547892720307,
+        "share_of_wrong": 0.4731774415405777,
+        "oracle_point": 0.0005023609653725078,
+        "repairs_gap": true
+      },
+      "far": {
+        "stratum": "far",
+        "cells": 344800,
+        "wrong": 383,
+        "error": 0.0011107888631090488,
+        "share_of_wrong": 0.5268225584594223,
+        "oracle_point": 0.00045120671563483736,
+        "repairs_gap": true
+      }
+    },
+    "margin_quartile": {
+      "q1-lowest": {
+        "stratum": "q1-lowest",
+        "cells": 190600,
+        "wrong": 710,
+        "error": 0.00372507869884575,
+        "share_of_wrong": 0.9766162310866575,
+        "oracle_point": 2.229800629590766e-05,
+        "repairs_gap": true
+      },
+      "q2": {
+        "stratum": "q2",
+        "cells": 190600,
+        "wrong": 7,
+        "error": 3.6726128016789085e-05,
+        "share_of_wrong": 0.009628610729023384,
+        "oracle_point": 0.000944386149003148,
+        "repairs_gap": false
+      },
+      "q3": {
+        "stratum": "q3",
+        "cells": 190600,
+        "wrong": 8,
+        "error": 4.1972717733473244e-05,
+        "share_of_wrong": 0.011004126547455296,
+        "oracle_point": 0.0009430745015739769,
+        "repairs_gap": false
+      },
+      "q4-highest": {
+        "stratum": "q4-highest",
+        "cells": 190600,
+        "wrong": 2,
+        "error": 1.0493179433368311e-05,
+        "share_of_wrong": 0.002751031636863824,
+        "oracle_point": 0.0009509443861490032,
+        "repairs_gap": false
+      }
+    },
+    "margin_quartiles_edges": [
+      7.146589756011963,
+      8.64042043685913,
+      11.322778463363647
+    ],
+    "margin_median_wrong": 1.2061632871627808,
+    "margin_median_all": 8.640420913696289,
+    "note": "population bounds: an entire client, view, occupancy class or error type repaired for free is an oracle bound and never a read lever"
+  },
+  "decode_contribution": {
+    "threshold_read_wrong_cells": 953,
+    "threshold_read_point": 0.00125,
+    "decoded_read_wrong_cells": 727,
+    "cells_the_support_decode_corrects": 226,
+    "note": "the decode's contribution, reported so the residual is not read as a raw-read residual"
+  },
+  "decision": {
+    "verdict": "exp117-residual-local",
+    "local_strata_repairing_the_gap": {
+      "row": 113,
+      "column": 196
+    },
+    "best_local_family": "column",
+    "best_local_stratum": "4",
+    "best_local_wrong_cells": 196,
+    "best_local_oracle_point": 0.0006964847848898216,
+    "cells_still_needed_from_local_repairs": 0,
+    "gap_cells": 64,
+    "rule": "local iff some single cell position, row, column or board holds >= `gap_cells` wrong cells; whole-population strata are bounds and are not counted"
+  },
+  "complete_state": {
+    "board": "measured by this pass on the census below",
+    "queue": "not measured: this read has no queue head",
+    "hold": "not measured: this read has no hold head",
+    "all_three": "not measured: the conjunct requires queue and hold, which this read does not produce",
+    "only_measurement_in_record": "runs/fullparse-read-r1.json (15 cases, board 0/15, queue 0/12, hold 0/15, all_three 0/15) and EXP-080's certified instrument (board 28/28, hold 1/25) - neither is this population"
+  },
+  "elapsed_seconds": 162.006,
+  "within_declared_ceiling": true,
+  "head": "fd29c46eada446b282bd53b5c63f3400924989fe"
+}

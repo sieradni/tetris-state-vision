@@ -7054,3 +7054,23 @@ corrected before it reached the record".
 `0.0626` pair is the counter-example, and the report now prints both rather than one. No test enforces this - it is
 a reporting rule, stated rather than silent.
 **Named green run:** `runs/exp116-job.json` (`passed`).
+
+### V-336 - the EXP-117 instrument's report block shadowed the board count
+
+**Found:** 2026-12-01, by EXP-117's first launch (`runs/exp117-job-r0-instrument-failed.json`, `failed`, exit `1`,
+`176.006` s), after the control had passed and before any report existed.
+**Symptom:** `TypeError: 'dict' object cannot be interpreted as an integer` at
+`wrong.reshape(boards, ROWS, COLUMNS)`; the launch printed the control, the arithmetic and the board block, then died.
+**Root cause:** the instrument reused `boards` for both the board count and the report's board block, so the
+row/column reshape received the dict. The control and the arithmetic were already correct - the failure was in report
+assembly, one statement after the block was built.
+**Why it mattered:** the pass would have died with a scored control and no report, and the printed numbers - which did
+agree with the committed ones - would have had no receipt of their own. It cost one `176` s launch, not a measurement:
+no number from the failed launch reached the record.
+**Fix:** the report block is `board_block` and the count stays `boards`; the failed receipt is retained as
+`runs/exp117-job-r0-instrument-failed.json` (never deleted), and the relaunch at `fd29c46` passed
+(`runs/exp117-job.json`, `163.041` s, `266,878,976` B), reproducing EXP-112 exactly.
+**Where it is stated:** this entry; [EXP117_CELL_RESIDUAL.md](EXP117_CELL_RESIDUAL.md) section "Deviation, recorded".
+**Guard:** an instrument that reports a count must not reuse the count's name for the report block; this is the
+counter-example. No test enforces it - the retained failed launch beside the green receipt is the record.
+**Named green run:** `runs/exp117-job.json` (`passed`).

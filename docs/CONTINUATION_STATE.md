@@ -7988,6 +7988,45 @@ and this checkpoint; `runs/exp113-suite-r2-job.json` keeps its number as history
   read-side lever in the record is measured and closed, so the deliverable for this requirement is the measured
   wall unless such a read appears.
 
-**Gate receipt:** `runs/exp117-suite-r1-job.json` - the suite re-issued at the head that carries EXP-116, its
-record and this checkpoint; `runs/exp116-suite-r1-job.json` and `runs/exp113-suite-r2-job.json` keep their numbers
-as history.
+**Gate receipt (history, superseded by checkpoint thirteen):** `runs/exp117-suite-r1-job.json` - the suite re-issued
+at the head that carries EXP-116, its record and checkpoint twelve; `runs/exp116-suite-r1-job.json` and
+`runs/exp113-suite-r2-job.json` keep their numbers as history.
+
+**Checkpoint 2026-12-01 (thirteen) - the residual is local: `64` cells, at the floor and in the middle.**
+
+- **Card and instrument.** `EXP-117` at `4c01ccc`, committed before any measurement; instrument
+  `scripts/exp117_cell_residual.py` at `1b201b2`, fixed at `fd29c46` before any number was reported (V-336); receipt
+  `runs/exp117-job.json` (`passed`, exit `0`, `163.041` s, peak `266,878,976` B under `1,536` MiB, `git_dirty: false`
+  at `fd29c46`); report [exp117-cell-residual-r1.json](exp117-cell-residual-r1.json) (`sha256 0112037f…`).
+- **Control.** Reproduces EXP-112 to the digit: `0.0009535676810073452`,
+  `[0.0008493788449372147, 0.0010613297305997126]`, `3,812` boards / `1,728` clusters / `3,407` exact, `762,400`
+  known cells and `727` wrong; `1,348` partial-mask rows + `24` unsupported truths + `3,812` scored = `5,184`.
+- **The gap in cells.** The requirement admits `663` wrong cells, so **`64` cells** (`8.8%` of the errors) separate
+  the read from the point (`0.000869622` at `663`, `0.000870934` at `664`); a decisive miss at `1,728` needs `745`
+  (`18` more). EXP-116's `8.7%` is these `64` cells.
+- **Finding.** The residual is local: rows `0`-`4` (the floor) hold `446` (`61.3%`), columns `3`-`7` hold `593`
+  (`81.6%`), column `4` alone `196` (`27.0%`), row `0` alone `113` (`15.5%`), the worst single position
+  `row4-col4` `31`; `405` of `3,812` boards carry it (`1.795` each) and the `13` worst boards' complete repair
+  removes exactly `64`. Verdict **`exp117-residual-local`**.
+- **Near-ties.** `710` of `727` errors (`97.66%`) sit in the lowest `|margin|` quartile (`q2`/`q3`/`q4` =
+  `7`/`8`/`2`), so the read is unsure where it is wrong; the support decode removes `226` of the threshold read's
+  `953` errors (`0.00125`).
+- **Bounds, not levers.** Column `4`'s complete repair would read `0.000696485` and row `0`'s `0.000805352`, both
+  under the requirement - oracle bounds on what a targeted change on those cells' features must buy, not a change
+  that exists.
+- **Population.** console `379` (`52.13%`), dark `348` (`47.87%`), light `0`; view `2` `281`, view `0` `231`,
+  view `1` `215`; occupied truth `314` (`43.19%`), empty `413` (`56.81%`); near `344`, far `383`.
+- **Not separated.** The floor/middle concentration is not yet separable from occupancy density: no `(row x truth)`
+  or `(column x truth)` cross-tabulation was run, and `stage_displacement` is known inexact (`346` of `3,812` boards
+  exact). That is the next object.
+- **Not changed.** The requirement, the rule, `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`,
+  `exp116-corpus-cannot-admit`, `read103b-unadmitted`, every threshold and frozen scope; no `GROUP_SPACE` or
+  `BOARD_BLOCKS` change, no generator block, no refit, no rule chosen from this data. queue, hold and `all_three` are
+  not measured.
+- **Deviation.** The first launch died after the control (`TypeError`, shadowed board count) and before writing a
+  report; the failed receipt is retained as `runs/exp117-job-r0-instrument-failed.json`, the fix is `fd29c46`, and
+  both launches carried `launch-budget-bypassed` with a written reason on argv.
+
+**Gate receipt:** `runs/exp118-suite-r1-job.json` - the suite re-issued at the head that carries EXP-117, its record
+and this checkpoint; `runs/exp117-suite-r1-job.json` and `runs/exp116-suite-r1-job.json` keep their numbers as
+history.
