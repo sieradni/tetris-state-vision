@@ -192,7 +192,7 @@ def main():
     order = np.argsort(-per_board)
     cumulative = np.cumsum(per_board[order])
     boards_for_gap = int(np.searchsorted(cumulative, gap) + 1)
-    boards = {
+    board_block = {
         "scored": int(boards), "exact": int(cells["exact"]),
         "with_at_least_one_wrong_cell": int(np.count_nonzero(per_board)),
         "mean_wrong_per_wrong_board": float(per_board[per_board > 0].mean()),
@@ -207,8 +207,8 @@ def main():
         "share_of_wrong_in_worst_decile_of_boards":
             float(per_board[order][:max(1, boards // 10)].sum() / wrong_total),
     }
-    say(f"boards: {boards['with_at_least_one_wrong_cell']} boards carry {wrong_total} wrong cells "
-        f"({boards['mean_wrong_per_wrong_board']:.3f} each); {boards_for_gap} worst boards cover the gap")
+    say(f"boards: {board_block['with_at_least_one_wrong_cell']} boards carry {wrong_total} wrong cells "
+        f"({board_block['mean_wrong_per_wrong_board']:.3f} each); {boards_for_gap} worst boards cover the gap")
 
     # ---- local strata --------------------------------------------------------------------------
     grid = wrong.reshape(boards, ROWS, COLUMNS)
@@ -319,7 +319,7 @@ def main():
         },
         "control": control,
         "arithmetic": arithmetic,
-        "boards": boards,
+        "boards": board_block,
         "local": local,
         "population": population,
         "decode_contribution": contribution,
