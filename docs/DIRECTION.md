@@ -2434,3 +2434,31 @@ cannot, and the number is now measured rather than inferred.
    it is. No rule was chosen from this data and no corpus was widened. `exp112-unresolved` stands, now with a
    measured cause; `exp111-indeterminate` and `read103b-unadmitted` stand; queue, hold and `all_three` are not
    measured by this pass and the board figure is not substituted for them.
+
+## Addendum sixty-four - the states route has no admission arm (2026-12-01)
+
+EXP-115 answered "how many states decide" with "more than exist". EXP-116 asked the prior question, and the answer
+changes what the states route is *for*: **no corpus size can admit this read.**
+
+1. **The rule reads the upper bound.** EXP-111/112 decide `admitted` iff the clustered interval's upper bound is
+   `<= 0.000870657`. A percentile interval brackets its own point, `0.000953568` - `1.0952x` the requirement - so
+   admission at `n` requires `point <= requirement - half_width(n)`, which is strictly below the requirement for
+   every finite `n`. Corpus growth narrows the interval *around* a read above the bar: it can only decide a **miss**.
+2. **Measured on the record's own estimator.** The control reproduces EXP-112 and EXP-115 exactly (point, interval,
+   exponent `0.5504`, `n*`), and then `admits_at` is empty at `2,304`, `2,699`, `3,264` and `6,737`: the admission
+   thresholds are `0.000764682`, `0.000780200`, `0.000792580`, `0.000816370` - `19.8%` below the point at the
+   declared corpus, `8.7%` below it at infinite corpus.
+3. **The added states would have to be a better read.** For the combined point to reach the requirement, the new
+   states must read `0.000622` (the `576` audit states) through `0.000842` (the `5,009` states a `6,737`-state
+   corpus adds) - every one below the requirement itself, `11.7%`-`34.8%` under the measured read. The cheapest
+   purchase is the least useful: surrendering the audit split gives `P(miss) 0.435` and `P(admitted) 8.6e-5`, and
+   `6,737` states buy `0.849` for the miss while admission stays at `3.6e-7`.
+4. **`n*` is a lower bound, not the deciding size.** Measured half-widths run `3.70%`/`4.35%`/`7.68%` wider than
+   the two-point power law at `2,699`/`3,264`/`6,737`, and the measured interval at `2,699` still covers the
+   requirement (`[0.000869166, 0.001041356]`, by `1.5e-6`). "`2,699` states decide" is false as measured.
+5. **What is next, and what is not.** The requirement now needs a **read** `>= 19.8%` better at the declared corpus
+   (`>= 8.7%` at any corpus). Every read-side lever in the record is measured and closed; the one priced lever left
+   (`2,048` groups, `3,066` s) must deliver that to matter. No corpus declaration, no `GROUP_SPACE`/`BOARD_BLOCKS`
+   change, no generator block and no rule change can be bought on the strength of "more states". `exp112-unresolved`
+   and `exp115-corpus-cannot-decide` stand as written; queue, hold and `all_three` are not measured by this read and
+   the board figure is not substituted for them.

@@ -7029,3 +7029,28 @@ EXP-114 is retained as a failed pass, not edited.
 **Guard:** a card whose control names a figure must name the estimator that produced the figure; `EXP-114`'s card is
 the counter-example and `EXP-115`'s the pattern. No test enforces this yet - it is a card-writing rule, not silent.
 **Named green run:** `runs/exp115-job.json` (`passed`).
+
+### V-335 - the decisive-miss probability was labelled with the truth-below-the-bar mass
+
+**Found:** 2026-12-01, by EXP-116's own instrument (`runs/exp116-job.json` `passed`, verdict
+`exp116-corpus-cannot-admit`) before the record was written.
+**Symptom:** the approved plan stated "`P(decisive miss)` today, at `1,728`: `~6%` (point is `1.53` clustered SE
+above the bar)" and estimated "`~6,700` states for `~90%`". The instrument measures the decisive-miss probability at
+`0.335` at `1,728` and `0.849` at `6,737`.
+**Root cause:** two different quantities share the same inputs. `0.0626` is `P(true rate <= requirement) =
+Phi((requirement - point)/SE)` - where the read probably *is*. The decisive-miss probability is
+`P(point' - half_width > requirement) = 1 - Phi((requirement + half_width - point)/SE)` - what the *verdict* will
+be, which needs the point estimate of a fresh draw to land above the bar **plus** the half-width. The second
+threshold is only `0.43` SE above the measured point, not `1.53` SE, so the two numbers differ by a factor of five.
+**Why it mattered:** the mislabel made the states route look five times less promising than the rule makes it, and
+its companion estimate (`~6,700` for `~90%`) was optimistic by the same construction. Neither reached a record:
+the instrument recomputes both from the same census before any verdict, which is what caught it.
+**Fix:** the report carries both quantities separately - `identity.point_over_requirement` and the `probability`
+block per size - with `model_note` stating that the probability column is modelled from the *measured* half-width at
+the same size and is not a measurement. `docs/EXP116_ADMISSION_REACH.md` states the correction beside the numbers.
+**Where it is stated:** this entry; [EXP116_ADMISSION_REACH.md](EXP116_ADMISSION_REACH.md) section "One label
+corrected before it reached the record".
+**Guard:** a card or report that names a probability must name the event it is a probability of; the `0.335` and
+`0.0626` pair is the counter-example, and the report now prints both rather than one. No test enforces this - it is
+a reporting rule, stated rather than silent.
+**Named green run:** `runs/exp116-job.json` (`passed`).

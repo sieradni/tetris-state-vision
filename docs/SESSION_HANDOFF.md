@@ -240,8 +240,13 @@ the `5,184` rows is now classified with zero unexplained, and the interval re-ru
 non-training corpus is `2,304` states, resampling all of them still covers the requirement
 (`[0.000865123, 0.001046037]`, by `5.5e-6`), and `n*` is `2,699`-`2,824`, so the states route is `395`-`520`
 states short of what any allocation inside the declared block can buy - `exp115-corpus-cannot-decide`
-([EXP115_CEILING.md](EXP115_CEILING.md)). The next move on that line is a corpus declaration or a
-pre-registered rule set before a read, both the owner's. The frame ruling was approved the same day, which admits a card
+([EXP115_CEILING.md](EXP115_CEILING.md)). **EXP-116** then closed that route by arithmetic rather than by
+purchase: the rule reads the interval's **upper** bound, so admission at `n` requires
+`point <= 0.000870657 - half_width(n)` - `0.000764682` at `1,728`, `0.000816370` at `6,737` - which with the point
+at `0.000953568` is a read `19.8%` better at the declared corpus (`8.7%` at any corpus). `admits_at` is empty at
+every size, the states a larger corpus adds would have to read `0.000622`-`0.000842` for the combined point to
+reach the bar, and the measured interval at `2,699` still covers by `1.5e-6`, so `n*` is a lower bound on the
+deciding size - `exp116-corpus-cannot-admit` ([EXP116_ADMISSION_REACH.md](EXP116_ADMISSION_REACH.md)). The frame ruling was approved the same day, which admits a card
 against the stage frame and no product number, and the `166` captures (`0/166` admissible) still have no answer.
 
 These are the ruling's prices, not a suite result: the record's spend gate is

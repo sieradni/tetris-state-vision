@@ -7952,5 +7952,42 @@ and this checkpoint; `runs/exp112-suite-r1-job.json` keeps its number as history
 - **Complete-state terms.** queue, hold and `all_three` **not measured**; the board figure is not substituted.
 - **Open.** Everything in checkpoint ten's open list, now with a measured corpus bound attached to the states route.
 
-**Gate receipt:** `runs/exp116-suite-r1-job.json` - the suite re-issued at the head that carries EXP-115, its record
+**Gate receipt (history, superseded by checkpoint twelve):** `runs/exp116-suite-r1-job.json` - the suite re-issued at the head that carries EXP-115, its record
 and this checkpoint; `runs/exp113-suite-r2-job.json` keeps its number as history.
+
+**Checkpoint 2026-12-01 (twelve) - the corpus cannot admit: the requirement needs a read, not more states.**
+
+- **Card and instrument.** `EXP-116` at `5385f64`, committed before any measurement; instrument
+  `scripts/exp116_admission_reach.py` at `915ae7f`; receipt `runs/exp116-job.json` (`passed`, exit `0`, `75.72` s,
+  peak `283,557,888` B under `1,536` MiB, `git_dirty: false` at `915ae7f`); report
+  [exp116-admission-reach-r1.json](exp116-admission-reach-r1.json) (`sha256 4ed30192…`). No render, no refit.
+- **Control.** Reproduces EXP-112 (`0.000953568`, `[0.000849379, 0.001061330]`) and EXP-115
+  (`[0.000865123, 0.001046037]`, exponent `0.5503714665056292`, `n* 2699.116186378275`) to the digit.
+- **Finding.** `admits_at` is empty at every size. Admission needs `point <= requirement - half_width(n)`:
+  `0.000764682` at `1,728`, `0.000780200` at `2,304`, `0.000816370` at `6,737`, converging to `0.000870657` -
+  so admission needs a read `19.8%` better at the declared corpus and `8.7%` better at *any* corpus. Verdict
+  **`exp116-corpus-cannot-admit`**.
+- **Sharper.** For the combined point to reach the requirement the *added* states would have to read `0.000622`
+  (`2,304`), `0.000723` (`2,699`), `0.000777` (`3,264`), `0.000842` (`6,737`) - every one below the requirement
+  itself and `11.7%`-`34.8%` below the measured read. A corpus of `1,892.55` states admits only if its `164.55`
+  added states read exactly `0` error. Audit bound: the audit split would have to read `0.000621925`, `0.652x`
+  the development read.
+- **Calibration.** Measured half-widths run `3.70%`/`4.35%`/`7.68%` **wider** than the two-point power law at
+  `2,699`/`3,264`/`6,737`, and the measured interval at `2,699` still covers the requirement
+  (`[0.000869166, 0.001041356]`, by `1.5e-6`): EXP-115's `n*` is a *lower bound* on the deciding size, not that
+  size. `P(miss)` runs `0.335` -> `0.849` from `1,728` to `6,737` while `P(admitted)` runs `2.4e-4` -> `3.6e-7`.
+- **V-335.** The approved plan's "`~6%`" was `P(true rate <= requirement) = 0.0626`, not the decisive-miss
+  probability (`0.335`), and its `~6,700` -> `~90%` is `0.849` as measured. Logged; only measured numbers carried.
+- **Not changed.** The requirement, the decision rule, `exp111-indeterminate`, `exp112-unresolved`,
+  `exp115-corpus-cannot-decide`, `read103b-unadmitted`, every threshold and frozen scope; no `GROUP_SPACE` or
+  `BOARD_BLOCKS` change, no generator block, no refit. queue, hold and `all_three` not measured.
+- **Deviation.** The first launch was refused by the runner's `V-030` path guard before any measurement existed;
+  the refused receipt is retained as `runs/exp116-job-r0-launch-form-failed.json`, and both launches carried
+  `launch-budget-bypassed` with a written reason on argv.
+- **Next.** Admission needs a read `>= 19.8%` better at the declared corpus (`>= 8.7%` at any corpus); every
+  read-side lever in the record is measured and closed, so the deliverable for this requirement is the measured
+  wall unless such a read appears.
+
+**Gate receipt:** `runs/exp117-suite-r1-job.json` - the suite re-issued at the head that carries EXP-116, its
+record and this checkpoint; `runs/exp116-suite-r1-job.json` and `runs/exp113-suite-r2-job.json` keep their numbers
+as history.
