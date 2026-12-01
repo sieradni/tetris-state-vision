@@ -9778,3 +9778,52 @@ of on a different one.
 **Learning-path:** if the corpus cannot decide, record the shortfall in states and the point estimate that would
 make `2,304` sufficient, and price only owner-level routes (a larger declared corpus, or a weaker pre-registered
 rule). No generator block is opened and no rule is chosen from this data.
+
+## EXP-116 - the corpus cannot admit: the admission inequality and what each size buys
+
+Status: **pre-registered before any EXP-116 measurement exists**, 2026-12-01, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It changes no threshold, no requirement and no claim status; it measures what the
+standing decision rule can return at *any* corpus size, and prices the sizes.
+
+- Question: EXP-115 showed the declared corpus's `2,304` non-training states do not separate the `0.000083` gap.
+  But the rule reads the **upper** bound (`EXP-111`: `admitted` iff `upper <= 0.000870657`), and a percentile
+  interval brackets its own point, which is `0.000953568` - already `1.0952x` the requirement. Can any number of
+  states admit this read, or can corpus growth only ever produce a decisive **miss** - and if so, what does each
+  affordable size buy for that verdict?
+- Mechanism: the committed census's per-state totals `(wrong, known)` and the record's own cluster bootstrap
+  (states resampled with replacement at a declared count, `10,000` replicates, seed `20261130`, percentile
+  `2.5`/`97.5`). Two thresholds follow from `point -+ half_width(n)` on the same estimator: admission at `n`
+  requires `point <= requirement - half_width(n)`, which is strictly below the requirement for every finite `n`;
+  a decisive miss at `n` requires `point > requirement + half_width(n)`. No rendering, no refit, no decode change:
+  the `3,812` decodes re-run exactly as EXP-113's reconcile ran them, on EXP-111's model with `refit: false`.
+- Information: the census features, labels and frozen model, the committed requirement, and
+  `holdout_v4.BOARD_BLOCKS`. Not available: any new state, any fitted weight, any client identity.
+- Generalization: the whole held-out development pool (`1,728` states), and resampled corpora of declared sizes
+  standing in for corpora that do not exist. A resampled interval is the record's estimator applied at that size,
+  not a claim about a specific future corpus.
+- Population: `5,184` census rows; `3,812` representable and scored as in EXP-112/113; `1,728` state clusters;
+  resample sizes `2,304` (development + audit), `2,699` (measured `n*`), `3,264` and `6,737`.
+- Metric: the clustered interval at each size; the point each size would require to admit and to miss; per size
+  the new states, boards at three views, rendering seconds at EXP-112's measured `1.453` s/board and the additive
+  `GROUP_SPACE` it would need; the audit-split bound; the zero-error corpus bound; and the modelled probability of
+  a decisive miss, **labelled as a model calibrated on the two measured endpoints, never as a measurement**.
+- Admission: the `1,728`-cluster bootstrap must reproduce EXP-112's point `0.000953568` and interval
+  `[0.000849379, 0.001061330]`, and the `2,304`-cluster run must reproduce EXP-115's
+  `[0.000865123, 0.001046037]` together with its exponent `0.5504` and `n* = 2,699.116`, each within `1e-6`
+  relative **before any curve number is used**; the census must hold `1,728` scored states; the declared blocks
+  must sum to `9,216` groups.
+- Kill: **`exp116-corpus-cannot-admit`** iff the admission threshold `requirement - half_width(n)` lies below the
+  measured point at every considered size with `n > 1,728` and the curve is reported;
+  **`exp116-admission-reachable`** iff some such size has `requirement - half_width(n) >= point`;
+  **`exp116-control-failed`** if either reproduction misses.
+- Complete state: **queue, hold and `all_three` are not measured**; the board figure is not substituted.
+- Cost: one job, `900` s ceiling, `1,536` MiB, one thread - `3,812` committed decodes plus five bootstraps
+  (`~60`-`120` s expected).
+- Disk: one JSON report under `20` KB; no arrays, no weights, the census read memory-mapped.
+
+**Learning-path:** if no size admits, the states route is closed by arithmetic rather than by purchase: admission
+needs a read improvement of at least `8.7%` at infinite corpus (`19.8%` at the declared `1,728`), and the purchase
+curve states what each size buys for the *opposite* verdict. The record then says plainly that a larger corpus is
+a purchase of confidence in a miss, not a route to admission, so the next object is read-side or the product path
+- not another corpus block. No generator block is opened, no `GROUP_SPACE` or `BOARD_BLOCKS` change is made, and
+`exp111-indeterminate`, `exp112-unresolved` and `exp115-corpus-cannot-decide` stand as written.
