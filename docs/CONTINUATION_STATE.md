@@ -8027,6 +8027,11 @@ at the head that carries EXP-116, its record and checkpoint twelve; `runs/exp116
   report; the failed receipt is retained as `runs/exp117-job-r0-instrument-failed.json`, the fix is `fd29c46`, and
   both launches carried `launch-budget-bypassed` with a written reason on argv.
 
+- **Gate.** `runs/exp118-suite-r1-job.json` (`passed`, exit `0`, `3,362` tests `OK` in `891.277` s, peak
+  `936,484,864` B, `git_dirty: false` at `53f031a`). The first suite launch was cut off by the tool's wait cap while
+  its receipt still read `running`; that receipt is retained as `runs/exp118-suite-r0-interrupted-job.json` and the
+  relaunch is the one cited.
+
 **Gate receipt:** `runs/exp118-suite-r1-job.json` - the suite re-issued at the head that carries EXP-117, its record
 and this checkpoint; `runs/exp117-suite-r1-job.json` and `runs/exp116-suite-r1-job.json` keep their numbers as
 history.
