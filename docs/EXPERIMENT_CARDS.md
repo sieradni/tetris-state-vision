@@ -9827,3 +9827,57 @@ curve states what each size buys for the *opposite* verdict. The record then say
 a purchase of confidence in a miss, not a route to admission, so the next object is read-side or the product path
 - not another corpus block. No generator block is opened, no `GROUP_SPACE` or `BOARD_BLOCKS` change is made, and
 `exp111-indeterminate`, `exp112-unresolved` and `exp115-corpus-cannot-decide` stand as written.
+
+## EXP-117 - the residual census: the `64` cells that separate this read from the requirement, and where they sit
+
+Status: **pre-registered before any EXP-117 measurement exists**, 2026-12-01, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It changes no threshold, requirement, claim status, corpus, frame or rule; it is a
+recompute-only attribution of the read the record already has.
+
+- Question: EXP-116 closed the corpus route by arithmetic - admission needs a read `>= 8.7%` better at *any*
+  corpus. In the units the read is actually scored in that gap is finite and small: `3,812` boards x `200` known
+  cells = `762,400` cells, `727` of them wrong (`727 / 762,400 = 0.000953568`), and the requirement `0.000870657`
+  admits at most `663` wrong cells - so **`64` cells**, `8.8%` of this read's errors, separate it from the
+  requirement. Where are those cells? Is the residual concentrated in a **local** stratum - a single cell
+  position, row, column or board - whose complete repair would close the `64`, or is it diffuse, so that no
+  spatially targeted read change can close it?
+- Mechanism: the committed decode re-run unchanged (EXP-113's reconcile path: `exp113_partial_decode.margins` ->
+  `exact_decode.decode_exact` on EXP-111's frozen `runs/exp111/model.npz`, `refit: false`), then a per-cell census
+  of the wrong cells. Each wrong cell is attributed by client, view, row (`0`-`19`), column (`0`-`9`), truth
+  occupancy, error type (false positive / false negative), the board's stage displacement (near `<= 0.25` / far,
+  EXP-112's split) and its own `|margin|` quartile. For each stratum the report gives the cells it holds, the
+  wrong cells it holds, its error rate, its share of all wrong cells, and the **oracle bound** - the point if
+  every wrong cell in that stratum were corrected for free, `(727 - wrong_S) / 762,400`, labelled an oracle bound
+  and never a read improvement or an available lever. No render, no fit, no decode change, no new state.
+- Information: the committed census (`runs/exp112/census`, `5,184` memory-mapped rows), EXP-111's frozen model and
+  the committed requirement. Not available: any new board, any refit, any rule chosen from this data.
+- Generalization: the whole held-out development pool that EXP-112 scored (`1,728` states / `3,812` representable
+  boards). No subsetting; no audit-split or complete-state behaviour is claimed.
+- Population: `5,184` census rows, `3,812` scored exactly as EXP-112 scored them, `1,728` state clusters,
+  `762,400` known cells and `727` wrong cells expected.
+- Metric: exact cell counts (known, wrong, exact boards), the admission capacity `663` cells and the gap `64`;
+  wrong-cell counts and error rates by each declared stratum; the worst cell position, row, column and board and
+  their shares; the board-level distribution of wrong cells; the board count whose complete repair would remove
+  `64` cells; and, as a secondary line, the threshold read's own cell count to show what the support decode
+  contributes.
+- Admission: the pass is scored only if this recompute reproduces EXP-112 exactly - point `0.0009535676810073452`,
+  interval `[0.0008493788449372147, 0.0010613297305997126]`, `3,812` boards, `3,407` exact, `1,728` clusters - each
+  within `1e-6` relative, and the totals reconcile to `762,400` known cells and `727` wrong cells.
+- Kill: **`exp117-residual-local`** iff some **local** stratum (one cell position of `200`, one row of `20`, one
+  column of `10`, or one board of `3,812`) has a complete repair that removes `>= 64` cells, which is reported
+  with the stratum and its oracle point; **`exp117-residual-diffuse`** iff no local stratum removes `64`, so the
+  best local repair is reported with the cells it would need; **`exp117-control-failed`** if the recompute misses
+  EXP-112. Whole-population strata (a client, a view, an error type) trivially exceed `64` cells and are reported
+  as population bounds only - repairing an entire client for free is not a lever and is never counted as one.
+- Complete state: **queue, hold and `all_three` are not measured**; the board figure is not substituted.
+- Cost: one job, `900` s ceiling, `1,536` MiB, one thread - `3,812` committed decodes plus arithmetic (`~60`-`120`
+  s expected).
+- Disk: one JSON report under `40` KB; the census read memory-mapped, no arrays written.
+
+**Learning-path:** if the residual is diffuse, the read route closes with an attribution instead of a percentage:
+the `64` cells are spread across every local stratum, so no client-, row-, column- or position-targeted change can
+close them, and the only remaining read object is a whole-read change that must be pre-registered against the
+`64`-cell gap. If it is local, the named stratum is the first pre-registerable read lever since EXP-111 and is
+priced before anything is built. Nothing moves: `exp111-indeterminate`, `exp112-unresolved`,
+`exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit` and `read103b-unadmitted` stand; no generator block,
+no `GROUP_SPACE`/`BOARD_BLOCKS` change, no refit and no rule chosen from this data.
