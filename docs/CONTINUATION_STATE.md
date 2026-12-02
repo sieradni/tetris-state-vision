@@ -8203,7 +8203,7 @@ numbers as history.
   re-issued wall report, with no `src/`/`scripts/` change after it.
   `runs/exp124-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
 
-**Gate receipt:** `runs/exp126-suite-r4-job.json` - the complete suite re-issued at the committed head that carries checkpoint eighteen, the owner's no and [READ_TOOL.md](READ_TOOL.md); `runs/exp125-suite-r6-job.json` at `00da01b` carries checkpoint seventeen, the V-342 repair and the re-issued wall report as history; `runs/exp124-suite-r1-job.json`, `runs/exp123-suite-r1-job.json`, `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and `runs/exp120-suite-r1-job.json` keep their numbers as history.
+**Gate receipt (history, superseded by checkpoint nineteen):** `runs/exp126-suite-r4-job.json` - the complete suite re-issued at the committed head that carries checkpoint eighteen, the owner's no and [READ_TOOL.md](READ_TOOL.md); `runs/exp125-suite-r6-job.json` at `00da01b` carries checkpoint seventeen, the V-342 repair and the re-issued wall report as history; `runs/exp124-suite-r1-job.json`, `runs/exp123-suite-r1-job.json`, `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and `runs/exp120-suite-r1-job.json` keep their numbers as history.
 
 **Correction (V-341 extended, V-342) - the split, the labels and the control gate.** Checkpoint twelve's sentence
 marks the `19.8%` arm "the declared corpus" and leaves its probability columns unlabelled. Both arms are
@@ -8285,6 +8285,8 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   no accuracy claim, and `5.491x` is a measurement of one local artifact on one machine, not a product budget.
 - **Next.** The only measured target that admits is unchanged: column `4`'s per-client form (EXP-119's
   unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.
-- **Gate.** `runs/exp127-suite-r2-job.json` - the complete suite re-issued at the committed head that carries
-  the batch reader, the hostile-input matrix, the measurement and this checkpoint; `runs/exp127-suite-r1-job.json`
-  failed only on the stale citation of the previous gate, whose code had moved, and is retained.
+- **Gate.** `runs/exp127-suite-r3-job.json` - the complete suite re-issued at the committed head that carries
+  the batch reader, the hostile-input matrix, the measurement and this checkpoint. Two attempts are retained:
+  `runs/exp127-suite-r1-job.json` and `runs/exp127-suite-r2-job.json` each failed on the previous checkpoint's
+  still-current citation of `runs/exp126-suite-r4-job.json`, whose recorded head predates the batch reader;
+  checkpoint eighteen's citation is now marked history, as every superseded one is.
