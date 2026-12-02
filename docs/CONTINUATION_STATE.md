@@ -8203,7 +8203,7 @@ numbers as history.
   re-issued wall report, with no `src/`/`scripts/` change after it.
   `runs/exp124-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
 
-**Gate receipt:** `runs/exp126-suite-r2-job.json` - the complete suite re-issued at the committed head that carries checkpoint eighteen, the owner's no and [READ_TOOL.md](READ_TOOL.md); `runs/exp125-suite-r6-job.json` at `00da01b` carries checkpoint seventeen, the V-342 repair and the re-issued wall report as history; `runs/exp124-suite-r1-job.json`, `runs/exp123-suite-r1-job.json`, `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and `runs/exp120-suite-r1-job.json` keep their numbers as history.
+**Gate receipt:** `runs/exp126-suite-r3-job.json` - the complete suite re-issued at the committed head that carries checkpoint eighteen, the owner's no and [READ_TOOL.md](READ_TOOL.md); `runs/exp125-suite-r6-job.json` at `00da01b` carries checkpoint seventeen, the V-342 repair and the re-issued wall report as history; `runs/exp124-suite-r1-job.json`, `runs/exp123-suite-r1-job.json`, `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and `runs/exp120-suite-r1-job.json` keep their numbers as history.
 
 **Correction (V-341 extended, V-342) - the split, the labels and the control gate.** Checkpoint twelve's sentence
 marks the `19.8%` arm "the declared corpus" and leaves its probability columns unlabelled. Both arms are
