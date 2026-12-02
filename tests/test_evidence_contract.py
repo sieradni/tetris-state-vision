@@ -164,7 +164,12 @@ def check_card(trial, registered, current, allowance=None, bug_log=""):
 
 
 def git(*arguments):
-    result = subprocess.run(("git",)+arguments, cwd=ROOT, capture_output=True, text=True)
+    # Two historical card commits carry a Windows-1252 byte (0x92) in prose.  Decoding with
+    # text=True made the reader thread die, so that commit's 459 KB body silently became "",
+    # and any trial whose card first appeared there lost its registration.  Undecodable bytes
+    # become U+FFFD instead of taking the whole body with them; no valid UTF-8 is dropped.
+    result = subprocess.run(("git",)+arguments, cwd=ROOT, capture_output=True,
+                            encoding="utf-8", errors="replace")
     if result.returncode != 0:
         raise EvidenceViolation("git " + " ".join(arguments) + " failed: " + result.stderr.strip())
     return result.stdout

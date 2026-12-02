@@ -7115,3 +7115,27 @@ receipt and its report are retained as history, never deleted and never counted 
 measured one is the tell; the card's pre-registered verdicts did not depend on it, which is why the correction cost one
 re-issue rather than a new card.
 **Named green run:** `runs/exp119-phantom-job-r1.json` (`passed`).
+
+### V-339 - the evidence contract read a historical card body as empty when it held a Windows-1252 byte
+
+**Found:** 2026-12-02, by the EXP-119 doneWhen verification: the full suite printed
+`UnicodeDecodeError: 'utf-8' codec can't decode byte 0x92 in position 457717` from a subprocess reader thread and
+still reported `OK`, and the same line appeared in a standalone run of `tests.test_evidence_contract` (`22` tests `OK`).
+**Symptom:** `Exception in thread Thread-283 (_readerthread)` / `UnicodeDecodeError: 'utf-8' codec can't decode byte
+0x92 in position 457717: invalid start byte`, with the suite green and no test failing.
+**Root cause:** `git()` ran `git show <commit>:docs/EXPERIMENT_CARDS.md` with `text=True`, so the reader thread died on
+a Windows-1252 right single quote written into two historical cards (`522d862`, `6706780`) and the
+`459,131`-character body silently became `""`. That body is exactly what `card_section(...)` searches to find a
+trial's registered card, so a trial first registered in one of those two commits could lose its registration, and
+`check_card` would then compare the live card against nothing - a vacuous pre-registration check inside a green suite.
+**Why it mattered:** the commitment this contract exists to enforce is "the card is committed before its run". A body
+read as empty can mis-attribute or miss a registration, and the suite cannot see it, because the loss happens in a
+reader thread that `unittest` never joins into the test's result.
+**Fix:** the helper decodes at `encoding="utf-8", errors="replace"`, so an undecodable byte becomes `U+FFFD` and no
+valid UTF-8 is dropped; `tests.test_evidence_contract` re-ran `22` tests `OK` in `21.149` s with no
+`UnicodeDecodeError`, and both historical bodies now decode to their full length (`459,131` and `461,762` characters).
+**Where it is stated:** this entry; the comment at the decode site in `tests/test_evidence_contract.py`.
+**Guard:** a helper that decodes a subprocess's output must declare its encoding, because `text=True` takes the
+locale's and can lose an entire output inside a thread no assertion sees. `21` other test modules call
+`subprocess.run(..., text=True)`; none has produced this yet, and this pass does not change them.
+**Named green run:** `runs/exp123-suite-r1-job.json` (`passed`).

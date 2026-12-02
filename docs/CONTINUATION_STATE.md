@@ -8105,11 +8105,12 @@ checkpoint; `runs/exp118-suite-r1-job.json` and `runs/exp117-suite-r1-job.json` 
   `runs/exp119-phantom-job-r0-shadowed-name.json`. V-338: the re-issue passed but named a separating measurement whose
   condition already held (`3` against `15`); corrected, re-issued, and both the earlier `passed` receipt and its report are
   retained as history.
-- **Gate.** `runs/exp121-suite-r1-job.json` (`passed`, exit `0`, `3,362` tests `OK` in `370.071` s, peak
-  `931,291,136` B under the declared `1,536` MiB, `git_dirty: false` at `e8da360`) - the complete suite re-issued
-  at the committed head after the docs-only gate-numeral edit, so the tree this bullet names is the tree the suite
-  ran on; `runs/exp120-suite-r1-job.json` (`368.449` s at `b07e638`) is history.
+- **Gate.** `runs/exp123-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
+  the EXP-119 record, this checkpoint and the V-339 fix, with no file change after it. `runs/exp121-suite-r1-job.json`
+  (`passed`, exit `0`, `3,362` tests `OK` in `370.071` s at `e8da360`), `runs/exp120-suite-r1-job.json`
+  (`368.449` s at `b07e638`) and `runs/exp122-suite-r1-job.json` (`370.321` s at `8897125`) are history.
 
-**Gate receipt:** `runs/exp121-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
-EXP-119, its record and this checkpoint; `runs/exp120-suite-r1-job.json`, `runs/exp119-suite-r1-job.json` and
-`runs/exp118-suite-r1-job.json` keep their numbers as history.
+**Gate receipt:** `runs/exp123-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
+EXP-119, its record, this checkpoint and the V-339 fix; `runs/exp121-suite-r1-job.json`,
+`runs/exp120-suite-r1-job.json`, `runs/exp119-suite-r1-job.json` and `runs/exp118-suite-r1-job.json` keep their
+numbers as history.
