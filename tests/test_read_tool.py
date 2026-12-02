@@ -1,0 +1,142 @@
+"""The release read tool: one image, one document, and never an accepted state."""
+import contextlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from PIL import Image
+
+HAS_TORCH = importlib.util.find_spec("torch") is not None
+if HAS_TORCH:
+    import torch
+    from tetris_vision.checkpoint import save_checkpoint
+    from tetris_vision.cli import main
+    from tetris_vision.model import ModelConfig, TetrisStateNet
+    from tetris_vision.runtime import ImageParser
+    from tetris_vision.tool import (InputError, abstention_counts, exit_code, open_image,
+                                    peak_rss_bytes, read_image, write_document)
+
+
+@unittest.skipUnless(HAS_TORCH, "optional train dependency required")
+class ReadToolTests(unittest.TestCase):
+    def setUp(self):
+        torch.set_num_threads(1)
+        self.scratch = tempfile.TemporaryDirectory()
+        self.root = Path(self.scratch.name)
+        self.record = save_checkpoint(self.root/"artifact", TetrisStateNet(ModelConfig.pilot()),
+                                      {"arguments": {"max_side": 96}})
+        self.parser = ImageParser.from_checkpoint(self.root/"artifact")
+        self.image = Image.new("RGB", (160, 192), (10, 20, 30))
+
+    def tearDown(self):
+        self.scratch.cleanup()
+
+    def document(self, **options):
+        return read_image(self.parser, self.image, **options)
+
+    def test_a_document_never_claims_an_accepted_state(self):
+        document = self.document()
+        self.assertIn(document["decision"], {"needs_review", "unsupported"})
+        self.assertEqual(document["schema_version"], "1.1")
+        self.assertEqual(document["model_id"], self.record["weights_sha256"])
+        self.assertEqual(document["state"]["decision"], document["decision"])
+        self.assertEqual(document["tool_version"], "0.3.0")
+
+    def test_every_abstention_is_counted_and_no_unknown_becomes_empty(self):
+        document = self.document()
+        state = self.parser.parse_image(self.image)
+        counts = document["abstentions"]
+        cells = [] if state.board is None else [cell for row in state.board.rows for cell in row]
+        self.assertEqual(counts["board_cells"], len(cells))
+        self.assertEqual(counts["unknown_board_cells"], sum(cell.occupied is None for cell in cells))
+        self.assertEqual(counts["hidden_board_cells"], sum(cell.visibility != "visible" for cell in cells))
+        self.assertEqual(counts["untyped_occupied_cells"],
+                         sum(cell.occupied is True and cell.semantic is None for cell in cells))
+        self.assertEqual(counts["queue_reported_slots"], len(state.queue.items))
+        self.assertEqual(counts["hold_status"], state.hold.status)
+        self.assertLessEqual(counts["unknown_board_cells"], counts["board_cells"])
+
+    def test_the_same_image_and_checkpoint_return_the_same_state(self):
+        first = self.document()
+        second = self.document()
+        self.assertEqual(first["state"], second["state"])
+        self.assertEqual(first["decision"], second["decision"])
+        self.assertEqual(first["abstentions"], second["abstentions"])
+
+    def test_the_runtime_is_reported_as_measured_with_its_threads(self):
+        document = self.document(threads=1)
+        runtime = document["runtime"]
+        self.assertEqual(runtime["device"], "cpu")
+        self.assertEqual(runtime["threads"], 1)
+        self.assertGreater(runtime["latency_ms"], 0.)
+        peak = runtime["peak_rss_bytes"]
+        self.assertTrue(peak is None or peak > 0)
+        if peak is not None and peak_rss_bytes() is not None:
+            self.assertLessEqual(peak, peak_rss_bytes())
+        self.assertEqual(runtime["image_size"], [160, 192])
+
+    def test_solver_conversion_is_refused_with_every_reason(self):
+        document = self.document(solver_hold="available")
+        self.assertEqual(document["solver"]["status"], "refused")
+        self.assertTrue(document["solver"]["reasons"])
+        if document["decision"] == "unsupported":
+            self.assertEqual(exit_code(document), 3)
+        else:
+            self.assertEqual(exit_code(document), 4)
+
+    def test_the_solver_is_not_requested_unless_asked(self):
+        document = self.document()
+        self.assertEqual(document["solver"], {"status": "not_requested"})
+        self.assertNotEqual(exit_code(document), 4)
+
+    def test_an_invisible_image_is_unsupported_and_says_so(self):
+        state = self.parser.parse_image(Image.new("RGBA", (160, 192), (255, 0, 0, 0)))
+        counts = abstention_counts(state)
+        self.assertEqual(state.decision, "unsupported")
+        self.assertIsNone(state.board)
+        self.assertEqual(counts["board_cells"], 0)
+        self.assertEqual(counts["active_unknown"], True)
+
+    def test_an_unreadable_request_is_refused_before_any_read(self):
+        with self.assertRaises(InputError):
+            open_image(self.root/"missing.png")
+        (self.root/"text.png").write_text("not an image", encoding="utf-8")
+        with self.assertRaises(InputError):
+            open_image(self.root/"text.png")
+        with self.assertRaises(ValueError):
+            self.document(threads=0)
+
+    def test_a_document_replaces_only_what_it_writes(self):
+        path = self.root/"documents"/"read.json"
+        document = self.document()
+        write_document(path, document)
+        self.assertEqual(json.loads(path.read_text(encoding="utf-8")), document)
+        self.assertEqual([item.name for item in path.parent.iterdir()], ["read.json"])
+
+    def test_the_cli_returns_input_errors_without_a_document(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            code = main(["read", str(self.root/"missing.png"),
+                         "--checkpoint", str(self.root/"artifact"),
+                         "--out", str(self.root/"documents"/"missing.json")])
+        self.assertEqual(code, 2)
+        self.assertIn("image not found", stderr.getvalue())
+        self.assertFalse((self.root/"documents"/"missing.json").exists())
+
+    def test_the_cli_writes_one_document_and_reports_its_exit_code(self):
+        self.image.save(self.root/"board.png")
+        path = self.root/"documents"/"read.json"
+        code = main(["read", str(self.root/"board.png"), "--checkpoint", str(self.root/"artifact"),
+                     "--out", str(path)])
+        document = json.loads(path.read_text(encoding="utf-8"))
+        self.assertIn(code, {0, 3})
+        self.assertIn(document["decision"], {"needs_review", "unsupported"})
+        self.assertEqual(code, exit_code(document))
+        self.assertEqual(document["runtime"]["image_size"], [160, 192])
+
+
+if __name__ == "__main__":
+    unittest.main()

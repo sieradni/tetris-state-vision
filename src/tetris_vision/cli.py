@@ -1,7 +1,8 @@
-"""Single finite entry point for state validation, synthetic data and evaluation."""
+"""Single finite entry point for state validation, synthetic data, reads and evaluation."""
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 from .state import VisionState, check
@@ -12,6 +13,12 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="validate a rich state JSON")
     validate.add_argument("state", type=Path)
+    read = commands.add_parser("read", help="read one image; the document needs review, never accepted")
+    read.add_argument("image", type=Path)
+    read.add_argument("--checkpoint", type=Path, required=True)
+    read.add_argument("--out", type=Path)
+    read.add_argument("--solver-hold", choices=("available", "unavailable"))
+    read.add_argument("--threads", type=int, default=1)
     demo = commands.add_parser("generate", help="generate 1..64 five-image counterfactual groups")
     demo.add_argument("--output", type=Path, required=True)
     demo.add_argument("--count", type=int, default=3)
@@ -24,6 +31,25 @@ def main(argv=None):
     if args.command == "validate":
         state = VisionState.from_json(args.state.read_text(encoding="utf-8"))
         print(json.dumps({"valid": True, "schema_version": state.schema_version, "decision": state.decision}))
+    elif args.command == "read":
+        try:
+            from .runtime import ImageParser
+            from .tool import InputError, exit_code, open_image, read_image, write_document
+        except ImportError as error:
+            print(f"tetris-vision read: optional train dependency required ({error})", file=sys.stderr)
+            return 2
+        try:
+            image_parser = ImageParser.from_checkpoint(args.checkpoint)
+            document = read_image(image_parser, open_image(args.image),
+                                  solver_hold=args.solver_hold, threads=args.threads)
+        except (InputError, ValueError) as error:
+            print(f"tetris-vision read: {error}", file=sys.stderr)
+            return 2
+        if args.out is None:
+            print(json.dumps(document, indent=2, allow_nan=False))
+        else:
+            write_document(args.out, document)
+        return exit_code(document)
     elif args.command == "generate":
         from .dataset import generate
         print(json.dumps(generate(args.output, count=args.count, seed=args.seed, profile=args.profile)))
