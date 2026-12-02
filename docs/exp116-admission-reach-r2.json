@@ -1,0 +1,262 @@
+{
+  "instrument": "exp116-admission-reach",
+  "card": "EXP-116",
+  "verdict": "exp116-corpus-cannot-admit",
+  "control": {
+    "exp112": {
+      "passes": true,
+      "recorded": {
+        "point": 0.000953568,
+        "lower": 0.000849379,
+        "upper": 0.00106133
+      },
+      "reproduced": {
+        "point": 0.0009535676810073452,
+        "lower": 0.0008493788449372147,
+        "upper": 0.0010613297305997126
+      },
+      "tolerance": 1e-06
+    },
+    "exp115": {
+      "passes": true,
+      "recorded": {
+        "lower": 0.000865122548835774,
+        "upper": 0.001046036692137028,
+        "half_width": 9.0457071650627e-05,
+        "draws": 2304
+      },
+      "reproduced": {
+        "point": 0.0009535676810073452,
+        "lower": 0.000865122548835774,
+        "upper": 0.001046036692137028,
+        "half_width": 9.0457071650627e-05
+      },
+      "tolerance": 1e-06
+    },
+    "scaling": {
+      "exponent": 0.5503714665056292,
+      "recorded": 0.5503714665056292,
+      "passes": true,
+      "n_star": 2699.116186378275,
+      "recorded_n_star": 2699.116186378275,
+      "n_star_passes": true
+    }
+  },
+  "identity": {
+    "requirement": 0.000870657,
+    "point": 0.0009535676810073452,
+    "point_over_requirement": 1.0952277199946077,
+    "point_above_requirement": true,
+    "half_width_at_development": 0.00010597544283124895,
+    "admission_requires_point_at_most": {
+      "1728": 0.0007646815571687512,
+      "2304": 0.000780199928349373,
+      "2699": 0.0007845619450763257,
+      "3264": 0.000792580155713508,
+      "6737": 0.0008163700868147204
+    },
+    "decisive_miss_requires_point_above": {
+      "1728": 0.000976632442831249,
+      "2304": 0.0009611140716506271,
+      "2699": 0.0009567520549236744,
+      "3264": 0.0009487338442864921,
+      "6737": 0.0009249439131852797
+    },
+    "improvement_to_admit_at_development": 0.19808360497186261,
+    "improvement_to_admit_at_any_size": 0.08694787235213197,
+    "improvement_to_miss_at_development": -0.02418786026759867,
+    "zero_error_corpus": {
+      "states": 1892.553500150682,
+      "fresh_states_beyond_declared_corpus": -411.4464998493179,
+      "meaning": "a corpus of this size whose *added* states read exactly zero error is the smallest corpus whose combined point could reach the requirement - and any corpus smaller than this cannot admit the read at any reading of its added states"
+    }
+  },
+  "audit_bound": {
+    "combined_states": 2304,
+    "development_point": 0.0009535676810073452,
+    "audit_states": 576,
+    "audit_point_that_would_put_the_combined_point_at_the_requirement": 0.0006219249569779643,
+    "audit_point_over_development_point": 0.6522085105914717,
+    "meaning": "the audit split would have to read this far below the development read for the combined `2,304`-state point to reach the requirement; the two splits draw from the same generator, so this is a bound on the route, not a forecast"
+  },
+  "curve": [
+    {
+      "draws": 1728,
+      "interval": {
+        "lower": 0.0008493788449372147,
+        "upper": 0.0010613297305997126,
+        "half_width": 0.00010597544283124895,
+        "replicates": 10000,
+        "seed": 20261130
+      },
+      "point": 0.0009535676810073452,
+      "half_width_predicted_by_measured_exponent": 0.00010597544283124895,
+      "admission_requires_point_at_most": 0.0007646815571687512,
+      "decisive_miss_requires_point_above": 0.000976632442831249,
+      "adds_states_to_development": 0,
+      "fresh_states_beyond_declared_corpus": 0,
+      "boards_at_three_views": 0,
+      "render_seconds": 0.0,
+      "additive_group_space": 9216,
+      "added_states_would_have_to_read": null,
+      "probability": {
+        "decisive_miss": 0.3348457337388854,
+        "admitted": 0.0002384946511515245,
+        "unresolved": 0.6649157716099631
+      }
+    },
+    {
+      "draws": 2304,
+      "interval": {
+        "lower": 0.000865122548835774,
+        "upper": 0.001046036692137028,
+        "half_width": 9.0457071650627e-05,
+        "replicates": 10000,
+        "seed": 20261130
+      },
+      "point": 0.0009535676810073452,
+      "half_width_predicted_by_measured_exponent": 9.0457071650627e-05,
+      "admission_requires_point_at_most": 0.000780199928349373,
+      "decisive_miss_requires_point_above": 0.0009611140716506271,
+      "adds_states_to_development": 576,
+      "fresh_states_beyond_declared_corpus": 0,
+      "boards_at_three_views": 1728,
+      "render_seconds": 2510.784,
+      "additive_group_space": 9216,
+      "added_states_would_have_to_read": 0.0006219249569779643,
+      "probability": {
+        "decisive_miss": 0.435058371407806,
+        "admitted": 8.618143556584573e-05,
+        "unresolved": 0.5648554471566282
+      }
+    },
+    {
+      "draws": 2699,
+      "interval": {
+        "lower": 0.0008691656028068989,
+        "upper": 0.0010413557126542476,
+        "half_width": 8.609505492367434e-05,
+        "replicates": 10000,
+        "seed": 20261130
+      },
+      "point": 0.0009535676810073452,
+      "half_width_predicted_by_measured_exponent": 8.291264533766127e-05,
+      "admission_requires_point_at_most": 0.0007845619450763257,
+      "decisive_miss_requires_point_above": 0.0009567520549236744,
+      "adds_states_to_development": 971,
+      "fresh_states_beyond_declared_corpus": 395,
+      "boards_at_three_views": 2913,
+      "render_seconds": 4232.589,
+      "additive_group_space": 9611,
+      "added_states_would_have_to_read": 0.0007231084348293588,
+      "probability": {
+        "decisive_miss": 0.4711049295487626,
+        "admitted": 5.968038626229218e-05,
+        "unresolved": 0.5288353900649752
+      }
+    },
+    {
+      "draws": 3264,
+      "interval": {
+        "lower": 0.0008759371266957773,
+        "upper": 0.0010320908152687612,
+        "half_width": 7.807684428649196e-05,
+        "replicates": 10000,
+        "seed": 20261130
+      },
+      "point": 0.0009535676810073452,
+      "half_width_predicted_by_measured_exponent": 7.467738676657671e-05,
+      "admission_requires_point_at_most": 0.000792580155713508,
+      "decisive_miss_requires_point_above": 0.0009487338442864921,
+      "adds_states_to_development": 1536,
+      "fresh_states_beyond_declared_corpus": 960,
+      "boards_at_three_views": 4608,
+      "render_seconds": 6695.424,
+      "additive_group_space": 10176,
+      "added_states_would_have_to_read": 0.0007773824838667367,
+      "probability": {
+        "decisive_miss": 0.5482906604019147,
+        "admitted": 2.6581045434106982e-05,
+        "unresolved": 0.4516827585526512
+      }
+    },
+    {
+      "draws": 6737,
+      "interval": {
+        "lower": 0.0008999255689188527,
+        "upper": 0.001008499395289412,
+        "half_width": 5.428691318527969e-05,
+        "replicates": 10000,
+        "seed": 20261130
+      },
+      "point": 0.0009535676810073452,
+      "half_width_predicted_by_measured_exponent": 5.0116206136917214e-05,
+      "admission_requires_point_at_most": 0.0008163700868147204,
+      "decisive_miss_requires_point_above": 0.0009249439131852797,
+      "adds_states_to_development": 5009,
+      "fresh_states_beyond_declared_corpus": 4433,
+      "boards_at_three_views": 15027,
+      "render_seconds": 21834.231,
+      "additive_group_space": 13649,
+      "added_states_would_have_to_read": 0.0008420545530483746,
+      "probability": {
+        "decisive_miss": 0.849297908151326,
+        "admitted": 3.647239237018165e-07,
+        "unresolved": 0.1507017271247503
+      }
+    }
+  ],
+  "curve_calibration": [
+    {
+      "draws": 1728,
+      "measured_half_width": 0.00010597544283124895,
+      "predicted_half_width": 0.00010597544283124895,
+      "relative_error": 0.0
+    },
+    {
+      "draws": 2304,
+      "measured_half_width": 9.0457071650627e-05,
+      "predicted_half_width": 9.0457071650627e-05,
+      "relative_error": 0.0
+    },
+    {
+      "draws": 2699,
+      "measured_half_width": 8.609505492367434e-05,
+      "predicted_half_width": 8.291264533766127e-05,
+      "relative_error": 0.036963906798530545
+    },
+    {
+      "draws": 3264,
+      "measured_half_width": 7.807684428649196e-05,
+      "predicted_half_width": 7.467738676657671e-05,
+      "relative_error": 0.043539893946551174
+    },
+    {
+      "draws": 6737,
+      "measured_half_width": 5.428691318527969e-05,
+      "predicted_half_width": 5.0116206136917214e-05,
+      "relative_error": 0.0768271173225114
+    }
+  ],
+  "admits_at": [],
+  "corpus": {
+    "training": [
+      0,
+      6912
+    ],
+    "development": 1728,
+    "audit": 576,
+    "declared_group_space": 9216,
+    "non_training": 2304
+  },
+  "model_note": "probability is modelled, not measured: a percentile endpoint is approximated by `point -+ 1.96 x SE` with `SE` read from the measured half-width at the same size; the calibration block reports the measured-exponent prediction error at every size",
+  "complete_state": {
+    "board": "measured by this pass on the census below",
+    "queue": "not measured: this read has no queue head",
+    "hold": "not measured: this read has no hold head",
+    "all_three": "not measured: the conjunct requires queue and hold, which this read does not produce",
+    "only_measurement_in_record": "runs/fullparse-read-r1.json (15 cases, board 0/15, queue 0/12, hold 0/15, all_three 0/15) and EXP-080's certified instrument (board 28/28, hold 1/25) - neither is this population"
+  },
+  "elapsed_seconds": 72.162,
+  "within_declared_ceiling": true
+}

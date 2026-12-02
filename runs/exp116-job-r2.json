@@ -1,0 +1,48 @@
+{
+  "supervisor_pid": 3644,
+  "command": [
+    ".venvScriptspython.exe",
+    "-X",
+    "utf8",
+    "scripts/exp116_admission_reach.py",
+    "--output",
+    "docs/exp116-admission-reach-r2.json"
+  ],
+  "git_head": "38b89a17136483d663848a5681bddc8913e95784",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 1610612736,
+  "wall_seconds": 900.0,
+  "work_items": 446,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-bypassed",
+    "command": [
+      ".venvScriptspython.exe",
+      "-X",
+      "utf8",
+      "scripts/exp116_admission_reach.py",
+      "--output",
+      "docs/exp116-admission-reach-r2.json"
+    ],
+    "reason": "a recompute-only resampling instrument: it reads the committed census and model, prices no corpus and fits nothing"
+  },
+  "launch_refused": true,
+  "error": "ValueError(\"child executable '.venvScriptspython.exe' was not found on PATH\")",
+  "status": "failed",
+  "exit_code": 1,
+  "elapsed_seconds": 0.16
+}
