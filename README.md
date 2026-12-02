@@ -53,8 +53,9 @@ checks the contract. `evaluate --manifest manifest.jsonl --predictions answers.j
 scores predictions of the form `{"sample_id":"...","state":{...}}`; missing
 answers fail on readable images. Invoke those through the same bounded launcher. `read IMAGE --checkpoint DIR`
 writes one document for one image, with the state, every abstention and its
-measured latency; no document is ever an accepted state
-([docs/READ_TOOL.md](docs/READ_TOOL.md)).
+measured latency; a directory or several inputs are read in one process with
+one document, per-image records in a documented order and summary counts; no
+document is ever an accepted state ([docs/READ_TOOL.md](docs/READ_TOOL.md)).
 
 The CLI defaults to the diverse profile (variable source geometry and queue flow).
 `--profile foundation` retains the original five-family pilot configuration.

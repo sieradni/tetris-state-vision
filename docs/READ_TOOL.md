@@ -34,7 +34,33 @@ python scripts/run_bounded.py --memory-mib 1536 --wall-seconds 600 --work-items 
 Every launch that may exceed 30 s or that produces a number quoted anywhere goes through
 `scripts/run_bounded.py` with a receipt, as above.
 
-## 3. Exit codes
+## 3. Batch mode: many images, one process
+
+`read DIR` (or `read A.png B.png ...`) reads every input in one process with one checkpoint load and
+writes one document.
+
+- **Order.** Records are sorted by their resolved input path in POSIX form
+  (`"order": "records are sorted by their resolved input path in POSIX form"` in the document).
+  Creation order, directory enumeration order and the order the arguments were given in never decide it.
+- **Expansion.** A directory is walked recursively for `.png`, `.jpg` and `.jpeg`; every path is
+  deduplicated by its resolved form. An argument that does not exist becomes a record with exit `2`, not
+  an abort.
+- **One checkpoint load.** The artifact is loaded once and reused for every image; the per-image record's
+  `runtime` covers the read, not the load.
+- **One record per input**, each with `input`, `exit`, `reason`, `detail`, and — when the image was read —
+  `decision`, `abstentions`, `solver`, `runtime` and `state`, exactly as the single-image document carries
+  them.
+- **Summary.** `summary.by_decision` (`needs_review`, `unsupported`), `summary.by_exit` (`0`, `2`, `3`, `4`),
+  `summary.by_reason` (`needs-review`, `input-error`, `unsupported`, `solver-refused`), `summary.images`,
+  `summary.failed`, `summary.wall_seconds`; `runtime` carries the wall time, the peak RSS, the per-image
+  median and the summed read time.
+- **The batch's own exit code aggregates and does not redefine.** It is `0` only when every record is `0`;
+  otherwise it is the lowest code present (`2` before `3` before `4`). The per-image contract is unchanged.
+
+A batch whose inputs contain no image at all is a refused request: exit `2`, message on standard error, no
+document. The single-image path is unchanged: exit `0`/`3`/`4` with a document, exit `2` with none.
+
+## 4. Exit codes
 
 | code | meaning | document |
 |---|---|---|
@@ -45,7 +71,30 @@ Every launch that may exceed 30 s or that produces a number quoted anywhere goes
 
 No code means "accepted", and no code means "accurate".
 
-## 4. The document
+## 5. Hostile input is a documented outcome
+
+Every row below was measured by `scripts/measure_read_batch.py` at `3f48097` and is recorded in
+[read-tool-batch-r3.json](read-tool-batch-r3.json). `api` is the record's own code and reason; `command`
+is what the single-image invocation returns; no row printed a traceback.
+
+| row | construct | api exit / reason | command exit | document |
+|---|---|---|---|---|
+| truncated image | a PNG cut to 40 bytes | `2` / `input-error` | `2` | none |
+| zero-byte file | empty `.png` | `2` / `input-error` | `2` | none |
+| text with an image extension | `"not an image"` in `text.png` | `2` / `input-error` | `2` | none |
+| oversized dimensions | a PNG header claiming `4000x4000` (16 MP) | `2` / `input-error`, `input ceiling` | `2` | none |
+| unlocatable board | a fully transparent render | `3` / `unsupported` | `3` | one, `board: null` |
+| unreadable path | `<file>.png/child.png` | `2` / `input-error` | `2` | none |
+| directory where an image belongs | the tool's API given a directory | `2` / `input-error` | a directory is a batch root; an empty one exits `2` with none | none |
+| checkpoint missing a part | artifact with `weights.pt` deleted | `2` / `input-error`, `incomplete` | `2` | none |
+| checkpoint with a wrong part | `weights.pt` replaced | `2` / `input-error`, `checksum` | `2` | none |
+
+In a batch the same rows become records and the run continues. The mixed measurement — one good render,
+four malformed files and one unlocatable board in one directory — produced `6` records
+(`by_exit {"0": 1, "2": 4, "3": 1, "4": 0}`), processed the good render, wrote the document and exited `2`
+with no traceback.
+
+## 6. The document
 
 | field | contents |
 |---|---|
@@ -61,7 +110,7 @@ No code means "accepted", and no code means "accurate".
 An unknown is never turned into an empty cell, a hidden cell is never filled, and a guessed active piece
 never deletes a locked block.
 
-## 5. The measurement
+## 7. The measurement
 
 Receipt `runs/read-tool-measure-r3.json` (`passed`, exit `0`, `10.016` s job, peak job commit
 `456,101,888` B under the declared `1,536` MiB, `git_dirty: false` at `fc9e93c`, launch
@@ -86,7 +135,34 @@ artifact on this hardware, not a benchmark any checkout can repeat byte for byte
 a promise: product latency and memory budgets are not agreed ([COMPUTE.md](COMPUTE.md) section 2,
 [CORE_GOALS.md](CORE_GOALS.md) goal 7).
 
-## 6. What it does not claim
+## 8. Batch against one process per image
+
+`runs/read-tool-batch-r3.json` and its job receipt `runs/read-tool-batch-r3-job.json` (`passed`, exit `0`,
+`208.048` s, peak job commit `911,261,696` B under the declared `2,048` MiB, `git_dirty: false` at
+`3f48097`) measured the same `25` synthetic renders (`5` groups, seed `20261202`, `diverse` profile) two
+ways, on this host's CPU with one thread:
+
+| arm | images | wall | per image | peak memory |
+|---|---|---|---|---|
+| one process, one checkpoint load | `25` | `25.026` s | `985.412` ms median | `559,042,560` B process peak |
+| one process per image (`tetris-vision read IMAGE`) | `25` | `137.406` s | `5.531` s median (`5.496` s mean) | `470,515,712` B max child, `422,092,800` B median child |
+
+That is `5.491x` the wall time for the spawn arm, or `5,496.24` ms against `1,001.04` ms per image. The
+arithmetic says where it goes: each spawn pays its interpreter start, its imports and its own checkpoint
+load, which the in-process arm pays once. The batch arm peaks higher in memory (`559` MB against a `470` MB
+child) because it holds one process for all `25` reads.
+
+Two attempts are retained. `runs/read-tool-batch-r1.json` measured `126` images because the arm walked every
+`*.png` under the generator's output, which includes the mask pages (V-347); its figures (`124.929` s batch
+against `649.515` s of spawns) are not cited. `runs/read-tool-batch-r2.json` measured the right `25` renders
+but recorded two hostile rows through the API only.
+
+**What the number is.** One measurement of one local artifact on one machine, with its thread count beside
+it, on a declared synthetic population. It is not a benchmark, not a budget and not a promise: product
+latency and memory budgets are not agreed ([COMPUTE.md](COMPUTE.md) section 2, [CORE_GOALS.md](CORE_GOALS.md)
+goal 7).
+
+## 9. What it does not claim
 
 - No real-capture read and no real-domain number: the owner answered the `166` captures **no**.
 - No accuracy claim. The declared gates (95% exact on the readable population, per-cell F1, geometry, the
@@ -94,7 +170,7 @@ a promise: product latency and memory budgets are not agreed ([COMPUTE.md](COMPU
 - No product frame, no coverage product, no calibration, no acceptance and no release number.
 - No training labels, no cell annotation and no human labelling: the review record is not a benchmark.
 
-## 7. Reproducing this page
+## 10. Reproducing this page
 
 The figures are re-derived in the pass that publishes them, from the committed script and the receipt:
 
@@ -106,6 +182,16 @@ python scripts/run_bounded.py --memory-mib 1536 --wall-seconds 600 --work-items 
     --image <new synthetic render> --repeats 3 --threads 1
 ```
 
-The read tool's own contract is `tests/test_read_tool.py`: a document never says `accepted`, every
+The batch figures and the hostile matrix are re-derived the same way:
+
+```powershell
+python scripts/run_bounded.py --memory-mib 2048 --wall-seconds 2400 --work-items 80 --threads 1 `
+    --unpriced "<written reason>" --receipt runs/<new-name>.json -- `
+    .venv/Scripts/python.exe -X utf8 scripts/measure_read_batch.py --checkpoint <artifact> `
+    --report runs/<new-report>.json
+```
+
+The read tool's own contracts are `tests/test_read_tool.py` (a document never says `accepted`, every
 abstention is counted, the same image and checkpoint return the same state, the solver lists every refusal,
-and an unusable request produces no document.
+an unusable request produces no document) and `tests/test_read_batch.py` (the order, the summary counts, the
+aggregate exit code and every hostile row).

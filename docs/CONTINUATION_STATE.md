@@ -8249,3 +8249,41 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   `runs/exp126-suite-r2-job.json` (`failed` on the `3` GiB read-back test, exit `125`) and
   `runs/exp126-suite-r3-job.json` (`memory_pressure`, exit `125`, refused at admission at `39.35` GB of the
   `43.7` GB commit limit).
+
+**Checkpoint 2026-12-02 (nineteen) - the read tool reads a batch in one process and survives hostile input.**
+
+- **Batch.** `tetris-vision read DIR` (or two or more inputs) loads the checkpoint once and writes one
+  document: a record per input sorted by its resolved POSIX path in POSIX form, counts by decision, by exit
+  code and by reason, and the wall time. The batch's exit code aggregates and does not redefine the per-image
+  contract: `0` only when every record is `0`, otherwise the lowest code present (`2`, then `3`, then `4`). A
+  directory is walked recursively for `.png`, `.jpg` and `.jpeg`, deduplicated by resolved path; the
+  single-image path and its no-document-on-error rule are unchanged. `tests/test_read_batch.py` (`18` tests)
+  covers the documented order against argument order and creation order, the summary counts, the aggregate
+  code and every hostile row.
+- **Hostile input.** Truncated, zero-byte and mislabelled files, a directory given where an image belongs,
+  `4000x4000` dimensions, an unlocatable board, an unreadable path and an incomplete or mismatched checkpoint
+  each produce a documented code and, in a batch, one reason-bearing record while the remaining images are
+  still read; no row printed a traceback. V-346 closes the decompression-bomb error that escaped the loader as
+  a traceback and now reports the same input ceiling as an oversized header; V-347 records the first
+  measurement, which walked every `*.png` under the generator output and therefore counted `126` mask pages
+  alongside `25` renders, so its figures are retained and not cited.
+- **Measured.** `runs/read-tool-batch-r3-job.json` (`passed`, exit `0`, `208.048` s job, peak job commit
+  `911,261,696` B under the declared `2,048` MiB, `git_dirty: false` at `3f48097`, report
+  [read-tool-batch-r3.json](read-tool-batch-r3.json)) reads the same `25` synthetic renders (`5` groups, seed
+  `20261202`) two ways on one CPU thread: one process in `25.026` s (`985.412` ms per image median, peak RSS
+  `559,042,560` B) against `25` process spawns in `137.406` s (`5.531` s per image median, `470,515,712` B max
+  child peak) - `5.491x`, or `1,001.04` ms against `5,496.24` ms per image. The difference is what a spawn pays
+  that the batch pays once: interpreter start, imports and the checkpoint load. A mixed directory of six
+  inputs (one good render, four malformed files, one unlocatable board) yielded `6` records
+  (`by_exit {"0": 1, "2": 4, "3": 1, "4": 0}`), read the good render, wrote the document and exited `2`.
+  `runs/read-tool-batch-r2.json` measured the right renders but recorded two hostile rows through the API only.
+- **Not changed.** The requirement `0.000870657`, the decision rule, `exp111-indeterminate`,
+  `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`,
+  `exp118-residual-read`, `exp119-cannot-separate`, `exp104-carries`, `read103b-unadmitted`, every threshold and
+  frozen scope; no `GROUP_SPACE` or `BOARD_BLOCKS` change, no generator block, no refit, no render and no rule
+  chosen from this data. The owner's refusal of the real captures stands (`0/166` admissible), the tool makes
+  no accuracy claim, and `5.491x` is a measurement of one local artifact on one machine, not a product budget.
+- **Next.** The only measured target that admits is unchanged: column `4`'s per-client form (EXP-119's
+  unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.
+- **Gate.** `runs/exp127-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
+  the batch reader, the hostile-input matrix, the measurement and this checkpoint.
