@@ -294,14 +294,14 @@ def main():
         targets = np.asarray(profiles[name]["empty_cells_by_column"], dtype=np.float64)
         observed = np.asarray(profiles[name]["phantom_by_column"], dtype=np.float64)
         predicted = source * targets
-        residual = observed - predicted
+        offsets = observed - predicted
         leave_one_out[name] = {
             "profile_from": other, "observed_by_column": [float(value) for value in observed],
             "predicted_by_column": [None if not np.isfinite(value) else float(value)
                                      for value in predicted],
-            "residual_cells": [float(value) for value in residual],
-            "residual_at_column": float(residual[COLUMN]),
-            "absolute_residual_cells": float(np.abs(residual).sum()),
+            "residual_cells": [float(value) for value in offsets],
+            "residual_at_column": float(offsets[COLUMN]),
+            "absolute_residual_cells": float(np.abs(offsets).sum()),
             "note": "descriptive only: a shared profile scaled by this client's empty cells, "
                     "reported so the verdict is not read as a fit",
         }
