@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import shutil
 import struct
 import tempfile
 import unittest
@@ -16,6 +17,7 @@ if HAS_TORCH:
     import torch
     from tetris_vision.checkpoint import save_checkpoint
     from tetris_vision.cli import main
+    from tetris_vision.dataset import generate
     from tetris_vision.model import ModelConfig, TetrisStateNet
     from tetris_vision.runtime import ImageParser
     from tetris_vision.tool import (InputError, batch_document, batch_exit, collect_inputs,
@@ -251,9 +253,94 @@ class HostileInputTests(unittest.TestCase):
         empty.mkdir()
         with self.assertRaises(InputError):
             collect_inputs([empty])
-        inputs, rejected = collect_inputs([self.good, self.root/"missing.png"])
+        inputs, excluded, rejected = collect_inputs([self.good, self.root/"missing.png"])
         self.assertEqual([path.name for path in inputs], ["good.png"])
+        self.assertEqual(excluded, [])
         self.assertEqual(rejected[0]["exit"], 2)
+
+
+class DirectorySelectionTests(unittest.TestCase):
+    """A generated directory is read as its renders, and every auxiliary image is named (V-348)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.scratch = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.scratch.name)
+        cls.output = cls.root/"output"
+        generate(cls.output, count=2, seed=20261202, profile="diverse")
+        cls.artifact = cls.root/"artifact"
+        save_checkpoint(cls.artifact, TetrisStateNet(ModelConfig.pilot()),
+                        {"arguments": {"max_side": 96}})
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.scratch.cleanup()
+
+    def copy(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        copy = Path(scratch.name)/"output"
+        shutil.copytree(self.output, copy)
+        return copy
+
+    def test_a_generated_directory_is_read_as_the_renders_its_manifest_names(self):
+        inputs, excluded, rejected = collect_inputs([self.output])
+        self.assertEqual(len(inputs), 10)
+        self.assertTrue(all(path.name == "image.png" for path in inputs))
+        self.assertEqual(len(excluded), len(list(self.output.rglob("*.png"))) - 10)
+        self.assertEqual(rejected, [])
+        names = {Path(entry["input"]).name for entry in excluded}
+        self.assertTrue(all(name == "montage.png" or name.startswith("mask-") for name in names))
+        self.assertEqual({entry["reason"] for entry in excluded}, {"not-a-render"})
+
+    def test_the_document_counts_every_excluded_image_with_its_reason(self):
+        document = batch_document([self.output], checkpoint=self.artifact)
+        excluded = len(list(self.output.rglob("*.png"))) - 10
+        self.assertEqual(document["summary"]["images"], 10)
+        self.assertEqual(document["summary"]["excluded"], excluded)
+        self.assertEqual(document["summary"]["excluded_reasons"], {"not-a-render": excluded})
+        self.assertEqual(len(document["inputs"]["excluded"]), excluded)
+        self.assertTrue(all(record["input"].endswith("image.png")
+                            for record in document["records"]))
+        self.assertEqual(batch_exit(document), 0)
+
+    def test_a_directory_without_a_manifest_reads_every_image_it_holds(self):
+        plain = self.root/"plain"
+        plain.mkdir()
+        for name in ("a.png", "b.png"):
+            Image.new("RGB", (64, 80), (10, 20, 30)).save(plain/name)
+        inputs, excluded, rejected = collect_inputs([plain])
+        self.assertEqual([path.name for path in inputs], ["a.png", "b.png"])
+        self.assertEqual((excluded, rejected), ([], []))
+
+    def test_a_corrupt_auxiliary_page_is_excluded_without_being_opened(self):
+        output = self.copy()
+        next(output.rglob("mask-*.png")).write_bytes(b"not a mask")
+        document = batch_document([output], checkpoint=self.artifact)
+        self.assertEqual(document["summary"]["images"], 10)
+        self.assertEqual(document["summary"]["by_exit"]["2"], 0)
+        self.assertEqual(document["summary"]["excluded"],
+                         len(list(output.rglob("*.png"))) - 10)
+
+    def test_a_declared_render_that_is_missing_becomes_a_record_with_exit_2(self):
+        output = self.copy()
+        next(output.rglob("image.png")).unlink()
+        inputs, excluded, rejected = collect_inputs([output])
+        self.assertEqual(len(inputs), 9)
+        self.assertEqual(len(rejected), 1)
+        self.assertEqual(Path(rejected[0]["input"]).name, "image.png")
+        self.assertEqual((rejected[0]["exit"], rejected[0]["reason"]), (2, "input-error"))
+        self.assertIn("is missing", rejected[0]["detail"])
+
+    def test_the_cli_reads_every_render_in_the_directory_and_names_the_rest(self):
+        out = self.root/"documents"/"directory.json"
+        code = main(["read", str(self.output), "--checkpoint", str(self.artifact),
+                     "--out", str(out)])
+        self.assertEqual(code, 0)
+        document = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(len(document["records"]), 10)
+        self.assertEqual(document["summary"]["excluded"],
+                         len(list(self.output.rglob("*.png"))) - 10)
 
 
 if __name__ == "__main__":

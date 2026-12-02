@@ -30,6 +30,8 @@ from .state import VisionState, check
 MAX_INPUT_PIXELS = 8_000_000
 MAX_INPUT_SIDE = 16_384
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg")
+MANIFEST_NAME = "manifest.jsonl"
+EXCLUSION_REASON = "not-a-render"
 INPUT_ORDER = "records are sorted by their resolved input path in POSIX form"
 EXIT_CODES = {"needs_review": 0, "unsupported": 3}
 DECISIONS = frozenset(EXIT_CODES)
@@ -173,26 +175,64 @@ def record_for(parser, path: Path, *, solver_hold: str | None = None, threads: i
     return {"input": name, "exit": code, "reason": REASONS[code], "detail": None, **document}
 
 
-def collect_inputs(paths) -> tuple[list[Path], list[dict]]:
-    """Expand directories, deduplicate by resolved path and sort; report rejects."""
+def _manifest_renders(directory: Path) -> set[str] | None:
+    """The renders a generator output names in its manifest, or None without one."""
+    manifest = directory / MANIFEST_NAME
+    if not manifest.is_file():
+        return None
+    renders = set()
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            record = json.loads(line)
+            renders.add((directory / record["image"]).resolve().as_posix())
+    return renders
+
+
+def collect_inputs(paths) -> tuple[list[Path], list[dict], list[dict]]:
+    """Select the renders under each argument, name every excluded image, report rejects.
+
+    A directory that carries the generator's `manifest.jsonl` is read as the renders
+    that manifest names: every other image under it is excluded with its path and
+    reason and is never opened, so a mask page or the montage never becomes an
+    input. A directory without a manifest is read as every image under it. Nothing
+    is skipped silently: excluded images are listed in the document, and a render the
+    manifest names but that is missing becomes a record with exit 2.
+    """
     if not paths:
         raise InputError("no input given")
-    chosen, rejected = {}, []
+    chosen, excluded, rejected = {}, {}, []
     for raw in paths:
         path = Path(raw)
         if path.is_dir():
-            for candidate in path.rglob("*"):
-                if candidate.is_file() and candidate.suffix.lower() in IMAGE_EXTENSIONS:
-                    chosen.setdefault(candidate.resolve().as_posix(), candidate)
+            renders = _manifest_renders(path)
+            seen = set()
+            for candidate in sorted(path.rglob("*")):
+                if not (candidate.is_file() and candidate.suffix.lower() in IMAGE_EXTENSIONS):
+                    continue
+                key = candidate.resolve().as_posix()
+                seen.add(key)
+                if renders is None or key in renders:
+                    chosen.setdefault(key, candidate)
+                else:
+                    excluded.setdefault(key, {"input": key, "reason": EXCLUSION_REASON,
+                                              "detail": f"not named as a render by {MANIFEST_NAME}"})
+            for key in sorted((renders or set()) - seen):
+                rejected.append({"input": key, "exit": 2, "reason": REASONS[2],
+                                 "detail": f"render named by {MANIFEST_NAME} is missing",
+                                 "decision": None})
         elif path.is_file():
             chosen.setdefault(path.resolve().as_posix(), path)
         else:
             rejected.append({"input": path.as_posix(), "exit": 2, "reason": REASONS[2],
                              "detail": f"input not found: {path}", "decision": None})
     if not chosen and not rejected:
-        raise InputError(f"no image files found under {', '.join(str(path) for path in paths)}")
+        names = ", ".join(str(path) for path in paths)
+        if excluded:
+            raise InputError(f"no render images found under {names}: {len(excluded)} auxiliary images "
+                             f"excluded (not named as a render by {MANIFEST_NAME})")
+        raise InputError(f"no image files found under {names}")
     inputs = sorted(chosen.values(), key=lambda item: item.resolve().as_posix())
-    return inputs, rejected
+    return inputs, [excluded[key] for key in sorted(excluded)], rejected
 
 
 def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
@@ -203,7 +243,10 @@ def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
           "solver hold must be available, unavailable or absent")
     from .runtime import ImageParser
     started = time.perf_counter()
-    inputs, rejected = collect_inputs(paths)
+    inputs, excluded, rejected = collect_inputs(paths)
+    excluded_reasons = {}
+    for entry in excluded:
+        excluded_reasons[entry["reason"]] = excluded_reasons.get(entry["reason"], 0) + 1
     load_error = None
     parser = None
     try:
@@ -229,10 +272,11 @@ def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
         exits[str(record["exit"])] += 1
         reasons[record["reason"]] += 1
     return {"tool": "tetris-state-vision", "tool_version": __version__, "mode": "batch",
-            "schema_version": "1.1",
+            "schema_version": "1.2",
             "inputs": {"roots": [Path(path).as_posix() for path in paths],
                        "extensions": list(IMAGE_EXTENSIONS), "order": INPUT_ORDER,
-                       "images": len(records)},
+                       "images": len(records), "excluded": excluded,
+                       "excluded_reasons": excluded_reasons},
             "checkpoint": ({"path": Path(checkpoint).as_posix(), "status": "failed",
                             "reasons": [load_error]} if parser is None
                            else {"path": Path(checkpoint).as_posix(), "status": "loaded",
@@ -245,6 +289,7 @@ def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
                         "total_image_ms": (round(sum(latencies), 3) if latencies else 0.)},
             "summary": {"images": len(records), "by_decision": decisions,
                         "by_exit": exits, "by_reason": reasons,
+                        "excluded": len(excluded), "excluded_reasons": excluded_reasons,
                         "failed": exits["2"], "wall_seconds": round(time.perf_counter()-started, 3)},
             "records": records}
 
