@@ -89,6 +89,34 @@ def main(argv=None):
                                               "--out", str(report),
                                               "--threads", str(args.threads)], report)
         rounds.append({"round": index+1, "order": list(order), "arms": arms})
+    spawns = []
+    for index, image in enumerate(sorted(path for path in output.rglob("image.png"))):
+        report = scratch/f"spawn-{index}.json"
+        report.unlink(missing_ok=True)
+        started = time.perf_counter()
+        result = subprocess.run([sys.executable, "-X", "utf8", "-m", "tetris_vision", "read",
+                                 str(image), "--checkpoint", str(args.checkpoint),
+                                 "--out", str(report), "--threads", str(args.threads)],
+                                capture_output=True, text=True)
+        wall = time.perf_counter()-started
+        document = json.loads(report.read_text(encoding="utf-8")) if report.is_file() else None
+        spawns.append({"image": image.name, "wall_seconds": round(wall, 3),
+                       "exit": result.returncode,
+                       "traceback": "Traceback" in result.stderr,
+                       "peak_rss_bytes": (document["runtime"]["peak_rss_bytes"]
+                                          if document else None)})
+    spawn_walls = [row["wall_seconds"] for row in spawns]
+    spawn_peaks = [row["peak_rss_bytes"] for row in spawns if row["peak_rss_bytes"]]
+    spawn_arm = {"images": len(spawns),
+                 "total_wall_seconds": round(sum(spawn_walls), 3),
+                 "mean_wall_seconds": round(statistics.mean(spawn_walls), 3),
+                 "median_wall_seconds": round(statistics.median(spawn_walls), 3),
+                 "per_image_ms": round(1000*sum(spawn_walls)/len(spawn_walls), 3),
+                 "max_child_peak_rss_bytes": max(spawn_peaks) if spawn_peaks else None,
+                 "median_child_peak_rss_bytes": (round(statistics.median(spawn_peaks), 1)
+                                                 if spawn_peaks else None),
+                 "exit_codes": sorted({row["exit"] for row in spawns}),
+                 "tracebacks": sum(1 for row in spawns if row["traceback"])}
     inputs, excluded, rejected = collect_inputs([output])
     medians = {name: statistics.median([row["arms"][name]["median_image_ms"]
                                        for row in rounds])
@@ -120,6 +148,7 @@ def main(argv=None):
                                                               for entry in excluded}}),
                          "rejected": len(rejected)},
               "rounds": rounds,
+              "per_image_processes": spawn_arm,
               "medians": medians,
               "comparison": {"cli_median_ms": medians["cli"],
                              "in_process_median_ms": medians["in-process"],
@@ -130,7 +159,15 @@ def main(argv=None):
                                                              - medians["fresh-process"], 3),
                              "per_round_gaps_ms": [round(gap, 3) for gap in gaps],
                              "gaps_same_sign": same_sign,
-                             "verdict": verdict, "attribution": attribution},
+                             "verdict": verdict, "attribution": attribution,
+                             "batch_per_image_ms": round(
+                                 1000*statistics.median([row["arms"]["cli"]["wall_seconds"]
+                                                         for row in rounds])/25, 3),
+                             "spawn_per_image_ms": spawn_arm["per_image_ms"],
+                             "spawn_over_batch": round(spawn_arm["per_image_ms"]
+                                                       /(1000*statistics.median([
+                                                           row["arms"]["cli"]["wall_seconds"]
+                                                           for row in rounds])/25), 3)},
               "peak_rss_bytes": peak_rss_bytes()}
     args.report.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps(report, indent=2, allow_nan=False))
