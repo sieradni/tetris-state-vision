@@ -8145,7 +8145,52 @@ numbers as history.
   tests `OK` in `375.863` s test clock, `380.886` s job, peak `934,092,800` B under the declared `1,536` MiB.
   `runs/exp123-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
 
-**Gate receipt:** `runs/exp124-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
+**Gate receipt (history, superseded by checkpoint seventeen):** `runs/exp124-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
 this checkpoint, the record correction, the recheck and the V-340 entry; `runs/exp123-suite-r1-job.json`,
 `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and `runs/exp120-suite-r1-job.json` keep their
 numbers as history.
+
+**Checkpoint 2026-12-02 (seventeen) - the read wall is stated in the gate's currency: the requirement was near, admission was not.**
+
+- **Card and instrument.** `EXP-125` and `scripts/exp125_read_wall.py` at `30b1aa3`, committed together before any number
+  existed; receipt `runs/exp125-job.json` (`passed`, exit `0`, `0.318` s, peak `33,898,496` B under the declared `512` MiB,
+  `git_dirty: false` at `30b1aa3`, launch `launch-budget-bypassed` with a written reason); report
+  [exp125-read-wall.json](exp125-read-wall.json) (`8,877` B, `sha256 c30f9756...`, verdict `exp125-read-wall-stated`,
+  `7` of `7` checks true).
+- **Control.** All eight cited reports reproduce to the digit: EXP-112's point `0.0009535676810073452` and interval
+  `[0.0008493788449372147, 0.0010613297305997126]`, EXP-111's `404` of `444` at `0.0008333333333333334`, EXP-115's
+  `2,304`-state ceiling and `n* 2699.116`, EXP-116's identity with `admits_at` empty, EXP-117's `727`/`663`/`64` and its
+  margin quartiles, EXP-118's `0.0007684050222431003`, EXP-120's own eight checks and EXP-085's `d_95 0.064041` with
+  `301` of `446`.
+- **The price of admission.** `0.000780200` at the declared `2,304`-state corpus (`0.8961x` the requirement),
+  `0.000764682` at development's `1,728` (`0.8783x`) and `0.000816370` at `6,737` (`0.9376x`). The census read is
+  `0.000953568` (`1.2222x` the declared-corpus point) and the best granted-lattice read is `0.000833333` (`1.0681x`) -
+  so the requirement was nearly reached (`0.9571x`) and admission was not. Improvement needed: `18.1810%` at `2,304`,
+  `19.8084%` at `1,728`, `8.6948%` at any corpus.
+- **Two mechanisms, each decisive alone.** Precision: the interval's half-width is `0.000090457`, the corpus shortfall
+  is `395.116` states, and the fit curve reads `0.000968` -> `0.000833333` -> `0.001025` with the largest tier `1.23x`
+  the middle one. Frame: `d_95 = 0.064041` cells against the stage's median `0.159682` (`2.4934x`), mean `1.954009`
+  (`30.5118x`) and p95 `7.950348` (`124.1447x`), and a perfect frame reads `301` of `446` (`0.674888`) against the
+  `0.95` gate.
+- **The residual, and the target.** `64` cells of `727` (`8.8033%`), `97.6616%` of them in the lowest margin quartile
+  and `196` in column `4`; both local oracle repairs plus the declared half-width admit (`0.000786942`, `0.000858862`),
+  so the wall is a measured-mechanism wall and not an information wall.
+- **V-341.** Two arms had been quoted under one phrase: "the declared corpus" is `2,304` states in EXP-115/116, while
+  the `19.8%` improvement is the `1,728` arm and the `2,304` arm needs `18.1810%`. Logged, with both arms named by
+  state count in README, DIRECTION addendum sixty-nine, the wall report and this checkpoint.
+- **Not changed.** The requirement `0.000870657`, the decision rule, `exp111-indeterminate`, `exp112-unresolved`,
+  `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`, `exp118-residual-read`,
+  `exp119-cannot-separate`, `exp104-carries`, EXP-075's scoped wall and `read103b-unadmitted` stand; no `GROUP_SPACE`
+  or `BOARD_BLOCKS` change, no generator block, no refit, no render and no rule chosen from this data. queue, hold and
+  `all_three` are not measured.
+- **Next.** The only measured target that admits is column `4`'s phantom excess (`0.000696485`; `0.000786942` with the
+  half-width). Its per-client form is EXP-119's unresolved question - a refit and the owner's. Nothing else in the
+  record buys `18.1810%`, and the frame's `0.064041` cells have no admitted mechanism.
+- **Gate.** `runs/exp125-suite-r1-job.json` - the complete suite re-issued at the committed head that carries this
+  checkpoint, the wall report, the V-341 entry and the entry-point updates, with no file change after it.
+  `runs/exp124-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
+
+**Gate receipt:** `runs/exp125-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
+this checkpoint, the wall report, the V-341 entry and the entry-point updates; `runs/exp124-suite-r1-job.json`,
+`runs/exp123-suite-r1-job.json`, `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and
+`runs/exp120-suite-r1-job.json` keep their numbers as history.

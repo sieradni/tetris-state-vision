@@ -355,6 +355,15 @@ Two honest limits of that number, stated so it is not over-read:
   training, so identity at inference would still leave the rule without a labelled source
   ([addendum fifty-nine](DIRECTION.md); `tests/test_client_route.py` recomputes the table).
 
+- A read that admits without buying anything. Admission is a rule over an interval: at the declared
+  `2,304`-state non-training corpus the point must be at most `0.000780200` (`0.8961x` the
+  requirement), and the best measured granted-lattice read (`0.000833333`, `404` of `444`) is
+  `1.0681x` it while the census read is `1.2222x`; no corpus size to `6,737` admits and the fit
+  curve peaks at `1,024`. The frame requirement is `0.064041` cells against the stage's `0.159682`
+  median. The wall is stated in [EXP125_READ_WALL.md](EXP125_READ_WALL.md); the only measured target
+  that admits is the column-`4` residual repair (`0.000696485`), which is a per-client fit and the
+  owner's.
+
 ## 5. How progress is counted
 
 Five numbers, not arm counts: questions closed with a committed measurement; share of

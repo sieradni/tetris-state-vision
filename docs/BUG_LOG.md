@@ -7168,3 +7168,26 @@ and its Correction paragraph; [DIRECTION.md](DIRECTION.md) addendum sixty-eight;
 **Guard:** none enforced - a reporting rule: a claim about "a lever left" must name the population at which the
 tier is unmeasured, and the population at which it is measured, in the same sentence.
 **Named green run:** `runs/exp120-recheck-job.json` (`passed`).
+
+### V-341 - two admission arms were quoted under one phrase
+
+**Found:** 2026-12-02, by EXP-125's recompute of both admission arms against EXP-116's identity.
+**Symptom:** DIRECTION addendum sixty-four, EXP-116's record and README each said a read "`>= 19.8%` better at the
+declared corpus", while EXP-115 defines the declared corpus as the `2,304` non-training states (development `1,728` +
+audit `576`) and EXP-120's own field names the `2,304` threshold `admission_point_at_declared_corpus`. The `19.8%`
+figure is the `1,728` arm; the `2,304` arm needs `18.1810%` (`0.000780200` against `0.000764682` at `1,728`). EXP-116's
+card carries the correct parenthetical "(`19.8%` at the declared `1,728`)", so the collision is in prose, not in a
+computed field.
+**Root cause:** the phrase "the declared corpus" denotes the whole non-training block in EXP-115/116 and the development
+pool in the improvement sentence, so a correct number was attached to the wrong population.
+**Why it mattered:** that number prices the next read. Quoting the `1,728` arm as the corpus's price overstates the
+required improvement by `1.63` points and leaves the admission point's population unstated, which is the class of drift
+the V-036 comparison rule was written for.
+**Fix:** EXP-125's report carries both arms separately (`improvement_to_admit_at_declared_corpus` `0.181810`,
+`improvement_to_admit_at_development` `0.198084`) and refuses unless EXP-116's identity equals both thresholds; README
+now names the state count beside the figure, DIRECTION addendum sixty-nine states both arms, and no verdict moved.
+**Where it is stated:** this entry; [EXP125_READ_WALL.md](EXP125_READ_WALL.md) section 2;
+[DIRECTION.md](DIRECTION.md) addendum sixty-nine; the checkpoint.
+**Guard:** none enforced - a naming rule: an admission improvement is stated with its state count (`18.1810%` at
+`2,304`, `19.8084%` at `1,728`), never as "at the declared corpus" alone.
+**Named green run:** `runs/exp125-job.json` (`passed`).

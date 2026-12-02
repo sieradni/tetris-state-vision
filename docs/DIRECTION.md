@@ -2569,3 +2569,44 @@ read, from EXP-104, and the recheck puts the three tiers side by side.
 5. **What is left.** Not a fit size. The only fit-axis route left is a different fit - the per-client change the
    direction's next card names, which is a refit and the owner's - and the corpus route and the read-side levers
    stay closed. Nothing is pushed.
+
+## Addendum sixty-nine - the read wall is stated in the gate's currency (2026-12-02)
+
+EXP-116 closed the corpus route and EXP-120 closed the fit-size axis, but the record's wall binds the `240`/`1,024`
+weights of the `0.847703` baseline (`2.300%` per-cell, `26.417x` the requirement). The census is scored from different
+weights - EXP-111's `1,024`-group model, `404` of `444` at `0.000833` - so the wall the direction needs was unstated.
+EXP-125 states it in a recompute-only pass over eight committed reports (`runs/exp125-job.json` `passed`, `0.318` s,
+`git_dirty: false` at `30b1aa3`; report `docs/exp125-read-wall.json`, `sha256 c30f9756...`).
+
+1. **Admission is a rule over an interval, so it has a price the requirement does not.** At the declared `2,304`-state
+   non-training corpus the point must be at most `0.000780200` (`0.8961x` the requirement); at development's `1,728` it
+   is `0.000764682` (`0.8783x`); at `6,737` it is `0.000816370` (`0.9376x`). The census read is `0.000953568` (`1.0952x`
+   the requirement, `1.2222x` the declared-corpus point) and the best measured fit at a granted lattice is `0.000833333`
+   (`0.9571x` the requirement, `1.0681x` the admission point). So the requirement was nearly reached and admission was
+   not: the read needs `18.1810%` at `2,304` states, `19.8084%` at `1,728`, `8.6948%` at any corpus.
+2. **Two arms, and one phrase that had been used for both (V-341).** "The declared corpus" is `2,304` non-training states
+   in EXP-115/116, while the `19.8%` figure is the `1,728` arm; both are correct of their own `n`, and a number now
+   carries its state count. No measured figure moved.
+3. **No measured mechanism buys the improvement.** The fit sizes read `0.000968` -> `0.000833333` -> `0.001025` (EXP-120:
+   the largest is `1.23x` the `1,024` tier); the corpus cannot grow (`n* = 2,699.116`, shortfall `395.116` states,
+   `admits_at` empty to `6,737`); and every read-side family in section 4 - appearance, lattice and canonicalization,
+   structured decoding, coverage, head capacity and shape, trunk width, schedule, aggregation, cell evidence, the column
+   tap, the profile target and the frame families - is measured and refused.
+4. **The frame is the independent second mechanism.** `d_95 = 0.064041` cells against the deterministic stage's median
+   `0.159682` (`2.4934x`), mean `1.954009` (`30.5118x`) and p95 `7.950348` (`124.1447x`); at a perfect frame the pixel
+   read is exact on `301` of `446` (`0.674888`), `0.275112` short of the `0.95` gate. Either mechanism refuses admission
+   alone - the first with the frame granted, the second with the read perfect.
+5. **Measured-mechanism, not information.** The residual is `64` cells (`8.8033%` of `727`), `97.6616%` of them in the
+   lowest `|margin|` quartile and `196` in column `4` alone; both local oracle repairs plus the declared half-width still
+   admit (`0.000786942`, `0.000858862`). The information is therefore local and no measured mechanism reaches it.
+
+**What this changes.** The record now has a wall in the gate's currency at the read it scores, so EXP-075's `26.417x`
+stops being cited as the current bound - it binds the `240`/`1,024` weights and stands for them. The read side's next
+object is unchanged and now priced: a per-client fit at column `4` (a refit, the owner's), a new information source, or a
+sub-`0.1`-cell frame, which has no admitted mechanism.
+
+**What this does not license.** No threshold, requirement, verdict, corpus or frame moves; `exp111-indeterminate`,
+`exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`,
+`exp118-residual-read`, `exp119-cannot-separate`, `exp104-carries` and `read103b-unadmitted` stand. It is not a product
+claim, not a wall on reading in general, and not a licence to re-read these weights. `queue`, `hold` and `all_three`
+remain unmeasured.

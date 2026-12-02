@@ -1,0 +1,201 @@
+{
+  "instrument": "exp125-read-wall",
+  "card": "EXP-125",
+  "question": "in the gate's own currency, how far is the best read the record has from admission, which requirement binds at which term, and what is the smallest measured target that would admit?",
+  "replaces": "nothing: it states the wall at the read the census is scored from, which EXP-075's scoped wall does not cover",
+  "revises": "nothing: exp111-indeterminate, exp112-unresolved, exp115-corpus-cannot-decide, exp116-corpus-cannot-admit, exp117-residual-local, exp118-residual-read, exp119-cannot-separate, exp104-carries and read103b-unadmitted stand",
+  "requirement": 0.000870657,
+  "declared": {
+    "sources": {
+      "exp111": "docs/exp111-admission-r1.json",
+      "exp112": "docs/exp112-variance-r1.json",
+      "exp115": "docs/exp115-ceiling-r1.json",
+      "exp116": "docs/exp116-admission-reach-r1.json",
+      "exp117": "docs/exp117-cell-residual-r1.json",
+      "exp118": "docs/exp118-truth-conditioned-r1.json",
+      "exp120": "docs/exp120-lever-recheck.json",
+      "exp085": "docs/exp085-frame-requirement-r1.json"
+    },
+    "populations": "the 1,728-state / 3,812-board census at the granted lattice (EXP-112); the 444 reachable census boards at the granted lattice (EXP-111); EXP-085's 446 held-out boards",
+    "what_is_read": "eight committed reports and their own figures - no fit, no render, no decode, no bootstrap",
+    "declared_ceiling": 300
+  },
+  "read": {
+    "census_point": 0.0009535676810073452,
+    "census_interval": [
+      0.0008493788449372147,
+      0.0010613297305997126
+    ],
+    "census_over_requirement": 1.0952277199946077,
+    "census_over_admission_point": 1.2222093932061195,
+    "best_granted_point": 0.0008333333333333334,
+    "best_granted_boards": 444,
+    "best_granted_exact": 404,
+    "best_granted_over_requirement": 0.9571316067444853,
+    "best_granted_over_admission_point": 1.0681022941086034,
+    "best_granted_interval": [
+      0.0005643297159351965,
+      0.001131243063263041
+    ],
+    "granted_meets_the_requirement_in_point_terms": true,
+    "tiers": [
+      {
+        "groups": 512,
+        "exact": 398,
+        "boards": 444,
+        "error": 0.000968,
+        "source": "docs/exp103b-enlarged-fit-r1.json",
+        "card": "EXP-103b"
+      },
+      {
+        "groups": 1024,
+        "exact": 404,
+        "boards": 444,
+        "error": 0.0008333333333333334,
+        "source": "docs/exp111-admission-r1.json",
+        "card": "EXP-111"
+      },
+      {
+        "groups": 2048,
+        "exact": 396,
+        "boards": 444,
+        "error": 0.001025,
+        "source": "docs/exp104-enlarged-fit.json",
+        "card": "EXP-104"
+      }
+    ]
+  },
+  "admission": {
+    "point_at_declared_corpus": 0.000780199928349373,
+    "point_at_development": 0.0007646815571687512,
+    "admission_over_requirement": 0.8961048132035612,
+    "half_width_at_declared": 9.0457071650627e-05,
+    "improvement_to_admit_at_declared_corpus": 0.18180959370899308,
+    "improvement_to_admit_at_development": 0.19808360497186261,
+    "improvement_to_admit_at_any_size": 0.08694787235213197,
+    "admits_at_any_size": false,
+    "corpus_ceiling": 2304,
+    "n_star": 2699.116186378275,
+    "corpus_shortfall": 395.11618637827496,
+    "note": "the declared corpus is 2,304 non-training states (development 1,728 plus audit 576); EXP-116's 0.198084 improvement is the development-only arm and the 2,304 arm is 0.181800 - both are reported, neither is substituted"
+  },
+  "frame": {
+    "d_95_cells": 0.064041,
+    "stage_median_cells": 0.159682,
+    "stage_mean_cells": 1.954009,
+    "stage_p95_cells": 7.950348,
+    "median_over_d_95": 2.4934338939117127,
+    "mean_over_d_95": 30.511843974953546,
+    "p95_over_d_95": 124.14465732889867,
+    "perfect_frame_exact": 301,
+    "perfect_frame_boards": 446,
+    "perfect_frame_rate": 0.6748878923766816,
+    "gate": 0.95,
+    "perfect_frame_shortfall": 0.2751121076233184,
+    "verdict": "unreached"
+  },
+  "residual": {
+    "known_cells": 762400,
+    "wrong_cells": 727,
+    "admitted_cells_at_most": 663,
+    "gap_cells": 64,
+    "gap_share_of_errors": 0.08803301237964237,
+    "lowest_margin_quartile_wrong": 710,
+    "lowest_margin_quartile_share": 0.9766162310866575,
+    "best_local_family": "column",
+    "best_local_stratum": "4",
+    "best_local_wrong_cells": 196,
+    "oracles": [
+      {
+        "stratum": "column-4 repair (EXP-117's best local stratum)",
+        "oracle_point": 0.0006964847848898216,
+        "plus_half_width_at_declared": 0.0007869418565404486,
+        "admits_at_declared_corpus": true,
+        "improvement_over_census_point": 0.26960110041265484
+      },
+      {
+        "stratum": "column-4-empty repair (EXP-118's best local stratum)",
+        "oracle_point": 0.0007684050222431003,
+        "plus_half_width_at_declared": 0.0008588620938937273,
+        "admits_at_declared_corpus": true,
+        "improvement_over_census_point": 0.1941788322446497
+      }
+    ]
+  },
+  "mechanisms": {
+    "admission_precision": {
+      "statement": "the rule reads the interval's upper bound, so at the declared corpus the point must sit 10.4% below the requirement and 22.2% below the measured census read; the corpus cannot grow and the fit axis is non-monotone",
+      "measured": {
+        "admission_over_requirement": 0.8961048132035612,
+        "census_over_admission_point": 1.2222093932061195,
+        "best_granted_over_admission_point": 1.0681022941086034,
+        "largest_tier_over_1,024": 1.23,
+        "corpus_shortfall_states": 395.11618637827496
+      }
+    },
+    "frame_geometry": {
+      "statement": "the gate's exactness implies sub-0.1-cell geometry; the deterministic stage's median displacement is 2.49x the requirement and its mean 30.5x, and every frame estimator the record has built is refused",
+      "measured": {
+        "d_95_cells": 0.064041,
+        "stage_median_over_d_95": 2.4934338939117127,
+        "stage_mean_over_d_95": 30.511843974953546,
+        "perfect_frame_rate": 0.6748878923766816,
+        "gate": 0.95
+      },
+      "refused_families": [
+        "EXP-095 joint affine map",
+        "EXP-096 discrete grid selector",
+        "EXP-097/098/099 row-set margin",
+        "EXP-100 prior content",
+        "EXP-101 cell agreement",
+        "EXP-106 frame-robust read",
+        "EXP-107 tail-client translation ladder",
+        "EXP-108 basis-spanning family",
+        "EXP-109/109b/110b observable-covariate selection"
+      ]
+    }
+  },
+  "checks": {
+    "census_point_above_the_requirement": true,
+    "census_point_above_the_admission_point": true,
+    "best_granted_point_above_the_admission_point": true,
+    "every_measured_tier_above_the_admission_point": true,
+    "no_corpus_size_admits": true,
+    "frame_requirement_below_the_stage_median": true,
+    "perfect_frame_below_the_gate": true
+  },
+  "verdict": "exp125-read-wall-stated",
+  "reopening": {
+    "statement": "the wall is a measured-mechanism wall, not an information wall: each local oracle repair, with the declared half-width added back, still admits at the declared corpus, so the information is local and no measured mechanism reaches it",
+    "oracles_admitting": [
+      {
+        "stratum": "column-4 repair (EXP-117's best local stratum)",
+        "oracle_point": 0.0006964847848898216,
+        "plus_half_width_at_declared": 0.0007869418565404486,
+        "admits_at_declared_corpus": true,
+        "improvement_over_census_point": 0.26960110041265484
+      },
+      {
+        "stratum": "column-4-empty repair (EXP-118's best local stratum)",
+        "oracle_point": 0.0007684050222431003,
+        "plus_half_width_at_declared": 0.0008588620938937273,
+        "admits_at_declared_corpus": true,
+        "improvement_over_census_point": 0.1941788322446497
+      }
+    ],
+    "named_levers": [
+      "a change that repairs column 4's phantom excess (EXP-117/118/119; the direction's next card, a per-client fit, is the owner's)",
+      "a per-client fit fitted on the client it decides (EXP-038's rule)",
+      "a frame at 0.064041 cells (no admitted mechanism in the record)"
+    ]
+  },
+  "complete_state": {
+    "board": "measured by this pass on the census below",
+    "queue": "not measured: this read has no queue head",
+    "hold": "not measured: this read has no hold head",
+    "all_three": "not measured: the conjunct requires queue and hold, which this read does not produce",
+    "only_measurement_in_record": "runs/fullparse-read-r1.json (15 cases, board 0/15, queue 0/12, hold 0/15, all_three 0/15) and EXP-080's certified instrument (board 28/28, hold 1/25) - neither is this population"
+  },
+  "elapsed_seconds": 0.003,
+  "within_declared_ceiling": true
+}
