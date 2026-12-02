@@ -127,18 +127,29 @@ def matrix(scratch, checkpoint, good_image, threads):
         if name == "directory-not-image":
             try:
                 open_image(target)
-                rows.append({"case": name, "api_exit": 0, "api_reason": None,
-                             "detail": None, "cli_exit": None, "cli_traceback": None})
+                row = {"case": name, "api_exit": 0, "api_reason": None, "detail": None}
             except InputError as error:
-                rows.append({"case": name, "api_exit": 2, "api_reason": "input-error",
-                             "detail": str(error), "cli_exit": None, "cli_traceback": None})
+                row = {"case": name, "api_exit": 2, "api_reason": "input-error", "detail": str(error)}
+            empty = scratch/"empty-directory"
+            empty.mkdir(exist_ok=True)
+            out = scratch/"matrix"/"empty-directory.json"
+            result, _ = cli(empty, checkpoint, out, threads)
+            row.update({"cli_exit": result.returncode,
+                        "cli_traceback": "Traceback" in result.stderr,
+                        "cli_document": out.is_file(),
+                        "cli_note": "a directory is a batch root; an empty one is a refused batch"})
+            rows.append(row)
             continue
         if name.startswith("checkpoint-"):
             document = batch_document([good_image], checkpoint=target, threads=threads)
-            row = document["records"][0]
-            rows.append({"case": name, "api_exit": row["exit"], "api_reason": row["reason"],
+            record = document["records"][0]
+            out = scratch/"matrix"/f"{name}.json"
+            result, _ = cli(good_image, target, out, threads)
+            rows.append({"case": name, "api_exit": record["exit"], "api_reason": record["reason"],
                          "detail": document["checkpoint"]["reasons"][0],
-                         "cli_exit": None, "cli_traceback": None})
+                         "cli_exit": result.returncode,
+                         "cli_traceback": "Traceback" in result.stderr,
+                         "cli_document": out.is_file()})
             continue
         record = record_for(parser, target, threads=threads)
         out = scratch/"matrix"/f"{name}.json"
