@@ -8186,11 +8186,16 @@ numbers as history.
 - **Next.** The only measured target that admits is column `4`'s phantom excess (`0.000696485`; `0.000786942` with the
   half-width). Its per-client form is EXP-119's unresolved question - a refit and the owner's. Nothing else in the
   record buys `18.1810%`, and the frame's `0.064041` cells have no admitted mechanism.
-- **Gate.** `runs/exp125-suite-r1-job.json` - the complete suite re-issued at the committed head that carries this
+- **Retained attempts.** `runs/exp125-suite-r1-job.json` and `runs/exp125-suite-r2-job.json` both ran the complete
+  suite at `7cb9833` and both `failed` on the host, not on the code: the runner's own commit-pressure guard killed
+  `test_launch_budget`'s `3` GiB launch (`status: memory_pressure`, exit `125`, `reason: os_commit_reservation`) while
+  the host held `36.6`-`37.0` GB of its `43.7` GB commit limit; r1 also killed `test_resources`' `3` GiB read-back.
+  Neither receipt carries a test number and neither is cited as a gate; both are kept as evidence of the pressure.
+- **Gate.** `runs/exp125-suite-r3-job.json` - the complete suite re-issued at the committed head that carries this
   checkpoint, the wall report, the V-341 entry and the entry-point updates, with no file change after it.
   `runs/exp124-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
 
-**Gate receipt:** `runs/exp125-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
+**Gate receipt:** `runs/exp125-suite-r3-job.json` - the complete suite re-issued at the committed head that carries
 this checkpoint, the wall report, the V-341 entry and the entry-point updates; `runs/exp124-suite-r1-job.json`,
 `runs/exp123-suite-r1-job.json`, `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and
 `runs/exp120-suite-r1-job.json` keep their numbers as history.
