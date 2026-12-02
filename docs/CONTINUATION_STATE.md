@@ -8141,7 +8141,8 @@ numbers as history.
   direction's next card names, which is a refit and the owner's. The corpus route stays closed
   (`exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`) and the read-side levers stay closed.
 - **Gate.** `runs/exp124-suite-r1-job.json` - the complete suite re-issued at the committed head that carries this
-  checkpoint, the record correction, the recheck and the V-340 entry, with no file change after it.
+  checkpoint, the record correction, the recheck and the V-340 entry, with no file change after it: `3,362`
+  tests `OK` in `375.863` s test clock, `380.886` s job, peak `934,092,800` B under the declared `1,536` MiB.
   `runs/exp123-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
 
 **Gate receipt:** `runs/exp124-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
