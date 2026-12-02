@@ -8285,5 +8285,6 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   no accuracy claim, and `5.491x` is a measurement of one local artifact on one machine, not a product budget.
 - **Next.** The only measured target that admits is unchanged: column `4`'s per-client form (EXP-119's
   unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.
-- **Gate.** `runs/exp127-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
-  the batch reader, the hostile-input matrix, the measurement and this checkpoint.
+- **Gate.** `runs/exp127-suite-r2-job.json` - the complete suite re-issued at the committed head that carries
+  the batch reader, the hostile-input matrix, the measurement and this checkpoint; `runs/exp127-suite-r1-job.json`
+  failed only on the stale citation of the previous gate, whose code had moved, and is retained.
