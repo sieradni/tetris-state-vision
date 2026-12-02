@@ -1,0 +1,169 @@
+{
+  "status": "measured",
+  "tool": "tetris-state-vision",
+  "threads": 1,
+  "device": "cpu",
+  "rule": {
+    "rounds": 3,
+    "agreement": 0.1,
+    "order": "the three arms alternate order each round"
+  },
+  "images": {
+    "directory": "C:\\Users\\micha\\AppData\\Local\\Temp\\read-dir-x9jslqpm\\output",
+    "groups": 5,
+    "generator_seed": 20261202,
+    "generated": 25,
+    "renders": 25,
+    "excluded": 101,
+    "excluded_reasons": {
+      "not-a-render": 101
+    },
+    "rejected": 0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "in-process",
+        "fresh-process",
+        "cli"
+      ],
+      "arms": {
+        "in-process": {
+          "arm": "in-process",
+          "wall_seconds": 36.978,
+          "median_image_ms": 1445.395,
+          "peak_rss_bytes": 557576192,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0
+        },
+        "fresh-process": {
+          "arm": "fresh-process",
+          "wall_seconds": 36.999,
+          "median_image_ms": 1443.032,
+          "peak_rss_bytes": 540938240,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "cli": {
+          "arm": "cli",
+          "wall_seconds": 39.816,
+          "median_image_ms": 1510.825,
+          "peak_rss_bytes": 541388800,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        }
+      }
+    },
+    {
+      "round": 2,
+      "order": [
+        "cli",
+        "fresh-process",
+        "in-process"
+      ],
+      "arms": {
+        "cli": {
+          "arm": "cli",
+          "wall_seconds": 40.243,
+          "median_image_ms": 1585.959,
+          "peak_rss_bytes": 533868544,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "fresh-process": {
+          "arm": "fresh-process",
+          "wall_seconds": 40.312,
+          "median_image_ms": 1561.222,
+          "peak_rss_bytes": 554184704,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "in-process": {
+          "arm": "in-process",
+          "wall_seconds": 38.807,
+          "median_image_ms": 1569.305,
+          "peak_rss_bytes": 569749504,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0
+        }
+      }
+    },
+    {
+      "round": 3,
+      "order": [
+        "in-process",
+        "fresh-process",
+        "cli"
+      ],
+      "arms": {
+        "in-process": {
+          "arm": "in-process",
+          "wall_seconds": 39.166,
+          "median_image_ms": 1596.524,
+          "peak_rss_bytes": 570953728,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0
+        },
+        "fresh-process": {
+          "arm": "fresh-process",
+          "wall_seconds": 41.769,
+          "median_image_ms": 1624.051,
+          "peak_rss_bytes": 540422144,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "cli": {
+          "arm": "cli",
+          "wall_seconds": 41.194,
+          "median_image_ms": 1547.364,
+          "peak_rss_bytes": 540377088,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        }
+      }
+    }
+  ],
+  "medians": {
+    "in-process": 1569.305,
+    "fresh-process": 1561.222,
+    "cli": 1547.364
+  },
+  "comparison": {
+    "cli_median_ms": 1547.364,
+    "in_process_median_ms": 1569.305,
+    "fresh_process_median_ms": 1561.222,
+    "gap_cli_minus_in_process_ms": -21.941,
+    "gap_cli_minus_fresh_ms": -13.858,
+    "per_round_gaps_ms": [
+      65.43,
+      16.654,
+      -49.16
+    ],
+    "gaps_same_sign": false,
+    "verdict": "closed",
+    "attribution": "the command and a fresh process agree within the quoted 10% rule, so a difference from this process is the state this process already holds, not the command's per-image work"
+  },
+  "peak_rss_bytes": 570953728
+}

@@ -1,0 +1,185 @@
+{
+  "status": "measured",
+  "tool": "tetris-state-vision",
+  "threads": 1,
+  "device": "cpu",
+  "rule": {
+    "rounds": 3,
+    "agreement": 0.1,
+    "order": "the three arms alternate order each round"
+  },
+  "images": {
+    "directory": "C:\\Users\\micha\\AppData\\Local\\Temp\\read-dir-gsxn_836\\output",
+    "groups": 5,
+    "generator_seed": 20261202,
+    "generated": 25,
+    "renders": 25,
+    "excluded": 101,
+    "excluded_reasons": {
+      "not-a-render": 101
+    },
+    "rejected": 0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "in-process",
+        "fresh-process",
+        "cli"
+      ],
+      "arms": {
+        "in-process": {
+          "arm": "in-process",
+          "wall_seconds": 40.77,
+          "median_image_ms": 1582.656,
+          "peak_rss_bytes": 557928448,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0
+        },
+        "fresh-process": {
+          "arm": "fresh-process",
+          "wall_seconds": 40.646,
+          "median_image_ms": 1533.859,
+          "peak_rss_bytes": 533323776,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "cli": {
+          "arm": "cli",
+          "wall_seconds": 41.308,
+          "median_image_ms": 1531.201,
+          "peak_rss_bytes": 533012480,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        }
+      }
+    },
+    {
+      "round": 2,
+      "order": [
+        "cli",
+        "fresh-process",
+        "in-process"
+      ],
+      "arms": {
+        "cli": {
+          "arm": "cli",
+          "wall_seconds": 41.128,
+          "median_image_ms": 1551.221,
+          "peak_rss_bytes": 533303296,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "fresh-process": {
+          "arm": "fresh-process",
+          "wall_seconds": 41.134,
+          "median_image_ms": 1567.641,
+          "peak_rss_bytes": 533733376,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "in-process": {
+          "arm": "in-process",
+          "wall_seconds": 39.833,
+          "median_image_ms": 1562.638,
+          "peak_rss_bytes": 569704448,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0
+        }
+      }
+    },
+    {
+      "round": 3,
+      "order": [
+        "in-process",
+        "fresh-process",
+        "cli"
+      ],
+      "arms": {
+        "in-process": {
+          "arm": "in-process",
+          "wall_seconds": 39.118,
+          "median_image_ms": 1561.94,
+          "peak_rss_bytes": 569704448,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0
+        },
+        "fresh-process": {
+          "arm": "fresh-process",
+          "wall_seconds": 41.206,
+          "median_image_ms": 1573.233,
+          "peak_rss_bytes": 540999680,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "cli": {
+          "arm": "cli",
+          "wall_seconds": 41.038,
+          "median_image_ms": 1543.567,
+          "peak_rss_bytes": 533831680,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        }
+      }
+    }
+  ],
+  "per_image_processes": {
+    "images": 25,
+    "total_wall_seconds": 87.408,
+    "mean_wall_seconds": 3.496,
+    "median_wall_seconds": 3.499,
+    "per_image_ms": 3496.32,
+    "max_child_peak_rss_bytes": 478797824,
+    "median_child_peak_rss_bytes": 432685056,
+    "exit_codes": [
+      0
+    ],
+    "tracebacks": 0
+  },
+  "medians": {
+    "in-process": 1562.638,
+    "fresh-process": 1567.641,
+    "cli": 1543.567
+  },
+  "comparison": {
+    "cli_median_ms": 1543.567,
+    "in_process_median_ms": 1562.638,
+    "fresh_process_median_ms": 1567.641,
+    "gap_cli_minus_in_process_ms": -19.071,
+    "gap_cli_minus_fresh_ms": -24.074,
+    "per_round_gaps_ms": [
+      -51.455,
+      -11.417,
+      -18.373
+    ],
+    "gaps_same_sign": true,
+    "verdict": "closed",
+    "attribution": "the command and a fresh process agree within the quoted 10% rule, so a difference from this process is the state this process already holds, not the command's per-image work",
+    "batch_per_image_ms": 1645.12,
+    "spawn_per_image_ms": 3496.32,
+    "spawn_over_batch": 2.125
+  },
+  "peak_rss_bytes": 569704448
+}

@@ -42,11 +42,19 @@ writes one document.
 - **Order.** Records are sorted by their resolved input path in POSIX form; the document states it under
   `inputs.order`, and creation order, directory enumeration order and the order the arguments were given in
   never decide it.
+- **Selection.** A directory that carries the generator's `manifest.jsonl` is read as exactly the renders
+  that manifest names. Every other image under it - each sample's `mask-*.png` pages and the `montage.png` -
+  is excluded and never opened, so the generator's real output directory yields one record per render and
+  nothing else. A directory without a manifest is read as every image under it, which is how a folder of a
+  user's own images is read in full. No file is selected or refused by a filename convention.
+- **Exclusions are recorded, never silent.** Every excluded path appears in `inputs.excluded` with its
+  `reason` (`not-a-render`) and its `detail`, and `summary.excluded` and `summary.excluded_reasons` count
+  them, so no input disappears without a record saying why. A render the manifest names but that is missing
+  becomes a record with exit `2`. Because excluded pages are never decoded, a corrupt mask page cannot stop
+  a read.
 - **Expansion.** A directory is walked recursively for every `.png`, `.jpg` and `.jpeg` under it; every path
   is deduplicated by its resolved form. An argument that does not exist becomes a record with exit `2`, not
-  an abort. The generator's output holds each sample's mask pages and montage beside its render, and a
-  directory read returns them too, each as a record: point the command at the render paths when you want the
-  renders alone.
+  an abort. Files with any other suffix are not image candidates and are not recorded.
 - **One checkpoint load.** The artifact is loaded once and reused for every image; the per-image record's
   `runtime` covers the read, not the load.
 - **One record per input**, each with `input`, `exit`, `reason`, `detail`, and — when the image was read —
@@ -90,6 +98,7 @@ is what the single-image invocation returns; no row printed a traceback.
 | directory where an image belongs | the tool's API given a directory | `2` / `input-error` | a directory is a batch root; an empty one exits `2` with none | none |
 | checkpoint missing a part | artifact with `weights.pt` deleted | `2` / `input-error`, `incomplete` | `2` | none |
 | checkpoint with a wrong part | `weights.pt` replaced | `2` / `input-error`, `checksum` | `2` | none |
+| corrupt auxiliary page | a generated directory with one `mask-*.png` replaced by junk | excluded, never opened | `0` | one, every render read |
 
 In a batch the same rows become records and the run continues. The mixed measurement — one good render,
 four malformed files and one unlocatable board in one directory — produced `6` records
@@ -137,36 +146,54 @@ artifact on this hardware, not a benchmark any checkout can repeat byte for byte
 a promise: product latency and memory budgets are not agreed ([COMPUTE.md](COMPUTE.md) section 2,
 [CORE_GOALS.md](CORE_GOALS.md) goal 7).
 
-## 8. Batch against one process per image
+## 8. The generator's directory, measured
 
-`runs/read-tool-batch-r3.json` and its job receipt `runs/read-tool-batch-r3-job.json` (`passed`, exit `0`,
-`208.048` s, peak job commit `911,261,696` B under the declared `2,048` MiB, `git_dirty: false` at
-`3f48097`) measured the same `25` synthetic renders (`5` groups, seed `20261202`, `diverse` profile) two
-ways, on this host's CPU with one thread:
+`runs/read-tool-dir-r4.json` and its job receipt `runs/read-tool-dir-r4-job.json` (`passed`, exit `0`,
+`525.570` s, peak job commit `975,228,928` B under the declared `2,048` MiB, `git_dirty: false` at
+`4657252`) read the generator's real output directory in one process on this host's CPU with one thread:
+`25` renders from `5` groups at seed `20261202`, the `diverse` profile.
 
-| arm | images | wall | per image | peak memory |
+**Selection and exclusions.** That directory holds `126` `.png` files: `25` renders and `101` auxiliary
+pages (`4` mask pages per sample and the montage). The document carries `25` records, one per render, and
+`summary.excluded` of `101` with `{"not-a-render": 101}`, one `inputs.excluded` entry per page. No mask page
+or montage appears as a record, and no page was decoded.
+
+**The command costs no more per image than the in-process path.** Three arms read the same `25` renders three
+times each, alternating their order every round, and the per-image medians are:
+
+| round | order | in process | fresh process | the command |
 |---|---|---|---|---|
-| one process, one checkpoint load | `25` | `25.026` s | `985.412` ms median | `559,042,560` B process peak |
-| one process per image (`tetris-vision read IMAGE`) | `25` | `137.406` s | `5.531` s median (`5.496` s mean) | `470,515,712` B max child, `422,092,800` B median child |
+| 1 | in, fresh, command | `1,609.318` ms | `1,579.706` ms | `1,577.399` ms |
+| 2 | command, fresh, in | `1,528.319` ms | `1,572.103` ms | `1,573.506` ms |
+| 3 | in, fresh, command | `1,618.780` ms | `1,593.593` ms | `1,598.911` ms |
 
-That is `5.491x` the wall time for the spawn arm, or `5,496.24` ms against `1,001.04` ms per image. The
-arithmetic says where it goes: each spawn pays its interpreter start, its imports and its own checkpoint
-load, which the in-process arm pays once. The batch arm peaks higher in memory (`559` MB against a `470` MB
-child) because it holds one process for all `25` reads.
+The command minus the in-process arm is `-31.919`, `+45.187` and `-19.869` ms: the sign changes between
+rounds, and the medians (`1,577.399` against `1,609.318`, within `2%`) do not separate. The command against a
+fresh process reading the same directory through the tool's own entry (`scripts/read_dir_api.py`) is
+`-2.307` ms, `0.15%`. Peak RSS in the same run: command `540,708,864`-`540,946,432` B, in process
+`544,362,496`-`552,304,640` B. The earlier `46.2` s invocation at `1,783.702` ms per image and the
+`1,000`-ms-scale arm of `runs/read-tool-batch-r2.json` fall on either side of these medians; the per-image
+median of this artifact moved with the host between sessions, and within one interleaved run no arm
+separates from another. Inspection agrees with the measurement: the command opens each image once, loads the
+checkpoint once, re-derives nothing per image and writes one document.
 
-The command itself was measured over the same `25` renders in one invocation, rendering paths given as
-arguments: `runs/read-tool-batch-cli-r2.json` (`25` records, every one `needs_review`, `46.2` s wall, `1,783.702` ms
-per image median, peak RSS `533,078,016` B) under the passed receipt `runs/read-tool-batch-cli-r2-job.json` at
-`fa666ea` (`232.028` s job, peak job commit `747,081,728` B, `git_dirty: false`). That wall time is larger than
-the `25.026` s the in-process arm measured, so the figures carry run-to-run variance on this shared host; the
-comparison against spawns is the same-hour pair above. Pointed at the generator's directory instead, the command
-read `126` pages (renders, masks and the montage) in `228.442` s: `runs/read-tool-batch-cli-r1.json`, retained,
-not cited.
+**Against one process per image.** In the same run, `25` separate `tetris-vision read IMAGE` invocations took
+`87.095` s (`3.484` s mean, `3.500` s median per child, `478,736,384` B max child peak, `434,024,448` B median
+child peak) against the command's `41.088` s median wall - `3,483.8` ms against `1,643.52` ms per image, `2.12x`,
+with the command's figure carrying its one checkpoint load. Each spawn pays its interpreter start, its imports
+and its own checkpoint load, which the command pays once.
 
-Two attempts are retained. `runs/read-tool-batch-r1.json` measured `126` images because the arm walked every
-`*.png` under the generator's output, which includes the mask pages (V-347); its figures (`124.929` s batch
-against `649.515` s of spawns) are not cited. `runs/read-tool-batch-r2.json` measured the right `25` renders
-but recorded two hostile rows through the API only.
+**Hostile input under the selection rule.** The nine-row matrix re-ran with this rule: `2` for the unreadable
+rows, `3` for the unlocatable board, every row's command exit matching its record, no traceback anywhere and
+no partial document. The mixed directory again yielded `6` records (one render read, four input errors, one
+unsupported board) and exit `2`. A generated directory with one `mask-*.png` replaced by junk was read as `25`
+renders with `101` exclusions, exit `0`, one document and no traceback, because the corrupt page was excluded
+before any decode.
+
+**Retained, not cited.** `runs/read-tool-batch-r3.json` and `runs/read-tool-batch-r2.json` measured the batch
+without the directory rule (V-347, V-348); `runs/read-tool-batch-cli-r2.json` measured one `25`-argument
+invocation and `runs/read-tool-batch-cli-r1.json` a directory read that returned `126` pages; `runs/read-tool-dir-r1-job.json`
+ended on a harness indexing error (V-349) and `runs/read-tool-dir-r2.json` lacks the spawn and matrix arms.
 
 **What the number is.** One measurement of one local artifact on one machine, with its thread count beside
 it, on a declared synthetic population. It is not a benchmark, not a budget and not a promise: product

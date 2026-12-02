@@ -1,0 +1,305 @@
+{
+  "status": "measured",
+  "tool": "tetris-state-vision",
+  "threads": 1,
+  "device": "cpu",
+  "rule": {
+    "rounds": 3,
+    "agreement": 0.1,
+    "order": "the three arms alternate order each round"
+  },
+  "images": {
+    "directory": "C:\\Users\\micha\\AppData\\Local\\Temp\\read-dir-gqbembjd\\output",
+    "groups": 5,
+    "generator_seed": 20261202,
+    "generated": 25,
+    "renders": 25,
+    "excluded": 101,
+    "excluded_reasons": {
+      "not-a-render": 101
+    },
+    "rejected": 0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "in-process",
+        "fresh-process",
+        "cli"
+      ],
+      "arms": {
+        "in-process": {
+          "arm": "in-process",
+          "wall_seconds": 40.815,
+          "median_image_ms": 1609.318,
+          "peak_rss_bytes": 544362496,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0
+        },
+        "fresh-process": {
+          "arm": "fresh-process",
+          "wall_seconds": 41.688,
+          "median_image_ms": 1579.706,
+          "peak_rss_bytes": 554237952,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "cli": {
+          "arm": "cli",
+          "wall_seconds": 41.665,
+          "median_image_ms": 1577.399,
+          "peak_rss_bytes": 540946432,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        }
+      }
+    },
+    {
+      "round": 2,
+      "order": [
+        "cli",
+        "fresh-process",
+        "in-process"
+      ],
+      "arms": {
+        "cli": {
+          "arm": "cli",
+          "wall_seconds": 40.674,
+          "median_image_ms": 1573.506,
+          "peak_rss_bytes": 540803072,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "fresh-process": {
+          "arm": "fresh-process",
+          "wall_seconds": 41.076,
+          "median_image_ms": 1572.103,
+          "peak_rss_bytes": 533413888,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "in-process": {
+          "arm": "in-process",
+          "wall_seconds": 38.949,
+          "median_image_ms": 1528.319,
+          "peak_rss_bytes": 547282944,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0
+        }
+      }
+    },
+    {
+      "round": 3,
+      "order": [
+        "in-process",
+        "fresh-process",
+        "cli"
+      ],
+      "arms": {
+        "in-process": {
+          "arm": "in-process",
+          "wall_seconds": 40.205,
+          "median_image_ms": 1618.78,
+          "peak_rss_bytes": 552304640,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0
+        },
+        "fresh-process": {
+          "arm": "fresh-process",
+          "wall_seconds": 41.789,
+          "median_image_ms": 1593.593,
+          "peak_rss_bytes": 529616896,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        },
+        "cli": {
+          "arm": "cli",
+          "wall_seconds": 41.088,
+          "median_image_ms": 1598.911,
+          "peak_rss_bytes": 540708864,
+          "images": 25,
+          "excluded": 101,
+          "exit": 0,
+          "process_exit": 0,
+          "traceback": false
+        }
+      }
+    }
+  ],
+  "malformed_matrix": {
+    "rows": [
+      {
+        "case": "truncated-png",
+        "api_exit": 2,
+        "api_reason": "input-error",
+        "detail": "image could not be decoded: C:\\Users\\micha\\AppData\\Local\\Temp\\read-dir-gqbembjd\\cases\\truncated.png (cannot identify image file 'C:\\\\Users\\\\micha\\\\AppData\\\\Local\\\\Temp\\\\read-dir-gqbembjd\\\\cases\\\\truncated.png')",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "zero-byte",
+        "api_exit": 2,
+        "api_reason": "input-error",
+        "detail": "image could not be decoded: C:\\Users\\micha\\AppData\\Local\\Temp\\read-dir-gqbembjd\\cases\\zero-byte.png (cannot identify image file 'C:\\\\Users\\\\micha\\\\AppData\\\\Local\\\\Temp\\\\read-dir-gqbembjd\\\\cases\\\\zero-byte.png')",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "text-with-png-extension",
+        "api_exit": 2,
+        "api_reason": "input-error",
+        "detail": "image could not be decoded: C:\\Users\\micha\\AppData\\Local\\Temp\\read-dir-gqbembjd\\cases\\text.png (cannot identify image file 'C:\\\\Users\\\\micha\\\\AppData\\\\Local\\\\Temp\\\\read-dir-gqbembjd\\\\cases\\\\text.png')",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "oversized-dimensions",
+        "api_exit": 2,
+        "api_reason": "input-error",
+        "detail": "image exceeds the declared input ceiling of 8000000 pixels and 16384 per side: C:\\Users\\micha\\AppData\\Local\\Temp\\read-dir-gqbembjd\\cases\\oversized.png (4000x4000)",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "unlocatable-board",
+        "api_exit": 3,
+        "api_reason": "unsupported",
+        "detail": null,
+        "cli_exit": 3,
+        "cli_traceback": false,
+        "cli_document": true
+      },
+      {
+        "case": "unreadable-path",
+        "api_exit": 2,
+        "api_reason": "input-error",
+        "detail": "image not found: C:\\Users\\micha\\AppData\\Local\\Temp\\read-dir-gqbembjd\\cases\\blocked.png\\child.png",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "directory-not-image",
+        "api_exit": 2,
+        "api_reason": "input-error",
+        "detail": "path is a directory, not an image: C:\\Users\\micha\\AppData\\Local\\Temp\\read-dir-gqbembjd\\cases",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false,
+        "cli_note": "a directory is a batch root; an empty one is a refused batch"
+      },
+      {
+        "case": "checkpoint-missing-part",
+        "api_exit": 2,
+        "api_reason": "input-error",
+        "detail": "checkpoint artifact is incomplete: missing weights.pt",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "checkpoint-wrong-part",
+        "api_exit": 2,
+        "api_reason": "input-error",
+        "detail": "checkpoint checksum mismatch",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false
+      }
+    ],
+    "mixed_batch": {
+      "images": 6,
+      "by_exit": {
+        "0": 1,
+        "2": 4,
+        "3": 1,
+        "4": 0
+      },
+      "by_reason": {
+        "needs-review": 1,
+        "input-error": 4,
+        "unsupported": 1,
+        "solver-refused": 0
+      },
+      "good_records": 1,
+      "cli_exit": 2,
+      "cli_traceback": false,
+      "document": true
+    }
+  },
+  "corrupt_auxiliary": {
+    "case": "corrupt-auxiliary-page-in-a-generated-directory",
+    "records": 25,
+    "excluded": 101,
+    "by_exit": {
+      "0": 25,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "wall_seconds": 41.538,
+    "cli_exit": 0,
+    "traceback": false,
+    "document": true
+  },
+  "per_image_processes": {
+    "images": 25,
+    "total_wall_seconds": 87.095,
+    "mean_wall_seconds": 3.484,
+    "median_wall_seconds": 3.5,
+    "per_image_ms": 3483.8,
+    "max_child_peak_rss_bytes": 478736384,
+    "median_child_peak_rss_bytes": 434024448,
+    "exit_codes": [
+      0
+    ],
+    "tracebacks": 0
+  },
+  "medians": {
+    "in-process": 1609.318,
+    "fresh-process": 1579.706,
+    "cli": 1577.399
+  },
+  "comparison": {
+    "cli_median_ms": 1577.399,
+    "in_process_median_ms": 1609.318,
+    "fresh_process_median_ms": 1579.706,
+    "gap_cli_minus_in_process_ms": -31.919,
+    "gap_cli_minus_fresh_ms": -2.307,
+    "per_round_gaps_ms": [
+      -31.919,
+      45.187,
+      -19.869
+    ],
+    "gaps_same_sign": false,
+    "verdict": "closed",
+    "attribution": "the command and a fresh process agree within the quoted 10% rule, so a difference from this process is the state this process already holds, not the command's per-image work",
+    "batch_per_image_ms": 1643.52,
+    "spawn_per_image_ms": 3483.8,
+    "spawn_over_batch": 2.12
+  },
+  "peak_rss_bytes": 552304640
+}

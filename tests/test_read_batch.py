@@ -373,3 +373,36 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(mixed["good_records"], 1)
         self.assertGreater(mixed["by_exit"]["2"], 0)
         self.assertFalse(mixed["cli_traceback"])
+
+    def test_the_committed_directory_measurement_accounts_for_every_render(self):
+        report = json.loads((ROOT / "docs" / "read-tool-dir-r4.json").read_text(encoding="utf-8"))
+        images = report["images"]
+        self.assertEqual(images["renders"], images["generated"])
+        self.assertGreaterEqual(images["renders"], 20)
+        self.assertEqual(images["excluded_reasons"], {"not-a-render": images["excluded"]})
+        self.assertEqual(len(report["rounds"]), 3)
+        for row in report["rounds"]:
+            self.assertEqual(set(row["arms"]), {"in-process", "fresh-process", "cli"})
+            for arm in row["arms"].values():
+                self.assertEqual(arm["images"], images["renders"])
+                self.assertEqual(arm["excluded"], images["excluded"])
+                self.assertEqual(arm["exit"], 0)
+            self.assertFalse(row["arms"]["cli"]["traceback"])
+        comparison = report["comparison"]
+        self.assertEqual(comparison["verdict"], "closed")
+        self.assertLess(abs(comparison["gap_cli_minus_fresh_ms"]),
+                        0.10 * comparison["cli_median_ms"])
+        self.assertEqual(len(comparison["per_round_gaps_ms"]), 3)
+        spawns = report["per_image_processes"]
+        self.assertEqual(spawns["images"], images["renders"])
+        self.assertEqual(spawns["exit_codes"], [0])
+        self.assertEqual(spawns["tracebacks"], 0)
+        self.assertGreater(comparison["spawn_over_batch"], 1.0)
+        corrupt = report["corrupt_auxiliary"]
+        self.assertEqual(corrupt["records"], images["renders"])
+        self.assertEqual(corrupt["excluded"], images["excluded"])
+        self.assertFalse(corrupt["traceback"])
+        rows = {row["case"]: row for row in report["malformed_matrix"]["rows"]}
+        self.assertEqual(len(rows), 9)
+        self.assertTrue(all(row["api_exit"] in (2, 3) for row in rows.values()))
+        self.assertFalse(any(row["cli_traceback"] for row in rows.values()))

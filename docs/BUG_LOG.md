@@ -7303,3 +7303,55 @@ cited; `runs/read-tool-batch-r3.json` is the cited report.
 requires the committed report's `renders` to equal its `generated` count and its two arms to cover exactly those
 renders.
 **Named green run:** `runs/exp127-suite-r3-job.json` (`passed`, `3,401` tests `OK`).
+
+### V-348 - a directory read counted the generator's auxiliary pages as images
+
+**Symptom:** `tetris-vision read <generator-output>` returned `126` records for a `25`-render directory
+(`runs/read-tool-batch-cli-r1.json`, `228.442` s): each sample's `mask-*.png` pages and the `montage.png` were
+read as boards, so the release invocation reported five times the renders it names.
+**Root cause:** `collect_inputs` selected every `.png`/`.jpg`/`.jpeg` under a directory and knew nothing about
+the generator's own declaration of which file is the render; the output directory holds four mask pages and a
+montage beside every render.
+**Why it mattered:** the headline release use case is one record per render. Auxiliary pages are not boards,
+each costs a full read, and their records are noise an operator cannot separate from renders by looking at the
+document.
+**Fix:** a directory carrying `manifest.jsonl` is read as exactly the renders that manifest names; every other
+image under it is listed in `inputs.excluded` with reason `not-a-render` and counted in `summary.excluded` and
+`summary.excluded_reasons`, and is never opened; a render the manifest names but that is missing becomes a
+record with exit `2`; a directory without a manifest is still read as every image it holds.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 3 and 8; the checkpoint.
+**Guard:** `tests/test_read_batch.py::DirectorySelectionTests` (selection, exclusion accounting, no-manifest
+directory, corrupt auxiliary page, missing declared render, CLI directory read).
+**Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,408` tests `OK`).
+
+### V-349 - the directory measurement ended after two rounds
+
+**Symptom:** `runs/read-tool-dir-r1-job.json` failed with exit `1` after `347.85` s, having written four of nine
+round documents, on `TypeError: list indices must be integers or slices, not str`.
+**Root cause:** each round stored its arms as a list while the median and gap arithmetic indexed that list by
+arm name.
+**Why it mattered:** a half-run measurement is not evidence, and a crash in the instrument is the only thing
+between the page and the measurement it has to cite.
+**Fix:** each round stores its arms as a mapping; the failed receipt and its four documents are retained.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 8; the checkpoint.
+**Guard:** `tests/test_read_batch.py::ReportTests::test_the_committed_directory_measurement_accounts_for_every_render`
+reads the committed report's three rounds and their three arms.
+**Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,408` tests `OK`).
+
+### V-350 - the page called a per-image gap variance without measuring it
+
+**Symptom:** [READ_TOOL.md](READ_TOOL.md) section 8 set the command's `1,783.702` ms per image against an
+in-process `985.412` ms and called the difference "run-to-run variance on this shared host", with no repeated
+or interleaved measurement behind the sentence.
+**Root cause:** two single-shot figures from different sessions were compared as one pair, and the explanation
+was written from plausibility rather than from an arm that isolates process state from the command's work.
+**Why it mattered:** an unexplained `1.8x` per-image difference is exactly what decides whether an operator
+batches; asserting noise without measuring it is the V-036 denominator lesson applied to prose.
+**Fix:** one artifact runs three arms - in process, a fresh process through the tool's own entry, and the
+command - three times each with alternating order. The command-minus-in-process gaps change sign (`-31.919`,
+`+45.187`, `-19.869` ms) and the command-minus-fresh gap is `0.15%`, so the command carries no per-image
+overhead; the page quotes the measurement and the code inspection that agrees with it.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 8; the checkpoint.
+**Guard:** `tests/test_read_batch.py::ReportTests::test_the_committed_directory_measurement_accounts_for_every_render`
+requires the committed report's verdict, its three arms and its per-round gaps.
+**Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,408` tests `OK`).

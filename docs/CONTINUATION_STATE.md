@@ -8288,4 +8288,39 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
 - **Gate.** The suite re-issued at the committed head that carries the batch reader, the hostile-input
   matrix, the measurement and this checkpoint; cited below in the form the plan contract reads.
 
-**Gate receipt:** `runs/exp127-suite-r3-job.json` (`passed`, exit `0`, `3,401` tests `OK` in `990.969` s test clock, `998.562` s job, peak job commit `935,485,440` B under the declared `1,536` MiB, `git_dirty: false` at `a26cd3f`) - the complete suite re-issued at the committed head that carries checkpoint nineteen, the batch reader, the hostile-input matrix and [read-tool-batch-r3.json](read-tool-batch-r3.json); `runs/exp127-suite-r1-job.json` and `runs/exp127-suite-r2-job.json` failed on checkpoint eighteen's still-current citation, whose recorded head predates the batch reader, and are retained; `runs/exp126-suite-r4-job.json` keeps its numbers as the history of checkpoint eighteen.
+**Gate receipt (history, superseded by checkpoint twenty):** `runs/exp127-suite-r3-job.json` (`passed`, exit `0`, `3,401` tests `OK` in `990.969` s test clock, `998.562` s job, peak job commit `935,485,440` B under the declared `1,536` MiB, `git_dirty: false` at `a26cd3f`) - the complete suite re-issued at the committed head that carries checkpoint nineteen, the batch reader, the hostile-input matrix and [read-tool-batch-r3.json](read-tool-batch-r3.json); `runs/exp127-suite-r1-job.json` and `runs/exp127-suite-r2-job.json` failed on checkpoint eighteen's still-current citation, whose recorded head predates the batch reader, and are retained; `runs/exp126-suite-r4-job.json` keeps its numbers as the history of checkpoint eighteen.
+
+**Checkpoint 2026-12-02 (twenty) - the generator's directory reads as its renders, and the command's per-image cost is measured rather than assumed.**
+
+- **Selection.** A directory that carries the generator's `manifest.jsonl` is read as exactly the renders that
+  manifest names. Every other image under it (four mask pages per sample and the montage) is listed in
+  `inputs.excluded` with reason `not-a-render` and counted in `summary.excluded` and
+  `summary.excluded_reasons`, and is never decoded; a render the manifest names but that is missing becomes a
+  record with exit `2`; a directory without a manifest is still read as every image it holds. The
+  single-image contract, the documented exit codes, the stable path order and the batch aggregation are
+  unchanged. `tests/test_read_batch.py::DirectorySelectionTests` (six tests) covers the selection, the
+  exclusion accounting, the no-manifest directory, a corrupt mask page, a missing declared render and the CLI.
+- **Measured.** `runs/read-tool-dir-r4-job.json` (`passed`, exit `0`, `525.570` s, peak job commit
+  `975,228,928` B under the declared `2,048` MiB, `git_dirty: false` at `4657252`, report
+  [read-tool-dir-r4.json](read-tool-dir-r4.json)): the generator's directory holds `126` `.png` files, `25`
+  renders and `101` auxiliary pages, and the document carries `25` records and `101` exclusions. Three arms read
+  the same renders three times each with alternating order - in process `1,609.318` ms median, a fresh process
+  `1,579.706`, the command `1,577.399`; per-round command-minus-in-process `-31.919`, `+45.187` and `-19.869` ms
+  (the sign changes), command-minus-fresh `-2.307` ms (`0.15%`), so the command carries no per-image overhead
+  (V-350). `25` separate invocations took `87.095` s (`3,500` ms median per child, `478,736,384` B max child
+  peak) against the command's `41.088` s median wall: `1,643.52` against `3,483.8` ms per image, `2.12x`. The
+  nine-row hostile matrix re-ran green under the new rule, the mixed directory again yielded `6` records and
+  exit `2`, and a generated directory with one corrupt mask page was read as `25` renders with `101` exclusions,
+  exit `0` and no traceback. V-348 records the selection defect this closes and V-349 the harness crash between
+  it and the cited run; `runs/read-tool-batch-r3.json`, `runs/read-tool-batch-cli-r1.json`,
+  `runs/read-tool-dir-r1-job.json` and `runs/read-tool-dir-r2.json` are retained and not cited.
+- **Not changed.** The requirement `0.000870657`, the decision rule, `exp111-indeterminate`,
+  `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`,
+  `exp118-residual-read`, `exp119-cannot-separate`, `exp104-carries`, `read103b-unadmitted`, every threshold and
+  frozen scope; no `GROUP_SPACE` or `BOARD_BLOCKS` change, no generator block, no refit, no render and no rule
+  chosen from this data. The owner's refusal of the real captures stands (`0/166` admissible), no accuracy is
+  claimed, and `2.12x` is a measurement of one local artifact on one machine, not a product budget.
+- **Next.** The only measured target that admits is unchanged: column `4`'s per-client form (EXP-119's
+  unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.
+
+**Gate receipt:** `runs/exp128-suite-r1-job.json` - the complete suite re-issued at the committed head that carries checkpoint twenty, the directory selection rule, its exclusions, the interleaved measurement and the re-run hostile matrix; `runs/exp127-suite-r3-job.json` keeps its numbers as the history of checkpoint nineteen.
