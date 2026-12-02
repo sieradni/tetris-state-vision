@@ -39,12 +39,14 @@ Every launch that may exceed 30 s or that produces a number quoted anywhere goes
 `read DIR` (or `read A.png B.png ...`) reads every input in one process with one checkpoint load and
 writes one document.
 
-- **Order.** Records are sorted by their resolved input path in POSIX form
-  (`"order": "records are sorted by their resolved input path in POSIX form"` in the document).
-  Creation order, directory enumeration order and the order the arguments were given in never decide it.
-- **Expansion.** A directory is walked recursively for `.png`, `.jpg` and `.jpeg`; every path is
-  deduplicated by its resolved form. An argument that does not exist becomes a record with exit `2`, not
-  an abort.
+- **Order.** Records are sorted by their resolved input path in POSIX form; the document states it under
+  `inputs.order`, and creation order, directory enumeration order and the order the arguments were given in
+  never decide it.
+- **Expansion.** A directory is walked recursively for every `.png`, `.jpg` and `.jpeg` under it; every path
+  is deduplicated by its resolved form. An argument that does not exist becomes a record with exit `2`, not
+  an abort. The generator's output holds each sample's mask pages and montage beside its render, and a
+  directory read returns them too, each as a record: point the command at the render paths when you want the
+  renders alone.
 - **One checkpoint load.** The artifact is loaded once and reused for every image; the per-image record's
   `runtime` covers the read, not the load.
 - **One record per input**, each with `input`, `exit`, `reason`, `detail`, and — when the image was read —
@@ -151,6 +153,15 @@ That is `5.491x` the wall time for the spawn arm, or `5,496.24` ms against `1,00
 arithmetic says where it goes: each spawn pays its interpreter start, its imports and its own checkpoint
 load, which the in-process arm pays once. The batch arm peaks higher in memory (`559` MB against a `470` MB
 child) because it holds one process for all `25` reads.
+
+The command itself was measured over the same `25` renders in one invocation, rendering paths given as
+arguments: `runs/read-tool-batch-cli-r2.json` (`25` records, every one `needs_review`, `46.2` s wall, `1,783.702` ms
+per image median, peak RSS `533,078,016` B) under the passed receipt `runs/read-tool-batch-cli-r2-job.json` at
+`fa666ea` (`232.028` s job, peak job commit `747,081,728` B, `git_dirty: false`). That wall time is larger than
+the `25.026` s the in-process arm measured, so the figures carry run-to-run variance on this shared host; the
+comparison against spawns is the same-hour pair above. Pointed at the generator's directory instead, the command
+read `126` pages (renders, masks and the montage) in `228.442` s: `runs/read-tool-batch-cli-r1.json`, retained,
+not cited.
 
 Two attempts are retained. `runs/read-tool-batch-r1.json` measured `126` images because the arm walked every
 `*.png` under the generator's output, which includes the mask pages (V-347); its figures (`124.929` s batch
