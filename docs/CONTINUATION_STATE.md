@@ -8197,12 +8197,13 @@ numbers as history.
   the checker bites. The re-issue is `runs/exp125-suite-r6-job.json`.
   `runs/exp125-suite-r4-job.json` was stopped while the tree was dirty (the re-issued report was untracked) and is
   not cited.
-- **Gate.** `runs/exp125-suite-r6-job.json` - the complete suite re-issued at the head that carries the V-342
-  control-gate repair and the re-issued wall report; its test count, clock and pressure are read from the
-  receipt below, with no `src/`/`scripts/` change after it.
+- **Gate.** `runs/exp125-suite-r6-job.json` (`passed`, exit `0`, `3,370` tests `OK` in `658.519` s test clock,
+  `664.334` s job, peak `939,421,696` B under the declared `1,536` MiB, `git_dirty: false` at `00da01b`) -
+  the complete suite re-issued at the committed head that carries the V-342 control-gate repair and the
+  re-issued wall report, with no `src/`/`scripts/` change after it.
   `runs/exp124-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
 
-**Gate receipt:** `runs/exp125-suite-r6-job.json` - the complete suite re-issued at the committed head that
+**Gate receipt:** `runs/exp125-suite-r6-job.json` at `00da01b` - the complete suite re-issued at the committed
 carries this checkpoint, the V-342 repair and the re-issued wall report; `runs/exp124-suite-r1-job.json`,
 `runs/exp123-suite-r1-job.json`, `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and
 `runs/exp120-suite-r1-job.json` keep their numbers as history.

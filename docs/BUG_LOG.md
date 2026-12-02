@@ -7215,4 +7215,7 @@ dirty tree (`runs/exp125-suite-r4-job.json`) is not cited.
 [SESSION_HANDOFF.md](SESSION_HANDOFF.md); [DIRECTION.md](DIRECTION.md) addendum sixty-nine; the checkpoint.
 **Guard:** `tests/test_exp116_admission_reach.py` - the gate refuses on a mismatched arm, before `curve = []`.
 **Named green run:** `runs/exp116-job-r3.json` (`passed`); report `docs/exp116-admission-reach-r2.json`.
+**Gate:** `runs/exp125-suite-r6-job.json` (`passed`, `3,370` tests `OK` in `658.519` s at `00da01b`); the
+first gate at the repaired head (`runs/exp125-suite-r5-job.json`) `failed` on this entry's own citation - it
+named `38b89a1` while the receipt recorded `e1c8f9c` - and is retained.
 
