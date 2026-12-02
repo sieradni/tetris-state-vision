@@ -7265,3 +7265,41 @@ stand unchanged.
 **Guard:** `tests/test_reader_appearance_028.py::CardTests::test_the_card_pins_the_live_catalogue` and
 `tests/test_reader_trial_022.py::CardTests::test_the_card_keeps_the_catalogue_it_was_run_under`.
 **Named green run:** `runs/exp126-suite-r4-job.json` (`passed`, `3,383` tests `OK`).
+
+### V-346 - a decompression bomb escaped the read tool as a traceback
+
+**Symptom:** an image whose header claims `20000x20000` pixels made `tetris-vision read` print a
+`PIL.Image.DecompressionBombError` traceback and exit `1`, a code the tool does not document, and in a batch it
+ended the whole run instead of one record.
+**Root cause:** the loader's ceiling test reads the size PIL reports, and for a bomb PIL refuses to report one: it
+raises before returning a size. That exception was not in the loader's caught set, so it escaped the input-error
+path and reached the interpreter.
+**Why it mattered:** a hostile file could stop a batch and surface a library traceback, which is exactly the
+outcome the tool promises never to produce, and a caller watching exit codes would read `1` as a crash.
+**Fix:** the loader maps `Image.DecompressionBombError` to the same `input ceiling` `InputError` the explicit
+`MAX_INPUT_PIXELS`/`MAX_INPUT_SIDE` test raises, so both an oversized header and a bomb become exit `2` (a
+reason-bearing record in a batch) with no traceback.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 5; the checkpoint.
+**Guard:** `tests/test_read_batch.py::HostileInputTests::test_oversized_dimensions_are_refused_before_decoding`
+covers both the `4000x4000` header and the `20000x20000` bomb.
+**Named green run:** `runs/exp127-suite-r3-job.json` (`passed`, `3,401` tests `OK`).
+
+### V-347 - the first batch measurement counted mask pages as images
+
+**Symptom:** `runs/read-tool-batch-r1.json` reported `126` images for a `25`-render batch (`124.929` s in one
+process against `649.515` s of spawns), a population more than five times the render set the task names.
+**Root cause:** the measurement arm walked every `*.png` under the generator's output, which holds each sample's
+mask pages and the output montage beside its render, so the arm measured pages the read tool is not meant to
+read as if they were renders.
+**Why it mattered:** the wall time, the per-image median and the spawn comparison would all have been quoted over
+a population nobody asked about; a mask page also carries no board, so its records say `unsupported` for reasons
+the render population does not have.
+**Fix:** the measurement takes its paths from the generator's `manifest.jsonl` (`render_paths`), the report
+records `images.renders` beside `images.generated`, and `runs/read-tool-batch-r1.json` (mis-scoped) and
+`runs/read-tool-batch-r2.json` (right renders, two rows measured only through the API) are retained and not
+cited; `runs/read-tool-batch-r3.json` is the cited report.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 8; the checkpoint.
+**Guard:** `tests/test_read_batch.py::ReportTests::test_the_committed_measurement_covers_the_renders_it_names`
+requires the committed report's `renders` to equal its `generated` count and its two arms to cover exactly those
+renders.
+**Named green run:** `runs/exp127-suite-r3-job.json` (`passed`, `3,401` tests `OK`).

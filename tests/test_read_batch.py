@@ -258,3 +258,31 @@ class HostileInputTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ReportTests(unittest.TestCase):
+    """The committed measurement must cover the renders it names, not every PNG nearby (V-347)."""
+
+    def test_the_committed_measurement_covers_the_renders_it_names(self):
+        report = json.loads((ROOT / "docs" / "read-tool-batch-r3.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["status"], "measured")
+        self.assertEqual(report["images"]["renders"], report["images"]["generated"])
+        self.assertGreaterEqual(report["images"]["renders"], 20)
+        self.assertEqual(report["batch"]["images"], report["images"]["renders"])
+        self.assertEqual(report["per_image_processes"]["images"], report["images"]["renders"])
+        self.assertEqual(report["batch"]["summary"]["images"], report["batch"]["images"])
+        self.assertEqual(report["batch"]["exit"], 0)
+        rows = {row["case"]: row for row in report["malformed_matrix"]["rows"]}
+        self.assertEqual(len(rows), 9)
+        for name, row in rows.items():
+            with self.subTest(case=name):
+                self.assertIn(row["api_exit"], (2, 3))
+                self.assertIn(row["api_reason"], ("input-error", "unsupported"))
+                self.assertFalse(row["cli_traceback"])
+        mixed = report["malformed_matrix"]["mixed_batch"]
+        self.assertEqual(mixed["good_records"], 1)
+        self.assertGreater(mixed["by_exit"]["2"], 0)
+        self.assertFalse(mixed["cli_traceback"])
