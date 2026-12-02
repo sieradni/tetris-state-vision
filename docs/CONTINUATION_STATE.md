@@ -8191,8 +8191,11 @@ numbers as history.
   `test_launch_budget`'s `3` GiB launch (`status: memory_pressure`, exit `125`, `reason: os_commit_reservation`) while
   the host held `36.6`-`37.0` GB of its `43.7` GB commit limit; r1 also killed `test_resources`' `3` GiB read-back.
   Neither receipt carries a test number and neither is cited as a gate; both are kept as evidence of the pressure.
-- **Gate.** `runs/exp125-suite-r3-job.json` - the complete suite re-issued at the committed head that carries this
-  checkpoint, the wall report, the V-341 entry and the entry-point updates, with no file change after it.
+  `runs/exp125-suite-r3-job.json` is the green re-issue at `51111aa`: `3,362` tests `OK`, `0` failures.
+- **Gate.** `runs/exp125-suite-r3-job.json` (`passed`, exit `0`, `3,362` tests `OK` in `359.157` s test clock,
+  `363.608` s job, peak `940,204,032` B under the declared `1,536` MiB, `git_dirty: false` at `51111aa`) - the complete
+  suite re-issued at the committed head that carries this checkpoint, the wall report, the V-341 entry and the
+  entry-point updates, with no file change after it.
   `runs/exp124-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
 
 **Gate receipt:** `runs/exp125-suite-r3-job.json` - the complete suite re-issued at the committed head that carries
