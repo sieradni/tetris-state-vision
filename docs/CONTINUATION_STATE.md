@@ -8105,8 +8105,9 @@ checkpoint; `runs/exp118-suite-r1-job.json` and `runs/exp117-suite-r1-job.json` 
   `runs/exp119-phantom-job-r0-shadowed-name.json`. V-338: the re-issue passed but named a separating measurement whose
   condition already held (`3` against `15`); corrected, re-issued, and both the earlier `passed` receipt and its report are
   retained as history.
-- **Gate.** `runs/exp120-suite-r1-job.json` - the suite re-issued at the head that carries EXP-119, its record and this
-  checkpoint.
+- **Gate.** `runs/exp120-suite-r1-job.json` (`passed`, exit `0`, `3,362` tests `OK` in `368.449` s, peak
+  `939,786,240` B under the declared `1,536` MiB, `git_dirty: false` at `b07e638`) - the suite re-issued at the head
+  that carries EXP-119, its record and this checkpoint.
 
 **Gate receipt:** `runs/exp120-suite-r1-job.json` - the suite re-issued at the head that carries EXP-119, its record and this
 checkpoint; `runs/exp119-suite-r1-job.json` and `runs/exp118-suite-r1-job.json` keep their numbers as history.
