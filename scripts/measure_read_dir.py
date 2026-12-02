@@ -88,14 +88,13 @@ def main(argv=None):
                                               "--checkpoint", str(args.checkpoint),
                                               "--out", str(report),
                                               "--threads", str(args.threads)], report)
-        rounds.append({"round": index+1, "order": list(order),
-                       "arms": [arms[name] for name in ("in-process", "fresh-process", "cli")]})
+        rounds.append({"round": index+1, "order": list(order), "arms": arms})
     inputs, excluded, rejected = collect_inputs([output])
     medians = {name: statistics.median([row["arms"][name]["median_image_ms"]
                                        for row in rounds])
                for name in ("in-process", "fresh-process", "cli")}
-    gaps = [row["arms"][2]["median_image_ms"] - row["arms"][0]["median_image_ms"]
-            for row in rounds]
+    gaps = [row["arms"]["cli"]["median_image_ms"]
+            - row["arms"]["in-process"]["median_image_ms"] for row in rounds]
     fresh_gap = abs(medians["fresh-process"] - medians["cli"])
     same_sign = all(gap > 0 for gap in gaps) or all(gap < 0 for gap in gaps)
     if fresh_gap <= AGREEMENT*medians["cli"]:
