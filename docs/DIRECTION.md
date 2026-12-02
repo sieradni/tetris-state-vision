@@ -2615,3 +2615,29 @@ remain unmeasured.
    addendum sixty-eight's item 3 are `P(verdict)` under `point -+ 1.96 x SE`, with `SE` read from the measured
    half-width at that size and calibrated on the two measured endpoints (`1,728` and `2,304` states). The report's
    `curve_calibration` carries the measured-exponent prediction error beside them, and no measured number moves.
+
+## Addendum seventy - the owner refused the real captures, so the release is the readable read (2026-12-02)
+
+**The answer.** Ask 2 was answered **no** on 2026-12-02 ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)
+section 2): the `166` captures stay `0/166` admissible, every review stays `draft`, and the refusal buys
+nothing - not adaptation, not reads in place, not a labelled benchmark. It closes rather than defers Step 3a,
+M3's real-image items 4-5, P4's real-capture half and every real-domain sentence in the record, so no
+real-capture result and no `95%` real-population number will be claimed, not even as a future object.
+
+**What this changes.** The release deliverable is the readable read: `tetris-vision read` takes one image
+and one checkpoint and writes one document with the state, every abstention, the solver conversion's reasons
+and its measured latency and peak memory ([READ_TOOL.md](READ_TOOL.md)). The captures stop being the named
+route to a product claim and become a refused input; the real-domain question is not parked, it is answered
+by the owner.
+
+**What this does not change.** The requirement `0.000870657`, the decision rule, `exp111-indeterminate`,
+`exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`,
+`exp118-residual-read`, `exp119-cannot-separate`, `exp104-carries`, `read103b-unadmitted`, every threshold
+and frozen scope; no `GROUP_SPACE` or `BOARD_BLOCKS` change, no generator block, no refit, no render and no
+rule chosen from this data. queue, hold and `all_three` are not measured. The tool's figures are one
+measurement on one machine - median `1,698.456` ms and peak RSS `442,048,512` B on one CPU thread - not a
+budget: product budgets remain the owner's and the accuracy gates are unmet.
+
+**Next.** The only measured target that admits is unchanged: column `4`'s per-client form, which is EXP-119's
+unresolved question - a refit and the owner's. Accuracy work is a card with its own admission, kill criteria
+and cost, not an extension of this pass.

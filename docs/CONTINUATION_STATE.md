@@ -8218,3 +8218,29 @@ re-issued at `runs/exp116-job-r3.json` (`passed`, `73.042` s, peak `283,283,456`
 `38b89a1`) with report [exp116-admission-reach-r2.json](exp116-admission-reach-r2.json) (`sha256 32c2e56f...`,
 identical to r1 apart from elapsed). Checkpoint twelve stands as history; no card was edited after its run.
 
+**Checkpoint 2026-12-02 (eighteen) - the owner refused the real captures, and the release is the readable read.**
+
+- **The answer.** Ask 2 was answered **no** on 2026-12-02 ([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md)
+  section 2): the `166` captures stay `0/166` admissible, every review stays `draft`, and the refusal grants
+  nothing. Step 3a, M3's real-image items 4-5, P4's real-capture half and every real-domain sentence in the
+  record are closed rather than deferred; no real-capture result and no `95%` real-population number will be
+  claimed.
+- **The release surface.** `tetris-vision read` (new) takes one image and one checkpoint and writes one
+  document with the state, every abstention, the solver conversion's reasons and its measured latency and peak
+  memory; exit codes are `0` needs review, `3` unsupported, `4` solver refused and `2` input error, and no
+  path returns an accepted state. `tests/test_read_tool.py` proves it; the loader now names an incomplete
+  artifact instead of raising a file-open error (V-343) and the peak counter reports a measured number on
+  Windows (V-344).
+- **Measured.** `runs/read-tool-measure-r3.json` (`passed`, exit `0`, `10.016` s job, peak job commit
+  `456,101,888` B under the declared `1,536` MiB, `git_dirty: false` at `fc9e93c`, launch
+  `launch-budget-bypassed` with a written reason) reads median `1,698.456` ms
+  (`2,789.924` / `1,438.039` / `1,698.456`), peak RSS `442,048,512` B and decision `needs_review` on a
+  `494x585` synthetic render with one CPU thread. [READ_TOOL.md](READ_TOOL.md) says what the number does not
+  buy; product budgets stay the owner's.
+- **Not changed.** The requirement `0.000870657`, the decision rule, `exp111-indeterminate`,
+  `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`,
+  `exp118-residual-read`, `exp119-cannot-separate`, `exp104-carries`, `read103b-unadmitted`, every threshold
+  and frozen scope; no `GROUP_SPACE` or `BOARD_BLOCKS` change, no generator block, no refit, no render and no
+  rule chosen from this data. queue, hold and `all_three` are not measured.
+- **Next.** The only measured target that admits is unchanged: column `4`'s per-client form (EXP-119's
+  unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.

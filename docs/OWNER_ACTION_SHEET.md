@@ -6,7 +6,7 @@ is the owner's, what a yes buys and does not buy, and what stays blocked. **It r
 gives and recommends none of the options** - no answer is invented, and every figure is quoted from a document
 named beside it rather than computed on this page.
 
-**Recorded answers.** **1** and **3** were approved on 2026-11-29; **2** has no answer. Ask 1 is closed rather
+**Recorded answers.** **1** and **3** were approved on 2026-11-29; **2** was answered **no** on 2026-12-02. Ask 1 is closed rather
 than pending: the owner confirmed the authorization was already given, that resources do not restrict run
 length or size, and that the size is a card parameter - recorded as the standing grant in `AGENTS.md`. The
 frame approval admits a card against the stage frame and buys no product claim: the abstention instrument is
@@ -19,7 +19,7 @@ covering the commits between that run and this text.
 | # | Question | Stated in full | Recorded answer | Still blocked |
 |---|---|---|---|---|
 | **1** | Which control, and at which size, may the next enlargement use? | [RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md) | approved 2026-11-29; size is a **card parameter** | nothing - the enlargement proceeds under a card |
-| **2** | May the `166` captures support unsupervised adaptation only, after your review, and how may their pixels be reached? | [EXP076_BLOCKED.md](EXP076_BLOCKED.md) section 7 | **no answer** | Step 3a, M3 real-image items 4-5, P4's real-capture half |
+| **2** | May the `166` captures support unsupervised adaptation only, after your review, and how may their pixels be reached? | [EXP076_BLOCKED.md](EXP076_BLOCKED.md) section 7 | **no**, 2026-12-02 | nothing is blocked: the real-capture path is **closed** (Step 3a, M3 real-image items 4-5, P4's real-capture half) |
 | **3** | May a deterministic geometry stage ship as a product inference component, under the measured `1.695097` cells? | [FRAME_ADMISSIBILITY.md](FRAME_ADMISSIBILITY.md) section 7 | approved 2026-11-29: **yes** | a product number (coverage re-measurement); the coverage product |
 
 Nothing else in the record is waiting on the owner. Section 4 lists the items that are settled, dormant or
@@ -165,10 +165,11 @@ needs it.
   the review, not through a run.
 - No training labels, under any answer that keeps rule 1.
 
-### What remains blocked
+### What the no closes
 
 Step 3a, M3's items 4-5, P4's release measurement over real captures, and every real-domain sentence in the
-record.
+record. They are closed by the owner's answer, not deferred: no card, no review and no run re-opens them, and
+the tool ships against readable populations with abstentions counted ([READ_TOOL.md](READ_TOOL.md)).
 
 ### Answer
 
@@ -177,8 +178,12 @@ captures:  copy in / read in place / no
 grant:     adaptation-only
 ```
 
-**Recorded 2026-11-29: no answer.** The captures stay `0/166` admissible, every review stays `draft`, and this
-page does not treat the silence as a grant.
+**Recorded 2026-12-02: no.** The captures stay `0/166` admissible, every review stays `draft`, and the
+refusal buys nothing: it is not a grant of adaptation, of reads in place or of a labelled benchmark. What it
+closes is the path itself: Step 3a, M3's real-image items 4-5, P4's real-capture half and every
+real-domain sentence in the record are closed rather than deferred, so no real-capture result and no `95%`
+real-population number will be claimed, not even as a future object. The release deliverable is the
+readable read ([READ_TOOL.md](READ_TOOL.md)), and the owner's physical custody of the frames is unchanged.
 
 ## 3. The product frame
 
@@ -265,4 +270,4 @@ re-asked here.
   `tests.test_workflow_contract` and `tests.test_evidence_contract`; their result is recorded in the commit that
   adds this page, not in the page.
 - This page describes asks and records only the answers the owner has given. It changes no threshold, price,
-  receipt or card, and it records no answer to ask 2.
+  receipt or card, and it records the owner's answer to ask 2.

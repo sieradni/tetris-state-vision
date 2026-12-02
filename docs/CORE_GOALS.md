@@ -27,6 +27,11 @@ green integrity/resource tests are foundations, not proof of model accuracy.
 | 7. Usable, bounded runtime | Verify exported-artifact prediction parity and measure CPU latency and peak memory on named hardware. Declare deployment latency/memory budgets before judging them; product budgets remain to be agreed. Retain review/unsupported decisions until quality is validated. Add thin solver/bot adapters without a parser dependency. |
 | 8. Reproducible delivery | Pin source/configuration/weights/data identity, retain honest complete/partial statuses and raw receipts, verify recovery and resource limits, and keep tests/docs current. A contributor must be able to reproduce each claimed result from its named artifacts. |
 
+**2026-12-02:** the owner answered the `166` captures **no**, so the real-capture half of goal 6 is
+closed rather than deferred: Step 3a, M3's real-image items 4-5 and P4's real-capture measurement are
+closed, and no real-domain or `95%` real-population number will be claimed. The release surface is the
+readable read with abstentions counted ([READ_TOOL.md](READ_TOOL.md)).
+
 The current State 1.1 and one-board prototype have narrower capacity than the
 end goal. Do not quietly reduce the goal to the prototype's existing coverage.
 The supplied research brief is design evidence; it is not an instruction to

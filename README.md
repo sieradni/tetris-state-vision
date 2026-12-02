@@ -14,7 +14,9 @@ canonicalization, dense 10x20 cell queries, a learned re-renderer) trained on a 
 multi-client synthetic corpus. Hand-designed read-outs are teachers and instruments only, never
 the shipped reader. The direction ranking, numeric kill criteria and the honest real-domain
 verdict are in [docs/DIRECTION_REVIEW.md](docs/DIRECTION_REVIEW.md); the 95% real-population
-gate is unmeasurable without labels and is not claimed. [docs/PLAN.md](docs/PLAN.md) states which step
+gate is unmeasurable without labels and is not claimed. **2026-12-02:** the owner answered the `166`
+captures **no**, so the real-capture path is closed rather than deferred and the release surface is the
+readable read, `tetris-vision read` ([docs/READ_TOOL.md](docs/READ_TOOL.md)). [docs/PLAN.md](docs/PLAN.md) states which step
 is being worked and the measured reading that decides it. Read [docs/DIRECTION.md](docs/DIRECTION.md), then
 [docs/MODEL_DESIGN.md](docs/MODEL_DESIGN.md) and
 [docs/SYNTHETIC_CORPUS.md](docs/SYNTHETIC_CORPUS.md). The milestone history below is evidence,
@@ -49,7 +51,10 @@ Generated images, alpha masks, supported state and separate latent scene records
 live beside a checksum manifest and completion sentinel. `validate state.json`
 checks the contract. `evaluate --manifest manifest.jsonl --predictions answers.jsonl`
 scores predictions of the form `{"sample_id":"...","state":{...}}`; missing
-answers fail on readable images. Invoke those through the same bounded launcher.
+answers fail on readable images. Invoke those through the same bounded launcher. `read IMAGE --checkpoint DIR`
+writes one document for one image, with the state, every abstention and its
+measured latency; no document is ever an accepted state
+([docs/READ_TOOL.md](docs/READ_TOOL.md)).
 
 The CLI defaults to the diverse profile (variable source geometry and queue flow).
 `--profile foundation` retains the original five-family pilot configuration.
