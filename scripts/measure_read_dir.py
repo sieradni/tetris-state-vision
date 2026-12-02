@@ -10,12 +10,16 @@ quoted in docs/READ_TOOL.md. No budget is judged here.
 import argparse
 import json
 from pathlib import Path
+import shutil
 import statistics
 import subprocess
 import sys
 import tempfile
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from measure_read_batch import matrix  # the hostile-input matrix, re-run under this rule
 from tetris_vision.dataset import generate
 from tetris_vision.tool import batch_document, batch_exit, collect_inputs, peak_rss_bytes
 
@@ -89,8 +93,9 @@ def main(argv=None):
                                               "--out", str(report),
                                               "--threads", str(args.threads)], report)
         rounds.append({"round": index+1, "order": list(order), "arms": arms})
+    renders = sorted(path.resolve() for path in output.rglob("image.png"))
     spawns = []
-    for index, image in enumerate(sorted(path for path in output.rglob("image.png"))):
+    for index, image in enumerate(renders):
         report = scratch/f"spawn-{index}.json"
         report.unlink(missing_ok=True)
         started = time.perf_counter()
@@ -117,6 +122,27 @@ def main(argv=None):
                                                  if spawn_peaks else None),
                  "exit_codes": sorted({row["exit"] for row in spawns}),
                  "tracebacks": sum(1 for row in spawns if row["traceback"])}
+    corrupt = scratch/"corrupt-auxiliary"
+    shutil.copytree(output, corrupt)
+    next(corrupt.rglob("mask-*.png")).write_bytes(b"not a mask")
+    corrupt_report = scratch/"corrupt-auxiliary.json"
+    corrupt_document = {}
+    started = time.perf_counter()
+    corrupt_result = subprocess.run([sys.executable, "-X", "utf8", "-m", "tetris_vision", "read",
+                                    str(corrupt), "--checkpoint", str(args.checkpoint),
+                                    "--out", str(corrupt_report), "--threads", str(args.threads)],
+                                   capture_output=True, text=True)
+    corrupt_wall = time.perf_counter()-started
+    if corrupt_report.is_file():
+        corrupt_document = json.loads(corrupt_report.read_text(encoding="utf-8"))
+    corrupt_case = {"case": "corrupt-auxiliary-page-in-a-generated-directory",
+                    "records": len(corrupt_document.get("records", [])),
+                    "excluded": corrupt_document.get("summary", {}).get("excluded"),
+                    "by_exit": corrupt_document.get("summary", {}).get("by_exit"),
+                    "wall_seconds": round(corrupt_wall, 3),
+                    "cli_exit": corrupt_result.returncode,
+                    "traceback": "Traceback" in corrupt_result.stderr,
+                    "document": corrupt_report.is_file()}
     inputs, excluded, rejected = collect_inputs([output])
     medians = {name: statistics.median([row["arms"][name]["median_image_ms"]
                                        for row in rounds])
@@ -148,6 +174,8 @@ def main(argv=None):
                                                               for entry in excluded}}),
                          "rejected": len(rejected)},
               "rounds": rounds,
+              "malformed_matrix": matrix(scratch, args.checkpoint, str(renders[0]), args.threads),
+              "corrupt_auxiliary": corrupt_case,
               "per_image_processes": spawn_arm,
               "medians": medians,
               "comparison": {"cli_median_ms": medians["cli"],
