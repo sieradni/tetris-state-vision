@@ -7191,3 +7191,28 @@ now names the state count beside the figure, DIRECTION addendum sixty-nine state
 **Guard:** none enforced - a naming rule: an admission improvement is stated with its state count (`18.1810%` at
 `2,304`, `19.8084%` at `1,728`), never as "at the declared corpus" alone.
 **Named green run:** `runs/exp125-job.json` (`passed`).
+### V-342 - the control verdict was reported instead of refusing, and the split stayed mis-named in three live places
+
+**Symptom:** the plan's control-first clause says the instrument may report no curve number unless both measured
+endpoints reproduce the record, but it printed the whole curve beside a `control FAILED` line and only labelled the
+report `exp116-control-failed`. Separately, three live documents still attached the `19.8%` improvement to "the
+declared corpus" after V-341 split the arms, and the probability columns carried no model label outside the report.
+**Root cause:** the gate had been written as a verdict branch rather than a refusal, and V-341 repaired README,
+DIRECTION and the report but left EXP-116's own narrative, PLAN and the handoff untouched.
+**Why it mattered:** a curve printed beside a failed control is exactly the evidence a reader would take as
+admission-relevant, and a model probability quoted as a measurement prices a decision it does not make.
+**Fix:** `scripts/exp116_admission_reach.py` now raises `ControlRefused` (exit `1`, the failing arm named, no
+curve, identity or audit number) before any curve number is computed, and
+`tests/test_exp116_admission_reach.py` proves the refusal, its arm naming and the call order. The narrative,
+PLAN, the handoff and addendum sixty-nine now name both arms (`19.8084%` at development's `1,728`,
+`18.1810%` at the declared `2,304`, `8.6948%` at any corpus) and label the probability columns **modelled**;
+checkpoint seventeen carries the correction, and checkpoint twelve and addendum sixty-eight stand as history.
+The figures are re-issued at `runs/exp116-job-r3.json` (`passed`, `73.042` s, `git_dirty: false` at `38b89a1`,
+report `docs/exp116-admission-reach-r2.json`, identical to r1 apart from elapsed); the launch refused by a
+quoting defect (`runs/exp116-job-r2.json`) is retained with no measurement, and the gate attempt stopped on a
+dirty tree (`runs/exp125-suite-r4-job.json`) is not cited.
+**Where it is stated:** this entry; [EXP116_ADMISSION_REACH.md](EXP116_ADMISSION_REACH.md); [PLAN.md](PLAN.md);
+[SESSION_HANDOFF.md](SESSION_HANDOFF.md); [DIRECTION.md](DIRECTION.md) addendum sixty-nine; the checkpoint.
+**Guard:** `tests/test_exp116_admission_reach.py` - the gate refuses on a mismatched arm, before `curve = []`.
+**Named green run:** `runs/exp116-job-r3.json` (`passed`); report `docs/exp116-admission-reach-r2.json`.
+

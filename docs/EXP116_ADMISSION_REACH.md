@@ -13,6 +13,17 @@ Instrument: `scripts/exp116_admission_reach.py`, committed `915ae7f`. Receipt: `
 `915ae7f`). Report: [exp116-admission-reach-r1.json](exp116-admission-reach-r1.json)
 (`sha256 4ed30192…`). No render, no refit, no decode change.
 
+**Re-issued at the repaired instrument (V-341 extended, V-342).** The instrument now refuses to report when
+either control arm misses: it exits `1` naming the failing arm and writes no curve, identity or audit number, so
+the card's third verdict (`exp116-control-failed`) is that refusal - a failed receipt, not a report. The figures
+above are re-issued at `runs/exp116-job-r3.json` (`passed`, exit `0`, `73.042` s, peak `283,283,456` B under the
+declared `1,536` MiB, `git_dirty: false` at `38b89a1`) with report
+[exp116-admission-reach-r2.json](exp116-admission-reach-r2.json) (`sha256 32c2e56f...`, identical to r1 apart
+from its elapsed field), so every number above stands. The first re-issue attempt was stopped with the tree
+dirty (`runs/exp125-suite-r4-job.json`, not cited), and the repaired instrument's first launch was refused by a
+quoting defect of mine (`runs/exp116-job-r2.json`, retained, no measurement). The `19.8%` arm is named with its
+population here: `19.8084%` at development's `1,728` states, `18.1810%` at the declared `2,304`.
+
 ## Control first: both measured endpoints, to the digit
 
 | | recorded | reproduced |
@@ -32,8 +43,9 @@ not an analogue of it.
 `0.000764682` at `1,728`, `0.000780200` at `2,304`, `0.000792580` at `3,264` and `0.000816370` at `6,737` -
 every one of them below the measured point, and the gap does not close as `n` grows: it converges to
 `requirement - 0`, i.e. to `0.000870657`, which is still `0.000083` under the point. In improvement terms,
-admission needs the read **`19.8%` better at the declared corpus** and still **`8.7%` better at infinite
-corpus**. That is a read property, and no corpus size changes it.
+admission needs the read **`19.8084%` better at development's `1,728` states** (`18.1810%` at the declared
+`2,304`) and still **`8.6948%` better at infinite corpus**. That is a read property, and no corpus size
+changes it.
 
 **2. The added states would have to be a better read than the read.** For a corpus of `n` to reach the
 requirement point, its *added* states must read what the record's own read does not:
@@ -119,8 +131,10 @@ resampling instrument); nothing here relabels a bypass as priced.
 
 ## Read this next
 
-The only admission route left is a read that is `>= 19.8%` better at the declared corpus (`>= 8.7%` better at any
-corpus). The record's read-side levers - frame families, candidate selection, covariate selection, invariance,
+The only admission route left is a read that is `>= 19.8084%` better at development's `1,728` states
+(`>= 18.1810%`
+at the declared `2,304`, `>= 8.6948%` at any corpus). The record's read-side levers - frame families,
+candidate selection, covariate selection, invariance,
 the exact decoder, the `1,024`-group fit - are each measured and closed. The `2,048`-group tier is not an
 unmeasured lever: the same tier was scored at the same granted lattice by EXP-104, and it reads `396` of `444` at
 `0.001025` - `1.2300x` the `1,024` tier's `0.000833` there, `1.1773x` the requirement and worse than the `512`

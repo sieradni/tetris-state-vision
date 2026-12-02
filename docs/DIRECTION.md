@@ -2610,3 +2610,8 @@ sub-`0.1`-cell frame, which has no admitted mechanism.
 `exp118-residual-read`, `exp119-cannot-separate`, `exp104-carries` and `read103b-unadmitted` stand. It is not a product
 claim, not a wall on reading in general, and not a licence to re-read these weights. `queue`, `hold` and `all_three`
 remain unmeasured.
+
+6. **The probability columns are modelled, not measured.** Both `P(miss)` and `P(admitted)` here and in
+   addendum sixty-eight's item 3 are `P(verdict)` under `point -+ 1.96 x SE`, with `SE` read from the measured
+   half-width at that size and calibrated on the two measured endpoints (`1,728` and `2,304` states). The report's
+   `curve_calibration` carries the measured-exponent prediction error beside them, and no measured number moves.

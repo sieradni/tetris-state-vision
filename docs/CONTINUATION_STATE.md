@@ -8191,14 +8191,27 @@ numbers as history.
   `test_launch_budget`'s `3` GiB launch (`status: memory_pressure`, exit `125`, `reason: os_commit_reservation`) while
   the host held `36.6`-`37.0` GB of its `43.7` GB commit limit; r1 also killed `test_resources`' `3` GiB read-back.
   Neither receipt carries a test number and neither is cited as a gate; both are kept as evidence of the pressure.
-  `runs/exp125-suite-r3-job.json` is the green re-issue at `51111aa`: `3,362` tests `OK`, `0` failures.
-- **Gate.** `runs/exp125-suite-r3-job.json` (`passed`, exit `0`, `3,362` tests `OK` in `359.157` s test clock,
-  `363.608` s job, peak `940,204,032` B under the declared `1,536` MiB, `git_dirty: false` at `51111aa`) - the complete
-  suite re-issued at the committed head that carries this checkpoint, the wall report, the V-341 entry and the
-  entry-point updates, with no file change after it.
+  `runs/exp125-suite-r3-job.json` is the green re-issue at `51111aa` (history, superseded by the control-gate
+  repair): `3,362` tests `OK`, `0` failures. The re-issue at `38b89a1` is `runs/exp125-suite-r5-job.json`.
+  `runs/exp125-suite-r4-job.json` was stopped while the tree was dirty (the re-issued report was untracked) and is
+  not cited.
+- **Gate.** `runs/exp125-suite-r5-job.json` at `38b89a1` - the complete suite re-issued at the head that carries
+  the V-342 control-gate repair and the re-issued wall report; its test count, clock and pressure are read from the
+  receipt below, with no `src/`/`scripts/` change after it.
   `runs/exp124-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
 
-**Gate receipt:** `runs/exp125-suite-r3-job.json` - the complete suite re-issued at the committed head that carries
-this checkpoint, the wall report, the V-341 entry and the entry-point updates; `runs/exp124-suite-r1-job.json`,
+**Gate receipt:** `runs/exp125-suite-r5-job.json` at `38b89a1` - the complete suite re-issued at the committed
+head that carries this checkpoint, the V-342 repair and the re-issued wall report; `runs/exp124-suite-r1-job.json`,
 `runs/exp123-suite-r1-job.json`, `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and
 `runs/exp120-suite-r1-job.json` keep their numbers as history.
+
+**Correction (V-341 extended, V-342) - the split, the labels and the control gate.** Checkpoint twelve's sentence
+marks the `19.8%` arm "the declared corpus" and leaves its probability columns unlabelled. Both arms are
+`19.8084%` at development's `1,728` states and `18.1810%` at the declared `2,304` (`8.6948%` at any corpus); the
+probability columns are **modelled** (`point -+ 1.96 x SE`, `SE` from the measured half-width, calibrated on the two
+measured endpoints); and the instrument now **refuses** with exit `1` when the control misses, writing no curve,
+identity or audit number - the card's third verdict is that refusal, retained as a failed receipt. The figures are
+re-issued at `runs/exp116-job-r3.json` (`passed`, `73.042` s, peak `283,283,456` B, `git_dirty: false` at
+`38b89a1`) with report [exp116-admission-reach-r2.json](exp116-admission-reach-r2.json) (`sha256 32c2e56f...`,
+identical to r1 apart from elapsed). Checkpoint twelve stands as history; no card was edited after its run.
+
