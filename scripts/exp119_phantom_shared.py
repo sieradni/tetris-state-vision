@@ -316,23 +316,24 @@ def main():
 
     needed = None
     if verdict == "exp119-cannot-separate":
-        weakest = min(CARRIERS, key=lambda name: shares[name]["phantom_at_column"])
-        share = shares[weakest]
-        if share["point"] is not None and share["point"] > 1.0:
-            scaling = (share["half_width"] / (share["point"] - 1.0)) ** 2
-            needed = {"client": weakest,
-                      "phantom_at_column_now": share["phantom_at_column"],
-                      "phantom_at_column_needed": int(math.ceil(share["phantom_at_column"]
-                                                                * scaling)),
-                      "rule": "a labelled 1/sqrt(n) model calibrated on this client's measured "
-                              "half-width: the count at which its own uplift would be resolved "
-                              "above 1, never a measurement"}
-        else:
-            needed = {"client": weakest, "phantom_at_column_now": share["phantom_at_column"],
-                      "phantom_at_column_needed": None,
-                      "rule": "the measured uplift is at or below 1, so more of the same cells "
-                              "cannot place it above 1; the separating measurement is a different "
-                              "one"}
+        # The binding condition is the ratio fitting inside the band, and its width is carried by
+        # the client whose uplift is least precisely measured. A labelled 1/sqrt(n) model,
+        # calibrated on this pass's own measured interval, is never a measurement.
+        dominant = max(CARRIERS, key=lambda name: shares[name]["half_width"]
+                       / shares[name]["point"])
+        share = shares[dominant]
+        gap = min(ratio["point"] - BAND[0], BAND[1] - ratio["point"])
+        scaling = (ratio["half_width"] / gap) ** 2
+        needed = {"client": dominant,
+                  "phantom_at_column_now": share["phantom_at_column"],
+                  "phantom_at_column_needed": int(math.ceil(share["phantom_at_column"] * scaling)),
+                  "corpus_multiple": scaling, "band_gap": gap,
+                  "ratio_half_width": ratio["half_width"],
+                  "rule": "a labelled 1/sqrt(n) model calibrated on this pass's measured ratio "
+                          "interval: the band needs the ratio's half-width to fall to the gap to "
+                          "the nearer edge, and the count that client's phantom cells would then "
+                          "have to reach if its counts carry the ratio's width - never a "
+                          "measurement"}
 
     decision = {
         "verdict": verdict, "band": [BAND[0], BAND[1]],
