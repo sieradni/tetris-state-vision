@@ -91,6 +91,33 @@ def probability(entry):
             "unresolved": max(0.0, 1.0 - miss - admitted)}
 
 
+class ControlRefused(SystemExit):
+    """The control did not reproduce the record, so the instrument reports no curve number."""
+
+
+def control_refusals(control):
+    """Name every control arm that missed the record, so a refusal says which one broke."""
+    failing = []
+    if not control["exp112"]["passes"]:
+        failing.append("exp112 (point and interval at 1,728 states)")
+    if not control["exp115"]["passes"]:
+        failing.append("exp115 (interval at 2,304 states)")
+    if not control["scaling"]["passes"]:
+        failing.append("scaling exponent")
+    if not control["scaling"]["n_star_passes"]:
+        failing.append("scaling n*")
+    return failing
+
+
+def refuse_a_control_that_misses(control):
+    """Refuse to report: the plan says no number exists before the control reproduces the record."""
+    failing = control_refusals(control)
+    if failing:
+        raise ControlRefused("refusing to report: the control does not reproduce the record ("
+                             + ", ".join(failing)
+                             + "); no curve, identity or audit bound is written")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True)
@@ -152,12 +179,15 @@ def main():
                           "passes": ceiling_pass.close(exponent, EXP115["exponent"]),
                           "n_star": n_star, "recorded_n_star": EXP115["n_star"],
                           "n_star_passes": ceiling_pass.close(n_star, EXP115["n_star"])}
-    control_ok = (control["exp112"]["passes"] and control["exp115"]["passes"]
-                  and control["scaling"]["passes"] and control["scaling"]["n_star_passes"])
+    control_ok = not control_refusals(control)
     say(f"control {'ok' if control_ok else 'FAILED'}: {current['point']:.9f} "
         f"[{current['lower']:.9f}, {current['upper']:.9f}]; at {EXP115['draws']} "
         f"[{at_ceiling['lower']:.9f}, {at_ceiling['upper']:.9f}]; exponent {exponent:.4f}; "
         f"n* {n_star:.3f}")
+    # The plan's control-first clause is a gate, not a label: no curve, identity or audit number is
+    # written until both measured endpoints reproduce. The card's third verdict (`control-failed`) is
+    # this refusal - a failed receipt at this head, with no report to misread.
+    refuse_a_control_that_misses(control)
 
     # ---- phase 2: the inequality, on the measured numbers --------------------------------------
     blocks = {split: list(block) for split, block in BOARD_BLOCKS.items()}
@@ -242,8 +272,6 @@ def main():
     }
 
     verdict = "exp116-corpus-cannot-admit" if not admits else "exp116-admission-reachable"
-    if not control_ok:
-        verdict = "exp116-control-failed"
 
     report = {
         "instrument": "exp116-admission-reach",
