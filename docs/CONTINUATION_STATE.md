@@ -8192,16 +8192,18 @@ numbers as history.
   the host held `36.6`-`37.0` GB of its `43.7` GB commit limit; r1 also killed `test_resources`' `3` GiB read-back.
   Neither receipt carries a test number and neither is cited as a gate; both are kept as evidence of the pressure.
   `runs/exp125-suite-r3-job.json` is the green re-issue at `51111aa` (history, superseded by the control-gate
-  repair): `3,362` tests `OK`, `0` failures. The re-issue at `38b89a1` is `runs/exp125-suite-r5-job.json`.
+  repair): `3,362` tests `OK`, `0` failures. `runs/exp125-suite-r5-job.json` (at `38b89a1`) `failed` on this
+  entry's own citation - the gate ran at `e1c8f9c` and the citation said `38b89a1` - retained as evidence that
+  the checker bites. The re-issue is `runs/exp125-suite-r6-job.json`.
   `runs/exp125-suite-r4-job.json` was stopped while the tree was dirty (the re-issued report was untracked) and is
   not cited.
-- **Gate.** `runs/exp125-suite-r5-job.json` at `38b89a1` - the complete suite re-issued at the head that carries
-  the V-342 control-gate repair and the re-issued wall report; its test count, clock and pressure are read from the
+- **Gate.** `runs/exp125-suite-r6-job.json` - the complete suite re-issued at the head that carries the V-342
+  control-gate repair and the re-issued wall report; its test count, clock and pressure are read from the
   receipt below, with no `src/`/`scripts/` change after it.
   `runs/exp124-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
 
-**Gate receipt:** `runs/exp125-suite-r5-job.json` at `38b89a1` - the complete suite re-issued at the committed
-head that carries this checkpoint, the V-342 repair and the re-issued wall report; `runs/exp124-suite-r1-job.json`,
+**Gate receipt:** `runs/exp125-suite-r6-job.json` - the complete suite re-issued at the committed head that
+carries this checkpoint, the V-342 repair and the re-issued wall report; `runs/exp124-suite-r1-job.json`,
 `runs/exp123-suite-r1-job.json`, `runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and
 `runs/exp120-suite-r1-job.json` keep their numbers as history.
 
