@@ -7139,3 +7139,32 @@ valid UTF-8 is dropped; `tests.test_evidence_contract` re-ran `22` tests `OK` in
 locale's and can lose an entire output inside a thread no assertion sees. `21` other test modules call
 `subprocess.run(..., text=True)`; none has produced this yet, and this pass does not change them.
 **Named green run:** `runs/exp123-suite-r1-job.json` (`passed`).
+
+### V-340 - the record named a measured fit tier as "the one priced lever left"
+
+**Found:** 2026-12-02, by the EXP-120 recheck of EXP-116's lever line against EXP-104's committed report.
+**Symptom:** [EXP116_ADMISSION_REACH.md](EXP116_ADMISSION_REACH.md) and DIRECTION addendum sixty-four said "the
+one priced lever left (`2,048` groups, `3,066` s)", listing only the `1,024`-group fit among the
+measured-and-closed read-side levers - although EXP-104 had scored that same tier at the same `444`-board granted
+lattice and read it *worse*: `396` of `444` at `0.001025` against the `1,024` tier's `404` of `444` at `0.000833`
+(`1.2300x`) and against the `512` tier's `398` at `0.000968`, `1.1773x` the requirement.
+**Root cause:** the lever list was written against the requirement's census population (`1,728` states, `3,812`
+boards), where the `2,048` tier is genuinely unscored. That is true, but the line did not carry the tier's
+*granted-lattice* read - the same lattice and decoder every other lever was measured on - so a measured-and-worse
+tier read as a live lever, and the `3,066` s price looked like it bought a new size rather than the census number of
+an existing one.
+**Why it mattered:** the lever line is what prices the next fit. It made the fit-size axis look live when the
+measured curve peaks at `1,024` and the largest tier is worse than both smaller ones, so the honest deliverable -
+the measured wall - read as if one purchase remained.
+**Fix:** `scripts/exp120_lever_recheck.py` reads `docs/exp103b-enlarged-fit-r1.json`,
+`docs/exp111-admission-r1.json` and `docs/exp104-enlarged-fit.json`, asserts each tier's board count and per-cell
+error, and refuses unless the largest tier is above the `1,024` tier and above the requirement while EXP-116's own
+admission point sits below the census read. Its report (`docs/exp120-lever-recheck.json`, `sha256 b4b3c297...`,
+verdict `exp120-enlargement-worse`) states what the record must say: the census read alone is unmeasured, the
+granted-lattice read is measured and worse, and the measured curve is not monotone toward admission. The record's
+"Read this next" and DIRECTION addendum sixty-eight carry the correction; no verdict moved.
+**Where it is stated:** this entry; [EXP116_ADMISSION_REACH.md](EXP116_ADMISSION_REACH.md) section "Read this next"
+and its Correction paragraph; [DIRECTION.md](DIRECTION.md) addendum sixty-eight; the checkpoint.
+**Guard:** none enforced - a reporting rule: a claim about "a lever left" must name the population at which the
+tier is unmeasured, and the population at which it is measured, in the same sentence.
+**Named green run:** `runs/exp120-recheck-job.json` (`passed`).

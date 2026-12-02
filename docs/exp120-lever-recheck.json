@@ -1,0 +1,85 @@
+{
+  "instrument": "exp120-lever-recheck",
+  "card": null,
+  "question": "did the EXP-116 record name a fit-size tier that is still a lever, or one that has already been measured as worse?",
+  "replaces": "nothing: no measurement is run by this pass",
+  "revises": "nothing: exp116-corpus-cannot-admit, exp104-carries, exp111-indeterminate, read103b-unadmitted and exp112-unresolved stand as written",
+  "requirement": 0.000870657,
+  "declared": {
+    "sources": {
+      "512": "docs/exp103b-enlarged-fit-r1.json",
+      "1,024": "docs/exp111-admission-r1.json",
+      "2,048": "docs/exp104-enlarged-fit.json",
+      "census": "docs/exp112-variance-r1.json",
+      "admission": "docs/exp116-admission-reach-r1.json"
+    },
+    "populations": "the granted lattice, 444 reachable boards, one decoder (EXP-082's committed exact support decode); the census read is the 1,728-state, 3,812-board population of EXP-112",
+    "what_is_read": "three committed per-cell errors and their board counts - no fit, no decode, no render, no bootstrap",
+    "declared_ceiling": 300
+  },
+  "tiers": [
+    {
+      "groups": 512,
+      "exact": 398,
+      "boards": 444,
+      "error": 0.000968,
+      "source": "docs/exp103b-enlarged-fit-r1.json",
+      "card": "EXP-103b"
+    },
+    {
+      "groups": 1024,
+      "exact": 404,
+      "boards": 444,
+      "error": 0.0008333333333333334,
+      "source": "docs/exp111-admission-r1.json",
+      "card": "EXP-111"
+    },
+    {
+      "groups": 2048,
+      "exact": 396,
+      "boards": 444,
+      "error": 0.001025,
+      "source": "docs/exp104-enlarged-fit.json",
+      "card": "EXP-104"
+    }
+  ],
+  "identity": {
+    "largest_over_1,024": 1.23,
+    "largest_over_512": 1.0588842975206612,
+    "largest_over_requirement": 1.1772718762957168,
+    "512_over_requirement": 1.111804074394394,
+    "1,024_over_requirement": 0.9571316067444853,
+    "census_over_granted_at_1,024": 1.1442812172088141,
+    "admission_point_at_declared_corpus": 0.000780199928349373,
+    "admission_point_over_census_read": 0.8181904062910069,
+    "reversal_the_largest_tier_would_need": 1.503317553643527,
+    "reversal_note": "labelled projection, never a measurement: it applies the 2,048 tier's measured granted-lattice ratio to the 1,024 tier's census read, and no census read of the 2,048 tier exists"
+  },
+  "checks": {
+    "512_is_the_committed_report": true,
+    "1,024_is_the_committed_report": true,
+    "2,048_is_the_committed_report": true,
+    "largest_is_worse_than_1,024": true,
+    "largest_is_worse_than_512": true,
+    "largest_is_above_the_requirement": true,
+    "admission_point_is_below_the_census_read": true,
+    "exp116_admits_nowhere": true
+  },
+  "verdict": "exp120-enlargement-worse",
+  "correction": {
+    "what_the_record_said": "the record's lever line named the 2,048-group tier as 'the one priced lever left' (2,048 groups, 3,066 s), listing only the 1,024-group fit among the measured-and-closed read-side levers",
+    "what_is_measured": "the same tier was scored at the same granted lattice by EXP-104: 396 of 444 at 0.001025, 1.230x the 1,024 tier's 0.000833 there and 1.1768x the requirement, and worse than the 512 tier's 0.000968",
+    "what_is_unmeasured": "the tier's census read on the 1,728-state, 3,812-board population; the 3,066 s price buys that number, not a new size",
+    "what_the_record_must_say": "the census read alone is unmeasured, the granted-lattice read is measured and worse, and the measured curve 0.000968 -> 0.000833 -> 0.001025 is not monotone toward admission",
+    "defect": "V-340"
+  },
+  "complete_state": {
+    "board": "measured by this pass on the census below",
+    "queue": "not measured: this read has no queue head",
+    "hold": "not measured: this read has no hold head",
+    "all_three": "not measured: the conjunct requires queue and hold, which this read does not produce",
+    "only_measurement_in_record": "runs/fullparse-read-r1.json (15 cases, board 0/15, queue 0/12, hold 0/15, all_three 0/15) and EXP-080's certified instrument (board 28/28, hold 1/25) - neither is this population"
+  },
+  "elapsed_seconds": 0.005,
+  "within_declared_ceiling": true
+}

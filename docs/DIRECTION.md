@@ -2538,3 +2538,34 @@ that address on the client, with each client's own calibration divided out.
    moves: `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`,
    `exp117-residual-local`, `exp118-residual-read` and `read103b-unadmitted` stand; queue, hold and `all_three` are not
    measured.
+
+## Addendum sixty-eight - the fit-size axis is measured, and the largest tier is worse (2026-12-02)
+
+EXP-116 left one lever named and unmeasured: the `2,048`-group fit. The record already held its granted-lattice
+read, from EXP-104, and the recheck puts the three tiers side by side.
+
+1. **Three tiers, one lattice, one decoder.** At the `444` reachable boards of the granted lattice, `512` groups
+   read `398` of `444` at `0.000968` (EXP-103b), `1,024` read `404` of `444` at `0.000833` (EXP-111), and
+   `2,048` read `396` of `444` at `0.001025` (EXP-104, `runs/exp104-score-r3-job.json` `passed` at `4e73e6c`) -
+   `8` boards below the `1,024` tier, `1.2300x` its per-cell error, `1.1773x` the requirement, and worse than the
+   `512` tier's `0.000968` (`1.0589x`).
+2. **The curve is not monotone toward admission.** `0.000968 -> 0.000833 -> 0.001025`: the best measured size is
+   `1,024` and the largest is worse than both smaller ones. Admission at the declared corpus needs
+   `0.000780199928` (`0.8182x` the `1,024` tier's census read, `18.2%` better), while that tier's measured
+   granted-lattice read is `1.2300x` the `1,024` tier's there - a `1.5033x` reversal of its measured behaviour,
+   which is a labelled projection from the granted-lattice ratio and never a measurement.
+3. **What was unmeasured, and what the record now says.** Only the `2,048` tier's *census* read (the `1,728`-state,
+   `3,812`-board population of EXP-112) is unmeasured; the `3,066` s price buys that number, not a new size. The
+   recheck `scripts/exp120_lever_recheck.py` (`runs/exp120-recheck-job.json` `passed`, `0.336` s, `git_dirty: false`
+   at `c207c88`) recomputes and asserts all three reads and writes
+   [exp120-lever-recheck.json](exp120-lever-recheck.json) (`sha256 b4b3c297...`, verdict
+   `exp120-enlargement-worse`); EXP-116's "one priced lever left" is corrected there and in
+   [EXP116_ADMISSION_REACH.md](EXP116_ADMISSION_REACH.md) (V-340).
+4. **Nothing moves.** `exp116-corpus-cannot-admit`, `exp115-corpus-cannot-decide`, `exp112-unresolved`,
+   `exp111-indeterminate`, `exp117-residual-local`, `exp118-residual-read`, `exp119-cannot-separate`,
+   `exp104-carries`, `read103b-unadmitted` and every threshold and frozen scope stand. No `GROUP_SPACE` or
+   `BOARD_BLOCKS` change, no generator block, no refit, no rule chosen from this data; queue, hold and
+   `all_three` are not measured.
+5. **What is left.** Not a fit size. The only fit-axis route left is a different fit - the per-client change the
+   direction's next card names, which is a refit and the owner's - and the corpus route and the read-side levers
+   stay closed. Nothing is pushed.

@@ -121,6 +121,20 @@ resampling instrument); nothing here relabels a bypass as priced.
 
 The only admission route left is a read that is `>= 19.8%` better at the declared corpus (`>= 8.7%` better at any
 corpus). The record's read-side levers - frame families, candidate selection, covariate selection, invariance,
-the exact decoder, the `1,024`-group fit - are each measured and closed, and the one priced lever left (`2,048`
-groups, `3,066` s) would have to deliver that `19.8%` to matter. Until such a read exists, the honest deliverable
-for this requirement is the measured wall, not another corpus block.
+the exact decoder, the `1,024`-group fit - are each measured and closed. The `2,048`-group tier is not an
+unmeasured lever: the same tier was scored at the same granted lattice by EXP-104, and it reads `396` of `444` at
+`0.001025` - `1.2300x` the `1,024` tier's `0.000833` there, `1.1773x` the requirement and worse than the `512`
+tier's `0.000968` - so what stays unmeasured is its **census** read alone, which the `3,066` s price buys, and it
+would have to reverse its measured behaviour by `1.5033x` to matter. Until such a read exists, the honest
+deliverable for this requirement is the measured wall, not another corpus block or a fit-size tier.
+
+**Correction (V-340).** The paragraph above named "the one priced lever left (`2,048` groups, `3,066` s)" until
+2026-12-02, listing only the `1,024`-group fit among the measured levers. That tier's granted-lattice read is
+measured and worse, and the measured curve - `0.000968` (`512`), `0.000833` (`1,024`), `0.001025` (`2,048`) - is
+not monotone toward admission. The recheck is `scripts/exp120_lever_recheck.py`, receipt
+`runs/exp120-recheck-job.json` (`passed`, exit `0`, `0.336` s, peak `33,931,264` B, `git_dirty: false` at
+`c207c88`), report [exp120-lever-recheck.json](exp120-lever-recheck.json) (`4,226` B, `sha256 b4b3c297...`,
+verdict `exp120-enlargement-worse`); it recomputes all three reads from `docs/exp103b-enlarged-fit-r1.json`,
+`docs/exp111-admission-r1.json` and `docs/exp104-enlarged-fit.json` and refuses unless each is the report's own.
+No verdict moves: `exp116-corpus-cannot-admit` stands, and so do `exp112-unresolved`,
+`exp115-corpus-cannot-decide`, `exp104-carries`, `read103b-unadmitted` and every frozen number.

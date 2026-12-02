@@ -8110,7 +8110,41 @@ checkpoint; `runs/exp118-suite-r1-job.json` and `runs/exp117-suite-r1-job.json` 
   (`passed`, exit `0`, `3,362` tests `OK` in `370.071` s at `e8da360`), `runs/exp120-suite-r1-job.json`
   (`368.449` s at `b07e638`) and `runs/exp122-suite-r1-job.json` (`370.321` s at `8897125`) are history.
 
-**Gate receipt:** `runs/exp123-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
+**Gate receipt (history, superseded by checkpoint sixteen):** `runs/exp123-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
 EXP-119, its record, this checkpoint and the V-339 fix; `runs/exp121-suite-r1-job.json`,
 `runs/exp120-suite-r1-job.json`, `runs/exp119-suite-r1-job.json` and `runs/exp118-suite-r1-job.json` keep their
+numbers as history.
+
+**Checkpoint 2026-12-02 (sixteen) - the fit-size axis is measured, and the largest tier is worse.**
+
+- **The recheck.** EXP-116's lever line named the `2,048`-group tier as "the one priced lever left"; that tier had
+  already been scored at the same `444`-board granted lattice (`runs/exp104-score-r3-job.json` `passed`, exit `0`,
+  `2,862.492` s at `4e73e6c`). It reads `396` of `444` at `0.001025` - `1.2300x` the `1,024` tier's `0.000833`
+  (`404` of `444`, EXP-111), `1.1773x` the requirement and worse than the `512` tier's `0.000968` (`398`,
+  EXP-103b). Receipt `runs/exp120-recheck-job.json` (`passed`, exit `0`, `0.336` s, peak `33,931,264` B under the
+  declared `512` MiB, `git_dirty: false` at `c207c88`, launch `launch-budget-bypassed` with a written reason);
+  report [exp120-lever-recheck.json](exp120-lever-recheck.json) (`4,226` B, `sha256 b4b3c297...`, verdict
+  `exp120-enlargement-worse`). It recomputes all three reads from the committed reports and refuses unless each is
+  the report's own.
+- **The correction (V-340).** The lever line was written against the census population, where the tier is
+  unscored, and did not carry its granted-lattice read; the record now says the **census** read alone is
+  unmeasured, the granted-lattice read is measured and worse, the measured curve
+  (`0.000968` -> `0.000833` -> `0.001025`) is not monotone toward admission, and the tier would have to reverse
+  its measured behaviour by `1.5033x` (a labelled projection, never a measurement) to matter. Admission at the
+  declared corpus needs `0.000780199928`, `0.8182x` the `1,024` tier's census read.
+- **Not changed.** The requirement `0.000870657`, the decision rule, `exp111-indeterminate`, `exp112-unresolved`,
+  `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`, `exp118-residual-read`,
+  `exp119-cannot-separate`, `exp104-carries`, `read103b-unadmitted`, every threshold and frozen scope; no
+  `GROUP_SPACE` or `BOARD_BLOCKS` change, no generator block, no refit, no rule chosen from this data. queue, hold
+  and `all_three` are not measured.
+- **Next.** The only fit-axis route left is not a size: it is a different fit - the per-client change the
+  direction's next card names, which is a refit and the owner's. The corpus route stays closed
+  (`exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`) and the read-side levers stay closed.
+- **Gate.** `runs/exp124-suite-r1-job.json` - the complete suite re-issued at the committed head that carries this
+  checkpoint, the record correction, the recheck and the V-340 entry, with no file change after it.
+  `runs/exp123-suite-r1-job.json` and the earlier suite receipts keep their numbers as history.
+
+**Gate receipt:** `runs/exp124-suite-r1-job.json` - the complete suite re-issued at the committed head that carries
+this checkpoint, the record correction, the recheck and the V-340 entry; `runs/exp123-suite-r1-job.json`,
+`runs/exp122-suite-r1-job.json`, `runs/exp121-suite-r1-job.json` and `runs/exp120-suite-r1-job.json` keep their
 numbers as history.
