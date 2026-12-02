@@ -10012,3 +10012,68 @@ the measurement that would, named with its count. Nothing moves: the requirement
 `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`,
 `exp117-residual-local`, `exp118-residual-read` and `read103b-unadmitted` stand; no generator block, no
 `GROUP_SPACE`/`BOARD_BLOCKS` change, no refit and no rule chosen from this data.
+
+## EXP-125 - the read wall, stated in the gate's currency: what admission needs and how far every measured mechanism is
+
+Status: **pre-registered before any EXP-125 measurement exists**, 2026-12-02, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It changes no threshold, requirement, claim status, corpus, frame or rule; it is a
+recompute-only statement of the wall at the read the census is scored from. Its receipt names do not collide with the
+suite receipts already on disk: this card's job is `runs/exp125-job.json` and its gate suite is
+`runs/exp125-suite-r1-job.json`.
+
+- Question: EXP-116 closed the corpus route and EXP-120 showed the fit-size curve is not monotone toward admission, but
+  the record's standing wall - EXP-075's `2.300%` per-cell union at `26.417x` the requirement - is scoped to the
+  `240`/`1,024` weights of the `0.847703` baseline, while the census is now scored from EXP-111's `1,024`-group model at
+  `404` of `444` and `0.000833`. So the wall the direction needs is not yet stated in the gate's currency: how far is the
+  best read the record has from **admission**, which requirement binds at which term, and what is the smallest measured
+  target that would admit?
+- Mechanism: none is fitted, rendered, decoded or bootstrapped. The pass reads eight committed reports - EXP-111,
+  EXP-112, EXP-115, EXP-116, EXP-117, EXP-118, EXP-120 and EXP-085 - asserts every figure it cites against the report that
+  carries it (refusing on any mismatch), and computes the identities: each read's ratio to the requirement and to the
+  admission point the declared corpus carries, the improvement each would have to buy, the frame requirement against the
+  stage's measured displacement, the perfect-frame exactness against the `0.95` gate, the residual's `64` cells and their
+  margin concentration, and each local oracle point with the declared half-width added back.
+- Information: the eight committed reports named above; no new board, no render, no decode, no fit, no bootstrap. Not
+  available: any census read of the `2,048`-group tier, any product frame, any per-client fit.
+- Generalization: the populations the cited reports declare - the `1,728`-state / `3,812`-board census, the `444`
+  reachable census boards at the granted lattice, and EXP-085's `446` held-out boards. Every figure is reported against
+  its own population and lattice and no two lattices are pooled.
+- Population: `docs/exp112-variance-r1.json` (point `0.0009535676810073452`, `3,812` boards, `1,728` states, `762,400`
+  known cells, `727` wrong), `docs/exp111-admission-r1.json` (`444` reachable boards, `404` exact,
+  `0.0008333333333333334`), `docs/exp115-ceiling-r1.json` (`2,304`-state ceiling, half-width `9.0457071650627e-05`),
+  `docs/exp116-admission-reach-r1.json` (admission points at `1,728`/`2,304`/`2,699`/`3,264`/`6,737`),
+  `docs/exp117-cell-residual-r1.json` (`64`-cell gap, `663` admitted cells, margin quartiles),
+  `docs/exp118-truth-conditioned-r1.json` (column-`4`-empty oracle `0.0007684050222431003`),
+  `docs/exp120-lever-recheck.json` (three tiers, admission point `0.000780199928349373`),
+  `docs/exp085-frame-requirement-r1.json` (`d_95 = 0.064041`, stage mean `1.954009` / median `0.159682` / p95
+  `7.950348`, `301` of `446` exact at a perfect frame).
+- Metric: per-cell error in the gate's currency (`0.000870657`) and its ratio to the requirement and to the admission
+  point `0.000780199928349373` the declared corpus carries; the improvement each read would need; the frame requirement
+  in cells against the stage's measured displacement; exact-board share at a perfect frame; the residual's gap in cells
+  and its margin-quartile concentration; and `oracle_point + half_width_at_declared` for each local stratum.
+- Admission: the pass is scored only if every cited figure equals the committed report's own value and the cited
+  verdicts read `exp111-indeterminate` (its interval covering the requirement), `exp116-corpus-cannot-admit` (its
+  `admits_at` empty), `exp120-enlargement-worse` (all eight of its checks true) and `exp112-unresolved`; otherwise
+  `exp125-control-failed`, naming the first mismatch.
+- Kill: **`exp125-read-wall-stated`** iff all seven hold - the census point above the requirement
+  (`0.0009535676810073452 > 0.000870657`), above the admission point (`1.2222x`); the best measured granted-lattice point
+  above the admission point (`0.0008333333333333334 > 0.000780199928349373`, `1.0681x`); every measured fit tier above
+  the admission point (`0.000968`, `0.0008333333333333334`, `0.001025`); `admits_at` empty at every size to `6,737`;
+  `d_95 = 0.064041` below the stage's median displacement `0.159682` (`2.49x` short); and the perfect-frame exactness
+  `301` of `446` (`0.674888`) below the `0.95` gate. **`exp125-wall-refused`** otherwise, naming the failing clause -
+  which is the case in which a measured mechanism in the record already admits and the wall must not be written.
+- Complete state: queue, hold and `all_three` are not measured; the board figure is not substituted.
+- Cost: one job, `300` s ceiling, `512` MiB, one thread, eight JSON reports read and no work item beyond them (`~1` s
+  expected).
+- Disk: one JSON report under `40` KB; no artifact, no snapshot, no render.
+
+**Learning-path:** if the wall holds, the read side is closed in the gate's currency at the read the census is scored
+from, and the record must stop citing EXP-075's `26.417x` as the current bound - it binds weights the census no longer
+uses. The reopening conditions are then arithmetic and named: a change that repairs column `4`'s phantom excess (oracle
+point `0.000696485`, which with the declared half-width still sits under the requirement), a per-client fit that EXP-119
+could not separate and that EXP-038's rule requires be fitted on the client it decides, or a frame at `0.064041` cells -
+the first is the direction's next card and the owner's, the third has no admitted mechanism. If the wall is refused, the
+admitting clause is the next card and this pass names it. Nothing moves: the requirement `0.000870657`, the decision
+rule, `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`,
+`exp117-residual-local`, `exp118-residual-read`, `exp119-cannot-separate`, `exp104-carries` and `read103b-unadmitted`
+stand; no generator block, no `GROUP_SPACE`/`BOARD_BLOCKS` change, no refit and no rule chosen from this data.
