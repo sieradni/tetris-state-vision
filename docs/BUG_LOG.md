@@ -7074,3 +7074,44 @@ no number from the failed launch reached the record.
 **Guard:** an instrument that reports a count must not reuse the count's name for the report block; this is the
 counter-example. No test enforces it - the retained failed launch beside the green receipt is the record.
 **Named green run:** `runs/exp117-job.json` (`passed`).
+
+### V-337 - the EXP-119 instrument's leave-one-client-out block shadowed the module it imported
+
+**Found:** 2026-12-02, by EXP-119's first launch (`runs/exp119-phantom-job-r0-shadowed-name.json`, `failed`, exit `1`,
+`2.265` s), before any control number was written.
+**Symptom:** `UnboundLocalError: cannot access local variable 'residual' where it is not associated with a value` at
+`residual.recon.model_global = residual.recon.load_model()`, one statement before the decode.
+**Root cause:** the descriptive block assigned `residual = observed - predicted`, shadowing the imported
+`exp117_cell_residual` module of the same name, so every earlier-looking `residual.recon` in `main()` resolved to a
+local that did not exist yet. The import itself was fine; the name was rebound further down the same function.
+**Why it mattered:** it cost one `2.265` s launch and nothing else - no number from it reached any document. It is the
+second defect in the shadowing class V-336 opened, so one more in that class requires a standing instrument.
+**Fix:** the local is `offsets`; the failed receipt is retained as
+`runs/exp119-phantom-job-r0-shadowed-name.json` (never deleted), and the fix is `ddfb540`, compiled before the
+relaunch.
+**Where it is stated:** this entry; [EXP119_PHANTOM_SHARED.md](EXP119_PHANTOM_SHARED.md) section "Deviations, recorded".
+**Guard:** an instrument that imports a module must not bind that name anywhere in the function that uses it; a static
+check that no name assigned in an instrument's `main()` shadows its imports would catch both of these, and it is the
+standing instrument this class needs on its third defect.
+**Named green run:** `runs/exp119-phantom-job-r1.json` (`passed`).
+
+### V-338 - the EXP-119 separating-measurement model named a condition that already held
+
+**Found:** 2026-12-02, while reading the `passed` report `runs/exp119/report.json` (`71.264` s) against the card's
+pre-registered semantics, before any number reached a document.
+**Symptom:** `phantom_at_column_needed: 3` against a measured `15` - a "needed" count *below* the current one, which
+cannot be what the band needs.
+**Root cause:** the model computed the count at which `mobile_dark_v4`'s own uplift would be resolved above `1`, but that
+condition already held (its interval's lower edge was `2.4835`); the binding condition was the *ratio* fitting inside
+the declared band, whose half-width had to fall from `0.432146` to `0.322641`. The verdict rule itself was correct.
+**Why it mattered:** a record carrying that number would have named a measurement that cannot separate the two
+hypotheses, so the open question would have looked cheaper than it is. The verdict did not change, and no frozen number
+moved.
+**Fix:** the model now scales the dominant client's phantom count by `(ratio_half_width / band_gap)^2` and reports
+`27`; the corrected pass is `runs/exp119-phantom-job-r1.json` (`passed`, `103.147` s), and both the earlier `passed`
+receipt and its report are retained as history, never deleted and never counted as closing evidence.
+**Where it is stated:** this entry; [EXP119_PHANTOM_SHARED.md](EXP119_PHANTOM_SHARED.md) section "Deviations, recorded".
+**Guard:** an auxiliary model must name the condition that is actually binding, and a "needed" quantity below the
+measured one is the tell; the card's pre-registered verdicts did not depend on it, which is why the correction cost one
+re-issue rather than a new card.
+**Named green run:** `runs/exp119-phantom-job-r1.json` (`passed`).

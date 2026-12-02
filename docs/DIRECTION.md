@@ -2512,3 +2512,29 @@ every wrong cell on its truth class, and the concentration survives.
    frame moves: `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`,
    `exp116-corpus-cannot-admit`, `exp117-residual-local` and `read103b-unadmitted` stand; queue, hold and `all_three`
    are not measured.
+
+## Addendum sixty-seven - the column-`4` phantom uplift is not one client's own (2026-12-02)
+
+EXP-118 gave the `64`-cell gap an address at equal truth and left the client question open. EXP-119 conditioned
+that address on the client, with each client's own calibration divided out.
+
+1. **Both carrying clients show it.** The within-client uplift - column `4`'s empty-cell error rate over the client's
+   own empty-cell error rate - is `4.3555` `[4.0267, 4.6963]` for `console_tv_v4` and `3.6994` `[2.4835, 4.7994]` for
+   `mobile_dark_v4`, both strictly above `1`. Their phantom counts are `169` of `374` and `15` of `39`, and the support
+   is identical: phantom pieces appear only in columns `3`-`6` in both clients.
+2. **But the magnitude is not settled.** The ratio of the two uplifts is `1.1774` `[0.9016, 1.7659]` against a declared
+   band of `[0.6667, 1.5000]`: the interval spans the band's upper edge, so neither "one feature at one scale" nor "two
+   calibrations" is established - `exp119-cannot-separate`.
+3. **The rates are per-client, the preference is similar.** Predicting one client's counts from the other's rate profile
+   misses by `-161.86` at column `4` (`351.97` absolute), which is why the uplift had to divide each client's own
+   calibration out. `mobile_light_v4` reads nothing at all and cannot test either answer.
+4. **What would separate them, named.** The ratio's half-width (`0.432146`) must fall to the gap to the nearer edge
+   (`0.322641`); under the declared `1/sqrt(n)` model the width is carried by `mobile_dark_v4`, whose column-`4` phantom
+   count would have to reach `27` instead of `15` (`1.794x`). A model, never a measurement, and no lean is recorded.
+5. **What is next, and what is not.** Column `4`'s oracle bounds stand as EXP-118 left them (`0.000696485`,
+   `0.000768405`, the floor's `0.000711679`), all below the requirement `0.000870657` and none a lever. The next card
+   asks whether a change fitted on the client it decides can lift column `4`'s phantom preference, and whether
+   `mobile_light_v4`'s zero read is a calibration with no phantom arm at all. No threshold, rule, verdict, corpus or frame
+   moves: `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`,
+   `exp117-residual-local`, `exp118-residual-read` and `read103b-unadmitted` stand; queue, hold and `all_three` are not
+   measured.

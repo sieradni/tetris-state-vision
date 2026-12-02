@@ -1,0 +1,633 @@
+{
+  "instrument": "exp119-phantom-shared",
+  "card": "EXP-119",
+  "card_commit": "8683F57",
+  "replaces": "nothing: EXP-118's record stands as written",
+  "revises": "nothing: EXP-112's, EXP-115's, EXP-116's, EXP-117's and EXP-118's verdicts stand",
+  "declared": {
+    "census": "runs/exp112/census, all 5,184 rows",
+    "scored_boards": 3812,
+    "clusters": 1728,
+    "requirement": 0.000870657,
+    "model": "runs/exp111/model.npz",
+    "refit": false,
+    "observable": "rho_c = (FP_c,col4 / N_empty,c,col4) / (FP_c / N_empty,c)",
+    "column": 4,
+    "carriers": [
+      "console_tv_v4",
+      "mobile_dark_v4"
+    ],
+    "light": "mobile_light_v4",
+    "band": [
+      0.6666666666666666,
+      1.5
+    ],
+    "replicates": 10000,
+    "seed": 20261202,
+    "estimator": "state-cluster bootstrap, counts recomputed, percentile 2.5/97.5",
+    "declared_ceiling": 900
+  },
+  "control": {
+    "recorded": {
+      "point": 0.0009535676810073452,
+      "lower": 0.0008493788449372147,
+      "upper": 0.0010613297305997126,
+      "boards": 3812,
+      "clusters": 1728,
+      "decoded_exact": 3407,
+      "known": 762400,
+      "wrong": 727
+    },
+    "recorded_118": {
+      "column4": {
+        "observed": 196,
+        "false_negative": 12,
+        "false_positive": 184,
+        "excess": 126.21810146006041
+      },
+      "column4_empty": {
+        "observed": 184,
+        "excess": 141.16801104186044
+      },
+      "floor": {
+        "observed": 446,
+        "excess": 184.41621728311105
+      },
+      "client": {
+        "console_tv_v4": {
+          "observed": 379,
+          "false_negative": 5,
+          "false_positive": 374,
+          "excess": 143.0030204914816
+        },
+        "mobile_dark_v4": {
+          "observed": 348,
+          "false_negative": 309,
+          "false_positive": 39,
+          "excess": 102.26349816001235
+        },
+        "mobile_light_v4": {
+          "observed": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "excess": -245.26651865149398
+        }
+      }
+    },
+    "reproduced": {
+      "point": 0.0009535676810073452,
+      "lower": 0.0008493788449372147,
+      "upper": 0.0010613297305997126,
+      "boards": 3812,
+      "clusters": 1728,
+      "decoded_exact": 3407,
+      "known": 762400,
+      "wrong": 727,
+      "false_negative": 314,
+      "false_positive": 413
+    },
+    "tolerance": 1e-06,
+    "excess_tolerance_cells": 0.005,
+    "checks": {
+      "point": true,
+      "lower": true,
+      "upper": true,
+      "boards": true,
+      "clusters": true,
+      "decoded_exact": true,
+      "known": true,
+      "wrong": true,
+      "class_counts": true,
+      "column4_counts": true,
+      "column4_excess": true,
+      "column4_empty_excess": true,
+      "floor_counts": true,
+      "floor_excess": true,
+      "client_counts": true,
+      "client_excess": true
+    },
+    "passes": true
+  },
+  "columns": [
+    {
+      "stratum": "0",
+      "cells": 76240,
+      "occupied_cells": 15925,
+      "empty_cells": 60315,
+      "observed": 6,
+      "false_negative": 6,
+      "false_positive": 0,
+      "expected": 72.84268935487759,
+      "excess": -66.84268935487759,
+      "excess_per_board": -0.017534808330240712,
+      "excess_share_of_cells": -0.0008767404165120356,
+      "rate_occupied": 0.0003767660910518053,
+      "rate_empty": 0.0,
+      "excess_in_poisson_units": -7.831788112885763,
+      "oracle_point": 0.0009535676810073452,
+      "repairs_gap": false
+    },
+    {
+      "stratum": "1",
+      "cells": 76240,
+      "occupied_cells": 10541,
+      "empty_cells": 65699,
+      "observed": 27,
+      "false_negative": 27,
+      "false_positive": 0,
+      "expected": 65.8332049875334,
+      "excess": -38.833204987533406,
+      "excess_per_board": -0.01018709469767403,
+      "excess_share_of_cells": -0.0005093547348837016,
+      "rate_occupied": 0.0025614268096006074,
+      "rate_empty": 0.0,
+      "excess_in_poisson_units": -4.786088621969664,
+      "oracle_point": 0.0009535676810073452,
+      "repairs_gap": false
+    },
+    {
+      "stratum": "2",
+      "cells": 76240,
+      "occupied_cells": 8117,
+      "empty_cells": 68123,
+      "observed": 13,
+      "false_negative": 13,
+      "false_positive": 0,
+      "expected": 62.67737473002182,
+      "excess": -49.67737473002182,
+      "excess_per_board": -0.01303184017051989,
+      "excess_share_of_cells": -0.0006515920085259945,
+      "rate_occupied": 0.001601576937292103,
+      "rate_empty": 0.0,
+      "excess_in_poisson_units": -6.274848405075532,
+      "oracle_point": 0.0009535676810073452,
+      "repairs_gap": false
+    },
+    {
+      "stratum": "3",
+      "cells": 76240,
+      "occupied_cells": 6847,
+      "empty_cells": 69393,
+      "observed": 114,
+      "false_negative": 17,
+      "false_positive": 97,
+      "expected": 61.023948811276064,
+      "excess": 52.976051188723936,
+      "excess_per_board": 0.01389718026986462,
+      "excess_share_of_cells": 0.0006948590134932311,
+      "rate_occupied": 0.0024828391996494815,
+      "rate_empty": 0.0013978355165506608,
+      "excess_in_poisson_units": 6.781557204582108,
+      "oracle_point": 0.0008840817796580222,
+      "repairs_gap": false
+    },
+    {
+      "stratum": "4",
+      "cells": 76240,
+      "occupied_cells": 13574,
+      "empty_cells": 62666,
+      "observed": 196,
+      "false_negative": 12,
+      "false_positive": 184,
+      "expected": 69.78189853993959,
+      "excess": 126.21810146006041,
+      "excess_per_board": 0.033110729658987516,
+      "excess_share_of_cells": 0.0016555364829493758,
+      "rate_occupied": 0.0008840430234271402,
+      "rate_empty": 0.0029362014489515845,
+      "excess_in_poisson_units": 15.10950556046993,
+      "oracle_point": 0.0007880140327124076,
+      "repairs_gap": true
+    },
+    {
+      "stratum": "5",
+      "cells": 76240,
+      "occupied_cells": 16830,
+      "empty_cells": 59410,
+      "observed": 143,
+      "false_negative": 35,
+      "false_positive": 108,
+      "expected": 74.02091806075546,
+      "excess": 68.97908193924454,
+      "excess_per_board": 0.018095247098437708,
+      "excess_share_of_cells": 0.0009047623549218853,
+      "rate_occupied": 0.0020796197266785502,
+      "rate_empty": 0.00181787577848847,
+      "excess_in_poisson_units": 8.017522295665954,
+      "oracle_point": 0.0008630914455151566,
+      "repairs_gap": true
+    },
+    {
+      "stratum": "6",
+      "cells": 76240,
+      "occupied_cells": 18301,
+      "empty_cells": 57939,
+      "observed": 74,
+      "false_negative": 50,
+      "false_positive": 24,
+      "expected": 75.93602792412162,
+      "excess": -1.9360279241216176,
+      "excess_per_board": -0.0005078772098954926,
+      "excess_share_of_cells": -2.5393860494774626e-05,
+      "rate_occupied": 0.0027320911425605158,
+      "rate_empty": 0.00041422875783151243,
+      "excess_in_poisson_units": -0.22217115812350755,
+      "oracle_point": 0.0009535676810073452,
+      "repairs_gap": false
+    },
+    {
+      "stratum": "7",
+      "cells": 76240,
+      "occupied_cells": 19680,
+      "empty_cells": 56560,
+      "observed": 66,
+      "false_negative": 66,
+      "false_positive": 0,
+      "expected": 77.73136205164161,
+      "excess": -11.73136205164161,
+      "excess_per_board": -0.0030774821751420804,
+      "excess_share_of_cells": -0.00015387410875710401,
+      "rate_occupied": 0.003353658536585366,
+      "rate_empty": 0.0,
+      "excess_in_poisson_units": -1.3306085179437825,
+      "oracle_point": 0.0009535676810073452,
+      "repairs_gap": false
+    },
+    {
+      "stratum": "8",
+      "cells": 76240,
+      "occupied_cells": 22380,
+      "empty_cells": 53860,
+      "observed": 63,
+      "false_negative": 63,
+      "false_positive": 0,
+      "expected": 81.24651951669163,
+      "excess": -18.246519516691635,
+      "excess_per_board": -0.004786600083077554,
+      "excess_share_of_cells": -0.00023933000415387768,
+      "rate_occupied": 0.002815013404825737,
+      "rate_empty": 0.0,
+      "excess_in_poisson_units": -2.0243129491927085,
+      "oracle_point": 0.0009535676810073452,
+      "repairs_gap": false
+    },
+    {
+      "stratum": "9",
+      "cells": 76240,
+      "occupied_cells": 25959,
+      "empty_cells": 50281,
+      "observed": 25,
+      "false_negative": 25,
+      "false_positive": 0,
+      "expected": 85.90605602314128,
+      "excess": -60.906056023141275,
+      "excess_per_board": -0.015977454360740103,
+      "excess_share_of_cells": -0.0007988727180370051,
+      "rate_occupied": 0.0009630571285488655,
+      "rate_empty": 0.0,
+      "excess_in_poisson_units": -6.571259035670088,
+      "oracle_point": 0.0009535676810073452,
+      "repairs_gap": false
+    }
+  ],
+  "profiles": {
+    "console_tv_v4": {
+      "boards": 1237,
+      "empty_cells_by_column": [
+        19570,
+        21277,
+        22071,
+        22573,
+        20336,
+        19258,
+        18775,
+        18350,
+        17492,
+        16312
+      ],
+      "phantom_by_column": [
+        0,
+        0,
+        0,
+        84,
+        169,
+        98,
+        23,
+        0,
+        0,
+        0
+      ],
+      "phantom_rate_by_column": [
+        0.0,
+        0.0,
+        0.0,
+        0.003721259912284588,
+        0.00831038552321007,
+        0.005088794267317479,
+        0.0012250332889480692,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "phantom_cells": 374,
+      "empty_cells": 196014,
+      "phantom_at_column": 169,
+      "empty_at_column": 20336,
+      "uplift": 4.355486384883687,
+      "note": "the uplift is this client's column-`4` empty-cell error rate over its own empty-cell error rate; it is `None` where the client reads nothing"
+    },
+    "mobile_dark_v4": {
+      "boards": 1290,
+      "empty_cells_by_column": [
+        20357,
+        22217,
+        23068,
+        23445,
+        21282,
+        20201,
+        19642,
+        19128,
+        18283,
+        17075
+      ],
+      "phantom_by_column": [
+        0,
+        0,
+        0,
+        13,
+        15,
+        10,
+        1,
+        0,
+        0,
+        0
+      ],
+      "phantom_rate_by_column": [
+        0.0,
+        0.0,
+        0.0,
+        0.0005544892301130305,
+        0.00070482097547223,
+        0.0004950249987624375,
+        5.0911312493636085e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "phantom_cells": 39,
+      "empty_cells": 204698,
+      "phantom_at_column": 15,
+      "empty_at_column": 21282,
+      "uplift": 3.699370359928578,
+      "note": "the uplift is this client's column-`4` empty-cell error rate over its own empty-cell error rate; it is `None` where the client reads nothing"
+    },
+    "mobile_light_v4": {
+      "boards": 1285,
+      "empty_cells_by_column": [
+        20388,
+        22205,
+        22984,
+        23375,
+        21048,
+        19951,
+        19522,
+        19082,
+        18085,
+        16894
+      ],
+      "phantom_by_column": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phantom_rate_by_column": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "phantom_cells": 0,
+      "empty_cells": 203534,
+      "phantom_at_column": 0,
+      "empty_at_column": 21048,
+      "uplift": null,
+      "note": "the uplift is this client's column-`4` empty-cell error rate over its own empty-cell error rate; it is `None` where the client reads nothing"
+    }
+  },
+  "uplift": {
+    "clients": {
+      "console_tv_v4": {
+        "point": 4.355486384883687,
+        "lower": 4.026716061806441,
+        "upper": 4.696282025288853,
+        "half_width": 0.3347829817412058,
+        "phantom_at_column": 169,
+        "empty_at_column": 20336,
+        "phantom_cells": 374,
+        "above_one": true,
+        "not_above_one": false
+      },
+      "mobile_dark_v4": {
+        "point": 3.699370359928578,
+        "lower": 2.4835292685341166,
+        "upper": 4.799394563070857,
+        "half_width": 1.1579326472683702,
+        "phantom_at_column": 15,
+        "empty_at_column": 21282,
+        "phantom_cells": 39,
+        "above_one": true,
+        "not_above_one": false
+      }
+    },
+    "ratio": {
+      "point": 1.1773588370772847,
+      "lower": 0.9016370572669521,
+      "upper": 1.7659284809093039,
+      "half_width": 0.4321457118211759,
+      "band": [
+        0.6666666666666666,
+        1.5
+      ],
+      "inside_band": false,
+      "outside_band": false
+    }
+  },
+  "descriptive_leave_one_client_out": {
+    "console_tv_v4": {
+      "profile_from": "mobile_dark_v4",
+      "observed_by_column": [
+        0.0,
+        0.0,
+        0.0,
+        84.0,
+        169.0,
+        98.0,
+        23.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_by_column": [
+        0.0,
+        0.0,
+        0.0,
+        12.516485391341439,
+        14.333239357203269,
+        9.533191426167022,
+        0.9558598920680175,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "residual_cells": [
+        0.0,
+        0.0,
+        0.0,
+        71.48351460865857,
+        154.66676064279673,
+        88.46680857383298,
+        22.044140107931984,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "residual_at_column": 154.66676064279673,
+      "absolute_residual_cells": 336.6612239332203,
+      "note": "descriptive only: a shared profile scaled by this client's empty cells, reported so the verdict is not read as a fit"
+    },
+    "mobile_dark_v4": {
+      "profile_from": "console_tv_v4",
+      "observed_by_column": [
+        0.0,
+        0.0,
+        0.0,
+        13.0,
+        15.0,
+        10.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_by_column": [
+        0.0,
+        0.0,
+        0.0,
+        87.24493864351216,
+        176.86162470495674,
+        102.79873299408038,
+        24.062103861517976,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "residual_cells": [
+        0.0,
+        0.0,
+        0.0,
+        -74.24493864351216,
+        -161.86162470495674,
+        -92.79873299408038,
+        -23.062103861517976,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "residual_at_column": -161.86162470495674,
+      "absolute_residual_cells": 351.96740020406725,
+      "note": "descriptive only: a shared profile scaled by this client's empty cells, reported so the verdict is not read as a fit"
+    }
+  },
+  "decision": {
+    "verdict": "exp119-cannot-separate",
+    "band": [
+      0.6666666666666666,
+      1.5
+    ],
+    "carriers": [
+      "console_tv_v4",
+      "mobile_dark_v4"
+    ],
+    "clients_above_one": [
+      "console_tv_v4",
+      "mobile_dark_v4"
+    ],
+    "clients_not_above_one": [],
+    "exactly_one_above": false,
+    "ratio": {
+      "point": 1.1773588370772847,
+      "lower": 0.9016370572669521,
+      "upper": 1.7659284809093039,
+      "half_width": 0.4321457118211759,
+      "band": [
+        0.6666666666666666,
+        1.5
+      ],
+      "inside_band": false,
+      "outside_band": false
+    },
+    "uplifts": {
+      "console_tv_v4": {
+        "point": 4.355486384883687,
+        "lower": 4.026716061806441,
+        "upper": 4.696282025288853,
+        "half_width": 0.3347829817412058,
+        "phantom_at_column": 169,
+        "empty_at_column": 20336,
+        "phantom_cells": 374,
+        "above_one": true,
+        "not_above_one": false
+      },
+      "mobile_dark_v4": {
+        "point": 3.699370359928578,
+        "lower": 2.4835292685341166,
+        "upper": 4.799394563070857,
+        "half_width": 1.1579326472683702,
+        "phantom_at_column": 15,
+        "empty_at_column": 21282,
+        "phantom_cells": 39,
+        "above_one": true,
+        "not_above_one": false
+      }
+    },
+    "light": {
+      "client": "mobile_light_v4",
+      "observed": 0,
+      "note": "reads nothing at all: unconstrained by either answer"
+    },
+    "separating_measurement": {
+      "client": "mobile_dark_v4",
+      "phantom_at_column_now": 15,
+      "phantom_at_column_needed": 27,
+      "corpus_multiple": 1.7939935074570972,
+      "band_gap": 0.3226411629227153,
+      "ratio_half_width": 0.4321457118211759,
+      "rule": "a labelled 1/sqrt(n) model calibrated on this pass's measured ratio interval: the band needs the ratio's half-width to fall to the gap to the nearer edge, and the count that client's phantom cells would then have to reach if its counts carry the ratio's width - never a measurement"
+    },
+    "falsifier": "what would have falsified this answer: a per-client verdict would have falsified a shared feature, and the shared verdict would have been falsified by one client's uplift interval covering or lying below 1 while the other's lies above it, or by their ratio lying outside the band",
+    "rule": "shared iff both uplifts are strictly above 1 and their ratio lies inside the declared band; per-client iff the ratio lies outside it or exactly one uplift is above 1; otherwise the data do not separate them and no lean is recorded"
+  },
+  "complete_state": {
+    "board": "measured by this pass on the census below",
+    "queue": "not measured: this read has no queue head",
+    "hold": "not measured: this read has no hold head",
+    "all_three": "not measured: the conjunct requires queue and hold, which this read does not produce",
+    "only_measurement_in_record": "runs/fullparse-read-r1.json (15 cases, board 0/15, queue 0/12, hold 0/15, all_three 0/15) and EXP-080's certified instrument (board 28/28, hold 1/25) - neither is this population"
+  },
+  "elapsed_seconds": 101.803,
+  "within_declared_ceiling": true,
+  "head": "43c4a0014347f40b1ba8837b77d4d84d85784f04"
+}

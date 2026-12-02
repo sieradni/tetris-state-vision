@@ -8070,5 +8070,43 @@ history.
   `929,488,896` B under the declared `1,536` MiB, `git_dirty: false` at `83ea44a`) - the suite re-issued at the head
   that carries EXP-118, its record and this checkpoint.
 
-**Gate receipt:** `runs/exp119-suite-r1-job.json` - the suite re-issued at the head that carries EXP-118, its record and this
+**Gate receipt (history, superseded by checkpoint fifteen):** `runs/exp119-suite-r1-job.json` - the suite re-issued at the head that carries EXP-118, its record and this
 checkpoint; `runs/exp118-suite-r1-job.json` and `runs/exp117-suite-r1-job.json` keep their numbers as history.
+
+
+**Checkpoint 2026-12-02 (fifteen) - the column-`4` phantom uplift is in both clients; the band is not separated.**
+
+- **Card and instrument.** `EXP-119` at `8683f57`, committed before any measurement; instrument
+  `scripts/exp119_phantom_shared.py` at `3ec5467`, fixed at `ddfb540` (V-337) and `43c4a00` (V-338) before any number was
+  reported; receipt `runs/exp119-phantom-job-r1.json` (`passed`, exit `0`, `103.147` s, peak `267,657,216` B under the
+  declared `1,536` MiB, `git_dirty: false` at `43c4a00`, launch `launch-budget-bypassed` with a written reason); report
+  [exp119-phantom-shared-r1.json](exp119-phantom-shared-r1.json) (`18,180` B, `sha256 c0324244…`).
+- **Control.** All `17` checks reproduce EXP-112 to the digit (`0.0009535676810073452`,
+  `[0.0008493788449372147, 0.0010613297305997126]`, `3,812` / `1,728` / `3,407`, `762,400` known / `727` wrong) and
+  EXP-118's column `4` (`196` observed, `12` / `184` classes, excess `126.21810146006041`), the floor's `184.41621728311105`
+  and the three client excesses.
+- **The finding.** The within-client uplift is `4.3555` `[4.0267, 4.6963]` for `console_tv_v4` (`169` of `374` phantom
+  cells at column `4`) and `3.6994` `[2.4835, 4.7994]` for `mobile_dark_v4` (`15` of `39`), both strictly above `1`, on
+  identical column support (`3`-`6`); their ratio `1.1774` `[0.9016, 1.7659]` spans the declared `[0.6667, 1.5000]` band.
+  Verdict **`exp119-cannot-separate`**.
+- **Not one client's own, not one scale.** The raw rates are per-client (leave-one-out misses by `-161.86` at column `4`,
+  `351.97` absolute), which is why the uplift divides each client's calibration out. `mobile_light_v4` reads nothing and
+  cannot test either answer.
+- **What would separate them.** The ratio's half-width (`0.432146`) must fall to the gap to the nearer edge (`0.322641`);
+  under the declared `1/sqrt(n)` model `mobile_dark_v4`'s column-`4` phantom count would have to reach `27` instead of `15`
+  (`1.794x`). A labelled model, never a measurement.
+- **No bound moved.** Column `4`'s oracle bounds stand (`0.000696485`, `0.000768405`, the floor's `0.000711679`), all below
+  the requirement `0.000870657` and none a lever; the route stays `exp118-residual-read`'s.
+- **Not changed.** The requirement, the decision rule, `exp111-indeterminate`, `exp112-unresolved`,
+  `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`, `exp118-residual-read`,
+  `read103b-unadmitted`, every threshold and frozen scope; no `GROUP_SPACE` or `BOARD_BLOCKS` change, no generator block, no
+  refit, no rule chosen from this data. queue, hold and `all_three` are not measured.
+- **Deviations.** V-337: the first launch died at `2.265` s on a shadowed module name, retained as
+  `runs/exp119-phantom-job-r0-shadowed-name.json`. V-338: the re-issue passed but named a separating measurement whose
+  condition already held (`3` against `15`); corrected, re-issued, and both the earlier `passed` receipt and its report are
+  retained as history.
+- **Gate.** `runs/exp120-suite-r1-job.json` - the suite re-issued at the head that carries EXP-119, its record and this
+  checkpoint.
+
+**Gate receipt:** `runs/exp120-suite-r1-job.json` - the suite re-issued at the head that carries EXP-119, its record and this
+checkpoint; `runs/exp119-suite-r1-job.json` and `runs/exp118-suite-r1-job.json` keep their numbers as history.
