@@ -1,0 +1,85 @@
+{
+  "supervisor_pid": 18156,
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/measure_read_tool.py",
+    "--checkpoint",
+    "runs/attempts/m20-two-path-gate/m20-two-path-control-r1/checkpoint",
+    "--image",
+    "C:/Users/micha/AppData/Local/Temp/tmp.EHSP2mXtQS/two/state-20261203-sparse-diverse-clean/image.png",
+    "--repeats",
+    "3",
+    "--threads",
+    "1"
+  ],
+  "git_head": "fc9e93c6f9b1a7891fe86d358ffdcfbf4856b2a1",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 1610612736,
+  "wall_seconds": 600.0,
+  "work_items": 2,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-bypassed",
+    "command": [
+      ".venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "scripts/measure_read_tool.py",
+      "--checkpoint",
+      "runs/attempts/m20-two-path-gate/m20-two-path-control-r1/checkpoint",
+      "--image",
+      "C:/Users/micha/AppData/Local/Temp/tmp.EHSP2mXtQS/two/state-20261203-sparse-diverse-clean/image.png",
+      "--repeats",
+      "3",
+      "--threads",
+      "1"
+    ],
+    "reason": "short one-image measurement whose latency figures docs/READ_TOOL.md quotes"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-137792c27ff740c4a874290c962ac902",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 34559541248,
+    "commit_limit_bytes": 43716382720,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 11142639616,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 39344744448,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 10.016,
+  "child_pid": 26368,
+  "last_system_memory": {
+    "commit_bytes": 35020296192,
+    "commit_limit_bytes": 43716382720,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 10599813120,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 456101888
+}

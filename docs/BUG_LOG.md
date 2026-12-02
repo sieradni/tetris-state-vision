@@ -7218,4 +7218,50 @@ dirty tree (`runs/exp125-suite-r4-job.json`) is not cited.
 **Gate:** `runs/exp125-suite-r6-job.json` (`passed`, `3,370` tests `OK` in `658.519` s at `00da01b`); the
 first gate at the repaired head (`runs/exp125-suite-r5-job.json`) `failed` on this entry's own citation - it
 named `38b89a1` while the receipt recorded `e1c8f9c` - and is retained.
+### V-343 - an incomplete checkpoint artifact raised a file-open error instead of naming the missing part
 
+**Symptom:** the read tool's first measurement launch died with `FileNotFoundError: ...weights.pt` and wrote no
+document, so a caller could not tell a broken artifact from a bad image or a bad request.
+**Root cause:** `load_checkpoint` digested the weights file before checking that the artifact's two parts were both
+present, and nothing mapped an interrupted save to the artifact's own contract.
+**Why it mattered:** an interrupted save is what a release tool meets on a machine that lost power mid-write, and a
+traceback names the implementation instead of the artifact.
+**Fix:** `load_checkpoint` now names every missing part before it reads anything, the `read` command maps it to exit
+`2` with no document, and `tests/test_read_tool.py` covers that path.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 3; the checkpoint.
+**Guard:** `tests/test_read_tool.py::ReadToolTests::test_the_cli_refuses_an_incomplete_checkpoint`.
+**Named green run:** `runs/read-tool-measure-r3.json` (`passed`); the failed launch
+`runs/read-tool-measure-r1.json` is retained as its evidence.
+
+### V-344 - the peak-memory counter reported a null figure on Windows
+
+**Symptom:** `runs/read-tool-measure-r2.json` `passed` with `peak_rss_bytes: null` beside a measured latency and
+decision, so a release caller could not budget memory from a document that silently omitted it.
+**Root cause:** the Windows process-memory call was made without declared argument types, so the API reported
+failure and the tool treated failure as "this platform has no counter".
+**Why it mattered:** a null in a measurement field reads as "not measured" or "no memory used", and either reading
+prices a deployment decision wrongly.
+**Fix:** the counter declares its handle, buffer and size types, falls back to the kernel entry point, and the tool's
+test requires a positive figure where the platform offers one.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 5; the checkpoint.
+**Guard:** `tests/test_read_tool.py::ReadToolTests::test_the_peak_memory_counter_reports_a_measured_number`.
+**Named green run:** `runs/read-tool-measure-r3.json` (`passed`, `peak_rss_bytes 442,048,512`); r2 is retained.
+
+### V-345 - a source change moved the appearance read's pinned catalogue with no recorded reason
+
+**Symptom:** the gate `runs/exp126-suite-r1-job.json` failed on
+`test_reader_appearance_028::test_the_card_pins_the_live_catalogue` and
+`test_reader_trial_022::test_the_card_keeps_the_catalogue_it_was_run_under`, because
+`docs/catalogue-allowances.json` still named `eb20827f` while the live catalogue read `f42d6d1f`.
+**Root cause:** the allowance pins a digest over every `src/tetris_vision/*.py`, every `source_snapshot.SCRIPTS`
+script and the lockfiles, so the new `src/tetris_vision/tool.py` and the edited `cli.py`, `checkpoint.py` and
+`adapter.py` moved it; the allowance was not updated in the pass that added the module.
+**Why it mattered:** the pinned catalogue is how a later session proves a closed card still runs under the sources
+it ran under. A stale pin blocks the gate, and a pin silently refreshed would hide a source move.
+**Fix:** the allowance now carries the new digest and a written reason naming the module, the edited files, what did
+not change and the fact that `scripts/measure_read_tool.py` is not in the catalogue's script list; the guard tests
+stand unchanged.
+**Where it is stated:** this entry; `docs/catalogue-allowances.json`; the checkpoint.
+**Guard:** `tests/test_reader_appearance_028.py::CardTests::test_the_card_pins_the_live_catalogue` and
+`tests/test_reader_trial_022.py::CardTests::test_the_card_keeps_the_catalogue_it_was_run_under`.
+**Named green run:** `runs/exp126-suite-r4-job.json` (`passed`, `3,383` tests `OK`).

@@ -1,0 +1,73 @@
+{
+  "supervisor_pid": 28976,
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "git_head": "930dc0ee9b2b4a2a1e6530ad3538376415891d50",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 1610612736,
+  "wall_seconds": 2800.0,
+  "work_items": 446,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-bypassed",
+    "command": [
+      ".venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "reason": "the milestone gate re-issued after the owner's no and the read tool"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-3d24822a0ec74f7f8dd9811ceeb030cd",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 35395985408,
+    "commit_limit_bytes": 43716382720,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 9715441664,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 39344744448,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "failed",
+  "exit_code": 1,
+  "elapsed_seconds": 954.391,
+  "child_pid": 30408,
+  "last_system_memory": {
+    "commit_bytes": 35423399936,
+    "commit_limit_bytes": 43716382720,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 7782981632,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 901677056
+}

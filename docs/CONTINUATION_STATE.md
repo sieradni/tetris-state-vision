@@ -8241,3 +8241,11 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   rule chosen from this data. queue, hold and `all_three` are not measured.
 - **Next.** The only measured target that admits is unchanged: column `4`'s per-client form (EXP-119's
   unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.
+- **Gate.** `runs/exp126-suite-r4-job.json` (`passed`, exit `0`, `3,383` tests `OK` in `1,035.919` s test clock,
+  `1,047.22` s job, peak job commit `939,184,128` B under the declared `1,536` MiB, `git_dirty: false` at
+  `4c3cf5c`) - the complete suite re-issued at the committed head that carries the owner's no, the read tool, the
+  catalogue record and this checkpoint, launched when the host had commit headroom. Three attempts are retained:
+  `runs/exp126-suite-r1-job.json` (`failed` on the stale gate citation and the unrecorded catalogue move),
+  `runs/exp126-suite-r2-job.json` (`failed` on the `3` GiB read-back test, exit `125`) and
+  `runs/exp126-suite-r3-job.json` (`memory_pressure`, exit `125`, refused at admission at `39.35` GB of the
+  `43.7` GB commit limit).
