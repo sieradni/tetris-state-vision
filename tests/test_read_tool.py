@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
@@ -99,6 +100,12 @@ class ReadToolTests(unittest.TestCase):
         self.assertIsNone(state.board)
         self.assertEqual(counts["board_cells"], 0)
         self.assertEqual(counts["active_unknown"], True)
+
+    def test_the_peak_memory_counter_reports_a_measured_number(self):
+        peak = peak_rss_bytes()
+        if sys.platform == "win32":
+            self.assertIsNotNone(peak)
+            self.assertGreater(peak, 0)
 
     def test_an_unreadable_request_is_refused_before_any_read(self):
         with self.assertRaises(InputError):

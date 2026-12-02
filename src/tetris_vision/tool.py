@@ -38,15 +38,28 @@ class _ProcessMemoryCounters(ctypes.Structure):
                 ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
 
 
+def _windows_peak_rss_bytes() -> int | None:
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    psapi = ctypes.WinDLL("psapi", use_last_error=True)
+    get_info = getattr(psapi, "GetProcessMemoryInfo", None)
+    if get_info is None:
+        get_info = getattr(kernel32, "K32GetProcessMemoryInfo", None)
+    if get_info is None:
+        return None
+    get_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(_ProcessMemoryCounters), wintypes.DWORD]
+    get_info.restype = wintypes.BOOL
+    kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+    counters = _ProcessMemoryCounters()
+    counters.cb = ctypes.sizeof(counters)
+    if not get_info(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+        return None
+    return int(counters.PeakWorkingSetSize)
+
+
 def peak_rss_bytes() -> int | None:
     """Process peak resident memory, or None where the platform offers no counter."""
     if sys.platform == "win32":
-        counters = _ProcessMemoryCounters()
-        counters.cb = ctypes.sizeof(counters)
-        process = ctypes.windll.kernel32.GetCurrentProcess()
-        if not ctypes.windll.psapi.GetProcessMemoryInfo(process, ctypes.byref(counters), counters.cb):
-            return None
-        return int(counters.PeakWorkingSetSize)
+        return _windows_peak_rss_bytes()
     try:
         import resource
     except ImportError:
