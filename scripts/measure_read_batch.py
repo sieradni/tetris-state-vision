@@ -51,9 +51,9 @@ def cli(input_path, checkpoint, out, threads):
     return result, time.perf_counter() - started
 
 
-def batch_arm(directory, checkpoint, threads):
+def batch_arm(paths, checkpoint, threads):
     started = time.perf_counter()
-    document = batch_document([directory], checkpoint=checkpoint, threads=threads)
+    document = batch_document(paths, checkpoint=checkpoint, threads=threads)
     measured = time.perf_counter() - started
     latencies = [record["runtime"]["latency_ms"] for record in document["records"]
                  if "runtime" in record]
@@ -66,8 +66,15 @@ def batch_arm(directory, checkpoint, threads):
             "summary": document["summary"], "exit": batch_exit(document)}
 
 
-def spawn_arm(directory, checkpoint, threads, scratch):
-    images = sorted(path for path in Path(directory).rglob("*.png"))
+def render_paths(directory):
+    """The generated renders, from the manifest, never the masks or the montage."""
+    directory = Path(directory)
+    records = [json.loads(line) for line in
+               (directory/"manifest.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    return sorted(directory/record["image"] for record in records)
+
+
+def spawn_arm(images, checkpoint, threads, scratch):
     walls, peaks, codes = [], [], []
     for index, image in enumerate(images):
         result, wall = cli(image, checkpoint, scratch/f"spawn-{index}.json", threads)
@@ -173,9 +180,10 @@ def main(argv=None):
     scratch = Path(tempfile.mkdtemp(prefix="read-batch-"))
     images = scratch/"images"
     summary = generate(images, count=args.groups, seed=args.seed, profile="diverse")
-    batch = batch_arm(images, args.checkpoint, args.threads)
-    spawns = spawn_arm(images, args.checkpoint, args.threads, scratch)
-    good = sorted(images.rglob("*.png"))[0]
+    renders = render_paths(images)
+    batch = batch_arm(renders, args.checkpoint, args.threads)
+    spawns = spawn_arm(renders, args.checkpoint, args.threads, scratch)
+    good = renders[0]
     matrix_report = matrix(scratch, args.checkpoint, good, args.threads)
     report = {"status": "measured", "tool": "tetris-state-vision", "threads": args.threads,
               "device": "cpu",
@@ -183,7 +191,7 @@ def main(argv=None):
                              "model_id": ImageParser.from_checkpoint(args.checkpoint).record["weights_sha256"]},
               "images": {"directory": str(images), "generator_seed": args.seed,
                          "groups": args.groups, "generated": summary["images"],
-                         "files": len(list(images.rglob("*.png")))},
+                         "renders": len(renders)},
               "batch": batch, "per_image_processes": spawns,
               "speedup": {"wall_ratio": (round(spawns["total_wall_seconds"]/batch["measured_wall_seconds"], 3)
                                          if batch["measured_wall_seconds"] else None),
