@@ -126,6 +126,17 @@ class ReadToolTests(unittest.TestCase):
         self.assertIn("image not found", stderr.getvalue())
         self.assertFalse((self.root/"documents"/"missing.json").exists())
 
+    def test_the_cli_refuses_an_incomplete_checkpoint(self):
+        self.image.save(self.root/"board.png")
+        (self.root/"artifact"/"weights.pt").unlink()
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            code = main(["read", str(self.root/"board.png"), "--checkpoint", str(self.root/"artifact"),
+                         "--out", str(self.root/"documents"/"read.json")])
+        self.assertEqual(code, 2)
+        self.assertIn("incomplete", stderr.getvalue())
+        self.assertFalse((self.root/"documents"/"read.json").exists())
+
     def test_the_cli_writes_one_document_and_reports_its_exit_code(self):
         self.image.save(self.root/"board.png")
         path = self.root/"documents"/"read.json"

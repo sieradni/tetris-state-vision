@@ -31,6 +31,12 @@ def save_checkpoint(directory, model, metadata):
 
 def load_checkpoint(directory):
     directory = Path(directory)
+    # An interrupted save leaves one part behind; a caller must hear which part is
+    # missing rather than a traceback from a file open.
+    parts = (("manifest.json", directory/"manifest.json"), ("weights.pt", directory/"weights.pt"))
+    missing = [name for name, path in parts if not path.is_file()]
+    if missing:
+        raise ValueError(f"checkpoint artifact is incomplete: missing {', '.join(missing)}")
     record = json.loads((directory/"manifest.json").read_text(encoding="utf-8"))
     if (record.get("format_version") != 1 or not isinstance(record.get("architecture"), str) or
             not record["architecture"].startswith(("TetrisStateNet-M2", "TetrisStateNet-M3"))):
