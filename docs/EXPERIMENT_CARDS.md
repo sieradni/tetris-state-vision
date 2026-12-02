@@ -9881,3 +9881,68 @@ close them, and the only remaining read object is a whole-read change that must 
 priced before anything is built. Nothing moves: `exp111-indeterminate`, `exp112-unresolved`,
 `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit` and `read103b-unadmitted` stand; no generator block,
 no `GROUP_SPACE`/`BOARD_BLOCKS` change, no refit and no rule chosen from this data.
+
+## EXP-118 - the residual under truth: is the floor concentration the read's or the population's?
+
+Status: **pre-registered before any EXP-118 measurement exists**, 2026-12-02, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It changes no threshold, requirement, claim status, corpus, frame or rule; it is a
+recompute-only conditioning of the read the record already has.
+
+- Question: EXP-117 put the `64`-cell gap in the floor rows (`0`-`4`, `446` of `727`, `61.3%`) and the middle
+  columns (`3`-`7`, `593`, `81.6%`) and named what it could not separate: the floor is also where occupancy is
+  densest, so those errors may be a property of the **read** (it errs more wherever the stack is, at equal truth) or
+  of the **population** (there are more occupied cells near the floor to disagree with, and the `64` cells have no
+  local address at all). Which is it, and does any local stratum's **excess over its truth-class prediction** still
+  cover the `64` cells?
+- Mechanism: the committed decode re-run unchanged (EXP-113's reconcile path: `exp113_partial_decode.margins` ->
+  `exact_decode.decode_exact` on EXP-111's frozen `runs/exp111/model.npz`, `refit: false`), then a per-cell census
+  conditioned on truth. The record already has two conditional rates because it has two error classes: of `158,154`
+  occupied truth cells, `314` are read empty (a false negative, `0.001985`); of `604,246` empty truth cells, `413`
+  are read occupied (a false positive, `0.000683`) - the read errs `2.905x` more often on an occupied cell. A
+  stratum `S` is therefore *predicted by the population* to hold
+  `expected(S) = N_occupied(S) * 314/158,154 + N_empty(S) * 413/604,246` wrong cells, and its **excess** is
+  `observed(S) - expected(S)`: the part the truth classes do not explain. The pass computes that excess for a cell
+  position, a row, a column, a board, and each of those crossed with truth occupancy, and reports the client
+  crosses `(client x row)` and `(client x column)` as separability bounds only. No render, no fit, no decode change,
+  no new state.
+- Information: the committed census (`runs/exp112/census`, `5,184` memory-mapped rows with per-cell `labels` and
+  `truth_supported`), EXP-111's frozen model, EXP-112's committed point and interval and EXP-117's committed class
+  totals. Not available: any new board, any refit, any rule chosen from this data, any render.
+- Generalization: the whole held-out development pool EXP-112 scored (`1,728` states / `3,812` representable
+  boards), uncut. No audit-split behaviour is claimed, no subset is selected, and no number here is a training-fit
+  number.
+- Population: `5,184` census rows, the same `3,812` boards EXP-112 scored, `1,728` state clusters, `762,400` known
+  cells (`158,154` occupied, `604,246` empty), `727` wrong cells (`314` false negatives, `413` false positives)
+  expected.
+- Metric: for every stratum `S` the observed wrong cells, the truth-class cell counts (`N_occupied`, `N_empty`), the
+  population-predicted wrong cells `expected(S)`, the **excess** `observed - expected`, the conditional rates by
+  class, the excess per board, and the **oracle point** if that stratum's excess were removed for free,
+  `(727 - max(excess, 0)) / 762,400`, labelled a bound and never a lever; the identity that the excess sums to zero
+  over a partition; and one modelled line at most, labelled: the excess in units of its Poisson expectation
+  `sqrt(expected(S))`, a model calibrated on the measured totals and never a measurement.
+- Admission: the pass is scored only if this recompute reproduces EXP-112 exactly - point
+  `0.0009535676810073452`, interval `[0.0008493788449372147, 0.0010613297305997126]`, `3,812` boards, `3,407`
+  exact, `1,728` clusters - within `1e-6` relative, and reproduces EXP-117's committed totals to the digit:
+  `762,400` known, `727` wrong, `314` false negatives, `413` false positives, `158,154` occupied, `604,246`
+  empty. Otherwise `exp118-control-failed`.
+- Kill: **`exp118-residual-read`** iff some **local** stratum - a cell position of `200`, a row of `20`, a column
+  of `10`, a board of `3,812`, or one of those crossed with truth occupancy - has an excess of `>= 64` cells, the
+  gap EXP-117 found; it is reported with the stratum, its truth-class counts, its excess and its oracle point.
+  **`exp118-residual-population`** iff no local stratum reaches `64`, so the concentration EXP-117 found is
+  occupancy density and the `64` cells have no local address. **`exp118-control-failed`** if the recompute misses
+  EXP-112 or EXP-117. A client-crossed or whole-population stratum is a separability bound and is never counted as
+  a local answer.
+- Complete state: **queue, hold and `all_three` are not measured**; the board figure is not substituted.
+- Cost: one job, `900` s ceiling, `1,536` MiB, one thread - `3,812` committed decodes plus arithmetic
+  (`~90`-`180` s expected).
+- Disk: one JSON report under `80` KB; the census read memory-mapped, no arrays written.
+
+**Learning-path:** if the excess survives at a local stratum, the concentration is the read's, at equal truth, and it
+has a named lattice, so the next card prices a read change there - `stage_displacement` is already known inexact
+(`346` of `3,812` boards placed the stage exactly in EXP-112's census) and is the one geometric term in the record
+that could carry it. If the excess dissolves, the `64` cells are the population's dense floor, no lattice-targeted
+change exists, and the read route's only remaining object is a whole-read change pre-registered against the `64`
+cells. Nothing moves: the requirement `0.000870657`, the decision rule, `exp111-indeterminate`,
+`exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local` and
+`read103b-unadmitted` stand; no generator block, no `GROUP_SPACE`/`BOARD_BLOCKS` change, no refit and no rule
+chosen from this data.
