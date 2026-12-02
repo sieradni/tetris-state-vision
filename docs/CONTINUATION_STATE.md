@@ -8066,8 +8066,9 @@ history.
 - **Deviation.** The instrument's first draft carried dead and patched expressions and a duplicated client entry; it was refused
   at inspection before it was committed or launched, so no receipt exists for it and nothing ran. The rewrite is `5cdce61`,
   compiled before launch, and the launch carried `launch-budget-bypassed` with a written reason.
-- **Gate.** `runs/exp119-suite-r1-job.json` - the suite re-issued at the head that carries EXP-118, its record and this
-  checkpoint.
+- **Gate.** `runs/exp119-suite-r1-job.json` (`passed`, exit `0`, `3,362` tests `OK` in `876.147` s, peak
+  `929,488,896` B under the declared `1,536` MiB, `git_dirty: false` at `83ea44a`) - the suite re-issued at the head
+  that carries EXP-118, its record and this checkpoint.
 
 **Gate receipt:** `runs/exp119-suite-r1-job.json` - the suite re-issued at the head that carries EXP-118, its record and this
 checkpoint; `runs/exp118-suite-r1-job.json` and `runs/exp117-suite-r1-job.json` keep their numbers as history.
