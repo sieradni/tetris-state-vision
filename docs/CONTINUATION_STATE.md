@@ -8323,4 +8323,4 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
 - **Next.** The only measured target that admits is unchanged: column `4`'s per-client form (EXP-119's
   unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.
 
-**Gate receipt:** `runs/exp128-suite-r1-job.json` - the complete suite re-issued at the committed head that carries checkpoint twenty, the directory selection rule, its exclusions, the interleaved measurement and the re-run hostile matrix; `runs/exp127-suite-r3-job.json` keeps its numbers as the history of checkpoint nineteen.
+**Gate receipt:** `runs/exp128-suite-r1-job.json` (`passed`, exit `0`, `3,409` tests `OK` in `1,053.845` s test clock, `1,061.26` s job, peak job commit `896,126,976` B under the declared `1,536` MiB, `git_dirty: false` at `c1f01aa`) - the complete suite re-issued at the committed head that carries checkpoint twenty, the directory selection rule, its exclusions, the interleaved measurement and the re-run hostile matrix; `runs/exp127-suite-r3-job.json` keeps its numbers as the history of checkpoint nineteen.

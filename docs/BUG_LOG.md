@@ -7322,7 +7322,7 @@ record with exit `2`; a directory without a manifest is still read as every imag
 **Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 3 and 8; the checkpoint.
 **Guard:** `tests/test_read_batch.py::DirectorySelectionTests` (selection, exclusion accounting, no-manifest
 directory, corrupt auxiliary page, missing declared render, CLI directory read).
-**Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,408` tests `OK`).
+**Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,409` tests `OK`).
 
 ### V-349 - the directory measurement ended after two rounds
 
@@ -7336,7 +7336,7 @@ between the page and the measurement it has to cite.
 **Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 8; the checkpoint.
 **Guard:** `tests/test_read_batch.py::ReportTests::test_the_committed_directory_measurement_accounts_for_every_render`
 reads the committed report's three rounds and their three arms.
-**Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,408` tests `OK`).
+**Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,409` tests `OK`).
 
 ### V-350 - the page called a per-image gap variance without measuring it
 
@@ -7354,4 +7354,4 @@ overhead; the page quotes the measurement and the code inspection that agrees wi
 **Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 8; the checkpoint.
 **Guard:** `tests/test_read_batch.py::ReportTests::test_the_committed_directory_measurement_accounts_for_every_render`
 requires the committed report's verdict, its three arms and its per-round gaps.
-**Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,408` tests `OK`).
+**Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,409` tests `OK`).
