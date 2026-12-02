@@ -8032,6 +8032,42 @@ at the head that carries EXP-116, its record and checkpoint twelve; `runs/exp116
   its receipt still read `running`; that receipt is retained as `runs/exp118-suite-r0-interrupted-job.json` and the
   relaunch is the one cited.
 
-**Gate receipt:** `runs/exp118-suite-r1-job.json` - the suite re-issued at the head that carries EXP-117, its record
+**Gate receipt (history, superseded by checkpoint fourteen):** `runs/exp118-suite-r1-job.json` - the suite re-issued at the head that carries EXP-117, its record
 and this checkpoint; `runs/exp117-suite-r1-job.json` and `runs/exp116-suite-r1-job.json` keep their numbers as
 history.
+
+
+**Checkpoint 2026-12-02 (fourteen) - the floor is the read's: the `64` cells sit in column `4`.**
+
+- **Card and instrument.** `EXP-118` at `d69ff87`, committed before any measurement; instrument
+  `scripts/exp118_truth_conditioned.py` at `5cdce61` before any number was reported, after its first draft was refused at
+  inspection (no launch, no receipt); receipt `runs/exp118-job.json` (`passed`, exit `0`, `179.52` s, peak `266,797,056` B
+  under the declared `1,536` MiB, `git_dirty: false` at `5cdce61`, launch `launch-budget-bypassed` with a written reason);
+  report [exp118-truth-conditioned-r1.json](exp118-truth-conditioned-r1.json) (`69,373` B, `sha256 2c6c4fae…`).
+- **Control.** Reproduces EXP-112 and EXP-117 to the digit: point `0.0009535676810073452`, interval
+  `[0.0008493788449372147, 0.0010613297305997126]`, `3,812` boards / `1,728` clusters / `3,407` exact, `762,400` known /
+  `727` wrong, `314` false negatives / `413` false positives, `158,154` occupied / `604,246` empty; the class prediction is
+  `727.000` of the `727` (identity residual `0.000000`, partition deviation `7.46e-14`).
+- **The finding.** The concentration survives conditioning on truth: the floor's excess is `184.42` cells (`2.882x` the
+  `64` gap), column `4`'s `126.22` (`1.972x`), column `5` `68.98`, column `3` `52.98`; no row reaches the gap (the largest,
+  row `0`, `52.02`), no position (`28.48`), no board (`13.80`). Verdict **`exp118-residual-read`**.
+- **Why it is not density.** Within the floor rows the two class rates are equal (`0.002340` on both), so the whole-read
+  `2.905x` on occupied cells is rows `0`-`1`'s occupancy, while column `4`'s excess is on **empty** cells (`184` of its
+  `196`); rows `14`-`19` are read with zero wrong cells against `26.1`-`26.85` predicted each.
+- **Not separated.** The excess is against the pooled rates, which are not a per-client null: `console_tv_v4` `+143.00`,
+  `mobile_dark_v4` `+102.26`, `mobile_light_v4` `-245.27`, and `console_tv_v4 x column 4` alone carries `146.36` while
+  `mobile_dark_v4`'s best column is `7` (`38.68`). That is the next object.
+- **Bounds, not levers.** Column `4`'s complete repair `0.000696485`, its excess `0.000768405` and the floor's excess
+  `0.000711679` are all below the requirement `0.000870657`, and none of them is a read change that exists.
+- **Not changed.** The requirement, the decision rule, `exp111-indeterminate`, `exp112-unresolved`,
+  `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`, `read103b-unadmitted`, every
+  threshold and frozen scope; no `GROUP_SPACE` or `BOARD_BLOCKS` change, no generator block, no refit, no rule chosen from
+  this data. queue, hold and `all_three` are not measured.
+- **Deviation.** The instrument's first draft carried dead and patched expressions and a duplicated client entry; it was refused
+  at inspection before it was committed or launched, so no receipt exists for it and nothing ran. The rewrite is `5cdce61`,
+  compiled before launch, and the launch carried `launch-budget-bypassed` with a written reason.
+- **Gate.** `runs/exp119-suite-r1-job.json` - the suite re-issued at the head that carries EXP-118, its record and this
+  checkpoint.
+
+**Gate receipt:** `runs/exp119-suite-r1-job.json` - the suite re-issued at the head that carries EXP-118, its record and this
+checkpoint; `runs/exp118-suite-r1-job.json` and `runs/exp117-suite-r1-job.json` keep their numbers as history.

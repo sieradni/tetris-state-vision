@@ -2485,3 +2485,30 @@ concentrated.
    `3,812` boards exact in EXP-112's census). No threshold, rule, verdict, corpus or frame moves;
    `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit` and
    `read103b-unadmitted` stand; queue, hold and `all_three` are not measured.
+
+## Addendum sixty-six - the residual survives truth: the `64` cells sit in column `4` (2026-12-02)
+
+EXP-117 gave the gap an address and could not say whether the floor's density had produced it. EXP-118 conditioned
+every wrong cell on its truth class, and the concentration survives.
+
+1. **Not density.** The population's two measured class rates (`314/158,154` on occupied cells, `413/604,246` on empty
+   ones - `2.905x`) predict `727.000` of the `727` errors and nothing else, and under that prediction the floor still
+   carries an excess of `184.42` cells (`2.882x` the `64`), column `4` alone `126.22` (`1.972x`), column `5` `68.98` and
+   column `3` `52.98`.
+2. **The floor is uniformly misread.** Within rows `0`-`4` the two class rates are equal (`0.002340` on both), so the
+   floor's errors are not "more occupied cells to disagree with": the whole-read `2.905x` on occupied cells is rows
+   `0`-`1`'s occupancy, and the column effect runs the other way, on **empty** cells (`184` of column `4`'s `196`).
+3. **The local answer is the column, not the row.** No row reaches `64` (the largest, row `0`, is `52.02`), no position
+   does (`28.48`), no board does (`13.80`); three columns do, and the largest excess is one column-by-truth stratum
+   (`column4-empty`, `141.17`). The excess is two-sided: rows `9`-`19` are negative, and rows `14`-`19` are read with
+   zero wrong cells against `26.1`-`26.85` predicted each.
+4. **It is a lattice and a client, not one mechanism.** The excess is measured against the pooled rates, which are not a
+   per-client null: `mobile_light_v4` reads **zero** wrong cells (`-245.27`), `console_tv_v4` carries `+143.00`, and
+   `console_tv_v4 x column 4` alone carries `146.36`, while `mobile_dark_v4`'s best column is `7` (`38.68`).
+5. **What is next, and what is not.** The oracle bounds - column `4`'s repair `0.000696485`, its excess `0.000768405`,
+   the floor's excess `0.000711679` - are all below the requirement `0.000870657`, but none of them is a lever. The next
+   card asks whether the column-`4` excess is one lattice feature shared by all three clients or a per-client
+   calibration, which under EXP-038's rule must be fitted on the client it decides. No threshold, rule, verdict, corpus or
+   frame moves: `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`,
+   `exp116-corpus-cannot-admit`, `exp117-residual-local` and `read103b-unadmitted` stand; queue, hold and `all_three`
+   are not measured.
