@@ -13,8 +13,9 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="validate a rich state JSON")
     validate.add_argument("state", type=Path)
-    read = commands.add_parser("read", help="read one image; the document needs review, never accepted")
-    read.add_argument("image", type=Path)
+    read = commands.add_parser("read", help="read one image or a batch; documents need review, never accepted")
+    read.add_argument("inputs", type=Path, nargs="+", metavar="INPUT",
+                      help="an image, or a directory or several inputs for a batch")
     read.add_argument("--checkpoint", type=Path, required=True)
     read.add_argument("--out", type=Path)
     read.add_argument("--solver-hold", choices=("available", "unavailable"))
@@ -34,14 +35,22 @@ def main(argv=None):
     elif args.command == "read":
         try:
             from .runtime import ImageParser
-            from .tool import InputError, exit_code, open_image, read_image, write_document
+            from .tool import (InputError, batch_document, batch_exit, exit_code, open_image,
+                               read_image, write_document)
         except ImportError as error:
             print(f"tetris-vision read: optional train dependency required ({error})", file=sys.stderr)
             return 2
+        single = len(args.inputs) == 1 and not args.inputs[0].is_dir()
         try:
-            image_parser = ImageParser.from_checkpoint(args.checkpoint)
-            document = read_image(image_parser, open_image(args.image),
-                                  solver_hold=args.solver_hold, threads=args.threads)
+            if single:
+                image_parser = ImageParser.from_checkpoint(args.checkpoint)
+                document = read_image(image_parser, open_image(args.inputs[0]),
+                                      solver_hold=args.solver_hold, threads=args.threads)
+                code = exit_code(document)
+            else:
+                document = batch_document(args.inputs, checkpoint=args.checkpoint,
+                                          solver_hold=args.solver_hold, threads=args.threads)
+                code = batch_exit(document)
         except (InputError, ValueError) as error:
             print(f"tetris-vision read: {error}", file=sys.stderr)
             return 2
@@ -49,7 +58,7 @@ def main(argv=None):
             print(json.dumps(document, indent=2, allow_nan=False))
         else:
             write_document(args.out, document)
-        return exit_code(document)
+        return code
     elif args.command == "generate":
         from .dataset import generate
         print(json.dumps(generate(args.output, count=args.count, seed=args.seed, profile=args.profile)))

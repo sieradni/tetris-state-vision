@@ -1,0 +1,260 @@
+"""The batch read: deterministic order, summary counts, and hostile input as a record."""
+import contextlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import struct
+import tempfile
+import unittest
+import zlib
+
+from PIL import Image, ImageDraw
+
+HAS_TORCH = importlib.util.find_spec("torch") is not None
+if HAS_TORCH:
+    import torch
+    from tetris_vision.checkpoint import save_checkpoint
+    from tetris_vision.cli import main
+    from tetris_vision.model import ModelConfig, TetrisStateNet
+    from tetris_vision.runtime import ImageParser
+    from tetris_vision.tool import (InputError, batch_document, batch_exit, collect_inputs,
+                                    exit_code, open_image, peak_rss_bytes, read_image, record_for)
+
+
+def png_bytes(size=(64, 64), color=(10, 20, 30)):
+    buffer = io.BytesIO()
+    Image.new("RGB", size, color).save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+def oversized_png(width=4000, height=4000):
+    """A one-pixel PNG whose header claims dimensions above the input ceiling."""
+    data = bytearray(png_bytes((1, 1)))
+    chunk = data.index(b"IHDR")
+    struct.pack_into(">II", data, chunk + 4, width, height)
+    struct.pack_into(">I", data, chunk + 17,
+                     zlib.crc32(bytes(data[chunk:chunk + 17])) & 0xFFFFFFFF)
+    return bytes(data)
+
+
+@unittest.skipUnless(HAS_TORCH, "optional train dependency required")
+class BatchReadTests(unittest.TestCase):
+    def setUp(self):
+        torch.set_num_threads(1)
+        self.scratch = tempfile.TemporaryDirectory()
+        self.root = Path(self.scratch.name)
+        self.record = save_checkpoint(self.root/"artifact", TetrisStateNet(ModelConfig.pilot()),
+                                      {"arguments": {"max_side": 96}})
+        self.parser = ImageParser.from_checkpoint(self.root/"artifact")
+        self.images = self.root/"images"
+        self.images.mkdir()
+        for name, color in (("c-board", (10, 20, 30)), ("a-board", (40, 50, 60)),
+                            ("b-board", (70, 80, 90))):
+            Image.new("RGB", (64, 80), color).save(self.images/f"{name}.png")
+        self.nested = self.images/"nested"
+        self.nested.mkdir()
+        Image.new("RGB", (64, 80), (1, 2, 3)).save(self.nested/"d-board.png")
+
+    def tearDown(self):
+        self.scratch.cleanup()
+
+    def test_records_are_sorted_by_resolved_posix_path(self):
+        document = batch_document([self.images], checkpoint=self.root/"artifact")
+        names = [record["input"] for record in document["records"]]
+        self.assertEqual(names, sorted(names))
+        self.assertEqual(len(names), 4)
+        self.assertEqual(len(set(names)), 4)
+        self.assertTrue(any(name.endswith("nested/d-board.png") for name in names))
+        self.assertEqual(document["inputs"]["order"],
+                         "records are sorted by their resolved input path in POSIX form")
+
+    def test_ordering_does_not_follow_creation_order(self):
+        reversed_root = self.root/"reversed"
+        reversed_root.mkdir()
+        for name in ("z-board", "m-board", "a-board"):
+            Image.new("RGB", (64, 80), (5, 5, 5)).save(reversed_root/f"{name}.png")
+        first = batch_document([reversed_root], checkpoint=self.root/"artifact")
+        second = batch_document([reversed_root], checkpoint=self.root/"artifact")
+        self.assertEqual([record["input"] for record in first["records"]],
+                         [record["input"] for record in second["records"]])
+        self.assertEqual(len(first["records"]), 3)
+
+    def test_the_summary_counts_every_record_and_reason(self):
+        (self.images/"broken.png").write_bytes(b"")
+        document = batch_document([self.images], checkpoint=self.root/"artifact")
+        summary = document["summary"]
+        self.assertEqual(summary["images"], 5)
+        self.assertEqual(sum(summary["by_exit"].values()), 5)
+        self.assertEqual(sum(summary["by_reason"].values()), 5)
+        self.assertEqual(summary["by_exit"]["2"], 1)
+        self.assertEqual(summary["by_reason"]["input-error"], 1)
+        self.assertEqual(sum(summary["by_decision"].values()), 4)
+        self.assertGreater(summary["wall_seconds"], 0.)
+        self.assertGreater(document["runtime"]["total_image_ms"], 0.)
+        self.assertIsNotNone(document["runtime"]["median_latency_ms"])
+        self.assertEqual(batch_exit(document), 2)
+
+    def test_one_bad_input_does_not_stop_the_batch(self):
+        (self.images/"broken.png").write_bytes(b"")
+        document = batch_document([self.images], checkpoint=self.root/"artifact")
+        good = [record for record in document["records"] if record["input"].endswith("a-board.png")]
+        bad = [record for record in document["records"] if record["input"].endswith("broken.png")]
+        self.assertEqual(len(good), 1)
+        self.assertIn("state", good[0])
+        self.assertEqual(bad[0]["exit"], 2)
+        self.assertIn("could not be decoded", bad[0]["detail"])
+
+    def test_the_cli_writes_one_batch_document_and_aggregates_its_code(self):
+        (self.images/"broken.png").write_bytes(b"")
+        path = self.root/"documents"/"batch.json"
+        code = main(["read", str(self.images), "--checkpoint", str(self.root/"artifact"),
+                     "--out", str(path)])
+        document = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(document["mode"], "batch")
+        self.assertEqual(code, 2)
+        self.assertEqual(document["summary"]["images"], 5)
+        self.assertEqual(document["checkpoint"]["model_id"], self.record["weights_sha256"])
+
+    def test_an_all_good_batch_exits_zero_only_when_every_record_does(self):
+        document = batch_document([self.images], checkpoint=self.root/"artifact")
+        codes = {record["exit"] for record in document["records"]}
+        self.assertEqual(document["summary"]["by_exit"]["2"], 0)
+        self.assertEqual(batch_exit(document), 0 if codes == {0} else min(codes))
+        self.assertEqual(batch_exit(document), 0 if codes == {0} else 3)
+
+
+@unittest.skipUnless(HAS_TORCH, "optional train dependency required")
+class HostileInputTests(unittest.TestCase):
+    """Every row of the malformed matrix: a documented code, a reason, no traceback."""
+
+    def setUp(self):
+        torch.set_num_threads(1)
+        self.scratch = tempfile.TemporaryDirectory()
+        self.root = Path(self.scratch.name)
+        self.record = save_checkpoint(self.root/"artifact", TetrisStateNet(ModelConfig.pilot()),
+                                      {"arguments": {"max_side": 96}})
+        self.parser = ImageParser.from_checkpoint(self.root/"artifact")
+        self.good = self.root/"good.png"
+        Image.new("RGB", (64, 80), (10, 20, 30)).save(self.good)
+
+    def tearDown(self):
+        self.scratch.cleanup()
+
+    def row(self, path, **options):
+        return record_for(self.parser, path, **options)
+
+    def test_a_truncated_png_is_an_input_error(self):
+        path = self.root/"truncated.png"
+        path.write_bytes(png_bytes()[:40])
+        record = self.row(path)
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertIn("could not be decoded", record["detail"])
+
+    def test_a_zero_byte_file_is_an_input_error(self):
+        path = self.root/"zero.png"
+        path.write_bytes(b"")
+        record = self.row(path)
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+
+    def test_a_text_file_with_an_image_extension_is_an_input_error(self):
+        path = self.root/"text.png"
+        path.write_text("not an image", encoding="utf-8")
+        record = self.row(path)
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertIn("could not be decoded", record["detail"])
+
+    def test_a_directory_where_an_image_belongs_is_an_input_error(self):
+        record = self.row(self.root)
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertIn("directory", record["detail"])
+
+    def test_oversized_dimensions_are_refused_before_decoding(self):
+        path = self.root/"huge.png"
+        path.write_bytes(oversized_png())
+        record = self.row(path)
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertIn("input ceiling", record["detail"])
+        bomb = self.root/"bomb.png"
+        bomb.write_bytes(oversized_png(20000, 20000))
+        record = self.row(bomb)
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertIn("input ceiling", record["detail"])
+
+    def test_an_unlocatable_board_is_unsupported(self):
+        path = self.root/"empty-alpha.png"
+        Image.new("RGBA", (64, 80), (255, 0, 0, 0)).save(path)
+        record = self.row(path)
+        self.assertEqual((record["exit"], record["reason"]), (3, "unsupported"))
+        self.assertEqual(record["decision"], "unsupported")
+        self.assertIsNone(record["state"]["board"])
+        self.assertEqual(record["abstentions"]["board_cells"], 0)
+
+    def test_an_unreadable_path_is_an_input_error(self):
+        blocked = self.root/"not-a-directory.png"
+        Image.new("RGB", (64, 80), (1, 1, 1)).save(blocked)
+        record = self.row(blocked/"child.png")
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertIn("not found", record["detail"])
+
+    def test_a_checkpoint_with_a_missing_part_makes_every_record_an_input_error(self):
+        broken = self.root/"broken-artifact"
+        save_checkpoint(broken, TetrisStateNet(ModelConfig.pilot()), {"arguments": {"max_side": 96}})
+        (broken/"weights.pt").unlink()
+        document = batch_document([self.root], checkpoint=broken)
+        self.assertEqual(document["checkpoint"]["status"], "failed")
+        self.assertEqual(document["summary"]["by_exit"]["2"], document["summary"]["images"])
+        self.assertTrue(all(record["exit"] == 2 for record in document["records"]))
+        self.assertIn("incomplete", document["checkpoint"]["reasons"][0])
+
+    def test_a_checkpoint_with_a_wrong_part_makes_every_record_an_input_error(self):
+        broken = self.root/"wrong-artifact"
+        save_checkpoint(broken, TetrisStateNet(ModelConfig.pilot()), {"arguments": {"max_side": 96}})
+        (broken/"weights.pt").write_bytes(b"not the weights")
+        document = batch_document([self.root], checkpoint=broken)
+        self.assertEqual(document["checkpoint"]["status"], "failed")
+        self.assertIn("checksum", document["checkpoint"]["reasons"][0])
+
+    def test_every_hostile_row_reaches_the_cli_without_a_traceback(self):
+        directory = self.root/"matrix"
+        directory.mkdir()
+        (directory/"zero.png").write_bytes(b"")
+        (directory/"text.png").write_text("not an image", encoding="utf-8")
+        (directory/"truncated.png").write_bytes(png_bytes()[:40])
+        (directory/"huge.png").write_bytes(oversized_png())
+        Image.new("RGBA", (64, 80), (255, 0, 0, 0)).save(directory/"empty-alpha.png")
+        Image.new("RGB", (64, 80), (10, 20, 30)).save(directory/"good.png")
+        stderr = io.StringIO()
+        out = self.root/"documents"/"matrix.json"
+        with contextlib.redirect_stderr(stderr):
+            code = main(["read", str(directory), "--checkpoint", str(self.root/"artifact"),
+                         "--out", str(out)])
+        self.assertEqual(code, 2)
+        self.assertTrue(out.is_file())
+        self.assertNotIn("Traceback", stderr.getvalue())
+        self.assertEqual(stderr.getvalue(), "")
+
+    def test_the_single_image_path_writes_no_document_on_an_input_error(self):
+        stderr = io.StringIO()
+        out = self.root/"documents"/"single.json"
+        with contextlib.redirect_stderr(stderr):
+            code = main(["read", str(self.root/"missing.png"), "--checkpoint",
+                         str(self.root/"artifact"), "--out", str(out)])
+        self.assertEqual(code, 2)
+        self.assertFalse(out.exists())
+        self.assertNotIn("Traceback", stderr.getvalue())
+
+    def test_collect_inputs_reports_missing_arguments_and_empty_directories(self):
+        with self.assertRaises(InputError):
+            collect_inputs([])
+        empty = self.root/"empty"
+        empty.mkdir()
+        with self.assertRaises(InputError):
+            collect_inputs([empty])
+        inputs, rejected = collect_inputs([self.good, self.root/"missing.png"])
+        self.assertEqual([path.name for path in inputs], ["good.png"])
+        self.assertEqual(rejected[0]["exit"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
