@@ -9946,3 +9946,69 @@ cells. Nothing moves: the requirement `0.000870657`, the decision rule, `exp111-
 `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local` and
 `read103b-unadmitted` stand; no generator block, no `GROUP_SPACE`/`BOARD_BLOCKS` change, no refit and no rule
 chosen from this data.
+
+## EXP-119 - one lattice feature or three calibrations? Column `4`'s phantom excess, conditioned on truth and client
+
+Status: **pre-registered before any EXP-119 measurement exists**, 2026-12-02, under the standing owner grant in
+[AGENTS.md](../AGENTS.md). It changes no threshold, requirement, claim status, corpus, frame or rule; it is a
+recompute-only conditioning of the read the record already has. Its receipt names do not collide with the suite receipt
+already on disk: this card's job is `runs/exp119-phantom-job.json` and its gate suite is `runs/exp120-suite-r1-job.json`,
+neither of which is `runs/exp119-suite-r1-job.json`.
+
+- Question: EXP-118 found the `64`-cell gap is the read's at equal truth, and its best address is column `4` on empty
+  cells - `184` of `196` wrong cells there are phantom pieces (`141.17` excess, `2.205x` the gap), the floor rows keep
+  `184.42` - and left one thing unsaid: `console_tv_v4` carries `+143.00` excess and `console_tv_v4 x column 4` alone
+  carries `146.36`, while `mobile_dark_v4`'s best column is `7` (`38.68`) and `mobile_light_v4` reads **zero** wrong
+  cells. So is column `4`'s phantom excess **one lattice feature shared by the two error-carrying clients**, each at its
+  own scale, or **each client's own calibration**? Holding truth fixed at the empty class, which is it?
+- Mechanism: the committed decode re-run unchanged (EXP-113's `exp113_partial_decode.margins` -> `exact_decode.decode_exact`
+  on EXP-111's frozen `runs/exp111/model.npz`, `refit: false`), then the empty-cell false positives counted per client
+  and per column. Per carrying client `c` the observable is the **within-client uplift**
+  `rho_c = (FP_c,col4 / N_empty,c,col4) / (FP_c / N_empty,c)`: column `4`'s empty-cell error rate over the client's own
+  empty-cell error rate. It divides out each client's own overall calibration by construction, so it is the same
+  observable for both clients, and it is counted rather than fitted. A shared lattice feature predicts `rho_c > 1` for
+  both clients with the two uplifts inside a declared band; three calibrations predict they differ, or that only one
+  client shows it. The pass also reports each client's per-column profile and a leave-one-client-out prediction of the
+  other's counts, labelled a descriptive line and never the verdict.
+- Information: the committed census (`runs/exp112/census`, `5,184` memory-mapped rows with per-cell `labels`), EXP-111's
+  frozen model, EXP-112's committed point and interval, EXP-118's committed column-`4` and client figures. Not available:
+  any new board, any refit, any render, any rule chosen from this data.
+- Generalization: the whole held-out development pool EXP-112 scored (`1,728` states / `3,812` boards), uncut. No
+  audit-split behaviour and no subsetting; nothing here is a training-fit number.
+- Population: `5,184` census rows, `3,812` boards, `1,728` state clusters, `762,400` known cells (`158,154` occupied,
+  `604,246` empty), `727` wrong (`314` false negatives, `413` false positives); the three clients carry `374` / `39` / `0`
+  empty-cell false positives of `379` / `348` / `0` observed - so only `console_tv_v4` and `mobile_dark_v4` can test the
+  question, and `mobile_light_v4` reads nothing at all and is unconstrained by either answer.
+- Metric: per client and column the empty cells, the empty-cell false positives and their rate; `rho_c` per carrying
+  client with a `95%` cluster-bootstrap interval (`10,000` replicates, seed `20261202`, the record's own estimator -
+  state clusters resampled, counts recomputed); the ratio `rho_console / rho_dark` with its interval; the declared
+  equivalence band `[1/1.5, 1.5]` on that ratio; and the half-widths, so an underpowered answer is visible rather than
+  argued.
+- Admission: the pass is scored only if this recompute reproduces EXP-112 exactly - point
+  `0.0009535676810073452`, interval `[0.0008493788449372147, 0.0010613297305997126]`, `3,812` boards, `1,728`
+  clusters, `3,407` exact, `762,400` known, `727` wrong, `314` false negatives, `413` false positives - within `1e-6`
+  relative, and EXP-118's column `4` to its reported precision: `196` observed, `12` false negatives, `184` false
+  positives, excess `126.21810146006041` cells (within `0.005`), the empty-cell excess `141.16801104186044` (within
+  `0.005`), the floor's `184.41621728311105` (within `0.005`) and the three client excesses `143.0030204914816` /
+  `102.26349816001235` / `-245.26651865149398` (each within `0.005`). Otherwise `exp119-control-failed`.
+- Kill: **`exp119-shared-lattice`** iff both carrying clients' `rho_c` intervals lie strictly above `1` **and** the
+  interval on `rho_console / rho_dark` lies inside the declared band `[1/1.5, 1.5]`; **`exp119-per-client`** iff that
+  ratio interval lies entirely outside the band, or exactly one carrying client's interval lies strictly above `1` while
+  the other's upper edge is `<= 1`, so the term the decision rests on is that client's and, under EXP-038's rule, must be
+  fitted on it; **`exp119-cannot-separate`** iff neither holds because a carrying client's interval is too wide - then the
+  report names, as a labelled model on the `1/sqrt(n)` scaling calibrated at the measured console client, the phantom
+  count that client would need at column `4`, and no lean is recorded. `mobile_light_v4` never decides either way.
+- Complete state: **queue, hold and `all_three` are not measured**; the board figure is not substituted.
+- Cost: one job, `900` s ceiling, `1,536` MiB, one thread - `3,812` committed decodes plus `10,000` cluster bootstraps on
+  `1,728 x 3 x 10` counts (`~180`-`240` s expected).
+- Disk: one JSON report under `60` KB; the census read memory-mapped, the bootstrap counts `1,728 x 3 x 10` integers.
+
+**Learning-path:** if the two carrying clients share the uplift, column `4` is one lattice feature, so a change to that
+cell-position's features transfers across the carrying clients at their own scales, and the next card prices that change
+against the oracle bounds it must beat (`0.000696485`, `0.000768405`), on the population it decides. If they do not share
+it, the term is per-client and must be fitted on the client it decides; `mobile_light_v4` then stays open, because it
+reads nothing at all and neither answer explains it. If the data cannot separate them, the only admissible next object is
+the measurement that would, named with its count. Nothing moves: the requirement `0.000870657`, the decision rule,
+`exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`,
+`exp117-residual-local`, `exp118-residual-read` and `read103b-unadmitted` stand; no generator block, no
+`GROUP_SPACE`/`BOARD_BLOCKS` change, no refit and no rule chosen from this data.
