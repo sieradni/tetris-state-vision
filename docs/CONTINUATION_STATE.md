@@ -8285,8 +8285,7 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   no accuracy claim, and `5.491x` is a measurement of one local artifact on one machine, not a product budget.
 - **Next.** The only measured target that admits is unchanged: column `4`'s per-client form (EXP-119's
   unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.
-- **Gate.** `runs/exp127-suite-r3-job.json` - the complete suite re-issued at the committed head that carries
-  the batch reader, the hostile-input matrix, the measurement and this checkpoint. Two attempts are retained:
-  `runs/exp127-suite-r1-job.json` and `runs/exp127-suite-r2-job.json` each failed on the previous checkpoint's
-  still-current citation of `runs/exp126-suite-r4-job.json`, whose recorded head predates the batch reader;
-  checkpoint eighteen's citation is now marked history, as every superseded one is.
+- **Gate.** The suite re-issued at the committed head that carries the batch reader, the hostile-input
+  matrix, the measurement and this checkpoint; cited below in the form the plan contract reads.
+
+**Gate receipt:** `runs/exp127-suite-r3-job.json` - the complete suite re-issued at the committed head that carries checkpoint nineteen, the batch reader, the hostile-input matrix and [read-tool-batch-r3.json](read-tool-batch-r3.json); `runs/exp127-suite-r1-job.json` and `runs/exp127-suite-r2-job.json` failed on checkpoint eighteen's still-current citation, whose recorded head predates the batch reader, and are retained; `runs/exp126-suite-r4-job.json` keeps its numbers as the history of checkpoint eighteen.
