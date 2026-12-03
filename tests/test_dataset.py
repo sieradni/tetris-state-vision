@@ -7,6 +7,7 @@ import unittest
 
 from tetris_vision.cli import main
 from tetris_vision.dataset import generate, split_group
+from tetris_vision.reasons import REASON_EXITS
 
 
 class DatasetTests(unittest.TestCase):
@@ -66,8 +67,13 @@ class DatasetTests(unittest.TestCase):
             state_path.write_text(state_path.read_text()+"\n")
             predictions = root/"predictions.jsonl"
             predictions.write_text("")
-            with self.assertRaisesRegex(ValueError, "checksum mismatch"):
-                main(["evaluate", "--manifest", str(root/"manifest.jsonl"), "--predictions", str(predictions)])
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr):
+                code = main(["evaluate", "--manifest", str(root/"manifest.jsonl"),
+                              "--predictions", str(predictions)])
+            self.assertEqual(code, REASON_EXITS["input-invalid"])
+            self.assertIn("input-invalid", stderr.getvalue())
+            self.assertIn("checksum mismatch", stderr.getvalue())
 
     def test_diverse_generation_has_layout_and_profile_provenance(self):
         with tempfile.TemporaryDirectory() as scratch:
