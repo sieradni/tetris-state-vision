@@ -28,9 +28,10 @@ reload. A correction is a separate `review.json` bound to the read's `document_s
   excluded pages with their reasons instead of a silent drop.
 - **Evidence, measured in this checkout.** `runs/viewer-demo/sessions/dfb228f2177f31db/read-1.json`
   (`28,562` B, sha256 `abec2918...`) is the example checkpoint's read through the console; the
-  HTTP body equals that file byte for byte, its sha256 did not move when a correction was written
-  (`review.json`, `1` entry, `training_admissible: false`, `review` `valid`), and reloading the
-  page restored it. A second, console-issued read is the child's own `--out` file; a CLI run beside
+  HTTP body equals that file byte for byte, and its sha256 did not move when a correction was
+  recorded in the page at row 0, column 3 (`review.json`, `1` entry, sha256 `460945d6...`,
+  `training_admissible: false`, `review` `valid`, its `document_sha256` the same read sha256).
+  Reloading the page restored the entry, its badge and the valid record. A second, console-issued read is the child's own `--out` file; a CLI run beside
   it differs only in `runtime.latency_ms` and `runtime.peak_rss_bytes`, which are measured per
   invocation. The screen capture of all ten exits, the click and the reload were read from the
   running page.
@@ -38,15 +39,18 @@ reload. A correction is a separate `review.json` bound to the read's `document_s
   a review request and never a label; nothing was pushed, tagged or published; the `166` captures
   remain the owner's **no**, and the real-capture path stays closed.
 
-**Gate receipt:** `runs/viewer-suite-r1-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
-`385.850` s test clock, `390.891` s job, peak job commit `927,862,784` B under the declared
-`1,536` MiB, `git_dirty: false` at `5916d6c`), and the build check
-`runs/artifact-check-r6-job.json` (`passed`, exit `0`, `91.568` s, peak job commit
-`341,278,720` B under `2,048` MiB, `git_dirty: false` at `5916d6c`, carrying the
-`launch-budget-unpriced` verdict because its `--report` path is new). `5916d6c` is the commit
-that adds the console; the delivered head differs from it only in this checkpoint, the addendum and
-the run records - `git diff --name-only 5916d6c..HEAD -- src scripts tests` is empty - so the
-green run covers every executable file delivered.
+**Gate receipt:** `runs/viewer-suite-r2-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
+`527.179` s test clock, `532.259` s job, peak job commit `927,952,896` B under the declared
+`1,536` MiB, `git_dirty: false` at `80fd2fd`), and the build check
+`runs/artifact-check-r7-job.json` (`passed`, exit `0`, `105.466` s, peak job commit
+`343,154,688` B under `2,048` MiB, `git_dirty: false` at `80fd2fd`, carrying the
+`launch-budget-unpriced` verdict because its `--report` path is new). `80fd2fd` is the last
+commit that can change the console: it adds the review-change label the record card shows, and
+`5916d6c` is the commit before it. The delivered head differs from `80fd2fd` only in this
+checkpoint, the addendum and the run records - `git diff --name-only 80fd2fd..HEAD -- src scripts
+tests tools` is empty - so the green run covers every executable file delivered. The earlier
+citation, `runs/viewer-suite-r1-job.json` and `runs/artifact-check-r6-job.json` (`3,447` OK in
+`385.850` s at `5916d6c`), is superseded rather than edited: the page text changed after it.
 
 **Checkpoint 2026-12-03 (twenty-seven) - the wheel carries the artifact its own quickstart reads.**
 
