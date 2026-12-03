@@ -25,13 +25,14 @@ image (READ_TOOL section 6; `tetris_vision.tool.REVIEW_TARGETS`).
 - **Catalogue.** The change moved the live digest to `553d8957`, recorded with its reason in
   [catalogue-allowances.json](catalogue-allowances.json); nothing on the appearance read's path changed.
 
-Its first attempt, `runs/read-review-suite-r1-job.json`, was interrupted at admission (`running`, no exit
-code, no test ran) and is retained. The second, `runs/read-review-suite-r2-job.json`, failed (`956.939` s,
-`3` failures) because the live gate still cited the run of the head before this change and the live
-catalogue allowance had not moved with the read's declared change; both causes are fixed in this commit and
-the run is retained as history.
+Its attempts before the green run are the history of this checkpoint. The first,
+`runs/read-review-suite-r1-job.json`, and the third, `runs/read-review-suite-r3-job.json`, were interrupted
+by the host (`running`, no exit code, no test finished) and are retained. The second,
+`runs/read-review-suite-r2-job.json`, failed (`956.939` s, `3` failures) because the live gate still cited
+the run of the head before this change and the live catalogue allowance had not moved with the read's
+declared change; both causes were fixed before the third attempt, and every attempt is retained.
 
-**Gate receipt:** `runs/read-review-suite-r3-job.json` (the complete suite at this head, `git_dirty: false`;
+**Gate receipt:** `runs/read-review-suite-r4-job.json` (the complete suite at this head, `git_dirty: false`;
 its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
 that makes every refused slot name the place a reviewer writes it, and the run that closes checkpoint
 twenty-five.
