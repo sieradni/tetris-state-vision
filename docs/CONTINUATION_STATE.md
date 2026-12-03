@@ -1,5 +1,39 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-12-03 (twenty-seven) - the wheel carries the artifact its own quickstart reads.**
+
+Checkpoint twenty-six made the wheel the documented install but left `read` needing a checkpoint handed to
+it, so a person with only the distribution could get no read result. The wheel now carries
+`tetris_vision/example-checkpoint` - a random-initialized `TetrisStateNet-M2` (`647,098` parameters,
+`2,643,099` B of weights) saved from the committed code at seed `20261202` by
+`scripts/build_example_checkpoint.py`, `provenance: synthetic-example-checkpoint`, `trained: false` - and
+the documented quickstart reads it with `--checkpoint example`
+([docs/artifact-check-r2.json](artifact-check-r2.json); `scripts/verify_artifact.py`;
+[docs/example-checkpoint-r1.json](example-checkpoint-r1.json)).
+
+- **Measured from outside the checkout.** The wheel `tetris_state_vision-0.4.0-py3-none-any.whl`
+  (`2,562,555` B) installs into both clean environments under Python `3.14.7`; nothing is copied in and no
+  checkpoint is supplied. The documented `read --checkpoint example` exits `0` with schema `1.4`,
+  `needs_review` and `review` `required` (`6` rows this time), and `model_id` equals the packaged
+  manifest's digest; the in-process library returns the same document; `validate` accepts its state. The
+  receipt is `runs/artifact-check-r4-job.json` (`passed`, exit `0`, `72.254` s, peak job commit
+  `339,013,632` B under `2,048` MiB, `git_dirty: false` at `aaeb8aa`).
+- **A broken install is a documented exit.** The installed `example-checkpoint/weights.pt` removed, `read`
+  exits `6` `checkpoint-missing`, names the path and writes no document; the earlier exits, the batch and
+  the base install (`read` `8` `read-unavailable`) are unchanged.
+- **The docs say what the artifact does** (V-357). README installs the wheel and opens with
+  `--checkpoint example`, READ_TOOL section 2 does the same and section 11 records this measurement;
+  `tests/test_artifact_contract.py` asserts the package's only non-module files are the example
+  checkpoint's two (failing if that data path regresses), its manifest labels itself synthetic with a
+  matching digest, the missing directory exits `6` with its identifier, and `tetris-vision read ...
+  --checkpoint example` reads the packaged artifact.
+- **Nothing softened.** No capture, accuracy, threshold, verdict or frame moves; the packaged model is
+  untrained, so its read is a review request and never a score, and the artifact is labelled synthetic
+  everywhere - manifest, docs, filename `example-checkpoint-r1.json`, note. Nothing was pushed, tagged or
+  published.
+
+**Gate receipt:** runs/artifact-suite-r3-job.json (pending; filled by the commit after the run).
+
 **Checkpoint 2026-12-03 (twenty-six) - the wheel is the documented install, and a clean install proves it.**
 
 The release surface had one unproven half: every recipe in README and READ_TOOL began with the source
