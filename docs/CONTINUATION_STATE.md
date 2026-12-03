@@ -1,5 +1,45 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-12-03 (twenty-four) - the exit table is the contract, and it bites.**
+
+`tetris-vision read` has no nonzero exit a caller can observe without a registered identifier. The
+table below is the whole contract, printed by `read --help`, written in READ_TOOL section 4 and owned by
+`src/tetris_vision/reasons.py`; `tests/test_read_reasons.py` fails if the three disagree, if two causes
+share a status, if a status is returned that no entry owns, if a listed reason has no process that emits
+it, or if an emitted reason is not listed.
+
+| exit | reason | document |
+|---|---|---|
+| `0` | `needs-review` | written |
+| `1` | `internal-failure` | none |
+| `2` | `input-invalid` | none |
+| `3` | `no-board-pixels` | written |
+| `4` | `solver-refused` | written |
+| `5` | `decode-failed` | none |
+| `6` | `checkpoint-missing` | none |
+| `7` | `checkpoint-invalid` | none |
+| `8` | `read-unavailable` | none |
+| `9` | `usage-invalid` | none |
+
+- **The cross-check bites.** Four mutations of the delivered tree each turned `tests.test_read_reasons`
+  red and were reverted byte-identically (`git status --porcelain` empty, every digest unchanged): a
+  registry row deleted while its path still emits it (`ERROR` on the batch and the no-board test), a
+  documented row added with no emitting path (`FAIL` on the path guard and on the matrix for that reason),
+  `internal-failure` moved onto `input-invalid`'s exit `2` (`FAIL` on the documented table and the
+  matrix), and `_report` returning an unowned `42` (`FAIL` on every read expectation that branches on
+  the code).
+- **Nothing softened.** The success path still emits schema `1.3` with `needs_review` and reports
+  `runtime.threads`, no accuracy claim or real capture was added, the closed cards keep their digests and
+  the uncalibrated stance is unchanged.
+
+**Gate receipt:** `runs/read-exits-suite-r10-job.json` (`passed`, exit `0`, `3,426` tests `OK` in
+`420.641` s test clock, `425.364` s job, peak job commit `939,192,320` B under the declared `1,536` MiB,
+`git_dirty: false` at `3d3f08f`, no skips). The run's own commit is `3d3f08f`; the delivered head differs
+from it only in `docs/BUG_LOG.md`, `docs/CONTINUATION_STATE.md` and the receipt's own two files -
+`git diff --name-only 3d3f08f..HEAD -- src scripts tests` is empty - so the green run covers every
+executable file delivered, and the focused contracts (149 tests) are green at the delivered head.
+
+
 **Checkpoint 2026-12-03 (twenty-three) - no nonzero status leaves the read unnamed.**
 
 The command line still had observable nonzero statuses with no identifier: argparse's usage rejection
