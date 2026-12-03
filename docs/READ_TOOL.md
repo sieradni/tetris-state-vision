@@ -309,6 +309,35 @@ python scripts/run_bounded.py --memory-mib 2048 --wall-seconds 2400 --work-items
 ```
 
 The read tool's own contracts are `tests/test_read_tool.py` (a document never says `accepted`, every
-abstention is counted, the same image and checkpoint return the same state, the solver lists every refusal,
-an unusable request produces no document) and `tests/test_read_batch.py` (the order, the summary counts, the
-aggregate exit code and every hostile row).
+abstention is counted, every refused slot names the state field a reviewer writes, the same image and
+checkpoint return the same state, the solver lists every refusal, an unusable request produces no document)
+and `tests/test_read_batch.py` (the order, the summary counts, the aggregate exit code and every hostile row).
+
+## 11. The built artifact, measured
+
+`scripts/verify_artifact.py` builds the wheel from the delivered tree, installs it into two clean
+environments where the checkout is not on the import path, and drives every claim on this page through the
+installed console script and the in-process library. Receipt `runs/artifact-check-r3-job.json` (`passed`,
+exit `0`, `54.960` s job, peak job commit `507,867,136` B under the declared `2,048` MiB, `git_dirty:
+false` at `05b5efe`); report [artifact-check-r1.json](artifact-check-r1.json).
+
+| fact | value |
+|---|---|
+| wheel | `tetris_state_vision-0.3.0-py3-none-any.whl`, `202,882` B, `9dfefcbf…` |
+| install | the wheel with `[train]`, and the wheel alone, both under Python `3.14.7`; the import resolves to the install's `site-packages` |
+| versions | metadata `0.3.0`, code `0.3.0`, document `tool_version` `0.3.0`, generator `0.3.0` |
+| console script | `tetris-vision`, the wheel's one entry point |
+| package files | `45` modules and no other file in the package, so the wheel needs no package-data entry |
+| `read` | exit `0`, schema `1.4`, `needs_review`, `review` `required` with `3` rows writing `board`, `queue` and `hold` |
+| library | the same document as the CLI in `state`, `review`, `abstentions`, `reason`, `decision`, `schema_version` and `tool_version` |
+| `validate` | exit `0`, `{"valid": true, "schema_version": "1.1"}` on the read's own state |
+| exits | `2` `input-invalid`, `3` `no-board-pixels` and `4` `solver-refused` (both in their documents), `5` `decode-failed`, `6` `checkpoint-missing`, `9` `usage-invalid`, no traceback |
+| batch | `5` renders, `21` excluded pages (four mask pages per sample and the montage), `by_review {"required": 5}` |
+| base install | `read` exits `8` `read-unavailable`; `generate` completes |
+
+**What it is.** One build, two clean environments and one host, from the committed tree. The wheel is a
+release artifact built locally, not a published release: no package index holds it, the checkpoint it reads
+is kept outside the wheel ([CONTINUATION_STATE.md](CONTINUATION_STATE.md)), and no capture, accuracy or
+product number moves. `tests/test_artifact_contract.py` keeps the three versions equal, the entry point
+callable, the package module-only and every fenced console-script line in README and this page parseable by
+the installed parser, so a documented command that could not run from the install fails the suite.

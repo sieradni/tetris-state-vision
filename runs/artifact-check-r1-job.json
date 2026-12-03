@@ -1,0 +1,48 @@
+{
+  "supervisor_pid": 9876,
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/verify_artifact.py",
+    "--report",
+    "docs/artifact-check-r1.json"
+  ],
+  "git_head": "8c1164062d6d8a632fe9c61d6061c3013d89a223",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 2147483648,
+  "wall_seconds": 900.0,
+  "work_items": 60,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-bypassed",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "scripts/verify_artifact.py",
+      "--report",
+      "docs/artifact-check-r1.json"
+    ],
+    "reason": "the wheel build and the two clean installs declare no resource of their own: this run admits them unpriced"
+  },
+  "launch_refused": true,
+  "error": "ValueError(\"relative child executable '.venv/Scripts/python.exe' uses forward slashes; use an absolute path or backslash separators (V-030)\")",
+  "status": "failed",
+  "exit_code": 1,
+  "elapsed_seconds": 0.146
+}

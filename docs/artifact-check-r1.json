@@ -1,0 +1,99 @@
+{
+  "check": "artifact",
+  "wheel": {
+    "name": "tetris_state_vision-0.3.0-py3-none-any.whl",
+    "version": "0.3.0",
+    "bytes": 202882,
+    "sha256": "9dfefcbf549732b0c8d9f97022a817388e583e8efeee40213b22372c4c0d8bf4",
+    "console_script": "tetris-vision"
+  },
+  "install": {
+    "full": "the wheel with the train extra",
+    "base": "the wheel alone",
+    "import": "C:/Users/micha/AppData/Local/Temp/tetris-vision-artifact-wgynykha/full/Lib/site-packages/tetris_vision/__init__.py"
+  },
+  "versions": {
+    "metadata": "0.3.0",
+    "code": "0.3.0",
+    "document": "0.3.0",
+    "generator": "0.3.0",
+    "python": "3.14.7"
+  },
+  "cli": {
+    "exit": 0,
+    "schema_version": "1.4",
+    "decision": "needs_review",
+    "reason": "needs-review",
+    "review_status": "required",
+    "review_rows": 3,
+    "review_writes": [
+      "board",
+      "hold",
+      "queue"
+    ],
+    "state_schema": "1.1",
+    "tool_version": "0.3.0"
+  },
+  "library": {
+    "agrees": true,
+    "fields": [
+      "state",
+      "review",
+      "abstentions",
+      "reason",
+      "decision",
+      "schema_version",
+      "tool_version"
+    ]
+  },
+  "document": {
+    "schema_version": "1.4",
+    "state_schema": "1.1",
+    "review_status": "required",
+    "review_rows": 3,
+    "review_writes": [
+      "board",
+      "hold",
+      "queue"
+    ],
+    "abstentions": {
+      "board_cells": 200,
+      "unknown_board_cells": 0,
+      "hidden_board_cells": 0,
+      "untyped_occupied_cells": 61,
+      "active_unknown": false,
+      "ghost_unknown": false,
+      "queue_visibility": "unknown",
+      "queue_reported_slots": 0,
+      "queue_unknown_slots": 0,
+      "hold_status": "unknown"
+    }
+  },
+  "validate": {
+    "valid": true,
+    "schema_version": "1.1",
+    "decision": "needs_review"
+  },
+  "exit_matrix": {
+    "input-invalid": 2,
+    "decode-failed": 5,
+    "checkpoint-missing": 6,
+    "no-board-pixels": 3,
+    "solver-refused": 4,
+    "usage-invalid": 9
+  },
+  "batch": {
+    "images": 5,
+    "excluded": 21,
+    "by_review": {
+      "required": 5,
+      "unavailable": 0
+    }
+  },
+  "base_install": {
+    "read": 8,
+    "reason": "read-unavailable",
+    "generate": "complete"
+  },
+  "note": "One build on one host; the wheel is a release artifact, not a published release."
+}

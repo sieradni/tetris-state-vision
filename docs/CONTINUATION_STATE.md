@@ -1,5 +1,45 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-12-03 (twenty-six) - the wheel is the documented install, and a clean install proves it.**
+
+The release surface had one unproven half: every recipe in README and READ_TOOL began with the source
+checkout's launcher, so a person holding only the built distribution could not follow the docs. The wheel is
+now what the docs install: `tetris-vision` is its one entry point, it carries `45` modules and no other
+package file, its metadata version, `tetris_vision.__version__` and the document's `tool_version` are the same
+`0.3.0`, and the two environments the check builds - the wheel with `[train]` and the wheel alone - are
+where both flows are driven ([docs/artifact-check-r1.json](artifact-check-r1.json);
+`scripts/verify_artifact.py`).
+
+- **Measured from outside the checkout.** The wheel `tetris_state_vision-0.3.0-py3-none-any.whl`
+  (`202,882` B, `9dfefcbf…`) installs into both clean environments under Python `3.14.7`, and the import
+  resolves to the install's `site-packages`, not the tree. `read` exits `0` with schema `1.4`,
+  `needs_review` and `review` `required`, whose `3` rows write `board`, `queue` and `hold`; the in-process
+  library returns the same `state`, `review`, `abstentions`, `reason`, `decision`, `schema_version` and
+  `tool_version`, and `validate` accepts the document's own state.
+- **Every documented exit is the artifact's.** `input-invalid` `2`, `no-board-pixels` `3` and
+  `solver-refused` `4` (both in their documents), `decode-failed` `5`, `checkpoint-missing` `6` and
+  `usage-invalid` `9`, with no traceback; the batch reads `5` renders and excludes `21` pages with
+  `by_review {"required": 5}`; and the base install - the wheel without the extra - still generates,
+  validates and evaluates, with `read` exiting `8` `read-unavailable`.
+- **The docs say what the artifact does.** README installs the wheel and runs `generate` and `read` from it,
+  READ_TOOL section 2 gives the console-script form and labels the launcher recipe as the checkout's, and
+  section 11 records this measurement; `tests/test_artifact_contract.py` parses every fenced
+  console-script line in both pages with the installed parser, so a documented command that cannot run fails
+  the suite, and it fails if the version, the entry point, the declared dependencies or the package's
+  module-only content drift.
+- **Nothing softened.** No capture, accuracy, threshold, verdict or frame moves; the reader is still
+  uncalibrated, `needs-review` is still a review request, and the `166` captures are still the owner's
+  **no**. Nothing was pushed, tagged or published: the wheel is built locally, not released.
+
+Its attempts are retained. `runs/artifact-check-r1-job.json` was refused at admission by the runner's own
+relative-executable rule (V-030, exit `1`, no child ran), and `runs/artifact-check-r2-job.json` failed
+(`47.326` s) on the instrument's own check - it read two document reasons from standard error, where the
+artifact correctly keeps them in the document - and that is fixed before the third attempt.
+
+**Gate receipt:** `runs/artifact-suite-r1-job.json` (the complete suite at this head, `git_dirty: false`;
+its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
+that makes the wheel the documented install, and the run that closes checkpoint twenty-six.
+
 **Checkpoint 2026-12-03 (twenty-five) - every refused slot names the place a reviewer writes it.**
 
 `tetris-vision read` counted the slots it refused and never said what a caller could do with a count. Every
@@ -32,7 +72,8 @@ by the host (`running`, no exit code, no test finished) and are retained. The se
 the run of the head before this change and the live catalogue allowance had not moved with the read's
 declared change; both causes were fixed before the third attempt, and every attempt is retained.
 
-**Gate receipt:** `runs/read-review-suite-r4-job.json` (`passed`, exit `0`, `3,429` tests `OK` in `423.098` s
+**Gate receipt (history, superseded by checkpoint twenty-six):** `runs/read-review-suite-r4-job.json`
+(`passed`, exit `0`, `3,429` tests `OK` in `423.098` s
 test clock, `428.093` s job, peak job commit `939,237,376` B under the declared `1,536` MiB, `git_dirty:
 false` at `1384c22`, no skips) - the complete suite at the head that makes every refused slot name the
 place a reviewer writes it, and the run that closes checkpoint twenty-five. The run's own commit is
