@@ -38,9 +38,13 @@ correctly keeps them in the document - which was fixed before the third attempt;
 failed (`361.291` s) because the live catalogue still held the digest of the tree before this change, and
 that allowance is moved here.
 
-**Gate receipt:** `runs/artifact-suite-r2-job.json` (the complete suite at this head, `git_dirty: false`;
-its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
-that makes the wheel the documented install, and the run that closes checkpoint twenty-six.
+**Gate receipt:** `runs/artifact-suite-r2-job.json` (`passed`, exit `0`, `3,435` tests `OK` in `339.765` s
+test clock, `343.603` s job, peak job commit `1,006,235,648` B under the declared `1,536` MiB, `git_dirty:
+false` at `835b544`, no skips) - the complete suite at the head that makes the wheel the documented
+install, and the run that closes checkpoint twenty-six. The run's own commit is `835b544`; the delivered head
+differs from it only in `docs/CONTINUATION_STATE.md`, `docs/READ_TOOL.md` and the receipt's own two files -
+`git diff --name-only 835b544..HEAD -- src scripts tests` is empty - so the green run covers every
+executable file delivered, and the focused contracts are green at the delivered head.
 
 **Checkpoint 2026-12-03 (twenty-five) - every refused slot names the place a reviewer writes it.**
 
