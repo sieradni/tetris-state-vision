@@ -1,4 +1,43 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-12-03 (twenty-one) - the thread flag is a measured lever, and the default stays the basis.**
+
+The release surface's one latency lever is now priced. `scripts/measure_read_threads.py` loads one artifact and
+reads the same `25` renders at `1`, `2` and `4` threads, interleaved over two rounds so no arm owns a warm-up;
+receipt `runs/read-threads-r3-job.json` (`passed`, exit `0`, `66.867` s, peak `789,794,816` B under the
+declared `2,048` MiB, `git_dirty: false` at `4e38c48`); report
+[docs/read-tool-threads-r1.json](read-tool-threads-r1.json), measured on this host's CPU with one thread
+declared in the job.
+
+- **The flag is worth `2.34x`.** Medians `645.694` ms at `1` thread, `393.606` at `2` (`1.64x`) and
+  `275.702` at `4` (`2.34x`); both rounds order the arms the same way (`644.527`/`402.857`/`274.854` and
+  `646.861`/`384.356`/`276.551`) over `25` renders and `101` excluded pages, `0` rejected, and no read
+  refused.
+- **The default stays `1`.** COMPUTE.md section 2's comparability rule is unchanged: every published
+  per-image figure is quoted at `1` thread, so a default of `4` would make the documented number the one
+  setting nobody runs. The lever is declared beside the flag and in [READ_TOOL.md](READ_TOOL.md) sections 2
+  and 7 with its price, and `runtime.threads` already records which count a document was read at.
+- **What the number is.** One host, one artifact, one declared synthetic population - a latency, not a
+  budget and not an accuracy claim. READ_TOOL section 7's `1,698.456` ms single-image median is one process
+  per image including its checkpoint load, not a second thread measurement; no published figure moved.
+- **Not changed.** No threshold, requirement, verdict, corpus or frame moves; addendum seventy's refusal of
+  the `166` captures, `read103b-unadmitted`, `exp104-carries`, `exp111-indeterminate`, `exp112-unresolved`,
+  `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`,
+  `exp118-residual-read`, `exp119-cannot-separate` and EXP-125's wall stand; no `GROUP_SPACE` or
+  `BOARD_BLOCKS` change, no generator block, no refit; queue, hold and `all_three` remain unmeasured.
+- **What is next.** Not another latency arm. The next object on the release surface is what a caller cannot
+  do with the document as it stands: the read is uncalibrated on every population this project may measure,
+  so no field it writes is a claim. The research route stays blocked on the owner's column `4` refit
+  ([PLAN.md](PLAN.md); [DIRECTION.md](DIRECTION.md) addendum seventy-one; V-351).
+
+**Gate receipt:** `runs/read-threads-suite-r2-job.json` (the complete suite at the head this checkpoint lands
+on, `git_dirty: false`; its numbers and head are filled by the docs commit that follows the run) - the
+complete suite re-issued at the committed head that prices the read tool's thread flag, its default and the
+help text beside it. `runs/read-threads-suite-r1-job.json` is retained as a failed attempt (`3` failures in
+`1,018.209` s of test clock: the stale standing gate citation, and the two live-catalogue pins that the new
+`--threads` help text moved without a recorded reason, now recorded in
+[catalogue-allowances.json](catalogue-allowances.json)). `runs/exp128-suite-r1-job.json` keeps its numbers as
+the history of checkpoint twenty.
+
 **Checkpoint 2026-11-27 (sixth) - the read was never the wall: the pixel channel is measured, the frame binds.**
 
 EXP-083 measured the two premises the programme rests on. Card `EXP-083` at `37c96bb`, with its two
@@ -8323,4 +8362,4 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
 - **Next.** The only measured target that admits is unchanged: column `4`'s per-client form (EXP-119's
   unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.
 
-**Gate receipt:** `runs/exp128-suite-r1-job.json` (`passed`, exit `0`, `3,409` tests `OK` in `1,053.845` s test clock, `1,061.26` s job, peak job commit `896,126,976` B under the declared `1,536` MiB, `git_dirty: false` at `c1f01aa`) - the complete suite re-issued at the committed head that carries checkpoint twenty, the directory selection rule, its exclusions, the interleaved measurement and the re-run hostile matrix; `runs/exp127-suite-r3-job.json` keeps its numbers as the history of checkpoint nineteen.
+**Gate receipt (history, superseded by checkpoint twenty-one):** `runs/exp128-suite-r1-job.json` (`passed`, exit `0`, `3,409` tests `OK` in `1,053.845` s test clock, `1,061.26` s job, peak job commit `896,126,976` B under the declared `1,536` MiB, `git_dirty: false` at `c1f01aa`) - the complete suite re-issued at the committed head that carries checkpoint twenty, the directory selection rule, its exclusions, the interleaved measurement and the re-run hostile matrix; `runs/exp127-suite-r3-job.json` keeps its numbers as the history of checkpoint nineteen.
