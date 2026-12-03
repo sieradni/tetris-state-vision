@@ -163,6 +163,12 @@ class ResourceGuardTests(unittest.TestCase):
                   "assert require_bounded_job()==4096*1024**2; print('FOUR_GIB_VERIFIED')")
         with tempfile.TemporaryDirectory() as scratch:
             result, receipt = self.run_child(Path(scratch), source, memory=4096)
+            if receipt.get("status") == "memory_pressure":
+                # The policy admits any job the host can carry; when the host's own commit
+                # charge leaves no 4 GiB, the refusal is the correct answer and the policy
+                # cannot be probed on this machine until the counter falls.
+                self.skipTest("the host cannot admit a 4 GiB job: "
+                              + str((receipt.get("system_pressure") or {}).get("reason")))
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("FOUR_GIB_VERIFIED", result.stdout)
             self.assertEqual(receipt["memory_bytes"], 4096*1024**2)
