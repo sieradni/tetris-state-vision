@@ -13,6 +13,11 @@ state: the reader is uncalibrated on every population this project is allowed to
 says `needs_review` or `unsupported` and counts the slots it refuses to fill. A consumer decides whether a
 partial read is worth reviewing; the tool does not decide that for them.
 
+Every outcome names its cause. A document carries one `reason` from the table in section 4 and the process
+status is that reason's, so a script branches on a stable identifier and an exit status instead of on prose:
+a corrupt image, an image with no board in it, a board read without calibration and a missing checkpoint are
+four different answers with four different codes, and `detail` is prose that is never parsed.
+
 The document is a plain JSON object with no binary payload, so it can be stored, diffed and re-read by a
 solver or bot adapter without importing this package.
 
@@ -72,16 +77,27 @@ writes one document.
 A batch whose inputs contain no image at all is a refused request: exit `2`, message on standard error, no
 document. The single-image path is unchanged: exit `0`/`3`/`4` with a document, exit `2` with none.
 
-## 4. Exit codes
+## 4. Outcome reasons and exit codes
 
-| code | meaning | document |
-|---|---|---|
-| `0` | a partial read that needs review | written |
-| `3` | the image is `unsupported`: nothing readable in it | written |
-| `4` | a solver conversion was requested and refused; every reason is listed | written |
-| `2` | the request is unusable: missing image, undecodable image, incomplete or mismatched artifact | not written |
+Every outcome has one stable identifier, one process exit status and one document rule. The same rows are
+printed by `tetris-vision read --help`, and `tests/test_read_reasons.py` fails if the three disagree, or if a
+listed reason has no path that emits it, or if a reason is emitted without being listed.
 
-No code means "accepted", and no code means "accurate".
+| exit | reason | document | when |
+|---|---|---|---|
+| `0` | `needs-review` | written | a board-like region was read, but the reader is uncalibrated on that population; no field it writes is a claim |
+| `2` | `input-invalid` | none | the request is unusable before any pixel is decoded: absent, a directory, no pixels, over the declared ceiling |
+| `3` | `no-board-pixels` | written | the image decoded, but no readable pixel survived the read's own frame; the board is absent and everything else unknown |
+| `4` | `solver-refused` | written | a solver conversion was requested and every reason it cannot be is listed |
+| `5` | `decode-failed` | none | the input was readable, but its bytes are not a decodable image: truncated, empty, or not an image at all |
+| `6` | `checkpoint-missing` | none | the checkpoint artifact, or one of its parts, is absent |
+| `7` | `checkpoint-invalid` | none | the checkpoint's parts are present but unreadable, or disagree with their own config or checksums |
+
+`0` is a review request: no exit status and no reason means "accepted", and none means "accurate". `3`
+outranks a requested solver conversion (`4`) because there is no board to convert. A batch's own status is
+`0` only when every record is `0`, and otherwise the least nonzero code present, so `2` wins over `3`-`7` in
+one mixed request. A missing `train` dependency prints its own message and exits `2` before any request is
+parsed; it writes no document and carries no reason.
 
 ## 5. Hostile input is a documented outcome
 
@@ -112,9 +128,10 @@ with no traceback.
 | field | contents |
 |---|---|
 | `tool`, `tool_version` | `tetris-state-vision`, the package version |
-| `schema_version` | the state schema, `1.1` |
+| `schema_version` | the document schema, `1.3` (the same on a batch; the `state` schema is `1.1`) |
 | `model_id` | the checkpoint's `weights_sha256`, so a document names its artifact |
 | `decision` | `needs_review` or `unsupported`; never `accepted` |
+| `reason`, `detail` | one identifier from section 4, and its prose detail (null where the cause needs none); `detail` is never parsed |
 | `abstentions` | `board_cells`, `unknown_board_cells`, `hidden_board_cells`, `untyped_occupied_cells`, `active_unknown`, `ghost_unknown`, `queue_visibility`, `queue_reported_slots`, `queue_unknown_slots`, `hold_status` |
 | `solver` | `not_requested`, or `refused` with every reason, or `ready` with `hold_available` |
 | `runtime` | `device`, `threads`, `latency_ms`, `peak_rss_bytes` (null where the platform has no counter), `image_size` |

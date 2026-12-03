@@ -89,13 +89,13 @@ class BatchReadTests(unittest.TestCase):
         self.assertEqual(summary["images"], 5)
         self.assertEqual(sum(summary["by_exit"].values()), 5)
         self.assertEqual(sum(summary["by_reason"].values()), 5)
-        self.assertEqual(summary["by_exit"]["2"], 1)
-        self.assertEqual(summary["by_reason"]["input-error"], 1)
+        self.assertEqual(summary["by_exit"]["5"], 1)
+        self.assertEqual(summary["by_reason"]["decode-failed"], 1)
         self.assertEqual(sum(summary["by_decision"].values()), 4)
         self.assertGreater(summary["wall_seconds"], 0.)
         self.assertGreater(document["runtime"]["total_image_ms"], 0.)
         self.assertIsNotNone(document["runtime"]["median_latency_ms"])
-        self.assertEqual(batch_exit(document), 2)
+        self.assertEqual(batch_exit(document), 5)
 
     def test_one_bad_input_does_not_stop_the_batch(self):
         (self.images/"broken.png").write_bytes(b"")
@@ -104,7 +104,8 @@ class BatchReadTests(unittest.TestCase):
         bad = [record for record in document["records"] if record["input"].endswith("broken.png")]
         self.assertEqual(len(good), 1)
         self.assertIn("state", good[0])
-        self.assertEqual(bad[0]["exit"], 2)
+        self.assertEqual(bad[0]["exit"], 5)
+        self.assertEqual(bad[0]["reason"], "decode-failed")
         self.assertIn("could not be decoded", bad[0]["detail"])
 
     def test_the_cli_writes_one_batch_document_and_aggregates_its_code(self):
@@ -114,7 +115,10 @@ class BatchReadTests(unittest.TestCase):
                      "--out", str(path)])
         document = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(document["mode"], "batch")
-        self.assertEqual(code, 2)
+        self.assertEqual(code, 5)
+        broken = [record for record in document["records"]
+                  if record["input"].endswith("broken.png")]
+        self.assertEqual((broken[0]["exit"], broken[0]["reason"]), (5, "decode-failed"))
         self.assertEqual(document["summary"]["images"], 5)
         self.assertEqual(document["checkpoint"]["model_id"], self.record["weights_sha256"])
 
@@ -150,44 +154,44 @@ class HostileInputTests(unittest.TestCase):
         path = self.root/"truncated.png"
         path.write_bytes(png_bytes()[:40])
         record = self.row(path)
-        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertEqual((record["exit"], record["reason"]), (5, "decode-failed"))
         self.assertIn("could not be decoded", record["detail"])
 
     def test_a_zero_byte_file_is_an_input_error(self):
         path = self.root/"zero.png"
         path.write_bytes(b"")
         record = self.row(path)
-        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertEqual((record["exit"], record["reason"]), (5, "decode-failed"))
 
     def test_a_text_file_with_an_image_extension_is_an_input_error(self):
         path = self.root/"text.png"
         path.write_text("not an image", encoding="utf-8")
         record = self.row(path)
-        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertEqual((record["exit"], record["reason"]), (5, "decode-failed"))
         self.assertIn("could not be decoded", record["detail"])
 
     def test_a_directory_where_an_image_belongs_is_an_input_error(self):
         record = self.row(self.root)
-        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-invalid"))
         self.assertIn("directory", record["detail"])
 
     def test_oversized_dimensions_are_refused_before_decoding(self):
         path = self.root/"huge.png"
         path.write_bytes(oversized_png())
         record = self.row(path)
-        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-invalid"))
         self.assertIn("input ceiling", record["detail"])
         bomb = self.root/"bomb.png"
         bomb.write_bytes(oversized_png(20000, 20000))
         record = self.row(bomb)
-        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-invalid"))
         self.assertIn("input ceiling", record["detail"])
 
     def test_an_unlocatable_board_is_unsupported(self):
         path = self.root/"empty-alpha.png"
         Image.new("RGBA", (64, 80), (255, 0, 0, 0)).save(path)
         record = self.row(path)
-        self.assertEqual((record["exit"], record["reason"]), (3, "unsupported"))
+        self.assertEqual((record["exit"], record["reason"]), (3, "no-board-pixels"))
         self.assertEqual(record["decision"], "unsupported")
         self.assertIsNone(record["state"]["board"])
         self.assertEqual(record["abstentions"]["board_cells"], 0)
@@ -196,7 +200,7 @@ class HostileInputTests(unittest.TestCase):
         blocked = self.root/"not-a-directory.png"
         Image.new("RGB", (64, 80), (1, 1, 1)).save(blocked)
         record = self.row(blocked/"child.png")
-        self.assertEqual((record["exit"], record["reason"]), (2, "input-error"))
+        self.assertEqual((record["exit"], record["reason"]), (2, "input-invalid"))
         self.assertIn("not found", record["detail"])
 
     def test_a_checkpoint_with_a_missing_part_makes_every_record_an_input_error(self):
@@ -205,8 +209,9 @@ class HostileInputTests(unittest.TestCase):
         (broken/"weights.pt").unlink()
         document = batch_document([self.root], checkpoint=broken)
         self.assertEqual(document["checkpoint"]["status"], "failed")
-        self.assertEqual(document["summary"]["by_exit"]["2"], document["summary"]["images"])
-        self.assertTrue(all(record["exit"] == 2 for record in document["records"]))
+        self.assertEqual(document["summary"]["by_exit"]["6"], document["summary"]["images"])
+        self.assertTrue(all(record["exit"] == 6 for record in document["records"]))
+        self.assertEqual(document["checkpoint"]["reason"], "checkpoint-missing")
         self.assertIn("incomplete", document["checkpoint"]["reasons"][0])
 
     def test_a_checkpoint_with_a_wrong_part_makes_every_record_an_input_error(self):
@@ -215,6 +220,8 @@ class HostileInputTests(unittest.TestCase):
         (broken/"weights.pt").write_bytes(b"not the weights")
         document = batch_document([self.root], checkpoint=broken)
         self.assertEqual(document["checkpoint"]["status"], "failed")
+        self.assertEqual(document["checkpoint"]["reason"], "checkpoint-invalid")
+        self.assertTrue(all(record["exit"] == 7 for record in document["records"]))
         self.assertIn("checksum", document["checkpoint"]["reasons"][0])
 
     def test_every_hostile_row_reaches_the_cli_without_a_traceback(self):
@@ -235,6 +242,9 @@ class HostileInputTests(unittest.TestCase):
         self.assertTrue(out.is_file())
         self.assertNotIn("Traceback", stderr.getvalue())
         self.assertEqual(stderr.getvalue(), "")
+        reasons = json.loads(out.read_text(encoding="utf-8"))["summary"]["by_reason"]
+        self.assertEqual((reasons["decode-failed"], reasons["input-invalid"],
+                          reasons["no-board-pixels"], reasons["needs-review"]), (3, 1, 1, 1))
 
     def test_the_single_image_path_writes_no_document_on_an_input_error(self):
         stderr = io.StringIO()
@@ -329,7 +339,7 @@ class DirectorySelectionTests(unittest.TestCase):
         self.assertEqual(len(inputs), 9)
         self.assertEqual(len(rejected), 1)
         self.assertEqual(Path(rejected[0]["input"]).name, "image.png")
-        self.assertEqual((rejected[0]["exit"], rejected[0]["reason"]), (2, "input-error"))
+        self.assertEqual((rejected[0]["exit"], rejected[0]["reason"]), (2, "input-invalid"))
         self.assertIn("is missing", rejected[0]["detail"])
 
     def test_the_cli_reads_every_render_in_the_directory_and_names_the_rest(self):

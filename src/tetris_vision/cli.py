@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from .reasons import reason_table
 from .state import VisionState, check
 
 
@@ -13,7 +14,8 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="validate a rich state JSON")
     validate.add_argument("state", type=Path)
-    read = commands.add_parser("read", help="read one image or a batch; documents need review, never accepted")
+    read = commands.add_parser("read", help="read one image or a batch; documents need review, never accepted",
+                               epilog=reason_table(), formatter_class=argparse.RawDescriptionHelpFormatter)
     read.add_argument("inputs", type=Path, nargs="+", metavar="INPUT",
                       help="an image, or a directory or several inputs for a batch")
     read.add_argument("--checkpoint", type=Path, required=True)
@@ -38,8 +40,9 @@ def main(argv=None):
     elif args.command == "read":
         try:
             from .runtime import ImageParser
-            from .tool import (InputError, batch_document, batch_exit, exit_code, open_image,
-                               read_image, write_document)
+            from .reasons import REASON_EXITS, ReadError
+            from .tool import (batch_document, batch_exit, exit_code, open_image, read_image,
+                               write_document)
         except ImportError as error:
             print(f"tetris-vision read: optional train dependency required ({error})", file=sys.stderr)
             return 2
@@ -54,9 +57,9 @@ def main(argv=None):
                 document = batch_document(args.inputs, checkpoint=args.checkpoint,
                                           solver_hold=args.solver_hold, threads=args.threads)
                 code = batch_exit(document)
-        except (InputError, ValueError) as error:
-            print(f"tetris-vision read: {error}", file=sys.stderr)
-            return 2
+        except ReadError as error:
+            print(f"tetris-vision read: {error.reason}: {error.detail}", file=sys.stderr)
+            return REASON_EXITS[error.reason]
         if args.out is None:
             print(json.dumps(document, indent=2, allow_nan=False))
         else:

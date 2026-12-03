@@ -21,7 +21,8 @@ from tetris_vision.dataset import generate
 from tetris_vision.checkpoint import save_checkpoint
 from tetris_vision.model import ModelConfig, TetrisStateNet
 from tetris_vision.runtime import ImageParser
-from tetris_vision.tool import (InputError, batch_document, batch_exit, open_image, peak_rss_bytes,
+from tetris_vision.reasons import REASON_EXITS, ReadError
+from tetris_vision.tool import (batch_document, batch_exit, open_image, peak_rss_bytes,
                                 record_for)
 
 
@@ -128,8 +129,9 @@ def matrix(scratch, checkpoint, good_image, threads):
             try:
                 open_image(target)
                 row = {"case": name, "api_exit": 0, "api_reason": None, "detail": None}
-            except InputError as error:
-                row = {"case": name, "api_exit": 2, "api_reason": "input-error", "detail": str(error)}
+            except ReadError as error:
+                row = {"case": name, "api_exit": REASON_EXITS[error.reason],
+                       "api_reason": error.reason, "detail": error.detail}
             empty = scratch/"empty-directory"
             empty.mkdir(exist_ok=True)
             out = scratch/"matrix"/"empty-directory.json"

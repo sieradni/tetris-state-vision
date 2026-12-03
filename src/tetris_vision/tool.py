@@ -22,6 +22,8 @@ from PIL import Image, UnidentifiedImageError
 
 from . import __version__
 from .adapter import solver_refusals
+from .reasons import (DecodeError, InputError, READ_REASONS, REASON_DOCUMENTS, REASON_EXITS,
+                       ReadError)
 from .state import VisionState, check
 
 # The read path's declared source budget (mirrors preprocess.prepare_image). It is
@@ -33,15 +35,10 @@ IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg")
 MANIFEST_NAME = "manifest.jsonl"
 EXCLUSION_REASON = "not-a-render"
 INPUT_ORDER = "records are sorted by their resolved input path in POSIX form"
-EXIT_CODES = {"needs_review": 0, "unsupported": 3}
-DECISIONS = frozenset(EXIT_CODES)
-REASONS = {0: "needs-review", 2: "input-error", 3: "unsupported", 4: "solver-refused"}
-SUMMARY_EXITS = ("0", "2", "3", "4")
-SUMMARY_REASONS = ("needs-review", "input-error", "unsupported", "solver-refused")
-
-
-class InputError(ValueError):
-    """The request cannot be read: no document exists and no pixels were claimed."""
+DECISIONS = frozenset({"needs_review", "unsupported"})
+DOCUMENT_SCHEMA = "1.3"
+SUMMARY_EXITS = tuple(str(code) for code in sorted(set(REASON_EXITS.values())))
+SUMMARY_REASONS = tuple(READ_REASONS)
 
 
 class _ProcessMemoryCounters(ctypes.Structure):
@@ -105,8 +102,8 @@ def open_image(path: Path) -> Image.Image:
     except Image.DecompressionBombError as error:
         raise InputError(f"image exceeds the declared input ceiling of "
                          f"{MAX_INPUT_PIXELS} pixels and {MAX_INPUT_SIDE} per side: {path} ({error})") from error
-    except (UnidentifiedImageError, OSError, ValueError) as error:
-        raise InputError(f"image could not be decoded: {path} ({error})") from error
+    except (UnidentifiedImageError, OSError, ValueError, SyntaxError) as error:
+        raise DecodeError(f"image could not be decoded: {path} ({error})") from error
 
 
 def abstention_counts(state: VisionState) -> dict:
@@ -128,24 +125,35 @@ def abstention_counts(state: VisionState) -> dict:
 def read_image(parser, image: Image.Image, *, solver_hold: str | None = None,
                threads: int = 1) -> dict:
     """Read one image once and return the document a release caller must review."""
-    check(type(threads) is int and 1 <= threads <= 32, "thread count must be 1..32")
-    check(solver_hold in (None, "available", "unavailable"),
-          "solver hold must be available, unavailable or absent")
+    if solver_hold not in (None, "available", "unavailable"):
+        raise InputError(f"solver hold must be available, unavailable or absent: {solver_hold!r}")
+    if type(threads) is not int or not 1 <= threads <= 32:
+        raise InputError(f"thread count must be 1..32: {threads!r}")
     torch.set_num_threads(threads)
     started = time.perf_counter()
     with torch.no_grad():
         state = parser.parse_image(image)
     latency_ms = (time.perf_counter()-started)*1000.
-    check(state.decision in DECISIONS, "the reader returned a decision it cannot support")
+    if state.decision not in DECISIONS:
+        raise ReadError(f"the reader returned a decision it cannot support: {state.decision}")
     if solver_hold is None:
         solver = {"status": "not_requested"}
     else:
         reasons = solver_refusals(state, hold_available=solver_hold == "available")
         solver = ({"status": "refused", "reasons": list(reasons)} if reasons
                   else {"status": "ready", "hold_available": solver_hold == "available"})
+    if state.decision == "unsupported":
+        # There is no board to convert, so this outranks a refused solver conversion.
+        reason, detail = "no-board-pixels", ("no readable pixel survived the read's frame: "
+                                             "the board is absent")
+    elif solver["status"] == "refused":
+        reason, detail = "solver-refused", f"{len(solver['reasons'])} reasons listed in solver.reasons"
+    else:
+        reason, detail = "needs-review", None
     return {"tool": "tetris-state-vision", "tool_version": __version__,
-            "schema_version": state.schema_version, "model_id": state.model_id,
-            "decision": state.decision, "abstentions": abstention_counts(state),
+            "schema_version": DOCUMENT_SCHEMA, "model_id": state.model_id,
+            "decision": state.decision, "reason": reason, "detail": detail,
+            "abstentions": abstention_counts(state),
             "solver": solver,
             "runtime": {"device": "cpu", "threads": threads,
                         "latency_ms": round(latency_ms, 3),
@@ -155,12 +163,8 @@ def read_image(parser, image: Image.Image, *, solver_hold: str | None = None,
 
 
 def exit_code(document: dict) -> int:
-    """0 needs review, 3 unsupported, 4 solver refused; no success means accepted."""
-    if document["decision"] == "unsupported":
-        return EXIT_CODES["unsupported"]
-    if document["solver"]["status"] == "refused":
-        return 4
-    return EXIT_CODES["needs_review"]
+    """The status the document's own reason carries: `0` is a review request, never accepted."""
+    return REASON_EXITS[document["reason"]]
 
 
 def record_for(parser, path: Path, *, solver_hold: str | None = None, threads: int = 1) -> dict:
@@ -168,11 +172,11 @@ def record_for(parser, path: Path, *, solver_hold: str | None = None, threads: i
     name = Path(path).as_posix()
     try:
         document = read_image(parser, open_image(path), solver_hold=solver_hold, threads=threads)
-    except (InputError, ValueError, OSError, RuntimeError) as error:
-        return {"input": name, "exit": 2, "reason": REASONS[2], "detail": str(error),
-                "decision": None}
-    code = exit_code(document)
-    return {"input": name, "exit": code, "reason": REASONS[code], "detail": None, **document}
+    except ReadError as error:
+        return {"input": name, "exit": REASON_EXITS[error.reason], "reason": error.reason,
+                "detail": error.detail, "decision": None}
+    return {"input": name, "exit": exit_code(document), "reason": document["reason"],
+            "detail": document["detail"], **document}
 
 
 def _manifest_renders(directory: Path) -> set[str] | None:
@@ -217,13 +221,13 @@ def collect_inputs(paths) -> tuple[list[Path], list[dict], list[dict]]:
                     excluded.setdefault(key, {"input": key, "reason": EXCLUSION_REASON,
                                               "detail": f"not named as a render by {MANIFEST_NAME}"})
             for key in sorted((renders or set()) - seen):
-                rejected.append({"input": key, "exit": 2, "reason": REASONS[2],
+                rejected.append({"input": key, "exit": 2, "reason": "input-invalid",
                                  "detail": f"render named by {MANIFEST_NAME} is missing",
                                  "decision": None})
         elif path.is_file():
             chosen.setdefault(path.resolve().as_posix(), path)
         else:
-            rejected.append({"input": path.as_posix(), "exit": 2, "reason": REASONS[2],
+            rejected.append({"input": path.as_posix(), "exit": 2, "reason": "input-invalid",
                              "detail": f"input not found: {path}", "decision": None})
     if not chosen and not rejected:
         names = ", ".join(str(path) for path in paths)
@@ -238,9 +242,10 @@ def collect_inputs(paths) -> tuple[list[Path], list[dict], list[dict]]:
 def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
                    threads: int = 1) -> dict:
     """Read every input in one process, one checkpoint load, one deterministic order."""
-    check(type(threads) is int and 1 <= threads <= 32, "thread count must be 1..32")
-    check(solver_hold in (None, "available", "unavailable"),
-          "solver hold must be available, unavailable or absent")
+    if solver_hold not in (None, "available", "unavailable"):
+        raise InputError(f"solver hold must be available, unavailable or absent: {solver_hold!r}")
+    if type(threads) is not int or not 1 <= threads <= 32:
+        raise InputError(f"thread count must be 1..32: {threads!r}")
     from .runtime import ImageParser
     started = time.perf_counter()
     inputs, excluded, rejected = collect_inputs(paths)
@@ -251,11 +256,12 @@ def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
     parser = None
     try:
         parser = ImageParser.from_checkpoint(checkpoint)
-    except (ValueError, OSError) as error:
-        load_error = str(error)
+    except ReadError as error:
+        load_error = error
     if parser is None:
-        records = [{"input": path.resolve().as_posix(), "exit": 2, "reason": REASONS[2],
-                    "detail": load_error, "decision": None} for path in inputs] + rejected
+        records = [{"input": path.resolve().as_posix(),
+                    "exit": REASON_EXITS[load_error.reason], "reason": load_error.reason,
+                    "detail": load_error.detail, "decision": None} for path in inputs] + rejected
         model_id = None
     else:
         records = [record_for(parser, path, solver_hold=solver_hold, threads=threads)
@@ -272,13 +278,13 @@ def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
         exits[str(record["exit"])] += 1
         reasons[record["reason"]] += 1
     return {"tool": "tetris-state-vision", "tool_version": __version__, "mode": "batch",
-            "schema_version": "1.2",
+            "schema_version": DOCUMENT_SCHEMA,
             "inputs": {"roots": [Path(path).as_posix() for path in paths],
                        "extensions": list(IMAGE_EXTENSIONS), "order": INPUT_ORDER,
                        "images": len(records), "excluded": excluded,
                        "excluded_reasons": excluded_reasons},
             "checkpoint": ({"path": Path(checkpoint).as_posix(), "status": "failed",
-                            "reasons": [load_error]} if parser is None
+                            "reason": load_error.reason, "reasons": [load_error.detail]} if parser is None
                            else {"path": Path(checkpoint).as_posix(), "status": "loaded",
                                  "model_id": model_id}),
             "runtime": {"device": "cpu", "threads": threads,
@@ -290,17 +296,17 @@ def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
             "summary": {"images": len(records), "by_decision": decisions,
                         "by_exit": exits, "by_reason": reasons,
                         "excluded": len(excluded), "excluded_reasons": excluded_reasons,
-                        "failed": exits["2"], "wall_seconds": round(time.perf_counter()-started, 3)},
+                        "failed": sum(1 for record in records
+                                      if record["reason"] not in REASON_DOCUMENTS),
+                        "wall_seconds": round(time.perf_counter()-started, 3)},
             "records": records}
 
 
 def batch_exit(document: dict) -> int:
-    """The batch's own code: 0 only when every record is 0, else the least per-image code."""
+    """The batch's own code: 0 only when every record is 0, else the least present."""
     codes = {record["exit"] for record in document["records"]}
-    for code in (2, 3, 4):
-        if code in codes:
-            return code
-    return 0
+    nonzero = {code for code in codes if code != 0}
+    return min(nonzero) if nonzero else 0
 
 
 def write_document(path: Path, document: dict) -> None:

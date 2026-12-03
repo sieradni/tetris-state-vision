@@ -17,8 +17,8 @@ if HAS_TORCH:
     from tetris_vision.cli import main
     from tetris_vision.model import ModelConfig, TetrisStateNet
     from tetris_vision.runtime import ImageParser
-    from tetris_vision.tool import (InputError, abstention_counts, exit_code, open_image,
-                                    peak_rss_bytes, read_image, write_document)
+    from tetris_vision.tool import (DecodeError, InputError, abstention_counts, exit_code,
+                                    open_image, peak_rss_bytes, read_image, write_document)
 
 
 @unittest.skipUnless(HAS_TORCH, "optional train dependency required")
@@ -41,7 +41,11 @@ class ReadToolTests(unittest.TestCase):
     def test_a_document_never_claims_an_accepted_state(self):
         document = self.document()
         self.assertIn(document["decision"], {"needs_review", "unsupported"})
-        self.assertEqual(document["schema_version"], "1.1")
+        self.assertEqual(document["schema_version"], "1.3")
+        self.assertIn(document["reason"], {"needs-review", "no-board-pixels"})
+        self.assertEqual(document["reason"],
+                         "no-board-pixels" if document["decision"] == "unsupported"
+                         else "needs-review")
         self.assertEqual(document["model_id"], self.record["weights_sha256"])
         self.assertEqual(document["state"]["decision"], document["decision"])
         self.assertEqual(document["tool_version"], "0.3.0")
@@ -111,7 +115,7 @@ class ReadToolTests(unittest.TestCase):
         with self.assertRaises(InputError):
             open_image(self.root/"missing.png")
         (self.root/"text.png").write_text("not an image", encoding="utf-8")
-        with self.assertRaises(InputError):
+        with self.assertRaises(DecodeError):
             open_image(self.root/"text.png")
         with self.assertRaises(ValueError):
             self.document(threads=0)
@@ -130,6 +134,7 @@ class ReadToolTests(unittest.TestCase):
                          "--checkpoint", str(self.root/"artifact"),
                          "--out", str(self.root/"documents"/"missing.json")])
         self.assertEqual(code, 2)
+        self.assertIn("input-invalid", stderr.getvalue())
         self.assertIn("image not found", stderr.getvalue())
         self.assertFalse((self.root/"documents"/"missing.json").exists())
 
@@ -140,7 +145,8 @@ class ReadToolTests(unittest.TestCase):
         with contextlib.redirect_stderr(stderr):
             code = main(["read", str(self.root/"board.png"), "--checkpoint", str(self.root/"artifact"),
                          "--out", str(self.root/"documents"/"read.json")])
-        self.assertEqual(code, 2)
+        self.assertEqual(code, 6)
+        self.assertIn("checkpoint-missing", stderr.getvalue())
         self.assertIn("incomplete", stderr.getvalue())
         self.assertFalse((self.root/"documents"/"read.json").exists())
 
