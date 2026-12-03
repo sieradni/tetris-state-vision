@@ -29,13 +29,14 @@ declared in the job.
   so no field it writes is a claim. The research route stays blocked on the owner's column `4` refit
   ([PLAN.md](PLAN.md); [DIRECTION.md](DIRECTION.md) addendum seventy-one; V-351).
 
-**Gate receipt:** `runs/read-threads-suite-r2-job.json` (the complete suite at the head this checkpoint lands
-on, `git_dirty: false`; its numbers and head are filled by the docs commit that follows the run) - the
-complete suite re-issued at the committed head that prices the read tool's thread flag, its default and the
-help text beside it. `runs/read-threads-suite-r1-job.json` is retained as a failed attempt (`3` failures in
-`1,018.209` s of test clock: the stale standing gate citation, and the two live-catalogue pins that the new
-`--threads` help text moved without a recorded reason, now recorded in
-[catalogue-allowances.json](catalogue-allowances.json)). `runs/exp128-suite-r1-job.json` keeps its numbers as
+**Gate receipt:** `runs/read-threads-suite-r2-job.json` (`passed`, exit `0`, `3,410` tests `OK` in `789.382` s
+test clock, `800.282` s job, peak job commit `932,556,800` B under the declared `1,536` MiB, `git_dirty: false`
+at `b92b322`) - the complete suite re-issued at the committed head that prices the read tool's thread flag,
+its default and the help text beside it, and the run that closes checkpoint twenty-one.
+`runs/read-threads-suite-r1-job.json` is retained as a failed attempt (`3` failures in `1,018.209` s of test
+clock: the stale standing gate citation, and the two live-catalogue pins that the new `--threads` help text
+moved without a recorded reason, now recorded in
+[catalogue-allowances.json](catalogue-allowances.json)); `runs/exp128-suite-r1-job.json` keeps its numbers as
 the history of checkpoint twenty.
 
 **Checkpoint 2026-11-27 (sixth) - the read was never the wall: the pixel channel is measured, the frame binds.**
