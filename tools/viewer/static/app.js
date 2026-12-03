@@ -893,6 +893,10 @@ function renderRecordSummary() {
     el('dt', { text: 'training_admissible' }), el('dd', {}, el('code', { class: 'false', text: 'false' })),
     el('dt', { text: 'entries' }), el('dd', { text: `${(record.entries || []).length} recorded by a person` }),
   ]));
+  // A second read compared with this record is a review change. It is never an
+  // accuracy score, and the page must not let one look like the other.
+  summary.append(el('p', { class: 'hint',
+    text: 'A comparison with a second read is a review change, never an accuracy score; this record is not a label.' }));
   if (review.status === 'invalid') {
     summary.append(el('p', { class: 'warning bad', text: 'The stored review.json is invalid on disk; it is shown above but not trusted. Discard it to start again from the read.' }));
     summary.append(el('button', {
