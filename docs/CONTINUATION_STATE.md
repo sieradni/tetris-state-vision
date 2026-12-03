@@ -33,9 +33,10 @@ identifiers, and the process status is the reason's exit.
   with the document it gets - every state field is unknown and a solver conversion is refused for reasons
   the reader cannot change in this pass ([DIRECTION.md](DIRECTION.md) addendum seventy-two).
 
-**Gate receipt:** `runs/read-reasons-suite-r1-job.json` (the complete suite at this head, `git_dirty: false`;
-its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
-that splits the read's failures into their own reasons, and the run that closes checkpoint twenty-two.
+**Gate receipt:** `runs/read-reasons-suite-r1-job.json` (`passed`, exit `0`, `3,423` tests `OK` in `518.279` s
+test clock, `526.894` s job, peak job commit `906,117,120` B under the declared `1,536` MiB, `git_dirty:
+false` at `8311844`) - the complete suite at the head that splits the read's failures into their own
+reasons, and the run that closes checkpoint twenty-two.
 `runs/read-threads-suite-r1-job.json` and `runs/read-threads-suite-r2-job.json` keep their numbers as the
 history of checkpoints twenty and twenty-one.
 
