@@ -32,13 +32,18 @@ the documented quickstart reads it with `--checkpoint example`
   everywhere - manifest, docs, filename `example-checkpoint-r1.json`, note. Nothing was pushed, tagged or
   published.
 
-**Gate receipt:** `runs/artifact-suite-r4-job.json` (`passed`, exit `0`, `3,438` tests `OK` in `344.639` s,
-peak job commit `920,731,648` B under `1,536` MiB, `git_dirty: false` at `31b2f77`).
+**Gate receipt:** `runs/artifact-suite-r5-job.json` (`passed`, exit `0`, `3,438` tests `OK` in `343.208` s,
+peak job commit `952,909,824` B under `1,536` MiB, `git_dirty: false` at `f667ca0`). `f667ca0` is the
+delivered head, and `git diff --name-only 31b2f77 f667ca0` names only `docs/CONTINUATION_STATE.md` and the
+run records: the last commit that could change what the suite tests is `31b2f77`, so the receipt describes
+the delivered tree, not a neighbouring one.
 
-Its attempts are retained. `runs/artifact-suite-r3-job.json` failed (`358.183` s) because the state
-document still cited the previous suite as the newest gate receipt while `src/` and `scripts/` had moved
-after it; that citation is history now and the rule is what caught it. `runs/artifact-suite-r2-job.json`
-keeps its numbers as history.
+Its superseded attempts are retained and are never the current citation. `runs/artifact-suite-r4-job.json`
+(`passed`, exit `0`, `3,438` tests `OK` in `344.639` s, peak `920,731,648` B, `git_dirty: false` at
+`31b2f77`) was re-run because work landed after it - the checkpoint fill and its own receipt.
+`runs/artifact-suite-r3-job.json` failed (`358.183` s) because the state document still cited the previous
+suite as the newest gate receipt while `src/` and `scripts/` had moved after it; the rule caught it.
+`runs/artifact-suite-r2-job.json` keeps its numbers as history.
 
 **Checkpoint 2026-12-03 (twenty-six) - the wheel is the documented install, and a clean install proves it.**
 
