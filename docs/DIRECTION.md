@@ -2674,3 +2674,33 @@ read is uncalibrated on every population this project may measure, so no field i
 `exp118-residual-read`, `exp119-cannot-separate` and EXP-125's wall stand; no `GROUP_SPACE` or
 `BOARD_BLOCKS` change, no generator block, no refit; queue, hold and `all_three` remain unmeasured. No
 product budget is agreed, no accuracy claim is made, and nothing is pushed.
+
+## Addendum seventy-two - the read's failures name themselves (2026-12-03)
+
+The release surface's failure half was never specified: READ_TOOL section 4 listed four exits, and only a
+batch record carried a `reason`. Asked from outside the repository, a corrupt image, a screenshot with
+nothing in it, a board read without calibration and a missing checkpoint were one `unsupported` answer
+plus prose, so a script could not branch on what happened.
+
+1. **Seven reasons, one exit each.** `needs-review` `0`, `input-invalid` `2`, `no-board-pixels` `3`,
+   `solver-refused` `4`, `decode-failed` `5`, `checkpoint-missing` `6` and `checkpoint-invalid` `7`
+   (`tetris_vision.reasons.READ_REASONS`; [READ_TOOL.md](READ_TOOL.md) section 4; `read --help`).
+   `detail` is prose and is never parsed, and `0` is a review request, never `accepted`.
+2. **The document says which.** Every document carries `reason` and `detail` and the process status is
+   the reason's exit; a batch record carries them per input, `summary.by_reason` counts the whole set, and
+   a batch's own status is `0` only when every record is `0`, else the least nonzero code. The document
+   schema is `1.3`; the state schema stays `1.1`.
+3. **Measured, not asserted.** The nine hostile rows were re-measured under the split
+   (`docs/read-tool-batch-r4.json`; receipt `runs/read-reasons-batch-r1-job.json` `passed`, exit `0`,
+   `177.555` s, `git_dirty: false` at `0b50e09`): `5`/`5`/`5`/`2`/`3`/`2`/`2`/`6`/`7`, the command
+   matching every row with no traceback, and the mixed batch `by_exit {"0": 1, "2": 1, "3": 1, "5": 3}`
+   exiting `2`. The batch's own table reads `25` renders at a median `1,420.118` ms (`36.536` s wall,
+   `558,428,160` B peak) - one measurement on one host, not a budget and not a claim.
+4. **What did not change.** No accuracy claim, threshold or product frame; the reader is still
+   uncalibrated on every population this project may measure, so `needs-review` is a review request and
+   `no-board-pixels` is the absence of a board, never a label. The `166` captures, `read103b-unadmitted`,
+   `exp104-carries`, `exp111`-`exp125`'s verdicts and every published per-image figure keep their basis.
+
+**Next.** Not another identifier. The release surface's remaining object is what a caller can do with the
+document it gets: every state field is unknown, and a solver conversion is refused for reasons the reader
+cannot change in this pass.

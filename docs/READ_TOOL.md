@@ -67,12 +67,13 @@ writes one document.
 - **One record per input**, each with `input`, `exit`, `reason`, `detail`, and — when the image was read —
   `decision`, `abstentions`, `solver`, `runtime` and `state`, exactly as the single-image document carries
   them.
-- **Summary.** `summary.by_decision` (`needs_review`, `unsupported`), `summary.by_exit` (`0`, `2`, `3`, `4`),
-  `summary.by_reason` (`needs-review`, `input-error`, `unsupported`, `solver-refused`), `summary.images`,
-  `summary.failed`, `summary.wall_seconds`; `runtime` carries the wall time, the peak RSS, the per-image
-  median and the summed read time.
+- **Summary.** `summary.by_decision` (`needs_review`, `unsupported`), `summary.by_exit` (`0`-`7`),
+  `summary.by_reason` (every identifier of section 4), `summary.images`, `summary.failed` (the records
+  whose reason writes no document), `summary.wall_seconds`; `runtime` carries the wall time, the peak RSS,
+  the per-image median and the summed read time.
 - **The batch's own exit code aggregates and does not redefine.** It is `0` only when every record is `0`;
-  otherwise it is the lowest code present (`2` before `3` before `4`). The per-image contract is unchanged.
+  otherwise it is the least nonzero code present, so `2` wins over `3`-`7` in one mixed request. The
+  per-image contract, the reason identifiers and the per-image exits are unchanged.
 
 A batch whose inputs contain no image at all is a refused request: exit `2`, message on standard error, no
 document. The single-image path is unchanged: exit `0`/`3`/`4` with a document, exit `2` with none.
@@ -101,27 +102,30 @@ parsed; it writes no document and carries no reason.
 
 ## 5. Hostile input is a documented outcome
 
-Every row below was measured by `scripts/measure_read_batch.py` at `3f48097` and is recorded in
-[read-tool-batch-r3.json](read-tool-batch-r3.json). `api` is the record's own code and reason; `command`
-is what the single-image invocation returns; no row printed a traceback.
+Every row below was re-measured by `scripts/measure_read_batch.py` at `0b50e09` under the separate reasons
+and is recorded in [read-tool-batch-r4.json](read-tool-batch-r4.json); the earlier measurement at `3f48097`
+([read-tool-batch-r3.json](read-tool-batch-r3.json)) recorded every broken row as one `input-error` and is
+retained as history. `api` is the record's own code and reason; `command` is what the single-image
+invocation returns; no row printed a traceback.
 
 | row | construct | api exit / reason | command exit | document |
 |---|---|---|---|---|
-| truncated image | a PNG cut to 40 bytes | `2` / `input-error` | `2` | none |
-| zero-byte file | empty `.png` | `2` / `input-error` | `2` | none |
-| text with an image extension | `"not an image"` in `text.png` | `2` / `input-error` | `2` | none |
-| oversized dimensions | a PNG header claiming `4000x4000` (16 MP) | `2` / `input-error`, `input ceiling` | `2` | none |
-| unlocatable board | a fully transparent render | `3` / `unsupported` | `3` | one, `board: null` |
-| unreadable path | `<file>.png/child.png` | `2` / `input-error` | `2` | none |
-| directory where an image belongs | the tool's API given a directory | `2` / `input-error` | a directory is a batch root; an empty one exits `2` with none | none |
-| checkpoint missing a part | artifact with `weights.pt` deleted | `2` / `input-error`, `incomplete` | `2` | none |
-| checkpoint with a wrong part | `weights.pt` replaced | `2` / `input-error`, `checksum` | `2` | none |
+| truncated image | a PNG cut to 40 bytes | `5` / `decode-failed` | `5` | none |
+| zero-byte file | empty `.png` | `5` / `decode-failed` | `5` | none |
+| text with an image extension | `"not an image"` in `text.png` | `5` / `decode-failed` | `5` | none |
+| oversized dimensions | a PNG header claiming `4000x4000` (16 MP) | `2` / `input-invalid`, `input ceiling` | `2` | none |
+| unlocatable board | a fully transparent render | `3` / `no-board-pixels` | `3` | one, `board: null` |
+| unreadable path | `<file>.png/child.png` | `2` / `input-invalid` | `2` | none |
+| directory where an image belongs | the tool's API given a directory | `2` / `input-invalid` | a directory is a batch root; an empty one exits `2` with none | none |
+| checkpoint missing a part | artifact with `weights.pt` deleted | `6` / `checkpoint-missing`, `incomplete` | `6` | none |
+| checkpoint with a wrong part | `weights.pt` replaced | `7` / `checkpoint-invalid`, `checksum` | `7` | none |
 | corrupt auxiliary page | a generated directory with one `mask-*.png` replaced by junk | excluded, never opened | `0` | one, every render read |
 
 In a batch the same rows become records and the run continues. The mixed measurement — one good render,
 four malformed files and one unlocatable board in one directory — produced `6` records
-(`by_exit {"0": 1, "2": 4, "3": 1, "4": 0}`), processed the good render, wrote the document and exited `2`
-with no traceback.
+(`by_exit {"0": 1, "2": 1, "3": 1, "5": 3}`, the others `0`), processed the good render, wrote the document
+and exited `2` with no traceback, and the batch's own table reads `25` renders at a median `1,420.118` ms
+(`36.536` s wall, `558,428,160` B peak).
 
 ## 6. The document
 

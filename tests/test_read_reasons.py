@@ -18,7 +18,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from tetris_vision.reasons import READ_REASONS, REASON_EXITS
+from tetris_vision.reasons import READ_REASONS, REASON_DOCUMENTS, REASON_EXITS
 
 HAS_TORCH = importlib.util.find_spec("torch") is not None
 if HAS_TORCH:
@@ -111,6 +111,24 @@ class ReadReasonTests(unittest.TestCase):
                 self.assertEqual(record["exit"], REASON_EXITS[name])
                 self.assertEqual(record["exit"], spec["exit"])
                 self.assertEqual(document is not None, spec["document"])
+
+    def test_the_committed_matrix_rows_agree_with_the_registry(self):
+        report = json.loads((ROOT/"docs"/"read-tool-batch-r4.json").read_text(encoding="utf-8"))
+        rows = report["malformed_matrix"]["rows"]
+        self.assertEqual(len(rows), 9)
+        for row in rows:
+            with self.subTest(case=row["case"]):
+                self.assertIn(row["api_reason"], READ_REASONS)
+                self.assertEqual(row["api_exit"], REASON_EXITS[row["api_reason"]])
+                self.assertEqual(row["cli_exit"], row["api_exit"])
+                self.assertFalse(row["cli_traceback"])
+                self.assertEqual(row["cli_document"], row["api_reason"] in REASON_DOCUMENTS)
+        mixed = report["malformed_matrix"]["mixed_batch"]
+        self.assertEqual(mixed["by_exit"], {"0": 1, "2": 1, "3": 1, "4": 0, "5": 3,
+                                            "6": 0, "7": 0})
+        self.assertEqual(mixed["by_reason"]["decode-failed"], 3)
+        self.assertEqual(mixed["cli_exit"], 2)
+        self.assertTrue(mixed["document"])
 
     def test_a_missing_image_is_input_invalid_before_any_pixel_is_decoded(self):
         record, _ = self.read_path("input-invalid")

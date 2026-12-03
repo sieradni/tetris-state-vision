@@ -1,0 +1,183 @@
+{
+  "status": "measured",
+  "tool": "tetris-state-vision",
+  "threads": 1,
+  "device": "cpu",
+  "checkpoint": {
+    "path": "runs\\attempts\\m20-two-path-gate\\m20-two-path-control-r1\\checkpoint",
+    "model_id": "bf1ca8136a831d352b4f06ac461be7049dbd9594b7f6ac4228f0bf2371b32271"
+  },
+  "images": {
+    "directory": "C:\\Users\\micha\\AppData\\Local\\Temp\\read-batch-nhqrz6sa\\images",
+    "generator_seed": 20261202,
+    "groups": 5,
+    "generated": 25,
+    "renders": 25
+  },
+  "batch": {
+    "images": 25,
+    "measured_wall_seconds": 36.536,
+    "reported_wall_seconds": 36.534,
+    "total_image_ms": 36253.56,
+    "median_image_ms": 1420.118,
+    "peak_rss_bytes": 558428160,
+    "summary": {
+      "images": 25,
+      "by_decision": {
+        "needs_review": 25,
+        "unsupported": 0
+      },
+      "by_exit": {
+        "0": 25,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "by_reason": {
+        "needs-review": 25,
+        "input-invalid": 0,
+        "no-board-pixels": 0,
+        "solver-refused": 0,
+        "decode-failed": 0,
+        "checkpoint-missing": 0,
+        "checkpoint-invalid": 0
+      },
+      "excluded": 0,
+      "excluded_reasons": {},
+      "failed": 0,
+      "wall_seconds": 36.534
+    },
+    "exit": 0
+  },
+  "per_image_processes": {
+    "images": 25,
+    "total_wall_seconds": 111.321,
+    "mean_wall_seconds": 4.453,
+    "median_wall_seconds": 4.639,
+    "max_child_peak_rss_bytes": 470269952,
+    "median_child_peak_rss_bytes": 433455104,
+    "exit_codes": [
+      0
+    ]
+  },
+  "speedup": {
+    "wall_ratio": 3.047,
+    "per_image_batch_ms": 1461.44,
+    "per_image_spawn_ms": 4452.84
+  },
+  "malformed_matrix": {
+    "rows": [
+      {
+        "case": "truncated-png",
+        "api_exit": 5,
+        "api_reason": "decode-failed",
+        "detail": "image could not be decoded: C:\\Users\\micha\\AppData\\Local\\Temp\\read-batch-nhqrz6sa\\cases\\truncated.png (cannot identify image file 'C:\\\\Users\\\\micha\\\\AppData\\\\Local\\\\Temp\\\\read-batch-nhqrz6sa\\\\cases\\\\truncated.png')",
+        "cli_exit": 5,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "zero-byte",
+        "api_exit": 5,
+        "api_reason": "decode-failed",
+        "detail": "image could not be decoded: C:\\Users\\micha\\AppData\\Local\\Temp\\read-batch-nhqrz6sa\\cases\\zero-byte.png (cannot identify image file 'C:\\\\Users\\\\micha\\\\AppData\\\\Local\\\\Temp\\\\read-batch-nhqrz6sa\\\\cases\\\\zero-byte.png')",
+        "cli_exit": 5,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "text-with-png-extension",
+        "api_exit": 5,
+        "api_reason": "decode-failed",
+        "detail": "image could not be decoded: C:\\Users\\micha\\AppData\\Local\\Temp\\read-batch-nhqrz6sa\\cases\\text.png (cannot identify image file 'C:\\\\Users\\\\micha\\\\AppData\\\\Local\\\\Temp\\\\read-batch-nhqrz6sa\\\\cases\\\\text.png')",
+        "cli_exit": 5,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "oversized-dimensions",
+        "api_exit": 2,
+        "api_reason": "input-invalid",
+        "detail": "image exceeds the declared input ceiling of 8000000 pixels and 16384 per side: C:\\Users\\micha\\AppData\\Local\\Temp\\read-batch-nhqrz6sa\\cases\\oversized.png (4000x4000)",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "unlocatable-board",
+        "api_exit": 3,
+        "api_reason": "no-board-pixels",
+        "detail": "no readable pixel survived the read's frame: the board is absent",
+        "cli_exit": 3,
+        "cli_traceback": false,
+        "cli_document": true
+      },
+      {
+        "case": "unreadable-path",
+        "api_exit": 2,
+        "api_reason": "input-invalid",
+        "detail": "image not found: C:\\Users\\micha\\AppData\\Local\\Temp\\read-batch-nhqrz6sa\\cases\\blocked.png\\child.png",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "directory-not-image",
+        "api_exit": 2,
+        "api_reason": "input-invalid",
+        "detail": "path is a directory, not an image: C:\\Users\\micha\\AppData\\Local\\Temp\\read-batch-nhqrz6sa\\cases",
+        "cli_exit": 2,
+        "cli_traceback": false,
+        "cli_document": false,
+        "cli_note": "a directory is a batch root; an empty one is a refused batch"
+      },
+      {
+        "case": "checkpoint-missing-part",
+        "api_exit": 6,
+        "api_reason": "checkpoint-missing",
+        "detail": "checkpoint artifact is incomplete: missing weights.pt",
+        "cli_exit": 6,
+        "cli_traceback": false,
+        "cli_document": false
+      },
+      {
+        "case": "checkpoint-wrong-part",
+        "api_exit": 7,
+        "api_reason": "checkpoint-invalid",
+        "detail": "checkpoint checksum mismatch",
+        "cli_exit": 7,
+        "cli_traceback": false,
+        "cli_document": false
+      }
+    ],
+    "mixed_batch": {
+      "images": 6,
+      "by_exit": {
+        "0": 1,
+        "2": 1,
+        "3": 1,
+        "4": 0,
+        "5": 3,
+        "6": 0,
+        "7": 0
+      },
+      "by_reason": {
+        "needs-review": 1,
+        "input-invalid": 1,
+        "no-board-pixels": 1,
+        "solver-refused": 0,
+        "decode-failed": 3,
+        "checkpoint-missing": 0,
+        "checkpoint-invalid": 0
+      },
+      "good_records": 1,
+      "cli_exit": 2,
+      "cli_traceback": false,
+      "document": true
+    }
+  },
+  "peak_rss_bytes": 558428160
+}

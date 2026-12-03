@@ -7381,3 +7381,32 @@ with its price.
 reads the committed report and requires its three arms, their order in both rounds, the `1.5x` floor and
 each arm's rounds agreeing within `10%`.
 **Named green run:** `runs/read-threads-suite-r1-job.json` (the suite the checkpoint cites).
+
+### V-352 - four different failures were one `unsupported` answer, so a caller could not branch on them
+
+**Symptom:** a corrupt PNG, a screenshot with no board in it, a board read without calibration and a
+missing checkpoint produced the same identifier to a caller: the batch reason was `input-error` or
+`unsupported` in five different cases, and the single-image document carried no `reason` at all, so the
+only distinction was prose in `detail` - which the same page said must never be parsed.
+**Root cause:** `tetris_vision.tool` mapped every pre-read failure to exit `2` with one reason and every
+read without a board to `unsupported`, `checkpoint.load_checkpoint` raised one `ValueError` for a missing
+part and for a corrupt one, and the single-image document was built without a reason field entirely.
+**Why it mattered:** the release surface is `tetris-vision read`, and a standalone caller's first question
+after a failure is what to do next - fix the input, supply an artifact, or accept that the reader is
+uncalibrated. One identifier for four answers makes the tool unusable outside this repository, and the
+`--help` text and the document schema promised nothing better.
+**Fix:** `tetris_vision.reasons` carries one registry (`READ_REASONS`) of identifier, exit status and
+document rule, and `READ_TOOL.md` section 4, `read --help` and the emitted document all read from it:
+`needs-review` `0`, `input-invalid` `2`, `no-board-pixels` `3`, `solver-refused` `4`, `decode-failed`
+`5`, `checkpoint-missing` `6` and `checkpoint-invalid` `7`; `detail` stays prose and is never parsed.
+Every document now carries `reason` and `detail`, the batch summary counts `by_reason` over the same
+identifiers, and a batch's own status is the least nonzero code present. Re-measured at `0b50e09`
+(`docs/read-tool-batch-r4.json`, receipt `runs/read-reasons-batch-r1-job.json`): the nine hostile rows read
+`5`/`5`/`5`/`2`/`3`/`2`/`2`/`6`/`7` with the CLI matching and no traceback, and the mixed batch writes
+`by_exit {"0": 1, "2": 1, "3": 1, "5": 3}` and exits `2`.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 1, 3, 4, 5 and 6; `read --help`;
+[DIRECTION.md](DIRECTION.md) addendum seventy-two; the checkpoint.
+**Guard:** `tests/test_read_reasons.py` exercises each identifier through the real read path and asserts
+its exit and its document rule, compares the documented table and the `--help` text with the registry, and
+fails if a registry entry has no path that emits it or if an emitted reason is not listed.
+**Named green run:** `runs/read-reasons-suite-r1-job.json` (the suite the checkpoint cites).
