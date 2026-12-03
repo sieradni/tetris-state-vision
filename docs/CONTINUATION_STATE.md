@@ -1,5 +1,41 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-12-03 (twenty-five) - every refused slot names the place a reviewer writes it.**
+
+`tetris-vision read` counted the slots it refused and never said what a caller could do with a count. Every
+document now carries `review` (schema `1.4`): `required` with one row per refused slot - the `abstention` it
+answers, the `value` as read, the state field a reviewer writes and the `slot` inside it, and the rule for
+that value - or `unavailable` with no rows when no board survived, because the only next step is another
+image (READ_TOOL section 6; `tetris_vision.tool.REVIEW_TARGETS`).
+
+- **A settled slot is not a review.** `slot_refused` is the one rule: a positive count, `True`, `unknown` or
+  `cropped` is refused, and `0`, `False`, `observed`, `empty`, `absent` or `visible` is answered by the read.
+  `active_unknown` and `ghost_unknown` counted an absent layer - a definite read - as an unknown, and now
+  count only a layer that is present and unread (V-355).
+- **The partition is the guard, and it bites on the state.** `REVIEW_TARGETS` and `REVIEW_DENOMINATORS`
+  partition `abstention_counts`, and `tests/test_read_tool.py` derives the refused set from the delivered
+  `state` rather than from the review field it checks. Four mutations of the delivered tree each turned the
+  focused suite red (`16` tests, exit `1`, one failure each) and were reverted byte-identically
+  (`git status --porcelain` empty, digests equal): a registry row deleted while its count is still emitted, a
+  counter added with no review row, a settled value listed for review, and every abstention treated as refused.
+- **Nothing softened.** The read fills no slot, no unknown becomes an empty cell, no hidden cell is filled, an
+  absent layer is never listed, and `needs-review` is still a review request, never `accepted`. The batch
+  summary counts `by_review` beside `by_decision`; no threshold, verdict, corpus, frame or published figure
+  moved, and the `166` captures are still the owner's **no**.
+- **Catalogue.** The change moved the live digest to `553d8957`, recorded with its reason in
+  [catalogue-allowances.json](catalogue-allowances.json); nothing on the appearance read's path changed.
+
+Its first attempt, `runs/read-review-suite-r1-job.json`, was interrupted at admission (`running`, no exit
+code, no test ran) and is retained. The second, `runs/read-review-suite-r2-job.json`, failed (`956.939` s,
+`3` failures) because the live gate still cited the run of the head before this change and the live
+catalogue allowance had not moved with the read's declared change; both causes are fixed in this commit and
+the run is retained as history.
+
+**Gate receipt:** `runs/read-review-suite-r3-job.json` (the complete suite at this head, `git_dirty: false`;
+its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
+that makes every refused slot name the place a reviewer writes it, and the run that closes checkpoint
+twenty-five.
+
 **Checkpoint 2026-12-03 (twenty-four) - the exit table is the contract, and it bites.**
 
 `tetris-vision read` has no nonzero exit a caller can observe without a registered identifier. The
@@ -32,8 +68,8 @@ it, or if an emitted reason is not listed.
   `runtime.threads`, no accuracy claim or real capture was added, the closed cards keep their digests and
   the uncalibrated stance is unchanged.
 
-**Gate receipt:** `runs/read-exits-suite-r10-job.json` (`passed`, exit `0`, `3,426` tests `OK` in
-`420.641` s test clock, `425.364` s job, peak job commit `939,192,320` B under the declared `1,536` MiB,
+**Gate receipt (history, superseded by checkpoint twenty-five):** `runs/read-exits-suite-r10-job.json`
+(`passed`, exit `0`, `3,426` tests `OK` in `420.641` s test clock, `425.364` s job, peak job commit `939,192,320` B under the declared `1,536` MiB,
 `git_dirty: false` at `3d3f08f`, no skips). The run's own commit is `3d3f08f`; the delivered head differs
 from it only in `docs/BUG_LOG.md`, `docs/CONTINUATION_STATE.md` and the receipt's own two files -
 `git diff --name-only 3d3f08f..HEAD -- src scripts tests` is empty - so the green run covers every
