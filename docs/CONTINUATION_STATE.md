@@ -38,7 +38,9 @@ false` at `1384c22`, no skips) - the complete suite at the head that makes every
 place a reviewer writes it, and the run that closes checkpoint twenty-five. The run's own commit is
 `1384c22`; the delivered head differs from it only in `docs/CONTINUATION_STATE.md`, `docs/BUG_LOG.md` and
 the receipt's own two files - `git diff --name-only 1384c22..HEAD -- src scripts tests` is empty - so the
-green run covers every executable file delivered, and the focused contracts are green at that head.
+green run covers every executable file delivered, and the focused contracts (`152` tests: the plan's gate,
+the read tool, the read batch, the read reasons, the appearance and trial cards, the workflow and the
+evidence contracts) are green at the delivered head.
 
 **Checkpoint 2026-12-03 (twenty-four) - the exit table is the contract, and it bites.**
 
