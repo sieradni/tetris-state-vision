@@ -243,11 +243,15 @@ class TheDefaultRuleTests(unittest.TestCase):
                        "--receipt", str(receipt), "--",
                        sys.executable, "-c", "raise SystemExit(0)"]
             result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             body = json.loads(receipt.read_text(encoding="utf-8"))
-            self.assertEqual(body["status"], "passed")
             self.assertEqual(body["launch_budget"]["verdict"], budget.UNPRICED)
             self.assertIn("no measured record", body["launch_budget"]["reason"])
+            if body["status"] == "memory_pressure":
+                # The price admitted the launch; the host's own commit charge did not.
+                self.skipTest("the host cannot carry the declared job: "
+                              + str(body["system_pressure"]["reason"]))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(body["status"], "passed")
 
 
 class TheRunnerTests(unittest.TestCase):
@@ -285,11 +289,15 @@ class TheRunnerTests(unittest.TestCase):
                        "--price-report", str(REPORT), "--price-stages", str(LEDGER),
                        "--", sys.executable, "-c", "raise SystemExit(0)"]
             result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             body = json.loads(receipt.read_text(encoding="utf-8"))
-            self.assertEqual(body["status"], "passed")
-            # An admitted launch records the price that admitted it, so the receipt is its own defence.
+            # An admitted launch records the price that admitted it, so the receipt is its own defence;
+            # that verdict is asserted before the host's own pressure can refuse the job.
             self.assertEqual(body["launch_budget"]["verdict"], budget.ADMITTED)
+            if body["status"] == "memory_pressure":
+                self.skipTest("the host cannot carry the declared job: "
+                              + str(body["system_pressure"]["reason"]))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(body["status"], "passed")
 
 
 if __name__ == "__main__":
