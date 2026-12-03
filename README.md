@@ -66,6 +66,22 @@ and names the path, so a broken install never looks like an empty read. The
 wheel's metadata version, `tetris_vision.__version__` and the document's
 `tool_version` are the same `0.4.0`.
 
+## Review console (local, beside the tool)
+
+`tools/viewer/` reads an image through the bounded launcher, keeps the read the tool wrote
+as its own bytes, shows every slot it refused, and writes a person's corrections into a
+separate `review.json`. It is stdlib only, binds `127.0.0.1`, and needs no install beyond
+this project's own `[train]` extra:
+
+```powershell
+.venv/Scripts/python.exe tools/viewer/server.py --checkpoint example
+```
+
+Then open <http://127.0.0.1:8765/>. The stored read is served unchanged, the worklist
+comes from `review.unresolved` and the installed `REVIEW_TARGETS`, and a review record is
+never a label; see [tools/viewer/README.md](tools/viewer/README.md). There is no screen
+capture, no hotkey and no capture pipeline, and the `166` captures remain the owner's **no**.
+
 **From the checkout** - contributors, and the launcher recipes below. On Windows,
 these commands install the locked dependencies and generate three ancestry groups
 (15 images). Each receipt/output path must be new; an existing run is preserved.

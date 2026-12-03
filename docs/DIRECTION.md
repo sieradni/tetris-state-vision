@@ -2785,3 +2785,33 @@ nothing to read with and needed someone to hand them a file first.
 **Next.** The packaged artifact covers the read; what a standalone app still cannot do is decide whether a
 review is worth it, because the document says how many slots need a person and not how many of those change
 the state a solver would act on.
+
+## Addendum seventy-six - a read is reviewed beside the tool, and the correction stays out of it (2026-12-03)
+
+Addendum seventy-five made an install able to read and left the release surface one step short: a
+person could only inspect the document, not correct it. The console in `tools/viewer/` closes that
+step without touching the tool, the read or the real-capture path.
+
+1. **It reads through the launcher, never around it.** Every read is
+   `scripts/run_bounded.py ... tetris_vision read --out <session>/read-<n>.json`, so it has the
+   kernel memory ceiling, the wall cap, a finite work count and a receipt. The console never imports
+   the reader, never writes a document and never spawns one read per image; a directory is one batch
+   in one process with one checkpoint load.
+2. **The stored read is the child's own bytes.** The console hashes the file, records that sha256,
+   and serves the bytes unchanged - never re-serialized, repaired or normalized.
+   `read-document-changed` is the one refusal if the stored sha256 moves, so a hand-edited file is
+   visible and is not served.
+3. **A correction is a separate record, never a label.** `review.json` binds to the read's
+   `document_sha256` and carries one entry per correction with its abstention, write target, slot,
+   coordinates, value and `source: "reviewer"`, plus `training_admissible: false`. A second read
+   compared with it is a review change; the record is never an accuracy score, never training data
+   and never a cell annotation, and nothing is ever written back into the read.
+4. **The worklist is derived, and a registry change changes it.** Rows come from
+   `review.unresolved` cross-checked against the installed `REVIEW_TARGETS` and
+   `REVIEW_DENOMINATORS`; a disagreement is reported rather than papered over, `board_cells` and
+   `queue_reported_slots` never appear as rows, and each row shows the value's rule beside the
+   editor.
+5. **What did not change.** No capture, accuracy, threshold, verdict or frame moves, no model or fit
+   number moves, and nothing was pushed, tagged or published. The console is a local review surface
+   beside the tool; the `166` captures remain the owner's **no** and the real-capture path stays
+   closed.

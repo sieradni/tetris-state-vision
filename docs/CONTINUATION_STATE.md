@@ -1,5 +1,53 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-12-03 (twenty-eight) - a read is reviewed beside the tool, and a correction is not a label.**
+
+Checkpoint twenty-seven made an install able to read, but the read was still terminal: every
+refused slot was named and a person could only inspect it. A review console now sits beside the
+tool in `tools/viewer/` - stdlib only, `127.0.0.1` only, every launch through
+`scripts/run_bounded.py` - and it adds no package data and no dependency. Pointed at an image it
+reads through the bounded launcher, stores the document the child wrote as its own bytes
+(`read.json`, with the child's sha256), never rewrites it, and serves those bytes on every
+reload. A correction is a separate `review.json` bound to the read's `document_sha256`,
+`model_id`, `tool_version` and image sha256s, with `source: "reviewer"` and
+`training_admissible: false`.
+
+- **The worklist is derived, not listed.** The rows come from the document's
+  `review.unresolved` cross-checked against the installed `REVIEW_TARGETS` and
+  `REVIEW_DENOMINATORS`, so a registry change changes the rows; `board_cells` and
+  `queue_reported_slots` count slots and never appear as rows. `tests/test_viewer_contract.py`
+  re-imports the tool with a changed registry and proves the rows and the value rule follow it.
+- **A correction is not a label and never touches the read.** `review_record` revalidates the
+  read's sha256 and refuses a moved binding, a `training_admissible: true`, a counted slot
+  (`board_cells`, `queue_reported_slots`), a cell the read settled, an unknown field and a
+  tampered read - one line per defect, exit `1`; the accepted record exits `0`. A comparison of
+  a second read against the record is a review change, never accuracy.
+- **Every documented exit is its own state.** All ten render from the tool's registry,
+  including exit `8` with the `[train]` install instruction and exit `4` with every
+  solver-refused reason; a batch shows one record per input, its own aggregate exit, and the `21`
+  excluded pages with their reasons instead of a silent drop.
+- **Evidence, measured in this checkout.** `runs/viewer-demo/sessions/dfb228f2177f31db/read-1.json`
+  (`28,562` B, sha256 `abec2918...`) is the example checkpoint's read through the console; the
+  HTTP body equals that file byte for byte, its sha256 did not move when a correction was written
+  (`review.json`, `1` entry, `training_admissible: false`, `review` `valid`), and reloading the
+  page restored it. A second, console-issued read is the child's own `--out` file; a CLI run beside
+  it differs only in `runtime.latency_ms` and `runtime.peak_rss_bytes`, which are measured per
+  invocation. The screen capture of all ten exits, the click and the reload were read from the
+  running page.
+- **Nothing softened.** No capture, accuracy, threshold, verdict or frame moves; `review` remains
+  a review request and never a label; nothing was pushed, tagged or published; the `166` captures
+  remain the owner's **no**, and the real-capture path stays closed.
+
+**Gate receipt:** `runs/viewer-suite-r1-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
+`385.850` s test clock, `390.891` s job, peak job commit `927,862,784` B under the declared
+`1,536` MiB, `git_dirty: false` at `5916d6c`), and the build check
+`runs/artifact-check-r6-job.json` (`passed`, exit `0`, `91.568` s, peak job commit
+`341,278,720` B under `2,048` MiB, `git_dirty: false` at `5916d6c`, carrying the
+`launch-budget-unpriced` verdict because its `--report` path is new). `5916d6c` is the commit
+that adds the console; the delivered head differs from it only in this checkpoint, the addendum and
+the run records - `git diff --name-only 5916d6c..HEAD -- src scripts tests` is empty - so the
+green run covers every executable file delivered.
+
 **Checkpoint 2026-12-03 (twenty-seven) - the wheel carries the artifact its own quickstart reads.**
 
 Checkpoint twenty-six made the wheel the documented install but left `read` needing a checkpoint handed to
