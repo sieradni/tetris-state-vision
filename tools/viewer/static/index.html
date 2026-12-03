@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tetris-state-vision · review console</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-text">
+    <p class="eyebrow">tetris-state-vision · local review console</p>
+    <h1>Point it at an image. Get a read. Record what it could not read.</h1>
+    <p class="lede">The reader is uncalibrated on every population this project may measure, so a read is a <strong>review request</strong>, never a result. The read document is stored exactly as the tool wrote it and is never rewritten; a correction goes into a separate <code>review.json</code> beside it, and that file is not a label.</p>
+  </div>
+  <div class="status" id="health">starting…</div>
+</header>
+
+<main>
+<section class="panel" id="load-panel">
+  <div class="panel-head">
+    <h2>1 · Read an image</h2>
+    <p class="meta">One command, one image (or one directory as a batch), one checkpoint. Nothing here is pushed or deployed.</p>
+  </div>
+  <div class="load-grid">
+    <div class="field">
+      <label for="inputs">Image paths, one per line</label>
+      <textarea id="inputs" rows="3" spellcheck="false" placeholder="C:/path/to/board.png"></textarea>
+      <p class="hint">A file, several files, or a directory. A directory is read as one batch in one process — one checkpoint load, not one process per image — and a generator's <code>manifest.jsonl</code> selects its renders exactly.</p>
+    </div>
+    <div class="field-side">
+      <label class="button secondary">Upload an image<input id="upload" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden></label>
+      <button class="button secondary" id="demo" type="button">Generate a synthetic demo image</button>
+      <p class="hint" id="upload-note">An upload is stored by its sha256, byte for byte. The demo renders a synthetic client at a fixed seed; it is not a real capture and carries no accuracy claim.</p>
+    </div>
+  </div>
+  <div class="options">
+    <label>Checkpoint <input id="checkpoint" value="example" spellcheck="false"></label>
+    <label>Threads <input id="threads" type="number" min="1" max="32" value="1"></label>
+    <label>Solver hold
+      <select id="solver-hold">
+        <option value="">not requested</option>
+        <option value="available">available</option>
+        <option value="unavailable">unavailable</option>
+      </select>
+    </label>
+    <label class="wide">Advanced read arguments <input id="extra" placeholder="passed to the read unchanged" spellcheck="false"></label>
+    <button class="button primary" id="read" type="button">Read</button>
+  </div>
+  <p class="error" id="load-error" hidden></p>
+</section>
+
+<section class="panel" id="outcome-panel" hidden>
+  <div class="panel-head">
+    <h2>2 · The outcome</h2>
+    <p class="meta" id="run-meta"></p>
+  </div>
+  <article class="outcome" id="outcome"></article>
+</section>
+
+<section id="workspace" hidden>
+<nav class="tabs" id="tabs">
+  <button class="tab" data-tab="state" type="button">3 · State</button>
+  <button class="tab" data-tab="review" type="button">4 · Review</button>
+  <button class="tab" data-tab="export" type="button">5 · Export</button>
+</nav>
+
+<section class="panel tab-panel" id="tab-state" hidden>
+  <div class="panel-head">
+    <h2>What the read says</h2>
+    <p class="meta" id="state-meta"></p>
+  </div>
+  <div id="batch-tabs"></div>
+  <div class="state-layout">
+    <div>
+      <div class="board-wrap"><div class="board" id="board"></div></div>
+      <div class="board-legend" id="board-legend"></div>
+      <p class="hint">Rows are bottom-first: row 0 is the bottom row. An <em>unknown</em> cell is hatched and never looks like an empty cell; a hidden or cropped cell is dimmed. Click an unknown cell to record it — the value you record lives in the review record, never in the read.</p>
+    </div>
+    <div class="side">
+      <div id="queue"></div>
+      <div id="hold"></div>
+      <div id="layers"></div>
+      <div id="lattice"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel tab-panel" id="tab-review" hidden>
+  <div class="panel-head">
+    <h2>What still needs a person</h2>
+    <p class="meta" id="review-meta"></p>
+  </div>
+  <p class="rule" id="review-rule"></p>
+  <p class="warning" id="review-status"></p>
+  <div id="batch-review-tabs"></div>
+  <div class="error" id="review-errors" hidden></div>
+  <div id="review-body"></div>
+  <div class="panel-head spaced">
+    <h3>Review record</h3>
+    <p class="meta"><code>training_admissible: false</code> · a review record is not a label, not a benchmark answer and not a correctness score.</p>
+  </div>
+  <div id="record-summary"></div>
+</section>
+
+<section class="panel tab-panel" id="tab-export" hidden>
+  <div class="panel-head">
+    <h2>Hand it to another tool</h2>
+    <p class="meta">Both files are plain JSON on this computer. The read is exactly the tool's bytes; the review record is yours. Neither is copied anywhere.</p>
+  </div>
+  <div id="batch-summary"></div>
+  <div id="export"></div>
+  <div id="validator"></div>
+</section>
+</section>
+
+<details class="panel" id="reference-panel">
+  <summary>Every documented outcome (ten states)</summary>
+  <p class="hint">This table is the tool's own registry. A state above is shown only when a read produced it; nothing here is a fabricated run.</p>
+  <div id="reference"></div>
+</details>
+</main>
+
+<footer>
+  <p>Local only: bound to 127.0.0.1, no accounts, no database, no framework. The real-capture path is closed: there is no screen grab, no hotkey and no capture pipeline in this console.</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
