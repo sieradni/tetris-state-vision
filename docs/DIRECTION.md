@@ -2661,9 +2661,9 @@ checkpoint load and the same `25` renders, interleaved over two rounds
    document, and `runtime.threads` already records which count a document was read at.
 3. **What the number is.** One host, one artifact, one declared population of synthetic renders - a latency,
    not a budget and not an accuracy claim; the peak `789,794,816` B is under the declared `2,048` MiB and the
-   wall is `66.867` s. READ_TOOL section 7's `1,698.456` ms single-image median is a per-image process
-   including its checkpoint load, not a second thread measurement, and neither figure changes a published
-   number.
+   wall is `66.867` s. READ_TOOL section 7's `1,698.456` ms single-image median is one image in one fresh
+   process, so it carries the checkpoint load and the warm-up, not a second thread measurement, and
+   neither figure changes a published number.
 
 **What this changes.** The release tool has a priced efficiency lever, and the next object on the release
 surface is not another latency arm: it is what a caller still cannot do with the document as it stands - the

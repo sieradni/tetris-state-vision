@@ -17,8 +17,9 @@ declared in the job.
   setting nobody runs. The lever is declared beside the flag and in [READ_TOOL.md](READ_TOOL.md) sections 2
   and 7 with its price, and `runtime.threads` already records which count a document was read at.
 - **What the number is.** One host, one artifact, one declared synthetic population - a latency, not a
-  budget and not an accuracy claim. READ_TOOL section 7's `1,698.456` ms single-image median is one process
-  per image including its checkpoint load, not a second thread measurement; no published figure moved.
+  budget and not an accuracy claim. READ_TOOL section 7's `1,698.456` ms single-image median is one image in one fresh
+  process, so it carries the checkpoint load and the warm-up, not a second thread measurement; no
+  published figure moved.
 - **Not changed.** No threshold, requirement, verdict, corpus or frame moves; addendum seventy's refusal of
   the `166` captures, `read103b-unadmitted`, `exp104-carries`, `exp111-indeterminate`, `exp112-unresolved`,
   `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`,

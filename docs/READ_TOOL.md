@@ -157,7 +157,8 @@ The medians are `645.694`, `393.606` and `275.702` ms: `2` threads are `1.64x` a
 image than `1`, and both rounds order the arms the same way. The default stays `1` because every published
 figure is quoted at it; a caller who wants the speed declares `--threads 4` and the document says so, which is
 what keeps the number comparable. The `1,698.456` ms single-image median above is higher than either figure here
-because it is one process per image including its checkpoint load, not a second thread measurement.
+because it is one image in one fresh process, so it carries the checkpoint load and the warm-up, not a
+second thread measurement.
 
 **What the number is.** One measurement of one local artifact on one machine, with its thread count beside
 it. The artifact is not committed (the space policy keeps weights local), so this is a measurement of that
