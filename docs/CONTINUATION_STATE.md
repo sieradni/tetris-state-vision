@@ -32,8 +32,13 @@ the documented quickstart reads it with `--checkpoint example`
   everywhere - manifest, docs, filename `example-checkpoint-r1.json`, note. Nothing was pushed, tagged or
   published.
 
-**Gate receipt:** `runs/artifact-suite-r4-job.json` (the suite re-run at the head that carries the
-packaged example checkpoint; its numbers are filled by the docs commit after the run).
+**Gate receipt:** `runs/artifact-suite-r4-job.json` (`passed`, exit `0`, `3,438` tests `OK` in `344.639` s,
+peak job commit `920,731,648` B under `1,536` MiB, `git_dirty: false` at `31b2f77`).
+
+Its attempts are retained. `runs/artifact-suite-r3-job.json` failed (`358.183` s) because the state
+document still cited the previous suite as the newest gate receipt while `src/` and `scripts/` had moved
+after it; that citation is history now and the rule is what caught it. `runs/artifact-suite-r2-job.json`
+keeps its numbers as history.
 
 **Checkpoint 2026-12-03 (twenty-six) - the wheel is the documented install, and a clean install proves it.**
 
