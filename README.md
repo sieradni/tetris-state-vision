@@ -70,17 +70,21 @@ wheel's metadata version, `tetris_vision.__version__` and the document's
 
 `tools/viewer/` reads an image through the bounded launcher, keeps the read the tool wrote
 as its own bytes, shows every slot it refused, and writes a person's corrections into a
-separate `review.json`. It is stdlib only, binds `127.0.0.1`, and needs no install beyond
-this project's own `[train]` extra:
+separate `review.json`. It is stdlib only, binds `127.0.0.1` on port `8765`, and needs no
+install beyond this project's own `[train]` extra. One command starts it, with no other
+flag - the checkpoint defaults to the artifact the installation carries and is chosen in
+the page, and a directory is the page's other choice:
 
 ```powershell
-.venv/Scripts/python.exe tools/viewer/server.py --checkpoint example
+.venv/Scripts/python.exe tools/viewer/server.py
 ```
 
-Then open <http://127.0.0.1:8765/>. The stored read is served unchanged, the worklist
-comes from `review.unresolved` and the installed `REVIEW_TARGETS`, and a review record is
-never a label; see [tools/viewer/README.md](tools/viewer/README.md). There is no screen
-capture, no hotkey and no capture pipeline, and the `166` captures remain the owner's **no**.
+Then open <http://127.0.0.1:8765/> and choose the checkpoint there (or point it at a
+checkpoint directory). `--state-dir`, `--checkpoint` and `--port` remain optional flags.
+The stored read is served unchanged, the worklist comes from `review.unresolved` and the
+installed `REVIEW_TARGETS`, and a review record is never a label; see
+[tools/viewer/README.md](tools/viewer/README.md). There is no screen capture, no hotkey
+and no capture pipeline, and the `166` captures remain the owner's **no**.
 
 **From the checkout** - contributors, and the launcher recipes below. On Windows,
 these commands install the locked dependencies and generate three ancestry groups

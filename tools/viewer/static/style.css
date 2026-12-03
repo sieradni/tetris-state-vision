@@ -89,6 +89,9 @@ main { padding: 24px clamp(16px, 4vw, 56px) 0; display: grid; gap: 18px; }
 .load-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 18px; }
 .field label, label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .field label { margin-bottom: 6px; }
+/* A hidden field is hidden: the label rule above sets `display: flex`, which
+   would otherwise override the attribute. */
+label[hidden] { display: none; }
 .field-side { display: flex; flex-direction: column; gap: 10px; }
 
 textarea, input, select {

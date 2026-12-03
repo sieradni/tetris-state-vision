@@ -18,10 +18,13 @@ the project's own; reading needs the optional `[train]` extra, which installs CP
 PyTorch):
 
 ```powershell
-.venv/Scripts/python.exe tools/viewer/server.py --checkpoint example
+.venv/Scripts/python.exe tools/viewer/server.py
 ```
 
-Then open <http://127.0.0.1:8765/>. The console binds `127.0.0.1` only. Options:
+One command, no other flag: the checkpoint defaults to the artifact the installation
+carries and is chosen in the page (a checkpoint directory is the page's other choice),
+and `--state-dir`, `--checkpoint` and `--port` remain optional. Then open
+<http://127.0.0.1:8765/>. The console binds `127.0.0.1` only. Options:
 
 | flag | meaning |
 |---|---|

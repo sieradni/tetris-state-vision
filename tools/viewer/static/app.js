@@ -54,6 +54,18 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
+/* The checkpoint is chosen in the page: the artifact the installation carries is
+   one choice, and a checkpoint directory is the other, so nothing about it is a
+   typed CLI flag. */
+function checkpointValue() {
+  if ($('checkpoint').value === 'path') return $('checkpoint-path').value.trim();
+  return $('checkpoint').value;
+}
+
+function showCheckpointField() {
+  $('checkpoint-path-field').hidden = $('checkpoint').value !== 'path';
+}
+
 /* ---------------------------------------------------------------- startup */
 
 async function init() {
@@ -98,6 +110,8 @@ function renderHealth(health) {
 
 function wire() {
   $('read').addEventListener('click', readNow);
+  $('checkpoint').addEventListener('change', showCheckpointField);
+  showCheckpointField();
   $('upload').addEventListener('change', (event) => {
     const file = event.target.files && event.target.files[0];
     if (file) upload(file);
@@ -127,6 +141,11 @@ async function readNow() {
     setError('load-error', 'Name at least one image or directory first.');
     return;
   }
+  const checkpoint = checkpointValue();
+  if (!checkpoint) {
+    setError('load-error', 'Name the checkpoint directory, or choose the example artifact.');
+    return;
+  }
   $('read').disabled = true;
   $('read').textContent = 'Reading…';
   try {
@@ -135,7 +154,7 @@ async function readNow() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         inputs,
-        checkpoint: $('checkpoint').value.trim() || 'example',
+        checkpoint,
         threads: Number($('threads').value) || 1,
         solver_hold: $('solver-hold').value || null,
         extra: $('extra').value.trim() || '',
@@ -159,6 +178,12 @@ function accept(payload) {
   store.reviewSha = review.sha256 || null;
   store.reviewErrors = [];
   store.batch = 0;
+  const restored = payload.session && payload.session.checkpoint;
+  if (restored) {
+    $('checkpoint').value = restored === 'example' ? 'example' : 'path';
+    $('checkpoint-path').value = restored === 'example' ? '' : restored;
+    showCheckpointField();
+  }
   if (store.sessionId) {
     history.replaceState(null, '', `#session=${store.sessionId}`);
   }
