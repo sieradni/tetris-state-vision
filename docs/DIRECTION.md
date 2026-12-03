@@ -2732,3 +2732,31 @@ as an unknown.
 
 **Next.** A batch says `summary.by_review`, so the workload is counted; what it cannot say is when a
 reviewer's written slot is checked against a second read, which is the read's own re-read contract.
+
+## Addendum seventy-four - the wheel is the documented install (2026-12-03)
+
+Addenda seventy-two and seventy-three made the read's failures and its unknowns actionable. Both still began
+at the checkout: README and READ_TOOL installed with `uv sync --frozen` and every read went through
+`scripts/run_bounded.py`, so a person holding only the built distribution had no documented command that
+could run. The release surface's missing half was the artifact itself.
+
+1. **The artifact is what the docs install.** README installs the wheel and runs `generate` and `read` from
+   its console script; READ_TOOL section 2 gives the installed form and labels the launcher recipe as the
+   checkout's. The `[train]` extra is what `read` needs, and without it the base install still generates,
+   validates and evaluates while `read` exits `8` `read-unavailable`.
+2. **Measured from outside the checkout.** `scripts/verify_artifact.py` builds the wheel, installs it into
+   two clean environments and drives both flows; `docs/artifact-check-r1.json` records the wheel's size and
+   digest, the three equal versions, the console script, the document (`1.4`, `needs_review`, `review`
+   `required`), the library agreement, `validate`, the six documented exits, the batch counts and the base
+   install ([READ_TOOL.md](READ_TOOL.md) section 11; receipt `runs/artifact-check-r3-job.json`).
+3. **The contract keeps them equal.** `tests/test_artifact_contract.py` parses every fenced console-script
+   line in README and READ_TOOL with the installed parser, and fails if the metadata, code and documented
+   versions drift, if the entry point stops resolving, if the package gains a data file, or if the declared
+   dependency set changes.
+4. **What did not change.** No capture, accuracy, threshold, verdict or frame moves, and nothing was pushed,
+   tagged or published: the wheel is built locally, not released, and the checkpoint it reads stays outside
+   it. The `166` captures remain the owner's **no**.
+
+**Next.** The artifact is proven from a clean install; what it cannot yet do is carry the checkpoint it
+reads, so a user must be handed one. Whether that artifact ships beside the wheel, and in what form, is the
+release surface's remaining decision.

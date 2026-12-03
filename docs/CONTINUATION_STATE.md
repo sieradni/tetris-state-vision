@@ -21,7 +21,7 @@ where both flows are driven ([docs/artifact-check-r1.json](artifact-check-r1.jso
   `usage-invalid` `9`, with no traceback; the batch reads `5` renders and excludes `21` pages with
   `by_review {"required": 5}`; and the base install - the wheel without the extra - still generates,
   validates and evaluates, with `read` exiting `8` `read-unavailable`.
-- **The docs say what the artifact does.** README installs the wheel and runs `generate` and `read` from it,
+- **The docs say what the artifact does** (V-356). README installs the wheel and runs `generate` and `read` from it,
   READ_TOOL section 2 gives the console-script form and labels the launcher recipe as the checkout's, and
   section 11 records this measurement; `tests/test_artifact_contract.py` parses every fenced
   console-script line in both pages with the installed parser, so a documented command that cannot run fails
@@ -32,11 +32,13 @@ where both flows are driven ([docs/artifact-check-r1.json](artifact-check-r1.jso
   **no**. Nothing was pushed, tagged or published: the wheel is built locally, not released.
 
 Its attempts are retained. `runs/artifact-check-r1-job.json` was refused at admission by the runner's own
-relative-executable rule (V-030, exit `1`, no child ran), and `runs/artifact-check-r2-job.json` failed
-(`47.326` s) on the instrument's own check - it read two document reasons from standard error, where the
-artifact correctly keeps them in the document - and that is fixed before the third attempt.
+relative-executable rule (V-030, exit `1`, no child ran); `runs/artifact-check-r2-job.json` failed (`47.326` s)
+on the instrument's own check - it read two document reasons from standard error, where the artifact
+correctly keeps them in the document - which was fixed before the third attempt; `runs/artifact-suite-r1-job.json`
+failed (`361.291` s) because the live catalogue still held the digest of the tree before this change, and
+that allowance is moved here.
 
-**Gate receipt:** `runs/artifact-suite-r1-job.json` (the complete suite at this head, `git_dirty: false`;
+**Gate receipt:** `runs/artifact-suite-r2-job.json` (the complete suite at this head, `git_dirty: false`;
 its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
 that makes the wheel the documented install, and the run that closes checkpoint twenty-six.
 

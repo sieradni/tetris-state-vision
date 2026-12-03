@@ -7466,3 +7466,25 @@ and `slot_refused` states the same rule for every abstention.
 **Guard:** `tests/test_read_tool.py` asserts `active_unknown` equals the active status being `unknown` or
 `cropped`, and that an absent layer is neither counted nor listed for review.
 **Named green run:** `runs/read-review-suite-r4-job.json` (`passed`, exit `0`, `3,429` tests `OK` at `1384c22`).
+
+## V-356 - The documented install was the checkout, and the wheel was never driven
+
+**What happened:** `pyproject.toml` declared the `tetris-vision` console script, but every recipe in README
+and READ_TOOL began with `uv sync --frozen` and `scripts/run_bounded.py`, and no pass had ever built the
+wheel, installed it into an environment without the source tree on the import path, or run a documented
+command from that install. A person holding only the artifact could not follow the docs at all.
+**Why it mattered:** the release surface is a tool someone installs. A wheel whose console script, schema and
+exit table are never exercised outside the checkout is unproven, and a documented command that needs a script
+the wheel does not carry fails for every user who has only the wheel.
+**Fix:** README and READ_TOOL section 2 install the wheel and run `generate` and `read` from it, with the
+launcher recipes labelled as the checkout's; `scripts/verify_artifact.py` builds the wheel, installs it with
+and without `[train]`, and drives `read`, the in-process library, `validate`, the batch reader and every
+documented exit status ([artifact-check-r1.json](artifact-check-r1.json)); READ_TOOL section 11 records the
+measurement, and `tests/test_artifact_contract.py` keeps the three versions equal, the entry point
+callable, the package module-only and every fenced console-script line parseable.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 2, 10 and 11; `README.md`;
+[DIRECTION.md](DIRECTION.md) addendum seventy-four; the checkpoint.
+**Guard:** `tests/test_artifact_contract.py`, and `scripts/verify_artifact.py` fails on any disagreement
+between the docs, the artifact and the code.
+**Named green run:** `runs/artifact-check-r3-job.json` (`passed`, exit `0`, `54.960` s at `05b5efe`), and
+`runs/artifact-suite-r2-job.json` (the suite the checkpoint cites).
