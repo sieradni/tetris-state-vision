@@ -23,7 +23,9 @@ traceback.
   still reports the declared count, no accuracy claim or real capture was added, and the uncalibrated
   `needs-review` stance is unchanged.
 
-**Gate receipt:** `runs/read-exits-suite-r1-job.json` (the complete suite at this head, `git_dirty: false`;
+Its first run, `runs/read-exits-suite-r1-job.json`, failed on one stale assertion: `tests/test_dataset.py` expected `evaluate` to raise `ValueError` where `main` now returns `input-invalid`'s status, so the test now asserts the status and the printed identifier. That receipt is retained as history, and the green run is the re-issued `runs/read-exits-suite-r2-job.json` cited above.
+
+**Gate receipt:** `runs/read-exits-suite-r2-job.json` (the complete suite at this head, `git_dirty: false`;
 its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
 that makes every nonzero read status carry an identifier, and the run that closes checkpoint twenty-three.
 **Checkpoint 2026-12-03 (twenty-two) - the read's failures name themselves.**
