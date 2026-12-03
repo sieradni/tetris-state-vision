@@ -25,9 +25,10 @@ traceback.
 
 Its first run, `runs/read-exits-suite-r1-job.json`, failed on one stale assertion: `tests/test_dataset.py` expected `evaluate` to raise `ValueError` where `main` now returns `input-invalid`'s status, so the test now asserts the status and the printed identifier. The second, `runs/read-exits-suite-r2-job.json`, failed on `tests/test_resources.py`: the host's real commit charge left no 4 GiB for the policy probe, so that probe now skips when the supervisor refuses the declared job, naming the counter. A third, `runs/read-exits-suite-r3-job.json`, and a fourth, `runs/read-exits-suite-r4-job.json`, were refused at admission by the host's own commit charge (`memory_pressure`, exit `125`, no test ran) and are retained with them. The next attempt, `runs/read-exits-suite-r5-job.json`, was stopped under the host's own commit charge with no failing test (`memory_pressure`, exit `125`); a sixth, `runs/read-exits-suite-r6-job.json`, failed on two `tests/test_launch_budget.py` cases: the price admitted their launch and the host's own commit charge refused the job (exit `125`), so those cases now assert the price first and skip the launch when the host cannot carry it. It is retained with the others; all of them are history, and the green run is the re-issued `runs/read-exits-suite-r7-job.json` was refused at admission by the host's commit charge (exit `125`, no test ran) and is retained as history; the green run is the re-issued `runs/read-exits-suite-r8-job.json` was refused at admission by the host's commit charge (exit `125`, no test ran) and is retained as history; the green run is the re-issued `runs/read-exits-suite-r9-job.json` was refused at admission by the host's commit charge (exit `125`, no test ran) and is retained as history; the green run is the re-issued `runs/read-exits-suite-r10-job.json` cited above.
 
-**Gate receipt:** `runs/read-exits-suite-r10-job.json` (the complete suite at this head, `git_dirty: false`;
-its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
-that makes every nonzero read status carry an identifier, and the run that closes checkpoint twenty-three.
+**Gate receipt:** `runs/read-exits-suite-r10-job.json` (`passed`, exit `0`, `3,426` tests `OK` in `420.641` s
+test clock, `425.364` s job, peak job commit `939,192,320` B under the declared `1,536` MiB, `git_dirty:
+false` at `3d3f08f`) - the complete suite at the head that makes every nonzero read status carry an
+identifier, and the run that closes checkpoint twenty-three.
 **Checkpoint 2026-12-03 (twenty-two) - the read's failures name themselves.**
 
 The release surface's failure half was one answer for four causes. `tetris_vision.reasons.READ_REASONS` now
