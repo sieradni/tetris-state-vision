@@ -45,7 +45,7 @@ tetris-vision read runs/install-demo/state-20261202-empty-diverse-clean/image.pn
 
 `uv build --wheel -o dist` builds that wheel from a checkout, and
 `scripts/verify_artifact.py` re-runs the whole proof against the built artifact
-([docs/artifact-check-r2.json](docs/artifact-check-r2.json)). The `[train]` extra
+([docs/artifact-check-r3.json](docs/artifact-check-r3.json)). The `[train]` extra
 installs CPU-only PyTorch, which `read` needs; without it the base install still
 generates, validates and evaluates, and `read` exits `8` with reason
 `read-unavailable`. A successful `read` writes a schema `1.4` document that always

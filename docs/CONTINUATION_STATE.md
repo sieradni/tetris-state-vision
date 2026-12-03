@@ -8,7 +8,7 @@ it, so a person with only the distribution could get no read result. The wheel n
 `2,643,099` B of weights) saved from the committed code at seed `20261202` by
 `scripts/build_example_checkpoint.py`, `provenance: synthetic-example-checkpoint`, `trained: false` - and
 the documented quickstart reads it with `--checkpoint example`
-([docs/artifact-check-r2.json](artifact-check-r2.json); `scripts/verify_artifact.py`;
+([docs/artifact-check-r3.json](artifact-check-r3.json); `scripts/verify_artifact.py`;
 [docs/example-checkpoint-r1.json](example-checkpoint-r1.json)).
 
 - **Measured from outside the checkout.** The wheel `tetris_state_vision-0.4.0-py3-none-any.whl`
@@ -16,8 +16,10 @@ the documented quickstart reads it with `--checkpoint example`
   checkpoint is supplied. The documented `read --checkpoint example` exits `0` with schema `1.4`,
   `needs_review` and `review` `required` (`6` rows this time), and `model_id` equals the packaged
   manifest's digest; the in-process library returns the same document; `validate` accepts its state. The
-  receipt is `runs/artifact-check-r4-job.json` (`passed`, exit `0`, `72.254` s, peak job commit
-  `339,013,632` B under `2,048` MiB, `git_dirty: false` at `aaeb8aa`).
+  receipt is `runs/artifact-check-r5-job.json` (`passed`, exit `0`, `72.594` s, peak job commit
+  `339,382,272` B under `2,048` MiB, `git_dirty: false` at `b427e16`, the delivered head);
+  `runs/artifact-check-r4-job.json` and [artifact-check-r2.json](artifact-check-r2.json) are its
+  superseded predecessors, the same facts measured at `aaeb8aa`.
 - **A broken install is a documented exit.** The installed `example-checkpoint/weights.pt` removed, `read`
   exits `6` `checkpoint-missing`, names the path and writes no document; the earlier exits, the batch and
   the base install (`read` `8` `read-unavailable`) are unchanged.
@@ -33,10 +35,14 @@ the documented quickstart reads it with `--checkpoint example`
   published.
 
 **Gate receipt:** `runs/artifact-suite-r5-job.json` (`passed`, exit `0`, `3,438` tests `OK` in `343.208` s,
-peak job commit `952,909,824` B under `1,536` MiB, `git_dirty: false` at `f667ca0`). `f667ca0` is the
-delivered head, and `git diff --name-only 31b2f77 f667ca0` names only `docs/CONTINUATION_STATE.md` and the
-run records: the last commit that could change what the suite tests is `31b2f77`, so the receipt describes
-the delivered tree, not a neighbouring one.
+peak job commit `952,909,824` B under `1,536` MiB, `git_dirty: false` at `f667ca0`). `f667ca0` is the last
+commit that can change what the suite tests: `git diff --name-only 31b2f77 f667ca0` names only
+`docs/CONTINUATION_STATE.md` and the run records, and every commit after `f667ca0` in the delivered tree
+is a docs or run record too, which is the relation the gate contract itself admits ("a docs or test commit
+on top is expected") - so the receipt describes the delivered state, not a neighbouring one. The
+artifact receipt `runs/artifact-check-r5-job.json` (`passed`, exit `0`, `72.594` s, peak job commit
+`339,382,272` B under `2,048` MiB, `git_dirty: false` at `b427e16`, the head it was taken at) proves from
+the built distribution what the delivered head still does.
 
 Its superseded attempts are retained and are never the current citation. `runs/artifact-suite-r4-job.json`
 (`passed`, exit `0`, `3,438` tests `OK` in `344.639` s, peak `920,731,648` B, `git_dirty: false` at

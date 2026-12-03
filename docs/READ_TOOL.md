@@ -326,9 +326,11 @@ and `tests/test_read_batch.py` (the order, the summary counts, the aggregate exi
 `scripts/verify_artifact.py` builds the wheel from the delivered tree, installs it into two clean
 environments where the checkout is not on the import path, and follows the quickstart in section 2 verbatim
 from a scratch directory: nothing is copied in and no checkpoint is supplied, so the read uses the artifact
-the wheel carries (`--checkpoint example`). Receipt `runs/artifact-check-r4-job.json` (`passed`, exit
-`0`, `72.254` s, peak job commit `339,013,632` B under the declared `2,048` MiB, `git_dirty: false` at
-`aaeb8aa`); report [artifact-check-r2.json](artifact-check-r2.json).
+the wheel carries (`--checkpoint example`). Receipt `runs/artifact-check-r5-job.json` (`passed`, exit
+`0`, `72.594` s, peak job commit `339,382,272` B under the declared `2,048` MiB, `git_dirty: false` at
+`b427e16`, the delivered head); report [artifact-check-r3.json](artifact-check-r3.json).
+`runs/artifact-check-r4-job.json` and [artifact-check-r2.json](artifact-check-r2.json) are superseded:
+the same facts at `aaeb8aa`, a commit before the checkout the quickstart is now delivered from.
 
 | fact | value |
 |---|---|

@@ -7501,7 +7501,7 @@ an external file is not a tool, and every first-time user hit that wall before t
 `scripts/build_example_checkpoint.py`, so it is synthetic by construction: no training, no fit, no capture and
 no accuracy claim. `--checkpoint example` selects it; the documented quickstart is `generate` then
 `read --checkpoint example`, and `scripts/verify_artifact.py` follows it verbatim from a clean install with
-no checkout on the import path and nothing copied in ([artifact-check-r2.json](artifact-check-r2.json)). A
+no checkout on the import path and nothing copied in ([artifact-check-r3.json](artifact-check-r3.json)). A
 missing or misplaced package file exits `6` (`checkpoint-missing`) naming the path, never an empty read.
 **Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 2 and 11; `README.md`;
 [DIRECTION.md](DIRECTION.md) addendum seventy-five; the checkpoint.
