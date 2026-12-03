@@ -7430,4 +7430,4 @@ the checkpoint.
 **Guard:** `tests/test_read_reasons.py` drives one real process per reason (a `torch` shim on `PYTHONPATH`,
 an unknown flag, an unwritable document and the seven read paths) and fails if two reasons share an exit, a
 status is returned that no entry owns, a listed reason has no process or an emitted reason is not listed.
-**Named green run:** `runs/read-exits-suite-r2-job.json` (the suite the checkpoint cites); `runs/read-exits-suite-r1-job.json` failed on a stale `evaluate` assertion and is retained as history.
+**Named green run:** `runs/read-exits-suite-r3-job.json` (the suite the checkpoint cites); `runs/read-exits-suite-r1-job.json` failed on a stale `evaluate` assertion, `runs/read-exits-suite-r2-job.json` on the host's own commit charge refusing the 4 GiB policy probe (now a documented skip), and both are retained as history.
