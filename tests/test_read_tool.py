@@ -17,8 +17,9 @@ if HAS_TORCH:
     from tetris_vision.cli import main
     from tetris_vision.model import ModelConfig, TetrisStateNet
     from tetris_vision.runtime import ImageParser
-    from tetris_vision.tool import (DecodeError, InputError, abstention_counts, exit_code,
-                                    open_image, peak_rss_bytes, read_image, write_document)
+    from tetris_vision.tool import (DecodeError, InputError, REVIEW_DENOMINATORS, REVIEW_TARGETS,
+                                    abstention_counts, exit_code, open_image, peak_rss_bytes,
+                                    read_image, slot_refused, write_document)
 
 
 @unittest.skipUnless(HAS_TORCH, "optional train dependency required")
@@ -41,7 +42,7 @@ class ReadToolTests(unittest.TestCase):
     def test_a_document_never_claims_an_accepted_state(self):
         document = self.document()
         self.assertIn(document["decision"], {"needs_review", "unsupported"})
-        self.assertEqual(document["schema_version"], "1.3")
+        self.assertEqual(document["schema_version"], "1.4")
         self.assertIn(document["reason"], {"needs-review", "no-board-pixels"})
         self.assertEqual(document["reason"],
                          "no-board-pixels" if document["decision"] == "unsupported"
@@ -63,6 +64,62 @@ class ReadToolTests(unittest.TestCase):
         self.assertEqual(counts["queue_reported_slots"], len(state.queue.items))
         self.assertEqual(counts["hold_status"], state.hold.status)
         self.assertLessEqual(counts["unknown_board_cells"], counts["board_cells"])
+
+    def test_every_refused_slot_names_the_place_a_reviewer_writes_it(self):
+        document = self.document()
+        review = document["review"]
+        self.assertEqual(review["status"], "required")
+        self.assertIn("reviewer", review["rule"])
+        self.assertEqual(set(document["abstentions"]),
+                         set(REVIEW_TARGETS) | set(REVIEW_DENOMINATORS))
+        listed = {row["abstention"] for row in review["unresolved"]}
+        self.assertFalse(listed & set(REVIEW_DENOMINATORS))
+        state = document["state"]
+        cells = ([] if state["board"] is None
+                 else [cell for row in state["board"]["rows"] for cell in row])
+        # The state itself says which slots are refused, so this expectation is
+        # derived from the read rather than from the review field it checks.
+        refused = {
+            "unknown_board_cells": sum(cell["occupied"] is None for cell in cells),
+            "hidden_board_cells": sum(cell["visibility"] != "visible" for cell in cells),
+            "untyped_occupied_cells": sum(cell["occupied"] is True and cell["semantic"] is None
+                                        for cell in cells),
+            "active_unknown": state["active"]["status"] not in {"observed", "absent"},
+            "ghost_unknown": state["ghost"]["status"] not in {"observed", "absent"},
+            "queue_visibility": state["queue"]["visibility"] in {"unknown", "cropped"},
+            "queue_unknown_slots": sum(item["status"] != "observed"
+                                       for item in state["queue"]["items"]),
+            "hold_status": state["hold"]["status"] in {"unknown", "cropped"},
+        }
+        self.assertEqual(set(refused), set(REVIEW_TARGETS))
+        self.assertEqual({name for name, value in refused.items() if value != 0}, listed)
+        for row in review["unresolved"]:
+            self.assertEqual(row["value"], document["abstentions"][row["abstention"]])
+            self.assertIn(row["write"], document["state"])
+            self.assertTrue(row["slot"])
+            self.assertTrue(row["rule"])
+            self.assertTrue(slot_refused(row["value"]))
+            self.assertNotEqual(row["value"], 0)
+            self.assertIsNot(row["value"], False)
+
+    def test_an_absent_layer_is_a_definite_read_not_an_unknown(self):
+        document = self.document()
+        for layer in ("active", "ghost"):
+            if document["state"][layer]["status"] == "absent":
+                self.assertFalse(document["abstentions"][f"{layer}_unknown"])
+                self.assertNotIn(f"{layer}_unknown",
+                                 {row["abstention"] for row in document["review"]["unresolved"]})
+        self.assertEqual(document["abstentions"]["active_unknown"],
+                         document["state"]["active"]["status"] in {"unknown", "cropped"})
+
+    def test_a_read_with_no_board_has_nothing_to_review(self):
+        document = read_image(self.parser, Image.new("RGBA", (160, 192), (255, 0, 0, 0)))
+        self.assertEqual(document["decision"], "unsupported")
+        review = document["review"]
+        self.assertEqual(review["status"], "unavailable")
+        self.assertEqual(review["unresolved"], [])
+        self.assertIn("nothing to review", review["rule"])
+        self.assertIn("another image", review["rule"])
 
     def test_the_same_image_and_checkpoint_return_the_same_state(self):
         first = self.document()

@@ -2704,3 +2704,31 @@ plus prose, so a script could not branch on what happened.
 **Next.** Not another identifier. The release surface's remaining object is what a caller can do with the
 document it gets: every state field is unknown, and a solver conversion is refused for reasons the reader
 cannot change in this pass.
+
+## Addendum seventy-three - the unknowns name what a reviewer writes (2026-12-03)
+
+Addendum seventy-two made every failure an identifier a script can branch on. It left the other half of what
+a caller does with a document unanswered: `abstentions` counted the slots the read refused and nothing said
+what to do with a count, so a review screen, a label shop or a bot had to re-derive which state field a
+person fills and which values a refusal is - and `active_unknown` counted a board with no falling piece at all
+as an unknown.
+
+1. **One row per refused slot.** Every document carries `review` ([READ_TOOL.md](READ_TOOL.md) section 6):
+   `required`, with one row per refused slot naming the `abstention` it answers, the `value` as read, the
+   state field a reviewer writes (`write` and the `slot` inside it) and the rule for that value - or
+   `unavailable` with no rows, because no board survived and the only next step is another image.
+2. **A definite read is not an unknown.** `slot_refused` is the one test: a positive count, `True`,
+   `unknown` or `cropped` is refused; `0`, `False`, `observed`, `empty`, `absent` and `visible` are settled
+   by the read. `active_unknown` and `ghost_unknown` now count only layers that are present and unread, so
+   an absent layer is a definite read.
+3. **The partition is the guard.** `REVIEW_TARGETS` and `REVIEW_DENOMINATORS` partition
+   `abstention_counts`, and `tests/test_read_tool.py` derives the refused slots from the state itself: a
+   counter added with no row, a row deleted while its count is still emitted, a settled value listed for
+   review or an absent layer listed all turn it red.
+4. **What did not change.** The document schema is `1.4` and the state schema stays `1.1`; the read still
+   fills no slot, no unknown becomes an empty cell, no hidden cell is filled, and `needs-review` is still a
+   review request, never `accepted`. No threshold, verdict, corpus, frame or published figure moves, and the
+   `166` captures are still the owner's **no**.
+
+**Next.** A batch says `summary.by_review`, so the workload is counted; what it cannot say is when a
+reviewer's written slot is checked against a second read, which is the read's own re-read contract.

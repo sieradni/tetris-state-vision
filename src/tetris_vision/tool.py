@@ -36,9 +36,47 @@ MANIFEST_NAME = "manifest.jsonl"
 EXCLUSION_REASON = "not-a-render"
 INPUT_ORDER = "records are sorted by their resolved input path in POSIX form"
 DECISIONS = frozenset({"needs_review", "unsupported"})
-DOCUMENT_SCHEMA = "1.3"
+DOCUMENT_SCHEMA = "1.4"
 SUMMARY_EXITS = tuple(str(code) for code in sorted(set(REASON_EXITS.values())))
 SUMMARY_REASONS = tuple(READ_REASONS)
+# What a caller can do with each unknown. The reader never fills a slot it
+# refused, so every abstention that is a refusal names the one state field a
+# reviewer writes into and reads again. `REVIEW_DENOMINATORS` are the abstentions
+# that count the slots a document has (not the slots it refused): they are never
+# listed for review. Together the two sets partition `abstention_counts`.
+REVIEW_TARGETS = {
+    "unknown_board_cells": {"write": "board", "slot": "rows[*][*].occupied",
+                            "rule": "a reviewer records each cell's occupancy"},
+    "hidden_board_cells": {"write": "board", "slot": "rows[*][*].visibility",
+                           "rule": "a reviewer records whether a cell is visible, cropped or hidden"},
+    "untyped_occupied_cells": {"write": "board", "slot": "rows[*][*].semantic",
+                               "rule": "a reviewer records the cell type of an occupied cell"},
+    "active_unknown": {"write": "active", "slot": "status, piece, cells",
+                       "rule": "a reviewer records the falling piece's identity and its four cells"},
+    "ghost_unknown": {"write": "ghost", "slot": "status, piece, cells",
+                      "rule": "a reviewer records the landing piece's identity and its four cells"},
+    "queue_visibility": {"write": "queue", "slot": "visibility, start_observed",
+                         "rule": "a reviewer records whether the queue is visible or cropped"},
+    "queue_unknown_slots": {"write": "queue", "slot": "items[*].status, items[*].piece",
+                            "rule": "a reviewer records each refused slot, or that it is empty"},
+    "hold_status": {"write": "hold", "slot": "status, piece",
+                    "rule": "a reviewer records the hold's identity, its emptiness or its absence"},
+}
+REVIEW_DENOMINATORS = ("board_cells", "queue_reported_slots")
+
+
+def slot_refused(value) -> bool:
+    """Whether one abstention says the read refused that slot (a count of nothing is settled).
+
+    A counted slot is refused when it is positive, a status the read cannot settle
+    (`unknown`, `cropped`) is refused, and every other value - `0`, `False`,
+    `observed`, `empty`, `absent`, `visible` - is a definite read of that slot.
+    """
+    if type(value) is bool:
+        return value
+    if type(value) is int:
+        return value > 0
+    return value in {"unknown", "cropped"}
 
 
 class _ProcessMemoryCounters(ctypes.Structure):
@@ -107,19 +145,47 @@ def open_image(path: Path) -> Image.Image:
 
 
 def abstention_counts(state: VisionState) -> dict:
-    """Count every slot the read refuses, so a caller can price the unknowns."""
+    """Count every slot the read refuses, so a caller can price the unknowns.
+
+    A status-valued entry is that status, not a count. `active_unknown` and
+    `ghost_unknown` are true only where a layer is present and its pose is unread,
+    so an absent layer is a definite read and never an unknown.
+    """
     cells = [] if state.board is None else [cell for row in state.board.rows for cell in row]
     items = state.queue.items
     return {"board_cells": len(cells),
             "unknown_board_cells": sum(cell.occupied is None for cell in cells),
             "hidden_board_cells": sum(cell.visibility != "visible" for cell in cells),
-            "untyped_occupied_cells": sum(cell.occupied is True and cell.semantic is None for cell in cells),
-            "active_unknown": state.active.status != "observed",
-            "ghost_unknown": state.ghost.status != "observed",
+            "untyped_occupied_cells": sum(cell.occupied is True and cell.semantic is None
+                                          for cell in cells),
+            "active_unknown": state.active.status not in {"observed", "absent"},
+            "ghost_unknown": state.ghost.status not in {"observed", "absent"},
             "queue_visibility": state.queue.visibility,
             "queue_reported_slots": len(items),
             "queue_unknown_slots": sum(item.status != "observed" for item in items),
             "hold_status": state.hold.status}
+
+
+def review_contract(document: dict) -> dict:
+    """What a caller can do with the unknowns: who writes each refused slot, or nothing.
+
+    Every slot the read refused appears once, with the state field a reviewer
+    writes into, the place inside it and the rule for that value. The read fills
+    no slot and never turns an unknown into an empty cell, a hidden cell or a
+    guessed piece; a read with no board has nothing to review, so the only next
+    step it names is another image.
+    """
+    if document["decision"] == "unsupported":
+        return {"status": "unavailable", "unresolved": [],
+                "rule": "no board survived the read, so there is nothing to review: "
+                        "another image is the only next step"}
+    unresolved = [{"abstention": name, "value": document["abstentions"][name],
+                    "write": spec["write"], "slot": spec["slot"], "rule": spec["rule"]}
+                   for name, spec in REVIEW_TARGETS.items()
+                   if slot_refused(document["abstentions"][name])]
+    return {"status": "required", "unresolved": unresolved,
+            "rule": "the read is uncalibrated and fills no slot above: a reviewer "
+                    "records each one and it is read again"}
 
 
 def read_image(parser, image: Image.Image, *, solver_hold: str | None = None,
@@ -150,16 +216,20 @@ def read_image(parser, image: Image.Image, *, solver_hold: str | None = None,
         reason, detail = "solver-refused", f"{len(solver['reasons'])} reasons listed in solver.reasons"
     else:
         reason, detail = "needs-review", None
-    return {"tool": "tetris-state-vision", "tool_version": __version__,
-            "schema_version": DOCUMENT_SCHEMA, "model_id": state.model_id,
-            "decision": state.decision, "reason": reason, "detail": detail,
-            "abstentions": abstention_counts(state),
-            "solver": solver,
-            "runtime": {"device": "cpu", "threads": threads,
-                        "latency_ms": round(latency_ms, 3),
-                        "peak_rss_bytes": peak_rss_bytes(),
-                        "image_size": list(image.size)},
-            "state": json.loads(state.to_json())}
+    document = {"tool": "tetris-state-vision", "tool_version": __version__,
+                "schema_version": DOCUMENT_SCHEMA, "model_id": state.model_id,
+                "decision": state.decision, "reason": reason, "detail": detail,
+                "abstentions": abstention_counts(state),
+                "solver": solver,
+                "runtime": {"device": "cpu", "threads": threads,
+                            "latency_ms": round(latency_ms, 3),
+                            "peak_rss_bytes": peak_rss_bytes(),
+                            "image_size": list(image.size)},
+                "state": json.loads(state.to_json())}
+    # The document's own abstentions say what a reviewer may write; this field is
+    # built from them, so the two can never disagree.
+    document["review"] = review_contract(document)
+    return document
 
 
 def exit_code(document: dict) -> int:
@@ -270,11 +340,14 @@ def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
     records.sort(key=lambda record: record["input"])
     latencies = [record["runtime"]["latency_ms"] for record in records if "runtime" in record]
     decisions = {"needs_review": 0, "unsupported": 0}
+    reviews = {"required": 0, "unavailable": 0}
     exits = {code: 0 for code in SUMMARY_EXITS}
     reasons = {reason: 0 for reason in SUMMARY_REASONS}
     for record in records:
         if record["decision"] in decisions:
             decisions[record["decision"]] += 1
+        if "review" in record:
+            reviews[record["review"]["status"]] += 1
         exits[str(record["exit"])] += 1
         reasons[record["reason"]] += 1
     return {"tool": "tetris-state-vision", "tool_version": __version__, "mode": "batch",
@@ -294,6 +367,7 @@ def batch_document(paths, *, checkpoint: Path, solver_hold: str | None = None,
                                               if latencies else None),
                         "total_image_ms": (round(sum(latencies), 3) if latencies else 0.)},
             "summary": {"images": len(records), "by_decision": decisions,
+                        "by_review": reviews,
                         "by_exit": exits, "by_reason": reasons,
                         "excluded": len(excluded), "excluded_reasons": excluded_reasons,
                         "failed": sum(1 for record in records

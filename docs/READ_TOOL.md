@@ -149,17 +149,28 @@ and exited `2` with no traceback, and the batch's own table reads `25` renders a
 | field | contents |
 |---|---|
 | `tool`, `tool_version` | `tetris-state-vision`, the package version |
-| `schema_version` | the document schema, `1.3` (the same on a batch; the `state` schema is `1.1`) |
+| `schema_version` | the document schema, `1.4` (the same on a batch; the `state` schema is `1.1`) |
 | `model_id` | the checkpoint's `weights_sha256`, so a document names its artifact |
 | `decision` | `needs_review` or `unsupported`; never `accepted` |
 | `reason`, `detail` | one identifier from section 4, and its prose detail (null where the cause needs none); `detail` is never parsed |
 | `abstentions` | `board_cells`, `unknown_board_cells`, `hidden_board_cells`, `untyped_occupied_cells`, `active_unknown`, `ghost_unknown`, `queue_visibility`, `queue_reported_slots`, `queue_unknown_slots`, `hold_status` |
+| `review` | `required` with one `unresolved` row per refused slot (`abstention`, `value`, `write`, `slot`, `rule`), or `unavailable` when no board survived |
 | `solver` | `not_requested`, or `refused` with every reason, or `ready` with `hold_available` |
 | `runtime` | `device`, `threads`, `latency_ms`, `peak_rss_bytes` (null where the platform has no counter), `image_size` |
 | `state` | the image-supported state, bottom-first, with unknown occupancy left unknown |
 
 An unknown is never turned into an empty cell, a hidden cell is never filled, and a guessed active piece
 never deletes a locked block.
+
+**What a caller can do with the unknowns.** `review` is the field that acts on `abstentions`: every
+count it refuses appears there once with the state field a reviewer writes into, the place inside it and
+the rule for that value, so a consumer builds its review screen from the document instead of guessing.
+The read fills none of them: `required` says a person records those slots and the image is read again,
+and a slot that is absent from `unresolved` is settled by the read (`0`, `False`, `observed`, `empty`,
+`absent`, `visible`). `active_unknown` and `ghost_unknown` are true only where a layer is present and
+unread, so an absent layer is a definite read and is not listed. A read with no board (`unsupported`)
+lists nothing, because there is nothing to review and the only next step is another image. `board_cells`
+and `queue_reported_slots` count the slots that exist, so no review row owns them.
 
 ## 7. The measurement
 

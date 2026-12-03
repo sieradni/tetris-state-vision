@@ -7431,3 +7431,38 @@ the checkpoint.
 an unknown flag, an unwritable document and the seven read paths) and fails if two reasons share an exit, a
 status is returned that no entry owns, a listed reason has no process or an emitted reason is not listed.
 **Named green run:** `runs/read-exits-suite-r10-job.json` (`passed`, exit `0`, `3,426` tests `OK` in `420.641` s at `3d3f08f`) (the suite the checkpoint cites); `runs/read-exits-suite-r1-job.json` failed on a stale `evaluate` assertion, `runs/read-exits-suite-r2-job.json` on the host's own commit charge refusing the 4 GiB policy probe (now a documented skip), `runs/read-exits-suite-r3-job.json` and `runs/read-exits-suite-r4-job.json` at admission on the host's commit charge before any test ran, and all are retained as history.
+
+## V-354 - A document counted its unknowns and never said what a caller could do with them
+
+**What happened:** `abstentions` counted the slots `tetris-vision read` refused and nothing else. A review
+screen or a label shop holding a document had no machine-readable answer to which state field a person
+fills, which abstention values are refusals at all, or whether a `no-board-pixels` document has anything to
+review - so every consumer re-derived that mapping from prose and could disagree with the reader.
+**Why it mattered:** the document exists to be consumed outside this repository, and a count with no target
+is not actionable: `unknown_board_cells: 300` does not say where the label goes, and `hold_status:
+"unknown"` does not say that a person writes `hold.status` and `hold.piece`.
+**Fix:** every document now carries `review` (schema `1.4`): `required` with one row per refused slot
+(`abstention`, `value`, `write`, `slot`, `rule`), or `unavailable` with no rows when no board survived.
+`REVIEW_TARGETS` and `REVIEW_DENOMINATORS` partition `abstention_counts`, `slot_refused` decides what is
+refused, and the batch summary counts `by_review`.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 6; the checkpoint;
+[DIRECTION.md](DIRECTION.md) addendum seventy-three.
+**Guard:** `tests/test_read_tool.py` derives the refused set from the delivered state and fails if a listed
+row is settled, a refused slot is missing, a row's `write` names no state field, the counters and the rows
+do not partition, or an unsupported document lists a row.
+**Named green run:** `runs/read-review-suite-r1-job.json` (the suite the checkpoint cites).
+
+## V-355 - `active_unknown` counted a board with no falling piece as an unknown
+
+**What happened:** `abstention_counts` reported `active_unknown` and `ghost_unknown` as
+`status != "observed"`, so a board with no falling piece - `absent`, a definite read - was counted with the
+layers whose pose the read could not settle.
+**Why it mattered:** the review field, and every consumer pricing the unknowns, would route a review to a
+slot the read had already answered and ask a person to label a piece that is not there.
+**Fix:** both counters are true only for `unknown` and `cropped`, so an absent layer is a definite read,
+and `slot_refused` states the same rule for every abstention.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 6; the checkpoint;
+[DIRECTION.md](DIRECTION.md) addendum seventy-three.
+**Guard:** `tests/test_read_tool.py` asserts `active_unknown` equals the active status being `unknown` or
+`cropped`, and that an absent layer is neither counted nor listed for review.
+**Named green run:** `runs/read-review-suite-r1-job.json`.

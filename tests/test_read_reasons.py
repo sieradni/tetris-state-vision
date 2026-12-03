@@ -263,7 +263,8 @@ class ReadReasonTests(unittest.TestCase):
         self.assertEqual(document["decision"], "needs_review")
         self.assertIsNone(document["detail"])
         self.assertEqual(document["runtime"]["threads"], 1)
-        self.assertEqual(document["schema_version"], "1.3")
+        self.assertEqual(document["schema_version"], "1.4")
+        self.assertEqual(document["review"]["status"], "required")
 
     def test_a_requested_solver_conversion_is_solver_refused(self):
         record, document = self.read_path("solver-refused")
@@ -315,7 +316,9 @@ class ReadReasonTests(unittest.TestCase):
         self.assertEqual(document["summary"]["by_reason"]["decode-failed"], 1)
         self.assertEqual(document["summary"]["by_reason"]["no-board-pixels"], 1)
         self.assertEqual(batch_exit(document), 3)
-        self.assertEqual(document["schema_version"], "1.3")
+        self.assertEqual(document["schema_version"], "1.4")
+        self.assertEqual(sum(document["summary"]["by_review"].values()),
+                         document["summary"]["images"] - document["summary"]["failed"])
         for record in document["records"]:
             self.assertIn(record["reason"], READ_REASONS)
             self.assertEqual(record["exit"], REASON_EXITS[record["reason"]])
