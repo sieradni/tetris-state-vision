@@ -31,6 +31,8 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EXIT_DOCS = {"needs-review": 0, "input-invalid": 2, "no-board-pixels": 3, "solver-refused": 4,
              "decode-failed": 5, "checkpoint-missing": 6, "usage-invalid": 9}
+# A reason that writes a document says it in the document; the rest print it on standard error.
+DOCUMENT_REASONS = frozenset({"needs-review", "no-board-pixels", "solver-refused"})
 DEFAULT_CHECKPOINT = ROOT / "runs/attempts/m20-two-path-gate/m20-two-path-control-r1/checkpoint"
 
 
@@ -200,9 +202,17 @@ def main(argv=None) -> int:
                 ("usage-invalid", ["read", image, "--checkpoint", args.checkpoint, "--bogus"])):
             code, out, err = run([cli, *arguments], **here)
             check(code == EXIT_DOCS[reason], f"{reason} exited {code}, docs say {EXIT_DOCS[reason]}")
-            check("Traceback" not in err, f"{reason} fired a bare traceback")
-            if reason != "usage-invalid":
+            check("Traceback" not in err and "Traceback" not in out,
+                  f"{reason} fired a bare traceback")
+            if reason in DOCUMENT_REASONS:
+                printed = json.loads(out)
+                check(printed["reason"] == reason,
+                      f"{reason} wrote a document whose reason is {printed['reason']}")
+                check(printed["schema_version"] == "1.4", f"{reason} wrote another schema")
+                check(not err.strip(), f"{reason} wrote to stderr as well: {err[:200]}")
+            else:
                 check(f": {reason}:" in err, f"{reason} did not print its identifier: {err[:200]}")
+                check(not out.strip(), f"{reason} printed a document it never wrote")
             matrix[reason] = code
         print("exit matrix", matrix)
 
