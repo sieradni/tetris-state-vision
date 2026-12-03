@@ -1,4 +1,44 @@
 # Contributor handoff - 2026-11-21
+**Checkpoint 2026-12-03 (twenty-two) - the read's failures name themselves.**
+
+The release surface's failure half was one answer for four causes. `tetris_vision.reasons.READ_REASONS` now
+carries the registry: `needs-review` `0`, `input-invalid` `2`, `no-board-pixels` `3`, `solver-refused` `4`,
+`decode-failed` `5`, `checkpoint-missing` `6` and `checkpoint-invalid` `7`, each with its document rule;
+the document carries `reason` and `detail` (schema `1.3`), the batch summary counts `by_reason` over the same
+identifiers, and the process status is the reason's exit.
+
+- **One path per reason, all real.** `tests/test_read_reasons.py` exercises each identifier through the
+  real read (a missing path, a truncated PNG, a transparent render, a good render at the uncalibrated reader,
+  a requested solver conversion, an artifact with a part deleted and one with a wrong part) and asserts its
+  exit and whether a document exists.
+- **The two guards.** The documented table in [READ_TOOL.md](READ_TOOL.md) section 4 and the text of
+  `read --help` must both equal the registry, and a table-driven test fails if a listed reason has no path
+  that emits it, or if an emitted reason is not listed - the mission's "unreachable or undocumented" case.
+- **Re-measured, not asserted.** The nine hostile rows were run again under the split: receipt
+  `runs/read-reasons-batch-r1-job.json` (`passed`, exit `0`, `177.555` s, peak job commit `911,937,536` B
+  under the declared `2,048` MiB,   `git_dirty: false` at `0b50e09`); report
+  [read-tool-batch-r4.json](read-tool-batch-r4.json). Rows `5`/`5`/`5`/`2`/`3`/`2`/`2`/`6`/`7` with
+  the CLI matching every one and no traceback; the mixed batch wrote `by_exit {"0": 1, "2": 1, "3": 1, "5": 3}`
+  and exited `2`; the batch's own table read `25` renders at a median `1,420.118` ms (`36.536` s wall,
+  `558,428,160` B peak). The earlier report `read-tool-batch-r3.json` recorded one `input-error` for every
+  broken row and is retained as history.
+- **Catalogue.** The change moved the live digest to `dfa8a7ef`, recorded with its reason in
+  [catalogue-allowances.json](catalogue-allowances.json); no appearance-read path moved and EXP-022/EXP-028
+  keep the digest they ran under.
+- **Not changed.** No threshold, requirement, verdict, corpus or frame moves; the reader is still uncalibrated
+  on every population this project may measure, `needs-review` is a review request and never `accepted`, and
+  `no-board-pixels` is the absence of a board, never a label. `read103b-unadmitted`, `exp104-carries`,
+  `exp111`-`exp125`'s verdicts, the `166` captures and every published per-image figure keep their basis.
+- **What is next.** Not another identifier: the release surface's remaining object is what a caller can do
+  with the document it gets - every state field is unknown and a solver conversion is refused for reasons
+  the reader cannot change in this pass ([DIRECTION.md](DIRECTION.md) addendum seventy-two).
+
+**Gate receipt:** `runs/read-reasons-suite-r1-job.json` (the complete suite at this head, `git_dirty: false`;
+its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
+that splits the read's failures into their own reasons, and the run that closes checkpoint twenty-two.
+`runs/read-threads-suite-r1-job.json` and `runs/read-threads-suite-r2-job.json` keep their numbers as the
+history of checkpoints twenty and twenty-one.
+
 **Checkpoint 2026-12-03 (twenty-one) - the thread flag is a measured lever, and the default stays the basis.**
 
 The release surface's one latency lever is now priced. `scripts/measure_read_threads.py` loads one artifact and
@@ -30,7 +70,7 @@ declared in the job.
   so no field it writes is a claim. The research route stays blocked on the owner's column `4` refit
   ([PLAN.md](PLAN.md); [DIRECTION.md](DIRECTION.md) addendum seventy-one; V-351).
 
-**Gate receipt:** `runs/read-threads-suite-r2-job.json` (`passed`, exit `0`, `3,410` tests `OK` in `789.382` s
+**Gate receipt (history, superseded by checkpoint twenty-two):** `runs/read-threads-suite-r2-job.json` (`passed`, exit `0`, `3,410` tests `OK` in `789.382` s
 test clock, `800.282` s job, peak job commit `932,556,800` B under the declared `1,536` MiB, `git_dirty: false`
 at `b92b322`) - the complete suite re-issued at the committed head that prices the read tool's thread flag,
 its default and the help text beside it, and the run that closes checkpoint twenty-one.
