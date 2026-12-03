@@ -32,7 +32,8 @@ the documented quickstart reads it with `--checkpoint example`
   everywhere - manifest, docs, filename `example-checkpoint-r1.json`, note. Nothing was pushed, tagged or
   published.
 
-**Gate receipt:** runs/artifact-suite-r3-job.json (pending; filled by the commit after the run).
+**Gate receipt:** `runs/artifact-suite-r4-job.json` (the suite re-run at the head that carries the
+packaged example checkpoint; its numbers are filled by the docs commit after the run).
 
 **Checkpoint 2026-12-03 (twenty-six) - the wheel is the documented install, and a clean install proves it.**
 
@@ -72,7 +73,7 @@ correctly keeps them in the document - which was fixed before the third attempt;
 failed (`361.291` s) because the live catalogue still held the digest of the tree before this change, and
 that allowance is moved here.
 
-**Gate receipt:** `runs/artifact-suite-r2-job.json` (`passed`, exit `0`, `3,435` tests `OK` in `339.765` s
+**Gate receipt (history, superseded by checkpoint twenty-seven):** `runs/artifact-suite-r2-job.json` (`passed`, exit `0`, `3,435` tests `OK` in `339.765` s
 test clock, `343.603` s job, peak job commit `1,006,235,648` B under the declared `1,536` MiB, `git_dirty:
 false` at `835b544`, no skips) - the complete suite at the head that makes the wheel the documented
 install, and the run that closes checkpoint twenty-six. The run's own commit is `835b544`; the delivered head
