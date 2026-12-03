@@ -2641,3 +2641,36 @@ budget: product budgets remain the owner's and the accuracy gates are unmet.
 **Next.** The only measured target that admits is unchanged: column `4`'s per-client form, which is EXP-119's
 unresolved question - a refit and the owner's. Accuracy work is a card with its own admission, kill criteria
 and cost, not an extension of this pass.
+
+## Addendum seventy-one - the release tool's thread count is a measured lever, not a declaration (2026-12-03)
+
+Addendum seventy priced the release surface as the readable read and quoted its single-image latency at one
+thread. It did not price the one lever a caller can pull: `--threads`. Measured now on one artifact, one
+checkpoint load and the same `25` renders, interleaved over two rounds
+(`runs/read-threads-r3-job.json` `passed`, exit `0`, `66.867` s, peak `789,794,816` B under the declared
+`2,048` MiB, `git_dirty: false` at `4e38c48`; report
+[read-tool-threads-r1.json](read-tool-threads-r1.json)):
+
+1. **The flag is worth `2.34x`.** Medians `645.694` ms at `1` thread, `393.606` at `2` (`1.64x`) and
+   `275.702` at `4` (`2.34x`), with both rounds in the same order
+   (`644.527`/`402.857`/`274.854` and `646.861`/`384.356`/`276.551`) over `25` renders and `101` excluded
+   pages, no read refused. Nothing was trained and no pixel moved.
+2. **The default stays `1`.** COMPUTE.md section 2's comparability rule is unchanged and is the reason: every
+   published per-image figure is quoted at `1` thread, so a default of `4` would make the documented number
+   the one setting nobody runs. The lever is declared instead, with its price beside the flag and in the
+   document, and `runtime.threads` already records which count a document was read at.
+3. **What the number is.** One host, one artifact, one declared population of synthetic renders - a latency,
+   not a budget and not an accuracy claim; the peak `789,794,816` B is under the declared `2,048` MiB and the
+   wall is `66.867` s. READ_TOOL section 7's `1,698.456` ms single-image median is a per-image process
+   including its checkpoint load, not a second thread measurement, and neither figure changes a published
+   number.
+
+**What this changes.** The release tool has a priced efficiency lever, and the next object on the release
+surface is not another latency arm: it is what a caller still cannot do with the document as it stands - the
+read is uncalibrated on every population this project may measure, so no field it writes is a claim.
+**What this does not change.** No threshold, requirement, verdict, corpus or frame moves;
+`read103b-unadmitted`, `exp104-carries`, `exp111-indeterminate`, `exp112-unresolved`,
+`exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`, `exp117-residual-local`,
+`exp118-residual-read`, `exp119-cannot-separate` and EXP-125's wall stand; no `GROUP_SPACE` or
+`BOARD_BLOCKS` change, no generator block, no refit; queue, hold and `all_three` remain unmeasured. No
+product budget is agreed, no accuracy claim is made, and nothing is pushed.

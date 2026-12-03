@@ -19,7 +19,10 @@ def main(argv=None):
     read.add_argument("--checkpoint", type=Path, required=True)
     read.add_argument("--out", type=Path)
     read.add_argument("--solver-hold", choices=("available", "unavailable"))
-    read.add_argument("--threads", type=int, default=1)
+    read.add_argument("--threads", type=int, default=1, metavar="N",
+                      help="CPU thread count 1..32; the default of 1 is the basis every published "
+                           "figure is quoted at. On one measured host 4 threads read the same renders "
+                           "2.34x faster per image (docs/READ_TOOL.md section 7).")
     demo = commands.add_parser("generate", help="generate 1..64 five-image counterfactual groups")
     demo.add_argument("--output", type=Path, required=True)
     demo.add_argument("--count", type=int, default=3)

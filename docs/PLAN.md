@@ -294,6 +294,17 @@ These are the ruling's prices, not a suite result: the record's spend gate is
 `runs/exp104-suite-r8-job.json` at `7d19cbb`, with `runs/exp104-suite-r9-job.json` at `83b1d5d`
 covering the commits between that run and this text.
 
+**Current step, 2026-12-03 - the release surface, priced where a caller can pull.** Step 2 is closed on
+appearance, the ordered route is decided and the owner refused the real captures, so the release deliverable is
+the readable read ([READ_TOOL.md](READ_TOOL.md)). Its one latency lever is now measured rather than declared:
+`--threads 4` read the same `25` renders `2.34x` faster per image than the default of `1`, interleaved over two
+rounds and recorded with its receipt ([DIRECTION.md](DIRECTION.md) addendum seventy-one, READ_TOOL sections 2
+and 7, V-351). The default stays `1` under [COMPUTE.md](COMPUTE.md) section 2 so every published figure keeps
+its basis. The next object on this surface is therefore not another latency arm: it is what a caller cannot do
+with the document as it stands, since the read is uncalibrated on every population this project may measure
+and no field it writes is a claim. The research route is unchanged and blocked on the owner: the only measured
+target that admits is column `4`'s per-client form (EXP-119, EXP-125), a refit.
+
 ## 3. The deciding measurement, and what it says
 
 The information half of section 1 is now measured on the population EXP-001 and EXP-013 draw from:

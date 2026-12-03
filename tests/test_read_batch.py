@@ -406,3 +406,29 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(len(rows), 9)
         self.assertTrue(all(row["api_exit"] in (2, 3) for row in rows.values()))
         self.assertFalse(any(row["cli_traceback"] for row in rows.values()))
+
+
+class ThreadReportTests(unittest.TestCase):
+    """The declared thread count is a measured lever, not a declaration (V-351)."""
+
+    def test_the_committed_thread_measurement_prices_the_flag(self):
+        report = json.loads((ROOT / "docs" / "read-tool-threads-r1.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["declared_threads"], [1, 2, 4])
+        self.assertGreaterEqual(report["inputs"]["images"], 20)
+        self.assertGreater(report["inputs"]["excluded"], 0)
+        self.assertEqual(report["inputs"]["rejected"], 0)
+        summary = report["summary"]
+        self.assertEqual(sorted(summary), ["1", "2", "4"])
+        self.assertGreater(summary["1"]["median_ms"], summary["2"]["median_ms"])
+        self.assertGreater(summary["2"]["median_ms"], summary["4"]["median_ms"])
+        self.assertGreaterEqual(summary["4"]["speedup_vs_1"], 1.5)
+        for round_index in range(report["rounds"]):
+            ordered = [row for row in report["rows"] if row["round"] == round_index + 1]
+            self.assertEqual(len(ordered), 3)
+            medians = {row["threads"]: row["median_ms"] for row in ordered}
+            self.assertGreater(medians[1], medians[2])
+            self.assertGreater(medians[2], medians[4])
+        for arm in ("1", "2", "4"):
+            rounds = summary[arm]["rounds"]
+            self.assertEqual(len(rounds), report["rounds"])
+            self.assertLess(max(rounds)-min(rounds), 0.10*max(rounds))

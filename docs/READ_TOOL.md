@@ -29,7 +29,9 @@ python scripts/run_bounded.py --memory-mib 1536 --wall-seconds 600 --work-items 
 - `--solver-hold available|unavailable` additionally asks whether the state could feed a solver request and
   lists every reason it cannot.
 - `--threads N` declares the CPU-library thread count the read ran under; the default of `1` keeps CPU
-  timings comparable ([COMPUTE.md](COMPUTE.md) section 2).
+  timings comparable ([COMPUTE.md](COMPUTE.md) section 2). It is not a formality: on the measured host `4`
+  read the same `25` renders `2.34x` faster per image than `1`, and every document records the count it ran
+  at under `runtime.threads` (section 7).
 
 Every launch that may exceed 30 s or that produces a number quoted anywhere goes through
 `scripts/run_bounded.py` with a receipt, as above.
@@ -139,6 +141,23 @@ accelerator:
 Two earlier attempts are retained. `runs/read-tool-measure-r1.json` `failed` because the local
 `runs/m2-learn16/checkpoint` artifact held only its manifest (V-343). `runs/read-tool-measure-r2.json`
 `passed` with `peak_rss_bytes: null` on Windows, which is V-344.
+
+**The declared thread count, measured.** The flag is a lever with a price, not a declaration. One artifact,
+one checkpoint load and the same `25` renders read under `1`, `2` and `4` threads, interleaved over two rounds
+so no arm owns a warm-up: receipt `runs/read-threads-r3-job.json` (`passed`, exit `0`, `66.867` s, peak
+`789,794,816` B under the declared `2,048` MiB, `git_dirty: false` at `4e38c48`); report
+[read-tool-threads-r1.json](read-tool-threads-r1.json).
+
+| round | order | `1` thread | `2` threads | `4` threads |
+|---|---|---|---|---|
+| 1 | 1, 2, 4 | `644.527` ms | `402.857` ms | `274.854` ms |
+| 2 | 2, 4, 1 | `646.861` ms | `384.356` ms | `276.551` ms |
+
+The medians are `645.694`, `393.606` and `275.702` ms: `2` threads are `1.64x` and `4` are `2.34x` faster per
+image than `1`, and both rounds order the arms the same way. The default stays `1` because every published
+figure is quoted at it; a caller who wants the speed declares `--threads 4` and the document says so, which is
+what keeps the number comparable. The `1,698.456` ms single-image median above is higher than either figure here
+because it is one process per image including its checkpoint load, not a second thread measurement.
 
 **What the number is.** One measurement of one local artifact on one machine, with its thread count beside
 it. The artifact is not committed (the space policy keeps weights local), so this is a measurement of that

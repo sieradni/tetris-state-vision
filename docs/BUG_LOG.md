@@ -7355,3 +7355,29 @@ overhead; the page quotes the measurement and the code inspection that agrees wi
 **Guard:** `tests/test_read_batch.py::ReportTests::test_the_committed_directory_measurement_accounts_for_every_render`
 requires the committed report's verdict, its three arms and its per-round gaps.
 **Named green run:** `runs/exp128-suite-r1-job.json` (`passed`, `3,409` tests `OK`).
+
+### V-351 - the thread flag's price had never been measured, and the default is the slowest setting
+
+**Symptom:** [READ_TOOL.md](READ_TOOL.md) section 2 documented `--threads N` as a declaration and its
+default of `1` as "keeping CPU timings comparable", with no number for what any other count buys. A
+release caller had no way to know whether the one latency lever they can pull does anything, and
+section 7's batch figures were quoted only at the default.
+**Root cause:** the thread count entered every document's `runtime` and every receipt, but no arm ever
+isolated it, so the flag was priced by preference and the comparability rule was the only reason
+written down for its default.
+**Why it mattered:** per-image latency is the number a standalone user feels. A flag that changes it by
+more than a factor of two decides whether a batch of screenshots is usable, and the record's own
+`41.088` s for `25` renders was the slowest setting, presented without saying so.
+**Fix:** one artifact, one checkpoint load, the same `25` renders read at `1`, `2` and `4` threads,
+interleaved over two rounds so no arm owns a warm-up (`runs/read-threads-r3-job.json` `passed`, exit `0`,
+`66.867` s, peak `789,794,816` B, `git_dirty: false` at `4e38c48`; report
+[read-tool-threads-r1.json](read-tool-threads-r1.json)). Medians `645.694`, `393.606` and `275.702` ms
+(`1.64x` and `2.34x`), both rounds in the same order. The default stays `1` under COMPUTE.md section 2
+because every published figure is quoted at it; the lever is declared beside the flag and in the document
+with its price.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 2 and 7;
+[DIRECTION.md](DIRECTION.md) addendum seventy-one; the checkpoint.
+**Guard:** `tests/test_read_batch.py::ThreadReportTests::test_the_committed_thread_measurement_prices_the_flag`
+reads the committed report and requires its three arms, their order in both rounds, the `1.5x` floor and
+each arm's rounds agreeing within `10%`.
+**Named green run:** `runs/read-threads-suite-r1-job.json` (the suite the checkpoint cites).
