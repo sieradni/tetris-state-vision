@@ -38,25 +38,33 @@ Requires Python 3.11+ and uv.
 
 ```powershell
 uv venv .venv
-uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.3.0-py3-none-any.whl[train]"
+uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.4.0-py3-none-any.whl[train]"
 tetris-vision generate --count 1 --seed 20261202 --output runs/install-demo
-tetris-vision read runs/install-demo/state-20261202-empty-diverse-clean/image.png --checkpoint <artifact> --out runs/install-read.json
+tetris-vision read runs/install-demo/state-20261202-empty-diverse-clean/image.png --checkpoint example --out runs/install-read.json
 ```
 
 `uv build --wheel -o dist` builds that wheel from a checkout, and
 `scripts/verify_artifact.py` re-runs the whole proof against the built artifact
-([docs/artifact-check-r1.json](docs/artifact-check-r1.json)). The `[train]` extra
+([docs/artifact-check-r2.json](docs/artifact-check-r2.json)). The `[train]` extra
 installs CPU-only PyTorch, which `read` needs; without it the base install still
 generates, validates and evaluates, and `read` exits `8` with reason
 `read-unavailable`. A successful `read` writes a schema `1.4` document that always
 carries `review`: the slots a person still has to write and the state field each
 one goes in, with `review.status` the one answer to what a caller can do with the
-unknowns. `--checkpoint` names a checkpoint artifact directory (its
-`manifest.json` and `weights.pt`), which is not packaged in the wheel; this
-repository keeps its own under `runs/attempts/`
-([docs/CONTINUATION_STATE.md](docs/CONTINUATION_STATE.md)). The wheel's metadata
-version, `tetris_vision.__version__` and the document's `tool_version` are the same
-`0.3.0`.
+unknowns.
+
+`--checkpoint example` reads the artifact the wheel itself carries:
+`tetris_vision/example-checkpoint` is a random-initialized model saved from the
+committed code at seed `20261202`, so it is synthetic by construction - no
+training, no fit, no capture and no accuracy claim
+([docs/example-checkpoint-r1.json](docs/example-checkpoint-r1.json)). A caller with
+its own artifact passes `--checkpoint <dir>` instead (its `manifest.json` and
+`weights.pt`); this repository's are kept outside the wheel under `runs/attempts/`
+([docs/CONTINUATION_STATE.md](docs/CONTINUATION_STATE.md)). If the packaged data
+is missing, `read --checkpoint example` exits `6` with reason `checkpoint-missing`
+and names the path, so a broken install never looks like an empty read. The
+wheel's metadata version, `tetris_vision.__version__` and the document's
+`tool_version` are the same `0.4.0`.
 
 **From the checkout** - contributors, and the launcher recipes below. On Windows,
 these commands install the locked dependencies and generate three ancestry groups

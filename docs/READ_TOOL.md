@@ -28,8 +28,16 @@ solver or bot adapter without importing this package.
 From an installed wheel - no checkout needed - the command is the console script:
 
 ```powershell
-tetris-vision read board.png --checkpoint runs/attempts/m20-two-path-gate/m20-two-path-control-r1/checkpoint --out read.json
+tetris-vision read board.png --checkpoint example --out read.json
 ```
+
+`--checkpoint example` names the artifact the wheel carries: `tetris_vision/example-checkpoint` is a
+random-initialized model saved from the committed code at seed `20261202`, so it is synthetic by
+construction - no training, no fit, no capture and no accuracy claim
+([example-checkpoint-r1.json](example-checkpoint-r1.json)). Any other artifact is passed as a directory
+(`--checkpoint DIR`, its `manifest.json` and `weights.pt`); this repository keeps its own outside the wheel
+under `runs/attempts/`. A wheel whose packaged data is missing exits `6` (`checkpoint-missing`) and names
+the path, so a broken install never reads as an empty document.
 
 The launcher form below is the checkout's: it wraps the same read in the supervisor's memory and wall
 guard and writes a receipt, which a launch that may exceed `30` s or that produces a number quoted
@@ -316,28 +324,31 @@ and `tests/test_read_batch.py` (the order, the summary counts, the aggregate exi
 ## 11. The built artifact, measured
 
 `scripts/verify_artifact.py` builds the wheel from the delivered tree, installs it into two clean
-environments where the checkout is not on the import path, and drives every claim on this page through the
-installed console script and the in-process library. Receipt `runs/artifact-check-r3-job.json` (`passed`,
-exit `0`, `54.960` s job, peak job commit `507,867,136` B under the declared `2,048` MiB, `git_dirty:
-false` at `05b5efe`); report [artifact-check-r1.json](artifact-check-r1.json).
+environments where the checkout is not on the import path, and follows the quickstart in section 2 verbatim
+from a scratch directory: nothing is copied in and no checkpoint is supplied, so the read uses the artifact
+the wheel carries (`--checkpoint example`). Receipt `runs/artifact-check-r4-job.json` (`passed`, exit `0`;
+its numbers and head are filled by the docs commit that follows the run); report
+[artifact-check-r2.json](artifact-check-r2.json).
 
 | fact | value |
 |---|---|
-| wheel | `tetris_state_vision-0.3.0-py3-none-any.whl`, `202,882` B, `9dfefcbf…` |
-| install | the wheel with `[train]`, and the wheel alone, both under Python `3.14.7`; the import resolves to the install's `site-packages` |
-| versions | metadata `0.3.0`, code `0.3.0`, document `tool_version` `0.3.0`, generator `0.3.0` |
-| console script | `tetris-vision`, the wheel's one entry point |
-| package files | `45` modules and no other file in the package, so the wheel needs no package-data entry |
-| `read` | exit `0`, schema `1.4`, `needs_review`, `review` `required` with `3` rows writing `board`, `queue` and `hold` |
-| library | the same document as the CLI in `state`, `review`, `abstentions`, `reason`, `decision`, `schema_version` and `tool_version` |
+| wheel | `tetris_state_vision-0.4.0-py3-none-any.whl`, `2,562,555` B |
+| package data | `tetris_vision/example-checkpoint/manifest.json` and `weights.pt` - the only non-module files in the wheel |
+| example artifact | `TetrisStateNet-M2`, `647,098` parameters, seed `20261202`, `provenance: synthetic-example-checkpoint`, `trained: false` |
+| install | the wheel with `[train]`, and the wheel alone, under Python `3.14.7`; the import resolves to the install's `site-packages` |
+| versions | metadata `0.4.0`, code `0.4.0`, document `tool_version` `0.4.0`, generator `0.4.0` |
+| quickstart `read` | exit `0`, schema `1.4`, `needs_review`, `review` `required`, `model_id` the packaged manifest's digest |
+| library | the same document as the CLI in `state`, `review`, `abstentions`, `reason`, `decision`, `schema_version`, `tool_version` and `model_id` |
 | `validate` | exit `0`, `{"valid": true, "schema_version": "1.1"}` on the read's own state |
 | exits | `2` `input-invalid`, `3` `no-board-pixels` and `4` `solver-refused` (both in their documents), `5` `decode-failed`, `6` `checkpoint-missing`, `9` `usage-invalid`, no traceback |
 | batch | `5` renders, `21` excluded pages (four mask pages per sample and the montage), `by_review {"required": 5}` |
 | base install | `read` exits `8` `read-unavailable`; `generate` completes |
+| missing package data | the installed `example-checkpoint/weights.pt` removed: `read` exits `6` `checkpoint-missing`, names the path, and writes no document |
 
-**What it is.** One build, two clean environments and one host, from the committed tree. The wheel is a
-release artifact built locally, not a published release: no package index holds it, the checkpoint it reads
-is kept outside the wheel ([CONTINUATION_STATE.md](CONTINUATION_STATE.md)), and no capture, accuracy or
-product number moves. `tests/test_artifact_contract.py` keeps the three versions equal, the entry point
-callable, the package module-only and every fenced console-script line in README and this page parseable by
-the installed parser, so a documented command that could not run from the install fails the suite.
+**What it is.** One build, two clean environments and one host, from the committed tree, with nothing
+supplied from the checkout. The packaged artifact is random-initialized and untrained, so a read from it is
+a review request and never an accuracy claim; the wheel is a release artifact built locally, not a published
+release. `tests/test_artifact_contract.py` keeps the three versions equal, the entry point callable, the
+packaged data the package's only data, its manifest labelled synthetic with a matching digest, the
+missing-data path a documented exit, and every fenced console-script line in README and this page parseable
+by the installed parser, so a documented command that could not run from the install fails the suite.

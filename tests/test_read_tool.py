@@ -13,10 +13,12 @@ from PIL import Image
 HAS_TORCH = importlib.util.find_spec("torch") is not None
 if HAS_TORCH:
     import torch
+    import tetris_vision
     from tetris_vision.checkpoint import save_checkpoint
     from tetris_vision.cli import main
     from tetris_vision.model import ModelConfig, TetrisStateNet
     from tetris_vision.runtime import ImageParser
+    from tetris_vision import example
     from tetris_vision.tool import (DecodeError, InputError, REVIEW_DENOMINATORS, REVIEW_TARGETS,
                                     abstention_counts, exit_code, open_image, peak_rss_bytes,
                                     read_image, slot_refused, write_document)
@@ -49,7 +51,7 @@ class ReadToolTests(unittest.TestCase):
                          else "needs-review")
         self.assertEqual(document["model_id"], self.record["weights_sha256"])
         self.assertEqual(document["state"]["decision"], document["decision"])
-        self.assertEqual(document["tool_version"], "0.3.0")
+        self.assertEqual(document["tool_version"], tetris_vision.__version__)
 
     def test_every_abstention_is_counted_and_no_unknown_becomes_empty(self):
         document = self.document()
@@ -206,6 +208,18 @@ class ReadToolTests(unittest.TestCase):
         self.assertIn("checkpoint-missing", stderr.getvalue())
         self.assertIn("incomplete", stderr.getvalue())
         self.assertFalse((self.root/"documents"/"read.json").exists())
+
+    def test_the_cli_reads_the_artifact_the_wheel_carries(self):
+        self.image.save(self.root/"board.png")
+        path = self.root/"documents"/"example.json"
+        code = main(["read", str(self.root/"board.png"), "--checkpoint", "example",
+                     "--out", str(path)])
+        document = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(code, exit_code(document))
+        self.assertIn(document["decision"], {"needs_review", "unsupported"})
+        self.assertEqual(document["schema_version"], "1.4")
+        manifest = json.loads((example.EXAMPLE_DIRECTORY/"manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(document["model_id"], manifest["weights_sha256"])
 
     def test_the_cli_writes_one_document_and_reports_its_exit_code(self):
         self.image.save(self.root/"board.png")

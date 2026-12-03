@@ -7488,3 +7488,24 @@ callable, the package module-only and every fenced console-script line parseable
 between the docs, the artifact and the code.
 **Named green run:** `runs/artifact-check-r3-job.json` (`passed`, exit `0`, `54.960` s at `05b5efe`), and
 `runs/artifact-suite-r2-job.json` (the suite the checkpoint cites).
+
+## V-357 - A standalone user still needed someone to hand them a checkpoint
+
+**What happened:** `read` required `--checkpoint DIR`, and the wheel shipped no artifact, so a person with
+only the distribution could not get a read result at all: the documented quickstart needed a file from another
+machine or a checkout's `runs/` directory. The artifact was installable but not usable.
+**Why it mattered:** the release surface is a tool someone installs; an install that can read nothing without
+an external file is not a tool, and every first-time user hit that wall before the first result.
+**Fix:** the wheel carries `tetris_vision/example-checkpoint` - a random-initialized `TetrisStateNet-M2`
+(`647,098` parameters, `2,643,099` B of weights) saved from the committed code at seed `20261202` by
+`scripts/build_example_checkpoint.py`, so it is synthetic by construction: no training, no fit, no capture and
+no accuracy claim. `--checkpoint example` selects it; the documented quickstart is `generate` then
+`read --checkpoint example`, and `scripts/verify_artifact.py` follows it verbatim from a clean install with
+no checkout on the import path and nothing copied in ([artifact-check-r2.json](artifact-check-r2.json)). A
+missing or misplaced package file exits `6` (`checkpoint-missing`) naming the path, never an empty read.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 2 and 11; `README.md`;
+[DIRECTION.md](DIRECTION.md) addendum seventy-five; the checkpoint.
+**Guard:** `tests/test_artifact_contract.py` (the packaged data is the package's only data, its manifest
+labels itself synthetic with a matching digest, and a patched missing directory exits `6` with its identifier)
+and `tests/test_read_tool.py` (the CLI reads `--checkpoint example` and names the packaged artifact).
+**Named green run:** `runs/artifact-check-r4-job.json` and `runs/artifact-suite-r3-job.json`.

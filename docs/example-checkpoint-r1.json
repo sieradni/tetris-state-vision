@@ -1,0 +1,16 @@
+{
+  "check": "example-checkpoint",
+  "path": "src/tetris_vision/example-checkpoint",
+  "provenance": "synthetic-example-checkpoint",
+  "trained": false,
+  "seed": 20261202,
+  "kind": "uncalibrated-synthetic-prototype",
+  "architecture": "TetrisStateNet-M2",
+  "parameters": 647098,
+  "bytes": 2643099,
+  "weights_sha256": "db18811b84c2e59604fa135c3cfca51861ad56c0806529e263f024ee419deac1",
+  "package_version": "0.4.0",
+  "torch_version": "2.14.1+cpu",
+  "source_digest": "3b058d1a8b70552342a6ea5c8c50c78e1a25e280f5fb95ff9bda98466b62a766",
+  "note": "random-initialized from the committed model code: no training, no fit, no capture and no accuracy claim; it exists so the wheel can be read from without an external artifact"
+}

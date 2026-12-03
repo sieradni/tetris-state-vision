@@ -41,7 +41,10 @@ def build_parser():
                                epilog=reason_table(), formatter_class=argparse.RawDescriptionHelpFormatter)
     read.add_argument("inputs", type=Path, nargs="+", metavar="INPUT",
                       help="an image, or a directory or several inputs for a batch")
-    read.add_argument("--checkpoint", type=Path, required=True)
+    read.add_argument("--checkpoint", type=Path, required=True, metavar="CHECKPOINT",
+                      help="a checkpoint artifact directory (its manifest.json and weights.pt), or "
+                           "`example` for the small random-initialized artifact the wheel carries, "
+                           "which needs no external file")
     read.add_argument("--out", type=Path)
     read.add_argument("--solver-hold", choices=("available", "unavailable"))
     read.add_argument("--threads", type=int, default=1, metavar="N",
@@ -79,19 +82,21 @@ def _dispatch(args):
         print(json.dumps({"valid": True, "schema_version": state.schema_version, "decision": state.decision}))
     elif args.command == "read":
         try:
+            from .example import resolve_checkpoint
             from .runtime import ImageParser
             from .tool import (batch_document, batch_exit, exit_code, open_image, read_image,
                                write_document)
         except ImportError as error:
             raise DependencyMissing(f"optional train dependency required ({error})") from error
+        checkpoint = resolve_checkpoint(args.checkpoint)
         single = len(args.inputs) == 1 and not args.inputs[0].is_dir()
         if single:
-            image_parser = ImageParser.from_checkpoint(args.checkpoint)
+            image_parser = ImageParser.from_checkpoint(checkpoint)
             document = read_image(image_parser, open_image(args.inputs[0]),
                                   solver_hold=args.solver_hold, threads=args.threads)
             code = exit_code(document)
         else:
-            document = batch_document(args.inputs, checkpoint=args.checkpoint,
+            document = batch_document(args.inputs, checkpoint=checkpoint,
                                       solver_hold=args.solver_hold, threads=args.threads)
             code = batch_exit(document)
         if args.out is None:

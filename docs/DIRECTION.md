@@ -2760,3 +2760,28 @@ could run. The release surface's missing half was the artifact itself.
 **Next.** The artifact is proven from a clean install; what it cannot yet do is carry the checkpoint it
 reads, so a user must be handed one. Whether that artifact ships beside the wheel, and in what form, is the
 release surface's remaining decision.
+
+## Addendum seventy-five - the wheel carries an artifact, so an install can read (2026-12-03)
+
+Addendum seventy-four proved the wheel installs and that both flows run. It left one wall standing: `read`
+required `--checkpoint DIR`, and the wheel carried no artifact, so a person with only the distribution had
+nothing to read with and needed someone to hand them a file first.
+
+1. **One small artifact travels with the wheel.** `tetris_vision/example-checkpoint` is a
+   random-initialized `TetrisStateNet-M2` (`647,098` parameters, `2,643,099` B of weights) saved from the
+   committed code at seed `20261202` by `scripts/build_example_checkpoint.py`; its manifest says
+   `kind: uncalibrated-synthetic-prototype`, `provenance: synthetic-example-checkpoint`, `trained: false`,
+   and it carries no accuracy claim ([example-checkpoint-r1.json](example-checkpoint-r1.json)).
+2. **One name selects it.** `--checkpoint example` resolves to the packaged directory; anything else is the
+   path the caller named. The documented quickstart is `tetris-vision generate` then
+   `tetris-vision read ... --checkpoint example`, and it runs verbatim from a clean install.
+3. **A broken install is a documented exit.** If the packaged part is missing or misplaced,
+   `example_checkpoint()` raises `checkpoint-missing` before any read and names the path, so `read` exits
+   `6` rather than printing an empty document; the artifact check removes the installed weights to drive it.
+4. **What did not change.** No capture, accuracy, threshold, verdict or frame moves; the packaged model is
+   untrained, so its read is a review request and nothing else. Version `0.4.0` agrees across metadata, code
+   and docs; nothing was pushed, tagged or published, and the `166` captures remain the owner's **no**.
+
+**Next.** The packaged artifact covers the read; what a standalone app still cannot do is decide whether a
+review is worth it, because the document says how many slots need a person and not how many of those change
+the state a solver would act on.
