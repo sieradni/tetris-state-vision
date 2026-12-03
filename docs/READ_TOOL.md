@@ -25,6 +25,16 @@ solver or bot adapter without importing this package.
 
 ## 2. Running it
 
+From an installed wheel - no checkout needed - the command is the console script:
+
+```powershell
+tetris-vision read board.png --checkpoint runs/attempts/m20-two-path-gate/m20-two-path-control-r1/checkpoint --out read.json
+```
+
+The launcher form below is the checkout's: it wraps the same read in the supervisor's memory and wall
+guard and writes a receipt, which a launch that may exceed `30` s or that produces a number quoted
+anywhere needs ([COMPUTE.md](COMPUTE.md) section 3). The installed command above needs no launcher.
+
 ```powershell
 python scripts/run_bounded.py --memory-mib 1536 --wall-seconds 600 --work-items 2 --threads 1 `
     --unpriced "<written reason>" --receipt runs/<new-name>.json -- `

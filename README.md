@@ -32,10 +32,36 @@ visible piece labels; positions and rotations are correct, but types collapse
 to Z/J/L. The completed [order-only comparison](docs/INTERLEAVED_FIT.md) reaches
 30/56 visible labels and28/32 boards and also fails the joint-fit gate.
 
-Requires Python 3.11+ and uv. On Windows, these commands install the locked
-dependencies and generate three ancestry groups (15 images). Each receipt/output
-path must be new; an existing run is preserved. The launcher refuses other OSes
-until an equivalent kernel memory guard is provided.
+Requires Python 3.11+ and uv.
+
+**From the built wheel** - a user who has only the artifact needs no checkout:
+
+```powershell
+uv venv .venv
+uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.3.0-py3-none-any.whl[train]"
+tetris-vision generate --count 1 --seed 20261202 --output runs/install-demo
+tetris-vision read runs/install-demo/state-20261202-empty-diverse-clean/image.png --checkpoint <artifact> --out runs/install-read.json
+```
+
+`uv build --wheel -o dist` builds that wheel from a checkout, and
+`scripts/verify_artifact.py` re-runs the whole proof against the built artifact
+([docs/artifact-check-r1.json](docs/artifact-check-r1.json)). The `[train]` extra
+installs CPU-only PyTorch, which `read` needs; without it the base install still
+generates, validates and evaluates, and `read` exits `8` with reason
+`read-unavailable`. A successful `read` writes a schema `1.4` document that always
+carries `review`: the slots a person still has to write and the state field each
+one goes in, with `review.status` the one answer to what a caller can do with the
+unknowns. `--checkpoint` names a checkpoint artifact directory (its
+`manifest.json` and `weights.pt`), which is not packaged in the wheel; this
+repository keeps its own under `runs/attempts/`
+([docs/CONTINUATION_STATE.md](docs/CONTINUATION_STATE.md)). The wheel's metadata
+version, `tetris_vision.__version__` and the document's `tool_version` are the same
+`0.3.0`.
+
+**From the checkout** - contributors, and the launcher recipes below. On Windows,
+these commands install the locked dependencies and generate three ancestry groups
+(15 images). Each receipt/output path must be new; an existing run is preserved.
+The launcher refuses other OSes until an equivalent kernel memory guard is provided.
 
 ```powershell
 python scripts/run_bounded.py --memory-mib 512 --wall-seconds 120 --work-items 1 --receipt runs/install.json -- uv sync --frozen

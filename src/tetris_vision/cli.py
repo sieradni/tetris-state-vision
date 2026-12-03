@@ -31,7 +31,8 @@ def _report(command, reason, detail):
     return REASON_EXITS[reason]
 
 
-def main(argv=None):
+def build_parser():
+    """The one parser: a documented command line and the command line are the same text."""
     parser = _Parser(prog="tetris-vision")
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="validate a rich state JSON")
@@ -55,6 +56,11 @@ def main(argv=None):
     score = commands.add_parser("evaluate", help="score predictions against a manifest; missing predictions fail")
     score.add_argument("--manifest", type=Path, required=True)
     score.add_argument("--predictions", type=Path, required=True)
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
     args = parser.parse_args(argv)
     try:
         return _dispatch(args)
