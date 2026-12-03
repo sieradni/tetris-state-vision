@@ -1,0 +1,65 @@
+{
+  "supervisor_pid": 19732,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "git_head": "6f259a83da3804c2a84591b98dbcc3e6c1385000",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 1610612736,
+  "wall_seconds": 2800.0,
+  "work_items": 452,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-bypassed",
+    "command": [
+      "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "reason": "the suite declares no resource: this run prices nothing and buys nothing"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-59367f9aedc64d66b59601c9047ee63d",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 26429788160,
+    "commit_limit_bytes": 41300463616,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 15141101568,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 37170417254,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 1610612736
+  },
+  "status": "running",
+  "exit_code": null,
+  "elapsed_seconds": 0.168,
+  "child_pid": 27568
+}

@@ -32,10 +32,13 @@ by the host (`running`, no exit code, no test finished) and are retained. The se
 the run of the head before this change and the live catalogue allowance had not moved with the read's
 declared change; both causes were fixed before the third attempt, and every attempt is retained.
 
-**Gate receipt:** `runs/read-review-suite-r4-job.json` (the complete suite at this head, `git_dirty: false`;
-its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
-that makes every refused slot name the place a reviewer writes it, and the run that closes checkpoint
-twenty-five.
+**Gate receipt:** `runs/read-review-suite-r4-job.json` (`passed`, exit `0`, `3,429` tests `OK` in `423.098` s
+test clock, `428.093` s job, peak job commit `939,237,376` B under the declared `1,536` MiB, `git_dirty:
+false` at `1384c22`, no skips) - the complete suite at the head that makes every refused slot name the
+place a reviewer writes it, and the run that closes checkpoint twenty-five. The run's own commit is
+`1384c22`; the delivered head differs from it only in `docs/CONTINUATION_STATE.md`, `docs/BUG_LOG.md` and
+the receipt's own two files - `git diff --name-only 1384c22..HEAD -- src scripts tests` is empty - so the
+green run covers every executable file delivered, and the focused contracts are green at that head.
 
 **Checkpoint 2026-12-03 (twenty-four) - the exit table is the contract, and it bites.**
 

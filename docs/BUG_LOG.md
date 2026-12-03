@@ -7450,7 +7450,7 @@ refused, and the batch summary counts `by_review`.
 **Guard:** `tests/test_read_tool.py` derives the refused set from the delivered state and fails if a listed
 row is settled, a refused slot is missing, a row's `write` names no state field, the counters and the rows
 do not partition, or an unsupported document lists a row.
-**Named green run:** `runs/read-review-suite-r1-job.json` (the suite the checkpoint cites).
+**Named green run:** `runs/read-review-suite-r4-job.json` (`passed`, exit `0`, `3,429` tests `OK` at `1384c22`; the suite the checkpoint cites, after two interrupted attempts and one that failed on the stale gate citation and catalogue).
 
 ## V-355 - `active_unknown` counted a board with no falling piece as an unknown
 
@@ -7465,4 +7465,4 @@ and `slot_refused` states the same rule for every abstention.
 [DIRECTION.md](DIRECTION.md) addendum seventy-three.
 **Guard:** `tests/test_read_tool.py` asserts `active_unknown` equals the active status being `unknown` or
 `cropped`, and that an absent layer is neither counted nor listed for review.
-**Named green run:** `runs/read-review-suite-r1-job.json`.
+**Named green run:** `runs/read-review-suite-r4-job.json` (`passed`, exit `0`, `3,429` tests `OK` at `1384c22`).
