@@ -11,7 +11,10 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -33,6 +36,12 @@ if HAS_TORCH:
 ROOT = Path(__file__).resolve().parents[1]
 ROW = re.compile(r"^\| `(?P<exit>\d+)` \| `(?P<reason>[a-z-]+)` \| (?P<document>written|none) \|",
                  re.MULTILINE)
+REASON_LINE = re.compile(r"tetris-vision(?: [a-z]+)?: (?P<reason>[a-z-]+): ")
+# The seven a read reaches from its inputs and artifacts, and the three the command line reaches
+# around it. Together they are the registry; a new reason fails both partitions until it is placed.
+READ_LEVEL = ("needs-review", "input-invalid", "no-board-pixels", "solver-refused",
+              "decode-failed", "checkpoint-missing", "checkpoint-invalid")
+COMMAND_LEVEL = ("internal-failure", "read-unavailable", "usage-invalid")
 
 
 @unittest.skipUnless(HAS_TORCH, "optional train dependency required")
@@ -100,17 +109,101 @@ class ReadReasonTests(unittest.TestCase):
                 self.assertTrue(re.search(rf"^\s*{spec['exit']}\s+{re.escape(name)}\b", text,
                                           re.MULTILINE), name)
 
-    def test_every_reason_has_a_path_and_no_path_is_unlisted(self):
-        self.assertEqual(set(READ_REASONS), {
-            "needs-review", "input-invalid", "no-board-pixels", "solver-refused",
-            "decode-failed", "checkpoint-missing", "checkpoint-invalid"})
-        for name, spec in READ_REASONS.items():
+    def test_every_read_reason_has_a_path_and_no_path_is_unlisted(self):
+        self.assertEqual(set(READ_REASONS), set(READ_LEVEL) | set(COMMAND_LEVEL))
+        for name in READ_LEVEL:
+            spec = READ_REASONS[name]
             with self.subTest(reason=name):
                 record, document = self.read_path(name)
                 self.assertEqual(record["reason"], name)
                 self.assertEqual(record["exit"], REASON_EXITS[name])
                 self.assertEqual(record["exit"], spec["exit"])
                 self.assertEqual(document is not None, spec["document"])
+
+    def run_command(self, command, *arguments, env=None):
+        return subprocess.run((sys.executable, "-X", "utf8", "-m", "tetris_vision", command,
+                               *arguments), cwd=ROOT, capture_output=True, text=True, env=env)
+
+    def command_case(self, reason):
+        """Run one real process for one reason: (exit, reason emitted, document written)."""
+        scratch = Path(tempfile.mkdtemp(dir=self.root))
+        out = scratch/"document.json"
+        env = dict(os.environ)
+        if reason == "needs-review":
+            result = self.run_command("read", str(self.good), "--checkpoint", str(self.artifact),
+                                      "--out", str(out))
+        elif reason == "no-board-pixels":
+            result = self.run_command("read", str(self.clear), "--checkpoint", str(self.artifact),
+                                      "--out", str(out))
+        elif reason == "solver-refused":
+            result = self.run_command("read", str(self.good), "--checkpoint", str(self.artifact),
+                                      "--solver-hold", "available", "--out", str(out))
+        elif reason == "input-invalid":
+            result = self.run_command("read", str(self.root/"missing.png"), "--checkpoint",
+                                      str(self.artifact), "--out", str(out))
+        elif reason == "decode-failed":
+            result = self.run_command("read", str(self.corrupt), "--checkpoint", str(self.artifact),
+                                      "--out", str(out))
+        elif reason == "checkpoint-missing":
+            result = self.run_command("read", str(self.good), "--checkpoint",
+                                      str(self.root/"nowhere"), "--out", str(out))
+        elif reason == "checkpoint-invalid":
+            broken = scratch/"artifact"
+            save_checkpoint(broken, TetrisStateNet(ModelConfig.pilot()),
+                            {"arguments": {"max_side": 96}})
+            (broken/"weights.pt").write_bytes(b"not the weights")
+            result = self.run_command("read", str(self.good), "--checkpoint", str(broken),
+                                      "--out", str(out))
+        elif reason == "read-unavailable":
+            shim = scratch/"shim"
+            (shim/"torch").mkdir(parents=True)
+            (shim/"torch"/"__init__.py").write_text("raise ImportError('blocked by the test shim')\n",
+                                                     encoding="utf-8")
+            env["PYTHONPATH"] = str(shim)
+            result = self.run_command("read", str(self.good), "--checkpoint", str(self.artifact),
+                                      "--out", str(out), env=env)
+        elif reason == "usage-invalid":
+            result = self.run_command("read", str(self.good), "--checkpoint", str(self.artifact),
+                                      "--not-a-flag")
+        else:
+            result = self.run_command("read", str(self.good), "--checkpoint", str(self.artifact),
+                                      "--out", str(scratch))
+        match = REASON_LINE.search(result.stderr)
+        emitted = (json.loads(out.read_text(encoding="utf-8"))["reason"]
+                   if out.is_file() else (match.group("reason") if match else None))
+        return result.returncode, emitted, out.is_file()
+
+    def test_the_matrix_drives_every_exit_the_command_line_can_produce(self):
+        seen = {}
+        for reason in READ_REASONS:
+            with self.subTest(reason=reason):
+                code, emitted, written = self.command_case(reason)
+                self.assertEqual(emitted, reason)
+                self.assertEqual(code, REASON_EXITS[reason])
+                self.assertEqual(written, READ_REASONS[reason]["document"])
+                seen[reason] = code
+        self.assertEqual(set(seen), set(READ_REASONS))
+        self.assertEqual(len(set(seen.values())), len(seen),
+                         "two reasons share one exit status")
+        self.assertEqual(set(seen.values()), set(REASON_EXITS.values()),
+                         "the command line returns a status no reason owns")
+
+    def test_a_usage_error_raises_the_registry_status(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as stopped:
+                main(["read", str(self.good), "--not-a-flag"])
+        self.assertEqual(stopped.exception.code, REASON_EXITS["usage-invalid"])
+        self.assertIn("usage-invalid", stderr.getvalue())
+
+    def test_an_unwritable_document_is_an_internal_failure(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            code = main(["read", str(self.good), "--checkpoint", str(self.artifact),
+                         "--out", str(self.root)])
+        self.assertEqual(code, REASON_EXITS["internal-failure"])
+        self.assertIn("internal-failure", stderr.getvalue())
+        self.assertRegex(stderr.getvalue(), r"internal-failure: \w+Error")
 
     def test_the_committed_matrix_rows_agree_with_the_registry(self):
         report = json.loads((ROOT/"docs"/"read-tool-batch-r4.json").read_text(encoding="utf-8"))

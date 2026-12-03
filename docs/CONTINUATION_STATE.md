@@ -1,4 +1,31 @@
 # Contributor handoff - 2026-11-21
+
+**Checkpoint 2026-12-03 (twenty-three) - no nonzero status leaves the read unnamed.**
+
+The command line still had observable nonzero statuses with no identifier: argparse's usage rejection
+exited `2` (the same status as `input-invalid`), a checkout without the optional `train` extras printed
+prose and exited `2`, and a document that could not be written escaped as a bare traceback. `READ_REASONS`
+now owns all ten: `needs-review` `0`, `internal-failure` `1`, `input-invalid` `2`, `no-board-pixels` `3`,
+`solver-refused` `4`, `decode-failed` `5`, `checkpoint-missing` `6`, `checkpoint-invalid` `7`,
+`read-unavailable` `8` and `usage-invalid` `9` - no two causes share a status, and no path fires a bare
+traceback.
+
+- **Every nonzero status, driven as a process.** `tests/test_read_reasons.py` spawns one real
+  `tetris-vision read` per reason: the seven read paths plus a missing `train` dependency (a `torch` shim on
+  `PYTHONPATH`), an unknown flag and an unwritable document. It asserts the process exit, the identifier
+  printed and whether a document was written, and fails if two reasons share an exit status, if a status is
+  returned that no entry owns, if a listed reason has no process that emits it, or if an emitted reason is
+  not listed.
+- **The table is the contract.** `src/tetris_vision/reasons.py` holds the registry; `read --help`, READ_TOOL
+  section 4 and the emitted document are checked against it, and `main` maps every uncaught exception to
+  `internal-failure` with its exception named.
+- **Nothing softened.** The success path still emits schema `1.3` with `needs_review`, `runtime.threads`
+  still reports the declared count, no accuracy claim or real capture was added, and the uncalibrated
+  `needs-review` stance is unchanged.
+
+**Gate receipt:** `runs/read-exits-suite-r1-job.json` (the complete suite at this head, `git_dirty: false`;
+its numbers and head are filled by the docs commit that follows the run) - the complete suite at the head
+that makes every nonzero read status carry an identifier, and the run that closes checkpoint twenty-three.
 **Checkpoint 2026-12-03 (twenty-two) - the read's failures name themselves.**
 
 The release surface's failure half was one answer for four causes. `tetris_vision.reasons.READ_REASONS` now
@@ -33,7 +60,7 @@ identifiers, and the process status is the reason's exit.
   with the document it gets - every state field is unknown and a solver conversion is refused for reasons
   the reader cannot change in this pass ([DIRECTION.md](DIRECTION.md) addendum seventy-two).
 
-**Gate receipt:** `runs/read-reasons-suite-r1-job.json` (`passed`, exit `0`, `3,423` tests `OK` in `518.279` s
+**Gate receipt (history, superseded by checkpoint twenty-three):** `runs/read-reasons-suite-r1-job.json` (`passed`, exit `0`, `3,423` tests `OK` in `518.279` s
 test clock, `526.894` s job, peak job commit `906,117,120` B under the declared `1,536` MiB, `git_dirty:
 false` at `8311844`) - the complete suite at the head that splits the read's failures into their own
 reasons, and the run that closes checkpoint twenty-two.

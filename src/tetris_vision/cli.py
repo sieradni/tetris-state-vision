@@ -1,16 +1,38 @@
-"""Single finite entry point for state validation, synthetic data, reads and evaluation."""
+"""Single finite entry point for state validation, synthetic data, reads and evaluation.
+
+Every nonzero status this command line can produce is owned by
+`tetris_vision.reasons.READ_REASONS`: a usage rejection raises `SystemExit` with
+`usage-invalid`'s status, a missing optional dependency is `read-unavailable`, an
+unusable request is one of the input reasons, and anything the registry cannot
+classify is `internal-failure` with its exception named in `detail`. No path fires
+a bare traceback, so a caller always gets an identifier to branch on.
+"""
 import argparse
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-from .reasons import reason_table
+from .reasons import (DependencyMissing, InputError, REASON_EXITS, ReadError, reason_table)
 from .state import VisionState, check
 
 
+class _Parser(argparse.ArgumentParser):
+    """A usage rejection is a documented reason, not argparse's bare exit `2`."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        print(f"{self.prog}: usage-invalid: {message}", file=sys.stderr)
+        raise SystemExit(REASON_EXITS["usage-invalid"])
+
+
+def _report(command, reason, detail):
+    print(f"tetris-vision {command}: {reason}: {detail}", file=sys.stderr)
+    return REASON_EXITS[reason]
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="tetris-vision")
+    parser = _Parser(prog="tetris-vision")
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="validate a rich state JSON")
     validate.add_argument("state", type=Path)
@@ -34,32 +56,38 @@ def main(argv=None):
     score.add_argument("--manifest", type=Path, required=True)
     score.add_argument("--predictions", type=Path, required=True)
     args = parser.parse_args(argv)
+    try:
+        return _dispatch(args)
+    except ReadError as error:
+        return _report(args.command, error.reason, error.detail)
+    except Exception as error:
+        return _report(args.command, "internal-failure", f"{type(error).__name__}: {error}")
+
+
+def _dispatch(args):
     if args.command == "validate":
-        state = VisionState.from_json(args.state.read_text(encoding="utf-8"))
+        try:
+            state = VisionState.from_json(args.state.read_text(encoding="utf-8"))
+        except (ValueError, OSError) as error:
+            raise InputError(f"state is not a valid document: {error}") from error
         print(json.dumps({"valid": True, "schema_version": state.schema_version, "decision": state.decision}))
     elif args.command == "read":
         try:
             from .runtime import ImageParser
-            from .reasons import REASON_EXITS, ReadError
             from .tool import (batch_document, batch_exit, exit_code, open_image, read_image,
                                write_document)
         except ImportError as error:
-            print(f"tetris-vision read: optional train dependency required ({error})", file=sys.stderr)
-            return 2
+            raise DependencyMissing(f"optional train dependency required ({error})") from error
         single = len(args.inputs) == 1 and not args.inputs[0].is_dir()
-        try:
-            if single:
-                image_parser = ImageParser.from_checkpoint(args.checkpoint)
-                document = read_image(image_parser, open_image(args.inputs[0]),
+        if single:
+            image_parser = ImageParser.from_checkpoint(args.checkpoint)
+            document = read_image(image_parser, open_image(args.inputs[0]),
+                                  solver_hold=args.solver_hold, threads=args.threads)
+            code = exit_code(document)
+        else:
+            document = batch_document(args.inputs, checkpoint=args.checkpoint,
                                       solver_hold=args.solver_hold, threads=args.threads)
-                code = exit_code(document)
-            else:
-                document = batch_document(args.inputs, checkpoint=args.checkpoint,
-                                          solver_hold=args.solver_hold, threads=args.threads)
-                code = batch_exit(document)
-        except ReadError as error:
-            print(f"tetris-vision read: {error.reason}: {error.detail}", file=sys.stderr)
-            return REASON_EXITS[error.reason]
+            code = batch_exit(document)
         if args.out is None:
             print(json.dumps(document, indent=2, allow_nan=False))
         else:
@@ -67,25 +95,32 @@ def main(argv=None):
         return code
     elif args.command == "generate":
         from .dataset import generate
-        print(json.dumps(generate(args.output, count=args.count, seed=args.seed, profile=args.profile)))
+        try:
+            summary = generate(args.output, count=args.count, seed=args.seed, profile=args.profile)
+        except ValueError as error:
+            raise InputError(str(error)) from error
+        print(json.dumps(summary))
     else:
         from .evaluate import Example, evaluate
         examples = []
-        root = args.manifest.resolve().parent
-        for line in args.manifest.read_text(encoding="utf-8").splitlines():
-            record = json.loads(line)
-            state_path = (root / record["state"]).resolve()
-            check(state_path.is_relative_to(root), "state path escapes manifest root")
-            if "state_sha256" in record:
-                check(hashlib.sha256(state_path.read_bytes()).hexdigest() == record["state_sha256"],
-                      "state checksum mismatch")
-            target = VisionState.from_json(state_path.read_text(encoding="utf-8"))
-            examples.append(Example(record["sample_id"], record["group_id"], record["family"], target))
         predictions = {}
-        for line in args.predictions.read_text(encoding="utf-8").splitlines():
-            record = json.loads(line)
-            check(record["sample_id"] not in predictions, "duplicate prediction id")
-            predictions[record["sample_id"]] = VisionState.from_dict(record["state"])
+        try:
+            root = args.manifest.resolve().parent
+            for line in args.manifest.read_text(encoding="utf-8").splitlines():
+                record = json.loads(line)
+                state_path = (root / record["state"]).resolve()
+                check(state_path.is_relative_to(root), "state path escapes manifest root")
+                if "state_sha256" in record:
+                    check(hashlib.sha256(state_path.read_bytes()).hexdigest() == record["state_sha256"],
+                          "state checksum mismatch")
+                target = VisionState.from_json(state_path.read_text(encoding="utf-8"))
+                examples.append(Example(record["sample_id"], record["group_id"], record["family"], target))
+            for line in args.predictions.read_text(encoding="utf-8").splitlines():
+                record = json.loads(line)
+                check(record["sample_id"] not in predictions, "duplicate prediction id")
+                predictions[record["sample_id"]] = VisionState.from_dict(record["state"])
+        except (ValueError, OSError, KeyError, TypeError) as error:
+            raise InputError(f"manifest or predictions are unusable: {error}") from error
         print(json.dumps(evaluate(examples, predictions), indent=2))
     return 0
 

@@ -16,7 +16,9 @@ partial read is worth reviewing; the tool does not decide that for them.
 Every outcome names its cause. A document carries one `reason` from the table in section 4 and the process
 status is that reason's, so a script branches on a stable identifier and an exit status instead of on prose:
 a corrupt image, an image with no board in it, a board read without calibration and a missing checkpoint are
-four different answers with four different codes, and `detail` is prose that is never parsed.
+four different answers with four different codes, and `detail` is prose that is never parsed. Every nonzero
+status the command line can produce is a registry status: two different causes never share a status, no
+nonzero status is returned that the table does not own, and no path fires a bare traceback.
 
 The document is a plain JSON object with no binary payload, so it can be stored, diffed and re-read by a
 solver or bot adapter without importing this package.
@@ -72,8 +74,9 @@ writes one document.
   whose reason writes no document), `summary.wall_seconds`; `runtime` carries the wall time, the peak RSS,
   the per-image median and the summed read time.
 - **The batch's own exit code aggregates and does not redefine.** It is `0` only when every record is `0`;
-  otherwise it is the least nonzero code present, so `2` wins over `3`-`7` in one mixed request. The
-  per-image contract, the reason identifiers and the per-image exits are unchanged.
+otherwise it is the least nonzero code present, so `2` wins over `3`-`7` in one mixed request and an
+`internal-failure` (`1`) record wins over everything else, because a defect must not hide behind an input
+error. The per-image contract, the reason identifiers and the per-image exits are unchanged.
 
 A batch whose inputs contain no image at all is a refused request: exit `2`, message on standard error, no
 document. The single-image path is unchanged: exit `0`/`3`/`4` with a document, exit `2` with none.
@@ -87,18 +90,25 @@ listed reason has no path that emits it, or if a reason is emitted without being
 | exit | reason | document | when |
 |---|---|---|---|
 | `0` | `needs-review` | written | a board-like region was read, but the reader is uncalibrated on that population; no field it writes is a claim |
+| `1` | `internal-failure` | none | an unexpected failure inside the command, named in `detail`: a document that could not be written, or a defect the registry cannot classify |
 | `2` | `input-invalid` | none | the request is unusable before any pixel is decoded: absent, a directory, no pixels, over the declared ceiling |
 | `3` | `no-board-pixels` | written | the image decoded, but no readable pixel survived the read's own frame; the board is absent and everything else unknown |
 | `4` | `solver-refused` | written | a solver conversion was requested and every reason it cannot be is listed |
 | `5` | `decode-failed` | none | the input was readable, but its bytes are not a decodable image: truncated, empty, or not an image at all |
 | `6` | `checkpoint-missing` | none | the checkpoint artifact, or one of its parts, is absent |
 | `7` | `checkpoint-invalid` | none | the checkpoint's parts are present but unreadable, or disagree with their own config or checksums |
+| `8` | `read-unavailable` | none | the read's own optional dependency is not installed, so no request can be read on this installation |
+| `9` | `usage-invalid` | none | the command line itself is unusable: an unknown command, flag or choice, or a missing required argument |
 
 `0` is a review request: no exit status and no reason means "accepted", and none means "accurate". `3`
 outranks a requested solver conversion (`4`) because there is no board to convert. A batch's own status is
-`0` only when every record is `0`, and otherwise the least nonzero code present, so `2` wins over `3`-`7` in
-one mixed request. A missing `train` dependency prints its own message and exits `2` before any request is
-parsed; it writes no document and carries no reason.
+`0` only when every record is `0`, and otherwise the least nonzero code present, so `2` wins over `3`-`7`, and
+an `internal-failure` (`1`) wins over all of them. On the other commands `input-invalid` also means an
+unusable state document, corpus request or scoring manifest. A checkout without the optional `train` extras is
+`read-unavailable` (`8`) before any request is parsed; it writes no document. A usage rejection raises
+`SystemExit` with `usage-invalid`'s status (`9`) and names the reason, and anything the registry cannot
+classify is `internal-failure` (`1`) with its exception named, so no nonzero status leaves a caller without
+an identifier.
 
 ## 5. Hostile input is a documented outcome
 
@@ -120,6 +130,13 @@ invocation returns; no row printed a traceback.
 | checkpoint missing a part | artifact with `weights.pt` deleted | `6` / `checkpoint-missing`, `incomplete` | `6` | none |
 | checkpoint with a wrong part | `weights.pt` replaced | `7` / `checkpoint-invalid`, `checksum` | `7` | none |
 | corrupt auxiliary page | a generated directory with one `mask-*.png` replaced by junk | excluded, never opened | `0` | one, every render read |
+
+The rows the read never reaches from its inputs - a usage rejection (`9`), an absent `train` dependency
+(`8`) and an unwritable document (`1`) - are exercised the same way by `tests/test_read_reasons.py`: each is
+spawned as a real `tetris-vision read` process, and the test asserts the process exit, the identifier it
+printed and whether a document was written. The same test drives all ten registry rows through real processes
+in one matrix and fails if two reasons share an exit status, if a nonzero status is returned that no entry owns,
+if a listed reason has no process that emits it, or if an emitted reason is not listed.
 
 In a batch the same rows become records and the run continues. The mixed measurement — one good render,
 four malformed files and one unlocatable board in one directory — produced `6` records

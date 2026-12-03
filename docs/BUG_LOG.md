@@ -7410,3 +7410,24 @@ identifiers, and a batch's own status is the least nonzero code present. Re-meas
 its exit and its document rule, compares the documented table and the `--help` text with the registry, and
 fails if a registry entry has no path that emits it or if an emitted reason is not listed.
 **Named green run:** `runs/read-reasons-suite-r1-job.json` (the suite the checkpoint cites).
+
+## V-353 - The command line still had nonzero statuses with no identifier
+
+**What happened:** `tetris-vision read` named seven read failures, but three observable nonzero statuses
+were unnamed: argparse rejected a usage error with exit `2` (the same status as `input-invalid`), a
+checkout without the optional `train` extras printed prose and exited `2`, and a document that could not
+be written escaped as a bare traceback (`1`). A script could not branch on them, and a dependency failure
+was indistinguishable from an unusable request.
+**Why it mattered:** a standalone caller branches on the exit status or the reason; if two causes share
+`2`, `if code == 2: fix the image` sends them to the wrong fix.
+**Fix:** `READ_REASONS` gained `internal-failure` `1` (an unclassifiable defect or an unwritable document,
+exception named in `detail`), `read-unavailable` `8` (the optional dependency is absent) and
+`usage-invalid` `9` (an unknown command, flag or choice, or a missing argument); `_Parser.error` raises
+`SystemExit` with `usage-invalid`'s status, the read's `ImportError` becomes `read-unavailable`, and any
+uncaught exception becomes `internal-failure`. No two causes share a status.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 1, 3, 4 and 5; `read --help`;
+the checkpoint.
+**Guard:** `tests/test_read_reasons.py` drives one real process per reason (a `torch` shim on `PYTHONPATH`,
+an unknown flag, an unwritable document and the seven read paths) and fails if two reasons share an exit, a
+status is returned that no entry owns, a listed reason has no process or an emitted reason is not listed.
+**Named green run:** `runs/read-exits-suite-r1-job.json` (the suite the checkpoint cites).
