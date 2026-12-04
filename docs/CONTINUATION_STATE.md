@@ -70,10 +70,9 @@ document the flag-free command and keep the optional flags named.
   capture, accuracy, threshold, verdict or frame moves; `review` stays a review request and never a label;
   nothing was pushed, tagged or published; the `166` captures remain the owner's **no**.
 
-**Gate receipt:** `runs/exp126-suite-r11-job.json` (the run this state ships with;
-`runs/exp126-suite-r10-job.json` was refused at admission and `runs/exp126-suite-r9-job.json` was
-stopped at `829.253` s by the host's commit-pressure guard, and `runs/exp126-suite-r8-job.json` by
-a runner restart - all kept as history) and
+**Gate receipt:** `runs/exp126-suite-r11-job.json` (`passed`, exit `0`, `3,453` tests `OK` (`1`
+skipped) in `782.351` s, `788.768` s job, peak job commit `928,645,120` B under `1,536` MiB,
+`git_dirty: false` at `b10a27c`) and
 `runs/exp126-artifact-r1-job.json` (`passed`, exit `0`, `152.446` s, peak job commit
 `338,956,288` B under `2,048` MiB, `git_dirty: false` at `798e60a`, report
 [exp126-artifact-r1.json](exp126-artifact-r1.json)). The build ran at `798e60a`, where the review
@@ -115,8 +114,8 @@ the footer), `id="demo"` and `Generate a synthetic demo image`, `id="inputs"` an
 (exit `0`) in `5.047` s at `f3c3cb6`; the page served `200` at `f3c3cb6`; the artifact build
 `passed` (exit `0`, `152.446` s, peak `338,956,288` B) at `798e60a`, with the report path this
 record cites; the review census `passed` (exit `0`, `0.378` s) at `4712f29` with the numbers above;
-and the full suite this state ships with, `runs/exp126-suite-r11-job.json`, launched from the clean
-head this file leaves once the host's commit headroom is back. A re-run needs a new receipt and a new report
+and the full suite this state ships with, `runs/exp126-suite-r11-job.json`, `3,453` tests `OK` in
+`782.351` s at `b10a27c` with the host's commit headroom at `30.56` GiB (`79.5%`). A re-run needs a new receipt and a new report
 path, and the launcher refuses a forward-slashed *relative* child (`V-030`), so the build's child is
 the absolute interpreter; a new child argv has no measured cost yet, which its `--unpriced` reason
 states. The console is this checkout's own server, so the page check is those three fetches; stop
@@ -124,6 +123,7 @@ it with the pid it printed.
 
 ```powershell
 .venv/Scripts/python.exe -X utf8 -m unittest tests.test_plan_contract tests.test_workflow_contract tests.test_viewer_contract tests.test_artifact_contract tests.test_read_tool tests.test_limits_policy
+.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 1536 --wall-seconds 2800 --work-items 452 --threads 1 --receipt runs/<new-name>.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -m unittest discover -s tests
 .venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 2048 --wall-seconds 900 --work-items 66 --threads 1 --unpriced "<written reason>" --receipt runs/<new-name>.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/verify_artifact.py --report docs/<new-report>.json
 .venv/Scripts/python.exe tools/viewer/server.py --state-dir runs/viewer-demo --port 8773
 curl -s -o /dev/null -w "%{http_code} %{content_type}\n" http://127.0.0.1:8773/
