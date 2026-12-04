@@ -50,15 +50,18 @@ document the flag-free command and keep the optional flags named.
 **Gate receipt:** `runs/viewer-suite-r7-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
 `2,055.632` s, peak job commit `925,396,992` B under `1,536` MiB, `git_dirty: false` at
 `010c99a`) and
-`runs/artifact-check-r9-job.json` (`passed`, exit `0`, `212.301` s, peak job commit
-`343,363,584` B under `2,048` MiB, `git_dirty: false` at `6babe02`). The earlier passed suite at
+`runs/artifact-check-r12-job.json` (`passed`, exit `0`, `123.147` s, peak job commit
+`338,153,472` B under `2,048` MiB, `git_dirty: false` at `085a98e`, report
+[artifact-check-r7.json](artifact-check-r7.json)). The earlier passed suite at
 `80fd2fd` was `runs/viewer-suite-r2-job.json` (`passed`, exit `0`, `3,447` tests `OK` in `527.179` s,
 `532.259` s job, peak `927,952,896` B, `git_dirty: false`), and the two suites that ran before this checkpoint on the busy host - `runs/viewer-suite-r5-job.json`
 and `runs/viewer-suite-r6-job.json` - each failed one documentation check
 (`test_every_documented_gate_receipt_is_backed`, the two stale gate citations this checkpoint
-replaces) and are kept as history. `6babe02` is the commit that prices each distinct argv token once; the delivered head differs
-from it only in this checkpoint and the run records, so `git diff --name-only 6babe02..HEAD -- src
-scripts tests tools` stays empty and the green run covers every executable file delivered.
+replaces) and are kept as history. `6babe02` is the commit that prices each distinct argv token once; the delivered head differs from it
+only in documentation, the run records and the console page's own text, so
+`git diff --name-only 6babe02..HEAD -- src scripts tests` stays empty, the served script
+(`tools/viewer/static/app.js`) is unchanged, and the green suite covers every executable file
+delivered.
 
 **Checkpoint 2026-12-03 (twenty-eight) - a read is reviewed beside the tool, and a correction is not a label.**
 
