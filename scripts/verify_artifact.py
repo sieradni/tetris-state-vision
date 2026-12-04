@@ -152,10 +152,13 @@ def console_flow(scratch: pathlib.Path, python: pathlib.Path, image: pathlib.Pat
                                stderr=subprocess.PIPE, text=True, encoding="utf-8",
                                errors="replace")
     try:
-        deadline = time.monotonic() + 60
+        # The first health call imports the reader and its torch dependency, which can take
+        # several seconds on a cold install; a slow cold start is not a console that never
+        # started, so the probe waits while the startup budget lasts.
+        deadline = time.monotonic() + 120
         while True:
             try:
-                urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=2)
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=10)
                 break
             except OSError:
                 if time.monotonic() > deadline:
