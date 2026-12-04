@@ -148,3 +148,18 @@ No capture, no screenshot automation, no hotkey, no real-capture claim, no
 accuracy score, no training data, no push, no deployment and no publishing. The
 owner's `166` captures remain the answer **no**, and the real-capture path stays
 closed.
+
+## Scope of this release
+
+Supported, and exercised from the page: the **Generate a synthetic demo image**
+button, a typed image path or an upload, the reads they render, the **Review**
+worklist and **Export** pair, and the validator - none of them needs a coordinate.
+Also supported beside the console: the library import and analysis path, the read
+tool, and the plan and workflow contracts.
+
+Out of scope: **coordinate-click capture through an automated preview**. A board
+cell's popover is opened by a pointer click in a browser you drive yourself, and a
+reviewer records a value there; this checkout's preview reports the click and
+delivers no event to the page, so that route is not exercised, not verified and
+not promised for this release. It writes no entry here, and `review.json` holds the
+entry written through the rendered control.

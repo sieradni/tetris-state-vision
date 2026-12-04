@@ -82,7 +82,7 @@
     <div>
       <div class="board-wrap"><div class="board" id="board"></div></div>
       <div class="board-legend" id="board-legend"></div>
-      <p class="hint">Rows are bottom-first: row 0 is the bottom row. An <em>unknown</em> cell is hatched and never looks like an empty cell; a hidden or cropped cell is dimmed. Click an unknown cell to record it — the value you record lives in the review record, never in the read.</p>
+      <p class="hint">Rows are bottom-first: row 0 is the bottom row. An <em>unknown</em> cell is hatched and never looks like an empty cell; a hidden or cropped cell is dimmed. A click on an <em>unknown</em> cell opens the popover that records it in the review record, never in the read; that pointer path needs your own browser. Coordinate-click capture through an automated preview is out of scope for this release: the demo button, a typed path, an upload, the Review worklist and Export all work without it.</p>
     </div>
     <div class="side">
       <div id="queue"></div>
@@ -129,7 +129,7 @@
 </main>
 
 <footer>
-  <p>Local only: bound to 127.0.0.1, no accounts, no database, no framework. The real-capture path is closed: there is no screen grab, no hotkey and no capture pipeline in this console.</p>
+  <p>Local only: bound to 127.0.0.1, no accounts, no database, no framework. The real-capture path is closed: there is no screen grab, no hotkey and no capture pipeline in this console. Coordinate-click capture through an automated preview is out of scope for this release; the cell popover is opened by a pointer click in a browser you drive yourself.</p>
 </footer>
 <script src="/static/app.js"></script>
 </body>

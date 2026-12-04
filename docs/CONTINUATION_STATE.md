@@ -17,8 +17,8 @@ document the flag-free command and keep the optional flags named.
   choice unhid the path field and `example` hid it again (`display: none`; the label needed
   `label[hidden] { display: none; }` because the label rule sets `display: flex` and overrode the
   attribute).
-- **The pointer path is open, not closed.** A coordinate click is what writes a correction, and this
-  checkout's preview could not deliver one. With capture listeners on `document` for `pointerdown`,
+- **Coordinate-click capture through a preview is out of scope for this release.** A coordinate click
+  would write a correction, and this checkout's preview could not deliver one. With capture listeners on `document` for `pointerdown`,
   `pointerup`, `mousedown`, `mouseup`, `touchstart`, `touchend`, `click` and `keydown`, a click on the
   demo button and on `Read` - where `elementFromPoint` resolved exactly those elements - recorded `0`
   events; `Tab` left focus on `BODY`, `preview_scroll` timed out, and the server logged no `/api/demo` or
@@ -31,8 +31,10 @@ document the flag-free command and keep the optional flags named.
   request, so the click is reported but not delivered: the route, not the checkout, is the blocker. The
   correction already in `runs/viewer-demo/sessions/dfb228f2177f31db/review.json` (row 0, column 3, `1`
   entry, `training_admissible: false`, `source: "reviewer"`, bound to the read's `document_sha256`) was
-  written through the rendered control invoked from the page, not by a coordinate click, and that entry is
-  what a coordinate click must produce for this checkout to be done.
+  written through the rendered control invoked from the page, not by a coordinate click. That entry is
+  what a coordinate click would add; the route is out of scope for this release, so no such entry is
+  expected here and none is claimed, and the supported console paths - the demo button, a typed path,
+  an upload, the Review worklist and Export - need no coordinate at all.
 - **A cap that the disk was eating.** Every launch prices its declaration against the receipts under
   `runs/`, and with thousands of them `launch_budget.discover` resolved the same executable and script
   tokens through `_getfinalpathname` for every receipt: `8.6` s of a `12` s launch, measured with

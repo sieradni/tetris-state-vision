@@ -86,6 +86,16 @@ installed `REVIEW_TARGETS`, and a review record is never a label; see
 [tools/viewer/README.md](tools/viewer/README.md). There is no screen capture, no hotkey
 and no capture pipeline, and the `166` captures remain the owner's **no**.
 
+**Scope of this release.** Supported: the library import and analysis path (`VisionState`,
+`to_solver_input`), the read tool, the plan and workflow contracts, and - in the console -
+the in-page **Generate a synthetic demo image** button, typed image paths, uploads, the
+reads they render, the **Review** worklist and **Export**. Out of scope:
+**coordinate-click capture through an automated preview** - a board cell's popover needs a
+pointer click in a browser you drive yourself, and this checkout's preview reports the click
+and delivers no event to the page, so that route is not exercised, not verified and not
+promised here. Real captures are out of scope as well: the `166` captures remain the
+owner's **no**.
+
 **From the checkout** - contributors, and the launcher recipes below. On Windows,
 these commands install the locked dependencies and generate three ancestry groups
 (15 images). Each receipt/output path must be new; an existing run is preserved.

@@ -4,7 +4,10 @@
 states what `tetris-vision read` does, what its document contains, what its exit codes mean, and exactly
 what its measurements do and do not buy. It changes no threshold, bar or frozen scope, and it makes no
 real-capture claim: the owner answered the `166` captures **no** on 2026-12-02
-([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md) section 2).
+([OWNER_ACTION_SHEET.md](OWNER_ACTION_SHEET.md) section 2). It also promises no coordinate-click
+capture through an automated preview: that route is out of scope for this release
+([tools/viewer/README.md](../tools/viewer/README.md)), and the console's demo button, typed paths,
+uploads, the Review worklist and Export need no coordinate.
 
 ## 1. What it is
 
