@@ -95,7 +95,7 @@ document the flag-free command and keep the optional flags named.
   capture, accuracy, threshold, verdict or frame moves; `review` stays a review request and never a label;
   nothing was pushed, tagged or published; the `166` captures remain the owner's **no**.
 
-**Gate receipt:** `runs/suite-checkpoint-r3-job.json` (the suite this state ships with;
+**Gate receipt:** `runs/suite-checkpoint-r4-job.json` (the suite this state ships with;
 `runs/exp127-review-frontier-suite-r4-job.json` ran `3,471` tests `OK` at `2606870`, before the
 reproduction command and the README entry point landed;
 `runs/exp126-suite-r11-job.json` ran `3,453` tests `OK` at `b10a27c` but predates the review
@@ -142,7 +142,7 @@ the footer), `id="demo"` and `Generate a synthetic demo image`, `id="inputs"` an
 (exit `0`) in `5.047` s at `f3c3cb6`; the page served `200` at `f3c3cb6`; the artifact build
 `passed` (exit `0`, `152.446` s, peak `338,956,288` B) at `798e60a`, with the report path this
 record cites; the review census `passed` (exit `0`, `0.378` s) at `4712f29` with the numbers above;
-and the full suite this state ships with, `runs/suite-checkpoint-r3-job.json`,
+and the full suite this state ships with, `runs/suite-checkpoint-r4-job.json`,
 `3,471` tests with the review channel's 18 contracts, launched from the clean head this file
 leaves; the frontier's documented command was executed verbatim at `b9df013`
 (`runs/exp127-frontier-r9-job.json`, `passed`, `80.915` s, byte-identical frontier). A re-run needs a new receipt and a new report
@@ -8879,4 +8879,4 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
 - **Gate.** The complete suite re-issued at the committed head that carries the artifact, the validator
   fix and every doc except this checkpoint's own text; the receipt is cited below.
 
-**Gate receipt:** `runs/suite-checkpoint-r3-job.json` - the complete suite re-issued at the committed head that carries the fitted example artifact, the `slot_refused` review rule, the artifact check's console flow, the fit and rebuild reports and this checkpoint; the receipt records the test count, the test clock, the peak and the head. `runs/suite-checkpoint-r1-job.json` never started (the launcher resolved `.venv\Scripts\python.exe` without its separator, V-030's quoting rule) and is retained; `runs/suite-checkpoint-r2-job.json` failed on four documentation gates (the pinned catalogue digest, a numeral-less EXP-128 kill line and the stale gate citation this checkpoint replaces) and is retained as the record of the repair.
+**Gate receipt:** `runs/suite-checkpoint-r4-job.json` - the complete suite re-issued at the committed head that carries the fitted example artifact, the `slot_refused` review rule, the artifact check's console flow, the fit and rebuild reports and this checkpoint; the receipt records the test count, the test clock, the peak and the head. `runs/suite-checkpoint-r1-job.json` never started (the launcher resolved `.venv\Scripts\python.exe` without its separator, V-030's quoting rule) and is retained; `runs/suite-checkpoint-r2-job.json` failed on four documentation gates (the pinned catalogue digest, a numeral-less EXP-128 kill line and the stale gate citation this checkpoint replaces) and is retained as the record of the repair.
