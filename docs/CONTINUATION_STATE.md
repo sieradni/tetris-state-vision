@@ -63,6 +63,18 @@ only in documentation, the run records and the console page's own text, so
 (`tools/viewer/static/app.js`) is unchanged, and the green suite covers every executable file
 delivered.
 
+**Reproduce it.** The two green runs above, with the command that produced each: `60` contract tests
+`OK` (exit `0`) in `5.495` s at `6c4bd18` for the first line, and the artifact build `passed`
+(exit `0`, `123.147` s) at `085a98e` for the second. A re-run needs a new receipt and a new report
+path, and the launcher refuses a forward-slashed *relative* child (`V-030`), so the child below is
+the absolute interpreter; a new child argv has no measured cost yet, which its `--unpriced` reason
+states.
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -m unittest tests.test_plan_contract tests.test_workflow_contract tests.test_viewer_contract tests.test_artifact_contract tests.test_read_tool
+.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 2048 --wall-seconds 900 --work-items 66 --threads 1 --unpriced "<written reason>" --receipt runs/<new-name>.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/verify_artifact.py --report docs/<new-report>.json
+```
+
 **Checkpoint 2026-12-03 (twenty-eight) - a read is reviewed beside the tool, and a correction is not a label.**
 
 Checkpoint twenty-seven made an install able to read, but the read was still terminal: every
