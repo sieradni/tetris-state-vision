@@ -1,0 +1,101 @@
+{
+  "check": "artifact",
+  "wheel": {
+    "name": "tetris_state_vision-0.4.0-py3-none-any.whl",
+    "version": "0.4.0",
+    "bytes": 2563437,
+    "sha256": "bbefecd6ab81114e45df42f4d2bce41f8c6be5a8e4de6902c943e20695c46125",
+    "console_script": "tetris-vision",
+    "package_data": [
+      "tetris_vision/example-checkpoint/manifest.json",
+      "tetris_vision/example-checkpoint/weights.pt"
+    ]
+  },
+  "install": {
+    "full": "the wheel with the train extra",
+    "base": "the wheel alone",
+    "import": "C:/Users/micha/AppData/Local/Temp/tetris-vision-artifact-0j5cqpc2/full/Lib/site-packages/tetris_vision/__init__.py"
+  },
+  "versions": {
+    "metadata": "0.4.0",
+    "code": "0.4.0",
+    "document": "0.4.0",
+    "generator": "0.4.0",
+    "python": "3.14.7"
+  },
+  "example_checkpoint": {
+    "path": "tetris_vision/example-checkpoint",
+    "provenance": "synthetic-example-checkpoint",
+    "trained": false,
+    "seed": 20261202,
+    "kind": "uncalibrated-synthetic-prototype",
+    "architecture": "TetrisStateNet-M2",
+    "parameters": 647098,
+    "weights_sha256": "db18811b84c2e59604fa135c3cfca51861ad56c0806529e263f024ee419deac1",
+    "manifest_sha256": "fdff5f6298aa33372c6259665898a8f5059c6c1900c570ac244df16de2f5f9b1",
+    "note": "random-initialized from the committed model code: no training, no fit, no capture and no accuracy claim; it exists so the wheel can be read from without an external artifact"
+  },
+  "cli": {
+    "exit": 0,
+    "schema_version": "1.4",
+    "decision": "needs_review",
+    "reason": "needs-review",
+    "review_status": "required",
+    "review_rows": 6,
+    "review_writes": [
+      "active",
+      "board",
+      "ghost",
+      "hold",
+      "queue"
+    ],
+    "state_schema": "1.1",
+    "tool_version": "0.4.0",
+    "model_id": "db18811b84c2e59604fa135c3cfca51861ad56c0806529e263f024ee419deac1"
+  },
+  "library": {
+    "agrees": true,
+    "fields": [
+      "state",
+      "review",
+      "abstentions",
+      "reason",
+      "decision",
+      "schema_version",
+      "tool_version",
+      "model_id"
+    ]
+  },
+  "validate": {
+    "valid": true,
+    "schema_version": "1.1",
+    "decision": "needs_review"
+  },
+  "exit_matrix": {
+    "input-invalid": 2,
+    "decode-failed": 5,
+    "checkpoint-missing": 6,
+    "no-board-pixels": 3,
+    "solver-refused": 4,
+    "usage-invalid": 9
+  },
+  "batch": {
+    "images": 5,
+    "excluded": 21,
+    "by_review": {
+      "required": 5,
+      "unavailable": 0
+    }
+  },
+  "base_install": {
+    "read": 8,
+    "reason": "read-unavailable",
+    "generate": "complete"
+  },
+  "missing_package_data": {
+    "removed": "example-checkpoint/weights.pt",
+    "exit": 6,
+    "reason": "checkpoint-missing"
+  },
+  "note": "One build on one host, with no file from the checkout supplied; the packaged artifact is a random-initialized model at a fixed seed, and the wheel is a release artifact built locally rather than a published release."
+}
