@@ -30,6 +30,7 @@ Exit codes: 0 admitted, 1 refused.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 from pathlib import Path
@@ -81,7 +82,17 @@ def load(path):
 
 
 def _part(part):
-    """One argv element with the checkout's own paths made relative, so `x.py` and `C:/.../x.py` agree."""
+    """One argv element with the checkout's own paths made relative, so `x.py` and `C:/.../x.py` agree.
+
+    The same token repeats in every receipt's command, and resolving it stat-syscalls the disk each time: with
+    thousands of receipts `discover` spent 8 s of a 12 s launch on `_getfinalpathname` alone. The answer cannot change
+    while a launch runs, so one resolution per distinct token is kept.
+    """
+    return _part_once(str(part))
+
+
+@functools.lru_cache(maxsize=None)
+def _part_once(part):
     part = str(part)
     candidate = Path(part)
     try:
