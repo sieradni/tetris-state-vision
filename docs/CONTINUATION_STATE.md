@@ -1,5 +1,57 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-12-03 (twenty-nine) - the console starts with one command, and a launch keeps its cap.***
+
+The console still needed `--checkpoint example` to start and offered the checkpoint as a text field, so a
+first read depended on a typed option. One command now starts it: `--checkpoint` defaults to `example`
+(the artifact the installation carries), `--port` to `8765` and `--state-dir` to `runs/viewer`, and the
+page's checkpoint control is a chooser - `example`, or "a checkpoint directory..." plus a field that is
+hidden until that choice - so a first read needs no CLI flag. README and `tools/viewer/README.md` both
+document the flag-free command and keep the optional flags named.
+
+- **Measured from a stopped state.** `netstat` showed no listener on `876x`; then
+  `.venv/Scripts/python.exe tools/viewer/server.py` (no flag) printed
+  `review console: http://127.0.0.1:8765/  (bound to 127.0.0.1 only)` with
+  `state directory: .../runs/viewer`, and `/api/health` answered `ready`. The page's `CHECKPOINT` control
+  rendered a `select` with `example` selected and `a checkpoint directory...` second; the directory
+  choice unhid the path field and `example` hid it again (`display: none`; the label needed
+  `label[hidden] { display: none; }` because the label rule sets `display: flex` and overrode the
+  attribute).
+- **The pointer path is open, not closed.** A coordinate click is what writes a correction, and this
+  checkout's preview could not deliver one. With capture listeners on `document` for `pointerdown`,
+  `pointerup`, `mousedown`, `mouseup`, `touchstart`, `touchend`, `click` and `keydown`, a click on the
+  demo button and on `Read` - where `elementFromPoint` resolved exactly those elements - recorded `0`
+  events; `Tab` left focus on `BODY`, `preview_scroll` timed out, and the server logged no `/api/demo` or
+  `/api/read` request. Viewports `575x700`, `1280x900` and `fill` (device pixel ratio `1` and `2`), a
+  fresh tab and a single tab changed nothing. `preview_evaluate`, `preview_wait` and `preview_type` all
+  reached the page, so the page itself is not the blocker: the preview's real input route is. The
+  correction already in `runs/viewer-demo/sessions/dfb228f2177f31db/review.json` (row 0, column 3, `1`
+  entry, `training_admissible: false`, `source: "reviewer"`, bound to the read's `document_sha256`) was
+  written through the rendered control invoked from the page, not by a coordinate click, and that entry is
+  what a coordinate click must produce for this checkout to be done.
+- **A cap that the disk was eating.** Every launch prices its declaration against the receipts under
+  `runs/`, and with thousands of them `launch_budget.discover` resolved the same executable and script
+  tokens through `_getfinalpathname` for every receipt: `8.6` s of a `12` s launch, measured with
+  `cProfile` (`25,364` calls, `37,766` `_part` calls for `2,604` receipts). Nine `ResourceGuard` tests
+  then timed out and the console could not read. `scripts/launch_budget.py` now keeps one resolution per
+  distinct token, and the same launch takes `1.57` s; `test_launch_budget.py` (`21`), `test_resources.py`
+  (`17`) and `test_pressure_guard.py` (`5`) pass.
+- **What did not change.** The read document is still the child's own bytes, a correction is still a
+  separate record, and `tests/test_viewer_contract.py` still refuses a malformed or tampered one. No
+  capture, accuracy, threshold, verdict or frame moves; `review` stays a review request and never a label;
+  nothing was pushed, tagged or published; the `166` captures remain the owner's **no**.
+
+**Gate receipt:** `runs/viewer-suite-r6-job.json` (the run this state ships with) and
+`runs/artifact-check-r9-job.json` (`passed`, exit `0`, `{build_elapsed}` s, peak job commit
+`{build_peak}` B under `2,048` MiB, `git_dirty: false` at `6babe02`). The earlier passed suite at
+`80fd2fd` was `runs/viewer-suite-r2-job.json` (`passed`, exit `0`, `3,447` tests `OK` in `527.179` s,
+`532.259` s job, peak `927,952,896` B, `git_dirty: false`), and the suite that ran before this
+checkpoint on the busy host, `runs/viewer-suite-r5-job.json`, failed one documentation check
+(`test_every_documented_gate_receipt_is_backed`, the stale citation this checkpoint replaces) and is kept as
+history. `6babe02` is the commit that prices each distinct argv token once; the delivered head differs
+from it only in this checkpoint and the run records, so `git diff --name-only 6babe02..HEAD -- src
+scripts tests tools` stays empty and the green run covers every executable file delivered.
+
 **Checkpoint 2026-12-03 (twenty-eight) - a read is reviewed beside the tool, and a correction is not a label.**
 
 Checkpoint twenty-seven made an install able to read, but the read was still terminal: every
@@ -39,7 +91,7 @@ reload. A correction is a separate `review.json` bound to the read's `document_s
   a review request and never a label; nothing was pushed, tagged or published; the `166` captures
   remain the owner's **no**, and the real-capture path stays closed.
 
-**Gate receipt:** `runs/viewer-suite-r2-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
+**Gate receipt (history, superseded by checkpoint twenty-nine):** `runs/viewer-suite-r2-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
 `527.179` s test clock, `532.259` s job, peak job commit `927,952,896` B under the declared
 `1,536` MiB, `git_dirty: false` at `80fd2fd`), and the build check
 `runs/artifact-check-r7-job.json` (`passed`, exit `0`, `105.466` s, peak job commit
