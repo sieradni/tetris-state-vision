@@ -11,13 +11,15 @@ accepts a boolean, the console writes `true`, the page states what a `true` reco
 (`tests/test_review_labels.py`); [EXP-126](EXPERIMENT_CARDS.md) is the card and [DIRECTION.md](DIRECTION.md)
 carries the seven answers.
 
-- **What the channel can be.** `3` of the `19` stored reads carry a review block, and each board
-  refuses `200` of `200` cells, so one board can supply at most `200` reviewed cells. EXP-126 admits no
-  fit below `8` boards at `4` cells (`32` cells) plus a three-seed paired block, and kills the arm below
-  `0.020` held-out per-cell F1.
-- **What the channel is today.** `scripts/review_labels.py --state-dir runs/viewer-demo` reads `1`
-  record, `0` admissible and `1` opted out, emits `0` rows and prints `exp126-insufficient-labels`, so
-  no fit is admitted and no accuracy number moves.
+- **What the channel can be.** `scripts/review_labels.py --state-dir runs/viewer-demo` reads `6`
+  stored reads, `3` of them carrying a review block, and each board refuses `200` of `200` cells, so
+  one board can supply at most `200` reviewed cells. EXP-126 admits no fit below `8` boards at `4`
+  cells (`32` cells) plus a three-seed paired block, and kills the arm below `0.020` held-out per-cell
+  F1; that census is `runs/exp126-census-r2-job.json` (`passed`, exit `0`, `0.378` s, peak job commit
+  `37,163,008` B, `git_dirty: false` at `4712f29`).
+- **What the channel is today.** The same census reads `1` record, `0` admissible and `1` opted out,
+  emits `0` rows and prints `exp126-insufficient-labels`, so no fit is admitted and no accuracy number
+  moves.
 - **What did not change.** The read is still the read (EXP-125's wall), no threshold, verdict, frame or
   capture moves, the `166` captures stay the owner's **no**, and nothing was pushed or published.
 
@@ -68,12 +70,17 @@ document the flag-free command and keep the optional flags named.
   capture, accuracy, threshold, verdict or frame moves; `review` stays a review request and never a label;
   nothing was pushed, tagged or published; the `166` captures remain the owner's **no**.
 
-**Gate receipt:** `runs/viewer-suite-r7-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
-`2,055.632` s, peak job commit `925,396,992` B under `1,536` MiB, `git_dirty: false` at
-`010c99a`) and
-`runs/artifact-check-r13-job.json` (`passed`, exit `0`, `107.551` s, peak job commit
-`339,296,256` B under `2,048` MiB, `git_dirty: false` at `f3c3cb6`, report
-[artifact-check-r8.json](artifact-check-r8.json)). That build ran at the shipped head `f3c3cb6`;
+**Gate receipt:** `runs/exp126-suite-r8-job.json` (the run this state ships with) and
+`runs/exp126-artifact-r1-job.json` (`passed`, exit `0`, `152.446` s, peak job commit
+`338,956,288` B under `2,048` MiB, `git_dirty: false` at `798e60a`, report
+[exp126-artifact-r1.json](exp126-artifact-r1.json)). The build ran at `798e60a`, where the review
+channel landed; every commit after it edits documentation only, so
+`git diff --name-only 798e60a..HEAD -- src scripts tests` prints nothing. The receipts this state
+replaces are history: `runs/viewer-suite-r7-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
+`2,055.632` s at `010c99a`) and `runs/artifact-check-r13-job.json` (`passed`, exit `0`, `107.551` s
+at `f3c3cb6`), which `scripts/review_labels.py` moved after, and
+`runs/exp126-suite-r7-job.json` (`failed`, exit `1`, `901.158` s, `3,453` tests with the one stale
+citation failure this run replaces). That earlier build ran at `f3c3cb6`;
 `runs/artifact-check-r12-job.json` at `085a98e` (`passed`, exit `0`, `123.147` s, peak job commit
 `338,153,472` B, report [artifact-check-r7.json](artifact-check-r7.json)) is superseded and kept as
 history, because its head is not the head this state ships. This checkpoint's documentation commit
@@ -98,10 +105,12 @@ the footer), `id="demo"` and `Generate a synthetic demo image`, `id="inputs"` an
 `review.json` `200` (`1,265`), and `/export/read.json` `200` (`28,562`) and
 `/export/review.json` `200` (`1,265`). The server was stopped afterwards and no listener is left.
 
-**Reproduce it.** The three green checks above, with the command that produced each: `71` contract
-tests `OK` (exit `0`) in `5.047` s at `f3c3cb6`; the artifact build `passed` (exit `0`, `107.551` s,
-peak `339,296,256` B) at `f3c3cb6`, with the report path this record cites; and the page served
-`200` at `f3c3cb6` with the numbers quoted above. A re-run needs a new receipt and a new report
+**Reproduce it.** The checks above, with the command that produced each: `71` contract tests `OK`
+(exit `0`) in `5.047` s at `f3c3cb6`; the page served `200` at `f3c3cb6`; the artifact build
+`passed` (exit `0`, `152.446` s, peak `338,956,288` B) at `798e60a`, with the report path this
+record cites; the review census `passed` (exit `0`, `0.378` s) at `4712f29` with the numbers above;
+and the full suite this state ships with, `runs/exp126-suite-r8-job.json`, launched from the clean
+head this file leaves. A re-run needs a new receipt and a new report
 path, and the launcher refuses a forward-slashed *relative* child (`V-030`), so the build's child is
 the absolute interpreter; a new child argv has no measured cost yet, which its `--unpriced` reason
 states. The console is this checkout's own server, so the page check is those three fetches; stop
