@@ -41,7 +41,9 @@ document the flag-free command and keep the optional flags named.
   capture, accuracy, threshold, verdict or frame moves; `review` stays a review request and never a label;
   nothing was pushed, tagged or published; the `166` captures remain the owner's **no**.
 
-**Gate receipt:** `runs/viewer-suite-r7-job.json` (the run this state ships with) and
+**Gate receipt:** `runs/viewer-suite-r7-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
+`2,055.632` s, peak job commit `925,396,992` B under `1,536` MiB, `git_dirty: false` at
+`010c99a`) and
 `runs/artifact-check-r9-job.json` (`passed`, exit `0`, `212.301` s, peak job commit
 `343,363,584` B under `2,048` MiB, `git_dirty: false` at `6babe02`). The earlier passed suite at
 `80fd2fd` was `runs/viewer-suite-r2-job.json` (`passed`, exit `0`, `3,447` tests `OK` in `527.179` s,
