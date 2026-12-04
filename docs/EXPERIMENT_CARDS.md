@@ -10191,8 +10191,8 @@ clean` placed its board at `5.8` px per cell, below the read floor, so the decla
 (`runs/example-profile-r1-job.json`: `passed`, exit `0`, peak `742,244,352` B) then
 measured all `36` renders at all `200` cells readable, `1.028` s for 3 steps
 (`0.343` s/step), which projects about `206` s inside the re-declared `2,400` s wall.
-The corpus, seeds and `600` steps are unchanged; no fit has been measured at either
-side.
+The corpus, seeds and `600` steps are unchanged; no fit had been measured at either
+side when this amendment was declared.
 
 - Question: can the wheel carry one small, deterministic example artifact whose read of
 the documented demo is substantive - a board, its image-supported lattice, settled cells
@@ -10215,7 +10215,7 @@ filled, on an installation with only the wheel and no file from a checkout?
 - Admission: the fit completes inside the declared `1,536` MiB and `2,400` s, the weights
   stay inside `4 MiB`, and the demo read is `needs_review` with a board, a lattice, at
   least one settled cell and at least one typed cell, and no refused cell given a type.
-- Kill: a demo read with no board or lattice, no settled cell, no typed cell, or an
+- Kill: a demo read with no board or lattice, `0` settled cells, `0` typed cells, or an
   `accepted` decision refuses the build; a noise read is not shipped.
 - Cheapest instrument: `scripts/build_example_checkpoint.py` through `scripts/run_bounded.py`;
   its measured reward is the single demo read it admits.

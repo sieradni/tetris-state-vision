@@ -95,7 +95,7 @@ document the flag-free command and keep the optional flags named.
   capture, accuracy, threshold, verdict or frame moves; `review` stays a review request and never a label;
   nothing was pushed, tagged or published; the `166` captures remain the owner's **no**.
 
-**Gate receipt:** `runs/exp127-review-frontier-suite-r7-job.json` (the suite this state ships with;
+**Gate receipt:** `runs/suite-checkpoint-r3-job.json` (the suite this state ships with;
 `runs/exp127-review-frontier-suite-r4-job.json` ran `3,471` tests `OK` at `2606870`, before the
 reproduction command and the README entry point landed;
 `runs/exp126-suite-r11-job.json` ran `3,453` tests `OK` at `b10a27c` but predates the review
@@ -142,7 +142,7 @@ the footer), `id="demo"` and `Generate a synthetic demo image`, `id="inputs"` an
 (exit `0`) in `5.047` s at `f3c3cb6`; the page served `200` at `f3c3cb6`; the artifact build
 `passed` (exit `0`, `152.446` s, peak `338,956,288` B) at `798e60a`, with the report path this
 record cites; the review census `passed` (exit `0`, `0.378` s) at `4712f29` with the numbers above;
-and the full suite this state ships with, `runs/exp127-review-frontier-suite-r7-job.json`,
+and the full suite this state ships with, `runs/suite-checkpoint-r3-job.json`,
 `3,471` tests with the review channel's 18 contracts, launched from the clean head this file
 leaves; the frontier's documented command was executed verbatim at `b9df013`
 (`runs/exp127-frontier-r9-job.json`, `passed`, `80.915` s, byte-identical frontier). A re-run needs a new receipt and a new report
@@ -8832,3 +8832,51 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   unresolved question - a refit and the owner's). Accuracy work is a card, not an extension of this pass.
 
 **Gate receipt (history, superseded by checkpoint twenty-one):** `runs/exp128-suite-r1-job.json` (`passed`, exit `0`, `3,409` tests `OK` in `1,053.845` s test clock, `1,061.26` s job, peak job commit `896,126,976` B under the declared `1,536` MiB, `git_dirty: false` at `c1f01aa`) - the complete suite re-issued at the committed head that carries checkpoint twenty, the directory selection rule, its exclusions, the interleaved measurement and the re-run hostile matrix; `runs/exp127-suite-r3-job.json` keeps its numbers as the history of checkpoint nineteen.
+
+**Checkpoint 2026-12-04 (twenty-one) - the wheel's example artifact is fit, and the console records the refused slots its worklist offers.**
+
+- **Artifact.** The wheel's `tetris_vision/example-checkpoint` is now a deterministic fit of the committed
+  model on the shipped synthetic generator (EXP-128): `647,098` parameters, seed `20261202`, `36` declared
+  renders (`12` seeds x `3` appearances), `600` AdamW steps, one CPU thread and
+  `torch.use_deterministic_algorithms(True)`. The first declaration at a `480` input side was refused at
+  corpus admission before any fit (`runs/example-checkpoint-build-r2-job.json`, exit `1`: one declared
+  render at `5.8` px per cell, below the read floor); the side was re-declared to `960`, the read tool's
+  published default, and all `36` renders then read all `200` cells
+  (`runs/example-profile-r1-job.json`). The fit (`runs/example-checkpoint-r3-job.json`: `passed`, exit
+  `0`, `162.893` s job, `158.447` s fit, peak `1,077,571,584` B of the declared `1,536` MiB and `2,400` s)
+  wrote weights `4fbe9115...` (`2,643,099` B) and admits the documented demo read: `needs_review`, board
+  and lattice true, `200` settled and `28` typed cells, `0` unknown and `0` hidden, active and ghost
+  `observed`, queue and hold `unknown`, and the three review rows `untyped_occupied_cells`,
+  `queue_visibility` and `hold_status` ([example-checkpoint-r2.json](example-checkpoint-r2.json)). A rebuild
+  into a new directory, priced against the fit's own receipt, wrote byte-identical weights
+  (`runs/example-checkpoint-rebuild-r1-job.json`: `passed`, exit `0`, `164.868` s, `1,072,431,104` B peak).
+  The tested wheel is `2,625,172` B, `sha256 fe70432c...`, and carries exactly the manifest and the weights
+  as package data.
+- **Review channel.** `tools/viewer/review_record.py` counted a refused target only when its abstention was
+  `True` or an integer, so `hold_status` and `queue_visibility`, which are statuses, counted as zero while
+  `console.worklist` listed one slot each; recording the worklist's own `hold_status` row was refused `409`
+  (`"1 entries for hold_status exceed the 0 slots the read refused"`). The validator now takes the read's
+  `slot_refused` rule, counts a status-valued refusal as one slot, and
+  `tests/test_viewer_contract.py` records a `hold_status` entry from the worklist's own row and requires it
+  accepted. The console flow's readiness failure also prints the server's own stdout/stderr instead of
+  hiding it.
+- **Proof.** `scripts/verify_artifact.py` built the wheel, installed it into two clean environments where
+  the checkout is not importable, and followed the quickstart verbatim
+  (`runs/artifact-check-r16-job.json`: `passed`, exit `0`, `74.292` s, peak `581,406,720` B of the declared
+  `2,048` MiB, `git_dirty: true` at `8e7f98a`; [artifact-check-r10.json](artifact-check-r10.json)):
+  `generate` (three scenes), the dense `read` at exit `0` (`200` settled, `28` typed), the console (three
+  work rows, one recorded entry, the exported read matches the stored bytes, the exported pair validates),
+  the library matching the CLI, `validate` at exit `0`, the exit matrix `{2,5,6,3,4,9}` with no traceback,
+  the batch (`15` renders, `61` exclusions, `by_review {"required": 15, "unavailable": 0}`), the base
+  install (`8` `read-unavailable`) and the missing-data path (`6` `checkpoint-missing`, no document).
+- **Not changed.** No capture, real image, corpus label or person's answer enters the fit; the owner's
+  `166` captures remain **no**. No threshold, decision rule, gate, verdict or frozen scope moves, and no
+  accuracy number is measured, tuned or claimed. The example remains a review request: `needs_review`,
+  never `accepted`.
+- **Next.** The example is the wheel's first read, not a calibration set; the measured accuracy frontier
+  and the held-out questions are unchanged, and the only measured target that admits is still column `4`'s
+  per-client form (EXP-119's unresolved question, a refit and the owner's). Accuracy work is a card.
+- **Gate.** The complete suite re-issued at the committed head that carries the artifact, the validator
+  fix and every doc except this checkpoint's own text; the receipt is cited below.
+
+**Gate receipt:** `runs/suite-checkpoint-r3-job.json` - the complete suite re-issued at the committed head that carries the fitted example artifact, the `slot_refused` review rule, the artifact check's console flow, the fit and rebuild reports and this checkpoint; the receipt records the test count, the test clock, the peak and the head. `runs/suite-checkpoint-r1-job.json` never started (the launcher resolved `.venv\Scripts\python.exe` without its separator, V-030's quoting rule) and is retained; `runs/suite-checkpoint-r2-job.json` failed on four documentation gates (the pinned catalogue digest, a numeral-less EXP-128 kill line and the stale gate citation this checkpoint replaces) and is retained as the record of the repair.
