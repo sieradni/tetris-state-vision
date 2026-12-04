@@ -20,7 +20,9 @@ with one checkpoint load; the cache is keyed on the image sha256s, `model_id`,
 """
 from __future__ import annotations
 
+import functools
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -115,8 +117,51 @@ OUTCOME_TEXT = {
 
 
 def _prepare_path():
-    if str(SOURCE) not in sys.path:
+    """Use the installation this interpreter has; a checkout-only interpreter adds `src/`."""
+    try:
+        installed = importlib.util.find_spec("tetris_vision") is not None
+    except (ImportError, ValueError):
+        installed = False
+    if not installed and str(SOURCE) not in sys.path:
         sys.path.insert(0, str(SOURCE))
+
+
+@functools.lru_cache(maxsize=4)
+def reads_checkout(python, pythonpath=None) -> bool:
+    """Whether the read's interpreter cannot import an installation, so it needs `src/`.
+
+    The console reads through the interpreter it is started with (or `--python`), so
+    a wheel-only installation is used as installed and the checkout's source is not
+    forced onto the child; a checkout-only environment still gets `src/`.
+    """
+    environment = dict(os.environ)
+    paths = [str(pythonpath)] if pythonpath else []
+    if environment.get("PYTHONPATH"):
+        paths.append(environment["PYTHONPATH"])
+    if paths:
+        environment["PYTHONPATH"] = os.pathsep.join(paths)
+    else:
+        environment.pop("PYTHONPATH", None)
+    try:
+        completed = subprocess.run([str(python), "-c", "import tetris_vision"],
+                                   cwd=str(ROOT), env=environment, capture_output=True,
+                                   text=True, encoding="utf-8", errors="replace", timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return True
+    return completed.returncode != 0
+
+
+def child_environment(python, pythonpath=None) -> dict:
+    """The child's environment: `src/` only where the interpreter has no installation."""
+    environment = dict(os.environ)
+    paths = [str(pythonpath)] if pythonpath else []
+    if reads_checkout(str(python), pythonpath):
+        paths.insert(0, str(SOURCE))
+    if environment.get("PYTHONPATH"):
+        paths.append(environment["PYTHONPATH"])
+    if paths:
+        environment["PYTHONPATH"] = os.pathsep.join(paths)
+    return environment
 
 
 def digest(data: bytes) -> str:
@@ -341,13 +386,7 @@ def read(plan_value: dict, *, state_dir, python, pythonpath=None) -> dict:
         argv += ["--solver-hold", str(plan_value["solver_hold"])]
     if plan_value["extra"]:
         argv += shlex.split(plan_value["extra"])
-    environment = dict(os.environ)
-    paths = [str(SOURCE)]
-    if pythonpath:
-        paths.append(str(pythonpath))
-    if environment.get("PYTHONPATH"):
-        paths.append(environment["PYTHONPATH"])
-    environment["PYTHONPATH"] = os.pathsep.join(paths)
+    environment = child_environment(python, pythonpath)
     started = time.monotonic()
     timed_out = False
     try:

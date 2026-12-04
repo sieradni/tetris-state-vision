@@ -212,7 +212,7 @@ def _entry_place_errors(entry, *, rows, height, width, document, targets, denomi
 
 def validate(record, *, views, document_sha256, model_id, tool_version,
              document_schema_version, read_decision, targets, denominators, pieces,
-             is_piece_shape, expected_images=None) -> list[str]:
+             is_piece_shape, slot_refused, expected_images=None) -> list[str]:
     """Every defect in one review record, as messages; an empty list accepts it.
 
     `views` is one entry per read document: `{input, document}`. A batch review
@@ -378,7 +378,8 @@ def validate(record, *, views, document_sha256, model_id, tool_version,
             if not isinstance(document, dict):
                 continue
             value = (document.get("abstentions") or {}).get(name)
-            refused += value if _int(value) else (1 if value is True else 0)
+            if slot_refused(value):
+                refused += value if _int(value) else 1
         if recorded > refused:
             errors.append(f"{recorded} entries for {name} exceed the {refused} slots the "
                           "read refused")
@@ -453,6 +454,7 @@ def expectations(read_bytes: bytes, document: dict, registry, *, expected_images
             "read_decision": read_decision, "targets": registry["targets"],
             "denominators": registry["denominators"],
             "pieces": registry["pieces"], "is_piece_shape": registry["is_piece_shape"],
+            "slot_refused": registry["slot_refused"],
             "expected_images": expected_images}
 
 

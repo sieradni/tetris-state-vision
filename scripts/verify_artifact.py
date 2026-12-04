@@ -26,9 +26,12 @@ import json
 import os
 import pathlib
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.request
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -75,10 +78,16 @@ def wheel_facts(wheel: pathlib.Path) -> dict:
     check(data == ["tetris_vision/example-checkpoint/manifest.json",
                    "tetris_vision/example-checkpoint/weights.pt"],
           f"the wheel carries files the code does not read: {data}")
-    check(record.get("metadata", {}).get("provenance") == PROVENANCE,
+    metadata = record.get("metadata", {})
+    check(metadata.get("provenance") == PROVENANCE,
           "the packaged example artifact is not labelled synthetic")
-    check(record.get("metadata", {}).get("trained") is False,
-          "the packaged example artifact claims a fit")
+    check(metadata.get("trained") is True, "the packaged example artifact is not a fit")
+    check(type(metadata.get("steps")) is int and metadata["steps"] > 0,
+          "the packaged example artifact names no fit steps")
+    check(metadata.get("corpus", {}).get("images") == 36,
+          "the packaged example artifact names no declared corpus")
+    check("no accuracy claim" in metadata.get("note", ""),
+          "the packaged example artifact carries no accuracy disclaimer")
     return {"version": version, "script": scripts[0], "data": data, "example": record}
 
 
@@ -108,6 +117,105 @@ def fact(document: dict) -> dict:
             "review_writes": sorted({row["write"] for row in document["review"]["unresolved"]}),
             "state_schema": document["state"]["schema_version"],
             "tool_version": document["tool_version"], "model_id": document["model_id"]}
+
+
+def free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.bind(("127.0.0.1", 0))
+        return probe.getsockname()[1]
+
+
+def http_json(url, payload=None, *, method=None, timeout=120.0):
+    data = None if payload is None else json.dumps(payload).encode("utf-8")
+    headers = {"Content-Type": "application/json"} if data is not None else {}
+    request = urllib.request.Request(url, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read()), response
+
+
+def console_flow(scratch: pathlib.Path, python: pathlib.Path, image: pathlib.Path, version: str) -> dict:
+    """Review the installed wheel's read in the console and export a pair the validator accepts.
+
+    The console is started by the clean environment's interpreter, so its own code
+    is the wheel it reads with and no checkout source is on the child's path. The
+    page is driven over loopback HTTP; the exported read is compared with the
+    stored bytes, and the exported review record is validated by the installed
+    package.
+    """
+    state_dir = scratch / "console"
+    port = free_port()
+    environment = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
+    process = subprocess.Popen([str(python), str(ROOT / "tools" / "viewer" / "server.py"),
+                                "--state-dir", str(state_dir), "--checkpoint", EXAMPLE,
+                                "--port", str(port)],
+                               cwd=str(scratch), env=environment, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, text=True, encoding="utf-8",
+                               errors="replace")
+    try:
+        deadline = time.monotonic() + 60
+        while True:
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=2)
+                break
+            except OSError:
+                if time.monotonic() > deadline:
+                    process.terminate()
+                    out, err = process.communicate(timeout=10)
+                    raise SystemExit("the review console did not become ready: "
+                                     f"stdout={out[-1500:]!r} stderr={err[-1500:]!r}")
+                time.sleep(.25)
+        console_url = f"http://127.0.0.1:{port}"
+        payload, _ = http_json(f"{console_url}/api/read",
+                               {"inputs": [str(image)], "checkpoint": EXAMPLE},
+                               method="POST", timeout=180)
+        check(payload.get("ok") is True, f"the console's read failed: {payload.get('outcome')}")
+        check(payload["outcome"]["exit"] == EXIT_DOCS["needs-review"],
+              f"the console's read exited {payload['outcome']['exit']}")
+        check(payload["document"]["decision"] == "needs_review",
+              "the console's read is not a review request")
+        session = payload["session"]["id"]
+        check(payload["review"]["status"] == "none", "a new session already carries a record")
+        rows = payload["worklist"]["rows"]
+        check(rows, "the console's worklist is empty")
+        hold = next((row for row in rows if row["abstention"] == "hold_status"), None)
+        check(hold is not None, "the worklist does not name the refused hold")
+        record = payload["skeleton"]
+        record["entries"] = [{"abstention": "hold_status", "write": hold["write"],
+                               "slot": hold["slot"], "coordinates": None,
+                               "value": {"status": "empty", "piece": None},
+                               "source": "reviewer"}]
+        saved, _ = http_json(f"{console_url}/api/session/{session}/review", record,
+                              method="PUT")
+        check(saved.get("ok") is True, "the console refused the review record")
+        stored, _ = http_json(f"{console_url}/api/session/{session}")
+        check(stored["review"]["status"] == "valid",
+              f"the stored record is not valid: {stored['review'].get('errors')}")
+        exported_read = scratch / "exported-read.json"
+        with urllib.request.urlopen(f"{console_url}/api/session/{session}/export/read.json") as body:
+            exported_read.write_bytes(body.read())
+        exported_review = scratch / "exported-review.json"
+        with urllib.request.urlopen(f"{console_url}/api/session/{session}/export/review.json") as body:
+            exported_review.write_bytes(body.read())
+        check(exported_read.read_bytes() == pathlib.Path(payload["read"]["path"]).read_bytes(),
+              "the console's exported read differs from the stored read")
+        validator = str(ROOT / "tools" / "viewer" / "review_record.py")
+        code, out, err = run([str(python), validator, "--read", str(exported_read),
+                              "--review", str(exported_review)], cwd=scratch)
+        check(code == 0, f"the exported pair was refused: {err[-600:]}")
+        check(json.loads(out)["valid"] is True, "the exported pair has no valid fact")
+        return {"url": "http://127.0.0.1:<port>", "session": session,
+                "exit": payload["outcome"]["exit"], "tool_version": version,
+                "review_rows": len(rows), "recorded_entries": 1,
+                "exported_read": exported_read.name, "exported_review": exported_review.name,
+                "exported_read_matches_stored": True, "validator_exit": code,
+                "review_status": stored["review"]["status"]}
+    finally:
+        if process.poll() is None:
+            process.terminate()
+        try:
+            process.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            process.kill()
 
 
 def main(argv=None) -> int:
@@ -157,14 +265,15 @@ def main(argv=None) -> int:
         check(installed == version, f"code says {installed}, metadata says {version}")
 
         generated = scratch / "input"
-        code, out, err = run([cli, "generate", "--count", 1, "--seed", 20261202,
+        code, out, err = run([cli, "generate", "--count", 3, "--seed", 20261202,
                               "--output", generated], cwd=scratch)
         check(code == 0, f"generate failed from the install: {err[-600:]}")
         summary = json.loads(out)
         check(summary["generator_version"] == version,
               f"generate reports {summary['generator_version']}, wheel is {version}")
-        image = generated / "state-20261202-empty-diverse-clean/image.png"
-        check(image.is_file(), f"generate wrote no clean render at {image}")
+        check(summary["images"] == 15, f"generate wrote {summary['images']} images, 15 expected")
+        image = generated / "state-20261204-dense-diverse-clean/image.png"
+        check(image.is_file(), f"generate wrote no dense render at {image}")
 
         document_path = scratch / "cli.json"
         code, out, err = run([cli, "read", image, "--checkpoint", EXAMPLE,
@@ -185,8 +294,24 @@ def main(argv=None) -> int:
               f"the document says {document['tool_version']}, wheel is {version}")
         check(document["model_id"] == installed_example["weights_sha256"],
               "the read's model_id is not the packaged artifact's digest")
+        state = document["state"]
+        check(state["board"] is not None and state["board"]["lattice"] is not None,
+              "the shipped demo read carries no image-supported lattice")
+        cells = [cell for row in state["board"]["rows"] for cell in row]
+        settled = sum(cell["occupied"] is not None for cell in cells)
+        typed = sum(cell["semantic"] is not None for cell in cells)
+        check(settled > 0, "the shipped demo read settled no cell")
+        check(typed > 0, "the shipped demo read named no occupied cell's type")
+        check(not any(cell["occupied"] is None and cell["semantic"] is not None
+                      for cell in cells), "a refused cell was given a type")
+        check(document["review"]["unresolved"], "the review request names no slot")
         print("cli", code, document["schema_version"], document["decision"],
-              document["review"]["status"], len(document["review"]["unresolved"]))
+              document["review"]["status"], len(document["review"]["unresolved"]),
+              "settled", settled, "typed", typed)
+
+        console_facts = console_flow(scratch, full_python, image, version)
+        print("console", console_facts["exit"], console_facts["review_rows"], "rows,",
+              "1 reviewed, exported pair valid")
 
         library_path = scratch / "library.json"
         program = (
@@ -250,8 +375,8 @@ def main(argv=None) -> int:
         batch = json.loads(batch_path.read_text(encoding="utf-8"))
         check(code == 0, f"the batch exited {code}")
         check(batch["schema_version"] == "1.4", "the batch document schema is not 1.4")
-        check(batch["summary"]["excluded"] == 21,
-              f"the batch excluded {batch['summary']['excluded']} pages, expected 21")
+        check(batch["summary"]["excluded"] == 61,
+              f"the batch excluded {batch['summary']['excluded']} pages, expected 61")
         check(sum(batch["summary"]["by_review"].values()) == batch["summary"]["images"],
               "every batch record's review status is counted")
         print("batch", batch["summary"]["images"], batch["summary"]["excluded"],
@@ -302,6 +427,7 @@ def main(argv=None) -> int:
                     (packaged/"manifest.json").read_bytes()).hexdigest(),
                 "note": installed_example["metadata"]["note"]},
             "cli": fact(document),
+            "console": console_facts,
             "library": {"agrees": True, "fields": ["state", "review", "abstentions", "reason",
                                                    "decision", "schema_version", "tool_version",
                                                    "model_id"]},
@@ -314,8 +440,9 @@ def main(argv=None) -> int:
             "missing_package_data": {"removed": "example-checkpoint/weights.pt", "exit": code,
                                       "reason": "checkpoint-missing"},
             "note": "One build on one host, with no file from the checkout supplied; the packaged "
-                    "artifact is a random-initialized model at a fixed seed, and the wheel is a "
-                    "release artifact built locally rather than a published release.",
+                    "artifact is a deterministic fit on the shipped synthetic generator "
+                    "(seed 20261202, 600 CPU steps) and carries no capture, no real image and "
+                    "no accuracy claim; the bundle is built locally rather than a published release.",
         }
         args.report.parent.mkdir(parents=True, exist_ok=True)
         temporary = args.report.with_suffix(args.report.suffix + ".tmp")

@@ -34,13 +34,45 @@ From an installed wheel - no checkout needed - the command is the console script
 tetris-vision read board.png --checkpoint example --out read.json
 ```
 
-`--checkpoint example` names the artifact the wheel carries: `tetris_vision/example-checkpoint` is a
-random-initialized model saved from the committed code at seed `20261202`, so it is synthetic by
-construction - no training, no fit, no capture and no accuracy claim
-([example-checkpoint-r1.json](example-checkpoint-r1.json)). Any other artifact is passed as a directory
-(`--checkpoint DIR`, its `manifest.json` and `weights.pt`); this repository keeps its own outside the wheel
-under `runs/attempts/`. A wheel whose packaged data is missing exits `6` (`checkpoint-missing`) and names
-the path, so a broken install never reads as an empty document.
+`--checkpoint example` names the artifact the wheel carries: `tetris_vision/example-checkpoint` is
+deterministically fit from the committed model on the shipped synthetic generator at seed `20261202` (12
+declared corpus seeds, 36 renders, 600 one-thread CPU steps at a `960` input side), so it is synthetic
+by construction - no capture, no real image and no accuracy claim
+([example-checkpoint-r2.json](example-checkpoint-r2.json)). The first declaration at a `480` side was
+refused at corpus admission before any fit (`runs/example-checkpoint-build-r2-job.json`, exit `1`): one
+declared render placed its board below the read floor. The `960` fit read all `200` cells of every one
+of the `36` declared renders (`runs/example-checkpoint-r3-job.json`, exit `0`, `162.893` s, peak
+`1,027.7` MiB), and the documented demo read is `needs_review` with `200` settled and `28` typed
+cells.
+Any other artifact is passed as a directory (`--checkpoint DIR`, its `manifest.json` and `weights.pt`);
+this repository keeps its own outside the wheel under `runs/attempts/`. A wheel whose packaged data is
+missing exits `6` (`checkpoint-missing`) and names the path, so a broken install never reads as an
+empty document.
+
+From the wheel, one demo you can run end to end, with no file supplied from a checkout:
+
+```powershell
+tetris-vision generate --count 3 --seed 20261202 --output runs/install-demo
+tetris-vision read runs/install-demo/state-20261204-dense-diverse-clean/image.png --checkpoint example --out runs/install-read.json
+```
+
+`generate` writes three scenes with five appearances each; the documented read is the clean dense
+render. It carries a board, its image-supported lattice, settled cells and the types of occupied cells,
+and every slot the read refuses stays `unknown` and is listed in `review.unresolved`. The document is
+still `needs_review`, never `accepted`: a substantive read is not a calibrated one.
+
+To rebuild the packaged artifact, run its instrument through the bounded launcher on a clean tree,
+writing a new directory and a new report; on the same host, torch and one CPU thread it reproduces the
+packaged `weights_sha256` byte for byte:
+
+```powershell
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 1536 --wall-seconds 2400 --work-items 21600 --threads 1 --receipt runs\<new receipt>.json -- .venv\Scripts\python.exe -X utf8 scripts/build_example_checkpoint.py --output <new directory> --report <new report>
+```
+
+The instrument admits the artifact only if, before any fit, every one of the `36` declared renders has all
+`200` canonical cells readable at the declared input side, and if the documented dense demo read carries
+the board lattice, a settled cell and a typed cell; a read that is noise or an empty board refuses the
+build, and the `480` declaration failed the corpus admission and was re-declared to `960` (EXP-128).
 
 The launcher form below is the checkout's: it wraps the same read in the supervisor's memory and wall
 guard and writes a receipt, which a launch that may exceed `30` s or that produces a number quoted
@@ -331,29 +363,33 @@ and `tests/test_read_batch.py` (the order, the summary counts, the aggregate exi
 `scripts/verify_artifact.py` builds the wheel from the delivered tree, installs it into two clean
 environments where the checkout is not on the import path, and follows the quickstart in section 2 verbatim
 from a scratch directory: nothing is copied in and no checkpoint is supplied, so the read uses the artifact
-the wheel carries (`--checkpoint example`). Receipt `runs/artifact-check-r5-job.json` (`passed`, exit
-`0`, `72.594` s, peak job commit `339,382,272` B under the declared `2,048` MiB, `git_dirty: false` at
-`b427e16`, the delivered head); report [artifact-check-r3.json](artifact-check-r3.json).
-`runs/artifact-check-r4-job.json` and [artifact-check-r2.json](artifact-check-r2.json) are superseded:
-the same facts at `aaeb8aa`, a commit before the checkout the quickstart is now delivered from.
+the wheel carries (`--checkpoint example`). Receipt `runs/artifact-check-r16-job.json` (`passed`, exit
+`0`, `74.292` s, peak job commit `581,406,720` B under the declared `2,048` MiB, `git_dirty: true` at
+`8e7f98a`, the working tree this commit carries); report [artifact-check-r10.json](artifact-check-r10.json). The first two
+attempts failed and are retained: `runs/artifact-check-r14-job.json` timed out waiting for the console's
+health endpoint, and `runs/artifact-check-r15-job.json` completed the CLI read but the console's review
+write was refused `409` because the validator counted a status-valued refusal as no slot (V-359). The
+console-flow failure path now prints the child's own output, and the validator uses the read's
+`slot_refused` rule.
 
 | fact | value |
 |---|---|
-| wheel | `tetris_state_vision-0.4.0-py3-none-any.whl`, `2,562,555` B |
+| wheel | `tetris_state_vision-0.4.0-py3-none-any.whl`, `2,625,172` B, `sha256 fe70432c477f5478f3d221557254f14c56644dee95533ac41d63d3556b3ccd12` |
 | package data | `tetris_vision/example-checkpoint/manifest.json` and `weights.pt` - the only non-module files in the wheel |
-| example artifact | `TetrisStateNet-M2`, `647,098` parameters, seed `20261202`, `provenance: synthetic-example-checkpoint`, `trained: false` |
+| example artifact | `TetrisStateNet-M2`, `647,098` parameters, seed `20261202`, `trained: true`, weights `4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c`, manifest `e12881799afd7e36452f7614f4c791195ea23e0ccae2f5cc85038b01478a44a7` |
 | install | the wheel with `[train]`, and the wheel alone, under Python `3.14.7`; the import resolves to the install's `site-packages` |
 | versions | metadata `0.4.0`, code `0.4.0`, document `tool_version` `0.4.0`, generator `0.4.0` |
-| quickstart `read` | exit `0`, schema `1.4`, `needs_review`, `review` `required`, `model_id` the packaged manifest's digest |
+| quickstart `read` | exit `0`, schema `1.4`, `needs_review`, `review` `required`, 3 rows, `200` settled cells, `28` typed cells, `model_id` the packaged manifest's digest |
+| console | 3 work rows, one `hold_status` entry recorded, the exported read matches the stored bytes, the exported pair validates at exit `0`, `review_status: valid` |
 | library | the same document as the CLI in `state`, `review`, `abstentions`, `reason`, `decision`, `schema_version`, `tool_version` and `model_id` |
-| `validate` | exit `0`, `{"valid": true, "schema_version": "1.1"}` on the read's own state |
+| `validate` | exit `0`, `{"valid": true, "schema_version": "1.1", "decision": "needs_review"}` on the read's own state |
 | exits | `2` `input-invalid`, `3` `no-board-pixels` and `4` `solver-refused` (both in their documents), `5` `decode-failed`, `6` `checkpoint-missing`, `9` `usage-invalid`, no traceback |
-| batch | `5` renders, `21` excluded pages (four mask pages per sample and the montage), `by_review {"required": 5}` |
+| batch | `15` renders, `61` excluded pages (`4` mask pages per sample and the montage), `by_review {"required": 15, "unavailable": 0}` |
 | base install | `read` exits `8` `read-unavailable`; `generate` completes |
 | missing package data | the installed `example-checkpoint/weights.pt` removed: `read` exits `6` `checkpoint-missing`, names the path, and writes no document |
 
 **What it is.** One build, two clean environments and one host, from the committed tree, with nothing
-supplied from the checkout. The packaged artifact is random-initialized and untrained, so a read from it is
+supplied from the checkout. The packaged artifact is a deterministic synthetic fit, so a read from it is
 a review request and never an accuracy claim; the wheel is a release artifact built locally, not a published
 release. `tests/test_artifact_contract.py` keeps the three versions equal, the entry point callable, the
 packaged data the package's only data, its manifest labelled synthetic with a matching digest, the

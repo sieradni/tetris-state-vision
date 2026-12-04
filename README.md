@@ -43,32 +43,46 @@ Requires Python 3.11+ and uv.
 ```powershell
 uv venv .venv
 uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.4.0-py3-none-any.whl[train]"
-tetris-vision generate --count 1 --seed 20261202 --output runs/install-demo
-tetris-vision read runs/install-demo/state-20261202-empty-diverse-clean/image.png --checkpoint example --out runs/install-read.json
+tetris-vision generate --count 3 --seed 20261202 --output runs/install-demo
+tetris-vision read runs/install-demo/state-20261204-dense-diverse-clean/image.png --checkpoint example --out runs/install-read.json
 ```
 
 `uv build --wheel -o dist` builds that wheel from a checkout, and
 `scripts/verify_artifact.py` re-runs the whole proof against the built artifact
-([docs/artifact-check-r3.json](docs/artifact-check-r3.json)). The `[train]` extra
+([docs/artifact-check-r10.json](docs/artifact-check-r10.json)). The `[train]` extra
 installs CPU-only PyTorch, which `read` needs; without it the base install still
 generates, validates and evaluates, and `read` exits `8` with reason
 `read-unavailable`. A successful `read` writes a schema `1.4` document that always
 carries `review`: the slots a person still has to write and the state field each
 one goes in, with `review.status` the one answer to what a caller can do with the
-unknowns.
+unknowns. On the documented demo the installed artifact reads a board with its
+image-supported lattice, settled cells and their types; a slot the read refuses
+stays `unknown` and is never filled.
 
 `--checkpoint example` reads the artifact the wheel itself carries:
-`tetris_vision/example-checkpoint` is a random-initialized model saved from the
-committed code at seed `20261202`, so it is synthetic by construction - no
-training, no fit, no capture and no accuracy claim
-([docs/example-checkpoint-r1.json](docs/example-checkpoint-r1.json)). A caller with
-its own artifact passes `--checkpoint <dir>` instead (its `manifest.json` and
-`weights.pt`); this repository's are kept outside the wheel under `runs/attempts/`
-([docs/CONTINUATION_STATE.md](docs/CONTINUATION_STATE.md)). If the packaged data
-is missing, `read --checkpoint example` exits `6` with reason `checkpoint-missing`
-and names the path, so a broken install never looks like an empty read. The
-wheel's metadata version, `tetris_vision.__version__` and the document's
-`tool_version` are the same `0.4.0`.
+`tetris_vision/example-checkpoint` is a deterministic fit of the committed
+model on the shipped synthetic generator at seed `20261202` (12 declared corpus
+seeds, 36 renders, 600 one-thread CPU steps at a `960` input side), so it is synthetic by construction
+- no capture, no real image and no accuracy claim
+([docs/example-checkpoint-r2.json](docs/example-checkpoint-r2.json)). It is
+rebuilt by `scripts/build_example_checkpoint.py`; on the same host, with the same
+torch and one CPU thread, that script reproduces the packaged weights byte for
+byte, and the new manifest's `weights_sha256` is the one to compare
+(`runs/example-checkpoint-r3-job.json` and `runs/example-checkpoint-rebuild-r1-job.json`). A caller
+with its own artifact passes `--checkpoint <dir>` instead (its `manifest.json`
+and `weights.pt`); this repository's are kept outside the wheel under
+`runs/attempts/` ([docs/CONTINUATION_STATE.md](docs/CONTINUATION_STATE.md)). If
+the packaged data is missing, `read --checkpoint example` exits `6` with reason
+`checkpoint-missing` and names the path, so a broken install never looks like an
+empty read. The wheel's metadata version, `tetris_vision.__version__` and the
+document's `tool_version` are the same `0.4.0`.
+
+To rebuild the artifact, run the instrument through the bounded launcher on a
+clean tree, writing a new directory and a new report:
+
+```powershell
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 1536 --wall-seconds 2400 --work-items 21600 --threads 1 --receipt runs\<new receipt>.json -- .venv\Scripts\python.exe -X utf8 scripts/build_example_checkpoint.py --output <new directory> --report <new report>
+```
 
 ## Review console (local, beside the tool)
 

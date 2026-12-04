@@ -10176,3 +10176,86 @@ such everywhere.
 `0.016939` selection gain over uniform at `384` cells, and the `uncertainty` selection rule as the pipeline's
 declared default (`--select uncertainty`, the measured winner). No card re-opens the read wall, admits a
 real-capture label or claims the floor met.
+
+## EXP-128 - the wheel's example artifact is a deterministic synthetic fit, not noise
+
+Status: **pre-registered before the fit**, 2026-12-04, under the standing visibility
+contract and rule 1 of AGENTS.md. Its instrument is `scripts/build_example_checkpoint.py`;
+the measured receipt and report are appended to this card after the run.
+
+**Amendment 1, 2026-12-04, before any fit: the declared input side is `960`.** The
+first attempt at `480` was refused at corpus admission
+(`runs/example-checkpoint-build-r2-job.json`: `failed`, exit `1`): `20261105 sparse
+clean` placed its board at `5.8` px per cell, below the read floor, so the declared
+`36`-render corpus could not be admitted at `480`. A bounded 3-step profile at `960`
+(`runs/example-profile-r1-job.json`: `passed`, exit `0`, peak `742,244,352` B) then
+measured all `36` renders at all `200` cells readable, `1.028` s for 3 steps
+(`0.343` s/step), which projects about `206` s inside the re-declared `2,400` s wall.
+The corpus, seeds and `600` steps are unchanged; no fit has been measured at either
+side.
+
+- Question: can the wheel carry one small, deterministic example artifact whose read of
+the documented demo is substantive - a board, its image-supported lattice, settled cells
+and typed occupied cells - while every slot stays `needs_review` and `unknown` is never
+filled, on an installation with only the wheel and no file from a checkout?
+- Mechanism: `scripts/build_example_checkpoint.py` fits `TetrisStateNet-M2` (`647,098`
+  parameters) on `36` declared renders from the shipped generator (`12` seed values
+  `20261101..20261112` x `3` appearances `clean`, `no_grid`, `independent_previews`,
+  densities cycling `empty`, `sparse`, `dense`) at seed `20261202`, `600` AdamW steps,
+  one CPU thread, `torch.use_deterministic_algorithms(True)` and a declared `960` input
+  side. It then generates the documented `count 3` demo (`state-20261204-dense-diverse-clean`)
+  and reads it with the artifact it wrote.
+- Information: the generator's own scene truth and the rendered pixels. Not available: a
+  real capture, a person's review, a corpus label or any benchmark answer.
+- Generalization: none is claimed. The demo seed is outside the fit corpus, and no
+  accuracy number, held-out F1 or geometry figure is measured, reported or tuned. The
+  artifact is an example for the tool contract, not a reader claim.
+- Population: `36` declared synthetic renders for the fit; one deterministic demo read
+  for admission. There is no accuracy population and no deciding board.
+- Admission: the fit completes inside the declared `1,536` MiB and `2,400` s, the weights
+  stay inside `4 MiB`, and the demo read is `needs_review` with a board, a lattice, at
+  least one settled cell and at least one typed cell, and no refused cell given a type.
+- Kill: a demo read with no board or lattice, no settled cell, no typed cell, or an
+  `accepted` decision refuses the build; a noise read is not shipped.
+- Cheapest instrument: `scripts/build_example_checkpoint.py` through `scripts/run_bounded.py`;
+  its measured reward is the single demo read it admits.
+- Cost: `600` CPU steps at the profile's measured `0.343` s/step (about `206` s), one
+  `36`-render corpus and one demo
+  generation; the measured wall time is recorded with the receipt.
+- Disk: one artifact (about `2.7 MiB` of weights) and one report (`< 40` KB); no
+  snapshot and no optimizer state are retained.
+- Reproduce it: one documented command, copied as written from the repository root on a
+  clean tree:
+
+  ```powershell
+  .venv\Scripts\python.exe scripts\run_bounded.py --memory-mib 1536 --wall-seconds 2400 --work-items 21600 --threads 1 --receipt runs\example-checkpoint-r3-job.json -- .venv\Scripts\python.exe -X utf8 scripts\build_example_checkpoint.py --output <new directory> --report <new report>
+  ```
+
+  On the same host, torch and one CPU thread the new manifest's `weights_sha256` must
+  equal the packaged artifact's; a mismatch refuses the rebuild as not reproducible.
+- Complete state: queue, hold and the real captures are not measured; the `166` captures
+  remain the owner's **no**.
+
+
+**Result (2026-12-04) - the fit is measured, admitted and reproducible.** The first declaration at the
+`480` side was refused at corpus admission before any fit (`runs/example-checkpoint-build-r2-job.json`:
+`failed`, exit `1`; `20261105 sparse clean` at `5.8` px per cell). The 3-step profile at `960`
+(`runs/example-profile-r1-job.json`: `passed`, exit `0`, `1.028` s, peak `742,244,352` B) read all `200`
+cells of all `36` declared renders. The declared fit then passed inside the amended envelope
+(`runs/example-checkpoint-r3-job.json`: `passed`, exit `0`, `162.893` s job, `158.447` s fit, peak
+`1,077,571,584` B of the declared `1,536` MiB and `2,400` s; `git_dirty: true` at `8e7f98a`): `600`
+steps, one thread, `647,098` parameters, weights `4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c`
+and `2,643,099` B, inside the `4 MiB` limit; the logged losses are `11.600591` at step `1`, `1.609519` at
+`100`, `2.865424` at `200`, `3.573941` at `300`, `1.548844` at `400`, `4.241461` at `500` and `1.638374` at
+`600`. The admitted demo read (`docs/example-checkpoint-r2.json`) is `needs_review` with board and lattice
+true, `200` settled cells, `28` typed cells, `0` unknown, `0` hidden, active and ghost `observed`, queue and
+hold `unknown`, and the three review rows `untyped_occupied_cells`, `queue_visibility` and `hold_status`.
+The rebuild into a new directory, priced against the fit's receipt, passed and wrote byte-identical weights
+(`runs/example-checkpoint-rebuild-r1-job.json`: `passed`, exit `0`, `164.868` s, `1,072,431,104` B peak,
+admitted at `1,536` MiB and `2,400` s against the fit's `1,284.6` MiB and `203.616` s requirement). The
+wheel-only proof then passed (`runs/artifact-check-r16-job.json`: `passed`, exit `0`, `74.292` s,
+`581,406,720` B peak, `git_dirty: true` at `8e7f98a`; [artifact-check-r10.json](artifact-check-r10.json)):
+both clean installs, the dense `read` (exit `0`, `200` settled, `28` typed), the console review and export
+(valid pair), the library, `validate`, every documented exit, the `15`-render batch with `61` exclusions,
+the base install's `8` `read-unavailable` and the missing-data `6` `checkpoint-missing`. No accuracy number
+is measured, tuned or claimed, and no real capture or person's label enters the fit.

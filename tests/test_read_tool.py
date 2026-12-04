@@ -16,6 +16,7 @@ if HAS_TORCH:
     import tetris_vision
     from tetris_vision.checkpoint import save_checkpoint
     from tetris_vision.cli import main
+    from tetris_vision.dataset import generate
     from tetris_vision.model import ModelConfig, TetrisStateNet
     from tetris_vision.runtime import ImageParser
     from tetris_vision import example
@@ -208,6 +209,34 @@ class ReadToolTests(unittest.TestCase):
         self.assertIn("checkpoint-missing", stderr.getvalue())
         self.assertIn("incomplete", stderr.getvalue())
         self.assertFalse((self.root/"documents"/"read.json").exists())
+
+    def test_the_example_checkpoint_reads_the_documented_demo_substantively(self):
+        demo = self.root/"demo"
+        generate(demo, count=3, seed=20261202, profile="diverse")
+        image_path = demo/"state-20261204-dense-diverse-clean"/"image.png"
+        document = read_image(ImageParser.from_checkpoint(example.example_checkpoint()),
+                               open_image(image_path))
+        state = document["state"]
+        self.assertEqual(document["decision"], "needs_review")
+        self.assertEqual(document["reason"], "needs-review")
+        self.assertIn(document["decision"], {"needs_review", "unsupported"})
+        self.assertIsNotNone(state["board"], "the documented demo read has no board")
+        self.assertIsNotNone(state["board"]["lattice"],
+                             "the documented demo read has no image-supported lattice")
+        cells = [cell for row in state["board"]["rows"] for cell in row]
+        settled = [cell for cell in cells if cell["occupied"] is not None]
+        self.assertTrue(settled, "the documented demo read settled no cell")
+        self.assertTrue(any(cell["semantic"] is not None for cell in cells),
+                        "the documented demo read named no occupied cell's type")
+        # A refused slot stays unknown: a type, a semantic or a cell is never invented.
+        self.assertFalse(any(cell["occupied"] is None and cell["semantic"] is not None
+                             for cell in cells))
+        self.assertGreater(len(document["review"]["unresolved"]), 0,
+                           "a review request must name at least one slot")
+        listed = {row["abstention"] for row in document["review"]["unresolved"]}
+        refused = {name for name, value in document["abstentions"].items()
+                   if name in REVIEW_TARGETS and slot_refused(value)}
+        self.assertEqual(listed, refused)
 
     def test_the_cli_reads_the_artifact_the_wheel_carries(self):
         self.image.save(self.root/"board.png")

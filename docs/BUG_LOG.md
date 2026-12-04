@@ -7509,3 +7509,61 @@ missing or misplaced package file exits `6` (`checkpoint-missing`) naming the pa
 labels itself synthetic with a matching digest, and a patched missing directory exits `6` with its identifier)
 and `tests/test_read_tool.py` (the CLI reads `--checkpoint example` and names the packaged artifact).
 **Named green run:** `runs/artifact-check-r4-job.json` and `runs/artifact-suite-r3-job.json`.
+
+## V-358 - The wheel's example artifact was a random initialization, so its read was noise
+
+**What happened:** `tetris_vision/example-checkpoint` was saved from `TetrisStateNet-M2` immediately after
+construction (seed `20261202`, no optimizer step), and the artifact the wheel carried for every first read
+was that initialization. A wheel-only read was a review request whose board, lattice and cells came from a
+head that had learned nothing; V-357 fixed the missing artifact, not the missing fit.
+**Why it mattered:** the wheel is the release surface, and the artifact is the only reader a wheel-only user
+has. The documented quickstart's first read is that artifact's only demonstration, so shipping an
+initialization made the product's first result noise with no path to a better one.
+**Fix:** `scripts/build_example_checkpoint.py` (EXP-128) now fits the committed model on the shipped
+synthetic generator: `36` declared renders (`12` seeds x `3` appearances, densities cycling), seed
+`20261202`, `600` AdamW steps, one CPU thread and `torch.use_deterministic_algorithms(True)`. The first
+declaration at a `480` input side was refused at corpus admission before any fit
+(`runs/example-checkpoint-build-r2-job.json`: exit `1`): `20261105 sparse clean` placed its board at
+`5.8` px per cell, below the read floor, so not every declared render could be admitted. The input side
+was re-declared to `960` - the read tool's own published default - before the measured run, and all `36`
+renders then read all `200` canonical cells (`runs/example-profile-r1-job.json`). The fit
+(`runs/example-checkpoint-r3-job.json`: exit `0`, `162.893` s, peak `1,077,571,584` B, weights
+`4fbe9115...`, `2,643,099` B) admits the documented demo read: `needs_review`, board and lattice true,
+`200` settled and `28` typed cells, `0` unknown and `0` hidden, active and ghost `observed`, queue and
+hold `unknown`, and the review rows `untyped_occupied_cells`, `queue_visibility` and `hold_status`
+([example-checkpoint-r2.json](example-checkpoint-r2.json)). A second run into a new directory
+(`runs/example-checkpoint-rebuild-r1-job.json`: `passed`, exit `0`, `164.868` s, admitted against the fit's
+own receipt) wrote byte-identical weights (`4fbe9115...`, `2,643,099` B). `scripts/verify_artifact.py`
+then followed the wheel-only quickstart from two clean installs (`runs/artifact-check-r16-job.json`:
+`passed`, exit `0`, `74.292` s, peak `581,406,720` B): the console recorded one review entry and validated
+the exported pair, the library matched the CLI, every documented exit matched, and the batch and
+base-install paths agreed ([artifact-check-r10.json](artifact-check-r10.json)).
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 2 and 11; `README.md`;
+[DIRECTION.md](DIRECTION.md) addendum seventy-eight; the checkpoint; [EXP-128](EXPERIMENT_CARDS.md).
+**Guard:** `tests/test_artifact_contract.py` (the packaged manifest is `trained: true`, names `600` steps
+and `36` images, the report's digest and bytes match, and the demo read is substantive) and
+`tests/test_read_tool.py` (the wheel's artifact is read from the documented demo and must carry the board,
+lattice, a settled cell and a typed cell).
+**Named green run:** `runs/example-checkpoint-r3-job.json`, `runs/example-checkpoint-rebuild-r1-job.json`
+and `runs/artifact-check-r16-job.json`, all `passed` at exit `0`.
+
+## V-359 - The console offered a review slot its own validator refused
+
+**What happened:** `tools/viewer/review_record.py` counted a target's refused slots only when the
+abstention was `True` or an integer. `tool.abstention_counts` writes `hold_status` and `queue_visibility`
+as their status (`"unknown"`), and `console.worklist` correctly lists each as one refused slot. Recording
+the worklist's `hold_status` row after a successful read was refused `409` with
+`"1 entries for hold_status exceed the 0 slots the read refused"`; the artifact check's console flow
+failed on exactly that write (`runs/artifact-check-r15-job.json`).
+**Why it mattered:** recording a refused slot is the console's only person-facing action. The worklist and
+the validator disagreed about the same document, so the hold and the queue visibility could never be
+recorded from a real read - the review channel's two status-valued targets were unusable.
+**Fix:** `validate` takes the registry's `slot_refused` and counts a refused target as its integer when it
+is counted and as one slot when it is status-valued, the rule `console.worklist` and `tool.review_contract`
+already use; `expectations` passes that rule, and `tests/test_viewer_contract.py` now records a
+`hold_status` entry at the worklist's own row and requires it accepted. The same pass made the console
+flow's readiness failure print the server's own stdout/stderr instead of hiding it.
+**Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 11; the checkpoint.
+**Guard:** `tests/test_viewer_contract.py` and `scripts/verify_artifact.py`'s console flow.
+**Named green run:** `runs/artifact-check-r16-job.json` (`passed`, exit `0`, `74.292` s); the two failed
+attempts, `runs/artifact-check-r14-job.json` and `runs/artifact-check-r15-job.json`, are retained.

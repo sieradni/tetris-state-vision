@@ -254,7 +254,7 @@ class Handler(BaseHTTPRequestHandler):
                     str(DEMO_WALL_SECONDS), "--work-items", "1", "--receipt", str(receipt),
                     "--", str(self.settings["python"]), "-X", "utf8", "-m", "tetris_vision",
                     "generate", "--count", "1", "--seed", str(seed), "--output", str(directory)]
-            environment = _environment(self.settings["pythonpath"])
+            environment = _environment(self.settings["python"], self.settings["pythonpath"])
             completed = subprocess.run(argv, cwd=str(console.ROOT), env=environment,
                                        capture_output=True, text=True, encoding="utf-8",
                                        errors="replace", timeout=DEMO_WALL_SECONDS + 120)
@@ -323,16 +323,9 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(200, {"ok": True, **saved})
 
 
-def _environment(pythonpath):
-    import os
-    environment = dict(os.environ)
-    paths = [str(console.SOURCE)]
-    if pythonpath:
-        paths.append(str(pythonpath))
-    if environment.get("PYTHONPATH"):
-        paths.append(environment["PYTHONPATH"])
-    environment["PYTHONPATH"] = os.pathsep.join(paths)
-    return environment
+def _environment(python, pythonpath):
+    """The child's environment: the installation, or the checkout only where there is none."""
+    return console.child_environment(python, pythonpath)
 
 
 def main(argv=None) -> int:

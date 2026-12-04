@@ -2850,3 +2850,30 @@ capture) and priced the channel with numbers instead of asserting its value
 - The next object is not another review-label arm at this read: an arm needs a mechanism that moves the
   deciding population by `0.020`, and this one's measured ceiling is a third of that. The card's kill fires;
   the channel is priced rather than re-opened.
+
+## Addendum seventy-eight - the wheel's example artifact is a fit, and the review channel accepts its own slots (2026-12-04)
+
+The wheel's example checkpoint is now a deterministic synthetic fit rather than a random initialization
+(EXP-128). `scripts/build_example_checkpoint.py` fits `TetrisStateNet-M2` (`647,098` parameters) on the
+shipped generator's `36` declared renders (`12` seeds, `3` appearances) at seed `20261202`, `600` AdamW
+steps, one CPU thread and deterministic algorithms. The first declaration at a `480` input side was refused
+by the build's own corpus admission before any fit (`runs/example-checkpoint-build-r2-job.json`, exit `1`):
+one declared render put its board at `5.8` px per cell, below the read floor. The side was re-declared to
+`960` - the read tool's published default - before the measured run; all `36` renders then read all `200`
+cells (`runs/example-profile-r1-job.json`). The fit (`runs/example-checkpoint-r3-job.json`: exit `0`,
+`162.893` s, `1,077,571,584` B peak) admits the documented demo read: `needs_review`, board and lattice
+true, `200` settled and `28` typed cells, every refused slot still `unknown` and never filled
+([example-checkpoint-r2.json](example-checkpoint-r2.json)). A rebuild into a new directory, priced against
+the fit's own receipt, reproduced the weights byte for byte
+(`runs/example-checkpoint-rebuild-r1-job.json`: `4fbe9115...`, `2,643,099` B).
+
+That fit exposed a defect in the review channel: the console listed `hold_status` and `queue_visibility` as
+refused slots, and the validator counted both as zero because their abstention is a status rather than a
+count, so the worklist's own row was refused `409` (V-359). The validator now uses the read's
+`slot_refused` rule, and `tests/test_viewer_contract.py` records a status-valued slot.
+
+The wheel-only proof passed from two clean installs: `generate`, the dense `read`, the console review and
+export, the library, `validate`, every documented exit, the batch and the base install
+(`runs/artifact-check-r16-job.json`: `passed`, exit `0`, `74.292` s, `581,406,720` B peak, `git_dirty: true`
+at `8e7f98a`; [artifact-check-r10.json](artifact-check-r10.json)). No capture, real image, accuracy number,
+threshold or verdict moves; the `166` captures remain the owner's **no**, and nothing was pushed.

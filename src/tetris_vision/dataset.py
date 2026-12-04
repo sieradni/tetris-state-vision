@@ -86,6 +86,6 @@ def generate(output: Path, *, count: int = 3, seed: int = 20261025, profile="fou
     receipt = {"status": "complete", "groups": count, "images": len(records), "seed": seed, "profile": profile,
                "generator_version": __version__, "max_groups": 64, "max_image_pixels": 1536**2,
                "generator_source_sha256": source_hash, "pillow_version": pillow_version,
-               "note": "Synthetic annotation/label-integrity pilot; no trained model or real-image score."}
+               "note": "Synthetic annotation/label-integrity pilot; no released model or real-image score."}
     (output / "complete.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     return receipt

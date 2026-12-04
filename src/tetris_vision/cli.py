@@ -43,8 +43,10 @@ def build_parser():
                       help="an image, or a directory or several inputs for a batch")
     read.add_argument("--checkpoint", type=Path, required=True, metavar="CHECKPOINT",
                       help="a checkpoint artifact directory (its manifest.json and weights.pt), or "
-                           "`example` for the small random-initialized artifact the wheel carries, "
-                           "which needs no external file")
+                           "`example` for the small synthetic artifact the wheel carries "
+                           "(a deterministic fit of the shipped generator, rebuilt by "
+                           "scripts/build_example_checkpoint.py; no capture, no real image "
+                           "and no accuracy claim), which needs no external file")
     read.add_argument("--out", type=Path)
     read.add_argument("--solver-hold", choices=("available", "unavailable"))
     read.add_argument("--threads", type=int, default=1, metavar="N",

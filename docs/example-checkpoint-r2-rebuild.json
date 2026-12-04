@@ -1,0 +1,101 @@
+{
+  "check": "example-checkpoint",
+  "path": "C:/Users/micha/Code/tetris-state-vision/runs/example-checkpoint-build-r4",
+  "provenance": "synthetic-example-checkpoint",
+  "trained": true,
+  "seed": 20261202,
+  "steps": 600,
+  "learning_rate": 0.003,
+  "weight_decay": 0.01,
+  "max_side": 960,
+  "corpus": {
+    "seeds": [
+      20261101,
+      20261102,
+      20261103,
+      20261104,
+      20261105,
+      20261106,
+      20261107,
+      20261108,
+      20261109,
+      20261110,
+      20261111,
+      20261112
+    ],
+    "densities": [
+      "empty",
+      "sparse",
+      "dense"
+    ],
+    "families": [
+      "clean",
+      "no_grid",
+      "independent_previews"
+    ],
+    "images": 36
+  },
+  "training_losses": [
+    {
+      "step": 1,
+      "loss": 11.600591
+    },
+    {
+      "step": 100,
+      "loss": 1.609519
+    },
+    {
+      "step": 200,
+      "loss": 2.865424
+    },
+    {
+      "step": 300,
+      "loss": 3.573941
+    },
+    {
+      "step": 400,
+      "loss": 1.548844
+    },
+    {
+      "step": 500,
+      "loss": 4.241461
+    },
+    {
+      "step": 600,
+      "loss": 1.638374
+    }
+  ],
+  "demo_read": {
+    "image": "state-20261204-dense-diverse-clean/image.png",
+    "decision": "needs_review",
+    "reason": "needs-review",
+    "schema_version": "1.4",
+    "board": true,
+    "lattice": true,
+    "settled_cells": 200,
+    "typed_cells": 28,
+    "unknown_cells": 0,
+    "hidden_cells": 0,
+    "active": "observed",
+    "ghost": "observed",
+    "queue_visibility": "unknown",
+    "hold": "unknown",
+    "review_rows": [
+      "untyped_occupied_cells",
+      "queue_visibility",
+      "hold_status"
+    ]
+  },
+  "acceptance": "the documented dense demo render is admitted only with a board lattice, a settled cell, a typed cell and every slot still needs_review or unsupported; no accuracy number is measured, tuned or claimed",
+  "kind": "uncalibrated-synthetic-prototype",
+  "architecture": "TetrisStateNet-M2",
+  "parameters": 647098,
+  "bytes": 2643099,
+  "weights_sha256": "4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c",
+  "package_version": "0.4.0",
+  "torch_version": "2.14.1+cpu",
+  "source_digest": "50b5532c84e25dcd9bd5b9888183af133281a5ee76e00ef9fd829ec8f6678e73",
+  "fit_seconds": 160.428,
+  "seconds": 162.6,
+  "note": "fitted only on the shipped synthetic generator at seed 20261202 with 600 CPU steps and 36 declared synthetic renders: no capture, no real image and no accuracy claim; the artifact exists so a wheel-only installation can read without an external file, and every read from it is a review request"
+}

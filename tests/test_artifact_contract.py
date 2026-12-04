@@ -78,15 +78,46 @@ class ArtifactContractTests(unittest.TestCase):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         metadata = manifest["metadata"]
         self.assertEqual(metadata["provenance"], "synthetic-example-checkpoint")
-        self.assertIs(metadata["trained"], False)
-        self.assertIsInstance(metadata["seed"], int)
+        self.assertIs(metadata["trained"], True)
+        self.assertEqual(metadata["seed"], 20261202)
+        self.assertGreater(metadata["steps"], 0)
+        self.assertEqual(metadata["corpus"]["images"], 36)
+        self.assertEqual(len(metadata["corpus"]["seeds"]), 12)
+        self.assertIn("shipped synthetic generator", metadata["note"])
         self.assertIn("no accuracy claim", metadata["note"])
+        self.assertEqual(metadata["training_losses"][-1]["step"], metadata["steps"])
         self.assertEqual(manifest["kind"], "uncalibrated-synthetic-prototype")
         self.assertEqual(manifest["format_version"], 1)
         self.assertEqual(manifest["weights_sha256"],
                          hashlib.sha256(weights_path.read_bytes()).hexdigest())
-        self.assertIn(f"[example-checkpoint-r1.json](example-checkpoint-r1.json)",
+        self.assertIn(f"[example-checkpoint-r2.json](example-checkpoint-r2.json)",
                       READ_TOOL.read_text(encoding="utf-8"))
+
+    def test_the_example_checkpoint_is_rebuilt_by_a_documented_script(self):
+        script = ROOT/"scripts"/"build_example_checkpoint.py"
+        self.assertTrue(script.is_file(), "the example checkpoint has no build instrument")
+        report = json.loads((ROOT/"docs"/"example-checkpoint-r2.json").read_text(encoding="utf-8"))
+        manifest = json.loads((example.EXAMPLE_DIRECTORY/"manifest.json").read_text(encoding="utf-8"))
+        metadata = manifest["metadata"]
+        self.assertEqual(report["check"], "example-checkpoint")
+        self.assertIs(report["trained"], True)
+        self.assertEqual(report["weights_sha256"], manifest["weights_sha256"])
+        self.assertEqual(report["bytes"], (example.EXAMPLE_DIRECTORY/"weights.pt").stat().st_size)
+        self.assertEqual(report["seed"], metadata["seed"])
+        self.assertEqual(report["steps"], metadata["steps"])
+        self.assertEqual(report["corpus"], metadata["corpus"])
+        self.assertEqual(report["source_digest"], metadata["source_digest"])
+        self.assertIs(report["demo_read"]["board"], True)
+        self.assertIs(report["demo_read"]["lattice"], True)
+        self.assertGreater(report["demo_read"]["settled_cells"], 0)
+        self.assertGreater(report["demo_read"]["typed_cells"], 0)
+        self.assertEqual(report["demo_read"]["decision"], "needs_review")
+        text = README.read_text(encoding="utf-8")
+        self.assertIn("scripts/build_example_checkpoint.py", text)
+        self.assertIn("docs/example-checkpoint-r2.json", text)
+        read_tool = READ_TOOL.read_text(encoding="utf-8")
+        self.assertIn("scripts/build_example_checkpoint.py", read_tool)
+        self.assertIn("deterministically", read_tool)
 
     def test_a_missing_example_checkpoint_is_a_documented_exit_not_an_empty_read(self):
         self.assertEqual(example.resolve_checkpoint("example"), example.EXAMPLE_DIRECTORY)

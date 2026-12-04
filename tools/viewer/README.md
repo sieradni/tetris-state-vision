@@ -24,7 +24,11 @@ PyTorch):
 One command, no other flag: the checkpoint defaults to the artifact the installation
 carries and is chosen in the page (a checkpoint directory is the page's other choice),
 and `--state-dir`, `--checkpoint` and `--port` remain optional. Then open
-<http://127.0.0.1:8765/>. The console binds `127.0.0.1` only. Options:
+<http://127.0.0.1:8765/>. The console binds `127.0.0.1` only. The console reads
+through the interpreter it is started with (or `--python`): if that interpreter has
+an installed `tetris-state-vision`, the read and the generator use that installation
+and the checkout's `src/` is not forced onto the child; a checkout-only interpreter
+still gets `src/`. Options:
 
 | flag | meaning |
 |---|---|

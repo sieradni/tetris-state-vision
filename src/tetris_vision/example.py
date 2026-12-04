@@ -1,9 +1,12 @@
 """The example checkpoint the wheel carries, so a clean install can read without one.
 
-The artifact is a random-initialized model saved from the committed code at a fixed
-seed - no training, no fit and no capture - and it exists so a user who has only the
-wheel can run the documented quickstart. Every read from it is a review request,
-never an accuracy claim.
+The artifact is a deterministic fit of the committed model code on the project's
+own synthetic generator at a declared seed, corpus, input size and step count -
+no capture and no real image - and it exists so a user who has only the wheel can
+run the documented quickstart. The fit is rebuilt by
+`scripts/build_example_checkpoint.py` (EXP-128) and its facts are recorded in
+`docs/example-checkpoint-r2.json`. Every read from it is a review request, never
+an accuracy claim.
 """
 from pathlib import Path
 

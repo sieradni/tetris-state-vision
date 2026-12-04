@@ -151,6 +151,17 @@ class ReviewRecordTests(unittest.TestCase):
     def test_a_recorded_correction_is_valid_at_a_refused_cell(self):
         self.assertEqual(review_record.validate(self.valid, **self.expected), [])
 
+    def test_a_status_valued_refusal_can_be_recorded(self):
+        """The hold and the queue are status-valued; one entry each must be admitted."""
+        work = console.worklist(self.document, self.registry)
+        hold = next(row for row in work["rows"] if row["abstention"] == "hold_status")
+        record = json.loads(json.dumps(self.record))
+        record["entries"] = [{"abstention": "hold_status", "write": hold["write"],
+                              "slot": hold["slot"], "coordinates": None,
+                              "value": {"status": "empty", "piece": None},
+                              "source": "reviewer"}]
+        self.assertEqual(review_record.validate(record, **self.expected), [])
+
     def test_a_malformed_or_tampered_record_is_refused(self):
         mutations = {
             "training admissible": lambda record: record.update(training_admissible="yes"),
