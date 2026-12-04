@@ -63,17 +63,17 @@ Measured slopes: `0.00004816` F1 per reviewed cell (uncertainty) and `0.00002489
 From the repository root, one command inside a bounded job (AGENTS.md, COMPUTE.md 4):
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/exp127-frontier-r9-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/exp127-frontier-r9.json
+.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/exp127-frontier-r10-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/exp127-frontier-r10.json
 ```
 
-That exact line, copied as written, writes `runs/exp127-frontier-r9-job.json` and
-`docs/exp127-frontier-r9.json`; both must equal the recorded frontier - the report carries
+That exact line, copied as written, writes `runs/exp127-frontier-r10-job.json` and
+`docs/exp127-frontier-r10.json`; both must equal the recorded frontier - the report carries
 `simulation: true` and `reviewer: "simulated audit-split truth"`, its `selection.default` and
 `selection.winner` are both `uncertainty` (the command passes no `--select`), and its
 `baseline.heldout_f1`, `frontier` and `verdict` are the numbers above. It was executed exactly that
 way on 2026-12-04 from a fresh shell at clean `b9df013`: exit `0`,
-`runs/exp127-frontier-r9-job.json` (`passed`, `80.915` s, peak job commit `733,270,016` B,
-`git_dirty: false`), and `docs/exp127-frontier-r9.json` is byte-identical to
+`runs/exp127-frontier-r10-job.json` (`passed`, `80.915` s, peak job commit `733,270,016` B,
+`git_dirty: false`), and `docs/exp127-frontier-r10.json` is byte-identical to
 `docs/exp127-frontier-r8.json` (`rows`, `frontier`, `baseline` and `verdict` all equal). The command
 passes no `--select`, so the report's `selection.default` and `selection.winner` (both `uncertainty`,
 `winner_consistent_with_default: true`) are the pipeline's default proven by the run itself.

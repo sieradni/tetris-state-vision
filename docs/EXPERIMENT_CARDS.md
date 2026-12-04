@@ -10163,10 +10163,10 @@ such everywhere.
 - Reproduce it: one documented command, copied as written from the repository root on a clean tree:
 
   ```powershell
-  .venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/exp127-frontier-r9-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/exp127-frontier-r9.json
+  .venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/exp127-frontier-r10-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/exp127-frontier-r10.json
   ```
 
-  It writes `runs/exp127-frontier-r9-job.json` and `docs/exp127-frontier-r9.json`, which must reproduce
+  It writes `runs/exp127-frontier-r10-job.json` and `docs/exp127-frontier-r10.json`, which must reproduce
   the numbers this card publishes; the report proves the default by running (its `selection.default` and
   its `selection.winner` are both `uncertainty`) and labels the reviewer as a simulation.
 - Cost: `0.22` s per board at EXP-081's measured stage cost, `92` boards, plus the tiny fits.

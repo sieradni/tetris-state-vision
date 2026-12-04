@@ -1,10 +1,12 @@
 #!/usr/bin/env python
 """EXP-127: the review channel's label-efficiency frontier, measured with a simulated reviewer.
 
-Nothing here is a real human record and no real capture is touched.  Every reviewed cell
-is drawn from the synthetic generator's own truth at an **audit-split** board, and every
-report field says so: the reviewer is a simulation, an ablation of what a limited record can
-buy, never a claim about what a person did (AGENTS.md rule 1, docs/DIRECTION.md).
+A standalone tool: run it from any working directory, give it the paths it should use, and it
+writes the frontier report exactly where told.  Nothing here is a real human record and no real
+capture is touched.  Every reviewed cell is drawn from the synthetic generator's own truth at an
+**audit-split** board, and every report field says so: the reviewer is a simulation, an ablation
+of what a limited record can buy, never a claim about what a person did (AGENTS.md rule 1,
+docs/DIRECTION.md).
 
 Four populations of the declared `v4b` space, 200 cells per board:
 
@@ -18,17 +20,31 @@ The arm is a two-parameter logistic recalibration of the frozen read's per-cell 
 masked reviewer term at exactly the cells the reviewer recorded.  The frontier is the
 held-out per-cell F1 delta over the standing read against the number of reviewed cells,
 for two selection rules at equal label count: a seeded uniform draw and the read's own
-least-confident cells.  The winning rule is this instrument's declared default
-(``--select``), and the report says whether the measured winner is that default.
+least-confident cells.
 
-Run it from the repository root inside a bounded job (AGENTS.md, docs/COMPUTE.md 2-4):
+The consumer supplies:
+
+- ``--run DIR`` the frozen read's checkpoint directory (default: the repo's EXP-044 fit);
+- ``--report PATH`` where the report is written (required; parents are created);
+- ``--budget N`` reviewed cells per reviewer board, repeat it (default 1,2,4,8,16,32);
+- ``--seed N`` a reviewer seed, repeat it (default the three declared seeds);
+- ``--boards N`` reviewer boards per seed, 1-12 (default 12);
+- ``--select RULE`` the selection rule (default ``uncertainty``, the measured winner);
+- ``--plan`` print the resolved contract without torch, a render or a model.
+
+The frontier needs two distinct reviewed-cell budgets: they are what the slope is measured
+over, and one budget is refused rather than silently flattened.  Failures exit ``2`` with
+``review_frontier: error: <reason>`` on stderr, never a traceback: a missing checkpoint, a
+malformed argument, a grid that cannot slope, or a report path that cannot be written.
+
+Run it inside a bounded job (AGENTS.md, docs/COMPUTE.md 2-4), from any directory:
 
   .venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 \
       --wall-seconds 1800 --work-items 87 --threads 1 \
-      --unpriced "first label-budget run of the review frontier; prices the fit after its receipt" \
       --receipt runs/<new-name>.json -- \
       "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 \
-      scripts/review_frontier.py --report runs/<new-report>.json
+      "C:/Users/micha/Code/tetris-state-vision/scripts/review_frontier.py" \
+      --report runs/<new-report>.json
 
 ``--plan`` resolves the declared populations and budgets without torch, a render or a
 model, so the card's promises can be checked without running the trial.
@@ -70,7 +86,7 @@ GATE_FLOOR = 0.020
 MAX_SIDE = 512
 
 
-def plan():
+def plan(budgets=BUDGETS, seeds=SEEDS, boards=REVIEW_BOARDS_PER_SEED, select=DEFAULT_SELECT):
     """The resolved contract the card states, computed without torch, a render or a model."""
     import reader_trial_read as read
 
@@ -84,15 +100,15 @@ def plan():
                       "boards": len(read.heldout_population()),
                       "cells": "measured from the rendered boards and recorded in the report"},
         "corpus": {"split": "training", "boards": len(read.training_population())},
-        "review": {"split": "training", "boards_per_seed": REVIEW_BOARDS_PER_SEED,
-                    "group_start": REVIEW_GROUP_START, "seeds": list(SEEDS),
+        "review": {"split": "training", "boards_per_seed": boards,
+                    "group_start": REVIEW_GROUP_START, "seeds": list(seeds),
                     "note": ("training-split groups outside the corpus draw; the audit split's "
                              "boards carry no cell a reader can label")},
-        "budgets_per_board": list(BUDGETS),
+        "budgets_per_board": list(budgets),
         "budgets_note": ("a budget is capped by each reviewer board's own known cells, and the "
                            "measured grid is recorded in the report"),
         "strategies": list(STRATEGIES),
-        "selection_default": DEFAULT_SELECT,
+        "selection_default": select,
         "masked_term_weight": MASKED_TERM_WEIGHT,
         "gate_floor": GATE_FLOOR,
     }
@@ -118,12 +134,12 @@ def select_cells(logits, budget, strategy, seed):
     raise ValueError(f"selection rule {strategy!r} is not declared")
 
 
-def declared_budgets(boards):
+def declared_budgets(boards, budgets=BUDGETS):
     """The declared per-board budgets a reviewer board can carry, capped by its own cells."""
     if not boards:
         raise ValueError("a budget grid needs at least one reviewer board")
     cells = min(len(board["logits"]) for board in boards)
-    return tuple(budget for budget in BUDGETS if budget <= cells)
+    return tuple(budget for budget in budgets if budget <= cells)
 
 
 def review_rows(boards, budget, strategy, seed):
@@ -315,19 +331,21 @@ def _load(run):
     return identity_block, model
 
 
-def review_population(seed):
-    """The simulated reviewer's boards: four declared training groups outside the corpus draw.
+def review_population(seed, boards=REVIEW_BOARDS_PER_SEED):
+    """The simulated reviewer's boards: declared training groups outside the corpus draw.
 
     The audit split's boards carry no cell a reader can label (its clients sit below the
     reader's own label floor), so the reviewer's boards are training-split groups the corpus
     term does not draw (`REVIEW_GROUP_START` and up).  They are readable, their truth is the
-    generator's own, and the deciding split is never among them.
+    generator's own, and the deciding split is never among them.  `--boards` takes the first
+    `boards` of the twelve, so a consumer's query count is the count that is read.
     """
     del seed  # the scenes are drawn per seed through the sampler, not here
-    return [{"split": "training", "reviewer": True,
-             "group_index": REVIEW_GROUP_START+group, "view": view,
-             "name": f"review-{group}-v{view}", "client": ""}
-            for group in range(REVIEW_GROUPS) for view in (0, 1, 2)]
+    population = [{"split": "training", "reviewer": True,
+                   "group_index": REVIEW_GROUP_START+group, "view": view,
+                   "name": f"review-{group}-v{view}", "client": ""}
+                  for group in range(REVIEW_GROUPS) for view in (0, 1, 2)]
+    return population[:boards]
 
 
 def read_cells(model, case, seed):
@@ -378,30 +396,97 @@ def population_boards(model, rows, split, seed):
     return boards
 
 
+def _require_grid(budgets, seeds, boards):
+    """Refuse a grid the frontier cannot be measured over, before torch is imported."""
+    if not 1 <= boards <= REVIEW_BOARDS_PER_SEED:
+        raise ValueError(f"reviewer boards per seed must be 1..{REVIEW_BOARDS_PER_SEED}, "
+                         f"got {boards}: pass --boards N")
+    for budget in budgets:
+        if not 1 <= budget <= max(BUDGETS):
+            raise ValueError(f"a reviewed-cell budget must be 1..{max(BUDGETS)}, got {budget}: "
+                             f"pass --budget N")
+    if len(set(budgets)) < 2:
+        raise ValueError(f"the frontier needs two distinct reviewed-cell budgets to measure a "
+                         f"slope, got {list(budgets)}: pass --budget twice, e.g. "
+                         f"--budget 4 --budget 8")
+    if not seeds:
+        raise ValueError("the frontier needs at least one reviewer seed: pass --seed N")
+    if len(seeds) != len(set(seeds)):
+        raise ValueError(f"reviewer seeds must be distinct, got {list(seeds)}")
+
+
+def _require_reportable(path):
+    """Refuse an unwritable report path before the trial runs, not after it."""
+    parent = path.parent if str(path.parent) else Path(".")
+    try:
+        parent.mkdir(parents=True, exist_ok=True)
+    except OSError as failure:
+        raise ValueError(f"the report directory {parent} cannot be created: {failure}")
+    if not parent.is_dir():
+        raise ValueError(f"the report directory {parent} is not a directory")
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", default=str(ROOT/"runs"/"exp044-d240-fit"))
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="a failure exits 2 with `review_frontier: error: <reason>` on stderr")
+    parser.add_argument("--run", default=str(ROOT/"runs"/"exp044-d240-fit"),
+                        help="the frozen read's checkpoint directory")
     parser.add_argument("--report", type=Path, required=True,
-                        help="write the measured frontier here")
+                        help="write the measured frontier here (parents are created)")
     parser.add_argument("--plan", action="store_true",
                         help="print the declared contract without torch")
     parser.add_argument("--select", choices=STRATEGIES, default=DEFAULT_SELECT,
-                        help="the pipeline's declared selection rule")
+                        help="the selection rule (default: %(default)s, the measured winner)")
+    parser.add_argument("--budget", type=int, action="append", metavar="CELLS",
+                        help="reviewed cells per reviewer board, repeat it "
+                             "(default: %s)" % ",".join(str(budget) for budget in BUDGETS))
+    parser.add_argument("--seed", type=int, action="append", metavar="SEED",
+                        help="a reviewer seed, repeat it (default: %s)"
+                             % ",".join(str(seed) for seed in SEEDS))
+    parser.add_argument("--boards", type=int, default=REVIEW_BOARDS_PER_SEED, metavar="N",
+                        help="reviewer boards per seed, 1-%d (default: %%(default)s)"
+                             % REVIEW_BOARDS_PER_SEED)
     arguments = parser.parse_args(argv)
-    if arguments.plan:
-        print(json.dumps(plan(), indent=2))
-        return 0
+    budgets = tuple(arguments.budget or BUDGETS)
+    seeds = tuple(arguments.seed or SEEDS)
+    try:
+        if not Path(arguments.run).is_dir():
+            raise ValueError(f"the read's checkpoint directory {arguments.run} does not exist: "
+                             f"pass --run DIR")
+        _require_grid(budgets, seeds, arguments.boards)
+        if arguments.plan:
+            print(json.dumps(plan(budgets=budgets, seeds=seeds, boards=arguments.boards,
+                                  select=arguments.select), indent=2))
+            return 0
+        _require_reportable(arguments.report)
+    except (ValueError, OSError) as failure:
+        print(f"review_frontier: error: {failure}", file=sys.stderr)
+        return 2
+    try:
+        return _run(arguments, budgets, seeds)
+    except (ValueError, OSError) as failure:
+        print(f"review_frontier: error: {failure}", file=sys.stderr)
+        return 2
+
+
+def _run(arguments, budgets, seeds):
     from probe_model import require_bounded_job
 
     require_bounded_job()
     import reader_trial_read as read
 
-    declared_seed = SEEDS[0]  # the run's own declared split seed for corpus and deciding boards
-    identity_block, model = _load(arguments.run)
+    declared_seed = seeds[0]  # the run's own declared split seed for corpus and deciding boards
+    try:
+        identity_block, model = _load(arguments.run)
+    except (OSError, KeyError, ValueError) as failure:
+        raise ValueError(f"the read's checkpoint directory {arguments.run} cannot be loaded: "
+                         f"{failure}")
     corpus = population_boards(model, read.training_population(), "training", declared_seed)
     deciding = population_boards(model, read.heldout_population(), "development", declared_seed)
-    reviewers = {seed: population_boards(model, review_population(seed), "training", seed)
-                 for seed in SEEDS}
+    reviewers = {seed: population_boards(model, review_population(seed, arguments.boards),
+                                        "training", seed)
+                 for seed in seeds}
 
     corpus_logits = [value for board in corpus for value in board["logits"]]
     corpus_labels = [value for board in corpus for value in board["labels"]]
@@ -416,11 +501,11 @@ def main(argv=None):
         raise ValueError(f"the corpus population must be {CORPUS_BOARDS} boards, read {len(corpus)}")
 
     baseline = per_cell_f1(deciding_logits, deciding_labels)
-    budgets = declared_budgets([board for seed in SEEDS for board in reviewers[seed]])
+    budgets = declared_budgets([board for seed in seeds for board in reviewers[seed]], budgets)
     if not budgets:
         raise ValueError("no declared budget fits the reviewer boards' own cells")
     rows = []
-    for seed in SEEDS:
+    for seed in seeds:
         boards = reviewers[seed]
         for strategy in STRATEGIES:
             for budget in budgets:
@@ -442,14 +527,15 @@ def main(argv=None):
                           "truth at an audit-split board: an ablation of what a limited "
                           "record can buy, never a claim about a person's review"),
         "real_captures": 0,
-        "declared": plan(),
+        "declared": plan(budgets=budgets, seeds=seeds, boards=arguments.boards,
+                          select=arguments.select),
         "read": identity_block,
         "populations": {"training_boards": len(corpus),
                         "training_cells": len(corpus_labels),
                         "deciding_boards": len(deciding),
                         "deciding_cells": len(deciding_labels),
-                        "review_boards_per_seed": len(reviewers[SEEDS[0]]),
-                        "seeds": list(SEEDS)},
+                        "review_boards_per_seed": len(reviewers[seeds[0]]),
+                        "seeds": list(seeds)},
         "baseline": {"name": "standing read at the stage lattice, 0.0 crossing",
                      "heldout_f1": round(baseline, 6), "boards": len(deciding)},
         "budgets": list(budgets),
@@ -462,8 +548,11 @@ def main(argv=None):
         "verdict": decision["verdict"],
         "status": "scored",
     }
-    arguments.report.parent.mkdir(parents=True, exist_ok=True)
-    arguments.report.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    try:
+        arguments.report.parent.mkdir(parents=True, exist_ok=True)
+        arguments.report.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    except OSError as failure:
+        raise ValueError(f"the report cannot be written to {arguments.report}: {failure}")
     print(json.dumps({"baseline_heldout_f1": report["baseline"]["heldout_f1"],
                       "winner": report["selection"]["winner"],
                       "selection_default": arguments.select,

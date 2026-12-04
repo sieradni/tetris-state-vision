@@ -238,15 +238,44 @@ The review channel's label-budget frontier has one documented command, beside
 Run it from the repository root on a clean tree, exactly as written:
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/exp127-frontier-r9-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/exp127-frontier-r9.json
+.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/exp127-frontier-r10-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/exp127-frontier-r10.json
 ```
 
-It writes `runs/exp127-frontier-r9-job.json` and `docs/exp127-frontier-r9.json`, which must reproduce the
+It writes `runs/exp127-frontier-r10-job.json` and `docs/exp127-frontier-r10.json`, which must reproduce the
 recorded frontier: a `0.757241` baseline held-out per-cell F1, a `0.016135` ceiling at `96` reviewed cells
 (`0.003865` below the `0.020` floor), and a `+0.016939` uncertainty gain over a uniform draw at `384`
 cells. The reviewer is a **simulation** - the synthetic generator's own truth at a training-split board
 outside the corpus draw, never a real capture - and the read's least-confident-cell selection is the
 pipeline's measured default.
+
+## The frontier as a tool
+
+`scripts/review_frontier.py` is a standalone tool: it takes its paths from arguments, so it runs
+from any directory, including outside the repository root, and writes the report exactly where
+told (parent directories are created).
+
+What a consumer supplies:
+
+| input | meaning | default |
+| --- | --- | --- |
+| `--run DIR` | the frozen read's checkpoint directory | the repo's EXP-044 fit |
+| `--report PATH` | where the frontier report is written | required |
+| `--budget N` | reviewed cells per reviewer board, repeat it | `1,2,4,8,16,32` |
+| `--seed N` | a reviewer seed, repeat it | the three declared seeds |
+| `--boards N` | reviewer boards per seed, `1`-`12` | `12` |
+| `--select RULE` | the selection rule (`uniform`, `uncertainty`) | `uncertainty`, the measured winner |
+| `--plan` | print the resolved contract without torch | off |
+
+The reviewer is a **simulation** - the synthetic generator's own truth at an audit-split board
+outside the corpus draw - and `real_captures` is `0` in every plan and report; no real capture
+is read or labelled.
+
+The frontier needs **two distinct** `--budget` values, the counts its slope is measured over;
+one budget is refused rather than silently flattened. Misuse fails fast with exit `2` and
+`review_frontier: error: <reason>` on stderr, never a traceback: an unknown `--select` rule, an
+unknown flag, a missing `--run` directory, a budget grid that cannot slope, or a report path
+that cannot be written. `--help` prints the real flags, states that `uncertainty` is the default
+selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
