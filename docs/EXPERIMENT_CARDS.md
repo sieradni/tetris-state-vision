@@ -10082,8 +10082,11 @@ stand; no generator block, no `GROUP_SPACE`/`BOARD_BLOCKS` change, no refit and 
 
 Status: **pre-registered before any EXP-126 fit exists**, 2026-12-04, under the owner's 2026-12-04
 amendment in [AGENTS.md](../AGENTS.md) rule 1. It changes no existing threshold, bar or claim; the read
-side stays what EXP-125 measured, and nothing here is a real-capture label. This card's job is
-`runs/exp126-job.json` and its gate suite is `runs/exp126-suite-r1-job.json`.
+side stays what EXP-125 measured, and nothing here is a real-capture label. Its names do not collide
+with the receipts already on disk: the December-2 `exp126` suites under `runs/` (`r1` `failed` at
+`68ba8e9`, `r2` `failed` at `930dc0e`, `r3` `memory_pressure` at `d3de67b`, `r4` `passed` at
+`4c3cf5c`) predate this card and are kept as history, so this card's job is `runs/exp126-job.json`
+and its gate suite is `runs/exp126-suite-r5-job.json`.
 
 - Question: the record now has one supervision channel it never had - a person's recorded occupancy at a
   refused cell (`review.json`, `training_admissible: true`). Does fitting that channel move the held-out
