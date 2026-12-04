@@ -10253,8 +10253,9 @@ hold `unknown`, and the three review rows `untyped_occupied_cells`, `queue_visib
 The rebuild into a new directory, priced against the fit's receipt, passed and wrote byte-identical weights
 (`runs/example-checkpoint-rebuild-r1-job.json`: `passed`, exit `0`, `164.868` s, `1,072,431,104` B peak,
 admitted at `1,536` MiB and `2,400` s against the fit's `1,284.6` MiB and `203.616` s requirement). The
-wheel-only proof then passed (`runs/artifact-check-r16-job.json`: `passed`, exit `0`, `74.292` s,
-`581,406,720` B peak, `git_dirty: true` at `8e7f98a`; [artifact-check-r10.json](artifact-check-r10.json)):
+wheel-only proof then passed at the clean head (`runs/artifact-check-r18-job.json`: `passed`, exit
+`0`, `106.629` s, `581,902,336` B peak, `git_dirty: false` at `da0683a`;
+[artifact-check-r11.json](artifact-check-r11.json)):
 both clean installs, the dense `read` (exit `0`, `200` settled, `28` typed), the console review and export
 (valid pair), the library, `validate`, every documented exit, the `15`-render batch with `61` exclusions,
 the base install's `8` `read-unavailable` and the missing-data `6` `checkpoint-missing`. No accuracy number

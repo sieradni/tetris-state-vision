@@ -8850,7 +8850,7 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   `queue_visibility` and `hold_status` ([example-checkpoint-r2.json](example-checkpoint-r2.json)). A rebuild
   into a new directory, priced against the fit's own receipt, wrote byte-identical weights
   (`runs/example-checkpoint-rebuild-r1-job.json`: `passed`, exit `0`, `164.868` s, `1,072,431,104` B peak).
-  The tested wheel is `2,625,172` B, `sha256 fe70432c...`, and carries exactly the manifest and the weights
+  The tested wheel is `2,625,200` B, `sha256 24e97f81...`, and carries exactly the manifest and the weights
   as package data.
 - **Review channel.** `tools/viewer/review_record.py` counted a refused target only when its abstention was
   `True` or an integer, so `hold_status` and `queue_visibility`, which are statuses, counted as zero while
@@ -8858,12 +8858,13 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   (`"1 entries for hold_status exceed the 0 slots the read refused"`). The validator now takes the read's
   `slot_refused` rule, counts a status-valued refusal as one slot, and
   `tests/test_viewer_contract.py` records a `hold_status` entry from the worklist's own row and requires it
-  accepted. The console flow's readiness failure also prints the server's own stdout/stderr instead of
-  hiding it.
+  accepted. The console flow's readiness failure also prints the server's own stdout/stderr, and a
+  clean-head rerun showed its `2` s probe racing the console's cold torch import; the probe now waits
+  `10` s a try inside a `120` s budget.
 - **Proof.** `scripts/verify_artifact.py` built the wheel, installed it into two clean environments where
   the checkout is not importable, and followed the quickstart verbatim
-  (`runs/artifact-check-r16-job.json`: `passed`, exit `0`, `74.292` s, peak `581,406,720` B of the declared
-  `2,048` MiB, `git_dirty: true` at `8e7f98a`; [artifact-check-r10.json](artifact-check-r10.json)):
+  (`runs/artifact-check-r18-job.json`: `passed`, exit `0`, `106.629` s, peak `581,902,336` B of the declared
+  `2,048` MiB, `git_dirty: false` at `da0683a`; [artifact-check-r11.json](artifact-check-r11.json)):
   `generate` (three scenes), the dense `read` at exit `0` (`200` settled, `28` typed), the console (three
   work rows, one recorded entry, the exported read matches the stored bytes, the exported pair validates),
   the library matching the CLI, `validate` at exit `0`, the exit matrix `{2,5,6,3,4,9}` with no traceback,
@@ -8877,6 +8878,6 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   and the held-out questions are unchanged, and the only measured target that admits is still column `4`'s
   per-client form (EXP-119's unresolved question, a refit and the owner's). Accuracy work is a card.
 - **Gate.** The complete suite re-issued at the committed head that carries the artifact, the validator
-  fix and every doc except this checkpoint's own text; the receipt is cited below.
+  fix, the probe repair, every doc and this checkpoint; the receipt is cited below.
 
-**Gate receipt:** `runs/suite-checkpoint-r4-job.json` - the complete suite re-issued at the committed head that carries the fitted example artifact, the `slot_refused` review rule, the artifact check's console flow, the fit and rebuild reports and this checkpoint; the receipt records the test count, the test clock, the peak and the head. `runs/suite-checkpoint-r1-job.json` never started (the launcher resolved `.venv\Scripts\python.exe` without its separator, V-030's quoting rule) and is retained; `runs/suite-checkpoint-r2-job.json` failed on four documentation gates (the pinned catalogue digest, a numeral-less EXP-128 kill line and the stale gate citation this checkpoint replaces) and is retained as the record of the repair.
+**Gate receipt (history, superseded by checkpoint twenty-two):** `runs/suite-checkpoint-r4-job.json` (`passed`, exit `0`, `3,485` tests `OK` (two skipped) in `328.360` s test clock, `332.808` s job, peak job commit `950,562,816` B under the declared `2,048` MiB, `git_dirty: false` at `da0683a`) - the complete suite at the committed head that carries the fitted example artifact, the `slot_refused` review rule, the console probe repair, the artifact check's console flow, the fit and rebuild reports and this checkpoint; `runs/suite-checkpoint-r3-job.json` passed the same suite at `3be8c0d` before the probe repair and is retained as its history. `runs/suite-checkpoint-r1-job.json` never started (the launcher resolved `.venv\Scripts\python.exe` without its separator, V-030's quoting rule) and is retained; `runs/suite-checkpoint-r2-job.json` failed on four documentation gates (the pinned catalogue digest, a numeral-less EXP-128 kill line and the stale gate citation this checkpoint replaces) and is retained as the record of the repair.

@@ -7534,10 +7534,10 @@ hold `unknown`, and the review rows `untyped_occupied_cells`, `queue_visibility`
 ([example-checkpoint-r2.json](example-checkpoint-r2.json)). A second run into a new directory
 (`runs/example-checkpoint-rebuild-r1-job.json`: `passed`, exit `0`, `164.868` s, admitted against the fit's
 own receipt) wrote byte-identical weights (`4fbe9115...`, `2,643,099` B). `scripts/verify_artifact.py`
-then followed the wheel-only quickstart from two clean installs (`runs/artifact-check-r16-job.json`:
-`passed`, exit `0`, `74.292` s, peak `581,406,720` B): the console recorded one review entry and validated
+then followed the wheel-only quickstart from two clean installs (`runs/artifact-check-r18-job.json`:
+`passed`, exit `0`, `106.629` s, peak `581,902,336` B, `git_dirty: false` at `da0683a`): the console recorded one review entry and validated
 the exported pair, the library matched the CLI, every documented exit matched, and the batch and
-base-install paths agreed ([artifact-check-r10.json](artifact-check-r10.json)).
+base-install paths agreed ([artifact-check-r11.json](artifact-check-r11.json)).
 **Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) sections 2 and 11; `README.md`;
 [DIRECTION.md](DIRECTION.md) addendum seventy-eight; the checkpoint; [EXP-128](EXPERIMENT_CARDS.md).
 **Guard:** `tests/test_artifact_contract.py` (the packaged manifest is `trained: true`, names `600` steps
@@ -7545,7 +7545,7 @@ and `36` images, the report's digest and bytes match, and the demo read is subst
 `tests/test_read_tool.py` (the wheel's artifact is read from the documented demo and must carry the board,
 lattice, a settled cell and a typed cell).
 **Named green run:** `runs/example-checkpoint-r3-job.json`, `runs/example-checkpoint-rebuild-r1-job.json`
-and `runs/artifact-check-r16-job.json`, all `passed` at exit `0`.
+and `runs/artifact-check-r18-job.json`, all `passed` at exit `0`.
 
 ## V-359 - The console offered a review slot its own validator refused
 
@@ -7562,8 +7562,13 @@ recorded from a real read - the review channel's two status-valued targets were 
 is counted and as one slot when it is status-valued, the rule `console.worklist` and `tool.review_contract`
 already use; `expectations` passes that rule, and `tests/test_viewer_contract.py` now records a
 `hold_status` entry at the worklist's own row and requires it accepted. The same pass made the console
-flow's readiness failure print the server's own stdout/stderr instead of hiding it.
+flow's readiness failure print the server's own stdout/stderr instead of hiding it, and a clean-head
+rerun showed that the probe's `2` s timeout raced the console's cold torch import: the handler sent
+`200`, the client gave up, and the reset read as a console that never started
+(`runs/artifact-check-r17-job.json`). The probe now waits up to `10` s a try inside a `120` s startup
+budget.
 **Where it is stated:** this entry; [READ_TOOL.md](READ_TOOL.md) section 11; the checkpoint.
 **Guard:** `tests/test_viewer_contract.py` and `scripts/verify_artifact.py`'s console flow.
-**Named green run:** `runs/artifact-check-r16-job.json` (`passed`, exit `0`, `74.292` s); the two failed
-attempts, `runs/artifact-check-r14-job.json` and `runs/artifact-check-r15-job.json`, are retained.
+**Named green run:** `runs/artifact-check-r18-job.json` (`passed`, exit `0`, `106.629` s, clean at
+`da0683a`); `runs/artifact-check-r14-job.json`, `runs/artifact-check-r15-job.json` and
+`runs/artifact-check-r17-job.json` failed on the console flow and are retained.

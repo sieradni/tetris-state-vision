@@ -2870,10 +2870,12 @@ the fit's own receipt, reproduced the weights byte for byte
 That fit exposed a defect in the review channel: the console listed `hold_status` and `queue_visibility` as
 refused slots, and the validator counted both as zero because their abstention is a status rather than a
 count, so the worklist's own row was refused `409` (V-359). The validator now uses the read's
-`slot_refused` rule, and `tests/test_viewer_contract.py` records a status-valued slot.
+`slot_refused` rule, and `tests/test_viewer_contract.py` records a status-valued slot. The console's
+cold start also outran its `2` s health probe on a clean head; the probe now waits `10` s a try inside
+a `120` s budget.
 
 The wheel-only proof passed from two clean installs: `generate`, the dense `read`, the console review and
 export, the library, `validate`, every documented exit, the batch and the base install
-(`runs/artifact-check-r16-job.json`: `passed`, exit `0`, `74.292` s, `581,406,720` B peak, `git_dirty: true`
-at `8e7f98a`; [artifact-check-r10.json](artifact-check-r10.json)). No capture, real image, accuracy number,
+(`runs/artifact-check-r18-job.json`: `passed`, exit `0`, `106.629` s, `581,902,336` B peak,
+`git_dirty: false` at `da0683a`; [artifact-check-r11.json](artifact-check-r11.json)). No capture, real image, accuracy number,
 threshold or verdict moves; the `166` captures remain the owner's **no**, and nothing was pushed.

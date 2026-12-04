@@ -364,17 +364,17 @@ and `tests/test_read_batch.py` (the order, the summary counts, the aggregate exi
 environments where the checkout is not on the import path, and follows the quickstart in section 2 verbatim
 from a scratch directory: nothing is copied in and no checkpoint is supplied, so the read uses the artifact
 the wheel carries (`--checkpoint example`). Receipt `runs/artifact-check-r16-job.json` (`passed`, exit
-`0`, `74.292` s, peak job commit `581,406,720` B under the declared `2,048` MiB, `git_dirty: true` at
-`8e7f98a`, the working tree this commit carries); report [artifact-check-r10.json](artifact-check-r10.json). The first two
-attempts failed and are retained: `runs/artifact-check-r14-job.json` timed out waiting for the console's
-health endpoint, and `runs/artifact-check-r15-job.json` completed the CLI read but the console's review
-write was refused `409` because the validator counted a status-valued refusal as no slot (V-359). The
-console-flow failure path now prints the child's own output, and the validator uses the read's
-`slot_refused` rule.
+`0`, `106.629` s, peak job commit `581,902,336` B under the declared `2,048` MiB, `git_dirty: false` at
+`da0683a`, the committed head); report [artifact-check-r11.json](artifact-check-r11.json). Earlier attempts are retained: `runs/artifact-check-r14-job.json` timed out at the probe, and
+`runs/artifact-check-r15-job.json` completed the CLI read but the console's review write was refused
+`409` because the validator counted a status-valued refusal as no slot (V-359). The console's first
+health call imports torch, so the `2` s probe could see a `200` and then a reset on a cold install
+(`runs/artifact-check-r17-job.json` at the clean `3be8c0d`); the probe now waits up to `10` s a try
+inside a `120` s startup budget, and the console-flow failure path prints the child's own output.
 
 | fact | value |
 |---|---|
-| wheel | `tetris_state_vision-0.4.0-py3-none-any.whl`, `2,625,172` B, `sha256 fe70432c477f5478f3d221557254f14c56644dee95533ac41d63d3556b3ccd12` |
+| wheel | `tetris_state_vision-0.4.0-py3-none-any.whl`, `2,625,200` B, `sha256 24e97f81a6d586a7c6b1c2de0b0f29a908ada26866eea9465cdf47f38894a4ee` |
 | package data | `tetris_vision/example-checkpoint/manifest.json` and `weights.pt` - the only non-module files in the wheel |
 | example artifact | `TetrisStateNet-M2`, `647,098` parameters, seed `20261202`, `trained: true`, weights `4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c`, manifest `e12881799afd7e36452f7614f4c791195ea23e0ccae2f5cc85038b01478a44a7` |
 | install | the wheel with `[train]`, and the wheel alone, under Python `3.14.7`; the import resolves to the install's `site-packages` |
