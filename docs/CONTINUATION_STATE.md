@@ -6,9 +6,11 @@
 EXP-127 ran one measured frontier under [REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md) and the card's
 `EXP-127` entry: a simulated reviewer (the synthetic generator's own truth, a training-split board outside the
 corpus draw - never a person, never a real capture) labels the least-confident cells and the head is refitted.
-The receipt is `runs/exp127-frontier-r7-job.json` (`passed`, exit `0`, `82.585` s, peak job commit
-`727,175,168` B, clean at `e623487`, report `docs/exp127-frontier-r7.json`); the first `r1..r6` launches are
-kept with their refusals. The read is EXP-044's checkpoint at the stage lattice, and the baseline held-out
+The receipt is `runs/exp127-frontier-r8-job.json` (`passed`, exit `0`, `78.161` s, peak job commit
+`735,719,424` B, clean at `2606870`, report `docs/exp127-frontier-r8.json`), byte-identical to the
+earlier `-r7` and `-r6`; `r1..r5` are kept with their refusals. The closing suite is
+`runs/exp127-review-frontier-suite-r4-job.json` (`passed`, exit `0`, `3,471` tests `OK` in `349.933` s,
+clean at `2606870`). The read is EXP-044's checkpoint at the stage lattice, and the baseline held-out
 per-cell F1 is `0.757241` on `20` deciding boards (`3,000` cells), which reproduces EXP-044's `0.756720`.
 
 - **What the record buys.** Reviewed cells per reviewer board `1`..`32` (12..384 cells): uncertainty reaches

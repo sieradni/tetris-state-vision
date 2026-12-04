@@ -1,9 +1,10 @@
 # EXP-127 - the review channel's label-efficiency frontier, measured
 
 **Status.** One measured run under [EXP-127](EXPERIMENT_CARDS.md), receipt
-`runs/exp127-frontier-r7-job.json` (`passed`, exit `0`, `82.585` s, peak job commit `727,175,168` B,
-clean at `e623487`, report `docs/exp127-frontier-r7.json`). The first six launches are history and are
-kept with their refusals (`runs/exp127-frontier-r1-job.json` ... `-r6-job.json`). **The reviewer is a
+`runs/exp127-frontier-r8-job.json` (`passed`, exit `0`, `78.161` s, peak job commit `735,719,424` B,
+clean at `2606870`, report `docs/exp127-frontier-r8.json`), byte-identical to the earlier clean
+`runs/exp127-frontier-r7-job.json` and to `-r6` (`passed`, `82.585` s). Every failed or stopped
+attempt is history and keeps its refusal (`runs/exp127-frontier-r1-job.json` ... `-r5-job.json`). **The reviewer is a
 simulation**: every reviewed cell is the synthetic generator's own truth at a training-split board
 outside the corpus draw, so this is an ablation of what a limited record can buy - never a person's
 review and never a real capture.

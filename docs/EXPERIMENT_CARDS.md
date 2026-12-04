@@ -10117,7 +10117,7 @@ stopped before it could close) and `runs/exp126-suite-r6-job.json` (a launch on 
   (ceiling `366` MiB, [SPACE_PLAN.md](../SPACE_PLAN.md)).
 - Complete state: queue, hold and `all_three` are not measured; the board figure is not substituted.
 **Learning-path:** the card's design was measured by EXP-127 rather than left unmeasured:
-`runs/exp127-frontier-r7-job.json` (`passed`, exit `0`, `82.585` s, clean at `e623487`) reports a held-out
+`runs/exp127-frontier-r8-job.json` (`passed`, exit `0`, `78.161` s, clean at `2606870`) reports a held-out
 per-cell F1 ceiling of `0.016135` at `96` simulated reviewed cells, `0.003865` below the `0.020` floor, so the
 channel is priced and the floor is **unreachable** at this declaration
 ([REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md)); the measured winner is the read's own
@@ -10129,9 +10129,13 @@ or permits a real-capture label.
 
 Status: **pre-registered before the fit and then measured**, 2026-12-04, under
 [EXP-126](EXPERIMENT_CARDS.md) and [REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md). Its receipt is
-`runs/exp127-frontier-r7-job.json` (`passed`, exit `0`, `82.585` s, peak job commit `727,175,168` B, clean
-at `e623487`, report `docs/exp127-frontier-r7.json`); `runs/exp127-frontier-r1..r6-job.json` are the refused
-attempts kept as history, and `runs/exp127-plan-r1-job.json` is the plan receipt. **Every reviewed cell is a
+`runs/exp127-frontier-r8-job.json` (`passed`, exit `0`, `78.161` s, peak job commit `735,719,424` B, clean
+at `2606870`, report `docs/exp127-frontier-r8.json`, byte-identical to the earlier `-r7` and `-r6`);
+`runs/exp127-frontier-r1..r5-job.json` are the refused attempts kept as history, and
+`runs/exp127-plan-r1-job.json` is the plan receipt. The closing suite is
+`runs/exp127-review-frontier-suite-r4-job.json` (`passed`, exit `0`, `3,471` tests `OK` in `349.933` s,
+`354.381` s job, peak `928,542,720` B, clean at `2606870`); `-r3` failed on child spawns under host
+pressure, `-r2` was stopped by the agent, and `-r1` failed on the stale gate citation. **Every reviewed cell is a
 simulation**: the synthetic generator's own truth at a training-split board outside the corpus draw, labelled as
 such everywhere.
 
@@ -10155,7 +10159,7 @@ such everywhere.
   read is below `0.020`. It was measured at `0.016135` at `96` reviewed cells (`-0.005637` minimum seed) and
   the floor is unreachable at this declaration; a smaller label count does not reach it either.
 - Cheapest instrument: `scripts/review_frontier.py` - one read pass (`92` boards) and 36 two-parameter fits,
-  `82.585` s measured.
+  `78.161` s measured.
 - Cost: `0.22` s per board at EXP-081's measured stage cost, `92` boards, plus the tiny fits.
 - Disk: one journey report (`< 40` KB) and one receipt; no snapshot, no model weights written.
 - Complete state: queue, hold and `all_three` are not measured; the board figure is not substituted.
