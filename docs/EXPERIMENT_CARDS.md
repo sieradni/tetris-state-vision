@@ -10077,3 +10077,41 @@ admitting clause is the next card and this pass names it. Nothing moves: the req
 rule, `exp111-indeterminate`, `exp112-unresolved`, `exp115-corpus-cannot-decide`, `exp116-corpus-cannot-admit`,
 `exp117-residual-local`, `exp118-residual-read`, `exp119-cannot-separate`, `exp104-carries` and `read103b-unadmitted`
 stand; no generator block, no `GROUP_SPACE`/`BOARD_BLOCKS` change, no refit and no rule chosen from this data.
+
+## EXP-126 - reviewer-recorded cell supervision: what a limited human record buys
+
+Status: **pre-registered before any EXP-126 fit exists**, 2026-12-04, under the owner's 2026-12-04
+amendment in [AGENTS.md](../AGENTS.md) rule 1. It changes no existing threshold, bar or claim; the read
+side stays what EXP-125 measured, and nothing here is a real-capture label. This card's job is
+`runs/exp126-job.json` and its gate suite is `runs/exp126-suite-r1-job.json`.
+
+- Question: the record now has one supervision channel it never had - a person's recorded occupancy at a
+  refused cell (`review.json`, `training_admissible: true`). Does fitting that channel move the held-out
+  read, and how many reviewed cells does a measurable move need?
+- Mechanism: `scripts/review_labels.py` binds an admissible record to the read whose stored bytes hash to
+  its `document_sha256` and emits one row per recorded occupancy cell. The fit keeps the synthetic corpus
+  as the corpus supervision and adds a masked term at exactly those cells; no unlabelled cell is filled,
+  no reviewed value is written into a read document, and nothing is inferred for a slot the record does not
+  name.
+- Information: the recorded cells, the read they bind to and that read's `model_id`. Not available: a
+  real-capture label, an annotation pass over a board, or a reviewed value for a cell the read settled.
+- Generalization: the paired three-seed block on the held-out client split the standing read is scored on
+  ([DIRECTION_REVIEW.md](../DIRECTION_REVIEW.md) P1); a gain on the training generator mix is not a result.
+- Population: `3` of the `19` stored reads carry a review block, and each board refuses `200` of `200`
+  cells, so one board can supply at most `200` cell labels; the reviewed boards are the fitting side and no
+  deciding board is ever a board a person reviewed.
+- Admission: at least `8` reviewed boards carrying at least `4` cells each (`32` cells), the binder emitting
+  that many rows, and a three-seed paired block. Today `1` record is stored and it is **opted out**
+  (`training_admissible: false`), so the census records `exp126-insufficient-labels` and no fit is admitted.
+- Kill: numeric - kill the arm if the paired held-out per-cell F1 gain over the standing read is below
+  `0.020` at any seed, or if the recorded-cell term alone is below `0.020`.
+- Cheapest instrument: `scripts/review_labels.py` (census and rows, no model, no fit), `~1` s.
+- Cost: the census is `~1` s; the fit, when admitted, is a `1,024`-step calibration at the measured
+  schedule of EXP-044 (`~2,255` s on this host, one thread).
+- Disk: the row set (`< 10` KB at `200` cells) and one receipt; a fit keeps at most three snapshots
+  (ceiling `366` MiB, [SPACE_PLAN.md](../SPACE_PLAN.md)).
+- Complete state: queue, hold and `all_three` are not measured; the board figure is not substituted.
+**Learning-path:** if the census never passes the floor, the design is still complete and the channel is
+unmeasured rather than weak; if the fit is admitted, its paired block decides, and a refusal names the arm
+rather than the channel. Nothing here reopens the read wall, changes a threshold or permits a real-capture
+label.

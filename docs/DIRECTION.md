@@ -2815,3 +2815,19 @@ step without touching the tool, the read or the real-capture path.
    number moves, and nothing was pushed, tagged or published. The console is a local review surface
    beside the tool; the `166` captures remain the owner's **no** and the real-capture path stays
    closed.
+
+## Reviewer-recorded supervision (2026-12-04)
+
+The owner's 2026-12-04 decision amends rule 1 of [AGENTS.md](../AGENTS.md): a person's recorded
+correction in `tools/viewer` is supervision on three conditions - its record says
+`training_admissible: true`, it binds the read's `document_sha256`, and it fits nothing but the slot it
+names. That is the program's only human supervision; the corpus stays synthetic-only, and the `166`
+captures remain the owner's **no**.
+
+The arm is [EXP-126](EXPERIMENT_CARDS.md): rows from `scripts/review_labels.py`, decided on P1's
+held-out client split by a paired three-seed block, killed below `0.020` per-cell F1 gain. Its
+information is bounded by the review: every stored read refuses `200` of `200` board cells, so one
+board can supply at most `200` reviewed cells, and the card admits no fit below `8` boards at `4`
+cells. At this state the record holds `1` stored review, opted out, so the channel reads
+`exp126-insufficient-labels` - the design is complete and its effectiveness is unmeasured until the
+review volume passes that floor.

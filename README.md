@@ -16,7 +16,11 @@ the shipped reader. The direction ranking, numeric kill criteria and the honest 
 verdict are in [docs/DIRECTION_REVIEW.md](docs/DIRECTION_REVIEW.md); the 95% real-population
 gate is unmeasurable without labels and is not claimed. **2026-12-02:** the owner answered the `166`
 captures **no**, so the real-capture path is closed rather than deferred and the release surface is the
-readable read, `tetris-vision read` ([docs/READ_TOOL.md](docs/READ_TOOL.md)). [docs/PLAN.md](docs/PLAN.md) states which step
+readable read, `tetris-vision read` ([docs/READ_TOOL.md](docs/READ_TOOL.md)). **2026-12-04:** the owner's
+decision makes a person's recorded correction in `tools/viewer` the only human supervision (rule 1),
+admissible only through a `training_admissible: true` record bound to its read and fitted only on the
+cell it names (`scripts/review_labels.py`, [EXP-126](docs/EXPERIMENT_CARDS.md)); it is decided on the
+held-out split and is unmeasured until the review volume passes its floor. [docs/PLAN.md](docs/PLAN.md) states which step
 is being worked and the measured reading that decides it. Read [docs/DIRECTION.md](docs/DIRECTION.md), then
 [docs/MODEL_DESIGN.md](docs/MODEL_DESIGN.md) and
 [docs/SYNTHETIC_CORPUS.md](docs/SYNTHETIC_CORPUS.md). The milestone history below is evidence,

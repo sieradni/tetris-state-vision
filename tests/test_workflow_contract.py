@@ -1,4 +1,4 @@
-"""The workflow rules that keep this program synthetic-only and pre-registered.
+"""The workflow rules that keep this program pre-registered and its supervision bounded.
 
 These are documentation contracts: the prose is normative, so the suite checks that the
 normative clauses and the experiment-card fields have not gone missing. They are deliberately
@@ -20,8 +20,8 @@ def read(name):
 class WorkflowContractTests(unittest.TestCase):
     def test_agents_states_the_four_binding_rules(self):
         text = " ".join(read("AGENTS.md").lower().split())
-        for phrase in ("synthetic data is the only training-data source",
-                       "human effort is limited to plausibility review",
+        for phrase in ("the synthetic corpus is the only corpus source",
+                       "a reviewer's record is the only human supervision",
                        "can be the primary path to accuracy",
                        "admission and kill criteria and its disk budget before it runs"):
             self.assertIn(phrase, text)

@@ -130,9 +130,12 @@ not the plan. The program is:
 5. **P4 Release measurement** - exact image-supported state, coverage and calibration, reported
    honestly whatever it says.
 
-There is **no human cell annotation**. Synthetic supervision is the supervision; human time is
-used only for plausibility review ("could this board occur in a real game"). Do not re-open the
-finished studies, and do not add another occupancy flag.
+There is **no board annotation pass**. The synthetic corpus is the corpus supervision; human
+time is plausibility review ("could this board occur in a real game") and, where the person
+chooses, the recorded correction of a refused slot in the review console - admissible only
+through its record (`training_admissible: true`), bound to that read's `document_sha256`, and
+fitted only on the slot it names (EXP-126, [AGENTS.md](../AGENTS.md) rule 1). Do not re-open
+the finished studies, and do not add another occupancy flag.
 
 ## Real screenshots
 

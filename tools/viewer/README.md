@@ -78,14 +78,17 @@ image and checkpoint is a cache hit keyed on the image sha256s, `model_id`,
 `document_sha256`, `model_id`, `tool_version`, `document_schema_version`,
 `read_decision`, the image sha256s, and one entry per correction: `abstention`,
 `write`, `slot`, `coordinates`, `value`, `source: "reviewer"` (plus `input` for a
-batch). It carries `training_admissible: false`, and it has no accuracy score, no
-aggregate correctness figure and no field that becomes one.
+batch). It carries `training_admissible: true` (or `false`, the person's opt-out),
+and it has no accuracy score, no aggregate correctness figure and no field that
+becomes one.
 
-**A review record is not a label.** It is one person's recording of the slots this
-uncalibrated read refused. It is not training data, not a cell annotation, not a
-benchmark answer and not an accuracy score, and no entry is ever written into the
-read document. A comparison of a second read against the record is a **review
-change**, never accuracy.
+**A review record is the label channel.** It is one person's recording of the slots
+this uncalibrated read refused, and when it says `training_admissible: true` it
+supervises those slots alone ([AGENTS.md](../AGENTS.md) rule 1): never a corpus
+label, never a benchmark answer and never an accuracy score, and no entry is ever
+written into the read document. A comparison of a second read against the record is
+a **review change**, never accuracy. `scripts/review_labels.py` binds each
+admissible record to its read and emits the supervised rows; EXP-126 is the card.
 
 Coordinates: board cells are `{row, column}` with row 0 the bottom row; queue
 slots are `{index}`; a falling piece's cells are `[column, row]` pairs, the same
@@ -100,9 +103,9 @@ order the state's own `cells` field uses.
 It exits `0` for a valid pair, `1` for a malformed or tampered record (one line
 per defect), and `2` where the installed package cannot supply the registry. It
 recomputes the read's sha256, so a tampered read, a tampered binding, a moved
-`model_id`, a record with `training_admissible: true`, an entry that names a
-counted slot, an entry for a cell the read already settled, or an unknown field is
-refused — it never repairs a record. `tests/test_viewer_contract.py` covers the
+`model_id`, a record whose `training_admissible` is not a boolean, an entry that
+names a counted slot, an entry for a cell the read already settled, or an unknown
+field is refused — it never repairs a record. `tests/test_viewer_contract.py` covers the
 same refusals.
 
 ## The ten outcomes

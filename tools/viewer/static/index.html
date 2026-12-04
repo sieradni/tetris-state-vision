@@ -11,7 +11,7 @@
   <div class="masthead-text">
     <p class="eyebrow">tetris-state-vision · local review console</p>
     <h1>Point it at an image. Get a read. Record what it could not read.</h1>
-    <p class="lede">The reader is uncalibrated on every population this project may measure, so a read is a <strong>review request</strong>, never a result. The read document is stored exactly as the tool wrote it and is never rewritten; a correction goes into a separate <code>review.json</code> beside it, and that file is not a label.</p>
+    <p class="lede">The reader is uncalibrated on every population this project may measure, so a read is a <strong>review request</strong>, never a result. The read document is stored exactly as the tool wrote it and is never rewritten; a correction goes into a separate <code>review.json</code> beside it, and a record marked <code>training_admissible</code> supervises only the slots it names.</p>
   </div>
   <div class="status" id="health">starting…</div>
 </header>
@@ -105,7 +105,7 @@
   <div id="review-body"></div>
   <div class="panel-head spaced">
     <h3>Review record</h3>
-    <p class="meta"><code>training_admissible: false</code> · a review record is not a label, not a benchmark answer and not a correctness score.</p>
+    <p class="meta"><code>training_admissible</code> · a record marked <code>true</code> supervises only the slots it names, is not a benchmark answer and is not a correctness score.</p>
   </div>
   <div id="record-summary"></div>
 </section>

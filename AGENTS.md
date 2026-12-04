@@ -113,18 +113,28 @@ that authorization already given not be sought again. Implemented as:
 - Update DIRECTION, CORE_GOALS, README and CONTINUATION_STATE together when the
   direction changes; the four entry points must agree on what the program is.
 
-## Synthetic-only data and pre-registration (2026-11-17)
+## Synthetic corpus, reviewer supervision and pre-registration (2026-12-04)
 
 Binding with [docs/DIRECTION_REVIEW.md](docs/DIRECTION_REVIEW.md). These four rules are
 checked by `tests/test_workflow_contract.py`; a change that removes one fails the suite.
+The amendment is the owner's decision of 2026-12-04: a person's recorded correction in
+`tools/viewer` is supervision, under rule 1's conditions, and [EXP-126](docs/EXPERIMENT_CARDS.md)
+is its card.
 
-1. **Synthetic data is the only training-data source.** The play simulator and the client zoo
-   are the supervision. Do not introduce a human-labelled dataset, scrape a labelled corpus, or
-   treat the 166 real captures as training labels. Real captures are for unsupervised adaptation
-   and review only.
-2. **Human effort is limited to plausibility review.** The owner may be asked "could this board
-   occur in a real game" and nothing more. No cell annotation, no per-cell correction, no
-   "just label these few boards" exception. The review record is not a benchmark.
+1. **The synthetic corpus is the only corpus source, and a reviewer's record is the only human
+   supervision.** The play simulator and the client zoo produce every corpus board and every
+   board-level label. A cell a person recorded in the review console is admissible only when
+   its record says `training_admissible: true`, binds that read's `document_sha256`, and fits
+   nothing but the slot it names: it supervises the occupancy head alone, never a corpus label,
+   never a benchmark answer and never a score. Do not scrape a labelled corpus, and never treat
+   the 166 real captures as training labels; they are for unsupervised adaptation and review
+   only.
+2. **Human effort is plausibility review and, where the person chooses, the recorded correction
+   of a refused slot.** The owner may be asked "could this board occur in a real game" at board
+   level, and may record a slot the read refused; no annotation pass over boards, no per-cell
+   transcription of a board the read already settled, no "just label these few boards" corpus
+   and no benchmark answer. A recorded correction supervises only the slot it names (rule 1)
+   and the record is never an accuracy score.
 3. **No hand-designed statistic, colour rule, threshold or anchor can be the primary path to
    accuracy.** A deterministic stage may be an instrument or a teacher, labelled as such. It may
    ship only with a measured cross-domain generalization result on the held-out client split that

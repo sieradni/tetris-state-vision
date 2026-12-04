@@ -1,4 +1,4 @@
-"""A review record is not a label: the separate file a person writes after an uncalibrated read.
+"""A review record is the label channel: the separate file a person writes after an uncalibrated read.
 
 `tetris-vision read` fills no slot: every slot it refuses is named in the document's
 `review` block, and the values a person records for those slots live here, in one file
@@ -6,10 +6,11 @@ beside the read - never inside the read document, which stays exactly as the too
 wrote it.
 
 The record binds itself to one read: the read document's sha256, its `model_id` and
-the image sha256s. `training_admissible` is `False` by rule and by validation: a
-review record is a person's recording, not training data, not a benchmark answer,
-not a cell annotation and not an accuracy score. There is no score in this file and
-no field that becomes one.
+the image sha256s. `training_admissible` is a boolean: `True` when the person's
+corrections are supervision (the console writes `True`), `False` when the person
+opted the record out. A `True` record supervises only the slot it names, through
+`scripts/review_labels.py`; it is never a corpus label, never a benchmark answer,
+not an accuracy score, and no field here becomes one.
 
 This module is stdlib only, so the schema, the validator and the command line work
 wherever Python does. The registry (`REVIEW_TARGETS` / `REVIEW_DENOMINATORS`) and the
@@ -29,11 +30,11 @@ SCHEMA = "1.0"
 KIND = "review-record"
 TOOL = "tetris-state-vision"
 STATUS = "needs-review"
-TRAINING_ADMISSIBLE = False
-RULE = ("a review record is not a label: it is one person's recording of the slots this "
-        "uncalibrated read refused. It is not training data, not a benchmark answer, not a "
-        "cell annotation and not an accuracy score, and no entry here is ever written into "
-        "the read document")
+TRAINING_ADMISSIBLE = True
+RULE = ("a review record is one person's recording of the slots this uncalibrated read "
+        "refused. When it says training_admissible it is supervision for those slots only: "
+        "never a corpus label, never a benchmark answer and never an accuracy score, and no "
+        "entry here is ever written into the read document")
 HEX = re.compile(r"^[0-9a-f]{64}$")
 VISIBILITIES = ("visible", "cropped", "hidden")
 QUEUE_VISIBILITIES = ("visible", "cropped")
@@ -248,8 +249,9 @@ def validate(record, *, views, document_sha256, model_id, tool_version,
     elif record["document_sha256"] != document_sha256:
         errors.append("document_sha256 does not match the stored read document "
                       "(a tampered or stale record)")
-    if record["training_admissible"] is not False:
-        errors.append("training_admissible must be false: a review record is not a label")
+    if not isinstance(record["training_admissible"], bool):
+        errors.append("training_admissible must be a boolean: true for supervision, false "
+                      "for a record that is not used in training")
     if record["status"] != STATUS:
         errors.append(f"status must be {STATUS!r}: a review record is never accepted")
     if not isinstance(record["rule"], str) or not record["rule"].strip():

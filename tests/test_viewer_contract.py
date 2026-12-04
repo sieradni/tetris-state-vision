@@ -141,9 +141,9 @@ class ReviewRecordTests(unittest.TestCase):
             self.assertIsInstance(error, str)
         return errors
 
-    def test_an_empty_record_is_valid_and_carries_no_label(self):
+    def test_an_empty_record_is_valid_and_is_admissible(self):
         self.assertEqual(review_record.validate(self.record, **self.expected), [])
-        self.assertIs(self.record["training_admissible"], False)
+        self.assertIs(self.record["training_admissible"], True)
         self.assertEqual(self.record["status"], "needs-review")
         self.assertNotIn("score", self.record)
         self.assertEqual(set(self.record), review_record.RECORD_KEYS)
@@ -153,7 +153,7 @@ class ReviewRecordTests(unittest.TestCase):
 
     def test_a_malformed_or_tampered_record_is_refused(self):
         mutations = {
-            "training admissible": lambda record: record.update(training_admissible=True),
+            "training admissible": lambda record: record.update(training_admissible="yes"),
             "accepted status": lambda record: record.update(status="accepted"),
             "tampered binding": lambda record: record.update(document_sha256="b" * 64),
             "moved model": lambda record: record.update(model_id="c" * 64),
@@ -188,7 +188,7 @@ class ReviewRecordTests(unittest.TestCase):
             sha256 = review_record.write(path, self.valid, **self.expected)
             self.assertEqual(sha256, review_record.file_digest(path))
             self.assertEqual(review_record.load(path), self.valid)
-            tampered = dict(self.valid, training_admissible=True)
+            tampered = dict(self.valid, training_admissible="yes")
             before = path.read_bytes()
             with self.assertRaises(review_record.ReviewRecordInvalid):
                 review_record.write(path, tampered, **self.expected)
@@ -208,7 +208,7 @@ class ReviewRecordTests(unittest.TestCase):
                     contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(review_record.main(["--read", str(read),
                                                      "--review", str(review)]), 0)
-                review.write_text(json.dumps(dict(self.valid, training_admissible=True)),
+                review.write_text(json.dumps(dict(self.valid, training_admissible="yes")),
                                   encoding="utf-8")
                 self.assertEqual(review_record.main(["--read", str(read),
                                                      "--review", str(review)]), 1)

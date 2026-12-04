@@ -296,7 +296,9 @@ goal 7).
 - No accuracy claim. The declared gates (95% exact on the readable population, per-cell F1, geometry, the
   release gate) are unmet, and a document that says `needs_review` is not a score.
 - No product frame, no coverage product, no calibration, no acceptance and no release number.
-- No training labels, no cell annotation and no human labelling: the review record is not a benchmark.
+- No corpus labels and no annotation pass over boards. A reviewer's recorded correction is
+  supervision for the slot it names, through its `training_admissible: true` record and
+  `scripts/review_labels.py` (EXP-126), and it is never a benchmark answer or a score.
 
 ## 10. Reproducing this page
 

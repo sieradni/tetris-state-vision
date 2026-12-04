@@ -1,5 +1,26 @@
 # Contributor handoff - 2026-11-21
 
+**Checkpoint 2026-12-04 (thirty) - a reviewer's record is supervision, and the channel is priced.**
+
+The owner's 2026-12-04 decision amends rule 1 of AGENTS.md: a person's recorded correction in
+`tools/viewer` is now supervision under three conditions - its record says `training_admissible: true`,
+that record binds the read's `document_sha256`, and it fits nothing but the slot it names. The corpus
+stays synthetic-only and the `166` captures remain the owner's **no**. `tools/viewer/review_record.py`
+accepts a boolean, the console writes `true`, the page states what a `true` record supervises, and
+`scripts/review_labels.py` binds a record to its read and emits one row per recorded occupancy cell
+(`tests/test_review_labels.py`); [EXP-126](EXPERIMENT_CARDS.md) is the card and [DIRECTION.md](DIRECTION.md)
+carries the seven answers.
+
+- **What the channel can be.** `3` of the `19` stored reads carry a review block, and each board
+  refuses `200` of `200` cells, so one board can supply at most `200` reviewed cells. EXP-126 admits no
+  fit below `8` boards at `4` cells (`32` cells) plus a three-seed paired block, and kills the arm below
+  `0.020` held-out per-cell F1.
+- **What the channel is today.** `scripts/review_labels.py --state-dir runs/viewer-demo` reads `1`
+  record, `0` admissible and `1` opted out, emits `0` rows and prints `exp126-insufficient-labels`, so
+  no fit is admitted and no accuracy number moves.
+- **What did not change.** The read is still the read (EXP-125's wall), no threshold, verdict, frame or
+  capture moves, the `166` captures stay the owner's **no**, and nothing was pushed or published.
+
 **Checkpoint 2026-12-03 (twenty-nine) - the console starts with one command, and a launch keeps its cap.***
 
 The console still needed `--checkpoint example` to start and offered the checkpoint as a text field, so a

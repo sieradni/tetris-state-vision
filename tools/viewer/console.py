@@ -10,7 +10,8 @@ The console consumes only what the delivered tool already writes:
   registry change changes the rows, and a disagreement is reported instead of being
   papered over.
 - A person's corrections go into `review.json`, validated by `review_record`, which
-  binds them to the read's sha256 and denies `training_admissible`.
+  binds them to the read's sha256 and marks them `training_admissible: true` under
+  rule 1 of AGENTS.md.
 
 Every launch goes through `scripts/run_bounded.py`, so a read has a kernel memory
 ceiling, a wall cap, a finite work count and a receipt. One process reads a batch
@@ -692,7 +693,7 @@ def health(state_dir, checkpoint) -> dict:
               "bind": "127.0.0.1", "checkpoint": str(checkpoint),
               "engine": ENGINE.as_posix(),
               "document_schema": DOCUMENT_SCHEMA, "state_schema": STATE_SCHEMA,
-              "training_admissible": False}
+              "training_admissible": True}
     try:
         reg = registry()
         report.update(status="ready", tool_version=reg["tool_version"],

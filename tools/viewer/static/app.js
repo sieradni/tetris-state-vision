@@ -915,13 +915,15 @@ function renderRecordSummary() {
     el('dt', { text: 'model_id' }), el('dd', {}, el('code', { text: record.model_id || '—' })),
     el('dt', { text: 'image sha256' }), el('dd', {}, el('code', { text: record.image_sha256 || 'one per image (batch)' })),
     el('dt', { text: 'tool / schema' }), el('dd', { text: `${record.tool_version} · ${record.document_schema_version} · ${record.schema}` }),
-    el('dt', { text: 'training_admissible' }), el('dd', {}, el('code', { class: 'false', text: 'false' })),
+    el('dt', { text: 'training_admissible' }), el('dd', {}, el('code', {
+      class: record.training_admissible ? 'true' : 'false',
+      text: String(record.training_admissible) })),
     el('dt', { text: 'entries' }), el('dd', { text: `${(record.entries || []).length} recorded by a person` }),
   ]));
   // A second read compared with this record is a review change. It is never an
   // accuracy score, and the page must not let one look like the other.
   summary.append(el('p', { class: 'hint',
-    text: 'A comparison with a second read is a review change, never an accuracy score; this record is not a label.' }));
+    text: 'A comparison with a second read is a review change, never an accuracy score; this record supervises only the slots it names.' }));
   if (review.status === 'invalid') {
     summary.append(el('p', { class: 'warning bad', text: 'The stored review.json is invalid on disk; it is shown above but not trusted. Discard it to start again from the read.' }));
     summary.append(el('button', {
