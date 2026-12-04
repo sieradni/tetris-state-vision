@@ -41,14 +41,14 @@ document the flag-free command and keep the optional flags named.
   capture, accuracy, threshold, verdict or frame moves; `review` stays a review request and never a label;
   nothing was pushed, tagged or published; the `166` captures remain the owner's **no**.
 
-**Gate receipt:** `runs/viewer-suite-r6-job.json` (the run this state ships with) and
-`runs/artifact-check-r9-job.json` (`passed`, exit `0`, `{build_elapsed}` s, peak job commit
-`{build_peak}` B under `2,048` MiB, `git_dirty: false` at `6babe02`). The earlier passed suite at
+**Gate receipt:** `runs/viewer-suite-r7-job.json` (the run this state ships with) and
+`runs/artifact-check-r9-job.json` (`passed`, exit `0`, `212.301` s, peak job commit
+`343,363,584` B under `2,048` MiB, `git_dirty: false` at `6babe02`). The earlier passed suite at
 `80fd2fd` was `runs/viewer-suite-r2-job.json` (`passed`, exit `0`, `3,447` tests `OK` in `527.179` s,
-`532.259` s job, peak `927,952,896` B, `git_dirty: false`), and the suite that ran before this
-checkpoint on the busy host, `runs/viewer-suite-r5-job.json`, failed one documentation check
-(`test_every_documented_gate_receipt_is_backed`, the stale citation this checkpoint replaces) and is kept as
-history. `6babe02` is the commit that prices each distinct argv token once; the delivered head differs
+`532.259` s job, peak `927,952,896` B, `git_dirty: false`), and the two suites that ran before this checkpoint on the busy host - `runs/viewer-suite-r5-job.json`
+and `runs/viewer-suite-r6-job.json` - each failed one documentation check
+(`test_every_documented_gate_receipt_is_backed`, the two stale gate citations this checkpoint
+replaces) and are kept as history. `6babe02` is the commit that prices each distinct argv token once; the delivered head differs
 from it only in this checkpoint and the run records, so `git diff --name-only 6babe02..HEAD -- src
 scripts tests tools` stays empty and the green run covers every executable file delivered.
 
@@ -138,7 +138,7 @@ the documented quickstart reads it with `--checkpoint example`
   everywhere - manifest, docs, filename `example-checkpoint-r1.json`, note. Nothing was pushed, tagged or
   published.
 
-**Gate receipt:** `runs/artifact-suite-r5-job.json` (`passed`, exit `0`, `3,438` tests `OK` in `343.208` s,
+**Gate receipt (history, superseded by checkpoint twenty-nine):** `runs/artifact-suite-r5-job.json` (`passed`, exit `0`, `3,438` tests `OK` in `343.208` s,
 peak job commit `952,909,824` B under `1,536` MiB, `git_dirty: false` at `f667ca0`). `f667ca0` is the last
 commit that can change what the suite tests: `git diff --name-only 31b2f77 f667ca0` names only
 `docs/CONTINUATION_STATE.md` and the run records, and every commit after `f667ca0` in the delivered tree
