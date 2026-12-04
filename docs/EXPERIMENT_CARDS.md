@@ -10160,6 +10160,15 @@ such everywhere.
   the floor is unreachable at this declaration; a smaller label count does not reach it either.
 - Cheapest instrument: `scripts/review_frontier.py` - one read pass (`92` boards) and 36 two-parameter fits,
   `78.161` s measured.
+- Reproduce it: one documented command, copied as written from the repository root on a clean tree:
+
+  ```powershell
+  .venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/exp127-frontier-r9-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/exp127-frontier-r9.json
+  ```
+
+  It writes `runs/exp127-frontier-r9-job.json` and `docs/exp127-frontier-r9.json`, which must reproduce
+  the numbers this card publishes; the report proves the default by running (its `selection.default` and
+  its `selection.winner` are both `uncertainty`) and labels the reviewer as a simulation.
 - Cost: `0.22` s per board at EXP-081's measured stage cost, `92` boards, plus the tiny fits.
 - Disk: one journey report (`< 40` KB) and one receipt; no snapshot, no model weights written.
 - Complete state: queue, hold and `all_three` are not measured; the board figure is not substituted.

@@ -63,8 +63,14 @@ Measured slopes: `0.00004816` F1 per reviewed cell (uncertainty) and `0.00002489
 From the repository root, one command inside a bounded job (AGENTS.md, COMPUTE.md 4):
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/<new-name>.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/<new-report>.json
+.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/exp127-frontier-r9-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/exp127-frontier-r9.json
 ```
+
+That exact line, copied as written, writes `runs/exp127-frontier-r9-job.json` and
+`docs/exp127-frontier-r9.json`; both must equal the recorded frontier - the report carries
+`simulation: true` and `reviewer: "simulated audit-split truth"`, its `selection.default` and
+`selection.winner` are both `uncertainty` (the command passes no `--select`), and its
+`baseline.heldout_f1`, `frontier` and `verdict` are the numbers above.
 
 `--plan` prints the declared contract without torch; `tests/test_review_frontier.py` pins the selection,
 the head's fit and the gate rule.

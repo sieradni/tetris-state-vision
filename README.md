@@ -231,6 +231,23 @@ these structural checks are not evidence of label correctness or model accuracy.
 The user-approved 166-image folder is retained as an [unlabeled stress set](docs/REAL_STRESS_SET.md),
 with seven local overview pages and no board answers or training admission.
 
+## Reproduce the review frontier
+
+The review channel's label-budget frontier has one documented command, beside
+[EXP-127](docs/EXPERIMENT_CARDS.md) in [docs/REVIEW_FRONTIER_RESULT.md](docs/REVIEW_FRONTIER_RESULT.md).
+Run it from the repository root on a clean tree, exactly as written:
+
+```powershell
+.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 4096 --wall-seconds 1800 --work-items 92 --threads 1 --receipt runs/exp127-frontier-r9-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/review_frontier.py --report docs/exp127-frontier-r9.json
+```
+
+It writes `runs/exp127-frontier-r9-job.json` and `docs/exp127-frontier-r9.json`, which must reproduce the
+recorded frontier: a `0.757241` baseline held-out per-cell F1, a `0.016135` ceiling at `96` reviewed cells
+(`0.003865` below the `0.020` floor), and a `+0.016939` uncertainty gain over a uniform draw at `384`
+cells. The reviewer is a **simulation** - the synthetic generator's own truth at a training-split board
+outside the corpus draw, never a real capture - and the read's least-confident-cell selection is the
+pipeline's measured default.
+
 ## Current state (2026-11-27)
 
 The measured wall is the **read-out**, and it has moved. The committed thirty statistics - the same
