@@ -2831,3 +2831,22 @@ board can supply at most `200` reviewed cells, and the card admits no fit below 
 cells. At this state the record holds `1` stored review, opted out, so the channel reads
 `exp126-insufficient-labels` - the design is complete and its effectiveness is unmeasured until the
 review volume passes that floor.
+
+
+## Addendum seventy-seven - the review channel's frontier is measured (2026-12-04)
+
+EXP-127 measured what a limited review record buys under a **simulated** reviewer (the synthetic
+generator's own truth at a training-split board outside the corpus draw; never a person, never a real
+capture) and priced the channel with numbers instead of asserting its value
+([REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md), [EXP-127](EXPERIMENT_CARDS.md)).
+
+- The held-out per-cell F1 baseline is `0.757241` (`20` deciding boards, `3,000` cells) and the measured
+  ceiling is `0.016135` at `96` reviewed cells: `0.003865` below the `0.020` floor. The peak's paired
+  three-seed block fails on one seed and the fitted line's `~525` cells are past the measured peak, so the
+  floor is **unreachable** at this declaration - stated, not invented.
+- The selection lever beats the budget: the read's own least-confident cells are ahead of a uniform draw at
+  every budget from `48` cells, by `+0.011181` at `96` cells and `+0.016939` at `384`. That rule is the
+  pipeline's default (`scripts/review_frontier.py --select uncertainty`).
+- The next object is not another review-label arm at this read: an arm needs a mechanism that moves the
+  deciding population by `0.020`, and this one's measured ceiling is a third of that. The card's kill fires;
+  the channel is priced rather than re-opened.

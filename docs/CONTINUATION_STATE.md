@@ -1,5 +1,28 @@
 # Contributor handoff - 2026-11-21
 
+
+**Checkpoint 2026-12-04 (thirty-one) - the channel is measured, and the floor is not met.**
+
+EXP-127 ran one measured frontier under [REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md) and the card's
+`EXP-127` entry: a simulated reviewer (the synthetic generator's own truth, a training-split board outside the
+corpus draw - never a person, never a real capture) labels the least-confident cells and the head is refitted.
+The receipt is `runs/exp127-frontier-r7-job.json` (`passed`, exit `0`, `82.585` s, peak job commit
+`727,175,168` B, clean at `e623487`, report `docs/exp127-frontier-r7.json`); the first `r1..r6` launches are
+kept with their refusals. The read is EXP-044's checkpoint at the stage lattice, and the baseline held-out
+per-cell F1 is `0.757241` on `20` deciding boards (`3,000` cells), which reproduces EXP-044's `0.756720`.
+
+- **What the record buys.** Reviewed cells per reviewer board `1`..`32` (12..384 cells): uncertainty reaches
+  `0.016135` at `96` cells (`-0.005637` minimum seed, `0.027569` maximum) and `0.015474` at `192`; uniform
+  reaches `0.004954` at `96` and is negative at `192`/`384`. The measured slopes are `0.00004816` and
+  `0.00002489` F1 per cell.
+- **The gate is not met.** `0.016135` is `0.003865` below the `0.020` floor, the peak's paired block fails on one
+  seed, and the fitted line's `~525` cells are past the measured peak: the floor is unreachable at this
+  declaration, and the card says so.
+- **Selection is the lever.** Uncertainty is the measured winner at every budget from `48` cells, by `+0.011181` at
+  `96` cells and `+0.016939` at `384`; it is the pipeline's declared default (`--select uncertainty`).
+- **What did not change.** The read is still the read, no threshold, verdict or capture moves, the `166`
+  captures stay the owner's **no**, and nothing was pushed or published.
+
 **Checkpoint 2026-12-04 (thirty) - a reviewer's record is supervision, and the channel is priced.**
 
 The owner's 2026-12-04 decision amends rule 1 of AGENTS.md: a person's recorded correction in

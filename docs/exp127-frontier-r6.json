@@ -1,0 +1,699 @@
+{
+  "instrument": "review-frontier",
+  "trial": "EXP-127",
+  "space": "v4b",
+  "simulation": true,
+  "reviewer": "simulated audit-split truth",
+  "reviewer_note": "every reviewed cell is drawn from the synthetic generator's own truth at an audit-split board: an ablation of what a limited record can buy, never a claim about a person's review",
+  "real_captures": 0,
+  "declared": {
+    "trial": "EXP-127",
+    "space": "v4b",
+    "simulation": true,
+    "reviewer": "simulated audit-split truth",
+    "reviewer_note": "every reviewed cell is drawn from the synthetic generator's own truth at an audit-split board: this is an ablation, not a human record",
+    "real_captures": 0,
+    "deciding": {
+      "split": "development",
+      "boards": 20,
+      "cells": "measured from the rendered boards and recorded in the report"
+    },
+    "corpus": {
+      "split": "training",
+      "boards": 36
+    },
+    "review": {
+      "split": "training",
+      "boards_per_seed": 12,
+      "group_start": 100,
+      "seeds": [
+        20261026,
+        20261027,
+        20261028
+      ],
+      "note": "training-split groups outside the corpus draw; the audit split's boards carry no cell a reader can label"
+    },
+    "budgets_per_board": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "budgets_note": "a budget is capped by each reviewer board's own known cells, and the measured grid is recorded in the report",
+    "strategies": [
+      "uniform",
+      "uncertainty"
+    ],
+    "selection_default": "uncertainty",
+    "masked_term_weight": 1.0,
+    "gate_floor": 0.02
+  },
+  "read": {
+    "run": "C:\\Users\\micha\\Code\\tetris-state-vision\\runs\\exp044-d240-fit",
+    "weights_sha256": "f2c7bbd165466c4af554857ca359c74279a2511bd0e64c6a65fdd3e13c3f9f8c",
+    "architecture": "accuracy",
+    "steps": 1024,
+    "corpus": "stream-v1",
+    "status": "complete"
+  },
+  "populations": {
+    "training_boards": 36,
+    "training_cells": 7200,
+    "deciding_boards": 20,
+    "deciding_cells": 3000,
+    "review_boards_per_seed": 12,
+    "seeds": [
+      20261026,
+      20261027,
+      20261028
+    ]
+  },
+  "baseline": {
+    "name": "standing read at the stage lattice, 0.0 crossing",
+    "heldout_f1": 0.757241,
+    "boards": 20
+  },
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "rows": [
+    {
+      "seed": 20261026,
+      "strategy": "uniform",
+      "budget_per_board": 1,
+      "reviewed_cells": 12,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.866121,
+        "offset": -2.160986
+      },
+      "heldout_f1": 0.732502,
+      "delta": -0.024739
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uniform",
+      "budget_per_board": 2,
+      "reviewed_cells": 24,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.563795,
+        "offset": -1.433334
+      },
+      "heldout_f1": 0.728502,
+      "delta": -0.028739
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uniform",
+      "budget_per_board": 4,
+      "reviewed_cells": 48,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.760215,
+        "offset": -1.468223
+      },
+      "heldout_f1": 0.762075,
+      "delta": 0.004834
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uniform",
+      "budget_per_board": 8,
+      "reviewed_cells": 96,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.854265,
+        "offset": -1.613255
+      },
+      "heldout_f1": 0.760463,
+      "delta": 0.003222
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uniform",
+      "budget_per_board": 16,
+      "reviewed_cells": 192,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.754022,
+        "offset": -1.543
+      },
+      "heldout_f1": 0.762421,
+      "delta": 0.00518
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uniform",
+      "budget_per_board": 32,
+      "reviewed_cells": 384,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.78192,
+        "offset": -1.316902
+      },
+      "heldout_f1": 0.779602,
+      "delta": 0.022361
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uncertainty",
+      "budget_per_board": 1,
+      "reviewed_cells": 12,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.695116,
+        "offset": -1.661539
+      },
+      "heldout_f1": 0.743614,
+      "delta": -0.013627
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uncertainty",
+      "budget_per_board": 2,
+      "reviewed_cells": 24,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.693907,
+        "offset": -1.305001
+      },
+      "heldout_f1": 0.761566,
+      "delta": 0.004324
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uncertainty",
+      "budget_per_board": 4,
+      "reviewed_cells": 48,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.660739,
+        "offset": -0.846582
+      },
+      "heldout_f1": 0.791496,
+      "delta": 0.034255
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uncertainty",
+      "budget_per_board": 8,
+      "reviewed_cells": 96,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.683542,
+        "offset": -1.005609
+      },
+      "heldout_f1": 0.78481,
+      "delta": 0.027569
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uncertainty",
+      "budget_per_board": 16,
+      "reviewed_cells": 192,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.72959,
+        "offset": -1.174283
+      },
+      "heldout_f1": 0.778063,
+      "delta": 0.020822
+    },
+    {
+      "seed": 20261026,
+      "strategy": "uncertainty",
+      "budget_per_board": 32,
+      "reviewed_cells": 384,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.785158,
+        "offset": -1.073383
+      },
+      "heldout_f1": 0.785773,
+      "delta": 0.028532
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uniform",
+      "budget_per_board": 1,
+      "reviewed_cells": 12,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.824724,
+        "offset": -2.063221
+      },
+      "heldout_f1": 0.732502,
+      "delta": -0.024739
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uniform",
+      "budget_per_board": 2,
+      "reviewed_cells": 24,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.911846,
+        "offset": -1.886675
+      },
+      "heldout_f1": 0.759058,
+      "delta": 0.001817
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uniform",
+      "budget_per_board": 4,
+      "reviewed_cells": 48,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.888506,
+        "offset": -1.596264
+      },
+      "heldout_f1": 0.770852,
+      "delta": 0.01361
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uniform",
+      "budget_per_board": 8,
+      "reviewed_cells": 96,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.707774,
+        "offset": -1.74183
+      },
+      "heldout_f1": 0.737345,
+      "delta": -0.019897
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uniform",
+      "budget_per_board": 16,
+      "reviewed_cells": 192,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.732117,
+        "offset": -1.870586
+      },
+      "heldout_f1": 0.728682,
+      "delta": -0.028559
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uniform",
+      "budget_per_board": 32,
+      "reviewed_cells": 384,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.738305,
+        "offset": -1.83911
+      },
+      "heldout_f1": 0.732502,
+      "delta": -0.024739
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uncertainty",
+      "budget_per_board": 1,
+      "reviewed_cells": 12,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.700718,
+        "offset": -1.648726
+      },
+      "heldout_f1": 0.751174,
+      "delta": -0.006068
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uncertainty",
+      "budget_per_board": 2,
+      "reviewed_cells": 24,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.687426,
+        "offset": -1.655575
+      },
+      "heldout_f1": 0.743614,
+      "delta": -0.013627
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uncertainty",
+      "budget_per_board": 4,
+      "reviewed_cells": 48,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.761676,
+        "offset": -2.0024
+      },
+      "heldout_f1": 0.723529,
+      "delta": -0.033712
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uncertainty",
+      "budget_per_board": 8,
+      "reviewed_cells": 96,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.746976,
+        "offset": -1.637242
+      },
+      "heldout_f1": 0.751604,
+      "delta": -0.005637
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uncertainty",
+      "budget_per_board": 16,
+      "reviewed_cells": 192,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.71143,
+        "offset": -1.453797
+      },
+      "heldout_f1": 0.761733,
+      "delta": 0.004491
+    },
+    {
+      "seed": 20261027,
+      "strategy": "uncertainty",
+      "budget_per_board": 32,
+      "reviewed_cells": 384,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.711983,
+        "offset": -1.607784
+      },
+      "heldout_f1": 0.751616,
+      "delta": -0.005625
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uniform",
+      "budget_per_board": 1,
+      "reviewed_cells": 12,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.863888,
+        "offset": -1.748244
+      },
+      "heldout_f1": 0.762849,
+      "delta": 0.005608
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uniform",
+      "budget_per_board": 2,
+      "reviewed_cells": 24,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.844249,
+        "offset": -2.102171
+      },
+      "heldout_f1": 0.732502,
+      "delta": -0.024739
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uniform",
+      "budget_per_board": 4,
+      "reviewed_cells": 48,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.842758,
+        "offset": -2.191507
+      },
+      "heldout_f1": 0.727626,
+      "delta": -0.029615
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uniform",
+      "budget_per_board": 8,
+      "reviewed_cells": 96,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.796916,
+        "offset": -1.07443
+      },
+      "heldout_f1": 0.788779,
+      "delta": 0.031537
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uniform",
+      "budget_per_board": 16,
+      "reviewed_cells": 192,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.835997,
+        "offset": -1.558183
+      },
+      "heldout_f1": 0.760889,
+      "delta": 0.003648
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uniform",
+      "budget_per_board": 32,
+      "reviewed_cells": 384,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.81751,
+        "offset": -1.813678
+      },
+      "heldout_f1": 0.75253,
+      "delta": -0.004711
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uncertainty",
+      "budget_per_board": 1,
+      "reviewed_cells": 12,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.638084,
+        "offset": -1.292027
+      },
+      "heldout_f1": 0.762849,
+      "delta": 0.005608
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uncertainty",
+      "budget_per_board": 2,
+      "reviewed_cells": 24,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.628697,
+        "offset": -1.299312
+      },
+      "heldout_f1": 0.760181,
+      "delta": 0.00294
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uncertainty",
+      "budget_per_board": 4,
+      "reviewed_cells": 48,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.656318,
+        "offset": -1.195078
+      },
+      "heldout_f1": 0.763251,
+      "delta": 0.00601
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uncertainty",
+      "budget_per_board": 8,
+      "reviewed_cells": 96,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.723724,
+        "offset": -1.08407
+      },
+      "heldout_f1": 0.783715,
+      "delta": 0.026474
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uncertainty",
+      "budget_per_board": 16,
+      "reviewed_cells": 192,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.669277,
+        "offset": -1.095286
+      },
+      "heldout_f1": 0.778351,
+      "delta": 0.021109
+    },
+    {
+      "seed": 20261028,
+      "strategy": "uncertainty",
+      "budget_per_board": 32,
+      "reviewed_cells": 384,
+      "reviewed_boards": 12,
+      "head": {
+        "slope": 0.695884,
+        "offset": -1.12706
+      },
+      "heldout_f1": 0.778063,
+      "delta": 0.020822
+    }
+  ],
+  "frontier": {
+    "uniform": {
+      "points": [
+        {
+          "budget_per_board": 1,
+          "reviewed_cells": 12,
+          "mean_delta": -0.014623333333333334,
+          "min_delta": -0.024739,
+          "max_delta": 0.005608,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 2,
+          "reviewed_cells": 24,
+          "mean_delta": -0.017220333333333334,
+          "min_delta": -0.028739,
+          "max_delta": 0.001817,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 4,
+          "reviewed_cells": 48,
+          "mean_delta": -0.0037236666666666664,
+          "min_delta": -0.029615,
+          "max_delta": 0.01361,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 8,
+          "reviewed_cells": 96,
+          "mean_delta": 0.004954,
+          "min_delta": -0.019897,
+          "max_delta": 0.031537,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 16,
+          "reviewed_cells": 192,
+          "mean_delta": -0.006577,
+          "min_delta": -0.028559,
+          "max_delta": 0.00518,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 32,
+          "reviewed_cells": 384,
+          "mean_delta": -0.0023630000000000005,
+          "min_delta": -0.024739,
+          "max_delta": 0.022361,
+          "seeds": 3
+        }
+      ],
+      "slope_per_cell": 2.4891652846876727e-05,
+      "ceiling": 0.004954,
+      "ceiling_cells": 96,
+      "ceiling_min_seed": -0.019897,
+      "paired_block_pass": false
+    },
+    "uncertainty": {
+      "points": [
+        {
+          "budget_per_board": 1,
+          "reviewed_cells": 12,
+          "mean_delta": -0.0046956666666666666,
+          "min_delta": -0.013627,
+          "max_delta": 0.005608,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 2,
+          "reviewed_cells": 24,
+          "mean_delta": -0.002121,
+          "min_delta": -0.013627,
+          "max_delta": 0.004324,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 4,
+          "reviewed_cells": 48,
+          "mean_delta": 0.0021843333333333337,
+          "min_delta": -0.033712,
+          "max_delta": 0.034255,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 8,
+          "reviewed_cells": 96,
+          "mean_delta": 0.016135333333333335,
+          "min_delta": -0.005637,
+          "max_delta": 0.027569,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 16,
+          "reviewed_cells": 192,
+          "mean_delta": 0.015474,
+          "min_delta": 0.004491,
+          "max_delta": 0.021109,
+          "seeds": 3
+        },
+        {
+          "budget_per_board": 32,
+          "reviewed_cells": 384,
+          "mean_delta": 0.014576333333333332,
+          "min_delta": -0.005625,
+          "max_delta": 0.028532,
+          "seeds": 3
+        }
+      ],
+      "slope_per_cell": 4.8163823738450605e-05,
+      "ceiling": 0.016135333333333335,
+      "ceiling_cells": 96,
+      "ceiling_min_seed": -0.005637,
+      "paired_block_pass": false
+    }
+  },
+  "selection": {
+    "default": "uncertainty",
+    "winner": "uncertainty",
+    "winner_consistent_with_default": true
+  },
+  "verdict": {
+    "floor": 0.02,
+    "reached": false,
+    "winner": "uncertainty",
+    "budget_cells": null,
+    "measured_ceiling": 0.016135333333333335,
+    "ceiling_cells": 96,
+    "paired_block_pass": false,
+    "selection_gain": {
+      "uniform": {
+        "mean_gain_over_uniform": 0.0,
+        "budget_per_board": 32
+      },
+      "uncertainty": {
+        "mean_gain_over_uniform": 0.016939,
+        "budget_per_board": 32
+      }
+    },
+    "baseline_f1": 0.757241,
+    "reason": "the measured ceiling is 0.016135 held-out per-cell F1 at 96 reviewed cells, below the 0.02 floor; the measured slope is 0.00004816 F1 per reviewed cell, so the floor needs about 525 reviewed cells on this instrument"
+  },
+  "status": "scored"
+}

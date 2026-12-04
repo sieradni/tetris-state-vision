@@ -10116,7 +10116,50 @@ stopped before it could close) and `runs/exp126-suite-r6-job.json` (a launch on 
 - Disk: the row set (`< 10` KB at `200` cells) and one receipt; a fit keeps at most three snapshots
   (ceiling `366` MiB, [SPACE_PLAN.md](../SPACE_PLAN.md)).
 - Complete state: queue, hold and `all_three` are not measured; the board figure is not substituted.
-**Learning-path:** if the census never passes the floor, the design is still complete and the channel is
-unmeasured rather than weak; if the fit is admitted, its paired block decides, and a refusal names the arm
-rather than the channel. Nothing here reopens the read wall, changes a threshold or permits a real-capture
-label.
+**Learning-path:** the card's design was measured by EXP-127 rather than left unmeasured:
+`runs/exp127-frontier-r7-job.json` (`passed`, exit `0`, `82.585` s, clean at `e623487`) reports a held-out
+per-cell F1 ceiling of `0.016135` at `96` simulated reviewed cells, `0.003865` below the `0.020` floor, so the
+channel is priced and the floor is **unreachable** at this declaration
+([REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md)); the measured winner is the read's own
+least-confident-cell selection, not a uniform draw. Nothing here reopens the read wall, changes a threshold
+or permits a real-capture label.
+
+
+## EXP-127 - the review channel's label-efficiency frontier, measured by a simulated reviewer
+
+Status: **pre-registered before the fit and then measured**, 2026-12-04, under
+[EXP-126](EXPERIMENT_CARDS.md) and [REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md). Its receipt is
+`runs/exp127-frontier-r7-job.json` (`passed`, exit `0`, `82.585` s, peak job commit `727,175,168` B, clean
+at `e623487`, report `docs/exp127-frontier-r7.json`); `runs/exp127-frontier-r1..r6-job.json` are the refused
+attempts kept as history, and `runs/exp127-plan-r1-job.json` is the plan receipt. **Every reviewed cell is a
+simulation**: the synthetic generator's own truth at a training-split board outside the corpus draw, labelled as
+such everywhere.
+
+- Question: how many reviewed cells does a limited record buy, what does a held-out per-cell F1 gain look like
+  against the label count, and which cells should a reviewer label so that the budget goes furthest?
+- Mechanism: `scripts/review_frontier.py` reads the frozen EXP-044 checkpoint at the read's stage lattice, and
+  fits a two-parameter logistic recalibration of the read's own per-cell logit (`a*logit + b`) to the corpus
+  term plus a masked reviewer term at exactly the selected cells. The corpus term and the reviewer's record each
+  carry one unit of total weight, so nothing else is fitted and no other constant is hidden.
+- Information: the read's logits, the corpus boards' truth and the reviewer's simulated cells. Not available: a
+  real-capture label, a person's review, or an annotation pass.
+- Generalization: the development split's held-out boards (`20` boards, `3,000` cells). A gain on the training
+  generator mix is not that result, and no deciding board was trained or reviewed.
+- Population: `36` training boards (`7,200` cells) for the corpus term; `12` reviewer boards per seed
+  (training groups `100..103` x three views) and three seeds; `20` held-out deciding boards. The audit
+  split's boards carry **no** readable cell (its clients sit below the reader's own label floor), which is why
+  the reviewer's boards are declared as training groups outside the corpus draw.
+- Admission: the simulated reviewer's labels are the only new information; the corpus term is the standing
+  read. A fit is admitted only with the whole declared populations and a three-seed paired block.
+- Kill: the channel stands as priced but un-admitted if the paired held-out per-cell F1 gain over the standing
+  read is below `0.020`. It was measured at `0.016135` at `96` reviewed cells (`-0.005637` minimum seed) and
+  the floor is unreachable at this declaration; a smaller label count does not reach it either.
+- Cheapest instrument: `scripts/review_frontier.py` - one read pass (`92` boards) and 36 two-parameter fits,
+  `82.585` s measured.
+- Cost: `0.22` s per board at EXP-081's measured stage cost, `92` boards, plus the tiny fits.
+- Disk: one journey report (`< 40` KB) and one receipt; no snapshot, no model weights written.
+- Complete state: queue, hold and `all_three` are not measured; the board figure is not substituted.
+**Learning-path:** the measured frontier is the number this card publishes: `0.016135` at `96` reviewed cells,
+`0.016939` selection gain over uniform at `384` cells, and the `uncertainty` selection rule as the pipeline's
+declared default (`--select uncertainty`, the measured winner). No card re-opens the read wall, admits a
+real-capture label or claims the floor met.
