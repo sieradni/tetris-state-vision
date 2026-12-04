@@ -50,9 +50,14 @@ document the flag-free command and keep the optional flags named.
 **Gate receipt:** `runs/viewer-suite-r7-job.json` (`passed`, exit `0`, `3,447` tests `OK` in
 `2,055.632` s, peak job commit `925,396,992` B under `1,536` MiB, `git_dirty: false` at
 `010c99a`) and
-`runs/artifact-check-r12-job.json` (`passed`, exit `0`, `123.147` s, peak job commit
-`338,153,472` B under `2,048` MiB, `git_dirty: false` at `085a98e`, report
-[artifact-check-r7.json](artifact-check-r7.json)). The earlier passed suite at
+`runs/artifact-check-r13-job.json` (`passed`, exit `0`, `107.551` s, peak job commit
+`339,296,256` B under `2,048` MiB, `git_dirty: false` at `f3c3cb6`, report
+[artifact-check-r8.json](artifact-check-r8.json)). That build ran at the shipped head `f3c3cb6`;
+`runs/artifact-check-r12-job.json` at `085a98e` (`passed`, exit `0`, `123.147` s, peak job commit
+`338,153,472` B, report [artifact-check-r7.json](artifact-check-r7.json)) is superseded and kept as
+history, because its head is not the head this state ships. This checkpoint's documentation commit
+moves no executable file, so the built head and the shipped head differ only in it:
+`git diff --name-only f3c3cb6..HEAD -- src scripts tests` prints nothing. The earlier passed suite at
 `80fd2fd` was `runs/viewer-suite-r2-job.json` (`passed`, exit `0`, `3,447` tests `OK` in `527.179` s,
 `532.259` s job, peak `927,952,896` B, `git_dirty: false`), and the two suites that ran before this checkpoint on the busy host - `runs/viewer-suite-r5-job.json`
 and `runs/viewer-suite-r6-job.json` - each failed one documentation check
@@ -63,16 +68,33 @@ only in documentation, the run records and the console page's own text, so
 (`tools/viewer/static/app.js`) is unchanged, and the green suite covers every executable file
 delivered.
 
-**Reproduce it.** The two green runs above, with the command that produced each: `60` contract tests
-`OK` (exit `0`) in `5.495` s at `6c4bd18` for the first line, and the artifact build `passed`
-(exit `0`, `123.147` s) at `085a98e` for the second. A re-run needs a new receipt and a new report
-path, and the launcher refuses a forward-slashed *relative* child (`V-030`), so the child below is
+**The page, served at this head.** `8773` returned the page and every endpoint the page uses for
+a session: `/` `200`, `text/html`, `6,479` bytes, with the scope wording twice (the State hint and
+the footer), `id="demo"` and `Generate a synthetic demo image`, `id="inputs"` and `id="read"`,
+`4 · Review` and `5 · Export`, and no `Click an unknown cell to record it`; `/static/app.js`
+`200` (`42,457` bytes), `/static/style.css` `200` (`13,306` bytes), `/api/health` `200` (`1,059`),
+`/api/session/dfb228f2177f31db` `200` (`70,731`), its `read.json` `200` (`28,562`) and
+`review.json` `200` (`1,265`), and `/export/read.json` `200` (`28,562`) and
+`/export/review.json` `200` (`1,265`). The server was stopped afterwards and no listener is left.
+
+**Reproduce it.** The three green checks above, with the command that produced each: `71` contract
+tests `OK` (exit `0`) in `5.047` s at `f3c3cb6`; the artifact build `passed` (exit `0`, `107.551` s,
+peak `339,296,256` B) at `f3c3cb6`, with the report path this record cites; and the page served
+`200` at `f3c3cb6` with the numbers quoted above. A re-run needs a new receipt and a new report
+path, and the launcher refuses a forward-slashed *relative* child (`V-030`), so the build's child is
 the absolute interpreter; a new child argv has no measured cost yet, which its `--unpriced` reason
-states.
+states. The console is this checkout's own server, so the page check is those three fetches; stop
+it with the pid it printed.
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 -m unittest tests.test_plan_contract tests.test_workflow_contract tests.test_viewer_contract tests.test_artifact_contract tests.test_read_tool
+.venv/Scripts/python.exe -X utf8 -m unittest tests.test_plan_contract tests.test_workflow_contract tests.test_viewer_contract tests.test_artifact_contract tests.test_read_tool tests.test_limits_policy
 .venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 2048 --wall-seconds 900 --work-items 66 --threads 1 --unpriced "<written reason>" --receipt runs/<new-name>.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/verify_artifact.py --report docs/<new-report>.json
+.venv/Scripts/python.exe tools/viewer/server.py --state-dir runs/viewer-demo --port 8773
+curl -s -o /dev/null -w "%{http_code} %{content_type}\n" http://127.0.0.1:8773/
+curl -s http://127.0.0.1:8773/ | grep -ic "coordinate-click capture through an automated preview is out of scope"
+curl -s http://127.0.0.1:8773/ | grep -c 'id="demo"\|id="inputs"\|id="read"'
+curl -s http://127.0.0.1:8773/ | grep -c "Click an unknown cell to record it"
+for p in /api/health /api/session/dfb228f2177f31db/read.json /api/session/dfb228f2177f31db/review.json /api/session/dfb228f2177f31db/export/read.json /api/session/dfb228f2177f31db/export/review.json; do printf "%s " "$p"; curl -s -o /dev/null -w "%{http_code} %{size_download}\n" "http://127.0.0.1:8773$p"; done
 ```
 
 **Checkpoint 2026-12-03 (twenty-eight) - a read is reviewed beside the tool, and a correction is not a label.**
