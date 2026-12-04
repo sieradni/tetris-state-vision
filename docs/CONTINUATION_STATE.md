@@ -24,7 +24,11 @@ document the flag-free command and keep the optional flags named.
   events; `Tab` left focus on `BODY`, `preview_scroll` timed out, and the server logged no `/api/demo` or
   `/api/read` request. Viewports `575x700`, `1280x900` and `fill` (device pixel ratio `1` and `2`), a
   fresh tab and a single tab changed nothing. `preview_evaluate`, `preview_wait` and `preview_type` all
-  reached the page, so the page itself is not the blocker: the preview's real input route is. The
+  reached the page, so the page itself is not the blocker: the preview's real input route is.
+  Re-checked on `2026-12-04` from the reconnected host at `d822a86`: `preview_click` answered
+  `{"ok": true, "at": {"x": 1019.96, "y": 398.95}}` for the demo button, the same eight `document`
+  capture listeners recorded `0` events, the path field stayed empty and the server logged no `/api/demo`
+  request, so the click is reported but not delivered: the route, not the checkout, is the blocker. The
   correction already in `runs/viewer-demo/sessions/dfb228f2177f31db/review.json` (row 0, column 3, `1`
   entry, `training_admissible: false`, `source: "reviewer"`, bound to the read's `document_sha256`) was
   written through the rendered control invoked from the page, not by a coordinate click, and that entry is
