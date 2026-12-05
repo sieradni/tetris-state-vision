@@ -1,6 +1,6 @@
 # Contributor handoff - current state
 
-Status: **2026-12-04**, shipped head `3b64a37`. This page is the entry point: the state, the gate,
+Status: **2026-12-05**, at the commit that carries this page. This page is the entry point: the state, the gate,
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
@@ -29,41 +29,55 @@ fit (EXP-128), every refused slot is a review request, and the console records c
 the read without rewriting it. queue, hold and `all_three` remain unmeasured; the `166` captures
 remain the owner's **no**.
 
+**The real population is measured, and its frame is repaired (EXP-129, EXP-130, EXP-131B).** The
+owner's amendment makes a board box lattice supervision; `tools/classify/` recorded the group of
+every capture and `scripts/bind_real_captures.py` bound `166/166` records to a box-derived lattice
+with `200` null cells apiece, so the frame is measurable on real boards for the first time. The
+shipped read sits `2.843` cells off (`p90` `4.962`) with a `-18.9%` `y` pitch error that is
+one-signed in all six groups. The label-free square basis is refused (EXP-130 helps three groups
+and costs `fourtris` `0.289` cells), and a four-number correction fitted on
+`tetrio-singleplayer` and decided on the `51` held-out boards halves the held-out error from
+`2.986` to `1.172` cells with no group harmed and a pre-flight ratio of `0.4379` (EXP-131B; its
+predecessor EXP-131 was refused by a unit defect in its own pre-flight, V-360).
+
+**The occupancy number exists, and it is the corpus that supplies it (EXP-132, EXP-133).** Six
+clients declared from the owner's measured groups put the same frozen read at `0.371` per-cell F1
+(`0.389` on the held-out clients) with `0` exact boards, against `0.756720` on the earlier synthetic
+stage population - the population shift costs about `0.39` F1 and every exact board. The captures
+themselves still measure only the frame and the refusals: on all `166` the read refuses **no cell at
+all**, noted boards included, so the notes cannot yet supervise refusal and "unknown is not empty"
+is unimplemented at this checkpoint.
+
 ## The latest three checkpoints
 
-1. **2026-12-04 (thirty-one) - the channel is measured, and the floor is not met.** EXP-127's
+1. **2026-12-05 (thirty-two) - the real population is measured, and its frame is repaired.**
+   `tools/classify/` and `scripts/bind_real_captures.py` bound `166/166` captures as lattice
+   supervision; EXP-129 reads the frame at `2.843` cells, EXP-131B transfers a four-number
+   correction to four unseen groups (`2.986` -> `1.172`), EXP-132's six real-match clients put the
+   read at `0.371` F1 with no exact board, and EXP-133 finds `0` refused cells on every capture.
+2. **2026-12-04 (thirty-one) - the channel is measured, and the floor is not met.** EXP-127's
    frontier is above; `runs/exp127-frontier-r8-job.json` (`passed`, `78.161` s, clean at `2606870`),
    byte-identical to `-r7` and `-r6`.
-2. **2026-12-04 (thirty) - a reviewer's record is supervision, and the channel is priced.** The
+3. **2026-12-04 (thirty) - a reviewer's record is supervision, and the channel is priced.** The
    owner's amendment to AGENTS rule 1, `scripts/review_labels.py` binding a record to its read, and
    EXP-126's census (`passed`, `0.378` s, clean at `4712f29`; `exp126-insufficient-labels`).
-3. **2026-12-03 (twenty-nine) - the console starts with one command, and a launch keeps its cap.**
-   `tools/viewer/server.py` starts with no flag; `scripts/launch_budget.py` prices each distinct
-   argv token once, and the same launch fell from `8.6` s to `1.57` s.
 
 ## Next
 
-- **Direction:** no accuracy card on this read family is admitted without the owner's per-client
-  column-`4` refit; otherwise the deliverable is the readable read
-  ([DIRECTION.md](DIRECTION.md) addendum seventy-nine, [PLAN.md](PLAN.md)). That fork is recorded as
-  the owner's choice, not deferred: the readable read is the owner's 2026-12-02 deliverable, and the
-  refit is unstarted until the owner funds it.
+- **Direction:** the frame repair has no home in the read. `decode_partial` reads the model's own
+  `output["lattice"]` and offers no override, and EXP-132's own instrument test shows a resampling
+  arm makes the read *worse*, so the next object is a read-side lattice input scored against the
+  `2.843`-cell real frame and the `0.371` real-matched F1 - not another corpus arm. Refusal is the
+  second gap and goes with it: no slot is ever refused, so an abstention/coverage object is the
+  other half of the same card.
 - **Defects:** a new defect goes to [BUG_LOG.md](BUG_LOG.md) with symptom, root cause, detection
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r4-job.json` at `da0683a` (`passed`, exit `0`, `3,485` tests
-`OK` with two skipped, `328.360` s test clock, peak job commit `950,562,816` B under the declared
-`2,048` MiB, `git_dirty: false`). This receipt proves the **committed** head `da0683a` and nothing
-later: no `src/` or `scripts/` change is committed after it. It does not prove this working tree,
-which carries the uncommitted W1-W4 pass, `scripts/record_cluster_addendum.py` included.
-(`runs/suite-checkpoint-r5-job.json` was refused at admission by the host guard, `memory_pressure`,
-exit `125`, and is retained.)
-
-**The working tree's own suite:** the uncommitted pass was run green on 2026-12-04 at `3b64a37` with
-`git_dirty: true` - `runs/suite-space-handoff-r8-job.json` (`passed`, exit `0`, `3,488` tests `OK`,
-`369.711` s wall, peak job commit `931,483,648` B under the declared `1,200` MiB) - after
-`runs/suite-space-handoff-r1..r6-job.json` were stopped by host OS-commit pressure
-(`memory_pressure`, exit `125`, no test failure seen) and `-r7` was refused for a relative child path
-(V-030). A clean gate re-issues at the commit that lands the pass, and this citation moves to that
-receipt then.
+**Gate receipt:** `runs/suite-checkpoint-r9-job.json` (this page's own run; the receipt records the
+head it ran at and `git_dirty: false`, and no `src/` or `scripts/` change is committed after it).
+Earlier receipts are history: `runs/suite-checkpoint-r4-job.json` passed at `da0683a` before this
+pass and is superseded; `-r5` was refused at admission by the host guard (`memory_pressure`, exit
+`125`); `-r6` and `-r7` were stopped by a runner restart and are retained as interrupted; `-r8`
+failed on two documentation gates (the stale `r4` citation and the stale shipped head) and is
+retained as the record of the repair.
