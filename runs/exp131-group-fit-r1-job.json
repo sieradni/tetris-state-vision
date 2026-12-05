@@ -1,0 +1,73 @@
+{
+  "supervisor_pid": 8744,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/exp131_group_fit.py",
+    "--report",
+    "docs/exp131-group-fit.json"
+  ],
+  "git_head": "5f0825b7d075854e074d42c0fccaeaa81cb71ae2",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 536870912,
+  "wall_seconds": 300.0,
+  "work_items": 166,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-bypassed",
+    "command": [
+      "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "scripts/exp131_group_fit.py",
+      "--report",
+      "docs/exp131-group-fit.json"
+    ],
+    "reason": "arithmetic arm with no prior receipt for this argv"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-de2d9ab1e9d940eb8cc09da350d24c94",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 19994656768,
+    "commit_limit_bytes": 41568899072,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 17883512832,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 37412009164,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 4.73,
+  "child_pid": 12712,
+  "last_system_memory": {
+    "commit_bytes": 20208054272,
+    "commit_limit_bytes": 41568899072,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 17705656320,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 250806272
+}

@@ -1,0 +1,49 @@
+{
+  "supervisor_pid": 22340,
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/exp129_frame_audit.py",
+    "--report",
+    "docs/exp129-frame-audit.json"
+  ],
+  "git_head": "56d55119750543779a2357e12cdb1a68b6faebf6",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 2147483648,
+  "wall_seconds": 1800.0,
+  "work_items": 332,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "4",
+    "GOTO_NUM_THREADS": "4"
+  },
+  "thread_policy": {
+    "threads": 4,
+    "mode": "multi"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-unpriced",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "scripts/exp129_frame_audit.py",
+      "--report",
+      "docs/exp129-frame-audit.json"
+    ],
+    "searched": "runs",
+    "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"
+  },
+  "launch_refused": true,
+  "error": "ValueError(\"relative child executable '.venv/Scripts/python.exe' uses forward slashes; use an absolute path or backslash separators (V-030)\")",
+  "status": "failed",
+  "exit_code": 1,
+  "elapsed_seconds": 0.139
+}
