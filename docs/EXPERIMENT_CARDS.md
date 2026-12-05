@@ -10299,6 +10299,18 @@ amendment (AGENTS.md, [REAL_BOX_CONVENTION.md](REAL_BOX_CONVENTION.md)). Its ins
 - Limit stated before the run: a box is an axis-aligned rectangle, so it measures `origin`, `u`
   and `v` and **cannot measure rotation**. Rotation is reported as not measured, never as zero.
 
+Result (2026-12-05): **run, admitted.** `runs/exp129-frame-audit-r3-job.json` (`passed`, exit `0`,
+`52.863` s, clean at `56d5511`, peak job commit `832,933,888` B under the declared `2,048` MiB);
+`runs/exp129-frame-audit-r1-job.json` was refused at admission (V-030, a relative child executable
+with forward slashes) and `-r2` at the launch budget (an unpriced declaration), both retained. All
+`166/166` captures carry a lattice. The median `frame_error_cells` is `2.843` (`p10` `1.680`, `p90`
+`4.962`, max `8.940`); the median signed pitch error is `-18.9%` in `y` and `-5.9%` in `x`, with
+`|dx|` `1.70` and `|dy|` `0.99` cells. Every one of the six groups is one-signed negative in `y`
+(`tetrio-singleplayer` `-18.6%`, `tetrio-tetra-league` `-18.3%`, `tetrio-quickplay` `-15.7%`,
+`fourtris` `-24.4%`, `fourwide` `-27.0%`, `blueprint` `-30.5%`) and only `2` of `166` boards are
+positive anywhere, so the kill does not fire and the single-correction line is admitted. Rotation
+is not measured. Report `docs/exp129-frame-audit.json`.
+
 ## EXP-130 - the label-free square basis: is one invariant enough to fix the frame?
 
 Status: **pre-registered before the run**, 2026-12-05; arithmetic on EXP-129's stored lattices.
@@ -10324,6 +10336,15 @@ Its instrument is `scripts/exp130_square_basis.py`.
 - Cost: under `1` s and no forward pass; declared `512` MiB, `300` s and `166` work items under
   `runs/exp130-square-basis-r1-job.json`.
 - Disk: one report under `1` MiB.
+
+Result (2026-12-05): **run, refused.** `runs/exp130-square-basis-r1-job.json` (`passed`, exit `0`,
+`2.296` s, clean at `8cc2acb`). The square basis cuts the median frame error in
+`tetrio-singleplayer` by `0.319` cells, in `tetrio-quickplay` by `0.104` and in
+`tetrio-tetra-league` by `0.018`, and it **worsens** `fourtris` by `0.289`, `blueprint` by `0.203`
+and `fourwide` by `0.098`. `3` of `6` groups improve against the `5` the card requires, and the
+worst regression `0.289` exceeds the `0.25` allowance, so the label-free invariant is refused: the
+read is not uniformly off-square, and the fourtris-family basis is already near square in a way the
+invariant breaks. Report `docs/exp130-square-basis.json`.
 
 ## EXP-131 - a per-axis scale and origin offset fitted on one client, decided on the other four
 
@@ -10351,6 +10372,15 @@ Its instrument is `scripts/exp131_group_fit.py`.
 - Cost: under `1` s; declared `512` MiB, `300` s and `166` work items under
   `runs/exp131-group-fit-r1-job.json`.
 - Disk: one report under `1` MiB.
+
+Result (2026-12-05): **run, `refused-preflight` - and the refusal is an instrument defect, not a
+result.** `runs/exp131-group-fit-r1-job.json` (`passed`, exit `0`, `4.730` s, clean at `5f0825b`).
+The fit landed on `s_x = s_y = 1.12` (the grid's own bound, so the optimum was outside it) and the
+pre-flight compared a pixel-space magnitude with a cell-space offset, reading `17.4897` against the
+`2.0` limit. The held-out numbers it refused were a median `2.986` -> `1.348` cells with all four
+held-out groups improved and none harmed. This card is not edited; V-360 records the defect and
+EXP-131B re-runs the same correction with a pre-flight that shares one unit. Report
+`docs/exp131-group-fit.json`.
 
 ## EXP-132 - six declared v4 clients that match what the owner photographed, and the accuracy cost of the frame
 
@@ -10385,6 +10415,21 @@ Its instrument is `scripts/exp132_real_client_match.py`.
   receipt under `runs/exp132-real-client-match-r1-job.json`.
 - Disk: procedural corpus (seeds and hashes only, no retained images); one report under `2` MiB.
 
+Result (2026-12-05): **run; the stage arm is the deliverable and the corrected arms are refused as
+instruments.** `runs/exp132-real-client-match-r1-job.json` (`passed`, exit `0`, `176.096` s, clean
+at `575c610`). Six clients are declared from the measured groups (`pitch 27.32 .. 43.47` px/cell,
+aspect `1.0` within `0.42%` of the `0.5021` the boxes measure), `240` boards are drawn and read.
+At the stage frame the read is at `0.371` per-cell F1 over all `240` boards (`0.389` on the `120`
+held-out-client boards), **`0` exact boards**, a median frame error of `3.518` cells and `0` refused
+cells. The identity resampling arm reproduces the stage arm exactly (`instrument_f1` `0.0`), so the
+pipeline is sound; the rectified arm nevertheless made the frame **worse** (probe: `3.44` -> `5.77`
+cells, F1 `-0.144`), because the shipped read re-registers on the warped pixels instead of
+inheriting the granted frame - `decode_partial` reads `output["lattice"]` and has no override. The
+card's frame-effect kill is therefore unevaluable here, not satisfied, and no delta is claimed. The
+occupancy number the card exists for is the stage `0.371`, against the `0.756720` the same read
+scores on the EXP-045 synthetic stage population: the population shift costs about `0.39` F1 and
+every exact board. Report `docs/exp132-real-client-match.json`.
+
 ## EXP-133 - the owner's 26 notes as a refusal benchmark: does the read see the ambiguity a person saw?
 
 Status: **pre-registered before the run**, 2026-12-05. Its instrument is
@@ -10410,6 +10455,15 @@ Status: **pre-registered before the run**, 2026-12-05. Its instrument is
 - Cost: `166` forward passes at the EXP-129 rate (about `200` s); declared `2048` MiB, `1800` s
   and `332` work items under `runs/exp133-refusal-benchmark-r1-job.json`.
 - Disk: one report under `1` MiB.
+Result (2026-12-05): **run, the kill fires.** `runs/exp133-refusal-benchmark-r1-job.json`
+(`passed`, exit `0`, `152.3` s, clean at `078ba24`). All `166` boards are read: `26` noted against
+`140` unnoted. The read refuses **no cell on any board** - `0.0` mean refused cells on both sides,
+a refused-cell rate of `0.0` on both, no `unknown` active or ghost anywhere, and `decision:
+needs_review` on `166/166` - so the refused-cell share differs by `0.0`, far inside the `0.10` the
+kill requires. The notes cannot serve as refusal supervision at this checkpoint: the read has no
+refusal behaviour to supervise, which is the "unknown is not empty" failure stated as a measurement
+rather than an opinion. Report `docs/exp133-refusal-benchmark.json`.
+
 ## EXP-131B - the same four-number correction with a pre-flight that shares one unit
 
 Status: **pre-registered before the run**, 2026-12-05, replacing EXP-131, whose pre-flight
@@ -10438,3 +10492,14 @@ carrying `preflight_arithmetic`.
 - Cost: under `1` s; declared `512` MiB, `300` s and `166` work items under
   `runs/exp131b-group-fit-r1-job.json`.
 - Disk: one report under `1` MiB.
+
+Result (2026-12-05): **run, `correction-admitted`.** `runs/exp131b-group-fit-r1-job.json`
+(`passed`, exit `0`, `4.687` s, clean at `b586949`); `runs/exp131b-group-fit-r1-job.json` is the
+closing receipt. The fit is isotropic at `s_x = s_y = 1.2136` with `o_x = +0.818`, `o_y = -0.818`
+cells, no parameter on a grid bound, and a pre-flight ratio of `0.4379` (`1.157` cells predicted
+against `2.642` measured). On the `51` held-out boards the median `frame_error_cells` falls from
+`2.986` to `1.172` (`-1.814`), which also beats EXP-130's square arm by `1.819`; the four held-out
+groups all improve (`tetrio-tetra-league` `-1.754`, `tetrio-quickplay` `-1.943`, `fourtris`
+`-1.375`, `fourwide` `-1.722`) and none is harmed, so the kill does not fire. This is the first
+frame repair in the record that was fitted on one population and transferred to four it never saw.
+Report `docs/exp131b-group-fit.json`.
