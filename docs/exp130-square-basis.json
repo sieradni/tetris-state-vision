@@ -1,0 +1,1813 @@
+{
+ "experiment": "EXP-130",
+ "question": "does forcing |u| = |v| = sqrt(|u||v|) cut the frame error without fitting?",
+ "audit": {
+  "path": "docs\\exp129-frame-audit.json",
+  "git": {
+   "head": "56d55119750543779a2357e12cdb1a68b6faebf6",
+   "dirty": false
+  },
+  "checkpoint": {
+   "checkpoint": "src\\tetris_vision\\example-checkpoint",
+   "files": 2,
+   "sha256": "7a2e4e3b9f55ef110090624dc620ba3772d7a6d49ddcb534a8cd49c393b2684b"
+  }
+ },
+ "invariant": "|u| = |v| = sqrt(|u| |v|), origin and both signs unchanged",
+ "population": {
+  "boards": 166,
+  "groups": 6
+ },
+ "groups": {
+  "tetrio-singleplayer": {
+   "boards": 113,
+   "stage": {
+    "boards": 113,
+    "median": 2.7836720894409033,
+    "p10": 1.535650307206468,
+    "p90": 4.893431878152963
+   },
+   "square": {
+    "boards": 113,
+    "median": 2.4645884110610505,
+    "p10": 1.4254991004258362,
+    "p90": 5.022306325438885
+   },
+   "median_change_cells": -0.31908367837985274,
+   "boards_improved": 64
+  },
+  "tetrio-tetra-league": {
+   "boards": 20,
+   "stage": {
+    "boards": 20,
+    "median": 3.008780188199899,
+    "p10": 2.129245129399256,
+    "p90": 4.997567127589239
+   },
+   "square": {
+    "boards": 20,
+    "median": 2.991165481747265,
+    "p10": 2.156348799933168,
+    "p90": 5.13838983557221
+   },
+   "median_change_cells": -0.017614706452634188,
+   "boards_improved": 7
+  },
+  "tetrio-quickplay": {
+   "boards": 14,
+   "stage": {
+    "boards": 14,
+    "median": 3.9692381764297417,
+    "p10": 3.3490793951114224,
+    "p90": 6.120174058857476
+   },
+   "square": {
+    "boards": 14,
+    "median": 3.864981960714114,
+    "p10": 3.2055875275856094,
+    "p90": 6.142115239987063
+   },
+   "median_change_cells": -0.10425621571562793,
+   "boards_improved": 8
+  },
+  "fourtris": {
+   "boards": 11,
+   "stage": {
+    "boards": 11,
+    "median": 2.252613314932141,
+    "p10": 2.1493517941291573,
+    "p90": 2.394474898033043
+   },
+   "square": {
+    "boards": 11,
+    "median": 2.5419081055738584,
+    "p10": 2.443177664579559,
+    "p90": 2.742089738839534
+   },
+   "median_change_cells": 0.28929479064171737,
+   "boards_improved": 0
+  },
+  "fourwide": {
+   "boards": 6,
+   "stage": {
+    "boards": 6,
+    "median": 2.775797034486561,
+    "p10": 2.6153980499507874,
+    "p90": 3.1238485455833955
+   },
+   "square": {
+    "boards": 6,
+    "median": 2.8739840204304614,
+    "p10": 2.6956972817623583,
+    "p90": 3.2777896021734394
+   },
+   "median_change_cells": 0.0981869859439004,
+   "boards_improved": 0
+  },
+  "blueprint": {
+   "boards": 2,
+   "stage": {
+    "boards": 2,
+    "median": 2.885777202980668,
+    "p10": 2.579503145927929,
+    "p90": 3.1920512600334066
+   },
+   "square": {
+    "boards": 2,
+    "median": 3.0882927743170043,
+    "p10": 2.6980054616326403,
+    "p90": 3.4785800870013683
+   },
+   "median_change_cells": 0.20251557133633646,
+   "boards_improved": 0
+  }
+ },
+ "overall": {
+  "stage": {
+   "boards": 166,
+   "median": 2.8433706808169745,
+   "p10": 1.6802352945665668,
+   "p90": 4.962007676294921
+  },
+  "square": {
+   "boards": 166,
+   "median": 2.739962854422143,
+   "p10": 1.563355694283231,
+   "p90": 5.07001721442463
+  },
+  "median_change_cells": -0.10340782639483148
+ },
+ "kill": {
+  "rule": "beats the stage error in at least 5 of the groups and worsens none by more than 0.25 cells",
+  "groups_improved": [
+   "tetrio-singleplayer",
+   "tetrio-tetra-league",
+   "tetrio-quickplay"
+  ],
+  "worst_group_change_cells": 0.28929479064171737,
+  "verdict": "square-basis-refused"
+ },
+ "boards": [
+  {
+   "sample_id": "frame-00000-42bdc4c09439",
+   "group": "tetrio-singleplayer",
+   "stage": 2.604822551655423,
+   "square": 2.4645884110610505,
+   "stage_pitch_x": 0.0672268629818884,
+   "stage_pitch_y": -0.006545150084025786,
+   "square_pitch_x": 0.02164634879729732,
+   "square_pitch_y": 0.037777606936202135
+  },
+  {
+   "sample_id": "frame-00001-6bf4fc059542",
+   "group": "tetrio-singleplayer",
+   "stage": 3.247600785771869,
+   "square": 2.506075727228814,
+   "stage_pitch_x": 0.02552820554379931,
+   "stage_pitch_y": -0.1351658967951419,
+   "square_pitch_x": -0.06358191633016752,
+   "square_pitch_y": -0.05286775061312121
+  },
+  {
+   "sample_id": "frame-00002-bd2181c2014f",
+   "group": "tetrio-quickplay",
+   "stage": 5.062693296774888,
+   "square": 5.087733947113519,
+   "stage_pitch_x": -0.1936858691919664,
+   "stage_pitch_y": -0.17184610001814038,
+   "square_pitch_x": -0.18459439368928987,
+   "square_pitch_y": -0.18107971435174375
+  },
+  {
+   "sample_id": "frame-00003-e33aa5f5be95",
+   "group": "tetrio-quickplay",
+   "stage": 5.98920321452251,
+   "square": 5.9916459687840185,
+   "stage_pitch_x": -0.18173782149504814,
+   "stage_pitch_y": -0.16999544024408542,
+   "square_pitch_x": -0.1785445502432147,
+   "square_pitch_y": -0.17322194473723107
+  },
+  {
+   "sample_id": "frame-00004-5420d4bee842",
+   "group": "tetrio-quickplay",
+   "stage": 6.176304420715318,
+   "square": 6.206602070502653,
+   "stage_pitch_x": -0.0804130336229254,
+   "stage_pitch_y": -0.028589187603552557,
+   "square_pitch_x": -0.05724599047732171,
+   "square_pitch_y": -0.05246043712949067
+  },
+  {
+   "sample_id": "frame-00005-eb0df2d680ca",
+   "group": "tetrio-tetra-league",
+   "stage": 2.1617283746768288,
+   "square": 2.1514102112792703,
+   "stage_pitch_x": -0.17702442455461886,
+   "stage_pitch_y": -0.19931248267580648,
+   "square_pitch_x": -0.1899665901281703,
+   "square_pitch_y": -0.18651963944786465
+  },
+  {
+   "sample_id": "frame-00006-ef8057aed325",
+   "group": "tetrio-tetra-league",
+   "stage": 4.053414852661679,
+   "square": 4.173449268571156,
+   "stage_pitch_x": -0.14981822839519332,
+   "stage_pitch_y": -0.21723697653536223,
+   "square_pitch_x": -0.18252600494304194,
+   "square_pitch_y": -0.18591801322128643
+  },
+  {
+   "sample_id": "frame-00007-94d362e5e16b",
+   "group": "tetrio-tetra-league",
+   "stage": 5.1183954910654474,
+   "square": 5.555556138061058,
+   "stage_pitch_x": 0.0003741655461206861,
+   "stage_pitch_y": -0.10897762657479904,
+   "square_pitch_x": -0.059245988304425734,
+   "square_pitch_y": -0.0525092083406391
+  },
+  {
+   "sample_id": "frame-00008-6cd637b0fed1",
+   "group": "tetrio-tetra-league",
+   "stage": 3.027018314124784,
+   "square": 2.991749314756975,
+   "stage_pitch_x": -0.1494290812032203,
+   "stage_pitch_y": -0.24270348606558423,
+   "square_pitch_x": -0.19982190548372158,
+   "square_pitch_y": -0.1950112155367304
+  },
+  {
+   "sample_id": "frame-00009-a8b1510b15a6",
+   "group": "tetrio-tetra-league",
+   "stage": 3.33995154807882,
+   "square": 3.2440087354366316,
+   "stage_pitch_x": -0.16714571488620222,
+   "stage_pitch_y": -0.21451174481600044,
+   "square_pitch_x": -0.19531262157316853,
+   "square_pitch_y": -0.18701687540381984
+  },
+  {
+   "sample_id": "frame-00010-6900022c8b77",
+   "group": "tetrio-tetra-league",
+   "stage": 4.8808322900101855,
+   "square": 5.110404339437241,
+   "stage_pitch_x": -0.09557361344534854,
+   "stage_pitch_y": -0.18650028858001422,
+   "square_pitch_x": -0.14957234880397896,
+   "square_pitch_y": -0.13484632886984838
+  },
+  {
+   "sample_id": "frame-00011-4523e5771357",
+   "group": "tetrio-tetra-league",
+   "stage": 3.7293437318890876,
+   "square": 3.7476917008394346,
+   "stage_pitch_x": -0.2695188391044533,
+   "stage_pitch_y": -0.18005555283789543,
+   "square_pitch_x": -0.23103462319921741,
+   "square_pitch_y": -0.22109110539575882
+  },
+  {
+   "sample_id": "frame-00012-a16c0c5c665b",
+   "group": "tetrio-tetra-league",
+   "stage": 2.751392329351462,
+   "square": 2.6944603172043173,
+   "stage_pitch_x": -0.15251889698755738,
+   "stage_pitch_y": -0.2285299329199061,
+   "square_pitch_x": -0.19551952746897405,
+   "square_pitch_y": -0.18729375576620233
+  },
+  {
+   "sample_id": "frame-00013-76fbf9328eba",
+   "group": "tetrio-tetra-league",
+   "stage": 2.5992415626903242,
+   "square": 2.6147546644828026,
+   "stage_pitch_x": -0.08792153455443297,
+   "stage_pitch_y": -0.18889988418567705,
+   "square_pitch_x": -0.14537559269019673,
+   "square_pitch_y": -0.13437184495659404
+  },
+  {
+   "sample_id": "frame-00014-3c968c419c86",
+   "group": "tetrio-tetra-league",
+   "stage": 2.1249072064267702,
+   "square": 2.135394239914088,
+   "stage_pitch_x": -0.14903914301415366,
+   "stage_pitch_y": -0.14811916497362876,
+   "square_pitch_x": -0.15147363468960806,
+   "square_pitch_y": -0.14567504904967377
+  },
+  {
+   "sample_id": "frame-00015-22e06460d592",
+   "group": "tetrio-tetra-league",
+   "stage": 2.5899228692549623,
+   "square": 2.595027665583706,
+   "stage_pitch_x": -0.14781865994792331,
+   "stage_pitch_y": -0.15100808993423653,
+   "square_pitch_x": -0.15228040904473683,
+   "square_pitch_y": -0.14653964432043498
+  },
+  {
+   "sample_id": "frame-00016-99894851fd2b",
+   "group": "tetrio-tetra-league",
+   "stage": 5.418428124367344,
+   "square": 5.3902593007869255,
+   "stage_pitch_x": -0.416770853235641,
+   "stage_pitch_y": -0.2116101919238107,
+   "square_pitch_x": -0.32467907745408775,
+   "square_pitch_y": -0.31912088056070576
+  },
+  {
+   "sample_id": "frame-00017-63500d15d910",
+   "group": "tetrio-tetra-league",
+   "stage": 2.9267299892351852,
+   "square": 2.8923908518407133,
+   "stage_pitch_x": -0.15304340102978176,
+   "stage_pitch_y": -0.1902237992658693,
+   "square_pitch_x": -0.17622172772632239,
+   "square_pitch_y": -0.16743944337372485
+  },
+  {
+   "sample_id": "frame-00018-ebdd301eae0e",
+   "group": "tetrio-tetra-league",
+   "stage": 3.5502850451371586,
+   "square": 3.620392808087168,
+   "stage_pitch_x": -0.1354004119464557,
+   "stage_pitch_y": -0.1585037183490826,
+   "square_pitch_x": -0.15081287224393702,
+   "square_pitch_y": -0.1432308443175433
+  },
+  {
+   "sample_id": "frame-00019-fa506841fe5a",
+   "group": "tetrio-tetra-league",
+   "stage": 2.102568726806972,
+   "square": 2.240165629060965,
+   "stage_pitch_x": 0.014039987522783015,
+   "stage_pitch_y": -0.14822297306774823,
+   "square_pitch_x": -0.07062603556879532,
+   "square_pitch_y": -0.07062603556879565
+  },
+  {
+   "sample_id": "frame-00020-0e6ab05d96ed",
+   "group": "tetrio-tetra-league",
+   "stage": 4.458494449840861,
+   "square": 4.538432565599297,
+   "stage_pitch_x": -0.3068144443031583,
+   "stage_pitch_y": -0.12504509837414213,
+   "square_pitch_x": -0.22746321781090217,
+   "square_pitch_y": -0.21491621670806327
+  },
+  {
+   "sample_id": "frame-00021-b9493a55d269",
+   "group": "tetrio-tetra-league",
+   "stage": 2.9905420622750145,
+   "square": 2.990581648737554,
+   "stage_pitch_x": -0.06811561299320867,
+   "stage_pitch_y": -0.0995574639715916,
+   "square_pitch_x": -0.08724882376601717,
+   "square_pitch_y": -0.08068226854131222
+  },
+  {
+   "sample_id": "frame-00022-c5da4825b3a2",
+   "group": "tetrio-tetra-league",
+   "stage": 2.129727120840643,
+   "square": 2.1568975320058232,
+   "stage_pitch_x": -0.2056401038031206,
+   "stage_pitch_y": -0.1724181267014827,
+   "square_pitch_x": -0.19361781880242313,
+   "square_pitch_y": -0.1847564761519006
+  },
+  {
+   "sample_id": "frame-00023-01394bed45ad",
+   "group": "tetrio-tetra-league",
+   "stage": 4.98414175386966,
+   "square": 4.9989742748017445,
+   "stage_pitch_x": -0.3411800273426743,
+   "stage_pitch_y": -0.24194346264657673,
+   "square_pitch_x": -0.2981873632144523,
+   "square_pitch_y": -0.2883815978302232
+  },
+  {
+   "sample_id": "frame-00024-d54deb398a67",
+   "group": "tetrio-tetra-league",
+   "stage": 2.5897114885726396,
+   "square": 2.575211578593222,
+   "stage_pitch_x": -0.1569991098850979,
+   "stage_pitch_y": -0.1403508678600145,
+   "square_pitch_x": -0.15066148107568733,
+   "square_pitch_y": -0.146765432823741
+  },
+  {
+   "sample_id": "frame-00025-c906e534d594",
+   "group": "tetrio-singleplayer",
+   "stage": 5.022166145503152,
+   "square": 5.023513647118819,
+   "stage_pitch_x": -0.26180946412338346,
+   "stage_pitch_y": -0.24279451082476167,
+   "square_pitch_x": -0.25382983289953387,
+   "square_pitch_y": -0.25089215507630347
+  },
+  {
+   "sample_id": "frame-00026-a35d683461d6",
+   "group": "tetrio-singleplayer",
+   "stage": 2.891805334988013,
+   "square": 0.05235851989822382,
+   "stage_pitch_x": 0.27281628226666177,
+   "stage_pitch_y": -0.21122032507176614,
+   "square_pitch_x": -0.0001594445165526981,
+   "square_pitch_y": 0.004131716665779717
+  },
+  {
+   "sample_id": "frame-00027-ab8ffe285ce4",
+   "group": "tetrio-singleplayer",
+   "stage": 2.993773506214152,
+   "square": 2.7115733804766373,
+   "stage_pitch_x": -0.21391944994377865,
+   "stage_pitch_y": -0.3049380815275966,
+   "square_pitch_x": -0.2755998935926449,
+   "square_pitch_y": -0.2457556944522672
+  },
+  {
+   "sample_id": "frame-00028-a1a3429cd2a8",
+   "group": "tetrio-singleplayer",
+   "stage": 4.717411307936552,
+   "square": 4.746329289802519,
+   "stage_pitch_x": -0.21200018522318886,
+   "stage_pitch_y": -0.17856494921730148,
+   "square_pitch_x": -0.19805015084228872,
+   "square_pitch_y": -0.19285393151729258
+  },
+  {
+   "sample_id": "frame-00029-bf962c97b8e4",
+   "group": "tetrio-singleplayer",
+   "stage": 5.10330530992533,
+   "square": 5.0862366865500395,
+   "stage_pitch_x": -0.17512533181528034,
+   "stage_pitch_y": -0.14625396945424374,
+   "square_pitch_x": -0.16362830300535913,
+   "square_pitch_y": -0.15798983132619726
+  },
+  {
+   "sample_id": "frame-00030-a5f7374f3ae1",
+   "group": "tetrio-singleplayer",
+   "stage": 3.513263323480058,
+   "square": 2.8283065721174494,
+   "stage_pitch_x": 0.018706998819134846,
+   "stage_pitch_y": -0.1609755527516601,
+   "square_pitch_x": -0.0744392930656258,
+   "square_pitch_y": -0.07653807017885561
+  },
+  {
+   "sample_id": "frame-00031-6d7e8612f21b",
+   "group": "tetrio-singleplayer",
+   "stage": 2.533871061115725,
+   "square": 2.402663574187249,
+   "stage_pitch_x": 0.04033934498740188,
+   "stage_pitch_y": -0.293491576490049,
+   "square_pitch_x": -0.14333706653285727,
+   "square_pitch_y": -0.1420096728503829
+  },
+  {
+   "sample_id": "frame-00032-2e39a688fe6d",
+   "group": "tetrio-singleplayer",
+   "stage": 2.3989418127451985,
+   "square": 1.8969237758053643,
+   "stage_pitch_x": -0.051974334380700205,
+   "stage_pitch_y": -0.18630631866572833,
+   "square_pitch_x": -0.1285020810085198,
+   "square_pitch_y": -0.11485446259030874
+  },
+  {
+   "sample_id": "frame-00033-88dd11e2934d",
+   "group": "tetrio-singleplayer",
+   "stage": 1.502645114561164,
+   "square": 1.5593940180608017,
+   "stage_pitch_x": -0.043762118112497195,
+   "stage_pitch_y": -0.18564826760267805,
+   "square_pitch_x": -0.12048563393875655,
+   "square_pitch_y": -0.11460914596952765
+  },
+  {
+   "sample_id": "frame-00034-804bb0813c99",
+   "group": "tetrio-singleplayer",
+   "stage": 2.0236492204041663,
+   "square": 2.03617977533736,
+   "stage_pitch_x": 0.006156900506022911,
+   "stage_pitch_y": -0.2069917535166066,
+   "square_pitch_x": -0.11145652086002,
+   "square_pitch_y": -0.10202399985004151
+  },
+  {
+   "sample_id": "frame-00035-b2c7a6f8a207",
+   "group": "tetrio-singleplayer",
+   "stage": 1.6047863264128102,
+   "square": 1.4174254455922077,
+   "stage_pitch_x": 0.008105654884965174,
+   "stage_pitch_y": -0.21615399500108468,
+   "square_pitch_x": -0.10920274105508954,
+   "square_pitch_y": -0.1129299262389587
+  },
+  {
+   "sample_id": "frame-00036-29379a17d53d",
+   "group": "tetrio-singleplayer",
+   "stage": 1.437203467406617,
+   "square": 1.3543835867145602,
+   "stage_pitch_x": -0.06146921341075695,
+   "stage_pitch_y": -0.19477868702100676,
+   "square_pitch_x": -0.12877953342161785,
+   "square_pitch_y": -0.13256744849369728
+  },
+  {
+   "sample_id": "frame-00037-2d1f9e289839",
+   "group": "tetrio-singleplayer",
+   "stage": 1.2567205861886261,
+   "square": 1.2641688833552767,
+   "stage_pitch_x": -0.08304629899137861,
+   "stage_pitch_y": -0.18790036194570037,
+   "square_pitch_x": -0.1417264775739967,
+   "square_pitch_y": -0.13237709279811427
+  },
+  {
+   "sample_id": "frame-00038-d465a1c85033",
+   "group": "tetrio-singleplayer",
+   "stage": 1.7697399715602895,
+   "square": 1.5673173705056602,
+   "stage_pitch_x": -0.06277292395593237,
+   "stage_pitch_y": -0.20867953979823461,
+   "square_pitch_x": -0.14155192159050067,
+   "square_pitch_y": -0.13606078249619658
+  },
+  {
+   "sample_id": "frame-00039-ad30d3693367",
+   "group": "tetrio-singleplayer",
+   "stage": 5.701530896356771,
+   "square": 5.228491791109149,
+   "stage_pitch_x": -0.4517199351839304,
+   "stage_pitch_y": -0.19863901765054337,
+   "square_pitch_x": -0.3371499028108772,
+   "square_pitch_y": -0.33714990281087753
+  },
+  {
+   "sample_id": "frame-00040-97442651d74b",
+   "group": "tetrio-singleplayer",
+   "stage": 1.7001288113889579,
+   "square": 1.6349637139756943,
+   "stage_pitch_x": -0.10231894955551701,
+   "stage_pitch_y": -0.12835232676753117,
+   "square_pitch_x": -0.11646057202421511,
+   "square_pitch_y": -0.11440103955807068
+  },
+  {
+   "sample_id": "frame-00041-998e39bce2e8",
+   "group": "tetrio-singleplayer",
+   "stage": 2.6701684471375002,
+   "square": 3.0329003693267196,
+   "stage_pitch_x": 0.03358534340546515,
+   "stage_pitch_y": -0.14233049433282086,
+   "square_pitch_x": -0.06398791754360966,
+   "square_pitch_y": -0.05292394493774222
+  },
+  {
+   "sample_id": "frame-00042-0d277d0fe3f3",
+   "group": "tetrio-singleplayer",
+   "stage": 1.4693184248418492,
+   "square": 1.5962874710999804,
+   "stage_pitch_x": -0.04982331317070954,
+   "stage_pitch_y": -0.1696761090842499,
+   "square_pitch_x": -0.11077817019469982,
+   "square_pitch_y": -0.11275861970428869
+  },
+  {
+   "sample_id": "frame-00043-de884a585f43",
+   "group": "tetrio-singleplayer",
+   "stage": 1.450511311433187,
+   "square": 1.5742631140454932,
+   "stage_pitch_x": -0.07759288440567413,
+   "stage_pitch_y": -0.17258053367339277,
+   "square_pitch_x": -0.12925524125722032,
+   "square_pitch_y": -0.1234887196761425
+  },
+  {
+   "sample_id": "frame-00044-ddb9738f0965",
+   "group": "tetrio-singleplayer",
+   "stage": 1.1310767679956695,
+   "square": 1.1869663504710453,
+   "stage_pitch_x": -0.07080965926050875,
+   "stage_pitch_y": -0.17766874079118666,
+   "square_pitch_x": -0.12780662724335412,
+   "square_pitch_y": -0.12393021225332412
+  },
+  {
+   "sample_id": "frame-00045-ee3c55869376",
+   "group": "tetrio-singleplayer",
+   "stage": 1.6077535657370434,
+   "square": 1.8550664588864236,
+   "stage_pitch_x": -0.028698962921882454,
+   "stage_pitch_y": -0.15818104448007997,
+   "square_pitch_x": -0.0967735340471938,
+   "square_pitch_y": -0.09473464811953503
+  },
+  {
+   "sample_id": "frame-00046-8729caa5c440",
+   "group": "tetrio-singleplayer",
+   "stage": 1.4736706199244691,
+   "square": 1.2609117211785343,
+   "stage_pitch_x": -0.10562459884819086,
+   "stage_pitch_y": -0.22159535070759928,
+   "square_pitch_x": -0.168255902476798,
+   "square_pitch_y": -0.1629805699343676
+  },
+  {
+   "sample_id": "frame-00047-cd1fe1ca8f60",
+   "group": "tetrio-singleplayer",
+   "stage": 1.3020513797246878,
+   "square": 1.3104514379276024,
+   "stage_pitch_x": -0.07519676656191054,
+   "stage_pitch_y": -0.17930890389634657,
+   "square_pitch_x": -0.13072773834424067,
+   "square_pitch_y": -0.12688140090328626
+  },
+  {
+   "sample_id": "frame-00048-f1509d868cfb",
+   "group": "tetrio-singleplayer",
+   "stage": 1.3260270597737147,
+   "square": 1.4780053466748493,
+   "stage_pitch_x": -0.07008343872708289,
+   "stage_pitch_y": -0.16796618275325392,
+   "square_pitch_x": -0.12332224885334242,
+   "square_pitch_y": -0.1174385055570566
+  },
+  {
+   "sample_id": "frame-00049-134954b3b7ff",
+   "group": "tetrio-singleplayer",
+   "stage": 1.5331345181443186,
+   "square": 1.5127561827324236,
+   "stage_pitch_x": -0.10397348457456379,
+   "stage_pitch_y": -0.21533955665233828,
+   "square_pitch_x": -0.1650339189916029,
+   "square_pitch_y": -0.1579579352542434
+  },
+  {
+   "sample_id": "frame-00050-ea2870278d04",
+   "group": "tetrio-singleplayer",
+   "stage": 2.7836720894409033,
+   "square": 2.374620021035421,
+   "stage_pitch_x": 0.13199084611595646,
+   "stage_pitch_y": -0.20372050937524344,
+   "square_pitch_x": -0.05259417429466673,
+   "square_pitch_y": -0.0485797428298137
+  },
+  {
+   "sample_id": "frame-00051-2a34d639d11c",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8751896959621717,
+   "square": 1.7634742491718218,
+   "stage_pitch_x": -0.029895648902871885,
+   "stage_pitch_y": -0.133381659472807,
+   "square_pitch_x": -0.08418968564493068,
+   "square_pitch_y": -0.08200398083740046
+  },
+  {
+   "sample_id": "frame-00052-0e242b795574",
+   "group": "tetrio-singleplayer",
+   "stage": 2.4423802567979833,
+   "square": 1.971801572729726,
+   "stage_pitch_x": 0.1728263485202004,
+   "stage_pitch_y": -0.030272274986763992,
+   "square_pitch_x": 0.06507792387859257,
+   "square_pitch_y": 0.06783006321678031
+  },
+  {
+   "sample_id": "frame-00053-e97122d51d3e",
+   "group": "tetrio-singleplayer",
+   "stage": 2.2252802966465874,
+   "square": 1.806130226070581,
+   "stage_pitch_x": 0.04715138654954987,
+   "stage_pitch_y": -0.20534351694921116,
+   "square_pitch_x": -0.08779079260444722,
+   "square_pitch_y": -0.08779079260444733
+  },
+  {
+   "sample_id": "frame-00054-63959f2f5aaa",
+   "group": "tetrio-singleplayer",
+   "stage": 1.919782827049319,
+   "square": 1.741685959693592,
+   "stage_pitch_x": -0.028286249282436837,
+   "stage_pitch_y": -0.18088722128056145,
+   "square_pitch_x": -0.10980217269417092,
+   "square_pitch_y": -0.10588059636242719
+  },
+  {
+   "sample_id": "frame-00055-73740fce237f",
+   "group": "tetrio-singleplayer",
+   "stage": 2.6852291643325796,
+   "square": 2.361267055028347,
+   "stage_pitch_x": 0.043390327181874966,
+   "stage_pitch_y": -0.2170245582459036,
+   "square_pitch_x": -0.09522585955990481,
+   "square_pitch_y": -0.09706857675021063
+  },
+  {
+   "sample_id": "frame-00056-301e382f9874",
+   "group": "tetrio-singleplayer",
+   "stage": 3.019359824155781,
+   "square": 3.019791359644268,
+   "stage_pitch_x": -0.14165090219923748,
+   "stage_pitch_y": -0.16394206133702605,
+   "square_pitch_x": -0.154771318702284,
+   "square_pitch_y": -0.15096400153066114
+  },
+  {
+   "sample_id": "frame-00057-b7e390b0e6eb",
+   "group": "tetrio-singleplayer",
+   "stage": 3.7411286569898814,
+   "square": 3.7273790116620593,
+   "stage_pitch_x": -0.19328717330369616,
+   "stage_pitch_y": -0.1597317194126332,
+   "square_pitch_x": -0.17759977494322665,
+   "square_pitch_y": -0.1757599534106612
+  },
+  {
+   "sample_id": "frame-00058-0afdf546d777",
+   "group": "tetrio-singleplayer",
+   "stage": 2.1601190233829572,
+   "square": 2.1752078639566554,
+   "stage_pitch_x": -0.10225054690881197,
+   "stage_pitch_y": -0.20541067220114217,
+   "square_pitch_x": -0.15362418696691493,
+   "square_pitch_y": -0.15718038786201172
+  },
+  {
+   "sample_id": "frame-00059-619e5155f3c4",
+   "group": "tetrio-singleplayer",
+   "stage": 4.972264063555592,
+   "square": 5.1513007137404285,
+   "stage_pitch_x": -0.06873513117963803,
+   "stage_pitch_y": -0.22163928089541407,
+   "square_pitch_x": -0.14684102129639953,
+   "square_pitch_y": -0.15038110004620664
+  },
+  {
+   "sample_id": "frame-00060-0ad7a3179adb",
+   "group": "tetrio-singleplayer",
+   "stage": 3.367674560756801,
+   "square": 3.3557389016501076,
+   "stage_pitch_x": -0.13661856151625063,
+   "stage_pitch_y": -0.15739622752191418,
+   "square_pitch_x": -0.14802739649945218,
+   "square_pitch_y": -0.1461128513230464
+  },
+  {
+   "sample_id": "frame-00061-0c9de3d0b8d7",
+   "group": "tetrio-singleplayer",
+   "stage": 3.850209544089473,
+   "square": 3.8265827042769867,
+   "stage_pitch_x": -0.06540513003490478,
+   "stage_pitch_y": -0.1452904405753056,
+   "square_pitch_x": -0.10925086182899946,
+   "square_pitch_y": -0.10321870062242355
+  },
+  {
+   "sample_id": "frame-00062-5236f8c9893f",
+   "group": "tetrio-singleplayer",
+   "stage": 4.070332450237824,
+   "square": 4.07821576143506,
+   "stage_pitch_x": -0.12259624076116404,
+   "stage_pitch_y": -0.13783014402474292,
+   "square_pitch_x": -0.13024654485590215,
+   "square_pitch_y": -0.13024654485590192
+  },
+  {
+   "sample_id": "frame-00063-6f1fc539bbaa",
+   "group": "tetrio-singleplayer",
+   "stage": 2.323857913472379,
+   "square": 1.9015573804551191,
+   "stage_pitch_x": 0.08857569886318206,
+   "stage_pitch_y": -0.16471801701513578,
+   "square_pitch_x": -0.048519926279597,
+   "square_pitch_y": -0.04436499145985717
+  },
+  {
+   "sample_id": "frame-00064-a0ef65ec824f",
+   "group": "tetrio-singleplayer",
+   "stage": 6.200744094383144,
+   "square": 6.668855365218226,
+   "stage_pitch_x": 0.10776213827243097,
+   "stage_pitch_y": -0.1431167122759347,
+   "square_pitch_x": -0.02455459857941622,
+   "square_pitch_y": -0.026882630563713317
+  },
+  {
+   "sample_id": "frame-00065-e4aa61d44deb",
+   "group": "tetrio-singleplayer",
+   "stage": 2.236041349905216,
+   "square": 2.1904275930824695,
+   "stage_pitch_x": -0.048163932767906426,
+   "stage_pitch_y": -0.13275394109298844,
+   "square_pitch_x": -0.09247122078919345,
+   "square_pitch_y": -0.09041333240096006
+  },
+  {
+   "sample_id": "frame-00066-b108a92cb13a",
+   "group": "tetrio-singleplayer",
+   "stage": 1.3364189555490986,
+   "square": 1.140495859711673,
+   "stage_pitch_x": -0.03176114129458085,
+   "stage_pitch_y": -0.17472595002817903,
+   "square_pitch_x": -0.10512598850614863,
+   "square_pitch_y": -0.1070671468824913
+  },
+  {
+   "sample_id": "frame-00067-a6b11f4a153e",
+   "group": "tetrio-singleplayer",
+   "stage": 3.6335534437051265,
+   "square": 3.794874407364135,
+   "stage_pitch_x": 0.11387734221456958,
+   "stage_pitch_y": -0.1915763733064607,
+   "square_pitch_x": -0.056079465055742794,
+   "square_pitch_y": -0.04601634634631557
+  },
+  {
+   "sample_id": "frame-00068-b321d6f07b15",
+   "group": "tetrio-singleplayer",
+   "stage": 4.026080960550535,
+   "square": 4.166714694698359,
+   "stage_pitch_x": -0.04160585077653023,
+   "stage_pitch_y": -0.14694760271066054,
+   "square_pitch_x": -0.09783005857522842,
+   "square_pitch_y": -0.09378445345673159
+  },
+  {
+   "sample_id": "frame-00069-da5eef800ee5",
+   "group": "tetrio-singleplayer",
+   "stage": 4.472092635076163,
+   "square": 4.718373718989524,
+   "stage_pitch_x": -0.025275102044246434,
+   "stage_pitch_y": -0.17096848847521706,
+   "square_pitch_x": -0.10409701666509041,
+   "square_pitch_y": -0.09802995357252908
+  },
+  {
+   "sample_id": "frame-00070-46258d086500",
+   "group": "tetrio-singleplayer",
+   "stage": 3.3043344136193182,
+   "square": 3.323627484633715,
+   "stage_pitch_x": -0.05380789159536026,
+   "stage_pitch_y": -0.16613634032917213,
+   "square_pitch_x": -0.11272047155189835,
+   "square_pitch_y": -0.11077040665421034
+  },
+  {
+   "sample_id": "frame-00071-61e62fc55208",
+   "group": "tetrio-singleplayer",
+   "stage": 1.867826025560623,
+   "square": 1.2236327838762282,
+   "stage_pitch_x": 0.03942578408255559,
+   "stage_pitch_y": -0.20650088371040787,
+   "square_pitch_x": -0.09277063090636972,
+   "square_pitch_y": -0.09087660825825528
+  },
+  {
+   "sample_id": "frame-00072-904871368845",
+   "group": "tetrio-singleplayer",
+   "stage": 2.804239324293421,
+   "square": 1.9247103952863758,
+   "stage_pitch_x": -0.02003299576260309,
+   "stage_pitch_y": -0.2721564595292255,
+   "square_pitch_x": -0.1572052101286011,
+   "square_pitch_y": -0.15369356517080335
+  },
+  {
+   "sample_id": "frame-00073-1ac5bd53271e",
+   "group": "tetrio-singleplayer",
+   "stage": 2.3629154466517046,
+   "square": 2.050338921644181,
+   "stage_pitch_x": 0.060231460539321935,
+   "stage_pitch_y": -0.21022341773335362,
+   "square_pitch_x": -0.08588758430591381,
+   "square_pitch_y": -0.08397920765519507
+  },
+  {
+   "sample_id": "frame-00074-4e765d328ad9",
+   "group": "tetrio-singleplayer",
+   "stage": 3.705916044882935,
+   "square": 3.806427747947011,
+   "stage_pitch_x": -0.10098841149397886,
+   "stage_pitch_y": -0.23076956754042255,
+   "square_pitch_x": -0.17009200070612673,
+   "square_pitch_y": -0.16671839095289986
+  },
+  {
+   "sample_id": "frame-00075-d895c400272f",
+   "group": "tetrio-singleplayer",
+   "stage": 4.139662674222123,
+   "square": 4.317417224063039,
+   "stage_pitch_x": -0.06035502288361194,
+   "stage_pitch_y": -0.1877865089044446,
+   "square_pitch_x": -0.13101106147497454,
+   "square_pitch_y": -0.12174678707705322
+  },
+  {
+   "sample_id": "frame-00076-60fffbe41ebc",
+   "group": "tetrio-singleplayer",
+   "stage": 2.470924482196709,
+   "square": 1.7859708249811483,
+   "stage_pitch_x": 0.04938271509882264,
+   "stage_pitch_y": -0.28633565139731787,
+   "square_pitch_x": -0.1362464108635819,
+   "square_pitch_y": -0.13296217668435584
+  },
+  {
+   "sample_id": "frame-00077-fda6284cb2de",
+   "group": "tetrio-singleplayer",
+   "stage": 1.3734961408505582,
+   "square": 1.45779371976035,
+   "stage_pitch_x": -0.03073364312837157,
+   "stage_pitch_y": -0.1578400566945496,
+   "square_pitch_x": -0.09956308068495368,
+   "square_pitch_y": -0.0934653137369964
+  },
+  {
+   "sample_id": "frame-00078-70023b6ec186",
+   "group": "tetrio-singleplayer",
+   "stage": 3.4291748212633317,
+   "square": 3.422640480288356,
+   "stage_pitch_x": -0.17010114391969933,
+   "stage_pitch_y": -0.19309477431232003,
+   "square_pitch_x": -0.18342168136129622,
+   "square_pitch_y": -0.17993203042694306
+  },
+  {
+   "sample_id": "frame-00079-1af60b19437e",
+   "group": "tetrio-singleplayer",
+   "stage": 5.022456422927919,
+   "square": 5.08524827705946,
+   "stage_pitch_x": -0.10134640512464432,
+   "stage_pitch_y": -0.17173607529760282,
+   "square_pitch_x": -0.140064484159388,
+   "square_pitch_y": -0.13444399059180223
+  },
+  {
+   "sample_id": "frame-00080-03886a0caedf",
+   "group": "tetrio-singleplayer",
+   "stage": 5.774698791445744,
+   "square": 6.064553424565758,
+   "stage_pitch_x": -0.03644918956416021,
+   "stage_pitch_y": -0.22528570167345696,
+   "square_pitch_x": -0.1395740881622709,
+   "square_pitch_y": -0.13243362416361726
+  },
+  {
+   "sample_id": "frame-00081-e1c243c4ad7b",
+   "group": "tetrio-singleplayer",
+   "stage": 2.362255831842374,
+   "square": 1.4862169210946188,
+   "stage_pitch_x": 0.13208447615715313,
+   "stage_pitch_y": -0.24244367891199448,
+   "square_pitch_x": -0.07577007886027909,
+   "square_pitch_y": -0.0720731591757201
+  },
+  {
+   "sample_id": "frame-00082-8e4d9bb805eb",
+   "group": "tetrio-singleplayer",
+   "stage": 2.306931923331641,
+   "square": 1.7649624479640755,
+   "stage_pitch_x": 0.02903549839541908,
+   "stage_pitch_y": -0.2223420571063982,
+   "square_pitch_x": -0.1090543789984817,
+   "square_pitch_y": -0.10181091866513581
+  },
+  {
+   "sample_id": "frame-00083-8739496c58b9",
+   "group": "tetrio-singleplayer",
+   "stage": 2.208808231022668,
+   "square": 2.0707610907665126,
+   "stage_pitch_x": 0.04537365928292303,
+   "stage_pitch_y": -0.2496619388461112,
+   "square_pitch_x": -0.11434564039480133,
+   "square_pitch_y": -0.11434564039480155
+  },
+  {
+   "sample_id": "frame-00084-e322012ac41d",
+   "group": "tetrio-singleplayer",
+   "stage": 1.660341777744176,
+   "square": 1.6353173210035892,
+   "stage_pitch_x": 0.09327114755517663,
+   "stage_pitch_y": -0.1655424013213329,
+   "square_pitch_x": -0.044862095562340665,
+   "square_pitch_y": -0.04486209556234044
+  },
+  {
+   "sample_id": "frame-00085-d1921c2e8a2b",
+   "group": "tetrio-singleplayer",
+   "stage": 2.576647744390267,
+   "square": 2.183446011984841,
+   "stage_pitch_x": 0.13143649992343454,
+   "stage_pitch_y": -0.2318223157167787,
+   "square_pitch_x": -0.07243181628487416,
+   "square_pitch_y": -0.06298611176639035
+  },
+  {
+   "sample_id": "frame-00086-370828df9005",
+   "group": "tetrio-singleplayer",
+   "stage": 4.871766978965306,
+   "square": 5.017477038719148,
+   "stage_pitch_x": -0.06805397887909304,
+   "stage_pitch_y": -0.14241666317075363,
+   "square_pitch_x": -0.10600817758907499,
+   "square_pitch_y": -0.10600817758907521
+  },
+  {
+   "sample_id": "frame-00087-add6694a9923",
+   "group": "tetrio-singleplayer",
+   "stage": 2.398201767719445,
+   "square": 1.8942720502948818,
+   "stage_pitch_x": 0.07969309860654161,
+   "stage_pitch_y": -0.20318618004920996,
+   "square_pitch_x": -0.07345173773152225,
+   "square_pitch_y": -0.07148454396874393
+  },
+  {
+   "sample_id": "frame-00088-ecb53760a768",
+   "group": "tetrio-singleplayer",
+   "stage": 3.1324071752618483,
+   "square": 2.700382605968317,
+   "stage_pitch_x": 0.15219430805856327,
+   "stage_pitch_y": -0.042408408272225584,
+   "square_pitch_x": 0.05176273025817513,
+   "square_pitch_y": 0.04903087901075143
+  },
+  {
+   "sample_id": "frame-00089-ec21ec097547",
+   "group": "tetrio-singleplayer",
+   "stage": 4.354778509962598,
+   "square": 4.45119341936746,
+   "stage_pitch_x": -0.04903130269476619,
+   "stage_pitch_y": -0.15853545472204378,
+   "square_pitch_x": -0.10446842005039769,
+   "square_pitch_y": -0.10644531095536358
+  },
+  {
+   "sample_id": "frame-00090-cf0da790083e",
+   "group": "tetrio-singleplayer",
+   "stage": 4.9223090622813395,
+   "square": 5.198820012867064,
+   "stage_pitch_x": -0.03723787361930353,
+   "stage_pitch_y": -0.17178017188634875,
+   "square_pitch_x": -0.1080190330713231,
+   "square_pitch_y": -0.10605863534180948
+  },
+  {
+   "sample_id": "frame-00091-2059e5a78e0d",
+   "group": "tetrio-singleplayer",
+   "stage": 3.9920920168776424,
+   "square": 3.9911832944067864,
+   "stage_pitch_x": -0.024216897116433045,
+   "stage_pitch_y": -0.11103667871851597,
+   "square_pitch_x": -0.06863788568047935,
+   "square_pitch_y": -0.06863788568047946
+  },
+  {
+   "sample_id": "frame-00092-5c802a4cb5f0",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8350307302039432,
+   "square": 1.9883719656561494,
+   "stage_pitch_x": -0.04122130880878949,
+   "stage_pitch_y": -0.20112607726195952,
+   "square_pitch_x": -0.12297370488987847,
+   "square_pitch_y": -0.1266586893231142
+  },
+  {
+   "sample_id": "frame-00093-8df950c8b23c",
+   "group": "tetrio-singleplayer",
+   "stage": 3.570838637345694,
+   "square": 3.6766981216576626,
+   "stage_pitch_x": -0.1427422376210521,
+   "stage_pitch_y": -0.19010070674227875,
+   "square_pitch_x": -0.17037281517773528,
+   "square_pitch_y": -0.163127162908545
+  },
+  {
+   "sample_id": "frame-00094-f352628029b2",
+   "group": "tetrio-singleplayer",
+   "stage": 2.3418397734474854,
+   "square": 1.8959435845205326,
+   "stage_pitch_x": 0.09903827959886158,
+   "stage_pitch_y": -0.25224710404279227,
+   "square_pitch_x": -0.0969836969921043,
+   "square_pitch_y": -0.08992888212485528
+  },
+  {
+   "sample_id": "frame-00095-249784bd86e5",
+   "group": "tetrio-singleplayer",
+   "stage": 3.423577165259356,
+   "square": 3.4134118058995093,
+   "stage_pitch_x": -0.12381999298664126,
+   "stage_pitch_y": -0.15574178877614764,
+   "square_pitch_x": -0.14092041318711657,
+   "square_pitch_y": -0.13893639566560922
+  },
+  {
+   "sample_id": "frame-00096-e9feb90d9d38",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8881231891051162,
+   "square": 1.6368155245853044,
+   "stage_pitch_x": -0.07534795904857505,
+   "stage_pitch_y": -0.23863211843571064,
+   "square_pitch_x": -0.1592559429216237,
+   "square_pitch_y": -0.16264603992597204
+  },
+  {
+   "sample_id": "frame-00097-d88f734d9283",
+   "group": "tetrio-singleplayer",
+   "stage": 2.105648098905035,
+   "square": 1.6460145991731598,
+   "stage_pitch_x": 0.06638837742052162,
+   "stage_pitch_y": -0.23617843821390105,
+   "square_pitch_x": -0.10108946298643118,
+   "square_pitch_y": -0.0938692980304986
+  },
+  {
+   "sample_id": "frame-00098-f862354deee9",
+   "group": "tetrio-singleplayer",
+   "stage": 2.1475602633401047,
+   "square": 1.7592672607665356,
+   "stage_pitch_x": -0.02081460639177779,
+   "stage_pitch_y": -0.24574632426844956,
+   "square_pitch_x": -0.14486479658309281,
+   "square_pitch_y": -0.1363305131158582
+  },
+  {
+   "sample_id": "frame-00099-adfe8b05138a",
+   "group": "tetrio-singleplayer",
+   "stage": 3.6285910060840973,
+   "square": 3.7164844615964494,
+   "stage_pitch_x": -0.07997454404645554,
+   "stage_pitch_y": -0.19501380383191635,
+   "square_pitch_x": -0.14032639457732887,
+   "square_pitch_y": -0.1385011852239899
+  },
+  {
+   "sample_id": "frame-00100-c4e6d0bda6e3",
+   "group": "tetrio-singleplayer",
+   "stage": 1.5457134634550662,
+   "square": 1.0705406769462593,
+   "stage_pitch_x": 0.025664430983523,
+   "stage_pitch_y": -0.19009651573374986,
+   "square_pitch_x": -0.08760939276890878,
+   "square_pitch_y": -0.08954652781610839
+  },
+  {
+   "sample_id": "frame-00101-361049571627",
+   "group": "tetrio-singleplayer",
+   "stage": 3.067878709730716,
+   "square": 3.093369944806405,
+   "stage_pitch_x": -0.15666166417801342,
+   "stage_pitch_y": -0.214033488379885,
+   "square_pitch_x": -0.18921010604202249,
+   "square_pitch_y": -0.18248155920419729
+  },
+  {
+   "sample_id": "frame-00102-b96c21064cf3",
+   "group": "tetrio-singleplayer",
+   "stage": 2.5135570876626314,
+   "square": 1.7082940736288825,
+   "stage_pitch_x": 0.2652006280176802,
+   "stage_pitch_y": -0.1846991598922857,
+   "square_pitch_x": 0.014527924574868845,
+   "square_pitch_y": 0.016747898151619145
+  },
+  {
+   "sample_id": "frame-00103-c3c589e36b5b",
+   "group": "tetrio-singleplayer",
+   "stage": 2.859897139760944,
+   "square": 2.789240988301642,
+   "stage_pitch_x": 0.022485038824053616,
+   "stage_pitch_y": -0.22991682094748123,
+   "square_pitch_x": -0.1171841356423422,
+   "square_pitch_y": -0.10808294116442807
+  },
+  {
+   "sample_id": "frame-00104-6953727d3265",
+   "group": "tetrio-singleplayer",
+   "stage": 2.886861152087395,
+   "square": 2.889206764369321,
+   "stage_pitch_x": -0.05725509013395069,
+   "stage_pitch_y": -0.23329830520477524,
+   "square_pitch_x": -0.1523857726145711,
+   "square_pitch_y": -0.14724871669102302
+  },
+  {
+   "sample_id": "frame-00105-123ce5aa3a4c",
+   "group": "tetrio-singleplayer",
+   "stage": 4.6763399091160895,
+   "square": 4.767475352750815,
+   "stage_pitch_x": -0.060250301750338964,
+   "stage_pitch_y": -0.1717525362894079,
+   "square_pitch_x": -0.12158871608097244,
+   "square_pitch_y": -0.11391700181093711
+  },
+  {
+   "sample_id": "frame-00106-aa5d1d565ea5",
+   "group": "tetrio-singleplayer",
+   "stage": 3.152902086371237,
+   "square": 3.219841243297885,
+   "stage_pitch_x": -0.11389111484360304,
+   "stage_pitch_y": -0.14116040828452536,
+   "square_pitch_x": -0.13253604205583736,
+   "square_pitch_y": -0.1227008497888965
+  },
+  {
+   "sample_id": "frame-00107-b853faf2d637",
+   "group": "tetrio-singleplayer",
+   "stage": 2.514938911552418,
+   "square": 2.4333909534738485,
+   "stage_pitch_x": -0.0609974796079521,
+   "stage_pitch_y": -0.21623159748408582,
+   "square_pitch_x": -0.14565626516250307,
+   "square_pitch_y": -0.1385662756617767
+  },
+  {
+   "sample_id": "frame-00108-a26d4047e657",
+   "group": "tetrio-singleplayer",
+   "stage": 2.4760383325468243,
+   "square": 2.045472506922354,
+   "stage_pitch_x": 0.059567593022536114,
+   "stage_pitch_y": -0.21089333144095213,
+   "square_pitch_x": -0.08560847912770853,
+   "square_pitch_y": -0.0856084791277083
+  },
+  {
+   "sample_id": "frame-00109-c33804fa4ad6",
+   "group": "tetrio-singleplayer",
+   "stage": 4.2587280234964915,
+   "square": 4.5806125558249065,
+   "stage_pitch_x": 0.018737227304650883,
+   "stage_pitch_y": -0.2504672216877033,
+   "square_pitch_x": -0.13145108247680493,
+   "square_pitch_y": -0.12085902250700942
+  },
+  {
+   "sample_id": "frame-00110-080c85434ff8",
+   "group": "tetrio-singleplayer",
+   "stage": 3.4609484998617774,
+   "square": 3.5635508688867876,
+   "stage_pitch_x": -0.04500883624934926,
+   "stage_pitch_y": -0.17976121519317512,
+   "square_pitch_x": -0.11494588207494938,
+   "square_pitch_y": -0.11494588207494949
+  },
+  {
+   "sample_id": "frame-00111-2ce3289960cc",
+   "group": "tetrio-singleplayer",
+   "stage": 3.5962579448071037,
+   "square": 3.6575775133805335,
+   "stage_pitch_x": -0.09189240927829945,
+   "stage_pitch_y": -0.1894612546003377,
+   "square_pitch_x": -0.1438978757444107,
+   "square_pitch_y": -0.1402236177003955
+  },
+  {
+   "sample_id": "frame-00112-18e554ff438c",
+   "group": "tetrio-singleplayer",
+   "stage": 2.6760978558516184,
+   "square": 2.584158253305328,
+   "stage_pitch_x": 0.04652901835970957,
+   "stage_pitch_y": -0.2500701125940179,
+   "square_pitch_x": -0.11584994476348198,
+   "square_pitch_y": -0.11234141279825771
+  },
+  {
+   "sample_id": "frame-00113-d5b34713b9ae",
+   "group": "tetrio-singleplayer",
+   "stage": 3.2976584756560388,
+   "square": 3.354963556429736,
+   "stage_pitch_x": -0.09822525773847357,
+   "stage_pitch_y": -0.20176983372311785,
+   "square_pitch_x": -0.1506812035067665,
+   "square_pitch_y": -0.1524692430783312
+  },
+  {
+   "sample_id": "frame-00114-788e02c820ac",
+   "group": "tetrio-singleplayer",
+   "stage": 3.6827367978718017,
+   "square": 3.027755113722036,
+   "stage_pitch_x": 0.21571637919131947,
+   "stage_pitch_y": 0.01137890994129287,
+   "square_pitch_x": 0.10885071420110126,
+   "square_pitch_y": 0.10885071420110104
+  },
+  {
+   "sample_id": "frame-00115-01668bfaefea",
+   "group": "tetrio-singleplayer",
+   "stage": 3.5157359913192776,
+   "square": 3.0794536603978915,
+   "stage_pitch_x": 0.18021010938720572,
+   "stage_pitch_y": -0.1570385104567784,
+   "square_pitch_x": -0.003711961317392154,
+   "square_pitch_y": -0.0014216439870874398
+  },
+  {
+   "sample_id": "frame-00116-dc7d3de2c6f2",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8935438995892833,
+   "square": 0.9643597237913741,
+   "stage_pitch_x": 0.10052738613883294,
+   "stage_pitch_y": -0.181593900440026,
+   "square_pitch_x": -0.05197809126450659,
+   "square_pitch_y": -0.04993933447152743
+  },
+  {
+   "sample_id": "frame-00117-f3201900f174",
+   "group": "tetrio-singleplayer",
+   "stage": 3.206110204391224,
+   "square": 3.1800649476491043,
+   "stage_pitch_x": -0.0872149992694754,
+   "stage_pitch_y": -0.226042370533027,
+   "square_pitch_x": -0.16458928328899047,
+   "square_pitch_y": -0.15435976430885556
+  },
+  {
+   "sample_id": "frame-00118-bcf44fcf6c10",
+   "group": "tetrio-singleplayer",
+   "stage": 4.851291992522424,
+   "square": 5.0547861517898,
+   "stage_pitch_x": -0.07321559581066961,
+   "stage_pitch_y": -0.2010729260636117,
+   "square_pitch_x": -0.13951574551950074,
+   "square_pitch_y": -0.13951574551950074
+  },
+  {
+   "sample_id": "frame-00119-e318728c1e09",
+   "group": "tetrio-singleplayer",
+   "stage": 2.4207246804050406,
+   "square": 2.312812436713911,
+   "stage_pitch_x": -0.07512094340193165,
+   "stage_pitch_y": -0.20323660012430567,
+   "square_pitch_x": -0.14247534608526013,
+   "square_pitch_y": -0.14065469926166174
+  },
+  {
+   "sample_id": "frame-00120-742413adbba6",
+   "group": "tetrio-singleplayer",
+   "stage": 3.71221703246634,
+   "square": 3.762170505683705,
+   "stage_pitch_x": 0.011178820165357983,
+   "stage_pitch_y": -0.16020562304607,
+   "square_pitch_x": -0.07745662246722818,
+   "square_pitch_y": -0.07952047789795025
+  },
+  {
+   "sample_id": "frame-00121-f855b27a0381",
+   "group": "tetrio-singleplayer",
+   "stage": 1.5541206073891956,
+   "square": 1.1750224020912798,
+   "stage_pitch_x": 0.03295487392732066,
+   "stage_pitch_y": -0.10725789287019183,
+   "square_pitch_x": -0.033925708501277074,
+   "square_pitch_y": -0.04545404133539077
+  },
+  {
+   "sample_id": "frame-00122-8473c1350024",
+   "group": "tetrio-singleplayer",
+   "stage": 1.7318385339558766,
+   "square": 1.707549033596434,
+   "stage_pitch_x": -0.01417072388486873,
+   "stage_pitch_y": -0.17666994051328022,
+   "square_pitch_x": -0.10203212335447931,
+   "square_pitch_y": -0.09611145603593707
+  },
+  {
+   "sample_id": "frame-00123-90355e2c3159",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8366332810104455,
+   "square": 1.8236801835272134,
+   "stage_pitch_x": -0.05287210308302537,
+   "stage_pitch_y": -0.1858880431961416,
+   "square_pitch_x": -0.12761575353340604,
+   "square_pitch_y": -0.11613701344831917
+  },
+  {
+   "sample_id": "frame-00124-4db0b4a828bd",
+   "group": "tetrio-singleplayer",
+   "stage": 1.7525624518633605,
+   "square": 1.6571425189002191,
+   "stage_pitch_x": -0.03163297998213499,
+   "stage_pitch_y": -0.14648744973400396,
+   "square_pitch_x": -0.09191058372928751,
+   "square_pitch_y": -0.08983257591173466
+  },
+  {
+   "sample_id": "frame-00125-11f4a76e5aca",
+   "group": "tetrio-quickplay",
+   "stage": 3.5353338283301867,
+   "square": 3.315757847263752,
+   "stage_pitch_x": -0.022349095147896625,
+   "stage_pitch_y": -0.14806771528322948,
+   "square_pitch_x": -0.07173335100189071,
+   "square_pitch_y": -0.10274448626908828
+  },
+  {
+   "sample_id": "frame-00126-1bccdae06bef",
+   "group": "tetrio-quickplay",
+   "stage": 3.7557602996161834,
+   "square": 3.7574252877798413,
+   "stage_pitch_x": 0.0047217863209854105,
+   "stage_pitch_y": -0.17268853451240518,
+   "square_pitch_x": -0.07408969457549097,
+   "square_pitch_y": -0.1022695734362371
+  },
+  {
+   "sample_id": "frame-00127-d8e3b76d9699",
+   "group": "tetrio-quickplay",
+   "stage": 3.7327270238192525,
+   "square": 3.545477039428518,
+   "stage_pitch_x": -0.04428411838287005,
+   "stage_pitch_y": -0.17266473935192883,
+   "square_pitch_x": -0.09286285679328476,
+   "square_pitch_y": -0.12835952761441705
+  },
+  {
+   "sample_id": "frame-00128-9e416f5dba4c",
+   "group": "tetrio-quickplay",
+   "stage": 3.974399125356904,
+   "square": 3.922506969599735,
+   "stage_pitch_x": -0.02892208469177593,
+   "stage_pitch_y": -0.13264104362734463,
+   "square_pitch_x": -0.06828247891516126,
+   "square_pitch_y": -0.09599947610990467
+  },
+  {
+   "sample_id": "frame-00129-acd0808a204b",
+   "group": "tetrio-quickplay",
+   "stage": 3.2692560665890946,
+   "square": 3.1583716762949767,
+   "stage_pitch_x": -0.027232937858938322,
+   "stage_pitch_y": -0.21799636308012893,
+   "square_pitch_x": -0.11296781974243342,
+   "square_pitch_y": -0.14241287136924086
+  },
+  {
+   "sample_id": "frame-00130-271c1a615b79",
+   "group": "tetrio-quickplay",
+   "stage": 2.709646952398596,
+   "square": 2.6408569124359293,
+   "stage_pitch_x": -0.004057479078751869,
+   "stage_pitch_y": -0.2596510055210447,
+   "square_pitch_x": -0.12768120200902788,
+   "square_pitch_y": -0.15472984690797287
+  },
+  {
+   "sample_id": "frame-00131-3587d4391808",
+   "group": "tetrio-quickplay",
+   "stage": 4.962731334328255,
+   "square": 4.957127474578293,
+   "stage_pitch_x": -0.1806738060909695,
+   "stage_pitch_y": -0.16680491380147633,
+   "square_pitch_x": -0.15888020689680005,
+   "square_pitch_y": -0.1883931820934036
+  },
+  {
+   "sample_id": "frame-00132-4d3bf69aeac4",
+   "group": "tetrio-singleplayer",
+   "stage": 5.666325633065833,
+   "square": 6.164947532193525,
+   "stage_pitch_x": 0.06797377950643813,
+   "stage_pitch_y": -0.20006790649153783,
+   "square_pitch_x": -0.0727425769970812,
+   "square_pitch_y": -0.07867386115275055
+  },
+  {
+   "sample_id": "frame-00133-8e9e6b9cf88d",
+   "group": "tetrio-singleplayer",
+   "stage": 4.961284018261588,
+   "square": 5.0995165523961195,
+   "stage_pitch_x": -0.05361575018762632,
+   "stage_pitch_y": -0.1314281901734521,
+   "square_pitch_x": -0.09547717185847626,
+   "square_pitch_y": -0.09123058581086363
+  },
+  {
+   "sample_id": "frame-00134-e23736b9ad1e",
+   "group": "tetrio-singleplayer",
+   "stage": 3.0538719416585742,
+   "square": 3.023233197742349,
+   "stage_pitch_x": -0.052904767933671715,
+   "stage_pitch_y": -0.19731423646075985,
+   "square_pitch_x": -0.12994334155501597,
+   "square_pitch_y": -0.12624097279567525
+  },
+  {
+   "sample_id": "frame-00135-2b35e43ece40",
+   "group": "tetrio-singleplayer",
+   "stage": 3.089642002435771,
+   "square": 1.6213057086145748,
+   "stage_pitch_x": 0.16213831468061968,
+   "stage_pitch_y": -0.21400407777799602,
+   "square_pitch_x": -0.04426155440051538,
+   "square_pitch_y": -0.04426155440051549
+  },
+  {
+   "sample_id": "frame-00136-0d63c7d7702b",
+   "group": "tetrio-singleplayer",
+   "stage": 3.603027915869481,
+   "square": 3.6301327234513923,
+   "stage_pitch_x": -0.023277003547145902,
+   "stage_pitch_y": -0.12955139272536864,
+   "square_pitch_x": -0.07794405161319429,
+   "square_pitch_y": -0.07794405161319429
+  },
+  {
+   "sample_id": "frame-00137-deeca8365ef6",
+   "group": "tetrio-singleplayer",
+   "stage": 4.416911958697848,
+   "square": 4.388341705839245,
+   "stage_pitch_x": -0.10127269548817897,
+   "stage_pitch_y": -0.07906522331575605,
+   "square_pitch_x": -0.08576610972587773,
+   "square_pitch_y": -0.09468546475294248
+  },
+  {
+   "sample_id": "frame-00138-75cc6a562c77",
+   "group": "tetrio-singleplayer",
+   "stage": 5.701902383905068,
+   "square": 6.116539240622592,
+   "stage_pitch_x": 0.06608327682616588,
+   "stage_pitch_y": -0.20680157458104043,
+   "square_pitch_x": -0.081422164540079,
+   "square_pitch_y": -0.0794295878904916
+  },
+  {
+   "sample_id": "frame-00139-bbe46344d7e4",
+   "group": "tetrio-singleplayer",
+   "stage": 2.523371131621353,
+   "square": 2.1963247173144027,
+   "stage_pitch_x": -0.007016758405564039,
+   "stage_pitch_y": -0.2477932151233394,
+   "square_pitch_x": -0.13574961290367082,
+   "square_pitch_y": -0.1357496129036706
+  },
+  {
+   "sample_id": "frame-00140-42e8a45d8f7a",
+   "group": "tetrio-singleplayer",
+   "stage": 2.524591573933232,
+   "square": 2.5749020151769613,
+   "stage_pitch_x": 0.04980138096387754,
+   "stage_pitch_y": -0.13363376437332508,
+   "square_pitch_x": -0.04740071552379199,
+   "square_pitch_y": -0.045230785490816494
+  },
+  {
+   "sample_id": "frame-00141-a5bb61b9455b",
+   "group": "tetrio-singleplayer",
+   "stage": 3.743428534188431,
+   "square": 3.9844254555081027,
+   "stage_pitch_x": -0.0368068881801793,
+   "stage_pitch_y": -0.13480298545095093,
+   "square_pitch_x": -0.08919604632406541,
+   "square_pitch_y": -0.08503712416116149
+  },
+  {
+   "sample_id": "frame-00142-62a1ed4cfd70",
+   "group": "fourtris",
+   "stage": 2.217089666909586,
+   "square": 2.5451300686822145,
+   "stage_pitch_x": -0.3633826012448331,
+   "stage_pitch_y": -0.24926835793019897,
+   "square_pitch_x": -0.3114806058590529,
+   "square_pitch_y": -0.3058600393762696
+  },
+  {
+   "sample_id": "frame-00143-432ede443cfa",
+   "group": "fourtris",
+   "stage": 2.1146448351579323,
+   "square": 2.3668995537798296,
+   "stage_pitch_x": -0.32885131320437877,
+   "stage_pitch_y": -0.2500525638844081,
+   "square_pitch_x": -0.28981858434769747,
+   "square_pitch_y": -0.2912708980811377
+  },
+  {
+   "sample_id": "frame-00144-8f813ac8c1df",
+   "group": "tetrio-quickplay",
+   "stage": 3.964077227502579,
+   "square": 3.8074569518284926,
+   "stage_pitch_x": 0.09284090693907499,
+   "stage_pitch_y": -0.10112649949293206,
+   "square_pitch_x": -0.006530672992400621,
+   "square_pitch_y": -0.011216849063190981
+  },
+  {
+   "sample_id": "frame-00145-d99f8d0af962",
+   "group": "tetrio-quickplay",
+   "stage": 3.7471546621265115,
+   "square": 3.569760075345228,
+   "stage_pitch_x": 0.01808461892477098,
+   "stage_pitch_y": -0.06869866427279536,
+   "square_pitch_x": -0.020176078668628028,
+   "square_pitch_y": -0.03233270300276403
+  },
+  {
+   "sample_id": "frame-00146-3f80e781f7ab",
+   "group": "tetrio-quickplay",
+   "stage": 4.117425027053624,
+   "square": 4.484163205653345,
+   "stage_pitch_x": 0.20446532113211546,
+   "stage_pitch_y": -0.027968906082269873,
+   "square_pitch_x": 0.08340408971149227,
+   "square_pitch_y": 0.0806473363025566
+  },
+  {
+   "sample_id": "frame-00147-8cc3ca015e35",
+   "group": "tetrio-quickplay",
+   "stage": 8.93999640649783,
+   "square": 10.632814424650693,
+   "stage_pitch_x": 0.6657781793483972,
+   "stage_pitch_y": 0.09002104789468923,
+   "square_pitch_x": 0.3453163466245921,
+   "square_pitch_y": 0.349670121209138
+  },
+  {
+   "sample_id": "frame-00148-d6789fdf4906",
+   "group": "tetrio-singleplayer",
+   "stage": 4.898848102949878,
+   "square": 4.986621785648393,
+   "stage_pitch_x": -0.2530488071998678,
+   "stage_pitch_y": -0.05306262762296643,
+   "square_pitch_x": -0.15684732322593142,
+   "square_pitch_y": -0.16110567007832577
+  },
+  {
+   "sample_id": "frame-00149-c66e679e5923",
+   "group": "blueprint",
+   "stage": 2.5029346316647443,
+   "square": 2.600433633461549,
+   "stage_pitch_x": -0.3218036727918394,
+   "stage_pitch_y": -0.2783918980814283,
+   "square_pitch_x": -0.30378006797269175,
+   "square_pitch_y": -0.29707274685489526
+  },
+  {
+   "sample_id": "frame-00150-89671fcd150a",
+   "group": "fourwide",
+   "stage": 3.2617891892198165,
+   "square": 3.3296395726631896,
+   "stage_pitch_x": -0.3344603398532875,
+   "stage_pitch_y": -0.29803998534996623,
+   "square_pitch_x": -0.3210043483298741,
+   "square_pitch_y": -0.31195107297427227
+  },
+  {
+   "sample_id": "frame-00151-4e41f6a034d7",
+   "group": "fourwide",
+   "stage": 2.8268442218730057,
+   "square": 2.928225692506065,
+   "stage_pitch_x": -0.345799793337902,
+   "stage_pitch_y": -0.30445986735482644,
+   "square_pitch_x": -0.32668302454235265,
+   "square_pitch_y": -0.32420759448552294
+  },
+  {
+   "sample_id": "frame-00152-b8544d8bb385",
+   "group": "fourwide",
+   "stage": 2.647035331931547,
+   "square": 2.737835970004752,
+   "stage_pitch_x": -0.3015785382981465,
+   "stage_pitch_y": -0.26735621512207286,
+   "square_pitch_x": -0.2853628077058543,
+   "square_pitch_y": -0.28398053073816765
+  },
+  {
+   "sample_id": "frame-00153-547ce41359ef",
+   "group": "blueprint",
+   "stage": 3.2686197742965915,
+   "square": 3.5761519151724595,
+   "stage_pitch_x": -0.3998487464344226,
+   "stage_pitch_y": -0.33168905400312854,
+   "square_pitch_x": -0.3691070501186402,
+   "square_pitch_y": -0.36425402742724533
+  },
+  {
+   "sample_id": "frame-00154-262c8f116d36",
+   "group": "fourtris",
+   "stage": 2.248941565687407,
+   "square": 2.5304299669529775,
+   "stage_pitch_x": -0.38022702139395237,
+   "stage_pitch_y": -0.22555663696793493,
+   "square_pitch_x": -0.3086217769134447,
+   "square_pitch_y": -0.30576484210730215
+  },
+  {
+   "sample_id": "frame-00155-5c81862a2f9d",
+   "group": "fourwide",
+   "stage": 2.5837607679700283,
+   "square": 2.6535585935199646,
+   "stage_pitch_x": -0.2857657028506706,
+   "stage_pitch_y": -0.25233119568288787,
+   "square_pitch_x": -0.2713836853395999,
+   "square_pitch_y": -0.26708928662843845
+  },
+  {
+   "sample_id": "frame-00156-8e0369a01d26",
+   "group": "fourwide",
+   "stage": 2.724749847100116,
+   "square": 2.819742348354858,
+   "stage_pitch_x": -0.31327155392930184,
+   "stage_pitch_y": -0.27100539144365643,
+   "square_pitch_x": -0.2951701227121256,
+   "square_pitch_y": -0.2897274209570071
+  },
+  {
+   "sample_id": "frame-00157-b337e3f7ac9c",
+   "group": "fourwide",
+   "stage": 2.9859079019469745,
+   "square": 3.2259396316836897,
+   "stage_pitch_x": -0.38406706867673435,
+   "stage_pitch_y": -0.2683154196695393,
+   "square_pitch_x": -0.33062822109403456,
+   "square_pitch_y": -0.32672896801302875
+  },
+  {
+   "sample_id": "frame-00158-6af11ed687f8",
+   "group": "fourtris",
+   "stage": 2.613468415648567,
+   "square": 2.742089738839534,
+   "stage_pitch_x": -0.32776046317073115,
+   "stage_pitch_y": -0.26765984943793464,
+   "square_pitch_x": -0.3005312675143067,
+   "square_pitch_y": -0.2961686766672027
+  },
+  {
+   "sample_id": "frame-00159-e36b6490fdbb",
+   "group": "fourtris",
+   "stage": 2.252613314932141,
+   "square": 2.5419081055738584,
+   "stage_pitch_x": -0.3491485792510365,
+   "stage_pitch_y": -0.24397971937391505,
+   "square_pitch_x": -0.3014013434350813,
+   "square_pitch_y": -0.29565156025347716
+  },
+  {
+   "sample_id": "frame-00160-d6e3cbf834fa",
+   "group": "fourtris",
+   "stage": 2.1493517941291573,
+   "square": 2.443177664579559,
+   "stage_pitch_x": -0.36992555498148827,
+   "stage_pitch_y": -0.2260419359858733,
+   "square_pitch_x": -0.3038383771901757,
+   "square_pitch_y": -0.299514391955332
+  },
+  {
+   "sample_id": "frame-00161-7f2362c16fc9",
+   "group": "fourtris",
+   "stage": 2.256715572037712,
+   "square": 2.5286935220961193,
+   "stage_pitch_x": -0.36170037290310686,
+   "stage_pitch_y": -0.24524694104348455,
+   "square_pitch_x": -0.307329635060427,
+   "square_pitch_y": -0.3044908220893632
+  },
+  {
+   "sample_id": "frame-00162-5504bfcc6d72",
+   "group": "fourtris",
+   "stage": 2.394474898033043,
+   "square": 2.7511417751718725,
+   "stage_pitch_x": -0.3863391313248852,
+   "stage_pitch_y": -0.21994159221649168,
+   "square_pitch_x": -0.31098969998624404,
+   "square_pitch_y": -0.3052479474861294
+  },
+  {
+   "sample_id": "frame-00163-a928a8bc67ec",
+   "group": "fourtris",
+   "stage": 2.283517334923083,
+   "square": 2.6068851962971182,
+   "stage_pitch_x": -0.37771392697704087,
+   "stage_pitch_y": -0.22571390335648156,
+   "square_pitch_x": -0.3087011000052837,
+   "square_pitch_y": -0.30301139712466885
+  },
+  {
+   "sample_id": "frame-00164-826f9760ae3d",
+   "group": "fourtris",
+   "stage": 2.2620797235790775,
+   "square": 2.552674148458168,
+   "stage_pitch_x": -0.3477715719812893,
+   "stage_pitch_y": -0.24518910427452012,
+   "square_pitch_x": -0.3005037623569886,
+   "square_pitch_y": -0.2961947506261283
+  },
+  {
+   "sample_id": "frame-00165-252ec0b00e1c",
+   "group": "fourtris",
+   "stage": 2.211757610612132,
+   "square": 2.4932156264527823,
+   "stage_pitch_x": -0.3579802458513004,
+   "stage_pitch_y": -0.24238559536848026,
+   "square_pitch_x": -0.3061121831842538,
+   "square_pitch_y": -0.29901721573215
+  }
+ ],
+ "scope": "Arithmetic on EXP-129's stored lattices. No forward pass, no fit, no cell label; a frame result only."
+}
