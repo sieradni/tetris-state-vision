@@ -10260,3 +10260,153 @@ both clean installs, the dense `read` (exit `0`, `200` settled, `28` typed), the
 (valid pair), the library, `validate`, every documented exit, the `15`-render batch with `61` exclusions,
 the base install's `8` `read-unavailable` and the missing-data `6` `checkpoint-missing`. No accuracy number
 is measured, tuned or claimed, and no real capture or person's label enters the fit.
+
+## EXP-129 - the frame audit on the real population: how wrong is the read's lattice, per axis and per client group?
+
+Status: **pre-registered before the run**, 2026-12-05, under the owner's lattice-supervision
+amendment (AGENTS.md, [REAL_BOX_CONVENTION.md](REAL_BOX_CONVENTION.md)). Its instrument is
+`scripts/exp129_frame_audit.py`; the receipt and report are appended after the run.
+
+- Question: on the `166` declared captures, how far is the shipped read's lattice from the box's
+  lattice, measured per axis (signed pitch error, origin offset in label cells, per-cell
+  displacement), and does the error have one sign in every client group or not?
+- Mechanism: read each capture once with the packaged `example-checkpoint` through
+  `ImageParser`/`read_image`, compare `document.state.board.lattice` with the lattice the
+  annotation document carries (box: `pitch = w/10, h/20`, square cells), and report
+  `frame_error_cells` - the RMS displacement of the `200` cell centres in label-cell units -
+  beside the signed per-axis pitch errors and the origin offset. Nothing is fitted.
+- Information: the pixels and the box. Not available: occupancy, a layer, a queue entry or any
+  per-cell label - a real board has none, so this card cannot produce an accuracy number and
+  does not claim one.
+- Generalization: none claimed. The fit population is empty and the deciding population is the
+  declared `166`; every group is reported separately and never only pooled.
+- Population: `166` boards in `6` declared groups - `tetrio-singleplayer` `113`,
+  `tetrio-tetra-league` `20`, `tetrio-quickplay` `14`, `fourtris` `11`, `fourwide` `6`,
+  `blueprint` `2`.
+- Admission: the manifest passes `scripts/corpus_tools.py` with the annotation digests it
+  records; every capture yields a document carrying a lattice (`166/166`); the pre-registered
+  shape is recorded in the commit that registers this card so the run can falsify it - pitch
+  error `y` `-15.7%` to `-30.5%` in every group, `x` `-36.2%` to `+6.6%`, `|dx|` `0.1` to `3.05`
+  cells, `|dy|` `0.79` to `1.65`, boxes `19.96` rows tall at aspect `0.5021`.
+- Kill: fewer than `4` of the `6` groups showing a one-signed median `y` pitch error refuses the
+  single-correction line: the population is then heterogeneous per client and EXP-130/EXP-131
+  are re-scoped per group before any correction is fitted.
+- Cheapest instrument: `scripts/exp129_frame_audit.py` through `scripts/run_bounded.py`; its
+  measured reward is the per-group frame error itself, which no other run can supply.
+- Cost: `166` forward passes at the measured `1.2` s each (about `200` s); declared `2048` MiB,
+  `1800` s and `332` work items at `--threads 4`, under `runs/exp129-frame-audit-r1-job.json`.
+- Disk: one report under `1` MiB; no image, corpus or checkpoint is written.
+- Limit stated before the run: a box is an axis-aligned rectangle, so it measures `origin`, `u`
+  and `v` and **cannot measure rotation**. Rotation is reported as not measured, never as zero.
+
+## EXP-130 - the label-free square basis: is one invariant enough to fix the frame?
+
+Status: **pre-registered before the run**, 2026-12-05; arithmetic on EXP-129's stored lattices.
+Its instrument is `scripts/exp130_square_basis.py`.
+
+- Question: the labels prove square cells in all six groups (`10/20` aspect, `0.5021`
+  measured), so does forcing `|u| = |v| = sqrt(|u| |v|)` - keeping the origin and both signs -
+  cut the frame error without fitting anything?
+- Mechanism: `scripts/exp130_square_basis.py` takes EXP-129's per-board read and label
+  lattices, rescales each read basis to its own geometric mean, and re-scores
+  `frame_error_cells`. No forward pass, no fit, and no label is read at inference beyond the
+  box that defines the metric.
+- Information: the read's own basis. The invariant (square cells) is a property the `166` boxes
+  already establish, not a per-board input.
+- Generalization: applies to every group with no fit population, so the held-out question is
+  whether it holds where nothing was tuned - reported per group.
+- Population: the same `166` boards in `6` groups.
+- Admission: EXP-129's report exists at its commit and carries every board's read and label
+  lattice; the invariant is stated before the score is read.
+- Kill: the arm is refused unless it beats the stage frame error in at least `5` of the `6`
+  groups and worsens no group by more than `0.25` cells.
+- Cheapest instrument: `scripts/exp130_square_basis.py`, one second of arithmetic.
+- Cost: under `1` s and no forward pass; declared `512` MiB, `300` s and `166` work items under
+  `runs/exp130-square-basis-r1-job.json`.
+- Disk: one report under `1` MiB.
+
+## EXP-131 - a per-axis scale and origin offset fitted on one client, decided on the other four
+
+Status: **pre-registered before the run**, 2026-12-05; arithmetic on EXP-129's stored lattices.
+Its instrument is `scripts/exp131_group_fit.py`.
+
+- Question: does a single four-number correction (scale and offset per axis) fitted on
+  `tetrio-singleplayer` transfer to the four groups it was not fitted on, and beat EXP-130?
+- Mechanism: `scripts/exp131_group_fit.py` fits `(s_x, s_y, o_x, o_y)` minimising
+  `frame_error_cells` on the `115` fit boards (`113` singleplayer plus `2` blueprint, which
+  cannot decide anything), applies it unchanged to all `166`, and reports the held-out four
+  groups separately. The pre-flight arithmetic is printed before the fit: the fitted mean
+  predicted magnitude against the deciding population's already-measured mean offset, per
+  AGENTS "Error corrections do not transfer across populations" clause 3.
+- Information: the read's own lattice and the box. No occupancy and no per-cell label.
+- Generalization: this is the card's whole question. The `51` boards of `tetrio-tetra-league`,
+  `tetrio-quickplay`, `fourtris` and `fourwide` decide; the fit group decides nothing.
+- Population: fit on `115` boards, decide on `51` boards in `4` held-out groups.
+- Admission: EXP-129's and EXP-130's reports exist at their commits; the pre-flight magnitude
+  ratio is below `2.0x` or the card is refused before the fit.
+- Kill: refused if the held-out `frame_error_cells` misses the `0.05`-cell improvement on both
+  the stage arm and EXP-130's, or if any held-out group is worse than the stage arm - an
+  improvement on the fit group alone is reported as such and not shipped.
+- Cheapest instrument: `scripts/exp131_group_fit.py`, arithmetic only.
+- Cost: under `1` s; declared `512` MiB, `300` s and `166` work items under
+  `runs/exp131-group-fit-r1-job.json`.
+- Disk: one report under `1` MiB.
+
+## EXP-132 - six declared v4 clients that match what the owner photographed, and the accuracy cost of the frame
+
+Status: **pre-registered before the run**, 2026-12-05. This is the only card in the line that can
+produce an occupancy number for the real population, because only a corpus supplies cell labels.
+Its instrument is `scripts/exp132_real_client_match.py`.
+
+- Question: with six `v4` clients declared from the measured signature of the owner's groups
+  (pitch `27` to `55` px per cell, the `10x20` aspect, their image sizes and skins), what does
+  the frame error measured in EXP-129 cost in per-cell F1 and exact boards, and does the
+  EXP-130 or EXP-131 correction recover it?
+- Mechanism: `src/tetris_vision/clients_v4.py` gains the six clients, `render_case_v4` draws
+  `40` boards per client, and the harness trains nothing: it reads the same frozen checkpoint at
+  three lattices - stage, EXP-130's square basis, EXP-131's fitted correction - and scores
+  per-cell F1, exact boards and the gate triad, reporting the training mix and the held-out
+  client split separately.
+- Information: the generator's own scene truth and the rendered pixels; the correction is the
+  arithmetic EXP-130 and EXP-131 already declared.
+- Generalization: reported on the training mix and on the held-out client split. Only the
+  held-out split decides, and the clients are declared from a real measurement rather than
+  chosen for a result.
+- Population: `6` clients x `40` boards = `240` boards, `48,000` cells, at the population's own
+  pitch and aspect.
+- Admission: `scripts/corpus_audit_v4.py` reports `corpus-valid` over the new clients; each
+  client's rendered pitch is inside `27` to `55` px per cell and its playfield aspect inside
+  `2%` of the `10/20` aspect the `166` boxes measure.
+- Kill: below `0.020` per-cell F1 over the stage arm on the held-out client split, the frame
+  correction is refused as an accuracy lever - that is the programme's claim floor - and a gain
+  confined to the training mix is reported and not shipped.
+- Cheapest instrument: `scripts/exp132_real_client_match.py`, `240` renders and `720` reads.
+- Cost: `240` renders and `720` forward passes, measured before the run and declared with the
+  receipt under `runs/exp132-real-client-match-r1-job.json`.
+- Disk: procedural corpus (seeds and hashes only, no retained images); one report under `2` MiB.
+
+## EXP-133 - the owner's 26 notes as a refusal benchmark: does the read see the ambiguity a person saw?
+
+Status: **pre-registered before the run**, 2026-12-05. Its instrument is
+`scripts/exp133_refusal_benchmark.py`.
+
+- Question: on the boards the owner annotated as ambiguous - `invis mod`, attack text over the
+  board, an active piece resting flush with the stack - does the shipped read refuse, or does it
+  settle cells it cannot see?
+- Mechanism: read all `166` captures and score the document's own refusals - cells with
+  `occupied: null`, an `unknown` active or ghost layer, and `decision: needs_review` - against
+  the owner's notes, which are the only accuracy-shaped supervision the captures carry. No cell
+  label is inferred from a note, and a note never becomes a corpus label.
+- Information: the pixels and the owner's notes.
+- Generalization: none claimed; the measurement is on the declared `166`.
+- Population: `26` noted boards against the `140` that carry no note, in the six declared
+  groups.
+- Admission: every capture yields a document (`166/166`); the notes are read from
+  `runs/classify/groups.json` with the digest that file records.
+- Kill: below `0.10` more refused cells on the noted boards than on the unnoted ones, the notes
+  cannot serve as refusal supervision, and a rate that is lower on the noted boards than on the
+  unnoted ones refuses it outright.
+- Cheapest instrument: `scripts/exp133_refusal_benchmark.py`, one read pass over `166` images.
+- Cost: `166` forward passes at the EXP-129 rate (about `200` s); declared `2048` MiB, `1800` s
+  and `332` work items under `runs/exp133-refusal-benchmark-r1-job.json`.
+- Disk: one report under `1` MiB.
