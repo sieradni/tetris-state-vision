@@ -7572,3 +7572,26 @@ budget.
 **Named green run:** `runs/artifact-check-r18-job.json` (`passed`, exit `0`, `106.629` s, clean at
 `da0683a`); `runs/artifact-check-r14-job.json`, `runs/artifact-check-r15-job.json` and
 `runs/artifact-check-r17-job.json` failed on the console flow and are retained.
+
+## V-360 - The pre-flight compared pixels with cells and refused a real correction
+
+**What happened:** `scripts/exp131_group_fit.py` computed the pre-flight's *predicted* magnitude as
+`|o_x u + o_y v|`, with `u` and `v` in source pixels, and compared it with the population's
+*measured* mean offset, which is already in read-cell units. The ratio came out `17.4897` against
+the declared `2.0` limit, so EXP-131 returned `refused-preflight` on a comparison between two
+different units. The same run measured the held-out median frame error falling from `2.986` to
+`1.348` cells with all four held-out groups improved and none harmed - the correction was being
+refused by the instrument, not by the data.
+**Why it mattered:** the pre-flight is the clause that stops a correction fitted on one population
+being shipped to another (AGENTS, "Error corrections do not transfer across populations", clause
+3). A unit-blind pre-flight turns that gate into a constant: it refuses everything, so a real
+transfer reads as its own refutation, which is the failure the clause exists to prevent.
+**Fix:** the pre-flight moved into `preflight_arithmetic`, which computes both sides in cell units
+- `sqrt(o_x^2 + o_y^2)` against `|origin_offset_cells|` - and also reports the RMS origin shift the
+correction applies. EXP-131 was not edited (a card is not rewritten after its run); its successor
+EXP-131B declares the corrected pre-flight and a wider scale grid, since EXP-131's `s_x = s_y =
+1.12` railed on that card's own bound.
+**Where it is stated:** this entry; [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) EXP-131B.
+**Guard:** `tests/test_exp131_preflight.py` pins the unit: a `30`-px basis with the same correction
+must still read a magnitude under `5` cells, and a `2.0` ratio must refuse.
+**Named green run:** `runs/exp131b-group-fit-r1-job.json`.

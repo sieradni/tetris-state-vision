@@ -10410,3 +10410,31 @@ Status: **pre-registered before the run**, 2026-12-05. Its instrument is
 - Cost: `166` forward passes at the EXP-129 rate (about `200` s); declared `2048` MiB, `1800` s
   and `332` work items under `runs/exp133-refusal-benchmark-r1-job.json`.
 - Disk: one report under `1` MiB.
+## EXP-131B - the same four-number correction with a pre-flight that shares one unit
+
+Status: **pre-registered before the run**, 2026-12-05, replacing EXP-131, whose pre-flight
+compared a pixel-space magnitude with a cell-space offset and returned `refused-preflight` on that
+defect (V-360). EXP-131 is not edited. Its instrument is `scripts/exp131_group_fit.py`, now
+carrying `preflight_arithmetic`.
+
+- Question: with the pre-flight computed entirely in cell units, does a single four-number
+  correction fitted on one client transfer to the four it never saw, and by how much?
+- Mechanism: unchanged from EXP-131 - `u' = s_x u`, `v' = s_y v`, `origin' = origin + o_x u + o_y v`,
+  fitted by deterministic coordinate descent on `frame_error_cells` over the `115` fit boards and
+  applied unchanged to all `166`. The pre-flight now compares `sqrt(o_x^2 + o_y^2)` cells with
+  `|origin_offset_cells|` cells. The scale grid is widened to `0.85` to `1.35` because EXP-131's
+  `s_x = s_y = 1.12` railed on that card's `0.88` to `1.12` bound, and a parameter that rails on a
+  bound is reported as railed rather than as a fit.
+- Information: the read's own lattice and the box. No occupancy and no per-cell label.
+- Generalization: the `51` boards of `tetrio-tetra-league`, `tetrio-quickplay`, `fourtris` and
+  `fourwide` decide; the fit group decides nothing.
+- Population: fit on `115` boards, decide on `51` boards in `4` held-out groups.
+- Admission: EXP-129's and EXP-130's reports exist at their commits; the corrected pre-flight
+  ratio is below `2.0` or the card is refused before the score is read; no parameter rails on a
+  grid bound, or the rail is reported beside the fit.
+- Kill: refused if the held-out `frame_error_cells` misses the `0.05`-cell improvement on both the
+  stage arm and EXP-130's, or if any held-out group is worse than the stage arm.
+- Cheapest instrument: `scripts/exp131_group_fit.py`, arithmetic only.
+- Cost: under `1` s; declared `512` MiB, `300` s and `166` work items under
+  `runs/exp131b-group-fit-r1-job.json`.
+- Disk: one report under `1` MiB.

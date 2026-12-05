@@ -35,7 +35,7 @@ from exp130_square_basis import square_basis
 FIT_GROUPS = ("tetrio-singleplayer", "blueprint")
 DECIDING_GROUPS = ("tetrio-tetra-league", "tetrio-quickplay", "fourtris", "fourwide")
 MARGIN, RATIO_LIMIT = 0.05, 2.0
-GRID = {"s_x": (0.88, 1.12), "s_y": (0.88, 1.12), "o_x": (-3.0, 3.0), "o_y": (-3.0, 3.0)}
+GRID = {"s_x": (0.85, 1.35), "s_y": (0.85, 1.35), "o_x": (-3.0, 3.0), "o_y": (-3.0, 3.0)}
 PASSES, STEPS = 4, 12
 
 
@@ -46,6 +46,32 @@ def correct(lattice, parameters):
     return {"origin": list(map(float, origin + parameters["o_x"] * u + parameters["o_y"] * v)),
             "u": list(map(float, parameters["s_x"] * u)),
             "v": list(map(float, parameters["s_y"] * v))}
+
+
+def preflight_arithmetic(parameters, boards):
+    """The declared pre-flight, computed entirely in cell units.
+
+    The correction shifts the origin by `(o_x, o_y)` *read cells* by construction, so its
+    predicted magnitude is `sqrt(o_x^2 + o_y^2)` cells.  The population's own measured offset is
+    `|origin_offset_cells|`, also cells.  Comparing a pixel-space quantity with a cell-space one
+    is the defect V-360 records, so both sides are asserted to be cells here.
+    """
+    predicted = float(np.hypot(parameters["o_x"], parameters["o_y"]))
+    measured = float(np.mean([float(np.linalg.norm(np.asarray(board["origin_offset_cells"])))
+                              for board in boards]))
+    ratio = predicted / measured if measured > 0 else float("inf")
+    applied = []
+    for board in boards:
+        origin = np.asarray(board["read"]["origin"], dtype=np.float64)
+        u = np.asarray(board["read"]["u"], dtype=np.float64)
+        v = np.asarray(board["read"]["v"], dtype=np.float64)
+        length = float(np.linalg.norm(u))
+        applied.append(float(np.linalg.norm(parameters["o_x"] * u + parameters["o_y"] * v)
+                             / length) ** 2)
+    return {"predicted_mean_magnitude_cells": predicted,
+            "measured_mean_offset_cells": measured, "ratio": ratio,
+            "limit": RATIO_LIMIT, "refused": ratio >= RATIO_LIMIT,
+            "rms_origin_shift_cells": float(np.sqrt(np.mean(applied)))}
 
 
 def score(boards, parameters):
@@ -89,19 +115,8 @@ def main(argv=None):
 
     parameters, fit_score = fit(fit_boards)
 
-    # Pre-flight arithmetic, before the held-out score is read.
-    magnitudes = []
-    for board in deciding:
-        origin = np.asarray(board["read"]["origin"], dtype=np.float64)
-        u = np.asarray(board["read"]["u"], dtype=np.float64)
-        v = np.asarray(board["read"]["v"], dtype=np.float64)
-        magnitudes.append(float(np.linalg.norm(parameters["o_x"] * u + parameters["o_y"] * v)))
-    measured = float(np.mean([np.linalg.norm(np.asarray(board["origin_offset_cells"])) 
-                              for board in deciding]))
-    ratio = float(np.mean(magnitudes)) / measured if measured > 0 else float("inf")
-    preflight = {"predicted_mean_magnitude_cells": float(np.mean(magnitudes)),
-                 "measured_mean_offset_cells": measured, "ratio": ratio,
-                 "limit": RATIO_LIMIT, "refused": ratio >= RATIO_LIMIT}
+    # Pre-flight arithmetic, in one unit, before the held-out score is read (V-360).
+    preflight = preflight_arithmetic(parameters, deciding)
     print(json.dumps({"fitted": parameters, "fit_rms": fit_score, "preflight": preflight}, indent=1))
 
     rows, groups = [], {}

@@ -1,0 +1,1375 @@
+{
+ "experiment": "EXP-131",
+ "question": "does a four-number correction fitted on one client transfer to four it never saw?",
+ "inputs": {
+  "audit": "docs\\exp129-frame-audit.json",
+  "square": "docs\\exp130-square-basis.json",
+  "git": {
+   "head": "56d55119750543779a2357e12cdb1a68b6faebf6",
+   "dirty": false
+  },
+  "checkpoint": {
+   "checkpoint": "src\\tetris_vision\\example-checkpoint",
+   "files": 2,
+   "sha256": "7a2e4e3b9f55ef110090624dc620ba3772d7a6d49ddcb534a8cd49c393b2684b"
+  }
+ },
+ "correction": "u' = s_x u, v' = s_y v, origin' = origin + o_x u + o_y v",
+ "fitted": {
+  "s_x": 1.12,
+  "s_y": 1.12,
+  "o_x": 1.3636363636363633,
+  "o_y": 0.2727272727272725
+ },
+ "fit_rms_cells": 1.969971194828455,
+ "preflight": {
+  "predicted_mean_magnitude_cells": 46.21417611487683,
+  "measured_mean_offset_cells": 2.6423649902805284,
+  "ratio": 17.48970194687997,
+  "limit": 2.0,
+  "refused": true
+ },
+ "population": {
+  "fit": 115,
+  "deciding": 51,
+  "fit_groups": [
+   "tetrio-singleplayer",
+   "blueprint"
+  ],
+  "deciding_groups": [
+   "tetrio-tetra-league",
+   "tetrio-quickplay",
+   "fourtris",
+   "fourwide"
+  ]
+ },
+ "groups": {
+  "tetrio-singleplayer": {
+   "boards": 113,
+   "role": "fit",
+   "stage": {
+    "boards": 113,
+    "median": 2.7836720894409033,
+    "p10": 1.535650307206468,
+    "p90": 4.893431878152963
+   },
+   "square": {
+    "boards": 113,
+    "median": 2.4645884110610505,
+    "p10": 1.4254991004258362,
+    "p90": 5.022306325438885
+   },
+   "fit": {
+    "boards": 113,
+    "median": 1.5495657953027286,
+    "p10": 0.9496712392553033,
+    "p90": 3.023985843952173
+   },
+   "change_vs_stage": -1.2341062941381746,
+   "change_vs_square": -0.9150226157583219
+  },
+  "tetrio-tetra-league": {
+   "boards": 20,
+   "role": "deciding",
+   "stage": {
+    "boards": 20,
+    "median": 3.008780188199899,
+    "p10": 2.129245129399256,
+    "p90": 4.997567127589239
+   },
+   "square": {
+    "boards": 20,
+    "median": 2.991165481747265,
+    "p10": 2.156348799933168,
+    "p90": 5.13838983557221
+   },
+   "fit": {
+    "boards": 20,
+    "median": 1.3125950087403513,
+    "p10": 0.7259854634568108,
+    "p90": 3.467947263184708
+   },
+   "change_vs_stage": -1.6961851794595477,
+   "change_vs_square": -1.6785704730069135
+  },
+  "tetrio-quickplay": {
+   "boards": 14,
+   "role": "deciding",
+   "stage": {
+    "boards": 14,
+    "median": 3.9692381764297417,
+    "p10": 3.3490793951114224,
+    "p90": 6.120174058857476
+   },
+   "square": {
+    "boards": 14,
+    "median": 3.864981960714114,
+    "p10": 3.2055875275856094,
+    "p90": 6.142115239987063
+   },
+   "fit": {
+    "boards": 14,
+    "median": 1.677291663865761,
+    "p10": 1.212996182561522,
+    "p90": 3.944642351392172
+   },
+   "change_vs_stage": -2.291946512563981,
+   "change_vs_square": -2.187690296848353
+  },
+  "fourtris": {
+   "boards": 11,
+   "role": "deciding",
+   "stage": {
+    "boards": 11,
+    "median": 2.252613314932141,
+    "p10": 2.1493517941291573,
+    "p90": 2.394474898033043
+   },
+   "square": {
+    "boards": 11,
+    "median": 2.5419081055738584,
+    "p10": 2.443177664579559,
+    "p90": 2.742089738839534
+   },
+   "fit": {
+    "boards": 11,
+    "median": 1.2814955346236232,
+    "p10": 1.20578773011689,
+    "p90": 1.348273714420069
+   },
+   "change_vs_stage": -0.9711177803085178,
+   "change_vs_square": -1.2604125709502352
+  },
+  "fourwide": {
+   "boards": 6,
+   "role": "deciding",
+   "stage": {
+    "boards": 6,
+    "median": 2.775797034486561,
+    "p10": 2.6153980499507874,
+    "p90": 3.1238485455833955
+   },
+   "square": {
+    "boards": 6,
+    "median": 2.8739840204304614,
+    "p10": 2.6956972817623583,
+    "p90": 3.2777896021734394
+   },
+   "fit": {
+    "boards": 6,
+    "median": 1.4097217407373919,
+    "p10": 1.1808960813016984,
+    "p90": 1.6510345504502126
+   },
+   "change_vs_stage": -1.3660752937491691,
+   "change_vs_square": -1.4642622796930695
+  },
+  "blueprint": {
+   "boards": 2,
+   "role": "fit",
+   "stage": {
+    "boards": 2,
+    "median": 2.885777202980668,
+    "p10": 2.579503145927929,
+    "p90": 3.1920512600334066
+   },
+   "square": {
+    "boards": 2,
+    "median": 3.0882927743170043,
+    "p10": 2.6980054616326403,
+    "p90": 3.4785800870013683
+   },
+   "fit": {
+    "boards": 2,
+    "median": 1.8264559064769679,
+    "p10": 1.4108522166807216,
+    "p90": 2.2420595962732146
+   },
+   "change_vs_stage": -1.0593212965037,
+   "change_vs_square": -1.2618368678400365
+  }
+ },
+ "heldout": {
+  "stage_median": 2.9859079019469745,
+  "square_median": 2.990581648737554,
+  "fit_median": 1.348273714420069,
+  "change_vs_stage": -1.6376341875269056,
+  "change_vs_square": -1.6423079343174851,
+  "groups_improved_over_both": [
+   "tetrio-tetra-league",
+   "tetrio-quickplay",
+   "fourtris",
+   "fourwide"
+  ],
+  "groups_harmed": []
+ },
+ "kill": {
+  "rule": "must improve the held-out median by more than 0.05 cells on both the stage arm and EXP-130's, and harm no held-out group",
+  "verdict": "refused-preflight"
+ },
+ "boards": [
+  {
+   "sample_id": "frame-00000-42bdc4c09439",
+   "group": "tetrio-singleplayer",
+   "stage": 2.604822551655423,
+   "square": 2.4645884110610505,
+   "fit": 1.0733626944937789
+  },
+  {
+   "sample_id": "frame-00001-6bf4fc059542",
+   "group": "tetrio-singleplayer",
+   "stage": 3.247600785771869,
+   "square": 2.506075727228814,
+   "fit": 2.4126391222158583
+  },
+  {
+   "sample_id": "frame-00002-bd2181c2014f",
+   "group": "tetrio-quickplay",
+   "stage": 5.062693296774888,
+   "square": 5.087733947113519,
+   "fit": 2.979825767799164
+  },
+  {
+   "sample_id": "frame-00003-e33aa5f5be95",
+   "group": "tetrio-quickplay",
+   "stage": 5.98920321452251,
+   "square": 5.9916459687840185,
+   "fit": 3.9492295016516312
+  },
+  {
+   "sample_id": "frame-00004-5420d4bee842",
+   "group": "tetrio-quickplay",
+   "stage": 6.176304420715318,
+   "square": 6.206602070502653,
+   "fit": 3.933939000786766
+  },
+  {
+   "sample_id": "frame-00005-eb0df2d680ca",
+   "group": "tetrio-tetra-league",
+   "stage": 2.1617283746768288,
+   "square": 2.1514102112792703,
+   "fit": 0.8598908074853392
+  },
+  {
+   "sample_id": "frame-00006-ef8057aed325",
+   "group": "tetrio-tetra-league",
+   "stage": 4.053414852661679,
+   "square": 4.173449268571156,
+   "fit": 2.5117968909551127
+  },
+  {
+   "sample_id": "frame-00007-94d362e5e16b",
+   "group": "tetrio-tetra-league",
+   "stage": 5.1183954910654474,
+   "square": 5.555556138061058,
+   "fit": 4.0191324594314874
+  },
+  {
+   "sample_id": "frame-00008-6cd637b0fed1",
+   "group": "tetrio-tetra-league",
+   "stage": 3.027018314124784,
+   "square": 2.991749314756975,
+   "fit": 1.127377304347302
+  },
+  {
+   "sample_id": "frame-00009-a8b1510b15a6",
+   "group": "tetrio-tetra-league",
+   "stage": 3.33995154807882,
+   "square": 3.2440087354366316,
+   "fit": 1.3040429531603854
+  },
+  {
+   "sample_id": "frame-00010-6900022c8b77",
+   "group": "tetrio-tetra-league",
+   "stage": 4.8808322900101855,
+   "square": 5.110404339437241,
+   "fit": 3.1908335172512987
+  },
+  {
+   "sample_id": "frame-00011-4523e5771357",
+   "group": "tetrio-tetra-league",
+   "stage": 3.7293437318890876,
+   "square": 3.7476917008394346,
+   "fit": 2.047303263177397
+  },
+  {
+   "sample_id": "frame-00012-a16c0c5c665b",
+   "group": "tetrio-tetra-league",
+   "stage": 2.751392329351462,
+   "square": 2.6944603172043173,
+   "fit": 0.893362483833676
+  },
+  {
+   "sample_id": "frame-00013-76fbf9328eba",
+   "group": "tetrio-tetra-league",
+   "stage": 2.5992415626903242,
+   "square": 2.6147546644828026,
+   "fit": 0.6755368370708632
+  },
+  {
+   "sample_id": "frame-00014-3c968c419c86",
+   "group": "tetrio-tetra-league",
+   "stage": 2.1249072064267702,
+   "square": 2.135394239914088,
+   "fit": 1.6272578599737042
+  },
+  {
+   "sample_id": "frame-00015-22e06460d592",
+   "group": "tetrio-tetra-league",
+   "stage": 2.5899228692549623,
+   "square": 2.595027665583706,
+   "fit": 1.0314255965704815
+  },
+  {
+   "sample_id": "frame-00016-99894851fd2b",
+   "group": "tetrio-tetra-league",
+   "stage": 5.418428124367344,
+   "square": 5.3902593007869255,
+   "fit": 4.134611873714812
+  },
+  {
+   "sample_id": "frame-00017-63500d15d910",
+   "group": "tetrio-tetra-league",
+   "stage": 2.9267299892351852,
+   "square": 2.8923908518407133,
+   "fit": 0.8797159212724763
+  },
+  {
+   "sample_id": "frame-00018-ebdd301eae0e",
+   "group": "tetrio-tetra-league",
+   "stage": 3.5502850451371586,
+   "square": 3.620392808087168,
+   "fit": 2.2670981438726416
+  },
+  {
+   "sample_id": "frame-00019-fa506841fe5a",
+   "group": "tetrio-tetra-league",
+   "stage": 2.102568726806972,
+   "square": 2.240165629060965,
+   "fit": 0.7281397883576769
+  },
+  {
+   "sample_id": "frame-00020-0e6ab05d96ed",
+   "group": "tetrio-tetra-league",
+   "stage": 4.458494449840861,
+   "square": 4.538432565599297,
+   "fit": 2.823353715496425
+  },
+  {
+   "sample_id": "frame-00021-b9493a55d269",
+   "group": "tetrio-tetra-league",
+   "stage": 2.9905420622750145,
+   "square": 2.990581648737554,
+   "fit": 0.8439482060111894
+  },
+  {
+   "sample_id": "frame-00022-c5da4825b3a2",
+   "group": "tetrio-tetra-league",
+   "stage": 2.129727120840643,
+   "square": 2.1568975320058232,
+   "fit": 0.7065965393490155
+  },
+  {
+   "sample_id": "frame-00023-01394bed45ad",
+   "group": "tetrio-tetra-league",
+   "stage": 4.98414175386966,
+   "square": 4.9989742748017445,
+   "fit": 3.4067044636017316
+  },
+  {
+   "sample_id": "frame-00024-d54deb398a67",
+   "group": "tetrio-tetra-league",
+   "stage": 2.5897114885726396,
+   "square": 2.575211578593222,
+   "fit": 1.3211470643203171
+  },
+  {
+   "sample_id": "frame-00025-c906e534d594",
+   "group": "tetrio-singleplayer",
+   "stage": 5.022166145503152,
+   "square": 5.023513647118819,
+   "fit": 3.2319154440148403
+  },
+  {
+   "sample_id": "frame-00026-a35d683461d6",
+   "group": "tetrio-singleplayer",
+   "stage": 2.891805334988013,
+   "square": 0.05235851989822382,
+   "fit": 4.195313891647065
+  },
+  {
+   "sample_id": "frame-00027-ab8ffe285ce4",
+   "group": "tetrio-singleplayer",
+   "stage": 2.993773506214152,
+   "square": 2.7115733804766373,
+   "fit": 1.5389501226769229
+  },
+  {
+   "sample_id": "frame-00028-a1a3429cd2a8",
+   "group": "tetrio-singleplayer",
+   "stage": 4.717411307936552,
+   "square": 4.746329289802519,
+   "fit": 2.6882787917296787
+  },
+  {
+   "sample_id": "frame-00029-bf962c97b8e4",
+   "group": "tetrio-singleplayer",
+   "stage": 5.10330530992533,
+   "square": 5.0862366865500395,
+   "fit": 3.26022378689363
+  },
+  {
+   "sample_id": "frame-00030-a5f7374f3ae1",
+   "group": "tetrio-singleplayer",
+   "stage": 3.513263323480058,
+   "square": 2.8283065721174494,
+   "fit": 2.3564415339674234
+  },
+  {
+   "sample_id": "frame-00031-6d7e8612f21b",
+   "group": "tetrio-singleplayer",
+   "stage": 2.533871061115725,
+   "square": 2.402663574187249,
+   "fit": 1.5275939171185084
+  },
+  {
+   "sample_id": "frame-00032-2e39a688fe6d",
+   "group": "tetrio-singleplayer",
+   "stage": 2.3989418127451985,
+   "square": 1.8969237758053643,
+   "fit": 1.4190987987722736
+  },
+  {
+   "sample_id": "frame-00033-88dd11e2934d",
+   "group": "tetrio-singleplayer",
+   "stage": 1.502645114561164,
+   "square": 1.5593940180608017,
+   "fit": 1.3209509223497107
+  },
+  {
+   "sample_id": "frame-00034-804bb0813c99",
+   "group": "tetrio-singleplayer",
+   "stage": 2.0236492204041663,
+   "square": 2.03617977533736,
+   "fit": 1.0059873562138841
+  },
+  {
+   "sample_id": "frame-00035-b2c7a6f8a207",
+   "group": "tetrio-singleplayer",
+   "stage": 1.6047863264128102,
+   "square": 1.4174254455922077,
+   "fit": 1.6209303764656466
+  },
+  {
+   "sample_id": "frame-00036-29379a17d53d",
+   "group": "tetrio-singleplayer",
+   "stage": 1.437203467406617,
+   "square": 1.3543835867145602,
+   "fit": 1.4386132879740823
+  },
+  {
+   "sample_id": "frame-00037-2d1f9e289839",
+   "group": "tetrio-singleplayer",
+   "stage": 1.2567205861886261,
+   "square": 1.2641688833552767,
+   "fit": 1.6801580548588502
+  },
+  {
+   "sample_id": "frame-00038-d465a1c85033",
+   "group": "tetrio-singleplayer",
+   "stage": 1.7697399715602895,
+   "square": 1.5673173705056602,
+   "fit": 1.1912937373760368
+  },
+  {
+   "sample_id": "frame-00039-ad30d3693367",
+   "group": "tetrio-singleplayer",
+   "stage": 5.701530896356771,
+   "square": 5.228491791109149,
+   "fit": 4.977891134592897
+  },
+  {
+   "sample_id": "frame-00040-97442651d74b",
+   "group": "tetrio-singleplayer",
+   "stage": 1.7001288113889579,
+   "square": 1.6349637139756943,
+   "fit": 0.7613377961352955
+  },
+  {
+   "sample_id": "frame-00041-998e39bce2e8",
+   "group": "tetrio-singleplayer",
+   "stage": 2.6701684471375002,
+   "square": 3.0329003693267196,
+   "fit": 1.047013250092973
+  },
+  {
+   "sample_id": "frame-00042-0d277d0fe3f3",
+   "group": "tetrio-singleplayer",
+   "stage": 1.4693184248418492,
+   "square": 1.5962874710999804,
+   "fit": 1.3722663090834661
+  },
+  {
+   "sample_id": "frame-00043-de884a585f43",
+   "group": "tetrio-singleplayer",
+   "stage": 1.450511311433187,
+   "square": 1.5742631140454932,
+   "fit": 1.454628072063209
+  },
+  {
+   "sample_id": "frame-00044-ddb9738f0965",
+   "group": "tetrio-singleplayer",
+   "stage": 1.1310767679956695,
+   "square": 1.1869663504710453,
+   "fit": 1.8800170378202303
+  },
+  {
+   "sample_id": "frame-00045-ee3c55869376",
+   "group": "tetrio-singleplayer",
+   "stage": 1.6077535657370434,
+   "square": 1.8550664588864236,
+   "fit": 1.368058855605468
+  },
+  {
+   "sample_id": "frame-00046-8729caa5c440",
+   "group": "tetrio-singleplayer",
+   "stage": 1.4736706199244691,
+   "square": 1.2609117211785343,
+   "fit": 1.675648786567422
+  },
+  {
+   "sample_id": "frame-00047-cd1fe1ca8f60",
+   "group": "tetrio-singleplayer",
+   "stage": 1.3020513797246878,
+   "square": 1.3104514379276024,
+   "fit": 1.525004101144422
+  },
+  {
+   "sample_id": "frame-00048-f1509d868cfb",
+   "group": "tetrio-singleplayer",
+   "stage": 1.3260270597737147,
+   "square": 1.4780053466748493,
+   "fit": 1.618670825633051
+  },
+  {
+   "sample_id": "frame-00049-134954b3b7ff",
+   "group": "tetrio-singleplayer",
+   "stage": 1.5331345181443186,
+   "square": 1.5127561827324236,
+   "fit": 1.4570531932596362
+  },
+  {
+   "sample_id": "frame-00050-ea2870278d04",
+   "group": "tetrio-singleplayer",
+   "stage": 2.7836720894409033,
+   "square": 2.374620021035421,
+   "fit": 1.5951722494873621
+  },
+  {
+   "sample_id": "frame-00051-2a34d639d11c",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8751896959621717,
+   "square": 1.7634742491718218,
+   "fit": 0.6945065906088863
+  },
+  {
+   "sample_id": "frame-00052-0e242b795574",
+   "group": "tetrio-singleplayer",
+   "stage": 2.4423802567979833,
+   "square": 1.971801572729726,
+   "fit": 1.8485177766913203
+  },
+  {
+   "sample_id": "frame-00053-e97122d51d3e",
+   "group": "tetrio-singleplayer",
+   "stage": 2.2252802966465874,
+   "square": 1.806130226070581,
+   "fit": 1.4051031912735286
+  },
+  {
+   "sample_id": "frame-00054-63959f2f5aaa",
+   "group": "tetrio-singleplayer",
+   "stage": 1.919782827049319,
+   "square": 1.741685959693592,
+   "fit": 0.9359306773445802
+  },
+  {
+   "sample_id": "frame-00055-73740fce237f",
+   "group": "tetrio-singleplayer",
+   "stage": 2.6852291643325796,
+   "square": 2.361267055028347,
+   "fit": 1.236369783628137
+  },
+  {
+   "sample_id": "frame-00056-301e382f9874",
+   "group": "tetrio-singleplayer",
+   "stage": 3.019359824155781,
+   "square": 3.019791359644268,
+   "fit": 1.062583791142718
+  },
+  {
+   "sample_id": "frame-00057-b7e390b0e6eb",
+   "group": "tetrio-singleplayer",
+   "stage": 3.7411286569898814,
+   "square": 3.7273790116620593,
+   "fit": 1.9752203211420947
+  },
+  {
+   "sample_id": "frame-00058-0afdf546d777",
+   "group": "tetrio-singleplayer",
+   "stage": 2.1601190233829572,
+   "square": 2.1752078639566554,
+   "fit": 0.8343797287325951
+  },
+  {
+   "sample_id": "frame-00059-619e5155f3c4",
+   "group": "tetrio-singleplayer",
+   "stage": 4.972264063555592,
+   "square": 5.1513007137404285,
+   "fit": 2.9148686931110452
+  },
+  {
+   "sample_id": "frame-00060-0ad7a3179adb",
+   "group": "tetrio-singleplayer",
+   "stage": 3.367674560756801,
+   "square": 3.3557389016501076,
+   "fit": 1.2336249543512459
+  },
+  {
+   "sample_id": "frame-00061-0c9de3d0b8d7",
+   "group": "tetrio-singleplayer",
+   "stage": 3.850209544089473,
+   "square": 3.8265827042769867,
+   "fit": 1.5734028416872992
+  },
+  {
+   "sample_id": "frame-00062-5236f8c9893f",
+   "group": "tetrio-singleplayer",
+   "stage": 4.070332450237824,
+   "square": 4.07821576143506,
+   "fit": 2.0806469222694806
+  },
+  {
+   "sample_id": "frame-00063-6f1fc539bbaa",
+   "group": "tetrio-singleplayer",
+   "stage": 2.323857913472379,
+   "square": 1.9015573804551191,
+   "fit": 1.3920255096038727
+  },
+  {
+   "sample_id": "frame-00064-a0ef65ec824f",
+   "group": "tetrio-singleplayer",
+   "stage": 6.200744094383144,
+   "square": 6.668855365218226,
+   "fit": 3.8977847957465688
+  },
+  {
+   "sample_id": "frame-00065-e4aa61d44deb",
+   "group": "tetrio-singleplayer",
+   "stage": 2.236041349905216,
+   "square": 2.1904275930824695,
+   "fit": 0.3110868043193329
+  },
+  {
+   "sample_id": "frame-00066-b108a92cb13a",
+   "group": "tetrio-singleplayer",
+   "stage": 1.3364189555490986,
+   "square": 1.140495859711673,
+   "fit": 1.5414578288509646
+  },
+  {
+   "sample_id": "frame-00067-a6b11f4a153e",
+   "group": "tetrio-singleplayer",
+   "stage": 3.6335534437051265,
+   "square": 3.794874407364135,
+   "fit": 1.3240327666348017
+  },
+  {
+   "sample_id": "frame-00068-b321d6f07b15",
+   "group": "tetrio-singleplayer",
+   "stage": 4.026080960550535,
+   "square": 4.166714694698359,
+   "fit": 1.9927827430566731
+  },
+  {
+   "sample_id": "frame-00069-da5eef800ee5",
+   "group": "tetrio-singleplayer",
+   "stage": 4.472092635076163,
+   "square": 4.718373718989524,
+   "fit": 2.444907289513685
+  },
+  {
+   "sample_id": "frame-00070-46258d086500",
+   "group": "tetrio-singleplayer",
+   "stage": 3.3043344136193182,
+   "square": 3.323627484633715,
+   "fit": 1.0829863864941032
+  },
+  {
+   "sample_id": "frame-00071-61e62fc55208",
+   "group": "tetrio-singleplayer",
+   "stage": 1.867826025560623,
+   "square": 1.2236327838762282,
+   "fit": 1.8467659090466644
+  },
+  {
+   "sample_id": "frame-00072-904871368845",
+   "group": "tetrio-singleplayer",
+   "stage": 2.804239324293421,
+   "square": 1.9247103952863758,
+   "fit": 2.1082526095885603
+  },
+  {
+   "sample_id": "frame-00073-1ac5bd53271e",
+   "group": "tetrio-singleplayer",
+   "stage": 2.3629154466517046,
+   "square": 2.050338921644181,
+   "fit": 1.2997722029040253
+  },
+  {
+   "sample_id": "frame-00074-4e765d328ad9",
+   "group": "tetrio-singleplayer",
+   "stage": 3.705916044882935,
+   "square": 3.806427747947011,
+   "fit": 1.7154458613881751
+  },
+  {
+   "sample_id": "frame-00075-d895c400272f",
+   "group": "tetrio-singleplayer",
+   "stage": 4.139662674222123,
+   "square": 4.317417224063039,
+   "fit": 2.1235064131694075
+  },
+  {
+   "sample_id": "frame-00076-60fffbe41ebc",
+   "group": "tetrio-singleplayer",
+   "stage": 2.470924482196709,
+   "square": 1.7859708249811483,
+   "fit": 2.0259678340419995
+  },
+  {
+   "sample_id": "frame-00077-fda6284cb2de",
+   "group": "tetrio-singleplayer",
+   "stage": 1.3734961408505582,
+   "square": 1.45779371976035,
+   "fit": 1.3473714569274755
+  },
+  {
+   "sample_id": "frame-00078-70023b6ec186",
+   "group": "tetrio-singleplayer",
+   "stage": 3.4291748212633317,
+   "square": 3.422640480288356,
+   "fit": 1.4435573628854477
+  },
+  {
+   "sample_id": "frame-00079-1af60b19437e",
+   "group": "tetrio-singleplayer",
+   "stage": 5.022456422927919,
+   "square": 5.08524827705946,
+   "fit": 2.976688796407315
+  },
+  {
+   "sample_id": "frame-00080-03886a0caedf",
+   "group": "tetrio-singleplayer",
+   "stage": 5.774698791445744,
+   "square": 6.064553424565758,
+   "fit": 3.674773190346819
+  },
+  {
+   "sample_id": "frame-00081-e1c243c4ad7b",
+   "group": "tetrio-singleplayer",
+   "stage": 2.362255831842374,
+   "square": 1.4862169210946188,
+   "fit": 2.305846846071178
+  },
+  {
+   "sample_id": "frame-00082-8e4d9bb805eb",
+   "group": "tetrio-singleplayer",
+   "stage": 2.306931923331641,
+   "square": 1.7649624479640755,
+   "fit": 1.5495657953027286
+  },
+  {
+   "sample_id": "frame-00083-8739496c58b9",
+   "group": "tetrio-singleplayer",
+   "stage": 2.208808231022668,
+   "square": 2.0707610907665126,
+   "fit": 1.3962337396986964
+  },
+  {
+   "sample_id": "frame-00084-e322012ac41d",
+   "group": "tetrio-singleplayer",
+   "stage": 1.660341777744176,
+   "square": 1.6353173210035892,
+   "fit": 1.4723916370485157
+  },
+  {
+   "sample_id": "frame-00085-d1921c2e8a2b",
+   "group": "tetrio-singleplayer",
+   "stage": 2.576647744390267,
+   "square": 2.183446011984841,
+   "fit": 1.7293988157042401
+  },
+  {
+   "sample_id": "frame-00086-370828df9005",
+   "group": "tetrio-singleplayer",
+   "stage": 4.871766978965306,
+   "square": 5.017477038719148,
+   "fit": 3.0836540960637344
+  },
+  {
+   "sample_id": "frame-00087-add6694a9923",
+   "group": "tetrio-singleplayer",
+   "stage": 2.398201767719445,
+   "square": 1.8942720502948818,
+   "fit": 1.5570289373399862
+  },
+  {
+   "sample_id": "frame-00088-ecb53760a768",
+   "group": "tetrio-singleplayer",
+   "stage": 3.1324071752618483,
+   "square": 2.700382605968317,
+   "fit": 1.7766621256949833
+  },
+  {
+   "sample_id": "frame-00089-ec21ec097547",
+   "group": "tetrio-singleplayer",
+   "stage": 4.354778509962598,
+   "square": 4.45119341936746,
+   "fit": 2.2178637928916642
+  },
+  {
+   "sample_id": "frame-00090-cf0da790083e",
+   "group": "tetrio-singleplayer",
+   "stage": 4.9223090622813395,
+   "square": 5.198820012867064,
+   "fit": 3.035810105838388
+  },
+  {
+   "sample_id": "frame-00091-2059e5a78e0d",
+   "group": "tetrio-singleplayer",
+   "stage": 3.9920920168776424,
+   "square": 3.9911832944067864,
+   "fit": 1.6759247356083742
+  },
+  {
+   "sample_id": "frame-00092-5c802a4cb5f0",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8350307302039432,
+   "square": 1.9883719656561494,
+   "fit": 1.1521236935057322
+  },
+  {
+   "sample_id": "frame-00093-8df950c8b23c",
+   "group": "tetrio-singleplayer",
+   "stage": 3.570838637345694,
+   "square": 3.6766981216576626,
+   "fit": 2.128367333428493
+  },
+  {
+   "sample_id": "frame-00094-f352628029b2",
+   "group": "tetrio-singleplayer",
+   "stage": 2.3418397734474854,
+   "square": 1.8959435845205326,
+   "fit": 1.8352265145047795
+  },
+  {
+   "sample_id": "frame-00095-249784bd86e5",
+   "group": "tetrio-singleplayer",
+   "stage": 3.423577165259356,
+   "square": 3.4134118058995093,
+   "fit": 1.2881959983403695
+  },
+  {
+   "sample_id": "frame-00096-e9feb90d9d38",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8881231891051162,
+   "square": 1.6368155245853044,
+   "fit": 1.3184023443735964
+  },
+  {
+   "sample_id": "frame-00097-d88f734d9283",
+   "group": "tetrio-singleplayer",
+   "stage": 2.105648098905035,
+   "square": 1.6460145991731598,
+   "fit": 1.7538932508882372
+  },
+  {
+   "sample_id": "frame-00098-f862354deee9",
+   "group": "tetrio-singleplayer",
+   "stage": 2.1475602633401047,
+   "square": 1.7592672607665356,
+   "fit": 1.4266443681829253
+  },
+  {
+   "sample_id": "frame-00099-adfe8b05138a",
+   "group": "tetrio-singleplayer",
+   "stage": 3.6285910060840973,
+   "square": 3.7164844615964494,
+   "fit": 1.5742156657204145
+  },
+  {
+   "sample_id": "frame-00100-c4e6d0bda6e3",
+   "group": "tetrio-singleplayer",
+   "stage": 1.5457134634550662,
+   "square": 1.0705406769462593,
+   "fit": 1.8189652261396594
+  },
+  {
+   "sample_id": "frame-00101-361049571627",
+   "group": "tetrio-singleplayer",
+   "stage": 3.067878709730716,
+   "square": 3.093369944806405,
+   "fit": 1.2718571005678783
+  },
+  {
+   "sample_id": "frame-00102-b96c21064cf3",
+   "group": "tetrio-singleplayer",
+   "stage": 2.5135570876626314,
+   "square": 1.7082940736288825,
+   "fit": 2.5750365396373915
+  },
+  {
+   "sample_id": "frame-00103-c3c589e36b5b",
+   "group": "tetrio-singleplayer",
+   "stage": 2.859897139760944,
+   "square": 2.789240988301642,
+   "fit": 1.004633486898195
+  },
+  {
+   "sample_id": "frame-00104-6953727d3265",
+   "group": "tetrio-singleplayer",
+   "stage": 2.886861152087395,
+   "square": 2.889206764369321,
+   "fit": 0.9175753488979218
+  },
+  {
+   "sample_id": "frame-00105-123ce5aa3a4c",
+   "group": "tetrio-singleplayer",
+   "stage": 4.6763399091160895,
+   "square": 4.767475352750815,
+   "fit": 2.5199130732682087
+  },
+  {
+   "sample_id": "frame-00106-aa5d1d565ea5",
+   "group": "tetrio-singleplayer",
+   "stage": 3.152902086371237,
+   "square": 3.219841243297885,
+   "fit": 1.713954479028089
+  },
+  {
+   "sample_id": "frame-00107-b853faf2d637",
+   "group": "tetrio-singleplayer",
+   "stage": 2.514938911552418,
+   "square": 2.4333909534738485,
+   "fit": 0.727341092164118
+  },
+  {
+   "sample_id": "frame-00108-a26d4047e657",
+   "group": "tetrio-singleplayer",
+   "stage": 2.4760383325468243,
+   "square": 2.045472506922354,
+   "fit": 1.4118151862853656
+  },
+  {
+   "sample_id": "frame-00109-c33804fa4ad6",
+   "group": "tetrio-singleplayer",
+   "stage": 4.2587280234964915,
+   "square": 4.5806125558249065,
+   "fit": 2.047872444011576
+  },
+  {
+   "sample_id": "frame-00110-080c85434ff8",
+   "group": "tetrio-singleplayer",
+   "stage": 3.4609484998617774,
+   "square": 3.5635508688867876,
+   "fit": 1.3335160331406422
+  },
+  {
+   "sample_id": "frame-00111-2ce3289960cc",
+   "group": "tetrio-singleplayer",
+   "stage": 3.5962579448071037,
+   "square": 3.6575775133805335,
+   "fit": 1.5407253862074222
+  },
+  {
+   "sample_id": "frame-00112-18e554ff438c",
+   "group": "tetrio-singleplayer",
+   "stage": 2.6760978558516184,
+   "square": 2.584158253305328,
+   "fit": 1.1909989247467274
+  },
+  {
+   "sample_id": "frame-00113-d5b34713b9ae",
+   "group": "tetrio-singleplayer",
+   "stage": 3.2976584756560388,
+   "square": 3.354963556429736,
+   "fit": 1.3025798954462529
+  },
+  {
+   "sample_id": "frame-00114-788e02c820ac",
+   "group": "tetrio-singleplayer",
+   "stage": 3.6827367978718017,
+   "square": 3.027755113722036,
+   "fit": 2.7550621765049805
+  },
+  {
+   "sample_id": "frame-00115-01668bfaefea",
+   "group": "tetrio-singleplayer",
+   "stage": 3.5157359913192776,
+   "square": 3.0794536603978915,
+   "fit": 1.848420132467906
+  },
+  {
+   "sample_id": "frame-00116-dc7d3de2c6f2",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8935438995892833,
+   "square": 0.9643597237913741,
+   "fit": 2.230741435504594
+  },
+  {
+   "sample_id": "frame-00117-f3201900f174",
+   "group": "tetrio-singleplayer",
+   "stage": 3.206110204391224,
+   "square": 3.1800649476491043,
+   "fit": 1.1147884316200998
+  },
+  {
+   "sample_id": "frame-00118-bcf44fcf6c10",
+   "group": "tetrio-singleplayer",
+   "stage": 4.851291992522424,
+   "square": 5.0547861517898,
+   "fit": 2.912731956910884
+  },
+  {
+   "sample_id": "frame-00119-e318728c1e09",
+   "group": "tetrio-singleplayer",
+   "stage": 2.4207246804050406,
+   "square": 2.312812436713911,
+   "fit": 0.6448411902702946
+  },
+  {
+   "sample_id": "frame-00120-742413adbba6",
+   "group": "tetrio-singleplayer",
+   "stage": 3.71221703246634,
+   "square": 3.762170505683705,
+   "fit": 1.3728540230158566
+  },
+  {
+   "sample_id": "frame-00121-f855b27a0381",
+   "group": "tetrio-singleplayer",
+   "stage": 1.5541206073891956,
+   "square": 1.1750224020912798,
+   "fit": 1.5148810592141897
+  },
+  {
+   "sample_id": "frame-00122-8473c1350024",
+   "group": "tetrio-singleplayer",
+   "stage": 1.7318385339558766,
+   "square": 1.707549033596434,
+   "fit": 1.0394942834393082
+  },
+  {
+   "sample_id": "frame-00123-90355e2c3159",
+   "group": "tetrio-singleplayer",
+   "stage": 1.8366332810104455,
+   "square": 1.8236801835272134,
+   "fit": 0.9095764384691983
+  },
+  {
+   "sample_id": "frame-00124-4db0b4a828bd",
+   "group": "tetrio-singleplayer",
+   "stage": 1.7525624518633605,
+   "square": 1.6571425189002191,
+   "fit": 0.8404701839040177
+  },
+  {
+   "sample_id": "frame-00125-11f4a76e5aca",
+   "group": "tetrio-quickplay",
+   "stage": 3.5353338283301867,
+   "square": 3.315757847263752,
+   "fit": 1.5219667260510747
+  },
+  {
+   "sample_id": "frame-00126-1bccdae06bef",
+   "group": "tetrio-quickplay",
+   "stage": 3.7557602996161834,
+   "square": 3.7574252877798413,
+   "fit": 1.419949352145595
+  },
+  {
+   "sample_id": "frame-00127-d8e3b76d9699",
+   "group": "tetrio-quickplay",
+   "stage": 3.7327270238192525,
+   "square": 3.545477039428518,
+   "fit": 1.6279271299440432
+  },
+  {
+   "sample_id": "frame-00128-9e416f5dba4c",
+   "group": "tetrio-quickplay",
+   "stage": 3.974399125356904,
+   "square": 3.922506969599735,
+   "fit": 1.6321221676397037
+  },
+  {
+   "sample_id": "frame-00129-acd0808a204b",
+   "group": "tetrio-quickplay",
+   "stage": 3.2692560665890946,
+   "square": 3.1583716762949767,
+   "fit": 1.1243019670254908
+  },
+  {
+   "sample_id": "frame-00130-271c1a615b79",
+   "group": "tetrio-quickplay",
+   "stage": 2.709646952398596,
+   "square": 2.6408569124359293,
+   "fit": 1.075031879593978
+  },
+  {
+   "sample_id": "frame-00131-3587d4391808",
+   "group": "tetrio-quickplay",
+   "stage": 4.962731334328255,
+   "square": 4.957127474578293,
+   "fit": 3.0187837220434366
+  },
+  {
+   "sample_id": "frame-00132-4d3bf69aeac4",
+   "group": "tetrio-singleplayer",
+   "stage": 5.666325633065833,
+   "square": 6.164947532193525,
+   "fit": 3.443839382453196
+  },
+  {
+   "sample_id": "frame-00133-8e9e6b9cf88d",
+   "group": "tetrio-singleplayer",
+   "stage": 4.961284018261588,
+   "square": 5.0995165523961195,
+   "fit": 3.042708706776488
+  },
+  {
+   "sample_id": "frame-00134-e23736b9ad1e",
+   "group": "tetrio-singleplayer",
+   "stage": 3.0538719416585742,
+   "square": 3.023233197742349,
+   "fit": 0.8755505692967755
+  },
+  {
+   "sample_id": "frame-00135-2b35e43ece40",
+   "group": "tetrio-singleplayer",
+   "stage": 3.089642002435771,
+   "square": 1.6213057086145748,
+   "fit": 2.9194455351278092
+  },
+  {
+   "sample_id": "frame-00136-0d63c7d7702b",
+   "group": "tetrio-singleplayer",
+   "stage": 3.603027915869481,
+   "square": 3.6301327234513923,
+   "fit": 1.3189685516564755
+  },
+  {
+   "sample_id": "frame-00137-deeca8365ef6",
+   "group": "tetrio-singleplayer",
+   "stage": 4.416911958697848,
+   "square": 4.388341705839245,
+   "fit": 2.5338999624976903
+  },
+  {
+   "sample_id": "frame-00138-75cc6a562c77",
+   "group": "tetrio-singleplayer",
+   "stage": 5.701902383905068,
+   "square": 6.116539240622592,
+   "fit": 3.3891278114666235
+  },
+  {
+   "sample_id": "frame-00139-bbe46344d7e4",
+   "group": "tetrio-singleplayer",
+   "stage": 2.523371131621353,
+   "square": 2.1963247173144027,
+   "fit": 1.2639849523851292
+  },
+  {
+   "sample_id": "frame-00140-42e8a45d8f7a",
+   "group": "tetrio-singleplayer",
+   "stage": 2.524591573933232,
+   "square": 2.5749020151769613,
+   "fit": 0.5337047067778278
+  },
+  {
+   "sample_id": "frame-00141-a5bb61b9455b",
+   "group": "tetrio-singleplayer",
+   "stage": 3.743428534188431,
+   "square": 3.9844254555081027,
+   "fit": 2.1631841315508367
+  },
+  {
+   "sample_id": "frame-00142-62a1ed4cfd70",
+   "group": "fourtris",
+   "stage": 2.217089666909586,
+   "square": 2.5451300686822145,
+   "fit": 1.2814955346236232
+  },
+  {
+   "sample_id": "frame-00143-432ede443cfa",
+   "group": "fourtris",
+   "stage": 2.1146448351579323,
+   "square": 2.3668995537798296,
+   "fit": 1.2738660920271965
+  },
+  {
+   "sample_id": "frame-00144-8f813ac8c1df",
+   "group": "tetrio-quickplay",
+   "stage": 3.964077227502579,
+   "square": 3.8074569518284926,
+   "fit": 1.640278687280996
+  },
+  {
+   "sample_id": "frame-00145-d99f8d0af962",
+   "group": "tetrio-quickplay",
+   "stage": 3.7471546621265115,
+   "square": 3.569760075345228,
+   "fit": 1.7143046404505258
+  },
+  {
+   "sample_id": "frame-00146-3f80e781f7ab",
+   "group": "tetrio-quickplay",
+   "stage": 4.117425027053624,
+   "square": 4.484163205653345,
+   "fit": 1.8568246597441649
+  },
+  {
+   "sample_id": "frame-00147-8cc3ca015e35",
+   "group": "tetrio-quickplay",
+   "stage": 8.93999640649783,
+   "square": 10.632814424650693,
+   "fit": 6.10537681002602
+  },
+  {
+   "sample_id": "frame-00148-d6789fdf4906",
+   "group": "tetrio-singleplayer",
+   "stage": 4.898848102949878,
+   "square": 4.986621785648393,
+   "fit": 3.1621332419305093
+  },
+  {
+   "sample_id": "frame-00149-c66e679e5923",
+   "group": "blueprint",
+   "stage": 2.5029346316647443,
+   "square": 2.600433633461549,
+   "fit": 1.30695129423166
+  },
+  {
+   "sample_id": "frame-00150-89671fcd150a",
+   "group": "fourwide",
+   "stage": 3.2617891892198165,
+   "square": 3.3296395726631896,
+   "fit": 1.714233805353542
+  },
+  {
+   "sample_id": "frame-00151-4e41f6a034d7",
+   "group": "fourwide",
+   "stage": 2.8268442218730057,
+   "square": 2.928225692506065,
+   "fit": 1.5275709681611551
+  },
+  {
+   "sample_id": "frame-00152-b8544d8bb385",
+   "group": "fourwide",
+   "stage": 2.647035331931547,
+   "square": 2.737835970004752,
+   "fit": 1.2453969028249823
+  },
+  {
+   "sample_id": "frame-00153-547ce41359ef",
+   "group": "blueprint",
+   "stage": 3.2686197742965915,
+   "square": 3.5761519151724595,
+   "fit": 2.345960518722276
+  },
+  {
+   "sample_id": "frame-00154-262c8f116d36",
+   "group": "fourtris",
+   "stage": 2.248941565687407,
+   "square": 2.5304299669529775,
+   "fit": 1.414846293034036
+  },
+  {
+   "sample_id": "frame-00155-5c81862a2f9d",
+   "group": "fourwide",
+   "stage": 2.5837607679700283,
+   "square": 2.6535585935199646,
+   "fit": 1.1163952597784148
+  },
+  {
+   "sample_id": "frame-00156-8e0369a01d26",
+   "group": "fourwide",
+   "stage": 2.724749847100116,
+   "square": 2.819742348354858,
+   "fit": 1.2918725133136286
+  },
+  {
+   "sample_id": "frame-00157-b337e3f7ac9c",
+   "group": "fourwide",
+   "stage": 2.9859079019469745,
+   "square": 3.2259396316836897,
+   "fit": 1.5878352955468833
+  },
+  {
+   "sample_id": "frame-00158-6af11ed687f8",
+   "group": "fourtris",
+   "stage": 2.613468415648567,
+   "square": 2.742089738839534,
+   "fit": 1.2765761714545638
+  },
+  {
+   "sample_id": "frame-00159-e36b6490fdbb",
+   "group": "fourtris",
+   "stage": 2.252613314932141,
+   "square": 2.5419081055738584,
+   "fit": 1.20578773011689
+  },
+  {
+   "sample_id": "frame-00160-d6e3cbf834fa",
+   "group": "fourtris",
+   "stage": 2.1493517941291573,
+   "square": 2.443177664579559,
+   "fit": 1.348273714420069
+  },
+  {
+   "sample_id": "frame-00161-7f2362c16fc9",
+   "group": "fourtris",
+   "stage": 2.256715572037712,
+   "square": 2.5286935220961193,
+   "fit": 1.2935293027028476
+  },
+  {
+   "sample_id": "frame-00162-5504bfcc6d72",
+   "group": "fourtris",
+   "stage": 2.394474898033043,
+   "square": 2.7511417751718725,
+   "fit": 1.3155411711475165
+  },
+  {
+   "sample_id": "frame-00163-a928a8bc67ec",
+   "group": "fourtris",
+   "stage": 2.283517334923083,
+   "square": 2.6068851962971182,
+   "fit": 1.3082823257530913
+  },
+  {
+   "sample_id": "frame-00164-826f9760ae3d",
+   "group": "fourtris",
+   "stage": 2.2620797235790775,
+   "square": 2.552674148458168,
+   "fit": 1.2053339187461418
+  },
+  {
+   "sample_id": "frame-00165-252ec0b00e1c",
+   "group": "fourtris",
+   "stage": 2.211757610612132,
+   "square": 2.4932156264527823,
+   "fit": 1.258415506507942
+  }
+ ],
+ "scope": "Arithmetic on EXP-129's stored lattices. No forward pass, no cell label, and the fit group decides nothing."
+}
