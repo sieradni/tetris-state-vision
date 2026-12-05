@@ -206,7 +206,7 @@ class EvidenceFalsificationTests(unittest.TestCase):
     def test_the_documented_figure_survives_prose_whitespace(self):
         record = json.loads(power_record_path().read_text(encoding="utf-8"))
         path = str(power_record_path().relative_to(ROOT)).replace("\\", "/")
-        for document in ("docs/M3_TRUNK_WIDTH_LEVER.md", "docs/CONTINUATION_STATE.md"):
+        for document in ("docs/M3_TRUNK_WIDTH_LEVER.md", "docs/CHECKPOINT_LOG.md"):
             text = (ROOT/document).read_text(encoding="utf-8")
             mangled = text.replace("\n", "\n   ").replace(" ", "  ")
             self.assertTrue(figure_appears(mangled, record, path), document)

@@ -133,7 +133,7 @@ class ClosureConsistencyTest(unittest.TestCase):
     }
     KEEPS = ("M35", "M37", "M38", "M36")
     MOVES = ("M34", "M40", "M39", "M41")
-    DOCUMENTS = ("docs/M40_COMPOSED_ALIGNMENT.md", "docs/ROADMAP.md", "docs/CONTINUATION_STATE.md")
+    DOCUMENTS = ("docs/M40_COMPOSED_ALIGNMENT.md", "docs/ROADMAP.md", "docs/CHECKPOINT_LOG.md")
 
     @classmethod
     def setUpClass(cls):

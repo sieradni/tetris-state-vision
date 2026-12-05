@@ -81,7 +81,7 @@ class PrecisionLeverRecordTests(unittest.TestCase):
         self.assertIn("0.077 short of 0.90", text)
         self.assertIn("0.288 short of 0.70", text)
         for name in ("docs/M3_OCCUPANCY_REPRESENTATION.md", "docs/M3_OCCUPANCY_RANKING.md",
-                     "docs/ROADMAP.md", "docs/CONTINUATION_STATE.md"):
+                     "docs/ROADMAP.md", "docs/CHECKPOINT_LOG.md"):
             self.assertNotIn("0.176 short", (ROOT/name).read_text(encoding="utf-8"), name)
 
     def test_the_pair_is_matched_and_single_lever(self):

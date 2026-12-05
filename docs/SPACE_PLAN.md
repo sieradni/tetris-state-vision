@@ -170,3 +170,39 @@ future space emergency may retire, and only after the run's receipts and identit
   scored report. No retirement was performed.
 - **After:** `33.430` GiB by unique apparent bytes and `33.52` GiB by `du --block-size=1`, under the
   `36` GiB ceiling with about `2.5` GiB of headroom.
+
+## 13. Measurement after the 2026-12-04 space pass (EXP-128 state)
+
+The tree had been over its line since section 12: every experiment from EXP-029 to EXP-128 kept its
+rolling snapshots and no space pass ran, so the last recorded headroom was six weeks stale while 693
+job receipts landed. This pass measured it, reclaimed it and recorded it.
+
+- **Before:** `45.40` GiB apparent (`du -sb .`, this pass) and `46` GiB allocated (`du -sh .`).
+  `runs/` alone was `40.39` GiB by unique apparent bytes, with `1,813` snapshot files summing to
+  `48.90` GiB before hard links are counted once.
+- **Sanctioned hard-link audit:** `runs/space-audit-v4-r1.json` (`passed`, `1,221` files considered,
+  `23` duplicate files, `1,574,665,891` B = `1.467` GiB reclaimable), then applied as
+  `runs/space-audit-v4-apply-r1.json` (`passed`, `16` files linked, `675,690,204` B); every path,
+  byte and digest unchanged, only the inode shared.
+- **Retirements, four receipted passes:** `runs/space-retire-v4-r1.json` (`36` runs, `188` files,
+  `10,284,682,760` B), `-r2` (`19` runs, `76` files, `3,674,995,639` B), `-r3` (`3` runs, `12` files,
+  `580,110,648` B) and `-r4` (`12` runs, `48` files, `2,320,438,730` B). Every file is listed with its
+  bytes and sha256; only `training-snapshots/` was removed, and every selected run keeps its final
+  `checkpoint`, `summary.json`, curve, ledgers, probes, code archive and every job receipt.
+  `runs/exp044-base-fit` and `runs/exp044-d240-fit` are excluded because
+  `scripts/exp072_snapshot_ladder.py` reads their snapshots at every retained point; recovery,
+  stream and accumulation runs are excluded by name because a claim names them.
+- **After, closed and re-measured:** `37,678,040,922` B apparent = `35.09` GiB, and `37,982,308,352` B
+  allocated = `35.37` GiB (`du --block-size=1`), under the `36` GiB ceiling with `0.91` / `0.63` GiB
+  of headroom (`976,664,742` / `672,397,312` B). This reading is taken with the pass's closing
+  evidence and prose in place: the full suite's receipts - `runs/suite-space-handoff-r1..r6-job.json`
+  (`memory_pressure`, exit `125`, host OS-commit pressure, no test failure seen), `-r7` (`failed`,
+  exit `1`, a relative child path refused under V-030) and `-r8` (`passed`, exit `0`, `3,488` tests
+  `OK`) - and the closing edits to this page, [CONTINUATION_STATE.md](CONTINUATION_STATE.md),
+  [DIRECTION.md](DIRECTION.md) and [PLAN.md](PLAN.md).
+- **What the headroom buys:** a docs-only change costs nothing; the next card must plan its own
+  retirement before launch, because `0.63` GiB allocated is below the `1.5` GiB per-card ceiling in
+  [COMPUTE.md](COMPUTE.md) section 2. The order of sacrifice is section 4's; this pass did not touch
+  `runs/attempts` weights, and a later pass may extend retirement there.
+- **Evidence kept:** every receipt, log, scope/diagnosis JSON and every `docs/evidence/` file. The
+  selected runs' final checkpoints were not touched; only their rolling snapshot weights were.

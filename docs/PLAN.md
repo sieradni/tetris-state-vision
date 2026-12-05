@@ -305,6 +305,17 @@ with the document as it stands, since the read is uncalibrated on every populati
 and no field it writes is a claim. The research route is unchanged and blocked on the owner: the only measured
 target that admits is column `4`'s per-client form (EXP-119, EXP-125), a refit.
 
+**Current step, 2026-12-04 - the read wall is declared, and the deliverable is the read tool.** EXP-125
+states the wall in the gate's currency: the best granted-lattice read is `0.000833333` against the
+`0.000780200` admission point at the declared `2,304`-state corpus, its interval covers the requirement,
+the frame needs `0.064041` cells while the stage's median displacement is `0.159682`, and every frame
+mechanism the record built is refused. EXP-127 then measured the review channel at `+0.016135` F1 for
+`96` reviewed cells, below the `0.020` floor. So no accuracy card on this read family is admitted
+without the owner's per-client column-`4` refit; otherwise the deliverable is the readable read, and the
+accuracy half of Steps 3-4 is closed rather than deferred ([DIRECTION.md](DIRECTION.md) addendum
+seventy-nine). The fork between funding that refit and closing on the read is recorded there as the
+owner's choice: the read is the owner's 2026-12-02 deliverable, and no refit starts without their word.
+
 ## 3. The deciding measurement, and what it says
 
 The information half of section 1 is now measured on the population EXP-001 and EXP-013 draw from:

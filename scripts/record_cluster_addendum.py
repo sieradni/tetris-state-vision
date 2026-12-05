@@ -361,7 +361,7 @@ PUBLISHED = {
         "effective_occupied_operating", "effective_occupied_best", "effective_cells_range",
         "queue_exact", "hold_exact", "hold_deff", "hold_corrected_6", "hold_bootstrap_6",
         "auc_bar", "f1_bar"),
-    "docs/CONTINUATION_STATE.md": (
+    "docs/CHECKPOINT_LOG.md": (
         "precision_design_effect_range", "standard_error_inflation_range", "width_ratio_operating",
         "width_ratio_best", "effective_occupied_operating",
         "icc_operating_point_board", "icc_operating_point_group", "icc_best_point_board",

@@ -7,6 +7,7 @@ mechanical so a later edit cannot quietly drop a rule or a numeric kill criterio
 
 import json
 import re
+import subprocess
 from pathlib import Path
 import unittest
 
@@ -161,7 +162,7 @@ class OccupancyReachContractTests(unittest.TestCase):
                 self.assertIn(phrase, document, f"{name} {phrase}")
 
     def test_the_handoff_checkpoint_carries_the_verdict(self):
-        text = read("docs/CONTINUATION_STATE.md")
+        text = read("docs/CHECKPOINT_LOG.md")
         self.assertIn("EXP-040: the existing occupancy head's readout is saturated", text)
         for phrase in ("0.862637", "0.005066", "0.05", "readout-saturated",
                        "component_capacity > 0"):
@@ -175,7 +176,7 @@ class OccupancyReachContractTests(unittest.TestCase):
         self.assertEqual(verification["corpus"]["verdict"], "corpus-valid")
         self.assertEqual(verification["corpus"]["defects"], 0)
         self.assertEqual(verification["corpus"]["cases"], 1728)
-        state = read("docs/CONTINUATION_STATE.md")
+        state = read("docs/CHECKPOINT_LOG.md")
         for name in (verification["suite"]["path"], verification["corpus"]["path"]):
             self.assertIn(f"`{name}` at `1d36116`", state)
         self.assertIn("Both are historical: EXP-041 moved `scripts/`", state)
@@ -188,6 +189,53 @@ class OccupancyReachContractTests(unittest.TestCase):
                        "`0.026%`", "Nothing is fitted", "pre-registered before any EXP-040 receipt"):
             self.assertIn(phrase, card, phrase)
         self.assertEqual(self.aggregate()["card_outcome"]["contradiction"], None)
+
+
+class HandoffCurrentPageTests(unittest.TestCase):
+    """The entry point stays short, its history complete, and its gate covers this head.
+
+    The failure this replaces: a 8,883-line handoff whose newest record sat below older material
+    and whose checkpoint ordinals were reused, so a reader could cite the wrong "current state".
+    """
+
+    CURRENT = ROOT / "docs" / "CONTINUATION_STATE.md"
+    ARCHIVE = ROOT / "docs" / "CHECKPOINT_LOG.md"
+    HEADING = re.compile(r"^\*\*Checkpoint (\d{4}-\d{2}-\d{2}) \(([^)]+)\)", re.MULTILINE)
+    GATE = re.compile(r"\*\*Gate receipt:\*\* `(?P<receipt>runs/[^`]+)`")
+    LIMIT = 400
+
+    def test_the_current_page_is_bounded(self):
+        lines = self.CURRENT.read_text(encoding="utf-8").splitlines()
+        self.assertLessEqual(len(lines), self.LIMIT,
+                             "the entry point must stay a short checkpoint, not the whole history")
+
+    def test_checkpoint_labels_are_unique_per_date(self):
+        labels = [match.groups()
+                  for text in (self.CURRENT.read_text(encoding="utf-8"),
+                               self.ARCHIVE.read_text(encoding="utf-8"))
+                  for match in self.HEADING.finditer(text)]
+        self.assertGreaterEqual(len(labels), 48, "the archive lost checkpoint entries")
+        self.assertEqual(len(labels), len(set(labels)), "a checkpoint label appears twice")
+
+    def test_the_current_gate_receipt_covers_the_shipped_head(self):
+        text = self.CURRENT.read_text(encoding="utf-8")
+        citations = list(self.GATE.finditer(text))
+        self.assertEqual(len(citations), 1, "the current page cites exactly one gate receipt")
+        data = json.loads((ROOT / citations[0].group("receipt")).read_text(encoding="utf-8"))
+        recorded = data.get("git_head") or (data.get("tree") or {}).get("head")
+        self.assertTrue(recorded, "the cited gate receipt records no head")
+        self.assertFalse(data.get("git_dirty", False), "the cited gate ran on a dirty tree")
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                              capture_output=True, text=True).stdout.strip()
+        if not head:
+            self.skipTest("not a git checkout")
+        ancestor = subprocess.run(["git", "merge-base", "--is-ancestor", recorded, head], cwd=ROOT)
+        self.assertEqual(ancestor.returncode, 0, "the gate head is not reachable from HEAD")
+        changed = subprocess.run(["git", "diff", "--name-only", recorded, head], cwd=ROOT,
+                                 capture_output=True, text=True).stdout.splitlines()
+        moved = [name for name in changed if name.startswith(("src/", "scripts/"))]
+        self.assertEqual(moved, [], "code changed after the cited gate ran")
+
 
 
 if __name__ == "__main__":

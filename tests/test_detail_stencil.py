@@ -219,7 +219,7 @@ class StencilLeverRecordTests(unittest.TestCase):
         self.assertIn("0.020 short of 0.90", text)
         self.assertIn("0.209 short of 0.70", text)
         self.assertIn("precision_improved = false", text)
-        for name in ("docs/M3_OCCUPANCY_RANKING.md", "docs/ROADMAP.md", "docs/CONTINUATION_STATE.md"):
+        for name in ("docs/M3_OCCUPANCY_RANKING.md", "docs/ROADMAP.md", "docs/CHECKPOINT_LOG.md"):
             body = (ROOT/name).read_text(encoding="utf-8")
             self.assertIn("encoder resolution", body, name)
             self.assertIn("stencil", body.lower(), name)

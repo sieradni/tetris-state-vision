@@ -159,7 +159,7 @@ class ClusterAddendumTests(unittest.TestCase):
             addendum.check_published(drifted)
 
     def test_the_old_wrong_multiplier_is_gone_from_the_record(self):
-        for name in ("docs/M3_WIDENED_DECIDING_POPULATION.md", "docs/CONTINUATION_STATE.md",
+        for name in ("docs/M3_WIDENED_DECIDING_POPULATION.md", "docs/CHECKPOINT_LOG.md",
                      "docs/BUG_LOG.md"):
             text = (ROOT/name).read_text(encoding="utf-8")
             self.assertNotIn("over-confident by 3.4", text.replace("\r\n", "\n"), name)

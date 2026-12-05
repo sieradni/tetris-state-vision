@@ -19,8 +19,13 @@ captures **no**, so the real-capture path is closed rather than deferred and the
 readable read, `tetris-vision read` ([docs/READ_TOOL.md](docs/READ_TOOL.md)). **2026-12-04:** the owner's
 decision makes a person's recorded correction in `tools/viewer` the only human supervision (rule 1),
 admissible only through a `training_admissible: true` record bound to its read and fitted only on the
-cell it names (`scripts/review_labels.py`, [EXP-126](docs/EXPERIMENT_CARDS.md)); it is decided on the
-held-out split and is unmeasured until the review volume passes its floor. [docs/PLAN.md](docs/PLAN.md) states which step
+cell it names (`scripts/review_labels.py`, [EXP-126](docs/EXPERIMENT_CARDS.md)); its label-efficiency
+frontier is measured at `+0.016135` F1 for `96` reviewed cells against the `0.020` floor, which it
+does not reach ([REVIEW_FRONTIER_RESULT.md](docs/REVIEW_FRONTIER_RESULT.md)). **2026-12-04, the wall:**
+the read admits no further accuracy card on this family - the best granted point is `0.000833333`
+against the `0.000780200` admission and the frame requirement is `0.064041` cells
+([EXP125_READ_WALL.md](docs/EXP125_READ_WALL.md)) - so the release deliverable is the read tool, and
+the only admitting route, a per-client column-`4` refit, is the owner's. [docs/PLAN.md](docs/PLAN.md) states which step
 is being worked and the measured reading that decides it. Read [docs/DIRECTION.md](docs/DIRECTION.md), then
 [docs/MODEL_DESIGN.md](docs/MODEL_DESIGN.md) and
 [docs/SYNTHETIC_CORPUS.md](docs/SYNTHETIC_CORPUS.md). The milestone history below is evidence,

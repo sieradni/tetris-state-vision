@@ -131,7 +131,7 @@ class DurableFindingTests(unittest.TestCase):
             "docs/CORE_GOALS.md": ("`0.898894`", "`2.99` cells"),
             "docs/PLAN.md": ("2b. Canonicalizer", "`0.898894`"),
             "docs/MODEL_DESIGN.md": ("`<= 0.17%`", "`0.898894`"),
-            "docs/CONTINUATION_STATE.md": ("EXP-029", "`geometry-bound`"),
+            "docs/CHECKPOINT_LOG.md": ("EXP-029", "`geometry-bound`"),
             "AGENTS.md": ("Reads, lattices and exactness", "`0.242`", "`0.026%`"),
             "README.md": ("`0.898894`", "EXACTNESS_ARITHMETIC"),
             "docs/BUG_LOG.md": ("V-242", "V-243"),

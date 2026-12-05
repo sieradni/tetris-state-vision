@@ -43,7 +43,7 @@ class DecidingPowerPin(unittest.TestCase):
 
     def test_the_documented_figure_is_the_records_sentence(self):
         path = str(self.path.relative_to(ROOT)).replace("\\", "/")
-        for document in ("docs/M3_TRUNK_WIDTH_LEVER.md", "docs/CONTINUATION_STATE.md"):
+        for document in ("docs/M3_TRUNK_WIDTH_LEVER.md", "docs/CHECKPOINT_LOG.md"):
             text = (ROOT/document).read_text(encoding="utf-8")
             self.assertTrue(figure_appears(text, self.record, path), document)
 

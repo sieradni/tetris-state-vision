@@ -26,7 +26,7 @@ QUOTING_DOCS = [
     "docs/EXP103_ADJUDICATION.md",
     "docs/EXP103_ENLARGED_FIT.md",
     "docs/DIRECTION.md",
-    "docs/CONTINUATION_STATE.md",
+    "docs/CHECKPOINT_LOG.md",
     "docs/PLAN.md",
     "docs/SESSION_HANDOFF.md",
     "README.md",

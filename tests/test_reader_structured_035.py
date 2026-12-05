@@ -182,7 +182,7 @@ class ResultTests(unittest.TestCase):
                                                    "`4.2667%`", "`0.051191`"),
             "docs/DIRECTION.md": ("residual-in-labels", "coverage product first", "`0.837730`"),
             "docs/PLAN.md": ("EXP-035", "`0` exact boards", "coverage product"),
-            "docs/CONTINUATION_STATE.md": ("EXP-035", "residual-in-labels", "`0` exact boards"),
+            "docs/CHECKPOINT_LOG.md": ("EXP-035", "residual-in-labels", "`0` exact boards"),
             "docs/BUG_LOG.md": ("V-250", "V-249"),
         }.items():
             text = (ROOT/name).read_text(encoding="utf-8")

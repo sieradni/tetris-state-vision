@@ -183,7 +183,7 @@ class DurableStudentFindingTests(unittest.TestCase):
             "docs/DIRECTION.md": ("structured decoding, then a canonicalizer", "`10.921`",
                                   "`0.847703`", "unlanded"),
             "docs/PLAN.md": ("Unlanded 2026-11-21 (EXP-032/033/034)", "`10.921`", "`0.847703`"),
-            "docs/CONTINUATION_STATE.md": ("EXP-032 to EXP-034", "`0.268507`", "`0.373851`",
+            "docs/CHECKPOINT_LOG.md": ("EXP-032 to EXP-034", "`0.268507`", "`0.373851`",
                                            "V-249"),
             "docs/BUG_LOG.md": ("V-247", "V-248", "V-249", "`10.921`"),
         }.items():

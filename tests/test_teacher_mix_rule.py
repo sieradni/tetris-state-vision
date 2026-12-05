@@ -18,7 +18,7 @@ import reader_trial_read as read  # noqa: E402
 RULE = read.TEACHER_MIX_RULE
 TABLE = ROOT/"docs"/"evidence"/"teacher-mix-v4.json"
 DOCS = {name: (ROOT/name).read_text(encoding="utf-8")
-        for name in ("docs/DIRECTION.md", "docs/CONTINUATION_STATE.md", "AGENTS.md")}
+        for name in ("docs/DIRECTION.md", "docs/CHECKPOINT_LOG.md", "AGENTS.md")}
 
 
 class ArchivedCardTests(unittest.TestCase):
@@ -91,7 +91,7 @@ class DiscoverabilityTests(unittest.TestCase):
         for name, fragments in {
             "AGENTS.md": ("teacher is only a teacher where it was measured", "V-249"),
             "docs/DIRECTION.md": ("teacher is only a teacher where it was measured", "V-249"),
-            "docs/CONTINUATION_STATE.md": ("V-249", "teacher_mix_table"),
+            "docs/CHECKPOINT_LOG.md": ("V-249", "teacher_mix_table"),
         }.items():
             for fragment in fragments:
                 self.assertIn(fragment, DOCS[name], f"{name} lost {fragment!r}")

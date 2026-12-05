@@ -2828,9 +2828,11 @@ The arm is [EXP-126](EXPERIMENT_CARDS.md): rows from `scripts/review_labels.py`,
 held-out client split by a paired three-seed block, killed below `0.020` per-cell F1 gain. Its
 information is bounded by the review: every stored read refuses `200` of `200` board cells, so one
 board can supply at most `200` reviewed cells, and the card admits no fit below `8` boards at `4`
-cells. At this state the record holds `1` stored review, opted out, so the channel reads
-`exp126-insufficient-labels` - the design is complete and its effectiveness is unmeasured until the
-review volume passes that floor.
+cells. At this state the record holds `1` stored review, opted out (`runs/viewer-demo`), so the
+channel reads `exp126-insufficient-labels` - the design is complete and no fit is admissible at that
+census. Addendum seventy-seven below then measures what a record buys - `+0.016135` F1 at `96`
+simulated reviewed cells, `0.003865` below the `0.020` floor - so the channel is measured, and still
+inadmissible at this declaration.
 
 
 ## Addendum seventy-seven - the review channel's frontier is measured (2026-12-04)
@@ -2879,3 +2881,34 @@ export, the library, `validate`, every documented exit, the batch and the base i
 (`runs/artifact-check-r18-job.json`: `passed`, exit `0`, `106.629` s, `581,902,336` B peak,
 `git_dirty: false` at `da0683a`; [artifact-check-r11.json](artifact-check-r11.json)). No capture, real image, accuracy number,
 threshold or verdict moves; the `166` captures remain the owner's **no**, and nothing was pushed.
+
+## Addendum seventy-nine - the read wall is declared, and the release deliverable is the read tool (2026-12-04)
+
+EXP-125 stated the wall in the gate's own currency: at the declared `2,304`-state non-training corpus
+admission needs a per-cell point of at most `0.000780200`, the best measured granted-lattice fit is
+`0.000833333` (`1.0681x` it), its interval covers the requirement, and the product frame needs
+`0.064041` cells against the deterministic stage's `0.159682` median. No corpus size to `6,737`
+admits (EXP-116), the fit curve peaks at `1,024` (EXP-120), and every frame estimator is refused
+(EXP-095 to EXP-110b). EXP-126 and EXP-127 then measured the supervision channel: `+0.016135` F1 at
+`96` simulated reviewed cells, below the programme's `0.020` floor.
+
+Two independent mechanisms - admission precision and frame geometry - and a measured cause are now on
+the record, so the wall is declared for this read family, this corpus and this decision rule.
+
+- **No accuracy card on this family is admitted** without the owner's per-client column-`4` refit,
+  the only target EXP-117 and EXP-119 measured as admitting (`0.000696485` before the interval), and
+  one that EXP-037/EXP-038's rule requires be fitted on the client it decides.
+- **The release deliverable is the readable read** ([READ_TOOL.md](READ_TOOL.md)): it ships, it names
+  every refused slot, and no field it writes is an accuracy claim.
+- **What this does not claim:** not an information wall (the `64`-cell residual is local and real),
+  not a bar on a new information source, objective or sub-`0.1`-cell frame, and not a real-population
+  number - the `166` captures remain the owner's **no**.
+
+**Whose decision the fork is.** Declaring the wall is the agent's to make under the standing grant,
+because it states what the record measures and moves no threshold, bar or product claim. The choice the
+wall leaves is the owner's, and this record states it as such rather than deferring it: either fund the
+per-client column-`4` refit - the only measured target that admits, and one EXP-037/EXP-038's rule
+requires be fitted on the client it decides - or close the synthetic line on the readable read. Neither
+branch is taken on the owner's behalf here: the read tool is the deliverable the owner asked for on
+2026-12-02, and the refit is unstarted until the owner says so.
+

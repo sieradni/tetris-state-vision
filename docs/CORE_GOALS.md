@@ -32,6 +32,14 @@ closed rather than deferred: Step 3a, M3's real-image items 4-5 and P4's real-ca
 closed, and no real-domain or `95%` real-population number will be claimed. The release surface is the
 readable read with abstentions counted ([READ_TOOL.md](READ_TOOL.md)).
 
+**2026-12-04:** EXP-125 declares the read wall in the gate's currency (best granted point
+`0.000833333` against the `0.000780200` admission; frame requirement `0.064041` cells against the
+stage's `0.159682` median), and EXP-127 measures the reviewer-record channel at `+0.016135` F1 for
+`96` cells against the `0.020` floor. There is therefore no admitted accuracy route on this read
+family except a per-client column-`4` refit, which is the owner's; the release deliverable is the
+readable read with abstentions counted ([PLAN.md](PLAN.md), [DIRECTION.md](DIRECTION.md) addendum
+seventy-nine).
+
 The current State 1.1 and one-board prototype have narrower capacity than the
 end goal. Do not quietly reduce the goal to the prototype's existing coverage.
 The supplied research brief is design evidence; it is not an instruction to

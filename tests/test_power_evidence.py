@@ -27,7 +27,7 @@ EVIDENCE = ROOT/"docs/evidence/m3-power-mde-r5/result.json"
 DOC = ROOT/"docs/M3_MINIMUM_DETECTABLE_EFFECT.md"
 REPLICATION = ROOT/"docs/M3_COMPUTE_REPLICATION.md"
 ROADMAP = ROOT/"docs/ROADMAP.md"
-STATE = ROOT/"docs/CONTINUATION_STATE.md"
+STATE = ROOT/"docs/CHECKPOINT_LOG.md"
 
 
 def walk(actual, expected, path="result"):

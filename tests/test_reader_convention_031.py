@@ -161,7 +161,7 @@ class DurableFindingTests(unittest.TestCase):
             "docs/DIRECTION.md": ("Order unchanged", "`0.521607`", "`0.051191`",
                                   "EXP-031"),
             "docs/PLAN.md": ("Confirmed 2026-11-21 (EXP-031)", "`0.521607`", "`0.051191`"),
-            "docs/CONTINUATION_STATE.md": ("EXP-031", "`stage-confirmed`", "`0.521607`"),
+            "docs/CHECKPOINT_LOG.md": ("EXP-031", "`stage-confirmed`", "`0.521607`"),
             "docs/BUG_LOG.md": ("V-246", "`0.326096`", "**not** re-scored"),
             "docs/EXP031_CONVENTION_CONTROL.md": ("`0.521607`", "`-0.135159`",
                                                   "`9.404520`", "`0.051191`"),
