@@ -95,6 +95,16 @@ that authorization already given not be sought again. Implemented as:
 - There is no human cell annotation. Human time is for plausibility review only
   ("could this board occur"), never for labelling cells. Real captures are for
   unsupervised adaptation and review, never a labelled benchmark.
+- **Real-capture lattice supervision (owner amendment, 2026-12-05).** A board box the
+  owner recorded is *lattice* supervision and nothing more: it fixes the playfield
+  rectangle, so it fixes `origin`, `u`, `v` with `pitch = w/10, h/20` and square cells
+  ([docs/REAL_BOX_CONVENTION.md](docs/REAL_BOX_CONVENTION.md)). It never becomes
+  occupancy, an active, a ghost, a queue entry, a corpus label, a benchmark answer or a
+  score; the document it writes keeps all `200` cells `null`, every layer `unknown` and
+  `decision: needs_review` with `model_id: null`. The client group of a capture is
+  **declared by the owner**, never inferred, and a declared group is a grouping, not a
+  label. A frame measured against these boxes is a real-domain measurement; an accuracy
+  claim still needs a corpus client, because a real board has no per-cell label.
 - Before declaring a wall: two independent mechanisms, a measured cause stated as an
   information or capacity bound, and the cheap decisive instrument run first
   (DIRECTION section 5). A promising direction is attacked, not abandoned after one
@@ -127,8 +137,9 @@ is its card.
    its record says `training_admissible: true`, binds that read's `document_sha256`, and fits
    nothing but the slot it names: it supervises the occupancy head alone, never a corpus label,
    never a benchmark answer and never a score. Do not scrape a labelled corpus, and never treat
-   the 166 real captures as training labels; they are for unsupervised adaptation and review
-   only.
+   the 166 real captures as occupancy labels; a board box is lattice supervision only (the
+   lattice-supervision rule above), and the captures themselves are for unsupervised
+   adaptation and review.
 2. **Human effort is plausibility review and, where the person chooses, the recorded correction
    of a refused slot.** The owner may be asked "could this board occur in a real game" at board
    level, and may record a slot the read refused; no annotation pass over boards, no per-cell

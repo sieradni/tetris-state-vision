@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture classification</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <div class="counter"><strong id="counter">0 / 0</strong> <span id="remaining" class="hint"></span></div>
+  <div class="tools">
+    <label><input type="checkbox" id="filter" checked> unanswered only</label>
+    <label><input type="checkbox" id="showboxes" checked> boxes <kbd>b</kbd></label>
+    <button id="save-labels" type="button">Save list</button>
+    <button id="do-export" type="button">Export groups.json</button>
+  </div>
+</header>
+
+<details id="editor">
+  <summary>client groups &mdash; one per line, editable; keys <kbd>1</kbd>&ndash;<kbd>9</kbd></summary>
+  <textarea id="labels" spellcheck="false" rows="8"></textarea>
+  <p class="hint">A name typed through <kbd>o</kbd> is appended here and stays available for every
+  later capture. Editing this list changes only the keyboard order; recorded answers keep the
+  group name they were recorded with.</p>
+</details>
+
+<main>
+  <figure>
+    <div id="frame">
+      <img id="shot" alt="capture under classification">
+      <div id="overlay"></div>
+    </div>
+    <figcaption>
+      <span id="meta" class="hint">&mdash;</span>
+      <span id="answer" class="answer"></span>
+    </figcaption>
+  </figure>
+</main>
+
+<footer>
+  <div class="note">
+    <label for="note"><kbd>n</kbd> note</label>
+    <input id="note" type="text" maxlength="500" autocomplete="off" spellcheck="true"
+           placeholder="anything noteworthy about this image &mdash; Enter to save, Esc to discard">
+  </div>
+  <div id="choices" class="choices"></div>
+  <div class="other">
+    <label for="other"><kbd>o</kbd> other</label>
+    <input id="other" type="text" autocomplete="off" spellcheck="false"
+           placeholder="type a group and press Enter">
+    <button id="flag" type="button" title="something about this capture is wrong">flag <kbd>f</kbd></button>
+  </div>
+  <div id="status" class="status" role="status"></div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

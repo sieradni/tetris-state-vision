@@ -109,6 +109,19 @@ installed `REVIEW_TARGETS`, and a review record is never a label; see
 [tools/viewer/README.md](tools/viewer/README.md). There is no screen capture, no hotkey
 and no capture pipeline, and the `166` captures remain the owner's **no**.
 
+## Classifying the real captures (local, beside the viewer)
+
+`tools/classify/` is the owner's own console for the `166` captures: one image at a time, a
+group chosen by number, an explicit flag, and free-text notes. It is stdlib only, binds
+`127.0.0.1` on port `8766`, keeps `runs/classify/{session,labels,groups}.json`, and
+**Export groups.json** writes the `166` entries sorted with a digest over the document. The
+group it records is a grouping, not a label, and `scripts/bind_real_captures.py` turns that
+export plus the label boxes into each record's declared `client_family` and its **lattice**
+annotation - see [docs/REAL_BOX_CONVENTION.md](docs/REAL_BOX_CONVENTION.md). A box fixes
+`origin`, `u` and `v` and nothing else: every annotation keeps `200` null cells, unknown
+layers and `decision: needs_review`, so the captures measure the frame and the refusals and
+never become occupancy.
+
 **Scope of this release.** Supported: the library import and analysis path (`VisionState`,
 `to_solver_input`), the read tool, the plan and workflow contracts, and - in the console -
 the in-page **Generate a synthetic demo image** button, typed image paths, uploads, the

@@ -23,7 +23,7 @@ green integrity/resource tests are foundations, not proof of model accuracy.
 | 3. A learned image-to-state model | Model inputs are pixels and validity masks. Labels or oracle geometry never enter ordinary inference. Train/evaluate the complete joint task. Compare scratch, compatible pretrained initialization and a direct decoder using controlled data/splits/budgets; do not select an architecture from a short or underfit pilot. |
 | 4. Credible data | Expand layouts, scales, skins, backgrounds, densities, positions, crops, occlusion and transitions. Re-observe synthetic labels at the final rendered/captured scale. Real labels require permission, independent review and honest session/ancestry/family grouping; related frames must not leak across splits. |
 | 5. Demonstrated learning | Meet declared joint training-fit diagnostics and show performance on independent development populations. Report exact boards and complete component states, misses, false positives and type/pose errors. Low loss or high average empty-cell accuracy is insufficient. Diagnose failures before extending runs. |
-| 6. Real-image release gate | At least **95% exact complete state on the readable real population**, with abstentions counted as failures. That population has no labels and none will be commissioned, so [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) splits the claim: certify 95% on the 328 held-out synthetic cases and record real plausibility/coverage on the 166 captures; never assert the real 95% number. Report population definitions, sample/group counts, uncertainty intervals appropriate to dependencies, calibration and risk/coverage. Separate ambiguous, unsupported and no-board populations. A synthetic fit does not meet this gate. **Readable** is defined per client by an identifiability audit ([DIRECTION.md](DIRECTION.md) section 1): entries the pixels do not determine are `unknown` and are scored as failures, and the audit may not be redefined after a measurement. |
+| 6. Real-image release gate | At least **95% exact complete state on the readable real population**, with abstentions counted as failures. That population has no per-cell labels and none will be commissioned, so [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) splits the claim: certify 95% on the 328 held-out synthetic cases and record real plausibility/coverage on the 166 captures; never assert the real 95% number. Report population definitions, sample/group counts, uncertainty intervals appropriate to dependencies, calibration and risk/coverage. Separate ambiguous, unsupported and no-board populations. A synthetic fit does not meet this gate. **Readable** is defined per client by an identifiability audit ([DIRECTION.md](DIRECTION.md) section 1): entries the pixels do not determine are `unknown` and are scored as failures, and the audit may not be redefined after a measurement. |
 | 7. Usable, bounded runtime | Verify exported-artifact prediction parity and measure CPU latency and peak memory on named hardware. Declare deployment latency/memory budgets before judging them; product budgets remain to be agreed. Retain review/unsupported decisions until quality is validated. Add thin solver/bot adapters without a parser dependency. |
 | 8. Reproducible delivery | Pin source/configuration/weights/data identity, retain honest complete/partial statuses and raw receipts, verify recovery and resource limits, and keep tests/docs current. A contributor must be able to reproduce each claimed result from its named artifacts. |
 
@@ -147,10 +147,16 @@ the finished studies, and do not add another occupancy flag.
 
 ## Real screenshots
 
-The owner's 166 screenshots have uncertain board answers. They are unreviewed
-drafts with **zero training/scoring eligibility**. They are excluded from the
-handoff ZIP and Git repository. They can inform qualitative inspection and future
-annotation planning; they cannot be called a labeled benchmark or scored by
+The owner's 166 screenshots have uncertain board answers, and no per-cell label exists or will
+be commissioned. Under the owner's amendment of 2026-12-05 they carry a declared client group
+and a box-derived **lattice** annotation ([REAL_BOX_CONVENTION.md](REAL_BOX_CONVENTION.md)):
+`166/166` records are `permission.training` and `permission.evaluation` with
+`review.status: draft`, every annotation is a `VisionState` document with `200` null cells,
+unknown layers and `decision: needs_review`, and the images themselves stay out of the handoff
+ZIP and the repository while the box documents (no pixels, `4.0 MB`) are committed beside the
+manifest. What that buys is the **frame** and the **refusals**, never occupancy: a real board
+cannot be scored per cell, so accuracy on the real population is only ever measured through a
+corpus client that matches it. They are still not a labelled benchmark, and never a score by
 agreement with the old parser. See [CORPUS.md](CORPUS.md) and
 [REAL_STRESS_SET.md](REAL_STRESS_SET.md).
 

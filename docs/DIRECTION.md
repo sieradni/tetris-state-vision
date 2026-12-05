@@ -61,7 +61,7 @@ is the reason for a phase below.
 | **1. Registration below ~0.1 cell** | A per-cell colour read with a `+/-0.3`-cell footprint loses `0.938` F1 when moved 2.48 cells ([M48](M48_GEOMETRY_READ.md)). No read survives a two-cell error. | Raster geometry is at `0.329` cells, 26/28 boards inside `0.25` ([M55](M55_COLUMN_CONSENSUS.md)). The model's own well is now measured twice on the held-out clients and both learned mechanisms miss by an order of magnitude: `3.032107` cells pooled mean for direct quad regression (EXP-001) and `2.332689` for canonical-frame residual refinement (EXP-001b, [EXP001B_RENDER_COMPARE.md](EXP001B_RENDER_COMPARE.md)), so this condition is not met by the learned path at all and B's canonicalization is retired. The aliased client's `2.27` ridge is **not** a template-draw artefact: ([EXP-014](EXP014_APPEARANCE_ENSEMBLE.md)) the mean over eight independent appearance draws removes `2.0%` of it, so appearance sampling is excluded from the registration gap and what remains is the search and its budget. |
 | **2. A calibrated per-cell read at that lattice** | The gate charges a global `0.0` crossing. The winner's best global threshold is `0.690` F1, its fixed `0.0` is `0.373`, and its label-fitted per-board bound is `0.764` ([M30](M30_OPERATING_POINT.md), [M31](M31_DECISION_RULE.md)). | Exists as a fixed logistic read at the true lattice (`0.975`); does not exist as a learned read at its own lattice. |
 | **3. Identifiability respected** | Under a monochrome or custom skin, piece *type* is not recoverable from pixels; under occlusion, cells are not recoverable. A gate that demands them is unsatisfiable by construction. | Schema supports `unknown`, the observer implements it, but the gate and the model's losses do not yet separate "error" from "not determined". |
-| **4. Real-domain transfer without labels** | Synthetic fit is not a release claim. There is no human annotation and there will be none. | 166 real captures exist and are unused; the training corpus has never seen a second skin, so transfer is currently untestable. |
+| **4. Real-domain transfer without labels** | Synthetic fit is not a release claim. There is no human annotation and there will be none. | 166 real captures now carry the owner's declared group and a box-derived lattice, so the frame is measured there ([EXP-129](EXPERIMENT_CARDS.md)); the training corpus has still never seen a second skin, and no per-cell label exists on a real board, so transfer accuracy waits on a matched corpus client ([EXP-132](EXPERIMENT_CARDS.md)). |
 
 Near-perfection **is** possible for image-supported state on readable captures, because condition
 2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does
@@ -315,6 +315,16 @@ rendered or predicted board and asking "could this occur in a real game, yes or 
 cheap, it needs no cell-level labelling, and it is a real-domain check the generator cannot give
 us. The 166 real captures are used for unsupervised adaptation and for plausibility review; they
 are never treated as a labelled benchmark.
+
+Since the owner's amendment of 2026-12-05, a board box the owner recorded is **lattice
+supervision**: it fixes the playfield rectangle and therefore `origin`, `u` and `v`, and
+nothing else - never occupancy, a layer, a queue entry or a score, and the document it writes
+carries `200` null cells and `decision: needs_review`
+([REAL_BOX_CONVENTION.md](REAL_BOX_CONVENTION.md)). The client group of a capture is declared
+by the owner, never inferred. That makes the **frame** and the **refusals** measurable on the
+real population, and it does not make accuracy measurable there: a real board has no per-cell
+label, so an occupancy number is only ever measured on a corpus client that matches the
+population ([EXP-132](EXPERIMENT_CARDS.md)).
 
 ## 9. The program
 
