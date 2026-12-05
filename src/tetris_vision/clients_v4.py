@@ -574,3 +574,48 @@ _committed = {client.name: client for client in ALL_CLIENTS_V4}
 for _client in ALL_CLIENTS_V4B:
     if _client.name in _committed and _committed[_client.name] != _client:
         raise ValueError(f"v4b redefines committed client {_client.name}")
+
+
+# --------------------------------------------------------------------------------------
+# Real-match clients (EXP-132).  Declared from the measured signature of the owner's six
+# groups in docs/exp129-frame-audit.json - playfield pitch in pixels per cell, capture size,
+# and the skin family - so that a corpus client reproduces the population the captures came
+# from.  They are deliberately NOT part of ALL_CLIENTS_V4/V4B: the committed populations, the
+# drift pins and every earlier receipt keep their identity, and a card that wants these
+# clients names them.
+# --------------------------------------------------------------------------------------
+
+REAL_MATCH_TRAIN_CLIENTS_V4: Final = (
+    ClientV4("realmatch_tetrio_singleplayer", "tetrio-singleplayer", ui="side",
+             palette="distinct", piece="bevel", ghost="alpha", grid="lines", frame="thin",
+             panel="rounded", background="gradient", cell=34, capture=1024, aspect=1.0,
+             queue_count=5, stats=("score", "level", "lines"), logo=True),
+    ClientV4("realmatch_tetrio_tetra_league", "tetrio-tetra-league", ui="side",
+             palette="neon", piece="glossy", ghost="outline", grid="lines", frame="bezel",
+             panel="glass", background="gradient", cell=28, capture=922, aspect=1.0,
+             queue_count=4, stats=("score", "lines"), logo=True),
+    ClientV4("realmatch_tetrio_quickplay", "tetrio-quickplay", ui="side",
+             palette="pastel", piece="flat", ghost="shadow", grid="dots", frame="thin",
+             panel="flat", background="solid", cell=20, capture=672, aspect=1.0,
+             queue_count=3, stats=("score",)),
+)
+
+REAL_MATCH_HELDOUT_CLIENTS_V4: Final = (
+    ClientV4("realmatch_fourtris", "fourtris", ui="side",
+             palette="distinct", piece="bevel", ghost="alpha", grid="lines", frame="thin",
+             panel="rounded", background="gradient", cell=36, capture=1024, aspect=1.0,
+             queue_count=5, stats=("score", "lines"), held_out=True),
+    ClientV4("realmatch_fourwide", "fourwide", ui="side",
+             palette="gameboy", piece="flat", ghost="shadow", grid="none", frame="thin",
+             panel="flat", background="solid", cell=26, capture=889, aspect=1.0,
+             queue_count=3, stats=("score",), held_out=True),
+    ClientV4("realmatch_blueprint", "blueprint", ui="side",
+             palette="two_tone", piece="bevel", ghost="alpha", grid="lines", frame="thin",
+             panel="flat", background="solid", cell=34, capture=1024, aspect=1.0,
+             queue_count=4, stats=("score", "lines"), held_out=True),
+)
+
+REAL_MATCH_CLIENTS_V4: Final = REAL_MATCH_TRAIN_CLIENTS_V4 + REAL_MATCH_HELDOUT_CLIENTS_V4
+_validate_clients(REAL_MATCH_TRAIN_CLIENTS_V4, "training")
+_validate_clients(REAL_MATCH_HELDOUT_CLIENTS_V4, "audit")
+REAL_MATCH_BY_NAME_V4: Final = {client.name: client for client in REAL_MATCH_CLIENTS_V4}
