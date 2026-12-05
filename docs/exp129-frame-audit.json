@@ -1,0 +1,7737 @@
+{
+ "experiment": "EXP-129",
+ "question": "how wrong is the read's lattice on the declared captures, per axis and per group?",
+ "checkpoint": {
+  "checkpoint": "src\\tetris_vision\\example-checkpoint",
+  "files": 2,
+  "sha256": "7a2e4e3b9f55ef110090624dc620ba3772d7a6d49ddcb534a8cd49c393b2684b"
+ },
+ "git": {
+  "head": "56d55119750543779a2357e12cdb1a68b6faebf6",
+  "dirty": false
+ },
+ "metric": {
+  "name": "frame_error_cells",
+  "definition": "RMS displacement of the 200 cell centres in label-cell units",
+  "label": "box: pitch = w/10, h/20, cells square",
+  "rotation": "not measured - an axis-aligned box cannot express it"
+ },
+ "population": {
+  "boards": 166,
+  "declared": 166,
+  "no_lattice": [],
+  "groups": {
+   "tetrio-singleplayer": 113,
+   "tetrio-tetra-league": 20,
+   "tetrio-quickplay": 14,
+   "fourtris": 11,
+   "fourwide": 6,
+   "blueprint": 2
+  }
+ },
+ "groups": {
+  "tetrio-singleplayer": {
+   "boards": 113,
+   "pitch_error_x": {
+    "median": -0.0368068881801793,
+    "p10": -0.13405884781032873,
+    "p90": 0.10631518784571135,
+    "positive": 42
+   },
+   "pitch_error_y": {
+    "median": -0.18630631866572833,
+    "p10": -0.2416813668167377,
+    "p90": -0.13287948476895214,
+    "positive": 1
+   },
+   "frame_error_cells": {
+    "median": 2.7836720894409033,
+    "p10": 1.535650307206468,
+    "p90": 4.893431878152963,
+    "max": 6.200744094383144
+   },
+   "origin_offset_cells": {
+    "median_abs_x": 1.7756478683842933,
+    "median_abs_y": 0.8673886171183287,
+    "max_abs_x": 6.542976984603335,
+    "max_abs_y": 3.6031524445307292
+   },
+   "decisions": {
+    "needs_review": 113
+   },
+   "refused_cells_median": 0
+  },
+  "tetrio-tetra-league": {
+   "boards": 20,
+   "pitch_error_x": {
+    "median": -0.15116856269137535,
+    "p10": -0.3102510026071099,
+    "p90": -0.06126663513927564,
+    "positive": 2
+   },
+   "pitch_error_y": {
+    "median": -0.18327792070895482,
+    "p10": -0.22987128589257316,
+    "p90": -0.12343835119420779,
+    "positive": 0
+   },
+   "frame_error_cells": {
+    "median": 3.008780188199899,
+    "p10": 2.129245129399256,
+    "p90": 4.997567127589239,
+    "max": 5.418428124367344
+   },
+   "origin_offset_cells": {
+    "median_abs_x": 1.7696968821703725,
+    "median_abs_y": 1.1056495237108246,
+    "max_abs_x": 4.872485418708136,
+    "max_abs_y": 2.532067381038399
+   },
+   "decisions": {
+    "needs_review": 20
+   },
+   "refused_cells_median": 0.0
+  },
+  "tetrio-quickplay": {
+   "boards": 14,
+   "pitch_error_x": {
+    "median": -0.024791016503417473,
+    "p10": -0.18141861687382455,
+    "p90": 0.17097799687420345,
+    "positive": 5
+   },
+   "pitch_error_y": {
+    "median": -0.1574363145423529,
+    "p10": -0.2044040145098118,
+    "p90": -0.028154990538654678,
+    "positive": 1
+   },
+   "frame_error_cells": {
+    "median": 3.9692381764297417,
+    "p10": 3.3490793951114224,
+    "p90": 6.120174058857476,
+    "max": 8.93999640649783
+   },
+   "origin_offset_cells": {
+    "median_abs_x": 3.1263304757834227,
+    "median_abs_y": 1.1101879104333192,
+    "max_abs_x": 11.99189192480795,
+    "max_abs_y": 2.8509113616961295
+   },
+   "decisions": {
+    "needs_review": 14
+   },
+   "refused_cells_median": 0.0
+  },
+  "fourtris": {
+   "boards": 11,
+   "pitch_error_x": {
+    "median": -0.36170037290310686,
+    "p10": -0.38022702139395237,
+    "p90": -0.32885131320437877,
+    "positive": 0
+   },
+   "pitch_error_y": {
+    "median": -0.24397971937391505,
+    "p10": -0.2500525638844081,
+    "p90": -0.22555663696793493,
+    "positive": 0
+   },
+   "frame_error_cells": {
+    "median": 2.252613314932141,
+    "p10": 2.1493517941291573,
+    "p90": 2.394474898033043,
+    "max": 2.613468415648567
+   },
+   "origin_offset_cells": {
+    "median_abs_x": 0.5799339758184632,
+    "median_abs_y": 1.6518908698567096,
+    "max_abs_x": 0.7906635659218235,
+    "max_abs_y": 1.890002045938793
+   },
+   "decisions": {
+    "needs_review": 11
+   },
+   "refused_cells_median": 0
+  },
+  "fourwide": {
+   "boards": 6,
+   "pitch_error_x": {
+    "median": -0.32386594689129466,
+    "p10": -0.3649334310073182,
+    "p90": -0.29367212057440856,
+    "positive": 0
+   },
+   "pitch_error_y": {
+    "median": -0.26966040555659787,
+    "p10": -0.30124992635239634,
+    "p90": -0.25984370540248036,
+    "positive": 0
+   },
+   "frame_error_cells": {
+    "median": 2.775797034486561,
+    "p10": 2.6153980499507874,
+    "p90": 3.1238485455833955,
+    "max": 3.2617891892198165
+   },
+   "origin_offset_cells": {
+    "median_abs_x": 0.09632464215893705,
+    "median_abs_y": 1.3318522678996274,
+    "max_abs_x": 0.2828869129092371,
+    "max_abs_y": 1.743209999300871
+   },
+   "decisions": {
+    "needs_review": 6
+   },
+   "refused_cells_median": 0.0
+  },
+  "blueprint": {
+   "boards": 2,
+   "pitch_error_x": {
+    "median": -0.360826209613131,
+    "p10": -0.3920442390701643,
+    "p90": -0.3296081801560977,
+    "positive": 0
+   },
+   "pitch_error_y": {
+    "median": -0.3050404760422784,
+    "p10": -0.3263593384109585,
+    "p90": -0.2837216136735983,
+    "positive": 0
+   },
+   "frame_error_cells": {
+    "median": 2.885777202980668,
+    "p10": 2.579503145927929,
+    "p90": 3.1920512600334066,
+    "max": 3.2686197742965915
+   },
+   "origin_offset_cells": {
+    "median_abs_x": 0.9813175325913375,
+    "median_abs_y": 1.3133767984930274,
+    "max_abs_x": 1.613254820117515,
+    "max_abs_y": 1.6673616729349208
+   },
+   "decisions": {
+    "needs_review": 2
+   },
+   "refused_cells_median": 0.0
+  }
+ },
+ "overall": {
+  "boards": 166,
+  "pitch_error_x": {
+   "median": -0.05875269594214483,
+   "p10": -0.32830588818755496,
+   "p90": 0.0930560272471258,
+   "positive": 49
+  },
+  "pitch_error_y": {
+   "median": -0.18918056939300737,
+   "p10": -0.250061338239213,
+   "p90": -0.1289518597464499,
+   "positive": 2
+  },
+  "frame_error_cells": {
+   "median": 2.8433706808169745,
+   "p10": 1.6802352945665668,
+   "p90": 4.962007676294921,
+   "max": 8.93999640649783
+  },
+  "origin_offset_cells": {
+   "median_abs_x": 1.7036139595460345,
+   "median_abs_y": 0.9928343989622088,
+   "max_abs_x": 11.99189192480795,
+   "max_abs_y": 3.6031524445307292
+  },
+  "decisions": {
+   "needs_review": 166
+  },
+  "refused_cells_median": 0.0
+ },
+ "kill": {
+  "rule": "at least 4 of 6 groups must show a one-signed (negative) median y pitch error",
+  "one_signed_groups": [
+   "tetrio-singleplayer",
+   "tetrio-tetra-league",
+   "tetrio-quickplay",
+   "fourtris",
+   "fourwide",
+   "blueprint"
+  ],
+  "verdict": "single-correction-line-admitted"
+ },
+ "seconds": 50.451,
+ "boards": [
+  {
+   "sample_id": "frame-00000-42bdc4c09439",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.031239088421925,
+    -1.9025450602327627
+   ],
+   "pitch_error_x": 0.0672268629818884,
+   "pitch_error_y": -0.006545150084025786,
+   "frame_error_cells": 2.604822551655423,
+   "median_error_cells": 2.597765937491462,
+   "p95_error_cells": 2.8021305621932435,
+   "max_error_cells": 2.8481785008531175,
+   "read": {
+    "origin": [
+     172.7183837890625,
+     741.9682006835938
+    ],
+    "u": [
+     30.990013122558594,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -28.399417877197266
+    ]
+   },
+   "label": {
+    "origin": [
+     231.70127504553727,
+     687.5810564663024
+    ],
+    "u": [
+     29.037887067395264,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -28.586520947176684
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00001-6bf4fc059542",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.6455756552813199,
+    -1.7573290740319536
+   ],
+   "pitch_error_x": 0.02552820554379931,
+   "pitch_error_y": -0.1351658967951419,
+   "frame_error_cells": 3.247600785771869,
+   "median_error_cells": 3.154290264055229,
+   "p95_error_cells": 4.310008230717056,
+   "max_error_cells": 4.438407632221189,
+   "read": {
+    "origin": [
+     258.10009765625,
+     1071.553466796875
+    ],
+    "u": [
+     48.053001403808594,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.06497573852539
+    ]
+   },
+   "label": {
+    "origin": [
+     288.34972677595636,
+     990.1420765027324
+    ],
+    "u": [
+     46.85683060109291,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.32677595628416
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00002-bd2181c2014f",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.0489118942843834,
+    -1.145178644697746
+   ],
+   "pitch_error_x": -0.1936858691919664,
+   "pitch_error_y": -0.17184610001814038,
+   "frame_error_cells": 5.062693296774888,
+   "median_error_cells": 5.03977553797621,
+   "p95_error_cells": 6.198928950270329,
+   "max_error_cells": 6.6420799866382865,
+   "read": {
+    "origin": [
+     132.9939422607422,
+     610.2609252929688
+    ],
+    "u": [
+     22.722490310668945,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -23.2377872467041
+    ]
+   },
+   "label": {
+    "origin": [
+     218.91438979963573,
+     578.1275045537341
+    ],
+    "u": [
+     28.180692167577416,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -28.059744990892533
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00003-e33aa5f5be95",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.362183546254364,
+    -0.9182695977789381
+   ],
+   "pitch_error_x": -0.18173782149504814,
+   "pitch_error_y": -0.16999544024408542,
+   "frame_error_cells": 5.98920321452251,
+   "median_error_cells": 5.988439245524054,
+   "p95_error_cells": 6.984331728664786,
+   "max_error_cells": 7.415659061622784,
+   "read": {
+    "origin": [
+     126.22183227539062,
+     611.09521484375
+    ],
+    "u": [
+     23.059194564819336,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -23.23952293395996
+    ]
+   },
+   "label": {
+    "origin": [
+     249.1511839708561,
+     585.384335154827
+    ],
+    "u": [
+     28.180692167577423,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -27.999271402550097
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00004-5420d4bee842",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.910813385316437,
+    -2.8509113616961295
+   ],
+   "pitch_error_x": -0.0804130336229254,
+   "pitch_error_y": -0.028589187603552557,
+   "frame_error_cells": 6.176304420715318,
+   "median_error_cells": 6.170791493654734,
+   "p95_error_cells": 6.518991639547252,
+   "max_error_cells": 6.619655311819134,
+   "read": {
+    "origin": [
+     130.04347229003906,
+     717.294677734375
+    ],
+    "u": [
+     25.802705764770508,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -27.119171142578125
+    ]
+   },
+   "label": {
+    "origin": [
+     267.83606557377044,
+     637.7049180327868
+    ],
+    "u": [
+     28.059016393442626,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -27.917304189435335
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00005-eb0df2d680ca",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.7675462296559905,
+    1.3911700446287973
+   ],
+   "pitch_error_x": -0.17702442455461886,
+   "pitch_error_y": -0.19931248267580648,
+   "frame_error_cells": 2.1617283746768288,
+   "median_error_cells": 2.1068142526353517,
+   "p95_error_cells": 3.0452875033603206,
+   "max_error_cells": 3.496584303652351,
+   "read": {
+    "origin": [
+     175.8979034423828,
+     822.805908203125
+    ],
+    "u": [
+     32.26424026489258,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -31.2574405670166
+    ]
+   },
+   "label": {
+    "origin": [
+     205.98907103825132,
+     877.1147540983607
+    ],
+    "u": [
+     39.20437158469945,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.038251366120214
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00006-ef8057aed325",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.080628593496029,
+    2.0769102424868637
+   ],
+   "pitch_error_x": -0.14981822839519332,
+   "pitch_error_y": -0.21723697653536223,
+   "frame_error_cells": 4.053414852661679,
+   "median_error_cells": 4.051926234180198,
+   "p95_error_cells": 4.727472365734458,
+   "max_error_cells": 4.99472945930429,
+   "read": {
+    "origin": [
+     182.48822021484375,
+     805.9783935546875
+    ],
+    "u": [
+     33.226776123046875,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -30.719385147094727
+    ]
+   },
+   "label": {
+    "origin": [
+     302.8852459016394,
+     887.486338797814
+    ],
+    "u": [
+     39.08196721311476,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.24480874316939
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00007-94d362e5e16b",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.872485418708136,
+    2.532067381038399
+   ],
+   "pitch_error_x": 0.0003741655461206861,
+   "pitch_error_y": -0.10897762657479904,
+   "frame_error_cells": 5.1183954910654474,
+   "median_error_cells": 5.079947837485231,
+   "p95_error_cells": 5.419799732177332,
+   "max_error_cells": 5.466048539277236,
+   "read": {
+    "origin": [
+     218.80528259277344,
+     913.7493286132812
+    ],
+    "u": [
+     39.09503936767578,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -34.57394027709961
+    ]
+   },
+   "label": {
+    "origin": [
+     409.224043715847,
+     1012.0
+    ],
+    "u": [
+     39.08041682217289,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.80255009107468
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00008-6cd637b0fed1",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.6150345848937342,
+    1.226976427450624
+   ],
+   "pitch_error_x": -0.1494290812032203,
+   "pitch_error_y": -0.24270348606558423,
+   "frame_error_cells": 3.027018314124784,
+   "median_error_cells": 2.900005482952009,
+   "p95_error_cells": 4.1773786368173775,
+   "max_error_cells": 4.636710781418792,
+   "read": {
+    "origin": [
+     185.13832092285156,
+     780.462646484375
+    ],
+    "u": [
+     33.36561965942383,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -29.529184341430664
+    ]
+   },
+   "label": {
+    "origin": [
+     248.49180327868848,
+     828.306010928962
+    ],
+    "u": [
+     39.22732240437157,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.9928961748634
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00009-a8b1510b15a6",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.4883598660881119,
+    0.14676938700009462
+   ],
+   "pitch_error_x": -0.16714571488620222,
+   "pitch_error_y": -0.21451174481600044,
+   "frame_error_cells": 3.33995154807882,
+   "median_error_cells": 3.1691287977489178,
+   "p95_error_cells": 4.61725793021728,
+   "max_error_cells": 5.074866141061926,
+   "read": {
+    "origin": [
+     181.20419311523438,
+     807.4202270507812
+    ],
+    "u": [
+     32.85602569580078,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -30.671241760253906
+    ]
+   },
+   "label": {
+    "origin": [
+     239.91985428051,
+     813.151183970856
+    ],
+    "u": [
+     39.44990892531875,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.04735883424407
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00010-6900022c8b77",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.272300616915498,
+    1.7020617299694571
+   ],
+   "pitch_error_x": -0.09557361344534854,
+   "pitch_error_y": -0.18650028858001422,
+   "frame_error_cells": 4.8808322900101855,
+   "median_error_cells": 4.877282268124427,
+   "p95_error_cells": 5.325994287576368,
+   "max_error_cells": 5.529740497113395,
+   "read": {
+    "origin": [
+     197.929443359375,
+     829.2140502929688
+    ],
+    "u": [
+     35.771793365478516,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -31.6278018951416
+    ]
+   },
+   "label": {
+    "origin": [
+     366.90710382513663,
+     895.3879781420763
+    ],
+    "u": [
+     39.551912568306015,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.87868852459015
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00011-4523e5771357",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.9996768599706334,
+    0.7873760066054943
+   ],
+   "pitch_error_x": -0.2695188391044533,
+   "pitch_error_y": -0.18005555283789543,
+   "frame_error_cells": 3.7293437318890876,
+   "median_error_cells": 3.677387293651282,
+   "p95_error_cells": 4.8476649243022925,
+   "max_error_cells": 5.3116048899679,
+   "read": {
+    "origin": [
+     173.91433715820312,
+     833.94677734375
+    ],
+    "u": [
+     28.704317092895508,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -31.808467864990234
+    ]
+   },
+   "label": {
+    "origin": [
+     252.49180327868854,
+     864.4918032786884
+    ],
+    "u": [
+     39.29508196721313,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.79344262295082
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00012-a16c0c5c665b",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.3025917403148297,
+    1.1119529142143825
+   ],
+   "pitch_error_x": -0.15251889698755738,
+   "pitch_error_y": -0.2285299329199061,
+   "frame_error_cells": 2.751392329351462,
+   "median_error_cells": 2.6207511967044397,
+   "p95_error_cells": 3.885086522956386,
+   "max_error_cells": 4.330791156356649,
+   "read": {
+    "origin": [
+     184.8152313232422,
+     795.9197998046875
+    ],
+    "u": [
+     33.400943756103516,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -30.097450256347656
+    ]
+   },
+   "label": {
+    "origin": [
+     236.15300546448088,
+     839.3005464480873
+    ],
+    "u": [
+     39.41202185792351,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.01311475409835
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00013-76fbf9328eba",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.6992571879241432,
+    0.9240768697417934
+   ],
+   "pitch_error_x": -0.08792153455443297,
+   "pitch_error_y": -0.18889988418567705,
+   "frame_error_cells": 2.5992415626903242,
+   "median_error_cells": 2.4918317861933996,
+   "p95_error_cells": 3.431621985818839,
+   "max_error_cells": 3.746789210205196,
+   "read": {
+    "origin": [
+     202.59695434570312,
+     835.3214721679688
+    ],
+    "u": [
+     36.07112503051758,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -31.66983985900879
+    ]
+   },
+   "label": {
+    "origin": [
+     269.79963570127507,
+     871.4025500910745
+    ],
+    "u": [
+     39.548269581056466,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.045537340619305
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00014-3c968c419c86",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.1233717184809209,
+    1.8142841183146117
+   ],
+   "pitch_error_x": -0.14903914301415366,
+   "pitch_error_y": -0.14811916497362876,
+   "frame_error_cells": 2.1249072064267702,
+   "median_error_cells": 2.094590448947769,
+   "p95_error_cells": 2.7495096405904107,
+   "max_error_cells": 3.078333864125006,
+   "read": {
+    "origin": [
+     188.36607360839844,
+     876.7356567382812
+    ],
+    "u": [
+     33.36479568481445,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -33.174163818359375
+    ]
+   },
+   "label": {
+    "origin": [
+     232.41165755919846,
+     947.3879781420765
+    ],
+    "u": [
+     39.20837887067395,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.942258652094715
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00015-22e06460d592",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.6035664241061136,
+    0.9798300522684942
+   ],
+   "pitch_error_x": -0.14781865994792331,
+   "pitch_error_y": -0.15100808993423653,
+   "frame_error_cells": 2.5899228692549623,
+   "median_error_cells": 2.5767448885828577,
+   "p95_error_cells": 3.243062308470164,
+   "max_error_cells": 3.5927248129490246,
+   "read": {
+    "origin": [
+     185.56060791015625,
+     871.5469360351562
+    ],
+    "u": [
+     33.5073356628418,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -33.157386779785156
+    ]
+   },
+   "label": {
+    "origin": [
+     248.61202185792348,
+     909.8142076502733
+    ],
+    "u": [
+     39.31948998178506,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.05500910746813
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00016-99894851fd2b",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.998582457860579,
+    1.337452634832382
+   ],
+   "pitch_error_x": -0.416770853235641,
+   "pitch_error_y": -0.2116101919238107,
+   "frame_error_cells": 5.418428124367344,
+   "median_error_cells": 5.307857418106423,
+   "p95_error_cells": 7.044825300895634,
+   "max_error_cells": 7.496043638047904,
+   "read": {
+    "origin": [
+     106.89186096191406,
+     797.6555786132812
+    ],
+    "u": [
+     22.956281661987305,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -30.778221130371094
+    ]
+   },
+   "label": {
+    "origin": [
+     224.91803278688536,
+     849.8688524590162
+    ],
+    "u": [
+     39.36065573770491,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.039344262295074
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00017-63500d15d910",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.5685796826408498,
+    0.589701041017755
+   ],
+   "pitch_error_x": -0.15304340102978176,
+   "pitch_error_y": -0.1902237992658693,
+   "frame_error_cells": 2.9267299892351852,
+   "median_error_cells": 2.873751864368156,
+   "p95_error_cells": 3.9429012355505146,
+   "max_error_cells": 4.343702954453138,
+   "read": {
+    "origin": [
+     189.91510009765625,
+     832.8617553710938
+    ],
+    "u": [
+     33.49134826660156,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -31.68334197998047
+    ]
+   },
+   "label": {
+    "origin": [
+     251.9417122040073,
+     855.9344262295083
+    ],
+    "u": [
+     39.5431693989071,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.12604735883425
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00018-ebdd301eae0e",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.724647031840487,
+    1.8011479511705568
+   ],
+   "pitch_error_x": -0.1354004119464557,
+   "pitch_error_y": -0.1585037183490826,
+   "frame_error_cells": 3.5502850451371586,
+   "median_error_cells": 3.521799362314859,
+   "p95_error_cells": 4.122573611164824,
+   "max_error_cells": 4.3649345513408715,
+   "read": {
+    "origin": [
+     188.8021240234375,
+     864.847900390625
+    ],
+    "u": [
+     34.02585220336914,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -32.82356643676758
+    ]
+   },
+   "label": {
+    "origin": [
+     296.0291438979964,
+     935.1038251366118
+    ],
+    "u": [
+     39.354462659380694,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.006193078324216
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00019-fa506841fe5a",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.8401365764166018,
+    0.7365829367875395
+   ],
+   "pitch_error_x": 0.014039987522783015,
+   "pitch_error_y": -0.14822297306774823,
+   "frame_error_cells": 2.102568726806972,
+   "median_error_cells": 1.9337103244099052,
+   "p95_error_cells": 2.7186265264378338,
+   "max_error_cells": 2.8282539215320077,
+   "read": {
+    "origin": [
+     220.2074737548828,
+     873.8831176757812
+    ],
+    "u": [
+     39.6107292175293,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -33.27236557006836
+    ]
+   },
+   "label": {
+    "origin": [
+     292.087431693989,
+     902.6557377049181
+    ],
+    "u": [
+     39.06229508196721,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.06229508196722
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00020-0e6ab05d96ed",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.5739186315205465,
+    -0.055712524820131386
+   ],
+   "pitch_error_x": -0.3068144443031583,
+   "pitch_error_y": -0.12504509837414213,
+   "frame_error_cells": 4.458494449840861,
+   "median_error_cells": 4.361748444893411,
+   "p95_error_cells": 5.688755223274236,
+   "max_error_cells": 6.028750922604654,
+   "read": {
+    "origin": [
+     166.2379913330078,
+     894.768310546875
+    ],
+    "u": [
+     27.541057586669922,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -34.20738983154297
+    ]
+   },
+   "label": {
+    "origin": [
+     268.50273224043724,
+     892.5901639344263
+    ],
+    "u": [
+     39.7311475409836,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.09617486338798
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00021-b9493a55d269",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.316883915154507,
+    -0.23462704105429513
+   ],
+   "pitch_error_x": -0.06811561299320867,
+   "pitch_error_y": -0.0995574639715916,
+   "frame_error_cells": 2.9905420622750145,
+   "median_error_cells": 2.969625072317383,
+   "p95_error_cells": 3.4633640403265797,
+   "max_error_cells": 3.676976504661973,
+   "read": {
+    "origin": [
+     203.66574096679688,
+     926.5291748046875
+    ],
+    "u": [
+     36.78651809692383,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.29144287109375
+    ]
+   },
+   "label": {
+    "origin": [
+     295.1256830601092,
+     917.3333333333333
+    ],
+    "u": [
+     39.47540983606557,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.19344262295082
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00022-c5da4825b3a2",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.5941012542817586,
+    0.9714904686898516
+   ],
+   "pitch_error_x": -0.2056401038031206,
+   "pitch_error_y": -0.1724181267014827,
+   "frame_error_cells": 2.129727120840643,
+   "median_error_cells": 2.085841887816997,
+   "p95_error_cells": 3.0638214619396376,
+   "max_error_cells": 3.4937021033836047,
+   "read": {
+    "origin": [
+     172.16065979003906,
+     850.8861083984375
+    ],
+    "u": [
+     31.349000930786133,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -32.30508804321289
+    ]
+   },
+   "label": {
+    "origin": [
+     195.60655737704923,
+     888.808743169399
+    ],
+    "u": [
+     39.46448087431693,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.03551912568307
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00023-01394bed45ad",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.787690932882815,
+    1.0993461332072665
+   ],
+   "pitch_error_x": -0.3411800273426743,
+   "pitch_error_y": -0.24194346264657673,
+   "frame_error_cells": 4.98414175386966,
+   "median_error_cells": 4.93523983092734,
+   "p95_error_cells": 6.408959809752441,
+   "max_error_cells": 7.031469529272897,
+   "read": {
+    "origin": [
+     170.25302124023438,
+     777.2002563476562
+    ],
+    "u": [
+     26.091670989990234,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -29.60811424255371
+    ]
+   },
+   "label": {
+    "origin": [
+     280.655737704918,
+     820.1384335154828
+    ],
+    "u": [
+     39.60364298724954,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.057923497267765
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00024-d54deb398a67",
+   "group": "tetrio-tetra-league",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.6238079424563139,
+    1.1891521665622697
+   ],
+   "pitch_error_x": -0.1569991098850979,
+   "pitch_error_y": -0.1403508678600145,
+   "frame_error_cells": 2.5897114885726396,
+   "median_error_cells": 2.545424393503481,
+   "p95_error_cells": 3.2262115179244235,
+   "max_error_cells": 3.4785678766934174,
+   "read": {
+    "origin": [
+     185.02133178710938,
+     883.7579345703125
+    ],
+    "u": [
+     33.02260208129883,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -33.520992279052734
+    ]
+   },
+   "label": {
+    "origin": [
+     248.63023679417128,
+     930.1275045537341
+    ],
+    "u": [
+     39.17267759562841,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.99380692167577
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00025-c906e534d594",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.1682105669737073,
+    0.7998281172263415
+   ],
+   "pitch_error_x": -0.26180946412338346,
+   "pitch_error_y": -0.24279451082476167,
+   "frame_error_cells": 5.022166145503152,
+   "median_error_cells": 4.982608863483778,
+   "p95_error_cells": 6.278103931913796,
+   "max_error_cells": 6.889495045289683,
+   "read": {
+    "origin": [
+     127.5831298828125,
+     757.1448974609375
+    ],
+    "u": [
+     28.184356689453125,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -28.796979904174805
+    ]
+   },
+   "label": {
+    "origin": [
+     248.54644808743163,
+     787.5628415300547
+    ],
+    "u": [
+     38.18032786885247,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.03060109289618
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00026-a35d683461d6",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.022992712698247125,
+    -0.0012219006962177874
+   ],
+   "pitch_error_x": 0.27281628226666177,
+   "pitch_error_y": -0.21122032507176614,
+   "frame_error_cells": 2.891805334988013,
+   "median_error_cells": 2.674558933673956,
+   "p95_error_cells": 4.331594776761142,
+   "max_error_cells": 4.855212492480032,
+   "read": {
+    "origin": [
+     316.1012268066406,
+     1003.7954711914062
+    ],
+    "u": [
+     59.79048538208008,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.8945426940918
+    ]
+   },
+   "label": {
+    "origin": [
+     317.18130841121496,
+     1003.7383177570094
+    ],
+    "u": [
+     46.97495327102804,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.77420560747664
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00027-ab8ffe285ce4",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.4213887960144329,
+    1.240988636959088
+   ],
+   "pitch_error_x": -0.21391944994377865,
+   "pitch_error_y": -0.3049380815275966,
+   "frame_error_cells": 2.993773506214152,
+   "median_error_cells": 2.539802353723317,
+   "p95_error_cells": 4.803616849906616,
+   "max_error_cells": 5.306614166690968,
+   "read": {
+    "origin": [
+     287.97943115234375,
+     1232.2674560546875
+    ],
+    "u": [
+     53.657371520996094,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -45.567195892333984
+    ]
+   },
+   "label": {
+    "origin": [
+     316.74316939890707,
+     1313.6247723132972
+    ],
+    "u": [
+     68.25938069216757,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -65.5584699453552
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00028-a1a3429cd2a8",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.862587555024746,
+    -0.545935696438056
+   ],
+   "pitch_error_x": -0.21200018522318886,
+   "pitch_error_y": -0.17856494921730148,
+   "frame_error_cells": 4.717411307936552,
+   "median_error_cells": 4.7118714265568356,
+   "p95_error_cells": 5.850533586751559,
+   "max_error_cells": 6.324991882915245,
+   "read": {
+    "origin": [
+     147.49818420410156,
+     924.5899047851562
+    ],
+    "u": [
+     33.3095703125,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -34.49937438964844
+    ]
+   },
+   "label": {
+    "origin": [
+     268.50273224043724,
+     901.6612021857923
+    ],
+    "u": [
+     42.27103825136612,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.99890710382513
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00029-bf962c97b8e4",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.986661517444862,
+    0.26352528032837186
+   ],
+   "pitch_error_x": -0.17512533181528034,
+   "pitch_error_y": -0.14625396945424374,
+   "frame_error_cells": 5.10330530992533,
+   "median_error_cells": 5.093927072694387,
+   "p95_error_cells": 5.898657606082965,
+   "max_error_cells": 6.215016863849348,
+   "read": {
+    "origin": [
+     178.03713989257812,
+     1070.2069091796875
+    ],
+    "u": [
+     38.83912658691406,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.929344177246094
+    ]
+   },
+   "label": {
+    "origin": [
+     365.74862784015795,
+     1082.5318761384333
+    ],
+    "u": [
+     47.08488220687674,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.76958105646629
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00030-a5f7374f3ae1",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.0135176624188824,
+    -1.6509426250723793
+   ],
+   "pitch_error_x": 0.018706998819134846,
+   "pitch_error_y": -0.1609755527516601,
+   "frame_error_cells": 3.513263323480058,
+   "median_error_cells": 3.389558440722363,
+   "p95_error_cells": 4.7429388552938585,
+   "max_error_cells": 4.894090214244703,
+   "read": {
+    "origin": [
+     250.412841796875,
+     1088.0128173828125
+    ],
+    "u": [
+     47.68068313598633,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.3598747253418
+    ]
+   },
+   "label": {
+    "origin": [
+     297.85063752276864,
+     1010.5646630236794
+    ],
+    "u": [
+     46.80510018214937,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.911475409836065
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00031-6d7e8612f21b",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.4991454726297777,
+    1.5712299591330205
+   ],
+   "pitch_error_x": 0.04033934498740188,
+   "pitch_error_y": -0.293491576490049,
+   "frame_error_cells": 2.533871061115725,
+   "median_error_cells": 1.9601662897206258,
+   "p95_error_cells": 4.140466121024987,
+   "max_error_cells": 4.407411468813287,
+   "read": {
+    "origin": [
+     276.1873474121094,
+     905.20654296875
+    ],
+    "u": [
+     48.65666198730469,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -32.992271423339844
+    ]
+   },
+   "label": {
+    "origin": [
+     346.3023679417122,
+     978.5792637392472
+    ],
+    "u": [
+     46.769991178113045,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.69763349661627
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00032-2e39a688fe6d",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.5489012688880032,
+    -0.1179499862888901
+   ],
+   "pitch_error_x": -0.051974334380700205,
+   "pitch_error_y": -0.18630631866572833,
+   "frame_error_cells": 2.3989418127451985,
+   "median_error_cells": 2.1545073060796076,
+   "p95_error_cells": 3.718014664399905,
+   "max_error_cells": 3.893142612722334,
+   "read": {
+    "origin": [
+     247.87586975097656,
+     1053.140869140625
+    ],
+    "u": [
+     45.000308990478516,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.02839660644531
+    ]
+   },
+   "label": {
+    "origin": [
+     273.93078324225854,
+     1047.6284153005465
+    ],
+    "u": [
+     47.467395264116576,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.73551912568306
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00033-88dd11e2934d",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.7372530543194288,
+    1.4297341000164776
+   ],
+   "pitch_error_x": -0.043762118112497195,
+   "pitch_error_y": -0.18564826760267805,
+   "frame_error_cells": 1.502645114561164,
+   "median_error_cells": 1.3475541004777538,
+   "p95_error_cells": 2.3129495629456995,
+   "max_error_cells": 2.475333635778307,
+   "read": {
+    "origin": [
+     258.6413269042969,
+     1044.0302734375
+    ],
+    "u": [
+     44.9539794921875,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.029632568359375
+    ]
+   },
+   "label": {
+    "origin": [
+     293.3005464480874,
+     1110.7978142076502
+    ],
+    "u": [
+     47.011293260473586,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.69927140255008
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00034-804bb0813c99",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.3628228263804971,
+    1.1233967485503855
+   ],
+   "pitch_error_x": 0.006156900506022911,
+   "pitch_error_y": -0.2069917535166066,
+   "frame_error_cells": 2.0236492204041663,
+   "median_error_cells": 1.6869422019074491,
+   "p95_error_cells": 3.036540806542085,
+   "max_error_cells": 3.214675482288917,
+   "read": {
+    "origin": [
+     271.1396179199219,
+     1011.6629638671875
+    ],
+    "u": [
+     47.54412078857422,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.07855224609375
+    ]
+   },
+   "label": {
+    "origin": [
+     335.53734061930777,
+     1064.1894353369764
+    ],
+    "u": [
+     47.25318761384335,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.7568306010929
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00035-b2c7a6f8a207",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.6518577091145173,
+    1.3568358649690686
+   ],
+   "pitch_error_x": 0.008105654884965174,
+   "pitch_error_y": -0.21615399500108468,
+   "frame_error_cells": 1.6047863264128102,
+   "median_error_cells": 1.2429258146101272,
+   "p95_error_cells": 2.730029316573012,
+   "max_error_cells": 2.930660331609135,
+   "read": {
+    "origin": [
+     267.502197265625,
+     990.883544921875
+    ],
+    "u": [
+     47.02436447143555,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.71711730957031
+    ]
+   },
+   "label": {
+    "origin": [
+     297.90892531876136,
+     1054.4408014571948
+    ],
+    "u": [
+     46.64626593806925,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.842258652094706
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00036-29379a17d53d",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.4056635658516394,
+    1.4334564919797552
+   ],
+   "pitch_error_x": -0.06146921341075695,
+   "pitch_error_y": -0.19477868702100676,
+   "frame_error_cells": 1.437203467406617,
+   "median_error_cells": 1.236137022282736,
+   "p95_error_cells": 2.3859439807484857,
+   "max_error_cells": 2.563452354261133,
+   "read": {
+    "origin": [
+     244.21774291992188,
+     1026.2188720703125
+    ],
+    "u": [
+     43.845970153808594,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.78233337402344
+    ]
+   },
+   "label": {
+    "origin": [
+     263.16939890710375,
+     1093.4790528233152
+    ],
+    "u": [
+     46.717668488160314,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.92167577413479
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00037-2d1f9e289839",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.14102488195129537,
+    1.6813039846487117
+   ],
+   "pitch_error_x": -0.08304629899137861,
+   "pitch_error_y": -0.18790036194570037,
+   "frame_error_cells": 1.2567205861886261,
+   "median_error_cells": 1.1306423567965798,
+   "p95_error_cells": 1.9916049388390076,
+   "max_error_cells": 2.1900100763471864,
+   "read": {
+    "origin": [
+     242.07345581054688,
+     1015.8098754882812
+    ],
+    "u": [
+     43.01164245605469,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.68275451660156
+    ]
+   },
+   "label": {
+    "origin": [
+     248.68852459016392,
+     1093.8251366120219
+    ],
+    "u": [
+     46.90710382513662,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.4016393442623
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00038-d465a1c85033",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.5701087945782344,
+    1.1539936016132317
+   ],
+   "pitch_error_x": -0.06277292395593237,
+   "pitch_error_y": -0.20867953979823461,
+   "frame_error_cells": 1.7697399715602895,
+   "median_error_cells": 1.3901417081530445,
+   "p95_error_cells": 2.948703008885425,
+   "max_error_cells": 3.139957821534883,
+   "read": {
+    "origin": [
+     247.5409393310547,
+     1007.7098999023438
+    ],
+    "u": [
+     44.31769561767578,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.1805305480957
+    ]
+   },
+   "label": {
+    "origin": [
+     274.4990892531876,
+     1061.9307832422587
+    ],
+    "u": [
+     47.28597449908927,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.985428051001826
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00039-ad30d3693367",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.0616462908432625,
+    3.0850516205929868
+   ],
+   "pitch_error_x": -0.4517199351839304,
+   "pitch_error_y": -0.19863901765054337,
+   "frame_error_cells": 5.701530896356771,
+   "median_error_cells": 5.560319996480786,
+   "p95_error_cells": 7.451662202499522,
+   "max_error_cells": 7.936056614045068,
+   "read": {
+    "origin": [
+     134.5090789794922,
+     968.1627197265625
+    ],
+    "u": [
+     25.864038467407227,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.802635192871094
+    ]
+   },
+   "label": {
+    "origin": [
+     278.93624772313296,
+     1113.6939890710382
+    ],
+    "u": [
+     47.173041894353354,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.173041894353375
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00040-97442651d74b",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.5299520281033401,
+    0.2011755764519977
+   ],
+   "pitch_error_x": -0.10231894955551701,
+   "pitch_error_y": -0.12835232676753117,
+   "frame_error_cells": 1.7001288113889579,
+   "median_error_cells": 1.5653823977686336,
+   "p95_error_cells": 2.481497527580447,
+   "max_error_cells": 2.748408449786932,
+   "read": {
+    "origin": [
+     239.3684844970703,
+     1105.7169189453125
+    ],
+    "u": [
+     42.537654876708984,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.207977294921875
+    ]
+   },
+   "label": {
+    "origin": [
+     264.4808743169399,
+     1115.2276867030964
+    ],
+    "u": [
+     47.386156648451745,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.275956284153
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00041-998e39bce2e8",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.6624606836622,
+    0.9497898543698313
+   ],
+   "pitch_error_x": 0.03358534340546515,
+   "pitch_error_y": -0.14233049433282086,
+   "frame_error_cells": 2.6701684471375002,
+   "median_error_cells": 2.626997896216106,
+   "p95_error_cells": 3.0517790906804647,
+   "max_error_cells": 3.2144322397489975,
+   "read": {
+    "origin": [
+     266.7185363769531,
+     1119.8043212890625
+    ],
+    "u": [
+     49.15272521972656,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.31046676635742
+    ]
+   },
+   "label": {
+    "origin": [
+     393.3333333333333,
+     1164.4444444444446
+    ],
+    "u": [
+     47.55555555555556,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.0
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00042-0d277d0fe3f3",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.8195251500435641,
+    1.4988845525454606
+   ],
+   "pitch_error_x": -0.04982331317070954,
+   "pitch_error_y": -0.1696761090842499,
+   "frame_error_cells": 1.4693184248418492,
+   "median_error_cells": 1.3864028086494629,
+   "p95_error_cells": 2.0288839350923906,
+   "max_error_cells": 2.2241463298115733,
+   "read": {
+    "origin": [
+     247.7138214111328,
+     1059.8773193359375
+    ],
+    "u": [
+     44.81649398803711,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.250877380371094
+    ]
+   },
+   "label": {
+    "origin": [
+     286.36794171220396,
+     1130.7322404371585
+    ],
+    "u": [
+     47.16648451730418,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.27176684881603
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00043-de884a585f43",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.6410750937206158,
+    1.6545945232119614
+   ],
+   "pitch_error_x": -0.07759288440567413,
+   "pitch_error_y": -0.17258053367339277,
+   "frame_error_cells": 1.450511311433187,
+   "median_error_cells": 1.3957074991596938,
+   "p95_error_cells": 1.9772625460174449,
+   "max_error_cells": 2.1968247424540226,
+   "read": {
+    "origin": [
+     237.9127655029297,
+     1038.23046875
+    ],
+    "u": [
+     43.36422348022461,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.64274978637695
+    ]
+   },
+   "label": {
+    "origin": [
+     268.0510018214936,
+     1115.504553734062
+    ],
+    "u": [
+     47.01202185792349,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.702732240437165
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00044-ddb9738f0965",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.07828584448037382,
+    1.7382069227430506
+   ],
+   "pitch_error_x": -0.07080965926050875,
+   "pitch_error_y": -0.17766874079118666,
+   "frame_error_cells": 1.1310767679956695,
+   "median_error_cells": 1.0199260371451089,
+   "p95_error_cells": 1.745698313128597,
+   "max_error_cells": 1.882603197289717,
+   "read": {
+    "origin": [
+     245.50645446777344,
+     1044.253173828125
+    ],
+    "u": [
+     43.60593795776367,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.42039489746094
+    ]
+   },
+   "label": {
+    "origin": [
+     249.1803278688524,
+     1125.4644808743167
+    ],
+    "u": [
+     46.92896174863389,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.72131147540982
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00045-ee3c55869376",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.175702777847313,
+    1.5054038704427866
+   ],
+   "pitch_error_x": -0.028698962921882454,
+   "pitch_error_y": -0.15818104448007997,
+   "frame_error_cells": 1.6077535657370434,
+   "median_error_cells": 1.5477173450331885,
+   "p95_error_cells": 2.012401409641494,
+   "max_error_cells": 2.1427407037300545,
+   "read": {
+    "origin": [
+     258.453369140625,
+     1063.618896484375
+    ],
+    "u": [
+     45.71802520751953,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.534210205078125
+    ]
+   },
+   "label": {
+    "origin": [
+     313.7923497267759,
+     1134.3169398907105
+    ],
+    "u": [
+     47.0688524590164,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.96284153005465
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00046-8729caa5c440",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.15417748641411635,
+    1.6617841644619231
+   ],
+   "pitch_error_x": -0.10562459884819086,
+   "pitch_error_y": -0.22159535070759928,
+   "frame_error_cells": 1.4736706199244691,
+   "median_error_cells": 1.2074612778450553,
+   "p95_error_cells": 2.5853216071868106,
+   "max_error_cells": 2.7916386729996754,
+   "read": {
+    "origin": [
+     244.18516540527344,
+     988.6293334960938
+    ],
+    "u": [
+     42.02945327758789,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.34908676147461
+    ]
+   },
+   "label": {
+    "origin": [
+     236.9398907103826,
+     1066.2295081967213
+    ],
+    "u": [
+     46.99307832422586,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.69690346083789
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00047-cd1fe1ca8f60",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.33503208620758146,
+    1.520874729986188
+   ],
+   "pitch_error_x": -0.07519676656191054,
+   "pitch_error_y": -0.17930890389634657,
+   "frame_error_cells": 1.3020513797246878,
+   "median_error_cells": 1.1741273900999611,
+   "p95_error_cells": 2.0266552642421463,
+   "max_error_cells": 2.2370587369450794,
+   "read": {
+    "origin": [
+     249.1228790283203,
+     1035.9083251953125
+    ],
+    "u": [
+     43.43913650512695,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.37904357910156
+    ]
+   },
+   "label": {
+    "origin": [
+     264.8597449908925,
+     1107.030965391621
+    ],
+    "u": [
+     46.97122040072859,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.764298724954465
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00048-f1509d868cfb",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.5322853936089424,
+    1.703997908020726
+   ],
+   "pitch_error_x": -0.07008343872708289,
+   "pitch_error_y": -0.16796618275325392,
+   "frame_error_cells": 1.3260270597737147,
+   "median_error_cells": 1.259849929763836,
+   "p95_error_cells": 1.8457665730082031,
+   "max_error_cells": 2.0149042279058573,
+   "read": {
+    "origin": [
+     248.88719177246094,
+     1047.4520263671875
+    ],
+    "u": [
+     43.75181198120117,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.88553237915039
+    ]
+   },
+   "label": {
+    "origin": [
+     273.9307832422587,
+     1127.089253187614
+    ],
+    "u": [
+     47.04918032786884,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.73551912568307
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00049-134954b3b7ff",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.2596411633600197,
+    1.8189685722998592
+   ],
+   "pitch_error_x": -0.10397348457456379,
+   "pitch_error_y": -0.21533955665233828,
+   "frame_error_cells": 1.5331345181443186,
+   "median_error_cells": 1.375726282081788,
+   "p95_error_cells": 2.4171666030699823,
+   "max_error_cells": 2.687211798619316,
+   "read": {
+    "origin": [
+     240.5345458984375,
+     989.3668823242188
+    ],
+    "u": [
+     42.1070442199707,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.56374740600586
+    ]
+   },
+   "label": {
+    "origin": [
+     252.73588342440803,
+     1074.127504553734
+    ],
+    "u": [
+     46.99307832422587,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.59817850637522
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00050-ea2870278d04",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.02867656575885,
+    -0.04888176438022307
+   ],
+   "pitch_error_x": 0.13199084611595646,
+   "pitch_error_y": -0.20372050937524344,
+   "frame_error_cells": 2.7836720894409033,
+   "median_error_cells": 2.5372992517440154,
+   "p95_error_cells": 4.15467858805308,
+   "max_error_cells": 4.474821802389245,
+   "read": {
+    "origin": [
+     288.6512145996094,
+     995.309326171875
+    ],
+    "u": [
+     53.0699577331543,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.17363357543945
+    ]
+   },
+   "label": {
+    "origin": [
+     383.75956284153,
+     993.0273224043716
+    ],
+    "u": [
+     46.88196721311475,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.68415300546448
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00051-2a34d639d11c",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.1535359283789193,
+    0.22947183673542285
+   ],
+   "pitch_error_x": -0.029895648902871885,
+   "pitch_error_y": -0.133381659472807,
+   "frame_error_cells": 1.8751896959621717,
+   "median_error_cells": 1.709913060840134,
+   "p95_error_cells": 2.6446138790757043,
+   "max_error_cells": 2.7731582894095874,
+   "read": {
+    "origin": [
+     249.20494079589844,
+     1121.8719482421875
+    ],
+    "u": [
+     45.41996765136719,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.478179931640625
+    ]
+   },
+   "label": {
+    "origin": [
+     303.21311475409834,
+     1132.5901639344263
+    ],
+    "u": [
+     46.81967213114755,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.708196721311474
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00052-0e242b795574",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.8284667863404065,
+    -1.8786506198335038
+   ],
+   "pitch_error_x": 0.1728263485202004,
+   "pitch_error_y": -0.030272274986763992,
+   "frame_error_cells": 2.4423802567979833,
+   "median_error_cells": 2.4307692859342698,
+   "p95_error_cells": 2.852317056916131,
+   "max_error_cells": 3.0216740691960484,
+   "read": {
+    "origin": [
+     298.35662841796875,
+     1215.74609375
+    ],
+    "u": [
+     54.954925537109375,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -45.321258544921875
+    ]
+   },
+   "label": {
+    "origin": [
+     384.0327868852459,
+     1127.9453551912568
+    ],
+    "u": [
+     46.8568306010929,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.73606557377049
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00053-e97122d51d3e",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.2232926956305659,
+    0.45459636964716743
+   ],
+   "pitch_error_x": 0.04715138654954987,
+   "pitch_error_y": -0.20534351694921116,
+   "frame_error_cells": 2.2252802966465874,
+   "median_error_cells": 1.8892560285220972,
+   "p95_error_cells": 3.556958468867979,
+   "max_error_cells": 3.746864921651322,
+   "read": {
+    "origin": [
+     268.0521240234375,
+     993.7570190429688
+    ],
+    "u": [
+     48.91169738769531,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.11783981323242
+    ]
+   },
+   "label": {
+    "origin": [
+     325.19125683060116,
+     1014.9908925318762
+    ],
+    "u": [
+     46.709289617486334,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.70928961748634
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00054-63959f2f5aaa",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.005859960293889,
+    0.6798275480405337
+   ],
+   "pitch_error_x": -0.028286249282436837,
+   "pitch_error_y": -0.18088722128056145,
+   "frame_error_cells": 1.919782827049319,
+   "median_error_cells": 1.6152244322747769,
+   "p95_error_cells": 2.9589982401102697,
+   "max_error_cells": 3.11972057570295,
+   "read": {
+    "origin": [
+     255.81631469726562,
+     1036.26025390625
+    ],
+    "u": [
+     45.682228088378906,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.33925247192383
+    ]
+   },
+   "label": {
+    "origin": [
+     303.103825136612,
+     1068.08014571949
+    ],
+    "u": [
+     47.0120218579235,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.805828779599274
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00055-73740fce237f",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.7079707311679255,
+    0.32478585093711937
+   ],
+   "pitch_error_x": 0.043390327181874966,
+   "pitch_error_y": -0.2170245582459036,
+   "frame_error_cells": 2.6852291643325796,
+   "median_error_cells": 2.3798270491087656,
+   "p95_error_cells": 4.060162114852034,
+   "max_error_cells": 4.255547285773003,
+   "read": {
+    "origin": [
+     255.15257263183594,
+     984.9833984375
+    ],
+    "u": [
+     48.984230041503906,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.83350372314453
+    ]
+   },
+   "label": {
+    "origin": [
+     335.33697632058295,
+     1000.2622950819674
+    ],
+    "u": [
+     46.9471766848816,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.04298724954463
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00056-301e382f9874",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.943740663562713,
+    0.6273637770167605
+   ],
+   "pitch_error_x": -0.14165090219923748,
+   "pitch_error_y": -0.16394206133702605,
+   "frame_error_cells": 3.019359824155781,
+   "median_error_cells": 3.0073738591632253,
+   "p95_error_cells": 3.807737222894563,
+   "max_error_cells": 4.174047799413545,
+   "read": {
+    "origin": [
+     181.29440307617188,
+     1066.9075927734375
+    ],
+    "u": [
+     40.513763427734375,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.284671783447266
+    ]
+   },
+   "label": {
+    "origin": [
+     273.0382513661202,
+     1096.3861479419236
+    ],
+    "u": [
+     47.19963419491857,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.9879777067501
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00057-b7e390b0e6eb",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.5088154765252986,
+    0.7243312782199743
+   ],
+   "pitch_error_x": -0.19328717330369616,
+   "pitch_error_y": -0.1597317194126332,
+   "frame_error_cells": 3.7411286569898814,
+   "median_error_cells": 3.7233905342351052,
+   "p95_error_cells": 4.577414379549497,
+   "max_error_cells": 4.959192911426451,
+   "read": {
+    "origin": [
+     171.05520629882812,
+     1053.5068359375
+    ],
+    "u": [
+     37.7864875793457,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.2703742980957
+    ]
+   },
+   "label": {
+    "origin": [
+     288.56830601092895,
+     1087.35883424408
+    ],
+    "u": [
+     46.840072859744986,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.73551912568306
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00058-0afdf546d777",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.1531255078423026,
+    1.4163224899460867
+   ],
+   "pitch_error_x": -0.10225054690881197,
+   "pitch_error_y": -0.20541067220114217,
+   "frame_error_cells": 2.1601190233829572,
+   "median_error_cells": 2.045842304326066,
+   "p95_error_cells": 3.0000839277206475,
+   "max_error_cells": 3.34923971199985,
+   "read": {
+    "origin": [
+     220.494140625,
+     993.7486572265625
+    ],
+    "u": [
+     42.01074981689453,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.3401985168457
+    ]
+   },
+   "label": {
+    "origin": [
+     274.45537340619313,
+     1060.3060109289615
+    ],
+    "u": [
+     46.795628415300556,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.99307832422586
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00059-619e5155f3c4",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.3009373424499024,
+    1.0004032089246302
+   ],
+   "pitch_error_x": -0.06873513117963803,
+   "pitch_error_y": -0.22163928089541407,
+   "frame_error_cells": 4.972264063555592,
+   "median_error_cells": 4.8973657158435895,
+   "p95_error_cells": 5.670728671281709,
+   "max_error_cells": 5.964403857717837,
+   "read": {
+    "origin": [
+     193.73919677734375,
+     980.3516235351562
+    ],
+    "u": [
+     43.3979606628418,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.4235954284668
+    ]
+   },
+   "label": {
+    "origin": [
+     394.16757741347914,
+     1027.165755919854
+    ],
+    "u": [
+     46.601092896174876,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.79526411657558
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00060-0ad7a3179adb",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.1733479268580536,
+    0.08928258397504543
+   ],
+   "pitch_error_x": -0.13661856151625063,
+   "pitch_error_y": -0.15739622752191418,
+   "frame_error_cells": 3.367674560756801,
+   "median_error_cells": 3.340298510548536,
+   "p95_error_cells": 4.195753221933184,
+   "max_error_cells": 4.5748730296299005,
+   "read": {
+    "origin": [
+     197.97250366210938,
+     1066.7825927734375
+    ],
+    "u": [
+     40.75128936767578,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.681419372558594
+    ]
+   },
+   "label": {
+    "origin": [
+     300.55373406193087,
+     1070.9872495446266
+    ],
+    "u": [
+     47.19963570127504,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.09380692167577
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00061-0c9de3d0b8d7",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.9400860491384475,
+    -0.3945040340611787
+   ],
+   "pitch_error_x": -0.06540513003490478,
+   "pitch_error_y": -0.1452904405753056,
+   "frame_error_cells": 3.850209544089473,
+   "median_error_cells": 3.7720031548141337,
+   "p95_error_cells": 4.566205021614508,
+   "max_error_cells": 4.806418211445136,
+   "read": {
+    "origin": [
+     224.1167755126953,
+     1067.01171875
+    ],
+    "u": [
+     43.884761810302734,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.86371612548828
+    ]
+   },
+   "label": {
+    "origin": [
+     362.1712204007285,
+     1048.6120218579233
+    ],
+    "u": [
+     46.955919854280516,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.64007285974498
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00062-5236f8c9893f",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.17920946662221,
+    0.1819549946002016
+   ],
+   "pitch_error_x": -0.12259624076116404,
+   "pitch_error_y": -0.13783014402474292,
+   "frame_error_cells": 4.070332450237824,
+   "median_error_cells": 4.065854702416434,
+   "p95_error_cells": 4.71244237295703,
+   "max_error_cells": 5.014771791814831,
+   "read": {
+    "origin": [
+     182.77398681640625,
+     1078.915283203125
+    ],
+    "u": [
+     40.99665069580078,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.284847259521484
+    ]
+   },
+   "label": {
+    "origin": [
+     331.3224043715847,
+     1087.4171220400729
+    ],
+    "u": [
+     46.7249544626594,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.72495446265938
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00063-6f1fc539bbaa",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.5403519616906405,
+    -0.149761984127432
+   ],
+   "pitch_error_x": 0.08857569886318206,
+   "pitch_error_y": -0.16471801701513578,
+   "frame_error_cells": 2.323857913472379,
+   "median_error_cells": 2.133267937378175,
+   "p95_error_cells": 3.4591951037520254,
+   "max_error_cells": 3.6796277556666297,
+   "read": {
+    "origin": [
+     279.1141662597656,
+     1045.2166748046875
+    ],
+    "u": [
+     51.16900634765625,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.09210968017578
+    ]
+   },
+   "label": {
+    "origin": [
+     351.5191256830601,
+     1038.207650273224
+    ],
+    "u": [
+     47.00546448087432,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.801092896174865
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00064-a0ef65ec824f",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -6.542976984603335,
+    0.15744412632295485
+   ],
+   "pitch_error_x": 0.10776213827243097,
+   "pitch_error_y": -0.1431167122759347,
+   "frame_error_cells": 6.200744094383144,
+   "median_error_cells": 6.195909670489829,
+   "p95_error_cells": 6.751985118259245,
+   "max_error_cells": 7.003056616539738,
+   "read": {
+    "origin": [
+     226.11053466796875,
+     1144.9400634765625
+    ],
+    "u": [
+     51.70242691040039,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.088871002197266
+    ]
+   },
+   "label": {
+    "origin": [
+     531.4899817850637,
+     1152.3060109289618
+    ],
+    "u": [
+     46.6728597449909,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.784517304189436
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00065-e4aa61d44deb",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.5289103814112712,
+    0.20378969064403424
+   ],
+   "pitch_error_x": -0.048163932767906426,
+   "pitch_error_y": -0.13275394109298844,
+   "frame_error_cells": 2.236041349905216,
+   "median_error_cells": 2.1135228737536185,
+   "p95_error_cells": 2.910375442779729,
+   "max_error_cells": 3.1038460185584307,
+   "read": {
+    "origin": [
+     237.91201782226562,
+     1080.2650146484375
+    ],
+    "u": [
+     44.60002136230469,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.544464111328125
+    ]
+   },
+   "label": {
+    "origin": [
+     309.5519125683059,
+     1089.7923497267761
+    ],
+    "u": [
+     46.85683060109291,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.75081967213115
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00066-b108a92cb13a",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.38450672464398067,
+    1.0635853212977575
+   ],
+   "pitch_error_x": -0.03176114129458085,
+   "pitch_error_y": -0.17472595002817903,
+   "frame_error_cells": 1.3364189555490986,
+   "median_error_cells": 1.0372905126608283,
+   "p95_error_cells": 2.2799560773321894,
+   "max_error_cells": 2.441975766487075,
+   "read": {
+    "origin": [
+     247.872802734375,
+     1029.7587890625
+    ],
+    "u": [
+     45.18800735473633,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.599525451660156
+    ]
+   },
+   "label": {
+    "origin": [
+     265.81785063752267,
+     1079.5045537340618
+    ],
+    "u": [
+     46.6703096539162,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.77176684881603
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00067-a6b11f4a153e",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.4819945532030725,
+    0.07399429038487151
+   ],
+   "pitch_error_x": 0.11387734221456958,
+   "pitch_error_y": -0.1915763733064607,
+   "frame_error_cells": 3.6335534437051265,
+   "median_error_cells": 3.5090843778320426,
+   "p95_error_cells": 4.644427073204277,
+   "max_error_cells": 5.013919042088019,
+   "read": {
+    "origin": [
+     285.3854064941406,
+     1014.9530029296875
+    ],
+    "u": [
+     52.509273529052734,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.707881927490234
+    ]
+   },
+   "label": {
+    "origin": [
+     449.5300546448088,
+     1018.4043715846994
+    ],
+    "u": [
+     47.140983606557384,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.64371584699454
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00068-b321d6f07b15",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.6127241359734374,
+    0.5319776713906219
+   ],
+   "pitch_error_x": -0.04160585077653023,
+   "pitch_error_y": -0.14694760271066054,
+   "frame_error_cells": 4.026080960550535,
+   "median_error_cells": 3.9785061279031004,
+   "p95_error_cells": 4.459283757194762,
+   "max_error_cells": 4.637793266890707,
+   "read": {
+    "origin": [
+     205.43939208984375,
+     1068.5927734375
+    ],
+    "u": [
+     44.969459533691406,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.847957611083984
+    ]
+   },
+   "label": {
+    "origin": [
+     374.9544626593806,
+     1093.4426229508197
+    ],
+    "u": [
+     46.92167577413479,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.71220400728597
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00069-da5eef800ee5",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.152990591265945,
+    0.8673886171183287
+   ],
+   "pitch_error_x": -0.025275102044246434,
+   "pitch_error_y": -0.17096848847521706,
+   "frame_error_cells": 4.472092635076163,
+   "median_error_cells": 4.402275790359143,
+   "p95_error_cells": 4.89045932941633,
+   "max_error_cells": 5.038151475087264,
+   "read": {
+    "origin": [
+     205.42015075683594,
+     1077.3984375
+    ],
+    "u": [
+     45.848289489746094,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.73298645019531
+    ]
+   },
+   "label": {
+    "origin": [
+     400.76502732240425,
+     1117.9234972677596
+    ],
+    "u": [
+     47.03715846994535,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.72076502732241
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00070-46258d086500",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.5783163565599136,
+    0.2940441400607908
+   ],
+   "pitch_error_x": -0.05380789159536026,
+   "pitch_error_y": -0.16613634032917213,
+   "frame_error_cells": 3.3043344136193182,
+   "median_error_cells": 3.183032687246615,
+   "p95_error_cells": 4.041427928659928,
+   "max_error_cells": 4.268676776122451,
+   "read": {
+    "origin": [
+     240.40692138671875,
+     1040.4947509765625
+    ],
+    "u": [
+     44.24663162231445,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.908321380615234
+    ]
+   },
+   "label": {
+    "origin": [
+     360.97632058287786,
+     1054.2149362477232
+    ],
+    "u": [
+     46.762841530054644,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.66029143897997
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00071-61e62fc55208",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.5855024667521582,
+    0.6839768444658472
+   ],
+   "pitch_error_x": 0.03942578408255559,
+   "pitch_error_y": -0.20650088371040787,
+   "frame_error_cells": 1.867826025560623,
+   "median_error_cells": 1.4483203540547658,
+   "p95_error_cells": 3.195041637033809,
+   "max_error_cells": 3.3903341163080003,
+   "read": {
+    "origin": [
+     267.4101867675781,
+     993.14990234375
+    ],
+    "u": [
+     48.71101379394531,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.108585357666016
+    ]
+   },
+   "label": {
+    "origin": [
+     294.84881602914373,
+     1025.1365959574891
+    ],
+    "u": [
+     46.86338797814205,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.765755116635845
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00072-904871368845",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.46889333483017315,
+    0.46905020641639605
+   ],
+   "pitch_error_x": -0.02003299576260309,
+   "pitch_error_y": -0.2721564595292255,
+   "frame_error_cells": 2.804239324293421,
+   "median_error_cells": 2.326425903204685,
+   "p95_error_cells": 4.6256092941857165,
+   "max_error_cells": 4.8827046703259205,
+   "read": {
+    "origin": [
+     247.9560089111328,
+     983.9486694335938
+    ],
+    "u": [
+     45.85781478881836,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -33.918304443359375
+    ]
+   },
+   "label": {
+    "origin": [
+     269.8979963570127,
+     1005.8069216757742
+    ],
+    "u": [
+     46.79526411657561,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.60109289617487
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00073-1ac5bd53271e",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.5158591670030994,
+    0.48715135821243155
+   ],
+   "pitch_error_x": 0.060231460539321935,
+   "pitch_error_y": -0.21022341773335362,
+   "frame_error_cells": 2.3629154466517046,
+   "median_error_cells": 2.0292051587090576,
+   "p95_error_cells": 3.7133237535382175,
+   "max_error_cells": 3.905823933496612,
+   "read": {
+    "origin": [
+     263.353759765625,
+     988.5744018554688
+    ],
+    "u": [
+     49.77873611450195,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.0034065246582
+    ]
+   },
+   "label": {
+    "origin": [
+     334.5245901639345,
+     1011.3989071038251
+    ],
+    "u": [
+     46.95081967213116,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.853005464480866
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00074-4e765d328ad9",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.7765303391676714,
+    1.2537039886979386
+   ],
+   "pitch_error_x": -0.10098841149397886,
+   "pitch_error_y": -0.23076956754042255,
+   "frame_error_cells": 3.705916044882935,
+   "median_error_cells": 3.6308096562785757,
+   "p95_error_cells": 4.579098166294804,
+   "max_error_cells": 4.949301014511913,
+   "read": {
+    "origin": [
+     204.27352905273438,
+     960.6300048828125
+    ],
+    "u": [
+     42.22701644897461,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.9848518371582
+    ]
+   },
+   "label": {
+    "origin": [
+     334.68852459016404,
+     1019.2786885245902
+    ],
+    "u": [
+     46.97049180327868,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.78032786885246
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00075-d895c400272f",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.579506228444782,
+    0.9451865637256497
+   ],
+   "pitch_error_x": -0.06035502288361194,
+   "pitch_error_y": -0.1877865089044446,
+   "frame_error_cells": 4.139662674222123,
+   "median_error_cells": 4.094689010879792,
+   "p95_error_cells": 4.712971460281691,
+   "max_error_cells": 4.962518787551168,
+   "read": {
+    "origin": [
+     202.8426513671875,
+     1012.241455078125
+    ],
+    "u": [
+     44.21466064453125,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.815269470214844
+    ]
+   },
+   "label": {
+    "origin": [
+     371.27504553734065,
+     1056.2477231329692
+    ],
+    "u": [
+     47.05464480874318,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.558287795992726
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00076-60fffbe41ebc",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.8721327993822466,
+    1.1404678538080875
+   ],
+   "pitch_error_x": 0.04938271509882264,
+   "pitch_error_y": -0.28633565139731787,
+   "frame_error_cells": 2.470924482196709,
+   "median_error_cells": 1.8508745715776205,
+   "p95_error_cells": 4.253200343330602,
+   "max_error_cells": 4.523172926337536,
+   "read": {
+    "origin": [
+     269.6253662109375,
+     904.81884765625
+    ],
+    "u": [
+     49.15010452270508,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -33.29939651489258
+    ]
+   },
+   "label": {
+    "origin": [
+     310.47358834244085,
+     958.0327868852459
+    ],
+    "u": [
+     46.83715846994536,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.65974499089253
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00077-fda6284cb2de",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.7991196179032153,
+    1.2008809341728026
+   ],
+   "pitch_error_x": -0.03073364312837157,
+   "pitch_error_y": -0.1578400566945496,
+   "frame_error_cells": 1.3734961408505582,
+   "median_error_cells": 1.247517974044229,
+   "p95_error_cells": 2.0366661607390846,
+   "max_error_cells": 2.1710839103915007,
+   "read": {
+    "origin": [
+     250.51602172851562,
+     1058.149658203125
+    ],
+    "u": [
+     45.434051513671875,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.210445404052734
+    ]
+   },
+   "label": {
+    "origin": [
+     287.9744990892532,
+     1114.0619307832424
+    ],
+    "u": [
+     46.874681238615665,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.559380692167586
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00078-70023b6ec186",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.0936692786155433,
+    0.6610584518792316
+   ],
+   "pitch_error_x": -0.17010114391969933,
+   "pitch_error_y": -0.19309477431232003,
+   "frame_error_cells": 3.4291748212633317,
+   "median_error_cells": 3.400151801882317,
+   "p95_error_cells": 4.385244434464068,
+   "max_error_cells": 4.8371448223926965,
+   "read": {
+    "origin": [
+     204.47406005859375,
+     1003.5484619140625
+    ],
+    "u": [
+     38.7921028137207,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.55680847167969
+    ]
+   },
+   "label": {
+    "origin": [
+     302.3387978142077,
+     1034.3169398907103
+    ],
+    "u": [
+     46.743169398907085,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.544262295081964
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00079-1af60b19437e",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.1981714765967375,
+    0.2948406351665817
+   ],
+   "pitch_error_x": -0.10134640512464432,
+   "pitch_error_y": -0.17173607529760282,
+   "frame_error_cells": 5.022456422927919,
+   "median_error_cells": 5.004885976002183,
+   "p95_error_cells": 5.6807623066033495,
+   "max_error_cells": 5.996876395919119,
+   "read": {
+    "origin": [
+     188.75550842285156,
+     1033.307861328125
+    ],
+    "u": [
+     42.1227912902832,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.5713005065918
+    ]
+   },
+   "label": {
+    "origin": [
+     385.5373406193078,
+     1047.0382513661202
+    ],
+    "u": [
+     46.87322404371585,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.56885245901639
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00080-03886a0caedf",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -5.294344650533746,
+    0.9661626896349647
+   ],
+   "pitch_error_x": -0.03644918956416021,
+   "pitch_error_y": -0.22528570167345696,
+   "frame_error_cells": 5.774698791445744,
+   "median_error_cells": 5.65997974342179,
+   "p95_error_cells": 6.392185020368479,
+   "max_error_cells": 6.600015530707379,
+   "read": {
+    "origin": [
+     208.43780517578125,
+     983.8956298828125
+    ],
+    "u": [
+     45.463802337646484,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.252960205078125
+    ]
+   },
+   "label": {
+    "origin": [
+     458.2440801457195,
+     1029.1074681238617
+    ],
+    "u": [
+     47.183606557377075,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.7952641165756
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00081-e1c243c4ad7b",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.0257268368792736,
+    0.5945533088235314
+   ],
+   "pitch_error_x": 0.13208447615715313,
+   "pitch_error_y": -0.24244367891199448,
+   "frame_error_cells": 2.362255831842374,
+   "median_error_cells": 1.952467743388985,
+   "p95_error_cells": 4.01356603384665,
+   "max_error_cells": 4.243052811469128,
+   "read": {
+    "origin": [
+     288.4505310058594,
+     944.078125
+    ],
+    "u": [
+     52.79349136352539,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.187042236328125
+    ]
+   },
+   "label": {
+    "origin": [
+     336.2841530054644,
+     971.6939890710383
+    ],
+    "u": [
+     46.633879781420774,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.44808743169399
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00082-8e4d9bb805eb",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.0096057875691802,
+    0.513450777507844
+   ],
+   "pitch_error_x": 0.02903549839541908,
+   "pitch_error_y": -0.2223420571063982,
+   "frame_error_cells": 2.306931923331641,
+   "median_error_cells": 1.9232926755917172,
+   "p95_error_cells": 3.742735201010578,
+   "max_error_cells": 3.9496279390739875,
+   "read": {
+    "origin": [
+     260.3431701660156,
+     964.9879760742188
+    ],
+    "u": [
+     48.158111572265625,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.10032653808594
+    ]
+   },
+   "label": {
+    "origin": [
+     307.59198542805103,
+     988.8233151183971
+    ],
+    "u": [
+     46.799271402550104,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.42185792349727
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00083-8739496c58b9",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.3594953203201292,
+    1.2692252182960504
+   ],
+   "pitch_error_x": 0.04537365928292303,
+   "pitch_error_y": -0.2496619388461112,
+   "frame_error_cells": 2.208808231022668,
+   "median_error_cells": 1.7095323346040225,
+   "p95_error_cells": 3.611959829749021,
+   "max_error_cells": 3.839423426918871,
+   "read": {
+    "origin": [
+     272.3441162109375,
+     936.8375854492188
+    ],
+    "u": [
+     48.74602127075195,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -34.988441467285156
+    ]
+   },
+   "label": {
+    "origin": [
+     335.73770491803276,
+     996.0218579234972
+    ],
+    "u": [
+     46.63023679417121,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.63023679417122
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00084-e322012ac41d",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.3690937470434767,
+    0.6762225822231936
+   ],
+   "pitch_error_x": 0.09327114755517663,
+   "pitch_error_y": -0.1655424013213329,
+   "frame_error_cells": 1.660341777744176,
+   "median_error_cells": 1.394107479182075,
+   "p95_error_cells": 2.6384646576166153,
+   "max_error_cells": 2.8741704368956835,
+   "read": {
+    "origin": [
+     278.372802734375,
+     1048.0469970703125
+    ],
+    "u": [
+     51.30607986450195,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.16022872924805
+    ]
+   },
+   "label": {
+    "origin": [
+     342.62295081967216,
+     1079.7814207650272
+    ],
+    "u": [
+     46.92896174863388,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.928961748633874
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00085-d1921c2e8a2b",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.7738397765875662,
+    0.4573741382122279
+   ],
+   "pitch_error_x": 0.13143649992343454,
+   "pitch_error_y": -0.2318223157167787,
+   "frame_error_cells": 2.576647744390267,
+   "median_error_cells": 2.2120214611282787,
+   "p95_error_cells": 4.117026712115787,
+   "max_error_cells": 4.407602138359421,
+   "read": {
+    "origin": [
+     294.7707824707031,
+     957.9916381835938
+    ],
+    "u": [
+     53.35928726196289,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.86256408691406
+    ]
+   },
+   "label": {
+    "origin": [
+     378.42622950819674,
+     979.344262295082
+    ],
+    "u": [
+     47.160655737704914,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.68524590163935
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00086-370828df9005",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.440564968192699,
+    1.0178052126926072
+   ],
+   "pitch_error_x": -0.06805397887909304,
+   "pitch_error_y": -0.14241666317075363,
+   "frame_error_cells": 4.871766978965306,
+   "median_error_cells": 4.873139913972613,
+   "p95_error_cells": 5.194480233454137,
+   "max_error_cells": 5.382709920401238,
+   "read": {
+    "origin": [
+     193.2060546875,
+     1083.4876708984375
+    ],
+    "u": [
+     43.51933288574219,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.04679870605469
+    ]
+   },
+   "label": {
+    "origin": [
+     400.56830601092906,
+     1131.016393442623
+    ],
+    "u": [
+     46.69726775956283,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.69726775956284
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00087-add6694a9923",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.3982073025057595,
+    0.2079159060781972
+   ],
+   "pitch_error_x": 0.07969309860654161,
+   "pitch_error_y": -0.20318618004920996,
+   "frame_error_cells": 2.398201767719445,
+   "median_error_cells": 2.091944818897325,
+   "p95_error_cells": 3.80229610794644,
+   "max_error_cells": 3.9924016876243327,
+   "read": {
+    "origin": [
+     270.0227966308594,
+     1000.8613891601562
+    ],
+    "u": [
+     50.5902099609375,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.25648880004883
+    ]
+   },
+   "label": {
+    "origin": [
+     335.53734061930777,
+     1010.5828779599273
+    ],
+    "u": [
+     46.856102003643,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.7568306010929
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00088-ecb53760a768",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.250571847852925,
+    -2.2855599472084056
+   ],
+   "pitch_error_x": 0.15219430805856327,
+   "pitch_error_y": -0.042408408272225584,
+   "frame_error_cells": 3.1324071752618483,
+   "median_error_cells": 3.132400929615386,
+   "p95_error_cells": 3.6067414602827177,
+   "max_error_cells": 3.7968599230374753,
+   "read": {
+    "origin": [
+     248.0759735107422,
+     1245.3807373046875
+    ],
+    "u": [
+     53.915138244628906,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -44.925697326660156
+    ]
+   },
+   "label": {
+    "origin": [
+     353.38797814207646,
+     1138.153005464481
+    ],
+    "u": [
+     46.79344262295083,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.915300546448094
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00089-ec21ec097547",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.8062060243085014,
+    0.28341931993649416
+   ],
+   "pitch_error_x": -0.04903130269476619,
+   "pitch_error_y": -0.15853545472204378,
+   "frame_error_cells": 4.354778509962598,
+   "median_error_cells": 4.284580669668033,
+   "p95_error_cells": 4.903206770715484,
+   "max_error_cells": 5.112240298154554,
+   "read": {
+    "origin": [
+     195.49156188964844,
+     1068.3223876953125
+    ],
+    "u": [
+     44.706268310546875,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.64585494995117
+    ]
+   },
+   "label": {
+    "origin": [
+     374.4262295081966,
+     1081.6757741347903
+    ],
+    "u": [
+     47.01129326047358,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.115300546448076
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00090-cf0da790083e",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.610257767498298,
+    1.2375661219138998
+   ],
+   "pitch_error_x": -0.03723787361930353,
+   "pitch_error_y": -0.17178017188634875,
+   "frame_error_cells": 4.9223090622813395,
+   "median_error_cells": 4.906754663260956,
+   "p95_error_cells": 5.226321200047758,
+   "max_error_cells": 5.394685933857226,
+   "read": {
+    "origin": [
+     197.36123657226562,
+     1039.1170654296875
+    ],
+    "u": [
+     45.181427001953125,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.78226089477539
+    ]
+   },
+   "label": {
+    "origin": [
+     413.71584699453547,
+     1097.0673952641166
+    ],
+    "u": [
+     46.92896174863388,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.826047358834245
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00091-2059e5a78e0d",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.3605434836791948,
+    -0.7336188518067096
+   ],
+   "pitch_error_x": -0.024216897116433045,
+   "pitch_error_y": -0.11103667871851597,
+   "frame_error_cells": 3.9920920168776424,
+   "median_error_cells": 3.9438234823509197,
+   "p95_error_cells": 4.489329306299053,
+   "max_error_cells": 4.614723847951114,
+   "read": {
+    "origin": [
+     214.0347442626953,
+     1116.6046142578125
+    ],
+    "u": [
+     45.567115783691406,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.5128059387207
+    ]
+   },
+   "label": {
+    "origin": [
+     370.9653916211293,
+     1082.346083788707
+    ],
+    "u": [
+     46.69799635701275,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.697996357012755
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00092-5c802a4cb5f0",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.1616027767648192,
+    1.640219488063781
+   ],
+   "pitch_error_x": -0.04122130880878949,
+   "pitch_error_y": -0.20112607726195952,
+   "frame_error_cells": 1.8350307302039432,
+   "median_error_cells": 1.7098203253903703,
+   "p95_error_cells": 2.572826401907819,
+   "max_error_cells": 2.760213646533887,
+   "read": {
+    "origin": [
+     256.6623229980469,
+     995.3366088867188
+    ],
+    "u": [
+     44.70109176635742,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.40301513671875
+    ]
+   },
+   "label": {
+    "origin": [
+     310.8196721311476,
+     1072.1311475409836
+    ],
+    "u": [
+     46.622950819672134,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.81967213114754
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00093-8df950c8b23c",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.6598260342460343,
+    1.8800116236969144
+   ],
+   "pitch_error_x": -0.1427422376210521,
+   "pitch_error_y": -0.19010070674227875,
+   "frame_error_cells": 3.570838637345694,
+   "median_error_cells": 3.5495927694217233,
+   "p95_error_cells": 4.196016292447672,
+   "max_error_cells": 4.411918472543003,
+   "read": {
+    "origin": [
+     177.34884643554688,
+     1022.7720947265625
+    ],
+    "u": [
+     40.110294342041016,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.56634521484375
+    ]
+   },
+   "label": {
+    "origin": [
+     301.799635701275,
+     1109.9744990892532
+    ],
+    "u": [
+     46.78907103825138,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.383970856102
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00094-f352628029b2",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.3173173779359448,
+    0.9063798901569354
+   ],
+   "pitch_error_x": 0.09903827959886158,
+   "pitch_error_y": -0.25224710404279227,
+   "frame_error_cells": 2.3418397734474854,
+   "median_error_cells": 1.834353425973257,
+   "p95_error_cells": 3.971262043469596,
+   "max_error_cells": 4.207965803303812,
+   "read": {
+    "origin": [
+     281.6562194824219,
+     935.9633178710938
+    ],
+    "u": [
+     51.85538864135742,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.00736618041992
+    ]
+   },
+   "label": {
+    "origin": [
+     343.8105646630236,
+     978.3970856102005
+    ],
+    "u": [
+     47.18251366120218,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.81675774134791
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00095-249784bd86e5",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.3345820535481723,
+    0.12087215804335885
+   ],
+   "pitch_error_x": -0.12381999298664126,
+   "pitch_error_y": -0.15574178877614764,
+   "frame_error_cells": 3.423577165259356,
+   "median_error_cells": 3.3988266327724332,
+   "p95_error_cells": 4.198814168169861,
+   "max_error_cells": 4.56396964036964,
+   "read": {
+    "origin": [
+     182.8125457763672,
+     1095.45703125
+    ],
+    "u": [
+     41.212379455566406,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.61939239501953
+    ]
+   },
+   "label": {
+    "origin": [
+     292.62295081967216,
+     1101.129326047359
+    ],
+    "u": [
+     47.03642987249543,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.9280510018215
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00096-e9feb90d9d38",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.4466625226691133,
+    1.413310841354484
+   ],
+   "pitch_error_x": -0.07534795904857505,
+   "pitch_error_y": -0.23863211843571064,
+   "frame_error_cells": 1.8881231891051162,
+   "median_error_cells": 1.4683510665787596,
+   "p95_error_cells": 3.2215074405980917,
+   "max_error_cells": 3.442242349908727,
+   "read": {
+    "origin": [
+     236.73248291015625,
+     956.5535278320312
+    ],
+    "u": [
+     43.264957427978516,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.76903533935547
+    ]
+   },
+   "label": {
+    "origin": [
+     257.6320582877959,
+     1022.9508196721312
+    ],
+    "u": [
+     46.790528233151186,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.97996357012751
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00097-d88f734d9283",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.0215961446049011,
+    0.9240513519489512
+   ],
+   "pitch_error_x": 0.06638837742052162,
+   "pitch_error_y": -0.23617843821390105,
+   "frame_error_cells": 2.105648098905035,
+   "median_error_cells": 1.6157352401412635,
+   "p95_error_cells": 3.5901219932714863,
+   "max_error_cells": 3.8118042930175506,
+   "read": {
+    "origin": [
+     278.8804931640625,
+     956.7920532226562
+    ],
+    "u": [
+     50.314884185791016,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.75185775756836
+    ]
+   },
+   "label": {
+    "origin": [
+     327.08196721311475,
+     1000.0437158469947
+    ],
+    "u": [
+     47.18251366120221,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.80655737704919
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00098-f862354deee9",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.7710490652340896,
+    1.1029918156631022
+   ],
+   "pitch_error_x": -0.02081460639177779,
+   "pitch_error_y": -0.24574632426844956,
+   "frame_error_cells": 2.1475602633401047,
+   "median_error_cells": 1.6191298895710489,
+   "p95_error_cells": 3.5867014263423878,
+   "max_error_cells": 3.814147959684763,
+   "read": {
+    "origin": [
+     250.3666534423828,
+     937.0568237304688
+    ],
+    "u": [
+     46.117313385009766,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.17253875732422
+    ]
+   },
+   "label": {
+    "origin": [
+     286.6812386156647,
+     988.4918032786885
+    ],
+    "u": [
+     47.0976320582878,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.63224043715847
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00099-adfe8b05138a",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.868672222172448,
+    0.8703186145720728
+   ],
+   "pitch_error_x": -0.07997454404645554,
+   "pitch_error_y": -0.19501380383191635,
+   "frame_error_cells": 3.6285910060840973,
+   "median_error_cells": 3.5554637962751987,
+   "p95_error_cells": 4.361706131553278,
+   "max_error_cells": 4.665273131045537,
+   "read": {
+    "origin": [
+     211.0496826171875,
+     1007.6126708984375
+    ],
+    "u": [
+     43.10880661010742,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.63860321044922
+    ]
+   },
+   "label": {
+    "origin": [
+     345.4644808743169,
+     1048.3060109289618
+    ],
+    "u": [
+     46.85610200364298,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.756830601092894
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00100-c4e6d0bda6e3",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.4648984169218614,
+    0.8670561792179572
+   ],
+   "pitch_error_x": 0.025664430983523,
+   "pitch_error_y": -0.19009651573374986,
+   "frame_error_cells": 1.5457134634550662,
+   "median_error_cells": 1.0962149760109585,
+   "p95_error_cells": 2.696036060652697,
+   "max_error_cells": 2.8755825262903154,
+   "read": {
+    "origin": [
+     264.6954040527344,
+     1011.6033935546875
+    ],
+    "u": [
+     47.942806243896484,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.93800354003906
+    ]
+   },
+   "label": {
+    "origin": [
+     286.4262295081967,
+     1052.2185792349726
+    ],
+    "u": [
+     46.743169398907106,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.84262295081967
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00101-361049571627",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.8690744352502329,
+    1.3334438461205516
+   ],
+   "pitch_error_x": -0.15666166417801342,
+   "pitch_error_y": -0.214033488379885,
+   "frame_error_cells": 3.067878709730716,
+   "median_error_cells": 3.0427349950757137,
+   "p95_error_cells": 3.943390924279857,
+   "max_error_cells": 4.397573874883648,
+   "read": {
+    "origin": [
+     193.3585968017578,
+     984.1840209960938
+    ],
+    "u": [
+     39.791744232177734,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.779510498046875
+    ]
+   },
+   "label": {
+    "origin": [
+     281.5482695810565,
+     1046.5828779599274
+    ],
+    "u": [
+     47.18360655737705,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.79526411657561
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00102-b96c21064cf3",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.7756478683842933,
+    -0.25092924069747535
+   ],
+   "pitch_error_x": 0.2652006280176802,
+   "pitch_error_y": -0.1846991598922857,
+   "frame_error_cells": 2.5135570876626314,
+   "median_error_cells": 2.2884802971382214,
+   "p95_error_cells": 3.8588222444480147,
+   "max_error_cells": 4.188298681491162,
+   "read": {
+    "origin": [
+     294.4593505859375,
+     1037.8538818359375
+    ],
+    "u": [
+     59.10722351074219,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.00579071044922
+    ]
+   },
+   "label": {
+    "origin": [
+     377.4134790528234,
+     1026.1566484517302
+    ],
+    "u": [
+     46.71766848816029,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.615664845173036
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00103-c3c589e36b5b",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.086505678582818,
+    0.711656359305963
+   ],
+   "pitch_error_x": 0.022485038824053616,
+   "pitch_error_y": -0.22991682094748123,
+   "frame_error_cells": 2.859897139760944,
+   "median_error_cells": 2.5378327032258468,
+   "p95_error_cells": 4.110315105113476,
+   "max_error_cells": 4.304950798630411,
+   "read": {
+    "origin": [
+     261.79351806640625,
+     961.529052734375
+    ],
+    "u": [
+     47.91152572631836,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.71628952026367
+    ]
+   },
+   "label": {
+    "origin": [
+     359.5628415300547,
+     994.535519125683
+    ],
+    "u": [
+     46.857923497267755,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.37978142076502
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00104-6953727d3265",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.9374087589803315,
+    1.087022840284161
+   ],
+   "pitch_error_x": -0.05725509013395069,
+   "pitch_error_y": -0.23329830520477524,
+   "frame_error_cells": 2.886861152087395,
+   "median_error_cells": 2.5864327737636987,
+   "p95_error_cells": 4.0115111086327815,
+   "max_error_cells": 4.25963491143284,
+   "read": {
+    "origin": [
+     235.88223266601562,
+     954.9906005859375
+    ],
+    "u": [
+     44.38319396972656,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.87786865234375
+    ]
+   },
+   "label": {
+    "origin": [
+     327.0928961748634,
+     1005.8579234972676
+    ],
+    "u": [
+     47.07868852459016,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.79508196721311
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00105-123ce5aa3a4c",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.006916020782033,
+    0.20191999829269103
+   ],
+   "pitch_error_x": -0.060250301750338964,
+   "pitch_error_y": -0.1717525362894079,
+   "frame_error_cells": 4.6763399091160895,
+   "median_error_cells": 4.603651787052564,
+   "p95_error_cells": 5.311369900441483,
+   "max_error_cells": 5.556540572980293,
+   "read": {
+    "origin": [
+     206.9454803466797,
+     1037.1241455078125
+    ],
+    "u": [
+     44.286346435546875,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.693790435791016
+    ]
+   },
+   "label": {
+    "origin": [
+     395.7741347905281,
+     1046.5573770491803
+    ],
+    "u": [
+     47.125683060109296,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.71766848816029
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00106-aa5d1d565ea5",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.4551384176088797,
+    1.2597413415734726
+   ],
+   "pitch_error_x": -0.11389111484360304,
+   "pitch_error_y": -0.14116040828452536,
+   "frame_error_cells": 3.152902086371237,
+   "median_error_cells": 3.133396735415855,
+   "p95_error_cells": 3.6319851921983672,
+   "max_error_cells": 3.839246700580383,
+   "read": {
+    "origin": [
+     214.3041534423828,
+     1071.4586181640625
+    ],
+    "u": [
+     41.82401657104492,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.08246612548828
+    ]
+   },
+   "label": {
+    "origin": [
+     330.18579234972685,
+     1130.2513661202186
+    ],
+    "u": [
+     47.199635701275064,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.67049180327869
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00107-b853faf2d637",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.4835136998071905,
+    0.9210080400969753
+   ],
+   "pitch_error_x": -0.0609974796079521,
+   "pitch_error_y": -0.21623159748408582,
+   "frame_error_cells": 2.514938911552418,
+   "median_error_cells": 2.2090954737174227,
+   "p95_error_cells": 3.6535537057154497,
+   "max_error_cells": 3.88796867815731,
+   "read": {
+    "origin": [
+     224.72032165527344,
+     980.2825927734375
+    ],
+    "u": [
+     44.2224006652832,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.60783767700195
+    ]
+   },
+   "label": {
+    "origin": [
+     294.58652094717667,
+     1023.3005464480872
+    ],
+    "u": [
+     47.09508196721312,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.70746812386155
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00108-a26d4047e657",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.4619381736082853,
+    0.30130056389273646
+   ],
+   "pitch_error_x": 0.059567593022536114,
+   "pitch_error_y": -0.21089333144095213,
+   "frame_error_cells": 2.4760383325468243,
+   "median_error_cells": 2.1577528568973996,
+   "p95_error_cells": 3.8766426311441107,
+   "max_error_cells": 4.071326225548765,
+   "read": {
+    "origin": [
+     263.2576599121094,
+     1016.1351928710938
+    ],
+    "u": [
+     49.949058532714844,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.19926452636719
+    ]
+   },
+   "label": {
+    "origin": [
+     332.174863387978,
+     1030.3387978142077
+    ],
+    "u": [
+     47.14098360655739,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.140983606557384
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00109-c33804fa4ad6",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.8534257975411226,
+    1.1218035318017996
+   ],
+   "pitch_error_x": 0.018737227304650883,
+   "pitch_error_y": -0.2504672216877033,
+   "frame_error_cells": 4.2587280234964915,
+   "median_error_cells": 4.0082222134677234,
+   "p95_error_cells": 5.20935290259013,
+   "max_error_cells": 5.378822527815415,
+   "read": {
+    "origin": [
+     233.099609375,
+     961.2017822265625
+    ],
+    "u": [
+     48.05322265625,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -34.929046630859375
+    ]
+   },
+   "label": {
+    "origin": [
+     414.863387978142,
+     1013.4790528233152
+    ],
+    "u": [
+     47.16939890710385,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.60109289617486
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00110-080c85434ff8",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.8791705204953977,
+    0.6791940052141625
+   ],
+   "pitch_error_x": -0.04500883624934926,
+   "pitch_error_y": -0.17976121519317512,
+   "frame_error_cells": 3.4609484998617774,
+   "median_error_cells": 3.3331743963758247,
+   "p95_error_cells": 4.131644698029702,
+   "max_error_cells": 4.349913466626318,
+   "read": {
+    "origin": [
+     239.99668884277344,
+     1027.6241455078125
+    ],
+    "u": [
+     44.907894134521484,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.57124328613281
+    ]
+   },
+   "label": {
+    "origin": [
+     375.38797814207646,
+     1059.5628415300546
+    ],
+    "u": [
+     47.02440801457194,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.02440801457195
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00111-2ce3289960cc",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.7672088582085577,
+    0.7727954024205834
+   ],
+   "pitch_error_x": -0.09189240927829945,
+   "pitch_error_y": -0.1894612546003377,
+   "frame_error_cells": 3.5962579448071037,
+   "median_error_cells": 3.5495901100054184,
+   "p95_error_cells": 4.336168853856933,
+   "max_error_cells": 4.667685182066439,
+   "read": {
+    "origin": [
+     190.21133422851562,
+     1023.2225952148438
+    ],
+    "u": [
+     42.886497497558594,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.11510467529297
+    ]
+   },
+   "label": {
+    "origin": [
+     320.89617486338796,
+     1059.5628415300546
+    ],
+    "u": [
+     47.22622950819671,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.02440801457195
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00112-18e554ff438c",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.896316708543629,
+    0.9852655889997873
+   ],
+   "pitch_error_x": 0.04652901835970957,
+   "pitch_error_y": -0.2500701125940179,
+   "frame_error_cells": 2.6760978558516184,
+   "median_error_cells": 2.2568805042934326,
+   "p95_error_cells": 4.097533048777235,
+   "max_error_cells": 4.318448361888637,
+   "read": {
+    "origin": [
+     265.2051086425781,
+     936.7293090820312
+    ],
+    "u": [
+     49.096126556396484,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.042625427246094
+    ]
+   },
+   "label": {
+    "origin": [
+     354.167577413479,
+     982.7686703096541
+    ],
+    "u": [
+     46.91329690346085,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.727868852459025
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00113-d5b34713b9ae",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.4155368751774016,
+    1.021395132568981
+   ],
+   "pitch_error_x": -0.09822525773847357,
+   "pitch_error_y": -0.20176983372311785,
+   "frame_error_cells": 3.2976584756560388,
+   "median_error_cells": 3.237512180894141,
+   "p95_error_cells": 4.08504026717958,
+   "max_error_cells": 4.438455242601273,
+   "read": {
+    "origin": [
+     187.08729553222656,
+     998.5868530273438
+    ],
+    "u": [
+     42.19911575317383,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.43248748779297
+    ]
+   },
+   "label": {
+    "origin": [
+     300.1238615664845,
+     1046.4845173041897
+    ],
+    "u": [
+     46.79562841530056,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.89435336976322
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00114-788e02c820ac",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.0779250465597503,
+    -3.6031524445307292
+   ],
+   "pitch_error_x": 0.21571637919131947,
+   "pitch_error_y": 0.01137890994129287,
+   "frame_error_cells": 3.6827367978718017,
+   "median_error_cells": 3.6390316258647912,
+   "p95_error_cells": 4.002915782800537,
+   "max_error_cells": 4.101573281335217,
+   "read": {
+    "origin": [
+     265.2437744140625,
+     1337.0167236328125
+    ],
+    "u": [
+     57.39067077636719,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.74445343017578
+    ]
+   },
+   "label": {
+    "origin": [
+     363.33697632058295,
+     1166.9216757741349
+    ],
+    "u": [
+     47.20728597449909,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.207285974499094
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00115-01668bfaefea",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.8170512090863173,
+    -1.1866849464968763
+   ],
+   "pitch_error_x": 0.18021010938720572,
+   "pitch_error_y": -0.1570385104567784,
+   "frame_error_cells": 3.5157359913192776,
+   "median_error_cells": 3.4135361533251336,
+   "p95_error_cells": 4.660597163494415,
+   "max_error_cells": 5.0487316837696605,
+   "read": {
+    "origin": [
+     251.43994140625,
+     1108.1083984375
+    ],
+    "u": [
+     55.48750305175781,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.5408821105957
+    ]
+   },
+   "label": {
+    "origin": [
+     383.88342440801455,
+     1052.4444444444443
+    ],
+    "u": [
+     47.01493624772312,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.90710382513661
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00116-dc7d3de2c6f2",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.6186399747838849,
+    0.26926002957371276
+   ],
+   "pitch_error_x": 0.10052738613883294,
+   "pitch_error_y": -0.181593900440026,
+   "frame_error_cells": 1.8935438995892833,
+   "median_error_cells": 1.600370734535621,
+   "p95_error_cells": 3.148559454161936,
+   "max_error_cells": 3.3208228563816293,
+   "read": {
+    "origin": [
+     287.6944580078125,
+     1023.3400268554688
+    ],
+    "u": [
+     51.37799072265625,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.12520217895508
+    ]
+   },
+   "label": {
+    "origin": [
+     316.5755919854281,
+     1035.8834244080147
+    ],
+    "u": [
+     46.68488160291438,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.58469945355192
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00117-f3201900f174",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.1073635980652017,
+    0.8292019720143635
+   ],
+   "pitch_error_x": -0.0872149992694754,
+   "pitch_error_y": -0.226042370533027,
+   "frame_error_cells": 3.206110204391224,
+   "median_error_cells": 2.979472638821962,
+   "p95_error_cells": 4.290266067672917,
+   "max_error_cells": 4.628833127558534,
+   "read": {
+    "origin": [
+     194.99517822265625,
+     971.1754150390625
+    ],
+    "u": [
+     42.96507263183594,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.9897346496582
+    ]
+   },
+   "label": {
+    "origin": [
+     294.1894353369763,
+     1009.7340619307832
+    ],
+    "u": [
+     47.07030965391622,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.50091074681239
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00118-bcf44fcf6c10",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.273721349758233,
+    1.224113933182315
+   ],
+   "pitch_error_x": -0.07321559581066961,
+   "pitch_error_y": -0.2010729260636117,
+   "frame_error_cells": 4.851291992522424,
+   "median_error_cells": 4.8344272558843056,
+   "p95_error_cells": 5.392586966935014,
+   "max_error_cells": 5.6538848171848635,
+   "read": {
+    "origin": [
+     193.03431701660156,
+     999.2517700195312
+    ],
+    "u": [
+     43.25128936767578,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.284427642822266
+    ]
+   },
+   "label": {
+    "origin": [
+     392.48087431693995,
+     1056.3788706739529
+    ],
+    "u": [
+     46.6681238615665,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.6681238615665
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00119-e318728c1e09",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.3210442664185442,
+    0.782830458523854
+   ],
+   "pitch_error_x": -0.07512094340193165,
+   "pitch_error_y": -0.20323660012430567,
+   "frame_error_cells": 2.4207246804050406,
+   "median_error_cells": 2.1442262807272976,
+   "p95_error_cells": 3.520223903763492,
+   "max_error_cells": 3.775470572855727,
+   "read": {
+    "origin": [
+     229.9589385986328,
+     999.790771484375
+    ],
+    "u": [
+     43.33622741699219,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.25413131713867
+    ]
+   },
+   "label": {
+    "origin": [
+     291.85792349726785,
+     1036.3934426229507
+    ],
+    "u": [
+     46.85610200364299,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.75683060109289
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00120-742413adbba6",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.2381401074528515,
+    -0.07109810932098132
+   ],
+   "pitch_error_x": 0.011178820165357983,
+   "pitch_error_y": -0.16020562304607,
+   "frame_error_cells": 3.71221703246634,
+   "median_error_cells": 3.5963975564498605,
+   "p95_error_cells": 4.435969580917881,
+   "max_error_cells": 4.545117996366757,
+   "read": {
+    "origin": [
+     231.6690673828125,
+     1065.5887451171875
+    ],
+    "u": [
+     47.152244567871094,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.248226165771484
+    ]
+   },
+   "label": {
+    "origin": [
+     382.66666666666674,
+     1062.2659380692169
+    ],
+    "u": [
+     46.63096539162113,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.73551912568306
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00121-f855b27a0381",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.7469324602440454,
+    -0.22546060307877322
+   ],
+   "pitch_error_x": 0.03295487392732066,
+   "pitch_error_y": -0.10725789287019183,
+   "frame_error_cells": 1.5541206073891956,
+   "median_error_cells": 1.4282827254951755,
+   "p95_error_cells": 2.328829257828454,
+   "max_error_cells": 2.4294042375120863,
+   "read": {
+    "origin": [
+     264.6221923828125,
+     1134.0657958984375
+    ],
+    "u": [
+     48.13908386230469,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -42.107181549072266
+    ]
+   },
+   "label": {
+    "origin": [
+     299.43169398907105,
+     1123.4316939890707
+    ],
+    "u": [
+     46.603278688524576,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.16612021857922
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00122-8473c1350024",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.0781274384095714,
+    0.9669227789965071
+   ],
+   "pitch_error_x": -0.01417072388486873,
+   "pitch_error_y": -0.17666994051328022,
+   "frame_error_cells": 1.7318385339558766,
+   "median_error_cells": 1.4493204188359308,
+   "p95_error_cells": 2.6066423805505408,
+   "max_error_cells": 2.758975175690233,
+   "read": {
+    "origin": [
+     252.9108428955078,
+     1031.6590576171875
+    ],
+    "u": [
+     46.302371978759766,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -38.41682052612305
+    ]
+   },
+   "label": {
+    "origin": [
+     303.5482695810564,
+     1076.775956284153
+    ],
+    "u": [
+     46.967941712204016,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.660291438979954
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00123-90355e2c3159",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.0173689764092464,
+    1.1116213359666383
+   ],
+   "pitch_error_x": -0.05287210308302537,
+   "pitch_error_y": -0.1858880431961416,
+   "frame_error_cells": 1.8366332810104455,
+   "median_error_cells": 1.6046032069500678,
+   "p95_error_cells": 2.7424982118968058,
+   "max_error_cells": 2.936920121189407,
+   "read": {
+    "origin": [
+     248.30897521972656,
+     1027.2840576171875
+    ],
+    "u": [
+     44.71375274658203,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.9349479675293
+    ]
+   },
+   "label": {
+    "origin": [
+     296.3387978142077,
+     1079.081967213115
+    ],
+    "u": [
+     47.209836065573775,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.59672131147541
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00124-4db0b4a828bd",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.0437946140339793,
+    0.5135514187411193
+   ],
+   "pitch_error_x": -0.03163297998213499,
+   "pitch_error_y": -0.14648744973400396,
+   "frame_error_cells": 1.7525624518633605,
+   "median_error_cells": 1.5370321089827301,
+   "p95_error_cells": 2.5716101500866597,
+   "max_error_cells": 2.7012213057091703,
+   "read": {
+    "origin": [
+     252.20606994628906,
+     1073.32763671875
+    ],
+    "u": [
+     45.27301025390625,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.81224060058594
+    ]
+   },
+   "label": {
+    "origin": [
+     301.00546448087437,
+     1097.2823315118399
+    ],
+    "u": [
+     46.751912568306,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.64517304189435
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00125-11f4a76e5aca",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.980103427206522,
+    -1.2377154074418264
+   ],
+   "pitch_error_x": -0.022349095147896625,
+   "pitch_error_y": -0.14806771528322948,
+   "frame_error_cells": 3.5353338283301867,
+   "median_error_cells": 3.432357556947757,
+   "p95_error_cells": 4.5432162077676255,
+   "max_error_cells": 4.67146931111844,
+   "read": {
+    "origin": [
+     136.16018676757812,
+     580.856201171875
+    ],
+    "u": [
+     24.267824172973633,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -21.878055572509766
+    ]
+   },
+   "label": {
+    "origin": [
+     185.31147540983605,
+     549.0710382513662
+    ],
+    "u": [
+     24.822586520947176,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -25.68051001821494
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00126-1bccdae06bef",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.171623183810159,
+    -0.06308631365587947
+   ],
+   "pitch_error_x": 0.0047217863209854105,
+   "pitch_error_y": -0.17268853451240518,
+   "frame_error_cells": 3.7557602996161834,
+   "median_error_cells": 3.622335349953656,
+   "p95_error_cells": 4.549897897274392,
+   "max_error_cells": 4.670400529209098,
+   "read": {
+    "origin": [
+     136.51473999023438,
+     567.8519287109375
+    ],
+    "u": [
+     25.221261978149414,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -21.419681549072266
+    ]
+   },
+   "label": {
+    "origin": [
+     216.1311475409836,
+     566.2185792349727
+    ],
+    "u": [
+     25.102732240437156,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -25.890710382513664
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00127-d8e3b76d9699",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.160123890346913,
+    -0.9666836288922308
+   ],
+   "pitch_error_x": -0.04428411838287005,
+   "pitch_error_y": -0.17266473935192883,
+   "frame_error_cells": 3.7327270238192525,
+   "median_error_cells": 3.5979746050995285,
+   "p95_error_cells": 4.872217390355639,
+   "max_error_cells": 5.043920646569716,
+   "read": {
+    "origin": [
+     129.74765014648438,
+     567.6073608398438
+    ],
+    "u": [
+     23.77591323852539,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -21.420297622680664
+    ]
+   },
+   "label": {
+    "origin": [
+     183.4863387978142,
+     542.5792349726777
+    ],
+    "u": [
+     24.877595628415303,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -25.890710382513664
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00128-9e416f5dba4c",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.081037767756686,
+    -0.8642863460135431
+   ],
+   "pitch_error_x": -0.02892208469177593,
+   "pitch_error_y": -0.13264104362734463,
+   "frame_error_cells": 3.974399125356904,
+   "median_error_cells": 3.9018792981497463,
+   "p95_error_cells": 4.6747464558815635,
+   "max_error_cells": 4.8134505474649565,
+   "read": {
+    "origin": [
+     137.3855438232422,
+     596.045166015625
+    ],
+    "u": [
+     24.449230194091797,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -22.50741195678711
+    ]
+   },
+   "label": {
+    "origin": [
+     214.9581056466302,
+     573.6174863387978
+    ],
+    "u": [
+     25.177413479052824,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -25.94936247723133
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00129-acd0808a204b",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.279434103094084,
+    0.37256800292522285
+   ],
+   "pitch_error_x": -0.027232937858938322,
+   "pitch_error_y": -0.21799636308012893,
+   "frame_error_cells": 3.2692560665890946,
+   "median_error_cells": 3.0198889069469828,
+   "p95_error_cells": 4.456826286380194,
+   "max_error_cells": 4.635070107668876,
+   "read": {
+    "origin": [
+     134.216064453125,
+     538.43798828125
+    ],
+    "u": [
+     24.358158111572266,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -20.253751754760742
+    ]
+   },
+   "label": {
+    "origin": [
+     191.29326047358833,
+     548.0874316939891
+    ],
+    "u": [
+     25.04007285974499,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -25.899817850637525
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00130-271c1a615b79",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.8036741259498321,
+    1.2647648771785982
+   ],
+   "pitch_error_x": -0.004057479078751869,
+   "pitch_error_y": -0.2596510055210447,
+   "frame_error_cells": 2.709646952398596,
+   "median_error_cells": 2.2613620746555565,
+   "p95_error_cells": 4.000388066235008,
+   "max_error_cells": 4.221592542949067,
+   "read": {
+    "origin": [
+     139.65330505371094,
+     508.4412536621094
+    ],
+    "u": [
+     24.85321044921875,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -19.066211700439453
+    ]
+   },
+   "label": {
+    "origin": [
+     184.6630236794171,
+     541.0127504553733
+    ],
+    "u": [
+     24.95446265938068,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -25.753005464480868
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00131-3587d4391808",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.6675944491388934,
+    0.07414003472148678
+   ],
+   "pitch_error_x": -0.1806738060909695,
+   "pitch_error_y": -0.16680491380147633,
+   "frame_error_cells": 4.962731334328255,
+   "median_error_cells": 4.950053812236188,
+   "p95_error_cells": 5.857213853023579,
+   "max_error_cells": 6.25224964079473,
+   "read": {
+    "origin": [
+     124.98112487792969,
+     567.96826171875
+    ],
+    "u": [
+     20.421966552734375,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -21.52284049987793
+    ]
+   },
+   "label": {
+    "origin": [
+     216.39708561020038,
+     569.8834244080145
+    ],
+    "u": [
+     24.925318761384332,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -25.831693989071038
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00132-4d3bf69aeac4",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -5.779342323925366,
+    0.9281339015025319
+   ],
+   "pitch_error_x": 0.06797377950643813,
+   "pitch_error_y": -0.20006790649153783,
+   "frame_error_cells": 5.666325633065833,
+   "median_error_cells": 5.637859760621538,
+   "p95_error_cells": 6.216758742061981,
+   "max_error_cells": 6.4690779464168084,
+   "read": {
+    "origin": [
+     218.68264770507812,
+     1022.4705200195312
+    ],
+    "u": [
+     49.767578125,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.516815185546875
+    ]
+   },
+   "label": {
+    "origin": [
+     488.00000000000006,
+     1066.0
+    ],
+    "u": [
+     46.59999999999998,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.9
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00133-8e9e6b9cf88d",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.576090545164755,
+    0.5724547223581737
+   ],
+   "pitch_error_x": -0.05361575018762632,
+   "pitch_error_y": -0.1314281901734521,
+   "frame_error_cells": 4.961284018261588,
+   "median_error_cells": 4.962383887006054,
+   "p95_error_cells": 5.2931363462286924,
+   "max_error_cells": 5.461078093457778,
+   "read": {
+    "origin": [
+     195.66561889648438,
+     1113.3131103515625
+    ],
+    "u": [
+     44.4893684387207,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.64061737060547
+    ]
+   },
+   "label": {
+    "origin": [
+     410.7868852459016,
+     1140.098360655738
+    ],
+    "u": [
+     47.00983606557377,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.79016393442624
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00134-e23736b9ad1e",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.16494850336229,
+    0.5218712878925557
+   ],
+   "pitch_error_x": -0.052904767933671715,
+   "pitch_error_y": -0.19731423646075985,
+   "frame_error_cells": 3.0538719416585742,
+   "median_error_cells": 2.8472386703458215,
+   "p95_error_cells": 4.04208124875444,
+   "max_error_cells": 4.263384223682243,
+   "read": {
+    "origin": [
+     209.05007934570312,
+     1005.7945556640625
+    ],
+    "u": [
+     44.540042877197266,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.58879470825195
+    ]
+   },
+   "label": {
+    "origin": [
+     310.86338797814204,
+     1030.233151183971
+    ],
+    "u": [
+     47.02805100182151,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.8287795992714
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00135-2b35e43ece40",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.9412852870463979,
+    -0.650868586708429
+   ],
+   "pitch_error_x": 0.16213831468061968,
+   "pitch_error_y": -0.21400407777799602,
+   "frame_error_cells": 3.089642002435771,
+   "median_error_cells": 2.858362997872188,
+   "p95_error_cells": 4.696249849333428,
+   "max_error_cells": 4.900045621614534,
+   "read": {
+    "origin": [
+     300.49420166015625,
+     1030.333984375
+    ],
+    "u": [
+     54.48714065551758,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.85161209106445
+    ]
+   },
+   "label": {
+    "origin": [
+     344.6265938069218,
+     999.8178506375228
+    ],
+    "u": [
+     46.885245901639344,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.88524590163935
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00136-0d63c7d7702b",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.061642704837998,
+    -0.22745241170066494
+   ],
+   "pitch_error_x": -0.023277003547145902,
+   "pitch_error_y": -0.12955139272536864,
+   "frame_error_cells": 3.603027915869481,
+   "median_error_cells": 3.5248672967308075,
+   "p95_error_cells": 4.161539544818393,
+   "max_error_cells": 4.2847981935188075,
+   "read": {
+    "origin": [
+     201.89822387695312,
+     1139.1455078125
+    ],
+    "u": [
+     45.655128479003906,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.68752670288086
+    ]
+   },
+   "label": {
+    "origin": [
+     345.00910746812383,
+     1128.5136612021859
+    ],
+    "u": [
+     46.743169398907106,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.743169398907106
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00137-deeca8365ef6",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.7609662205015426,
+    -0.2126120128338215
+   ],
+   "pitch_error_x": -0.10127269548817897,
+   "pitch_error_y": -0.07906522331575605,
+   "frame_error_cells": 4.416911958697848,
+   "median_error_cells": 4.410904472116458,
+   "p95_error_cells": 4.874161526859772,
+   "max_error_cells": 5.0383656627544,
+   "read": {
+    "origin": [
+     186.8040008544922,
+     1151.5816650390625
+    ],
+    "u": [
+     41.73892593383789,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -43.191673278808594
+    ]
+   },
+   "label": {
+    "origin": [
+     361.47176684881595,
+     1141.6102003642989
+    ],
+    "u": [
+     46.44225865209472,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.89981785063753
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00138-75cc6a562c77",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -5.681207148393861,
+    0.511512577504529
+   ],
+   "pitch_error_x": 0.06608327682616588,
+   "pitch_error_y": -0.20680157458104043,
+   "frame_error_cells": 5.701902383905068,
+   "median_error_cells": 5.63809023065245,
+   "p95_error_cells": 6.379088572032634,
+   "max_error_cells": 6.655828009436345,
+   "read": {
+    "origin": [
+     227.192626953125,
+     1026.9835205078125
+    ],
+    "u": [
+     50.06047439575195,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -37.165897369384766
+    ]
+   },
+   "label": {
+    "origin": [
+     493.9672131147541,
+     1050.9508196721313
+    ],
+    "u": [
+     46.95737704918032,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.85573770491804
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00139-bbe46344d7e4",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -1.2740643700973924,
+    0.8619099843038128
+   ],
+   "pitch_error_x": -0.007016758405564039,
+   "pitch_error_y": -0.2477932151233394,
+   "frame_error_cells": 2.523371131621353,
+   "median_error_cells": 2.0822876677076128,
+   "p95_error_cells": 3.96707086595114,
+   "max_error_cells": 4.190333868551795,
+   "read": {
+    "origin": [
+     246.5780792236328,
+     936.7796020507812
+    ],
+    "u": [
+     46.30955505371094,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -35.08051300048828
+    ]
+   },
+   "label": {
+    "origin": [
+     305.9963570127505,
+     976.976320582878
+    ],
+    "u": [
+     46.63679417122041,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.6367941712204
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00140-42e8a45d8f7a",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.2938134025963266,
+    0.0801172797183732
+   ],
+   "pitch_error_x": 0.04980138096387754,
+   "pitch_error_y": -0.13363376437332508,
+   "frame_error_cells": 2.524591573933232,
+   "median_error_cells": 2.4136072880601183,
+   "p95_error_cells": 3.2014478452236936,
+   "max_error_cells": 3.395192649695562,
+   "read": {
+    "origin": [
+     275.5886535644531,
+     1083.4134521484375
+    ],
+    "u": [
+     49.13605880737305,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.45819854736328
+    ]
+   },
+   "label": {
+    "origin": [
+     382.9508196721311,
+     1087.1548269581056
+    ],
+    "u": [
+     46.80510018214937,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.69872495446266
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00141-a5bb61b9455b",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.4757467203206946,
+    1.2858322888539464
+   ],
+   "pitch_error_x": -0.0368068881801793,
+   "pitch_error_y": -0.13480298545095093,
+   "frame_error_cells": 3.743428534188431,
+   "median_error_cells": 3.7394336889373063,
+   "p95_error_cells": 3.9449654205617732,
+   "max_error_cells": 4.054252045720159,
+   "read": {
+    "origin": [
+     212.1207275390625,
+     1084.4136962890625
+    ],
+    "u": [
+     45.1595458984375,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.38058853149414
+    ]
+   },
+   "label": {
+    "origin": [
+     375.08196721311475,
+     1144.4262295081967
+    ],
+    "u": [
+     46.88524590163935,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.67213114754098
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00142-62a1ed4cfd70",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.7906635659218235,
+    1.6518908698567096
+   ],
+   "pitch_error_x": -0.3633826012448331,
+   "pitch_error_y": -0.24926835793019897,
+   "frame_error_cells": 2.217089666909586,
+   "median_error_cells": 2.0133321039611247,
+   "p95_error_cells": 3.46430667760183,
+   "max_error_cells": 4.168944272353774,
+   "read": {
+    "origin": [
+     196.32395935058594,
+     1207.6883544921875
+    ],
+    "u": [
+     37.86470413208008,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -44.29043197631836
+    ]
+   },
+   "label": {
+    "origin": [
+     149.2969034608379,
+     1305.1438979963568
+    ],
+    "u": [
+     59.47795992714025,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -58.996357012750444
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00143-432ede443cfa",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.781280701805861,
+    1.6311493198228397
+   ],
+   "pitch_error_x": -0.32885131320437877,
+   "pitch_error_y": -0.2500525638844081,
+   "frame_error_cells": 2.1146448351579323,
+   "median_error_cells": 1.8648121446309531,
+   "p95_error_cells": 3.4036777913789864,
+   "max_error_cells": 4.0022445865777625,
+   "read": {
+    "origin": [
+     206.38296508789062,
+     1215.8282470703125
+    ],
+    "u": [
+     39.73200225830078,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -44.48786544799805
+    ]
+   },
+   "label": {
+    "origin": [
+     160.13114754098365,
+     1312.590163934426
+    ],
+    "u": [
+     59.2,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -59.321311475409836
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00144-8f813ac8c1df",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.3552579332664556,
+    -1.6239911151650737
+   ],
+   "pitch_error_x": 0.09284090693907499,
+   "pitch_error_y": -0.10112649949293206,
+   "frame_error_cells": 3.964077227502579,
+   "median_error_cells": 3.9269008840106463,
+   "p95_error_cells": 4.644472758184912,
+   "max_error_cells": 4.886646944955094,
+   "read": {
+    "origin": [
+     275.0384216308594,
+     1121.2694091796875
+    ],
+    "u": [
+     50.65407180786133,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.86098098754883
+    ]
+   },
+   "label": {
+    "origin": [
+     430.55737704918033,
+     1045.639344262295
+    ],
+    "u": [
+     46.35081967213115,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.570491803278685
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00145-d99f8d0af962",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -2.2903466868922755,
+    -2.31998566658266
+   ],
+   "pitch_error_x": 0.01808461892477098,
+   "pitch_error_y": -0.06869866427279536,
+   "frame_error_cells": 3.7471546621265115,
+   "median_error_cells": 3.726227205551603,
+   "p95_error_cells": 4.238025640610013,
+   "max_error_cells": 4.3124346061779635,
+   "read": {
+    "origin": [
+     260.4752502441406,
+     1162.519287109375
+    ],
+    "u": [
+     46.94093322753906,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -43.47904968261719
+    ]
+   },
+   "label": {
+    "origin": [
+     366.07650273224044,
+     1054.207650273224
+    ],
+    "u": [
+     46.10710382513662,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.68633879781421
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00146-3f80e781f7ab",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -4.862451856963491,
+    -1.0751971761688923
+   ],
+   "pitch_error_x": 0.20446532113211546,
+   "pitch_error_y": -0.027968906082269873,
+   "frame_error_cells": 4.117425027053624,
+   "median_error_cells": 4.082066313738666,
+   "p95_error_cells": 4.945855949777157,
+   "max_error_cells": 5.028518816104121,
+   "read": {
+    "origin": [
+     258.79986572265625,
+     1193.1610107421875
+    ],
+    "u": [
+     56.20838165283203,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -45.477169036865234
+    ]
+   },
+   "label": {
+    "origin": [
+     485.7142857142858,
+     1142.857142857143
+    ],
+    "u": [
+     46.66666666666665,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.78571428571429
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00147-8cc3ca015e35",
+   "group": "tetrio-quickplay",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -11.99189192480795,
+    -1.8746837370439895
+   ],
+   "pitch_error_x": 0.6657781793483972,
+   "pitch_error_y": 0.09002104789468923,
+   "frame_error_cells": 8.93999640649783,
+   "median_error_cells": 8.76268292558134,
+   "p95_error_cells": 11.696367714972828,
+   "max_error_cells": 11.801696961724625,
+   "read": {
+    "origin": [
+     352.16888427734375,
+     1361.5516357421875
+    ],
+    "u": [
+     78.30177307128906,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -51.07238006591797
+    ]
+   },
+   "label": {
+    "origin": [
+     915.861224489796,
+     1273.7142857142858
+    ],
+    "u": [
+     47.0061224489796,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -46.85448979591837
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00148-d6789fdf4906",
+   "group": "tetrio-singleplayer",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -3.303335927786843,
+    -1.0520586966842764
+   ],
+   "pitch_error_x": -0.2530488071998678,
+   "pitch_error_y": -0.05306262762296643,
+   "frame_error_cells": 4.898848102949878,
+   "median_error_cells": 4.848895058075268,
+   "p95_error_cells": 5.9163562674533825,
+   "max_error_cells": 6.076834634834562,
+   "read": {
+    "origin": [
+     161.3826141357422,
+     1271.9661865234375
+    ],
+    "u": [
+     37.14918899536133,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -47.334449768066406
+    ]
+   },
+   "label": {
+    "origin": [
+     325.67213114754094,
+     1219.3770491803277
+    ],
+    "u": [
+     49.734426229508195,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -49.98688524590164
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00149-c66e679e5923",
+   "group": "blueprint",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.34938024506515986,
+    1.6673616729349208
+   ],
+   "pitch_error_x": -0.3218036727918394,
+   "pitch_error_y": -0.2783918980814283,
+   "frame_error_cells": 2.5029346316647443,
+   "median_error_cells": 2.310213018469715,
+   "p95_error_cells": 3.9871540034119795,
+   "max_error_cells": 4.634562009388895,
+   "read": {
+    "origin": [
+     208.42156982421875,
+     1042.0303955078125
+    ],
+    "u": [
+     37.3499641418457,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -39.36155319213867
+    ]
+   },
+   "label": {
+    "origin": [
+     189.18032786885246,
+     1132.9799635701277
+    ],
+    "u": [
+     55.07249544626593,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -54.54699453551914
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00150-89671fcd150a",
+   "group": "fourwide",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.2828869129092371,
+    1.2657263913860708
+   ],
+   "pitch_error_x": -0.3344603398532875,
+   "pitch_error_y": -0.29803998534996623,
+   "frame_error_cells": 3.2617891892198165,
+   "median_error_cells": 3.0862955849782114,
+   "p95_error_cells": 5.0177874612902125,
+   "max_error_cells": 5.713142835774258,
+   "read": {
+    "origin": [
+     140.8512420654297,
+     802.001953125
+    ],
+    "u": [
+     28.183483123779297,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -29.334640502929688
+    ]
+   },
+   "label": {
+    "origin": [
+     152.8306010928962,
+     854.8961748633878
+    ],
+    "u": [
+     42.34681238615666,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.78961748633879
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00151-4e41f6a034d7",
+   "group": "fourwide",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.236087143325233,
+    1.743209999300871
+   ],
+   "pitch_error_x": -0.345799793337902,
+   "pitch_error_y": -0.30445986735482644,
+   "frame_error_cells": 2.8268442218730057,
+   "median_error_cells": 2.6369050865871566,
+   "p95_error_cells": 4.4791063011158085,
+   "max_error_cells": 5.18498492538321,
+   "read": {
+    "origin": [
+     150.98513793945312,
+     766.2118530273438
+    ],
+    "u": [
+     27.391326904296875,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -29.015552520751953
+    ]
+   },
+   "label": {
+    "origin": [
+     141.1001821493624,
+     838.9326047358834
+    ],
+    "u": [
+     41.86994535519126,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.716575591985425
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00152-b8544d8bb385",
+   "group": "fourwide",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.09759533147802786,
+    1.2984858491989237
+   ],
+   "pitch_error_x": -0.3015785382981465,
+   "pitch_error_y": -0.26735621512207286,
+   "frame_error_cells": 2.647035331931547,
+   "median_error_cells": 2.4627277912299617,
+   "p95_error_cells": 4.166110001514841,
+   "max_error_cells": 4.794311378960917,
+   "read": {
+    "origin": [
+     160.98472595214844,
+     812.6803588867188
+    ],
+    "u": [
+     29.25889778137207,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -30.633317947387695
+    ]
+   },
+   "label": {
+    "origin": [
+     156.89617486338804,
+     866.9726775956285
+    ],
+    "u": [
+     41.89289617486338,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.812021857923504
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00153-547ce41359ef",
+   "group": "blueprint",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    1.613254820117515,
+    0.9593919240511339
+   ],
+   "pitch_error_x": -0.3998487464344226,
+   "pitch_error_y": -0.33168905400312854,
+   "frame_error_cells": 3.2686197742965915,
+   "median_error_cells": 2.6372636656072084,
+   "p95_error_cells": 5.511736394107957,
+   "max_error_cells": 5.92618225918981,
+   "read": {
+    "origin": [
+     136.95428466796875,
+     1063.9859619140625
+    ],
+    "u": [
+     32.994544982910156,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -36.4612922668457
+    ]
+   },
+   "label": {
+    "origin": [
+     48.26229508196719,
+     1116.3278688524588
+    ],
+    "u": [
+     54.977049180327846,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -54.55737704918032
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00154-262c8f116d36",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.4729345577538251,
+    1.890002045938793
+   ],
+   "pitch_error_x": -0.38022702139395237,
+   "pitch_error_y": -0.22555663696793493,
+   "frame_error_cells": 2.248941565687407,
+   "median_error_cells": 2.0680662274386172,
+   "p95_error_cells": 3.4423218481887945,
+   "max_error_cells": 4.018276659909515,
+   "read": {
+    "origin": [
+     187.8240203857422,
+     1132.1993408203125
+    ],
+    "u": [
+     34.29071807861328,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -42.67197036743164
+    ]
+   },
+   "label": {
+    "origin": [
+     161.65755919854286,
+     1236.3387978142077
+    ],
+    "u": [
+     55.327868852459005,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -55.10018214936248
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00155-5c81862a2f9d",
+   "group": "fourwide",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.09505395283984623,
+    1.273180642332658
+   ],
+   "pitch_error_x": -0.2857657028506706,
+   "pitch_error_y": -0.25233119568288787,
+   "frame_error_cells": 2.5837607679700283,
+   "median_error_cells": 2.4062537891264846,
+   "p95_error_cells": 4.011113288157624,
+   "max_error_cells": 4.604103446621166,
+   "read": {
+    "origin": [
+     163.58668518066406,
+     827.4043579101562
+    ],
+    "u": [
+     30.041032791137695,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -31.263042449951172
+    ]
+   },
+   "label": {
+    "origin": [
+     167.58469945355196,
+     880.6411657559199
+    ],
+    "u": [
+     42.06047358834244,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.814025500910745
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00156-8e0369a01d26",
+   "group": "fourwide",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.028820053771264606,
+    1.365218686600331
+   ],
+   "pitch_error_x": -0.31327155392930184,
+   "pitch_error_y": -0.27100539144365643,
+   "frame_error_cells": 2.724749847100116,
+   "median_error_cells": 2.5486140849656245,
+   "p95_error_cells": 4.270481239144871,
+   "max_error_cells": 4.903868871319005,
+   "read": {
+    "origin": [
+     158.46896362304688,
+     813.2246704101562
+    ],
+    "u": [
+     29.056493759155273,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -30.608478546142578
+    ]
+   },
+   "label": {
+    "origin": [
+     157.24954462659386,
+     870.5464480874317
+    ],
+    "u": [
+     42.311475409836056,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.98724954462659
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00157-b337e3f7ac9c",
+   "group": "fourwide",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    -0.09041851432125718,
+    1.5598531591237776
+   ],
+   "pitch_error_x": -0.38406706867673435,
+   "pitch_error_y": -0.2683154196695393,
+   "frame_error_cells": 2.9859079019469745,
+   "median_error_cells": 2.878757433422554,
+   "p95_error_cells": 4.493255695201767,
+   "max_error_cells": 5.240830696274034,
+   "read": {
+    "origin": [
+     153.79795837402344,
+     812.1160888671875
+    ],
+    "u": [
+     25.919445037841797,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -30.612136840820312
+    ]
+   },
+   "label": {
+    "origin": [
+     157.60291438979965,
+     877.3770491803278
+    ],
+    "u": [
+     42.08160291438981,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.837887067395265
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00158-6af11ed687f8",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.09231409700572656,
+    1.5948270006147223
+   ],
+   "pitch_error_x": -0.32776046317073115,
+   "pitch_error_y": -0.26765984943793464,
+   "frame_error_cells": 2.613468415648567,
+   "median_error_cells": 2.4516802839264646,
+   "p95_error_cells": 4.012365637091968,
+   "max_error_cells": 4.718708604178666,
+   "read": {
+    "origin": [
+     165.51980590820312,
+     1154.0704345703125
+    ],
+    "u": [
+     37.27758026123047,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -40.358612060546875
+    ]
+   },
+   "label": {
+    "origin": [
+     160.40072859744987,
+     1241.9599271402549
+    ],
+    "u": [
+     55.452823315118394,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -55.10910746812387
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00159-e36b6490fdbb",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.6158738037109368,
+    1.5382953277713503
+   ],
+   "pitch_error_x": -0.3491485792510365,
+   "pitch_error_y": -0.24397971937391505,
+   "frame_error_cells": 2.252613314932141,
+   "median_error_cells": 2.0618463826503186,
+   "p95_error_cells": 3.514952672164749,
+   "max_error_cells": 4.202327495292584,
+   "read": {
+    "origin": [
+     193.7361297607422,
+     1142.1207275390625
+    ],
+    "u": [
+     36.306602478027344,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.8289909362793
+    ]
+   },
+   "label": {
+    "origin": [
+     159.38069216757745,
+     1227.2313296903462
+    ],
+    "u": [
+     55.7832422586521,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -55.32786885245903
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00160-d6e3cbf834fa",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.5799339758184632,
+    1.8364937553109508
+   ],
+   "pitch_error_x": -0.36992555498148827,
+   "pitch_error_y": -0.2260419359858733,
+   "frame_error_cells": 2.1493517941291573,
+   "median_error_cells": 1.9833354481885688,
+   "p95_error_cells": 3.2959744434874616,
+   "max_error_cells": 3.901559770292201,
+   "read": {
+    "origin": [
+     190.09844970703125,
+     1143.09423828125
+    ],
+    "u": [
+     35.02800750732422,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -42.76139450073242
+    ]
+   },
+   "label": {
+    "origin": [
+     157.85792349726776,
+     1244.5610200364301
+    ],
+    "u": [
+     55.59344262295083,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -55.250273224043724
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00161-7f2362c16fc9",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.550472381571706,
+    1.7960043614154018
+   ],
+   "pitch_error_x": -0.36170037290310686,
+   "pitch_error_y": -0.24524694104348455,
+   "frame_error_cells": 2.256715572037712,
+   "median_error_cells": 2.1092083268290134,
+   "p95_error_cells": 3.487345458963259,
+   "max_error_cells": 4.152735133091764,
+   "read": {
+    "origin": [
+     186.3084716796875,
+     1131.985595703125
+    ],
+    "u": [
+     35.321571350097656,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.595279693603516
+    ]
+   },
+   "label": {
+    "origin": [
+     155.84699453551914,
+     1230.9653916211294
+    ],
+    "u": [
+     55.33697632058288,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -55.11111111111111
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00162-5504bfcc6d72",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.3566265489022025,
+    1.5568866548084084
+   ],
+   "pitch_error_x": -0.3863391313248852,
+   "pitch_error_y": -0.21994159221649168,
+   "frame_error_cells": 2.394474898033043,
+   "median_error_cells": 2.245504268037986,
+   "p95_error_cells": 3.6196305709477223,
+   "max_error_cells": 4.294600939203588,
+   "read": {
+    "origin": [
+     178.1680450439453,
+     1146.70263671875
+    ],
+    "u": [
+     34.08332824707031,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -42.9671516418457
+    ]
+   },
+   "label": {
+    "origin": [
+     158.36065573770495,
+     1232.4590163934427
+    ],
+    "u": [
+     55.54098360655738,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -55.08196721311475
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00163-a928a8bc67ec",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.4669454086615108,
+    1.6892952473958314
+   ],
+   "pitch_error_x": -0.37771392697704087,
+   "pitch_error_y": -0.22571390335648156,
+   "frame_error_cells": 2.283517334923083,
+   "median_error_cells": 2.101711120494082,
+   "p95_error_cells": 3.4970024147319436,
+   "max_error_cells": 4.135017624221511,
+   "read": {
+    "origin": [
+     185.4284210205078,
+     1136.0430908203125
+    ],
+    "u": [
+     34.713134765625,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -42.839599609375
+    ]
+   },
+   "label": {
+    "origin": [
+     159.38069216757745,
+     1229.5081967213114
+    ],
+    "u": [
+     55.783242258652095,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -55.32786885245902
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00164-826f9760ae3d",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.6176381283315421,
+    1.5228265820474467
+   ],
+   "pitch_error_x": -0.3477715719812893,
+   "pitch_error_y": -0.24518910427452012,
+   "frame_error_cells": 2.2620797235790775,
+   "median_error_cells": 2.0742799336522877,
+   "p95_error_cells": 3.5262822924661106,
+   "max_error_cells": 4.222859517540122,
+   "read": {
+    "origin": [
+     191.25119018554688,
+     1140.9747314453125
+    ],
+    "u": [
+     36.32520294189453,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.78105163574219
+    ]
+   },
+   "label": {
+    "origin": [
+     156.85245901639345,
+     1225.2677595628415
+    ],
+    "u": [
+     55.693989071038246,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -55.35300546448087
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00165-252ec0b00e1c",
+   "group": "fourtris",
+   "decision": "needs_review",
+   "refused_cells": 0,
+   "active_status": "observed",
+   "origin_offset_cells": [
+    0.6187160416818571,
+    1.7100651306543304
+   ],
+   "pitch_error_x": -0.3579802458513004,
+   "pitch_error_y": -0.24238559536848026,
+   "frame_error_cells": 2.211757610612132,
+   "median_error_cells": 2.0672070951959514,
+   "p95_error_cells": 3.4542190115489473,
+   "max_error_cells": 4.103541689342861,
+   "read": {
+    "origin": [
+     192.3123321533203,
+     1127.9305419921875
+    ],
+    "u": [
+     35.759681701660156,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -41.77104949951172
+    ]
+   },
+   "label": {
+    "origin": [
+     157.8506375227687,
+     1222.214936247723
+    ],
+    "u": [
+     55.69872495446266,
+     0.0
+    ],
+    "v": [
+     0.0,
+     -55.13497267759563
+    ]
+   }
+  }
+ ],
+ "scope": "A frame measurement against the owner's boxes. No occupancy, layer, queue or score is read, inferred or claimed, and no per-cell accuracy exists here."
+}
