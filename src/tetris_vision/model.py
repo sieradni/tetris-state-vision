@@ -1213,19 +1213,30 @@ class TetrisStateNet(nn.Module):
         return torch.stack((column, row, spread_x, spread_y,
                             torch.log1p(energy.mean((1, 2)))), -1)
 
-    def forward(self, pixels, valid, lattice=None):
-        """One forward pass; `lattice` replaces the predicted frame when it is given.
+    def forward(self, pixels, valid):
+        """The ordinary read: pixels and a validity mask, never a label or an oracle frame."""
+        return self._run(pixels, valid, None)
+
+    def forward_at_frame(self, pixels, valid, lattice):
+        """The same read at a frame the caller measured; a declared instrument, not the shipped path.
 
         A read is scored *at a lattice*, and the predicted lattice is the read's largest measured
-        error term (EXP-029/EXP-132).  Granting a lattice here feeds the four numbers that fix the
-        board's rectangle into the sampling itself, so the read's evidence exists at the cells it
-        is asked about rather than at the cells its own decoder guessed.  It is an input, not a
-        post-transform: nothing is resampled, no weight moves, and the returned `lattice` is the
-        granted one so a caller can verify what the samples were placed on.  The declared lattice
-        levers (residual, board refinement) are skipped when a frame is granted, because they
-        exist to move the *predicted* box and would otherwise silently re-displace a frame the
-        caller measured.
+        error term (EXP-029/EXP-132).  This entry feeds the four numbers that fix a board's
+        rectangle into the sampling itself, so the read's evidence exists at the cells it is asked
+        about rather than at the cells its own decoder guessed.  It is an input, not a
+        post-transform: nothing is resampled and no weight moves.  It carries its own name because
+        `forward` is pinned as the pixel-only path (the guard that keeps labelled and oracle
+        geometry out of ordinary inference); a frame is admitted here only as a measurement, and
+        the returned `lattice` is the granted one, so a caller can verify what was sampled.
+
+        The declared lattice levers (residual, board refinement) are skipped while a frame is
+        granted: they exist to move the *predicted* box and would otherwise silently re-displace a
+        frame the caller measured.
         """
+        return self._run(pixels, valid, lattice)
+
+    def _run(self, pixels, valid, lattice=None):
+        """One forward pass; `lattice` replaces the predicted frame when it is given."""
         check(pixels.ndim == 4 and pixels.shape[1] == 3 and pixels.is_floating_point(), "expected BCHW floating RGB")
         batch, _, height, width = pixels.shape
         check(1 <= batch <= self.config.max_batch and height*width <= self.config.max_pixels,

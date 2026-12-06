@@ -139,8 +139,8 @@ class ImageParser:
             return VisionState(None, FallingPiece("unknown"), FallingPiece("unknown"),
                                Queue((), "unknown", False, False), Icon("unknown"), "unsupported",
                                producer="TetrisStateNet-M2-uncalibrated", model_id=self.record["weights_sha256"])
-        granted = None if lattice is None else granted_tensor(lattice, prepared)
-        output = self.model(prepared.pixels[None], prepared.valid[None], granted)["final"]
+        output = run_model(self.model, prepared,
+                           None if lattice is None else granted_tensor(lattice, prepared))
         return decode_partial(output, prepared, model_id=self.record["weights_sha256"])
 
 
@@ -150,10 +150,21 @@ def read_cells(parser, image, lattice=None):
     prepared = prepare_image(image, max_side=parser.max_side)
     if not bool(prepared.valid.any()):
         return None, None
-    granted = None if lattice is None else granted_tensor(lattice, prepared)
-    output = parser.model(prepared.pixels[None], prepared.valid[None], granted)["final"]
+    output = run_model(parser.model, prepared,
+                       None if lattice is None else granted_tensor(lattice, prepared))
     return (decode_partial(output, prepared, model_id=parser.record["weights_sha256"]),
             cell_read(output, prepared))
+
+
+def run_model(model, prepared, granted=None):
+    """The final-stage output, through the pixel-only path unless a frame was granted.
+
+    One helper so the read cannot drift from the declaration: with no frame this is exactly
+    `model(pixels, valid)`, and a frame goes through the separately named `forward_at_frame`.
+    """
+    if granted is None:
+        return model(prepared.pixels[None], prepared.valid[None])["final"]
+    return model.forward_at_frame(prepared.pixels[None], prepared.valid[None], granted)["final"]
 
 
 def granted_tensor(lattice, prepared):

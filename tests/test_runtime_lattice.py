@@ -33,8 +33,8 @@ class GrantedLatticeTests(unittest.TestCase):
     def test_the_granted_lattice_is_the_one_the_model_reports_sampling(self):
         granted = granted_tensor(self.lattice, self.prepared)
         with torch.no_grad():
-            granted_output = self.model(self.prepared.pixels[None],
-                                        self.prepared.valid[None], granted)["final"]
+            granted_output = self.model.forward_at_frame(self.prepared.pixels[None],
+                                                        self.prepared.valid[None], granted)["final"]
             own_output = self.model(self.prepared.pixels[None],
                                     self.prepared.valid[None])["final"]
         self.assertTrue(torch.allclose(granted_output["lattice"][0], granted[0], atol=1e-6))
@@ -43,11 +43,19 @@ class GrantedLatticeTests(unittest.TestCase):
     def test_the_same_frame_reads_the_same_cells_twice(self):
         granted = granted_tensor(self.lattice, self.prepared)
         with torch.no_grad():
-            first = self.model(self.prepared.pixels[None], self.prepared.valid[None],
-                               granted)["final"]
-            second = self.model(self.prepared.pixels[None], self.prepared.valid[None],
-                                granted)["final"]
+            first = self.model.forward_at_frame(self.prepared.pixels[None],
+                                                self.prepared.valid[None], granted)["final"]
+            second = self.model.forward_at_frame(self.prepared.pixels[None],
+                                                 self.prepared.valid[None], granted)["final"]
         self.assertTrue(torch.equal(first["occupancy"], second["occupancy"]))
+
+    def test_the_ordinary_forward_stays_pixel_only(self):
+        """A frame is a separately named entry, so the shipped read stays pixels and validity."""
+        import inspect
+        self.assertEqual(list(inspect.signature(self.model.forward).parameters),
+                         ["pixels", "valid"])
+        self.assertEqual(list(inspect.signature(self.model.forward_at_frame).parameters),
+                         ["pixels", "valid", "lattice"])
 
     def test_a_granted_frame_round_trips_through_the_documents_scale_factor(self):
         granted = granted_tensor(self.lattice, self.prepared)
@@ -63,8 +71,8 @@ class GrantedLatticeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             granted_tensor({"origin": (1.0, 2.0)}, self.prepared)
         with self.assertRaises(Exception):
-            self.model(self.prepared.pixels[None], self.prepared.valid[None],
-                       torch.zeros(1, 2, 2))
+            self.model.forward_at_frame(self.prepared.pixels[None], self.prepared.valid[None],
+                                        torch.zeros(1, 2, 2))
 
 
 @unittest.skipUnless(HAS_TORCH, "optional train dependency required")
