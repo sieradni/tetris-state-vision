@@ -7637,3 +7637,20 @@ synthetic pressure with both pids verified dead.
 **Guard:** the probe's own wait, exercised by `test_pressure_stops_child_and_grandchild` and
 `test_counter_query_failure_kills_owned_tree`.
 **Named green run:** `runs/suite-checkpoint-r18-job.json`.
+## V-364 - A report lost every number it had computed, at the write, to a numpy bool
+
+**What happened:** `scripts/exp138_refusal_rule.py` read all `120` boards and every arm (`360` passes,
+`181.103` s), then died writing its report: `TypeError: Object of type bool is not JSON serializable`
+on the `baseline_reproduced_exactly` gate. The failed run is `runs/exp138-refusal-rule-r1-job.json`;
+the numbers were never observed, so nothing was selected on them.
+**Why it mattered:** a measurement whose only record is a log line is not evidence - the run had to be
+re-bought, and the temptation was to read the stdout fragment as a result. It also sat in the one
+place a card cannot afford it: after the expensive part.
+**Root cause:** the report was assembled from numpy results (`abs(np.float64 - float) <= 1e-12` gives
+`np.bool_`; `f1` returns `np.float64`) and serialized without conversion. `json` accepts neither.
+**Fix:** `json_ready` converts numpy scalars, arrays and containers recursively at the write boundary,
+so no site can leak one; the explicit `bool`/`float` casts stay where the gate is computed.
+**Where it is stated:** this entry; the card's result names `-r1` as the serialization retry.
+**Guard:** `tests/test_refusal_rule_verdict.py` pins `json_ready` on `np.bool_`, `np.float64`,
+`np.int64` and a nested structure holding all three.
+**Named green run:** `runs/exp138-refusal-rule-r2-job.json`.

@@ -115,6 +115,28 @@ def is_monotone(truth):
     return True
 
 
+def json_ready(value):
+    """A report that crosses the file boundary as plain JSON (V-364).
+
+    A numpy scalar is not a JSON value: `np.bool_` reached the report through a comparison and the
+    whole run's numbers were lost at the write, after every read had been paid for.  Converting at
+    the boundary - rather than sprinkling casts at each site - is the standing guard.
+    """
+    if isinstance(value, dict):
+        return {str(key): json_ready(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_ready(item) for item in value]
+    if isinstance(value, np.bool_):
+        return bool(value)
+    if isinstance(value, np.integer):
+        return int(value)
+    if isinstance(value, np.floating):
+        return float(value)
+    if isinstance(value, np.ndarray):
+        return json_ready(value.tolist())
+    return value
+
+
 def git_state():
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
     status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True)
@@ -216,11 +238,11 @@ def main(argv=None):
                  "max_absolute_difference": (max(differences) if differences else None),
                  "compared": len(differences)}
 
-    totals = {frame: {name: pooled_f1(pairs) for name, pairs in arms.items()}
+    totals = {frame: {name: float(pooled_f1(pairs)) for name, pairs in arms.items()}
               for frame, arms in collected.items()}
     shipped = totals[BAR["frame"]]
-    baseline_gate = abs(shipped["base"]-BAR["baseline_pooled_f1"]) <= 1e-12
-    incumbent_gate = abs(shipped["drop"]-BAR["incumbent_drop_pooled_f1"]) <= 1e-6
+    baseline_gate = bool(abs(shipped["base"]-BAR["baseline_pooled_f1"]) <= 1e-12)
+    incumbent_gate = bool(abs(shipped["drop"]-BAR["incumbent_drop_pooled_f1"]) <= 1e-6)
 
     gain = shipped["third"]-shipped["base"]
     board_gains = [board["arms"][BAR["frame"]]["f1_third"]-board["arms"][BAR["frame"]]["f1_at_zero"]
@@ -282,8 +304,8 @@ def main(argv=None):
               "question": ("does carrying a refused cell as an unknown, decided by the board's "
                            "column-surface constraint, beat deleting it by at least 0.020 pooled F1?"),
               "bar": BAR, "checks": checks,
-              "gates": {"baseline_reproduced_exactly": baseline_gate,
-                        "incumbent_drop_reproduced": incumbent_gate,
+              "gates": {"baseline_reproduced_exactly": bool(baseline_gate),
+                        "incumbent_drop_reproduced": bool(incumbent_gate),
                         "baseline_pooled": shipped["base"], "drop_pooled": shipped["drop"]},
               "verdict": "clears" if clears else "refused",
               "admission": admission, "totals": totals, "clients": clients,
@@ -303,7 +325,8 @@ def main(argv=None):
         if written and written != report["git"]["head"]:
             raise SystemExit(f"refusing to overwrite a report written at {written} (V-362)")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report, indent=1)+"\n", encoding="utf-8", newline="\n")
+    path.write_text(json.dumps(json_ready(report), indent=1)+"\n", encoding="utf-8",
+                    newline="\n")
     print(json.dumps({"admission": admission, "gates": report["gates"], "checks": checks,
                       "verdict": report["verdict"], "totals": totals}, indent=1))
     return 0
