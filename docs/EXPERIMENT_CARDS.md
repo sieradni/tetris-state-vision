@@ -11010,6 +11010,11 @@ reproduces EXP-137's `0.447011` at `1e-6` - so the arms differ only in what a re
   `blueprint/705033` `0.133` -> `0.276`, `fourwide/704003` `0.395` -> `0.506`,
   `blueprint/705028` `0.469` -> `0.571`, `fourwide/704017` `0.378` -> `0.477`. Where the shipped read
   was already good the surface can cost five cells; where it was near zero the surface recovers six.
+- **Answered by EXP-139, not overwritten.** The card's next object was whether a learned read-out can
+  reach this projection. It cannot at EXP-139's declared fit budget: the refit of the checkpoint's own
+  `Linear(64, 1)` head reads `0.403824` pooled against `0.504390`, and its control shows the loss is
+  cross-client transfer (`0.716810` on its `180` fit boards, `0.295807` held out), so the projection
+  stays a teacher and this number stays an instrument.
 - **The prior's validity is measured, not assumed.** `71` of the `120` boards carry a hole (`1,314`
   cells, `5.475%`, `49` boards exactly column-monotone), so the constraint is a strong prior and not
   a guarantee - and that is the reason the deterministic projection can never ship as it stands
@@ -11062,3 +11067,61 @@ is seen.
 - Cost: about `900` read passes; declared `2048` MiB, `1800` s, `900` work items under
   `runs/exp139-surface-distillation-r1-job.json`.
 - Disk: one report under `2` MiB.
+### EXP-139 - result
+
+Status: **read; the learned read-out is refused on five of the card's five bars, and in the opposite
+direction.** Receipt `runs/exp139-surface-distillation-r1-job.json` (`passed`, exit `0`, `269.489` s,
+clean at `2009f0d`); report `docs/exp139-surface-distillation.json`. The bars and the gate constants
+were written into `BAR` and committed with this card at `e8bac27`, before the run, and none moved.
+
+**All four gates held exactly.** On the untouched shipped path the run reproduces `0.455638` at the
+shipped frame and `0.522488` at the exact frame at `1e-12`, and EXP-138's projection reproduces
+`0.504390` and `0.556205` at `1e-12`, so the arms differ only in the read-out - which is what makes
+the comparison below a statement about the read-out rather than about the harness.
+
+| bar (shipped frame unless stated) | needed | measured | |
+|---|---|---|---|
+| pooled F1 over the projection's `0.504390` | `>= +0.020` | `-0.100565` | **fail** |
+| median per-board gain over the projection | `>= +0.020` | `-0.097569` (`24` of `120` improved) | **fail** |
+| every client's median board gain | `>= 0.000` | `-0.100934` (`fourtris` `-0.095595`, `fourwide` `-0.096424`) | **fail** |
+| one client's share of the pooled gain | `<= 0.50` | `1.0` (no client gains) | **fail** |
+| gain over the projection at the exact frame | `>= +0.020` | `-0.059130` | **fail** |
+| structural targets against the plain refit | `>= -0.020` | `+0.108018` | pass |
+
+**Pooled, by arm** (`own` / `truth`): `base` `0.455638` / `0.522488`; `projection` `0.504390` /
+`0.556205`; `student` `0.403824` / `0.497075`; `student_truth` `0.295807` / `0.295783`.
+
+- **The claim is refused, and not narrowly.** The learned read-out is `0.100565` *below* the teacher it
+  was fitted to imitate, `0.051814` below the shipped head it replaced, with a median board gain of
+  `-0.097569` and `24` of `120` boards improved. All three clients move the same way (`-0.040594`,
+  `-0.087048`, `-0.088973` pooled; medians `0.440476` -> `0.448916` -> `0.332721`, `0.349613` ->
+  `0.404819` -> `0.270292`, `0.503012` -> `0.565256` -> `0.377392` for base, projection, student), and
+  the exact-frame test does not rescue it (`0.497075` against `0.556205`).
+- **Why: the teacher's decisions are not linearly representable from the frozen features.** On its own
+  fit population (`180` boards, `36,000` cells, `64` features, `lambda = 1e-3`, converged in `11`
+  Newton steps) the student imitates the projection at only `0.687196` F1, and `0.585679` against the
+  corpus truth - while the plain refit imitates truth at `0.716810`. The projection is a function of a
+  whole column's logits; a per-cell linear head is a function of one cell. A read-out that cannot fit
+  its teacher on the data it was fitted on cannot be said to have failed by generalizing.
+- **The control is the sharper fact: the refit does not transfer across clients.** The plain
+  truth-target refit reaches `0.716810` on the training clients and reads `0.295807` on the held-out
+  ones - `0.159831` *below* the checkpoint's own head - so at this budget the refit's loss is dominated
+  by cross-client transfer, not by the targets. This is AGENTS' error-transfer rule measured for a head
+  refit: a fit on three clients transfers its own population's calibration, not its signal.
+- **The one bar that passes says the surface family is not the problem.** The structural-target student
+  is `+0.108018` ahead of the plain refit, so the teacher's decisions do carry something the truth
+  targets do not - but both are below the shipped head, so the card cannot credit the surface family
+  with a gain it does not produce. That is the honest reading of a pass on bar (v): it isolates *what
+  the refit lost*, not what the student won.
+- **Named boards** (`base` / `projection` / `student`): best `703031` `0.492`/`0.349`/`0.624`,
+  `703038` `0.598`/`0.641`/`0.833`, `704015` `0.468`/`0.438`/`0.570`, `705022` `0.560`/`0.577`/`0.709`;
+  worst `705027` `0.500`/`0.533`/`0.000`, `703027` `0.531`/`0.564`/`0.133`, `703016`
+  `0.475`/`0.459`/`0.035`, `705028` `0.469`/`0.635`/`0.227`. The refit does not fail uniformly: it
+  beats both references on four boards and collapses to zero on others, which is the signature of a
+  read-out whose calibration does not match the client, not of one that is merely weaker.
+- **What this closes.** The `+0.048752` is not downstream-recoverable by the read-out form the
+  checkpoint ships, at the fit budget this card declared: the projection stays a teacher, and the route
+  to `0.862637` remains a better read rather than better spending on this read's output. The limit the
+  card states rather than hides: the fit population is `180` boards against the checkpoint's own
+  training corpus, so a larger refit is *not* refused by this measurement - it is the next question,
+  and pre-registering it is the only way to tell a representation bound from a budget one.

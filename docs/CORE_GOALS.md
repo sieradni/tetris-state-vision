@@ -83,7 +83,17 @@ refused decile from each column's surface gains `+0.020101` pooled but `+0.01017
 median, `+0.006872` at the exact frame, and trails the same constraint applied to every cell by
 `0.028650`, so it is refused on three of five. The refused cells do carry `+9.5` points of hit rate,
 but the monotone column fit gains `+0.048752` (`0.504390`) with no refusal at all, and it is false on
-`71` of `120` boards, so it is a teacher for a learned read-out rather than a rule. No real `95%`
+`71` of `120` boards, so it is a teacher for a learned read-out rather than a rule.
+
+**2026-12-06 (EXP-139):** the surface projection's gain is refused to a learned read-out, and the
+refit's loss is cross-client transfer. Against five bars and four gate constants committed with the
+instrument, a refit of the checkpoint's own `Linear(64, 1)` head - fitted on the three training clients
+against the projection's decisions, with the surface family at fit time only - reads `0.403824` pooled
+against the teacher's `0.504390` and the shipped head's `0.455638`, with a median board gain of
+`-0.097569`, `24` of `120` boards improved, every client negative and the exact frame `-0.059130`: five
+bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
+out, so the refit loses its clients and not its targets. No real `95%` number is claimed and the `166`
+captures remain **no** for occupancy. No real `95%`
 number is claimed and the `166` captures remain **no** for occupancy.
 
 The current State 1.1 and one-board prototype have narrower capacity than the

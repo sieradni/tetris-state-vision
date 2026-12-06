@@ -133,6 +133,21 @@ Because the prior is false on `71` of `120` boards (`5.475%` of cells), the proj
 and not a shipped path (rule 3), and the next object is a learned read-out constrained to that surface
 family. No frame ordering is claimed: EXP-136 still refuses it.
 
+**2026-12-06, EXP-139: the projection's gain is refused to a learned read-out, and the refit's loss is
+transfer.** EXP-139 refitted the checkpoint's own `Linear(64, 1)` occupancy head on the three training
+clients against EXP-138's projection decisions, so the surface family entered at fit time only and
+inference stayed a plain `logit > 0`. All four gates held at `1e-12` (`0.455638`/`0.522488` on the
+untouched path, `0.504390`/`0.556205` on the projection), and the refit reads `0.403824` pooled -
+`-0.100565` against the teacher (bar `+0.020`), `0.051814` below the shipped head, median board
+`-0.097569` with `24` of `120` boards improved, every client negative, exact frame `-0.059130` - so it
+is refused on five of five. The mechanism is representational: on its own `180`-board fit population
+the student imitates the projection at `0.687196`, and the plain truth-target control reaches `0.716810`
+there and `0.295807` on the held-out clients, `0.159831` below the checkpoint's own head, so at this
+budget the refit loses its clients rather than its targets (the error-transfer rule, measured for a head
+refit). The structural targets are `+0.108018` ahead of that control and still far below the shipped
+read: the `+0.048752` is not downstream-recoverable by the read-out form the checkpoint ships, the
+projection stays a teacher, and `0.862637` remains a better read rather than better spending.
+
 Near-perfection **is** possible for image-supported state on readable captures, because condition
 2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does
 not determine. The goal is therefore restated, without weakening it: *95% exact on the readable

@@ -453,3 +453,14 @@ the information is the board's surface: the monotone column fit on every cell re
 `0.455638` with no refusal at all, and it is a deterministic teacher rather than a shipped path
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-138; report
 `docs/exp138-refusal-rule.json`).
+
+**2026-12-06, the learned read-out, refused.** EXP-139 asked whether EXP-138's `0.504390` is
+information a shippable read-out could extract, by refitting the checkpoint's own `Linear(64, 1)`
+occupancy head on the three training clients against the projection's decisions - surface family at fit
+time only, plain `logit > 0` at inference. All four gates reproduced at `1e-12`; the refit then read
+`0.403824` pooled against the teacher's `0.504390` and the shipped head's `0.455638`, with median board
+`-0.097569`, every client negative and the exact frame `-0.059130`, so it is refused on five of five.
+The control says why: the plain truth-target refit reaches `0.716810` on its `180` fit boards and
+`0.295807` on the held-out clients, so the loss is cross-client transfer, not the surface targets - and
+the projection stays a teacher rather than a route ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md),
+EXP-139; report `docs/exp139-surface-distillation.json`).

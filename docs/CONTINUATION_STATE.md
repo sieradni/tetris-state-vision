@@ -68,6 +68,21 @@ it is handed - logit AUROC `0.598` on fourwide at the exact frame against `0.936
 geometrically exact frame is the best frame for this read on two clients and the worst on the third:
 no frame ordering is claimed, and no pooled frame mean is read as a frame's value.
 
+**The surface projection's gain is refused to a learned read-out (EXP-139).** The card refitted the
+checkpoint's own `Linear(64, 1)` occupancy head on the three training clients, against the projection's
+decisions, so the surface family entered at fit time only and inference stayed a plain `logit > 0`. All
+four gates held at `1e-12` (`0.455638` and `0.522488` on the untouched path; EXP-138's `0.504390` and
+`0.556205`), so the arms differ only in the read-out - which reads `0.403824` pooled, `-0.100565`
+against the teacher (bar `+0.020`) and `0.051814` below the shipped head, with a median board gain of
+`-0.097569`, `24` of `120` boards improved, all three clients negative and the exact frame `-0.059130`:
+`refused` on five of five. The mechanism is representational - on its own `180`-board fit population the
+student imitates the projection at `0.687196`, and the control reaches `0.716810` against truth and
+then `0.295807` on the held-out clients, `0.159831` below the checkpoint's head - so at this budget the
+refit loses its clients, not its targets, and the structural-target student is `+0.108018` ahead of that
+control while still far below the shipped read. The `+0.048752` is not downstream-recoverable by the
+read-out form the checkpoint ships; the projection stays a teacher and the route to `0.862637` stays a
+better read.
+
 **Carrying a refused cell as an unknown is refused, and the constraint turns out to carry the gain (EXP-138).** The
 card asked what a refused cell does to a board's answer, against five bars committed with the
 instrument. On the shipped frame the third-state rule - the refused decile decided by each column's
@@ -117,37 +132,37 @@ is unimplemented at this checkpoint.
 
 ## The latest three checkpoints
 
-1. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
+1. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
+   refitted the checkpoint's own `Linear(64, 1)` head on the three training clients against the
+   projection's decisions, with the surface family at fit time only: `0.403824` pooled against the
+   teacher's `0.504390` (`-0.100565`), median board `-0.097569`, every client negative, exact frame
+   `-0.059130`, so `refused` on five of five with all four gates at `1e-12`. The control shows the loss
+   is cross-client transfer (`0.716810` on its fit population, `0.295807` held out), not the targets.
+2. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
    carries the gain.** EXP-138's third-state rule gains `+0.020101` pooled but `+0.010173` at the
    board median, `+0.006872` at the exact frame, and trails the same constraint applied everywhere by
    `0.028650`, so `refused` on three of five bars. The refused cells do carry `+9.5` points of hit
-   rate, but the monotone column fit gains `+0.048752` with no refusal at all, and that is the
-   teacher the next card must beat.
-2. **2026-12-05 (thirty-six) - the structure signal is refused as a refusal head, and the margin's
+   rate, but the monotone column fit gains `+0.048752` with no refusal at all.
+3. **2026-12-05 (thirty-six) - the structure signal is refused as a refusal head, and the margin's
    "anti-ranking" is an orientation.** EXP-137 applied a bar committed with the instrument: pooled
    spread AUROC `0.5412` (passes `0.520`), median board `0.4760` (fails), advantage over the margin
    `-0.2755` (fails), so `refused`. The signal's heading flips between frames, and the recorded
    `0.142212` is the margin's `0.8578` inverted - the ranking exists, the policy does not.
-3. **2026-12-05 (thirty-five) - the frame contradiction is arithmetic plus flat skin, and no frame
-   ordering is claimed.** EXP-136 measures the pixel structure under each cell on the same `120`
-   boards: the exact frame's `65`/`79` board wins and `0.577352` median come from its `80` improved
-   boards (`0.675242`), while its mean is dragged by the `40` fourwide boards (`0.061072`), whose
-   cells are flat at the true pitch (`0.64` occupied against `1.03` empty) and unreadable to the head
-   there (`0.598` logit AUROC). Admission held at `0.0` on all `360` values.
 
 ## Next
 
-**Next now:** the structural **decoder** - whether a learned read-out constrained to the boards'
-surface family can reach the deterministic projection's `0.504390`, or whether the gain dies when the
-structure has to be learned. EXP-138 closed the refusal-*rule* question and turned it over: refusing a
-cell and deciding it from the board's column surface is worth `+0.020101` pooled, but only `+0.010173`
-at the board median and `+0.006872` at the exact frame, while the same constraint applied to every
-cell - no refusal, no unknown - is worth `+0.048752` pooled (`0.504390` against `0.455638`, median
-`+0.041298`, `86` of `120` boards) and `+0.033717` at the exact frame. The information is the board's
-surface and the refusal is not what recovers it. Because the constraint is deterministic and false on
-`71` of `120` boards, AGENTS rule 3 keeps it out of the inference path: it is a teacher, and the
-object is a head that has to learn it. Nothing may claim a frame ordering in the meantime: EXP-136
-refuses it, and EXP-135 refuses a further frame arm as a route to `0.862637`.
+**Next now:** the refit's **fit budget** - whether five times the boards lifts the learned read-out's
+imitation of its teacher (a representation bound) or only its transfer to the held-out clients (a budget
+one). EXP-139 refused the read-out on all five bars and handed the question back with an unusually
+clean split: the structural-target student imitates the projection at `0.687196` on the `180` boards it
+was fitted on - below the `0.716810` the plain refit reaches against truth - and then lands at
+`0.403824` on the held-out clients while the plain refit lands at `0.295807`, `0.159831` below the
+checkpoint's own head. So the two failures are separable: imitation is limited by what a per-cell linear
+head can represent of a column-wide constraint, and transfer is limited by `180` boards against the
+checkpoint's own corpus. The next card scales the fit population and nothing else, and its kill says
+which of the two the ceiling actually is. The teacher is not a route: `0.504390` cannot ship (the prior
+is false on `71` of `120` boards), and `0.862637` is untouched - a gain there still has to be earned by
+a different read, and no frame ordering is claimed (EXP-136).
 - **Measured, and what it prices.** The ceiling is `0.358247` away from the best downstream number
   this record has: the projection reads `0.504390` at the shipped frame against `0.862637`, and it
   also sits below EXP-135's corrected-frame label-chosen bound `0.555290` (a different arm and frame,
@@ -162,9 +177,10 @@ refuses it, and EXP-135 refuses a further frame arm as a route to `0.862637`.
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r20-job.json` (this page's own run; the receipt records the
+**Gate receipt:** `runs/suite-checkpoint-r21-job.json` (this page's own run; the receipt records the
 head it ran at and `git_dirty: false`, and no `src/` or `scripts/` change is committed after it).
-Earlier receipts are history: `runs/suite-checkpoint-r19-job.json` passed at `1025e41` before the
+Earlier receipts are history: `runs/suite-checkpoint-r20-job.json` passed at `23c5cc4` before the
+distillation pass and is superseded; `runs/suite-checkpoint-r19-job.json` passed at `1025e41` before the
 refusal-rule pass and is superseded; `runs/suite-checkpoint-r18-job.json` was stopped at `304.968` s by the
 runner's own memory-pressure guard (exit `125`, `os_commit_pressure`, host commit `26.8` of `38.7`
 GiB) with no test failing, and is retained as the record of that condition; `runs/suite-checkpoint-r17-job.json` failed on a race in the pressure

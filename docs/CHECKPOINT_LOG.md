@@ -9079,10 +9079,42 @@ exactly.
   monotone), which is why a deterministic projection is a teacher and never a shipped path.
 - **Not changed.** Nothing trained, no threshold or gate moved, the `166` captures remain **no** for
   occupancy, and no frame ordering is claimed: EXP-136 still refuses it.
-- **Next now:** the structural **decoder** - whether a learned read-out constrained to the boards'
-  surface family can reach the deterministic projection's `0.504390`, or whether the gain dies when
-  the structure has to be learned. The ceiling `0.862637` is untouched: the projection is `0.358247`
+- **Next now (answered by EXP-139, kept as written):** the structural **decoder** - whether a learned read-out constrained to the boards'
+  surface family can reach the deterministic projection's `0.504390`. EXP-139 answered it: at its declared fit budget
+  the refit reads `0.403824`, and its control shows the loss is cross-client transfer, so the next object is the
+  fit budget rather than another target shape. The ceiling `0.862637` is untouched: the projection is `0.358247`
   short of it.
+- **Gate.** The complete suite re-issued at the committed head that carries the instrument, the card,
+  the report, the guard test and this checkpoint; the receipt is cited in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+**Checkpoint 2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out, and the refit's failure is transfer rather than targets.**
+
+EXP-139 asked whether EXP-138's `0.504390` is information a shippable read-out can extract, against
+five bars and four gate constants committed with the instrument before the run. Receipt
+`runs/exp139-surface-distillation-r1-job.json` (`passed`, exit `0`, `269.489` s, clean at `2009f0d`);
+report `docs/exp139-surface-distillation.json`.
+
+- **Gates held at `1e-12` on all four**: `0.455638` and `0.522488` on the untouched shipped path,
+  EXP-138's `0.504390` and `0.556205` on its projection. The arms differ only in the read-out.
+- **Refused on all five bars, in the opposite direction.** The refit of the checkpoint's own
+  `Linear(64, 1)` head on the three training clients reads `0.403824` pooled against the projection's
+  `0.504390` (`-0.100565`, bar `+0.020`) and the shipped head's `0.455638`; median board `-0.097569`
+  with `24` of `120` improved; every client negative (`-0.040594`/`-0.087048`/`-0.088973`); the exact
+  frame `-0.059130`.
+- **The mechanism is representational.** On its own `180`-board fit population the student imitates
+  the projection at `0.687196` F1 and truth at `0.585679`, against `0.716810` for the plain refit: the
+  projection depends on a whole column's logits and the published head sees one cell.
+- **The control moves the finding.** A truth-target refit reaches `0.716810` on its fit population and
+  `0.295807` on the held-out clients - `0.159831` below the checkpoint's own head - so at this budget
+  the loss is cross-client transfer, not the targets. That is the error-transfer rule measured for a
+  head refit, and it is why the next card is the fit budget, not another target shape.
+- **The one bar that passed isolates the loss**: structural targets are `+0.108018` ahead of the plain
+  refit, so the teacher carries something truth does not - and both remain below the shipped head.
+- **Not changed.** Nothing in `src/` changed, no flag added, no threshold moved, no frame ordering
+  claimed, the `166` captures remain **no** for occupancy, and `0.862637` is untouched.
+- **Next now:** the refit's **fit budget** - whether `5x` the boards lifts the imitation of the teacher
+  (a representation bound) or only the transfer gap (a budget one), which decides whether post-hoc
+  read-out learning is closed at this checkpoint.
 - **Gate.** The complete suite re-issued at the committed head that carries the instrument, the card,
   the report, the guard test and this checkpoint; the receipt is cited in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
