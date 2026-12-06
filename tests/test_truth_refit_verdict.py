@@ -88,7 +88,7 @@ class ClaimTests(unittest.TestCase):
         self.assertIn("Amended by EXP-142", cards)
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("the truth-target refit survives its own bars", state)
-        self.assertIn("runs/suite-checkpoint-r27-job.json", state)
+        self.assertIn("runs/suite-checkpoint-r28-job.json", state)
 
 
 if __name__ == "__main__":

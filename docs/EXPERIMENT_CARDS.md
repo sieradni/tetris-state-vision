@@ -11580,10 +11580,10 @@ the block is paired on the same `120` boards.
 
 - **(a) The shipped-frame gain survives: met on all three draws.** Pooled `0.540030` / `0.534399` /
   `0.532207` against a `0.475638` bar; board medians `0.616516` / `0.604826` / `0.614144` against
-  `0.418020`; every client's median clears its shipped median by more than `0.020` in every draw
-  (`fourtris` `0.708277`/`0.702022`/`0.701795` against `0.440476`; `fourwide`
-  `0.401248`/`0.404830`/`0.390751` against `0.349613`; `blueprint` `0.687293`/`0.692121`/`0.691608`
-  against `0.503012`). The seed-to-seed spread of the pooled figure is `0.007824` against an effect of
+  `0.418020`; every client's median clears the bar the card set (its shipped median plus `0.020`) in every
+  draw - `fourtris` `0.708277`/`0.702022`/`0.701795` against `0.460476` (shipped `0.440476`), `fourwide`
+  `0.401248`/`0.404830`/`0.390751` against `0.369613` (shipped `0.349613`), `blueprint`
+  `0.687293`/`0.692121`/`0.691608` against `0.523012` (shipped `0.503012`). The seed-to-seed spread of the pooled figure is `0.007824` against an effect of
   `+0.076569`..`+0.084392` over the shipped head, so the effect is roughly ten times the noise. EXP-142's
   claim 1 stands, and the truth-target refit is the record's first banked deployable gain over the shipped
   read.

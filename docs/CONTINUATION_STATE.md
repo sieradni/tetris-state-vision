@@ -267,8 +267,9 @@ projection stays a comparison and a teacher (its prior still false on `71` of `1
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r27-job.json` (this page's own run; the receipt records the
-head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r26-job.json` failed only on the two
+**Gate receipt:** `runs/suite-checkpoint-r28-job.json` (this page's own run; the receipt records the
+head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r27-job.json` passed at `b319c9e` before the result line's client bars
+were written out in full and is superseded; `runs/suite-checkpoint-r26-job.json` failed only on the two
 guard tests above still citing `r25` after this page moved its citation forward, and is retained as
 the record of that repair; `runs/suite-checkpoint-r24-job.json` passed at `9128390`
 before the three-draw block and is superseded by it; `runs/suite-checkpoint-r23-job.json` passed at
