@@ -9152,3 +9152,47 @@ ladder and two separately reported claims committed with the instrument. Receipt
 - **Gate.** The complete suite re-issued at the committed head that carries the instrument, the card,
   the report, the guard test and this checkpoint; the receipt is cited in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+
+**Checkpoint 2026-12-06 (forty) - the refit was reading the wrong cells; repaired, imitation is `0.94`, the truth-target refit is a claimable gain, and column context is refused.**
+
+EXP-141 asked whether giving the refit its column's context lifts the imitation cap, and its pre-registered
+admission gate refused the first execution: the cell-only arm could not reproduce EXP-140's own figure.
+Chasing that gate found two harness defects beneath four cards of results.
+
+- **V-366, the capture.** `Features.read` reshaped the head's `260`-cell input as `(20, -1)[:, :10]`, a
+  `13`-wide stride across a `10`-wide board, so every "cell feature" belonged to another cell: the capture
+  correlated `0.50` with the head's own logits. **V-365, the install.** A refit's standardised weights were
+  copied into the published head unchanged, so each card's held-out arm evaluated a head nobody had fitted
+  while its imitation arm evaluated the right one. Both are fixed and pinned
+  (`tests/test_feature_capture.py`, `tests/test_install_scaling.py`); EXP-139 and EXP-140 were re-run with
+  their bars untouched (`runs/exp139-corrected-r2-job.json` `263.207` s, `runs/exp140-corrected-r2-job.json`
+  `874.939` s, both `passed`, exit `0`, at `0eb4df8`).
+- **The "`0.685` cap" was the defect.** Corrected imitation of the teacher is `0.941045` / `0.939651` /
+  `0.938870` across the `180`/`540`/`1,260` ladder - still flat and still `+0.000` short of a rise, so
+  EXP-140's claim 1 is refused on the corrected curve too - but the number it refused is `0.94`, not
+  `0.685`, and "capped by the read-out's form" was an artefact of a scrambled slice.
+- **The control is the corrected record's headline.** The cell-only truth-target refit reads `0.534414` /
+  `0.540030` / `0.534687` held out: at `540` boards, `+0.084392` over the shipped `0.455638` and
+  `+0.035640` over EXP-138's projection `0.504390`. A deployable `logit > 0` refit on the checkpoint's own
+  head, fitted on three clients against corpus truth, now clears this programme's `0.020` floor against the
+  shipped read - which no earlier card in this line could say.
+- **EXP-139 is still refused, for a much smaller margin.** `0.481143` against the projection's `0.504390`
+  (`-0.023246` against a `+0.020` bar), board median `-0.013631`, `34` of `120` boards, client median gains
+  `+0.015382`/`-0.078368`/`-0.026705`, exact frame `-0.009963`, attribution `-0.053270`; its control reads
+  `0.534414`, so the one-budget reading "the refit loses its clients, not its targets" is inverted.
+- **EXP-141's two claims are refused.** The column's mean as a learned per-column offset lifts imitation
+  `0.939651` -> `0.953757` (`+0.014107` against a `0.020` floor; per client `+0.009807`/`+0.015374`/
+  `+0.017139`) and the held-out read *falls*: `0.439268` pooled, board median `0.303030`, client medians
+  `0.426768`/`0.205601`/`0.503679`, the exact-frame bar cleared at `0.603366` and the attribution bar failed
+  at `-0.046856`. All five gates held; report `docs/exp141-column-context.json`, receipt
+  `runs/exp141-column-context-r2-job.json` (`passed`, `255.393` s at `00d1b69`). A lift that does not travel
+  is refused, and the offset is worse than the read-out it was added to.
+- **Not changed.** Nothing in `src/`, no flag, no threshold, no inference-time surface rule, no frame
+  ordering; `166` captures still **no** for occupancy; `0.862637` untouched and `0.358247` above the best
+  downstream number.
+- **Next now:** the offset is one basis for the column's function - whether a nonlinear per-column offset,
+  or a joint refit that lets the cell weights move with it, lifts imitation beyond `+0.014` and travels is
+  untested, and the corrected control (`0.540030`) is now the number any such arm has to beat.
+- **Gate.** The complete suite re-issued at the committed head that carries the repair, the card, the
+  report, the two guard tests and this checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

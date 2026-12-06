@@ -11185,6 +11185,20 @@ card, so the run applies them mechanically and no bar can move after a result is
 - Cost: about `2,940` read passes; declared `2048` MiB, `2400` s, `3000` work items under
   `runs/exp140-fit-ladder-r1-job.json`.
 - Disk: one report under `3` MiB.
+**Amended by EXP-141 (V-365/V-366), 2026-12-06 - corrected in place, not overwritten.** The result above
+was measured with a feature capture that reshaped a `20 x 10` board on a `13`-wide stride and with a refit
+installed without un-standardising its weights, so its `student` `0.403824` and `student_truth` `0.295807`
+are not the fitted read-out's numbers. Re-run with the harness repaired and this card's bars untouched
+(`runs/exp139-corrected-r2-job.json`, `passed`, exit `0`, `263.207` s at `0eb4df8`), the same card reads
+`0.481143` pooled against the projection's `0.504390` (`-0.023246`, bar `+0.020`), board median
+`-0.013631`, `34` of `120` boards improved, client median gains `+0.015382` on `fourtris`, `-0.078368` on
+`fourwide` and `-0.026705` on `blueprint`, exact frame `-0.009963` and the attribution gap `-0.053270`:
+still `refused`, on the same five bars, for a much smaller margin than recorded. Its control reads `0.534414` held out - above the shipped `0.455638` and the projection - so the
+one-budget conclusion "the refit loses its clients, not its targets" is **inverted**: it is the
+structural targets that lose here. The `0.687196`/`0.716810` imitation figures in the paragraph above are
+likewise superseded, being computed on the same scrambled slice; the corrected imitation of the projection
+is `0.940773`.
+
 ### EXP-140 - result
 
 Status: **read; both claims are refused, and the pattern is neither of the two the card was written to
@@ -11246,6 +11260,21 @@ pooled, `0.053679` short at the board median, and `0.065472` short on `fourwide`
 - **Not changed.** No `src/` change, no flag, no threshold, no per-board adjustment, no surface rule at
   inference at any rung; the projection stays a comparison and a teacher, its prior still false on `71`
   of `120` boards; no frame ordering is claimed, and the `166` captures remain **no** for occupancy.
+**Amended by EXP-141 (V-365/V-366), 2026-12-06 - corrected in place, not overwritten.** The refit arms above
+were measured through the same two defects EXP-139 carried, so the ascent `0.403824` -> `0.470887` ->
+`0.468747` and the flat control `0.295807` -> `0.295636` -> `0.295636` are not the fitted read-out's
+numbers, and the "imitation capped at about `0.685`" reading - this card's central finding - was the
+scrambled capture rather than the head's form. Re-run with the harness repaired and every bar untouched
+(`runs/exp140-corrected-r2-job.json`, `passed`, exit `0`, `874.939` s at `0eb4df8`), the ladder reads
+imitation `0.941045`/`0.939651`/`0.938870` (still not monotone, still `+0.020` short of a rise, so claim 1
+is refused on the corrected curve too), held-out pooled F1 `0.481143`/`0.486124`/`0.484572` - above the
+shipped `0.455638`, below the projection `0.504390`, so claim 2 is refused in the same direction - and the
+control `0.534414`/`0.540030`/`0.534687`. That control is the corrected record's headline: a deployable
+cell-truth refit at `540` boards reads `0.540030`, `+0.084392` over the shipped head and `+0.035640` over
+the projection, which is a claimable gain that this card did not have. The exact-frame student reads
+`0.546242`/`0.534769`/`0.529039`. The transfer-efficiency quantisation (`0.589` -> `0.688` -> `0.683`) is
+replaced by `0.5113` -> `0.5173` -> `0.5161`, so the ladder still saturates at `540` boards.
+
 ## EXP-141 - does the column's context lift the 0.685 imitation cap, and does a lift move transfer?
 
 Status: **pre-registered before its gated run**, 2026-12-06. Instrument `scripts/exp141_column_context.py`;
@@ -11327,3 +11356,37 @@ card's reference constants are corrected to that ladder's `540`-board rung - `0.
 and the cell-reproduction gate to those three numbers. The rules are the ones committed above; the
 constant is stricter than the one it replaces, and the imported numbers are the corrected prior rather
 than this card's own result.
+
+
+### EXP-141 - result
+
+Result (2026-12-06): **run, both claims refused.** `runs/exp141-column-context-r2-job.json` (`passed`, exit
+`0`, `255.393` s, clean at `00d1b69`); report `docs/exp141-column-context.json`. All five gates held at
+their committed tolerances - the untouched path reproduced `0.455638`, `0.522488`, EXP-138's projection
+`0.504390`/`0.556205` at `1e-12`, and the cell view reproduced the corrected EXP-140 rung exactly
+(`0.939651` imitation, `0.486124` held out, `0.540030` control at `1e-6`), so the two arms differ only in
+what the head can see.
+
+- **Claim 1 is refused.** On the constant low-rung population the column's context reads `0.939651` ->
+  `0.953757`, a rise of `0.014107` against the `0.020` floor, and per client `+0.009807`/`+0.015374`/
+  `+0.017139`: a learned per-column offset does add to the read-out - every client positive - but not
+  materially at this programme's floor, so the pre-registered claim is not met.
+- **Claim 2 is refused, and the offset is worse than the read-out it was added to.** Held-out pooled F1
+  `0.439268` against a bar of `0.475638` and the shipped `0.455638`; board median `0.303030` against
+  `0.418020`; client medians `0.426768`/`0.205601`/`0.503679` against `0.460476`/`0.369613`/`0.523012`
+  (`fourtris`, `fourwide`, `blueprint`); the exact-frame bar is the one it clears (`0.603366` against
+  `0.542488`) and the attribution bar it fails, at `-0.046856` against the cell-only view's `0.486124`.
+  A view that lifts imitation by `0.014` and loses `0.047` of held-out F1 is refused on both counts.
+- **The control separates the two losses at this read-out.** The column view's truth-target refit reads
+  `0.497994` against the cell view's `0.540030`, so the offset costs the *client* transfer and not the
+  *targets* - the reverse of the pattern EXP-139 recorded with the defective arms.
+- **What this closes and leaves.** The surface family is not reachable by adding the column's mean to this
+  read-out: the offset is the whole linear class's column form, and it does not travel. The best
+  deployable refit in this record is still the cell-only truth-target fit at `0.540030`, which is a
+  *control*, not a claim about the surface projection, and the projection's `0.504390` is still not banked
+  by a learned read-out against it. Nothing was added at inference: no threshold, no surface rule, no
+  per-board adjustment; the prior stays false on `71` of `120` boards and `0.862637` untouched.
+- **Open question:** the offset is one basis for the column's function. Whether a *nonlinear* per-column
+  offset - the same deployable information, a richer column function - lifts imitation beyond `0.014` and
+  whether any such lift survives the client change is untested; so is the joint refit that lets the cell
+  weights move with the offset, which this card declared out of scope for stability.

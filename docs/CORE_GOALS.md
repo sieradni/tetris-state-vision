@@ -94,6 +94,16 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
+**2026-12-06 (EXP-141):** the "`0.685` imitation cap" was a harness defect, and with it repaired the
+truth-target refit is a claimable gain for the first time. A capture that sliced a `20 x 10` board on a
+`13`-wide stride and an install that kept standardised weights are both fixed and pinned; corrected,
+imitation reads `0.939651` at `540` boards, the cell-only truth refit reads `0.540030` (`+0.084392` over
+the shipped `0.455638`), and the structural-target refit is still refused (`0.481143`, `-0.023246` against
+the projection's `0.504390`). Giving the head its column's mean as a per-column offset lifts imitation
+`+0.014107`, under the `0.020` floor, and costs `0.046856` of held-out F1, so both of EXP-141's claims are
+refused. No real `95%` number is claimed, no surface rule enters inference, and `0.862637` stays a better
+read.
+
 **2026-12-06 (EXP-140):** imitation is capped by the read-out's form while transfer moves with data, and
 both pre-registered claims are refused. Across `180`/`540`/`1,260` fit boards imitation stays at
 `0.685569`/`0.684346`/`0.685966` (`+0.000397`, not monotone) and held-out pooled F1 moves

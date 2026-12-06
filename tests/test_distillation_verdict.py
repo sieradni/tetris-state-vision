@@ -63,10 +63,11 @@ class BarTests(unittest.TestCase):
                  and checks["attribution_gap"] >= -bar["attribution_slack"])
         self.assertEqual(self.report["verdict"], "clears" if holds else "refused")
         self.assertEqual(self.report["verdict"], "refused")
-        # Refused in the opposite direction, not narrowly: every gain bar is negative.
-        self.assertLess(checks["pooled_gain_over_projection"], -0.05)
-        self.assertLess(checks["board_median_gain"], -0.05)
+        # Corrected by the V-365/V-366 repair: the same refusal, on a much smaller margin.
+        self.assertAlmostEqual(checks["pooled_gain_over_projection"], -0.023246, 5)
+        self.assertAlmostEqual(checks["board_median_gain"], -0.013631, 5)
         self.assertLess(checks["truth_frame_gain"], 0.0)
+        self.assertAlmostEqual(checks["attribution_gap"], -0.053270, 5)
 
 
 class TransferTests(unittest.TestCase):
@@ -75,28 +76,35 @@ class TransferTests(unittest.TestCase):
     def setUp(self):
         self.report = load()
 
-    def test_the_plain_refit_loses_its_clients_not_its_targets(self):
+    def test_the_control_beats_the_shipped_head_and_the_structural_refit_does_not(self):
+        # Corrected: the truth-target refit is the arm that travels, not the one that loses.
         fit, totals = self.report["fit"], self.report["totals"]["own"]
         self.assertGreater(fit["train_f1_control_vs_truth"], 0.70)
-        self.assertLess(totals["student_truth"], 0.31)
-        self.assertLess(totals["student_truth"], totals["base"]-0.10)
+        self.assertAlmostEqual(totals["student_truth"], 0.534414, 5)
+        self.assertGreater(totals["student_truth"], totals["base"]+0.020)
+        self.assertGreater(totals["student_truth"], totals["projection"])
+        self.assertLess(totals["student"], totals["projection"])
 
-    def test_the_student_cannot_imitate_its_own_teacher(self):
+    def test_the_student_imitates_its_teacher_at_ninety_four_percent(self):
         fit = self.report["fit"]
         self.assertEqual(fit["boards"], 180)
         self.assertEqual(fit["cells"], 36000)
-        self.assertLess(fit["train_f1_student_vs_projection"], 0.70)
-        self.assertLess(fit["train_f1_student_vs_projection"], fit["train_f1_control_vs_truth"])
+        self.assertAlmostEqual(fit["train_f1_student_vs_projection"], 0.940773, 5)
+        self.assertLess(self.report["totals"]["own"]["student"],
+                        self.report["totals"]["own"]["projection"])
 
-    def test_the_pass_on_the_attribution_bar_does_not_become_a_gain(self):
-        # Structural targets beat the plain refit, and both are still below the shipped read.
-        self.assertGreater(self.report["checks"]["attribution_gap"], 0.05)
-        self.assertLess(self.report["totals"]["own"]["student"], self.report["totals"]["own"]["base"])
+    def test_the_attribution_bar_now_fails_and_no_gain_is_read(self):
+        # The structural refit is 0.053270 behind the plain one, so the surface family is what loses.
+        self.assertLess(self.report["checks"]["attribution_gap"], -0.05)
+        self.assertLess(self.report["totals"]["own"]["student"],
+                        self.report["totals"]["own"]["base"]+0.030)
 
-    def test_every_client_moves_the_same_way(self):
-        for entry in self.report["clients"].values():
-            self.assertLess(entry["pooled_gain"], 0.0)
-            self.assertLess(entry["board_gain_median"], 0.0)
+    def test_one_client_gains_and_two_lose(self):
+        gains = {name: entry["student_median"]-entry["projection_median"]
+                 for name, entry in self.report["clients"].items()}
+        self.assertAlmostEqual(gains["realmatch_fourtris"], 0.015382, 5)
+        self.assertLess(gains["realmatch_fourwide"], -0.05)
+        self.assertLess(gains["realmatch_blueprint"], 0.0)
 
 
 class InstrumentTests(unittest.TestCase):

@@ -7654,3 +7654,39 @@ so no site can leak one; the explicit `bool`/`float` casts stay where the gate i
 **Guard:** `tests/test_refusal_rule_verdict.py` pins `json_ready` on `np.bool_`, `np.float64`,
 `np.int64` and a nested structure holding all three.
 **Named green run:** `runs/exp138-refusal-rule-r2-job.json`.
+
+
+## V-365 - A refit was installed with the weights of a design nobody had
+
+**What happened:** `scripts/exp139_surface_distillation.py` fitted `w` on a standardised design and then
+copied that `w` straight into the published head, so the held-out arm evaluated `w . x + b` where the fit
+was `w . (x - mean)/sd + b`. EXP-139's `0.403824`, its control's `0.295807`, and EXP-140's three rungs
+(`0.403824`/`0.470887`/`0.468747` with controls `0.295807`/`0.295636`/`0.295636`) are that head's numbers,
+not the fitted read-out's.
+**Why it mattered:** both cards computed their *imitation* arm with the correct formula, so each compared
+a correctly-scored fit against an incorrectly-scored one and attributed the difference to the read-out.
+The gap is not an offset: re-installed correctly, the same `540`-board fit reads `0.486124` held out and
+`0.540030` on its control - above the shipped `0.455638` and above EXP-138's projection `0.504390`.
+**Root cause:** `install` was a raw copy with no knowledge of the scaling its caller had used, and nothing
+checked that an installed head reproduces the fit it came from.
+**Fix:** `install(model, weight, bias, mean, deviation)` un-standardises first (`w/sd`, `b - mean . w/sd`),
+both cards pass their scaling, and `tests/test_install_scaling.py` pins the identity together with the
+fact that the unscaled copy is a different head (`3` of `5` cells changing side on synthetic data).
+
+## V-366 - The capture read a 20x10 board on a 13-wide stride
+
+**What happened:** `Features.read` returned `captured.reshape(20, -1, 64)[:, :10]` from the head's
+`260`-cell input. The head's cells are the `200` board cells followed by `60` of padding, so that reshape
+walks a `13`-wide stride across a `10`-wide board and every "cell feature" belongs to another cell: the
+capture correlated `0.50` with the head's own logits, and the first card in the line (EXP-139) fitted on
+that view.
+**Why it mattered:** every feature-based number in EXP-139, EXP-140 and EXP-141 - imitation, control and
+the installed refits - was measured on cells that were not the cells their targets came from. Corrected,
+imitation of the teacher is `0.939651` at `540` boards, not the `0.684346` the programme had recorded as a
+cap: the cap was this defect, and `EXP-140`'s "imitation is capped by the read-out's form" reading does not
+survive it.
+**Root cause:** a reshape chosen by eye for a square grid and never checked against the head it captured;
+`Features` had no assertion tying its output to the logits of the same forward pass.
+**Fix:** `flat.reshape(-1, COLUMNS)[:ROWS]`, a guard on the cell count, and `tests/test_feature_capture.py`,
+which requires `features @ w + b` to reproduce the shipped head's logits at `1e-4` and requires the old
+slice to fail that check by more than `1.0`.

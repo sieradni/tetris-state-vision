@@ -474,3 +474,15 @@ including the one predicting transfer would not move, since the larger refits cl
 `0.455638` - and neither yields a claimable gain: `+0.015249`/`+0.013109` over the shipped head, still
 `0.035643` below the projection ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-140; report
 `docs/exp140-fit-ladder.json`).
+
+**2026-12-06, EXP-141 and the correction: the `0.685` cap was a harness defect, column context is
+refused, and the truth-target refit is a claimable gain.** The card's admission gate refused its own first
+execution; the cause was two shared defects - a feature capture that sliced a `20 x 10` board on a
+`13`-wide stride and a refit installed without un-standardising its weights - now fixed and pinned, with
+EXP-139 and EXP-140 re-run on their unchanged bars. Corrected, imitation of the teacher is `0.939651` at
+`540` boards, not `0.684346`; the cell-only truth-target refit reads `0.540030`, `+0.084392` over the
+shipped `0.455638`; and the structural-target refit is still refused at `0.481143`. Giving the same head
+its column's mean as a learned per-column offset lifts imitation only `+0.014107` and costs `0.046856` of
+held-out F1 (`0.439268` pooled), so both claims are refused and the offset is worse than the read-out it
+was added to ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-141; report
+`docs/exp141-column-context.json`; defects `V-365`, `V-366` in [docs/BUG_LOG.md](docs/BUG_LOG.md)).

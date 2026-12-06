@@ -162,6 +162,21 @@ under the `0.020` floor, `0.035643` pooled below the projection, and the truth-t
 together, which corrects the one-budget reading in the paragraph above. The projection stays a teacher,
 and `0.862637` remains a better read.
 
+**2026-12-06, EXP-141: the cap was a harness defect, the offset is refused, and the truth refit ships a
+gain.** The card's admission gate refused its own first execution, and chasing it found two shared
+defects - a capture that sliced a `20 x 10` board on a `13`-wide stride (`0.50` correlation with the
+head's own logits) and an install that never un-standardised a fitted head. Corrected, imitation of the
+teacher reads `0.939651` at `540` boards rather than `0.684346`, so what EXP-140 refused was an artefact;
+the cell-only truth-target refit reads `0.534414`/`0.540030`/`0.534687`, `+0.084392` over the shipped
+`0.455638` at the middle rung; and the structural-target refit is still refused at `0.481143`, `-0.023246`
+against the projection. Giving the same head its column's mean as a learned per-column offset lifts
+imitation only `+0.014107` (`0.939651` -> `0.953757`, per client `+0.009807`/`+0.015374`/`+0.017139`, all
+under the `0.020` floor) and costs held-out F1: `0.439268` pooled, board median `0.303030`, `0.046856`
+below the read-out it was added to. Both of its claims are refused, and the offset is the whole linear
+class's column form, so the surface family is not reachable from the column's mean at this read-out. The
+projection stays a teacher at `0.504390`, `0.358247` from `0.862637`, and the prior stays false on `71` of
+`120` boards.
+
 Near-perfection **is** possible for image-supported state on readable captures, because condition
 2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does
 not determine. The goal is therefore restated, without weakening it: *95% exact on the readable

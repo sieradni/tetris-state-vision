@@ -1,10 +1,23 @@
 # Contributor handoff - current state
 
-Status: **2026-12-05**, at the commit that carries this page. This page is the entry point: the state, the gate,
+Status: **2026-12-05**Status: **2026-12-06**, at the commit that carries this page. This page is the entry point: the state, the gate,
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
 ## What the programme is now
+
+**The refit was reading cells it had not been fitted on, and the repair changes the headline
+(V-365/V-366, EXP-141).** EXP-141's admission gate refused its first execution because the cell-only arm
+could not reproduce EXP-140's own figure, and the cause was in the shared harness: the feature capture
+reshaped a `20 x 10` board on a `13`-wide stride (`0.50` correlation with the head's own logits) and a
+refit's standardised weights were copied into the published head unchanged. Both are fixed and pinned, and
+EXP-139 and EXP-140 were re-run with their bars untouched. On the corrected curve imitation of the teacher
+is `0.941045`/`0.939651`/`0.938870` - so the "`0.685` cap" this page recorded was the defect, not the
+head's form - and the cell-only truth-target refit reads `0.534414`/`0.540030`/`0.534687`, which at `540`
+boards is `+0.084392` over the shipped `0.455638` and `+0.035640` over EXP-138's projection `0.504390`.
+The structural-target refit is still refused (`0.481143`, `-0.023246` against the projection), for a much
+smaller margin than recorded. The paragraphs below on EXP-140 and EXP-139 are superseded on their refit
+numbers and kept as the record; the corrected figures are the ones above.
 
 **The read wall is declared (EXP-125).** At the declared `2,304`-state non-training corpus,
 admission needs a per-cell point of at most `0.000780200`; the best measured granted-lattice fit is
@@ -68,7 +81,9 @@ it is handed - logit AUROC `0.598` on fourwide at the exact frame against `0.936
 geometrically exact frame is the best frame for this read on two clients and the worst on the third:
 no frame ordering is claimed, and no pooled frame mean is read as a frame's value.
 
-**Imitation is capped by the read-out's form, transfer moves with data, and both claims are refused
+*(Superseded 2026-12-06 by EXP-141's corrected re-run: the refit arms below were measured through the
+V-365/V-366 harness defects. Corrected imitation is `0.941045`/`0.939651`/`0.938870`, held out
+`0.481143`/`0.486124`/`0.484572`, control `0.534414`/`0.540030`/`0.534687`. Kept as the record.)* **Imitation is capped by the read-out's form, transfer moves with data, and both claims are refused
 (EXP-140).** The ladder `180` -> `540` -> `1,260` fit boards left imitation where it was
 (`0.685569` -> `0.684346` -> `0.685966` on a constant population: `+0.000397` in total, not even
 monotone) while held-out pooled F1 moved `0.403824` -> `0.470887` -> `0.468747`. So claim 1 is refused -
@@ -83,7 +98,9 @@ transfer gain needs the structural targets and the boards together. The quantise
 held-out pooled over imitation goes `0.589` -> `0.688` -> `0.683`: extra boards buy transfer efficiency
 of a fixed, capped imitation, and saturate by `540`.
 
-**The surface projection's gain is refused to a learned read-out (EXP-139).** The card refitted the
+*(Superseded 2026-12-06 by EXP-141's corrected re-run: `0.481143` pooled against the projection with a
+`-0.023246` gap, control `0.534414`, imitation `0.940773` - see the corrected paragraph above. Kept as the
+record.)* **The surface projection's gain is refused to a learned read-out (EXP-139).** The card refitted the
 checkpoint's own `Linear(64, 1)` occupancy head on the three training clients, against the projection's
 decisions, so the surface family entered at fit time only and inference stayed a plain `logit > 0`. All
 four gates held at `1e-12` (`0.455638` and `0.522488` on the untouched path; EXP-138's `0.504390` and
@@ -145,20 +162,26 @@ themselves still measure only the frame and the refusals: on all `166` the read 
 all**, noted boards included, so the notes cannot yet supervise refusal and "unknown is not empty"
 is unimplemented at this checkpoint.
 
-## The latest three checkpoints
+## The latest four checkpoints
 
-1. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
+1. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
+   EXP-141's admission gate refused its own first execution and exposed two shared harness defects
+   (V-365, V-366). Corrected and re-run: imitation `0.941045`/`0.939651`/`0.938870`, held out
+   `0.481143`/`0.486124`/`0.484572`, control `0.534414`/`0.540030`/`0.534687`; the column-context
+   offset lifts imitation `+0.014107` and costs `0.046856` of held-out F1, so both of its claims are
+   refused.
+2. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
    data.** EXP-140's ladder of `180`/`540`/`1,260` fit boards left imitation at `0.685569`/`0.684346`/
    `0.685966` (`+0.000397`, not monotone) while held-out pooled F1 rose `0.403824` -> `0.470887` ->
    `0.468747`, clearing the shipped baseline and losing two of three client medians to the projection
    by less than the teacher's gap. Both pre-registered claims are refused; the refit's `+0.015249` over
    the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
-2. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
+3. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
    refitted the checkpoint's own `Linear(64, 1)` head on the three training clients against the
    projection's decisions, with the surface family at fit time only: `0.403824` pooled against the
    teacher's `0.504390` (`-0.100565`), median board `-0.097569`, every client negative, exact frame
    `-0.059130`, so `refused` on five of five with all four gates at `1e-12`.
-3. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
+4. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
    carries the gain.** EXP-138's third-state rule gains `+0.020101` pooled but `+0.010173` at the
    board median, `+0.006872` at the exact frame, and trails the same constraint applied everywhere by
    `0.028650`, so `refused` on three of five bars; the monotone column fit gains `+0.048752` with no
@@ -166,7 +189,14 @@ is unimplemented at this checkpoint.
 
 ## Next
 
-**Next now:** the read-out's **input scope** - whether the same learned head, given its column's
+**Next now:** the corrected truth-target refit is the number to beat (`0.540030` at `540` boards,
+deployable, `logit > 0`), and EXP-141 showed a per-column offset buys `+0.014` imitation and loses `0.047`
+of held-out F1. The open question is whether a *richer column function* - a nonlinear per-column offset, or
+a joint refit that lets the cell weights move with the offset - can turn that imitation gain into transfer,
+and whether anything can close the `0.014`-wide gap to the projection's `0.504390` that the structural
+targets still leave. Nothing may add a surface rule, a threshold or a per-board adjustment at inference.
+
+**Next now:** the read-out's **input scope****Closed by EXP-141:** the read-out's **input scope** - whether the same learned head, given its column's
 features as well as its own cell's, raises the imitation cap EXP-140 measured at about `0.685`. That cap
 is a number now rather than an inference: seven times the boards moved imitation by `+0.000397` while
 held-out transfer rose `+0.067063` and saturated by `540` boards, so more data is not the lever and the
@@ -191,8 +221,9 @@ projection stays a comparison and a teacher (its prior still false on `71` of `1
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r22-job.json` (this page's own run; the receipt records the
-head it ran at and `git_dirty: false`, and no `src/` or `scripts/` change is committed after it).
+**Gate receipt:** `runs/suite-checkpoint-r23-job.json` (this page's own run; the receipt records the
+head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r22-job.json` passed at `24583c7`
+before the column-context pass and the harness repair, and is superseded by it.
 Earlier receipts are history: `runs/suite-checkpoint-r21-job.json` passed at `6e8113f` before the
 fit-ladder pass and is superseded; `runs/suite-checkpoint-r20-job.json` passed at `23c5cc4` before the
 distillation pass and is superseded; `runs/suite-checkpoint-r19-job.json` passed at `1025e41` before the

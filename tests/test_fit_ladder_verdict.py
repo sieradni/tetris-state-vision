@@ -64,12 +64,13 @@ class ClaimOneTests(unittest.TestCase):
         self.assertEqual(self.claim["verdict"], "scales" if holds else "refused")
         self.assertEqual(self.claim["verdict"], "refused")
 
-    def test_seven_times_the_boards_move_imitation_by_four_ten_thousandths(self):
+    def test_seven_times_the_boards_move_imitation_by_two_thousandths(self):
+        # Corrected by V-365/V-366: the curve is `0.94`, not the `0.685` the defect produced.
         ladder = self.claim["checks"]["imitation_ladder"]
         self.assertEqual(len(ladder), 3)
-        self.assertAlmostEqual(max(ladder)-min(ladder), 0.0016202, places=6)
-        self.assertGreater(ladder[0], 0.68)
-        self.assertLess(ladder[-1], 0.69)
+        self.assertAlmostEqual(max(ladder)-min(ladder), 0.002175, places=5)
+        self.assertGreater(ladder[0], 0.94)
+        self.assertLess(ladder[-1], 0.95)
 
 
 class ClaimTwoTests(unittest.TestCase):
@@ -89,27 +90,36 @@ class ClaimTwoTests(unittest.TestCase):
         self.assertEqual(self.claim["verdict"], "not-rescued" if holds else "rescued")
         self.assertEqual(self.claim["verdict"], "rescued")
 
-    def test_the_teacher_is_still_above_every_rung(self):
+    def test_the_teacher_is_still_above_every_rung_but_no_longer_by_the_slack(self):
         checks, bar = self.claim["checks"], self.report["bar"]
-        self.assertTrue(checks["pooled_below_projection_by_slack"])
-        self.assertTrue(checks["top_board_median_below_projection"])
-        self.assertTrue(checks["top_truth_frame_below_projection"])
         for value in checks["pooled_by_rung"]:
-            self.assertLessEqual(value, bar["projection_pooled_f1"]-bar["transfer_slack"])
+            self.assertLess(value, bar["projection_pooled_f1"])
+        self.assertGreater(min(checks["pooled_by_rung"]), 0.48)
+        self.assertFalse(checks["pooled_below_projection_by_slack"])
+        # Corrected, the `0.439292` board median is inside the slack of the projection's `0.455229`:
+        # below the teacher, above the teacher-minus-slack, and the truth frame still below both.
+        self.assertFalse(checks["top_board_median_below_projection"])
+        self.assertLess(self.report["rungs"][-1]["own"]["student_board_median"],
+                        self.report["rungs"][-1]["own"]["projection_board_median"])
+        self.assertTrue(checks["top_truth_frame_below_projection"])
 
-    def test_no_rung_yields_a_claimable_gain_over_the_shipped_head(self):
-        # +0.015249 and +0.013109: real in sign, under the 0.020 floor, and never claimed.
-        for rung in self.report["rungs"]:
-            self.assertLess(rung["own"]["student"]-rung["own"]["base"], 0.020)
-        top = self.report["rungs"][-1]["own"]
-        self.assertGreater(top["student"], top["base"])
-        self.assertLess(top["student"], top["projection"])
+    def test_the_top_rungs_clear_the_floor_over_the_shipped_head_and_not_the_teacher(self):
+        # Corrected: `+0.030486` at `540` boards is a claimable gain over the shipped read, and still
+        # `0.018266` below the projection it was fitted against.
+        rungs = self.report["rungs"]
+        mid = rungs[1]["own"]
+        self.assertAlmostEqual(mid["student"]-mid["base"], 0.030486, 5)
+        self.assertGreater(mid["student"], mid["base"]+0.020)
+        self.assertLess(mid["student"], mid["projection"])
+        self.assertLess(rungs[-1]["own"]["student"], rungs[-1]["own"]["projection"])
 
-    def test_the_truth_target_control_is_flat_at_every_budget(self):
+    def test_the_control_clears_the_shipped_head_at_every_budget(self):
         control = self.claim["checks"]["control_pooled_by_rung"]
         self.assertEqual(len(control), 3)
-        self.assertLess(max(control)-min(control), 0.001)
-        self.assertLess(max(control), 0.30)
+        for value in control:
+            self.assertGreater(value, self.report["bar"]["base_pooled_f1"]+0.020)
+        self.assertLess(max(control)-min(control), 0.01)
+        self.assertGreater(control[1], self.report["bar"]["projection_pooled_f1"])
 
 
 class RecordedVerdictTests(unittest.TestCase):
