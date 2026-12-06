@@ -100,9 +100,10 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("Amended by EXP-148, 2026-12-06", cards)
         self.assertIn("V-369", cards)
         self.assertIn("V-369", BUGS.read_text(encoding="utf-8"))
-        state = STATE.read_text(encoding="utf-8")
-        self.assertIn("a whole-direction cosine cannot see the inversion", state)
-        self.assertIn("runs/suite-checkpoint-r34-job.json", state)
+        log = (ROOT / "docs" / "CHECKPOINT_LOG.md").read_text(encoding="utf-8")
+        self.assertIn("a whole-direction cosine cannot see the inversion", log)
+        self.assertIn("runs/suite-checkpoint-r34-job.json",
+                      STATE.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -7774,3 +7774,22 @@ this entry naming it as not evidence about the score correlation; `r4` is the ad
 `statistic`, `cosine` and `diagnosis` for every client and frame, so a report that omits the statistic that
 drove a decision fails the suite.
 **Green run:** `runs/suite-checkpoint-r34-job.json`.
+
+
+## V-371 - A report's pre-registration field described a statistic the run no longer used
+
+**What happened:** EXP-149 replaced its selector's statistic - the source map's AUROC against the clusters'
+implied classes - with the threshold-free score correlation, and wrote the card for the new one, but the
+instrument's `bar["rule"]` string still described the old one. The report therefore named a refuted statistic
+while its numbers came from another, and the guard test written against the card failed on it.
+**Why it mattered:** the `rule` field is the machine-readable statement of what was pre-registered; a report
+whose field contradicts its own code cannot be audited, even when every measured number is correct.
+**Root cause:** the payload was edited once, before the statistic changed, and the later change was made only in
+the code path; the payload and the card's prose were kept in step by hand.
+**Fix:** the payload names the score correlation, the threshold and the admission, and carries the refuted
+statistic in its own `refuted_statistic` field with the probe figures; the re-issue `r3` is deterministic and
+returned identical numbers. The guard test reads the payload, so a payload describing a statistic the code does
+not compute now fails the suite.
+**Instrument:** `tests/test_contrast_choice_verdict.py::DesignTests` asserts `Pearson correlation` and the `0.5`
+threshold in `bar["rule"]`/`bar["selector"]`.
+**Green run:** `runs/suite-checkpoint-r34-job.json`.

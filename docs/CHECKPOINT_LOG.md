@@ -9407,8 +9407,8 @@ Receipt `runs/exp148-rule-choice-r1-job.json` (`passed`, exit `0`, `1053.495` s,
 
 EXP-149 committed each client on the Pearson correlation between the source map's logits and the client's own
 cluster discriminant on unlabelled cells, at a fixed `0.5` cut, and ran the three paired draws after four
-admission probes. Receipt `runs/exp149-contrast-choice-r2-job.json` (re-issue of `r1` with the report carrying
-the selector statistic; bars untouched, numbers identical); report `docs/exp149-contrast-choice.json`. Every gate
+admission probes. Receipt `runs/exp149-contrast-choice-r3-job.json` (`passed`, exit `0`, `1058.050` s, clean at `4a50628`; third
+issue of one deterministic run - `r1`/`r2` differed only in what the report wrote, V-370/V-371); report `docs/exp149-contrast-choice.json`. Every gate
 held in every seed, including EXP-148's `18` positive cosines and `probe_separates`.
 
 - **All three claims met, in all three seeds.** Shipped `0.526658`/`0.523095`/`0.531066` with `fourtris`

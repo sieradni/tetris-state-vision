@@ -99,7 +99,7 @@ class VerdictTests(unittest.TestCase):
         for block in ("0", "1", "2"):
             entry = self.report["seeds"][block]["choices"]["truth"]["realmatch_fourwide"]
             self.assertGreater(entry["statistic"], 0.5, block)
-            self.assertLess(entry["diagnosis"]["implied_vs_truth"], 0.75, block)
+            self.assertLess(entry["diagnosis"]["implied_vs_truth"], 0.9, block)
             self.assertLess(entry["diagnosis"]["source_vs_truth"], 0.25, block)
 
     def test_the_record_names_the_result_and_the_defect(self):

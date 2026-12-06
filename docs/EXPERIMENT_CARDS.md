@@ -12458,12 +12458,16 @@ bar and the interpretation rule are written into it and committed with this card
 
 Result (2026-12-06): **run, all three claims met in all three draws - the label-free per-client choice holds
 both ends, and it is the first arm in this line that does.** Receipt
-`runs/exp149-contrast-choice-r2-job.json` (`passed`, exit `0`, `1060.228` s, clean at `3cbd775`; re-issue of
-`r1` at `07ffac4` after the report was corrected to carry the selector's own statistic - bars untouched,
-numbers identical); report
+`runs/exp149-contrast-choice-r3-job.json` (`passed`, exit `0`, `1058.050` s, clean at `4a50628`) - the third
+issue of one deterministic run: `r1` (`07ffac4`) did not carry the selector's statistic in its report and `r2`
+(`3cbd775`) did not carry it in its pre-registration field (V-370, V-371), and every re-issue kept the bars
+untouched and returned identical numbers; report
 `docs/exp149-contrast-choice.json`. Every gate held in every seed, including EXP-148's `18` positive cosines and
 `probe_separates`. No void run.
 
+- **The three issues are the same run.** `r1`, `r2` and `r3` differ only in what the instrument wrote, not in
+  what it measured: `0.526658`/`0.523095`/`0.531066` shipped and `0.718530`/`0.720451`/`0.717823` exact in every
+  one. `r3`'s report is the one that carries both the statistic and the rule it was committed on.
 - **The commitments are the same in all three seeds.** At the shipped frame all three clients take the soft map
   (agreement `0.700657`/`0.606522`/`0.710205` in seed `0`, `0.6770`/`0.5785`/`0.6813` in seed `1`,
   `0.6886`/`0.6070`/`0.6963` in seed `2`); at the granted placement `fourtris` and `blueprint` keep the soft map
