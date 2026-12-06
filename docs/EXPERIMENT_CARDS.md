@@ -11517,6 +11517,11 @@ class -> `0.536`-class, board median `0.5378`-class -> `0.8353`-class), and part
 the granted placement, where the same map reads `0.0` in all three seeds. The numbers in this card are not
 corrected - they reproduce at `1e-6` in EXP-144's gate - only their explanation is.
 
+**Corrected once more by EXP-145, 2026-12-06.** The "part is `fourwide`'s pixel data" reading in the
+paragraph above is measured to be a cross-client transfer failure instead: the same `64` features separate
+that client at `1.124` SD and a map fitted on its own rows reads `0.955133`, while the cross-client map's
+logit is anti-ranked (`0.186050`/`0.175564`/`0.173580`) there. The figures in this card are unchanged and reproduce at `1e-6`.
+
 ## EXP-143 - does the truth refit's gain survive three paired fit draws, at both frames?
 
 Status: **pre-registered before its gated run**, 2026-12-06. Instrument `scripts/exp143_seed_block.py`; the
@@ -11629,6 +11634,18 @@ the block is paired on the same `120` boards.
 - **Next:** the two facts this block leaves are the frame split and `fourwide`. The informative question is
   whether a single deployable read-out can hold the shipped-frame gain *and* not lose the exact frame -
   which needs a card that names the frame it ships at and a mechanism for the loss, not another draw.
+**Amended by EXP-145, 2026-12-06 - the "unrecoverable `fourwide` data part" above is wrong, by
+measurement.** That sentence read the client's `0.0` as the pixel data refusing to be read. EXP-145 shows the
+information is there and the fit is what fails: the published head's logit AUROC for `fourwide` at the granted
+placement is `0.5797` (bar `0.520`, per-board median `0.598`, reproducing EXP-136), the class-conditional
+separation of the `64` dimensions is `1.124` SD against `1.629`/`1.710` for `fourtris`/`blueprint`, and a
+linear map fitted on `fourwide`'s **own** exact-placement rows reads `0.955133` pooled and `0.964071` at the
+board median - the same instrument reading `0.9402`/`0.9711` for the two clients this card already reads at
+`0.90`/`0.87`. This card's own mixed map is what fails, and it fails by orientation: its logit AUROC for
+`fourwide` at that placement is `0.186050`/`0.175564`/`0.173580`, anti-ranked, against `0.9956`-`0.9963`. The split is therefore
+calibration plus a cross-client **transfer** failure, not calibration plus unusable data, and every number in
+this card still reproduces at `1e-6` in EXP-145's gate. Report `docs/exp145-fourwide-limit.json`.
+
 ## EXP-144 - is the frame split a calibration mechanism, and can one shippable read hold both frames?
 
 Status: **pre-registered before its run**, 2026-12-06. Instrument `scripts/exp144_frame_calibration.py`; the
@@ -11855,3 +11872,53 @@ interpretation rule are written into it and committed with this card.
 - Cost: about `3,960` read passes and `720` small fits; declared `2048` MiB, `3200` s, `4600` work items
   under `runs/exp145-fourwide-limit-r1-job.json`.
 - Disk: one report under `2` MiB.
+
+
+### EXP-145 - result
+
+Result (2026-12-06): **run, (2) met, (1) and (3) refused in all three draws - `fourwide`'s exact-frame zero
+is a FIT limit, and a specific one.** `runs/exp145-fourwide-limit-r1-job.json` (`passed`, exit `0`, `1079.892`
+s, clean at `df07332`); report `docs/exp145-fourwide-limit.json`. Every gate held in every seed: the untouched
+path reproduced `0.455638`/`0.522488` and the projection `0.504390`/`0.556205` at `1e-12`, `truth` and
+`structural` reproduced EXP-143's per-seed figures at `1e-6`, and `mixed` reproduced EXP-144's at `1e-6`
+(including `fourwide` at `0.0` and `fourtris`/`blueprint` at `0.896741`/`0.873993`-class). No void run.
+
+- **(1) Not a feature limit: refused in all three draws.** `fourwide`'s exact-frame head logit AUROC is
+  `0.5797` against a `0.520` bar (chance plus the `0.020` floor) - above chance, and the same `0.5797` in
+  every draw because the published head and the `120` boards do not move with the seed. The per-board median
+  AUROC is `0.598`, reproducing EXP-136's recorded figure exactly. The class-conditional separation of the
+  `64` dimensions at that placement is `1.124` SD for `fourwide` against `1.629` for `fourtris` and `1.710`
+  for `blueprint` - the lowest of the three, but the same order, not a collapse. At the shipped placement the
+  same quantities are `0.6872` AUROC and `0.716` SD for `fourwide` (`0.8408`/`1.191` and `0.8632`/`1.282` for
+  the others). The features carry fourwide's occupancy at both placements.
+- **(2) A fit limit: met in all three draws.** A linear map fitted on `fourwide`'s **own** rows at the
+  granted placement, deciding each board it was not fitted on, reads `0.955133` pooled and `0.964071` at the
+  board median against a `0.081072` bar - the same instrument reading `0.9402`/`0.9783` for `fourtris` and
+  `0.9711`/`0.9804` for `blueprint`, i.e. `fourwide`'s own-row ceiling is *as high as* the two clients the
+  cross-client map already reads at `0.90`/`0.87`. This map uses held-out labels and is a bound, not a
+  read-out; what it bounds is decisive all the same.
+- **The mechanism of the zero, measured.** The mixed map's own logit is **anti-ranked** for `fourwide` at
+  that placement - AUROC `0.186050`/`0.175564`/`0.173580`, worse than chance, against `0.9956` for `fourtris` and `0.9959` for
+  `blueprint` - while its class-conditional separation there is `1.061` SD, in line with `1.286`/`1.360`. It
+  sees the classes and orients the boundary the wrong way for that client at that placement; every cell
+  lands under `logit > 0` and the client reads `0.0`. So the zero is a *transfer* failure of the
+  cross-client fit, not missing information.
+- **(3) No deployable fit-side repair: refused in all three draws.** The margin-restricted both-placements
+  fit does recover a real share of the lost mass - `fourwide` exact pooled `0.183234`/`0.276779`/`0.212177`
+  and board median `0.183108`/`0.265409`/`0.208164`, both far above the `0.020` floor - but it pays
+  `0.120830`/`0.067434`/`0.099194` of shipped-frame pooled F1 for it (`0.419200`/`0.466965`/`0.433013`
+  against the `0.475638` bar), so the trade is refused on the bar the card wrote. The shipped-rows
+  counterpart `focused_single` reads `0.566393`/`0.529836`/`0.505067` at the exact frame - above the head's
+  `0.522488` in one draw and above EXP-143's truth arm in all three - for `0.433370`/`0.508012`/`0.450157`
+  at the shipped frame: an informative trade, not a claim-bearing arm.
+- **Attribution, by the rule fixed before the run:** claim (1) refused and claim (2) met, so `fourwide`'s
+  exact-frame zero is a **fit limit** - a cross-client transfer failure inside the fit, bounded above by
+  `0.955133` on the same features.
+- **Banked:** the attribution (feature limit excluded by measurement, fit limit established against a
+  `0.955` own-row bound); the orientation measurement (`0.186050`/`0.175564`/`0.173580` anti-ranked against `0.9956`-`0.9963`), which
+  names *why* the zero happens rather than only that it happens; the reproduction of EXP-136's `0.598` on a
+  different instrument. **Not banked:** any deployable repair - the margin mask recovers `0.18`-`0.28` of
+  fourwide's exact-frame F1 at `0.07`-`0.12` of shipped-frame cost, and the shipped head, the projection and
+  the exact frame all stand where EXP-144 left them.
+- **Next:** the orientation, not the signal. The zero comes from a boundary pointing the wrong way for one
+  client at one placement, and the labels that would flip it are exactly the ones a deployment lacks.

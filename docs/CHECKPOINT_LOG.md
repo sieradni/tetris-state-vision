@@ -9287,3 +9287,30 @@ EXP-144 ran four arms on EXP-143's instrument for three paired fit draws at both
   `fourwide` - features, not refit, and the measurement that says whether this line is closed by the data.
 - **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
   test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+
+**Checkpoint 2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit, and the fit's direction is inverted.**
+
+EXP-145 measured the signal the frozen trunk's `64` dimensions carry for `fourwide` at the granted
+placement, and what a linear map can reach on that client's own rows. Receipt
+`runs/exp145-fourwide-limit-r1-job.json` (`passed`, exit `0`, `1079.892` s, clean at `df07332`); report
+`docs/exp145-fourwide-limit.json`. Every gate held in every seed, including EXP-144's mixed figures at `1e-6`.
+
+- **Signal present, not collapsed.** Head logit AUROC `0.5797` at the exact placement against a `0.520` bar
+  (per-board median `0.598`, reproducing EXP-136 exactly); class-conditional separation `1.124` SD against
+  `1.629`/`1.710` for `fourtris`/`blueprint`. Claim (1), the feature-limit hypothesis, refused in all three.
+- **Own-row bound `0.955133`.** A leave-one-board-out linear map on `fourwide`'s own exact-placement rows
+  reads `0.955133` pooled and `0.964071` at the board median (bar `0.081072`), versus `0.9402`/`0.9711` for
+  the two clients the cross-client map already reads at `0.90`/`0.87`. Claim (2) met in all three draws.
+- **The zero is an inverted direction.** The mixed map's logit AUROC for `fourwide` at that placement is
+  `0.186050`/`0.175564`/`0.173580` - anti-ranked - against `0.9956`-`0.9963` for the others, with separation `1.061` SD. It finds the
+  classes and points the boundary the wrong way for that client there, so every cell lands under `logit > 0`.
+- **No deployable repair.** The margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of fourwide's
+  exact-frame F1 but costs `0.120830`/`0.067434`/`0.099194` of shipped-frame pooled F1; claim (3) refused.
+- **Attribution:** a **fit limit** - a cross-client transfer failure, not a data limit. EXP-144's
+  "unrecoverable `fourwide` data part" is corrected by measurement.
+- **Next now:** whether the orientation can be recovered **without** the client's labels - unsupervised
+  adaptation on a client's own unlabelled boards, measured against the `0.955133` bound and without the
+  shipped-frame cost the margin mask paid.
+- **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
+  test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

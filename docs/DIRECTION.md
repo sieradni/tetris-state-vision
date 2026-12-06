@@ -162,6 +162,18 @@ under the `0.020` floor, `0.035643` pooled below the projection, and the truth-t
 together, which corrects the one-budget reading in the paragraph above. The projection stays a teacher,
 and `0.862637` remains a better read.
 
+**2026-12-06, EXP-145: `fourwide`'s exact-frame zero is a fit limit with an inverted direction, not a data
+limit.** The trunk's `64` dimensions carry that client's occupancy at the granted placement - head logit
+AUROC `0.5797` against a `0.520` bar (per-board median `0.598`, reproducing EXP-136), class-conditional
+separation `1.124` SD against `1.629`/`1.710` for `fourtris`/`blueprint` - and a linear map fitted on the
+client's own exact-placement rows reads `0.955133` pooled and `0.964071` at the board median, against
+`0.9402`/`0.9711` for the two clients the cross-client map already reads at `0.90`/`0.87`. The mixed map
+itself is anti-ranked there (`0.186050`/`0.175564`/`0.173580` against `0.9956`-`0.9963`), so the zero is a cross-client transfer
+failure of orientation, not missing information. The margin-restricted repair recovers
+`0.183234`/`0.276779`/`0.212177` of the client's exact-frame F1 at `0.120830`/`0.067434`/`0.099194` of
+shipped-frame cost and is refused. EXP-144's "unrecoverable data" reading is corrected in place; the frame
+split is calibration plus this transfer failure, and nothing undeployable is credited.
+
 **2026-12-06, EXP-144: the frame split decomposes, the install convention is excluded, and no shippable read
 holds both frames.** A fit with no standardisation anywhere and the penalty on the raw coefficients reads
 exactly EXP-143's numbers (`0.540030`/`0.534399`/`0.532207` shipped, `0.470291`/`0.455724`/`0.455776` exact),
@@ -171,8 +183,9 @@ from `0.470`-class to `0.536250`/`0.546696`/`0.538257` (`+0.066`..`+0.091`) and 
 `0.5378`/`0.5333`/`0.5346` to `0.8353`/`0.8473`/`0.8235`, with `fourtris`/`blueprint` at `0.90`/`0.87` -
 while `fourwide` reads `0.0` at that frame in all three seeds and the shipped-frame cost is
 `0.023912`/`0.022942`/`0.015902`. The exact-frame loss is therefore part recoverable calibration and part
-unrecoverable `fourwide` data, no single linear read-out holds both frames, and the exact frame stays a
-diagnostic. No frame ordering is claimed, nothing undeployable is credited, `0.862637` untouched.
+a `fourwide` failure that this pass read as unrecoverable data and EXP-145 measured as a cross-client
+transfer failure (`0.955133` own-row bound, `0.186050`/`0.175564`/`0.173580` anti-ranked cross-client AUROC), no single linear
+read-out holds both frames, and the exact frame stays a diagnostic. No frame ordering is claimed, nothing undeployable is credited, `0.862637` untouched.
 
 **2026-12-06, EXP-143: the truth refit's shipped-frame gain holds across three draws and its exact-frame
 loss is real.** With the worst seed deciding, the cell-only truth refit clears the shipped head on all three

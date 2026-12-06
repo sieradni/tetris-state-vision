@@ -94,7 +94,14 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
-**2026-12-06 (EXP-141):****2026-12-06 (EXP-144):** the frame split is measured, not mysterious. The standardisation/V-365 install
+**2026-12-06 (EXP-141):****2026-12-06 (EXP-145):** `fourwide`'s exact-frame zero is now a measured fit limit, not a data limit. The
+head's AUROC for that client at the granted placement is `0.5797` (bar `0.520`) with `1.124` SD separation,
+and a map on the client's own rows reaches `0.955133` pooled / `0.964071` board median against `0.9402`/
+`0.9711` for the two clients already read at `0.90`/`0.87`; the cross-client map's own AUROC there is
+`0.186050`/`0.175564`/`0.173580`, i.e. inverted. The margin-restricted repair buys `0.18`-`0.28` of that client's exact-frame F1 at
+`0.07`-`0.12` of shipped-frame F1 and is refused. Nothing undeployable is credited and no bar moved.
+
+**2026-12-06 (EXP-144):** the frame split is measured, not mysterious. The standardisation/V-365 install
 candidate is excluded (raw-coefficient fit identical to `truth` at both frames); mixing the fit across both
 pixel placements recovers the pooled exact frame by `+0.065959`/`+0.090930`/`+0.082481` and the board median
 by `+0.297456`/`+0.313986`/`+0.288892`, while taking `fourwide` to `0.0` there and costing

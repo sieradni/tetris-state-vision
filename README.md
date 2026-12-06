@@ -516,5 +516,15 @@ board median `0.8353`/`0.8473`/`0.8235`) and reads `fourwide` at `0.0` there in 
 stays a diagnostic ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-144; report
 `docs/exp144-frame-calibration.json`).
 
+**2026-12-06, EXP-145: `fourwide`'s exact-frame zero is a fit limit, and its direction is inverted.** The
+frozen trunk's `64` dimensions carry the signal: head logit AUROC `0.5797` at the granted placement against a
+`0.520` bar (per-board `0.598`, reproducing EXP-136) and `1.124` SD class separation, and a linear map fitted
+on the client's own exact-placement rows reads `0.955133` pooled / `0.964071` board median against `0.9402`/
+`0.9711` for the two clients the cross-client map reads at `0.90`/`0.87`. That map's logit is *anti-ranked*
+for `fourwide` there (`0.186050`/`0.175564`/`0.173580`), so the zero is a cross-client transfer failure - and no deployable repair
+exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of the client's exact-frame F1 for
+`0.120830`/`0.067434`/`0.099194` of shipped-frame F1
+([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
+
 
 `docs/exp141-column-context.json`; defectsX `V-365`, `V-366` in [docs/BUG_LOG.md](docs/BUG_LOG.md)).
