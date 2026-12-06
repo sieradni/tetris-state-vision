@@ -10822,8 +10822,8 @@ card, so the run applies it mechanically and no bar can move after a result is s
   (`own` shipped frame, `corrected`, `truth`).
 - Admission: all `360` per-board F1 values (three arms x `120` boards) must reproduce
   `docs/exp135-head-at-frame.json` at `1e-9`, or the run is refused.
-- Kill: three numeric bars, all on the **`own`** frame, because that is the frame a refusal rule would
-  ship on. The signal **clears** only if (i) its pooled AUROC for the read's per-cell error is at
+- Kill: three numeric bars (`0.520`, `0.520`, `0.020`), all on the **`own`** frame, because that is
+the frame a refusal rule would ship on. The signal **clears** only if (i) its pooled AUROC for the read's per-cell error is at
   least `0.520` (this programme's `0.020` AUC claim floor over chance), (ii) its median per-board
   AUROC is at least `0.520` (the board population is bimodal, so the median is reported beside the
   pooled figure), and (iii) it beats the shipped margin `-|logit|` by at least `0.020` in pooled AUROC
@@ -10846,6 +10846,11 @@ Status: **read; the signal is refused on two of the card's three bars.** Receipt
 `docs/exp137-refusal-head.json`. Admission held: all `360` per-board F1 values (three arms x `120`
 boards) reproduce EXP-135 at `0.0`. The bar was written into the instrument's `BAR` and committed
 before the run (`ed2b48a`), so it was applied mechanically and could not move.
+
+**One mechanical repair.** `runs/suite-checkpoint-r16-job.json` failed on this card's `- Kill:` line,
+which said "three numeric bars" without carrying the digits on that line; the committed instrument
+already held `0.520`/`0.520`/`0.020` and the run applied them. The line now states the same three
+numbers explicitly and **no bar moved**. The failed suite is retained.
 
 **The bar, as registered and as measured** (all on the shipped `own` frame):
 

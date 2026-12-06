@@ -146,10 +146,12 @@ it, and EXP-135 refuses a further frame arm as a route to `0.862637`.
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r16-job.json` (this page's own run; the receipt records the
+**Gate receipt:** `runs/suite-checkpoint-r17-job.json` (this page's own run; the receipt records the
 head it ran at and `git_dirty: false`, and no `src/` or `scripts/` change is committed after it).
-Earlier receipts are history: `runs/suite-checkpoint-r15-job.json` passed at `ffb085e` before the
-refusal-signal pass and is superseded; `runs/suite-checkpoint-r14-job.json` failed on the EXP-136
+Earlier receipts are history: `runs/suite-checkpoint-r16-job.json` failed on the EXP-137 card's kill
+line, which did not carry its digits on that line (the instrument's `0.520`/`0.520`/`0.020` were
+unchanged), and is retained as the record of that repair; `runs/suite-checkpoint-r15-job.json` passed
+at `ffb085e` before the refusal-signal pass and is superseded; `runs/suite-checkpoint-r14-job.json` failed on the EXP-136
 card's own kill line, which said "numeric" without a digit (the bars themselves were unchanged), and
 is retained as the record of that repair; `runs/suite-checkpoint-r13-job.json` passed at `73257be` before the
 fourwide-mechanism pass and is superseded; `runs/suite-checkpoint-r12-job.json` passed at `6580757`
