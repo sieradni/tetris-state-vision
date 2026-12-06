@@ -12200,3 +12200,89 @@ EXP-143/144/145's arms at `1e-6` and EXP-146's hard rule at `1e-6` (`0.495264`/`
   holds **both** maps and chooses between them without labels - a per-client selection between the
   source-preserving map and the cluster discriminant, decided from the unlabelled geometry's own agreement
   statistic, scored against `0.955133` and the same `0.020` cost bar.
+## EXP-148 - does a label-free per-client choice between the two measured rules hold both ends?
+
+Status: **pre-registered before its run**, 2026-12-06. Instrument `scripts/exp148_rule_choice.py`; the
+shipping frame, the hypothesis pair, the selector and its fixed threshold, the arms, the three claims, the
+aggregation rule, every bar and the interpretation rule are written into it and committed with this card.
+
+- Question: EXP-146's unanchored cluster discriminant reorients `fourwide` (`0.0` -> `0.493983`-class pooled,
+  `0.519566` board median, AUROC `0.850461`-class) and flattens `fourtris`/`blueprint` to
+  `0.474099`/`0.532755` at the shipped frame. EXP-147's source-anchored map keeps those clients at
+  `0.638287`/`0.656930` with a shipped loss of `0.013372`-class and reads `fourwide` at `0.002099`-class with
+  its AUROC still inverted. Both rules are now measured and each is strong exactly where the other fails. Does
+  a **label-free per-client choice** between them hold both ends at once?
+- **Shipping frame: the shipped frame** - the checkpoint's own placement, `lattice=None` - because it is the
+  only frame a deployment has and the cost question is a deployment question. The granted placement is where
+  `fourwide`'s mass and the `0.955133`/`0.964071` bound live, and is scored as the diagnostic.
+- **Hypothesis pair, predictions fixed before the run:**
+  **H1, the choice holds both ends.** The two rules disagree about a client exactly when the source map is
+  the wrong one for that client, and the disagreement is visible without labels as the sign of the cosine
+  between the source direction and the client's own unlabelled cluster direction. *Prediction:* the choice
+  arm keeps `fourtris`/`blueprint` at EXP-147's level (no lower than EXP-147's per-seed medians less the
+  floor), reorients `fourwide` to the `0.081072` recovery floor at the granted placement with AUROC above
+  `0.520`, and stays inside the `0.020` trade against the truth refit.
+  **H2, it does not.** Either it drops the specialised clients back toward the hard rule's
+  `0.474099`/`0.532755` flattening, or it leaves `fourwide` at EXP-147's `0.002099`-class inversion, or it
+  spends more than `0.020` against the truth refit. *Prediction:* at least one claim short in at least one
+  seed.
+- **The selector (fixed; a real deployable one).** From the `540` labelled fit boards only, take the source
+  direction `w_source` (`mixed`, the fit-only head). On one client's own unlabelled boards at one placement,
+  take EXP-146's deterministic two-means discriminant `w_cluster` (initialised at the source class means, 25
+  Lloyd steps, oriented by the source means). The agreement statistic is
+  `cos = w_source . w_cluster / (||w_source|| ||w_cluster||)`, computed from unlabelled features only. Commit
+  the client: `cos > 0` -> EXP-147's soft source-anchored map, `cos <= 0` -> EXP-146's unanchored cluster map.
+  The threshold is exactly zero, fixed before the run; there is no per-board term and no per-client tuning.
+  No target label, no held-out label, nothing from the projection, nothing from the exact constraint; the
+  read-out after the choice is one linear map and plain `logit > 0`.
+- Arms - checkpoint's own `Linear(64, 1)` occupancy head, cell view only from the same frozen forward pass on
+  a board's own pixels, standardised fit un-standardised on install (V-365), plain `logit > 0`, no threshold,
+  no per-board adjustment, no column offset, `540` fit boards: **(A) `soft`** (EXP-147's rule), **(B)
+  `adapted`** (EXP-146's rule), **(C) `choice`** (the selector), **(D)** the unadapted `0.0` baseline (the
+  `mixed` arm's recorded `fourwide` figure, carried as a gate), **(E) `truth`** (the truth refit), beside
+  `focused`, `focused_single` and `structural` as gate arms.
+- Population: fit on the three training clients, `180` boards each at the EXP-143 offsets
+  (`600000 + 20000*s + client_index*1000 + index`, `s` in `{0, 1, 2}`); the adaptation and the selector see the
+  `120` held-out boards' **unlabelled features** of the three held-out real-match clients
+  (`700000 + client_index*1000 + index`), identical in every seed, and are scored on those same boards.
+- Aggregation: a claim is met only if **all three seeds** clear **every** component it names; the worst seed
+  decides, and no statistic is averaged across seeds, frames or clients.
+- Admission: the untouched path must reproduce the shipped `0.455638`/`0.522488` and the projection
+  `0.504390`/`0.556205` at `1e-12` on the same `120` boards; `truth` and `structural` must reproduce EXP-143's
+  per-seed figures at `1e-6`; `mixed` must reproduce EXP-144's (including `fourwide` at `0.0` and
+  `fourtris`/`blueprint` at `0.896741`/`0.873993`-class); `focused`/`focused_single` must reproduce EXP-145's
+  at `1e-6`; the hard arm must reproduce EXP-146's `0.495264`/`0.495297`/`0.495363`, `fourwide`
+  granted-placement pooled `0.493983`/`0.494081`/`0.493983`, board median `0.519566` and AUROC
+  `0.850461`/`0.850061`/`0.851143`; and the soft arm must reproduce EXP-147's shipped pooled
+  `0.526658`/`0.523095`/`0.531066`, `fourtris` `0.638287`/`0.625103`/`0.653164`, `blueprint`
+  `0.656930`/`0.650580`/`0.647412`, `fourwide` pooled `0.002099`/`0.001105`/`0.001088` and median `0.0`, all at
+  `1e-6`. A miss is a **void run**, not a finding.
+- Kill: three claims, each a committed prior figure plus the `0.020` floor, none from this run.
+  **(1) Holds the specialised clients at EXP-147's level.** Met only if, in all three seeds, the choice arm's
+  shipped-frame pooled figure is `>= 0.520030`/`0.514399`/`0.512207` (the truth refit less the floor) **and**
+  its shipped-frame `fourtris` median is `>= 0.618287`/`0.605103`/`0.633164` and its `blueprint` median
+  `>= 0.636930`/`0.630580`/`0.627412` (EXP-147's per-seed medians less the floor).
+  **(2) Reorients `fourwide`.** Met only if, in all three seeds, the choice arm's `fourwide`
+  granted-placement pooled read is `>= 0.081072` **and** its board median there is `>= 0.081072` **and** its
+  logit AUROC there is `>= 0.520` - against the unadapted `0.0` and the `0.955133` pooled / `0.964071` median
+  own-row bound.
+  **(3) Deployment cost.** Met only if, in all three seeds, the choice arm clears the three shipped-head bars
+  (pooled `0.475638`, board median `0.418020`, every client's median plus the floor:
+  `0.460476`/`0.369613`/`0.523012`) and its shipped-frame pooled loss against `truth` is `<= 0.020`.
+  **Interpretation rule, fixed now:** (1), (2) and (3) met -> the label-free choice **holds both ends**;
+  (2) only -> it **reorients but flattens**; (1) only -> it **holds but stays inverted**; none -> the
+  **choice fails both**, and the two ends are not separable by this statistic.
+- Reporting: per seed and pooled, the board median, every client's median and both frames for all eight arms;
+  the AUROC and separation per client and frame for the head, the mixed map, the hard map, the soft map and the
+  chosen map; **each client's cosine and the arm the selector committed it to, per frame and per seed**; and
+  the paired seed-to-seed spread of every arm's pooled figures, set against EXP-146's `0.000099`/`0.000034` and
+  EXP-147's `0.007971`/`0.012325`.
+- Refused by construction: no threshold beyond the fixed zero, no per-board term, no target-client or held-out
+  label, no oracle choice, nothing derived from the projection or the exact constraint; the own-row bound is
+  cited as a bound and never as a read-out; `0.862637` is not a route; `0.504390` stays unbanked; no frame
+  ordering.
+- Cheapest instrument: the EXP-147 hook, unchanged, plus one cosine per client per frame: `3,960` read
+  passes, no extra corpus and no oracle fit.
+- Cost: about `3,960` read passes; declared `2048` MiB, `3200` s, `4600` work items under
+  `runs/exp148-rule-choice-r1-job.json`.
+- Disk: one report under `2` MiB.
