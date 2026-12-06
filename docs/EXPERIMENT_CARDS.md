@@ -10802,3 +10802,40 @@ monotone in frame error on this population.
 instrument and enters no inference path; the label-chosen bounds and AUROCs are instruments, never a
 shipped rule, and the shipped read keeps its `0.0` crossing. EXP-131B's correction is still applied
 unfitted to three clients outside its fit population.
+
+## EXP-137 - is the interior-structure signal a refusal head?
+
+Status: **pre-registered before its gated run**, 2026-12-05. Instrument
+`scripts/exp137_refusal_head.py`; the bar is written into the script's `BAR` and committed with this
+card, so the run applies it mechanically and no bar can move after a result is seen.
+
+- Question: EXP-136 measured a per-cell pixel spread under the read's cells. Is that statistic a
+  usable uncertainty head for the occupancy read - does it rank the read's own errors well enough to
+  become the refusal signal the record lacks - or does it fail as well?
+- Mechanism: none is added. The spread is a deterministic statistic, so this card measures whether
+  the *information* exists. A shipped refusal rule must consume it as a feature of a learned head,
+  never as a threshold on the statistic (AGENTS rule 3), and the card says so in its verdict.
+- Information: pixels at the frame. No truth enters the signal; truth enters only to score it, as an
+  instrument readout.
+- Generalization: the three held-out clients only, nothing fitted here.
+- Population: EXP-135's `120` boards, identical seeds, one frozen checkpoint, three arms
+  (`own` shipped frame, `corrected`, `truth`).
+- Admission: all `360` per-board F1 values (three arms x `120` boards) must reproduce
+  `docs/exp135-head-at-frame.json` at `1e-9`, or the run is refused.
+- Kill: three numeric bars, all on the **`own`** frame, because that is the frame a refusal rule would
+  ship on. The signal **clears** only if (i) its pooled AUROC for the read's per-cell error is at
+  least `0.520` (this programme's `0.020` AUC claim floor over chance), (ii) its median per-board
+  AUROC is at least `0.520` (the board population is bimodal, so the median is reported beside the
+  pooled figure), and (iii) it beats the shipped margin `-|logit|` by at least `0.020` in pooled AUROC
+  at the same frame - a refusal head must carry a signal the incumbent does not already have.
+  Any bar missed is a **refusal**, recorded with per-board evidence; no bar is repaired after the run.
+- Declared diagnostic, not a bar: a no-fit rank average of the two signals, so the card can say
+  whether the structure signal adds anything to the margin at all.
+- Recorded-contradiction clause: the record states the margin "anti-ranks the read's own errors
+  (`0.142212`)". If this run measures a different orientation of that quantity, the card states the
+  discrepancy with both numbers and does not restate the old verdict as if it were unchecked.
+- Cheapest instrument: `scripts/exp137_refusal_head.py`, three reads per board plus the `5x5`
+  interior sample.
+- Cost: `360` read passes (about `200` s); declared `2048` MiB, `1800` s, `360` work items under
+  `runs/exp137-refusal-head-r1-job.json`.
+- Disk: one report under `2` MiB.
