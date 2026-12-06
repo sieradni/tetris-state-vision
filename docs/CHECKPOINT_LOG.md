@@ -9047,3 +9047,38 @@ all `360` per-board values.
 - **Gate.** The complete suite re-issued at the committed head that carries the instrument, the card,
   the report and this checkpoint; the receipt is cited in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+**Checkpoint 2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, because the constraint carries the gain and the refusal does not.**
+
+EXP-138 asked the rule question EXP-137 left open, against five bars committed with the instrument
+before the run. Receipts `runs/exp138-refusal-rule-r1-job.json` (`failed`, `181.103` s, clean at
+`86bad21`: V-364, a numpy bool at the report write) and `runs/exp138-refusal-rule-r2-job.json`
+(`passed`, exit `0`, `264.062` s, clean at `ee0506c`); report `docs/exp138-refusal-rule.json`.
+Admission held at `0.0` on all `360` per-board values and the untouched path reproduced `0.455638`
+exactly.
+
+- **Verdict `refused`, three of five bars.** Pooled gain `+0.020101` (bar `0.020`, clears by
+  `0.000101`), median board gain `+0.010173` (**fails**), `fourtris` median board gain `0.000000`
+  with a mean of `-0.006577` (`17` of `40` boards, passes the `0.0` floor exactly), largest client
+  share `0.381497` (`fourwide`, holds), truth-frame gain `+0.006872` (**fails**), and `-0.028650`
+  against the `monotone_all` control (**fails** the `0.020` slack).
+- **The refused cells do carry information** - `1,308` -> `1,536` correct of `2,400`, `54.5%` ->
+  `64.0%`, `+10.9`/`+5.0`/`+12.6` points by client, `924` cells flipped - so the signal EXP-137
+  refused is not the obstruction; what fails is the board-level size and its attribution.
+- **The constraint, not the refusal, carries the gain.** The same column-surface fit on every cell
+  reads `0.504390` (`+0.048752` pooled, median `+0.041298`, `86` of `120` boards) and holds at the
+  exact frame (`0.556205`, `+0.033717`); the literal "unknown is occupied" reading gains `+0.029643`.
+  Nothing that requires a refusal beats something that does not.
+- **Not frame-stable, and the incumbent changes sign with the frame.** The third state gains
+  `+0.006872` at the exact frame, where `drop` gains (`0.522488` -> `0.560542`) and is the best
+  simple policy - independently reproducing EXP-134's recorded exact-frame abstention.
+- **The prior is measured.** `71` of `120` boards carry a hole (`5.475%` of cells, `49` boards
+  monotone), which is why a deterministic projection is a teacher and never a shipped path.
+- **Not changed.** Nothing trained, no threshold or gate moved, the `166` captures remain **no** for
+  occupancy, and no frame ordering is claimed: EXP-136 still refuses it.
+- **Next now:** the structural **decoder** - whether a learned read-out constrained to the boards'
+  surface family can reach the deterministic projection's `0.504390`, or whether the gain dies when
+  the structure has to be learned. The ceiling `0.862637` is untouched: the projection is `0.358247`
+  short of it.
+- **Gate.** The complete suite re-issued at the committed head that carries the instrument, the card,
+  the report, the guard test and this checkpoint; the receipt is cited in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

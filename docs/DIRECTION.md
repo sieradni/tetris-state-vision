@@ -119,6 +119,20 @@ frame, pooled `0.8167`. Condition 3's "unknown is not empty" therefore lacks a *
 the ranking exists in the read, and the only measured policy around it costs F1 at the shipped frame
 (`0.4556` -> `0.4470` when the least-certain decile is dropped).
 
+**2026-12-06, EXP-138: carrying the unknown is refused, and the constraint carries the gain.** The
+refusal *rule* EXP-137 left open ran against five bars committed with the instrument. Deciding the
+refused decile from each column's surface and scoring the whole board gains `+0.020101` pooled F1 (bar
+`0.020`, cleared by `0.000101`) but `+0.010173` at the board median, `+0.006872` at the exact frame
+(bar `0.020`), and it trails the same constraint applied to every cell by `0.028650` (slack `0.020`),
+so it is refused on three of five; `fourtris` does not move at the median (`0.000000`, `17` of `40`
+boards improved). The refused cells do carry information - `1,308` -> `1,536` of `2,400` correct,
+`54.5%` -> `64.0%` - but it is the board's surface, not the refusal: the monotone column fit on every
+cell reads `0.504390` (`+0.048752` pooled, median `+0.041298`, `86` of `120` boards) at the shipped
+frame and `0.556205` at the exact one, and the literal "unknown is occupied" reading gains `+0.029643`.
+Because the prior is false on `71` of `120` boards (`5.475%` of cells), the projection is a teacher
+and not a shipped path (rule 3), and the next object is a learned read-out constrained to that surface
+family. No frame ordering is claimed: EXP-136 still refuses it.
+
 Near-perfection **is** possible for image-supported state on readable captures, because condition
 2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does
 not determine. The goal is therefore restated, without weakening it: *95% exact on the readable

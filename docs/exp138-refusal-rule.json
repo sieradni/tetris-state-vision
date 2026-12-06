@@ -1,0 +1,4668 @@
+{
+ "experiment": "EXP-138",
+ "git": {
+  "head": "ee0506c663b8cb5dbd3ca233fd183e63a50e2538",
+  "dirty": false
+ },
+ "question": "does carrying a refused cell as an unknown, decided by the board's column-surface constraint, beat deleting it by at least 0.020 pooled F1?",
+ "bar": {
+  "frame": "own",
+  "baseline_pooled_f1": 0.4556379977009091,
+  "incumbent_drop_pooled_f1": 0.447011,
+  "gain_min": 0.02,
+  "board_median_gain_min": 0.02,
+  "client_median_gain_min": 0.0,
+  "client_share_max": 0.5,
+  "truth_frame_gain_min": 0.02,
+  "attribution_slack": 0.02,
+  "note": "the shipped frame carries the gain bar; `0.020` is this programme's F1 claim floor. The board median and the per-client median stop one client carrying a pooled pass (EXP-137's failure), the truth-frame bar stops the gain being an artefact of which frame's boundary a cell straddles, and the attribution slack stops a constraint that never needs a refusal from being credited to the refusal"
+ },
+ "checks": {
+  "pooled_gain": 0.020101398152159,
+  "board_median_gain": 0.010173472251952143,
+  "boards_improved": 68,
+  "client_median_gain_min": 0.0,
+  "client_share_max": 0.38149703297973775,
+  "truth_frame_gain": 0.006871850352207498,
+  "attribution_gap": -0.028650236253955352,
+  "spread_comparison": -0.009541107757374434
+ },
+ "gates": {
+  "baseline_reproduced_exactly": true,
+  "incumbent_drop_reproduced": true,
+  "baseline_pooled": 0.4556379977009091,
+  "drop_pooled": 0.4470114170584285
+ },
+ "verdict": "refused",
+ "admission": {
+  "boards": 120,
+  "arms": 3,
+  "held_out_only": true,
+  "reproduced_exp135_baseline": true,
+  "max_absolute_difference": 0.0,
+  "compared": 360
+ },
+ "totals": {
+  "own": {
+   "base": 0.4556379977009091,
+   "third": 0.4757393958530681,
+   "drop": 0.4470114170584285,
+   "occupied": 0.48528050361044256,
+   "monotone_all": 0.5043896321070235
+  },
+  "truth": {
+   "base": 0.5224876680530032,
+   "third": 0.5293595184052107,
+   "drop": 0.5605423094904161,
+   "occupied": 0.49450259477526604,
+   "monotone_all": 0.5562048133108844
+  }
+ },
+ "clients": {
+  "realmatch_fourtris": {
+   "boards": 40,
+   "board_gain_median": 0.0,
+   "board_gain_mean": -0.00657715792658731,
+   "boards_improved": 17,
+   "base_median": 0.44047619047619047,
+   "third_median": 0.4362162162162162,
+   "refused_hit_rate_base": 0.5912499999999999,
+   "refused_hit_rate_third": 0.7,
+   "spread_on_error_median": 24.591670105496036,
+   "pooled_gain": 0.01711349133678297
+  },
+  "realmatch_fourwide": {
+   "boards": 40,
+   "board_gain_median": 0.03351329323655189,
+   "board_gain_mean": 0.028757071482749176,
+   "boards_improved": 29,
+   "base_median": 0.3496131042106321,
+   "third_median": 0.3687388193202147,
+   "refused_hit_rate_base": 0.4674999999999999,
+   "refused_hit_rate_third": 0.5175,
+   "spread_on_error_median": 3.3292504225659365,
+   "pooled_gain": 0.025240493443436984
+  },
+  "realmatch_blueprint": {
+   "boards": 40,
+   "board_gain_median": 0.011031609899534445,
+   "board_gain_mean": 0.00471919229564437,
+   "boards_improved": 22,
+   "base_median": 0.5030120481927711,
+   "third_median": 0.5117602996254682,
+   "refused_hit_rate_base": 0.57625,
+   "refused_hit_rate_third": 0.7025,
+   "spread_on_error_median": 24.38058064428906,
+   "pooled_gain": 0.0238077183562172
+  }
+ },
+ "population": {
+  "boards": 120,
+  "column_monotone_truth": 49,
+  "hole_cells": 1314,
+  "hole_rate": 0.05475
+ },
+ "boards_detail": [
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703000,
+   "occupied": 0,
+   "holes": 0,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.7495228447190998,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 18,
+     "third_hits_on_refused": 20,
+     "third_flips": 2
+    },
+    "corrected": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.714440664761357
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 20,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703001,
+   "occupied": 22,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.23076923076923075,
+     "spread_on_error": 22.166133417896834,
+     "f1_drop": 0.20512820512820512,
+     "f1_third": 0.16666666666666669,
+     "f1_occupied": 0.25396825396825395,
+     "f1_monotone_all": 0.16326530612244897,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 11,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.576271186440678,
+     "spread_on_error": 20.56078901869332
+    },
+    "truth": {
+     "f1_at_zero": 0.6333333333333333,
+     "spread_on_error": 3.1000305842337594,
+     "f1_drop": 0.7391304347826086,
+     "f1_third": 0.7368421052631579,
+     "f1_occupied": 0.6197183098591549,
+     "f1_monotone_all": 0.7000000000000001,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 17,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703002,
+   "occupied": 56,
+   "holes": 8,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.425,
+     "spread_on_error": 6.821024017849734,
+     "f1_drop": 0.3333333333333333,
+     "f1_third": 0.3947368421052632,
+     "f1_occupied": 0.4444444444444445,
+     "f1_monotone_all": 0.4054054054054054,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 14,
+     "third_flips": 4
+    },
+    "corrected": {
+     "f1_at_zero": 0.5294117647058824,
+     "spread_on_error": 18.662758111058263
+    },
+    "truth": {
+     "f1_at_zero": 0.746031746031746,
+     "spread_on_error": 6.960664764391593,
+     "f1_drop": 0.8070175438596492,
+     "f1_third": 0.746031746031746,
+     "f1_occupied": 0.6962962962962963,
+     "f1_monotone_all": 0.7175572519083969,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 10,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703003,
+   "occupied": 75,
+   "holes": 16,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5409836065573771,
+     "spread_on_error": 13.192213174138384,
+     "f1_drop": 0.5714285714285714,
+     "f1_third": 0.6093749999999999,
+     "f1_occupied": 0.6466165413533834,
+     "f1_monotone_all": 0.7234042553191491,
+     "refused_cells": 20,
+     "base_hits_on_refused": 6,
+     "third_hits_on_refused": 12,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.7567567567567568,
+     "spread_on_error": 11.090222426621132
+    },
+    "truth": {
+     "f1_at_zero": 0.8658536585365854,
+     "spread_on_error": 23.2462195697468,
+     "f1_drop": 0.8702290076335878,
+     "f1_third": 0.8606060606060606,
+     "f1_occupied": 0.8606060606060606,
+     "f1_monotone_all": 0.8606060606060606,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 14,
+     "third_flips": 1
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703004,
+   "occupied": 80,
+   "holes": 18,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5074626865671642,
+     "spread_on_error": 25.598264546164515,
+     "f1_drop": 0.5178571428571429,
+     "f1_third": 0.5076923076923077,
+     "f1_occupied": 0.5594405594405595,
+     "f1_monotone_all": 0.5038167938931297,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 10,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.6114649681528662,
+     "spread_on_error": 37.39353011830095
+    },
+    "truth": {
+     "f1_at_zero": 0.7037037037037036,
+     "spread_on_error": 11.473331546725666,
+     "f1_drop": 0.7412587412587412,
+     "f1_third": 0.6993865030674846,
+     "f1_occupied": 0.6826347305389221,
+     "f1_monotone_all": 0.7073170731707318,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 8,
+     "third_flips": 3
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703005,
+   "occupied": 56,
+   "holes": 25,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.6239999999999999,
+     "spread_on_error": 25.188445955274766,
+     "f1_drop": 0.64,
+     "f1_third": 0.6666666666666666,
+     "f1_occupied": 0.6666666666666667,
+     "f1_monotone_all": 0.656934306569343,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 13,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.6714285714285715,
+     "spread_on_error": 31.155126491516448
+    },
+    "truth": {
+     "f1_at_zero": 0.6986301369863013,
+     "spread_on_error": 2.961158590990132,
+     "f1_drop": 0.7704918032786885,
+     "f1_third": 0.7132867132867132,
+     "f1_occupied": 0.6986301369863013,
+     "f1_monotone_all": 0.6986301369863013,
+     "refused_cells": 20,
+     "base_hits_on_refused": 4,
+     "third_hits_on_refused": 7,
+     "third_flips": 3
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703006,
+   "occupied": 22,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.34782608695652173,
+     "spread_on_error": 28.817156402236787,
+     "f1_drop": 0.37837837837837834,
+     "f1_third": 0.35000000000000003,
+     "f1_occupied": 0.3050847457627119,
+     "f1_monotone_all": 0.3157894736842105,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 17,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.5245901639344261,
+     "spread_on_error": 25.059163362242906
+    },
+    "truth": {
+     "f1_at_zero": 0.65625,
+     "spread_on_error": 1.1401241075767734,
+     "f1_drop": 0.7843137254901961,
+     "f1_third": 0.6984126984126985,
+     "f1_occupied": 0.6027397260273972,
+     "f1_monotone_all": 0.676923076923077,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 12,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703007,
+   "occupied": 14,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.29629629629629634,
+     "spread_on_error": 11.420178065310855,
+     "f1_drop": 0.13333333333333333,
+     "f1_third": 0.2727272727272727,
+     "f1_occupied": 0.25641025641025644,
+     "f1_monotone_all": 0.2727272727272727,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 17,
+     "third_flips": 5
+    },
+    "corrected": {
+     "f1_at_zero": 0.2857142857142857,
+     "spread_on_error": 14.533982936466266
+    },
+    "truth": {
+     "f1_at_zero": 0.5652173913043478,
+     "spread_on_error": 1.2541365183344508,
+     "f1_drop": 0.6666666666666666,
+     "f1_third": 0.6046511627906977,
+     "f1_occupied": 0.5,
+     "f1_monotone_all": 0.6046511627906977,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 14,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703008,
+   "occupied": 26,
+   "holes": 9,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.06451612903225806,
+     "spread_on_error": 7.981621834094047,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.2978723404255319,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 13,
+     "third_flips": 4
+    },
+    "corrected": {
+     "f1_at_zero": 0.1904761904761905,
+     "spread_on_error": 18.468999740420735
+    },
+    "truth": {
+     "f1_at_zero": 0.6666666666666667,
+     "spread_on_error": 2.1323973552954816,
+     "f1_drop": 0.7384615384615384,
+     "f1_third": 0.7123287671232876,
+     "f1_occupied": 0.5977011494252873,
+     "f1_monotone_all": 0.6582278481012659,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 16,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703009,
+   "occupied": 44,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.617283950617284,
+     "spread_on_error": 21.773112709359733,
+     "f1_drop": 0.6857142857142857,
+     "f1_third": 0.617283950617284,
+     "f1_occupied": 0.5957446808510639,
+     "f1_monotone_all": 0.6506024096385543,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 11,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.7058823529411766,
+     "spread_on_error": 9.146637469635994
+    },
+    "truth": {
+     "f1_at_zero": 0.6615384615384615,
+     "spread_on_error": 2.468286867018006,
+     "f1_drop": 0.7499999999999999,
+     "f1_third": 0.6666666666666666,
+     "f1_occupied": 0.6567164179104478,
+     "f1_monotone_all": 0.6567164179104478,
+     "refused_cells": 20,
+     "base_hits_on_refused": 4,
+     "third_hits_on_refused": 4,
+     "third_flips": 6
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703010,
+   "occupied": 6,
+   "holes": 5,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 9.654684604078236,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.2222222222222222,
+     "refused_cells": 20,
+     "base_hits_on_refused": 16,
+     "third_hits_on_refused": 19,
+     "third_flips": 3
+    },
+    "corrected": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 14.56807739168347
+    },
+    "truth": {
+     "f1_at_zero": 0.32,
+     "spread_on_error": 3.240722700106745,
+     "f1_drop": 0.16666666666666669,
+     "f1_third": 0.2727272727272727,
+     "f1_occupied": 0.2777777777777778,
+     "f1_monotone_all": 0.5263157894736842,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 14,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703011,
+   "occupied": 27,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.4150943396226415,
+     "spread_on_error": 26.88629557280433,
+     "f1_drop": 0.5128205128205129,
+     "f1_third": 0.47058823529411764,
+     "f1_occupied": 0.49230769230769234,
+     "f1_monotone_all": 0.4615384615384615,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 12,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.7187499999999999,
+     "spread_on_error": 16.430671365186637
+    },
+    "truth": {
+     "f1_at_zero": 0.732394366197183,
+     "spread_on_error": 1.303603858973781,
+     "f1_drop": 0.819672131147541,
+     "f1_third": 0.7714285714285715,
+     "f1_occupied": 0.6506024096385542,
+     "f1_monotone_all": 0.7605633802816901,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 15,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703012,
+   "occupied": 10,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 26.462286407762118,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.25806451612903225,
+     "f1_monotone_all": 0.16666666666666669,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 16,
+     "third_flips": 3
+    },
+    "corrected": {
+     "f1_at_zero": 0.24,
+     "spread_on_error": 18.9926667232045
+    },
+    "truth": {
+     "f1_at_zero": 0.5,
+     "spread_on_error": 5.2026994211089015,
+     "f1_drop": 0.5714285714285715,
+     "f1_third": 0.4347826086956522,
+     "f1_occupied": 0.5,
+     "f1_monotone_all": 0.6,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 13,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703013,
+   "occupied": 28,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5625000000000001,
+     "spread_on_error": 27.377844222009774,
+     "f1_drop": 0.6071428571428571,
+     "f1_third": 0.5846153846153848,
+     "f1_occupied": 0.48717948717948717,
+     "f1_monotone_all": 0.6216216216216216,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 15,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.588235294117647,
+     "spread_on_error": 27.562938486136545
+    },
+    "truth": {
+     "f1_at_zero": 0.7027027027027025,
+     "spread_on_error": 2.0501076846322706,
+     "f1_drop": 0.8,
+     "f1_third": 0.7605633802816901,
+     "f1_occupied": 0.6666666666666666,
+     "f1_monotone_all": 0.7887323943661972,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 15,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703014,
+   "occupied": 0,
+   "holes": 0,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 6.719102538980628,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 17,
+     "third_hits_on_refused": 20,
+     "third_flips": 3
+    },
+    "corrected": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.8126794601176016
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 20,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703015,
+   "occupied": 22,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.4090909090909091,
+     "spread_on_error": 23.994894255717302,
+     "f1_drop": 0.4375,
+     "f1_third": 0.39999999999999997,
+     "f1_occupied": 0.4482758620689656,
+     "f1_monotone_all": 0.39999999999999997,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 14,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.6666666666666666,
+     "spread_on_error": 29.268753914118577
+    },
+    "truth": {
+     "f1_at_zero": 0.6885245901639344,
+     "spread_on_error": 1.1421507087207385,
+     "f1_drop": 0.8,
+     "f1_third": 0.7586206896551725,
+     "f1_occupied": 0.6111111111111112,
+     "f1_monotone_all": 0.7213114754098361,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 16,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703016,
+   "occupied": 56,
+   "holes": 10,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.475,
+     "spread_on_error": 13.266473074997364,
+     "f1_drop": 0.3728813559322034,
+     "f1_third": 0.43243243243243246,
+     "f1_occupied": 0.47191011235955066,
+     "f1_monotone_all": 0.45945945945945943,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 15,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.5904761904761905,
+     "spread_on_error": 12.98888631510391
+    },
+    "truth": {
+     "f1_at_zero": 0.7258064516129031,
+     "spread_on_error": 8.102522891303737,
+     "f1_drop": 0.7652173913043478,
+     "f1_third": 0.703125,
+     "f1_occupied": 0.6617647058823529,
+     "f1_monotone_all": 0.703125,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 9,
+     "third_flips": 12
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703017,
+   "occupied": 62,
+   "holes": 15,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.7050359712230215,
+     "spread_on_error": 31.362760539354113,
+     "f1_drop": 0.679245283018868,
+     "f1_third": 0.7285714285714286,
+     "f1_occupied": 0.75,
+     "f1_monotone_all": 0.7552447552447552,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 16,
+     "third_flips": 5
+    },
+    "corrected": {
+     "f1_at_zero": 0.8079470198675496,
+     "spread_on_error": 32.2729171111163
+    },
+    "truth": {
+     "f1_at_zero": 0.8157894736842105,
+     "spread_on_error": 13.50496106655619,
+     "f1_drop": 0.8135593220338984,
+     "f1_third": 0.8187919463087249,
+     "f1_occupied": 0.8157894736842105,
+     "f1_monotone_all": 0.8157894736842105,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 15,
+     "third_flips": 3
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703018,
+   "occupied": 80,
+   "holes": 15,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3177570093457944,
+     "spread_on_error": 29.46466655049553,
+     "f1_drop": 0.2619047619047619,
+     "f1_third": 0.3669724770642202,
+     "f1_occupied": 0.42372881355932207,
+     "f1_monotone_all": 0.4,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 13,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.32592592592592595,
+     "spread_on_error": 32.02979239165793
+    },
+    "truth": {
+     "f1_at_zero": 0.6711409395973154,
+     "spread_on_error": 15.090901142125503,
+     "f1_drop": 0.6666666666666667,
+     "f1_third": 0.6578947368421053,
+     "f1_occupied": 0.6329113924050633,
+     "f1_monotone_all": 0.6451612903225806,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 12,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703019,
+   "occupied": 46,
+   "holes": 22,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5391304347826086,
+     "spread_on_error": 29.485248606148197,
+     "f1_drop": 0.5684210526315789,
+     "f1_third": 0.6229508196721311,
+     "f1_occupied": 0.6141732283464567,
+     "f1_monotone_all": 0.6456692913385826,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 15,
+     "third_flips": 11
+    },
+    "corrected": {
+     "f1_at_zero": 0.6616541353383459,
+     "spread_on_error": 35.91697665690419
+    },
+    "truth": {
+     "f1_at_zero": 0.6814814814814816,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.7499999999999999,
+     "f1_third": 0.7022900763358779,
+     "f1_occupied": 0.676470588235294,
+     "f1_monotone_all": 0.6865671641791045,
+     "refused_cells": 20,
+     "base_hits_on_refused": 5,
+     "third_hits_on_refused": 9,
+     "third_flips": 4
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703020,
+   "occupied": 16,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3333333333333333,
+     "spread_on_error": 29.49559651506719,
+     "f1_drop": 0.16666666666666666,
+     "f1_third": 0.1,
+     "f1_occupied": 0.45,
+     "f1_monotone_all": 0.2222222222222222,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 12,
+     "third_flips": 4
+    },
+    "corrected": {
+     "f1_at_zero": 0.5116279069767441,
+     "spread_on_error": 32.32693844160948
+    },
+    "truth": {
+     "f1_at_zero": 0.6818181818181818,
+     "spread_on_error": 1.5500616761210022,
+     "f1_drop": 0.6896551724137931,
+     "f1_third": 0.6666666666666667,
+     "f1_occupied": 0.5818181818181819,
+     "f1_monotone_all": 0.6808510638297872,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 15,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703021,
+   "occupied": 24,
+   "holes": 8,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.45238095238095233,
+     "spread_on_error": 31.69969877539145,
+     "f1_drop": 0.46153846153846156,
+     "f1_third": 0.44444444444444436,
+     "f1_occupied": 0.4444444444444444,
+     "f1_monotone_all": 0.4578313253012048,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 10,
+     "third_flips": 11
+    },
+    "corrected": {
+     "f1_at_zero": 0.575,
+     "spread_on_error": 19.58558430766164
+    },
+    "truth": {
+     "f1_at_zero": 0.575,
+     "spread_on_error": 0.6883371767887362,
+     "f1_drop": 0.6363636363636365,
+     "f1_third": 0.6027397260273972,
+     "f1_occupied": 0.5227272727272727,
+     "f1_monotone_all": 0.6052631578947368,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 15,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703022,
+   "occupied": 26,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.45454545454545453,
+     "spread_on_error": 17.423316052026973,
+     "f1_drop": 0.5090909090909091,
+     "f1_third": 0.4923076923076924,
+     "f1_occupied": 0.4358974358974359,
+     "f1_monotone_all": 0.6363636363636364,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 14,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.6376811594202898,
+     "spread_on_error": 25.042687680707655
+    },
+    "truth": {
+     "f1_at_zero": 0.5609756097560976,
+     "spread_on_error": 2.0973746050609208,
+     "f1_drop": 0.6470588235294118,
+     "f1_third": 0.5476190476190476,
+     "f1_occupied": 0.5168539325842696,
+     "f1_monotone_all": 0.5581395348837209,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 6,
+     "third_flips": 6
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703023,
+   "occupied": 44,
+   "holes": 10,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5785123966942148,
+     "spread_on_error": 27.176231622097873,
+     "f1_drop": 0.5473684210526316,
+     "f1_third": 0.6299212598425197,
+     "f1_occupied": 0.6201550387596899,
+     "f1_monotone_all": 0.6666666666666666,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 16,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.6949152542372881,
+     "spread_on_error": 26.370880575163277
+    },
+    "truth": {
+     "f1_at_zero": 0.7000000000000001,
+     "spread_on_error": 2.5263310976191016,
+     "f1_drop": 0.7619047619047619,
+     "f1_third": 0.7350427350427352,
+     "f1_occupied": 0.6718749999999999,
+     "f1_monotone_all": 0.6984126984126985,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 14,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703024,
+   "occupied": 26,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.42857142857142855,
+     "spread_on_error": 22.229191668040382,
+     "f1_drop": 0.47619047619047616,
+     "f1_third": 0.4313725490196078,
+     "f1_occupied": 0.47058823529411764,
+     "f1_monotone_all": 0.43999999999999995,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 13,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.6111111111111112,
+     "spread_on_error": 27.68324216371347
+    },
+    "truth": {
+     "f1_at_zero": 0.7164179104477613,
+     "spread_on_error": 2.7340113033228164,
+     "f1_drop": 0.8,
+     "f1_third": 0.787878787878788,
+     "f1_occupied": 0.6582278481012659,
+     "f1_monotone_all": 0.8,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 17,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703025,
+   "occupied": 20,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3243243243243243,
+     "spread_on_error": 15.213612397597657,
+     "f1_drop": 0.23076923076923075,
+     "f1_third": 0.2941176470588235,
+     "f1_occupied": 0.28,
+     "f1_monotone_all": 0.3225806451612903,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 16,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.47826086956521735,
+     "spread_on_error": 24.143723653351525
+    },
+    "truth": {
+     "f1_at_zero": 0.6229508196721312,
+     "spread_on_error": 1.132297881140258,
+     "f1_drop": 0.7441860465116279,
+     "f1_third": 0.7017543859649124,
+     "f1_occupied": 0.5970149253731344,
+     "f1_monotone_all": 0.6896551724137931,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 14,
+     "third_flips": 12
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703026,
+   "occupied": 30,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5714285714285715,
+     "spread_on_error": 27.125905841731832,
+     "f1_drop": 0.4736842105263158,
+     "f1_third": 0.43999999999999995,
+     "f1_occupied": 0.5373134328358209,
+     "f1_monotone_all": 0.6274509803921569,
+     "refused_cells": 20,
+     "base_hits_on_refused": 16,
+     "third_hits_on_refused": 12,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.6756756756756758,
+     "spread_on_error": 24.570026462241398
+    },
+    "truth": {
+     "f1_at_zero": 0.7179487179487181,
+     "spread_on_error": 2.2482471173328165,
+     "f1_drop": 0.8125000000000001,
+     "f1_third": 0.7733333333333334,
+     "f1_occupied": 0.6818181818181819,
+     "f1_monotone_all": 0.763157894736842,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 15,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703027,
+   "occupied": 28,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5306122448979592,
+     "spread_on_error": 23.751198016491887,
+     "f1_drop": 0.5142857142857143,
+     "f1_third": 0.46511627906976744,
+     "f1_occupied": 0.5161290322580646,
+     "f1_monotone_all": 0.5641025641025641,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 14,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.7164179104477612,
+     "spread_on_error": 20.400880101698007
+    },
+    "truth": {
+     "f1_at_zero": 0.7222222222222223,
+     "spread_on_error": 2.558243791849945,
+     "f1_drop": 0.8275862068965517,
+     "f1_third": 0.7605633802816901,
+     "f1_occupied": 0.6829268292682926,
+     "f1_monotone_all": 0.7605633802816901,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 13,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703028,
+   "occupied": 0,
+   "holes": 0,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 2.834082688299757,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 17,
+     "third_hits_on_refused": 20,
+     "third_flips": 3
+    },
+    "corrected": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.7958789990261878
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 20,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703029,
+   "occupied": 22,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.25925925925925924,
+     "spread_on_error": 25.408623338384885,
+     "f1_drop": 0.2926829268292683,
+     "f1_third": 0.23999999999999996,
+     "f1_occupied": 0.30769230769230765,
+     "f1_monotone_all": 0.23076923076923075,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 11,
+     "third_flips": 12
+    },
+    "corrected": {
+     "f1_at_zero": 0.523076923076923,
+     "spread_on_error": 27.967456008706144
+    },
+    "truth": {
+     "f1_at_zero": 0.6268656716417911,
+     "spread_on_error": 0.9361385604326812,
+     "f1_drop": 0.7272727272727273,
+     "f1_third": 0.6984126984126985,
+     "f1_occupied": 0.5714285714285715,
+     "f1_monotone_all": 0.676923076923077,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 16,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703030,
+   "occupied": 56,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.375,
+     "spread_on_error": 10.39233383579006,
+     "f1_drop": 0.2622950819672131,
+     "f1_third": 0.3421052631578948,
+     "f1_occupied": 0.3777777777777777,
+     "f1_monotone_all": 0.3513513513513514,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 15,
+     "third_flips": 4
+    },
+    "corrected": {
+     "f1_at_zero": 0.5154639175257731,
+     "spread_on_error": 28.622055859953505
+    },
+    "truth": {
+     "f1_at_zero": 0.7200000000000001,
+     "spread_on_error": 7.300846149085175,
+     "f1_drop": 0.7586206896551724,
+     "f1_third": 0.6923076923076923,
+     "f1_occupied": 0.656934306569343,
+     "f1_monotone_all": 0.703125,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 8,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703031,
+   "occupied": 82,
+   "holes": 18,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.4920634920634921,
+     "spread_on_error": 13.36387208715104,
+     "f1_drop": 0.4705882352941177,
+     "f1_third": 0.47154471544715443,
+     "f1_occupied": 0.5588235294117647,
+     "f1_monotone_all": 0.3486238532110092,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 9,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.7179487179487181,
+     "spread_on_error": 15.679890478187856
+    },
+    "truth": {
+     "f1_at_zero": 0.8117647058823529,
+     "spread_on_error": 19.430257036251536,
+     "f1_drop": 0.8142857142857143,
+     "f1_third": 0.8023255813953488,
+     "f1_occupied": 0.8023255813953488,
+     "f1_monotone_all": 0.8023255813953488,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 12,
+     "third_flips": 2
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703032,
+   "occupied": 60,
+   "holes": 13,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.7142857142857143,
+     "spread_on_error": 27.364962247914622,
+     "f1_drop": 0.7719298245614036,
+     "f1_third": 0.72992700729927,
+     "f1_occupied": 0.7586206896551724,
+     "f1_monotone_all": 0.7445255474452555,
+     "refused_cells": 20,
+     "base_hits_on_refused": 6,
+     "third_hits_on_refused": 9,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.7972972972972971,
+     "spread_on_error": 24.978485450608403
+    },
+    "truth": {
+     "f1_at_zero": 0.8,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.8429752066115702,
+     "f1_third": 0.8219178082191781,
+     "f1_occupied": 0.8,
+     "f1_monotone_all": 0.8,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 13,
+     "third_flips": 4
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703033,
+   "occupied": 46,
+   "holes": 21,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5742574257425742,
+     "spread_on_error": 34.82169187569272,
+     "f1_drop": 0.6329113924050633,
+     "f1_third": 0.6407766990291262,
+     "f1_occupied": 0.6545454545454547,
+     "f1_monotone_all": 0.6153846153846154,
+     "refused_cells": 20,
+     "base_hits_on_refused": 6,
+     "third_hits_on_refused": 12,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.6774193548387096,
+     "spread_on_error": 24.41311118708931
+    },
+    "truth": {
+     "f1_at_zero": 0.6766917293233083,
+     "spread_on_error": 0.543091681948691,
+     "f1_drop": 0.7610619469026549,
+     "f1_third": 0.6814814814814816,
+     "f1_occupied": 0.676470588235294,
+     "f1_monotone_all": 0.676470588235294,
+     "refused_cells": 20,
+     "base_hits_on_refused": 4,
+     "third_hits_on_refused": 4,
+     "third_flips": 4
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703034,
+   "occupied": 22,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.6666666666666666,
+     "spread_on_error": 22.30738518481275,
+     "f1_drop": 0.6666666666666666,
+     "f1_third": 0.6,
+     "f1_occupied": 0.6181818181818182,
+     "f1_monotone_all": 0.7142857142857143,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 13,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.7000000000000001,
+     "spread_on_error": 34.758485920422864
+    },
+    "truth": {
+     "f1_at_zero": 0.6885245901639344,
+     "spread_on_error": 1.4491972634379813,
+     "f1_drop": 0.76,
+     "f1_third": 0.7333333333333334,
+     "f1_occupied": 0.6027397260273972,
+     "f1_monotone_all": 0.7457627118644068,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 16,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703035,
+   "occupied": 18,
+   "holes": 9,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.2926829268292683,
+     "spread_on_error": 32.456851668561605,
+     "f1_drop": 0.25,
+     "f1_third": 0.27027027027027023,
+     "f1_occupied": 0.42307692307692313,
+     "f1_monotone_all": 0.3333333333333333,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 11,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.5283018867924528,
+     "spread_on_error": 26.29486897534163
+    },
+    "truth": {
+     "f1_at_zero": 0.5555555555555556,
+     "spread_on_error": 3.077477254335608,
+     "f1_drop": 0.631578947368421,
+     "f1_third": 0.6666666666666666,
+     "f1_occupied": 0.5396825396825397,
+     "f1_monotone_all": 0.6415094339622641,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 17,
+     "third_flips": 13
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703036,
+   "occupied": 56,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5797101449275363,
+     "spread_on_error": 43.064835860767126,
+     "f1_drop": 0.5555555555555556,
+     "f1_third": 0.582089552238806,
+     "f1_occupied": 0.619718309859155,
+     "f1_monotone_all": 0.5693430656934306,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 12,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.6713286713286714,
+     "spread_on_error": 36.586277015113446
+    },
+    "truth": {
+     "f1_at_zero": 0.6762589928057554,
+     "spread_on_error": 5.061212567629499,
+     "f1_drop": 0.7540983606557378,
+     "f1_third": 0.6906474820143884,
+     "f1_occupied": 0.6666666666666665,
+     "f1_monotone_all": 0.6808510638297872,
+     "refused_cells": 20,
+     "base_hits_on_refused": 5,
+     "third_hits_on_refused": 7,
+     "third_flips": 6
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703037,
+   "occupied": 44,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5528455284552845,
+     "spread_on_error": 35.788747637414026,
+     "f1_drop": 0.5106382978723404,
+     "f1_third": 0.6201550387596899,
+     "f1_occupied": 0.6153846153846153,
+     "f1_monotone_all": 0.6567164179104478,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 17,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.6774193548387099,
+     "spread_on_error": 16.169650450905635
+    },
+    "truth": {
+     "f1_at_zero": 0.6564885496183206,
+     "spread_on_error": 3.3420027539355073,
+     "f1_drop": 0.7272727272727273,
+     "f1_third": 0.6717557251908397,
+     "f1_occupied": 0.6567164179104478,
+     "f1_monotone_all": 0.6666666666666666,
+     "refused_cells": 20,
+     "base_hits_on_refused": 5,
+     "third_hits_on_refused": 7,
+     "third_flips": 4
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703038,
+   "occupied": 36,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5981308411214953,
+     "spread_on_error": 28.13814168935239,
+     "f1_drop": 0.6292134831460675,
+     "f1_third": 0.607843137254902,
+     "f1_occupied": 0.5789473684210527,
+     "f1_monotone_all": 0.6407766990291262,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 13,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.6868686868686867,
+     "spread_on_error": 29.97724377716267
+    },
+    "truth": {
+     "f1_at_zero": 0.6666666666666666,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.7010309278350516,
+     "f1_third": 0.631578947368421,
+     "f1_occupied": 0.6050420168067226,
+     "f1_monotone_all": 0.631578947368421,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 7,
+     "third_flips": 12
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "seed": 703039,
+   "occupied": 9,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 8.634274775340286,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.13333333333333333,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 18,
+     "third_flips": 3
+    },
+    "corrected": {
+     "f1_at_zero": 0.1904761904761905,
+     "spread_on_error": 10.91543267309933
+    },
+    "truth": {
+     "f1_at_zero": 0.4166666666666667,
+     "spread_on_error": 7.256655993696713,
+     "f1_drop": 0.22222222222222224,
+     "f1_third": 0.3157894736842105,
+     "f1_occupied": 0.4444444444444444,
+     "f1_monotone_all": 0.5714285714285715,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 14,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704000,
+   "occupied": 12,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.11904761904761905,
+     "spread_on_error": 0.864651744390399,
+     "f1_drop": 0.11267605633802817,
+     "f1_third": 0.15053763440860213,
+     "f1_occupied": 0.14893617021276598,
+     "f1_monotone_all": 0.23655913978494622,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 4,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.18556701030927836,
+     "spread_on_error": 4.865105848699525
+    },
+    "truth": {
+     "f1_at_zero": 0.027777777777777776,
+     "spread_on_error": 0.08306687511802581,
+     "f1_drop": 0.032786885245901634,
+     "f1_third": 0.02531645569620253,
+     "f1_occupied": 0.02469135802469136,
+     "f1_monotone_all": 0.23655913978494622,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 2,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704001,
+   "occupied": 46,
+   "holes": 8,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3826086956521739,
+     "spread_on_error": 2.204597062982541,
+     "f1_drop": 0.3218390804597701,
+     "f1_third": 0.3826086956521739,
+     "f1_occupied": 0.47540983606557374,
+     "f1_monotone_all": 0.45762711864406785,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 8,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.6015037593984962,
+     "spread_on_error": 0.7730053483015208
+    },
+    "truth": {
+     "f1_at_zero": 0.09876543209876543,
+     "spread_on_error": 0.17550446543089898,
+     "f1_drop": 0.0857142857142857,
+     "f1_third": 0.07317073170731707,
+     "f1_occupied": 0.16842105263157894,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 8,
+     "third_flips": 5
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704002,
+   "occupied": 35,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.39603960396039606,
+     "spread_on_error": 3.8631421682480607,
+     "f1_drop": 0.32098765432098764,
+     "f1_third": 0.38834951456310673,
+     "f1_occupied": 0.4144144144144144,
+     "f1_monotone_all": 0.48979591836734687,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 12,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.3888888888888889,
+     "spread_on_error": 6.373555020800938
+    },
+    "truth": {
+     "f1_at_zero": 0.05797101449275362,
+     "spread_on_error": 1.3797107263976605,
+     "f1_drop": 0.034482758620689655,
+     "f1_third": 0.06349206349206349,
+     "f1_occupied": 0.05063291139240506,
+     "f1_monotone_all": 0.17391304347826086,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 17,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704003,
+   "occupied": 40,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3953488372093023,
+     "spread_on_error": 3.8705920476062583,
+     "f1_drop": 0.417910447761194,
+     "f1_third": 0.5057471264367817,
+     "f1_occupied": 0.47916666666666663,
+     "f1_monotone_all": 0.5411764705882353,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 16,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.4466019417475728,
+     "spread_on_error": 7.68213573378187
+    },
+    "truth": {
+     "f1_at_zero": 0.057971014492753624,
+     "spread_on_error": 0.255856562269683,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.07792207792207792,
+     "f1_monotone_all": 0.03448275862068966,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 9,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704004,
+   "occupied": 56,
+   "holes": 26,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3764705882352941,
+     "spread_on_error": 11.273685979837596,
+     "f1_drop": 0.2711864406779661,
+     "f1_third": 0.37209302325581395,
+     "f1_occupied": 0.5052631578947369,
+     "f1_monotone_all": 0.3132530120481928,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 9,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.6296296296296297,
+     "spread_on_error": 14.720938360818888
+    },
+    "truth": {
+     "f1_at_zero": 0.19444444444444445,
+     "spread_on_error": 0.16335336180545237,
+     "f1_drop": 0.14545454545454548,
+     "f1_third": 0.18666666666666668,
+     "f1_occupied": 0.32941176470588235,
+     "f1_monotone_all": 0.16216216216216214,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 6,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704005,
+   "occupied": 32,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3695652173913043,
+     "spread_on_error": 4.226040263481677,
+     "f1_drop": 0.3380281690140845,
+     "f1_third": 0.43956043956043955,
+     "f1_occupied": 0.40404040404040403,
+     "f1_monotone_all": 0.4675324675324675,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 16,
+     "third_flips": 13
+    },
+    "corrected": {
+     "f1_at_zero": 0.39999999999999997,
+     "spread_on_error": 8.162681215449991
+    },
+    "truth": {
+     "f1_at_zero": 0.06451612903225808,
+     "spread_on_error": 0.09381199007654557,
+     "f1_drop": 0.0,
+     "f1_third": 0.03571428571428572,
+     "f1_occupied": 0.08333333333333331,
+     "f1_monotone_all": 0.0975609756097561,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 15,
+     "third_flips": 12
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704006,
+   "occupied": 18,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.2857142857142857,
+     "spread_on_error": 2.585752964825916,
+     "f1_drop": 0.24657534246575344,
+     "f1_third": 0.2947368421052632,
+     "f1_occupied": 0.303030303030303,
+     "f1_monotone_all": 0.3232323232323232,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 8,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.2549019607843137,
+     "spread_on_error": 4.369381837413068
+    },
+    "truth": {
+     "f1_at_zero": 0.030303030303030304,
+     "spread_on_error": 0.07677524870877281,
+     "f1_drop": 0.034482758620689655,
+     "f1_third": 0.0547945205479452,
+     "f1_occupied": 0.05063291139240506,
+     "f1_monotone_all": 0.3055555555555555,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 7,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704007,
+   "occupied": 46,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5057471264367817,
+     "spread_on_error": 4.893785987282627,
+     "f1_drop": 0.47619047619047616,
+     "f1_third": 0.5842696629213482,
+     "f1_occupied": 0.5531914893617021,
+     "f1_monotone_all": 0.6153846153846154,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 16,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.5346534653465347,
+     "spread_on_error": 11.582656592397218
+    },
+    "truth": {
+     "f1_at_zero": 0.0759493670886076,
+     "spread_on_error": 0.18135412922497218,
+     "f1_drop": 0.06349206349206349,
+     "f1_third": 0.08450704225352111,
+     "f1_occupied": 0.11627906976744186,
+     "f1_monotone_all": 0.1492537313432836,
+     "refused_cells": 20,
+     "base_hits_on_refused": 6,
+     "third_hits_on_refused": 14,
+     "third_flips": 12
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704008,
+   "occupied": 44,
+   "holes": 10,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.4878048780487805,
+     "spread_on_error": 7.350256842184972,
+     "f1_drop": 0.4666666666666667,
+     "f1_third": 0.5227272727272727,
+     "f1_occupied": 0.5494505494505494,
+     "f1_monotone_all": 0.5168539325842696,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 10,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.5686274509803921,
+     "spread_on_error": 7.65427204098169
+    },
+    "truth": {
+     "f1_at_zero": 0.11594202898550725,
+     "spread_on_error": 2.070788575834661,
+     "f1_drop": 0.03773584905660378,
+     "f1_third": 0.03125000000000001,
+     "f1_occupied": 0.12987012987012989,
+     "f1_monotone_all": 0.032258064516129024,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 9,
+     "third_flips": 13
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704009,
+   "occupied": 36,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3956043956043956,
+     "spread_on_error": 5.429991349428215,
+     "f1_drop": 0.3188405797101449,
+     "f1_third": 0.4444444444444445,
+     "f1_occupied": 0.4242424242424242,
+     "f1_monotone_all": 0.49382716049382713,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 17,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.4117647058823529,
+     "spread_on_error": 8.476568939389526
+    },
+    "truth": {
+     "f1_at_zero": 0.0606060606060606,
+     "spread_on_error": 0.13898564519725884,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0759493670886076,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 14,
+     "third_flips": 6
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704010,
+   "occupied": 24,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.2444444444444444,
+     "spread_on_error": 3.4390737425786675,
+     "f1_drop": 0.2191780821917808,
+     "f1_third": 0.27956989247311825,
+     "f1_occupied": 0.2828282828282828,
+     "f1_monotone_all": 0.367816091954023,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 10,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.30303030303030304,
+     "spread_on_error": 3.989950678355474
+    },
+    "truth": {
+     "f1_at_zero": 0.059701492537313425,
+     "spread_on_error": 0.40904484221069676,
+     "f1_drop": 0.0,
+     "f1_third": 0.06451612903225808,
+     "f1_occupied": 0.08108108108108109,
+     "f1_monotone_all": 0.3137254901960785,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 13,
+     "third_flips": 13
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704011,
+   "occupied": 20,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3181818181818182,
+     "spread_on_error": 3.0561270198387174,
+     "f1_drop": 0.2894736842105263,
+     "f1_third": 0.3061224489795919,
+     "f1_occupied": 0.3,
+     "f1_monotone_all": 0.37623762376237624,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 6,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.29473684210526313,
+     "spread_on_error": 5.051663636708101
+    },
+    "truth": {
+     "f1_at_zero": 0.06060606060606061,
+     "spread_on_error": 0.1027161117356549,
+     "f1_drop": 0.038461538461538464,
+     "f1_third": 0.03508771929824561,
+     "f1_occupied": 0.05479452054794521,
+     "f1_monotone_all": 0.21428571428571427,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 15,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704012,
+   "occupied": 18,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.2417582417582418,
+     "spread_on_error": 3.027212623263112,
+     "f1_drop": 0.16901408450704225,
+     "f1_third": 0.2736842105263158,
+     "f1_occupied": 0.2828282828282828,
+     "f1_monotone_all": 0.3232323232323232,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 10,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.2745098039215686,
+     "spread_on_error": 5.386632708110344
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.08070640006124352,
+     "f1_drop": 0.0,
+     "f1_third": 0.028571428571428574,
+     "f1_occupied": 0.025974025974025976,
+     "f1_monotone_all": 0.28571428571428575,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 8,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704013,
+   "occupied": 0,
+   "holes": 0,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 1.9041598076634028,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 1,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.7768482206460855
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.06575342465753421,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 0,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704014,
+   "occupied": 22,
+   "holes": 10,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.34408602150537637,
+     "spread_on_error": 2.409079426471597,
+     "f1_drop": 0.24324324324324323,
+     "f1_third": 0.32,
+     "f1_occupied": 0.3333333333333333,
+     "f1_monotone_all": 0.3883495145631068,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 8,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.29702970297029707,
+     "spread_on_error": 6.338410364739003
+    },
+    "truth": {
+     "f1_at_zero": 0.06349206349206349,
+     "spread_on_error": 0.08128794529669765,
+     "f1_drop": 0.0,
+     "f1_third": 0.06666666666666667,
+     "f1_occupied": 0.05405405405405406,
+     "f1_monotone_all": 0.25,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 16,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704015,
+   "occupied": 56,
+   "holes": 7,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.467741935483871,
+     "spread_on_error": 2.95051874380189,
+     "f1_drop": 0.43564356435643564,
+     "f1_third": 0.45312500000000006,
+     "f1_occupied": 0.5112781954887218,
+     "f1_monotone_all": 0.43750000000000006,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 7,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.6206896551724139,
+     "spread_on_error": 4.631944112819055
+    },
+    "truth": {
+     "f1_at_zero": 0.12371134020618557,
+     "spread_on_error": 0.17076849852276674,
+     "f1_drop": 0.1,
+     "f1_third": 0.08247422680412371,
+     "f1_occupied": 0.22222222222222224,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 3,
+     "third_flips": 6
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704016,
+   "occupied": 54,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3111111111111111,
+     "spread_on_error": 8.504341379539692,
+     "f1_drop": 0.26865671641791045,
+     "f1_third": 0.3555555555555555,
+     "f1_occupied": 0.4554455445544554,
+     "f1_monotone_all": 0.3555555555555555,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 11,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.5614035087719299,
+     "spread_on_error": 9.119378718374904
+    },
+    "truth": {
+     "f1_at_zero": 0.07894736842105263,
+     "spread_on_error": 4.974129013693772,
+     "f1_drop": 0.03333333333333333,
+     "f1_third": 0.029411764705882353,
+     "f1_occupied": 0.18390804597701146,
+     "f1_monotone_all": 0.06060606060606061,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 12,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704017,
+   "occupied": 50,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3777777777777778,
+     "spread_on_error": 7.132039663152186,
+     "f1_drop": 0.37142857142857144,
+     "f1_third": 0.4772727272727273,
+     "f1_occupied": 0.4444444444444445,
+     "f1_monotone_all": 0.5348837209302325,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 18,
+     "third_flips": 12
+    },
+    "corrected": {
+     "f1_at_zero": 0.46296296296296297,
+     "spread_on_error": 12.10912574358702
+    },
+    "truth": {
+     "f1_at_zero": 0.08450704225352111,
+     "spread_on_error": 0.19158594759282238,
+     "f1_drop": 0.034482758620689655,
+     "f1_third": 0.030769230769230767,
+     "f1_occupied": 0.09876543209876543,
+     "f1_monotone_all": 0.03389830508474577,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 13,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704018,
+   "occupied": 56,
+   "holes": 23,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.39999999999999997,
+     "spread_on_error": 9.437484569114694,
+     "f1_drop": 0.3870967741935483,
+     "f1_third": 0.45238095238095244,
+     "f1_occupied": 0.5263157894736842,
+     "f1_monotone_all": 0.4096385542168675,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 12,
+     "third_flips": 11
+    },
+    "corrected": {
+     "f1_at_zero": 0.5,
+     "spread_on_error": 17.824285747009718
+    },
+    "truth": {
+     "f1_at_zero": 0.11940298507462686,
+     "spread_on_error": 0.1698803943671332,
+     "f1_drop": 0.06896551724137931,
+     "f1_third": 0.06451612903225806,
+     "f1_occupied": 0.1234567901234568,
+     "f1_monotone_all": 0.03389830508474576,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 16,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704019,
+   "occupied": 42,
+   "holes": 13,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.375,
+     "spread_on_error": 4.658706526501508,
+     "f1_drop": 0.35616438356164387,
+     "f1_third": 0.43956043956043955,
+     "f1_occupied": 0.39999999999999997,
+     "f1_monotone_all": 0.5057471264367817,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 16,
+     "third_flips": 11
+    },
+    "corrected": {
+     "f1_at_zero": 0.4339622641509434,
+     "spread_on_error": 10.94199474488241
+    },
+    "truth": {
+     "f1_at_zero": 0.08571428571428572,
+     "spread_on_error": 0.11723867405944159,
+     "f1_drop": 0.0,
+     "f1_third": 0.12307692307692307,
+     "f1_occupied": 0.15,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 17,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704020,
+   "occupied": 14,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.20454545454545456,
+     "spread_on_error": 1.4502048213411771,
+     "f1_drop": 0.14285714285714285,
+     "f1_third": 0.21739130434782608,
+     "f1_occupied": 0.22916666666666669,
+     "f1_monotone_all": 0.25263157894736843,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 8,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.18556701030927836,
+     "spread_on_error": 5.250844154785972
+    },
+    "truth": {
+     "f1_at_zero": 0.031746031746031744,
+     "spread_on_error": 0.08114050049175223,
+     "f1_drop": 0.03773584905660378,
+     "f1_third": 0.05970149253731343,
+     "f1_occupied": 0.05405405405405406,
+     "f1_monotone_all": 0.2647058823529412,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 8,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704021,
+   "occupied": 36,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.4259259259259259,
+     "spread_on_error": 1.4090800681802564,
+     "f1_drop": 0.34567901234567905,
+     "f1_third": 0.4778761061946903,
+     "f1_occupied": 0.5,
+     "f1_monotone_all": 0.5299145299145299,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 14,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.48333333333333345,
+     "spread_on_error": 3.3351894359383922
+    },
+    "truth": {
+     "f1_at_zero": 0.08333333333333333,
+     "spread_on_error": 0.1304751391783802,
+     "f1_drop": 0.07272727272727274,
+     "f1_third": 0.08823529411764706,
+     "f1_occupied": 0.17500000000000002,
+     "f1_monotone_all": 0.12698412698412698,
+     "refused_cells": 20,
+     "base_hits_on_refused": 5,
+     "third_hits_on_refused": 9,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704022,
+   "occupied": 44,
+   "holes": 10,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.42,
+     "spread_on_error": 3.8515894096870245,
+     "f1_drop": 0.38961038961038963,
+     "f1_third": 0.4375,
+     "f1_occupied": 0.45283018867924524,
+     "f1_monotone_all": 0.4269662921348315,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 13,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.4615384615384615,
+     "spread_on_error": 9.758698217651727
+    },
+    "truth": {
+     "f1_at_zero": 0.057971014492753624,
+     "spread_on_error": 1.627249665025312,
+     "f1_drop": 0.0,
+     "f1_third": 0.031746031746031744,
+     "f1_occupied": 0.15189873417721517,
+     "f1_monotone_all": 0.11320754716981131,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 12,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704023,
+   "occupied": 16,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.24719101123595508,
+     "spread_on_error": 2.268978043486731,
+     "f1_drop": 0.17391304347826086,
+     "f1_third": 0.2795698924731183,
+     "f1_occupied": 0.288659793814433,
+     "f1_monotone_all": 0.288659793814433,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 10,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.2857142857142857,
+     "spread_on_error": 0.41770909405710377
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.07362176194041704,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.22857142857142856,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 7,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704024,
+   "occupied": 24,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.31818181818181823,
+     "spread_on_error": 1.7173610847409848,
+     "f1_drop": 0.3142857142857143,
+     "f1_third": 0.3529411764705882,
+     "f1_occupied": 0.3368421052631579,
+     "f1_monotone_all": 0.43589743589743596,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 13,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.3125,
+     "spread_on_error": 3.108037636378307
+    },
+    "truth": {
+     "f1_at_zero": 0.031746031746031744,
+     "spread_on_error": 1.744891932390568,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.028169014084507043,
+     "f1_monotone_all": 0.1904761904761905,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 17,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704025,
+   "occupied": 30,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3695652173913043,
+     "spread_on_error": 6.030508998698687,
+     "f1_drop": 0.3287671232876712,
+     "f1_third": 0.3913043478260869,
+     "f1_occupied": 0.38,
+     "f1_monotone_all": 0.47619047619047616,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 13,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.36,
+     "spread_on_error": 6.868467631933146
+    },
+    "truth": {
+     "f1_at_zero": 0.06451612903225808,
+     "spread_on_error": 0.12788194253111168,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.056338028169014086,
+     "f1_monotone_all": 0.20512820512820512,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 18,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704026,
+   "occupied": 38,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.32989690721649484,
+     "spread_on_error": 5.940605727487316,
+     "f1_drop": 0.29729729729729726,
+     "f1_third": 0.3789473684210526,
+     "f1_occupied": 0.4339622641509434,
+     "f1_monotone_all": 0.40963855421686746,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 13,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.3669724770642202,
+     "spread_on_error": 8.109772348345384
+    },
+    "truth": {
+     "f1_at_zero": 0.05714285714285714,
+     "spread_on_error": 0.1559160220686671,
+     "f1_drop": 0.0,
+     "f1_third": 0.031746031746031744,
+     "f1_occupied": 0.07407407407407408,
+     "f1_monotone_all": 0.0851063829787234,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 17,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704027,
+   "occupied": 0,
+   "holes": 0,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 1.9079671306314137,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 1,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.7768482206460855
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.06399999999999996,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 0,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704028,
+   "occupied": 16,
+   "holes": 8,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.20454545454545456,
+     "spread_on_error": 0.4455443602646604,
+     "f1_drop": 0.1971830985915493,
+     "f1_third": 0.25806451612903225,
+     "f1_occupied": 0.26804123711340205,
+     "f1_monotone_all": 0.288659793814433,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 8,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.2524271844660194,
+     "spread_on_error": 1.09177154522575
+    },
+    "truth": {
+     "f1_at_zero": 0.029850746268656716,
+     "spread_on_error": 0.11731012536970283,
+     "f1_drop": 0.03636363636363637,
+     "f1_third": 0.029850746268656716,
+     "f1_occupied": 0.02666666666666667,
+     "f1_monotone_all": 0.19999999999999998,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 8,
+     "third_flips": 12
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704029,
+   "occupied": 56,
+   "holes": 10,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.45454545454545453,
+     "spread_on_error": 4.411705474008135,
+     "f1_drop": 0.345679012345679,
+     "f1_third": 0.36538461538461536,
+     "f1_occupied": 0.4869565217391304,
+     "f1_monotone_all": 0.31683168316831684,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 7,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.4628099173553719,
+     "spread_on_error": 16.707629774342408
+    },
+    "truth": {
+     "f1_at_zero": 0.18000000000000002,
+     "spread_on_error": 0.1674981035040173,
+     "f1_drop": 0.07792207792207793,
+     "f1_third": 0.15841584158415842,
+     "f1_occupied": 0.2592592592592593,
+     "f1_monotone_all": 0.15841584158415842,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 6,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704030,
+   "occupied": 26,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.2826086956521739,
+     "spread_on_error": 3.2194271025532055,
+     "f1_drop": 0.2816901408450704,
+     "f1_third": 0.32558139534883723,
+     "f1_occupied": 0.2947368421052632,
+     "f1_monotone_all": 0.4,
+     "refused_cells": 20,
+     "base_hits_on_refused": 5,
+     "third_hits_on_refused": 13,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.2916666666666667,
+     "spread_on_error": 5.713803693239453
+    },
+    "truth": {
+     "f1_at_zero": 0.06153846153846155,
+     "spread_on_error": 0.4767042393838732,
+     "f1_drop": 0.03921568627450981,
+     "f1_third": 0.10000000000000002,
+     "f1_occupied": 0.0821917808219178,
+     "f1_monotone_all": 0.2285714285714286,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 15,
+     "third_flips": 13
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704031,
+   "occupied": 80,
+   "holes": 17,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.21052631578947367,
+     "spread_on_error": 7.026046657771588,
+     "f1_drop": 0.18181818181818182,
+     "f1_third": 0.2608695652173913,
+     "f1_occupied": 0.3177570093457944,
+     "f1_monotone_all": 0.23913043478260868,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 15,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.4132231404958678,
+     "spread_on_error": 19.4236081333811
+    },
+    "truth": {
+     "f1_at_zero": 0.09708737864077671,
+     "spread_on_error": 0.09878515158381695,
+     "f1_drop": 0.06818181818181819,
+     "f1_third": 0.06,
+     "f1_occupied": 0.15789473684210528,
+     "f1_monotone_all": 0.020408163265306124,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 8,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704032,
+   "occupied": 56,
+   "holes": 25,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5,
+     "spread_on_error": 11.90360997548679,
+     "f1_drop": 0.5000000000000001,
+     "f1_third": 0.49462365591397844,
+     "f1_occupied": 0.576923076923077,
+     "f1_monotone_all": 0.5,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 9,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.5981308411214953,
+     "spread_on_error": 16.458398247591347
+    },
+    "truth": {
+     "f1_at_zero": 0.17647058823529413,
+     "spread_on_error": 0.171676102169184,
+     "f1_drop": 0.03846153846153846,
+     "f1_third": 0.03389830508474576,
+     "f1_occupied": 0.20253164556962025,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 13,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704033,
+   "occupied": 12,
+   "holes": 7,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.2298850574712644,
+     "spread_on_error": 1.3774154487677686,
+     "f1_drop": 0.16901408450704225,
+     "f1_third": 0.21276595744680848,
+     "f1_occupied": 0.21052631578947367,
+     "f1_monotone_all": 0.23529411764705882,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 5,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.1875,
+     "spread_on_error": 4.267721963267035
+    },
+    "truth": {
+     "f1_at_zero": 0.031746031746031744,
+     "spread_on_error": 0.08439377846881253,
+     "f1_drop": 0.037037037037037035,
+     "f1_third": 0.05555555555555555,
+     "f1_occupied": 0.05333333333333334,
+     "f1_monotone_all": 0.2619047619047619,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 4,
+     "third_flips": 13
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704034,
+   "occupied": 14,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.20689655172413793,
+     "spread_on_error": 0.387429878491009,
+     "f1_drop": 0.19718309859154928,
+     "f1_third": 0.23913043478260868,
+     "f1_occupied": 0.25,
+     "f1_monotone_all": 0.25263157894736843,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 7,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.1836734693877551,
+     "spread_on_error": 1.5650590012729735
+    },
+    "truth": {
+     "f1_at_zero": 0.030303030303030307,
+     "spread_on_error": 0.07482309247908285,
+     "f1_drop": 0.03636363636363637,
+     "f1_third": 0.028985507246376805,
+     "f1_occupied": 0.026666666666666665,
+     "f1_monotone_all": 0.23529411764705882,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 6,
+     "third_flips": 5
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704035,
+   "occupied": 36,
+   "holes": 8,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.35514018691588783,
+     "spread_on_error": 1.998679582884326,
+     "f1_drop": 0.29629629629629634,
+     "f1_third": 0.44247787610619466,
+     "f1_occupied": 0.46551724137931044,
+     "f1_monotone_all": 0.49572649572649574,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 14,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.5119999999999999,
+     "spread_on_error": 2.676971328633046
+    },
+    "truth": {
+     "f1_at_zero": 0.10526315789473685,
+     "spread_on_error": 0.17394084998640674,
+     "f1_drop": 0.0967741935483871,
+     "f1_third": 0.08,
+     "f1_occupied": 0.11904761904761905,
+     "f1_monotone_all": 0.027777777777777776,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 7,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704036,
+   "occupied": 34,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.37623762376237624,
+     "spread_on_error": 3.9655965800447377,
+     "f1_drop": 0.3614457831325301,
+     "f1_third": 0.4181818181818182,
+     "f1_occupied": 0.456140350877193,
+     "f1_monotone_all": 0.45283018867924524,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 9,
+     "third_flips": 11
+    },
+    "corrected": {
+     "f1_at_zero": 0.4324324324324324,
+     "spread_on_error": 6.952517821867491
+    },
+    "truth": {
+     "f1_at_zero": 0.08695652173913045,
+     "spread_on_error": 0.49182238904672504,
+     "f1_drop": 0.03571428571428572,
+     "f1_third": 0.06557377049180327,
+     "f1_occupied": 0.07692307692307691,
+     "f1_monotone_all": 0.09302325581395347,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 17,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704037,
+   "occupied": 46,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.43373493975903615,
+     "spread_on_error": 5.735539507681883,
+     "f1_drop": 0.36065573770491804,
+     "f1_third": 0.4358974358974359,
+     "f1_occupied": 0.46153846153846156,
+     "f1_monotone_all": 0.4383561643835616,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 15,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.5544554455445544,
+     "spread_on_error": 9.37931751534207
+    },
+    "truth": {
+     "f1_at_zero": 0.09090909090909091,
+     "spread_on_error": 0.18200914632390075,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.10526315789473685,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 12,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704038,
+   "occupied": 9,
+   "holes": 7,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.1411764705882353,
+     "spread_on_error": 0.37881036373264565,
+     "f1_drop": 0.14492753623188404,
+     "f1_third": 0.17582417582417584,
+     "f1_occupied": 0.17391304347826086,
+     "f1_monotone_all": 0.18181818181818182,
+     "refused_cells": 20,
+     "base_hits_on_refused": 6,
+     "third_hits_on_refused": 4,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.12765957446808512,
+     "spread_on_error": 2.293146525274016
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.10129901933602312,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.17283950617283952,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 4,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "seed": 704039,
+   "occupied": 20,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.21978021978021978,
+     "spread_on_error": 2.4830241694526647,
+     "f1_drop": 0.16901408450704225,
+     "f1_third": 0.26804123711340205,
+     "f1_occupied": 0.3,
+     "f1_monotone_all": 0.31683168316831684,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 8,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.35185185185185186,
+     "spread_on_error": 1.7989256737871346
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.1186585891597746,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.18918918918918917,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 4,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705000,
+   "occupied": 56,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.23880597014925373,
+     "spread_on_error": 3.256385822462969,
+     "f1_drop": 0.041666666666666664,
+     "f1_third": 0.03448275862068965,
+     "f1_occupied": 0.28205128205128205,
+     "f1_monotone_all": 0.24615384615384617,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 10,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.5,
+     "spread_on_error": 20.72931027380599
+    },
+    "truth": {
+     "f1_at_zero": 0.6554621848739496,
+     "spread_on_error": 10.995222665348386,
+     "f1_drop": 0.7222222222222221,
+     "f1_third": 0.6722689075630252,
+     "f1_occupied": 0.6201550387596898,
+     "f1_monotone_all": 0.6722689075630252,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 11,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705001,
+   "occupied": 77,
+   "holes": 15,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.8076923076923078,
+     "spread_on_error": 12.80912431651825,
+     "f1_drop": 0.832,
+     "f1_third": 0.8280254777070064,
+     "f1_occupied": 0.8518518518518517,
+     "f1_monotone_all": 0.7894736842105264,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 14,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.8588957055214723,
+     "spread_on_error": 14.668240467799642
+    },
+    "truth": {
+     "f1_at_zero": 0.8915662650602411,
+     "spread_on_error": 28.74482063235559,
+     "f1_drop": 0.9104477611940298,
+     "f1_third": 0.8862275449101796,
+     "f1_occupied": 0.8862275449101796,
+     "f1_monotone_all": 0.8862275449101796,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 13,
+     "third_flips": 1
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705002,
+   "occupied": 60,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.8000000000000002,
+     "spread_on_error": 22.960414345144013,
+     "f1_drop": 0.8125,
+     "f1_third": 0.8275862068965518,
+     "f1_occupied": 0.7777777777777778,
+     "f1_monotone_all": 0.8292682926829269,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 18,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.7552447552447552,
+     "spread_on_error": 41.614477951313795
+    },
+    "truth": {
+     "f1_at_zero": 0.7919463087248322,
+     "spread_on_error": 0.8251266935640545,
+     "f1_drop": 0.8818897637795275,
+     "f1_third": 0.842857142857143,
+     "f1_occupied": 0.7866666666666666,
+     "f1_monotone_all": 0.7866666666666666,
+     "refused_cells": 20,
+     "base_hits_on_refused": 4,
+     "third_hits_on_refused": 13,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705003,
+   "occupied": 56,
+   "holes": 26,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.6771653543307087,
+     "spread_on_error": 30.807226943831516,
+     "f1_drop": 0.7115384615384616,
+     "f1_third": 0.7121212121212123,
+     "f1_occupied": 0.7205882352941178,
+     "f1_monotone_all": 0.7445255474452555,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 12,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.7586206896551723,
+     "spread_on_error": 44.503549375454
+    },
+    "truth": {
+     "f1_at_zero": 0.7724137931034483,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.8333333333333333,
+     "f1_third": 0.7724137931034483,
+     "f1_occupied": 0.7671232876712328,
+     "f1_monotone_all": 0.7671232876712328,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 7,
+     "third_flips": 2
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705004,
+   "occupied": 32,
+   "holes": 13,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5970149253731343,
+     "spread_on_error": 26.254275550927304,
+     "f1_drop": 0.576923076923077,
+     "f1_third": 0.5671641791044776,
+     "f1_occupied": 0.5569620253164557,
+     "f1_monotone_all": 0.5915492957746479,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 13,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.7228915662650602,
+     "spread_on_error": 27.902654274885144
+    },
+    "truth": {
+     "f1_at_zero": 0.6956521739130436,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.7804878048780487,
+     "f1_third": 0.735632183908046,
+     "f1_occupied": 0.6274509803921569,
+     "f1_monotone_all": 0.7191011235955056,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 15,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705005,
+   "occupied": 24,
+   "holes": 9,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.4533333333333333,
+     "spread_on_error": 32.605034520989776,
+     "f1_drop": 0.5079365079365079,
+     "f1_third": 0.5066666666666667,
+     "f1_occupied": 0.45977011494252873,
+     "f1_monotone_all": 0.475,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 14,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.6153846153846153,
+     "spread_on_error": 33.46271085421515
+    },
+    "truth": {
+     "f1_at_zero": 0.6133333333333333,
+     "spread_on_error": 0.8930799456187993,
+     "f1_drop": 0.6984126984126985,
+     "f1_third": 0.631578947368421,
+     "f1_occupied": 0.5647058823529412,
+     "f1_monotone_all": 0.6486486486486487,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 11,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705006,
+   "occupied": 26,
+   "holes": 7,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 12.233758119165554,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.2978723404255319,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 13,
+     "third_flips": 2
+    },
+    "corrected": {
+     "f1_at_zero": 0.4680851063829788,
+     "spread_on_error": 5.910063780768978
+    },
+    "truth": {
+     "f1_at_zero": 0.5789473684210525,
+     "spread_on_error": 3.6733405661247516,
+     "f1_drop": 0.625,
+     "f1_third": 0.6027397260273972,
+     "f1_occupied": 0.5116279069767441,
+     "f1_monotone_all": 0.5945945945945945,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 15,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705007,
+   "occupied": 44,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.6299212598425197,
+     "spread_on_error": 29.64743500328596,
+     "f1_drop": 0.6730769230769231,
+     "f1_third": 0.682170542635659,
+     "f1_occupied": 0.6616541353383459,
+     "f1_monotone_all": 0.6717557251908397,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 13,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.6718749999999999,
+     "spread_on_error": 18.885130218837247
+    },
+    "truth": {
+     "f1_at_zero": 0.6666666666666666,
+     "spread_on_error": 4.425487753309561,
+     "f1_drop": 0.7454545454545455,
+     "f1_third": 0.6984126984126985,
+     "f1_occupied": 0.6616541353383459,
+     "f1_monotone_all": 0.6717557251908397,
+     "refused_cells": 20,
+     "base_hits_on_refused": 5,
+     "third_hits_on_refused": 10,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705008,
+   "occupied": 56,
+   "holes": 13,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.7323943661971831,
+     "spread_on_error": 46.31718803804174,
+     "f1_drop": 0.7155963302752294,
+     "f1_third": 0.7007299270072992,
+     "f1_occupied": 0.7586206896551723,
+     "f1_monotone_all": 0.7007299270072992,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 10,
+     "third_flips": 5
+    },
+    "corrected": {
+     "f1_at_zero": 0.7671232876712328,
+     "spread_on_error": 45.87180490913902
+    },
+    "truth": {
+     "f1_at_zero": 0.7777777777777778,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.8429752066115702,
+     "f1_third": 0.7943262411347518,
+     "f1_occupied": 0.7671232876712328,
+     "f1_monotone_all": 0.7671232876712328,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 10,
+     "third_flips": 5
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705009,
+   "occupied": 35,
+   "holes": 13,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.4772727272727273,
+     "spread_on_error": 19.781231551360392,
+     "f1_drop": 0.5555555555555556,
+     "f1_third": 0.5168539325842697,
+     "f1_occupied": 0.5306122448979592,
+     "f1_monotone_all": 0.5531914893617021,
+     "refused_cells": 20,
+     "base_hits_on_refused": 6,
+     "third_hits_on_refused": 9,
+     "third_flips": 11
+    },
+    "corrected": {
+     "f1_at_zero": 0.6666666666666667,
+     "spread_on_error": 17.741045162646394
+    },
+    "truth": {
+     "f1_at_zero": 0.6140350877192983,
+     "spread_on_error": 1.8078312618284433,
+     "f1_drop": 0.6597938144329897,
+     "f1_third": 0.5982905982905983,
+     "f1_occupied": 0.5833333333333334,
+     "f1_monotone_all": 0.5882352941176471,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 6,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705010,
+   "occupied": 50,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.7818181818181817,
+     "spread_on_error": 18.387266249882735,
+     "f1_drop": 0.8181818181818182,
+     "f1_third": 0.7924528301886793,
+     "f1_occupied": 0.7796610169491526,
+     "f1_monotone_all": 0.8333333333333334,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 14,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.7368421052631579,
+     "spread_on_error": 20.310655564537132
+    },
+    "truth": {
+     "f1_at_zero": 0.7246376811594203,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.8135593220338984,
+     "f1_third": 0.7518796992481204,
+     "f1_occupied": 0.7142857142857143,
+     "f1_monotone_all": 0.7142857142857143,
+     "refused_cells": 20,
+     "base_hits_on_refused": 4,
+     "third_hits_on_refused": 9,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705011,
+   "occupied": 28,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5079365079365079,
+     "spread_on_error": 30.334166470913146,
+     "f1_drop": 0.5283018867924528,
+     "f1_third": 0.5,
+     "f1_occupied": 0.4473684210526316,
+     "f1_monotone_all": 0.5230769230769231,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 15,
+     "third_flips": 5
+    },
+    "corrected": {
+     "f1_at_zero": 0.6666666666666666,
+     "spread_on_error": 31.143909995243003
+    },
+    "truth": {
+     "f1_at_zero": 0.6753246753246754,
+     "spread_on_error": 2.2133009664273184,
+     "f1_drop": 0.7536231884057971,
+     "f1_third": 0.6923076923076923,
+     "f1_occupied": 0.6153846153846153,
+     "f1_monotone_all": 0.7200000000000001,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 13,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705012,
+   "occupied": 0,
+   "holes": 0,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 2.597131965716006,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 16,
+     "third_hits_on_refused": 20,
+     "third_flips": 4
+    },
+    "corrected": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 1.0126262133530306
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 13,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705013,
+   "occupied": 22,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.6,
+     "spread_on_error": 24.10915110473268,
+     "f1_drop": 0.5833333333333334,
+     "f1_third": 0.6486486486486486,
+     "f1_occupied": 0.576923076923077,
+     "f1_monotone_all": 0.6666666666666665,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 17,
+     "third_flips": 5
+    },
+    "corrected": {
+     "f1_at_zero": 0.7017543859649122,
+     "spread_on_error": 33.690640033731604
+    },
+    "truth": {
+     "f1_at_zero": 0.6984126984126985,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.8235294117647058,
+     "f1_third": 0.7586206896551725,
+     "f1_occupied": 0.6111111111111112,
+     "f1_monotone_all": 0.7586206896551725,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 15,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705014,
+   "occupied": 46,
+   "holes": 9,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.4126984126984127,
+     "spread_on_error": 4.249425699002152,
+     "f1_drop": 0.3333333333333333,
+     "f1_third": 0.4,
+     "f1_occupied": 0.4210526315789474,
+     "f1_monotone_all": 0.32727272727272727,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 16,
+     "third_flips": 5
+    },
+    "corrected": {
+     "f1_at_zero": 0.5168539325842696,
+     "spread_on_error": 12.394135217669513
+    },
+    "truth": {
+     "f1_at_zero": 0.7387387387387386,
+     "spread_on_error": 4.414428831369925,
+     "f1_drop": 0.7959183673469388,
+     "f1_third": 0.7387387387387386,
+     "f1_occupied": 0.6833333333333333,
+     "f1_monotone_all": 0.7321428571428572,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 11,
+     "third_flips": 6
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705015,
+   "occupied": 74,
+   "holes": 19,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.7183098591549296,
+     "spread_on_error": 14.0424260698734,
+     "f1_drop": 0.7731092436974789,
+     "f1_third": 0.7651006711409396,
+     "f1_occupied": 0.8,
+     "f1_monotone_all": 0.7651006711409396,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 12,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.8375,
+     "spread_on_error": 12.751605174584522
+    },
+    "truth": {
+     "f1_at_zero": 0.8711656441717791,
+     "spread_on_error": 27.055034525437847,
+     "f1_drop": 0.885496183206107,
+     "f1_third": 0.8658536585365852,
+     "f1_occupied": 0.8658536585365852,
+     "f1_monotone_all": 0.8658536585365852,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 13,
+     "third_flips": 1
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705016,
+   "occupied": 50,
+   "holes": 12,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5535714285714285,
+     "spread_on_error": 18.656693697508576,
+     "f1_drop": 0.5494505494505494,
+     "f1_third": 0.5892857142857142,
+     "f1_occupied": 0.5666666666666667,
+     "f1_monotone_all": 0.6153846153846154,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 15,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.6307692307692307,
+     "spread_on_error": 29.177095175338064
+    },
+    "truth": {
+     "f1_at_zero": 0.7194244604316548,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.7499999999999999,
+     "f1_third": 0.7299270072992701,
+     "f1_occupied": 0.7142857142857143,
+     "f1_monotone_all": 0.7142857142857143,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 11,
+     "third_flips": 4
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705017,
+   "occupied": 56,
+   "holes": 26,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.6356589147286821,
+     "spread_on_error": 30.39675495861747,
+     "f1_drop": 0.679611650485437,
+     "f1_third": 0.6356589147286821,
+     "f1_occupied": 0.6766917293233082,
+     "f1_monotone_all": 0.6814814814814815,
+     "refused_cells": 20,
+     "base_hits_on_refused": 6,
+     "third_hits_on_refused": 6,
+     "third_flips": 4
+    },
+    "corrected": {
+     "f1_at_zero": 0.7605633802816901,
+     "spread_on_error": 48.24167459086355
+    },
+    "truth": {
+     "f1_at_zero": 0.7832167832167831,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.8429752066115702,
+     "f1_third": 0.7671232876712328,
+     "f1_occupied": 0.7671232876712328,
+     "f1_monotone_all": 0.7671232876712328,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 5,
+     "third_flips": 3
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705018,
+   "occupied": 12,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.1111111111111111,
+     "spread_on_error": 29.38763515831326,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.30303030303030304,
+     "f1_monotone_all": 0.14285714285714285,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 15,
+     "third_flips": 5
+    },
+    "corrected": {
+     "f1_at_zero": 0.21428571428571427,
+     "spread_on_error": 23.409638051556477
+    },
+    "truth": {
+     "f1_at_zero": 0.5641025641025641,
+     "spread_on_error": 1.5234893189967753,
+     "f1_drop": 0.6153846153846153,
+     "f1_third": 0.5,
+     "f1_occupied": 0.4799999999999999,
+     "f1_monotone_all": 0.5641025641025641,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 12,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705019,
+   "occupied": 14,
+   "holes": 5,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 27.59860122659614,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.22857142857142854,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 16,
+     "third_flips": 2
+    },
+    "corrected": {
+     "f1_at_zero": 0.25,
+     "spread_on_error": 20.088582826239232
+    },
+    "truth": {
+     "f1_at_zero": 0.5333333333333333,
+     "spread_on_error": 2.775659452717017,
+     "f1_drop": 0.611111111111111,
+     "f1_third": 0.5116279069767441,
+     "f1_occupied": 0.4482758620689656,
+     "f1_monotone_all": 0.5833333333333334,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 13,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705020,
+   "occupied": 52,
+   "holes": 10,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5060240963855421,
+     "spread_on_error": 12.714245720152055,
+     "f1_drop": 0.46153846153846156,
+     "f1_third": 0.5,
+     "f1_occupied": 0.47826086956521735,
+     "f1_monotone_all": 0.5316455696202531,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 17,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.5454545454545454,
+     "spread_on_error": 26.114255275078115
+    },
+    "truth": {
+     "f1_at_zero": 0.6542056074766355,
+     "spread_on_error": 12.86633294138729,
+     "f1_drop": 0.6739130434782609,
+     "f1_third": 0.6346153846153846,
+     "f1_occupied": 0.603448275862069,
+     "f1_monotone_all": 0.6324786324786325,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 12,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705021,
+   "occupied": 34,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5217391304347826,
+     "spread_on_error": 30.067114026081654,
+     "f1_drop": 0.5753424657534246,
+     "f1_third": 0.5681818181818182,
+     "f1_occupied": 0.5306122448979592,
+     "f1_monotone_all": 0.5806451612903226,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 13,
+     "third_flips": 12
+    },
+    "corrected": {
+     "f1_at_zero": 0.6153846153846154,
+     "spread_on_error": 19.138797762340552
+    },
+    "truth": {
+     "f1_at_zero": 0.6017699115044248,
+     "spread_on_error": 3.08322499846173,
+     "f1_drop": 0.6458333333333334,
+     "f1_third": 0.5862068965517241,
+     "f1_occupied": 0.5714285714285715,
+     "f1_monotone_all": 0.5862068965517241,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 6,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705022,
+   "occupied": 36,
+   "holes": 10,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.56,
+     "spread_on_error": 27.87168231846675,
+     "f1_drop": 0.611764705882353,
+     "f1_third": 0.5714285714285714,
+     "f1_occupied": 0.5765765765765766,
+     "f1_monotone_all": 0.5773195876288659,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 11,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.6486486486486487,
+     "spread_on_error": 27.784906219086643
+    },
+    "truth": {
+     "f1_at_zero": 0.631578947368421,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.7346938775510204,
+     "f1_third": 0.6428571428571429,
+     "f1_occupied": 0.6101694915254238,
+     "f1_monotone_all": 0.6050420168067226,
+     "refused_cells": 20,
+     "base_hits_on_refused": 4,
+     "third_hits_on_refused": 6,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705023,
+   "occupied": 12,
+   "holes": 7,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.15384615384615383,
+     "spread_on_error": 15.451513659683922,
+     "f1_drop": 0.11764705882352941,
+     "f1_third": 0.3333333333333333,
+     "f1_occupied": 0.2439024390243903,
+     "f1_monotone_all": 0.4761904761904762,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 19,
+     "third_flips": 6
+    },
+    "corrected": {
+     "f1_at_zero": 0.3157894736842105,
+     "spread_on_error": 21.173307121807586
+    },
+    "truth": {
+     "f1_at_zero": 0.4489795918367347,
+     "spread_on_error": 0.9592340156646364,
+     "f1_drop": 0.5263157894736842,
+     "f1_third": 0.5,
+     "f1_occupied": 0.4,
+     "f1_monotone_all": 0.47058823529411764,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 14,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705024,
+   "occupied": 20,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5000000000000001,
+     "spread_on_error": 32.29096122377326,
+     "f1_drop": 0.43243243243243246,
+     "f1_third": 0.4615384615384615,
+     "f1_occupied": 0.4923076923076923,
+     "f1_monotone_all": 0.6122448979591838,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 13,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.5423728813559321,
+     "spread_on_error": 37.441906342114194
+    },
+    "truth": {
+     "f1_at_zero": 0.5757575757575758,
+     "spread_on_error": 0.924975657962328,
+     "f1_drop": 0.6785714285714285,
+     "f1_third": 0.6229508196721312,
+     "f1_occupied": 0.5194805194805194,
+     "f1_monotone_all": 0.6229508196721312,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 15,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705025,
+   "occupied": 8,
+   "holes": 7,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 24.652010183845448,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.13793103448275862,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 18,
+     "third_flips": 4
+    },
+    "corrected": {
+     "f1_at_zero": 0.09090909090909091,
+     "spread_on_error": 24.922635200550904
+    },
+    "truth": {
+     "f1_at_zero": 0.4285714285714285,
+     "spread_on_error": 3.210066881254348,
+     "f1_drop": 0.4615384615384615,
+     "f1_third": 0.2857142857142857,
+     "f1_occupied": 0.4210526315789474,
+     "f1_monotone_all": 0.48275862068965514,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 12,
+     "third_flips": 11
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705026,
+   "occupied": 0,
+   "holes": 0,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 2.597131965716006,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 16,
+     "third_hits_on_refused": 20,
+     "third_flips": 4
+    },
+    "corrected": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 1.0126262133530306
+    },
+    "truth": {
+     "f1_at_zero": 0.0,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.0,
+     "f1_third": 0.0,
+     "f1_occupied": 0.0,
+     "f1_monotone_all": 0.0,
+     "refused_cells": 20,
+     "base_hits_on_refused": 16,
+     "third_hits_on_refused": 14,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705027,
+   "occupied": 22,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.5000000000000001,
+     "spread_on_error": 28.3688469159406,
+     "f1_drop": 0.23529411764705882,
+     "f1_third": 0.22222222222222218,
+     "f1_occupied": 0.4782608695652174,
+     "f1_monotone_all": 0.5333333333333333,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 12,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.5882352941176471,
+     "spread_on_error": 11.116978257347846
+    },
+    "truth": {
+     "f1_at_zero": 0.6774193548387099,
+     "spread_on_error": 1.294965921147259,
+     "f1_drop": 0.7450980392156863,
+     "f1_third": 0.7213114754098361,
+     "f1_occupied": 0.5945945945945945,
+     "f1_monotone_all": 0.6875000000000001,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 16,
+     "third_flips": 9
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705028,
+   "occupied": 36,
+   "holes": 7,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.46875000000000006,
+     "spread_on_error": 11.367529867202835,
+     "f1_drop": 0.5384615384615384,
+     "f1_third": 0.5714285714285715,
+     "f1_occupied": 0.4935064935064935,
+     "f1_monotone_all": 0.634920634920635,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 17,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.5625000000000001,
+     "spread_on_error": 13.379946995730444
+    },
+    "truth": {
+     "f1_at_zero": 0.6206896551724138,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.693069306930693,
+     "f1_third": 0.631578947368421,
+     "f1_occupied": 0.5901639344262295,
+     "f1_monotone_all": 0.6153846153846153,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 9,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705029,
+   "occupied": 62,
+   "holes": 13,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.7445255474452556,
+     "spread_on_error": 21.36262205960545,
+     "f1_drop": 0.7964601769911505,
+     "f1_third": 0.7769784172661871,
+     "f1_occupied": 0.8027210884353742,
+     "f1_monotone_all": 0.7801418439716311,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 12,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.8133333333333332,
+     "spread_on_error": 19.72273890468324
+    },
+    "truth": {
+     "f1_at_zero": 0.8157894736842105,
+     "spread_on_error": 11.327776532342424,
+     "f1_drop": 0.8235294117647058,
+     "f1_third": 0.8157894736842105,
+     "f1_occupied": 0.8157894736842105,
+     "f1_monotone_all": 0.8157894736842105,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 13,
+     "third_flips": 0
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705030,
+   "occupied": 80,
+   "holes": 16,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.3272727272727273,
+     "spread_on_error": 22.284523987006416,
+     "f1_drop": 0.2727272727272727,
+     "f1_third": 0.3508771929824561,
+     "f1_occupied": 0.4132231404958678,
+     "f1_monotone_all": 0.37383177570093457,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 10,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.4671532846715329,
+     "spread_on_error": 38.100618368330025
+    },
+    "truth": {
+     "f1_at_zero": 0.6751592356687898,
+     "spread_on_error": 14.196739118667676,
+     "f1_drop": 0.704225352112676,
+     "f1_third": 0.670807453416149,
+     "f1_occupied": 0.6506024096385542,
+     "f1_monotone_all": 0.670807453416149,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 9,
+     "third_flips": 10
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705031,
+   "occupied": 56,
+   "holes": 24,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.634920634920635,
+     "spread_on_error": 29.910026870309427,
+     "f1_drop": 0.66,
+     "f1_third": 0.6923076923076923,
+     "f1_occupied": 0.6917293233082706,
+     "f1_monotone_all": 0.7007299270072992,
+     "refused_cells": 20,
+     "base_hits_on_refused": 8,
+     "third_hits_on_refused": 14,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.7671232876712328,
+     "spread_on_error": 41.69198669042473
+    },
+    "truth": {
+     "f1_at_zero": 0.7671232876712328,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.8333333333333333,
+     "f1_third": 0.7832167832167831,
+     "f1_occupied": 0.7671232876712328,
+     "f1_monotone_all": 0.7671232876712328,
+     "refused_cells": 20,
+     "base_hits_on_refused": 6,
+     "third_hits_on_refused": 9,
+     "third_flips": 3
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705032,
+   "occupied": 12,
+   "holes": 8,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.21428571428571427,
+     "spread_on_error": 25.81223357629468,
+     "f1_drop": 0.125,
+     "f1_third": 0.1818181818181818,
+     "f1_occupied": 0.2926829268292683,
+     "f1_monotone_all": 0.4615384615384615,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 16,
+     "third_flips": 8
+    },
+    "corrected": {
+     "f1_at_zero": 0.33333333333333337,
+     "spread_on_error": 24.067005195711072
+    },
+    "truth": {
+     "f1_at_zero": 0.5333333333333333,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.5714285714285715,
+     "f1_third": 0.5365853658536586,
+     "f1_occupied": 0.4210526315789474,
+     "f1_monotone_all": 0.5714285714285715,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 16,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705033,
+   "occupied": 14,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.13333333333333333,
+     "spread_on_error": 29.28971145238706,
+     "f1_drop": 0.09999999999999999,
+     "f1_third": 0.2758620689655172,
+     "f1_occupied": 0.26666666666666666,
+     "f1_monotone_all": 0.4444444444444445,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 17,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.43478260869565216,
+     "spread_on_error": 23.685345166839706
+    },
+    "truth": {
+     "f1_at_zero": 0.48148148148148157,
+     "spread_on_error": 0.924975657962328,
+     "f1_drop": 0.5454545454545454,
+     "f1_third": 0.5306122448979592,
+     "f1_occupied": 0.42424242424242425,
+     "f1_monotone_all": 0.5416666666666667,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 17,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705034,
+   "occupied": 26,
+   "holes": 9,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.33333333333333337,
+     "spread_on_error": 29.790304231919492,
+     "f1_drop": 0.19047619047619047,
+     "f1_third": 0.1935483870967742,
+     "f1_occupied": 0.43999999999999995,
+     "f1_monotone_all": 0.375,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 12,
+     "third_flips": 5
+    },
+    "corrected": {
+     "f1_at_zero": 0.5714285714285715,
+     "spread_on_error": 14.926677842415076
+    },
+    "truth": {
+     "f1_at_zero": 0.7027027027027027,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.7301587301587301,
+     "f1_third": 0.6842105263157895,
+     "f1_occupied": 0.6046511627906976,
+     "f1_monotone_all": 0.6582278481012659,
+     "refused_cells": 20,
+     "base_hits_on_refused": 15,
+     "third_hits_on_refused": 13,
+     "third_flips": 6
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705035,
+   "occupied": 44,
+   "holes": 11,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.6229508196721312,
+     "spread_on_error": 29.76041227623134,
+     "f1_drop": 0.6732673267326732,
+     "f1_third": 0.6984126984126985,
+     "f1_occupied": 0.6717557251908397,
+     "f1_monotone_all": 0.6929133858267718,
+     "refused_cells": 20,
+     "base_hits_on_refused": 7,
+     "third_hits_on_refused": 15,
+     "third_flips": 12
+    },
+    "corrected": {
+     "f1_at_zero": 0.6880000000000001,
+     "spread_on_error": 17.86193268425904
+    },
+    "truth": {
+     "f1_at_zero": 0.6875000000000001,
+     "spread_on_error": 3.468628123269446,
+     "f1_drop": 0.7339449541284404,
+     "f1_third": 0.682170542635659,
+     "f1_occupied": 0.6616541353383459,
+     "f1_monotone_all": 0.6717557251908397,
+     "refused_cells": 20,
+     "base_hits_on_refused": 9,
+     "third_hits_on_refused": 8,
+     "third_flips": 5
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705036,
+   "occupied": 26,
+   "holes": 10,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.45454545454545453,
+     "spread_on_error": 18.804089580905973,
+     "f1_drop": 0.47058823529411764,
+     "f1_third": 0.4193548387096774,
+     "f1_occupied": 0.4473684210526316,
+     "f1_monotone_all": 0.4307692307692308,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 11,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.5352112676056338,
+     "spread_on_error": 31.015781867572056
+    },
+    "truth": {
+     "f1_at_zero": 0.6666666666666666,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.7222222222222222,
+     "f1_third": 0.6842105263157895,
+     "f1_occupied": 0.5652173913043478,
+     "f1_monotone_all": 0.6666666666666666,
+     "refused_cells": 20,
+     "base_hits_on_refused": 14,
+     "third_hits_on_refused": 16,
+     "third_flips": 8
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705037,
+   "occupied": 26,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.6060606060606061,
+     "spread_on_error": 21.214602783635875,
+     "f1_drop": 0.6274509803921569,
+     "f1_third": 0.6567164179104478,
+     "f1_occupied": 0.5897435897435898,
+     "f1_monotone_all": 0.6666666666666665,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 16,
+     "third_flips": 9
+    },
+    "corrected": {
+     "f1_at_zero": 0.6933333333333334,
+     "spread_on_error": 22.75173306006352
+    },
+    "truth": {
+     "f1_at_zero": 0.6933333333333334,
+     "spread_on_error": 1.045801413846382,
+     "f1_drop": 0.7575757575757575,
+     "f1_third": 0.732394366197183,
+     "f1_occupied": 0.5977011494252873,
+     "f1_monotone_all": 0.7536231884057971,
+     "refused_cells": 20,
+     "base_hits_on_refused": 13,
+     "third_hits_on_refused": 17,
+     "third_flips": 6
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705038,
+   "occupied": 20,
+   "holes": 10,
+   "column_monotone_truth": true,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.34615384615384615,
+     "spread_on_error": 23.594001851540813,
+     "f1_drop": 0.3157894736842105,
+     "f1_third": 0.3529411764705882,
+     "f1_occupied": 0.39999999999999997,
+     "f1_monotone_all": 0.425531914893617,
+     "refused_cells": 20,
+     "base_hits_on_refused": 12,
+     "third_hits_on_refused": 13,
+     "third_flips": 7
+    },
+    "corrected": {
+     "f1_at_zero": 0.5573770491803278,
+     "spread_on_error": 28.382665743834643
+    },
+    "truth": {
+     "f1_at_zero": 0.5714285714285715,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.6440677966101694,
+     "f1_third": 0.6031746031746031,
+     "f1_occupied": 0.5,
+     "f1_monotone_all": 0.6060606060606061,
+     "refused_cells": 20,
+     "base_hits_on_refused": 11,
+     "third_hits_on_refused": 16,
+     "third_flips": 7
+    }
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "seed": 705039,
+   "occupied": 48,
+   "holes": 14,
+   "column_monotone_truth": false,
+   "arms": {
+    "own": {
+     "f1_at_zero": 0.696969696969697,
+     "spread_on_error": 31.15762989697483,
+     "f1_drop": 0.7222222222222222,
+     "f1_third": 0.7142857142857143,
+     "f1_occupied": 0.6911764705882353,
+     "f1_monotone_all": 0.7058823529411764,
+     "refused_cells": 20,
+     "base_hits_on_refused": 10,
+     "third_hits_on_refused": 14,
+     "third_flips": 10
+    },
+    "corrected": {
+     "f1_at_zero": 0.7384615384615384,
+     "spread_on_error": 34.074357431053976
+    },
+    "truth": {
+     "f1_at_zero": 0.7111111111111111,
+     "spread_on_error": 0.0,
+     "f1_drop": 0.782608695652174,
+     "f1_third": 0.7384615384615384,
+     "f1_occupied": 0.6956521739130436,
+     "f1_monotone_all": 0.6956521739130436,
+     "refused_cells": 20,
+     "base_hits_on_refused": 6,
+     "third_hits_on_refused": 11,
+     "third_flips": 7
+    }
+   }
+  }
+ ],
+ "seconds": 261.498
+}

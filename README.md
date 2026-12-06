@@ -442,3 +442,14 @@ AUROC of `-|logit|` for error is `0.8578` at the exact frame and `0.8371` at the
 read does rank its errors and the open object is the refusal *rule*, not the signal
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-137; report
 `docs/exp137-refusal-head.json`).
+
+**2026-12-06, the refusal rule, refused, and the constraint is the thing.** EXP-138 asked what a
+refused cell does to a board's answer, against five bars committed with the instrument before the run.
+Deciding the refused decile from each column's surface and scoring the whole board gains `+0.020101`
+pooled F1 (bar `0.020`, by `0.000101`) but only `+0.010173` at the board median, `+0.006872` at the
+exact frame, and it trails the same constraint applied to every cell by `0.028650`, so it is refused
+on three of five. The refused cells do carry information (`1,308` -> `1,536` of `2,400` right), but
+the information is the board's surface: the monotone column fit on every cell reads `0.504390` against
+`0.455638` with no refusal at all, and it is a deterministic teacher rather than a shipped path
+([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-138; report
+`docs/exp138-refusal-rule.json`).

@@ -68,6 +68,20 @@ it is handed - logit AUROC `0.598` on fourwide at the exact frame against `0.936
 geometrically exact frame is the best frame for this read on two clients and the worst on the third:
 no frame ordering is claimed, and no pooled frame mean is read as a frame's value.
 
+**Carrying a refused cell as an unknown is refused, and the constraint turns out to carry the gain (EXP-138).** The
+card asked what a refused cell does to a board's answer, against five bars committed with the
+instrument. On the shipped frame the third-state rule - the refused decile decided by each column's
+surface and scored on the whole board - gains `+0.020101` pooled (bar `0.020`, cleared by `0.000101`)
+but only `+0.010173` at the board median, `fourtris` not at all (`0.000000` median, `17` of `40`
+boards improved), `+0.006872` at the exact frame (bar `0.020`), and it trails the same constraint
+applied to every cell by `0.028650` (slack `0.020`): `refused`, three of five. The refused cells
+themselves do carry information (`1,308` -> `1,536` of `2,400`, `54.5%` -> `64.0%`), but that
+information is the board's surface and not the refusal - the constraint on every cell reads `0.504390`
+pooled (`+0.048752`, median `+0.041298`, `86` of `120`) with no refusal at all, and the literal
+"unknown is occupied" reading gains `+0.029643`. The prior is strong but false on `71` of `120` boards
+(`5.475%` of cells), so the projection is a teacher and the next object is a learned read-out
+constrained to the same surface family.
+
 **The candidate refusal signal is refused, and the margin already ranks the errors (EXP-137).** The
 structure statistic EXP-136 measured clears the card's pooled bar (`0.5412` against `0.520`) and fails
 the other two: its median board AUROC for the read's error is `0.4760`, below chance, and it trails the
@@ -103,42 +117,44 @@ is unimplemented at this checkpoint.
 
 ## The latest three checkpoints
 
-1. **2026-12-05 (thirty-six) - the structure signal is refused as a refusal head, and the margin's
+1. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
+   carries the gain.** EXP-138's third-state rule gains `+0.020101` pooled but `+0.010173` at the
+   board median, `+0.006872` at the exact frame, and trails the same constraint applied everywhere by
+   `0.028650`, so `refused` on three of five bars. The refused cells do carry `+9.5` points of hit
+   rate, but the monotone column fit gains `+0.048752` with no refusal at all, and that is the
+   teacher the next card must beat.
+2. **2026-12-05 (thirty-six) - the structure signal is refused as a refusal head, and the margin's
    "anti-ranking" is an orientation.** EXP-137 applied a bar committed with the instrument: pooled
    spread AUROC `0.5412` (passes `0.520`), median board `0.4760` (fails), advantage over the margin
    `-0.2755` (fails), so `refused`. The signal's heading flips between frames, and the recorded
    `0.142212` is the margin's `0.8578` inverted - the ranking exists, the policy does not.
-2. **2026-12-05 (thirty-five) - the frame contradiction is arithmetic plus flat skin, and no frame
+3. **2026-12-05 (thirty-five) - the frame contradiction is arithmetic plus flat skin, and no frame
    ordering is claimed.** EXP-136 measures the pixel structure under each cell on the same `120`
    boards: the exact frame's `65`/`79` board wins and `0.577352` median come from its `80` improved
    boards (`0.675242`), while its mean is dragged by the `40` fourwide boards (`0.061072`), whose
    cells are flat at the true pitch (`0.64` occupied against `1.03` empty) and unreadable to the head
    there (`0.598` logit AUROC). Admission held at `0.0` on all `360` values.
-3. **2026-12-05 (thirty-four) - the head is measured at its frame, and it is `0.307347` short.**
-   EXP-135 reads the frozen head at the admitted frame (`runtime.occupancy_at_frame`) on the `120`
-   held-out boards: `own` reproduces EXP-132 at `0.0`, the correction is `+0.086634` pooled
-   (`help`), and the head's label-chosen bound `0.555290` sits `-0.307347` below `0.862637` with no
-   crossing near the `5%` error the ceiling assumes. `-r1`/`-r2`/`-r3` are retained, the re-issues
-   identical to `0.0`, and V-362 is the report-overwrite repair.
 
 ## Next
 
-**Next now:** the refusal **rule** - what a refused cell does to a board's answer, i.e. the
-board-level consequence of "unknown is not empty". EXP-137 closed the *signal* question: the interior
-structure is refused as an uncertainty head (`0.4760` median board AUROC, `-0.2755` against the
-margin), and the ranking a refusal rule would need already exists in the margin (`0.8167` pooled,
-`0.8371` median per board, at the shipped frame). What does not exist is a measured rule that turns
-that ranking into a better answer: dropping the least-certain decile moves pooled F1 `0.4556` ->
-`0.4470` at the shipped frame. Nothing may claim a frame ordering in the meantime: EXP-136 refuses
-it, and EXP-135 refuses a further frame arm as a route to `0.862637`.
-
-- **Measured, and what it prices.** The head is `0.307347` short of its ceiling at its own
-  label-chosen bound, and no crossing of any arm reaches `5%` per-cell error, so a route to
-  `0.862637` has to change the read and not its frame; the release-gate arithmetic of
+**Next now:** the structural **decoder** - whether a learned read-out constrained to the boards'
+surface family can reach the deterministic projection's `0.504390`, or whether the gain dies when the
+structure has to be learned. EXP-138 closed the refusal-*rule* question and turned it over: refusing a
+cell and deciding it from the board's column surface is worth `+0.020101` pooled, but only `+0.010173`
+at the board median and `+0.006872` at the exact frame, while the same constraint applied to every
+cell - no refusal, no unknown - is worth `+0.048752` pooled (`0.504390` against `0.455638`, median
+`+0.041298`, `86` of `120` boards) and `+0.033717` at the exact frame. The information is the board's
+surface and the refusal is not what recovers it. Because the constraint is deterministic and false on
+`71` of `120` boards, AGENTS rule 3 keeps it out of the inference path: it is a teacher, and the
+object is a head that has to learn it. Nothing may claim a frame ordering in the meantime: EXP-136
+refuses it, and EXP-135 refuses a further frame arm as a route to `0.862637`.
+- **Measured, and what it prices.** The ceiling is `0.358247` away from the best downstream number
+  this record has: the projection reads `0.504390` at the shipped frame against `0.862637`, and it
+  also sits below EXP-135's corrected-frame label-chosen bound `0.555290` (a different arm and frame,
+  stated as such), so spending on the read's output does not approach the ceiling and the route there
+  stays a better read. The release-gate arithmetic of
   [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) still prices a head that cannot reach `0.026%`
-  per-cell error. Refusal is no longer a signal question (EXP-137: the margin ranks errors at
-  `0.8167`, the structure signal is refused) but a policy one, and the `166` captures still cannot
-  supervise it.
+  per-cell error, and the `166` captures still cannot supervise refusal.
 - **Do not** read RMS frame error as the objective, and do not read any pooled frame mean as a
   frame's value: EXP-136 refuses cross-frame monotonicity, the exact frame is the best arm on `65`
   of `120` boards and the worst on the `40` fourwide ones, and the rule is per client.

@@ -77,6 +77,15 @@ rather than uncertainty. The margin's recorded `0.142212` turns out to be its co
 and what fails is the abstention policy (`0.4556` -> `0.4470` at the shipped frame). No real `95%`
 number is claimed and the `166` captures remain **no** for occupancy.
 
+**2026-12-06 (EXP-138):** the refusal rule is refused, and the board's surface - not the refusal - is
+what carries recoverable information. Against five bars committed with the instrument, deciding the
+refused decile from each column's surface gains `+0.020101` pooled but `+0.010173` at the board
+median, `+0.006872` at the exact frame, and trails the same constraint applied to every cell by
+`0.028650`, so it is refused on three of five. The refused cells do carry `+9.5` points of hit rate,
+but the monotone column fit gains `+0.048752` (`0.504390`) with no refusal at all, and it is false on
+`71` of `120` boards, so it is a teacher for a learned read-out rather than a rule. No real `95%`
+number is claimed and the `166` captures remain **no** for occupancy.
+
 The current State 1.1 and one-board prototype have narrower capacity than the
 end goal. Do not quietly reduce the goal to the prototype's existing coverage.
 The supplied research brief is design evidence; it is not an instruction to

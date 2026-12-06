@@ -10948,3 +10948,72 @@ card, so the run applies them mechanically and no bar can move after a result is
 - Cost: `360` read passes (about `200` s); declared `2048` MiB, `1800` s, `360` work items under
   `runs/exp138-refusal-rule-r1-job.json`.
 - Disk: one report under `2` MiB.
+### EXP-138 - result
+
+Status: **read; the third-state rule is refused on three of the card's five bars.** Receipts
+`runs/exp138-refusal-rule-r1-job.json` (`failed`, exit `1`, `181.103` s, clean at `86bad21`) and
+`runs/exp138-refusal-rule-r2-job.json` (`passed`, exit `0`, `264.062` s, clean at `ee0506c`); report
+`docs/exp138-refusal-rule.json`. The bars were written into `BAR` and committed with this card at
+`86bad21`, before either run, and none of them moved.
+
+**One instrument repair, no bar moved.** `-r1` read all `120` boards and every arm and then died at
+the write: a `numpy` bool is not a JSON value, so a gate comparison took the whole run's numbers with
+it (V-364). `json_ready` converts numpy scalars at the one boundary; `-r2` is the named run and `-r1`
+is retained as the record of the repair.
+
+**Gates held.** All `360` per-board F1 values reproduce `docs/exp135-head-at-frame.json` at `0.0`, the
+untouched shipped path reproduces `0.4556379977009091` at `1e-12`, and the incumbent `drop` arm
+reproduces EXP-137's `0.447011` at `1e-6` - so the arms differ only in what a refused cell does.
+
+| bar (shipped frame unless stated) | needed | measured | |
+|---|---|---|---|
+| pooled F1 gain over `base` | `>= 0.020` | `+0.020101` | pass |
+| median per-board gain | `>= 0.020` | `+0.010173` | **fail** |
+| every client's median board gain | `>= 0.000` | `0.000000` (`fourtris`) | pass, at exactly zero |
+| one client's share of the pooled gain | `<= 0.50` | `0.381497` | pass |
+| same gain at the `truth` frame | `>= 0.020` | `+0.006872` | **fail** |
+| `third` against `monotone_all` | `>= -0.020` | `-0.028650` | **fail** |
+
+**Pooled, by arm** (`own` / `truth`): `base` `0.455638` / `0.522488`; `drop` `0.447011` / `0.560542`;
+`third` `0.475739` / `0.529360`; `occupied` `0.485281` / `0.494503`; `monotone_all` `0.504390` /
+`0.556205`. Per-board medians against `base`: `third` `+0.010173` (`68` of `120` improved), `occupied`
+`+0.038784` (`86`), `monotone_all` `+0.041298` (`86`), `drop` `-0.013848` (`38`).
+
+- **The claim is refused, and the pooled pass is a mix.** `+0.020101` clears `0.020` by `0.000101`
+  while the median board moves `+0.010173`, and the mix is one client's absence: `fourtris` gains
+  `+0.017113` pooled with a median board gain of `0.000000`, a mean of `-0.006577` and `17` of `40`
+  boards improved, against `fourwide` `+0.025240`/`+0.033513` (`29` of `40`) and `blueprint`
+  `+0.023808`/`+0.011032` (`22` of `40`). This is EXP-137's failure made mechanical by the card's own
+  per-board and per-client bars, and caught by them.
+- **The refused cells do carry information.** Across `2,400` refused cells (`20` a board) the shipped
+  read is right about `1,308` and the constrained decision about `1,536` - a `54.5%` -> `64.0%` hit
+  rate, `+10.9`/`+5.0`/`+12.6` points by client, with `924` cells flipped. The direction of the effect
+  is stable on that population; what is not stable is its board-level size.
+- **But the gain is the constraint's, not the refusal's.** The same column-surface fit applied to
+  *every* cell reads `0.504390`, `+0.048752` over `base` (`2.4x` the third state's gain) with a median
+  board gain nearly four times larger and the same `86` of `120` boards improved, and it holds at the
+  exact frame too (`0.556205`, `+0.033717`). The attribution bar is missed by `0.008650` past its
+  slack, so the card cannot credit the refusal with it. A rule that never needs a refusal gains more
+  than the rule that is only a refusal.
+- **The most literal reading wins the diagnostic.** "Unknown is not empty" taken as *occupied* reads
+  `0.485281` (`+0.029643` pooled, median `+0.038784`), better than carrying the unknown and deciding
+  it by structure. The read under-predicts occupancy at this frame, so refusing to empty a cell helps
+  for the trivial reason, not the structural one.
+- **Not frame-stable.** At the exact frame the third state gains `+0.006872`, a tenth of its shipped
+  gain, while `drop` *gains* there (`0.522488` -> `0.560542`) and is the best simple policy at that
+  frame. That `0.560542` independently reproduces EXP-134's recorded exact-frame abstention
+  (`0.5225` -> `0.5605`) - a corroboration of a number this card did not set out to check.
+- **Named boards** (`base` -> `third`, refused hit `before` -> `after`): weakest `blueprint/705027`
+  `0.500` -> `0.222` (`15` -> `12` of `20`, `9` flips), `fourtris/703020` `0.333` -> `0.100`,
+  `blueprint/705000` `0.239` -> `0.034`, `blueprint/705034` `0.333` -> `0.194`, `fourtris/703026`
+  `0.571` -> `0.440`; strongest `blueprint/705023` `0.154` -> `0.333` (`13` -> `19`),
+  `blueprint/705033` `0.133` -> `0.276`, `fourwide/704003` `0.395` -> `0.506`,
+  `blueprint/705028` `0.469` -> `0.571`, `fourwide/704017` `0.378` -> `0.477`. Where the shipped read
+  was already good the surface can cost five cells; where it was near zero the surface recovers six.
+- **The prior's validity is measured, not assumed.** `71` of the `120` boards carry a hole (`1,314`
+  cells, `5.475%`, `49` boards exactly column-monotone), so the constraint is a strong prior and not
+  a guarantee - and that is the reason the deterministic projection can never ship as it stands
+  (AGENTS rule 3): it is a teacher, and the next object is a learned read-out that has to earn it.
+- **The ceiling is untouched.** `0.504390` is `0.358247` below `0.862637` and below EXP-135's
+  corrected-frame label-chosen bound `0.555290` (a different arm and frame, stated as such), so no
+  downstream spending on this read reaches the ceiling: the route there still has to be a better read.
