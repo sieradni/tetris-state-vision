@@ -496,4 +496,14 @@ refit reads `0.470291` against the shipped `0.522488` while the structural refit
 gain is frame-specific and the two arms trade places ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md),
 EXP-142; report `docs/exp142-truth-refit.json`).
 
+**2026-12-06, EXP-143: three paired draws bank the truth refit at the shipped frame and confirm its
+exact-frame loss.** With the worst seed deciding and every gate reproduced per seed (shipped `0.455638`,
+`0.522488`, projection `0.504390`/`0.556205` at `1e-12`, seed `0` at EXP-142's `0.540030`/`0.486124`), the
+refit clears the shipped head on pooled F1, the board median and every client's median in all three draws -
+`0.540030`/`0.534399`/`0.532207` against a `0.475638` bar, spread `0.007824` against an effect of
+`+0.076569`..`+0.084392`. At the exact frame it reads `0.470291`/`0.455766`/`0.455776` against `0.542488`
+and loses to the shipped head, and the projection margin is refused in every draw on `fourwide`
+(`0.401248`/`0.404830`/`0.390751` against `0.424819`). The frame split is measured, not a limitation note
+([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-143; report `docs/exp143-seed-block.json`).
+
 `docs/exp141-column-context.json`; defectsX `V-365`, `V-366` in [docs/BUG_LOG.md](docs/BUG_LOG.md)).

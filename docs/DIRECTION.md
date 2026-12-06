@@ -162,6 +162,18 @@ under the `0.020` floor, `0.035643` pooled below the projection, and the truth-t
 together, which corrects the one-budget reading in the paragraph above. The projection stays a teacher,
 and `0.862637` remains a better read.
 
+**2026-12-06, EXP-143: the truth refit's shipped-frame gain holds across three draws and its exact-frame
+loss is real.** With the worst seed deciding, the cell-only truth refit clears the shipped head on all three
+statistics in all three paired fit draws - pooled `0.540030`/`0.534399`/`0.532207` against a `0.475638` bar,
+board medians `0.616516`/`0.604826`/`0.614144` against `0.418020`, every client's median up by more than
+`0.020` - with a seed spread of `0.007824` against an effect of `+0.076569`..`+0.084392`. At the exact frame
+the same arm reads `0.470291`/`0.455766`/`0.455776` against a `0.542488` bar and loses
+`0.052197`/`0.066722`/`0.066712` to the shipped head, and the projection's margin is refused in every draw
+because `fourwide` reads `0.401248`/`0.404830`/`0.390751` against `0.424819`. So the shipped-frame gain over
+the shipped head is banked, the exact-frame advantage and the projection margin are not, and the frame split
+is a measured fact - the truth refit owns one frame and the structural refit the other, with no form tested
+holding both. No frame ordering is claimed, nothing undeployable is credited, `0.862637` untouched.
+
 **2026-12-06, EXP-142: the truth-target refit passes the shipped-head bar and fails the projection's, on
 one client.** Promoting the corrected control to a claim-bearing arm and changing nothing else, held-out
 pooled F1 reads `0.540030` against a `0.475638` bar (`+0.084392` over the shipped `0.455638`), its board

@@ -94,7 +94,15 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
-**2026-12-06 (EXP-141):****2026-12-06 (EXP-142):** the truth-target refit is the record's first deployable read to clear the
+**2026-12-06 (EXP-141):****2026-12-06 (EXP-143):** three paired fit draws settle the truth refit. At the shipped frame it clears the
+shipped head on pooled F1, the board median and every client's median in all three draws
+(`0.540030`/`0.534399`/`0.532207` against a `0.475638` bar), with a seed spread of `0.007824` against an
+effect of `+0.077`..`+0.084` - banked. At the exact frame it reads `0.470291`/`0.455766`/`0.455776`
+against a `0.542488` bar and loses to the shipped head, and the projection's margin is refused in every
+draw on `fourwide` (`0.401248`/`0.404830`/`0.390751` against `0.424819`) - not banked. No tested form holds
+both frames. No surface rule, threshold or per-board adjustment enters inference.
+
+**2026-12-06 (EXP-142):** the truth-target refit is the record's first deployable read to clear the
 shipped head by the `0.020` floor - pooled `0.540030` against `0.455638`, board median `0.616516`, every
 client's median up (`+0.267801`/`+0.051635`/`+0.184281`) - and it still refuses the projection's bar
 because `fourwide` reads `0.401248`, `0.003571` below the projection's `0.404819` where `+0.020` was

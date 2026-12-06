@@ -11491,6 +11491,16 @@ structural), so the arms are the corrected instrument and nothing was re-fitted 
   card's claim is met while the *programme-level* adoption of the truth refit is not yet banked.
 - **Next:** the three-seed paired block that would bank it, with the cross-frame reversal and the
   `fourwide` shortfall named as the two things it must answer.
+**Amended by EXP-143, 2026-12-06 - confirmed, not overturned.** The three-draw block above this line's
+subject settles both facts this card left open and leaves the claim standing. Claim 1 is **confirmed**: in
+all three paired fit draws the refit clears the shipped head on pooled F1 (`0.540030`/`0.534399`/`0.532207`
+against `0.475638`), the board median (`0.616516`/`0.604826`/`0.614144` against `0.418020`) and every
+client's median, with a seed spread of `0.007824` against an effect of `+0.076569`..`+0.084392`. The
+"stated limitation" on the exact frame is upgraded to a measured fact: the refit loses
+`0.052197`/`0.066722`/`0.066712` to the shipped head there in the three draws, so it is not a one-block
+accident. Claim 2's refusal is also stable - `fourwide` reads `0.401248`/`0.404830`/`0.390751` against a
+`0.424819` bar in the three draws. Report `docs/exp143-seed-block.json`.
+
 ## EXP-143 - does the truth refit's gain survive three paired fit draws, at both frames?
 
 Status: **pre-registered before its gated run**, 2026-12-06. Instrument `scripts/exp143_seed_block.py`; the
@@ -11553,3 +11563,49 @@ committed with this card, so the run applies them mechanically and nothing can m
 - Cost: about `2,340` read passes; declared `2048` MiB, `2400` s, `2,700` work items under
   `runs/exp143-seed-block-r1-job.json`.
 - Disk: one report under `2` MiB.
+
+
+### EXP-143 - result
+
+Result (2026-12-06): **run, (a) met across all three draws, (b) and (c) refused in all three.**
+`runs/exp143-seed-block-r1-job.json` (`passed`, exit `0`, `752.650` s, clean at `31025c6`); report
+`docs/exp143-seed-block.json`. Every gate held in every seed - the untouched path reproduced `0.455638` and
+`0.522488`, EXP-138's projection `0.504390`/`0.556205` at `1e-12`, and seed `0` reproduced EXP-142's truth
+refit `0.540030` and structural refit `0.486124` at `1e-6` - so the three draws are the same instrument and
+the block is paired on the same `120` boards.
+
+- **(a) The shipped-frame gain survives: met on all three draws.** Pooled `0.540030` / `0.534399` /
+  `0.532207` against a `0.475638` bar; board medians `0.616516` / `0.604826` / `0.614144` against
+  `0.418020`; every client's median clears its shipped median by more than `0.020` in every draw
+  (`fourtris` `0.708277`/`0.702022`/`0.701795` against `0.440476`; `fourwide`
+  `0.401248`/`0.404830`/`0.390751` against `0.349613`; `blueprint` `0.687293`/`0.692121`/`0.691608`
+  against `0.503012`). The seed-to-seed spread of the pooled figure is `0.007824` against an effect of
+  `+0.076569`..`+0.084392` over the shipped head, so the effect is roughly ten times the noise. EXP-142's
+  claim 1 stands, and the truth-target refit is the record's first banked deployable gain over the shipped
+  read.
+- **(b) The exact-frame gain does not survive: refused in all three draws.** Pooled `0.470291` /
+  `0.455766` / `0.455776` against a `0.542488` bar; board medians `0.537815` / `0.533333` / `0.534637`
+  against `0.597352`; client medians short too (`fourwide` `0.223801`/`0.143945`/`0.159397` against
+  `0.081072` is the one that clears, the rest do not). The refit reads *below* the shipped head at the
+  exact frame by `0.052197`/`0.066722`/`0.066712`: the reversal EXP-142 saw in one block is a stable fact
+  of the arm, not a draw.
+- **(c) The projection is not beaten at both frames: refused in all three.** At the shipped frame pooled
+  (`0.540030`/`0.534399`/`0.532207` against `0.524390`) and the board median clear, but `fourwide`'s
+  median is `0.401248`/`0.404830`/`0.390751` against a `0.424819` bar - `0.003571`/`0.000011`/`0.014068`
+  short in the three draws, so the miss is stable and, in one draw, is a hair under the projection's own
+  `0.404819`. At the exact frame nothing clears (`0.456`-class pooled against `0.576205`). The projection
+  stays a teacher and `0.504390` stays unbanked by this read-out.
+- **Which form holds both frames: none tested does.** The truth refit wins the shipped frame
+  (`0.540`-class) and loses the exact one (`0.456`-class); the structural refit does the reverse in kind -
+  `0.486124`/`0.489243`/`0.486919` shipped and `0.534769`/`0.528317`/`0.524052` exact, above the shipped
+  head at the exact frame by `0.012281`/`0.005829`/`0.001564` and below the `0.020` floor there. The frame
+  disagreement is now a measured, three-draw fact rather than a limitation note, and no frame ordering is
+  claimed (EXP-136).
+- **What is banked and what is not.** Banked: a cell-only refit of the published head against training-
+  population truth clears the shipped head's `0.020` bar at the shipped frame on pooled F1, the board median
+  and every client's median, in all three paired draws, with the effect about ten times the seed spread.
+  Not banked: any exact-frame advantage, any margin over the deterministic projection, and any claim that
+  the arm is frame-robust.
+- **Next:** the two facts this block leaves are the frame split and `fourwide`. The informative question is
+  whether a single deployable read-out can hold the shipped-frame gain *and* not lose the exact frame -
+  which needs a card that names the frame it ships at and a mechanism for the loss, not another draw.

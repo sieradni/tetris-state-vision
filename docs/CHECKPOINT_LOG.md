@@ -9225,3 +9225,34 @@ projection `0.504390`/`0.556205` at `1e-12`, and both refits at their corrected 
   `fourwide` shortfall rather than average them away.
 - **Gate.** The complete suite re-issued at the committed head that carries the card, the instrument, the
   report, the guard test and this checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+
+**Checkpoint 2026-12-06 (forty-two) - the truth refit banks at the shipped frame, loses the exact frame, and misses the projection in all three draws.**
+
+EXP-143 ran the same instrument on three paired fit draws (`600000 + 20000*s`, `540` boards each) against
+the same `120` held-out boards and judged three claims separately with the worst seed deciding. Receipt
+`runs/exp143-seed-block-r1-job.json` (`passed`, exit `0`, `752.650` s, clean at `31025c6`); report
+`docs/exp143-seed-block.json`. Every seed reproduced the untouched path exactly (`0.455638`, `0.522488`,
+projection `0.504390`/`0.556205` at `1e-12`) and seed `0` reproduced EXP-142's `0.540030`/`0.486124` at
+`1e-6`.
+
+- **(a) Met, all three draws.** Pooled `0.540030`/`0.534399`/`0.532207` against `0.475638`; board medians
+  `0.616516`/`0.604826`/`0.614144` against `0.418020`; every client's median clears its shipped median by
+  more than `0.020` in every draw. Spread `0.007824` against an effect of `+0.076569`..`+0.084392`: the
+  effect is about ten times the noise, and EXP-142's claim 1 is confirmed rather than overturned.
+- **(b) Refused, all three draws.** Exact-frame pooled `0.470291`/`0.455766`/`0.455776` against
+  `0.542488`, board medians `0.537815`/`0.533333`/`0.534637` against `0.597352`: the refit loses
+  `0.052197`/`0.066722`/`0.066712` to the shipped head there. The reversal is a stable property of the arm.
+- **(c) Refused, all three draws.** The shipped-frame pooled and board-median bars clear, but `fourwide`
+  reads `0.401248`/`0.404830`/`0.390751` against `0.424819`; at the exact frame nothing clears. The
+  `fourwide` miss is stable, and the projection stays a teacher.
+- **No form tested holds both frames.** The truth refit owns the shipped frame, the structural refit owns
+  the exact one (`0.534769`/`0.528317`/`0.524052`, above the shipped head there by
+  `0.012281`/`0.005829`/`0.001564` and below the floor), and the disagreement is now measured across
+  draws. No frame ordering is claimed.
+- **Banked:** the shipped-frame gain over the shipped head, on all three statistics, in three paired draws.
+  **Not banked:** any exact-frame advantage, any margin over the projection, any frame-robustness claim.
+- **Next now:** whether one deployable read-out can keep the shipped-frame gain without losing the exact
+  frame - a card that names the frame it ships at and explains the loss, not another draw.
+- **Gate.** The complete suite re-issued at the committed head that carries the card, instrument, report,
+  guard test and this checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
