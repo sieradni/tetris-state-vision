@@ -11770,3 +11770,88 @@ reproduced `0.455638`/`0.522488` and the projection `0.504390`/`0.556205` at `1e
 - **Next:** the `0.0` is the finding. The open question is whether the trunk's `64` dimensions at the granted
   placement carry *any* linear occupancy signal for `fourwide` - a question about the features, not the
   refit, and the one measurement that decides whether this line is closed by the data or by the fit.
+## EXP-145 - is `fourwide`'s exact-frame zero a feature limit or a fit limit?
+
+Status: **pre-registered before its run**, 2026-12-06. Instrument `scripts/exp145_fourwide_limit.py`; the
+shipping frame, the hypothesis pair, the arms, the three claims, the aggregation rule, every bar and the
+interpretation rule are written into it and committed with this card.
+
+- Question: EXP-144 fitted one map across both pixel placements and read `fourtris`/`blueprint` at
+  `0.896741`/`0.906297`/`0.897255` and `0.873993`/`0.875370`/`0.870006` at the granted lattice while
+  `fourwide` read exactly `0.0`/`0.0`/`0.0`. Is that zero a **feature limit** - the frozen trunk's `64`
+  dimensions carry no usable linearly separable occupancy signal for that client at that placement - or a
+  **fit limit** - the signal is present and the `540`-board cross-client fit fails to extract it?
+- **Shipping frame: the shipped frame** - the checkpoint's own placement, `lattice=None`. The exact frame
+  grants the renderer's own lattice, which no deployment can compute (EXP-135 leaves every registered arm at
+  `0` exact boards), so every exact-frame number here measures the robustness of one shipped map and is
+  never a second shipping frame.
+- **Hypothesis pair, each with its prediction fixed before the run:**
+  **H1, feature limit.** At the granted placement the `64` dimensions hold nothing linearly usable for
+  `fourwide`. *Prediction:* the published head's logit AUROC for that client at that placement is below
+  chance plus the programme's `0.020` AUC floor (`0.520`) in all three draws, and the class-conditional
+  separation collapses toward the positive control's scale-free value. EXP-136 recorded `0.598` for this
+  quantity in a single deterministic block, so the card states plainly that a refusal here is the expected
+  outcome and that the measurement, not the expectation, decides.
+  **H2, fit limit.** The features carry the signal and the cross-client fit is what fails. *Prediction:* a
+  linear map fitted on `fourwide`'s **own** rows at that placement, deciding each board it was not fitted
+  on, reaches the client bar (`0.081072`, its recorded exact-frame median `0.061072` plus the `0.020`
+  floor) pooled and at the board median, in all three draws - while the shipped-style cross-client map
+  stays near zero. That map uses held-out labels and is therefore an **oracle bound and an instrument only**,
+  never a claim about a shipping read-out.
+  The two are mutually exclusive on those numbers: H1 met means no map can work; H2 met while the
+  deployable arm fails means the information is there and its extraction is what is missing.
+- Arms - checkpoint's own `Linear(64, 1)` occupancy head, cell view only from the same frozen forward pass on
+  a board's own pixels, standardised fit un-standardised on install (V-365), plain `logit > 0`, no threshold,
+  no per-board adjustment, no column offset, `540` fit boards:
+  **`truth`** truth target on the shipped placement (EXP-143's arm; reproduces its figures at the gate).
+  **`mixed`** truth target fitted across both placements (EXP-144's arm; reproduces its figures and is the
+  map whose `fourwide` zero is under test).
+  **`focused`** the same both-placements fit restricted to the cells whose published-head `|logit|` at that
+  placement is at or above the fit corpus's median - half the rows, a mask computed from pixels through the
+  head with no label, shipped as a plain `logit > 0` map. This is the fit-side arm: can a fit of the same
+  `540` boards restricted to the rows the features do separate recover any of the lost `fourwide` mass?
+  **`focused_single`** the same restriction on the shipped rows only, as the counterpart of `truth`.
+  **`structural`** the head's own constrained decisions, carried as the target-loss/imitation control.
+- Population: fit on the three training clients, `180` boards each at the EXP-143 offsets
+  (`600000 + 20000*s + client_index*1000 + index`, `s` in `{0, 1, 2}`); decide on the `120` held-out boards of
+  the three held-out real-match clients (`700000 + client_index*1000 + index`), identical in every seed. The
+  seed varies the fit-data draw only; the fitter is deterministic Newton from zero, so nothing else varies.
+- Aggregation: a claim is met only if **all three seeds** clear **every** component it names. The worst seed
+  decides; no mean across seeds or frames, one component short is a refusal.
+- Admission: the untouched path must reproduce `0.455638` and `0.522488`, and EXP-138's projection
+  `0.504390`/`0.556205`, at `1e-12` on the same `120` boards; `truth` and `structural` must reproduce
+  EXP-143's per-seed figures (`0.540030`/`0.534399`/`0.532207` and `0.470291`/`0.455766`/`0.455776`;
+  `0.486124`/`0.489243`/`0.486919` and `0.534769`/`0.528317`/`0.524052`) at `1e-6`; and `mixed` must
+  reproduce EXP-144's per-seed figures (`0.516118`/`0.511457`/`0.516305` and
+  `0.536250`/`0.546696`/`0.538257`, with `fourwide` at `0.0`, `fourtris` at
+  `0.896741`/`0.906297`/`0.897255` and `blueprint` at `0.873993`/`0.875370`/`0.870006`) at `1e-6`. A miss is
+  a **void run**, not a finding: the decision boards do not depend on the seed, so a failure there is a card
+  or harness defect to repair before running, never a bar to relax.
+- Kill: three claims, each a committed prior figure plus the `0.020` floor, none from this run.
+  **(1) H1, feature limit.** Met only if `fourwide`'s exact-frame head logit AUROC is below `0.520` (chance
+  plus the `0.020` AUC floor) in all three seeds. Refused if the signal is measurably above chance - which
+  would mean H1 is false and the zero is not explained by the features alone. Reported beside it: the same
+  AUROC for `fourtris` and `blueprint` at the same placement (positive control, EXP-136's `0.936`/`0.941`)
+  and for all three at the shipped placement (anchor), as per-client pooled values and per-board medians.
+  **(2) H2, fit limit.** Met only if the leave-one-board-out oracle linear map on `fourwide`'s own
+  exact-frame rows reads `>= 0.081072` pooled **and** `>= 0.081072` at the board median in all three seeds.
+  **(3) A deployable fit-side repair.** Met only if, in all three seeds, `focused`'s `fourwide` exact-frame
+  pooled F1 is `>= 0.020` and its `fourwide` exact-frame board median is `>= 0.020` (the floor above the
+  mixed map's `0.0`), `focused` still clears the three shipped-head bars of EXP-144's claim 1 (pooled
+  `0.475638`, board median `0.418020`, every client's median plus the floor), and its shipped-frame pooled
+  loss against `truth` is `<= 0.020`.
+  **Interpretation rule, fixed now:** if claim (1) is met the zero is a **feature limit**; else if claim (2)
+  is met it is a **fit limit**; else the card reports **neither**, and the zero stays unexplained by this
+  instrument. Claim (3) is the deployability question and never changes that attribution.
+- Reporting: per seed and pooled, the board median, every client's median and both frames for all five arms,
+  the AUROC and class-conditional separation per client and per frame for the head and the mixed map, the
+  oracle bound per client and frame, and the paired seed-to-seed spread of every arm's pooled figures.
+- Refused by construction: no frame ordering (EXP-136); the projection stays a comparison and a teacher; the
+  oracle bound is labelled a bound and never a read-out; `0.862637` is not a route; `0.504390` stays
+  unbanked; nothing undeployable is credited.
+- Cheapest instrument: one hook on the published head module. `3 x 540` boards read at both placements
+  (`3,240` reads), `3 x 120` decision boards at both frames (`720`), and `720` leave-one-board-out
+  client fits, no extra corpus.
+- Cost: about `3,960` read passes and `720` small fits; declared `2048` MiB, `3200` s, `4600` work items
+  under `runs/exp145-fourwide-limit-r1-job.json`.
+- Disk: one report under `2` MiB.
