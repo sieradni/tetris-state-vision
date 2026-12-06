@@ -11312,3 +11312,18 @@ so the run applies them mechanically and nothing can move after a result is seen
 - Cost: `540` fit reads and `240` held-out reads, declared `2048` MiB, `2400` s, `1800` work items under
   `runs/exp141-column-context-r1-job.json`.
 - Disk: one report under `2` MiB.
+
+**Correction, EXP-141 (V-365/V-366), amended in place and not overwritten.** The first gated execution
+(`runs/exp141-column-context-r1-job.json`, `passed`, `259.549` s at `448c8e3`) **failed its own admission
+gate**: its cell-only arm could not reproduce EXP-140's `0.684346`/`0.470887`/`0.295636`. The cause was
+in the shared harness, not in this card: the feature capture sliced a `20 x 10` board on a `13`-wide
+stride, and the refit was installed with its standardised weights unchanged (now `0.481` and `0.996`
+correlation against the head's own logits, and `tests/test_feature_capture.py` /
+`tests/test_install_scaling.py` pin both). Under this card's own rule that execution is **void** and no
+claim from it is read, although it printed `lifts` for claim 1. EXP-139 and EXP-140 were then re-run with
+their bars untouched (`runs/exp139-corrected-r2-job.json`, `runs/exp140-corrected-r2-job.json`), and this
+card's reference constants are corrected to that ladder's `540`-board rung - `0.939651` imitation,
+`0.486124` held-out, `0.540030` control - which moves the imitation bar from `0.704346` to `0.959651`
+and the cell-reproduction gate to those three numbers. The rules are the ones committed above; the
+constant is stricter than the one it replaces, and the imported numbers are the corrected prior rather
+than this card's own result.

@@ -55,11 +55,16 @@ BAR = {"frame": "own",
        "base_pooled_f1_truth": 0.5224876680530032,
        "projection_pooled_f1": 0.5043896321070235,
        "projection_pooled_f1_truth": 0.5562048133108844,
-       "cell_imitation": 0.6843457728833431,
-       "cell_pooled_f1": 0.4708865186221368,
-       "cell_control_pooled_f1": 0.29563611831125947,
+       # Corrected by V-365/V-366: the earlier `0.684346`/`0.470887`/`0.295636` were measured through a
+       # scrambled feature slice and an un-un-standardised install, so this card's reference is EXP-140's
+       # corrected re-run at the same `540` boards. The rule is unchanged - `0.020` above the cell cap -
+       # and it is stricter than the constant it replaces, not looser.
+       "cell_imitation": 0.9396506146314406,
+       "cell_pooled_f1": 0.4861244019138756,
+       "cell_control_pooled_f1": 0.5400303927057506,
        "imitation_rise_min": 0.020,
        "imitation_client_rise_min": 0.020,
+       "imitation_bar": 0.9596506146314406,     # cell cap 0.939651 + 0.020
        "transfer_margin": 0.020,
        "transfer_pooled_min": 0.475638,          # 0.455638 + 0.020
        "transfer_board_median_min": 0.418020,    # 0.398020 + 0.020
