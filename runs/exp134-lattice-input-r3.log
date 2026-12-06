@@ -1,0 +1,76 @@
+{"supervisor_pid": 2556, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "scripts/exp134_lattice_input.py", "--report", "docs/exp134-lattice-input.json"], "git_head": "1d819d782e2c5af2f310d66b5dabbc4b54d8c09d", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 2147483648, "wall_seconds": 2400.0, "work_items": 1200, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-bypassed", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "scripts/exp134_lattice_input.py", "--report", "docs/exp134-lattice-input.json"], "reason": "re-issue of the five-arm read at the head that renames the granted-frame entry point; r2 priced the same argv"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-ee5612c8371d47bbabed53b427e160b2", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 21777805312, "commit_limit_bytes": 41568899072, "physical_bytes": 33515835392, "available_physical_bytes": 16040693760, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 37412009164, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 2147483648}, "status": "admitted", "exit_code": null, "elapsed_seconds": 0.124}
+  realmatch_tetrio_singleplayer 40/40
+C:\Users\micha\Code\tetris-state-vision\.venv\Lib\site-packages\numpy\_core\fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+C:\Users\micha\Code\tetris-state-vision\.venv\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+  realmatch_tetrio_tetra_league 40/40
+  realmatch_tetrio_quickplay 40/40
+  realmatch_fourtris 40/40
+  realmatch_fourwide 40/40
+  realmatch_blueprint 40/40
+{
+ "admission": {
+  "boards": 240,
+  "arms": 5,
+  "reproduced_exp132_own_arm": true
+ },
+ "frame": {
+  "corrected_gain": 0.10000423550997545,
+  "truth_gain": 0.04979450691972526,
+  "inverted_gain": -0.031700563937399284,
+  "doubled_gain": -0.388668408448766,
+  "admitted": true
+ },
+ "coverage": {
+  "own": {
+   "1.00": 0.388668408448766,
+   "0.95": 0.3760234906954951,
+   "0.90": 0.36811549516497855,
+   "0.85": 0.34745704006297673,
+   "0.80": 0.3320674706916924
+  },
+  "corrected": {
+   "1.00": 0.48867264395874144,
+   "0.95": 0.49210033676372594,
+   "0.90": 0.4908940266814918,
+   "0.85": 0.48808729598436773,
+   "0.80": 0.47705770791115326
+  },
+  "truth": {
+   "1.00": 0.43846291536849125,
+   "0.95": 0.4550345390161978,
+   "0.90": 0.4627128405050939,
+   "0.85": 0.46811497829701676,
+   "0.80": 0.4666918530130795
+  },
+  "gain_at_90": 0.02424992513660268,
+  "auroc_error_median": 0.14221170395869193,
+  "admitted": false
+ },
+ "held_out": {
+  "own": {
+   "f1": 0.388668408448766,
+   "frame": 4.109511400471225
+  },
+  "corrected": {
+   "f1": 0.48867264395874144,
+   "frame": 2.2597047777447594
+  },
+  "truth": {
+   "f1": 0.43846291536849125,
+   "frame": 4.727154015183316e-07
+  },
+  "inverted": {
+   "f1": 0.3569678445113667,
+   "frame": 5.705658408892995
+  },
+  "doubled": {
+   "f1": 0.0,
+   "frame": null
+  }
+ },
+ "seconds": 297.454
+}
+report: docs\exp134-lattice-input.json
+{"supervisor_pid": 2556, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "scripts/exp134_lattice_input.py", "--report", "docs/exp134-lattice-input.json"], "git_head": "1d819d782e2c5af2f310d66b5dabbc4b54d8c09d", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 2147483648, "wall_seconds": 2400.0, "work_items": 1200, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-bypassed", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "scripts/exp134_lattice_input.py", "--report", "docs/exp134-lattice-input.json"], "reason": "re-issue of the five-arm read at the head that renames the granted-frame entry point; r2 priced the same argv"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-ee5612c8371d47bbabed53b427e160b2", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 21777805312, "commit_limit_bytes": 41568899072, "physical_bytes": 33515835392, "available_physical_bytes": 16040693760, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 37412009164, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 0}, "status": "passed", "exit_code": 0, "elapsed_seconds": 299.697, "child_pid": 24876, "last_system_memory": {"commit_bytes": 22272471040, "commit_limit_bytes": 41568899072, "physical_bytes": 33515835392, "available_physical_bytes": 15590842368, "counter_source": "GetPerformanceInfo"}, "peak_job_commit_bytes": 700350464}

@@ -93,10 +93,13 @@ is unimplemented at this checkpoint.
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r10-job.json` (this page's own run; the receipt records the
+**Gate receipt:** `runs/suite-checkpoint-r11-job.json` (this page's own run; the receipt records the
 head it ran at and `git_dirty: false`, and no `src/` or `scripts/` change is committed after it).
-Earlier receipts are history: `runs/suite-checkpoint-r9-job.json` passed at `6df1b2a` before this
-pass and is superseded; `-r5` was refused at admission by the host guard (`memory_pressure`, exit
+Earlier receipts are history: `runs/suite-checkpoint-r10-job.json` failed on two gates this pass
+then repaired (the forward-signature contract, kept at pixels-and-validity by giving the granted
+frame its own entry point, and the source catalogue a new script moves) and is retained as the
+record of the repair; `runs/suite-checkpoint-r9-job.json` passed at `6df1b2a` before this pass
+and is superseded; `-r5` was refused at admission by the host guard (`memory_pressure`, exit
 `125`); `-r6` and `-r7` were stopped by a runner restart and are retained as interrupted; `-r8`
 failed on two documentation gates (the stale `r4` citation and the stale shipped head) and is
 retained as the record of the repair.

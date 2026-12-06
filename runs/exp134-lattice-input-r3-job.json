@@ -1,0 +1,73 @@
+{
+  "supervisor_pid": 2556,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/exp134_lattice_input.py",
+    "--report",
+    "docs/exp134-lattice-input.json"
+  ],
+  "git_head": "1d819d782e2c5af2f310d66b5dabbc4b54d8c09d",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 2147483648,
+  "wall_seconds": 2400.0,
+  "work_items": 1200,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-bypassed",
+    "command": [
+      "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "scripts/exp134_lattice_input.py",
+      "--report",
+      "docs/exp134-lattice-input.json"
+    ],
+    "reason": "re-issue of the five-arm read at the head that renames the granted-frame entry point; r2 priced the same argv"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-ee5612c8371d47bbabed53b427e160b2",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 21777805312,
+    "commit_limit_bytes": 41568899072,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 16040693760,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 37412009164,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 299.697,
+  "child_pid": 24876,
+  "last_system_memory": {
+    "commit_bytes": 22272471040,
+    "commit_limit_bytes": 41568899072,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 15590842368,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 700350464
+}

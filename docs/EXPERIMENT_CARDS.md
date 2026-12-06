@@ -10544,7 +10544,11 @@ Status: **pre-registered before the run**, 2026-12-05. Its instrument is
   and `1,200` work items under `runs/exp134-lattice-input-r1-job.json`.
 - Disk: one report under `1` MiB.
 Result (2026-12-05): **run, `frame-admitted` and `abstention-refused`.**
-`runs/exp134-lattice-input-r2-job.json` (`passed`, exit `0`, `299.825` s, clean at `d591f6f`);
+`runs/exp134-lattice-input-r3-job.json` is the closing receipt (`passed`, exit `0`, `299.697` s,
+clean at `1d819d7`); `runs/exp134-lattice-input-r2-job.json` (`passed`, `299.825` s, clean at
+`d591f6f`) is retained as the run this one re-issues, and reproduces every group and arm to the digit
+because the only change between them renamed the granted-frame entry point so the ordinary `forward`
+stays pixel-only (a `12`-board re-read before the full re-issue matched all five arms at `0.0`).
 `runs/exp134-lattice-input-r1-job.json` is retained as interrupted - a `295`-second foreground poll
 stopped its supervisor before it wrote a report, and its receipt still reads `running`.
 

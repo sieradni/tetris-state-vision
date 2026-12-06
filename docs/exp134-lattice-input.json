@@ -2,7 +2,7 @@
  "experiment": "EXP-134",
  "question": "what is the read worth when it is told the frame, and can it abstain into a better read?",
  "git": {
-  "head": "d591f6f393807c832fb7fa8bda0e68c3180f94ce",
+  "head": "1d819d782e2c5af2f310d66b5dabbc4b54d8c09d",
   "dirty": false
  },
  "checkpoint": "src\\tetris_vision\\example-checkpoint",
@@ -920,7 +920,7 @@
   "arms": 5,
   "reproduced_exp132_own_arm": true
  },
- "seconds": 297.643,
+ "seconds": 297.454,
  "boards_detail": [
   {
    "client": "realmatch_tetrio_singleplayer",

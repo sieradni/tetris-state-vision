@@ -8906,8 +8906,10 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   instrument EXP-132's own identity arm refused no longer exists in the path. `tests/test_runtime_lattice.py`
   pins the input, the round trip through the document's scale factor and the per-cell read's
   agreement with the document.
-- **Measured (EXP-134, `runs/exp134-lattice-input-r2-job.json`, `passed`, `299.825` s, clean at
-  `d591f6f`; `-r1` retained as interrupted).** `240` boards, five arms, one frozen checkpoint. The
+- **Measured (EXP-134, `runs/exp134-lattice-input-r3-job.json`, `passed`, `299.697` s, clean at
+  `1d819d7`; `-r2` is the run it re-issues with every figure identical - the only change between
+  them renamed the granted-frame entry so the ordinary `forward` stays pixel-only - and `-r1` is
+  retained as interrupted).** `240` boards, five arms, one frozen checkpoint. The
   `own` arm reproduces EXP-132 exactly (max per-board difference `0.0`). Held-out clients: own
   `0.388668`, EXP-131B's correction `0.488673` (`+0.100004`), the exact frame `0.438463`
   (`+0.049795`), the opposite correction `0.356968` (`-0.031701`), and the doubled one refuses all
