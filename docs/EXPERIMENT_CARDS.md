@@ -10903,3 +10903,48 @@ F1 at the shipped frame.
 `166` captures remain **no** for occupancy. The structure statistic remains an instrument that enters
 no inference path, and the held-out clients are outside the fit population of the correction applied
 to the `corrected` arm.
+## EXP-138 - what does a refused cell do to the board's answer?
+
+Status: **pre-registered before its gated run**, 2026-12-06. Instrument
+`scripts/exp138_refusal_rule.py`; the bars are written into the script's `BAR` and committed with this
+card, so the run applies them mechanically and no bar can move after a result is seen.
+
+- Question: EXP-137 refused the refusal *signal* and left the *rule* open: the ranking exists in the
+  margin (`0.8167` pooled, `0.8371` median per board) but the only measured policy deletes the
+  least-certain decile before scoring, moving pooled F1 `0.455638` -> `0.447011`. If a refused cell is
+  instead carried as an unknown and decided by the board's own structure, does the board read better by
+  at least `0.020`?
+- Mechanism: a column's pile has one surface, so a column reads as a bottom prefix of occupied cells.
+  Each column's cut is the maximum-agreement breakpoint over a declared evidence set - a prefix-sum
+  argmax, no labels, no threshold, no fitted parameter, ties to the lowest cut. The rule decides only
+  the cells the read refused; every other cell keeps the shipped `logit > 0`. Nothing is trained.
+- Information: the refused set is the read's own `|logit|` decile, so no truth enters the rule. Truth
+  enters only to score it, and the report measures where the prior is false (holes) per board.
+- Generalization: the three held-out clients only, nothing fitted; each client's pooled and median gain
+  are reported and the pooled bar cannot be carried by one client.
+- Population: EXP-135's `120` held-out boards, identical seeds, one frozen checkpoint. The prior's
+  validity on that population was measured before this card from the same sampler without the model:
+  `71` of `120` boards carry a hole, `5.5%` of cells, so the constraint is a strong prior and not a
+  guarantee, and the report re-measures it.
+- Admission: the `own` arm must reproduce `0.4556379977` pooled F1 at `1e-12` on the untouched shipped
+  path, the `drop` arm must reproduce EXP-137's `0.447011` at `1e-6`, and all `360` per-board F1 values
+  (three arms x `120` boards) must reproduce `docs/exp135-head-at-frame.json` at `1e-9`; any miss and the
+  run is refused before a verdict is read.
+- Kill: five numeric bars (`0.020`, `0.020`, `0.000` with a `0.50` client share, `0.020`, `0.020`), all on the shipped `own` frame except the fourth, which is the `truth` frame.
+  The rule **clears** only if (i) pooled F1 gain over `base` is at least `0.020`; (ii) the median
+  per-board gain is at least `0.020`, so a bimodal mix cannot carry a pooled pass; (iii) every client's
+  median per-board gain is at least `0.000` and no single client supplies more than `0.50` of the pooled
+  gain, which is EXP-137's failure mode made mechanical; (iv) the same rule gains at least `0.020` at the
+  `truth` frame, so the effect is not an artefact of which frame's boundary a cell straddles; and (v) the
+  rule is not worse than the `monotone_all` control by more than `0.020`, so a constraint that never
+  needs a refusal cannot be credited to the refusal. Any bar missed is a **refusal**; no bar is repaired
+  after the run.
+- Declared controls and diagnostics, not bars: `drop` (the incumbent rule), `occupied` (the literal
+  "unknown is not empty" reading of the refused set) and `monotone_all` (the constraint fitted on and
+  applied to every cell); per-board refused-cell hit rates for `base` and `third`, the flips the rule
+  made, and the interior spread on error cells (EXP-137's statistic, reported so the two refusals can be
+  read together).
+- Cheapest instrument: `scripts/exp138_refusal_rule.py`, three reads per board plus prefix-sum cuts.
+- Cost: `360` read passes (about `200` s); declared `2048` MiB, `1800` s, `360` work items under
+  `runs/exp138-refusal-rule-r1-job.json`.
+- Disk: one report under `2` MiB.
