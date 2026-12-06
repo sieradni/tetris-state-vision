@@ -10706,7 +10706,7 @@ bars below are fixed before the `120`-board run and are not edited after it.
   one frozen checkpoint, nothing trained.
 - Admission: every arm's per-board F1 at `0.0` must reproduce `docs/exp135-head-at-frame.json` to
   `1e-9` on all `120` boards (`360` values), or the instrument changed and the run is refused.
-- Kill: numeric, and decided on the run's own medians.
+- Kill: three numeric bars (`1.25x`, `3x`, `0.75` and `0.85`), decided on the run's own medians.
   - The flat-interior account is **accepted** only if (i) at the exact frame `realmatch_fourwide`'s
     occupied interior spread is below `1.25x` its empty spread, (ii) `realmatch_fourtris` and
     `realmatch_blueprint` at the exact frame show occupied spread at least `3x` their empty spread,
@@ -10785,6 +10785,11 @@ and `705015` (`0.871`, blueprint), all far above their own-frame reads.
 
 **Kill applied.** Bar (i) `0.62 < 1.25` held, bar (ii) `12.50` and `9.22` against `3` held, bar (iii)
 `0.598 < 0.75` with `0.936` and `0.941` against `0.85` held. The flat-interior account stands.
+
+**One mechanical repair.** `runs/suite-checkpoint-r14-job.json` failed on this card's own `- Kill:`
+line, which said "numeric" without a digit; the workflow contract requires a digit on that line. The
+line now carries the bars (`1.25x`, `3x`, `0.75`, `0.85`) that the run already applied, and no bar,
+population or figure moved. The failed suite is retained.
 
 **Verdict: no frame ordering may be claimed across these clients.** A frame that is geometrically
 exact is the best frame for this read on two clients and the worst on the third, because the frames
