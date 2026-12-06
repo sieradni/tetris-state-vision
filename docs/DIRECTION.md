@@ -63,6 +63,22 @@ is the reason for a phase below.
 | **3. Identifiability respected** | Under a monochrome or custom skin, piece *type* is not recoverable from pixels; under occlusion, cells are not recoverable. A gate that demands them is unsatisfiable by construction. | Schema supports `unknown`, the observer implements it, but the gate and the model's losses do not yet separate "error" from "not determined". |
 | **4. Real-domain transfer without labels** | Synthetic fit is not a release claim. There is no human annotation and there will be none. | 166 real captures now carry the owner's declared group and a box-derived lattice, so the frame is measured there ([EXP-129](EXPERIMENT_CARDS.md)); the training corpus has still never seen a second skin, and no per-cell label exists on a real board, so transfer accuracy waits on a matched corpus client ([EXP-132](EXPERIMENT_CARDS.md)). |
 
+**2026-12-05, EXP-134: the frame has a home in the read, and the exact frame is not the best
+frame.** `ImageParser.parse_image(..., lattice=...)` hands a measured box to the sampling itself, so
+no pixel is resampled and the read's largest measured error term becomes an input the record can
+score. At EXP-132's six declared real-match clients the frozen read reads `0.388668` on the `120`
+held-out-client boards at its own frame, `0.488673` at EXP-131B's four-number correction
+(`+0.100004`) and `0.438463` at the renderer's exact frame (`+0.049795`); the opposite correction
+reads `0.356968` and the doubled one leaves the image and refuses every cell. So the registration
+term is now a read input with a measured payoff, and condition 1's requirement is untouched by it:
+the corrected frame is still `2.26` cells off on those boards, not `0.1`, and the *exact* frame reads
+worse than the corrected one - it collapses `realmatch_fourwide` from `0.318104` to `0.066866`
+while the correction keeps it at `0.374777`. The read prefers the box its training distribution had,
+which is an open mechanism, not a licence to call RMS frame error the objective. The card's
+abstention half is refused: the shipped margin anti-ranks the read's own errors (median AUROC
+`0.142212`), so condition 3's "unknown is not empty" needs a refusal head with its own signal,
+never a threshold on this one.
+
 Near-perfection **is** possible for image-supported state on readable captures, because condition
 2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does
 not determine. The goal is therefore restated, without weakening it: *95% exact on the readable

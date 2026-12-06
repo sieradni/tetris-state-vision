@@ -395,3 +395,15 @@ measured cross-domain `1.695097` cells
 ([docs/FRAME_ADMISSIBILITY.md](docs/FRAME_ADMISSIBILITY.md),
 [docs/OWNER_ACTION_SHEET.md](docs/OWNER_ACTION_SHEET.md)), while its number is still a measured null - the
 read at that frame is `0.756720` at `11.7667%` and its abstention instrument is `coverage-null`. **EXP-125** states the read wall in the gate's currency: admission at the declared `2,304`-state corpus needs a point at most `0.000780200` (`0.8961x` the requirement), the best measured granted-lattice read `0.000833333` (`404` of `444`) is `1.0681x` it and the census read is `1.2222x`, no corpus size to `6,737` admits, and the frame requirement is `0.064041` cells against the stage's `0.159682` median ([docs/EXP125_READ_WALL.md](docs/EXP125_READ_WALL.md)); the only measured target that would admit is the column-`4` residual repair (`0.000696485`), which is a per-client fit and the owner's. [docs/PLAN.md](docs/PLAN.md) states the current step.
+
+**2026-12-05, the frame as an input.** The read now takes a granted lattice
+([docs/CONTINUATION_STATE.md](docs/CONTINUATION_STATE.md)): at EXP-132's six declared
+real-match clients the same frozen read reads `0.371085` per-cell F1 at its own frame, `0.506048` at
+EXP-131B's four-number correction fitted on the owner's captures, and `0.520356` at the renderer's
+exact frame over `240` boards (`0.388668` / `0.488673` / `0.438463` on the `120` held-out-client
+boards), with `0` exact boards in every arm and the opposite correction at `0.356968`. The exact
+frame is *not* the best frame for this read - it collapses `realmatch_fourwide` to `0.066866` while
+the correction keeps it at `0.374777` - and the read's own margin cannot supervise refusal (AUROC of
+`|logit|` for its error `0.142212`, inverted), which refuses the abstention half of the same card
+([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-134; report
+`docs/exp134-lattice-input.json`).

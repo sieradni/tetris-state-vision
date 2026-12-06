@@ -10543,3 +10543,34 @@ Status: **pre-registered before the run**, 2026-12-05. Its instrument is
 - Cost: `1,200` forward passes at the EXP-129 rate (about `300` s); declared `2048` MiB, `2400` s
   and `1,200` work items under `runs/exp134-lattice-input-r1-job.json`.
 - Disk: one report under `1` MiB.
+Result (2026-12-05): **run, `frame-admitted` and `abstention-refused`.**
+`runs/exp134-lattice-input-r2-job.json` (`passed`, exit `0`, `299.825` s, clean at `d591f6f`);
+`runs/exp134-lattice-input-r1-job.json` is retained as interrupted - a `295`-second foreground poll
+stopped its supervisor before it wrote a report, and its receipt still reads `running`.
+
+The `own` arm reproduces EXP-132's per-board `stage` F1 exactly on all `240` boards (max absolute
+difference `0.0`), so the read-side change moved nothing the shipped path measures. On the `120`
+held-out-client boards the read at its own frame reads `0.388668` and at EXP-131B's four numbers
+`0.488673` (`+0.100004`, five times the floor), against `0.438463` at the renderer's exact frame
+(`+0.049795`). Both controls fall: the opposite correction reads `0.356968` (`-0.031701`), and the
+doubled one leaves the image on all `240` boards, refuses all `200` cells and reads `0.0`. On the
+three training-population clients the correction is `+0.169923` (`0.353502` -> `0.523424`) and the
+exact frame `+0.248747`; over all `240` boards the arms read `0.371085` (`own`), `0.506048`
+(`corrected`) and `0.520356` (`truth`). No registered arm produces an exact board, and no arm refuses
+a cell: the frame moves accuracy and leaves "unknown is not empty" exactly where EXP-133 found it.
+
+The ordering is the part worth keeping: the exact frame is **worse** than the corrected one on the
+held-out clients, and it collapses one client outright (`realmatch_fourwide` `0.066866` against its
+own `0.318104` and the corrected `0.374777`) while being far better on the three training clients
+(`0.602249` against `0.523424`). A frame that is more accurate by RMS displacement is therefore not
+automatically a better frame for this read: what the read prefers is the box its training
+distribution had, which the four-number correction restores and the exact box does not.
+
+Abstention is refused on its own clause. At `90%` coverage the exact-frame arm's per-cell F1 rises
+`0.024250`, but the median per-board AUROC of `|logit|` for the read's own cell error is `0.142212` -
+far below `0.60` and *inverted*: a confident cell is more likely wrong than an uncertain one,
+because the read over-predicts occupancy and its confident positives are the false ones. Abstaining
+at the bottom of the shipped margin therefore costs F1 on the shipped frame (`0.388668` ->
+`0.368115` at `90%`) and buys `+0.002221` on the corrected one (`0.488673` -> `0.490894`). The
+read's confidence cannot supervise refusal; a refusal head needs its own signal. Report
+`docs/exp134-lattice-input.json`.

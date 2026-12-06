@@ -40,6 +40,19 @@ and costs `fourtris` `0.289` cells), and a four-number correction fitted on
 `2.986` to `1.172` cells with no group harmed and a pre-flight ratio of `0.4379` (EXP-131B; its
 predecessor EXP-131 was refused by a unit defect in its own pre-flight, V-360).
 
+**The frame repair has a home in the read (EXP-134).** `ImageParser.parse_image(..., lattice=...)`
+hands a measured box to the sampling itself, so the read's largest measured error term is an input
+rather than a pixel resample and EXP-132's refused instrument no longer exists in the path. At
+EXP-132's six declared real-match clients the same frozen read reads `0.371085` per-cell F1 at its
+own frame, `0.506048` at EXP-131B's four-number correction and `0.520356` at the renderer's exact
+frame over `240` boards (`0.388668` / `0.488673` / `0.438463` on the `120` held-out-client boards),
+the opposite correction reads `0.356968`, and every registered arm reads `0` exact boards. The
+exact frame is *worse* than the corrected one on the held-out clients and collapses
+`realmatch_fourwide` (`0.066866` against its own `0.318104`), so the read prefers the box its
+training distribution had. The card's abstention half is refused: the shipped margin anti-ranks the
+read's own errors (median per-board AUROC `0.142212`), so "unknown is not empty" still has no
+instrument and needs a refusal head with its own signal.
+
 **The occupancy number exists, and it is the corpus that supplies it (EXP-132, EXP-133).** Six
 clients declared from the owner's measured groups put the same frozen read at `0.371` per-cell F1
 (`0.389` on the held-out clients) with `0` exact boards, against `0.756720` on the earlier synthetic
@@ -50,33 +63,39 @@ is unimplemented at this checkpoint.
 
 ## The latest three checkpoints
 
-1. **2026-12-05 (thirty-two) - the real population is measured, and its frame is repaired.**
+1. **2026-12-05 (thirty-three) - the frame is a read input, and abstention has no signal.** A
+   granted lattice reaches the frozen model's sampling (`runtime.granted_tensor`, `read_cells`,
+   `cell_read`), the `own` arm reproduces EXP-132 to `0.0`, the transferred correction buys
+   `+0.100004` on the held-out clients, the exact frame only `+0.049795` and the opposite one
+   `-0.031701`, and the abstention half is refused on an inverted AUROC (`0.142212`).
+2. **2026-12-05 (thirty-two) - the real population is measured, and its frame is repaired.**
    `tools/classify/` and `scripts/bind_real_captures.py` bound `166/166` captures as lattice
    supervision; EXP-129 reads the frame at `2.843` cells, EXP-131B transfers a four-number
    correction to four unseen groups (`2.986` -> `1.172`), EXP-132's six real-match clients put the
    read at `0.371` F1 with no exact board, and EXP-133 finds `0` refused cells on every capture.
-2. **2026-12-04 (thirty-one) - the channel is measured, and the floor is not met.** EXP-127's
+3. **2026-12-04 (thirty-one) - the channel is measured, and the floor is not met.** EXP-127's
    frontier is above; `runs/exp127-frontier-r8-job.json` (`passed`, `78.161` s, clean at `2606870`),
    byte-identical to `-r7` and `-r6`.
-3. **2026-12-04 (thirty) - a reviewer's record is supervision, and the channel is priced.** The
-   owner's amendment to AGENTS rule 1, `scripts/review_labels.py` binding a record to its read, and
-   EXP-126's census (`passed`, `0.378` s, clean at `4712f29`; `exp126-insufficient-labels`).
 
 ## Next
 
-- **Direction:** the frame repair has no home in the read. `decode_partial` reads the model's own
-  `output["lattice"]` and offers no override, and EXP-132's own instrument test shows a resampling
-  arm makes the read *worse*, so the next object is a read-side lattice input scored against the
-  `2.843`-cell real frame and the `0.371` real-matched F1 - not another corpus arm. Refusal is the
-  second gap and goes with it: no slot is ever refused, so an abstention/coverage object is the
-  other half of the same card.
+- **Direction:** the frame is an input, so the object that can move the read is the **occupancy head
+  at the corrected frame**, scored against its own measured ceiling `0.862637` (EXP-040) and the
+  read it replaces (`0.371085` own frame, `0.506048` corrected, `0` exact boards, EXP-134); the
+  release-gate arithmetic of [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) still prices a
+  head that cannot reach `0.026%` per-cell error. Refusal is the second gap and it is now a
+  measured refusal of this margin, not a hypothesis: a refusal head needs its own signal
+  (`0.142212` AUROC is inverted), and the `166` captures cannot supervise it.
+- **Do not** read RMS frame error as the objective: the exact frame is worse than the transferred
+  correction on the held-out clients and collapses one of them. Any claim that a frame repair is
+  monotone waits on the `fourwide` mechanism.
 - **Defects:** a new defect goes to [BUG_LOG.md](BUG_LOG.md) with symptom, root cause, detection
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r9-job.json` (this page's own run; the receipt records the
+**Gate receipt:** `runs/suite-checkpoint-r10-job.json` (this page's own run; the receipt records the
 head it ran at and `git_dirty: false`, and no `src/` or `scripts/` change is committed after it).
-Earlier receipts are history: `runs/suite-checkpoint-r4-job.json` passed at `da0683a` before this
+Earlier receipts are history: `runs/suite-checkpoint-r9-job.json` passed at `6df1b2a` before this
 pass and is superseded; `-r5` was refused at admission by the host guard (`memory_pressure`, exit
 `125`); `-r6` and `-r7` were stopped by a runner restart and are retained as interrupted; `-r8`
 failed on two documentation gates (the stale `r4` citation and the stale shipped head) and is

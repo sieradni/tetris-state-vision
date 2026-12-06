@@ -8896,3 +8896,39 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   fix, the probe repair, every doc and this checkpoint; the receipt is cited below.
 
 **Gate receipt (history, superseded by checkpoint twenty-two):** `runs/suite-checkpoint-r4-job.json` (`passed`, exit `0`, `3,485` tests `OK` (two skipped) in `328.360` s test clock, `332.808` s job, peak job commit `950,562,816` B under the declared `2,048` MiB, `git_dirty: false` at `da0683a`) - the complete suite at the committed head that carries the fitted example artifact, the `slot_refused` review rule, the console probe repair, the artifact check's console flow, the fit and rebuild reports and this checkpoint; `runs/suite-checkpoint-r3-job.json` passed the same suite at `3be8c0d` before the probe repair and is retained as its history. `runs/suite-checkpoint-r1-job.json` never started (the launcher resolved `.venv\Scripts\python.exe` without its separator, V-030's quoting rule) and is retained; `runs/suite-checkpoint-r2-job.json` failed on four documentation gates (the pinned catalogue digest, a numeral-less EXP-128 kill line and the stale gate citation this checkpoint replaces) and is retained as the record of the repair.
+
+**Checkpoint 2026-12-05 (thirty-three) - the frame is a read input, and abstention has no signal.**
+
+- **What was built.** `ImageParser.parse_image(..., lattice=...)` (with `runtime.granted_tensor`,
+  `runtime.read_cells`, `runtime.cell_read`) hands a lattice in source-image pixels to the sampling
+  itself: the frozen model takes the four numbers as an input, skips its declared lattice levers
+  while a frame is granted, and reports the granted frame back. No pixel is resampled, so the
+  instrument EXP-132's own identity arm refused no longer exists in the path. `tests/test_runtime_lattice.py`
+  pins the input, the round trip through the document's scale factor and the per-cell read's
+  agreement with the document.
+- **Measured (EXP-134, `runs/exp134-lattice-input-r2-job.json`, `passed`, `299.825` s, clean at
+  `d591f6f`; `-r1` retained as interrupted).** `240` boards, five arms, one frozen checkpoint. The
+  `own` arm reproduces EXP-132 exactly (max per-board difference `0.0`). Held-out clients: own
+  `0.388668`, EXP-131B's correction `0.488673` (`+0.100004`), the exact frame `0.438463`
+  (`+0.049795`), the opposite correction `0.356968` (`-0.031701`), and the doubled one refuses all
+  `200` cells on every board (unregistered, `0.0`). Training-population clients: `0.353502` ->
+  `0.523424` -> `0.602249`. All `240`: `0.371085` / `0.506048` / `0.520356`. `0` exact boards in
+  every registered arm and `0` refused cells in every arm: the frame moves accuracy and leaves
+  "unknown is not empty" untouched.
+- **The ordering is the result.** The exact frame is worse than the corrected one on the held-out
+  clients and collapses `realmatch_fourwide` (`0.066866` against its own `0.318104` and the
+  corrected `0.374777`) while being much better on the training clients, so the read prefers the box
+  its training distribution had - a mechanism, not a tuning target.
+- **Refused.** The abstention half is refused on its own clause: at `90%` coverage the exact-frame
+  arm gains `0.024250` F1 but the median per-board AUROC of `|logit|` for the read's own error is
+  `0.142212`, inverted, so dropping the lowest-confidence cells costs F1 on the shipped frame
+  (`0.388668` -> `0.368115`) and buys `+0.002221` on the corrected one. A refusal head needs its own
+  signal.
+- **Not changed.** No capture, real image or person's answer enters a fit; the `166` remain **no**
+  for occupancy; no threshold, gate or frozen scope moves, and no released-accuracy claim is made.
+- **Next.** With the frame admitted as an input, the occupancy head at the corrected frame is the
+  object that can move the `0.371085`/`0.506048` read toward the head's measured ceiling
+  `0.862637`, and refusal is a head with its own signal rather than a threshold on this margin. The
+  `fourwide` anomaly is a mechanism question before any claim that a frame repair is monotone.
+- **Gate.** The complete suite re-issued at the committed head that carries the read-side change, the
+  card, the report and this checkpoint; the receipt is cited below.

@@ -40,6 +40,15 @@ family except a per-client column-`4` refit, which is the owner's; the release d
 readable read with abstentions counted ([PLAN.md](PLAN.md), [DIRECTION.md](DIRECTION.md) addendum
 seventy-nine).
 
+**2026-12-05:** the frame is measured on the owner's captures and its repair is now a read input
+(EXP-129 `2.843` cells, EXP-131B `2.986` -> `1.172` on held-out captures, EXP-134). At the six
+declared real-match clients the frozen read reads `0.371085` per-cell F1 at its own frame and
+`0.506048` at the transferred correction over `240` boards (`+0.100004` on the held-out clients),
+with `0` exact boards, and the *exact* frame reads worse than the corrected one, so condition 1 is
+not met by a more accurate frame alone. The abstention half is refused (the margin's AUROC for the
+read's own error is `0.142212`), so "unknown is not empty" still has no instrument. The `166`
+captures remain **no** for occupancy and no real `95%` number is claimed.
+
 The current State 1.1 and one-board prototype have narrower capacity than the
 end goal. Do not quietly reduce the goal to the prototype's existing coverage.
 The supplied research brief is design evidence; it is not an instruction to
