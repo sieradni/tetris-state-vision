@@ -10503,3 +10503,43 @@ groups all improve (`tetrio-tetra-league` `-1.754`, `tetrio-quickplay` `-1.943`,
 `-1.375`, `fourwide` `-1.722`) and none is harmed, so the kill does not fire. This is the first
 frame repair in the record that was fitted on one population and transferred to four it never saw.
 Report `docs/exp131b-group-fit.json`.
+
+## EXP-134 - the frame the read is told, and what it settles when it is unsure
+
+Status: **pre-registered before the run**, 2026-12-05. Its instrument is
+`scripts/exp134_lattice_input.py`; the read-side object it scores is
+`ImageParser.parse_image(..., lattice=...)` with `runtime.read_cells`.
+
+- Question: on the declared real-match clients, what does the read gain when the four numbers that
+  fix a board's rectangle are handed to its sampling instead of predicted by it, and does the read's
+  own per-cell confidence identify the cells it gets wrong well enough to abstain?
+- Mechanism: the frame enters the forward pass as an input, so the occupancy head's samples exist at
+  the cells it is asked about. Nothing is resampled, no weight moves, and the two declared lattice
+  levers (residual, board refinement) are skipped while a frame is granted, so a granted frame
+  cannot be silently displaced by a learned term. EXP-132's corrected arms had to resample pixels
+  and its own identity arm refused that instrument; this arm has no resampling term.
+- Information: four numbers per board (`origin`, `u`, `v`), plus the read's own occupancy logit per
+  cell. No occupancy label, no per-cell annotation, nothing fitted in this card.
+- Generalization: EXP-131B's correction was fitted on `115` real captures and decided on `51` it
+  never saw. This card applies it unchanged, unfitted, to six corpus clients that are not the fit
+  population at all; the three held-out clients decide.
+- Population: EXP-132's six declared real-match clients, `240` boards (`40` per client: `120`
+  training-population and `120` held-out-client boards). Same seeds as EXP-132, so the `own` arm is
+  a direct re-measurement of that report.
+- Admission: EXP-132's report exists; the `own` arm must reproduce its per-board `stage` F1 to
+  `1e-9` or the instrument changed and the card is refused before its arms are read.
+- Kill: two verdicts, both at the `0.020` claim floor.
+  - **frame.** Refused unless `corrected` beats `own` by at least `0.020` F1 on the held-out
+    clients, `truth` also clears `0.020` (a repair that does not show at the exact frame is not a
+    frame effect), and neither control clears `0.020`: `inverted` (the opposite four numbers) and
+    `doubled` (the same four numbers at twice the magnitude). A control that clears it refuses the
+    arm as "any change helps".
+  - **abstention.** Refused unless per-cell F1 at `90%` coverage exceeds full-coverage F1 by at
+    least `0.020` on the held-out clients, and the median per-board AUROC of `|logit|` for the
+    read's own cell error is at least `0.60`. A read whose confidence ranks its errors backwards is
+    refused outright, whatever the curve buys.
+- Cheapest instrument: `scripts/exp134_lattice_input.py`, one read pass per arm over `240` boards,
+  the per-cell logits taken from the same forward passes.
+- Cost: `1,200` forward passes at the EXP-129 rate (about `300` s); declared `2048` MiB, `2400` s
+  and `1,200` work items under `runs/exp134-lattice-input-r1-job.json`.
+- Disk: one report under `1` MiB.

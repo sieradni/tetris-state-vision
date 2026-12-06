@@ -1213,7 +1213,19 @@ class TetrisStateNet(nn.Module):
         return torch.stack((column, row, spread_x, spread_y,
                             torch.log1p(energy.mean((1, 2)))), -1)
 
-    def forward(self, pixels, valid):
+    def forward(self, pixels, valid, lattice=None):
+        """One forward pass; `lattice` replaces the predicted frame when it is given.
+
+        A read is scored *at a lattice*, and the predicted lattice is the read's largest measured
+        error term (EXP-029/EXP-132).  Granting a lattice here feeds the four numbers that fix the
+        board's rectangle into the sampling itself, so the read's evidence exists at the cells it
+        is asked about rather than at the cells its own decoder guessed.  It is an input, not a
+        post-transform: nothing is resampled, no weight moves, and the returned `lattice` is the
+        granted one so a caller can verify what the samples were placed on.  The declared lattice
+        levers (residual, board refinement) are skipped when a frame is granted, because they
+        exist to move the *predicted* box and would otherwise silently re-displace a frame the
+        caller measured.
+        """
         check(pixels.ndim == 4 and pixels.shape[1] == 3 and pixels.is_floating_point(), "expected BCHW floating RGB")
         batch, _, height, width = pixels.shape
         check(1 <= batch <= self.config.max_batch and height*width <= self.config.max_pixels,
@@ -1221,6 +1233,13 @@ class TetrisStateNet(nn.Module):
         check(min(height, width) >= 16 and height % 16 == 0 and width % 16 == 0, "pad image dimensions to multiples of 16")
         check(valid.shape == (batch, 1, height, width) and valid.dtype == torch.bool, "valid-pixel mask required")
         check(bool(valid.flatten(1).any(1).all()) and bool(torch.isfinite(pixels).all()), "nonfinite/empty input")
+        granted = None
+        if lattice is not None:
+            check(isinstance(lattice, torch.Tensor) and lattice.shape == (batch, 3, 2)
+                  and lattice.is_floating_point() and bool(torch.isfinite(lattice).all()),
+                  "a granted lattice is one finite 3x2 float tensor per board")
+            granted = lattice.to(device=pixels.device, dtype=pixels.dtype)
+
         detail, coarse, context_valid, first = self.encoder(pixels, valid)
         context = coarse.flatten(2).transpose(1, 2)
         context = context+spatial_encoding(*coarse.shape[-2:], self.config.dimension, pixels.device, pixels.dtype)
@@ -1239,13 +1258,14 @@ class TetrisStateNet(nn.Module):
         for index, decoder in enumerate(self.decoders):
             if index < len(self.box_refine):
                 raw_box = raw_box+.2*torch.tanh(self.box_refine[index](board[:, 0]+cells.mean(1)))
-            lattice = decode_lattice(raw_box)
-            if self.lattice_residual is not None:
-                lattice = apply_lattice_residual(lattice, self.lattice_residual[index](raw_box))
-            if refinement is not None:
-                lattice = apply_lattice_residual(lattice, refinement)
-            if refinement is not None:
-                lattice = apply_lattice_residual(lattice, refinement)
+            if granted is not None:
+                lattice = granted
+            else:
+                lattice = decode_lattice(raw_box)
+                if self.lattice_residual is not None:
+                    lattice = apply_lattice_residual(lattice, self.lattice_residual[index](raw_box))
+                if refinement is not None:
+                    lattice = apply_lattice_residual(lattice, refinement)
             offsets = self.base_offsets+.1*torch.tanh(self.offsets(cells+board)).reshape(batch, -1, 9, 2)
             sampled, points = sample_features(detail, lattice, self.coordinates, offsets)
             cells = decoder(cells+self.sample_reader(sampled.flatten(2)), context, context_valid)

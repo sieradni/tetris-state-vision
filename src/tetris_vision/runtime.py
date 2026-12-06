@@ -18,10 +18,13 @@ def _coverage(prepared, points):
 
 
 @torch.no_grad()
-def decode_partial(output, prepared, *, model_id):
-    """Deterministic serialization only; no game-playability repairs or acceptance."""
+def cell_frame(output, prepared):
+    """The sampled lattice, whether it registers, and the per-cell footprint check.
+
+    Shared by the document and the per-cell read so the two can never describe different frames:
+    every claimed cell is one of the 26x10 samples this function's footprint check passed.
+    """
     geometry = output["lattice"][0].detach().cpu()
-    columns, rows = 10, 20
     corners = torch.tensor([[0., 0.], [10., 0.], [0., 20.], [10., 20.]])
     projected = geometry[0]+corners[:, :1]*geometry[1]+corners[:, 1:]*geometry[2]
     limits = torch.tensor([prepared.resized_size[0]/prepared.padded_size[0],
@@ -30,9 +33,6 @@ def decode_partial(output, prepared, *, model_id):
     interior = geometry[0]+inner[:, :1]*geometry[1]+inner[:, 1:]*geometry[2]
     registered = (bool(output["registration"][0] > 0) and bool((projected >= 0).all())
                   and bool((projected <= limits).all()) and bool((_coverage(prepared, interior) >= .99).all()))
-    factors = torch.tensor([prepared.padded_size[0]/prepared.scale_x, prepared.padded_size[1]/prepared.scale_y])
-    source_geometry = geometry*factors
-    lattice = Lattice(*(tuple(vector.tolist()) for vector in source_geometry)) if registered else None
     row, column = torch.meshgrid(torch.arange(26), torch.arange(10), indexing="ij")
     centers = torch.stack((column+.5, row+.5), -1)
     yy, xx = torch.meshgrid(torch.tensor([-.35, 0., .35]), torch.tensor([-.35, 0., .35]), indexing="ij")
@@ -40,6 +40,34 @@ def decode_partial(output, prepared, *, model_id):
     locations = centers[:, :, None]+offsets
     points = geometry[0]+locations[..., :1]*geometry[1]+locations[..., 1:]*geometry[2]
     cell_visible = (_coverage(prepared, points).min(-1).values >= .99)
+    return geometry, registered, cell_visible
+
+
+@torch.no_grad()
+def cell_read(output, prepared, *, rows=20):
+    """The per-cell decision the document thresholds, exposed for a coverage measurement.
+
+    `logits` is the read's own occupancy tensor for the board's rows (bottom-first), so a caller can
+    ask which cells the read was *least* sure of without re-running the forward pass; `visible` is
+    the same footprint decision the document uses to refuse a cell.  Nothing is thresholded here:
+    the shipped decision stays `logit > 0` on a visible cell, and a cell whose footprint failed is
+    refused however confident its logit looks.
+    """
+    _, registered, cell_visible = cell_frame(output, prepared)
+    logits = output["occupancy"][0].detach().cpu()[:rows]
+    visible = (cell_visible[:rows].clone() if registered
+               else torch.zeros((rows, 10), dtype=torch.bool))
+    return {"logits": logits, "visible": visible, "registered": bool(registered)}
+
+
+@torch.no_grad()
+def decode_partial(output, prepared, *, model_id):
+    """Deterministic serialization only; no game-playability repairs or acceptance."""
+    columns, rows = 10, 20
+    geometry, registered, cell_visible = cell_frame(output, prepared)
+    factors = torch.tensor([prepared.padded_size[0]/prepared.scale_x, prepared.padded_size[1]/prepared.scale_y])
+    source_geometry = geometry*factors
+    lattice = Lattice(*(tuple(vector.tolist()) for vector in source_geometry)) if registered else None
     occupancy = output["occupancy"][0].detach().cpu()
     visibility = output["observability"][0].detach().cpu()
     probabilities = output["semantic"][0].detach().cpu().softmax(-1)
@@ -98,11 +126,47 @@ class ImageParser:
         return cls(*load_checkpoint(path))
 
     @torch.no_grad()
-    def parse_image(self, image):
+    def parse_image(self, image, lattice=None):
+        """Read one image, optionally at a granted lattice in source-image pixels.
+
+        A granted `Lattice` is converted to the prepared image's own boundaries and handed to the
+        model, so the read samples the frame it is told instead of the frame it predicts.  That is
+        the only difference: the weights, the threshold and the document are unchanged, and the
+        returned document carries the granted lattice, so what was sampled is verifiable.
+        """
         prepared = prepare_image(image, max_side=self.max_side)
         if not bool(prepared.valid.any()):
             return VisionState(None, FallingPiece("unknown"), FallingPiece("unknown"),
                                Queue((), "unknown", False, False), Icon("unknown"), "unsupported",
                                producer="TetrisStateNet-M2-uncalibrated", model_id=self.record["weights_sha256"])
-        output = self.model(prepared.pixels[None], prepared.valid[None])["final"]
+        granted = None if lattice is None else granted_tensor(lattice, prepared)
+        output = self.model(prepared.pixels[None], prepared.valid[None], granted)["final"]
         return decode_partial(output, prepared, model_id=self.record["weights_sha256"])
+
+
+@torch.no_grad()
+def read_cells(parser, image, lattice=None):
+    """One read pass's document and per-cell logits, from the same forward pass."""
+    prepared = prepare_image(image, max_side=parser.max_side)
+    if not bool(prepared.valid.any()):
+        return None, None
+    granted = None if lattice is None else granted_tensor(lattice, prepared)
+    output = parser.model(prepared.pixels[None], prepared.valid[None], granted)["final"]
+    return (decode_partial(output, prepared, model_id=parser.record["weights_sha256"]),
+            cell_read(output, prepared))
+
+
+def granted_tensor(lattice, prepared):
+    """A source-pixel `Lattice` in the prepared image's padded boundaries, as the model takes it.
+
+    The document multiplies the model's geometry by `padded/scale` to report source pixels, so this
+    divides by the same factor: the composition is the identity, and a granted frame round-trips.
+    """
+    if not isinstance(lattice, Lattice):
+        raise ValueError("a granted lattice is a Lattice in source-image pixels")
+    factors = torch.tensor([prepared.padded_size[0]/prepared.scale_x,
+                            prepared.padded_size[1]/prepared.scale_y], dtype=torch.float32)
+    vectors = torch.tensor([lattice.origin, lattice.u, lattice.v], dtype=torch.float32)/factors
+    if not bool(torch.isfinite(vectors).all()):
+        raise ValueError("a granted lattice must be finite")
+    return vectors[None]
