@@ -11613,3 +11613,93 @@ the block is paired on the same `120` boards.
 - **Next:** the two facts this block leaves are the frame split and `fourwide`. The informative question is
   whether a single deployable read-out can hold the shipped-frame gain *and* not lose the exact frame -
   which needs a card that names the frame it ships at and a mechanism for the loss, not another draw.
+## EXP-144 - is the frame split a calibration mechanism, and can one shippable read hold both frames?
+
+Status: **pre-registered before its run**, 2026-12-06. Instrument `scripts/exp144_frame_calibration.py`; the
+shipping frame, the mechanism hypothesis, its rival, the arms, all three claims, the aggregation rule and
+every bar are written into it and committed with this card, so the run applies them mechanically.
+
+- Question: EXP-143 banked the truth refit at the shipped frame (`0.540030`/`0.534399`/`0.532207` against the
+  shipped head's `0.455638`, effect about ten times the `0.007824` seed spread) and refused it at the exact
+  frame in the same three draws (`0.470291`/`0.455766`/`0.455776` against `0.522488`, losing
+  `0.052197`/`0.066722`/`0.066712`). No tested form held both frames. Is that split caused by a specific,
+  measurable mechanism inside the deployable pipeline, and can one shippable read-out hold both frames
+  inside a pre-registered trade against the shipped-frame gain?
+- **Shipping frame: the shipped frame** - the checkpoint's own placement, `lattice=None`. The exact frame
+  grants the renderer's own lattice, which no deployment can compute: EXP-135 leaves every registered arm at
+  `0` exact boards and no arm reaches the `5%` per-cell error a lattice estimate would need, so the exact
+  frame is a diagnostic ceiling on one shipped map, never a second shipping frame. Every exact-frame number
+  in this card is a robustness demand on the map that ships, not a claim that the pipeline can sample there.
+- **Mechanism under test (falsifiable, one prediction per candidate, all fixed before the run):**
+  **H1, fit-frame calibration.** The truth refit's coefficients are fitted against pixels drawn at the
+  shipped lattice, so they encode that placement's residual tone; at the granted lattice the score
+  distribution moves and a fixed `logit > 0` crossing lands wrong. *Prediction:* fitting the same `540`
+  boards' **shipped-frame and exact-frame rows together, with the same truth labels**, keeps the
+  shipped-frame gain and recovers the exact frame by at least the `0.020` floor, and does so most on
+  `fourwide`, the client that carries the split (`0.223801`/`0.143945`/`0.159397` against the head's
+  `0.061072` at that frame).
+  **Rival, the pixel data itself.** EXP-136 measured `fourwide`'s exact-frame cells at `0.64` grey levels of
+  spread occupied against `1.03` empty, so no linear map on those `64` features can read them. *Prediction:*
+  no fitting mixture moves `fourwide`'s exact-frame median by the floor, and the split is a data limit that
+  the record should stop calling a calibration question. H1 and the rival are mutually exclusive and this
+  card separates them on the same numbers.
+  **H2, the standardised fit and the V-365 un-standardising install.** The installed map is
+  `(w/sd) . x + (b - mean . (w/sd))`, so the penalty is a scale-weighted ridge (`lambda/sd^2` per feature)
+  rather than a uniform one. *Prediction if H2 is the mechanism:* fitting the identical design with the
+  penalty on the raw coefficients instead moves the read-out by more than `0.020` at one of the frames.
+  *Prediction if it is not:* the two conventions agree within `0.020` on pooled, the board median and every
+  client's median at both frames, and the convention is excluded as a cause.
+  **H3, the linear-cell logit geometry.** A cell's score is linear in its own `64` features and the crossing
+  is plain `logit > 0`. This is held fixed in every arm - it is what makes them comparable, not a variable -
+  and a repair that needs anything outside it (a fitted threshold, a per-board offset, a per-column term,
+  anything derived from the projection or the exact constraint at inference) is a refusal and not an option.
+- Arms - checkpoint's own `Linear(64, 1)` occupancy head, cell view only from the same frozen forward pass on
+  a board's own pixels, standardised fit un-standardised on install (V-365), plain `logit > 0`, no threshold,
+  no per-board adjustment, no column offset, `540` fit boards:
+  **`truth`** standardised design, shipped-frame patches, truth target (EXP-143's arm; the gate).
+  **`raw`** the same design with no standardisation anywhere and the penalty on the raw coefficients.
+  **`mixed`** standardised design over the union of the shipped-frame and exact-frame rows of the same
+  boards, same labels - the H1 probe.
+  **`structural`** standardised design, shipped-frame patches, the head's own constrained decisions - carried
+  so target-loss and head-imitation stay separated, as in EXP-143.
+- Population: fit on the three training clients, `180` boards each at the EXP-143 seed offsets
+  (`600000 + 20000*s + client_index*1000 + index`, `s` in `{0, 1, 2}`); decide on the `120` held-out boards of
+  the three held-out real-match clients (`700000 + client_index*1000 + index`), identical in every seed. The
+  seed varies the fit-data draw only; the fitter is deterministic Newton from zero, so nothing else varies,
+  and the `120` decision boards never move with the seed.
+- Aggregation: a claim is met only if **all three seeds** clear **every** component at **every** frame it
+  names. The worst seed decides; no mean across seeds or frames, one component short is a refusal.
+- Admission: the untouched path must reproduce the shipped `0.455638` and `0.522488`, and EXP-138's
+  projection `0.504390`/`0.556205`, at `1e-12` on the same `120` boards, and `truth`/`structural` must
+  reproduce EXP-143's figures for that seed at `1e-6` (`0.540030`/`0.534399`/`0.532207` shipped;
+  `0.470291`/`0.455766`/`0.455776` exact; `0.486124`/`0.489243`/`0.486919` and
+  `0.534769`/`0.528317`/`0.524052` for the structural arm). A miss is a **void run**, not a finding: the
+  decision boards do not depend on the seed, so no legitimate seed can fail the base or projection gate, and
+  a failure there is a card defect to repair before running, never a bar to relax.
+- Kill: three claims, each `0.020` above a committed prior figure, all thresholds from the record and none
+  from this run.
+  **(1) `mixed` holds both frames.** Shipped frame: pooled `>= 0.475638`, board median `>= 0.418020`, every
+  client's median `>=` its shipped median plus `0.020` (`0.460476`/`0.369613`/`0.523012`). Exact frame:
+  pooled `>= 0.542488`, board median `>= 0.597352`, every client's median `>=` its exact median plus `0.020`
+  (`0.696475`/`0.081072`/`0.690913`). All six bars in all three seeds.
+  **(2) The mechanism is fit-frame calibration, not the pixels.** In every seed: `mixed - truth` at the exact
+  frame `>= 0.020` pooled, `>= 0.020` at the board median and `>= 0.020` on `fourwide`'s client median; the
+  shipped-frame pooled **loss** `truth - mixed` `<= 0.020`; and `mixed` still clears the three shipped-head
+  bars of claim 1. One component short in one seed refuses the mechanism and hands the split to the rival.
+  **(3) The standardised fit and the V-365 install are not the mechanism.** In every seed and at both frames,
+  `raw` sits within `0.020` of `truth` on pooled, the board median and all three client medians. A larger
+  move is a refusal of this claim and a finding in its own right: it would make the shrinkage convention a
+  live calibration lever inside the deployable envelope.
+  No frame is chosen after the fact, no bar is averaged with another, and any gain that needs something
+  outside the envelope above is refused rather than credited.
+- Reporting: per seed and pooled, the board median, every client's median at both frames for all four arms,
+  the paired seed-to-seed spread of every arm's pooled figures, and the two differences claims 2 and 3 rest
+  on, so the reader can see whether the effect or the spread is wider.
+- Refused by construction: no frame ordering (EXP-136); the projection stays a comparison and a teacher,
+  never a shipped rule and never a win; `0.862637` is not a route; `0.504390` stays unbanked; nothing
+  undeployable - fitted threshold, per-board adjustment, held-out information - is credited.
+- Cheapest instrument: one hook on the published head module. `3 x 540` boards read at both placements for
+  the fit (`3,240` reads), `3 x 120` decision boards at both frames (`720`), no extra corpus.
+- Cost: about `3,960` read passes; declared `2048` MiB, `3000` s, `4500` work items under
+  `runs/exp144-frame-calibration-r1-job.json`.
+- Disk: one report under `2` MiB.
