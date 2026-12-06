@@ -68,6 +68,15 @@ ranking follows the pixels (`0.598` logit AUROC against `0.936`/`0.941`), so the
 appearance-bound rather than frame-bound on that client and pooled frame means are not a frame's
 value.
 
+**2026-12-05 (EXP-137):** the candidate refusal signal is refused and the refusal gap is now a policy
+question. Against a bar committed with the instrument, the interior-structure signal scores a pooled
+AUROC of `0.5412` for the read's error but a median per-board `0.4760` (below chance) and trails the
+shipped margin by `0.2755`, and its heading flips between frames, so it tracks boundary straddle
+rather than uncertainty. The margin's recorded `0.142212` turns out to be its correctly-oriented
+`0.8578` inverted: the read already ranks its errors (`0.8167` pooled, `0.8371` median per board),
+and what fails is the abstention policy (`0.4556` -> `0.4470` at the shipped frame). No real `95%`
+number is claimed and the `166` captures remain **no** for occupancy.
+
 The current State 1.1 and one-board prototype have narrower capacity than the
 end goal. Do not quietly reduce the goal to the prototype's existing coverage.
 The supplied research brief is design evidence; it is not an instruction to

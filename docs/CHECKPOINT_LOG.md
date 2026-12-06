@@ -9012,3 +9012,38 @@ per-board F1 at `0.0` on all `360` values.
   the report and this checkpoint; the receipt is cited in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
 
+---
+
+**Checkpoint 2026-12-05 (thirty-six) - the interior-structure signal is refused as a refusal head, and the margin's "anti-ranking" was an orientation.**
+
+EXP-137 measured the signal EXP-136 left named in the log, against a bar committed with the
+instrument before the run. Receipt `runs/exp137-refusal-head-r1-job.json` (`passed`, exit `0`,
+`163.893` s, clean at `ed2b48a`, report `docs/exp137-refusal-head.json`); admission held at `0.0` on
+all `360` per-board values.
+
+- **Bar applied mechanically.** On the shipped frame: pooled AUROC of `-spread` for the read's error
+  `0.5412` (bar `0.520`, holds), median per-board `0.4760` (bar `0.520`, **fails**), advantage over
+  the margin `-0.2755` (bar `+0.020`, **fails**). Verdict `refused` on two of three.
+- **The pooled pass is a client mix.** `46` of `120` boards clear `0.520`: `fourwide` `32/40`,
+  `fourtris` `7/40`, `blueprint` `7/40`.
+- **Its heading flips between frames.** Error cells carry *more* spread at the shipped frame (`16.11`
+  against `11.03`) and *less* at the exact frame (`2.74` against `4.80`), so the statistic tracks how
+  much boundary the grid straddles, not the read's uncertainty.
+- **Named boards** (spread / margin / F1, shipped frame): weakest `703017` `0.2633`/`0.8208`/`0.705`,
+  `705019` `0.2949`/`0.8374`/`0.000`, `703033` `0.3006`/`0.8643`/`0.574`; strongest `705002`
+  `0.6563`/`0.7983`/`0.800`, `704038` `0.6440`/`0.8530`/`0.141`, `704027` `0.6295`/`0.8391`/`0.000`.
+- **The recorded contradiction.** The margin's `0.142212` "anti-ranking" is the complement of its
+  correctly-oriented AUROC: median per-board `-|logit|` for error is `0.8578` at the exact frame and
+  `0.8371` at the shipped frame, and `1-0.8578 = 0.1422` is the recorded figure. The margin *does*
+  rank the read's errors; EXP-134's abstention policy is what failed (`0.388668` -> `0.368115`).
+- **Ranking is not policy.** At the shipped frame, dropping the `10%` least-certain cells moves pooled
+  F1 `0.4556` -> `0.4556` (spread) and `0.4556` -> `0.4470` (margin); at the exact frame the margin
+  gains (`0.5225` -> `0.5605`). No measured rule turns either ranking into a better board answer.
+- **Not changed.** Nothing trained, no threshold or gate moves, the `166` captures remain **no** for
+  occupancy, and the structure statistic stays an instrument outside the inference path.
+- **Next now:** the refusal *rule* - what a refused cell does to a board's answer (the board-level
+  consequence of "unknown is not empty"), since the ranking it would need already exists in the margin
+  (`0.8167` pooled) and the only measured policy around it costs F1 at the shipped frame.
+- **Gate.** The complete suite re-issued at the committed head that carries the instrument, the card,
+  the report and this checkpoint; the receipt is cited in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

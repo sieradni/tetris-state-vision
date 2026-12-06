@@ -106,6 +106,19 @@ ranking follows those pixels (`0.598` logit AUROC on fourwide at the exact frame
 clients and the worst on the third, so condition 1's reading is unchanged and stricter: the frame is
 not the lever, and no pooled frame mean may be read as a frame's value.
 
+**2026-12-05, EXP-137: the refusal signal is refused, and the margin's "anti-ranking" was an
+orientation.** The interior-structure signal EXP-136 measured was run against a bar committed with the
+instrument: pooled AUROC for the read's own per-cell error `0.5412` (bar `0.520`), median per board
+`0.4760` (bar `0.520`, below chance), advantage over the shipped margin `-0.2755` (bar `+0.020`). It
+is refused on the last two. Its heading also flips between frames - errors carry more spread at the
+shipped frame (`16.11` against `11.03` grey levels) and less at the exact one (`2.74` against `4.80`)
+- so it measures how much drawn-cell boundary the grid straddles, not uncertainty. The margin's
+recorded `0.142212` is that same statistic read as a certainty score: median per-board AUROC of
+`-|logit|` for error is `0.8578` at the exact frame (`1-0.8578 = 0.1422`) and `0.8371` at the shipped
+frame, pooled `0.8167`. Condition 3's "unknown is not empty" therefore lacks a *rule*, not a signal:
+the ranking exists in the read, and the only measured policy around it costs F1 at the shipped frame
+(`0.4556` -> `0.4470` when the least-certain decile is dropped).
+
 Near-perfection **is** possible for image-supported state on readable captures, because condition
 2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does
 not determine. The goal is therefore restated, without weakening it: *95% exact on the readable

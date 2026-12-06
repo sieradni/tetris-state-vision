@@ -10839,3 +10839,62 @@ card, so the run applies it mechanically and no bar can move after a result is s
 - Cost: `360` read passes (about `200` s); declared `2048` MiB, `1800` s, `360` work items under
   `runs/exp137-refusal-head-r1-job.json`.
 - Disk: one report under `2` MiB.
+### EXP-137 - result
+
+Status: **read; the signal is refused on two of the card's three bars.** Receipt
+`runs/exp137-refusal-head-r1-job.json` (`passed`, exit `0`, `163.893` s, clean at `ed2b48a`); report
+`docs/exp137-refusal-head.json`. Admission held: all `360` per-board F1 values (three arms x `120`
+boards) reproduce EXP-135 at `0.0`. The bar was written into the instrument's `BAR` and committed
+before the run (`ed2b48a`), so it was applied mechanically and could not move.
+
+**The bar, as registered and as measured** (all on the shipped `own` frame):
+
+| bar | registered | measured | holds |
+|---|---|---|---|
+| pooled AUROC of `-spread` for the read's per-cell error | `>= 0.520` | `0.5412` | yes |
+| median per-board AUROC, same signal | `>= 0.520` | `0.4760` | **no** |
+| pooled advantage over the shipped margin `-|logit|` | `>= 0.020` | `-0.2755` | **no** |
+
+**Why the pooled figure passes and the median fails is the same bimodality EXP-136 found.** The
+structure signal clears chance on `46` of `120` boards, and the count is not spread across clients:
+`realmatch_fourwide` clears on `32` of `40`, `realmatch_fourtris` on `7`, `realmatch_blueprint` on
+`7`. Its pooled `0.5412` is a client mix, not a property of the read.
+
+**Worse than weak - its direction depends on the frame.** At the shipped frame an error cell has
+*more* interior spread than a correct one (`16.11` against `11.03` grey levels, so `-spread` is the
+wrong heading and the board median `0.4760` sits below chance); at the exact frame an error cell has
+*less* (`2.74` against `4.80`, median `0.5551`). A statistic that reverses heading between two frames
+of the same pixels is measuring how much drawn-cell boundary the grid straddles, not how uncertain the
+read is, and it cannot be a shipped uncertainty head on that evidence.
+
+**Per board** (shipped frame; spread AUROC for error / margin `/` F1 at `0.0`): the weakest are
+`703017` `0.2633` / `0.8208` / `0.705`, `705019` `0.2949` / `0.8374` / `0.000`, `703033` `0.3006` /
+`0.8643` / `0.574`, `703035` `0.3114` / `0.9012` / `0.293`, `703023` `0.3177` / `0.8421` / `0.579`; the
+strongest are `705002` `0.6563` / `0.7983` / `0.800`, `704038` `0.6440` / `0.8530` / `0.141`, `704007`
+`0.6374` / `0.7645` / `0.506`, `704033` `0.6356` / `0.8295` / `0.230`, `704027` `0.6295` / `0.8391` /
+`0.000`. On every one of those boards the margin, correctly oriented, outranks the structure signal.
+
+**The recorded-contradiction clause fired, and this is the card's second finding.** The record says the
+shipped margin "anti-ranks the read's own errors (`0.142212`)". Measured here: the median per-board
+AUROC of `-|logit|` for the read's error is `0.8578` at the exact frame and `0.8371` at the shipped
+frame, and its complement - `|logit|` as a *certainty* score against error - is `0.1422` at the exact
+frame, which is the recorded `0.142212` to four places. So the two figures are one quantity read in
+opposite orientations: the margin carries a strong error ranking (`0.8167` pooled at the shipped
+frame, `0.80`-`0.86` on every client), and what failed in EXP-134 was the *abstention policy*, not the
+signal. The old sentence is not restated here as a verdict; it is corrected.
+
+**Abstention does not follow from ranking.** Dropping the `10%` least-certain visible cells at the
+shipped frame moves pooled F1 `0.4556` -> `0.4556` on the structure signal and `0.4556` -> `0.4470` on
+the margin; at the exact frame the margin's abstention *gains* (`0.5225` -> `0.5605`). A ranking is not
+a policy, and the record has no measured rule that turns either ranking into a better board answer.
+
+**Path to a shipped rule: none on this evidence.** Had the bar cleared, the path would have been a
+learned head consuming the spread as a feature (never a threshold on a deterministic statistic, AGENTS
+rule 3), fitted on the training clients and decided here. It did not clear, and the spread is refused
+as an uncertainty head. The margin's ranking is the only measured signal, and it does not convert to
+F1 at the shipped frame.
+
+**Not claimed.** No UI surface. Nothing is trained; no threshold, gate or frozen scope moves; the
+`166` captures remain **no** for occupancy. The structure statistic remains an instrument that enters
+no inference path, and the held-out clients are outside the fit population of the correction applied
+to the `corrected` arm.

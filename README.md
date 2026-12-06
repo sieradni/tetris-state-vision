@@ -431,3 +431,14 @@ it draws flat pieces with no grid over a `0.94`-shade well, where `realmatch_fou
 exact frame is the best frame for this read on two clients and the worst on the third and no
 cross-frame monotonicity is claimed ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-136;
 report `docs/exp136-fourwide-mechanism.json`).
+
+**2026-12-05, the refusal signal, refused.** EXP-137 ran the interior-structure signal EXP-136 named
+against a bar committed with the instrument. On the shipped frame it scores pooled AUROC `0.5412` for
+the read's per-cell error (bar `0.520`), median per board `0.4760` (bar `0.520`, below chance) and
+trails the shipped margin by `0.2755` (bar `+0.020`), so it is refused as an uncertainty head; its
+heading also flips between frames, tracking boundary straddle rather than uncertainty. The record's
+"the margin anti-ranks its own errors (`0.142212`)" is that statistic's complement: median per-board
+AUROC of `-|logit|` for error is `0.8578` at the exact frame and `0.8371` at the shipped frame, so the
+read does rank its errors and the open object is the refusal *rule*, not the signal
+([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-137; report
+`docs/exp137-refusal-head.json`).
