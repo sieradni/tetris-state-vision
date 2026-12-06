@@ -1,6 +1,6 @@
 # Contributor handoff - current state
 
-Status: **2026-12-05**Status: **2026-12-06**, at the commit that carries this page. This page is the entry point: the state, the gate,
+Status: **2026-12-06**, at the commit that carries this page. This page is the entry point: the state, the gate,
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
@@ -267,8 +267,10 @@ projection stays a comparison and a teacher (its prior still false on `71` of `1
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r26-job.json` (this page's own run; the receipt records the
-head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r24-job.json` passed at `9128390`
+**Gate receipt:** `runs/suite-checkpoint-r27-job.json` (this page's own run; the receipt records the
+head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r26-job.json` failed only on the two
+guard tests above still citing `r25` after this page moved its citation forward, and is retained as
+the record of that repair; `runs/suite-checkpoint-r24-job.json` passed at `9128390`
 before the three-draw block and is superseded by it; `runs/suite-checkpoint-r23-job.json` passed at
 `183a579` before the truth-refit pass and is superseded; `runs/suite-checkpoint-r22-job.json` passed at
 `24583c7` before the harness repair and is kept as the record of the state that preceded it.
