@@ -9196,3 +9196,32 @@ Chasing that gate found two harness defects beneath four cards of results.
   untested, and the corrected control (`0.540030`) is now the number any such arm has to beat.
 - **Gate.** The complete suite re-issued at the committed head that carries the repair, the card, the
   report, the two guard tests and this checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+
+**Checkpoint 2026-12-06 (forty-one) - the truth-target refit survives its own bars, and the projection bar still refuses it on one client.**
+
+EXP-142 promoted the corrected record's best deployable read from control to claim-bearing arm and changed
+nothing else: the published `Linear(64, 1)`, cell view only, `540` fit boards, standardised fit, plain
+`logit > 0`. Receipt `runs/exp142-truth-refit-r1-job.json` (`passed`, exit `0`, `258.064` s, clean at
+`69a1e56`); report `docs/exp142-truth-refit.json`. Six gates held - shipped `0.455638`/`0.522488`,
+projection `0.504390`/`0.556205` at `1e-12`, and both refits at their corrected prior figures
+(`0.540030`/`0.486124`) at `1e-6` - so a miss would have voided the run rather than become a finding.
+
+- **Claim 1 is met.** Pooled `0.540030` against a `0.475638` bar, board median `0.616516` against
+  `0.418020`, and every client's median clears the shipped median by more than `0.020`
+  (`+0.267801`/`+0.051635`/`+0.184281` on `fourtris`/`fourwide`/`blueprint`). This is the first deployable
+  read in the record to clear the programme's floor against the shipped head.
+- **Claim 2 is refused, on one client.** Pooled and board median clear the projection's bars
+  (`+0.035640` and `+0.161287`), but `fourwide`'s median `0.401248` sits `0.003571` *below* the
+  projection's `0.404819` where the bar asked for `0.020` above it. Two of three components are not the
+  claim; it is refused, and the projection stays a teacher.
+- **The frames separate the arms.** The truth refit reads `0.470291` at the exact frame against `0.522488`
+  shipped, while the structural refit reads `0.534769` there and `0.486124` at the shipped frame: the
+  truth refit's gain is frame-specific and the structural refit's is not. Both are reported; no frame
+  ordering is claimed (EXP-136), and the reversal is a stated limitation.
+- **Not banked.** A direction-changing claim needs a three-seed paired block under the standing rule; this
+  is one deterministic block, so the card's claim is met and the programme's adoption is not.
+- **Next now:** that three-seed paired block, which must answer the cross-frame reversal and the
+  `fourwide` shortfall rather than average them away.
+- **Gate.** The complete suite re-issued at the committed head that carries the card, the instrument, the
+  report, the guard test and this checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

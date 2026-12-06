@@ -11275,6 +11275,12 @@ the projection, which is a claimable gain that this card did not have. The exact
 `0.546242`/`0.534769`/`0.529039`. The transfer-efficiency quantisation (`0.589` -> `0.688` -> `0.683`) is
 replaced by `0.5113` -> `0.5173` -> `0.5161`, so the ladder still saturates at `540` boards.
 
+**Amended by EXP-142, 2026-12-06.** The "best deployable refit in this record ... a *control*, not a claim"
+line above is now a claim: EXP-142 ran the same arm against pre-registered bars and met the shipped-head
+one (`0.540030` against a `0.475638` bar, board median `0.616516`, every client's median up by more than
+`0.020`) while refusing the projection's on `fourwide` (`0.401248` against `0.424819`). Its gain reverses
+at the exact frame, `0.470291` against `0.522488`. See `docs/exp142-truth-refit.json`.
+
 ## EXP-141 - does the column's context lift the 0.685 imitation cap, and does a lift move transfer?
 
 Status: **pre-registered before its gated run**, 2026-12-06. Instrument `scripts/exp141_column_context.py`;
@@ -11445,3 +11451,43 @@ so the run applies them mechanically and nothing can move after a result is seen
 - Cost: about `780` read passes; declared `2048` MiB, `2400` s, `900` work items under
   `runs/exp142-truth-refit-r1-job.json`.
 - Disk: one report under `2` MiB.
+
+
+### EXP-142 - result
+
+Result (2026-12-06): **run, claim 1 met and claim 2 refused.** `runs/exp142-truth-refit-r1-job.json`
+(`passed`, exit `0`, `258.064` s, clean at `69a1e56`); report `docs/exp142-truth-refit.json`. All six gates
+held: the untouched path reproduced `0.455638`, `0.522488`, EXP-138's projection `0.504390`/`0.556205` at
+`1e-12`, and both refits reproduced their prior figures at `1e-6` (`0.540030` truth, `0.486124`
+structural), so the arms are the corrected instrument and nothing was re-fitted into a friendlier form.
+
+- **Claim 1 is met: the truth-target refit beats the shipped head by more than the floor.** Held-out
+  pooled F1 `0.540030` against the `0.475638` bar (`+0.084392` over the shipped `0.455638`); board median
+  `0.616516` against `0.418020` (`+0.218496`); every client's median clears its shipped median by more than
+  `0.020` - `fourtris` `0.708277` against `0.440476` (`+0.267801`), `fourwide` `0.401248` against
+  `0.349613` (`+0.051635`), `blueprint` `0.687293` against `0.503012` (`+0.184281`). This is the first
+  deployable read in this record to clear the programme's `0.020` floor against the shipped head, and it is
+  the shipped head refitted - same `Linear(64, 1)`, same features, plain `logit > 0`, targets the training
+  clients' corpus truth.
+- **Claim 2 is refused: it does not clear the projection on every client.** Pooled `0.540030` clears the
+  `0.524390` bar (`+0.035640` over `0.504390`) and the board median `0.616516` clears `0.475229`, but
+  `fourwide`'s median reads `0.401248` against a bar of `0.424819` - `0.003571` *below* the projection's
+  own `0.404819`, where the bar asks for `0.020` above it. Two of three components clear, the claim needs
+  all three, and it is refused; the projection stays a teacher and `0.862637` untouched.
+- **The frames separate the two arms, and the separation is reported, not barred.** At the exact frame the
+  truth refit reads `0.470291` against the shipped `0.522488` and the projection `0.556205` - the sign of
+  its gain reverses, `-0.052197` - while the structural refit reads `0.534769` there and `0.486124` at the
+  shipped frame. The two arms therefore trade places across frames: whatever the truth refit learns is
+  frame-specific, and whatever the structural refit learns is not. No frame ordering is claimed (EXP-136);
+  both frames' per-client medians are in the report, and the reversal is a stated limitation on claim 1
+  rather than a quiet extra kill.
+- **Separation of target-loss and imitation, at this read-out.** Structural `0.486124` against truth
+  `0.540030` pooled: fitting the *answer* is worth `+0.053906` over fitting the projection's decisions, and
+  at the exact frame the order is reversed (`0.534769` against `0.470291`). Neither arm's gain is
+  attributable to a form that cannot ship: both are the published head, one linear map on one board's own
+  pixels.
+- **What this does not yet license.** Under the repository's standing rule a direction-changing claim needs
+  a three-seed paired block; this is one deterministic block of `120` boards over three clients, so the
+  card's claim is met while the *programme-level* adoption of the truth refit is not yet banked.
+- **Next:** the three-seed paired block that would bank it, with the cross-frame reversal and the
+  `fourwide` shortfall named as the two things it must answer.

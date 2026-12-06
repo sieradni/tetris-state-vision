@@ -6,6 +6,17 @@ the latest three checkpoints and what comes next. Every earlier checkpoint, unch
 
 ## What the programme is now
 
+**The truth-target refit survives its own bars, and the projection's margin still refuses it on one
+client (EXP-142).** Promoting the corrected record's best deployable read from control to claim-bearing
+arm, with six gates and two bars written before the run, gives a split verdict: held-out pooled F1
+`0.540030` clears the shipped head's bar by `0.064392` (`+0.084392` over `0.455638`), the board median
+`0.616516` clears by `0.198496`, and every client's median clears its shipped median by more than `0.020`;
+but `fourwide`'s median `0.401248` is `0.003571` *below* the projection's `0.404819` where the projection
+bar asks for `0.020` above it, so claim 2 is refused. At the exact frame the truth refit reads `0.470291`
+against the shipped `0.522488` while the structural refit reads `0.534769` there and `0.486124` at the
+shipped frame, so the two arms trade places and the truth refit's gain is frame-specific. The card's claim
+is met; the programme's adoption still needs the three-seed paired block the standing rule requires.
+
 **The refit was reading cells it had not been fitted on, and the repair changes the headline
 (V-365/V-366, EXP-141).** EXP-141's admission gate refused its first execution because the cell-only arm
 could not reproduce EXP-140's own figure, and the cause was in the shared harness: the feature capture
@@ -162,32 +173,44 @@ themselves still measure only the frame and the refusals: on all `166` the read 
 all**, noted boards included, so the notes cannot yet supervise refusal and "unknown is not empty"
 is unimplemented at this checkpoint.
 
-## The latest four checkpoints
+## The latest five checkpoints
 
-1. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
+1. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
+   control claim-bearing: pooled `0.540030` against a `0.475638` bar, board median `0.616516`, every
+   client's median up by more than `0.020` - claim 1 met, the record's first deployable gain over the
+   shipped read - while the projection bar is refused on `fourwide` (`0.401248` against `0.424819`).
+   The gain reverses at the exact frame, so it is frame-specific.
+2. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
    EXP-141's admission gate refused its own first execution and exposed two shared harness defects
    (V-365, V-366). Corrected and re-run: imitation `0.941045`/`0.939651`/`0.938870`, held out
    `0.481143`/`0.486124`/`0.484572`, control `0.534414`/`0.540030`/`0.534687`; the column-context
    offset lifts imitation `+0.014107` and costs `0.046856` of held-out F1, so both of its claims are
    refused.
-2. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
+3. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
    data.** EXP-140's ladder of `180`/`540`/`1,260` fit boards left imitation at `0.685569`/`0.684346`/
    `0.685966` (`+0.000397`, not monotone) while held-out pooled F1 rose `0.403824` -> `0.470887` ->
    `0.468747`, clearing the shipped baseline and losing two of three client medians to the projection
    by less than the teacher's gap. Both pre-registered claims are refused; the refit's `+0.015249` over
    the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
-3. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
+4. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
    refitted the checkpoint's own `Linear(64, 1)` head on the three training clients against the
    projection's decisions, with the surface family at fit time only: `0.403824` pooled against the
    teacher's `0.504390` (`-0.100565`), median board `-0.097569`, every client negative, exact frame
    `-0.059130`, so `refused` on five of five with all four gates at `1e-12`.
-4. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
+5. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
    carries the gain.** EXP-138's third-state rule gains `+0.020101` pooled but `+0.010173` at the
    board median, `+0.006872` at the exact frame, and trails the same constraint applied everywhere by
    `0.028650`, so `refused` on three of five bars; the monotone column fit gains `+0.048752` with no
    refusal at all.
 
 ## Next
+
+**Next now:** the three-seed paired block for the truth-target refit. Claim 1 of EXP-142 is met on one
+deterministic block (`0.540030` pooled, `+0.084392` over the shipped head), but a direction-changing claim
+needs three paired seeds, and the block must answer the two facts this card left: the gain reverses at the
+exact frame (`0.470291` against `0.522488`) and `fourwide` does not clear the projection's margin. Averaging
+either away is not admissible; if the block holds, the truth refit becomes the programme's standing read and
+the projection's `0.504390` stops being the best number the record has.
 
 **Next now:** the corrected truth-target refit is the number to beat (`0.540030` at `540` boards,
 deployable, `logit > 0`), and EXP-141 showed a per-column offset buys `+0.014` imitation and loses `0.047`
@@ -221,9 +244,10 @@ projection stays a comparison and a teacher (its prior still false on `71` of `1
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r23-job.json` (this page's own run; the receipt records the
-head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r22-job.json` passed at `24583c7`
-before the column-context pass and the harness repair, and is superseded by it.
+**Gate receipt:** `runs/suite-checkpoint-r24-job.json` (this page's own run; the receipt records the
+head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r23-job.json` passed at `183a579`
+before the truth-refit pass and is superseded by it; `runs/suite-checkpoint-r22-job.json` passed at
+`24583c7` before the harness repair and is kept as the record of the state that preceded it.
 Earlier receipts are history: `runs/suite-checkpoint-r21-job.json` passed at `6e8113f` before the
 fit-ladder pass and is superseded; `runs/suite-checkpoint-r20-job.json` passed at `23c5cc4` before the
 distillation pass and is superseded; `runs/suite-checkpoint-r19-job.json` passed at `1025e41` before the

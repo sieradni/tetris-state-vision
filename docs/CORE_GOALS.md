@@ -94,6 +94,15 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
+**2026-12-06 (EXP-141):****2026-12-06 (EXP-142):** the truth-target refit is the record's first deployable read to clear the
+shipped head by the `0.020` floor - pooled `0.540030` against `0.455638`, board median `0.616516`, every
+client's median up (`+0.267801`/`+0.051635`/`+0.184281`) - and it still refuses the projection's bar
+because `fourwide` reads `0.401248`, `0.003571` below the projection's `0.404819` where `+0.020` was
+required. Its gain reverses at the exact frame (`0.470291` against `0.522488`) while the structural refit's
+does the opposite (`0.534769`/`0.486124`), so the gain is frame-specific and no frame ordering is claimed.
+The card's claim is met; the programme's adoption needs the three-seed paired block. No surface rule, no
+threshold and no per-board adjustment enters inference, and `0.862637` is untouched.
+
 **2026-12-06 (EXP-141):** the "`0.685` imitation cap" was a harness defect, and with it repaired the
 truth-target refit is a claimable gain for the first time. A capture that sliced a `20 x 10` board on a
 `13`-wide stride and an install that kept standardised weights are both fixed and pinned; corrected,

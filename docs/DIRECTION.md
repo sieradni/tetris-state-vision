@@ -162,6 +162,18 @@ under the `0.020` floor, `0.035643` pooled below the projection, and the truth-t
 together, which corrects the one-budget reading in the paragraph above. The projection stays a teacher,
 and `0.862637` remains a better read.
 
+**2026-12-06, EXP-142: the truth-target refit passes the shipped-head bar and fails the projection's, on
+one client.** Promoting the corrected control to a claim-bearing arm and changing nothing else, held-out
+pooled F1 reads `0.540030` against a `0.475638` bar (`+0.084392` over the shipped `0.455638`), its board
+median `0.616516` against `0.418020`, and every client's median clears the shipped median by more than
+`0.020` (`+0.267801`/`+0.051635`/`+0.184281`), so the first claim is met and this is the record's first
+deployable gain over the shipped read. The projection's bar is refused: `fourwide` reads `0.401248`,
+`0.003571` below the projection's own `0.404819` where `+0.020` was required, so `0.504390` stays a
+teacher rather than a number this read-out banks. At the exact frame the sign reverses - `0.470291` against
+`0.522488` - while the structural refit reads `0.534769` there and `0.486124` at the shipped frame, so the
+two arms trade places and the truth refit's gain is frame-specific. No frame ordering is claimed, nothing
+undeployable is credited, and a direction-changing claim still needs the three-seed paired block.
+
 **2026-12-06, EXP-141: the cap was a harness defect, the offset is refused, and the truth refit ships a
 gain.** The card's admission gate refused its own first execution, and chasing it found two shared
 defects - a capture that sliced a `20 x 10` board on a `13`-wide stride (`0.50` correlation with the

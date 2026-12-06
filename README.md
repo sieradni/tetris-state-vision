@@ -485,4 +485,15 @@ shipped `0.455638`; and the structural-target refit is still refused at `0.48114
 its column's mean as a learned per-column offset lifts imitation only `+0.014107` and costs `0.046856` of
 held-out F1 (`0.439268` pooled), so both claims are refused and the offset is worse than the read-out it
 was added to ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-141; report
-`docs/exp141-column-context.json`; defects `V-365`, `V-366` in [docs/BUG_LOG.md](docs/BUG_LOG.md)).
+**2026-12-06, EXP-142: the truth-target refit passes the shipped-head bar and fails the projection's on
+one client.** With the corrected instrument and six gates held (shipped `0.455638`/`0.522488`, projection
+`0.504390`/`0.556205` at `1e-12`, both refits at `0.540030`/`0.486124` at `1e-6`), the claim-bearing truth
+refit reads `0.540030` pooled against a `0.475638` bar, board median `0.616516` against `0.418020`, and
+every client's median clears the shipped median by more than `0.020` - so claim 1 is met and this is the
+record's first deployable gain over the shipped read. Claim 2 is refused: `fourwide`'s median `0.401248`
+is `0.003571` below the projection's `0.404819` where `0.020` was required. At the exact frame the truth
+refit reads `0.470291` against the shipped `0.522488` while the structural refit reads `0.534769`, so the
+gain is frame-specific and the two arms trade places ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md),
+EXP-142; report `docs/exp142-truth-refit.json`).
+
+`docs/exp141-column-context.json`; defectsX `V-365`, `V-366` in [docs/BUG_LOG.md](docs/BUG_LOG.md)).
