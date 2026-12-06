@@ -651,6 +651,8 @@ def main(argv=None):
                                            "choice_reorients_fourwide": reorient,
                                            "ship_cost_held": cost},
                                 "choices": {frame: {name: {"statistic": agreement[frame][name]["statistic"],
+                                                           "score_agreement":
+                                                               agreement[frame][name]["score_agreement"],
                                                            "cosine": agreement[frame][name]["cosine"],
                                                            "implied_occupied":
                                                                agreement[frame][name]["implied_occupied"],
