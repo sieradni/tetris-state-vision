@@ -7727,3 +7727,27 @@ mode (specialised clients held, `fourwide` at `0.002099`-class) so the descripti
 "flattened". A second naming defect in this class promotes the interpretation-labelled-by-mechanism rule into
 `tests/test_plan_contract.py`.
 **Green run:** `runs/suite-checkpoint-r32-job.json`.
+
+
+## V-369 - A pre-flight probe showed the selector statistic was uninformative and the run went ahead
+
+**What happened:** EXP-148 pre-registered a per-client selector whose sole input is the sign of the cosine
+between the source direction and the client's own unlabelled cluster direction. The card's smoke run at
+`3` boards and `6` fit boards returned positive cosines for all three clients, including the client the card
+exists to separate. That contradiction with the card's own prediction was noticed, and the run was launched
+anyway; the full run returned `18` positive cosines and a selector that never fired.
+**Why it mattered:** a whole seed block (`1,053` s) was spent on a statistic whose sign was already known to be
+uninformative, and the admission gate that exists to catch exactly this - the pre-flight probe - was treated as
+a formality.
+**Root cause:** the statistic was chosen for its name (agreement) rather than its property (does the sign change
+for a client whose source map is inverted). The smoke's cosines were attributed to a small fit budget instead of
+being read as a refutation, and no admission clause required the probe's expected value.
+**Fix:** the run stands and is reported as measured - the negative result is the finding. The successor card
+must state, before its run, the statistic's expected value and sign on both the training mix (where labels
+exist) and the probe, and must treat a probe whose sign does not change as an admission failure. The guard test
+`tests/test_rule_choice_verdict.py` pins all `18` cosines as positive so the refutation cannot be softened into
+"the selector chose badly".
+**Instrument:** the pre-registration contract (`tests/test_plan_contract.py`) gains the requirement only if a
+second card repeats it - one instance is logged here, with the named instrument being the successor card's own
+stated-expectation clause.
+**Green run:** `runs/suite-checkpoint-r33-job.json`.

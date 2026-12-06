@@ -106,7 +106,7 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("Amended by EXP-143, 2026-12-06 - confirmed, not overturned.", cards)
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("the truth refit banks at the shipped frame", state)
-        self.assertIn("runs/suite-checkpoint-r32-job.json", state)
+        self.assertIn("runs/suite-checkpoint-r33-job.json", state)
 
 
 if __name__ == "__main__":

@@ -115,9 +115,10 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("Amended by EXP-147, 2026-12-06", cards)
         self.assertIn("V-368", cards)
         self.assertIn("V-368", BUGS.read_text(encoding="utf-8"))
-        state = STATE.read_text(encoding="utf-8")
-        self.assertIn("the two properties sit on opposite arms", state)
-        self.assertIn("runs/suite-checkpoint-r32-job.json", state)
+        log = (ROOT / "docs" / "CHECKPOINT_LOG.md").read_text(encoding="utf-8")
+        self.assertIn("the two properties sit on opposite arms", log)
+        self.assertIn("runs/suite-checkpoint-r33-job.json",
+                      STATE.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

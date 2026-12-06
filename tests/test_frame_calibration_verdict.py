@@ -112,7 +112,7 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("Amended again by EXP-144, 2026-12-06.", cards)
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("the frame split is a measured two-part mechanism", state)
-        self.assertIn("runs/suite-checkpoint-r32-job.json", state)
+        self.assertIn("runs/suite-checkpoint-r33-job.json", state)
 
 
 if __name__ == "__main__":

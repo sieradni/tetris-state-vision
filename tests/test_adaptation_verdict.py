@@ -98,7 +98,7 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("Amended by EXP-146, 2026-12-06 - the \"labels are the only route\"", cards)
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("recoverable without labels", state)
-        self.assertIn("runs/suite-checkpoint-r32-job.json", state)
+        self.assertIn("runs/suite-checkpoint-r33-job.json", state)
 
 
 if __name__ == "__main__":

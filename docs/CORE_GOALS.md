@@ -94,7 +94,14 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
-**2026-12-06 (EXP-141):****2026-12-06 (EXP-147):** the soft rule is measured and split. A KL-anchored source-preserving adaptation
+**2026-12-06 (EXP-141):****2026-12-06 (EXP-148):** the per-client label-free choice is measured and refuted at its statistic. All `18`
+cosines between the source direction and the client's cluster direction are positive, so the selector committed
+every client to the soft map and the arm reproduces EXP-147 exactly - claims (1) and (3) met, (2) refused, with
+`fourwide` still at `0.002099`-class. The negative result is banked with its reason (shared bulk direction, sign
+uninformative, magnitude ordering frame-dependent) and with the contrast normalisation that does separate the
+cases already measured: `0.194816`-class against `0.997`-class.
+
+**2026-12-06 (EXP-147):** the soft rule is measured and split. A KL-anchored source-preserving adaptation
 holds the shipped frame inside the `0.020` trade (`0.526658`/`0.523095`/`0.531066`, losses `0.013372`-class)
 and keeps `fourtris`/`blueprint` at `0.638`/`0.657`, but reads `fourwide` at `0.002099`-class with AUROC
 `0.194816`-class - no reorientation. Cost claim met, mechanism claims refused. The direction-repairing and the

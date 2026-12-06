@@ -164,6 +164,18 @@ together, which corrects the one-budget reading in the paragraph above. The proj
 
 
 
+
+
+**2026-12-06, EXP-148: the label-free choice cannot fire, and the reason is measured.** Committing each client
+on the sign of the cosine between the source direction and its unlabelled cluster direction returns all `18`
+cosines positive (`fourwide` `0.026307`-class at the granted placement, `fourtris` `0.064047`-class,
+`blueprint` `0.058552`-class), so the choice arm equals EXP-147's soft map exactly - `0.526658`/`0.523095`/
+`0.531066` shipped, `0.561123`/`0.573448`/`0.567714` exact - with `fourwide` still inverted at
+`0.002099`-class, AUROC `0.194816`-class. Claims (1) and (3) met, (2) refused. The two full directions share
+most of their norm, so the cosine's sign is not an agreement statistic and its magnitude's ordering flips
+between frames; the contrast-normalised version (source AUROC against cluster pseudo-labels) reads
+`0.194816`-class against `0.997`-class and is the next object. The truth refit stays the standing read.
+
 **2026-12-06, EXP-147: the soft, source-anchored rule keeps the clients and cannot reorient.** KL-anchored
 self-training on each client's unlabelled boards reads `fourwide` at `0.002099`/`0.001105`/`0.001088` pooled
 and `0.000000` at the board median at the granted placement (AUROC `0.194816`-class, i.e. still inverted),

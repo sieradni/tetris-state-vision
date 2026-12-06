@@ -9373,3 +9373,31 @@ EXP-144's and EXP-145's arms at `1e-6`, and EXP-146's hard rule at `1e-6`.
   and the same `0.020` cost bar.
 - **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
   test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+
+**Checkpoint 2026-12-06 (forty-seven) - the label-free choice never fires, because a whole-direction cosine cannot see the inversion.**
+
+EXP-148 ran the per-client choice between EXP-147's source-anchored map and EXP-146's cluster discriminant,
+committing on the sign of the cosine between the two directions computed from unlabelled features only.
+Receipt `runs/exp148-rule-choice-r1-job.json` (`passed`, exit `0`, `1053.495` s, clean at `e17c9bf`); report
+`docs/exp148-rule-choice.json`. Every gate held in every seed, including EXP-146's and EXP-147's arms at `1e-6`.
+
+- **The choice equals the soft arm.** All `18` cosines are positive, so all three clients chose the soft map at
+  both frames in all three seeds, and the arm reads `0.526658`/`0.523095`/`0.531066` shipped and
+  `0.561123`/`0.573448`/`0.567714` exact - EXP-147's figures exactly.
+- **Claim (1) and (3) met, claim (2) refused.** The specialised clients are held (`fourtris`
+  `0.638287`/`0.625103`/`0.653164`, `blueprint` `0.656930`/`0.650580`/`0.647412`) and the cost is inside the
+  trade (`0.013372`/`0.011304`/`0.001141`), while `fourwide` stays at `0.002099`-class pooled, `0.000000`
+  median and AUROC `0.194816`-class at the granted placement. Attribution `holds-but-still-inverted`, which is
+  accurate.
+- **The statistic is refuted as an agreement measure.** The two full `64`-dimensional directions share most of
+  their norm, so the cosine's sign is positive even for the client whose source map ranks cells backwards; the
+  magnitude carries the contrast but its ordering flips between frames (`fourwide` smallest at the granted
+  placement, largest at the shipped frame). Measured, with `18` values on the record (V-369).
+- **Banked:** the negative result and its reason; nothing beyond EXP-147's arm. **Not banked:** any arm holding
+  both ends; the truth refit stays the standing read at `0.540030`-class.
+- **Next now:** the contrast-normalised statistic - the source map's AUROC against the clusters' implied
+  classes, `0.194816`-class for `fourwide` against `0.997`-class for the others - pre-registered with its sign
+  and its expected training-mix value, scored against `0.955133` and the same `0.020` trade.
+- **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
+  test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

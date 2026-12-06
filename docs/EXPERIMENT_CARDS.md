@@ -12072,6 +12072,21 @@ run.
   client to the same read; whether a soft, source-anchored version of the same labels-free rule can hold the
   specialised clients while climbing toward the bound is the next measurement, and it must clear the same cost
   bar this card set.
+**Amended by EXP-148, 2026-12-06 - the `Next now` above was run and the choice it proposed does not
+fire.** EXP-148 made the per-client choice this card asked for, using the sign of the cosine between the source
+direction and the client's own unlabelled cluster direction. All `18` client-frame-seed cosines are positive
+(`fourwide` at the granted placement `0.026307`/`0.022857`/`0.024786`, `fourtris` `0.064047`-class,
+`blueprint` `0.058552`-class), so every client was committed to this card's soft map and the choice reproduces
+`0.526658`/`0.523095`/`0.531066` shipped and `0.561123`/`0.573448`/`0.567714` exact exactly, with `fourwide`
+still at `0.002099`-class pooled and `0.000000` median at the granted placement. The reason is measured: the
+two full `64`-dimensional directions share most of their norm, so the cosine's sign is not an agreement
+statistic - only its magnitude carries the contrast, and even the magnitude's ordering flips between frames
+(`fourwide` is the smallest cosine at the granted placement and the largest at the shipped frame). This does not
+change anything in this card's own record: its claims, its verdicts and its numbers stand, and V-368's naming
+defect stands with them. What changes is the open question - the successor must use a contrast-normalised
+statistic (the source map's AUROC against the clusters' implied classes, `0.194816`-class for `fourwide` against
+`0.997`-class for the others), pre-registered with its sign. Report `docs/exp148-rule-choice.json`.
+
 ## EXP-147 - does a soft, source-anchored labels-free rule hold the clients hard two-means flattened?
 
 Status: **pre-registered before its run**, 2026-12-06. Instrument `scripts/exp147_soft_adaptation.py`;
@@ -12286,3 +12301,53 @@ aggregation rule, every bar and the interpretation rule are written into it and 
 - Cost: about `3,960` read passes; declared `2048` MiB, `3200` s, `4600` work items under
   `runs/exp148-rule-choice-r1-job.json`.
 - Disk: one report under `2` MiB.
+
+
+### EXP-148 - result
+
+Result (2026-12-06): **run, (1) and (3) met, (2) refused in all three draws - the label-free selector committed
+every client to the same arm, so the choice equals EXP-147's soft map and `fourwide` stays inverted.** Receipt
+`runs/exp148-rule-choice-r1-job.json` (`passed`, exit `0`, `1053.495` s, clean at `e17c9bf`); report
+`docs/exp148-rule-choice.json`. Every gate held in every seed - the untouched path at `1e-12`, EXP-143's,
+EXP-144's and EXP-145's arms at `1e-6`, EXP-146's hard rule and EXP-147's soft rule at `1e-6`. No void run.
+
+- **The selector never fires.** Every cosine is positive in all `18` client-frame-seed cells: at the granted
+  placement `fourtris` `0.064047`/`0.060994`/`0.063569`, `fourwide` `0.026307`/`0.022857`/`0.024786`,
+  `blueprint` `0.058552`/`0.055165`/`0.057983`; at the shipped frame `0.059619`-class, `0.070857`-class and
+  `0.051768`-class. So all three clients chose the soft map in every seed, at both frames, and the choice arm
+  reproduces the soft arm exactly (`0.526658`/`0.523095`/`0.531066` shipped, `0.561123`/`0.573448`/`0.567714`
+  exact).
+- **(1) Holds the specialised clients: met in all three draws**, by inheriting EXP-147 - shipped pooled
+  `0.526658`/`0.523095`/`0.531066` against `0.520030`/`0.514399`/`0.512207`, `fourtris`
+  `0.638287`/`0.625103`/`0.653164` against `0.618287`/`0.605103`/`0.633164`, `blueprint`
+  `0.656930`/`0.650580`/`0.647412` against `0.636930`/`0.630580`/`0.627412`.
+- **(2) Reorients `fourwide`: refused in all three draws.** `fourwide` at the granted placement reads
+  `0.002099`/`0.001105`/`0.001088` pooled, `0.000000` at the board median, AUROC
+  `0.194816`/`0.187858`/`0.186129` - against a `0.081072` read floor and a `0.520` AUROC floor. Nothing moved,
+  because the arm it would have needed was never selected.
+- **(3) Deployment cost: met in all three draws.** Shipped losses against `truth`
+  `0.013372`/`0.011304`/`0.001141`, all inside the `0.020` trade, all shipped-head bars cleared.
+- **Attribution, by the rule fixed before the run:** (1) and (3) met, (2) refused ->
+  `holds-but-still-inverted`. This label is accurate: the choice family holds the specialised clients and does
+  not reorient.
+- **Why the statistic failed, measured.** The sign of the cosine between the two *full* `64`-dimensional
+  directions is not an agreement statistic: the source direction and the cluster direction share most of their
+  norm, so the cosine stays positive even for the client whose source map ranks cells backwards (AUROC
+  `0.186129`). The statistic carries the right information only in its **magnitude**, and not even reliably:
+  at the granted placement the inverted client has the *smallest* cosine (`0.026307`-class against
+  `0.058552`-class for the others) while at the shipped frame it has the *largest* (`0.070857`-class against
+  `0.051768`). So a fixed sign threshold cannot separate the two cases, and this card's selector could not have
+  fired for any threshold placed away from the bulk.
+- **What the family needs, measured by this run's control.** The label-free quantity that does separate the
+  cases is already in this report: the source map's own AUROC against the cluster's implied classes is
+  `0.194816`-class for `fourwide` against `0.997`-class for the other two - the same contrast, normalised by
+  the class structure instead of diluted by the shared bulk. That is the statistic the successor card must
+  pre-register, with its expected sign and its expected value on the training mix stated before the run.
+- **Banked:** nothing new beyond EXP-147's arm, which the choice reproduces exactly; the negative result is
+  itself banked - a whole-direction cosine sign is refuted as a per-client agreement statistic, with `18`
+  measured values and a stated reason. **V-369** records that the `3`-board smoke probe already returned
+  positive cosines for all three clients and the run was launched anyway.
+- **Not banked:** any arm that holds the specialised clients *and* reorients `fourwide`; the truth refit stays
+  the standing read at `0.540030`-class shipped. **Next:** the contrast-normalised statistic (source AUROC
+  against cluster pseudo-labels), pre-registered with its sign and its expected training-mix value, judged
+  against the same `0.955133` bound and `0.020` trade.

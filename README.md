@@ -526,6 +526,15 @@ exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of t
 `0.120830`/`0.067434`/`0.099194` of shipped-frame F1
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
 
+**2026-12-06, EXP-148: the label-free choice never fires.** A per-client selector committing on the sign of
+the cosine between the source direction and the client's own unlabelled cluster direction returns all `18`
+cosines positive, so every client takes EXP-147's soft map: `0.526658`/`0.523095`/`0.531066` shipped with
+`fourtris`/`blueprint` at `0.638`/`0.657` (claims 1 and 3 met) and `fourwide` still `0.002099`/`0.001105`/
+`0.001088` pooled, `0.000000` median, AUROC `0.194816`-class at the granted placement (claim 2 refused). The
+two full directions share most of their norm, so the sign is uninformative; the contrast-normalised statistic
+reads `0.194816`-class against `0.997`-class ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-148;
+report `docs/exp148-rule-choice.json`).
+
 **2026-12-06, EXP-147: the soft rule keeps the clients and cannot reorient.** KL-anchored self-training
 on each client's unlabelled boards holds the shipped frame to `0.526658`/`0.523095`/`0.531066`
 (`0.013372`/`0.011304`/`0.001141` below the truth refit, inside the `0.020` trade) and restores `fourtris`
