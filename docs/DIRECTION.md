@@ -90,8 +90,21 @@ frequency: per-cell error moves `21.7042%` -> `21.2500%` while zero-F1 boards fa
 condition 1 is not reached by framing (EXP-134), condition 2 is not reached by this head
 (`-0.307347`), and condition 3 is unchanged (the margin is still inverted at `0.142212`). The exact
 frame's best median board F1 (`0.577352`) beside a mean dragged by `realmatch_fourwide` (`0.066923`
-against its own `0.318111`) is the mechanism the next object has to explain, and it is why no frame
-or head claim here is monotone.
+against its own `0.318111`) is measured by EXP-136 and it is why no frame or head claim here is
+monotone.
+
+**2026-12-05, EXP-136: the frame contradiction is arithmetic plus skin, and cross-frame monotonicity
+is refused.** The exact frame is the best arm on `65` of the `120` held-out boards by F1 (`79` by
+label-chosen bound) and holds the best median `0.577352`; its `80` improved boards have median
+`0.675242` while the `40` `realmatch_fourwide` boards sit at `0.061072`, so the linear mean lands at
+`0.438463` and the median does not. The collapse is content, not geometry: the exact arm samples the
+lattice the renderer drew, but at that true pitch a fourwide cell's interior holds `0.64` grey levels
+of spread when occupied against `1.03` when empty (`0.62x`, flat pieces, no grid, a `0.94`-shade well
+on a solid background), where fourtris and blueprint hold `12.50x` and `9.22x`; the head's per-cell
+ranking follows those pixels (`0.598` logit AUROC on fourwide at the exact frame against
+`0.936`/`0.941`). A geometrically exact frame is therefore the best frame for this read on two
+clients and the worst on the third, so condition 1's reading is unchanged and stricter: the frame is
+not the lever, and no pooled frame mean may be read as a frame's value.
 
 Near-perfection **is** possible for image-supported state on readable captures, because condition
 2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does

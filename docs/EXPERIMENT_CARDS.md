@@ -10721,3 +10721,79 @@ bars below are fixed before the `120`-board run and are not edited after it.
 - Cost: `360` read passes (about `120` s); declared `2048` MiB, `1800` s and `360` work items under
   `runs/exp136-fourwide-mechanism-r1-job.json`.
 - Disk: one report under `2` MiB.
+
+### EXP-136 - result
+
+Status: **read; the flat-interior account is accepted on all three bars, and cross-frame monotonicity
+is refused.** Receipt `runs/exp136-fourwide-mechanism-r1-job.json` (`passed`, exit `0`, `205.218` s,
+clean at `f2b98bd`); report `docs/exp136-fourwide-mechanism.json`. Admission held: all `360` per-board
+values (three arms x `120` boards) reproduce `docs/exp135-head-at-frame.json` at `0.0`.
+
+**The split is arithmetic, and it is a bimodal board distribution.** Over the `120` boards the exact
+frame is the best arm on `65` boards by F1 and on `79` by label-chosen bound (own `19`/`17`,
+corrected `53`/`41`), and its median is the highest of the three (`0.577352` against `0.532033` and
+`0.398020`). Its median comes from the `80` boards it improves - median `0.675242` - while the `40`
+`realmatch_fourwide` boards sit at a median of `0.061072`. The mean is linear, so those `40` boards
+carry `40 x 0.066923/120 = 0.022308` of it and the exact frame lands at `0.438463`, below the corrected `0.488673`, which never collapses.
+
+**Premise corrected.** The card asked why the exact frame is "the worst by mean". Measured across all
+three arms it is not: the own frame's mean is `0.388668`, lower than the exact frame's `0.438463`. The
+accurate statement - and the one every page now carries - is that the exact frame has the best median
+of the three and the worse mean of the two frames that move from the read's own frame toward the true
+one (`0.438463` against the correction's `0.488673`, a `0.050210` deficit with a `0.045319` median
+advantage). The pre-registered text is left as written, as a card is not edited after its run; the
+test `tests/test_frame_order_limitation.py` pins the corrected form. Median and mean are not disagreeing about the frame;
+they are weighting the same two blocks differently.
+
+**The collapse is what the frame puts under a cell, not where the cell is.** The exact arm samples the
+lattice the renderer drew (`render_case_v4` builds `Board(rows, final_lattice)`, and `_cell_box` is
+exactly `origin + column*u + row*v`), so the frame is right; the pixels inside its cells are not
+informative for this read on this client. Measured medians over `120` boards, occupied/empty interior
+spread in grey levels, then the board's own label-separability of that statistic and the head's
+per-cell ranking:
+
+| client | arm | pitch px | occupied std | empty std | ratio | std AUROC | logit AUROC | F1@0 | bound |
+|---|---|---|---|---|---|---|---|---|---|
+| fourtris | own | `32.75` | `28.38` | `10.37` | `2.74` | `0.650` | `0.834` | `0.396` | `0.595` |
+| fourtris | corrected | `39.75` | `42.97` | `11.16` | `3.85` | `0.813` | `0.898` | `0.526` | `0.672` |
+| fourtris | exact | `43.47` | `23.26` | `1.86` | `12.50` | `0.976` | `0.936` | `0.616` | `0.748` |
+| fourwide | own | `20.55` | `5.39` | `7.37` | `0.73` | `0.483` | `0.732` | `0.318` | `0.455` |
+| fourwide | corrected | `24.94` | `9.43` | `7.63` | `1.24` | `0.550` | `0.740` | `0.375` | `0.524` |
+| fourwide | exact | `37.16` | `0.64` | `1.03` | `0.62` | `0.599` | `0.598` | `0.067` | `0.379` |
+| blueprint | own | `32.18` | `33.73` | `11.15` | `3.02` | `0.670` | `0.861` | `0.451` | `0.574` |
+| blueprint | corrected | `39.05` | `49.52` | `11.72` | `4.23` | `0.802` | `0.893` | `0.565` | `0.689` |
+| blueprint | exact | `43.30` | `25.87` | `2.81` | `9.22` | `0.975` | `0.941` | `0.633` | `0.755` |
+
+`realmatch_fourwide` draws flat pieces with `grid="none"` over a well that is a `0.94` shade of a
+solid background, so at its true pitch an occupied cell's interior is uniform - `0.64` grey levels of
+spread against `1.03` for an empty cell, a ratio of `0.62`, so an occupied cell is *flatter* than an
+empty one. The other two clients draw bevelled pieces with grid lines and show `12.50x` and `9.22x`
+the structure on occupied cells. The head's ranking follows the structure it is handed: `0.598` on
+fourwide at the exact frame, the lowest cell of the table, against `0.936` and `0.941` on the two
+clients whose skins carry detail. At the mis-scaled frames every sampled patch straddles drawn-cell
+boundaries, so the read still has edges to work with on fourwide (`0.732`, `0.740`) - which is why
+the read prefers a frame that is `6.5` cells wrong to one that is exact.
+
+**Per-board evidence.** The fourwide boards that collapse all collapse together: seed `704004`
+(`56` occupied) reads `0.194` at the exact frame against `0.376` own and `0.630` corrected, `704029`
+`0.180` / `0.455` / `0.463`, `704032` `0.176` / `0.500` / `0.598`, `704015` `0.124` / `0.468` /
+`0.621`; seeds `704012` (`18` occupied) and `704023` (`16`) read `0.000` at the exact frame against
+`0.242` and `0.247` own. No fourwide board exceeds `0.194` under the exact frame, and the two boards
+with `0` occupied cells (`704013`, `704027`) read `0` in every arm because there is nothing to find.
+At the other end the exact frame's best boards are `703003` (`0.866`, fourtris), `705001` (`0.892`)
+and `705015` (`0.871`, blueprint), all far above their own-frame reads.
+
+**Kill applied.** Bar (i) `0.62 < 1.25` held, bar (ii) `12.50` and `9.22` against `3` held, bar (iii)
+`0.598 < 0.75` with `0.936` and `0.941` against `0.85` held. The flat-interior account stands.
+
+**Verdict: no frame ordering may be claimed across these clients.** A frame that is geometrically
+exact is the best frame for this read on two clients and the worst on the third, because the frames
+change what the per-cell decision can see and not only where it looks. The recorded rule for later
+summaries is therefore per client: the pooled mean of a frame arm mixes an improved block with a
+collapsed one and must not be read as the frame's value, and no card may claim that a frame repair is
+monotone in frame error on this population.
+
+**Not claimed.** No UI surface was exercised. The interior-spread statistic is a deterministic
+instrument and enters no inference path; the label-chosen bounds and AUROCs are instruments, never a
+shipped rule, and the shipped read keeps its `0.0` crossing. EXP-131B's correction is still applied
+unfitted to three clients outside its fit population.

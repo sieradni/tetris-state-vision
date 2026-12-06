@@ -59,6 +59,15 @@ improves the median board while collapsing one client, and the head's own per-ce
 moves (`21.7042%` -> `21.2500%`), so accuracy at this point is a property of the read and not of the
 frame. No real `95%` number is claimed and the `166` captures remain **no** for occupancy.
 
+**2026-12-05 (EXP-136):** the exact-frame contradiction is resolved as arithmetic plus skin, and no
+frame ordering is claimed. The exact frame wins `65` of `120` boards and the best median
+(`0.577352`), but `40` fourwide boards collapse (`0.061072` median) and the linear mean falls to
+`0.438463`. At the true pitch a fourwide cell's interior is flat (`0.64` grey levels occupied against
+`1.03` empty) where the other two clients show `12.50x` and `9.22x` the structure, and the head's
+ranking follows the pixels (`0.598` logit AUROC against `0.936`/`0.941`), so the read is
+appearance-bound rather than frame-bound on that client and pooled frame means are not a frame's
+value.
+
 The current State 1.1 and one-board prototype have narrower capacity than the
 end goal. Do not quietly reduce the goal to the prototype's existing coverage.
 The supplied research brief is design evidence; it is not an instruction to

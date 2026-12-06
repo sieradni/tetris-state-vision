@@ -419,3 +419,15 @@ rather than how often; the exact frame's best median board F1 (`0.577352`) besid
 `realmatch_fourwide` (`0.066923` against `0.318111`) is the open mechanism
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-135; report
 `docs/exp135-head-at-frame.json`).
+
+**2026-12-05, the frame contradiction, resolved and refused.** EXP-136 measured what each frame puts
+under a cell on the same `120` held-out boards. The exact frame is the best arm on `65` of them
+(`79` by label-chosen bound) with the best median `0.577352`, and its mean `0.438463` is dragged by
+the `40` `realmatch_fourwide` boards, whose median is `0.061072`: at that true pitch a fourwide
+cell's interior holds `0.64` grey levels of spread when occupied against `1.03` when empty, because
+it draws flat pieces with no grid over a `0.94`-shade well, where `realmatch_fourtris` and
+`realmatch_blueprint` hold `12.50x` and `9.22x` the structure. The head's ranking follows the pixels
+(`0.598` logit AUROC on fourwide at the exact frame against `0.936`/`0.941`), so a geometrically
+exact frame is the best frame for this read on two clients and the worst on the third and no
+cross-frame monotonicity is claimed ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-136;
+report `docs/exp136-fourwide-mechanism.json`).

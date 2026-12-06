@@ -8971,3 +8971,44 @@ report the re-issue replaced - V-362 - and `-r2` the re-issue at the new entry (
 - **Gate.** The complete suite re-issued at the committed head that carries the entry, the card, the
   report and this checkpoint; the receipt is cited in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+---
+
+**Checkpoint 2026-12-05 (thirty-five) - the exact frame is best by median and the worse mean of the two frames that move toward the truth, because the read sees structure and one client has none at the true pitch.**
+
+EXP-136 measured what each frame puts *under* a cell on EXP-135's `120` held-out boards, and the
+split is now accounted for rather than left open. Receipt
+`runs/exp136-fourwide-mechanism-r1-job.json` (`passed`, exit `0`, `205.218` s, clean at `f2b98bd`,
+report `docs/exp136-fourwide-mechanism.json`); its `own` arm, and both others, reproduce EXP-135's
+per-board F1 at `0.0` on all `360` values.
+
+- **The split is arithmetic, and the premise is corrected.** The exact frame is the best arm on `65`
+  of `120` boards by F1 (`79` by bound) with the best median `0.577352`; its `80` improved boards have
+  median `0.675242` and the `40` `realmatch_fourwide` boards `0.061072`, so the linear mean lands at
+  `0.438463` while the median stays high. The corrected frame's `0.488673` mean never collapses, so
+  the exact frame is the worse mean *of the two repairs*; the own arm's `0.388668` is lower than
+  both, which the card's pre-registered "worst by mean" overstated and this result corrects.
+- **The collapse is content, not geometry.** At the exact pitch, a fourwide cell's interior carries
+  `0.64` grey levels of spread when occupied against `1.03` when empty (ratio `0.62`) - flat pieces,
+  no grid, a well a `0.94` shade of a solid background - while fourtris and blueprint carry `12.50x`
+  and `9.22x` the structure. The head's per-cell ranking tracks that: `0.598` logit AUROC on fourwide
+  at the exact frame against `0.936`/`0.941`, and `0.732`/`0.740` at its mis-scaled frames, where each
+  patch straddles a drawn-cell boundary.
+- **Per board.** Every fourwide board is at or below `0.194` at the exact frame: `704004` `0.194`
+  against `0.376` own and `0.630` corrected, `704029` `0.180`, `704032` `0.176`, `704015` `0.124`,
+  and `704012`/`704023` read `0.000` against `0.242`/`0.247` own; the best exact-frame boards are
+  `703003` `0.866`, `705001` `0.892`, `705015` `0.871`.
+- **Verdict.** Cross-frame monotonicity is refused: a geometrically exact frame is the best frame for
+  this read on two clients and the worst on the third. Pooled means over clients are recorded as not
+  readable as a frame's value, and the rule is per client.
+- **Not changed.** Nothing is trained, no threshold, gate or frozen scope moves, the `166` captures
+  remain **no** for occupancy, and the interior-spread statistic is an instrument that enters no
+  inference path.
+- **Next now:** the refusal-as-a-head study, initialised on the interior-structure signal EXP-136
+  measured - the first candidate signal in the record that is not inverted, since the shipped margin
+  anti-ranks the read's own errors (`0.142212`), while the structure statistic already separates the
+  boards with no per-cell evidence (`0.483`-`0.599` on fourwide) from those with evidence.
+- **Gate.** The complete suite re-issued at the committed head that carries the instrument, the card,
+  the report and this checkpoint; the receipt is cited in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
