@@ -112,13 +112,19 @@ class InstrumentTests(unittest.TestCase):
         self.assertLess(weight[1], 0.0)
         self.assertGreater(steps, 0)
 
-        model = torch.nn.Linear(4, 1)
-        original = (model.weight.detach().clone(), model.bias.detach().clone())
+        class Tiny(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.occupancy = torch.nn.Linear(4, 1)
+
+        model = Tiny()
+        original = (model.occupancy.weight.detach().clone(), model.occupancy.bias.detach().clone())
         install(model, weight, bias)
+        self.assertFalse(torch.equal(model.occupancy.weight, original[0]))
         with torch.no_grad():
-            model.weight.copy_(original[0])
-            model.bias.copy_(original[1])
-        self.assertTrue(torch.equal(model.weight, original[0]))
+            model.occupancy.weight.copy_(original[0])
+            model.occupancy.bias.copy_(original[1])
+        self.assertTrue(torch.equal(model.occupancy.weight, original[0]))
 
 
 class RecordedVerdictTests(unittest.TestCase):
