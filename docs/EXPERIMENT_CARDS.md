@@ -11396,6 +11396,16 @@ what the head can see.
   offset - the same deployable information, a richer column function - lifts imitation beyond `0.014` and
   whether any such lift survives the client change is untested; so is the joint refit that lets the cell
   weights move with the offset, which this card declared out of scope for stability.
+**Amended by EXP-144, 2026-12-06.** The two facts this card left - the frame split and `fourwide`'s
+exact-frame behaviour - are now measured rather than open. The exact-frame loss is not one mechanism: fitting
+the same `540` boards across both pixel placements (same labels, same `64` features) lifts the pooled exact
+frame from `0.470291`/`0.455766`/`0.455776` to `0.536250`/`0.546696`/`0.538257` and the board median from
+`0.537815`/`0.533333`/`0.534637` to `0.835271`/`0.847319`/`0.823529`, but it takes `fourwide` to `0.0` at
+that frame in all three seeds and costs `0.023912`/`0.022942`/`0.015902` of the shipped-frame gain, so the
+"no tested form holds both frames" line below stands and is now a decomposition rather than an observation.
+A raw-coefficient fit with no standardisation anywhere reproduces these card's figures exactly at both
+frames, so the install path is not a contributing cause. Report `docs/exp144-frame-calibration.json`.
+
 ## EXP-142 - is the truth-target refit a shipping candidate, or was `0.540030` a ladder artefact?
 
 Status: **pre-registered before its gated run**, 2026-12-06. Instrument `scripts/exp142_truth_refit.py`;
@@ -11500,6 +11510,12 @@ client's median, with a seed spread of `0.007824` against an effect of `+0.07656
 `0.052197`/`0.066722`/`0.066712` to the shipped head there in the three draws, so it is not a one-block
 accident. Claim 2's refusal is also stable - `fourwide` reads `0.401248`/`0.404830`/`0.390751` against a
 `0.424819` bar in the three draws. Report `docs/exp143-seed-block.json`.
+
+**Amended again by EXP-144, 2026-12-06.** The "frame-specific gain" reading above is now decomposed:
+part of the exact-frame loss is fit-frame calibration that a both-placements fit recovers (pooled `0.470`-
+class -> `0.536`-class, board median `0.5378`-class -> `0.8353`-class), and part is `fourwide`'s pixel data at
+the granted placement, where the same map reads `0.0` in all three seeds. The numbers in this card are not
+corrected - they reproduce at `1e-6` in EXP-144's gate - only their explanation is.
 
 ## EXP-143 - does the truth refit's gain survive three paired fit draws, at both frames?
 
@@ -11703,3 +11719,54 @@ every bar are written into it and committed with this card, so the run applies t
 - Cost: about `3,960` read passes; declared `2048` MiB, `3000` s, `4500` work items under
   `runs/exp144-frame-calibration-r1-job.json`.
 - Disk: one report under `2` MiB.
+
+
+### EXP-144 - result
+
+Result (2026-12-06): **run, (3) met, (1) and (2) refused in all three draws - and the split is now a measured
+two-part mechanism.** `runs/exp144-frame-calibration-r1-job.json` (`passed`, exit `0`, `1168.779` s, clean at
+`3fed0c0`); report `docs/exp144-frame-calibration.json`. Every gate held in every seed: the untouched path
+reproduced `0.455638`/`0.522488` and the projection `0.504390`/`0.556205` at `1e-12`, and `truth` and
+`structural` reproduced EXP-143's per-seed figures at `1e-6`. No void run.
+
+- **(3) The standardised fit and the V-365 install are not the mechanism: met in all three draws.** `raw` -
+  the same design with no standardisation anywhere and the penalty on the raw coefficients - reads exactly
+  `0.540030`/`0.534399`/`0.532207` at the shipped frame (delta `0.0` on pooled, the board median and every
+  client's median) and `0.470291`/`0.455724`/`0.455776` at the exact frame (delta `0.0` in two draws and
+  `-0.000042` in one). At `lambda = 1e-3` over `10^5` rows the penalty is negligible against the Hessian, so
+  the scale-weighted-ridge reading of the install is arithmetically inert here. One of the card's two named
+  candidates is excluded by measurement, and V-365's repair stands as correctness rather than as a lever.
+- **(1) No shippable read-out holds both frames: refused in all three draws.** `mixed` clears all three
+  shipped-head bars in every seed - pooled `0.516118`/`0.511457`/`0.516305` against `0.475638`, board medians
+  `0.544520`/`0.545238`/`0.554551` against `0.418020`, clients `0.639530`/`0.645170`/`0.639217`,
+  `0.374126`/`0.366830`/`0.372972`, `0.657143`/`0.649111`/`0.655390` against `0.460476`/`0.369613`/`0.523012`
+  - but the exact frame fails: pooled `0.536250`/`0.546696`/`0.538257` against `0.542488` (seed `1` clears,
+  `0` and `2` do not) and `fourwide`'s exact-frame median is **`0.0` in all three seeds** against `0.081072`.
+  Against the shipped head the mixed map is above it at *both* frames on pooled (`+0.060480`/`+0.055819`/
+  `+0.060667` shipped; `+0.013762`/`+0.024208`/`+0.015769` exact), but the exact-frame margin is under the
+  `0.020` floor in two of three seeds, so no part of it is claimable.
+- **(2) The mechanism is not fit-frame calibration alone: refused in all three draws.** Two components held
+  everywhere and two did not. Held: the exact-frame gain from mixing is real and large - pooled
+  `+0.065959`/`+0.090930`/`+0.082481` and the board median `0.537815`/`0.533333`/`0.534637` ->
+  `0.835271`/`0.847319`/`0.823529`, i.e. `+0.297456`/`+0.313986`/`+0.288892`, with `fourtris` and
+  `blueprint` at the exact frame going to `0.896741`/`0.906297`/`0.897255` and `0.873993`/`0.875370`/
+  `0.870006`. Failed: `fourwide`'s exact-frame median *moves the wrong way by exactly its own value*
+  (`-0.223801`/`-0.143945`/`-0.159397`, to `0.0`), and the shipped-frame pooled loss
+  (`0.023912`/`0.022942`/`0.015902`) exceeds the `0.020` trade in seeds `0` and `1`.
+- **What the split is, measured.** It is two mechanisms, not one. A **fit-frame calibration** part: the
+  pooled exact-frame loss is *recoverable* - the same `64` features, the same labels, only the placement
+  mixture changed, and pooled exact rises `0.470`-class to `0.536`-class while the board median nearly
+  doubles. A **client-data** part that no mixture reaches: at the granted placement `fourwide`'s cells hold
+  `0.64` grey levels of spread occupied against `1.03` empty (EXP-136), and a map fitted to satisfy both
+  placements predicts **no** occupied cell there, reading `0.0` in all three seeds. So the rival hypothesis
+  wins on the one client that carries the split, and the pooled recovery is bought by giving that client up
+  entirely at the diagnostic frame plus `0.016`-`0.024` of the shipped-frame gain.
+- **Banked:** the truth refit's shipped-frame claim (EXP-143, unchanged and re-reproduced at `1e-6`); the
+  exclusion of the standardisation/install convention as a cause (new, and the first of the card's two
+  candidates to be closed); and the decomposition of the exact-frame loss into a recoverable calibration
+  part and an unrecoverable `fourwide` data part, with the price of the recovery measured.
+- **Not banked:** any head holding both frames, any exact-frame claim (the exact frame is a diagnostic and
+  the mixed map's `+0.013762`-`+0.024208` there is under the floor in two seeds), and any projection margin.
+- **Next:** the `0.0` is the finding. The open question is whether the trunk's `64` dimensions at the granted
+  placement carry *any* linear occupancy signal for `fourwide` - a question about the features, not the
+  refit, and the one measurement that decides whether this line is closed by the data or by the fit.

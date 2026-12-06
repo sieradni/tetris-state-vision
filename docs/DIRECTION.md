@@ -162,6 +162,18 @@ under the `0.020` floor, `0.035643` pooled below the projection, and the truth-t
 together, which corrects the one-budget reading in the paragraph above. The projection stays a teacher,
 and `0.862637` remains a better read.
 
+**2026-12-06, EXP-144: the frame split decomposes, the install convention is excluded, and no shippable read
+holds both frames.** A fit with no standardisation anywhere and the penalty on the raw coefficients reads
+exactly EXP-143's numbers (`0.540030`/`0.534399`/`0.532207` shipped, `0.470291`/`0.455724`/`0.455776` exact),
+so the standardised-fit/V-365 install cannot be the cause - the penalty is negligible at `lambda = 1e-3`
+over `10^5` rows. Fitting the same `540` boards across both pixel placements lifts the pooled exact frame
+from `0.470`-class to `0.536250`/`0.546696`/`0.538257` (`+0.066`..`+0.091`) and the board median from
+`0.5378`/`0.5333`/`0.5346` to `0.8353`/`0.8473`/`0.8235`, with `fourtris`/`blueprint` at `0.90`/`0.87` -
+while `fourwide` reads `0.0` at that frame in all three seeds and the shipped-frame cost is
+`0.023912`/`0.022942`/`0.015902`. The exact-frame loss is therefore part recoverable calibration and part
+unrecoverable `fourwide` data, no single linear read-out holds both frames, and the exact frame stays a
+diagnostic. No frame ordering is claimed, nothing undeployable is credited, `0.862637` untouched.
+
 **2026-12-06, EXP-143: the truth refit's shipped-frame gain holds across three draws and its exact-frame
 loss is real.** With the worst seed deciding, the cell-only truth refit clears the shipped head on all three
 statistics in all three paired fit draws - pooled `0.540030`/`0.534399`/`0.532207` against a `0.475638` bar,

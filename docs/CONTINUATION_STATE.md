@@ -6,6 +6,18 @@ the latest three checkpoints and what comes next. Every earlier checkpoint, unch
 
 ## What the programme is now
 
+**The frame split is a measured two-part mechanism, and no shippable read-out holds both frames (EXP-144).**
+Four arms on EXP-143's instrument, three paired draws, both frames. The standardised-fit and V-365 install
+candidates are **excluded by measurement**: a fit with no standardisation anywhere and the penalty on the raw
+coefficients reads exactly the same numbers (`0.540030`/`0.534399`/`0.532207` shipped, `0.470291`/`0.455724`/
+`0.455776` exact), because at `lambda = 1e-3` over `10^5` rows the penalty is negligible against the Hessian.
+Fitting the same boards across *both* pixel placements recovers the pooled exact frame decisively - pooled
+`0.536250`/`0.546696`/`0.538257` against the incumbent's `0.470`-class, board median `0.5378`/`0.5333`/`0.5346`
+-> `0.8353`/`0.8473`/`0.8235` - and **destroys `fourwide` at that frame, reading `0.0` in all three seeds**,
+while paying `0.023912`/`0.022942`/`0.015902` of shipped-frame pooled gain. So the loss decomposes into a
+recoverable calibration part and an unrecoverable `fourwide` data part (EXP-136's `0.64`-against-`1.03` grey
+levels), no head holds both frames, and the exact frame stays a diagnostic no deployment can compute.
+
 **The truth refit banks at the shipped frame, loses the exact frame and misses the projection's margin in
 every draw (EXP-143).** Three paired fit draws on the same `120` held-out boards, judged with the worst seed
 deciding, settle what one block could not. At the shipped frame the refit clears the shipped head on all
@@ -186,41 +198,53 @@ is unimplemented at this checkpoint.
 
 ## The latest checkpoints
 
-1. **2026-12-06 (forty-two) - the truth refit banks at the shipped frame and loses the exact frame.** Three
+1. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
+   EXP-143's instrument for three draws: the install convention is excluded (`raw` identical to `truth` at
+   both frames), and a both-placements fit lifts the pooled exact frame `0.470`-class -> `0.536250`/
+   `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
+   `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
+   holds both frames.
+2. **2026-12-06 (forty-two) - the truth refit banks at the shipped frame and loses the exact frame.** Three
    paired fit draws, worst seed deciding: pooled `0.540030`/`0.534399`/`0.532207` against `0.475638`, board
    medians `0.616516`/`0.604826`/`0.614144`, every client's median up by more than `0.020` - met, with a
    spread of `0.007824` against an effect of `+0.077`..`+0.084`. Exact frame and the projection margin are
    refused in all three draws (`0.470`-class against `0.542488`; `fourwide` `0.401`/`0.405`/`0.391` against
    `0.424819`).
-2. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
+3. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
    control claim-bearing: pooled `0.540030` against a `0.475638` bar, board median `0.616516`, every
    client's median up by more than `0.020` - claim 1 met, the record's first deployable gain over the
    shipped read - while the projection bar is refused on `fourwide` (`0.401248` against `0.424819`).
    The gain reverses at the exact frame, so it is frame-specific.
-3. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
+4. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
    EXP-141's admission gate refused its own first execution and exposed two shared harness defects
    (V-365, V-366). Corrected and re-run: imitation `0.941045`/`0.939651`/`0.938870`, held out
    `0.481143`/`0.486124`/`0.484572`, control `0.534414`/`0.540030`/`0.534687`; the column-context
    offset lifts imitation `+0.014107` and costs `0.046856` of held-out F1, so both of its claims are
    refused.
-4. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
+5. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
    data.** EXP-140's ladder of `180`/`540`/`1,260` fit boards left imitation at `0.685569`/`0.684346`/
    `0.685966` (`+0.000397`, not monotone) while held-out pooled F1 rose `0.403824` -> `0.470887` ->
    `0.468747`, clearing the shipped baseline and losing two of three client medians to the projection
    by less than the teacher's gap. Both pre-registered claims are refused; the refit's `+0.015249` over
    the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
-5. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
+6. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
    refitted the checkpoint's own `Linear(64, 1)` head on the three training clients against the
    projection's decisions, with the surface family at fit time only: `0.403824` pooled against the
    teacher's `0.504390` (`-0.100565`), median board `-0.097569`, every client negative, exact frame
    `-0.059130`, so `refused` on five of five with all four gates at `1e-12`.
-6. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
+7. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
    carries the gain.** EXP-138's third-state rule gains `+0.020101` pooled but `+0.010173` at the
    board median, `+0.006872` at the exact frame, and trails the same constraint applied everywhere by
    `0.028650`, so `refused` on three of five bars; the monotone column fit gains `+0.048752` with no
    refusal at all.
 
 ## Next
+
+**Next now:** whether `fourwide`'s exact-frame `0.0` is a feature limit or a fit limit. A map fitted across both
+placements reads `fourtris` and `blueprint` at `0.90`/`0.87` at the granted lattice and `fourwide` at exactly
+`0.0`, so the next card is not another refit: it measures the linear separability the trunk's `64` dims carry
+for `fourwide` at that placement (the head's per-client logit AUROC and the class-conditional separation),
+which decides whether this line is closed by the data or by the fitted map.
 
 **Next now:** one deployable read-out that keeps the shipped-frame gain without losing the exact frame. The
 three-draw block banked the shipped-frame claim (`0.540`-class, all statistics, all seeds, effect ten times
@@ -267,8 +291,9 @@ projection stays a comparison and a teacher (its prior still false on `71` of `1
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r28-job.json` (this page's own run; the receipt records the
-head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r27-job.json` passed at `b319c9e` before the result line's client bars
+**Gate receipt:** `runs/suite-checkpoint-r29-job.json` (this page's own run; the receipt records the
+head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r28-job.json` passed at `8634b9e` before the frame-calibration pass and is
+superseded; `runs/suite-checkpoint-r27-job.json` passed at `b319c9e` before the result line's client bars
 were written out in full and is superseded; `runs/suite-checkpoint-r26-job.json` failed only on the two
 guard tests above still citing `r25` after this page moved its citation forward, and is retained as
 the record of that repair; `runs/suite-checkpoint-r24-job.json` passed at `9128390`

@@ -94,7 +94,14 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
-**2026-12-06 (EXP-141):****2026-12-06 (EXP-143):** three paired fit draws settle the truth refit. At the shipped frame it clears the
+**2026-12-06 (EXP-141):****2026-12-06 (EXP-144):** the frame split is measured, not mysterious. The standardisation/V-365 install
+candidate is excluded (raw-coefficient fit identical to `truth` at both frames); mixing the fit across both
+pixel placements recovers the pooled exact frame by `+0.065959`/`+0.090930`/`+0.082481` and the board median
+by `+0.297456`/`+0.313986`/`+0.288892`, while taking `fourwide` to `0.0` there and costing
+`0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No shippable read-out holds both frames; the exact
+frame is a diagnostic. No surface rule, threshold, per-board adjustment or column offset enters inference.
+
+**2026-12-06 (EXP-143):** three paired fit draws settle the truth refit. At the shipped frame it clears the
 shipped head on pooled F1, the board median and every client's median in all three draws
 (`0.540030`/`0.534399`/`0.532207` against a `0.475638` bar), with a seed spread of `0.007824` against an
 effect of `+0.077`..`+0.084` - banked. At the exact frame it reads `0.470291`/`0.455766`/`0.455776`

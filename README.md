@@ -506,4 +506,15 @@ and loses to the shipped head, and the projection margin is refused in every dra
 (`0.401248`/`0.404830`/`0.390751` against `0.424819`). The frame split is measured, not a limitation note
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-143; report `docs/exp143-seed-block.json`).
 
+**2026-12-06, EXP-144: the frame split is a two-part mechanism, and the install convention is excluded.**
+Four arms, three paired draws, both frames, every gate reproduced per seed. A raw-coefficient fit with no
+standardisation anywhere reads exactly the incumbent's numbers (`0.540030`/`0.534399`/`0.532207` shipped,
+`0.470291`/`0.455724`/`0.455776` exact), closing the standardised-fit/V-365 candidate. Fitting across both
+pixel placements recovers the pooled exact frame (`0.536250`/`0.546696`/`0.538257` against `0.470`-class;
+board median `0.8353`/`0.8473`/`0.8235`) and reads `fourwide` at `0.0` there in all three seeds, paying
+`0.023912`/`0.022942`/`0.015902` of shipped-frame gain - so no head holds both frames and the exact frame
+stays a diagnostic ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-144; report
+`docs/exp144-frame-calibration.json`).
+
+
 `docs/exp141-column-context.json`; defectsX `V-365`, `V-366` in [docs/BUG_LOG.md](docs/BUG_LOG.md)).

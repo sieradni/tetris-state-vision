@@ -9256,3 +9256,34 @@ projection `0.504390`/`0.556205` at `1e-12`) and seed `0` reproduced EXP-142's `
   frame - a card that names the frame it ships at and explains the loss, not another draw.
 - **Gate.** The complete suite re-issued at the committed head that carries the card, instrument, report,
   guard test and this checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+
+**Checkpoint 2026-12-06 (forty-three) - the frame split is a measured two-part mechanism, and no shippable read holds both frames.**
+
+EXP-144 ran four arms on EXP-143's instrument for three paired fit draws at both frames. Receipt
+`runs/exp144-frame-calibration-r1-job.json` (`passed`, exit `0`, `1168.779` s, clean at `3fed0c0`); report
+`docs/exp144-frame-calibration.json`. Every gate held in every seed (shipped `0.455638`/`0.522488`, projection
+`0.504390`/`0.556205` at `1e-12`, `truth`/`structural` at EXP-143's per-seed figures to `1e-6`).
+
+- **The standardisation convention is excluded.** `raw` - no standardisation anywhere, penalty on the raw
+  coefficients - reads `0.540030`/`0.534399`/`0.532207` and `0.470291`/`0.455724`/`0.455776`: identical to
+  `truth` at the shipped frame and within `4.2e-5` at the exact one. At `lambda = 1e-3` over `10^5` rows the
+  penalty is negligible, so V-365's un-standardising install is correctness, not a lever. Claim (3) met.
+- **Mixing the fit placements recovers the pooled exact frame and destroys `fourwide` there.** `mixed` reads
+  pooled `0.536250`/`0.546696`/`0.538257` at the exact frame against `truth`'s `0.470291`/`0.455766`/
+  `0.455776` (`+0.065959`/`+0.090930`/`+0.082481`), with the board median `0.5378`/`0.5333`/`0.5346` ->
+  `0.8353`/`0.8473`/`0.8235` and `fourtris`/`blueprint` at `0.90`/`0.87` - and `fourwide` at **`0.0` in all
+  three seeds**. It pays `0.023912`/`0.022942`/`0.015902` of shipped-frame pooled gain for that, and still
+  clears every shipped-head bar (`0.516118`/`0.511457`/`0.516305`). Claims (1) and (2) refused: no head holds
+  both frames, and the mechanism is not calibration alone.
+- **The split, decomposed.** Recoverable calibration (pooled, board median, two clients) and unrecoverable
+  `fourwide` data (EXP-136's `0.64`-against-`1.03` grey levels; a both-placements map never predicts an
+  occupied `fourwide` cell at the granted lattice). The exact frame remains a diagnostic: no deployment can
+  compute it.
+- **Banked:** EXP-143's shipped-frame claim; the exclusion of the install convention; the decomposition and
+  the measured price of the pooled recovery. **Not banked:** both frames from one map, any exact-frame
+  claim, any projection margin.
+- **Next now:** whether the trunk's `64` dims at the granted placement carry any linear occupancy signal for
+  `fourwide` - features, not refit, and the measurement that says whether this line is closed by the data.
+- **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
+  test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
