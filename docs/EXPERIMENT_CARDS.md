@@ -11529,12 +11529,12 @@ committed with this card, so the run applies them mechanically and nothing can m
 - Information: targets are the corpus truth of the three training clients; nothing is derived from the
   projection, the exact constraint or any per-board adjustment, and inference is one linear map on one
   board's own pixels.
-- Generalization: fitted on the three training clients, decided on the three held-out clients; nothing is
+- Population: fitted on the three training clients, decided on the three held-out clients; nothing is
   applied outside its fit population.
 - **Aggregation rule:** a claim is met only if **all three seeds** clear **every** component (pooled F1, the
   board median and each client's median) at **every** frame the claim names. The worst seed decides. No
   mean is taken across seeds or across frames, and one component short anywhere is a refusal of that claim.
-- Admission (per seed): the untouched shipped path must reproduce `0.455638` pooled at the shipped frame
+- Admission: the untouched shipped path must reproduce `0.455638` pooled at the shipped frame
   and `0.522488` at the exact frame, and EXP-138's projection `0.504390`/`0.556205`, all at `1e-12` on the
   same `120` boards; seed `0` must additionally reproduce EXP-142's truth refit `0.540030` and structural
   refit `0.486124` at `1e-6`. A miss is a **void run**, not a finding - and because the held-out boards do
@@ -11563,6 +11563,10 @@ committed with this card, so the run applies them mechanically and nothing can m
 - Cost: about `2,340` read passes; declared `2048` MiB, `2400` s, `2,700` work items under
   `runs/exp143-seed-block-r1-job.json`.
 - Disk: one report under `2` MiB.
+- **Label correction (V-367):** `Population:` and `Admission:`
+  replaced the `Generalization:` and `Admission (per seed):` labels after the suite's card contract caught
+  them; no criterion, threshold or arm changed, and this came after the run's receipt, so it is recorded
+  here rather than folded into the pre-registration.
 
 
 ### EXP-143 - result

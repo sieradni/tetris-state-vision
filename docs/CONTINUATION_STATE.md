@@ -267,7 +267,7 @@ projection stays a comparison and a teacher (its prior still false on `71` of `1
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r25-job.json` (this page's own run; the receipt records the
+**Gate receipt:** `runs/suite-checkpoint-r26-job.json` (this page's own run; the receipt records the
 head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r24-job.json` passed at `9128390`
 before the three-draw block and is superseded by it; `runs/suite-checkpoint-r23-job.json` passed at
 `183a579` before the truth-refit pass and is superseded; `runs/suite-checkpoint-r22-job.json` passed at

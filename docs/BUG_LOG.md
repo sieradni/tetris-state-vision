@@ -7690,3 +7690,18 @@ survive it.
 **Fix:** `flat.reshape(-1, COLUMNS)[:ROWS]`, a guard on the cell count, and `tests/test_feature_capture.py`,
 which requires `features @ w + b` to reproduce the shipped head's logits at `1e-4` and requires the old
 slice to fail that check by more than `1.0`.
+
+
+## V-367 - A card passed its own plan contract without the required field labels
+
+**What happened:** EXP-143's card wrote its population and admission criteria as `Generalization:` and
+`Admission (per seed):`. `tests/test_workflow_contract.py` looks for the literal field names, so the suite
+failed on the card that had already been committed and run.
+**Why it mattered:** the card is the pre-registration, and a field the contract cannot find is a card a
+reader cannot audit. The run itself was unaffected - its bars, gates and aggregation rule were all present
+under other labels - but the commit that carried the card did not satisfy the contract that guards it.
+**Root cause:** the labels were written for prose, not checked against the contract's field list before the
+commit; `tests/test_plan_contract.py` and `test_evidence_contract.py` were run before the commit and
+`test_workflow_contract.py` was not.
+**Fix:** the two labels were renamed with no criterion, threshold or arm changed, the card records the
+correction and its timing (after the receipt), and the suite was re-issued at the corrected commit.
