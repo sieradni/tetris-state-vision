@@ -11246,3 +11246,69 @@ pooled, `0.053679` short at the board median, and `0.065472` short on `fourwide`
 - **Not changed.** No `src/` change, no flag, no threshold, no per-board adjustment, no surface rule at
   inference at any rung; the projection stays a comparison and a teacher, its prior still false on `71`
   of `120` boards; no frame ordering is claimed, and the `166` captures remain **no** for occupancy.
+## EXP-141 - does the column's context lift the 0.685 imitation cap, and does a lift move transfer?
+
+Status: **pre-registered before its gated run**, 2026-12-06. Instrument `scripts/exp141_column_context.py`;
+the view, both claims, every bar and the gate constants are written into it and committed with this card,
+so the run applies them mechanically and nothing can move after a result is seen.
+
+- Question: EXP-140 measured imitation flat at `0.685569`/`0.684346`/`0.685966` across a `7x` fit
+  ladder and read the cap as the per-cell linear head's form. Does giving that same read-out its column's
+  context lift the cap, and if it does, does the lift move cross-client transfer on the same `120`
+  held-out boards?
+- Mechanism: one thing changes - what the read-out may see per cell. The cell arm is EXP-140's own refit
+  of the published `Linear(64, 1)`, unchanged and reproduced exactly (below). The column arm keeps those
+  cell weights and adds a **learned per-column offset** `g . m(c) + g0`, where `m(c)` is the mean over
+  the 20 rows of the cell's own column's `64` frozen features, taken from the same single forward pass on
+  that board's own pixels at its own frame; `g` is fitted against the same teacher on the same boards by
+  the same penalised Newton fit. **Why the offset is the whole class:** a linear read-out shares the
+  column block's weights across every cell of a column, so a column feature can only enter as a
+  per-column additive term - every head of this kind is "per-cell linear read plus a learned per-column
+  offset", and a flattened column would enrich only the offset's function, not its kind. Holding the cell
+  weights makes the arms differ *only* in the view; a joint refit that also lets them move is extra
+  freedom of the same class and is **not** run here, so a refusal this card returns is a refusal of the
+  offset given the cell-only fit.
+- Deployability: `m(c)` is an average of the same board's frozen trunk features, computable at inference
+  from one board's own pixels, and the offset is a fixed linear map. Nothing is derived from the
+  projection, the exact constraint or any per-board adjustment - the question the card would have to ask
+  about a non-deployable feature has no case here, and a refusal this run returns refuses a *deployable*
+  view. Inference stays `logit > 0`, no threshold, no surface rule.
+- Information: the only new information is the column's own average feature; truth and the teacher enter
+  exactly as in EXP-139 and EXP-140.
+- Generalization: fitted on the three training clients (`180` boards each, EXP-140's saturation rung),
+  decided on the three held-out clients, nothing applied outside its fit population.
+- Population: fit boards at seeds `600000+client_index*1000+index`, `index < 180`; imitation measured on
+  the constant low-rung population (the first `60` boards per training client, so only the view changes);
+  decision population the same `120` held-out boards at `700000+client_index*1000+index`, at the own
+  frame and the exact frame.
+- Admission: the shipped path must reproduce, with the shipped head untouched, `0.455638` pooled at the
+  shipped frame, `0.522488` at the exact frame, and EXP-138's projection `0.504390`/`0.556205`, all at
+  `1e-12`; and the cell arm must reproduce EXP-140's `0.684346` imitation, `0.470887` held-out and
+  `0.295636` control at `1e-6`, proving the two views differ only in what the head can see and that the
+  cell weights are that run's own. Any miss refuses the run before a claim is read.
+- Kill: nine numeric bars in two separately reported claims (`0.020` and `0.020` for the cap; `0.475638`,
+  `0.418020`, the three client thresholds `0.460476`/`0.369613`/`0.523012`, `0.542488` and `0.020` for
+  transfer).
+  **Claim 1 - the cap lifts - is met** only if, on the constant population, the column view's imitation
+  of the teacher is at least `0.020` above the cell-only `0.684346` (`>= 0.704346`) **and** each training
+  client's own imitation rises by at least `0.020`.
+  **Claim 2 - the lift moves transfer - is met** only if the column view's held-out pooled F1 clears the
+  shipped baseline by the same floor (`>= 0.475638`), its board median clears `0.418020` (the shipped
+  median `0.398020` plus `0.020`), each held-out client's median clears the shipped client median plus
+  `0.020` (`0.460476`/`0.369613`/`0.523012`, EXP-139's committed per-client medians), the exact-frame
+  pooled F1 clears `0.542488`, **and** the column view is not more than `0.020` behind the cell-only view
+  on held-out pooled F1, so a transfer that belongs to the refit cannot be credited to the view.
+  Either claim missed is a **plain refusal** with its numbers reported; no bar is re-cut, and a lift that
+  does not move transfer is stated as the representation answer rather than as a near-miss.
+- Declared control, not a bar: the truth-target refit under both views, so target-loss and client-loss
+  stay separated at this read-out.
+- Refused by construction: no frame-ordering claim (EXP-136); the deterministic projection stays a
+  comparison and a teacher, never a shipped rule and never a win; `0.862637` is not a route.
+- Plumbed before the run: a tiny-budget smoke (`runs/_smoke141.py`, report written under `runs/`, bars
+  untouched) caught two defects the gate arm would otherwise have found too late - a `128`-wide head
+  cannot be installed into the published `64`-wide module, and a joint `[x, m(c)]` refit at the card's
+  `1e-3` penalty fits an unstable optimum - which is why the read-out is evaluated on the captured
+  features and the column view is the offset. Both fixes are in the committed instrument; no bar moved.
+- Cost: `540` fit reads and `240` held-out reads, declared `2048` MiB, `2400` s, `1800` work items under
+  `runs/exp141-column-context-r1-job.json`.
+- Disk: one report under `2` MiB.
