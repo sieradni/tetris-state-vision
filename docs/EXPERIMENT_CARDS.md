@@ -12507,3 +12507,123 @@ untouched and returned identical numbers; report
 - **Next:** why the label-free cluster map saturates at `0.494` where labels reach `0.955` - whether the cap is
   the unsupervised partition (two-means) or the linear read-out on it, measurable by pairing the same
   discriminant with a soft-EM partition instead of a hard one.
+
+### EXP-150 - card (2026-12-06) - is the remaining `fourwide` gap the partition itself?
+
+Committed before execution. Every bar, hyperparameter and statistic below is fixed by this commit; the report is
+written once every gate reproduces, and nothing here may be changed afterwards.
+
+**Question.** EXP-149's selector reorients `fourwide` to `0.493983`/`0.494081`/`0.493983` pooled (`0.519566`
+board median, AUROC `0.850461`/`0.850061`/`0.851143`) while holding `fourtris` at
+`0.638287`/`0.625103`/`0.653164` and `blueprint` at `0.656930`/`0.650580`/`0.647412`. EXP-146's own-row bound is
+`0.955133` pooled / `0.964071` board median, so more than half of `fourwide`'s mass is still unreached. The
+selector decides *which* map; this card asks whether the map's own partition is what stops the climb.
+
+**Hypothesis pair - falsifiable, no third reading.**
+- **H1:** the soft-EM partition scored by the same linear discriminant lifts `fourwide` to at least the hard arm's
+  per-seed pooled figure plus the programme's `0.020` floor - `0.513983`/`0.514081`/`0.513983` - and at least
+  `0.539566` at the board median, with AUROC no lower than the hard arm's, while every client stays inside `0.020`
+  of the truth refit at the shipping frame and `fourtris`/`blueprint` keep their EXP-147 medians less `0.020`.
+- **H2:** it does not - it stalls near the hard `0.493983`-class read, or it lifts `fourwide` only by dropping a
+  specialised client below its EXP-147 bar, or it spends more than `0.020` at the shipping frame. Each of those
+  three ways is a refusal of H1 and is itself the finding.
+
+**The one changed mechanism.** Everything is EXP-149's instrument byte for byte - the checkpoint's own
+`Linear(64, 1)` occupancy head, the cell view from the same frozen forward pass on a board's own pixels, the fit's
+standardisation un-standardised on install (V-365), plain `logit > 0`, no threshold, no per-board adjustment, no
+column offset, `540` fit boards. The only change is the partition inside the cluster arm: hard two-means becomes a
+soft expectation-maximisation mixture, and the discriminant is fitted on the soft responsibilities.
+
+**Soft-EM, fixed here and nowhere tuned on this run's numbers.**
+1. Two components (`K = 2`), one per occupancy class - the class count the checkpoint's head already carries.
+2. Initialisation: component means at the fit corpus's class means `mu_empty`/`mu_occupied`, unit variances,
+   equal mixing weights. The initialisation is therefore the source's own orientation, exactly as EXP-146's
+   two-means is; no label and no target statistic enters.
+3. At most `25` iterations, stopping when the mean log-likelihood changes by less than `1e-9` - the fit's own
+   iteration count and tolerance (EXP-139/EXP-147) - with a per-dimension variance floor of `1e-3`, the fit's
+   ridge.
+4. E-step responsibilities are the diagonal-covariance Gaussian posteriors; the M-step is the responsibility-
+   weighted means, variances and mixing weights, so the model is a plain two-component mixture in the same `64`
+   standardised dimensions the head reads.
+5. Orientation: the component whose mean is nearer `mu_occupied` in Euclidean distance is the occupied class.
+6. The discriminant fitted on the soft responsibilities is the weighted-centroid form of the same rule EXP-146
+   uses: `c_k = sum_i r_ik x_i / sum_i r_ik`, `w = c_1 - c_0`, `b = -w . (c_0 + c_1)/2`. At `r in {0, 1}` it is
+   exactly the hard arm, so the arms differ only in the responsibilities.
+7. Inputs: the client's own unlabelled held-out **features** on its own cell view. No target-client label at any
+   point, no held-out label, nothing from the deterministic projection or the exact constraint, no per-board term.
+   The rule is a deterministic function of those features, so it is fixed before any held-out label is read.
+
+The selector is EXP-149's, threshold unchanged at `0.5` and statistic unchanged in form - the correlation between
+the source map's logits and the client's own cluster discriminant - recomputed against the soft partition.
+
+**Arms.**
+- **(A) incumbent** - EXP-149's both-ends selector on the hard partition. A gate arm: it must reproduce EXP-149
+  exactly, including both commitments and the `0.166067`/`0.130017`/`0.149630` and `0.761781`/`0.747346`/
+  `0.759276`, `0.764353`/`0.746769`/`0.761068` statistics at `1e-6`, and its `0.718530`/`0.720451`/`0.717823`
+  granted-placement pooled figure.
+- **(B) soft partition** - the same selector with the soft-EM partition defined above, both as a bare cluster arm
+  (`softclu`) and inside the selector (`choice2`). The claim arm.
+- **(C) baseline** - the unadapted `0.0`-recovery arm, the shipped head and the deterministic projection, all gate
+  arms at `1e-12`.
+- **(D) truth refit** - EXP-143's `0.540030`/`0.534399`/`0.532207` at the shipping frame and
+  `0.470291`/`0.455766`/`0.455776` at the granted placement, the standing reference bars.
+
+**Shipping frame.** The shipping frame is `own`: the shipped head's own standardisation, on a board's own cell
+view, with no placement grant. It is the shipped one because the exact constraint's placement is not available in
+deployment, so a figure that only exists at the granted placement cannot be shipped. The granted placement
+(`truth`) is reported as a diagnostic at both frames for every arm, and the deployment cost is measured only at
+the shipping frame.
+
+**V-369 admission - five probes, expected sign and magnitude per client and frame, before the run.** Each is a
+statement about statistics the instrument measures without any target label; the run is executed only if the
+probe satisfies the sign pattern, and a probe that fails voids the run rather than being reported.
+
+| probe | frame | client | expected | why |
+| --- | --- | --- | --- | --- |
+| `soft_agreement` | granted | `fourwide` | below `0.5`, near the hard `0.166067`/`0.130017`/`0.149630`, within `0.10` | the statistic measures agreement, and the source map's direction is nearly orthogonal to `fourwide`'s own |
+| `soft_agreement` | granted | `fourtris`, `blueprint` | at or above `0.5`, near `0.761781`/`0.747346`/`0.759276` and `0.764353`/`0.746769`/`0.761068`, within `0.10` | their source direction and cluster direction already agree |
+| `soft_agreement` | shipped | `fourwide` | below `0.5`, near `0.606522`-class, within `0.10` | the same, at the frame where the two columns are placed by the head |
+| `direction shift` | both | all three | `||w_soft - w_hard||` below `5%` of `||w_hard||` | EM refines the same two clusters rather than finding new ones |
+| `occupied mass` | both | all three | each component's responsibility mass in `(0.05, 0.95)`, at most `25` iterations | a two-component model that has not collapsed to one class |
+
+`Kill:` The card is killed - not run - if any probe breaks its sign pattern, if the EM collapses a component at
+one client, or if any gate arm fails to reproduce at the recorded tolerance.
+
+**Claims, each judged separately, no averaging across frames, bars or clients.**
+1. **`soft_lifts_fourwide`** - at the granted placement, the soft arm's `fourwide` pooled reaches at least
+   `0.513983`/`0.514081`/`0.513983` (the hard arm's per-seed figure plus `0.020`), its board median at least
+   `0.539566`, and its AUROC at least the hard arm's `0.850461`/`0.850061`/`0.851143`.
+2. **`soft_holds_clients`** - at the shipping frame, its pooled figure is at least the truth refit less `0.020`
+   (`0.520030`/`0.514399`/`0.512207`), `fourtris` and `blueprint` keep medians at least
+   `0.618287`/`0.605103`/`0.633164` and `0.636930`/`0.630580`/`0.627412`, and the shipped-head bars are cleared
+   with a pooled loss no greater than `0.020`.
+3. **`soft_keeps_selector`** - its granted-placement pooled figure is at least EXP-149's less `0.020`
+   (`0.698530`/`0.700451`/`0.697823`) and its commitments are unchanged: `fourwide` to the cluster arm, the other
+   two to the soft sourced arm, at both frames, in all three seeds.
+
+**Aggregation.** The same three paired fit-draw seeds EXP-143 defines - training boards
+`600000 + 20000*s + client*1000 + index`, `s` in `{0, 1, 2}`, `540` fit boards - and the same `120` held-out boards
+in every seed (`700000 + client*1000 + index`). A claim is met only if **all three seeds** clear every component;
+the worst seed decides. Reported for every arm and both frames: pooled, board median, every client's median, and
+the paired seed-to-seed spread, against EXP-146's `0.000099`/`0.000034` and EXP-147's `0.007971`/`0.012325`.
+
+**Gate arms, per seed, at the tolerances prior cards used.** Shipped head `0.455638`/`0.522488` and the
+deterministic projection `0.504390`/`0.556205` at `1e-12`; EXP-143's truth refit and exact figures, EXP-144's
+mixed arm including `fourwide` exact `0.0`/`0.0`/`0.0` and `fourtris`/`blueprint`, EXP-145's `focused` and
+`focused_single`, EXP-146's hard arm with `fourwide` pooled `0.493983`/`0.494081`/`0.493983`, board median
+`0.519566` and AUROC, EXP-147's soft arm, EXP-148's `18` positive cosines, and EXP-149's selector arm at `1e-6`.
+A reproduction failure is a void run and a card defect, never a relaxed bar.
+
+**What would count as winning only by something undeployable.** A lift that needs a target-client label, a
+held-out label, a per-board adjustment, an oracle per-board choice, or a hyperparameter chosen against the
+`0.955133` bound is a refusal of H1, not a win, and is stated as an admitted limit of the card if it appears.
+
+**Population:** the `120` held-out boards per client the prior cards fix, in three paired fit-draw seeds, at both
+frames.
+**Admission:** the five V-369 probes above must hold their sign pattern and magnitudes on the standing held-out
+boards, and the EM must not collapse a component, before the gated run is executed.
+**Kill: 1** card defect voids the run: a gate that does not reproduce, a probe that breaks its sign, or a
+component collapse; each is fixed in the harness and re-run with the bars untouched.
+**Cost:** one gated run of `1060`-class seconds per seed set and one admission probe; no held-out label is read
+before the commitments are formed, so there is no labelling cost.
+**Disk:** one report (`docs/exp150-soft-partition.json`) and its receipts; no new checkpoint, no new corpus.
