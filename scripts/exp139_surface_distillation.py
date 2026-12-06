@@ -92,9 +92,20 @@ class Features:
         self.captured.append(arguments[0].detach().cpu())
 
     def read(self, parser, image, lattice=None):
+        """The captured features with the frame's own cells, in the head's own cell order (V-366).
+
+        The head's input is `(cells, dimension)` with the board's `20 x 10` cells first and its padding
+        appended, so the grid is `reshape(-1, COLUMNS)[:ROWS]`.  Reshaping to `(ROWS, -1)[:, :COLUMNS]`
+        instead takes a `13`-wide stride across a `10`-wide board and scrambles the cells: this module
+        did that until the capture was checked against the shipped head's own logits, which it failed
+        to reproduce (correlation `0.50`).  `tests/test_feature_capture.py` pins the identity.
+        """
         self.captured.clear()
         cells = occupancy_at_frame(parser, image, lattice)
-        return cells, self.captured[-1].numpy()[0].reshape(ROWS, -1, self.dimension)[:, :COLUMNS, :]
+        flat = self.captured[-1].numpy()[0]
+        if flat.shape[0] < ROWS*COLUMNS:
+            raise RuntimeError(f"the head saw {flat.shape[0]} cells, fewer than the board's {ROWS*COLUMNS}")
+        return cells, flat.reshape(-1, COLUMNS, self.dimension)[:ROWS]
 
     @property
     def dimension(self):
@@ -123,7 +134,19 @@ def fit_logistic(features, targets, lam=LAMBDA, iterations=ITERATIONS, tolerance
     return weights[:-1], float(weights[-1]), step+1
 
 
-def install(model, weight, bias):
+def install(model, weight, bias, mean=None, deviation=None):
+    """Place a fitted head in the published module, un-standardising it first (V-365).
+
+    `fit_logistic` returns weights in the design it was handed, and every card in this line hands it a
+    standardised design, so installing those weights unchanged evaluates `w . (x - mean)/sd + b` as if
+    it were `w . x + b`: a different function, whose held-out numbers are not the fitted read-out's.
+    Passing the same `mean` and `deviation` used for the fit installs the raw map
+    `(w/sd) . x + (b - mean . (w/sd))`, which is exactly what the offline `as_logits` computes.
+    """
+    if mean is not None and deviation is not None:
+        raw = weight/deviation
+        bias = bias-float(mean @ raw)
+        weight = raw
     with torch.no_grad():
         model.occupancy.weight.copy_(torch.tensor(weight[None, :], dtype=model.occupancy.weight.dtype))
         model.occupancy.bias.fill_(bias)
@@ -239,7 +262,7 @@ def main(argv=None):
                 targets = record["arms"][arm]
                 for name, (weight, bias) in (("student", (student_weight, student_bias)),
                                              ("student_truth", (control_weight, control_bias))):
-                    install(model, weight, bias)
+                    install(model, weight, bias, mean, deviation)
                     cells = (occupancy_at_frame(read, drawn.image, None) if arm == "own"
                              else occupancy_at_frame(read, drawn.image, granted[arm]))
                     visible = cells["visible"].numpy()

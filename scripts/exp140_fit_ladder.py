@@ -208,7 +208,7 @@ def main(argv=None):
                 pooled[frame]["projection"].append((truth[visible], projection[visible]))
             for position, rung in enumerate(rungs):
                 for name, weights in (("student", rung["student"]), ("control", rung["control"])):
-                    install(model, weights[0], weights[1])
+                    install(model, weights[0], weights[1], weights[2], weights[3])
                     for frame in RULED:
                         cells = (occupancy_at_frame(read, drawn.image, None) if frame == "own"
                                  else occupancy_at_frame(read, drawn.image, granted[frame]))
