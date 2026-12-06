@@ -526,6 +526,15 @@ exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of t
 `0.120830`/`0.067434`/`0.099194` of shipped-frame F1
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
 
+**2026-12-06, EXP-149: the label-free per-client choice holds both ends.** Committing each client on the
+correlation between the source map's logits and its own cluster discriminant - unlabelled cells, fixed `0.5`
+cut - keeps `fourtris`/`blueprint` at `0.638`/`0.657` at the shipped frame (pooled `0.526658`-class, losses
+`0.013372`-class) and reorients `fourwide` at the granted placement to `0.493983`-class pooled / `0.519566`
+median / AUROC `0.850461`-class, where the arm reads `0.718530`-class pooled overall. All three claims met in
+all three seeds with stable commitments, and EXP-148's implied-class statistic is refuted in its deployable
+form ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-149; report
+`docs/exp149-contrast-choice.json`).
+
 **2026-12-06, EXP-148: the label-free choice never fires.** A per-client selector committing on the sign of
 the cosine between the source direction and the client's own unlabelled cluster direction returns all `18`
 cosines positive, so every client takes EXP-147's soft map: `0.526658`/`0.523095`/`0.531066` shipped with

@@ -9401,3 +9401,31 @@ Receipt `runs/exp148-rule-choice-r1-job.json` (`passed`, exit `0`, `1053.495` s,
   and its expected training-mix value, scored against `0.955133` and the same `0.020` trade.
 - **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
   test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+
+**Checkpoint 2026-12-06 (forty-eight) - the label-free per-client choice holds both ends.**
+
+EXP-149 committed each client on the Pearson correlation between the source map's logits and the client's own
+cluster discriminant on unlabelled cells, at a fixed `0.5` cut, and ran the three paired draws after four
+admission probes. Receipt `runs/exp149-contrast-choice-r2-job.json` (re-issue of `r1` with the report carrying
+the selector statistic; bars untouched, numbers identical); report `docs/exp149-contrast-choice.json`. Every gate
+held in every seed, including EXP-148's `18` positive cosines and `probe_separates`.
+
+- **All three claims met, in all three seeds.** Shipped `0.526658`/`0.523095`/`0.531066` with `fourtris`
+  `0.638287`/`0.625103`/`0.653164` and `blueprint` `0.656930`/`0.650580`/`0.647412`; `fourwide` at the granted
+  placement `0.493983`/`0.494081`/`0.493983` pooled, `0.519566` median, AUROC `0.850461`/`0.850061`/`0.851143`;
+  losses `0.013372`/`0.011304`/`0.001141`, inside the `0.020` trade.
+- **The commitments never flip.** All three clients take the soft map at the shipped frame; at the granted
+  placement `fourwide` alone takes the cluster map (`0.166067`/`0.1300`/`0.1496` against `0.76`-class for the
+  other two).
+- **The granted placement is the best read in the record:** pooled `0.718530`/`0.720451`/`0.717823` against the
+  soft arm's `0.561123`-class and the truth refit's `0.470291`-class, with seed spread `0.002628`.
+- **The statistic EXP-148 named is refuted:** its deployable form reads `0.638`-class for `fourwide` (implied
+  classes only `0.694`-accurate), so the `0.194816`-class separation was an oracle diagnostic. The
+  threshold-free score correlation is what separates, and it is what shipped this card.
+- **Banked:** the both-ends arm and its stable label-free commitment. **Not banked:** the truth refit's
+  `0.540030`-class shipped figure (`0.013372` short) and the `0.955133` bound (`fourwide` reaches `0.519566`).
+- **Next now:** why the label-free cluster map saturates at `0.494` where labels reach `0.955` - the
+  unsupervised partition or the linear read-out on it.
+- **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
+  test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

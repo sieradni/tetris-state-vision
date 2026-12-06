@@ -7751,3 +7751,26 @@ exist) and the probe, and must treat a probe whose sign does not change as an ad
 second card repeats it - one instance is logged here, with the named instrument being the successor card's own
 stated-expectation clause.
 **Green run:** `runs/suite-checkpoint-r33-job.json`.
+
+
+## V-370 - A patch script failed its own assertion and the probe ran on stale code
+
+**What happened:** the change that replaced EXP-149's implied-class AUROC with the threshold-free score
+correlation was applied by a heredoc patch whose literals had to match the source's indentation. One
+replacement's anchor did not match, the script raised, and because the heredoc was not `&&`-chained to the
+launch, the probe still ran - on the previous instrument, and its receipt therefore recorded a run that could
+not have tested the statistic it was labelled with.
+**Why it mattered:** probe `r3` is not evidence about the score correlation at all; it re-measured probe `r2`.
+A reader comparing the probe ledger to the card would have concluded the score agreement had been tried and
+failed.
+**Root cause:** two defects in one pass - a patch whose asserts were chained loosely enough to fail silently,
+and a launch that did not depend on the patch's exit status. The record was saved only because the probe's
+printed diagnostics were identical to the previous probe's and the file on disk still held the old block.
+**Fix:** the replacement is now a block-slice (`index` of the first and last anchor, assert the slice holds the
+expected names) that prints what it changed, `ast.parse` gates the launch, and the probe's own payload carries
+every statistic it computed so a stale instrument is visible in the receipt. The probe ledger keeps `r3` with
+this entry naming it as not evidence about the score correlation; `r4` is the admitted probe.
+**Instrument:** `tests/test_contrast_choice_verdict.py` requires the report to carry `score_agreement`,
+`statistic`, `cosine` and `diagnosis` for every client and frame, so a report that omits the statistic that
+drove a decision fails the suite.
+**Green run:** `runs/suite-checkpoint-r34-job.json`.

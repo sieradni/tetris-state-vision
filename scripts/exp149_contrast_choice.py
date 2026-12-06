@@ -63,13 +63,19 @@ BAR = {"seeds": SEEDS,
        "ships_at": ("the shipped frame - the checkpoint's own placement, `lattice=None`; the granted placement"
                     " is a diagnostic no deployment can compute, so the adapted arm's exact-frame numbers say"
                     " whether the features suffice and its shipped-frame numbers are what would ship"),
-       "rule": ("label-free per-client choice on the CONTRAST-NORMALISED statistic: the AUROC of the `mixed`"
-                " head's logits - the head fitted only on the labelled `540`-board fit rows - against the"
-                " implied classes of EXP-146's deterministic two-means on that client's own unlabelled cells"
-                " (initialised at the source class means and oriented by them, so no label defines them);"
-                " `statistic >= 0.5` commits the client to EXP-147's soft source-anchored map, `statistic < 0.5`"
-                " to EXP-146's unanchored cluster map; no target label, no held-out label, no projection, no"
-                " exact-constraint term, no per-board term, plain `logit > 0` after the choice"),
+       "rule": ("label-free per-client choice on the threshold-free CONTRAST statistic: the Pearson"
+                " correlation between the `mixed` head's logits - the head fitted only on the labelled"
+                " `540`-board fit rows - and EXP-146's deterministic two-means discriminant (initialised at the"
+                " source class means and oriented by them, so no label defines it) on that client's own"
+                " unlabelled cells; `correlation >= 0.5` commits the client to EXP-147's soft source-anchored"
+                " map, `correlation < 0.5` to EXP-146's unanchored cluster map; no target label, no held-out"
+                " label, no projection, no exact-constraint term, no per-board term, plain `logit > 0` after"
+                " the choice"),
+       "refuted_statistic": ("the source map's AUROC against the clusters' implied classes, which EXP-148"
+                             " proposed; measured in probes `r2`/`r3` at `0.6380`-class for `fourwide` against"
+                             " `0.9321`/`0.9277`, i.e. no separation, because the implied classes are only"
+                             " `0.694`-accurate at that client and placement and the nearest-centroid encoding"
+                             " mixes the discriminant's ranking with its threshold"),
        "selector": {"threshold": 0.5,
                     "admission": ("`probe_separates` is an admission gate (V-369): the statistic must fall below"
                                   " the threshold for `realmatch_fourwide` at the granted placement while"

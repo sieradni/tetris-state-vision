@@ -166,6 +166,18 @@ together, which corrects the one-budget reading in the paragraph above. The proj
 
 
 
+
+
+**2026-12-06, EXP-149: the label-free per-client choice holds both ends.** Committing each client on the
+Pearson correlation between the source map's logits and its own cluster discriminant (unlabelled cells, fixed
+`0.5` cut) keeps `fourtris`/`blueprint` at `0.638287`-class/`0.656930`-class and reorients `fourwide` to
+`0.493983`/`0.494081`/`0.493983` pooled and `0.519566` median (AUROC `0.850461`-class) in all three seeds, with
+shipped losses of `0.013372`/`0.011304`/`0.001141`. The granted-placement pooled read rises to
+`0.718530`/`0.720451`/`0.717823`, the best in the record, spread `0.002628`; commitments never flip. EXP-148's
+implied-class statistic is refuted in its deployable form (`0.638`-class for `fourwide`) - the `0.194816`-class
+separation was oracle. The truth refit still stands at the shipped frame (`0.540030`-class, `0.013372` above the
+choice) and the `0.955133` bound stands at `0.519566`.
+
 **2026-12-06, EXP-148: the label-free choice cannot fire, and the reason is measured.** Committing each client
 on the sign of the cosine between the source direction and its unlabelled cluster direction returns all `18`
 cosines positive (`fourwide` `0.026307`-class at the granted placement, `fourtris` `0.064047`-class,

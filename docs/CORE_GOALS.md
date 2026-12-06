@@ -94,7 +94,14 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
-**2026-12-06 (EXP-141):****2026-12-06 (EXP-148):** the per-client label-free choice is measured and refuted at its statistic. All `18`
+**2026-12-06 (EXP-141):****2026-12-06 (EXP-149):** the selector question is settled positively. A per-client commitment on the
+threshold-free score correlation holds the specialised clients (`0.638`/`0.657` shipped) and reorients
+`fourwide` (`0.493983`-class pooled, `0.519566` median, AUROC `0.850461`-class) in all three seeds, lifting the
+granted-placement pooled read to `0.718530`-class - the best in this line - inside the `0.020` trade. All three
+claims met. The remaining gap is the partition: `0.494` from an unsupervised split against `0.955` from
+labels.
+
+**2026-12-06 (EXP-148):** the per-client label-free choice is measured and refuted at its statistic. All `18`
 cosines between the source direction and the client's cluster direction are positive, so the selector committed
 every client to the soft map and the arm reproduces EXP-147 exactly - claims (1) and (3) met, (2) refused, with
 `fourwide` still at `0.002099`-class. The negative result is banked with its reason (shared bulk direction, sign

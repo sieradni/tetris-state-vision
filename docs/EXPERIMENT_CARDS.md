@@ -12215,6 +12215,20 @@ EXP-143/144/145's arms at `1e-6` and EXP-146's hard rule at `1e-6` (`0.495264`/`
   holds **both** maps and chooses between them without labels - a per-client selection between the
   source-preserving map and the cluster discriminant, decided from the unlabelled geometry's own agreement
   statistic, scored against `0.955133` and the same `0.020` cost bar.
+**Amended by EXP-149, 2026-12-06 - the statistic this card proposed does not work in the form it named, and
+its threshold-free version does.** This card's `Next now` asked for a per-client choice on the source map's
+AUROC against the clusters' implied classes. Run at full resources (probes `r2`/`r3`), that statistic reads
+`0.638`-class for `fourwide` at the granted placement against `0.9321`/`0.9277` for the other two - no
+separation - because the implied classes are only `0.694`-accurate there and the nearest-centroid encoding
+conflates the discriminant's ranking with its threshold. So the `0.194816`-class figure this card offered was
+the source map's AUROC against the *held-out truth*, which no selector can compute. EXP-149's admitted
+replacement is the Pearson correlation between the two maps' own scores on the client's unlabelled cells
+(`0.166067` against `0.761781`/`0.764353`), and with it the choice meets all three claims in all three seeds:
+shipped `0.526658`/`0.523095`/`0.531066` with `fourtris`/`blueprint` at EXP-147's level, `fourwide` reoriented
+to `0.493983`-class pooled and `0.519566` median (AUROC `0.850461`-class), granted-placement pooled
+`0.718530`-class. This card's own verdicts and V-369 stand unchanged. Report
+`docs/exp149-contrast-choice.json`.
+
 ## EXP-148 - does a label-free per-client choice between the two measured rules hold both ends?
 
 Status: **pre-registered before its run**, 2026-12-06. Instrument `scripts/exp148_rule_choice.py`; the
@@ -12438,3 +12452,54 @@ bar and the interpretation rule are written into it and committed with this card
 - Cost: about `3,960` read passes; declared `2048` MiB, `3200` s, `4600` work items under
   `runs/exp149-contrast-choice-r1-job.json`; admission probes `runs/exp149-probe-r1..r4-job.json`.
 - Disk: one report under `2` MiB.
+
+
+### EXP-149 - result
+
+Result (2026-12-06): **run, all three claims met in all three draws - the label-free per-client choice holds
+both ends, and it is the first arm in this line that does.** Receipt
+`runs/exp149-contrast-choice-r2-job.json` (`passed`, exit `0`, `1060.228` s, clean at `3cbd775`; re-issue of
+`r1` at `07ffac4` after the report was corrected to carry the selector's own statistic - bars untouched,
+numbers identical); report
+`docs/exp149-contrast-choice.json`. Every gate held in every seed, including EXP-148's `18` positive cosines and
+`probe_separates`. No void run.
+
+- **The commitments are the same in all three seeds.** At the shipped frame all three clients take the soft map
+  (agreement `0.700657`/`0.606522`/`0.710205` in seed `0`, `0.6770`/`0.5785`/`0.6813` in seed `1`,
+  `0.6886`/`0.6070`/`0.6963` in seed `2`); at the granted placement `fourtris` and `blueprint` keep the soft map
+  (`0.761781`/`0.764353`, `0.7473`/`0.7468`, `0.7593`/`0.7611`) and `fourwide` takes the cluster map
+  (`0.166067`/`0.1300`/`0.1496`). The commitment never flips between seeds.
+- **(1) Holds the specialised clients: met in all three draws.** Shipped pooled
+  `0.526658`/`0.523095`/`0.531066` against `0.520030`/`0.514399`/`0.512207`; `fourtris`
+  `0.638287`/`0.625103`/`0.653164` against `0.618287`/`0.605103`/`0.633164`; `blueprint`
+  `0.656930`/`0.650580`/`0.647412` against `0.636930`/`0.630580`/`0.627412`; board medians
+  `0.557112`/`0.547364`/`0.557913`.
+- **(2) Reorients `fourwide`: met in all three draws.** Granted-placement pooled
+  `0.493983`/`0.494081`/`0.493983`, board median `0.519566` in all three, AUROC
+  `0.850461`/`0.850061`/`0.851143` - from EXP-147's `0.002099`-class and AUROC `0.194816`-class.
+- **(3) Deployment cost: met in all three draws.** Shipped losses against `truth`
+  `0.013372`/`0.011304`/`0.001141`, inside the `0.020` trade, all shipped-head bars cleared.
+- **What the arm reads.** At the granted placement the choice is the best arm in the record by a wide margin:
+  pooled `0.718530`/`0.720451`/`0.717823` against the soft arm's `0.561123`-class, the hard rule's
+  `0.519611`-class and the truth refit's `0.470291`-class; board median `0.857143`-class; clients
+  `fourtris` `0.897959`/`0.906163`/`0.900592`, `fourwide` `0.519566`, `blueprint`
+  `0.888889`/`0.888889`/`0.883114`. At the shipped frame it is the soft arm exactly
+  (`0.526658`-class, clients `0.638`/`0.405`/`0.657`), `0.013372`-class below the truth refit.
+  Seed spread `0.007971` shipped and `0.002628` exact, against EXP-146's `0.000099`/`0.000034` and EXP-147's
+  `0.007971`/`0.012325`.
+- **The statistic EXP-148 named was an oracle diagnostic, and this card says so on the record.** Its deployable
+  form - the source map's AUROC against the clusters' implied classes - reads `0.638`-class for `fourwide`
+  against `0.9321`/`0.9277` (probe `r2`/`r3`), because the implied classes are only `0.694`-accurate at that
+  client and placement (probe `r4`'s `implied_vs_truth`) and the nearest-centroid encoding mixes the
+  discriminant's ranking with its threshold. What separates is the threshold-free score correlation between the
+  two maps' own outputs (`0.166067` against `0.761781`/`0.764353`), which is the same contrast without either
+  map's threshold, and it is what the card committed on.
+- **Banked:** the first arm in this line that holds both ends at once, with a stable, label-free, deterministic
+  commitment and a `0.718530`-class granted-placement read from `0.526658`-class at the shipped frame - and the
+  refutation of the implied-class encoding as a selector statistic.
+- **Not banked:** the truth refit's `0.540030`-class shipped figure, which the choice does not reach (`0.013372`
+  short, inside the trade, still below), and the `0.955133`/`0.964071` bound, which `fourwide` reaches only to
+  `0.519566`. The truth refit stays the standing read at the shipped frame.
+- **Next:** why the label-free cluster map saturates at `0.494` where labels reach `0.955` - whether the cap is
+  the unsupervised partition (two-means) or the linear read-out on it, measurable by pairing the same
+  discriminant with a soft-EM partition instead of a hard one.

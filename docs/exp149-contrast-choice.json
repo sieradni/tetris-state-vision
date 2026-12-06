@@ -1,7 +1,7 @@
 {
  "experiment": "EXP-149",
  "git": {
-  "head": "07ffac448a79fff2f2c284967740a1b9dfa94b00",
+  "head": "3cbd775ff745a0f615783c792ad6c956375dcb65",
   "dirty": false
  },
  "question": "can a label-free per-client choice on the contrast-normalised statistic - the source map's AUROC against the clusters' implied classes - hold the specialised clients and reorient `fourwide` at once, inside the `0.020` cost trade and toward the `0.955133` bound",
@@ -793,6 +793,7 @@
     "own": {
      "realmatch_fourtris": {
       "statistic": 0.9331915553193643,
+      "score_agreement": 0.7006568585509286,
       "cosine": 0.05961918502390759,
       "implied_occupied": 0.445,
       "diagnosis": {
@@ -805,6 +806,7 @@
      },
      "realmatch_fourwide": {
       "statistic": 0.8809242486393547,
+      "score_agreement": 0.606521577769931,
       "cosine": 0.0708569427834945,
       "implied_occupied": 0.461875,
       "diagnosis": {
@@ -817,6 +819,7 @@
      },
      "realmatch_blueprint": {
       "statistic": 0.9243439387548037,
+      "score_agreement": 0.7102054434710255,
       "cosine": 0.051768109256449625,
       "implied_occupied": 0.4465,
       "diagnosis": {
@@ -831,6 +834,7 @@
     "truth": {
      "realmatch_fourtris": {
       "statistic": 0.9321197247515473,
+      "score_agreement": 0.7617808051996939,
       "cosine": 0.0640470634905513,
       "implied_occupied": 0.448625,
       "diagnosis": {
@@ -843,6 +847,7 @@
      },
      "realmatch_fourwide": {
       "statistic": 0.6379957935944065,
+      "score_agreement": 0.16606716391787257,
       "cosine": 0.026306768146079268,
       "implied_occupied": 0.469375,
       "diagnosis": {
@@ -855,6 +860,7 @@
      },
      "realmatch_blueprint": {
       "statistic": 0.9276983386685322,
+      "score_agreement": 0.7643531011574277,
       "cosine": 0.05855161180559546,
       "implied_occupied": 0.4515,
       "diagnosis": {
@@ -1269,6 +1275,7 @@
     "own": {
      "realmatch_fourtris": {
       "statistic": 0.920120204474137,
+      "score_agreement": 0.6769992465719697,
       "cosine": 0.05617775895903498,
       "implied_occupied": 0.445,
       "diagnosis": {
@@ -1281,6 +1288,7 @@
      },
      "realmatch_fourwide": {
       "statistic": 0.8671699578860386,
+      "score_agreement": 0.5785225471884488,
       "cosine": 0.06770848288397735,
       "implied_occupied": 0.46175,
       "diagnosis": {
@@ -1293,6 +1301,7 @@
      },
      "realmatch_blueprint": {
       "statistic": 0.9087471207858775,
+      "score_agreement": 0.6812731568402192,
       "cosine": 0.04802648647814538,
       "implied_occupied": 0.4465,
       "diagnosis": {
@@ -1307,6 +1316,7 @@
     "truth": {
      "realmatch_fourtris": {
       "statistic": 0.9224718668891742,
+      "score_agreement": 0.747346087659613,
       "cosine": 0.060993954045349366,
       "implied_occupied": 0.448625,
       "diagnosis": {
@@ -1319,6 +1329,7 @@
      },
      "realmatch_fourwide": {
       "statistic": 0.6175440183634552,
+      "score_agreement": 0.13001735032431766,
       "cosine": 0.022856747934120077,
       "implied_occupied": 0.46925,
       "diagnosis": {
@@ -1331,6 +1342,7 @@
      },
      "realmatch_blueprint": {
       "statistic": 0.913892754426398,
+      "score_agreement": 0.7467689754814031,
       "cosine": 0.0551652858412677,
       "implied_occupied": 0.4515,
       "diagnosis": {
@@ -1745,6 +1757,7 @@
     "own": {
      "realmatch_fourtris": {
       "statistic": 0.9291350339103148,
+      "score_agreement": 0.688553810050345,
       "cosine": 0.058846766338721525,
       "implied_occupied": 0.445,
       "diagnosis": {
@@ -1757,6 +1770,7 @@
      },
      "realmatch_fourwide": {
       "statistic": 0.8823363723516731,
+      "score_agreement": 0.6070314942476134,
       "cosine": 0.07091103415175806,
       "implied_occupied": 0.4615,
       "diagnosis": {
@@ -1769,6 +1783,7 @@
      },
      "realmatch_blueprint": {
       "statistic": 0.9193058198312479,
+      "score_agreement": 0.6962821607651885,
       "cosine": 0.05086120079822427,
       "implied_occupied": 0.4465,
       "diagnosis": {
@@ -1783,6 +1798,7 @@
     "truth": {
      "realmatch_fourtris": {
       "statistic": 0.9322792211446863,
+      "score_agreement": 0.7592764822283383,
       "cosine": 0.06356936989014071,
       "implied_occupied": 0.448625,
       "diagnosis": {
@@ -1795,6 +1811,7 @@
      },
      "realmatch_fourwide": {
       "statistic": 0.6285288402271647,
+      "score_agreement": 0.1496303291067754,
       "cosine": 0.02478563237097952,
       "implied_occupied": 0.469375,
       "diagnosis": {
@@ -1807,6 +1824,7 @@
      },
      "realmatch_blueprint": {
       "statistic": 0.9262736209999889,
+      "score_agreement": 0.7610682462367132,
       "cosine": 0.0579832497498362,
       "implied_occupied": 0.4515,
       "diagnosis": {
@@ -1868,7 +1886,7 @@
    }
   }
  },
- "seconds": 1070.066,
+ "seconds": 1057.578,
  "population": {
   "fit_clients": [
    "realmatch_tetrio_singleplayer",

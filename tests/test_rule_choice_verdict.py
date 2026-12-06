@@ -102,7 +102,7 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("V-369", BUGS.read_text(encoding="utf-8"))
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("a whole-direction cosine cannot see the inversion", state)
-        self.assertIn("runs/suite-checkpoint-r33-job.json", state)
+        self.assertIn("runs/suite-checkpoint-r34-job.json", state)
 
 
 if __name__ == "__main__":
