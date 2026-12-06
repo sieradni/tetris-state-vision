@@ -100,6 +100,30 @@ class CellReadTests(unittest.TestCase):
                 self.assertEqual(bool(cells["logits"][r, c] > 0),
                                  state.board.rows[r][c].occupied)
 
+    def test_the_cell_entry_agrees_with_the_document_at_either_frame(self):
+        from tetris_vision.runtime import ImageParser, occupancy_at_frame, read_cells
+        import torch as _torch
+        _torch.manual_seed(20261205)
+        model = __import__("tetris_vision.model", fromlist=["TetrisStateNet"])
+        parser = ImageParser(model.TetrisStateNet(model.ModelConfig.pilot()).eval(),
+                             {"metadata": {"arguments": {"max_side": 960}},
+                              "weights_sha256": "fixture"})
+        image = Image.new("RGB", (320, 384), (12, 18, 26))
+        frame = Lattice((48.0, 348.0), (22.4, 0.0), (0.0, -16.8))
+        for granted in (None, frame):
+            state, cells = read_cells(parser, image, granted)
+            entry = occupancy_at_frame(parser, image, granted)
+            self.assertTrue(_torch.allclose(cells["logits"], entry["logits"]))
+            self.assertTrue(_torch.equal(cells["visible"], entry["visible"]))
+            self.assertEqual(state.board.lattice is None, entry["lattice"] is None)
+            if state.board.lattice is not None:
+                self.assertEqual(tuple(map(tuple, (entry["lattice"].origin,
+                                                   entry["lattice"].u,
+                                                   entry["lattice"].v))),
+                                 tuple(map(tuple, (state.board.lattice.origin,
+                                                   state.board.lattice.u,
+                                                   state.board.lattice.v))))
+
     def test_an_unregistered_read_claims_no_cell(self):
         self.output["registration"].fill_(-20)
         cells = cell_read(self.output, self.prepared)

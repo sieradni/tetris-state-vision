@@ -41,7 +41,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from tetris_vision.clients_v4 import REAL_MATCH_CLIENTS_V4
 from tetris_vision.play import ARCHETYPES, simulate
 from tetris_vision.render_v4 import render_case_v4
-from tetris_vision.runtime import ImageParser, read_cells
+from tetris_vision.runtime import ImageParser, occupancy_at_frame
 from tetris_vision.state import Lattice
 from exp129_frame_audit import frame_terms
 
@@ -177,16 +177,16 @@ def main(argv=None):
             drawn = render_case_v4(world, client, seed ^ 0x5EED)
             truth = truth_grid(drawn.state)
             truth_lattice = lattice_dict(drawn.state.board.lattice)
-            own_state, own_cells = read_cells(model, drawn.image, None)
+            own_cells = occupancy_at_frame(model, drawn.image, None)
             granted = {"own": None,
                        "truth": Lattice(*(tuple(truth_lattice[key]) for key in ("origin", "u", "v"))),
-                       "corrected": (None if own_state.board.lattice is None
-                                     else corrected(lattice_dict(own_state.board.lattice)))}
+                       "corrected": (None if own_cells["lattice"] is None
+                                     else corrected(lattice_dict(own_cells["lattice"])))}
             record = {"client": client.name, "held_out": True, "seed": seed,
                       "occupied": int(truth.sum())}
             for arm in ARMS:
-                state, cells = ((own_state, own_cells) if arm == "own"
-                                else read_cells(model, drawn.image, granted[arm]))
+                cells = (own_cells if arm == "own"
+                         else occupancy_at_frame(model, drawn.image, granted[arm]))
                 visible = cells["visible"].numpy()
                 logits = cells["logits"].numpy()
                 predicted = (logits > 0) & visible
@@ -200,9 +200,9 @@ def main(argv=None):
                                                if masked_logits.size else 0.0),
                                "exact": bool((predicted == truth).all()),
                                "refused": int((~visible).sum()),
-                               "frame_error": (frame_terms(lattice_dict(state.board.lattice),
+                               "frame_error": (frame_terms(lattice_dict(cells["lattice"]),
                                                            truth_lattice)["frame_error_cells"]
-                                               if state.board.lattice is not None else None),
+                                               if cells["lattice"] is not None else None),
                                "pooled_f1_at_zero": 0.0, "pooled_error_at_zero": 0.0,
                                "label_chosen": None}
             boards.append(record)

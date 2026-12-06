@@ -167,6 +167,34 @@ def run_model(model, prepared, granted=None):
     return model.forward_at_frame(prepared.pixels[None], prepared.valid[None], granted)["final"]
 
 
+@torch.no_grad()
+def occupancy_at_frame(parser, image, lattice=None):
+    """The per-cell read at a frame, with no document built around it.
+
+    A head study needs the logits, the footprint decision and the frame those cells were sampled on,
+    and nothing a document adds: the semantic head, the pose decoders, the review contract.  Reading
+    through this entry keeps the head and the frame in one place (`run_model` -> `cell_read` -> the
+    same `cell_frame` geometry), so a caller cannot score cells at one frame while reporting another,
+    and it builds no document it would discard.
+
+    `lattice` is a `Lattice` in source-image pixels, exactly as `parse_image` takes it.  The returned
+    `lattice` is the frame the samples were placed on, so a measurement can state it rather than
+    assume it.
+    """
+    prepared = prepare_image(image, max_side=parser.max_side)
+    if not bool(prepared.valid.any()):
+        return None
+    output = run_model(parser.model, prepared,
+                       None if lattice is None else granted_tensor(lattice, prepared))
+    cells = cell_read(output, prepared)
+    factors = torch.tensor([prepared.padded_size[0]/prepared.scale_x,
+                            prepared.padded_size[1]/prepared.scale_y])
+    source = output["lattice"][0].detach().cpu()*factors
+    cells["lattice"] = Lattice(*(tuple(vector.tolist()) for vector in source)) \
+        if cells["registered"] else None
+    return cells
+
+
 def granted_tensor(lattice, prepared):
     """A source-pixel `Lattice` in the prepared image's padded boundaries, as the model takes it.
 
