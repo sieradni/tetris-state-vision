@@ -10604,7 +10604,7 @@ Status: **pre-registered before the run**, 2026-12-05. Its instrument is
 - Admission: EXP-132's and EXP-134's reports exist; the `own` arm must reproduce EXP-132's per-board
   `stage` F1 to `1e-9` on all `120` boards, or the instrument changed and the card is refused before
   its arms are read.
-- Kill: two verdicts, both numeric.
+- Kill: two verdicts, both at numeric bars (`0.020` F1 and `0.862637`).
   - **frame.** `help` if the corrected frame's pooled held-out F1 at `0.0` beats the own frame's by at
     least `0.020`; `hurt` if it is at least `0.020` below it; otherwise `tie`. A `hurt` verdict retires
     the frame arm as an accuracy route and the card says so.
