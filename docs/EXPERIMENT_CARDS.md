@@ -10683,3 +10683,41 @@ closed by better framing. The next object is the `fourwide` mechanism, not anoth
 decision the read ships; the shipped crossing stays `0.0` and its refusals are unchanged. EXP-131B's
 correction is applied here unfitted to three clients that are not its fit population, and the
 ceiling is compared across populations rather than substituted for this one.
+
+## EXP-136 - why the exact frame is the best by median and the worst by mean
+
+Status: **pre-registered before its gated run**, 2026-12-05. Its instrument is
+`scripts/exp136_fourwide_mechanism.py`. A three-board-per-client probe shaped the instrument; the
+bars below are fixed before the `120`-board run and are not edited after it.
+
+- Question: EXP-135 measured a split it could not explain - the exact frame holds the best median
+  board F1 (`0.577352`) and the worst mean (`0.438463`), with `realmatch_fourwide` collapsed to
+  `0.066923`. Is that collapse a frame error, an outlier board, a degenerate cell population, or a
+  property of what the frame puts under a cell?
+- Mechanism: none is added. The card measures the sampled content each frame places under a cell -
+  the pixel spread inside the cell interior, a deterministic **instrument** that enters no inference
+  path - beside the head's own per-cell ranking and the board's label-chosen bound, so a bias is
+  never read as a ranking and a ranking is never read as a frame.
+- Information: pixels and the three frames only. The label-chosen numbers place bounds and
+  instruments; the shipped read keeps its `0.0` crossing and its refusals.
+- Generalization: the same three held-out clients, EXP-131B's correction still applied unfitted to
+  three clients that are not its fit population.
+- Population: EXP-135's `120` held-out boards (seeds `700000 + global_client_index*1000 + index`),
+  one frozen checkpoint, nothing trained.
+- Admission: every arm's per-board F1 at `0.0` must reproduce `docs/exp135-head-at-frame.json` to
+  `1e-9` on all `120` boards (`360` values), or the instrument changed and the run is refused.
+- Kill: numeric, and decided on the run's own medians.
+  - The flat-interior account is **accepted** only if (i) at the exact frame `realmatch_fourwide`'s
+    occupied interior spread is below `1.25x` its empty spread, (ii) `realmatch_fourtris` and
+    `realmatch_blueprint` at the exact frame show occupied spread at least `3x` their empty spread,
+    and (iii) the exact-frame `logit_auroc` median on `realmatch_fourwide` is below `0.75` while
+    both other clients are at least `0.85`.
+  - If any bar fails the account is **refused**: the card states which bar failed and does not hunt
+    for a second cause inside the same run.
+  - Either way the card records whether any frame ordering may be claimed; it may not claim a
+    delta below `0.020` F1 on the deciding population.
+- Cheapest instrument: `scripts/exp136_fourwide_mechanism.py`, three reads per board plus a `5x5`
+  interior sample per cell.
+- Cost: `360` read passes (about `120` s); declared `2048` MiB, `1800` s and `360` work items under
+  `runs/exp136-fourwide-mechanism-r1-job.json`.
+- Disk: one report under `2` MiB.
