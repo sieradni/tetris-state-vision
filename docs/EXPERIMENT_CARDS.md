@@ -11125,3 +11125,59 @@ the comparison below a statement about the read-out rather than about the harnes
   card states rather than hides: the fit population is `180` boards against the checkpoint's own
   training corpus, so a larger refit is *not* refused by this measurement - it is the next question,
   and pre-registering it is the only way to tell a representation bound from a budget one.
+## EXP-140 - is the refit's failure a representation bound or a fit-budget bound?
+
+Status: **pre-registered before its gated run**, 2026-12-06. Instrument `scripts/exp140_fit_ladder.py`;
+the ladder, both claims' bars and the gate constants are written into its `BAR` and committed with this
+card, so the run applies them mechanically and no bar can move after a result is seen.
+
+- Question: EXP-139's refitted read-out read `0.403824` pooled on the held-out clients, `0.100565`
+  below the teacher it imitated, while imitating that teacher at only `0.687196` on its own `180` fit
+  boards. Is that a **representation** bound - a per-cell linear head cannot carry a whole-column
+  constraint, so imitation stays flat however much data it sees - or a **fit-budget** bound - imitation
+  rises with more boards while cross-client transfer stays broken?
+- Mechanism: none is added. This card changes exactly one thing against EXP-139: the number of fit
+  boards. Same frozen checkpoint, same refit of its published `Linear(64, 1)` head, same fit-time-only
+  surface family through the teacher's targets, same `lambda = 1e-3` and `25` Newton steps, and the same
+  inference at every rung: `logit > 0`, no surface rule, no threshold, no per-board adjustment. A bigger
+  refit is not licence to add one.
+- Information: the only new information is more training-client boards; the held-out clients are never
+  seen at fit time and the teacher's targets are the same function at every rung.
+- Generalization: fitted on the three training clients, decided on the three held-out clients.
+- Population: ladder `60` / `180` / `420` boards per training client (`180` / `540` / `1,260` in total,
+  each rung a prefix of the next), the low rung being EXP-139's budget; the held-out decision population
+  is the same `120` boards at seeds `700000+client_index*1000+index`. **Ceiling named, not saturated:**
+  the fit corpus supports `1,000` boards per training client before the held-out seed block (indices
+  `0..999`, so `3,000` in total); this card's ladder tops at `1,260` (`42%` of that ceiling) because the
+  declared wall cap prices it, and the report states the share rather than implying the corpus is
+  exhausted.
+- Admission: on the untouched shipped path the run must reproduce `0.455638` pooled at the shipped
+  frame, `0.522488` at the exact frame, EXP-138's projection `0.504390` and `0.556205`, and the
+  projection's board median `0.455229`, all at `1e-12` (`1e-6` for the median); any miss and the run is
+  refused before a claim is read, because it would mean the arms differ in something besides the
+  read-out and the fit population.
+- Kill: nine numeric bars in two claims that are reported separately (`0.000`, `0.020`, `0.000` for
+  imitation; `0.020` slack under `0.504390`, the `0.455638` ceiling, and `0.020` at each median and at
+  the exact frame for transfer). **Claim 1 - scaling lifts imitation - is confirmed** only if, on the
+  constant low-rung population (the first `60` boards per training client, so the yardstick cannot
+  change with the budget): imitation is non-decreasing at both ladder steps (`>= 0.000`), rises by at
+  least `0.020` from bottom to top, and rises on every training client (`>= 0.000`). **Claim 2 - scaling
+  does not rescue transfer - is confirmed** only if at every rung the held-out pooled F1 is at least
+  `0.020` below the projection's `0.504390` **and** below the shipped baseline `0.455638`, and at the top
+  rung the board median is at least `0.020` below the projection's `0.455229`, every client's median is
+  at least `0.020` below that client's projection median, and the exact-frame pooled F1 is at least
+  `0.020` below `0.556205`. Either claim missed is a **plain refusal**; no bar is re-cut after the run,
+  and a miss is never reported as a near-miss.
+- Declared control, not a bar: the plain truth-target refit on the same ladder, so the quantised reading
+  - refit losing its clients against refit losing its targets - is separated at every budget instead of
+  only at `180` boards. Full-population imitation is likewise reported as a diagnostic beside the
+  constant-population figure the bar uses.
+- Refused by construction: no frame ordering is claimed (EXP-136); the deterministic projection stays a
+  comparison and a teacher, never a shipped rule (its prior is false on `71` of `120` boards); the
+  `0.862637` ceiling is not a route, and no credit is given to a form that cannot be deployed without
+  the exact constraint.
+- Cheapest instrument: one hook on the existing head module, `1,260` fit reads at the deepest rung, then
+  `14` read passes per held-out board (two published, six student, six control).
+- Cost: about `2,940` read passes; declared `2048` MiB, `2400` s, `3000` work items under
+  `runs/exp140-fit-ladder-r1-job.json`.
+- Disk: one report under `3` MiB.
