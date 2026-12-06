@@ -9106,7 +9106,11 @@ report `docs/exp139-surface-distillation.json`.
   projection depends on a whole column's logits and the published head sees one cell.
 - **The control moves the finding.** A truth-target refit reaches `0.716810` on its fit population and
   `0.295807` on the held-out clients - `0.159831` below the checkpoint's own head - so at this budget
-  the loss is cross-client transfer, not the targets. That is the error-transfer rule measured for a
+  the loss is cross-client transfer, not the targets.
+  *(Superseded 2026-12-06 by EXP-140, not overwritten: on a `180`/`540`/`1,260`-board ladder the
+  structural-target refit reads `0.403824`/`0.470887`/`0.468747` while this control stays flat
+  at `0.295807`/`0.295636`/`0.295636`, so the gain needs the targets and the boards together and
+  the deficit this bullet attributes to transfer was the `180`-board budget.)* That is the error-transfer rule measured for a
   head refit, and it is why the next card is the fit budget, not another target shape.
 - **The one bar that passed isolates the loss**: structural targets are `+0.108018` ahead of the plain
   refit, so the teacher carries something truth does not - and both remain below the shipped head.
@@ -9115,6 +9119,36 @@ report `docs/exp139-surface-distillation.json`.
 - **Next now:** the refit's **fit budget** - whether `5x` the boards lifts the imitation of the teacher
   (a representation bound) or only the transfer gap (a budget one), which decides whether post-hoc
   read-out learning is closed at this checkpoint.
+- **Gate.** The complete suite re-issued at the committed head that carries the instrument, the card,
+  the report, the guard test and this checkpoint; the receipt is cited in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+**Checkpoint 2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, transfer moves with data and saturates, and both pre-registered claims are refused.**
+
+EXP-140 changed one thing against EXP-139 - the fit-board count, `180` -> `540` -> `1,260` - against a
+ladder and two separately reported claims committed with the instrument. Receipt
+`runs/exp140-fit-ladder-r1-job.json` (`passed`, exit `0`, `892.954` s, clean at `d0cfb50`); report
+`docs/exp140-fit-ladder.json`. All five gates held at `1e-12` (`0.455638`, `0.522488`, `0.504390`,
+`0.556205`, median `0.455229`).
+
+- **Imitation does not scale: `0.685569` -> `0.684346` -> `0.685966` on a constant population.** Not
+  monotone (`-0.001223` first step), `+0.000397` in total against a `0.020` floor, no client rising.
+  Claim 1 is refused, and the cap of about `0.685` is the per-cell linear head's form.
+- **Transfer does scale, and the claim that it would not is refused.** Held-out pooled F1
+  `0.403824` -> `0.470887` -> `0.468747`: the larger refits clear the shipped baseline `0.455638` and
+  beat the projection's median on `fourtris` (`0.532999` against `0.448916`) and `blueprint`
+  (`0.584074` against `0.565256`), while staying `0.035643` pooled below the projection, `0.053679`
+  below its board median and `0.065472` below it on `fourwide`.
+- **No gain is claimed from it either**: over the shipped head the refit is `+0.015249` and `+0.013109`,
+  both under the `0.020` floor, and the projection's `+0.048752` stays unbanked.
+- **The quantised reading**: held-out pooled over imitation goes `0.589` -> `0.688` -> `0.683`, so extra
+  boards buy transfer efficiency of a fixed, low imitation ceiling, and saturate by `540` boards.
+- **The control corrects EXP-139.** The truth-target refit is flat (`0.295807` -> `0.295636` ->
+  `0.295636`), so the gain needs the structural targets *and* the boards; the one-budget reading "the
+  refit loses its clients, not its targets" is corrected in place rather than left standing.
+- **Not changed.** Nothing in `src/`, no flag, no threshold, no inference-time surface rule at any rung,
+  no frame ordering, `166` captures still **no** for occupancy, `0.862637` untouched.
+- **Next now:** the read-out's **input scope** - whether giving the same learned head its column's
+  features raises the `0.685` imitation cap, which is the representation question asked directly.
 - **Gate.** The complete suite re-issued at the committed head that carries the instrument, the card,
   the report, the guard test and this checkpoint; the receipt is cited in
   [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

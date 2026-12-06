@@ -92,7 +92,16 @@ against the projection's decisions, with the surface family at fit time only - r
 against the teacher's `0.504390` and the shipped head's `0.455638`, with a median board gain of
 `-0.097569`, `24` of `120` boards improved, every client negative and the exact frame `-0.059130`: five
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
-out, so the refit loses its clients and not its targets. No real `95%` number is claimed and the `166`
+out, so the refit loses its clients and not its targets.
+
+**2026-12-06 (EXP-140):** imitation is capped by the read-out's form while transfer moves with data, and
+both pre-registered claims are refused. Across `180`/`540`/`1,260` fit boards imitation stays at
+`0.685569`/`0.684346`/`0.685966` (`+0.000397`, not monotone) and held-out pooled F1 moves
+`0.403824`/`0.470887`/`0.468747`: the larger refits clear the shipped baseline `0.455638` but stay
+`0.035643` below the projection, and their advantage over the shipped head (`+0.015249`, `+0.013109`)
+is under the `0.020` floor, so no gain is claimed and the surface projection remains unbanked. The
+truth-target control is flat at `0.295636`, so the transfer gain needs the structural targets and the
+boards together. No real `95%` number is claimed and the `166` captures remain **no** for occupancy. No real `95%` number is claimed and the `166`
 captures remain **no** for occupancy. No real `95%`
 number is claimed and the `166` captures remain **no** for occupancy.
 

@@ -464,3 +464,13 @@ The control says why: the plain truth-target refit reaches `0.716810` on its `18
 `0.295807` on the held-out clients, so the loss is cross-client transfer, not the surface targets - and
 the projection stays a teacher rather than a route ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md),
 EXP-139; report `docs/exp139-surface-distillation.json`).
+
+**2026-12-06, the ladder: imitation capped, transfer moving, both claims refused.** EXP-140 ran
+EXP-139's refit over `180`/`540`/`1,260` fit boards and changed nothing else. Imitation of the teacher
+stayed at `0.685569`/`0.684346`/`0.685966` (`+0.000397`, not monotone) while held-out pooled F1 moved
+`0.403824`/`0.470887`/`0.468747`, so a per-cell linear head cannot carry a whole-column constraint at
+any budget and extra boards buy only transfer efficiency, saturating by `540`. Both claims are refused -
+including the one predicting transfer would not move, since the larger refits clear the shipped
+`0.455638` - and neither yields a claimable gain: `+0.015249`/`+0.013109` over the shipped head, still
+`0.035643` below the projection ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-140; report
+`docs/exp140-fit-ladder.json`).

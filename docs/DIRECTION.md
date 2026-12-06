@@ -148,6 +148,20 @@ refit). The structural targets are `+0.108018` ahead of that control and still f
 read: the `+0.048752` is not downstream-recoverable by the read-out form the checkpoint ships, the
 projection stays a teacher, and `0.862637` remains a better read rather than better spending.
 
+**2026-12-06, EXP-140: imitation is capped by the read-out's form, and transfer moves with data.** On a
+`180`/`540`/`1,260`-board ladder the same refit reads imitation `0.685569`/`0.684346`/`0.685966` on a
+constant population (`+0.000397`, not monotone) while held-out pooled F1 moves
+`0.403824`/`0.470887`/`0.468747` - so scaling the fit does not teach a per-cell linear head a
+whole-column constraint, and it does buy transfer of the little it learned, saturating by `540`. Both
+pre-registered claims are refused: claim 1 because imitation does not rise, claim 2 because the larger
+refits clear the shipped baseline `0.455638` and beat the projection's median on two of three clients
+(`fourtris` `0.532999` against `0.448916`, `blueprint` `0.584074` against `0.565256`) instead of staying
+below it. Nothing is claimable from either: the refit is `+0.015249`/`+0.013109` over the shipped head,
+under the `0.020` floor, `0.035643` pooled below the projection, and the truth-target control is flat at
+`0.295636` on every rung, so the transfer gain belongs to the structural targets and the boards
+together, which corrects the one-budget reading in the paragraph above. The projection stays a teacher,
+and `0.862637` remains a better read.
+
 Near-perfection **is** possible for image-supported state on readable captures, because condition
 2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does
 not determine. The goal is therefore restated, without weakening it: *95% exact on the readable

@@ -68,6 +68,21 @@ it is handed - logit AUROC `0.598` on fourwide at the exact frame against `0.936
 geometrically exact frame is the best frame for this read on two clients and the worst on the third:
 no frame ordering is claimed, and no pooled frame mean is read as a frame's value.
 
+**Imitation is capped by the read-out's form, transfer moves with data, and both claims are refused
+(EXP-140).** The ladder `180` -> `540` -> `1,260` fit boards left imitation where it was
+(`0.685569` -> `0.684346` -> `0.685966` on a constant population: `+0.000397` in total, not even
+monotone) while held-out pooled F1 moved `0.403824` -> `0.470887` -> `0.468747`. So claim 1 is refused -
+a per-cell linear head cannot carry a whole-column constraint however much data it sees - and claim 2 is
+refused too, in the direction the card did not predict: the larger refits clear the shipped baseline
+`0.455638` and beat the projection's median on two of three clients, while staying `0.035643` pooled
+below the projection, `0.053679` below its board median and `0.065472` below it on `fourwide`. Neither
+is a claimable gain: over the shipped head the refit is `+0.015249` and `+0.013109`, both under the
+`0.020` floor, and the projection's `+0.048752` stays unbanked. The control is flat across the whole
+ladder (`0.295807` -> `0.295636` -> `0.295636`), which corrects EXP-139's one-budget reading: the
+transfer gain needs the structural targets and the boards together. The quantised statement is that
+held-out pooled over imitation goes `0.589` -> `0.688` -> `0.683`: extra boards buy transfer efficiency
+of a fixed, capped imitation, and saturate by `540`.
+
 **The surface projection's gain is refused to a learned read-out (EXP-139).** The card refitted the
 checkpoint's own `Linear(64, 1)` occupancy head on the three training clients, against the projection's
 decisions, so the surface family entered at fit time only and inference stayed a plain `logit > 0`. All
@@ -132,37 +147,36 @@ is unimplemented at this checkpoint.
 
 ## The latest three checkpoints
 
-1. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
+1. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
+   data.** EXP-140's ladder of `180`/`540`/`1,260` fit boards left imitation at `0.685569`/`0.684346`/
+   `0.685966` (`+0.000397`, not monotone) while held-out pooled F1 rose `0.403824` -> `0.470887` ->
+   `0.468747`, clearing the shipped baseline and losing two of three client medians to the projection
+   by less than the teacher's gap. Both pre-registered claims are refused; the refit's `+0.015249` over
+   the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
+2. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
    refitted the checkpoint's own `Linear(64, 1)` head on the three training clients against the
    projection's decisions, with the surface family at fit time only: `0.403824` pooled against the
    teacher's `0.504390` (`-0.100565`), median board `-0.097569`, every client negative, exact frame
-   `-0.059130`, so `refused` on five of five with all four gates at `1e-12`. The control shows the loss
-   is cross-client transfer (`0.716810` on its fit population, `0.295807` held out), not the targets.
-2. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
+   `-0.059130`, so `refused` on five of five with all four gates at `1e-12`.
+3. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
    carries the gain.** EXP-138's third-state rule gains `+0.020101` pooled but `+0.010173` at the
    board median, `+0.006872` at the exact frame, and trails the same constraint applied everywhere by
-   `0.028650`, so `refused` on three of five bars. The refused cells do carry `+9.5` points of hit
-   rate, but the monotone column fit gains `+0.048752` with no refusal at all.
-3. **2026-12-05 (thirty-six) - the structure signal is refused as a refusal head, and the margin's
-   "anti-ranking" is an orientation.** EXP-137 applied a bar committed with the instrument: pooled
-   spread AUROC `0.5412` (passes `0.520`), median board `0.4760` (fails), advantage over the margin
-   `-0.2755` (fails), so `refused`. The signal's heading flips between frames, and the recorded
-   `0.142212` is the margin's `0.8578` inverted - the ranking exists, the policy does not.
+   `0.028650`, so `refused` on three of five bars; the monotone column fit gains `+0.048752` with no
+   refusal at all.
 
 ## Next
 
-**Next now:** the refit's **fit budget** - whether five times the boards lifts the learned read-out's
-imitation of its teacher (a representation bound) or only its transfer to the held-out clients (a budget
-one). EXP-139 refused the read-out on all five bars and handed the question back with an unusually
-clean split: the structural-target student imitates the projection at `0.687196` on the `180` boards it
-was fitted on - below the `0.716810` the plain refit reaches against truth - and then lands at
-`0.403824` on the held-out clients while the plain refit lands at `0.295807`, `0.159831` below the
-checkpoint's own head. So the two failures are separable: imitation is limited by what a per-cell linear
-head can represent of a column-wide constraint, and transfer is limited by `180` boards against the
-checkpoint's own corpus. The next card scales the fit population and nothing else, and its kill says
-which of the two the ceiling actually is. The teacher is not a route: `0.504390` cannot ship (the prior
-is false on `71` of `120` boards), and `0.862637` is untouched - a gain there still has to be earned by
-a different read, and no frame ordering is claimed (EXP-136).
+**Next now:** the read-out's **input scope** - whether the same learned head, given its column's
+features as well as its own cell's, raises the imitation cap EXP-140 measured at about `0.685`. That cap
+is a number now rather than an inference: seven times the boards moved imitation by `+0.000397` while
+held-out transfer rose `+0.067063` and saturated by `540` boards, so more data is not the lever and the
+form is the only untested one. A card here decides whether the surface family is reachable by *any*
+shippable read-out at this checkpoint: if column context lifts imitation materially the distillation
+route reopens and the projection stops being a teacher nobody can bank; if it does not, the constraint
+lives only in an exact rule that cannot deploy, and `0.862637` is reachable only by a different read.
+Nothing in it may add a surface rule, a threshold or a per-board adjustment at inference, the
+projection stays a comparison and a teacher (its prior still false on `71` of `120` boards), and
+`0.862637` is not a shortcut.
 - **Measured, and what it prices.** The ceiling is `0.358247` away from the best downstream number
   this record has: the projection reads `0.504390` at the shipped frame against `0.862637`, and it
   also sits below EXP-135's corrected-frame label-chosen bound `0.555290` (a different arm and frame,
@@ -177,9 +191,10 @@ a different read, and no frame ordering is claimed (EXP-136).
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r21-job.json` (this page's own run; the receipt records the
+**Gate receipt:** `runs/suite-checkpoint-r22-job.json` (this page's own run; the receipt records the
 head it ran at and `git_dirty: false`, and no `src/` or `scripts/` change is committed after it).
-Earlier receipts are history: `runs/suite-checkpoint-r20-job.json` passed at `23c5cc4` before the
+Earlier receipts are history: `runs/suite-checkpoint-r21-job.json` passed at `6e8113f` before the
+fit-ladder pass and is superseded; `runs/suite-checkpoint-r20-job.json` passed at `23c5cc4` before the
 distillation pass and is superseded; `runs/suite-checkpoint-r19-job.json` passed at `1025e41` before the
 refusal-rule pass and is superseded; `runs/suite-checkpoint-r18-job.json` was stopped at `304.968` s by the
 runner's own memory-pressure guard (exit `125`, `os_commit_pressure`, host commit `26.8` of `38.7`

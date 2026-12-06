@@ -11103,6 +11103,10 @@ the comparison below a statement about the read-out rather than about the harnes
   corpus truth - while the plain refit imitates truth at `0.716810`. The projection is a function of a
   whole column's logits; a per-cell linear head is a function of one cell. A read-out that cannot fit
   its teacher on the data it was fitted on cannot be said to have failed by generalizing.
+- **Amended by EXP-140, not overwritten.** This one-budget reading of the control is superseded by the
+  ladder: at `540` and `1,260` boards the structural-target refit reads `0.470887` and `0.468747` while
+  the truth-target control stays flat at `0.295807` -> `0.295636` -> `0.295636`, so the transfer gain
+  needs the structural targets *and* the boards, and what this budget measured was the boards' absence.
 - **The control is the sharper fact: the refit does not transfer across clients.** The plain
   truth-target refit reaches `0.716810` on the training clients and reads `0.295807` on the held-out
   ones - `0.159831` *below* the checkpoint's own head - so at this budget the refit's loss is dominated
@@ -11181,3 +11185,64 @@ card, so the run applies them mechanically and no bar can move after a result is
 - Cost: about `2,940` read passes; declared `2048` MiB, `2400` s, `3000` work items under
   `runs/exp140-fit-ladder-r1-job.json`.
 - Disk: one report under `3` MiB.
+### EXP-140 - result
+
+Status: **read; both claims are refused, and the pattern is neither of the two the card was written to
+discriminate.** Receipt `runs/exp140-fit-ladder-r1-job.json` (`passed`, exit `0`, `892.954` s, clean at
+`d0cfb50`); report `docs/exp140-fit-ladder.json`. The ladder, both claims' bars and the gate constants
+were committed with this card before the run, and none moved.
+
+**All five gates held exactly**: `0.455638` and `0.522488` on the untouched shipped path, EXP-138's
+`0.504390` and `0.556205` on its projection, and the projection's board median `0.455229`, all at
+`1e-12` (`1e-6` for the median). The arms differ only in the read-out and the number of fit boards.
+
+| fit boards (per client / total) | imitation (constant population) | control imitation | held-out pooled | control pooled | board median | truth-frame pooled |
+|---|---|---|---|---|---|---|
+| `60` / `180` | `0.685569` | `0.716433` | `0.403824` | `0.295807` | `0.304741` | `0.497075` |
+| `180` / `540` | `0.684346` | `0.711798` | `0.470887` | `0.295636` | `0.401550` | `0.519988` |
+| `420` / `1,260` | `0.685966` | `0.709655` | `0.468747` | `0.295636` | `0.401550` | `0.520154` |
+
+Comparison points from the same run: the projection reads `0.504390` pooled, median `0.455229`, exact
+frame `0.556205`; the shipped head `0.455638`, median `0.398020`, exact frame `0.522488`.
+
+**Claim 1 - "scaling the fit population lifts imitation of the projection" - is refused.** On the
+constant `180`-board population the curve is `0.685569` -> `0.684346` -> `0.685966`: the first step is
+`-0.001223` (not monotone), the total rise over a 7x ladder is `+0.000397` against a `0.020` floor, and
+no client rises on its own (`+0.002102`, `+0.000774`, `-0.001685`). The full-population diagnostic
+agrees (`0.687196` -> `0.688096` -> `0.692106`, `+0.004910`). A per-cell linear head's imitation of a
+whole-column constraint is capped at about `0.685` by its **form**, not by its data: seven times the
+boards move it by four ten-thousandths.
+
+**Claim 2 - "scaling the fit population does not rescue cross-client transfer" - is refused too**, and
+this is the outcome the card did not predict. Two of its five components fail: the held-out pooled F1
+*clears the shipped baseline* at both larger rungs (`0.470887` and `0.468747` against `0.455638`), and
+the top rung *beats the projection's median on two of three clients* (`fourtris` `0.532999` against
+`0.448916`, `blueprint` `0.584074` against `0.565256`). Three components hold: every rung is at least
+`0.020` below the projection pooled, the board median is `0.401550` against `0.455229` (`-0.053679`),
+and the exact frame is `0.520154` against `0.556205` (`-0.036051`). So scaling *did* move transfer -
+`+0.067063` pooled from the low rung - it simply did not carry it to the teacher: `0.035643` short
+pooled, `0.053679` short at the board median, and `0.065472` short on `fourwide`.
+
+- **Neither claim is softened, and neither result is a gain.** The refit's advantage over the shipped
+  head is `+0.015249` at `540` boards and `+0.013109` at `1,260` - both below this programme's `0.020`
+  floor, so "the refit beats the shipped read" is not a claimable statement either. The projection's
+  `+0.048752` remains unbanked: the best refit is still `0.035643` pooled below the teacher it was
+  fitted to imitate and `0.358247` below the `0.862637` ceiling.
+- **What the ladder actually separates.** Imitation is flat while transfer rises, so the two are not
+  the same quantity: the fraction of its achievable imitation that survives the client change goes
+  `0.589` -> `0.688` -> `0.683` (`held-out pooled / imitation`). Extra boards do not teach the head the
+  constraint - the representation bound is real and is stated affirmatively - they stabilise how much of
+  the little it learned transfers, and that saturates by `540` boards.
+- **The control corrects EXP-139's reading.** The truth-target refit is flat at every budget
+  (`0.295807` -> `0.295636` -> `0.295636`), so more data does nothing for it at all: the transfer gain
+  belongs to the *structural targets plus data*, not to the refit as such. EXP-139 read the failure at
+  one budget as "the refit loses its clients, not its targets"; at `540` and `1,260` boards the targets
+  are exactly what let the boards turn into transfer, and that reading is corrected in place.
+- **Ceiling named, not saturated.** The fit corpus supports `1,000` boards per training client
+  (`3,000` in total) before the held-out seed block; this ladder tops at `420` per client, `42%` of
+  that, because the declared `2,400` s wall prices it. The saturation at `540` boards makes the
+  remaining `58%` unpromising for *this* form, and that is a statement about the form, not a refusal to
+  measure further.
+- **Not changed.** No `src/` change, no flag, no threshold, no per-board adjustment, no surface rule at
+  inference at any rung; the projection stays a comparison and a teacher, its prior still false on `71`
+  of `120` boards; no frame ordering is claimed, and the `166` captures remain **no** for occupancy.
