@@ -12351,3 +12351,90 @@ EXP-144's and EXP-145's arms at `1e-6`, EXP-146's hard rule and EXP-147's soft r
   the standing read at `0.540030`-class shipped. **Next:** the contrast-normalised statistic (source AUROC
   against cluster pseudo-labels), pre-registered with its sign and its expected training-mix value, judged
   against the same `0.955133` bound and `0.020` trade.
+## EXP-149 - does a per-client choice on a threshold-free contrast statistic hold both ends?
+
+Status: **pre-registered before its gated run**, 2026-12-06, after four admission probes recorded below.
+Instrument `scripts/exp149_contrast_choice.py`; the shipping frame, the hypothesis pair, the statistic and its
+threshold, the expected values per client and frame, the arms, the three claims, the aggregation rule, every
+bar and the interpretation rule are written into it and committed with this card.
+
+- Question: EXP-148's whole-direction cosine refuted itself (`18` positive cosines), and its report offered the
+  source map's AUROC against the clusters' implied classes as the statistic that would separate the cases.
+  This card runs that choice with a statistic that actually separates, and asks whether the label-free
+  per-client commitment holds the specialised clients **and** reorients `fourwide`.
+- **Admitted limit, stated first (the honest answer the card was asked for).** EXP-148's `0.194816`-class
+  figure for `fourwide` is the source map's AUROC against the *held-out truth*, not against anything a selector
+  can compute. Its deployable form - the same AUROC against the clusters' implied classes - was measured in
+  probes `r2` and `r3` at `0.6380`-class for `fourwide` against `0.9321`/`0.9277` for the other two, i.e. **it
+  does not separate**, because the implied classes are only `0.694`-accurate (probe `r4`'s `implied_vs_truth`)
+  and the nearest-centroid split conflates the discriminant's ranking with its threshold. So the number
+  EXP-148 left open was an oracle diagnostic, not a selector statistic; the separation it promised does not
+  exist in that form, and this card says so rather than inheriting it.
+- **The statistic used instead (fixed here, before the gated run).** The threshold-free version of the same
+  contrast: the Pearson correlation between the source map's logits and the cluster discriminant's scores, on
+  the client's own unlabelled cells. Both scores are linear maps in the same standardised space, the
+  correlation uses no label, ignores where either map puts its threshold, and is deterministic given the
+  unlabelled features. Probe `r4` measured it at the granted placement: `fourwide` `0.166067`,
+  `fourtris` `0.761781`, `blueprint` `0.764353`; at the shipped frame `0.606522`, `0.700657`, `0.710205`.
+  **Every threshold in `(0.166067, 0.606522)` yields exactly the commitments below**, so the cut is not
+  identified by the data beyond that interval; the card fixes `0.5`, stated in advance.
+- **Shipping frame: the shipped frame** - the checkpoint's own placement, `lattice=None` - because it is the
+  only frame a deployment has and the cost question is a deployment question. The granted placement is where
+  `fourwide`'s mass and the `0.955133`/`0.964071` bound live, and is scored as the diagnostic.
+- **Hypothesis pair, predictions fixed before the gated run:**
+  **H1, the choice holds both ends.** The two rules disagree about a client exactly when the source map is the
+  wrong one for that client, and on one client's own unlabelled cells that disagreement shows as a low
+  score correlation. *Prediction:* the choice arm keeps `fourtris`/`blueprint` at EXP-147's level at the
+  shipped frame, reorients `fourwide` to the `0.081072` floor with AUROC above `0.520` at the granted
+  placement, and stays inside the `0.020` trade; the commitments are the same in all three seeds.
+  **H2, it does not.** Either the specialised clients fall back toward the hard rule's `0.474099`/`0.532755`,
+  or `fourwide` stays at EXP-147's `0.002099`-class inversion, or the arm spends more than `0.020` against the
+  truth refit, or the commitment flips between seeds.
+- Population: fit on the three training clients, `180` boards each at the EXP-143 offsets
+  (`600000 + 20000*s + client_index*1000 + index`, `s` in `{0, 1, 2}`); the selection sees the `120` held-out
+  boards' unlabelled features of the three held-out real-match clients
+  (`700000 + client_index*1000 + index`), identical in every seed.
+- Arms - checkpoint's own `Linear(64, 1)` occupancy head, cell view only from the same frozen forward pass on
+  a board's own pixels, standardised fit un-standardised on install (V-365), plain `logit > 0`, no threshold
+  beyond the selector's, no per-board adjustment, no column offset, `540` fit boards: **(A) `soft`** (EXP-147),
+  **(B) `adapted`** (EXP-146), **(C) `choice`** (the selector), **(D)** the unadapted `0.0` baseline (the
+  `mixed` arm's recorded `fourwide` figure, carried as a gate), **(E) `truth`**, beside `focused`,
+  `focused_single` and `structural` as gate arms.
+- Aggregation: a claim is met only if **all three seeds** clear **every** component it names; the worst seed
+  decides, and no statistic is averaged across seeds, frames or clients.
+- Admission: the untouched path must reproduce the shipped `0.455638`/`0.522488` and the projection
+  `0.504390`/`0.556205` at `1e-12` on the same `120` boards; `truth`/`structural` must reproduce EXP-143's,
+  `mixed` EXP-144's (including `fourwide` at `0.0` and `fourtris`/`blueprint` at `0.896741`/`0.873993`-class),
+  `focused`/`focused_single` EXP-145's, the hard arm EXP-146's (`0.495264`/`0.495297`/`0.495363`,
+  `0.493983`/`0.494081`/`0.493983`, `0.519566`, AUROC `0.850461`/`0.850061`/`0.851143`) and the soft arm
+  EXP-147's (`0.526658`/`0.523095`/`0.531066`, `fourtris` `0.638287`/`0.625103`/`0.653164`, `blueprint`
+  `0.656930`/`0.650580`/`0.647412`, `fourwide` `0.002099`/`0.001105`/`0.001088` and median `0.0`) at `1e-6`;
+  EXP-148's `18` positive cosines must also reproduce (`cosine_choice_reproduces_exp148`); and
+  `probe_separates` must hold - `fourwide` below the threshold at the granted placement, the other two at or
+  above it. A miss is a **void run**, not a finding.
+- Kill: three claims, each a committed prior figure plus the `0.020` floor.
+  **(1) Holds the specialised clients at EXP-147's level.** Met only if, in all three seeds, the choice arm's
+  shipped pooled is `>= 0.520030`/`0.514399`/`0.512207` **and** its shipped `fourtris` median is
+  `>= 0.618287`/`0.605103`/`0.633164` **and** its `blueprint` median `>= 0.636930`/`0.630580`/`0.627412`.
+  **(2) Reorients `fourwide`.** Met only if, in all three seeds, the choice arm's `fourwide`
+  granted-placement pooled is `>= 0.081072` **and** its board median there `>= 0.081072` **and** its logit
+  AUROC there `>= 0.520`.
+  **(3) Deployment cost.** Met only if, in all three seeds, the choice arm clears the shipped-head bars (pooled
+  `0.475638`, board `0.418020`, clients `0.460476`/`0.369613`/`0.523012` plus the floor) and its shipped
+  pooled loss against `truth` is `<= 0.020`.
+  **Interpretation rule, fixed now:** (1), (2) and (3) met -> the label-free choice **holds both ends**;
+  (2) only -> it **reorients but flattens**; (1) only -> it **holds but stays inverted**; none -> the
+  **choice fails both**.
+- Reporting: per seed and pooled, the board median, every client's median and both frames for all eight arms;
+  the AUROC and separation per client and frame for the head, mixed, hard, soft and chosen maps; **each
+  client's score agreement, the AUROC-vs-implied statistic, the cosine and the committed arm, per frame and per
+  seed**; the diagnostic triple (`discriminant_vs_truth`, `source_vs_truth`, `implied_vs_truth`); and the paired
+  seed-to-seed spread, set against EXP-146's `0.000099`/`0.000034` and EXP-147's `0.007971`/`0.012325`.
+- Refused by construction: no threshold beyond the fixed `0.5`, no per-board term, no target-client or held-out
+  label in the choice, no oracle choice, nothing from the projection or the exact constraint; the own-row bound
+  is cited as a bound and never as a read-out; `0.862637` is not a route; `0.504390` stays unbanked.
+- Cheapest instrument: the EXP-148 hook, unchanged, plus one correlation per client per frame: `3,960` read
+  passes, no extra corpus and no oracle fit.
+- Cost: about `3,960` read passes; declared `2048` MiB, `3200` s, `4600` work items under
+  `runs/exp149-contrast-choice-r1-job.json`; admission probes `runs/exp149-probe-r1..r4-job.json`.
+- Disk: one report under `2` MiB.
