@@ -10578,3 +10578,43 @@ at the bottom of the shipped margin therefore costs F1 on the shipped frame (`0.
 `0.368115` at `90%`) and buys `+0.002221` on the corrected one (`0.488673` -> `0.490894`). The
 read's confidence cannot supervise refusal; a refusal head needs its own signal. Report
 `docs/exp134-lattice-input.json`.
+
+## EXP-135 - the occupancy head at the frame, graded against its `0.862637` ceiling
+
+Status: **pre-registered before the run**, 2026-12-05. Its instrument is
+`scripts/exp135_head_at_frame.py`; it reads through `runtime.read_cells` /
+`ImageParser.parse_image(..., lattice=)`, the entry EXP-134 admitted.
+
+- Question: at the frame EXP-134 admitted, what does the checkpoint's own occupancy read-out actually
+  read on held-out clients, how far is it from the head's recorded ceiling `0.862637`, and does the
+  corrected frame help, tie or hurt the head that is already in the artifact?
+- Mechanism: none is added. The head is the frozen `Linear(dim, 1)` occupancy read-out, scored from
+  the same per-cell logits the document thresholds, at three frames: its own prediction, EXP-131B's
+  four-number correction of that prediction, and the renderer's frame. The only new computation is a
+  measurement: the exact label-chosen bound over every distinct crossing the pooled logits support,
+  which is how EXP-040 defined the head's ceiling.
+- Information: pixels and the frame. The label-chosen numbers read the cell truth to place a
+  *bound*, never to place a decision the read ships, and the shipped crossing stays `0.0`.
+- Generalization: EXP-131B's correction was fitted on `115` captures and decided on `51` it never saw;
+  here it is applied unfitted to three corpus clients that are not the fit population, and only the
+  held-out clients are read.
+- Population: the three held-out real-match clients (`realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint`), `40` boards each, `120` boards total, on EXP-132's seeds so the `own` arm is
+  a direct re-measurement of that report.
+- Admission: EXP-132's and EXP-134's reports exist; the `own` arm must reproduce EXP-132's per-board
+  `stage` F1 to `1e-9` on all `120` boards, or the instrument changed and the card is refused before
+  its arms are read.
+- Kill: two verdicts, both numeric.
+  - **frame.** `help` if the corrected frame's pooled held-out F1 at `0.0` beats the own frame's by at
+    least `0.020`; `hurt` if it is at least `0.020` below it; otherwise `tie`. A `hurt` verdict retires
+    the frame arm as an accuracy route and the card says so.
+  - **head.** The head meets its ceiling only if the corrected frame's pooled label-chosen bound
+    reaches `0.862637`; the ceiling was measured on fifteen boards of a different population at the
+    stage lattice, so the report states that difference and this population's own bound beside it. A
+    bound below `0.862637` is the recorded finding with its figures, and it refuses any further frame
+    arm as a route to that ceiling.
+- Cheapest instrument: `scripts/exp135_head_at_frame.py`, three read passes per board over `120`
+  boards, the per-cell logits taken from those passes.
+- Cost: `360` forward passes at the EXP-129 rate (about `120` s); declared `2048` MiB, `1800` s and
+  `360` work items under `runs/exp135-head-at-frame-r1-job.json`.
+- Disk: one report under `1` MiB.
