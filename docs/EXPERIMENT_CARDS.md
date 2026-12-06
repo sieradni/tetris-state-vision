@@ -11390,3 +11390,58 @@ what the head can see.
   offset - the same deployable information, a richer column function - lifts imitation beyond `0.014` and
   whether any such lift survives the client change is untested; so is the joint refit that lets the cell
   weights move with the offset, which this card declared out of scope for stability.
+## EXP-142 - is the truth-target refit a shipping candidate, or was `0.540030` a ladder artefact?
+
+Status: **pre-registered before its gated run**, 2026-12-06. Instrument `scripts/exp142_truth_refit.py`;
+the arm, both claims, every bar and the gate constants are written into it and committed with this card,
+so the run applies them mechanically and nothing can move after a result is seen.
+
+- Question: the corrected record's best deployable read is a *control* - a cell-only refit of the
+  checkpoint's own `Linear(64, 1)` occupancy head against corpus truth, `0.540030` pooled on the `120`
+  held-out boards, `+0.084392` over the shipped `0.455638` and `+0.035640` over EXP-138's projection
+  `0.504390`. It has never faced a bar written before its measurement. Does it hold up as a shipping
+  candidate?
+- Mechanism: none is added. One thing changes against EXP-141's corrected run - the truth-target arm
+  becomes **claim-bearing** instead of a bystander control. Same frozen checkpoint, same cell view
+  (`x(r, c)`, the published head's `64`-dim input at that cell, from one forward pass on that board's own
+  pixels at its own frame), same `540` fit boards (`180` per training client, EXP-140's saturation rung),
+  same penalised Newton fit on the standardised design, same un-standardising install (V-365), same plain
+  `logit > 0`. No column offset is run: EXP-141 refused it and that stays the record.
+- Information: the targets are the corpus truth of the three training clients, which is generator
+  supervision and not a human label; nothing is derived from the projection, the exact constraint or any
+  per-board adjustment. The structural refit (targets = the projection's decisions) runs in the same pass
+  so target-loss and head-imitation stay separated.
+- Generalization: fitted on the three training clients, decided on the three held-out clients at seeds
+  `700000+client_index*1000+index`; nothing is applied outside its fit population.
+- Population: fit boards at `600000+client_index*1000+index`, `index < 180`; the decision population is
+  the same `120` boards every prior card used, at the own frame and the exact frame.
+- Admission: the untouched shipped path must reproduce `0.455638` pooled at the shipped frame, `0.522488`
+  at the exact frame, and EXP-138's projection `0.504390`/`0.556205`, all at `1e-12`; the truth refit must
+  reproduce the corrected `0.540030` and the structural refit the corrected `0.486124`, each at `1e-6`. A
+  miss is a **void run**, not a finding. The fit's own standardisation and the install are the ones
+  `tests/test_install_scaling.py` and `tests/test_feature_capture.py` pin.
+- Kill: two claims, judged separately and never averaged, each with three components (`0.020` is this
+  programme's claim floor, and both baselines are prior record).
+  **Claim 1 - the refit beats the shipped head - is met** only if held-out pooled F1 is `>= 0.475638`
+  (`0.455638 + 0.020`), its board median is `>= 0.418020` (`0.398020 + 0.020`), and every client's median
+  clears its shipped median by `0.020` (`0.460476`/`0.369613`/`0.523012` for `fourtris`/`fourwide`/
+  `blueprint`).
+  **Claim 2 - the refit beats the deterministic projection - is met** only if held-out pooled F1 is
+  `>= 0.524390` (`0.504390 + 0.020`), its board median is `>= 0.475229` (`0.455229 + 0.020`), and every
+  client's median clears the projection's by `0.020` (`0.468916`/`0.424819`/`0.585256`).
+  Either claim missed is a **plain refusal** with its numbers reported; no bar is re-cut, no component is
+  dropped, and the two margins are never pooled into one average.
+- Frames: both are reported, with per-client and per-board medians, and the sign and rough magnitude of
+  the own-versus-exact difference is stated. The exact frame is **not** a bar here, because both claims as
+  written are about held-out pooled F1 at the shipped frame - a frame regression is a limitation on the
+  result, not a quiet extra kill.
+- Refused by construction: no frame ordering (EXP-136); the projection stays a comparison and a teacher,
+  never a shipped rule and never a win; `0.862637` is not a route; no threshold, no surface rule, no
+  per-board adjustment at inference; nothing undeployable is credited - if a form only wins with a non-
+  deployable input, that is the finding and a refusal.
+- Cheapest instrument: one hook on the published head module, `540` fit reads and `240` decision reads,
+  no install into the module on the decision path (the fitted map is evaluated on the captured features,
+  which `test_feature_capture` proves is the same forward pass).
+- Cost: about `780` read passes; declared `2048` MiB, `2400` s, `900` work items under
+  `runs/exp142-truth-refit-r1-job.json`.
+- Disk: one report under `2` MiB.
