@@ -11922,3 +11922,82 @@ path reproduced `0.455638`/`0.522488` and the projection `0.504390`/`0.556205` a
   the exact frame all stand where EXP-144 left them.
 - **Next:** the orientation, not the signal. The zero comes from a boundary pointing the wrong way for one
   client at one placement, and the labels that would flip it are exactly the ones a deployment lacks.
+## EXP-146 - can the inverted orientation be recovered without `fourwide`'s labels?
+
+Status: **pre-registered before its run**, 2026-12-06. Instrument `scripts/exp146_unlabelled_adaptation.py`;
+the shipping frame, the hypothesis pair, the rule, the arms, the three claims, the aggregation rule, every bar
+and the interpretation rule are written into it and committed with this card.
+
+- Question: EXP-145 measured `fourwide`'s granted-placement zero as a fit limit with an inverted direction -
+  the cross-client map's logit is anti-ranked there (AUROC `0.186050`/`0.175564`/`0.173580` against
+  `0.9956`-class for the other two), the same `64` features separate it at `1.124` SD, and a map fitted on
+  the client's **own labels** reaches `0.955133` pooled / `0.964071` board median. Can a rule that never sees
+  one target label recover that orientation?
+- **Shipping frame: the shipped frame** - the checkpoint's own placement, `lattice=None`. The granted
+  placement is a diagnostic no deployment can compute (EXP-135 leaves every registered arm at `0` exact
+  boards), so the adapted arm's shipped-frame numbers are what would ship and its granted-placement numbers
+  say whether the features suffice.
+- **Hypothesis pair, predictions fixed before the run:**
+  **H1, recoverable without labels.** The orientation is a property of the unlabelled feature geometry, so a
+  rule that clusters a client's own unlabelled cells and orients the clusters from the source's labelled class
+  means recovers it. *Prediction:* the adapted map's `fourwide` exact-frame logit AUROC clears `0.520`
+  (chance plus the `0.020` AUC floor) and its `fourwide` exact-frame pooled F1 and board median clear
+  `0.081072` (that client's recorded exact-frame median `0.061072` plus the floor) in all three seeds.
+  **H2, not recoverable without labels.** The orientation needs the client's labels: the unlabelled geometry
+  is compatible with either class assignment, and the source means do not resolve it. *Prediction:* the
+  adapted map's `fourwide` exact-frame AUROC stays under `0.520`, or its F1 stays under the bar, in at least
+  one seed - and then the `0.955133` own-label bound is the ceiling and labels are the only route.
+- **The rule (fixed; a real deployable one).** Two-cluster self-labelling oriented by the source class means.
+  For one client and one placement: standardise that client's unlabelled cell features with the fit corpus's
+  statistics; run deterministic two-means initialised at the source class means (`mu_0`, `mu_1` of the
+  labelled `540`-board rows, both placements for the mixed design) for 25 Lloyd steps; read the centroid
+  nearer `mu_1` as occupied; ship the linear discriminant `w = c_1 - c_0`,
+  `b = -w . (c_0 + c_1)/2`, so inference is one linear map and plain `logit > 0`. The adaptation is
+  transductive over the client's own unlabelled batch - that is the rule, stated as such - and it uses **no**
+  target label, no held-out label, nothing from the projection, nothing from the exact constraint, and no
+  per-board term.
+- Arms - checkpoint's own `Linear(64, 1)` occupancy head, cell view only from the same frozen forward pass on
+  a board's own pixels, standardised fit un-standardised on install (V-365), plain `logit > 0`, no threshold,
+  no per-board adjustment, no column offset, `540` fit boards:
+  **`truth`** (EXP-143), **`mixed`** (EXP-144, the inverted map), **`focused`** and **`focused_single`**
+  (EXP-145), **`structural`** (the imitation control), all reproduced at the gate; and **`adapted`**, the
+  rule above, one map per client per placement.
+- Population: fit on the three training clients, `180` boards each at the EXP-143 offsets
+  (`600000 + 20000*s + client_index*1000 + index`, `s` in `{0, 1, 2}`); the adaptation sees the `120`
+  held-out boards' **unlabelled features** of the three held-out real-match clients
+  (`700000 + client_index*1000 + index`), identical in every seed, and is scored on those same boards. The
+  seed varies the fit-data draw only.
+- Aggregation: a claim is met only if **all three seeds** clear **every** component it names; the worst seed
+  decides, and no statistic is averaged across seeds or frames.
+- Admission: the untouched path must reproduce the shipped `0.455638`/`0.522488` and the projection
+  `0.504390`/`0.556205` at `1e-12` on the same `120` boards; `truth` and `structural` must reproduce EXP-143's
+  per-seed figures at `1e-6`; `mixed` must reproduce EXP-144's (including `fourwide` at `0.0` and
+  `fourtris`/`blueprint` at `0.896741`/`0.873993`-class); and `focused`/`focused_single` must reproduce
+  EXP-145's at `1e-6`. A miss is a **void run**, not a finding.
+- Kill: three claims, each a committed prior figure plus the `0.020` floor, none from this run.
+  **(1) Recovery, labels-free.** Met only if, in all three seeds, the adapted map's `fourwide` exact-frame
+  pooled F1 is `>= 0.081072` **and** its `fourwide` exact-frame board median is `>= 0.081072`, against the
+  unadapted `0.0` and the own-label bound `0.955133`.
+  **(2) Orientation.** Met only if, in all three seeds, the adapted map's `fourwide` exact-frame logit AUROC
+  is `>= 0.520`, against the unadapted `0.186050`/`0.175564`/`0.173580` - the direction is fixed, not merely
+  the F1 moved.
+  **(3) Deployment cost.** Met only if, in all three seeds, the adapted map at the shipped frame clears the
+  three shipped-head bars (pooled `0.475638`, board median `0.418020`, every client's median plus the floor:
+  `0.460476`/`0.369613`/`0.523012`) **and** its shipped-frame pooled loss against `truth` is `<= 0.020`.
+  One component short in one seed refuses that claim; a recovery that spends more than the trade on the
+  shipped frame is a refusal and is itself the finding.
+  **Interpretation rule, fixed now:** claims (1) and (2) met -> the inverted orientation is **measured
+  recoverable without labels**; (2) met but (1) not -> the orientation moves and the F1 does not; neither ->
+  **measured not recoverable** by this rule, and `0.955133` remains a labels-only ceiling.
+- Reporting: per seed and pooled, the board median, every client's median and both frames for all six arms;
+  the AUROC and class-conditional separation per client and frame for the head, the mixed map and the adapted
+  map; and the paired seed-to-seed spread of every arm's pooled figures.
+- Refused by construction: no frame ordering (EXP-136); the projection stays a comparison and a teacher; no
+  threshold, no per-board adjustment, no target-client label, no held-out label; the own-label bound is cited
+  as a bound and never as a read-out; `0.862637` is not a route; `0.504390` stays unbanked.
+- Cheapest instrument: one hook on the published head module. `3 x 540` boards read at both placements
+  (`3,240` reads), `3 x 120` decision boards at both frames (`720`), and `6` deterministic two-means runs per
+  seed; no extra corpus and no oracle fit.
+- Cost: about `3,960` read passes; declared `2048` MiB, `3200` s, `4600` work items under
+  `runs/exp146-unlabelled-adaptation-r1-job.json`.
+- Disk: one report under `2` MiB.
