@@ -7616,3 +7616,24 @@ retained `-r2` copy, and the two reports agree on all `3,916` common numeric fie
 untouched, the same head rewrites, and an explicit re-issue replaces.
 **Named green run:** the EXP-135 closing suite receipt cited in
 [CONTINUATION_STATE.md](CONTINUATION_STATE.md), which runs this test.
+## V-363 - The pressure probe read a pid file the grandchild had created but not yet written
+
+**What happened:** `tests/test_pressure_guard.py::tree_case` starts a child that spawns a grandchild,
+waits for the grandchild's pid file, and records the pid. The wait tested `grand_file.exists()` only.
+On the `runs/suite-checkpoint-r17` suite the file existed and was still empty, so the probe died with
+`ValueError: invalid literal for int() with base 10: ''` and the test failed on `1 != 125` - the same
+source had passed in `-r16`, which is the signature of a race rather than a change.
+**Why it mattered:** the test is the instrument that proves the runner stops a child *and* its
+grandchild under memory pressure. A flake there either hides a real kill failure or, as here, spends a
+whole suite run and invites the wrong repair (weakening the assertion). It is the third
+runner-instrument defect in this class after V-004/V-011, and the standing tripwire in
+`test_resources.py` is untouched by it.
+**Root cause:** a probe synchronised on file existence alone, while the pid is written in a second
+step; between create and write the file is a valid path with empty content.
+**Fix:** the wait requires a non-empty file (`exists() and read_text().strip()`), so the probe reads a
+pid only after it has been written. The assertion is unchanged: the child must still exit `125` under
+synthetic pressure with both pids verified dead.
+**Where it is stated:** this entry; the `-r17` receipt is retained as the record of the repair.
+**Guard:** the probe's own wait, exercised by `test_pressure_stops_child_and_grandchild` and
+`test_counter_query_failure_kills_owned_tree`.
+**Named green run:** `runs/suite-checkpoint-r18-job.json`.
