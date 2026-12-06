@@ -139,6 +139,29 @@ def summarise(entries, arm):
             "ceiling_gap": float(entries[0][arm]["pooled_f1_at_zero"])-CEILING}
 
 
+def write_report(path, report, overwrite=False):
+    """Write this run's report, refusing to replace another head's without saying so (V-362).
+
+    A re-issue is the normal move when a source moves, and it writes the same path; that silently
+    destroyed the first run's report once. The previous report is evidence, so a report recording a
+    different head is only replaced on an explicit `--overwrite-existing`, and the caller is told to
+    keep a copy of what is being replaced.
+    """
+    if path.is_file() and not overwrite:
+        try:
+            previous = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            previous = {}
+        recorded = (previous.get("git") or {}).get("head")
+        if recorded and recorded != report["git"]["head"]:
+            raise SystemExit(
+                f"refusing to overwrite a report written at {recorded} with one from "
+                f"{report['git']['head']}: copy the previous report somewhere it is retained, then "
+                f"pass --overwrite-existing (V-362)")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=1)+"\n", encoding="utf-8", newline="\n")
+
+
 def git_state():
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
     status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True)
@@ -160,6 +183,8 @@ def main(argv=None):
     parser.add_argument("--boards", type=int, default=BOARDS)
     parser.add_argument("--report", type=Path, default=ROOT / "docs/exp135-head-at-frame.json")
     parser.add_argument("--threads", type=int, default=1)
+    parser.add_argument("--overwrite-existing", action="store_true",
+                        help="replace a report this script wrote at another head (V-362)")
     arguments = parser.parse_args(argv)
 
     model = ImageParser.from_checkpoint(arguments.checkpoint)
@@ -219,6 +244,19 @@ def main(argv=None):
             record[arm]["label_chosen"] = study
 
     seconds = time.perf_counter()-started
+    for client in REAL_MATCH_CLIENTS_V4:
+        if not client.held_out:
+            continue
+        rows = [board for board in boards if board["client"] == client.name]
+        clients[client.name] = {
+            "boards": len(rows),
+            "per_arm": {arm: {"board_f1_mean": float(np.mean([row[arm]["board_f1"] for row in rows])),
+                              "board_f1_median": float(np.median([row[arm]["board_f1"] for row in rows])),
+                              "zero_boards": sum(1 for row in rows if row[arm]["board_f1"] == 0.0),
+                              "board_bound_median": float(np.median([row[arm]["board_bound"] for row in rows])),
+                              "frame_error_median": float(np.median([row[arm]["frame_error"] for row in rows
+                                                                     if row[arm]["frame_error"] is not None]))}
+                       for arm in ARMS}}
     arms = {arm: summarise(boards, arm) for arm in ARMS}
     for arm in ARMS:
         arms[arm]["delta_vs_own"] = arms[arm]["pooled_f1_at_zero"]-arms["own"]["pooled_f1_at_zero"]
@@ -246,7 +284,8 @@ def main(argv=None):
               "question": ("what does the frozen occupancy head read at the corrected framing, and how "
                            "far is it from its recorded ceiling?"),
               "git": git_state(), "checkpoint": str(arguments.checkpoint.relative_to(ROOT)),
-              "correction": CORRECTION, "arms": arms, "clients": list(clients),
+              "correction": CORRECTION, "arms": arms,
+              "clients": clients,
               "ceiling": {"value": CEILING,
                           "measured_on": "fifteen held-out boards at the stage lattice (EXP-040)",
                           "comparability": ("a different population and disclosure than this card's "
@@ -272,8 +311,7 @@ def main(argv=None):
                         "checkpoint, nothing trained and nothing fitted. The label-chosen numbers are "
                         "bounds on the head, never a product decision rule; the shipped read keeps its "
                         "0.0 crossing and its refusals.")}
-    arguments.report.parent.mkdir(parents=True, exist_ok=True)
-    arguments.report.write_text(json.dumps(report, indent=1)+"\n", encoding="utf-8", newline="\n")
+    write_report(arguments.report, report, arguments.overwrite_existing)
     print(json.dumps({"admission": report["admission"], "frame_verdict": report["frame_verdict"],
                       "head_verdict": report["head_verdict"],
                       "arms": {arm: {"pooled": arms[arm]["pooled_f1_at_zero"],

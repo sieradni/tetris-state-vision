@@ -2,7 +2,7 @@
  "experiment": "EXP-135",
  "question": "what does the frozen occupancy head read at the corrected framing, and how far is it from its recorded ceiling?",
  "git": {
-  "head": "919fd7b0e729f67c9bf53a2570062de5292da692",
+  "head": "f9ed5ad17f23f92b0358d1afe343547835205eac",
   "dirty": false
  },
  "checkpoint": "src\\tetris_vision\\example-checkpoint",
@@ -129,7 +129,7 @@
   "held_out_only": true,
   "reproduced_exp132_baseline": true
  },
- "seconds": 99.553,
+ "seconds": 92.567,
  "boards_detail": [
   {
    "client": "realmatch_fourtris",
