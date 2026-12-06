@@ -2,7 +2,7 @@
  "experiment": "EXP-135",
  "question": "what does the frozen occupancy head read at the corrected framing, and how far is it from its recorded ceiling?",
  "git": {
-  "head": "f9ed5ad17f23f92b0358d1afe343547835205eac",
+  "head": "c9620daf9e2038ecd5ddd6276bdc74b31fd44c69",
   "dirty": false
  },
  "checkpoint": "src\\tetris_vision\\example-checkpoint",
@@ -99,7 +99,86 @@
    "board_f1_delta_vs_own": 0.04979450691972526
   }
  },
- "clients": [],
+ "clients": {
+  "realmatch_fourtris": {
+   "boards": 40,
+   "per_arm": {
+    "own": {
+     "board_f1_mean": 0.39640893390971593,
+     "board_f1_median": 0.44047619047619047,
+     "zero_boards": 6,
+     "board_bound_median": 0.5954290296712109,
+     "frame_error_median": 3.9042513771400986
+    },
+    "corrected": {
+     "board_f1_mean": 0.5259485590342344,
+     "board_f1_median": 0.6007936507936509,
+     "zero_boards": 4,
+     "board_bound_median": 0.6717948717948717,
+     "frame_error_median": 2.009661991413016
+    },
+    "truth": {
+     "board_f1_mean": 0.6156970423432584,
+     "board_f1_median": 0.6764753610645319,
+     "zero_boards": 3,
+     "board_bound_median": 0.7478813559322034,
+     "frame_error_median": 4.3387308276308835e-07
+    }
+   }
+  },
+  "realmatch_fourwide": {
+   "boards": 40,
+   "per_arm": {
+    "own": {
+     "board_f1_mean": 0.318110897564841,
+     "board_f1_median": 0.3496131042106321,
+     "zero_boards": 2,
+     "board_bound_median": 0.4545223577235773,
+     "frame_error_median": 6.719269395076954
+    },
+    "corrected": {
+     "board_f1_mean": 0.3748479986950705,
+     "board_f1_median": 0.39444444444444443,
+     "zero_boards": 2,
+     "board_bound_median": 0.5241935483870968,
+     "frame_error_median": 5.45302069197195
+    },
+    "truth": {
+     "board_f1_mean": 0.06692273355988858,
+     "board_f1_median": 0.061072261072261075,
+     "zero_boards": 6,
+     "board_bound_median": 0.37924549175793787,
+     "frame_error_median": 9.008558000082465e-07
+    }
+   }
+  },
+  "realmatch_blueprint": {
+   "boards": 40,
+   "per_arm": {
+    "own": {
+     "board_f1_mean": 0.4514853938717408,
+     "board_f1_median": 0.5030120481927711,
+     "zero_boards": 5,
+     "board_bound_median": 0.5744466800804829,
+     "frame_error_median": 4.001830559353728
+    },
+    "corrected": {
+     "board_f1_mean": 0.5652213741469193,
+     "board_f1_median": 0.6153846153846154,
+     "zero_boards": 2,
+     "board_bound_median": 0.6889830508474577,
+     "frame_error_median": 2.1150008048884237
+    },
+    "truth": {
+     "board_f1_mean": 0.6327689702023267,
+     "board_f1_median": 0.6709129511677282,
+     "zero_boards": 2,
+     "board_bound_median": 0.7549999999999999,
+     "frame_error_median": 4.727154015183316e-07
+    }
+   }
+  }
+ },
  "ceiling": {
   "value": 0.862637,
   "measured_on": "fifteen held-out boards at the stage lattice (EXP-040)",
@@ -129,7 +208,7 @@
   "held_out_only": true,
   "reproduced_exp132_baseline": true
  },
- "seconds": 92.567,
+ "seconds": 92.486,
  "boards_detail": [
   {
    "client": "realmatch_fourtris",

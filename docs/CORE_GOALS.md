@@ -49,6 +49,16 @@ not met by a more accurate frame alone. The abstention half is refused (the marg
 read's own error is `0.142212`), so "unknown is not empty" still has no instrument. The `166`
 captures remain **no** for occupancy and no real `95%` number is claimed.
 
+**2026-12-05 (EXP-135):** the occupancy head is now measured at the frame EXP-134 admitted, and it
+does not reach its ceiling. On the `120` held-out boards it reads `0.455638` pooled at its own frame,
+`0.542272` at the transferred correction and `0.522488` at the exact frame, reproducing EXP-132's
+per-board figure at `0.0`; its label-chosen bound at the corrected frame is `0.555290`, `0.307347`
+below `0.862637`, and no crossing of any arm reaches the `5%` per-cell error that ceiling's
+definition assumes. The correction helps (`+0.086634`, the card's `help` verdict), the exact frame
+improves the median board while collapsing one client, and the head's own per-cell error barely
+moves (`21.7042%` -> `21.2500%`), so accuracy at this point is a property of the read and not of the
+frame. No real `95%` number is claimed and the `166` captures remain **no** for occupancy.
+
 The current State 1.1 and one-board prototype have narrower capacity than the
 end goal. Do not quietly reduce the goal to the prototype's existing coverage.
 The supplied research brief is design evidence; it is not an instruction to

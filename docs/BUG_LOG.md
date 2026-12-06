@@ -7595,3 +7595,24 @@ EXP-131B declares the corrected pre-flight and a wider scale grid, since EXP-131
 **Guard:** `tests/test_exp131_preflight.py` pins the unit: a `30`-px basis with the same correction
 must still read a magnitude under `5` cells, and a `2.0` ratio must refuse.
 **Named green run:** `runs/exp131b-group-fit-r1-job.json`.
+
+## V-362 - A re-issue overwrote its predecessor's report
+
+**What happened:** `scripts/exp135_head_at_frame.py --report docs/exp135-head-at-frame.json` wrote its
+report to the same path on every run, so when EXP-135 was re-issued at the cell-level entry
+(`-r2`) the report from the pre-refactor run (`-r1`) was replaced before it was committed. `-r1`'s
+receipt and log survived; its report did not, and the identity check between the two runs had to be
+made against the run's own printed summary rather than the two reports side by side.
+**Why it mattered:** a re-issue is the normal move when a source moves, and the card's admission
+clause is that the re-issued figures match the pre-rename run in every group and arm. A report that
+silently replaces its predecessor makes that comparison unavailable exactly when it is required, and
+it is how an identity claim ends up resting on a summary rather than on the record.
+**Fix:** `write_report` refuses to replace a report whose recorded `git.head` differs from the run's
+own, and names the reason; `--overwrite-existing` is the explicit re-issue. The harness records
+`git.head` in every report for this purpose. EXP-135 was then re-run (`-r3`) with the guard and the
+retained `-r2` copy, and the two reports agree on all `3,916` common numeric fields at `0.0`.
+**Where it is stated:** this entry; [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) EXP-135 result.
+**Guard:** `tests/test_exp135_report_guard.py` - a report from another head is refused and left
+untouched, the same head rewrites, and an explicit re-issue replaces.
+**Named green run:** the EXP-135 closing suite receipt cited in
+[CONTINUATION_STATE.md](CONTINUATION_STATE.md), which runs this test.

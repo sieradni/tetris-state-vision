@@ -10618,3 +10618,68 @@ Status: **pre-registered before the run**, 2026-12-05. Its instrument is
 - Cost: `360` forward passes at the EXP-129 rate (about `120` s); declared `2048` MiB, `1800` s and
   `360` work items under `runs/exp135-head-at-frame-r1-job.json`.
 - Disk: one report under `1` MiB.
+
+### EXP-135 - result
+
+Status: **read**, and the head is measured where its frame was admitted. The closing receipt is
+`runs/exp135-head-at-frame-r3-job.json` (`passed`, exit `0`, `94.59` s, clean at `c9620da`); the
+report is `docs/exp135-head-at-frame.json`. Three runs, each one the record of a repair:
+
+- `-r1` (`passed`, `101.872` s, clean at `919fd7b`) read through `runtime.read_cells` and built a
+  document per arm. Its report was written to the same path as the re-issue and was replaced by it
+  before it could be kept - [BUG_LOG.md](BUG_LOG.md) V-362. Its figures survive in
+  `runs/exp135-head-at-frame-r1.log` and in its receipt, which is how the comparison below is made.
+- `-r2` (`passed`, `94.685` s, clean at `f9ed5ad`) is the same measurement after the cell-level entry
+  `runtime.occupancy_at_frame` took the harness's read (`read_cells` still returns the document and
+  nothing in it moved), and it matches `-r1` on **every arm and headline figure at `0.0`** - pooled
+  `0.455637997701` / `0.542272482499` / `0.522487668053`, board means `0.388668408449` /
+  `0.488672643959` / `0.438462915368`, label-chosen bounds `0.506692625943` / `0.555290373906` /
+  `0.546640141468`, median frame error `4.109511400471` / `2.259704777745` / `0.000000472715`, and
+  the same verdicts.
+- `-r3` (`passed`, `94.59` s, clean at `c9620da`) is the closing run: it carries the report guard and
+  the per-client block, and it matches `-r2` on all `3,916` common numeric fields at `0.0`.
+
+**Admission.** The `own` arm reproduces EXP-132's per-board `stage` F1 on all `120` boards with a
+maximum absolute difference of `0.0`, so the instrument did not change between the cards.
+
+**Measured**, `120` held-out boards (three clients, `40` each), one frozen checkpoint, the shipped
+`0.0` crossing:
+
+| arm | pooled F1 | per-cell error | board mean | board median | zero-F1 boards | exact | median frame error | label-chosen bound | at error |
+|---|---|---|---|---|---|---|---|---|---|
+| own frame | `0.455638` | `21.7042%` | `0.388668` | `0.398020` | `13` | `0` | `4.110` | `0.506693` | `25.3375%` |
+| EXP-131B correction | `0.542272` | `21.2500%` | `0.488673` | `0.532033` | `8` | `0` | `2.260` | `0.555290` | `23.2917%` |
+| exact frame | `0.522488` | `20.5708%` | `0.438463` | `0.577352` | `11` | `0` | `0.000000` | `0.546640` | `17.0917%` |
+
+**The frame verdict is `help`.** At the crossing the read ships, the transferred correction is
+`+0.086634` pooled F1 over the own frame, well past the `0.020` floor, and `+0.100004` in board mean.
+It is `help` because the frame moves accuracy in the direction EXP-134 predicted; it is not a claim
+that the frame is the objective.
+
+**The head verdict is short, by a measured amount.** Against `0.862637` the corrected frame's
+label-chosen bound of `0.555290` is `-0.307347`, and the shipped crossing is `-0.320365`
+(`0.542272`). This population's own bound is the honest comparator - the ceiling was measured on
+fifteen boards of a different population at the stage lattice - and on this population no crossing of
+any arm reaches `5%` per-cell error at all (`bound_at_error_floor` is `null` on all three), so
+EXP-040's constrained definition of the bound has no member here. The best per-cell error any
+label-chosen crossing of this head achieves on held-out clients is `17.0917%` (exact frame), against
+the `0.05` the ceiling's definition assumes.
+
+**What the numbers say about the head.** The frame moves F1 by `+0.086634` while per-cell error moves
+only `21.7042%` -> `21.2500%` (`-0.4542` points): the read errs on about one cell in five at every
+frame, and the correction changes *which* boards it fails catastrophically (zero-F1 boards `13` ->
+`8`) far more than how often it errs. The exact frame has the best median board F1 of the three arms
+(`0.577352` against `0.532033` and `0.398020`) and not the best mean, because `realmatch_fourwide`
+collapses under it (`0.066923` against its own `0.318111` and the corrected `0.374848`) while
+`realmatch_fourtris` (`0.615697`) and `realmatch_blueprint` (`0.632769`) improve: the mechanism
+EXP-134 recorded is visible in the distribution, not only in the mean.
+
+**Kill applied.** The frame reads `help`, so the frame arm stands as an accuracy route as far as this
+crossing goes. The head reads below its ceiling, so this card refuses any further frame arm as a
+route to `0.862637`: a `0.307347` gap produced by a `0.4542`-point move in per-cell error is not
+closed by better framing. The next object is the `fourwide` mechanism, not another frame.
+
+**Not claimed.** No UI surface was exercised. The label-chosen numbers place a bound and never a
+decision the read ships; the shipped crossing stays `0.0` and its refusals are unchanged. EXP-131B's
+correction is applied here unfitted to three clients that are not its fit population, and the
+ceiling is compared across populations rather than substituted for this one.

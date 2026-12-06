@@ -8934,3 +8934,40 @@ identical to r1 apart from elapsed). Checkpoint twelve stands as history; no car
   `fourwide` anomaly is a mechanism question before any claim that a frame repair is monotone.
 - **Gate.** The complete suite re-issued at the committed head that carries the read-side change, the
   card, the report and this checkpoint; the receipt is cited below.
+
+---
+
+**Checkpoint 2026-12-05 (thirty-four) - the occupancy head is measured at its frame, and it is `0.307347` short of its ceiling.**
+
+EXP-135 read the frozen head at the frame EXP-134 admitted, through
+`runtime.occupancy_at_frame` (the cell-level entry; `read_cells` still returns the document), on the
+`120` held-out boards of the three held-out real-match clients. The closing receipt is
+`runs/exp135-head-at-frame-r3-job.json` (`passed`, exit `0`, `94.59` s, clean at `c9620da`, report
+`docs/exp135-head-at-frame.json`); `-r1` is the pre-refactor read (`101.872` s, `919fd7b`) whose
+report the re-issue replaced - V-362 - and `-r2` the re-issue at the new entry (`94.685` s,
+`f9ed5ad`), identical to `-r1` on every arm and headline figure at `0.0`; `-r3` is identical to
+`-r2` on all `3,916` common numeric fields.
+
+- **What it buys.** The `own` arm reproduces EXP-132's per-board `stage` F1 on all `120` boards at
+  `0.0`. Held-out clients: own `0.388668`, EXP-131B's correction `0.488673` (`+0.100004`), exact
+  frame `0.438463`; pooled at the shipped `0.0` crossing `0.455638` / `0.542272` / `0.522488`. The
+  frame verdict is **`help`**, `+0.086634` pooled, against the `0.020` floor.
+- **The head does not meet its ceiling.** Its label-chosen bound at the corrected frame is `0.555290`
+  against `0.862637` (`-0.307347`), and the shipped crossing is `0.542272` (`-0.320365`). No
+  crossing of any arm reaches `5%` per-cell error (`bound_at_error_floor` is `null` on all three), so
+  EXP-040's constrained definition has no member on this population; the best error at a
+  label-chosen crossing is `17.0917%`. The card therefore refuses any further frame arm as a route
+  to `0.862637`.
+- **The frame moves failure, not frequency.** Per-cell error is `21.7042%` / `21.2500%` / `20.5708%`
+  across the three arms while F1 moves `+0.086634`, and zero-F1 boards fall `13` -> `8` (`11` at the
+  exact frame). The exact frame holds the best median board F1 (`0.577352`) and not the best mean,
+  because `realmatch_fourwide` collapses to `0.066923` against its own `0.318111` and the corrected
+  `0.374848` while `fourtris` (`0.615697`) and `blueprint` (`0.632769`) improve.
+- **Not changed.** No capture, real image or person's answer enters a fit; nothing is trained; the
+  shipped crossing, refusals and gates are unchanged; the `166` captures remain **no** for
+  occupancy; the label-chosen figures are bounds, never a shipped rule.
+- **Next.** The `fourwide` mechanism: the exact frame is the best frame by median and the worst by
+  mean on one client, and no frame or head claim is monotone until that is explained.
+- **Gate.** The complete suite re-issued at the committed head that carries the entry, the card, the
+  report and this checkpoint; the receipt is cited in
+  [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

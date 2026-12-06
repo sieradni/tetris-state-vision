@@ -79,6 +79,20 @@ abstention half is refused: the shipped margin anti-ranks the read's own errors 
 `0.142212`), so condition 3's "unknown is not empty" needs a refusal head with its own signal,
 never a threshold on this one.
 
+**2026-12-05, EXP-135: the head is measured at that frame, and it is `0.307347` short of its ceiling.**
+The frozen head reads `0.455638` pooled on the `120` held-out boards at its own frame, `0.542272` at
+EXP-131B's correction (`+0.086634`, the card's `help` verdict) and `0.522488` at the exact frame,
+reproducing EXP-132's per-board `stage` F1 at `0.0`. Against its recorded ceiling `0.862637` its
+label-chosen bound at the corrected frame is `0.555290` (`-0.307347`), and no crossing of any arm
+reaches the `5%` per-cell error that ceiling's definition assumes (`bound_at_error_floor` is `null`
+on all three arms; best `17.0917%` at the exact frame). The frame moves failure rather than
+frequency: per-cell error moves `21.7042%` -> `21.2500%` while zero-F1 boards fall `13` -> `8`. So
+condition 1 is not reached by framing (EXP-134), condition 2 is not reached by this head
+(`-0.307347`), and condition 3 is unchanged (the margin is still inverted at `0.142212`). The exact
+frame's best median board F1 (`0.577352`) beside a mean dragged by `realmatch_fourwide` (`0.066923`
+against its own `0.318111`) is the mechanism the next object has to explain, and it is why no frame
+or head claim here is monotone.
+
 Near-perfection **is** possible for image-supported state on readable captures, because condition
 2 already has an existence proof at `0.9992` AUC. It is **impossible** for state the image does
 not determine. The goal is therefore restated, without weakening it: *95% exact on the readable

@@ -407,3 +407,15 @@ the correction keeps it at `0.374777` - and the read's own margin cannot supervi
 `|logit|` for its error `0.142212`, inverted), which refuses the abstention half of the same card
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-134; report
 `docs/exp134-lattice-input.json`).
+
+**2026-12-05, the head at that frame, against its ceiling.** The frozen occupancy head reads
+`0.455638` pooled F1 on the `120` held-out boards at its own frame, `0.542272` at EXP-131B's
+correction (`+0.086634`, a `help` verdict at the `0.020` floor) and `0.522488` at the exact frame,
+reproducing EXP-132's per-board figure at `0.0`. Against its recorded ceiling `0.862637` its
+label-chosen bound at the corrected frame is `0.555290`, `0.307347` short, and no crossing of any
+arm reaches the `5%` per-cell error that ceiling assumes. The head's per-cell error moves only
+`21.7042%` -> `21.2500%` while zero-F1 boards fall `13` -> `8`, so framing changes which boards fail
+rather than how often; the exact frame's best median board F1 (`0.577352`) beside a mean dragged by
+`realmatch_fourwide` (`0.066923` against `0.318111`) is the open mechanism
+([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-135; report
+`docs/exp135-head-at-frame.json`).
