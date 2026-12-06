@@ -11491,3 +11491,65 @@ structural), so the arms are the corrected instrument and nothing was re-fitted 
   card's claim is met while the *programme-level* adoption of the truth refit is not yet banked.
 - **Next:** the three-seed paired block that would bank it, with the cross-frame reversal and the
   `fourwide` shortfall named as the two things it must answer.
+## EXP-143 - does the truth refit's gain survive three paired fit draws, at both frames?
+
+Status: **pre-registered before its gated run**, 2026-12-06. Instrument `scripts/exp143_seed_block.py`; the
+seed definition, the aggregation rule, both frames, all three claims and every bar are written into it and
+committed with this card, so the run applies them mechanically and nothing can move after a result is seen.
+
+- Question: EXP-142 measured one deterministic block in which the truth-target refit cleared the shipped
+  head on pooled F1 (`0.540030` against `0.455638`), the board median and every client's median, but its
+  gain reversed at the exact frame (`0.470291` against the shipped `0.522488`) and `fourwide` missed the
+  projection's median bar by `0.003571` (`0.401248` against `0.424819`). Does the shipped-frame gain
+  survive a three-seed paired block, and is the `fourwide` miss a stable fact rather than a one-block
+  accident?
+- Mechanism: none is added. One thing changes against EXP-142 - the block varies **three paired fit draws**
+  and reports both frames. The instrument is otherwise byte-identical: the published `Linear(64, 1)`
+  occupancy head, cell view only (`x(r, c)` from the same frozen forward pass on a board's own pixels),
+  standardised fit with the V-365 un-standardising install, plain `logit > 0`, no threshold, no per-board
+  adjustment, no column offset, `540` fit boards. The truth refit and the structural refit are both carried,
+  so target-loss and head-imitation stay separated.
+- **Seed definition (what varies, and what does not):** the seed varies the **fit-data draw only** -
+  training boards at seeds `600000 + 20000*s + client_index*1000 + index` for `s` in `{0, 1, 2}`,
+  `index < 180`, i.e. three disjoint `540`-board draws from the training clients. `s = 0` is EXP-142's own
+  block. The fitter is deterministic (penalised Newton from zero on a standardised design, no random
+  initialisation, fixed iteration cap and tolerance), so the seed does not vary an initialisation or an
+  ordering. **The `120` held-out boards are identical in every seed** (`700000 + client_index*1000 +
+  index`), which is what makes this a paired block.
+- Information: targets are the corpus truth of the three training clients; nothing is derived from the
+  projection, the exact constraint or any per-board adjustment, and inference is one linear map on one
+  board's own pixels.
+- Generalization: fitted on the three training clients, decided on the three held-out clients; nothing is
+  applied outside its fit population.
+- **Aggregation rule:** a claim is met only if **all three seeds** clear **every** component (pooled F1, the
+  board median and each client's median) at **every** frame the claim names. The worst seed decides. No
+  mean is taken across seeds or across frames, and one component short anywhere is a refusal of that claim.
+- Admission (per seed): the untouched shipped path must reproduce `0.455638` pooled at the shipped frame
+  and `0.522488` at the exact frame, and EXP-138's projection `0.504390`/`0.556205`, all at `1e-12` on the
+  same `120` boards; seed `0` must additionally reproduce EXP-142's truth refit `0.540030` and structural
+  refit `0.486124` at `1e-6`. A miss is a **void run**, not a finding - and because the held-out boards do
+  not depend on the seed, no legitimate seed can fail the base or projection gate; a failure there is a
+  card defect to repair before running, never a bar to relax.
+- Kill: three claims, judged separately, each `0.020` above a committed prior figure, all thresholds from
+  the record and none from this run.
+  **(a) Shipped frame, against the shipped head** - met only if every seed is `>= 0.475638` pooled, `>=
+  0.418020` at the board median and `>=` each shipped client median plus `0.020` (`0.460476`/`0.369613`/
+  `0.523012`). **This claim is what EXP-142's claim 1 rests on: one seed missing one component refuses (a)
+  and overturns it.**
+  **(b) Exact frame, against the shipped head** - met only if every seed is `>= 0.542488` pooled
+  (`0.522488 + 0.020`), `>= 0.597352` at the board median (the committed exact-frame median `0.577352` plus
+  `0.020`) and `>=` each shipped exact-frame client median plus `0.020` (`0.696475`/`0.081072`/`0.690913`).
+  **(c) Both frames, against the deterministic projection** - met only if every seed clears the projection
+  at the shipped frame (`>= 0.524390` pooled, `>= 0.475229` board median, every client `>=`
+  `0.468916`/`0.424819`/`0.585256`) **and** at the exact frame (`>= 0.576205` pooled, `>= 0.625153` board
+  median, every client `>=` `0.703709`/`0.158119`/`0.691282`). This is where `fourwide` failed.
+- Reporting: per seed and pooled, the board median, every client's median, both frames, and the paired
+  seed-to-seed spread of the pooled figures, so a reader can see whether the effect or the spread is wider.
+  No frame is chosen after the fact and no bar is averaged with another.
+- Refused by construction: no frame ordering (EXP-136); the projection stays a comparison and a teacher,
+  never a shipped rule and never a win; `0.862637` is not a route; nothing undeployable is credited.
+- Cheapest instrument: one hook on the published head module; `3 x 540` fit reads and `3 x 240` decision
+  reads, with the `120` held-out images rendered once and read per seed.
+- Cost: about `2,340` read passes; declared `2048` MiB, `2400` s, `2,700` work items under
+  `runs/exp143-seed-block-r1-job.json`.
+- Disk: one report under `2` MiB.
