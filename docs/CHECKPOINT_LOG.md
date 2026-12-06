@@ -9039,6 +9039,10 @@ all `360` per-board values.
 - **Ranking is not policy.** At the shipped frame, dropping the `10%` least-certain cells moves pooled
   F1 `0.4556` -> `0.4556` (spread) and `0.4556` -> `0.4470` (margin); at the exact frame the margin
   gains (`0.5225` -> `0.5605`). No measured rule turns either ranking into a better board answer.
+  *(Amended 2026-12-06 by EXP-138, not overwritten: a rule that carries the refused cell and decides
+  it from the column surface clears the pooled floor by `0.000101` and is refused on the board
+  median, the truth-frame gain and the attribution bar - so a rule exists, and it is not the
+  refusal's.)*
 - **Not changed.** Nothing trained, no threshold or gate moves, the `166` captures remain **no** for
   occupancy, and the structure statistic stays an instrument outside the inference path.
 - **Next now:** the refusal *rule* - what a refused cell does to a board's answer (the board-level
