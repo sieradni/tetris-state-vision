@@ -11017,3 +11017,48 @@ reproduces EXP-137's `0.447011` at `1e-6` - so the arms differ only in what a re
 - **The ceiling is untouched.** `0.504390` is `0.358247` below `0.862637` and below EXP-135's
   corrected-frame label-chosen bound `0.555290` (a different arm and frame, stated as such), so no
   downstream spending on this read reaches the ceiling: the route there still has to be a better read.
+## EXP-139 - can a learned read-out bank the surface projection's gain, or is it the teacher's alone?
+
+Status: **pre-registered before its gated run**, 2026-12-06. Instrument
+`scripts/exp139_surface_distillation.py`; the bars and the gate constants are written into its `BAR`
+and committed with this card, so the run applies them mechanically and no bar can move after a result
+is seen.
+
+- Question: EXP-138's deterministic projection onto the boards' surface family reads `0.504390` pooled
+  F1 (`+0.048752` over the shipped `0.455638`) and cannot ship, because the prior is false on `71` of
+  `120` boards. Is that number information a *learned* read-out can extract, or is it only obtainable
+  by applying the exact constraint?
+- Mechanism: the checkpoint's per-cell features are frozen and its published occupancy head is one
+  `Linear(64, 1)`. This card refits exactly that module - a frozen-read refit, no `src/` change, no
+  new flag - against the projection's own decisions, so the surface family enters **at fit time only**.
+  Inference is the refit's `logit > 0`: no surface rule, no per-board adjustment, no threshold.
+- Information: the structural information is the teacher's decisions on the fit boards; the student
+  never sees a constraint at inference and never sees a held-out board at fit time.
+- Generalization: fitted on the three training clients only, decided on the three held-out clients
+  the whole programme uses. Training-fit F1 is reported as a diagnostic and decides nothing (AGENTS).
+- Population: the same `120` held-out boards at seeds `700000+client_index*1000+index`, own frame and
+  exact frame; fit boards at seeds `600000+client_index*1000+index`, `60` per training client
+  (`180` boards, `36,000` cells).
+- Admission: the gate arm must reproduce, on the untouched shipped path, `0.4556379977` pooled
+  at the shipped frame and `0.5224876681` at the exact frame at `1e-12`, and EXP-138's projection must
+  reproduce `0.5043896321070235` and `0.5562048133108844` at `1e-12`; any miss and the run is refused
+  before a verdict is read, because it would mean the arms differ in something besides the read-out.
+- Kill: five numeric bars (`0.020`, `0.020`, `0.000` with a `0.50` client share, `0.020`, `0.020`). The
+  student **clears** only if (i) its pooled F1 beats the projection's `0.504390` by at least `0.020` on
+  the shipped frame - the teacher can never ship, so a match is a tie and the projection stays the
+  better comparison; (ii) the median per-board gain over the projection is at least `0.020`, so a
+  bimodal mix cannot carry a pooled pass; (iii) every client's median board gain is at least `0.000`
+  and no client supplies more than `0.50` of the pooled gain; (iv) the gain over the projection at the
+  exact frame is at least `0.020`, the student's only cross-frame test and outside its fit frame; and
+  (v) the structural-target fit is not more than `0.020` behind the plain truth-target refit, so a
+  gain from the refit alone cannot be credited to the surface family. Any bar missed is a **refusal**
+  with the numbers reported; no bar is repaired after the run.
+- Declared control, not a bar: `student_truth`, the same refit against the corpus truth, which is what
+  separates "the surface family helped" from "any refit at this budget helps".
+- Refused by construction: the exact-constraint arm is the comparison, never the win; no frame
+  ordering is claimed (EXP-136); the `0.862637` ceiling is not a route here.
+- Cheapest instrument: one hook on the existing head module, `720` held-out read passes plus `180` fit
+  passes, `25` Newton steps per fit on a `64`-column design.
+- Cost: about `900` read passes; declared `2048` MiB, `1800` s, `900` work items under
+  `runs/exp139-surface-distillation-r1-job.json`.
+- Disk: one report under `2` MiB.
