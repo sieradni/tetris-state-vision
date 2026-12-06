@@ -11787,6 +11787,19 @@ reproduced `0.455638`/`0.522488` and the projection `0.504390`/`0.556205` at `1e
 - **Next:** the `0.0` is the finding. The open question is whether the trunk's `64` dimensions at the granted
   placement carry *any* linear occupancy signal for `fourwide` - a question about the features, not the
   refit, and the one measurement that decides whether this line is closed by the data or by the fit.
+**Amended by EXP-146, 2026-12-06 - the "labels are the only route" reading above is wrong, by
+measurement.** This card's own claim (2) proved the information is in the `64` dimensions and the `0.955133`
+bound was read as a labels-only ceiling. EXP-146 ran a labels-free rule - two-cluster self-labelling oriented
+by the source class means, on each client's own unlabelled boards - and it recovers the orientation: `fourwide`'s
+granted-placement logit AUROC goes `0.186050`/`0.175564`/`0.173580` -> `0.850461`/`0.850061`/`0.851143` and
+its read `0.0` -> `0.493983`/`0.494081`/`0.493983` pooled, `0.519566` at the board median. Claim (3) above -
+no *deployable fit-side* repair - stands as registered, but the sentence in this card's "Next" that the labels
+"are exactly the ones a deployment lacks" is replaced by the measurement: the orientation is a labels-free
+property of the unlabelled geometry, and `0.955133` remains a bound that a labels-free rule reaches half of.
+The adaptation's cost is separate and is refused on its own bar (it gives up `0.044767`/`0.039102`/`0.036844`
+of the truth refit's shipped-frame figure). Every number in this card still reproduces at `1e-6` in EXP-146's
+gate. Report `docs/exp146-unlabelled-adaptation.json`.
+
 ## EXP-145 - is `fourwide`'s exact-frame zero a feature limit or a fit limit?
 
 Status: **pre-registered before its run**, 2026-12-06. Instrument `scripts/exp145_fourwide_limit.py`; the
@@ -12001,3 +12014,47 @@ and the interpretation rule are written into it and committed with this card.
 - Cost: about `3,960` read passes; declared `2048` MiB, `3200` s, `4600` work items under
   `runs/exp146-unlabelled-adaptation-r1-job.json`.
 - Disk: one report under `2` MiB.
+
+
+### EXP-146 - result
+
+Result (2026-12-06): **run, (1) and (2) met, (3) refused in all three draws - the inverted orientation IS
+recoverable without `fourwide`'s labels, and the labels-free rule costs more of the shipped-frame gain than
+the pre-registered trade allows.** `runs/exp146-unlabelled-adaptation-r1-job.json` (`passed`, exit `0`,
+`1043.407` s, clean at `ecc2703`); report `docs/exp146-unlabelled-adaptation.json`. Every gate held in every
+seed, including EXP-143's, EXP-144's and EXP-145's arms at `1e-6` and the untouched path at `1e-12`. No void
+run.
+
+- **(1) Recovery, labels-free: met in all three draws.** The adapted map's `fourwide` exact-frame pooled F1 is
+  `0.493983`/`0.494081`/`0.493983` and its board median `0.519566`, against a `0.081072` bar, from the
+  unadapted `0.0` - about half of the `0.955133` own-label bound, with no target label at any point.
+- **(2) Orientation: met in all three draws.** The adapted map's `fourwide` exact-frame logit AUROC is
+  `0.850461`/`0.850061`/`0.851143` against a `0.520` bar, from the inverted
+  `0.186050`/`0.175564`/`0.173580`. The direction is fixed, not merely the F1. The other two clients read
+  `0.9093`/`0.9276` at that frame and `0.8426`/`0.8693` at the shipped one, so nothing else inverted.
+- **(3) Deployment cost: refused in all three draws.** The adapted map clears all three shipped-head bars -
+  pooled `0.495264`/`0.495297`/`0.495363` against `0.475638`, board median `0.474099` against `0.418020`,
+  clients `0.474099`/`0.454106`/`0.532755` against `0.460476`/`0.369613`/`0.523012` - and then gives back
+  `0.044767`/`0.039102`/`0.036844` of the truth refit's pooled figure, more than the card's `0.020` trade.
+  Refused on the trade component alone; the recovery is not free.
+- **What the rule does, measured.** At the shipped frame it lifts `fourwide` above the truth refit
+  (`0.454106` against `0.401248`-class) and stands `0.039605`/`0.039102`/`0.036844` above the shipped head,
+  while giving up the two specialised clients (`fourtris` `0.474099` against `0.708277`, `blueprint`
+  `0.532755` against `0.687293`) - a uniform read rather than a specialised one. At the granted placement it
+  is the flattest arm in the record across clients (`0.468057`/`0.519566`/`0.532565`) at pooled
+  `0.519611`/`0.519645`/`0.519611`. Its seed spread is the smallest measured anywhere in this line:
+  `0.000099` shipped and `0.000034` exact.
+- **Attribution, by the rule fixed before the run:** claims (1) and (2) met, so the inverted orientation is
+  **measured recoverable without labels** - EXP-145's reading that "the labels that would flip it are exactly
+  the ones a deployment lacks" is corrected by measurement, and `0.955133` remains a bound that a labels-free
+  rule reaches half of.
+- **Banked:** the orientation is a labels-free property of the unlabelled feature geometry, with the rule and
+  its figures on the record; a deployable map that beats the shipped head at the shipped frame
+  (`0.495264`-class against `0.455638`) *and* reads `fourwide` at `0.49` at the granted placement where every
+  prior map read `0.0`. **Not banked:** any arm that beats the truth refit's `0.540030`-class shipped figure -
+  the adaptation is `0.037`-`0.045` short of it, so the standing read stays the truth refit and the
+  labels-free route is a measured recovery, not an upgrade.
+- **Next:** the gap between `0.493983` and the `0.955133` bound. Two-means finds the classes but flattens every
+  client to the same read; whether a soft, source-anchored version of the same labels-free rule can hold the
+  specialised clients while climbing toward the bound is the next measurement, and it must clear the same cost
+  bar this card set.

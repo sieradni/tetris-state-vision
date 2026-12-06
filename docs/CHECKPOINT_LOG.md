@@ -9314,3 +9314,33 @@ placement, and what a linear map can reach on that client's own rows. Receipt
   shipped-frame cost the margin mask paid.
 - **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
   test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+
+**Checkpoint 2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, and the recovery costs more than the trade.**
+
+EXP-146 ran a labels-free adaptation - two-cluster self-labelling oriented by the source class means - on
+each client's own unlabelled boards, for the same three fit draws. Receipt
+`runs/exp146-unlabelled-adaptation-r1-job.json` (`passed`, exit `0`, `1043.407` s, clean at `ecc2703`); report
+`docs/exp146-unlabelled-adaptation.json`. Every gate held in every seed (shipped `0.455638`/`0.522488`,
+projection `0.504390`/`0.556205` at `1e-12`; EXP-143's, EXP-144's and EXP-145's arms at `1e-6`).
+
+- **The orientation moves.** `fourwide`'s exact-frame logit AUROC goes `0.186050`/`0.175564`/`0.173580` ->
+  `0.850461`/`0.850061`/`0.851143`, and its exact-frame read goes `0.0` -> `0.493983`/`0.494081`/`0.493983`
+  pooled, `0.519566` at the board median, against a `0.081072` bar and the `0.955133` own-label bound. Claims
+  (1) and (2) met in all three draws, with no target label used.
+- **The cost is refused.** At the shipped frame the adapted map reads `0.495264`/`0.495297`/`0.495363` - above
+  the shipped head's `0.475638` bar and `0.0396` above the head itself - but `0.044767`/`0.039102`/`0.036844`
+  below the truth refit, more than the `0.020` trade the card set. Claim (3) refused.
+- **It is a uniform read, not a specialised one.** `fourtris` and `blueprint` fall (`0.474099` and `0.532755`
+  at the shipped frame against `0.708277` and `0.687293`), `fourwide` rises above the truth refit, and the
+  granted placement is the flattest arm in the record (`0.468057`/`0.519566`/`0.532565`). Seed spread
+  `0.000099` shipped, `0.000034` exact - the smallest in this line.
+- **Attribution:** the inverted orientation is a **labels-free** property of the unlabelled geometry. EXP-145's
+  "labels are the only route" reading is corrected in place; the `0.955133` bound stands, half-reached.
+- **Banked:** the labels-free recovery and its rule; a deployable map above the shipped head that also reads
+  `fourwide` at `0.49` where every prior map read `0.0`. **Not banked:** anything above the truth refit's
+  `0.540030`-class shipped figure.
+- **Next now:** the `0.49`-against-`0.955` gap - whether a soft, source-anchored labels-free rule holds the
+  specialised clients while climbing toward the bound, clearing the same cost bar.
+- **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
+  test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

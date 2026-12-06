@@ -160,6 +160,19 @@ below it. Nothing is claimable from either: the refit is `+0.015249`/`+0.013109`
 under the `0.020` floor, `0.035643` pooled below the projection, and the truth-target control is flat at
 `0.295636` on every rung, so the transfer gain belongs to the structural targets and the boards
 together, which corrects the one-budget reading in the paragraph above. The projection stays a teacher,
+
+
+**2026-12-06, EXP-146: the inverted orientation is recoverable without labels, at a cost above the trade.**
+Two-cluster self-labelling oriented by the source class means, run on each client's own unlabelled boards,
+takes `fourwide`'s granted-placement AUROC `0.186050`/`0.175564`/`0.173580` -> `0.850461`/`0.850061`/`0.851143`
+and its read `0.0` -> `0.493983`/`0.494081`/`0.493983` pooled and `0.519566` at the board median, against a
+`0.081072` bar and the `0.955133` own-label bound, with no target label. Both recovery claims are met in all
+three draws; the cost claim is refused, because the adapted map reads `0.495264`/`0.495297`/`0.495363` at the
+shipped frame - above the head's `0.475638` bar but `0.044767`/`0.039102`/`0.036844` below the truth refit -
+and it flattens `fourtris`/`blueprint` (`0.474099`/`0.532755`) to buy `fourwide` (`0.454106`, above the truth
+refit). So the labels-free route is measured and banked as a recovery, not as an upgrade; the standing read is
+still the truth refit. EXP-145's labels-only reading is corrected in place.
+
 and `0.862637` remains a better read.
 
 **2026-12-06, EXP-145: `fourwide`'s exact-frame zero is a fit limit with an inverted direction, not a data

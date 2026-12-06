@@ -526,5 +526,15 @@ exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of t
 `0.120830`/`0.067434`/`0.099194` of shipped-frame F1
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
 
+**2026-12-06, EXP-146: the inverted orientation is recoverable without labels, and the recovery costs more
+than the trade.** Two-cluster self-labelling oriented by the source class means, on each client's own
+unlabelled boards, takes `fourwide`'s granted-placement AUROC from `0.186050`/`0.175564`/`0.173580` to
+`0.850461`/`0.850061`/`0.851143` and its read from `0.0` to `0.493983`/`0.494081`/`0.493983` pooled and
+`0.519566` at the board median (bar `0.081072`, own-label bound `0.955133`). At the shipped frame the adapted
+map reads `0.495264`/`0.495297`/`0.495363` - above the shipped head's `0.475638` bar but
+`0.044767`/`0.039102`/`0.036844` below the truth refit - so the cost claim is refused and the truth refit
+stays the standing read ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-146; report
+`docs/exp146-unlabelled-adaptation.json`).
+
 
 `docs/exp141-column-context.json`; defectsX `V-365`, `V-366` in [docs/BUG_LOG.md](docs/BUG_LOG.md)).
