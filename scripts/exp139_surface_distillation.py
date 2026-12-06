@@ -292,9 +292,11 @@ def main(argv=None):
             "board_gain_mean": float(np.mean(gains)),
             "boards_improved": int(sum(1 for value in gains if value > 0)),
             "pooled_gain": float(f1(truths, students)-f1(projections_truth, projections)),
-            "base_median": float(np.median([row["f1_base"] for row in rows])),
-            "projection_median": float(np.median([row["f1_projection"] for row in rows])),
-            "student_median": float(np.median([row["f1_student"] for row in rows])),
+            "base_median": float(np.median([row["arms"][BAR["frame"]]["f1_base"] for row in rows])),
+            "projection_median": float(np.median([row["arms"][BAR["frame"]]["f1_projection"]
+                                                  for row in rows])),
+            "student_median": float(np.median([row["arms"][BAR["frame"]]["f1_student"]
+                                               for row in rows])),
         }
     gains_by_client = [entry["pooled_gain"] for entry in clients.values()]
     total_gain = float(sum(gains_by_client))
