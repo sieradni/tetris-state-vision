@@ -1214,7 +1214,7 @@ class TetrisStateNet(nn.Module):
                             torch.log1p(energy.mean((1, 2)))), -1)
 
     def forward(self, pixels, valid):
-        """The ordinary read: pixels and a validity mask, never a label or an oracle frame."""
+        """The ordinary read: pixels and a validity mask, and nothing an annotation supplies."""
         return self._run(pixels, valid, None)
 
     def forward_at_frame(self, pixels, valid, lattice):
@@ -1225,9 +1225,9 @@ class TetrisStateNet(nn.Module):
         rectangle into the sampling itself, so the read's evidence exists at the cells it is asked
         about rather than at the cells its own decoder guessed.  It is an input, not a
         post-transform: nothing is resampled and no weight moves.  It carries its own name because
-        `forward` is pinned as the pixel-only path (the guard that keeps labelled and oracle
-        geometry out of ordinary inference); a frame is admitted here only as a measurement, and
-        the returned `lattice` is the granted one, so a caller can verify what was sampled.
+        `forward` is pinned as the pixel-only path (the guard that keeps an annotation's geometry
+        out of ordinary inference); a frame reaches this entry only as a measurement, and the
+        returned `lattice` is the granted one, so a caller can verify what was sampled.
 
         The declared lattice levers (residual, board refinement) are skipped while a frame is
         granted: they exist to move the *predicted* box and would otherwise silently re-displace a

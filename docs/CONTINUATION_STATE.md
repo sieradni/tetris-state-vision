@@ -93,9 +93,11 @@ is unimplemented at this checkpoint.
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r11-job.json` (this page's own run; the receipt records the
+**Gate receipt:** `runs/suite-checkpoint-r12-job.json` (this page's own run; the receipt records the
 head it ran at and `git_dirty: false`, and no `src/` or `scripts/` change is committed after it).
-Earlier receipts are history: `runs/suite-checkpoint-r10-job.json` failed on two gates this pass
+Earlier receipts are history: `runs/suite-checkpoint-r11-job.json` failed on the leakage guard's
+vocabulary alone (a new docstring used a guarded word inside the slice that test scans) and is
+retained as the record of the repair; `runs/suite-checkpoint-r10-job.json` failed on two gates this pass
 then repaired (the forward-signature contract, kept at pixels-and-validity by giving the granted
 frame its own entry point, and the source catalogue a new script moves) and is retained as the
 record of the repair; `runs/suite-checkpoint-r9-job.json` passed at `6df1b2a` before this pass
