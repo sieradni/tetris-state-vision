@@ -9344,3 +9344,32 @@ projection `0.504390`/`0.556205` at `1e-12`; EXP-143's, EXP-144's and EXP-145's 
   specialised clients while climbing toward the bound, clearing the same cost bar.
 - **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
   test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+
+**Checkpoint 2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient, so the two properties sit on opposite arms.**
+
+EXP-147 ran the card the last checkpoint's `Next now` named: soft self-training anchored to the source head's
+parameters, on each client's own unlabelled boards, for the same three fit draws. Receipt
+`runs/exp147-soft-adaptation-r1-job.json` (`passed`, exit `0`, `1055.510` s, clean at `0ba61ed`); report
+`docs/exp147-soft-adaptation.json`. Every gate held in every seed - the untouched path at `1e-12`, EXP-143's,
+EXP-144's and EXP-145's arms at `1e-6`, and EXP-146's hard rule at `1e-6`.
+
+- **The cost claim is met and the two mechanism claims are refused.** Shipped pooled
+  `0.526658`/`0.523095`/`0.531066`, losses `0.013372`/`0.011304`/`0.001141` against the truth refit, both
+  inside the `0.020` trade; but `fourtris` `0.638287`/`0.625103`/`0.653164` and `blueprint`
+  `0.656930`/`0.650580`/`0.647412` are still short of the truth refit's client medians less the floor, and
+  `fourwide` stays at `0.002099`/`0.001105`/`0.001088` pooled, `0.000000` median, AUROC `0.194816`-class.
+- **It is the best pooled granted-placement arm in the record.** `0.561123`/`0.573448`/`0.567714`, from
+  `fourtris` `0.897959`-class and `blueprint` `0.888889`-class at AUROC `0.997` - and `fourwide` still `0.0`.
+- **The mechanism is now measured on both sides.** A source-anchored rule keeps per-client calibration and
+  therefore keeps `fourwide`'s wrong direction (this card); an unanchored cluster rule repairs the direction
+  and flattens the calibration (EXP-146). Neither arm had both, and the two properties are not in conflict by
+  accident - they are two ends of one linear map.
+- **Banked:** the `0.526658`-class shipped arm, inside the cost bar and the best pooled exact figure
+  (`0.561123`-class) on the clients it keeps. **Not banked:** any arm that reads `fourwide` above `0.002` there
+  while keeping those clients; the truth refit stays the standing read at `0.540030`-class.
+- **Next now:** a label-free choice between the two maps per client - the source-preserving map when the
+  unlabelled geometry agrees with it, the cluster discriminant when it does not - scored against `0.955133`
+  and the same `0.020` cost bar.
+- **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
+  test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).

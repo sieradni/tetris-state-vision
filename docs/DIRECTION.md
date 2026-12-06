@@ -162,6 +162,19 @@ under the `0.020` floor, `0.035643` pooled below the projection, and the truth-t
 together, which corrects the one-budget reading in the paragraph above. The projection stays a teacher,
 
 
+
+
+**2026-12-06, EXP-147: the soft, source-anchored rule keeps the clients and cannot reorient.** KL-anchored
+self-training on each client's unlabelled boards reads `fourwide` at `0.002099`/`0.001105`/`0.001088` pooled
+and `0.000000` at the board median at the granted placement (AUROC `0.194816`-class, i.e. still inverted),
+while holding the shipped frame to `0.526658`/`0.523095`/`0.531066` - `0.013372`/`0.011304`/`0.001141` below
+the truth refit, inside the `0.020` trade - and restoring the specialised clients to `fourtris`
+`0.638287`-class and `blueprint` `0.656930`-class against EXP-146's hard rule's `0.474099`/`0.532755`. Cost
+claim met, both mechanism claims refused. At that placement it is the best pooled figure in the record
+(`0.561123`-class) with `fourwide` still at `0.0`. So the two properties are on opposite arms: preserving
+calibration preserves the inversion, repairing the inversion discards the calibration. The truth refit stays
+the standing read at `0.540030`-class.
+
 **2026-12-06, EXP-146: the inverted orientation is recoverable without labels, at a cost above the trade.**
 Two-cluster self-labelling oriented by the source class means, run on each client's own unlabelled boards,
 takes `fourwide`'s granted-placement AUROC `0.186050`/`0.175564`/`0.173580` -> `0.850461`/`0.850061`/`0.851143`

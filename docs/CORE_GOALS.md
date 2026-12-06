@@ -94,7 +94,14 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
-**2026-12-06 (EXP-141):****2026-12-06 (EXP-146):** the inverted orientation is a labels-free property of the unlabelled geometry. A
+**2026-12-06 (EXP-141):****2026-12-06 (EXP-147):** the soft rule is measured and split. A KL-anchored source-preserving adaptation
+holds the shipped frame inside the `0.020` trade (`0.526658`/`0.523095`/`0.531066`, losses `0.013372`-class)
+and keeps `fourtris`/`blueprint` at `0.638`/`0.657`, but reads `fourwide` at `0.002099`-class with AUROC
+`0.194816`-class - no reorientation. Cost claim met, mechanism claims refused. The direction-repairing and the
+calibration-preserving rules are now measured on separate arms, so the open object is a label-free choice
+between them per client, not another single map.
+
+**2026-12-06 (EXP-146):** the inverted orientation is a labels-free property of the unlabelled geometry. A
 two-cluster self-labelling rule oriented by the source class means takes `fourwide`'s granted-placement AUROC
 to `0.850461`-class and its read to `0.493983`-class pooled / `0.519566` board median with no target label,
 against the `0.955133` bound - claims (1) and (2) met in all three draws. Its cost is refused: at the shipped

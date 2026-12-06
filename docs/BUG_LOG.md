@@ -7705,3 +7705,25 @@ commit; `tests/test_plan_contract.py` and `test_evidence_contract.py` were run b
 `test_workflow_contract.py` was not.
 **Fix:** the two labels were renamed with no criterion, threshold or arm changed, the card records the
 correction and its timing (after the receipt), and the suite was re-issued at the corrected commit.
+
+
+## V-368 - A card's interpretation label named the wrong failure mode
+
+**What happened:** EXP-147 pre-registered four interpretation labels, the `neither` case being
+`soft-flattens-like-hard`. The run met neither mechanism claim and was therefore labelled with that string, but
+the measured failure was the opposite of flattening: the soft arm kept `fourtris`/`blueprint` at
+`0.638`/`0.657` at the shipped frame against the hard rule's `0.474`/`0.533`, and read `fourwide` at
+`0.002099` where the hard rule read `0.493983`.
+**Why it mattered:** the label is what a reader sees first, and it asserted a mechanism the run had refuted.
+The numbers in the same report were correct; the registered name for the case was not.
+**Root cause:** the interpretation rule was written as a partition of *outcomes* (holds, climbs, both, neither)
+while its labels were written as descriptions of *mechanisms* (flattens). The `neither` case has two distinct
+mechanisms - failing to hold and failing to reorient - and the card had only one name for it.
+**Fix:** the run is reported under its registered label *and* with the measurement that contradicts the name;
+the report keeps the numbers unchanged; this entry records the naming defect. A successor card names the
+`neither` case by mechanism, not by analogy.
+**Instrument:** none yet - the guard test `tests/test_soft_adaptation_verdict.py` pins the measured failure
+mode (specialised clients held, `fourwide` at `0.002099`-class) so the description cannot drift back to
+"flattened". A second naming defect in this class promotes the interpretation-labelled-by-mechanism rule into
+`tests/test_plan_contract.py`.
+**Green run:** `runs/suite-checkpoint-r32-job.json`.

@@ -11935,6 +11935,20 @@ path reproduced `0.455638`/`0.522488` and the projection `0.504390`/`0.556205` a
   the exact frame all stand where EXP-144 left them.
 - **Next:** the orientation, not the signal. The zero comes from a boundary pointing the wrong way for one
   client at one placement, and the labels that would flip it are exactly the ones a deployment lacks.
+**Amended by EXP-147, 2026-12-06 - the "soft, source-anchored version" named above was run and it does
+not reorient the client.** This card asked whether a soft, source-anchored labels-free rule could hold the
+specialised clients while climbing toward the `0.955133` bound. It can hold them and it cannot reorient: soft
+self-training anchored to the `mixed` head's parameters by a KL penalty reads `fourwide` at
+`0.002099`/`0.001105`/`0.001088` pooled and `0.000000` at the board median at the granted placement (AUROC
+`0.194816`/`0.187858`/`0.186129`, still inverted), while `fourtris`/`blueprint` recover to
+`0.638287`/`0.656930`-class at the shipped frame against this card's hard rule's `0.474099`/`0.532755`. Its
+shipped-frame pooled read is `0.526658`/`0.523095`/`0.531066`, `0.001`-`0.013` below the truth refit and inside
+the `0.020` trade. The mechanism this card named - that two-means' flattening is the price of its recovery - is
+therefore refined rather than overturned: preserving the per-client calibration is what preserves the
+inversion, and repairing the inversion is what discards the calibration. This card's claims (1) and (2) stand
+as registered, and its numbers still reproduce at `1e-6` in EXP-147's gate. Report
+`docs/exp147-soft-adaptation.json`.
+
 ## EXP-146 - can the inverted orientation be recovered without `fourwide`'s labels?
 
 Status: **pre-registered before its run**, 2026-12-06. Instrument `scripts/exp146_unlabelled_adaptation.py`;
@@ -12138,3 +12152,51 @@ aggregation rule, every bar and the interpretation rule are written into it and 
 - Cost: about `3,960` read passes; declared `2048` MiB, `3200` s, `4600` work items under
   `runs/exp147-soft-adaptation-r1-job.json`.
 - Disk: one report under `2` MiB.
+
+
+### EXP-147 - result
+
+Result (2026-12-06): **run, (1) and (2) refused, (3) met in all three draws - the soft, source-anchored rule
+keeps the specialised clients and the shipped-frame cost, and recovers nothing of `fourwide`.** Receipt
+`runs/exp147-soft-adaptation-r1-job.json` (`passed`, exit `0`, `1055.510` s, clean at `0ba61ed`); report
+`docs/exp147-soft-adaptation.json`. Every gate held in every seed, including the untouched path at `1e-12`,
+EXP-143/144/145's arms at `1e-6` and EXP-146's hard rule at `1e-6` (`0.495264`/`0.495297`/`0.495363`,
+`0.493983`/`0.494081`/`0.493983`, `0.519566`, AUROC `0.850461`/`0.850061`/`0.851143`). No void run.
+
+- **(1) Holds the specialised clients: refused in all three draws.** The pooled component clears -
+  `0.526658`/`0.523095`/`0.531066` against `0.520030`/`0.514399`/`0.512207` - and the two client components
+  do not: `fourtris` `0.638287`/`0.625103`/`0.653164` against `0.688277`/`0.682022`/`0.681795` (short
+  `0.050`/`0.057`/`0.029`) and `blueprint` `0.656930`/`0.650580`/`0.647412` against
+  `0.667293`/`0.672121`/`0.671608` (short `0.010`/`0.022`/`0.024`). Refused on the two client bars.
+- **(2) Recovers and climbs: refused in all three draws.** The soft arm's `fourwide` granted-placement read is
+  `0.002099`/`0.001105`/`0.001088` pooled with a board median of `0.000000`, against a
+  `0.513983`/`0.514081`/`0.513983` pooled bar and a `0.539566` median bar. Its logit AUROC there is
+  `0.194816`/`0.187858`/`0.186129` - still inverted, essentially the unadapted `0.0`. Nothing was recovered.
+- **(3) Deployment cost: met in all three draws.** The soft arm clears all three shipped-head bars (pooled
+  `0.526658`-class against `0.475638`, board median `0.557112`/`0.547364`/`0.557913` against `0.418020`,
+  clients `0.638287`/`0.404975`/`0.656930`-class against `0.460476`/`0.369613`/`0.523012`) and its
+  shipped-frame pooled loss against `truth` is `0.013372`/`0.011304`/`0.001141`, inside the `0.020` trade.
+- **What the rule does, measured.** It moves the map only slightly from its source (`||w - w_source||`
+  `0.271`/`0.338`/`0.290` at the shipped frame, bias shift about `0.000`) and it sharpens the source's
+  *posterior*: at the granted placement it reads the two already-good clients at `fourtris`
+  `0.897959`/`0.906163`/`0.900592` and `blueprint` `0.888889`/`0.888889`/`0.883114` with AUROC `0.997`-class,
+  so its exact-frame pooled figure is `0.561123`/`0.573448`/`0.567714` - the best pooled exact figure in this
+  line, above `mixed`'s `0.536250`-class and `truth`'s `0.470291`-class - while `fourwide` stays at `0.0`.
+  The specialised clients are no longer flattened: `fourtris` and `blueprint` read `0.638`/`0.657` at the
+  shipped frame against the hard rule's `0.474`/`0.533`.
+- **Attribution, by the rule fixed before the run:** neither (1) nor (2) met, so the registered label is
+  `soft-flattens-like-hard`. That label is **descriptively wrong for this run** (see V-368): the soft rule did
+  not flatten - it kept the specialised clients better than the hard rule did - it simply inherited the source
+  map's inversion and sharpened it. The measured statement is: **anchoring the adaptation to the source's
+  posterior preserves the per-client calibration and therefore preserves `fourwide`'s wrong direction;
+  reorienting `fourwide` requires the unlabelled cluster geometry, which has no calibration to preserve.**
+  The two properties sit on opposite ends of one linear map, which is why neither arm had both.
+- **Banked:** a deployable labels-free arm at `0.526658`/`0.523095`/`0.531066` shipped - `0.001`-`0.013` below
+  the truth refit, inside the cost bar, and the best pooled granted-placement figure in the record
+  (`0.561123`-class) on the two clients it keeps. **Not banked:** anything that reads `fourwide` at the granted
+  placement above `0.002099` while keeping those clients; the truth refit still reads `0.540030`-class pooled
+  at the shipped frame and remains the standing read.
+- **Next:** the two properties have now been measured on separate arms, so the next object is a rule that
+  holds **both** maps and chooses between them without labels - a per-client selection between the
+  source-preserving map and the cluster discriminant, decided from the unlabelled geometry's own agreement
+  statistic, scored against `0.955133` and the same `0.020` cost bar.

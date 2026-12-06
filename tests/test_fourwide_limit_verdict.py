@@ -113,7 +113,7 @@ class VerdictTests(unittest.TestCase):
                       cards)
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("fit limit, and the fit's direction is inverted", state)
-        self.assertIn("runs/suite-checkpoint-r31-job.json", state)
+        self.assertIn("runs/suite-checkpoint-r32-job.json", state)
 
 
 if __name__ == "__main__":

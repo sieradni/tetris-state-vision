@@ -526,6 +526,15 @@ exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of t
 `0.120830`/`0.067434`/`0.099194` of shipped-frame F1
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
 
+**2026-12-06, EXP-147: the soft rule keeps the clients and cannot reorient.** KL-anchored self-training
+on each client's unlabelled boards holds the shipped frame to `0.526658`/`0.523095`/`0.531066`
+(`0.013372`/`0.011304`/`0.001141` below the truth refit, inside the `0.020` trade) and restores `fourtris`
+`0.638287`-class and `blueprint` `0.656930`-class, but reads `fourwide` at `0.002099`/`0.001105`/`0.001088`
+pooled and `0.000000` at the board median at the granted placement (AUROC `0.194816`-class, unadapted). Cost
+claim met, both mechanism claims refused, and the best pooled exact figure in this line (`0.561123`-class) on
+the clients it keeps ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-147; report
+`docs/exp147-soft-adaptation.json`).
+
 **2026-12-06, EXP-146: the inverted orientation is recoverable without labels, and the recovery costs more
 than the trade.** Two-cluster self-labelling oriented by the source class means, on each client's own
 unlabelled boards, takes `fourwide`'s granted-placement AUROC from `0.186050`/`0.175564`/`0.173580` to

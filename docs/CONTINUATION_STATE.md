@@ -4,19 +4,18 @@ Status: **2026-12-06**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The inverted orientation is recoverable without labels - and the recovery costs more than the trade
-(EXP-146).** A two-cluster self-labelling rule oriented from the source class means, run on each client's own
-unlabelled boards with no target label at any point, moves `fourwide`'s granted-placement logit AUROC from
-`0.186050`/`0.175564`/`0.173580` to `0.850461`/`0.850061`/`0.851143` and its read from `0.0` to
-`0.493983`/`0.494081`/`0.493983` pooled and `0.519566` at the board median, against a `0.081072` bar and the
-`0.955133` own-label bound. Both recovery claims are met in all three draws. But at the shipped frame the
-adapted map reads `0.495264`/`0.495297`/`0.495363` - above the shipped head's `0.475638` bar and `0.0396`
-above the head itself, yet `0.044767`/`0.039102`/`0.036844` below the truth refit - so the cost claim is
-refused and the standing read stays the truth refit. The adaptation is a uniform read rather than a
-specialised one: it lifts `fourwide` above the truth refit (`0.454106` against `0.401248`-class) by giving up
-`fourtris` and `blueprint` (`0.474099`/`0.532755` against `0.708277`/`0.687293`), with the smallest seed
-spread in this line (`0.000099` shipped, `0.000034` exact). EXP-145's "labels are the only route" is corrected
-by measurement.
+**The soft rule keeps the clients and cannot reorient, so the two properties sit on opposite arms
+(EXP-147).** Soft self-training anchored to the source head's parameters by a KL penalty, run on each client's
+own unlabelled boards, holds the shipped frame inside the cost bar - `0.526658`/`0.523095`/`0.531066`, only
+`0.013372`/`0.011304`/`0.001141` below the truth refit - and keeps the specialised clients that EXP-146's hard
+rule flattened (`fourtris` `0.638287`-class and `blueprint` `0.656930`-class against `0.474099`/`0.532755`).
+What it cannot do is reorient: `fourwide` reads `0.002099`/`0.001105`/`0.001088` pooled and `0.000000` at the
+board median at the granted placement, AUROC `0.194816`/`0.187858`/`0.186129`, still inverted. So both
+mechanism claims are refused and only the cost claim is met. At that placement the arm is nevertheless the best
+pooled figure in the record (`0.561123`/`0.573448`/`0.567714`) on `fourtris` `0.897959`-class and `blueprint`
+`0.888889`-class with `fourwide` still at `0.0`. The mechanism is now measured on both sides: preserving
+per-client calibration preserves the inversion, repairing the inversion discards the calibration, and one
+linear map cannot do both.
 
 ## What the programme is now
 
@@ -225,53 +224,58 @@ is unimplemented at this checkpoint.
 
 ## The latest checkpoints
 
-1. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the
+1. **2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient.** A KL-anchored
+   self-training rule reads `fourwide` at `0.002099`-class at the granted placement (AUROC `0.194816`-class,
+   unadapted) while holding the shipped frame to `0.526658`/`0.523095`/`0.531066`, `0.001`-`0.013` below the
+   truth refit and inside the `0.020` trade, and keeping `fourtris`/`blueprint` at `0.638`/`0.657`. Cost claim
+   met, both mechanism claims refused, best pooled exact figure in the record on the clients it keeps.
+2. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the
    trade.** Two-cluster self-labelling oriented by the source means takes `fourwide`'s exact AUROC
    `0.186050`-class -> `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983`
    pooled (`0.519566` board median) with no target label; the shipped frame reads `0.495264`-class, above the
    head but `0.037`-`0.045` below the truth refit, so the cost claim is refused.
-2. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
+3. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
    Head logit AUROC `0.5797` at the granted placement against a `0.520` bar (per-board `0.598`,
    reproducing EXP-136), class separation `1.124` SD, and an own-row linear bound of `0.955133` pooled /
    `0.964071` board median against `0.9402`/`0.9711` for the two clients already read at `0.90`/`0.87` -
    while the cross-client map's logit is anti-ranked there (`0.186050`/`0.175564`/`0.173580`). The margin-restricted repair buys
    `0.183234`/`0.276779`/`0.212177` of exact-frame F1 at `0.070`-`0.121` of shipped-frame cost and is
    refused.
-3. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
+4. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
    EXP-143's instrument for three draws: the install convention is excluded (`raw` identical to `truth` at
    both frames), and a both-placements fit lifts the pooled exact frame `0.470`-class -> `0.536250`/
    `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
    `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
    holds both frames.
-4. **2026-12-06 (forty-two) - the truth refit banks at the shipped frame and loses the exact frame.** Three
+5. **2026-12-06 (forty-two) - the truth refit banks at the shipped frame and loses the exact frame.** Three
    paired fit draws, worst seed deciding: pooled `0.540030`/`0.534399`/`0.532207` against `0.475638`, board
    medians `0.616516`/`0.604826`/`0.614144`, every client's median up by more than `0.020` - met, with a
    spread of `0.007824` against an effect of `+0.077`..`+0.084`. Exact frame and the projection margin are
    refused in all three draws (`0.470`-class against `0.542488`; `fourwide` `0.401`/`0.405`/`0.391` against
    `0.424819`).
-5. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
+6. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
    control claim-bearing: pooled `0.540030` against a `0.475638` bar, board median `0.616516`, every
    client's median up by more than `0.020` - claim 1 met, the record's first deployable gain over the
    shipped read - while the projection bar is refused on `fourwide` (`0.401248` against `0.424819`).
    The gain reverses at the exact frame, so it is frame-specific.
-6. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
+7. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
    EXP-141's admission gate refused its own first execution and exposed two shared harness defects
    (V-365, V-366). Corrected and re-run: imitation `0.941045`/`0.939651`/`0.938870`, held out
    `0.481143`/`0.486124`/`0.484572`, control `0.534414`/`0.540030`/`0.534687`; the column-context
    offset lifts imitation `+0.014107` and costs `0.046856` of held-out F1, so both of its claims are
    refused.
-7. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
+8. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
    data.** EXP-140's ladder of `180`/`540`/`1,260` fit boards left imitation at `0.685569`/`0.684346`/
    `0.685966` (`+0.000397`, not monotone) while held-out pooled F1 rose `0.403824` -> `0.470887` ->
    `0.468747`, clearing the shipped baseline and losing two of three client medians to the projection
    by less than the teacher's gap. Both pre-registered claims are refused; the refit's `+0.015249` over
    the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
-8. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
+9. **2026-12-06 (thirty-eight) - the surface projection's gain is refused to a learned read-out.** EXP-139
    refitted the checkpoint's own `Linear(64, 1)` head on the three training clients against the
    projection's decisions, with the surface family at fit time only: `0.403824` pooled against the
    teacher's `0.504390` (`-0.100565`), median board `-0.097569`, every client negative, exact frame
    `-0.059130`, so `refused` on five of five with all four gates at `1e-12`.
-9. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
+10. **2026-12-06 (thirty-seven) - a refused cell carried as an unknown is refused, and the constraint
    carries the gain.** EXP-138's third-state rule gains `+0.020101` pooled but `+0.010173` at the
    board median, `+0.006872` at the exact frame, and trails the same constraint applied everywhere by
    `0.028650`, so `refused` on three of five bars; the monotone column fit gains `+0.048752` with no
@@ -279,7 +283,14 @@ is unimplemented at this checkpoint.
 
 ## Next
 
-**Next now:** the `0.493983`-against-`0.955133` gap. Two-means finds the classes but flattens every client to
+**Next now:** a label-free choice between the two maps per client. The direction-repairing cluster
+discriminant (EXP-146) and the calibration-preserving source map (EXP-147) are now measured on separate arms,
+each strong where the other fails, so the next card holds both and selects between them per client from the
+unlabelled geometry's own agreement statistic - no labels, no held-out information, plain `logit > 0` after the
+choice - scored against the `0.955133` own-row bound, the truth refit's `0.540030`-class figure and the same
+`0.020` cost bar.
+
+**Answered by EXP-147:** the `0.493983`-against-`0.955133` gap. Two-means finds the classes but flattens every client to
 the same read, so the next card asks whether a soft, source-anchored version of the same labels-free rule holds
 the specialised clients while climbing toward the bound - scored against `0.955133`, against the truth refit's
 `0.540030`-class shipped figure, and against the same `0.020` cost bar this card set.
@@ -341,8 +352,9 @@ projection stays a comparison and a teacher (its prior still false on `71` of `1
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r31-job.json` (this page's own run; the receipt records the
-head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r30-job.json` passed at `2f5ee6e` before the adaptation pass and is superseded;
+**Gate receipt:** `runs/suite-checkpoint-r32-job.json` (this page's own run; the receipt records the
+head it ran at and `git_dirty: false`). `runs/suite-checkpoint-r31-job.json` passed at `7797ba6` before the soft-adaptation pass and is superseded;
+`runs/suite-checkpoint-r30-job.json` passed at `2f5ee6e` before the adaptation pass and is superseded;
 `runs/suite-checkpoint-r29-job.json` passed at `0be4c28` before the fourwide-limit pass and is superseded;
 `runs/suite-checkpoint-r28-job.json` passed at `8634b9e` before the frame-calibration pass and is
 superseded; `runs/suite-checkpoint-r27-job.json` passed at `b319c9e` before the result line's client bars
