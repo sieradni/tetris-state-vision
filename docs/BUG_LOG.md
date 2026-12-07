@@ -7984,3 +7984,32 @@ non-increasing, norm restored to `1e-9`, prior held to `1e-9`, mass `0.5`, in ev
 `tests/test_entropy_refinement.py`, which refuses a committed report whose traces break any of them.
 
 **Green run:** `runs/suite-checkpoint-r38-job.json`.
+## V-377 - EXP-152's declared wall cap was below the measured cost of its own instrument
+
+**What happened:** the first full execution under the card's repaired rule
+(`runs/exp152-entropy-refinement-r9-job.json`, head `15fafc0`) built the decision rows, completed seeds `0` and `1`
+with every gate and every arm figure printed, and was stopped by the launch declaration at `2400.006` s
+(`status: wall_timeout`, exit `124`) partway through seed `2`. It wrote no report. Its peak was `981,704,704` B
+(`936` MiB) against the `2 GiB` ceiling, and the host sat at `27.5`-`29.3` GiB of a `41.6` GiB commit limit
+throughout, so neither the memory ceiling nor the ambient-pressure guard was the binding term.
+
+**Why it mattered:** the attempt measured everything the card asks for except the third seed, and the only reason
+it stopped was its own declaration. A wall cap is a bound on the run, not a bar on the result, but a cap set below
+the instrument's measured cost makes a correct run unable to report.
+
+**Root cause:** the card's cost line budgeted "about `900` seconds" for three seeds. The measured rate is about
+`1,000` s per seed - `2.35` seeds in `2,400` s - because each seed rebuilds the `540`-board fit corpus at both
+placements plus the `120` held-out boards at both frames. The declaration was written from the sibling cards'
+`1,060`-class figures, which do not build this corpus.
+
+**Fix:** the launch declares `3,900` s and `6,000` work items; the instrument, the objective, the gradient, the
+step, the prior, the norm, the initialisation, the claims, the bars and the interpretation rule are untouched.
+The card carries an amendment stating the measured rate, and the r9 attempt is retained as evidence.
+
+**Detection class:** a declared cost below the measured cost of the same instrument.
+
+**Standing instrument:** `runs/_drive152.py` now carries the wall and item declarations the receipt records, the
+card's cost amendment cites the measured `~1,000` s per seed, and every report records its own `seconds` beside
+the driver's attempt table, so a cap that binds is visible as a `wall_timeout` rather than as a missing result.
+
+**Green run:** `runs/suite-checkpoint-r38-job.json`.

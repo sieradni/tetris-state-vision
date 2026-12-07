@@ -13020,3 +13020,12 @@ refits and `6` deterministic refinements per seed - under a `2 GiB` ceiling, a `
 items; no accelerator.
 **Disk:** one report (`docs/exp152-entropy-refinement.json`), its receipts, and no new checkpoint, corpus or
 snapshot; retained bytes are under `2 MiB`.
+**Amended cost, 2026-12-07, before any report existed (V-377).** The cost line's "about `900` seconds" was the
+wrong estimate for the standing feature build: the first full execution (`runs/exp152-entropy-refinement-r9-job.json`,
+head `15fafc0`, the card's own rule after V-376's descent repair) completed the decision rows and seeds `0` and `1`
+- printing every gate and every arm figure - and was stopped by the declared `2,400` s wall cap at `2400.006` s
+(`wall_timeout`, exit `124`) partway through seed `2`, with a `981,704,704` B peak against the `2 GiB` ceiling and
+the host at `27.5`-`29.3` GiB of a `41.6` GiB commit limit. So neither the ceiling nor the host was binding: the
+measured rate is about `1,000` s per seed and the declaration could never finish. The re-issue declares `3,900` s
+and `6,000` work items. The rule, the gradient, the step, the prior, the norm, the initialisation, the three claims,
+every bar and the interpretation rule are unchanged, and no figure in this card turns on the wall cap.
