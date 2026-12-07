@@ -351,9 +351,13 @@ projection stays a comparison and a teacher (its prior still false on `71` of `1
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r36-job.json` (this page's own run; the receipt records the head it
-ran at and `git_dirty: false`). `runs/suite-checkpoint-r35-job.json` passed at `62b0921` before the
-oracle-read pass and is superseded; `runs/suite-checkpoint-r33-job.json` passed at `5def500` before the contrast-choice pass and is superseded;
+**Gate receipt:** `runs/suite-checkpoint-r37-job.json` (this page's own run; the receipt records the head it
+ran at and `git_dirty: false`). `runs/suite-checkpoint-r36-job.json` failed only on eight guard tests, each
+because this pass's first edit of this line replaced the previous citation instead of extending it and so
+dropped the `r34` entry those guards pin, and is retained as the record of that repair;
+`runs/suite-checkpoint-r35-job.json` passed at `62b0921` before the
+oracle-read pass and is superseded; `runs/suite-checkpoint-r34-job.json` passed at `a0487a6` before the
+soft-partition pass and is superseded; `runs/suite-checkpoint-r33-job.json` passed at `5def500` before the contrast-choice pass and is superseded;
 `runs/suite-checkpoint-r32-job.json` passed at `7f7e807` before the rule-choice pass and is superseded;
 `runs/suite-checkpoint-r31-job.json` passed at `7797ba6` before the soft-adaptation pass and is superseded;
 `runs/suite-checkpoint-r30-job.json` passed at `2f5ee6e` before the adaptation pass and is superseded;

@@ -7922,4 +7922,4 @@ floor to an estimator difference.
 gate compares medians, unless the equivalence gate is scoped to `realmatch_fourwide`, unless `protocol_gap` carries
 all three clients, and unless every gate is true in the committed report.
 
-**Green run:** `runs/suite-checkpoint-r36-job.json`.
+**Green run:** `runs/suite-checkpoint-r37-job.json`.

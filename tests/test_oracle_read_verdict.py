@@ -129,7 +129,8 @@ class VerdictTests(unittest.TestCase):
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("fourwide`'s gap is the fit population", state)
         self.assertIn("EXP-152", state)
-        self.assertIn("runs/suite-checkpoint-r36-job.json", state)
+        self.assertIn("runs/suite-checkpoint-r37-job.json", state)
+        self.assertIn("runs/suite-checkpoint-r34-job.json", state)
 
 
 if __name__ == "__main__":

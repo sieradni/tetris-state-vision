@@ -9481,4 +9481,4 @@ pooled figure against EXP-144's recorded board median of `0.0`, and the protocol
 claim floor to an estimator difference on a control client. V-374 records both; the bars and the decision rule were
 untouched and `r4` re-issued deterministically with the same out-of-fold figures. Receipt
 `runs/exp151-oracle-read-r4-job.json` (`2420.511` s, `passed`, at `4360c63` with the V-374 fix in the worktree);
-report `docs/exp151-oracle-read.json`; gate `runs/suite-checkpoint-r36-job.json`.
+report `docs/exp151-oracle-read.json`; gate `runs/suite-checkpoint-r37-job.json`.
