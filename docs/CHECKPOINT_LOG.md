@@ -9525,7 +9525,7 @@ receipt during the re-issues (V-375), now prevented by an exclusive lock and by 
 Receipt `runs/exp152-entropy-refinement-r10-job.json` (`passed`, exit `0`, `2636.872` s, at `fefb04a` with the V-376
 and V-377 repairs in the worktree, `997,240,832` B peak under a `2 GiB` ceiling); report
 `docs/exp152-entropy-refinement.json`; `void: false`, `deployable: false`; gate
-`runs/suite-checkpoint-r38-job.json`.
+`runs/suite-checkpoint-r38-job.json` (`passed`, exit `0`, `3,675` tests in `770.403` s at `a2a9974`, `git_dirty: false`, `970,981,376` B peak).
 
 **Next:** EXP-153 composes the two label-free terms the record holds - the deterministic surface constraint (EXP-138,
 `+0.048752` pooled at the shipping frame) applied to the cluster-aware map's logits - scored at the shipping frame

@@ -1,6 +1,6 @@
 # Contributor handoff - current state
 
-Status: **2026-12-06**, at the commit that carries this page. This page is the entry point: the state, the gate,
+Status: **2026-12-07**, at the commit that carries this page. This page is the entry point: the state, the gate,
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
@@ -352,8 +352,8 @@ projection stays a comparison and a teacher (its prior still false on `71` of `1
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r38-job.json` (this page's own run; the receipt records the head it
-ran at and `git_dirty: false`). `runs/suite-checkpoint-r37-job.json` passed at `bb73c6b` before the entropy-refinement pass and is superseded; `runs/suite-checkpoint-r36-job.json` failed only on eight guard tests, each
+**Gate receipt:** `runs/suite-checkpoint-r38-job.json` - `passed`, exit `0`, `3,675` tests in `770.403` s at
+`a2a9974` with `git_dirty: false` (this page's own run; it records the head it ran at and the tree's state). `runs/suite-checkpoint-r37-job.json` passed at `bb73c6b` before the entropy-refinement pass and is superseded; `runs/suite-checkpoint-r36-job.json` failed only on eight guard tests, each
 because this pass's first edit of this line replaced the previous citation instead of extending it and so
 dropped the `r34` entry those guards pin, and is retained as the record of that repair;
 `runs/suite-checkpoint-r35-job.json` passed at `62b0921` before the

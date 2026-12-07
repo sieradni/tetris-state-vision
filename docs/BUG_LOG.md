@@ -7952,7 +7952,7 @@ treated as an interrupted attempt and the driver moves on, instead of reporting 
 **Standing instrument:** `runs/_drive152.py`'s exclusive lock, whose contents are the live driver pid, and its
 skip-existing-receipt rule - one launch per receipt path, and every attempt number kept as evidence.
 
-**Green run:** `runs/suite-checkpoint-r38-job.json`.
+**Green run:** `runs/suite-checkpoint-r38-job.json` (`passed`, exit `0`, `3,675` tests in `770.403` s at `a2a9974`, `git_dirty: false`, `970,981,376` B peak).
 ## V-376 - EXP-152's declared step could raise the objective it minimises
 
 **What happened:** the first full execution of EXP-152 (`runs/exp152-entropy-refinement-r8-job.json`) printed, in
@@ -7983,7 +7983,7 @@ interpretation rule changed.
 non-increasing, norm restored to `1e-9`, prior held to `1e-9`, mass `0.5`, in every client and frame) and
 `tests/test_entropy_refinement.py`, which refuses a committed report whose traces break any of them.
 
-**Green run:** `runs/suite-checkpoint-r38-job.json`.
+**Green run:** `runs/suite-checkpoint-r38-job.json` (`passed`, exit `0`, `3,675` tests in `770.403` s at `a2a9974`, `git_dirty: false`, `970,981,376` B peak).
 ## V-377 - EXP-152's declared wall cap was below the measured cost of its own instrument
 
 **What happened:** the first full execution under the card's repaired rule
@@ -8012,7 +8012,7 @@ The card carries an amendment stating the measured rate, and the r9 attempt is r
 card's cost amendment cites the measured `~1,000` s per seed, and every report records its own `seconds` beside
 the driver's attempt table, so a cap that binds is visible as a `wall_timeout` rather than as a missing result.
 
-**Green run:** `runs/suite-checkpoint-r38-job.json`.
+**Green run:** `runs/suite-checkpoint-r38-job.json` (`passed`, exit `0`, `3,675` tests in `770.403` s at `a2a9974`, `git_dirty: false`, `970,981,376` B peak).
 
 ## V-378 - EXP-152's card carried one bar and one population count from the wrong field
 
@@ -8041,4 +8041,4 @@ The verdict does not turn on either: the arm reads `0.452707` against `0.452707`
 card's text and asserts the per-client and total population, so a numeral that drifts from its field fails the
 suite rather than the record.
 
-**Green run:** `runs/suite-checkpoint-r38-job.json`.
+**Green run:** `runs/suite-checkpoint-r38-job.json` (`passed`, exit `0`, `3,675` tests in `770.403` s at `a2a9974`, `git_dirty: false`, `970,981,376` B peak).
