@@ -12718,3 +12718,100 @@ itself (the `64` features do not separate that client's occupancy) or in the lin
 same features would recover it)? The decisive cheap instrument is the same frozen features scored by a nonlinear
 read fitted on `fourwide`'s own held-out labels as an oracle diagnostic: if that read reaches the bound, the
 limit is linear capacity; if it does not, the limit is the feature.
+
+### EXP-151 - card (2026-12-06) - is `fourwide`'s gap the cell view or the linear read-out?
+
+Committed before execution. Every bar, hyperparameter, fold and decision rule below is fixed by this commit; the
+report is written once every gate reproduces, and nothing here may be changed afterwards.
+
+**Question.** EXP-150 excluded the partition: a soft-EM partition with the same rule moved `fourwide`'s read
+`+0.005618` (bar `0.020`) while rotating its discriminant by `39%` of its norm. The remaining candidates are the
+frozen `64`-feature cell view and the linear read-out. EXP-145 measured `0.955133` pooled / `0.964071` median with a
+**linear** map fitted leave-one-board-out on `fourwide`'s own granted-placement rows, so a labeled linear read
+already reaches the bound; what is unmeasured is whether that figure is a ceiling of the *features* or of the
+*linear read*. This card measures it with a declared nonlinear read of the same features.
+
+**Hypothesis pair - falsifiable, no third reading.**
+- **H1 (linear capacity):** a declared nonlinear read fitted on `fourwide`'s own held-out labels reaches the bound
+  out-of-fold - pooled F1 at the granted placement at least `0.9551330798479089` - so the features support the
+  figure and the linear read-out's capacity is what limits the deployable read.
+- **H2 (feature limit):** the same read falls at least `0.020` short - at most `0.9351330798479089` - so the
+  declared read family cannot extract more from these `64` dimensions and the limit is the feature. Each way is a
+  refusal of the other hypothesis and is itself the finding.
+
+**The decision rule, fixed here.** The primary statistic is the **best out-of-fold pooled F1** on `fourwide` at the
+granted placement among the three declared widths, in all three seeds. `>= 0.9551330798479089` ->
+`read-capacity-is-the-limit`; `<= 0.9351330798479089` -> `feature-is-the-limit`; strictly between the two ->
+`read-family-short`, which says the declared capacity closes part of the gap and cannot separate the mechanisms.
+If the best nonlinear out-of-fold figure on **either** specialised client falls more than `0.020` below that
+client's own 5-fold linear figure, the diagnostic is `read-family-underpowered` and **no** statement about
+`fourwide`'s mechanism follows - the read is then simply weaker than a linear one and its shortfall says nothing
+about the feature.
+
+**Fitting on the evaluated boards is not headroom.** Every reported figure is **out-of-fold**: board-grouped
+5-fold cross-fitting, fold of board `i` of a client's `120` equal to `i % 5`, so each board is scored by a read
+fitted on the `96` boards of the other four folds. The **in-sample** figure - each read refitted on all `120` boards
+and scored on the same boards - is reported beside every out-of-fold figure and the verdict does **not** turn on it.
+EXP-145's leave-one-board-out linear read is also recomputed, because the bound it produced is itself
+leave-one-board-out; a separate gate requires the 5-fold linear read to sit within `0.020` of it on all three
+clients, so the 5-fold and leave-one-board-out numbers are comparable before any nonlinear number is read.
+
+**The one changed mechanism - the read, and nothing else.** The cell view is byte-identical to EXP-142 through
+EXP-150: the checkpoint's own `Linear(64, 1)` occupancy head, the frozen `64` features captured from the same
+forward pass on a board's own pixels, the fit corpus's own-placement standardisation `(x - mean) / deviation` from
+the seeded fit draw, the V-365 un-standardisation, plain `> 0`, no threshold, no per-board adjustment, no column
+offset, no exact-constraint term, `540` fit boards, the `120` held-out boards and the three paired seeds. Nothing
+ships: the head, the standardisation and the crossing are untouched, so a difference between reads is attributable
+to the read alone.
+
+**Declared read family, fixed here and nowhere tuned on this run's numbers.**
+1. Shape `Linear(64, h) - GELU - Linear(h, 1)` with `h` in `{64, 256, 512}` - three widths, no others.
+2. Adam at learning rate `2e-3`, weight decay `1e-4`, batch `4096`, `400` steps, `BCEWithLogitsLoss`, on the
+   standardised features; no early stopping, no validation split, no class weighting, no learning-rate schedule.
+3. Torch seed `810000 + 1000*width_index + 17*fold + 7*seed`, so every fold's read is reproducible.
+4. Decision `score > 0`, the same plain crossing the linear arms use; no threshold is fitted or swept.
+5. The claim turns on the best out-of-fold pooled figure among the three widths. No width, step count, seed or
+   optimiser setting may be added, removed or retuned after a number is seen; a card that needs one gets a new card.
+
+**Controls.** The same three reads are fitted on `fourtris`'s and `blueprint`'s held-out labels under the same
+protocol. Their linear leave-one-board-out reads are `0.940247`/`0.940247`/`0.956118` (median `0.978251`) and
+`0.971074` (median `0.980392`), so a nonlinear read that collapses on both controls is a read-capacity artefact and
+is recorded as such rather than read as evidence about `fourwide`.
+
+**What would count as evidence about the mechanism.** Only a result where the declared reads are at least as strong
+as the linear read on the controls, and the `fourwide` figure is the one that crosses or misses the bar. A
+`fourwide`-only shortfall with controls intact points at the feature; a `fourwide` figure that reaches the bound
+points at the read's capacity. Neither is a deployable read, a selector change or a claim about accuracy.
+
+**Arms and gates, per seed, at the tolerances prior cards used.** Shipped head `0.455638`/`0.522488` and the
+deterministic projection `0.504390`/`0.556205` at `1e-12`; EXP-143's truth refit, EXP-144's mixed arm including
+`fourwide` exact `0.0`, EXP-146's hard arm `0.493983`/`0.494081`/`0.493983` with board median `0.519566`, EXP-147's
+soft arm, and **EXP-145's leave-one-board-out linear oracle** at both frames for all three clients at `1e-6`
+(`0.955133`/`0.964071` for `fourwide`, `0.940247`/`0.940247`/`0.956118` and `0.971074` for the controls, and
+`0.651107`/`0.677575`/`0.682353` at the shipped frame). A reproduction failure is a void run and a card defect,
+never a relaxed bar. The cross-fitting gate requires `|linear-5fold - linear-LOBO| <= 0.020` on all three clients.
+
+**No deployable read.** This card ships nothing. The read is fitted on held-out labels, is scored on the boards it
+was fitted against out-of-fold, and cannot appear in any inference path. No selector, threshold, flag or head
+changes, and no accuracy, deployability or release claim follows from any figure here; the report records
+`deployable: false` and the card states the same.
+
+**Population:** the `120` held-out boards per client the prior cards fix, in the three paired fit-draw seeds
+`600000 + 20000*s + client*1000 + index` (`s` in `{0, 1, 2}`, `540` fit boards), five board-grouped folds per
+client, and the three declared widths per fold.
+**Admission:** the linear leave-one-board-out oracle must reproduce EXP-145 at `1e-6` at both frames for all three
+clients, the five arm gates must reproduce at their recorded tolerances, and the 5-fold linear read must sit within
+`0.020` of the leave-one-board-out figure on every client, before any nonlinear number is read.
+**Kill: 1** card defect voids the run - a gate that does not reproduce, a fold that leaves a board unscored, or a
+read whose seed is not the one declared here; each is fixed in the harness and re-issued with every bar and the
+decision rule untouched.
+**Cheapest instrument:** this card is the cheap instrument. It fits no model of the corpus, writes no checkpoint,
+touches no pixels beyond the standing `120`-board held-out population the prior cards already render, and decides
+between the two mechanisms without a training run. A card that instead fitted a deployable nonlinear read-out
+across clients would be pricing the same question at corpus scale.
+**Cost:** one gated run of about `2,500` seconds - the standing feature build plus `1,080` leave-one-board-out
+linear fits and `162` declared-read fits - under a `2 GiB` ceiling, a `5,400` s wall cap and `4,600` work items;
+no accelerator. The declared read cost was measured on synthetic data of the same shape (`0.84` s, `2.44` s and
+`4.9` s per fold at the three widths) before the card was committed.
+**Disk:** one report (`docs/exp151-oracle-read.json`), its receipts and no new checkpoint, corpus or snapshot;
+retained bytes are under `2 MiB`.
