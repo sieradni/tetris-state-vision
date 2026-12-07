@@ -231,29 +231,48 @@ def solve_bias(features, weight, prior, low=-80.0, high=80.0, iterations=70):
 
 
 def refine(features, weight, bias, steps=STEPS, prior=PRIOR):
-    """Entropy minimisation at fixed norm under a balanced-class prior: the card's one changed mechanism."""
+    """Entropy minimisation at fixed norm under a balanced-class prior: the card's one changed mechanism.
+
+    V-376: the declared step `eta = 1/mean(||x||^2)` is the *first trial* step, and a step that does not lower
+    the mean entropy is halved before it is taken, so no accepted step raises the objective. If no halving of the
+    first trial lowers it, the rule stops there: the entropy criterion has nothing left to improve at that
+    client and frame, and the map is the cluster discriminant unchanged. Both outcomes are recorded.
+    """
     w = np.asarray(weight, dtype=np.float64).copy()
     radius = float(np.linalg.norm(w))
     if radius <= 0.0:
         raise RuntimeError("the cluster discriminant is the zero vector; the rule has no initialisation")
     b = solve_bias(features, w, prior)
     initial = mean_entropy(features, w, b)
+    current = initial
     scale = 1.0/float(np.mean(np.sum(features**2, axis=1)))
-    previous = initial
+    used = 0
+    halvings = 0
     monotone = True
-    trace = []
     norm_error = 0.0
     prior_error = 0.0
+    trace = []
     for step in range(1, steps+1):
         z = features @ w + b
         p = sigmoid(z)
         gradient = -np.mean((z*p*(1.0-p))[:, None]*features, axis=0)
-        w = w-scale*gradient
-        w = w*(radius/np.linalg.norm(w))
-        b = solve_bias(features, w, prior)
-        current = mean_entropy(features, w, b)
-        monotone = monotone and bool(current <= previous+1e-12)
-        previous = current
+        trial = scale
+        accepted = False
+        for _ in range(20):
+            candidate = w-trial*gradient
+            candidate = candidate*(radius/float(np.linalg.norm(candidate)))
+            candidate_b = solve_bias(features, candidate, prior)
+            value = mean_entropy(features, candidate, candidate_b)
+            if value <= current-1e-15:
+                monotone = monotone and bool(value <= current)
+                w, b, current = candidate, candidate_b, value
+                used = step
+                accepted = True
+                break
+            trial *= 0.5
+            halvings += 1
+        if not accepted:
+            break
         norm_error = max(norm_error, abs(float(np.linalg.norm(w))/radius-1.0))
         prior_error = max(prior_error, abs(float(sigmoid(features @ w + b).mean())-prior))
         if step % 50 == 0:
@@ -261,7 +280,7 @@ def refine(features, weight, bias, steps=STEPS, prior=PRIOR):
                           "occupied_mass": float(sigmoid(features @ w + b).mean())})
     cosine = float(w @ weight/(radius*radius))
     return w, float(b), {
-        "steps": steps, "radius": radius, "eta": scale,
+        "steps": steps, "steps_used": used, "halvings": halvings, "radius": radius, "eta": scale,
         "entropy_initial": initial, "entropy_final": mean_entropy(features, w, b),
         "entropy_monotone": monotone, "norm_error": norm_error, "prior_error": prior_error,
         "angle_degrees": float(np.degrees(np.arccos(np.clip(cosine, -1.0, 1.0)))),

@@ -7923,3 +7923,64 @@ gate compares medians, unless the equivalence gate is scoped to `realmatch_fourw
 all three clients, and unless every gate is true in the committed report.
 
 **Green run:** `runs/suite-checkpoint-r37-job.json`.
+## V-375 - Two drivers wrote one receipt, and a deleted lock let a third start
+
+**What happened:** while re-issuing EXP-152 after host-pressure kills, two copies of `runs/_drive152.py` were alive
+at once and both targeted `runs/exp152-entropy-refinement-r6-job.json`. The second copy's `run_bounded.py` write
+raised `FileExistsError` against the first's file, and the first driver then read that path as
+`status: running`, `elapsed_seconds: 0.299` - an admission record, not an outcome - exited its loop as a
+non-pressure failure, and left the other launch unsupervised. The surviving launch ended `memory_pressure`, exit
+`125`, at `158.395` s with a `486,789,120` B peak, so no measurement was lost, but the attempt's evidence and its
+driver disagreed about what had happened.
+
+**Why it mattered:** a receipt is the evidence of exactly one bounded launch, and EXP-152's record depends on an
+attempt table read from those receipts. Two drivers on one path make that table untrustworthy at the point where
+it is meant to prove the host, not the instrument, is the blocker.
+
+**Root cause:** the driver had no exclusivity. It was restarted while an earlier copy was still alive (the copy
+outlived the shell that started it), and the first attempt at a lock file was defeated by the restart procedure
+itself: `rm -f runs/_drive152.lock` deleted a file another driver was still holding, after which the
+`O_CREAT|O_EXCL` creation succeeded a second time.
+
+**Fix:** the driver takes `runs/_drive152.lock` with `O_CREAT|O_EXCL`, writes its pid and exits if the file
+exists, and the lock is never removed by hand while a driver is alive. Attempt numbers are never reused: a
+receipt that already exists is kept as evidence and skipped. A receipt that reads `running` or `admitted` is
+treated as an interrupted attempt and the driver moves on, instead of reporting a defect.
+
+**Detection class:** driver-level concurrency on a shared evidence path.
+
+**Standing instrument:** `runs/_drive152.py`'s exclusive lock, whose contents are the live driver pid, and its
+skip-existing-receipt rule - one launch per receipt path, and every attempt number kept as evidence.
+
+**Green run:** `runs/suite-checkpoint-r38-job.json`.
+## V-376 - EXP-152's declared step could raise the objective it minimises
+
+**What happened:** the first full execution of EXP-152 (`runs/exp152-entropy-refinement-r8-job.json`) printed, in
+its first seed at the granted placement, `fourwide` entropy `0.034873 -> 0.034909` - a rise - while the other
+clients' entropy fell by `1e-5`-class amounts. The card's own gate requires the mean entropy not to rise, so the run
+would have been void, and its read (`0.473225` shipped pooled against the cluster arm's `0.495264`) describes a
+step that stepped uphill.
+
+**Why it mattered:** the rule is an entropy *minimisation*. A fixed step of `eta = 1/mean(||x||^2)` is a descent
+step only where the objective's curvature is below `1/eta`; at `fourwide`'s granted placement the curvature near
+the cluster discriminant is larger, so the declared step overshoots the minimum and ends higher than it started. A
+rule that reports a rotation while raising its own objective is not the criterion the card pre-registered.
+
+**Root cause:** the step size was derived from the data's scale alone, with no descent check. The instrument had
+no way to notice, because it recorded `entropy_initial` and `entropy_final` but the step was applied unconditionally.
+
+**Fix:** the declared `eta` is the first *trial* step; if the trial does not lower the mean entropy by more than
+`1e-15`, it is halved, up to twenty times, before the step is taken. The accepted step is always a descent step,
+so the trajectory is monotone by construction, and the norm restoration and the balanced-prior solve are applied to
+the accepted candidate. If no halving of the first trial descends, the rule stops at that client and frame and
+records `steps_used: 0`: the criterion has nothing to improve there. The report now carries `steps_used` and
+`halvings`, and the budget stays the card's `200` steps. No bar, claim, gradient, prior, norm, initialisation or
+interpretation rule changed.
+
+**Detection class:** optimisation steps applied without a descent check.
+
+**Standing instrument:** the `refinement_well_posed` gate in `scripts/exp152_entropy_refinement.py` (entropy
+non-increasing, norm restored to `1e-9`, prior held to `1e-9`, mass `0.5`, in every client and frame) and
+`tests/test_entropy_refinement.py`, which refuses a committed report whose traces break any of them.
+
+**Green run:** `runs/suite-checkpoint-r38-job.json`.
