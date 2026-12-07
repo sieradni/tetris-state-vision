@@ -12030,6 +12030,12 @@ and the interpretation rule are written into it and committed with this card.
 - Disk: one report under `2` MiB.
 
 
+
+**Amended by EXP-151, 2026-12-06:** the `0.955133` figure is not a ceiling of the linear read. A `512`-unit
+nonlinear read of the same `64` features, fitted on the client's own held-out labels and scored out-of-fold, reads
+`0.954907`/`0.953799`/`0.954115` - below the bound, never above the 5-fold linear read's `0.957051` - so extra
+capacity buys less than the `0.020` floor and the figure is what the features carry for that client at that
+placement. The bound stands as a bound; what it no longer implies is that a richer read would raise it.
 ### EXP-146 - result
 
 Result (2026-12-06): **run, (1) and (2) met, (3) refused in all three draws - the inverted orientation IS
@@ -12719,6 +12725,12 @@ same features would recover it)? The decisive cheap instrument is the same froze
 read fitted on `fourwide`'s own held-out labels as an oracle diagnostic: if that read reaches the bound, the
 limit is linear capacity; if it does not, the limit is the feature.
 
+
+**Amended by EXP-151, 2026-12-06:** with the partition excluded, the read's form is excluded too. A declared
+three-width nonlinear read on the same features reaches `0.954907`/`0.953799`/`0.954115` out-of-fold against the
+`0.955133` bound and never exceeds the linear read, so the remaining `fourwide` gap is neither the feature nor the
+read: the deployable arms fit on other clients' boards (`0.493983`/`0.499601` at that placement) while any in-domain
+fit reads `0.955`. The term the next card attacks is the fit population.
 ### EXP-151 - card (2026-12-06) - is `fourwide`'s gap the cell view or the linear read-out?
 
 Committed before execution. Every bar, hyperparameter, fold and decision rule below is fixed by this commit; the
@@ -12815,3 +12827,75 @@ no accelerator. The declared read cost was measured on synthetic data of the sam
 `4.9` s per fold at the three widths) before the card was committed.
 **Disk:** one report (`docs/exp151-oracle-read.json`), its receipts and no new checkpoint, corpus or snapshot;
 retained bytes are under `2 MiB`.
+
+### EXP-151 - result
+
+Result (2026-12-06): **run, killed once by host pressure and voided once by two gate expressions, then re-issued;
+the declared nonlinear read reaches `0.954907`/`0.953799`/`0.954115` out-of-fold against a `0.955133` bound, so the
+pre-registered rule lands in its own band - the read's capacity is not the term, and neither is the feature.**
+Receipt `runs/exp151-oracle-read-r4-job.json` (`passed`, exit `0`, `2420.511` s, at `4360c63` with the V-374
+harness fix in the worktree, `1.04` GiB peak under a `2 GiB` ceiling). Report
+`docs/exp151-oracle-read.json`; `void: false`, `deployable: false`.
+
+**What was tested.** One thing: the read. The cell view is byte-identical to EXP-142 through EXP-150 - the
+checkpoint's own `Linear(64, 1)` head, the frozen `64` features from the same forward pass, the fit corpus's
+own-placement standardisation, the V-365 un-standardisation, plain `> 0`, `540` fit boards, the `120` held-out
+boards, the three paired seeds - and the reads are three declared widths of `Linear(64, h) - GELU - Linear(h, 1)`
+(`h` in `{64, 256, 512}`), Adam at `2e-3` with weight decay `1e-4`, batch `4096`, `400` steps, fitted on
+`fourwide`'s own held-out labels and scored **out-of-fold** by board-grouped five-fold cross-fitting (`i % 5`). The
+in-sample figure is reported beside every out-of-fold figure and no verdict turns on it. EXP-145's own
+leave-one-board-out **linear** read is recomputed as the protocol-identity gate.
+
+**The verdict the rule yields.** The primary statistic is the best out-of-fold pooled F1 on `fourwide` at the
+granted placement: **`0.954907`/`0.953799`/`0.954115`** (all three from `mlp512`), against the bound
+`0.9551330798479089` and the lower edge `0.9351330798479089`. It is **below the bound by `0.000226`/`0.001334`/
+`0.001019` and far above the lower edge**, so per the card: `nonlinear_reaches_bound` **refused**,
+`nonlinear_exceeds_linear` **refused** (its bar, the 5-fold linear `0.957051` plus `0.020`, is `0.977051`), and
+`controls_hold` **met**. Attribution: **`read-family-short`** - the pre-registered band, recorded as such rather than
+widened. In-sample for the same read and seed: `0.977186`/`0.979638`/`0.979992`, so the cross-fitting costs about
+`0.023` and the reported figure is genuinely out-of-fold.
+
+**The controls, beside it.** `fourtris` out-of-fold `0.974414`/`0.972973`/`0.975506` against its 5-fold linear
+`0.976962`; `blueprint` `0.975138`/`0.975912`/`0.974236` against `0.961445`. Both stay inside `0.020` of their own
+linear read, so the declared family is not a weak read: the `fourwide` result is not an artefact of under-power, and
+the diagnostic is interpretable. Paired seed spread: `0.001108` (`fourwide`), `0.002533` (`fourtris`), `0.001676`
+(`blueprint`).
+
+**Protocol identity, and one honest caveat.** The leave-one-board-out linear read reproduces EXP-145 exactly at
+`1e-6`: `fourwide` `0.955133`/`0.964071`, `fourtris` `0.940247`/`0.940247`/`0.956118`, `blueprint` `0.971074`, and
+the shipped frame's `0.651107`/`0.677575`/`0.682353`. The 5-fold linear read sits `+0.001918` above it on
+`fourwide`, `-0.009629` on `blueprint`, and `+0.036715` on `fourtris`, so the two estimators agree where the verdict
+turns and the control's spread is recorded in the report's `protocol_gap` block rather than hidden.
+
+**What the arm reads, in one sentence each.** The bound is not a *linear* ceiling: a `512`-unit nonlinear read of the
+same `64` features reaches within `0.0013` of it and never above it, so extra capacity buys at most `0.019` - less
+than the programme's `0.020` floor - and is not what stands between `fourwide` and `0.955133`. Nor is it a *feature*
+shortfall at that figure: an in-domain linear read reaches the bound, so the features carry it. What separates
+`0.494`-class from `0.955`-class on the same features is **where the map is fitted**: the deployable arms fit on other
+clients' boards and read `0.493983`/`0.499601` at that placement, while any read fitted on `fourwide`'s own boards -
+linear or not - reads `0.955`. The gap is the fit population.
+
+**Amended by EXP-151, 2026-12-06.** EXP-145's `0.955133` is not a bound on what a linear read can do and not a
+ceiling that a richer read could raise: it is what the frozen features carry for that client at that placement, and
+a `512`-unit read with `0.020` of headroom to spend does not exceed it. EXP-150's exclusion of the partition stands
+and is joined by the exclusion of the read's form, so the remaining mechanism is the one that fits the map.
+
+**What is banked.** The measured exclusion of read capacity as the explanation of `fourwide`'s gap, on the same
+features and protocol as every prior arm; the in-domain-versus-cross-client contrast that isolates the fit
+population as the binding term; and three deterministic out-of-fold figures that any later read must beat.
+
+**What stays unbanked.** Anything at `0.513983` or above on the deployable arms; the `0.955133` figure itself, which
+needs the client's own labels and ships nothing; and any claim that a deployable read has been improved, because this
+card changed no shipped read, selector, threshold or cell view.
+
+**The next card.** EXP-152 attacks the mechanism this card isolates - the fit population - with an **in-domain,
+label-free discriminative refinement**: the linear map is refitted on the target client's own unlabelled cells at
+the shipping placement by entropy minimisation under a balanced-class prior, initialised at EXP-146's cluster
+discriminant and with no source anchor (the anchor EXP-147 used is the term that pinned `fourwide` to an inverted
+source direction). It is scored at the shipping frame against EXP-150's selector plus `0.020`, at the granted
+placement against `0.493983` plus `0.020` as a diagnostic, against `fourwide`'s own shipping-frame oracle of `0.677`
+as its ceiling, and against the `0.020` cost trade with the specialised clients held.
+
+**The single most informative question this card leaves open.** Whether the in-domain direction is recoverable
+without labels at all: the features support it linearly, the cluster partition already finds the classes, and the
+untried discriminator is a discriminative rather than a generative criterion on the same unlabelled cells.

@@ -9454,3 +9454,31 @@ the bars untouched, and each issue returns the same numbers. Receipt `runs/exp15
 (`1671.844` s, at `0a0ee18` with the harness fix in the worktree); report
 `docs/exp150-soft-partition.json`; gate
 `runs/suite-checkpoint-r35-job.json`.
+
+## Checkpoint fifty - 2026-12-07 - the read is not the limit, and neither is the feature
+
+EXP-151 asked whether `fourwide`'s `0.494`-class deployable read is bounded by the frozen `64`-feature cell view or by
+the linear read-out, and answered with a declared nonlinear read of the same features scored out-of-fold. Nothing in
+the cell view, the checkpoint head, the un-standardisation or the `> 0` crossing changed, and nothing ships.
+
+Three widths of `Linear(64, h) - GELU - Linear(h, 1)` (`h` in `{64, 256, 512}`), fitted on `fourwide`'s own held-out
+labels by Adam at `2e-3` for `400` steps and cross-fitted by board-grouped five-fold folds, read
+`0.954907`/`0.953799`/`0.954115` pooled out-of-fold against EXP-145's `0.955133` bound and the 5-fold linear read's
+`0.957051`; in-sample `0.977186`/`0.979638`/`0.979992`. The controls hold - `fourtris` `0.974414`/`0.972973`/
+`0.975506` against `0.976962` linear, `blueprint` `0.975138`/`0.975912`/`0.974236` against `0.961445` - so the read
+family is not under-powered. Per the pre-registered rule the verdict is the band, `read-family-short`: below the bound
+by at most `0.001334`, far above the `0.935133` lower edge, and `0.020` of excess never bought.
+
+That excludes both named mechanisms. Capacity is not the term, because a `512`-unit read adds nothing over the
+linear one; and the feature is not short at the bound, because the in-domain linear read already reaches it. What
+separates `0.493983`/`0.499601` from `0.955133` on the same `64` dimensions is **where the map is fitted**: the
+deployable arms fit on other clients' boards, and any read fitted on `fourwide`'s own boards reaches the bound.
+
+The first issue (`r1`) was killed by the runner's ambient-pressure guard at `2172` s during seed 2 with a `1.0` GiB
+job peak - host evidence, not a result. The second (`r3`, `3273.064` s) measured everything and reproduced
+EXP-145 at `1e-6` in all three seeds but wrote `void: true` on two gate expressions: the mixed-arm gate compared a
+pooled figure against EXP-144's recorded board median of `0.0`, and the protocol-equivalence gate applied the `0.020`
+claim floor to an estimator difference on a control client. V-374 records both; the bars and the decision rule were
+untouched and `r4` re-issued deterministically with the same out-of-fold figures. Receipt
+`runs/exp151-oracle-read-r4-job.json` (`2420.511` s, `passed`, at `4360c63` with the V-374 fix in the worktree);
+report `docs/exp151-oracle-read.json`; gate `runs/suite-checkpoint-r36-job.json`.

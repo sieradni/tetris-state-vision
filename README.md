@@ -526,6 +526,14 @@ exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of t
 `0.120830`/`0.067434`/`0.099194` of shipped-frame F1
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
 
+**2026-12-06, EXP-151: `fourwide`'s gap is the fit population, not the feature or the read.** A declared
+three-width nonlinear read on the same frozen `64` features, fitted on the client's own held-out labels and scored
+out-of-fold, reads `0.954907`/`0.953799`/`0.954115` against EXP-145's `0.955133` bound - below it, and never above
+the 5-fold linear read's `0.957051` - so capacity buys less than the `0.020` floor and the bound is what the features
+carry. With the partition already excluded, the term that separates `0.494`-class from `0.955`-class on the same
+features is where the map is fitted; the next card attacks that, and nothing here ships a read
+([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-151; report `docs/exp151-oracle-read.json`).
+
 **2026-12-06, EXP-150: the remaining `fourwide` gap is not the partition.** A two-component soft-EM mixture
 replacing the cluster arm's hard assignment - responsibilities from the client's own unlabelled cells, oriented
 by the fit corpus's class means, scored by the responsibility-weighted centroids - reads `fourwide` at

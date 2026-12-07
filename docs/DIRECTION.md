@@ -168,6 +168,15 @@ together, which corrects the one-budget reading in the paragraph above. The proj
 
 
 
+**2026-12-06, EXP-151: `fourwide`'s gap is the fit population, not the feature or the read.** Three declared
+nonlinear reads - `Linear(64, h) - GELU - Linear(h, 1)` at `h` in `{64, 256, 512}` - fitted on the client's own
+held-out labels and scored out-of-fold by board-grouped five-fold cross-fitting read
+`0.954907`/`0.953799`/`0.954115` against EXP-145's `0.955133` bound, below it and never above the 5-fold linear
+read's `0.957051`, so the pre-registered rule lands in its band (`read-family-short`) and the two named mechanisms
+are both excluded: capacity buys less than the `0.020` floor, and an in-domain linear read already reaches the
+bound. What separates `0.494`-class from `0.955`-class on the same features is where the map is fitted. The next
+deployable card attacks that: an in-domain entropy-minimising refinement on the target's own unlabelled cells.
+
 **2026-12-06, EXP-150: the remaining `fourwide` gap is not the partition.** Replacing the cluster arm's hard
 two-means with a two-component soft-EM mixture - responsibilities from the client's own unlabelled cells,
 initialised at the fit corpus's class means, oriented by the source, scored by the responsibility-weighted

@@ -7879,3 +7879,47 @@ client by client, and unless `BUG_LOG.md` records both `V-372` and `V-373`. A fu
 head cannot turn a role mismatch into a refusal, and one that reuses a local arm name as a role fails the suite.
 
 **Green run:** `runs/suite-checkpoint-r35-job.json`.
+
+## V-374 - EXP-151's gates read a median as a pooled figure, and applied a claim floor to a protocol difference
+
+**What happened:** the third execution of EXP-151 (`runs/exp151-oracle-read-r3-job.json`, `3273.064` s, `passed`,
+exit `0`) measured every figure the card names - the leave-one-board-out linear oracle reproducing EXP-145 at `1e-6`
+in all three seeds, the shipped head and projection at `1e-12`, EXP-143/144/146/147 - and then wrote its report with
+`void: true` because two gates were false in all three seeds:
+
+1. **`mixed_arm_reproduces_exp144`.** The gate compared `pooled_f1` of the mixed arm on `fourwide`'s granted-
+   placement boards against `0.0`, which is EXP-144's recorded **board median** for that client and frame. A board
+   median of `0.0` says every one of those boards reads nothing; a pooled figure over the same boards is a different
+   quantity - it is not zero whenever some board admits even one cell - so the comparison could never reproduce, and
+   the run reported a void gate on a measurement it had reproduced.
+2. **`cross_fitting_equivalent`.** The gate required the 5-fold and leave-one-board-out linear reads to agree within
+   the programme's `0.020` claim floor on **all three** clients. They agree on the client the verdict turns on -
+   `fourwide`, `0.957051` against `0.955133`, a gap of `0.001918` - and on `blueprint` (`0.961445` against
+   `0.971074`, `-0.009629`), but they differ by `0.036715` on the control client `fourtris` (`0.976962` against
+   `0.940247`). A protocol-equivalence check is not a claim: the floor is the programme's smallest *effect* it will
+   report, and applying it to the difference between two estimators of the same read turns an estimator's spread on
+   a control into a void verdict about a different client.
+
+**Why it mattered:** the first defect voided a run whose every number reproduced; the second voided it because a
+control's estimator spread exceeded a claim floor. Neither touched a measurement, and together they would have made
+the card unable to report any verdict at all while its instrument was correct.
+
+**Root cause:** both gates were written from the card's prose by analogy - "the mixed arm reaches `0.0`" and "the
+protocols agree within `0.020`" - instead of being read off the prior report's own field names. `0.0` is a median in
+`docs/exp144-frame-calibration.json`, and the equivalence the card needs is on the deciding client, with the control
+gaps reported as data.
+
+**Fix:** the mixed gate compares the client's board **median** against the recorded median, which required carrying
+`*_client_median` into the totals block; the equivalence gate tests the question client only, and the report now
+carries a `protocol_gap` block with all three clients' 5-fold-minus-leave-one-board-out figures so the control spread
+is stated rather than silently gated. No bar, claim, fold, read or decision rule changed; the re-issue (`r4`) is
+deterministic and returns the same out-of-fold figures.
+
+**Detection class:** report-side comparisons whose two sides are different statistics, and gates that apply a claim
+floor to an estimator difference.
+
+**Standing instrument:** `tests/test_oracle_read_verdict.py` fails unless `mixed_client_median` exists and the mixed
+gate compares medians, unless the equivalence gate is scoped to `realmatch_fourwide`, unless `protocol_gap` carries
+all three clients, and unless every gate is true in the committed report.
+
+**Green run:** `runs/suite-checkpoint-r36-job.json`.

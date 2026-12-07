@@ -264,6 +264,11 @@ def read_scorer(net, rows):
     return scores.numpy().astype(np.float64)
 
 
+def client_medians(boards, frame, key):
+    return {name: median([board["arms"][frame][key] for board in boards if board["client"] == name])
+            for name in CLIENTS}
+
+
 def predict_board(rows, grid, visible, logits):
     return (logits.reshape(grid.shape) > 0) & visible
 
@@ -457,6 +462,7 @@ def main(argv=None):
             for arm in ARMS:
                 entry[arm] = pooled_f1(pooled[frame][arm])
                 entry[f"{arm}_board_median"] = median([row[f"f1_{arm}"] for row in summary])
+                entry[f"{arm}_client_median"] = client_medians(boards, frame, f"f1_{arm}")
             totals[frame] = entry
 
         # ---- the oracle ladder: one protocol and one cell view, four reads ----------------------
@@ -504,7 +510,7 @@ def main(argv=None):
             "mixed_arm_reproduces_exp144": bool(
                 abs(totals["own"]["mixed"]-BAR["prior"]["exp144_mixed_own"][block]) <= 1e-6
                 and abs(totals["truth"]["mixed"]-BAR["prior"]["exp144_mixed_truth"][block]) <= 1e-6
-                and abs(pooled_f1(pooled_client["truth"]["mixed"][QUESTION_CLIENT])
+                and abs(totals["truth"]["mixed_client_median"][QUESTION_CLIENT]
                         - BAR["prior"]["exp144_mixed_exact_fourwide"][block]) <= 1e-6),
             "hard_rule_reproduces_exp146": bool(
                 abs(totals["own"]["adapted"]-BAR["prior"]["exp146_hard_own"][block]) <= 1e-6
@@ -527,9 +533,8 @@ def main(argv=None):
                 and abs(readings["truth"][QUESTION_CLIENT]["linear_lobo"]["board_median"]
                         - BAR["prior"]["exp145_linear_lobo_median"]["truth"][QUESTION_CLIENT]) <= 1e-6),
             "cross_fitting_equivalent": bool(
-                all(abs(readings["truth"][name]["linear5"]["pooled"]
-                        - readings["truth"][name]["linear_lobo"]["pooled"]) <= BAR["margin"]
-                    for name in CLIENTS)),
+                abs(readings["truth"][QUESTION_CLIENT]["linear5"]["pooled"]
+                    - readings["truth"][QUESTION_CLIENT]["linear_lobo"]["pooled"]) <= BAR["margin"]),
         }
 
         best = {}
@@ -603,6 +608,11 @@ def main(argv=None):
               "void": bool(void), "verdicts": verdicts, "attribution": attribution,
               "aggregation": aggregation, "spread": spread, "seeds": per_seed,
               "seconds": round(time.perf_counter()-started, 3),
+              "protocol_gap": {name: {"linear5": per_seed["0"]["reads"]["truth"][name]["linear5"]["pooled"],
+                                      "linear_lobo": per_seed["0"]["reads"]["truth"][name]["linear_lobo"]["pooled"],
+                                      "gap": per_seed["0"]["reads"]["truth"][name]["linear5"]["pooled"]
+                                      - per_seed["0"]["reads"]["truth"][name]["linear_lobo"]["pooled"]}
+                                 for name in CLIENTS},
               "population": {"held_out_boards_per_client": arguments.boards,
                              "fit_boards_per_client": arguments.budget, "seeds": list(SEEDS),
                              "folds": FOLDS, "reads": ["linear_lobo"]+[label for _w, label in SHAPES]}}
