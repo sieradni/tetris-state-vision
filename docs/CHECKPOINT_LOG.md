@@ -9482,3 +9482,52 @@ claim floor to an estimator difference on a control client. V-374 records both; 
 untouched and `r4` re-issued deterministically with the same out-of-fold figures. Receipt
 `runs/exp151-oracle-read-r4-job.json` (`2420.511` s, `passed`, at `4360c63` with the V-374 fix in the worktree);
 report `docs/exp151-oracle-read.json`; gate `runs/suite-checkpoint-r37-job.json`.
+
+## Checkpoint fifty-one - 2026-12-07 - the labels-free direction stalls under a discriminative criterion
+
+EXP-152 asked whether `fourwide`'s in-domain direction is recoverable **without labels**, which EXP-151 had left as
+the only open mechanism: the feature and the read are excluded, an in-domain *labelled* linear read reaches
+`0.955133`, and every deployable arm fitted elsewhere reads `0.493983`-class. The card's mechanism was the one
+untested label-free criterion - discriminative entropy minimisation on the client's own unlabelled cells at fixed
+norm under a balanced prior `pi = 0.5`, initialised at EXP-146's cluster discriminant with no source anchor - and
+nothing else changed: the same frozen `64` features, the same `540` fit boards, the same `120` held-out boards, the
+same three paired draws, the same plain `> 0` crossing, and every gate arm reproducing at its recorded tolerance in
+all three seeds.
+
+**The rule's answer is a null.** At the granted placement the descent guard accepted no step for `fourwide` in any
+seed: entropy `0.034873`/`0.035000`/`0.035038` in and out, twenty halvings spent on the first trial, `steps_used: 0`,
+rotation `0.000°`. At the shipping frame it descends - `200` steps, entropy `0.037605`/`0.037725`/`0.037856` ->
+`0.037511`/`0.037631`/`0.037758` - and rotates the direction by `0.1034°`/`0.1028°`/`0.1057°`, which leaves the read
+where it was. The intercept the balanced prior imposes is what moves the number, and it moves it down: `0.473225`/
+`0.473225`/`0.473472` pooled at the shipping frame against the cluster arm's `0.495264`/`0.495297`/`0.495363`, with
+`fourtris` at `0.445508` against `0.474099` and `blueprint` at `0.510986` against `0.532755`. All three claims are
+refused - pooled against bars of `0.515264`/`0.515297`/`0.515363`, `fourwide`'s shipping median `0.452707` against
+`0.474106`, the granted read `0.475360` against `0.513983`-class with AUROC exactly the cluster arm's, and the client
+hold short on every client and on the `0.020` trade (`0.066806`/`0.061174`/`0.058734`) - and the attribution is
+`refinement-stalls`, the card's fourth branch.
+
+**What it bounds.** Three independent label-free criteria have now been measured on the same cells at the same
+frames: the hard two-means partition (`0.493983` granted, `0.454106` shipped median), the soft-EM partition
+(`+0.005618`, EXP-150), and entropy minimisation (no direction at all). None approaches `0.955133`, and the
+shipping-frame labelled oracle is `0.651107`. The labels-free route is bounded by the cluster geometry, not by the
+rule that reads it: it recovers the orientation, which is what EXP-146 banked, and cannot be an upgrade. The
+measured cost of recentring the crossing under a balanced prior - `0.022` pooled, every client down - is now a fact
+any later rule must price.
+
+**The execution history is the harness's, not the measurement's.** `r8` was void on its own gate: the declared step
+could raise the objective (`0.034873` -> `0.034909`), V-376, repaired by a halving descent guard that accepts only a
+step that lowers the entropy and stops when none does. `r9` completed the decision rows and two full seeds and was
+stopped by its declared `2,400` s wall cap at `2400.006` s with a `936` MiB peak while the host sat `12` GiB below its
+limit, V-377, repaired by declaring `3,900` s. Both repairs left every bar, the gradient, the prior, the norm, the
+initialisation and the interpretation rule untouched, and `r10` re-issued deterministically. Two drivers wrote one
+receipt during the re-issues (V-375), now prevented by an exclusive lock and by never reusing an attempt number.
+
+Receipt `runs/exp152-entropy-refinement-r10-job.json` (`passed`, exit `0`, `2636.872` s, at `fefb04a` with the V-376
+and V-377 repairs in the worktree, `997,240,832` B peak under a `2 GiB` ceiling); report
+`docs/exp152-entropy-refinement.json`; `void: false`, `deployable: false`; gate
+`runs/suite-checkpoint-r38-job.json`.
+
+**Next:** EXP-153 composes the two label-free terms the record holds - the deterministic surface constraint (EXP-138,
+`+0.048752` pooled at the shipping frame) applied to the cluster-aware map's logits - scored at the shipping frame
+against the selector's `0.526658`-class plus the `0.020` floor, with the `0.020` cost trade and both specialised
+clients held.

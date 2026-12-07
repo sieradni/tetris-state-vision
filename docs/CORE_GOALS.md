@@ -94,6 +94,13 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
+**2026-12-07 (EXP-152):** the labels-free direction is stationary under a discriminative criterion. Entropy
+minimisation of EXP-146's cluster discriminant at fixed norm with a balanced prior accepts no step for `fourwide` at
+the granted placement (`0.034873` -> `0.034873`, `0.000°`) and `0.10°` at the shipping frame, while its intercept
+costs `0.022` pooled and every client; all three claims are refused and the attribution is `refinement-stalls`. Three
+label-free criteria - hard partition, soft partition, entropy - now fail on the same cells, so the next card tests
+whether the surface constraint and the cluster orientation compose.
+
 **2026-12-06 (EXP-151):** read capacity is excluded as `fourwide`'s limit. A three-width nonlinear read of the
 same frozen `64` features, fitted on the client's own labels and scored out-of-fold, reads `0.954907`/`0.953799`/
 `0.954115` against the `0.955133` bound and never above the linear read's `0.957051`; with the partition already

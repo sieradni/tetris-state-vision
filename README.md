@@ -526,6 +526,15 @@ exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of t
 `0.120830`/`0.067434`/`0.099194` of shipped-frame F1
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
 
+**2026-12-07, EXP-152: the labels-free route stalls at the cluster geometry.** Entropy minimisation of EXP-146's
+cluster discriminant at fixed norm under a balanced prior accepts no step at all for `fourwide` at the granted
+placement in any seed (entropy `0.034873` -> `0.034873`, rotation `0.000°`) and `0.10°` at the shipping frame, and the
+intercept it imposes costs `0.022` pooled (`0.495264` -> `0.473225`) with every client down; the three pre-registered
+claims are refused and the verdict is `refinement-stalls`. With the partition and the read already excluded, three
+independent label-free criteria now fail on the same cells, so the next card composes the two label-free terms the
+record holds
+([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-152; report `docs/exp152-entropy-refinement.json`).
+
 **2026-12-06, EXP-151: `fourwide`'s gap is the fit population, not the feature or the read.** A declared
 three-width nonlinear read on the same frozen `64` features, fitted on the client's own held-out labels and scored
 out-of-fold, reads `0.954907`/`0.953799`/`0.954115` against EXP-145's `0.955133` bound - below it, and never above

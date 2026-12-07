@@ -8013,3 +8013,32 @@ card's cost amendment cites the measured `~1,000` s per seed, and every report r
 the driver's attempt table, so a cap that binds is visible as a `wall_timeout` rather than as a missing result.
 
 **Green run:** `runs/suite-checkpoint-r38-job.json`.
+
+## V-378 - EXP-152's card carried one bar and one population count from the wrong field
+
+**What happened:** two numerals in the pre-registered card did not describe the quantity they were attached to.
+Claim (3)'s `fourwide` bar was written `0.460476`; the record's `fourwide` figure is `0.369613` (the shipped head's
+median `0.349613` plus the `0.020` floor), and `0.460476` is the `fourtris` bar on the same line of EXP-147's
+claim (3), copied one client to the left. The population line said "the `120` held-out boards **per client**"; the
+instrument draws `40` per client, `120` in total, and `180` fit boards per client, `540` in total, exactly as every
+prior card in this line does.
+
+**Why it mattered:** a bar and a population are the two things a card exists to fix, and a reader reconciling the
+report against the card would find two mismatches that are transcription, not measurement. The report's contract
+test caught both before the record was committed.
+
+**Root cause:** both numerals were typed from the sibling card's list rather than from the report field they name -
+the same class as V-374's mixed-arm gate, on the prose side rather than in a gate.
+
+**Fix:** the card carries a record-correction paragraph naming both numerals and their correct values; the
+instrument is unchanged and its bars were already the record's (the code read `0.349613 + 0.020` and `--boards 40`).
+The verdict does not turn on either: the arm reads `0.452707` against `0.452707`'s bar of `0.369613` and against
+`0.460476` alike, and the population is the same `120` boards and `540` fit boards either way.
+
+**Detection class:** card numerals transcribed from the wrong field of the record.
+
+**Standing instrument:** `tests/test_entropy_refinement.py` compares every bar in the committed report against the
+card's text and asserts the per-client and total population, so a numeral that drifts from its field fails the
+suite rather than the record.
+
+**Green run:** `runs/suite-checkpoint-r38-job.json`.

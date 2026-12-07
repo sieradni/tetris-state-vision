@@ -13029,3 +13029,82 @@ the host at `27.5`-`29.3` GiB of a `41.6` GiB commit limit. So neither the ceili
 measured rate is about `1,000` s per seed and the declaration could never finish. The re-issue declares `3,900` s
 and `6,000` work items. The rule, the gradient, the step, the prior, the norm, the initialisation, the three claims,
 every bar and the interpretation rule are unchanged, and no figure in this card turns on the wall cap.
+
+### EXP-152 - result
+
+Result (2026-12-07): **run, all three claims refused in all three draws - the entropy criterion finds no descent
+direction on `fourwide` at all, and its balanced-prior intercept costs the read `0.022` pooled and every client. The
+third label-free criterion fails where the two generative ones did.** Receipt
+`runs/exp152-entropy-refinement-r10-job.json` (`passed`, exit `0`, `2636.872` s, at `fefb04a` with the V-376 step
+repair and the V-377 cap in the worktree, `997,240,832` B peak under a `2 GiB` ceiling) - the third execution of one
+deterministic rule: `r8` was void on its own entropy gate (V-376: the declared step could raise the objective), `r9`
+completed two seeds and was stopped by its declared `2,400` s wall cap (V-377), and `r10` is the run that reports.
+Report `docs/exp152-entropy-refinement.json`; `void: false`, `deployable: false`.
+
+**What was tested.** Exactly one mechanism: EXP-146's cluster discriminant, refined by entropy minimisation at fixed
+norm under the balanced prior `pi = 0.5`, initialised at that discriminant at the same frame, with no source anchor,
+a `200`-step budget carrying V-376's descent guard and the plain `score > 0` crossing. Everything else - the
+checkpoint's `Linear(64, 1)` head, the frozen `64` features, the fit-corpus standardisation, the V-365
+un-standardisation, `540` fit boards, the `120` held-out boards, three paired draws - is byte-identical, and every
+gate reproduced in all three seeds.
+
+**The verdict the rule yields.** At the shipping frame (`own`, the only deployable one) the refined arm reads
+`0.473225`/`0.473225`/`0.473472` pooled against bars of `0.515264`/`0.515297`/`0.515363`, and `fourwide`'s board
+median `0.452707` against `0.474106`: claim (1) **refused**. At the granted placement (diagnostic) `fourwide` reads
+`0.475360` pooled, `0.509600` at the board median and AUROC `0.850461`/`0.850061`/`0.851143` against
+`0.513983`/`0.514081`/`0.513983`, `0.539566` and the cluster arm's own AUROC - claim (2) **refused**, and the AUROC
+being exactly the cluster arm's says the ranking did not move. Client hold: pooled `0.473225` against `0.475638`,
+`fourtris` `0.445508` against `0.618287`/`0.605103`/`0.633164`, `blueprint` `0.510986` against
+`0.636930`/`0.630580`/`0.627412`, and a loss against `truth` of `0.066806`/`0.061174`/`0.058734` against the `0.020`
+trade - claim (3) **refused**. Attribution: **`refinement-stalls`**, the card's fourth branch, recorded rather than
+widened.
+
+**Why it stalls, measured.** At the granted placement the descent guard accepted **no step** for `fourwide` in any
+seed: entropy `0.034873`/`0.035000`/`0.035038` going in and coming out, `20` halvings spent on the first trial,
+`steps_used: 0`, rotation `0.000°`. The cluster discriminant is a local minimum of the mean entropy at that step
+scale, so the criterion has nothing to add there. At the shipping frame it does descend - `200` accepted steps, no
+halvings, entropy `0.037605`/`0.037725`/`0.037856` -> `0.037511`/`0.037631`/`0.037758` - and rotates the direction by
+`0.1034°`/`0.1028°`/`0.1057°`, which does not change the ranking. What did change the read is the **balanced-prior
+intercept**: against the cluster arm's own crossing the refined arm reads `0.473225` against
+`0.495264`/`0.495297`/`0.495363` pooled, and every client falls (`fourtris` `0.445508` against `0.474099`,
+`blueprint` `0.510986` against `0.532755`).
+
+**The controls, beside it.** `fourtris`'s and `blueprint`'s entropy does descend, by `1e-5`-class amounts, and their
+directions rotate `0.04°`-`0.10°`, so the instrument follows curvature where there is any; the read is then set by the
+prior rather than by the direction, and it is lower on every client.
+
+**What that bounds.** Three independent label-free criteria have now been measured on the same cells at the same
+frames: the hard two-means partition (`0.493983` granted, `0.454106` shipped median), the soft-EM partition
+(`+0.005618`, EXP-150) and this discriminative criterion (no direction at all). None approaches the in-domain
+*labelled* read of `0.955133`, and the shipping-frame labelled oracle is `0.651107`. The labels-free route is bounded
+by the cluster geometry itself, not by the rule that reads it: it recovers the orientation, which is what EXP-146
+banked, and cannot be an upgrade.
+
+**What is banked.** The measured stationarity of the cluster discriminant under entropy minimisation - the sharpest
+statement the line has that the label-free signal is the partition and nothing more - and the measured cost of a
+balanced-prior intercept on this map, `0.022` pooled with every client down, which any later rule that recentres the
+crossing must price.
+
+**What stays unbanked.** Anything at or above `0.475638` at the shipping frame; the `0.955133` bound; and any claim
+that a labels-free rule has improved the standing read, which remains the truth refit's `0.540030`-class shipped
+figure.
+
+**The next card.** EXP-153 asks whether the two label-free components the record already holds are additive: the
+deterministic surface constraint - label-free by construction, worth `+0.048752` pooled at the shipping frame on the
+head's logits (EXP-138) - applied to the cluster-aware map's logits, scored at the shipping frame against the
+selector's `0.526658`-class plus the `0.020` floor, with the `0.020` cost trade and both specialised clients held.
+
+**The single most informative question this card leaves open.** Whether the surface constraint and the labels-free
+orientation carry independent information: the constraint is worth `+0.0488` on a map that reads `fourwide` at `0.0`
+and the orientation is worth `0.494`, so if they compose the shipping read clears `0.52` with no label at all, and if
+they do not, the two label-free terms are the same information counted twice.
+
+**Record corrections, 2026-12-07 (V-378).** Two numerals in this card's prose are transcribed from the wrong
+field. They are corrected here without touching the rule, the value of any bar, the three claims or the
+interpretation rule, and neither changes the verdict. (i) Claim (3)'s `fourwide` bar is `0.369613` - the shipped
+head's own `fourwide` median `0.349613` plus the `0.020` floor, the figure EXP-147's claim (3) lists for that
+client; `0.460476` is the **`fourtris`** bar on the same line and was copied one client to the left. The arm reads
+`0.452707`, so claim (3) is refused under either numeral. (ii) The population line's "the `120` held-out boards per
+client" describes the instrument wrongly: the run draws `40` held-out boards per client (`120` in total) and `180`
+fit boards per client (`540` in total), which is what the report's `population` block records and what every prior
+card in this line uses.

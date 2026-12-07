@@ -1,0 +1,1439 @@
+{
+ "experiment": "EXP-152",
+ "git": {
+  "head": "fefb04a809d9e9d52ef6ce6a47061b8ad3f8a27b",
+  "dirty": true
+ },
+ "question": "whether a linear map at the client's own shipping placement, initialised at EXP-146's cluster discriminant and rotated by entropy minimisation under a balanced prior with no source anchor, lifts the label-free read by the `0.020` floor without spending a specialised client",
+ "shipping_frame": "`own` - the checkpoint's own placement, `lattice=None` - is the shipping frame and claim (1) is scored there; `truth`, the granted placement, is a diagnostic no deployment can compute and is where EXP-145's `0.955133` bound and EXP-146's `0.493983`-class read live",
+ "bar": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "margin": 0.02,
+  "bound": 0.9551330798479089,
+  "shipping_frame": "`own` - the checkpoint's own placement, `lattice=None` - is the shipping frame and claim (1) is scored there; `truth`, the granted placement, is a diagnostic no deployment can compute and is where EXP-145's `0.955133` bound and EXP-146's `0.493983`-class read live",
+  "question": "whether a linear map at the client's own shipping placement, initialised at EXP-146's cluster discriminant and rotated by entropy minimisation under a balanced prior with no source anchor, lifts the label-free read by the `0.020` floor without spending a specialised client",
+  "rule": {
+   "objective": "mean binary entropy of sigmoid(x.w+b) over the client's own unlabelled cells",
+   "gradient": "dH/dw = -mean[ z . p (1-p) . x ], z = x.w+b, the exact derivative",
+   "constraints": "norm held at r = ||w0|| (restored every step) and predicted mass held at the balanced prior pi = 0.5 (intercept solved by bisection to 1e-12)",
+   "step": "eta = 1/mean(||x||^2) over that client's cells at that frame, computed once; 200 steps",
+   "seed": "deterministic - no random draw, so identical across the three fit draws given the same features",
+   "decision": "score > 0, the same plain crossing every arm in this line uses",
+   "no_anchor": "the source map enters only as the initialisation; there is no anchor term and no source parameter in the objective, the term EXP-147 measured as pinning `fourwide` to an inverted source direction"
+  },
+  "ceiling": {
+   "client": "realmatch_fourwide",
+   "frame": "own",
+   "pooled": 0.6511066398390343,
+   "board_median": 0.6428571428571429,
+   "note": "EXP-145's linear read fitted on that client's own labels at the shipping frame; no linear map at that frame can exceed it, and it is not the granted placement's `0.955133`, which is a different frame"
+  },
+  "claims": {
+   "refines_at_shipping": {
+    "pooled_bar": {
+     "0": 0.5152635090060039,
+     "1": 0.5152965508039229,
+     "2": 0.5153626476279441
+    },
+    "fourwide_board_median_bar": 0.474106
+   },
+   "climbs_at_granted": {
+    "fourwide_pooled_bar": {
+     "0": 0.5139830341290196,
+     "1": 0.5140805051302288,
+     "2": 0.5139830341290196
+    },
+    "fourwide_board_median_bar": 0.5395658914728683,
+    "fourwide_auroc_bar": {
+     "0": 0.8504606048851026,
+     "1": 0.8500606232792481,
+     "2": 0.8511427590580922
+    }
+   },
+   "holds_clients": {
+    "fourtris_median_bar": {
+     "0": 0.6182868937048503,
+     "1": 0.6051027357050605,
+     "2": 0.6331642116748499
+    },
+    "blueprint_median_bar": {
+     "0": 0.6369296375266524,
+     "1": 0.6305804311774461,
+     "2": 0.6274120082815735
+    },
+    "fourwide_median_bar": 0.3696131042106321,
+    "pooled_bar": 0.47563799770090914,
+    "board_median_bar": 0.41801980198019806,
+    "truth_loss_bar": 0.02
+   }
+  },
+  "prior": {
+   "exp143_truth_own": {
+    "0": 0.5400303927057506,
+    "1": 0.5343989453736508,
+    "2": 0.5322066326530612
+   },
+   "exp143_truth_truth": {
+    "0": 0.47029055056277813,
+    "1": 0.4557660474526393,
+    "2": 0.45577617328519854
+   },
+   "exp144_mixed_own": {
+    "0": 0.5161182318066443,
+    "1": 0.5114567468980337,
+    "2": 0.5163052137571388
+   },
+   "exp144_mixed_truth": {
+    "0": 0.5362502459639557,
+    "1": 0.5466961290317365,
+    "2": 0.5382567568226883
+   },
+   "exp144_mixed_exact_fourwide": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "exp146_hard_own": {
+    "0": 0.49526350900600397,
+    "1": 0.4952965508039229,
+    "2": 0.4953626476279442
+   },
+   "exp146_hard_fourwide_exact_pooled": {
+    "0": 0.49398303412901956,
+    "1": 0.49408050513022883,
+    "2": 0.49398303412901956
+   },
+   "exp146_hard_fourwide_exact_board_median": 0.5195658914728682,
+   "exp146_hard_fourwide_exact_auroc": {
+    "0": 0.8504606048851026,
+    "1": 0.8500606232792481,
+    "2": 0.8511427590580922
+   },
+   "exp147_soft_own": {
+    "0": 0.5266583229036296,
+    "1": 0.5230951775574201,
+    "2": 0.5310658359993264
+   },
+   "exp147_soft_fourwide_exact_pooled": {
+    "0": 0.0020986358866736617,
+    "1": 0.0011052777010223818,
+    "2": 0.0010878433505575197
+   },
+   "exp145_fourwide_own_oracle": {
+    "pooled": 0.6511066398390343,
+    "board_median": 0.6428571428571429
+   }
+  },
+  "no_deployable_read": "this card ships nothing. Every arm is a diagnostic comparison on the standing held-out population; the checkpoint's head, the standardisation, the V-365 un-standardisation, the plain `> 0` crossing and every selector are untouched, so no accuracy,",
+  "note": "structural surface's figures are priors read from the reports that recorded them; only the arms the claims are compared against are gates, at the tolerance each recording card used"
+ },
+ "deployable": false,
+ "void": false,
+ "verdicts": {
+  "refines_at_shipping": "refused",
+  "climbs_at_granted": "refused",
+  "holds_clients": "refused"
+ },
+ "attribution": "refinement-stalls",
+ "aggregation": {
+  "refines_at_shipping": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  },
+  "climbs_at_granted": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  },
+  "holds_clients": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  }
+ },
+ "spread": {
+  "refined_shipped": {
+   "values": [
+    0.4732247879650838,
+    0.4732247879650838,
+    0.4734724199839038
+   ],
+   "spread": 0.00024763201881999874
+  },
+  "refined_granted": {
+   "values": [
+    0.5005894397220326,
+    0.5005894397220326,
+    0.5005274588892337
+   ],
+   "spread": 6.198083279895794e-05
+  },
+  "hard_shipped": {
+   "values": [
+    0.49526350900600397,
+    0.4952965508039229,
+    0.4953626476279442
+   ],
+   "spread": 9.913862194022016e-05
+  }
+ },
+ "seeds": {
+  "0": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "projection_reproduced": true,
+    "projection_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "hard_rule_reproduces_exp146": true,
+    "soft_rule_reproduces_exp147": true,
+    "refinement_well_posed": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "projection": 0.5043896321070235,
+     "base_board_median": 0.39801980198019804,
+     "projection_board_median": 0.45522865366165655,
+     "truth": 0.5400303927057506,
+     "truth_board_median": 0.6165158371040723,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.7082765335929893,
+      "realmatch_fourwide": 0.4012478485370052,
+      "realmatch_blueprint": 0.6872933396315541
+     },
+     "mixed": 0.5161184748813615,
+     "mixed_board_median": 0.5445197740112995,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6395304808784552,
+      "realmatch_fourwide": 0.37412635963897245,
+      "realmatch_blueprint": 0.6571428571428571
+     },
+     "adapted": 0.49526350900600397,
+     "adapted_board_median": 0.4740988480118915,
+     "adapted_client_median": {
+      "realmatch_fourtris": 0.4740988480118915,
+      "realmatch_fourwide": 0.4541062801932367,
+      "realmatch_blueprint": 0.5327554928441847
+     },
+     "soft": 0.5266583229036296,
+     "soft_board_median": 0.5571120689655172,
+     "soft_client_median": {
+      "realmatch_fourtris": 0.6382868937048504,
+      "realmatch_fourwide": 0.4049753063837571,
+      "realmatch_blueprint": 0.6569296375266525
+     },
+     "refined": 0.4732247879650838,
+     "refined_board_median": 0.46574074074074073,
+     "refined_client_median": {
+      "realmatch_fourtris": 0.4455081967213115,
+      "realmatch_fourwide": 0.4527065527065527,
+      "realmatch_blueprint": 0.5109863672814755
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "projection": 0.5562048133108844,
+     "base_board_median": 0.5773524720893142,
+     "projection_board_median": 0.6051525873507297,
+     "truth": 0.47029055056277813,
+     "truth_board_median": 0.5378151260504203,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.22380129313104152,
+      "realmatch_blueprint": 0.680446465481604
+     },
+     "mixed": 0.5362496464598849,
+     "mixed_board_median": 0.8352713178294573,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.8967407858665853,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.873992673992674
+     },
+     "adapted": 0.5196110853892453,
+     "adapted_board_median": 0.5038015206082433,
+     "adapted_client_median": {
+      "realmatch_fourtris": 0.4680573663624511,
+      "realmatch_fourwide": 0.5195658914728682,
+      "realmatch_blueprint": 0.5325653522374834
+     },
+     "soft": 0.5611226405771321,
+     "soft_board_median": 0.8571428571428571,
+     "soft_client_median": {
+      "realmatch_fourtris": 0.8979591836734693,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.888888888888889
+     },
+     "refined": 0.5005894397220326,
+     "refined_board_median": 0.49806201550387597,
+     "refined_client_median": {
+      "realmatch_fourtris": 0.4680573663624511,
+      "realmatch_fourwide": 0.5096004770423375,
+      "realmatch_blueprint": 0.5147186147186147
+     }
+    }
+   },
+   "aurocs": {
+    "own": {
+     "truth": {
+      "realmatch_fourtris": 0.9312666819955919,
+      "realmatch_fourwide": 0.7124697964942762,
+      "realmatch_blueprint": 0.9224810090688638
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9073279742803617,
+      "realmatch_fourwide": 0.6674964520698194,
+      "realmatch_blueprint": 0.9016939540347104
+     },
+     "adapted": {
+      "realmatch_fourtris": 0.8425836459013933,
+      "realmatch_fourwide": 0.6954258449582967,
+      "realmatch_blueprint": 0.8692764261709672
+     },
+     "soft": {
+      "realmatch_fourtris": 0.9075749282527161,
+      "realmatch_fourwide": 0.6754009263546673,
+      "realmatch_blueprint": 0.9031557172210807
+     },
+     "refined": {
+      "realmatch_fourtris": 0.8425551345340847,
+      "realmatch_fourwide": 0.6955801918727926,
+      "realmatch_blueprint": 0.8692688533583741
+     }
+    },
+    "truth": {
+     "truth": {
+      "realmatch_fourtris": 0.9145467706214968,
+      "realmatch_fourwide": 0.48890990101308945,
+      "realmatch_blueprint": 0.9080260874979595
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9955924461571501,
+      "realmatch_fourwide": 0.18605040815425222,
+      "realmatch_blueprint": 0.9958700825100003
+     },
+     "adapted": {
+      "realmatch_fourtris": 0.9092933072763286,
+      "realmatch_fourwide": 0.8504606048851026,
+      "realmatch_blueprint": 0.9276482967061631
+     },
+     "soft": {
+      "realmatch_fourtris": 0.997006414840828,
+      "realmatch_fourwide": 0.19481631123622772,
+      "realmatch_blueprint": 0.9971071855894424
+     },
+     "refined": {
+      "realmatch_fourtris": 0.9092796478379982,
+      "realmatch_fourwide": 0.8504606048851026,
+      "realmatch_blueprint": 0.9277545264383716
+     }
+    }
+   },
+   "refinement": {
+    "own": {
+     "realmatch_fourtris": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 8.785487547769907,
+      "eta": 0.013833784971147072,
+      "entropy_initial": 0.024864952652611027,
+      "entropy_final": 0.024837714996263777,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.11888751184490247,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.0248582394109343,
+        "bias": 17.605431063770155,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 100,
+        "entropy": 0.024851462758649318,
+        "bias": 17.615094267381096,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 150,
+        "entropy": 0.024844621638441915,
+        "bias": 17.624699226993663,
+        "occupied_mass": 0.5000000000000001
+       },
+       {
+        "step": 200,
+        "entropy": 0.024837714996263777,
+        "bias": 17.634245838291925,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     },
+     "realmatch_fourwide": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 6.5580449304184665,
+      "eta": 0.006147855089381986,
+      "entropy_initial": 0.037605338463517886,
+      "entropy_final": 0.03751080161201578,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.10335483271232146,
+      "occupied_mass": 0.5,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.037581649708418714,
+        "bias": -19.37797642173824,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 100,
+        "entropy": 0.03755799614137014,
+        "bias": -19.364893857129324,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 150,
+        "entropy": 0.03753437952982899,
+        "bias": -19.352040793493245,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 200,
+        "entropy": 0.03751080161201578,
+        "bias": -19.339415731421546,
+        "occupied_mass": 0.5
+       }
+      ]
+     },
+     "realmatch_blueprint": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 9.659052382209643,
+      "eta": 0.012897945029633725,
+      "entropy_initial": 0.022482047060311247,
+      "entropy_final": 0.022454750840392345,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.10109872220027155,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.02247523676181728,
+        "bias": 23.589154917692575,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 100,
+        "entropy": 0.02246841746094546,
+        "bias": 23.600358721522248,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 150,
+        "entropy": 0.0224615889050014,
+        "bias": 23.61156509856432,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 200,
+        "entropy": 0.022454750840392345,
+        "bias": 23.62277422583334,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     }
+    },
+    "truth": {
+     "realmatch_fourtris": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 9.868243931927486,
+      "eta": 0.013068362134572265,
+      "entropy_initial": 0.013258350936587114,
+      "entropy_final": 0.013249281500018978,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.04381261570654825,
+      "occupied_mass": 0.5,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.013256079535071044,
+        "bias": 19.1047763449492,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 100,
+        "entropy": 0.01325381080763011,
+        "bias": 19.10908996672901,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 150,
+        "entropy": 0.013251544785563361,
+        "bias": 19.113402080906525,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 200,
+        "entropy": 0.013249281500018978,
+        "bias": 19.117712688604172,
+        "occupied_mass": 0.5
+       }
+      ]
+     },
+     "realmatch_fourwide": {
+      "steps": 200,
+      "steps_used": 0,
+      "halvings": 20,
+      "radius": 6.793777657707958,
+      "eta": 0.0065299205491127525,
+      "entropy_initial": 0.03487280269077026,
+      "entropy_final": 0.03487280269077026,
+      "entropy_monotone": true,
+      "norm_error": 0.0,
+      "prior_error": 0.0,
+      "angle_degrees": 0.0,
+      "occupied_mass": 0.5,
+      "trace": []
+     },
+     "realmatch_blueprint": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 10.755199308245883,
+      "eta": 0.012159223187128025,
+      "entropy_initial": 0.011998915501667602,
+      "entropy_final": 0.011977066687825296,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.0394550311545465,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.011993446204848972,
+        "bias": 24.121978605070282,
+        "occupied_mass": 0.4999999999999999
+       },
+       {
+        "step": 100,
+        "entropy": 0.011987981607470933,
+        "bias": 24.122537615789177,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 150,
+        "entropy": 0.011982521753672797,
+        "bias": 24.12310450319692,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 200,
+        "entropy": 0.011977066687825296,
+        "bias": 24.12367923477545,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     }
+    }
+   },
+   "claims": {
+    "refines_at_shipping": {
+     "pooled": 0.4732247879650838,
+     "pooled_bar": 0.5152635090060039,
+     "pooled_clears": false,
+     "fourwide_board_median": 0.4527065527065527,
+     "fourwide_board_median_bar": 0.474106,
+     "fourwide_board_median_clears": false,
+     "clears": false
+    },
+    "climbs_at_granted": {
+     "fourwide_pooled": 0.4753601213040183,
+     "fourwide_pooled_bar": 0.5139830341290196,
+     "fourwide_board_median": 0.5096004770423375,
+     "fourwide_board_median_bar": 0.5395658914728683,
+     "fourwide_auroc": 0.8504606048851026,
+     "fourwide_auroc_bar": 0.8504606048851026,
+     "clears": false
+    },
+    "holds_clients": {
+     "fourtris_board_median": 0.4455081967213115,
+     "fourtris_bar": 0.6182868937048503,
+     "blueprint_board_median": 0.5109863672814755,
+     "blueprint_bar": 0.6369296375266524,
+     "fourwide_board_median": 0.4527065527065527,
+     "fourwide_bar": 0.3696131042106321,
+     "pooled": 0.4732247879650838,
+     "pooled_bar": 0.47563799770090914,
+     "board_median": 0.46574074074074073,
+     "board_median_bar": 0.41801980198019806,
+     "truth_loss": 0.06680560474066677,
+     "truth_loss_bar": 0.02,
+     "clears": false
+    }
+   }
+  },
+  "1": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "projection_reproduced": true,
+    "projection_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "hard_rule_reproduces_exp146": true,
+    "soft_rule_reproduces_exp147": true,
+    "refinement_well_posed": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "projection": 0.5043896321070235,
+     "base_board_median": 0.39801980198019804,
+     "projection_board_median": 0.45522865366165655,
+     "truth": 0.5343989453736508,
+     "truth_board_median": 0.6048256285482563,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.702022231150395,
+      "realmatch_fourwide": 0.40483036227717084,
+      "realmatch_blueprint": 0.6921212121212121
+     },
+     "mixed": 0.5114573785517873,
+     "mixed_board_median": 0.5452380952380953,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6451695786228161,
+      "realmatch_fourwide": 0.36682959555299977,
+      "realmatch_blueprint": 0.649110807113543
+     },
+     "adapted": 0.4952965508039229,
+     "adapted_board_median": 0.4740988480118915,
+     "adapted_client_median": {
+      "realmatch_fourtris": 0.4740988480118915,
+      "realmatch_fourwide": 0.4541062801932367,
+      "realmatch_blueprint": 0.5327554928441847
+     },
+     "soft": 0.5230951775574201,
+     "soft_board_median": 0.5473642800944138,
+     "soft_client_median": {
+      "realmatch_fourtris": 0.6251027357050605,
+      "realmatch_fourwide": 0.39248372460051295,
+      "realmatch_blueprint": 0.6505804311774461
+     },
+     "refined": 0.4732247879650838,
+     "refined_board_median": 0.46574074074074073,
+     "refined_client_median": {
+      "realmatch_fourtris": 0.4455081967213115,
+      "realmatch_fourwide": 0.4527065527065527,
+      "realmatch_blueprint": 0.5109863672814755
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "projection": 0.5562048133108844,
+     "base_board_median": 0.5773524720893142,
+     "projection_board_median": 0.6051525873507297,
+     "truth": 0.4557660474526393,
+     "truth_board_median": 0.5333333333333333,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.14394538268056056,
+      "realmatch_blueprint": 0.6801730920535012
+     },
+     "mixed": 0.5466961623545255,
+     "mixed_board_median": 0.8473193473193472,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.9062966650074663,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.8753698224852071
+     },
+     "adapted": 0.5196454557481149,
+     "adapted_board_median": 0.5038015206082433,
+     "adapted_client_median": {
+      "realmatch_fourtris": 0.4680573663624511,
+      "realmatch_fourwide": 0.5195658914728682,
+      "realmatch_blueprint": 0.5325653522374834
+     },
+     "soft": 0.5734477536597679,
+     "soft_board_median": 0.8647058823529411,
+     "soft_client_median": {
+      "realmatch_fourtris": 0.9061629919482279,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.888888888888889
+     },
+     "refined": 0.5005894397220326,
+     "refined_board_median": 0.49806201550387597,
+     "refined_client_median": {
+      "realmatch_fourtris": 0.4680573663624511,
+      "realmatch_fourwide": 0.5096004770423375,
+      "realmatch_blueprint": 0.5147186147186147
+     }
+    }
+   },
+   "aurocs": {
+    "own": {
+     "truth": {
+      "realmatch_fourtris": 0.932822557066369,
+      "realmatch_fourwide": 0.6974567134305947,
+      "realmatch_blueprint": 0.9208518025818242
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9075455496194816,
+      "realmatch_fourwide": 0.6498304460443709,
+      "realmatch_blueprint": 0.8999204433965916
+     },
+     "adapted": {
+      "realmatch_fourtris": 0.8425943783172244,
+      "realmatch_fourwide": 0.6952987022566065,
+      "realmatch_blueprint": 0.8692636996386927
+     },
+     "soft": {
+      "realmatch_fourtris": 0.9078170038542381,
+      "realmatch_fourwide": 0.6647318666278751,
+      "realmatch_blueprint": 0.9021915509288475
+     },
+     "refined": {
+      "realmatch_fourtris": 0.8425667342158415,
+      "realmatch_fourwide": 0.6954573745271134,
+      "realmatch_blueprint": 0.8692572837835791
+     }
+    },
+    "truth": {
+     "truth": {
+      "realmatch_fourtris": 0.913348425928606,
+      "realmatch_fourwide": 0.4564322824539429,
+      "realmatch_blueprint": 0.9058173504916438
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9960200082585398,
+      "realmatch_fourwide": 0.17556449310697608,
+      "realmatch_blueprint": 0.9963339172813266
+     },
+     "adapted": {
+      "realmatch_fourtris": 0.9093531486252047,
+      "realmatch_fourwide": 0.8500606232792481,
+      "realmatch_blueprint": 0.9276961526746332
+     },
+     "soft": {
+      "realmatch_fourtris": 0.9972149922959683,
+      "realmatch_fourwide": 0.18785795166619543,
+      "realmatch_blueprint": 0.9973798068427935
+     },
+     "refined": {
+      "realmatch_fourtris": 0.909343825516503,
+      "realmatch_fourwide": 0.8500606232792481,
+      "realmatch_blueprint": 0.9277977545769238
+     }
+    }
+   },
+   "refinement": {
+    "own": {
+     "realmatch_fourtris": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 8.770963501183022,
+      "eta": 0.01383766399049674,
+      "entropy_initial": 0.024918441523095986,
+      "entropy_final": 0.024891018279248233,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.1203546545293387,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.024911687130071,
+        "bias": 17.62134728473442,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 100,
+        "entropy": 0.024904865867264668,
+        "bias": 17.63123363016851,
+        "occupied_mass": 0.4999999999999999
+       },
+       {
+        "step": 150,
+        "entropy": 0.024897976620355193,
+        "bias": 17.64105921166646,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 200,
+        "entropy": 0.024891018279248233,
+        "bias": 17.65082392251245,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     },
+     "realmatch_fourwide": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 6.54908518561697,
+      "eta": 0.00614393932859913,
+      "entropy_initial": 0.03772511165931091,
+      "entropy_final": 0.03763082625329061,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.10280707027185351,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.037701488884993924,
+        "bias": -19.262095054515214,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 100,
+        "entropy": 0.037677899256558164,
+        "bias": -19.24945875162848,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 150,
+        "entropy": 0.037654344484607354,
+        "bias": -19.237053022528727,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 200,
+        "entropy": 0.03763082625329061,
+        "bias": -19.224876434607346,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     },
+     "realmatch_blueprint": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 9.642430096724354,
+      "eta": 0.012910037901173281,
+      "entropy_initial": 0.022533160614026097,
+      "entropy_final": 0.022505660289539542,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.6653345369377348e-16,
+      "angle_degrees": 0.10271196068575389,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.02252630080475125,
+        "bias": 23.574461405639767,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 100,
+        "entropy": 0.022519430987233188,
+        "bias": 23.58595470553714,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 150,
+        "entropy": 0.022512550902200466,
+        "bias": 23.597451108512686,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 200,
+        "entropy": 0.022505660289539542,
+        "bias": 23.608950798561075,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     }
+    },
+    "truth": {
+     "realmatch_fourtris": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 9.85350229999296,
+      "eta": 0.013095980673357136,
+      "entropy_initial": 0.01328278995115193,
+      "entropy_final": 0.013273597260464886,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.0440816496368179,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.013280487648850592,
+        "bias": 19.208557883683383,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 100,
+        "entropy": 0.013278188077328463,
+        "bias": 19.21285903331391,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 150,
+        "entropy": 0.013275891270088892,
+        "bias": 19.217158606959593,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 200,
+        "entropy": 0.013273597260464886,
+        "bias": 19.221456606436057,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     },
+     "realmatch_fourwide": {
+      "steps": 200,
+      "steps_used": 0,
+      "halvings": 20,
+      "radius": 6.782263838094018,
+      "eta": 0.006523523295844509,
+      "entropy_initial": 0.035000040526381955,
+      "entropy_final": 0.035000040526381955,
+      "entropy_monotone": true,
+      "norm_error": 0.0,
+      "prior_error": 0.0,
+      "angle_degrees": 8.537736462515939e-07,
+      "occupied_mass": 0.49999999999999994,
+      "trace": []
+     },
+     "realmatch_blueprint": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 10.738656581475524,
+      "eta": 0.012194619321464035,
+      "entropy_initial": 0.012011521828943165,
+      "entropy_final": 0.011989484261329043,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.039885722873313566,
+      "occupied_mass": 0.5,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.012006006158231778,
+        "bias": 24.209710162464702,
+        "occupied_mass": 0.4999999999999999
+       },
+       {
+        "step": 100,
+        "entropy": 0.01200049463235424,
+        "bias": 24.21038364270202,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 150,
+        "entropy": 0.011994987312682419,
+        "bias": 24.211064844955054,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 200,
+        "entropy": 0.011989484261329043,
+        "bias": 24.21175373885488,
+        "occupied_mass": 0.5
+       }
+      ]
+     }
+    }
+   },
+   "claims": {
+    "refines_at_shipping": {
+     "pooled": 0.4732247879650838,
+     "pooled_bar": 0.5152965508039229,
+     "pooled_clears": false,
+     "fourwide_board_median": 0.4527065527065527,
+     "fourwide_board_median_bar": 0.474106,
+     "fourwide_board_median_clears": false,
+     "clears": false
+    },
+    "climbs_at_granted": {
+     "fourwide_pooled": 0.4753601213040183,
+     "fourwide_pooled_bar": 0.5140805051302288,
+     "fourwide_board_median": 0.5096004770423375,
+     "fourwide_board_median_bar": 0.5395658914728683,
+     "fourwide_auroc": 0.8500606232792481,
+     "fourwide_auroc_bar": 0.8500606232792481,
+     "clears": false
+    },
+    "holds_clients": {
+     "fourtris_board_median": 0.4455081967213115,
+     "fourtris_bar": 0.6051027357050605,
+     "blueprint_board_median": 0.5109863672814755,
+     "blueprint_bar": 0.6305804311774461,
+     "fourwide_board_median": 0.4527065527065527,
+     "fourwide_bar": 0.3696131042106321,
+     "pooled": 0.4732247879650838,
+     "pooled_bar": 0.47563799770090914,
+     "board_median": 0.46574074074074073,
+     "board_median_bar": 0.41801980198019806,
+     "truth_loss": 0.06117415740856702,
+     "truth_loss_bar": 0.02,
+     "clears": false
+    }
+   }
+  },
+  "2": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "projection_reproduced": true,
+    "projection_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "hard_rule_reproduces_exp146": true,
+    "soft_rule_reproduces_exp147": true,
+    "refinement_well_posed": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "projection": 0.5043896321070235,
+     "base_board_median": 0.39801980198019804,
+     "projection_board_median": 0.45522865366165655,
+     "truth": 0.5322066326530612,
+     "truth_board_median": 0.6141439205955335,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.7017947537965945,
+      "realmatch_fourwide": 0.39075144508670523,
+      "realmatch_blueprint": 0.6916083916083915
+     },
+     "mixed": 0.5163047964996285,
+     "mixed_board_median": 0.5545505935556811,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6392171976704351,
+      "realmatch_fourwide": 0.37297200927081475,
+      "realmatch_blueprint": 0.6553896726475825
+     },
+     "adapted": 0.4953626476279442,
+     "adapted_board_median": 0.4740988480118915,
+     "adapted_client_median": {
+      "realmatch_fourtris": 0.4740988480118915,
+      "realmatch_fourwide": 0.4541062801932367,
+      "realmatch_blueprint": 0.5327554928441847
+     },
+     "soft": 0.5310658359993264,
+     "soft_board_median": 0.5579133510167993,
+     "soft_client_median": {
+      "realmatch_fourtris": 0.65316421167485,
+      "realmatch_fourwide": 0.3997489444254251,
+      "realmatch_blueprint": 0.6474120082815735
+     },
+     "refined": 0.4734724199839038,
+     "refined_board_median": 0.46574074074074073,
+     "refined_client_median": {
+      "realmatch_fourtris": 0.4455081967213115,
+      "realmatch_fourwide": 0.4527065527065527,
+      "realmatch_blueprint": 0.5109863672814755
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "projection": 0.5562048133108844,
+     "base_board_median": 0.5773524720893142,
+     "projection_board_median": 0.6051525873507297,
+     "truth": 0.45577617328519854,
+     "truth_board_median": 0.5346370143149284,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6888888888888889,
+      "realmatch_fourwide": 0.15939730372720062,
+      "realmatch_blueprint": 0.6803967488634799
+     },
+     "mixed": 0.5382570723371939,
+     "mixed_board_median": 0.8235294117647058,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.8972554539057002,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.8700059630292188
+     },
+     "adapted": 0.5196110853892453,
+     "adapted_board_median": 0.5038015206082433,
+     "adapted_client_median": {
+      "realmatch_fourtris": 0.4680573663624511,
+      "realmatch_fourwide": 0.5195658914728682,
+      "realmatch_blueprint": 0.5325653522374834
+     },
+     "soft": 0.5677135427085417,
+     "soft_board_median": 0.851063829787234,
+     "soft_client_median": {
+      "realmatch_fourtris": 0.900592495062541,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.8831137724550898
+     },
+     "refined": 0.5005274588892337,
+     "refined_board_median": 0.49806201550387597,
+     "refined_client_median": {
+      "realmatch_fourtris": 0.4680573663624511,
+      "realmatch_fourwide": 0.5096004770423375,
+      "realmatch_blueprint": 0.5147186147186147
+     }
+    }
+   },
+   "aurocs": {
+    "own": {
+     "truth": {
+      "realmatch_fourtris": 0.9296966054452809,
+      "realmatch_fourwide": 0.6913227894812806,
+      "realmatch_blueprint": 0.9201504759933427
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9053761923144845,
+      "realmatch_fourwide": 0.6563608230196357,
+      "realmatch_blueprint": 0.899429262357568
+     },
+     "adapted": {
+      "realmatch_fourtris": 0.8423515438580172,
+      "realmatch_fourwide": 0.6957961181978655,
+      "realmatch_blueprint": 0.8690870006781874
+     },
+     "soft": {
+      "realmatch_fourtris": 0.9065549151158054,
+      "realmatch_fourwide": 0.6677355987271616,
+      "realmatch_blueprint": 0.9019151432692
+     },
+     "refined": {
+      "realmatch_fourtris": 0.84232021387645,
+      "realmatch_fourwide": 0.6959656038583997,
+      "realmatch_blueprint": 0.8690827935600802
+     }
+    },
+    "truth": {
+     "truth": {
+      "realmatch_fourtris": 0.9139255914021858,
+      "realmatch_fourwide": 0.4324901848566099,
+      "realmatch_blueprint": 0.9075845504526018
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9957364123008229,
+      "realmatch_fourwide": 0.17358006529921674,
+      "realmatch_blueprint": 0.9959201472154768
+     },
+     "adapted": {
+      "realmatch_fourtris": 0.9089626621421404,
+      "realmatch_fourwide": 0.8511427590580922,
+      "realmatch_blueprint": 0.9273760961646228
+     },
+     "soft": {
+      "realmatch_fourtris": 0.9970490192794299,
+      "realmatch_fourwide": 0.18612906133855653,
+      "realmatch_blueprint": 0.9971093943264489
+     },
+     "refined": {
+      "realmatch_fourtris": 0.9089488942955692,
+      "realmatch_fourwide": 0.8511427590580922,
+      "realmatch_blueprint": 0.9274795912700616
+     }
+    }
+   },
+   "refinement": {
+    "own": {
+     "realmatch_fourtris": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 8.755101333966794,
+      "eta": 0.013923948166777183,
+      "entropy_initial": 0.025080071035562264,
+      "entropy_final": 0.02505244373937618,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.12124449466270935,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.025073263694412515,
+        "bias": 17.84959672718206,
+        "occupied_mass": 0.4999999999999999
+       },
+       {
+        "step": 100,
+        "entropy": 0.02506639079948386,
+        "bias": 17.859413301202665,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 150,
+        "entropy": 0.025059451197721887,
+        "bias": 17.869169564219185,
+        "occupied_mass": 0.4999999999999999
+       },
+       {
+        "step": 200,
+        "entropy": 0.02505244373937618,
+        "bias": 17.878865415482586,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     },
+     "realmatch_fourwide": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 6.5343856414182175,
+      "eta": 0.006217693463044448,
+      "entropy_initial": 0.037855732946565905,
+      "entropy_final": 0.037758098755931765,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.1057411056477854,
+      "occupied_mass": 0.5,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.037831249300828304,
+        "bias": -18.81513855258393,
+        "occupied_mass": 0.4999999999999999
+       },
+       {
+        "step": 100,
+        "entropy": 0.03780681454318818,
+        "bias": -18.801932266034548,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 150,
+        "entropy": 0.037782430449618556,
+        "bias": -18.788953891818842,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 200,
+        "entropy": 0.037758098755931765,
+        "bias": -18.776201849008743,
+        "occupied_mass": 0.5
+       }
+      ]
+     },
+     "realmatch_blueprint": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 9.624712249233278,
+      "eta": 0.012988150611495037,
+      "entropy_initial": 0.022691825299479784,
+      "entropy_final": 0.02266391089382047,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.1042620097612605,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.0226848606017394,
+        "bias": 23.834449193541936,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 100,
+        "entropy": 0.0226778868179835,
+        "bias": 23.845983534756996,
+        "occupied_mass": 0.49999999999999994
+       },
+       {
+        "step": 150,
+        "entropy": 0.02267090367372744,
+        "bias": 23.857521658244977,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 200,
+        "entropy": 0.02266391089382047,
+        "bias": 23.869063741903815,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     }
+    },
+    "truth": {
+     "realmatch_fourtris": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 9.830086595408224,
+      "eta": 0.013173757776413775,
+      "entropy_initial": 0.01339974812334507,
+      "entropy_final": 0.0133907223998105,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.04497001960523852,
+      "occupied_mass": 0.49999999999999994,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.013397488330503375,
+        "bias": 19.451911087083644,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 100,
+        "entropy": 0.013395230757664793,
+        "bias": 19.456326274214668,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 150,
+        "entropy": 0.013392975436810929,
+        "bias": 19.46073954997317,
+        "occupied_mass": 0.4999999999999999
+       },
+       {
+        "step": 200,
+        "entropy": 0.0133907223998105,
+        "bias": 19.465150910461546,
+        "occupied_mass": 0.49999999999999994
+       }
+      ]
+     },
+     "realmatch_fourwide": {
+      "steps": 200,
+      "steps_used": 0,
+      "halvings": 20,
+      "radius": 6.7763696580315695,
+      "eta": 0.006593858141497096,
+      "entropy_initial": 0.03503768691772225,
+      "entropy_final": 0.03503768691772225,
+      "entropy_monotone": true,
+      "norm_error": 0.0,
+      "prior_error": 0.0,
+      "angle_degrees": 8.537736462515939e-07,
+      "occupied_mass": 0.5,
+      "trace": []
+     },
+     "realmatch_blueprint": {
+      "steps": 200,
+      "steps_used": 200,
+      "halvings": 0,
+      "radius": 10.713013266960274,
+      "eta": 0.01226703448802548,
+      "entropy_initial": 0.01214180328992625,
+      "entropy_final": 0.012119117982295572,
+      "entropy_monotone": true,
+      "norm_error": 2.220446049250313e-16,
+      "prior_error": 1.1102230246251565e-16,
+      "angle_degrees": 0.04045837822684782,
+      "occupied_mass": 0.5,
+      "trace": [
+       {
+        "step": 50,
+        "entropy": 0.012136124826172736,
+        "bias": 24.477003429363926,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 100,
+        "entropy": 0.012130451076016386,
+        "bias": 24.477511591151234,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 150,
+        "entropy": 0.01212478210601249,
+        "bias": 24.478027527420537,
+        "occupied_mass": 0.5
+       },
+       {
+        "step": 200,
+        "entropy": 0.012119117982295572,
+        "bias": 24.478551213274073,
+        "occupied_mass": 0.5
+       }
+      ]
+     }
+    }
+   },
+   "claims": {
+    "refines_at_shipping": {
+     "pooled": 0.4734724199839038,
+     "pooled_bar": 0.5153626476279441,
+     "pooled_clears": false,
+     "fourwide_board_median": 0.4527065527065527,
+     "fourwide_board_median_bar": 0.474106,
+     "fourwide_board_median_clears": false,
+     "clears": false
+    },
+    "climbs_at_granted": {
+     "fourwide_pooled": 0.4753601213040183,
+     "fourwide_pooled_bar": 0.5139830341290196,
+     "fourwide_board_median": 0.5096004770423375,
+     "fourwide_board_median_bar": 0.5395658914728683,
+     "fourwide_auroc": 0.8511427590580922,
+     "fourwide_auroc_bar": 0.8511427590580922,
+     "clears": false
+    },
+    "holds_clients": {
+     "fourtris_board_median": 0.4455081967213115,
+     "fourtris_bar": 0.6331642116748499,
+     "blueprint_board_median": 0.5109863672814755,
+     "blueprint_bar": 0.6274120082815735,
+     "fourwide_board_median": 0.4527065527065527,
+     "fourwide_bar": 0.3696131042106321,
+     "pooled": 0.4734724199839038,
+     "pooled_bar": 0.47563799770090914,
+     "board_median": 0.46574074074074073,
+     "board_median_bar": 0.41801980198019806,
+     "truth_loss": 0.058734212669157404,
+     "truth_loss_bar": 0.02,
+     "clears": false
+    }
+   }
+  }
+ },
+ "seconds": 2634.037,
+ "population": {
+  "held_out_boards_per_client": 40,
+  "fit_boards_per_client": 180,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "steps": 200,
+  "prior": 0.5,
+  "frames": [
+   "own",
+   "truth"
+  ]
+ }
+}

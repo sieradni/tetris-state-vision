@@ -168,6 +168,17 @@ together, which corrects the one-budget reading in the paragraph above. The proj
 
 
 
+**2026-12-07, EXP-152: the in-domain direction is not recoverable without labels, and the entropy criterion finds
+nothing to move.** Entropy minimisation of EXP-146's cluster discriminant at fixed norm under a balanced-class prior
+- initialised at that discriminant, no source anchor, `200` steps with a descent guard - accepts **no step at all** for
+`fourwide` at the granted placement (entropy `0.034873` -> `0.034873`, rotation `0.000°`, `steps_used: 0` in every
+seed) and rotates the shipping-frame direction by `0.10°`; the balanced-prior intercept it does impose costs the read
+`0.022` pooled (`0.495264` -> `0.473225`) and every client, so all three claims are refused and the attribution is
+`refinement-stalls`. With the partition and the read already excluded, three independent label-free criteria now fail
+on the same cells: the labels-free route recovers the orientation and cannot be an upgrade. The next card composes
+the two label-free terms the record holds - the surface constraint (EXP-138, `+0.048752` at the shipping frame) and
+the cluster orientation.
+
 **2026-12-06, EXP-151: `fourwide`'s gap is the fit population, not the feature or the read.** Three declared
 nonlinear reads - `Linear(64, h) - GELU - Linear(h, 1)` at `h` in `{64, 256, 512}` - fitted on the client's own
 held-out labels and scored out-of-fold by board-grouped five-fold cross-fitting read
