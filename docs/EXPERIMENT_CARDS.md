@@ -12899,3 +12899,124 @@ as its ceiling, and against the `0.020` cost trade with the specialised clients 
 **The single most informative question this card leaves open.** Whether the in-domain direction is recoverable
 without labels at all: the features support it linearly, the cluster partition already finds the classes, and the
 untried discriminator is a discriminative rather than a generative criterion on the same unlabelled cells.
+## EXP-152 - card (2026-12-07) - is `fourwide`'s in-domain direction recoverable without labels?
+
+Committed before execution. Every bar, hyperparameter, step count and decision rule below is fixed by this
+commit; the report is written once every gate reproduces, and nothing here may be changed afterwards.
+
+**Question.** EXP-151 closed the other candidates. The frozen `64`-feature cell view carries `fourwide`'s
+occupancy at the granted placement - an in-domain linear read fitted on that client's own labels reaches
+`0.9551330798479089` pooled, and a declared `512`-unit nonlinear read of the same features does not exceed it
+(`0.954907`/`0.953799`/`0.954115` out-of-fold). The deployable arms, fitted on other clients' boards, read
+`0.493983`/`0.499601` there. So the term that separates them is **where the map is fitted**. EXP-146 recovered
+part of that direction with no labels at all - hard two-means on the client's own unlabelled cells reads
+`0.493983`/`0.494081`/`0.493983` pooled and `0.519566` at the board median, AUROC
+`0.850461`/`0.850061`/`0.851143` - and EXP-150 showed a soft-EM partition moves that read by `0.005618`. Both are
+**generative** criteria: they decide from centroids, and neither moves the read materially. The discriminative
+criterion on the same unlabelled cells is untried in this line. This card measures it.
+
+**Hypothesis pair - falsifiable, no third reading.**
+- **H1 (the refinement lands).** A linear map at the client's own shipping placement, initialised at EXP-146's
+  cluster discriminant and rotated by entropy minimisation under a balanced-class prior - with no target label and
+  no source anchor - lifts that client's read at the shipping frame by at least the programme's `0.020` floor over
+  the cluster arm, without spending a specialised client.
+- **H2 (it does not).** It stalls at the cluster arm's figure, or it lifts `fourwide` only by dropping a
+  specialised client below its EXP-149 bar, or it rotates the direction without moving the read - the failure mode
+  EXP-150 measured at `39%` of the norm. Each way refuses H1 and is itself the finding: a third label-free
+  criterion then fails on the same cells, and the labels-free route is bounded on the record.
+
+**The one changed mechanism.** Everything else is EXP-146's instrument byte for byte - the checkpoint's own
+`Linear(64, 1)` occupancy head, the cell view from the same frozen forward pass on a board's own pixels, the fit
+corpus's own-placement standardisation `(x - mean) / deviation` from the seeded fit draw, the V-365
+un-standardisation, plain `logit > 0`, no threshold, no per-board adjustment, no column offset, `540` fit boards,
+the `120` held-out boards and the three paired seeds. The only change is that the cluster arm's discriminant is
+**refined** by a declared discriminative rule before it is read.
+
+**The rule, fixed here and nowhere tuned on this run's numbers.** Written as a deployable function of the
+client's own unlabelled cells, so it is fixed before any held-out label is read.
+1. **Initialisation:** EXP-146's cluster discriminant at the same frame - `w0 = c_occupied - c_empty`,
+   `b0 = -w0 . (c_empty + c_occupied)/2`, from the two-means centroids the fit corpus's class means start. The
+   source map enters only through that initialisation; there is **no anchor term** and no source parameter in the
+   objective, which is the term EXP-147 measured as pinning `fourwide` to the inverted source direction.
+2. **Objective:** the mean binary entropy of `p = sigmoid(x . w + b)` over the client's own unlabelled cells at
+   that placement - the Grandvalet-Bengio criterion - minimised subject to two constraints that make it
+   well-posed, both fixed here: the map's norm is held at the initial `r = ||w0||`, and the predicted mass is
+   held at the **balanced prior** `pi = 0.5`.
+3. **Gradient:** `dH/dw = -mean[ z . p (1-p) . x ]` with `z = x . w + b`, the exact derivative of the mean
+   entropy; no approximation, no pseudo-labels, no hard assignment.
+4. **Step:** `w <- w - eta * dH/dw`, then the intercept solved by bisection so that `mean p = pi` to `1e-12`, then
+   `w <- r * w / ||w||`. `eta = 1 / mean(||x||^2)` over that client's cells at that frame, computed once - a
+   scale-free step, so no learning rate is chosen against a number.
+5. **Budget:** `200` steps, no early stopping, no schedule, no momentum, no random seed - the rule is
+   deterministic, so it is identical across the three fit draws given the same features, and the features differ
+   between draws only through the fit corpus's standardisation.
+6. **Decision:** `score > 0`, the same plain crossing every arm in this line uses.
+
+**Refused by construction.** No target-client label, no held-out label at any point, no source anchor, no
+per-board term, no threshold, nothing from the projection or the exact constraint, and no hyperparameter chosen
+against `0.9551330798479089`. The rule is a deterministic function of one client's own unlabelled features.
+
+**Frames and what each is for.** `own` - the checkpoint's own placement, `lattice=None` - is the **shipping**
+frame: it is the only frame a deployment has, so claim (1) is scored there. `truth`, the granted placement, is a
+**diagnostic** no deployment can compute, and is where EXP-145's `0.955133` bound and EXP-146's `0.493983`-class
+read live, so claim (2) is scored there and nothing is shipped from it.
+
+**Arms.**
+- **Gates:** the shipped head `0.455638`/`0.522488` and the deterministic projection `0.504390`/`0.556205` at
+  `1e-12`; EXP-143's `truth` at `0.540030`/`0.534399`/`0.532207` shipped and `0.470291`/`0.455766`/`0.455776`
+  granted at `1e-6`; EXP-144's `mixed` at `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257`
+  plus its `fourwide` granted median `0.0` at `1e-6`; EXP-146's `adapted` at `0.495264`/`0.495297`/`0.495363`
+  shipped, its `fourwide` granted pooled `0.493983`/`0.494081`/`0.493983`, median `0.519566` and AUROC
+  `0.850461`/`0.850061`/`0.851143` at `1e-6`; EXP-147's `soft` at `0.526658`/`0.523095`/`0.531066` shipped and its
+  `fourwide` granted `0.002099`/`0.001105`/`0.001088` at `1e-6`. EXP-149's selector reads the `soft` arm at the
+  shipping frame by construction, so that gate pins the selector's shipped figure too.
+- **Claim arm:** `refined` - the rule above, applied per client at the frame being scored.
+
+**Claims, each judged separately, no averaging across frames, seeds or clients.**
+1. **`refines_at_shipping`** - at the shipping frame, the refined arm's pooled figure is at least the cluster
+   arm's plus the `0.020` floor - `0.515264`/`0.515297`/`0.515363` - **and** `fourwide`'s own board median there
+   is at least `0.474106` (the cluster arm's `0.454106` plus the floor).
+2. **`climbs_at_granted`** - at the granted placement (diagnostic), `fourwide`'s pooled read is at least
+   `0.513983`/`0.514081`/`0.513983`, its board median at least `0.539566`, and its AUROC at least
+   `0.850461`/`0.850061`/`0.851143` - the cluster arm's figures plus the floor, so the climb must be a move in the
+   ranking, not only in the crossing.
+3. **`holds_clients`** - at the shipping frame, `fourtris`'s board median is at least
+   `0.618287`/`0.605103`/`0.633164` and `blueprint`'s at least `0.636930`/`0.630580`/`0.627412` (EXP-149's
+   selector, less the floor), `fourwide`'s at least `0.460476` (the shipped head's median plus the floor), the
+   pooled figure at least `0.475638`, the board median at least `0.418020`, and the pooled loss against `truth`
+   no greater than `0.020`.
+
+**Interpretation rule, fixed now.** (1) and (3) met -> `label-free-refinement-deploys`: the discriminative
+criterion is the first labels-free rule in this line to move the shipping-frame read, and it is recorded as the
+best labels-free map. (1) met and (3) refused -> `refines-at-a-client-cost`: it climbs by spending a specialised
+client, which is the refusal EXP-147's soft rule earned. (2) met only -> `diagnostic-climb-only`: the granted
+placement moves where the shipping frame does not, a diagnostic result that ships nothing. Neither (1) nor (2) ->
+`refinement-stalls`: the third label-free criterion on the same cells fails like the first two, and the record
+then holds three independent unsupervised criteria that cannot recover the direction, which bounds the
+labels-free route itself rather than one rule.
+
+**The ceiling, stated before spending.** `fourwide`'s own shipping-frame oracle - a linear read fitted on that
+client's own **labels** at that frame - is `0.651107` pooled and `0.642857` at the board median (EXP-145). No
+figure above that is possible for any linear map at the shipping frame, so a claim is read against it and never
+against the granted placement's `0.9551330798479089`, which is a different frame.
+
+**What counts as winning only by something undeployable.** A lift that needs any label, a per-board adjustment,
+an oracle per-board choice, a source anchor, or a hyperparameter chosen against a recorded bound is a refusal of
+H1, not a win, and is stated as an admitted limit if it appears.
+
+**Population:** the `120` held-out boards per client the prior cards fix, in the three paired fit-draw seeds
+`600000 + 20000*s + client*1000 + index` (`s` in `{0, 1, 2}`, `540` fit boards), at both frames.
+**Admission:** every gate arm must reproduce at its recorded tolerance, the prior must be enforced to `1e-12` and
+the norm restored to `1e-9` at every step, and the mean entropy must not rise from its initial value, before any
+claim is read.
+- Kill: 1 card defect voids the run - a gate that does not reproduce, a norm that is not restored, a prior that
+is not enforced, or an entropy that rises (the last three are instrument failures, not findings) - and each is
+fixed in the harness and re-issued with every bar and the interpretation rule untouched.
+**Cheapest instrument:** this card is the cheap instrument. It fits no model of the corpus, writes no checkpoint,
+trains no network and renders no new population; it reuses the standing feature build and adds `6` deterministic
+refinements per seed - one per client and frame - against EXP-146's two-means runs.
+**Cost:** one gated run of about `900` seconds - the standing feature build plus `6` two-means runs, `6` soft
+refits and `6` deterministic refinements per seed - under a `2 GiB` ceiling, a `2,400` s wall cap and `4,800` work
+items; no accelerator.
+**Disk:** one report (`docs/exp152-entropy-refinement.json`), its receipts, and no new checkpoint, corpus or
+snapshot; retained bytes are under `2 MiB`.
