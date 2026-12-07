@@ -526,6 +526,15 @@ exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of t
 `0.120830`/`0.067434`/`0.099194` of shipped-frame F1
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
 
+**2026-12-06, EXP-150: the remaining `fourwide` gap is not the partition.** A two-component soft-EM mixture
+replacing the cluster arm's hard assignment - responsibilities from the client's own unlabelled cells, oriented
+by the fit corpus's class means, scored by the responsibility-weighted centroids - reads `fourwide` at
+`0.499601` pooled and `0.527906` median at the granted placement, `+0.005618` where the committed bar was `0.020`,
+while rotating its discriminant by `39%` of its norm. The lift claim is refused; the specialised clients, the
+`0.020` trade and every selector commitment hold, and the granted-placement read rises `0.003697` to
+`0.722227`-class ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-150; report
+`docs/exp150-soft-partition.json`).
+
 **2026-12-06, EXP-149: the label-free per-client choice holds both ends.** Committing each client on the
 correlation between the source map's logits and its own cluster discriminant - unlabelled cells, fixed `0.5`
 cut - keeps `fourtris`/`blueprint` at `0.638`/`0.657` at the shipped frame (pooled `0.526658`-class, losses

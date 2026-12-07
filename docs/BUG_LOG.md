@@ -7793,3 +7793,89 @@ not compute now fails the suite.
 **Instrument:** `tests/test_contrast_choice_verdict.py::DesignTests` asserts `Pearson correlation` and the `0.5`
 threshold in `bar["rule"]`/`bar["selector"]`.
 **Green run:** `runs/suite-checkpoint-r34-job.json`.
+
+## V-372 - Three report-side defects in EXP-150: two gates and one attribution step asserted something the record does not hold
+
+**What happened:** EXP-150's first execution (`runs/exp150-soft-partition-r1-job.json`) was void on
+`incumbent_reproduces_exp149` in all three seeds although every figure the card names reproduced exactly:
+shipped `0.526658`/`0.523095`/`0.531066`, granted `0.718530`/`0.720451`/`0.717823`, `fourwide` exact
+`0.493983`/`0.494081`/`0.493983`, board median `0.519566`, AUROC `0.850461`/`0.850061`/`0.851143`, and the
+granted-frame correlations `0.166067`/`0.130017`/`0.149630` and `0.761781`/`0.747346`/`0.759276`,
+`0.764353`/`0.746769`/`0.761068`. The second execution (`r2`) then completed all three seeds with identical
+numbers and crashed after them with `KeyError: 'choice_holds_clients'`, leaving the void r1 report in place.
+
+1. **Frame scope.** The incumbent gate compared EXP-149's **granted-frame** correlations against the incumbent's
+   correlation at **both** frames (`for frame in RULED`), so the shipped frame - where the incumbent's
+   correlations are `0.606522`-class for `fourwide` - could never match a figure the record holds only for the
+   granted placement.
+2. **Commitment pattern.** It required `fourwide` to commit to the cluster arm at **both** frames, while
+   EXP-149's record commits it to the cluster arm at the granted placement and to the soft arm at the shipping
+   frame (`0.606522 >= 0.5`). The gate encoded a pattern the record contradicts.
+3. **Stale claim names.** The attribution step still keyed on EXP-149's claim names, so it raised after the
+   measurement was complete - the run's numbers were correct and its report was never written.
+
+**Why it mattered:** each defect is an assertion about a prior record that the prior record does not support, and
+together they cost two executions of a deterministic `4200`-second-class job while never touching a measurement.
+The programme treats a reproduction failure as a card defect rather than a bar defect, so all three fixes belong
+in the harness and the bars stay untouched.
+
+**Root cause:** the gates and the attribution were written by analogy with the card's probe table and the
+previous card's claim names by hand, instead of being read off the committed report they cite. Nothing compared
+the gate's frame scope, its expected commitment, or the claim-name vocabulary against the report it was checking.
+
+**Fix:** the incumbent gate compares the granted-frame correlations only, the frame EXP-149's figures are
+recorded for; the commitment check compares the soft arm's commitments against the incumbent arm's own
+commitments in the same run, frame by frame; the attribution keys on EXP-150's own claim names. Bars unchanged.
+The re-issue (`r3`) is deterministic and returns the same numbers, and it is the closing receipt.
+
+**Detection class:** report-side assertions about prior records - three defects in this class in one card, so the
+standing instrument below is mandatory rather than optional.
+
+**Standing instrument:** `tests/test_soft_partition_verdict.py` reads the report and fails unless the incumbent
+gate is `true` while its granted correlations equal EXP-149's at `1e-6`, unless `commitments_unchanged` is
+computed against `incumbent_commitments`, unless the shipped frame's `fourwide` commitment is the soft arm, and
+unless the verdict and attribution vocabularies are EXP-150's own. A report that reuses a predecessor's claim
+names, or a gate written against the wrong frame, now fails the suite.
+
+**Green run:** `runs/suite-checkpoint-r35-job.json`.
+
+## V-373 - EXP-150's selector claim compared an arm name against a role name
+
+**What happened:** the third execution (`runs/exp150-soft-partition-r3-job.json`, `2476.201` s, `passed`, exit `0`)
+reproduced all fourteen gates in all three seeds and returned claims (1) refused and (2) met as the card expects,
+but refused (3) `soft_keeps_selector` in every seed on `commitments_unchanged: false` - although the same report's
+`commitments` field records exactly the pattern the card names: `own` all three to the soft arm, `truth`
+`fourwide` to the cluster arm and the other two to the soft arm. The granted-placement clearance was never in
+question: `0.722227`/`0.724101`/`0.721511` against bars of `0.698530`/`0.700451`/`0.697823`.
+
+**Cause.** The incumbent arm and the candidate arm each commit to a *cluster* head, but the two heads have different
+names, and the predicate compared the names. EXP-149's selector chooses between the soft cell-sourced head and its
+hard two-means head, which that run calls `adapted`, so the incumbent's commitments rendered as
+`soft`/`soft`/`adapted` on the granted frame. EXP-150's selector chooses between the soft cell-sourced head and the
+soft-EM partition, so the candidate's commitments rendered as `soft`/`soft`/`cluster`. `{"cluster" == "adapted"}` is
+false, so a claim whose every component the record supports was written as a refusal.
+
+**Why it mattered:** the claim is stated by role - "`fourwide` to the cluster arm, the other two to the soft sourced
+arm" - not by head name, and the head names differ only because the card changed which partition fills that role.
+The instrument was therefore asserting something the card does not say, in the one place where a refusal is
+recorded permanently. Left alone it would have banked a false refusal against the selector.
+
+**Root cause:** the commitment vocabulary was written per arm instead of read off the role the card names, so two
+runs' labels were compared as strings across two different arm sets. The same class as V-372's defects: a
+report-side assertion about a prior record, written by analogy rather than read off the record.
+
+**Fix:** both commitment dictionaries are rendered in the card's role vocabulary, `soft` for the cell-sourced arm
+and `cluster` for whichever partition fills the cluster role - the incumbent's `adapted` and the candidate's
+`softclu` both render as `cluster`. The bars, the claims and every measurement are untouched. The re-issue (`r4`)
+is deterministic and returns the same numbers with claim (3) met.
+
+**Detection class:** cross-experiment comparisons of labels that denote a role rather than an object. The role
+vocabulary belongs in the report as data, with the arm identity carried beside it, never as an equality test
+between two runs' local names.
+
+**Standing instrument:** `tests/test_soft_partition_verdict.py` now fails unless every value in both commitment
+dictionaries lies in `{"soft", "cluster"}`, unless `incumbent_commitments` equals `commitments` frame by frame and
+client by client, and unless `BUG_LOG.md` records both `V-372` and `V-373`. A future arm that renames its cluster
+head cannot turn a role mismatch into a refusal, and one that reuses a local arm name as a role fails the suite.
+
+**Green run:** `runs/suite-checkpoint-r35-job.json`.

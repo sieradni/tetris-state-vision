@@ -168,6 +168,16 @@ together, which corrects the one-budget reading in the paragraph above. The proj
 
 
 
+**2026-12-06, EXP-150: the remaining `fourwide` gap is not the partition.** Replacing the cluster arm's hard
+two-means with a two-component soft-EM mixture - responsibilities from the client's own unlabelled cells,
+initialised at the fit corpus's class means, oriented by the source, scored by the responsibility-weighted
+centroids - moves `fourwide`'s exact read from `0.493983`-class to `0.499601` pooled and `0.527906` at the board
+median (`+0.005618`, `+0.008340`) while its discriminant rotates by `39%` of its norm; the bar was `0.020`, so
+the lift claim is refused and the partition is excluded as the explanation. The specialised clients, the cost
+(`0.013372`/`0.011304`/`0.001141` against the truth refit) and every selector commitment are unchanged, and the
+granted-placement read rises `0.003697` to `0.722227`-class. The `0.955133` bound stands: the next object is
+whether that gap is the cell view or the linear read.
+
 **2026-12-06, EXP-149: the label-free per-client choice holds both ends.** Committing each client on the
 Pearson correlation between the source map's logits and its own cluster discriminant (unlabelled cells, fixed
 `0.5` cut) keeps `fourtris`/`blueprint` at `0.638287`-class/`0.656930`-class and reorients `fourwide` to

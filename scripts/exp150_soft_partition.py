@@ -717,9 +717,9 @@ def main(argv=None):
                         - BAR["prior"]["exp149_choice_fourwide_exact_board_median"]) <= 1e-6
                 and abs(measured["truth"]["choice"]["auroc"]["realmatch_fourwide"]
                         - BAR["prior"]["exp149_choice_fourwide_exact_auroc"][block]) <= 1e-6
-                and all(abs(agreement[frame][name]["score_agreement"]
+                and all(abs(agreement["truth"][name]["score_agreement"]
                             - BAR["prior"]["exp149_agreement"][name][block]) <= 1e-6
-                        for frame in RULED for name in CLIENTS)),
+                        for name in CLIENTS)),
             "soft_probe_separates": bool(
                 agreement["truth"]["realmatch_fourwide"]["soft_agreement"]
                 < BAR["selector"]["threshold"]
@@ -769,12 +769,11 @@ def main(argv=None):
                     "granted_bar": BAR["prior"]["exp149_choice_exact_pooled"][block]-BAR["margin"],
                     "commitments": commitments,
                     "incumbent_commitments": {frame: {name: ("soft" if choice[frame][name] is soft[frame][name]
-                                                             else "adapted") for name in CLIENTS}
+                                                             else "cluster") for name in CLIENTS}
                                               for frame in RULED}}
         selector["commitments_unchanged"] = bool(
-            all(commitments[frame]["realmatch_fourwide"] == "cluster"
-                and commitments[frame][name] == "soft"
-                for frame in RULED for name in ("realmatch_fourtris", "realmatch_blueprint")))
+            all(commitments[frame][name] == selector["incumbent_commitments"][frame][name]
+                for frame in RULED for name in CLIENTS))
         selector["clears"] = bool(selector["granted_pooled"] >= selector["granted_bar"]
                                   and selector["commitments_unchanged"])
 
@@ -846,11 +845,11 @@ def main(argv=None):
                 for name in names}
     if void:
         attribution = "void"
-    elif aggregation["choice_holds_clients"]["met"] and aggregation["choice_reorients_fourwide"]["met"]:
+    elif aggregation["soft_lifts_fourwide"]["met"] and aggregation["soft_holds_clients"]["met"]:
         attribution = "partition-lifts"
-    elif aggregation["choice_reorients_fourwide"]["met"]:
+    elif aggregation["soft_lifts_fourwide"]["met"]:
         attribution = "partition-lifts-at-cost"
-    elif aggregation["choice_holds_clients"]["met"]:
+    elif aggregation["soft_holds_clients"]["met"]:
         attribution = "partition-is-not-the-limit"
     else:
         attribution = "partition-fails-both"

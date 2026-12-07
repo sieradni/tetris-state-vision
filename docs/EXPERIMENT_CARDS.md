@@ -12169,6 +12169,12 @@ aggregation rule, every bar and the interpretation rule are written into it and 
 - Disk: one report under `2` MiB.
 
 
+
+**Amended by EXP-150, 2026-12-06:** the saturation is not the partition. A soft-EM mixture replacing the hard
+assignment - at three times the direction change on `fourwide` (`39%` of the norm) than on the other two clients
+(`5%`/`2%`) - reads `0.499601` pooled and `0.527906` median, `+0.005618` where the bar was `0.020`, so the
+`0.493983`-class read is a property of what the client's own cell view separates under a linear read, not of how
+the cells were split. The `0.955133` bound stands and the next question is the feature against the read-out.
 ### EXP-147 - result
 
 Result (2026-12-06): **run, (1) and (2) refused, (3) met in all three draws - the soft, source-anchored rule
@@ -12627,3 +12633,88 @@ component collapse; each is fixed in the harness and re-run with the bars untouc
 **Cost:** one gated run of `1060`-class seconds per seed set and one admission probe; no held-out label is read
 before the commitments are formed, so there is no labelling cost.
 **Disk:** one report (`docs/exp150-soft-partition.json`) and its receipts; no new checkpoint, no new corpus.
+
+### EXP-150 - result
+
+Result (2026-12-06): **run, void once and refused once more on report-side defects than the record warrants, then
+re-issued; the lift claim is refused in all three draws and the other two claims are met - the remaining
+`fourwide` gap is not the partition.** Receipt `runs/exp150-soft-partition-r4-job.json` (`passed`, exit `0`,
+`1671.844` s, at `0a0ee18`, the card commit, with the harness fix in the worktree) - the fourth issue of one
+deterministic run: `r1` was void on
+`incumbent_reproduces_exp149` in all three seeds although every figure reproduced, `r2` completed all three seeds
+identically and then raised `KeyError: 'choice_holds_clients'` in its attribution step and wrote no report, `r3`
+passed every gate and wrote claim (3) as refused because it compared the incumbent's local arm name `adapted`
+against the candidate's role name `cluster`, and four report-side defects were fixed in the harness with every bar
+untouched (V-372, V-373). The four issues differ only in what the instrument wrote, not in what it measured.
+Report `docs/exp150-soft-partition.json`.
+
+**What was tested.** Exactly one mechanism changed. EXP-149's both-ends selector is the incumbent and reproduces
+exactly; inside its cluster arm, hard two-means became a two-component soft-EM mixture on the client's own
+unlabelled cells, initialised at the fit corpus's class means with unit variances and equal weights, run for at
+most `25` iterations to `1e-9` mean log-likelihood change with a `1e-3` variance floor, oriented by the source's
+`mu_occupied`, and scored by the responsibility-weighted centroids `c_k = sum r_ik x_i / sum r_ik`,
+`w = c_1 - c_0`, `b = -w . (c_0 + c_1)/2`. At hard responsibilities that rule *is* EXP-146's arm, so the two arms
+differ only in the responsibilities. Everything else - the checkpoint's `Linear(64, 1)` head, the cell view, the
+standardisation, `540` fit boards, the `120` held-out boards, plain `logit > 0` - is byte-identical.
+
+**Admission (V-369).** The card stated five probes with expected signs and magnitudes per client and frame; the
+probe (`runs/exp150-probe-r1-job.json`, `1002.743` s) put `fourwide` at `0.173483` on the granted frame and the
+specialised clients at `0.761550`/`0.764282`, below and above the `0.5` gate as committed, so the mechanism was
+admitted and the gated run executed. In the gated run the same pattern holds in every seed
+(`0.173483`/`0.137510`/`0.156694` against `0.761550`/`0.747106`/`0.759040` and `0.764282`/`0.746698`/`0.760997`),
+and the EM converged in `11`/`16`/`9` iterations with occupied mass `0.4523`/`0.4514`/`0.4525` per client - no
+component collapse at any client in any seed.
+
+**(1) Lift `fourwide`: refused in all three draws.** At the granted placement the soft arm reads `0.499601`
+pooled in every seed against bars of `0.513983`/`0.514081`/`0.513983`, and `0.527906` at the board median against
+`0.539566`. It does move: `+0.005618`/`+0.005520`/`+0.005618` pooled and `+0.008340` at the median, with AUROC
+`0.851203`/`0.850911`/`0.851936` (slightly above the hard arm's `0.850461`/`0.850061`/`0.851143`), and its bare
+cluster arm reads `0.521583`/`0.521549`/`0.521583` at that placement and `0.494641`/`0.494469`/`0.494914` at the
+shipping frame. The lift is real and is between a quarter and a third of the `0.020` bar; the `0.955133` bound is
+untouched. The far more telling figure is the direction: for `fourtris` and `blueprint` the soft centroids move
+the discriminant by `0.0508` and `0.0180` of its norm, but for `fourwide` by `0.3906` - a `39%` rotation that
+leaves the read nearly where it was. Two thirds of `fourwide`'s direction can move without its ranking moving, so
+what the partition controls is not what limits the read.
+
+**(2) Holds the specialised clients and the cost: met in all three draws.** The soft arm's commitments are the
+incumbent's in every seed, so the shipping frame reads `0.526658`/`0.523095`/`0.531066` against bars of
+`0.520030`/`0.514399`/`0.512207`, with `fourtris` at `0.638287`/`0.625103`/`0.653164` against
+`0.618287`/`0.605103`/`0.633164` and `blueprint` at `0.656930`/`0.650580`/`0.647412` against
+`0.636930`/`0.630580`/`0.627412`; the pooled loss against the truth refit is `0.013372`/`0.011304`/`0.001141`,
+inside the `0.020` trade, and every shipped-head bar clears.
+
+**(3) Keeps the selector: met in all three draws.** `fourwide` commits to the cluster arm at the granted
+placement and to the soft arm at the shipping frame, the other two to the soft arm at both, exactly as the
+incumbent does, in all three seeds; the granted-placement read is `0.722227`/`0.724101`/`0.721511` against bars of
+`0.698530`/`0.700451`/`0.697823` - `+0.003697`/`+0.003650`/`+0.003688` above the incumbent's
+`0.718530`/`0.720451`/`0.717823`.
+
+**What the arm reads.** The soft partition is a genuine refinement of the hard partition: it lifts `fourwide` a
+little, never hurts it, and costs nothing at the shipping frame. It is also not what stands between `fourwide`
+and `0.955133`. Paired seed spread for the soft arm is `0.007971` shipped and `0.002590` granted, against the
+hard arm's `0.000098` at the granted placement, EXP-146's `0.000099`/`0.000034` and EXP-147's
+`0.007971`/`0.012325` - the shipped-frame spread is inherited from the source map, which is why the specialised
+clients move with the seed while the cluster arm's `fourwide` read barely does.
+
+**Amended by EXP-150, 2026-12-06.** EXP-146's `0.493983`-class saturation is not a partition artefact: replacing
+its hard assignment with a soft mixture, at three times the direction change on `fourwide` than on the other two
+clients, moves the read by `0.005618`. EXP-149's selector is unaffected - its statistic and threshold are
+unchanged in form, its commitments are identical under the soft partition, and the soft partition is a
+`+0.0037`-class improvement at the granted placement only. Both records now say so rather than leaving the
+partition as an open explanation.
+
+**What is banked.** The soft partition as a small, free improvement at the granted placement and a zero-cost
+change at the shipping frame; and the measured exclusion of the partition as the explanation of `fourwide`'s
+`0.494` read, with the `39%`-rotation-versus-`0.0056`-read demonstration as the evidence.
+
+**What stays unbanked.** Anything at or above `0.513983` for `fourwide`; the `0.955133`/`0.964071` bound, still
+unreached by more than half the distance; and any explanation of the gap, since the partition is now excluded and
+the remaining candidates - the cell view's separability and the linear read's capacity - have not been told
+apart.
+
+**The single most informative question the card leaves open.** If a `39%` rotation of the discriminant leaves
+`fourwide`'s ranking nearly unchanged while the client's own labels reach `0.955133`, is the gap in the cell view
+itself (the `64` features do not separate that client's occupancy) or in the linear read (a richer read of the
+same features would recover it)? The decisive cheap instrument is the same frozen features scored by a nonlinear
+read fitted on `fourwide`'s own held-out labels as an oracle diagnostic: if that read reaches the bound, the
+limit is linear capacity; if it does not, the limit is the feature.

@@ -9429,3 +9429,28 @@ held in every seed, including EXP-148's `18` positive cosines and `probe_separat
   unsupervised partition or the linear read-out on it.
 - **Gate.** The complete suite re-issued at the committed head carrying this card, instrument, report, guard
   test and checkpoint; cited in [CONTINUATION_STATE.md](CONTINUATION_STATE.md).
+
+## Checkpoint forty-nine - 2026-12-06 - the soft partition, and the gap that is not the partition
+
+EXP-150 changed one mechanism - the cluster arm's hard two-means became a two-component soft-EM mixture whose
+discriminant is the responsibility-weighted centroid rule - and left everything else byte-identical. Admission
+probe `runs/exp150-probe-r1-job.json` (`1002.743` s) put `fourwide` at `0.173483` and the specialised clients at
+`0.761550`/`0.764282` on the granted frame, admitting the mechanism.
+
+`fourwide` reads `0.499601` pooled in every seed (bar `0.513983`/`0.514081`/`0.513983`) and `0.527906` at the
+board median (bar `0.539566`): a real `+0.005618`/`+0.005520`/`+0.005618` and `+0.008340`, between a quarter and
+a third of the bar, with AUROC `0.851203`/`0.850911`/`0.851936`. Its discriminant rotates by `0.3906` of its norm
+against `0.0508`/`0.0180` for the other two clients, so a `39%` rotation leaves the ranking nearly unchanged. The
+shipped frame is untouched (`0.526658`/`0.523095`/`0.531066`, losses `0.013372`/`0.011304`/`0.001141`), the
+commitments are the incumbent's, and the granted-placement read rises `0.003697`/`0.003650`/`0.003688` to
+`0.722227`/`0.724101`/`0.721511`. Claims (2) and (3) met, (1) refused, attribution `partition-is-not-the-limit`.
+
+The first execution (`r1`) was void in all three seeds although every figure reproduced, the second (`r2`)
+completed all three seeds identically and then raised on a stale claim name in its attribution step, and the third
+(`r3`) passed every gate but wrote claim (3) as refused because it compared the incumbent's local arm name
+`adapted` against the candidate's role name `cluster`. Three of those four defects were in the incumbent gate and
+the attribution (V-372), the fourth in the selector claim's vocabulary (V-373); each was fixed in the harness with
+the bars untouched, and each issue returns the same numbers. Receipt `runs/exp150-soft-partition-r4-job.json`
+(`1671.844` s, at `0a0ee18` with the harness fix in the worktree); report
+`docs/exp150-soft-partition.json`; gate
+`runs/suite-checkpoint-r35-job.json`.

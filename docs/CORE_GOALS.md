@@ -94,7 +94,12 @@ against the teacher's `0.504390` and the shipped head's `0.455638`, with a media
 bars missed. The control separates the causes: `0.716810` on its own `180` fit boards, `0.295807` held
 out, so the refit loses its clients and not its targets.
 
-**2026-12-06 (EXP-141):****2026-12-06 (EXP-149):** the selector question is settled positively. A per-client commitment on the
+**2026-12-06 (EXP-150):** the partition is excluded as the explanation of `fourwide`'s `0.494` read. A
+soft-EM mixture with the same rule and a `39%`-rotated discriminant moves the read `+0.005618` where the bar was
+`0.020`; the specialised clients, the trade and the commitments are unchanged and the granted-placement read
+rises `0.003697` to `0.722227`-class. The remaining gap is the feature against the linear read-out.
+
+**2026-12-06 (EXP-149):** the selector question is settled positively. A per-client commitment on the
 threshold-free score correlation holds the specialised clients (`0.638`/`0.657` shipped) and reorients
 `fourwide` (`0.493983`-class pooled, `0.519566` median, AUROC `0.850461`-class) in all three seeds, lifting the
 granted-placement pooled read to `0.718530`-class - the best in this line - inside the `0.020` trade. All three
