@@ -9531,3 +9531,46 @@ and V-377 repairs in the worktree, `997,240,832` B peak under a `2 GiB` ceiling)
 `+0.048752` pooled at the shipping frame) applied to the cluster-aware map's logits - scored at the shipping frame
 against the selector's `0.526658`-class plus the `0.020` floor, with the `0.020` cost trade and both specialised
 clients held.
+
+## Displaced next-step paragraphs (moved off the entry point 2026-12-09)
+
+These four paragraphs were the entry point's "Next now" section while each was the live next item. They are kept
+unchanged except for the splice repair on the first, in the order the work happened, and each names what closed it.
+
+**Next now:** the read-out's **input scope** - whether the same learned head, given its column's features as well
+as its own cell's, raises the imitation cap EXP-140 measured at about `0.685`. That cap
+is a number now rather than an inference: seven times the boards moved imitation by `+0.000397` while
+held-out transfer rose `+0.067063` and saturated by `540` boards, so more data is not the lever and the
+form is the only untested one. A card here decides whether the surface family is reachable by *any*
+shippable read-out at this checkpoint: if column context lifts imitation materially the distillation
+route reopens and the projection stops being a teacher nobody can bank; if it does not, the constraint
+lives only in an exact rule that cannot deploy, and `0.862637` is reachable only by a different read.
+Nothing in it may add a surface rule, a threshold or a per-board adjustment at inference, the
+projection stays a comparison and a teacher (its prior still false on `71` of `120` boards), and
+`0.862637` is not a shortcut. **Closed by EXP-141:** column context lifts imitation `+0.014107`, under the
+`0.020` floor, and costs `0.046856` of held-out F1, so the distillation route stays closed on measurement.
+
+**Next now:** one deployable read-out that keeps the shipped-frame gain without losing the exact frame. The
+three-draw block banked the shipped-frame claim (`0.540`-class, all statistics, all seeds, effect ten times
+the spread) and made the exact-frame loss and the `fourwide` shortfall stable facts, so the next card is not
+another draw: it must name the frame it ships at and test a mechanism for the loss - the head's calibration
+across frames - against the shipped-frame gain it would be trading away. **Closed by EXP-142 and EXP-143:**
+the three paired draws banked `0.540030`/`0.534399`/`0.532207` at the shipped frame and refused the exact
+frame in every draw, so the frame split is a measured fact and no read-out in the record holds both frames.
+
+**Next now:** whether `fourwide`'s exact-frame `0.0` is a feature limit or a fit limit. A map fitted across both
+placements reads `fourtris` and `blueprint` at `0.90`/`0.87` at the granted lattice and `fourwide` at exactly
+`0.0`, so the next card is not another refit: it measures the linear separability the trunk's `64` dims carry
+for `fourwide` at that placement (the head's per-client logit AUROC and the class-conditional separation),
+which decides whether this line is closed by the data or by the fitted map. **Closed by EXP-144 and EXP-145:**
+the information is there (`0.955133` own-row bound, head AUROC `0.5797`) and the failure is the cross-client
+fit's inverted direction (`0.186050`), so no frame mechanism is admitted.
+
+**Next now:** whether the inverted orientation can be recovered **without** the client's labels. The labels
+that would flip `fourwide`'s boundary at the granted placement are exactly what a deployment lacks, and the
+margin mask that recovers `0.18`-`0.28` of it pays `0.07`-`0.12` of shipped-frame F1. The next card is
+unsupervised adaptation on a client's own unlabelled boards, scored against the `0.955133` own-row bound and
+against the shipped-frame gain it must not spend - and it must show the orientation moving, not just the F1.
+**Closed by EXP-146 to EXP-152:** the labels-free rules recover the orientation (`0.493983`-class granted) and
+none is an upgrade; the third criterion is stationary on the cells (`steps_used: 0`), and EXP-153 measures
+whether the deterministic constraint composes with them.

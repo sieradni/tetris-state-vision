@@ -288,13 +288,13 @@ is unimplemented at this checkpoint.
    the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
 ## Next
 
-**Next now:** whether the two label-free terms compose. EXP-152 measured that the labels-free orientation is stationary
-under entropy minimisation - three criteria (hard partition, soft partition, entropy) now fail on the same cells -
-while the deterministic surface constraint is label-free by construction and worth `+0.048752` pooled at the shipping
-frame on the head's logits (EXP-138). EXP-153 applies that same contiguous-column constraint to the cluster-aware
-map's logits and scores it at the shipping frame against EXP-150's selector (`0.526658`-class) plus the `0.020` floor,
-with the `0.020` cost trade and both specialised clients held; it decides whether the two label-free components carry
-independent information or are the same signal counted twice.
+**Next now:** whether the two label-free terms compose - the last question the labels-free line can put to the
+record. EXP-153 is pre-registered and running: EXP-138's deterministic contiguous-column constraint, worth
+`+0.048752` at the shipping frame on the shipped head's logits, applied to the selector's own label-free map
+(EXP-147/149, `0.526658`/`0.523095`/`0.531066`), scored at the shipping frame against that figure plus the `0.020`
+floor, with the `0.020` trade and both specialised clients held. Above the floor the two terms are independent
+signals; below it in any seed they are the same information counted twice and the line closes. Report
+`docs/exp153-composition.json`.
 
 **Answered by EXP-149:** the contrast-normalised selector. The whole-direction cosine is refuted (EXP-148, V-369), so the
 next card commits each client on the source map's AUROC against that client's cluster-implied classes - a
@@ -309,35 +309,6 @@ the same read, so the next card asks whether a soft, source-anchored version of 
 the specialised clients while climbing toward the bound - scored against `0.955133`, against the truth refit's
 `0.540030`-class shipped figure, and against the same `0.020` cost bar this card set.
 
-**Next now:** whether the inverted orientation can be recovered **without** the client's labels. The labels
-that would flip `fourwide`'s boundary at the granted placement are exactly what a deployment lacks, and the
-margin mask that recovers `0.18`-`0.28` of it pays `0.07`-`0.12` of shipped-frame F1. The next card is
-unsupervised adaptation on a client's own unlabelled boards, scored against the `0.955133` own-row bound and
-against the shipped-frame gain it must not spend - and it must show the orientation moving, not just the F1.
-
-**Next now:** whether `fourwide`'s exact-frame `0.0` is a feature limit or a fit limit. A map fitted across both
-placements reads `fourtris` and `blueprint` at `0.90`/`0.87` at the granted lattice and `fourwide` at exactly
-`0.0`, so the next card is not another refit: it measures the linear separability the trunk's `64` dims carry
-for `fourwide` at that placement (the head's per-client logit AUROC and the class-conditional separation),
-which decides whether this line is closed by the data or by the fitted map.
-
-**Next now:** one deployable read-out that keeps the shipped-frame gain without losing the exact frame. The
-three-draw block banked the shipped-frame claim (`0.540`-class, all statistics, all seeds, effect ten times
-the spread) and made the exact-frame loss and the `fourwide` shortfall stable facts, so the next card is not
-another draw: it must name the frame it ships at and test a mechanism for the loss - the head's calibration
-across frames - against the shipped-frame gain it would be trading away.
-
-**Next now:** the read-out's **input scope****Closed by EXP-141:** the read-out's **input scope** - whether the same learned head, given its column's
-features as well as its own cell's, raises the imitation cap EXP-140 measured at about `0.685`. That cap
-is a number now rather than an inference: seven times the boards moved imitation by `+0.000397` while
-held-out transfer rose `+0.067063` and saturated by `540` boards, so more data is not the lever and the
-form is the only untested one. A card here decides whether the surface family is reachable by *any*
-shippable read-out at this checkpoint: if column context lifts imitation materially the distillation
-route reopens and the projection stops being a teacher nobody can bank; if it does not, the constraint
-lives only in an exact rule that cannot deploy, and `0.862637` is reachable only by a different read.
-Nothing in it may add a surface rule, a threshold or a per-board adjustment at inference, the
-projection stays a comparison and a teacher (its prior still false on `71` of `120` boards), and
-`0.862637` is not a shortcut.
 - **Measured, and what it prices.** The ceiling is `0.358247` away from the best downstream number
   this record has: the projection reads `0.504390` at the shipped frame against `0.862637`, and it
   also sits below EXP-135's corrected-frame label-chosen bound `0.555290` (a different arm and frame,

@@ -13106,5 +13106,72 @@ head's own `fourwide` median `0.349613` plus the `0.020` floor, the figure EXP-1
 client; `0.460476` is the **`fourtris`** bar on the same line and was copied one client to the left. The arm reads
 `0.452707`, so claim (3) is refused under either numeral. (ii) The population line's "the `120` held-out boards per
 client" describes the instrument wrongly: the run draws `40` held-out boards per client (`120` in total) and `180`
-fit boards per client (`540` in total), which is what the report's `population` block records and what every prior
-card in this line uses.
+fit boards per client (`540` in total), which is what the report's `population` block records and what every prior card in this line uses.
+
+## EXP-153 - card (2026-12-09) - do the two label-free terms compose?
+
+Committed before execution. The closure rule, the bars, both claims and the interpretation below are fixed by this
+commit; the report is written once every gate reproduces, and nothing here may be changed afterwards.
+
+**Question.** EXP-152 closed the labels-free line's third criterion: entropy minimisation is stationary on
+`fourwide` at the granted placement (`0.034873` -> `0.034873`, `steps_used: 0`) and rotates the shipping-frame
+direction by `0.10` degrees, so the labels-free route recovers the orientation (EXP-146's `0.493983`-class) and
+cannot refine it. The record's other label-free term is deterministic: EXP-138's contiguous-column constraint,
+which reads `0.504390` pooled at the shipping frame on the shipped head's logits, **`+0.048752`** over the head's
+`0.455638`. This card puts the last question the labels-free line can ask: does that constraint carry information
+the cluster-aware map does not already carry?
+
+**The closure rule, stated before any number is read.** Let `S` be the selector's pooled shipping-frame figure -
+EXP-147's soft map, `0.526658`/`0.523095`/`0.531066`, the map EXP-149's selector adopts and EXP-148 measured it
+adopts for every client - and `C` the composed arm: that same map's logits under EXP-138's constraint.
+- **`independent-signals`** iff `C >= S + 0.020` in every seed (`0.546658`/`0.543095`/`0.551066`) **and** the client
+  hold below is met. Two label-free terms that add the programme's own floor are independent signals.
+- **`independent-at-a-client-cost`** iff that level is met and the client hold is refused: the constraint buys its
+  gain by spending a specialised client, which is the refusal EXP-147's soft rule earned.
+- **`same-information`** iff `C` misses `S + 0.020` in any seed - the constraint adds less than the floor to a map
+  that already carries the orientation, so the two terms are the same information counted twice, and the
+  labels-free line closes with that attribution.
+- **`void`** iff a gate does not reproduce.
+Only these four attributions exist. No third reading is admitted, and no bar is re-read after the run.
+
+**No outcome here can beat the standing `0.540030` deployable read.** Two facts fix that before the run. First, the
+arm is a deterministic contiguous-column rule applied at inference: AGENTS rule 3 and DIRECTION section 4 keep such
+a rule out of the shipping path, so whatever level it reads, the record credits a *diagnostic*, not a read. Second,
+this card refits nothing: EXP-143's truth refit stays the deployable read at `0.540030`-class and no figure here
+replaces, retrains or re-prices it. So the run decides one question - independent signals or the same information -
+and cannot be an upgrade. Stated plainly, because the arithmetic is close: the `+0.020` bar sits above `0.540030`
+as a number, and a met figure is still recorded as a composition diagnostic that ships nothing; a deployable version
+would need its own card, which this one does not write.
+
+**The mechanism is the record's, not a new one.** The constraint is EXP-138's `constrained`: for each column the cut
+`k` that maximises `sum_{r<k} l[r] - sum_{r>=k} l[r]` over that column's evidence cells, a tie going to the lowest
+cut, the column read occupied above the pile. It is applied to every cell's decision, as EXP-138's `+0.048752` arm
+was, never to the refused decile alone. The maps are EXP-146's two-means cluster discriminant and EXP-147's soft
+self-training map, byte-identical to the runs that recorded them; the crossing is `score > 0`.
+
+**Claims, judged separately, no averaging across frames, seeds or clients.**
+1. **`composes`** - the composed arm's pooled shipping-frame figure is at least `0.546658`/`0.543095`/`0.551066`,
+   the selector's own figure plus the `0.020` floor.
+2. **`holds_clients`** - at the shipping frame `fourtris`'s board median is at least `0.618287`/`0.605103`/`0.633164`
+   and `blueprint`'s at least `0.636930`/`0.630580`/`0.627412` (EXP-149's selector less the floor), `fourwide`'s at
+   least `0.369613` (the shipped head's `0.349613` plus the floor), the pooled figure at least `0.475638`, the board
+   median at least `0.418020`, and the pooled loss against `truth` no greater than `0.020` - the `0.020` trade every
+   card in this line uses.
+
+**Population:** the `120` held-out boards per client the prior cards fix (`40` per client), in the three paired
+fit-draw seeds `600000 + 20000*s + client*1000 + index` (`540` fit boards, `180` per client), at both frames.
+**Admission:** every gate arm must reproduce at its recorded tolerance - the shipped head `0.455638`/`0.522488` and
+the projection `0.504390`/`0.556205` at `1e-12`, EXP-143's `truth`, EXP-144's `mixed`, EXP-146's `adapted` and
+EXP-147's `soft` at `1e-6` - and every composed prediction must be contiguous in every visible column, before any
+claim is read.
+- Kill: 1 card defect voids the run - a gate that does not reproduce, or a composed prediction with a hole in a
+  column (the last is an instrument failure, not a finding) - and each is fixed in the harness and re-issued with
+  every bar and the closure rule untouched.
+**Cheapest instrument:** this card is the cheap instrument. It fits no model of the corpus, writes no checkpoint,
+trains no network and renders no new population; it reuses the standing feature build and the two maps the gates
+already pin, so its only new computation is one `surface_cut` per board per map.
+**Cost:** one gated run of about `2,700` seconds - the standing feature build plus the `120` decision boards at two
+frames and the `540` fit boards at two frames per seed, with no refinement step - under a `2 GiB` ceiling, a
+`3,900` s wall cap and `6,000` work items; no accelerator.
+**Disk:** one report (`docs/exp153-composition.json`), its receipts, and no new checkpoint, corpus or snapshot;
+retained bytes are under `2 MiB`.
