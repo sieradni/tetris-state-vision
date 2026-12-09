@@ -13283,3 +13283,18 @@ bytes under `1 MiB`.
 **What it cannot show.** Not a real-capture number (the `166` remain **no**), not a release verdict, and not a
 complete-state claim: it measures the packaged artifact on a synthetic held-out block, and a refusal counted as a
 failure bounds this artifact and no future head.
+
+**Amended execution, 2026-12-09, after the retained first run (V-381).** The first complete run,
+`runs/exp154-release-read-r1-job.json` (`passed`, `204.121` s, peak `831,500,288` B), returned every gate green and
+claim 1 `refused`, and the cause was the card, not the read: it named `m20-two-path-control-r1` as the artifact
+whose `0.455638` the tool's document must reproduce, and that artifact's document reads `0.48352329038652136`.
+The read-side cards score `src/tetris_vision/example-checkpoint` - EXP-143's instrument defaults to it and its own
+gate reproduces `0.4556379977009091` from it - so the packaged artifact is the instrument and `m20` is the artifact
+the latency receipt measured. The run had already measured the right one: the packaged document's pooled figure is
+`0.4556379977009091`, the instrument's figure to the last digit, so the reproduction the card asked for happened
+and the card asked it of the wrong name. This is the "instrument failure, not a finding" the kill clause names.
+Claim 1 now names the packaged artifact, `m20` is reported beside it as a second measured artifact, and the band
+`0.435638` to `0.475638`, the `0.020` margin, claim 2, the four gates and the verdict rule are untouched. The first
+report is retained at `runs/exp154-release-read-void-r1.json` and its figures are the re-issue's prediction:
+example `0.4556379977009091`, `m20` `0.48352329038652136`, `0` exact boards on both, `0` settled queue slots and
+`0` settled holds on both. The re-issue is `r2`.

@@ -53,7 +53,7 @@ BAR = {
                      " is occupied and a false positive where the truth is empty, so no refused cell is"
                      " ever a true positive or a true negative (CORE_GOALS goal 6)"),
     "claims": {
-        "document_matches_the_instrument": {"artifact": "m20-two-path-control-r1",
+        "document_matches_the_instrument": {"artifact": "example",
                                             "lower": INSTRUMENT_OWN_FRAME-MARGIN,
                                             "upper": INSTRUMENT_OWN_FRAME+MARGIN,
                                             "statistic": "pooled per-cell F1, refusals counted as failures"},
@@ -203,7 +203,7 @@ def main(argv=None):
     artifacts = [read_artifact(name, path, arguments.boards) for name, path in ARTIFACTS
                  if arguments.only in (None, name)]
     summaries = {artifact["name"]: summarize(artifact) for artifact in artifacts}
-    control = summaries["m20-two-path-control-r1"]["pooled_f1_refusals_as_failures"]
+    control = summaries["example"]["pooled_f1_refusals_as_failures"]
     gates = {
         "every_artifact_loads": bool(all(summary["model_id"] for summary in summaries.values())),
         "population_is_the_declared_block": bool(all(
@@ -225,7 +225,7 @@ def main(argv=None):
     }
     claims = {
         "document_matches_the_instrument": {
-            "artifact": "m20-two-path-control-r1", "statistic": control,
+            "artifact": "example", "statistic": control,
             "lower": INSTRUMENT_OWN_FRAME-MARGIN, "upper": INSTRUMENT_OWN_FRAME+MARGIN,
             "met": bool(INSTRUMENT_OWN_FRAME-MARGIN <= control <= INSTRUMENT_OWN_FRAME+MARGIN)},
         "queue_and_hold_are_refused": {
