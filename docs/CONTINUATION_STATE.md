@@ -337,10 +337,10 @@ in `docs/DIRECTION.md` section 4 and recorded in `docs/CHECKPOINT_LOG.md`.
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r42-job.json` - pre-registered on the commit that carries this citation and
-launched immediately after it; its `status` and counts are written when it completes. `runs/suite-checkpoint-r41-job.json`
-was refused before admission by the launcher's own V-030 path rule (a relative child executable with forward
-slashes), so no receipt of that number ran a test.
+**Gate receipt:** `runs/suite-checkpoint-r42-job.json` - `passed`, exit `0`, `3,693` tests in `366.024` s at
+`baca30b` with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately
+after it). `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
+(a relative child executable with forward slashes), so no receipt of that number ran a test.
 `runs/suite-checkpoint-r40-job.json` passed `3,684` tests in `719.831` s at `2fc4aa6` before the release-read pass and is superseded;
 `runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards (`test_plan_contract`'s
 `test_every_documented_gate_receipt_is_backed` and this page's `test_the_current_gate_receipt_covers_the_shipped_head`),

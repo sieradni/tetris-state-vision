@@ -8145,4 +8145,5 @@ fails and only the claim reading exposes it.
 `m20` figure as a second reported artifact, so a later edit cannot move the claim back to the wrong head without a
 red test.
 
-**Green run:** `runs/suite-checkpoint-r41-job.json` - the gate that carries the re-issue.
+**Green run:** `runs/suite-checkpoint-r42-job.json` - `passed`, exit `0`, `3,693` tests in `366.024` s at `baca30b`
+with `git_dirty: false`, the gate that carries the re-issue.
