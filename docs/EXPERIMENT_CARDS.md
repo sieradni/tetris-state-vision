@@ -13373,3 +13373,59 @@ measured gain at `0.90` is `0.0258` absolute (`0.2164` -> `0.1906`), so it clear
 misses only this card's own `0.80x` ratio. The bar is the stricter statement and it was fixed before the run, so the
 verdict stands as `refused`: a `10%` refusal buys `12%` of the error, and a reviewer who wants the error nearly
 halved must refuse `30%` of every board.
+
+## EXP-156 - does six times the refit's fit population change the read? (PLAN step 1b)
+
+Status: **pre-registered before its gated run**, 2026-12-09. Instrument `scripts/exp156_fit_scale.py`; the rungs,
+both blocks, every bar, the resolution figure and the gate constants are written into it and committed with this
+card, so the run applies them mechanically and nothing can move after a result is seen.
+
+- Question: PLAN step 1b's scale-up is the one lever the record still admits for a transfer gap (DIRECTION addendum
+  eighty-two, PLAN section 4). The banked deployable read is the truth-target refit of the published `Linear(64, 1)`
+  occupancy head at `540` fit boards: `0.5400303927057506` pooled on the `120` held-out boards, board median
+  `0.616516`, client medians `0.708277`/`0.401248`/`0.687293` (`fourtris`/`fourwide`/`blueprint`, EXP-143 (a)). Does
+  six times that fit population move it, or was `540` already enough?
+- Mechanism: none is added and nothing is re-fitted into a friendlier form. The same frozen checkpoint, the same
+  cell view (`x(r, c)`, the published head's `64`-dim input at that cell, from one forward pass on that board's own
+  pixels at its own frame), the same penalised-Newton fit on a standardised design, the same V-365 un-standardising
+  install, the same plain `logit > 0`. The one thing that changes is the number of fit boards, on a nested ladder.
+- Information: targets are the corpus truth of the three training clients - generator supervision, never a human
+  label. The structural refit is **not** carried: this card scales one arm, and target-loss and head-imitation were
+  separated in EXP-142/143 and do not change with the fit population.
+- Generalization: fitted on the three training clients, decided on the three held-out clients; nothing is applied
+  outside its fit population.
+- Population: two disjoint fit blocks, both drawn from the committed sampler. **Reproduction block** at seeds
+  `600000 + client_index*1000 + index`, `index < 180` per client (`540` boards) - EXP-142/143's own block, so the
+  scale-up's baseline is reproduced rather than assumed. **Scale block** at seeds
+  `800000 + client_index*2000 + index`, `index < 1080` per client, disjoint from every fit draw in the record and
+  from the decision boards. Nested rungs take the first `180`/`540`/`1080` indices per client, so the rungs are
+  `540`/`1,620`/`3,240` fit boards and each smaller rung is a prefix of the larger one. The decision population is
+  the same `120` boards every card in this line uses (`700000 + client_index*1000 + index`, `index < 40`), read once
+  at the shipped frame.
+- Admission: the untouched head must reproduce `0.4556379977009091` pooled at `1e-12`, and the `540`-board
+  reproduction block must reproduce EXP-143's `0.5400303927057506` pooled and its board and client medians at
+  `1e-6`. A miss is a **void run**, not a finding, and it is repaired before any number is read. Every rung, the
+  reproduction fit and the decision pass must score all `120` boards.
+- Resolvable effect, stated before the run: the paired per-board difference this population produces has, on prior
+  record, `sd 0.179208` over `120` cases (EXP-142's own per-board `f1_truth - f1_base`), so the board unit resolves
+  `MDE 0.046211` at `alpha 0.05` / power `0.8` (`tools/power_check.py`). Clustered on the three clients the same
+  deltas resolve only `0.308496`, so no client-level claim of this size is made and the claim is written about the
+  pooled `120`-board figure, as every card in this line writes it. The bar below is above the board-level MDE.
+- Kill: one claim, three components, all fixed here and none from this run.
+  **`scale_up_compounds` is met** only if the `3,240`-board rung reads `>= 0.590030` pooled
+  (`0.540030 + 0.050`), `>= 0.666516` at the board median (`0.616516 + 0.050`) and `>=` every client's `540`-board
+  median plus `0.050` (`0.758277`/`0.451248`/`0.737293`). Any component short is a **plain refusal** with its
+  numbers reported: no bar is re-cut, no rung is dropped, and the ladder is reported whole.
+  **`ladder_is_monotone`** is a reported shape, not a kill: pooled F1 must not fall from `540` to `1,620` to
+  `3,240`, and a fall is reported as the curve it is.
+  A refused `scale_up_compounds` closes the fit population as the programme's lever at this read-out - the last
+  admitted one - and is stated in the entry points with the same weight as a met claim.
+- Refused by construction: no threshold, no per-board adjustment, no frame ordering, no per-client fit, no arm
+  that needs a non-deployable input, no seed-hunting (the ladder is one deterministic fit per rung), and no claim
+  on the exact frame (this card names the shipped frame and only that).
+- Cheapest instrument: one hook on the published head module, `3,780` fit reads (`540` reproduction + `3,240`
+  scale, read once and reused by the nested rungs) and `120` decision reads. The ladder costs one read pass, not
+  one per rung.
+- Cost: `3,900` read passes; declared `3,072` MiB, `2,700` s, `4,000` work items under
+  `runs/exp156-fit-scale-r1-job.json`.
+- Disk: one report under `2` MiB, no snapshot and no optimizer state.
