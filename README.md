@@ -526,6 +526,15 @@ exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of t
 `0.120830`/`0.067434`/`0.099194` of shipped-frame F1
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
 
+**2026-12-09, EXP-153: the labels-free line closes on one signal.** EXP-138's contiguous-column constraint
+applied to EXP-147's selector map reads `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame against
+the selector's own `0.526658`/`0.523095`/`0.531066` - increments `+0.018586`/`+0.021538`/`+0.019751` - so it
+clears the `0.020` floor in one seed of three while every client median holds, and the verdict is
+`same-information`: the constraint duplicates the orientation the map already carries. The line is retired in
+[docs/DIRECTION.md](docs/DIRECTION.md) section 4, no arm in it ships anything, and `0.540030` stays the
+deployable read ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-153; report
+`docs/exp153-composition.json`).
+
 **2026-12-07, EXP-152: the labels-free route stalls at the cluster geometry.** Entropy minimisation of EXP-146's
 cluster discriminant at fixed norm under a balanced prior accepts no step at all for `fourwide` at the granted
 placement in any seed (entropy `0.034873` -> `0.034873`, rotation `0.000°`) and `0.10°` at the shipping frame, and the

@@ -480,6 +480,31 @@ Retired as *research directions* (their receipts remain evidence):
   only on one board at `0.066667` coverage. Neither may be re-run as a route past `0.847703` without a
   new measured mechanism: the residual `0.051191` is per-cell label error, not structure or confidence.
 
+- **the labels-free adaptation line (EXP-146 to EXP-153), as one measured information wall.** The
+  line asked whether a client's own unlabelled boards could repair its orientation without a label.
+  It excluded the partition (EXP-150: a soft-EM mixture moves `fourwide` `+0.005618` where the bar was
+  `0.020`, with the discriminant rotated `39%` of its norm), the read's capacity (EXP-151: three
+  nonlinear widths read `0.954907`/`0.953799`/`0.954115` against the `0.955133` bound and never above
+  the linear read's `0.957051`), and a discriminative criterion (EXP-152: entropy minimisation accepts
+  `0` steps for `fourwide` at the granted placement and its intercept costs `0.022` pooled and every
+  client). Its selector held both specialised clients and reoriented `fourwide` in all three seeds
+  (`0.493983`-class pooled, `0.519566` median, AUROC `0.850461`-class), so the line's own best arm was
+  a recovery inside the `0.020` trade. EXP-153 then composed the two label-free terms the record held:
+  EXP-138's contiguous-column constraint applied to EXP-147's own soft map reads
+  `0.545244`/`0.544633`/`0.550816` at the shipping frame against the selector's
+  `0.526658`/`0.523095`/`0.531066`, so the constraint adds `+0.018586`/`+0.021538`/`+0.019751` and
+  clears the `0.020` floor in one seed of three while every client median holds. The attribution is
+  `same-information`: a surface prior that adds less than the programme's own floor to a map which
+  already carries the orientation is the same information counted twice, so the wall is an information
+  bound and not a budget. No arm in the line was ever deployable - EXP-146's cost claim was refused at
+  `0.044767`/`0.039102`/`0.036844` below the truth refit - and `0.540030` remains the standing read,
+  which every card in the line restated as the figure no outcome could beat. **No further labels-free
+  card is admitted.** The two terms the record leaves open are on the read, not on adaptation: the
+  exact frame's gap (EXP-143 reads `0.470291`/`0.455766`/`0.455776` there against a `0.542488` bar, and
+  EXP-144's mixed fit holds `fourtris`/`blueprint` at `0.90`/`0.87` there while `fourwide` reads `0.0`)
+  and `fourwide`'s projection margin, which EXP-142 refused by `0.003571` (`0.401248` against the
+  teacher's `0.404819` and the `0.424819` bar). Neither has a registered card.
+
 ## 5. The wall protocol
 
 A promising direction is not abandoned after one arm. The record's most expensive mistake was

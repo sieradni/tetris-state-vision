@@ -298,15 +298,15 @@ is unimplemented at this checkpoint.
    the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
 ## Next
 
-**Next now:** record the labels-free closure as a direction change, then work the one deployable read. Four
-independent label-free criteria now fail on the same cells - the hard partition (EXP-146), the soft partition
-(EXP-150), the read (EXP-151) and the direction (EXP-152), with EXP-153 closing the composition - so the route
-belongs in `docs/DIRECTION.md` section 4 as a retired direction, with `docs/PLAN.md`, `docs/CORE_GOALS.md` and
-`README.md` updated in the same pass (`AGENTS.md`). What the programme works after that is the read the record
-holds: the truth refit at `0.540030`-class, whose two remaining terms are measured and priced - the exact-frame gap
-(the same arm reads `0.470291`/`0.455766`/`0.455776` there, EXP-143/144) and the `fourwide` projection margin EXP-142
-refused by `0.003571` (`0.401248` against `0.424819`). No card is registered for either yet, and no figure is claimed
-for them here.
+**Next now:** work the one deployable read, whose two open terms are measured and priced, and give each a card only
+after it passes the admissibility gate. The labels-free line is retired: four independent criteria fail on the same
+cells - the hard partition (EXP-146), the soft partition (EXP-150), the read (EXP-151) and the direction (EXP-152) -
+and EXP-153 closed the composition as `same-information`, so the route is now a retired direction in
+`docs/DIRECTION.md` section 4 with `docs/PLAN.md`, `docs/CORE_GOALS.md` and `README.md` in the same pass (`AGENTS.md`).
+The first open term is the exact-frame gap: the truth refit reads `0.470291`/`0.455766`/`0.455776` there against a
+`0.542488` bar (EXP-143), and EXP-144's mixed fit holds `fourtris`/`blueprint` at `0.90`/`0.87` there while `fourwide`
+reads `0.0`. The second is the `fourwide` projection margin EXP-142 refused by `0.003571` (`0.401248` against
+`0.424819`). No card is registered for either yet, and no figure is claimed for them here.
 
 **Answered by EXP-149:** the contrast-normalised selector. The whole-direction cosine is refuted (EXP-148, V-369), so the
 next card commits each client on the source map's AUROC against that client's cluster-implied classes - a
@@ -386,6 +386,3 @@ and is superseded; `-r5` was refused at admission by the host guard (`memory_pre
 `125`); `-r6` and `-r7` were stopped by a runner restart and are retained as interrupted; `-r8`
 failed on two documentation gates (the stale `r4` citation and the stale shipped head) and is
 retained as the record of the repair.
-
-The suite gate for the EXP-153 commits is **not yet issued**: the same host commit guard that stops the experiment
-also stops a `770` s suite run, so `r38` remains the last passing gate and this page's citation stays with it (V-379).

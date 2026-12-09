@@ -316,6 +316,19 @@ accuracy half of Steps 3-4 is closed rather than deferred ([DIRECTION.md](DIRECT
 seventy-nine). The fork between funding that refit and closing on the read is recorded there as the
 owner's choice: the read is the owner's 2026-12-02 deliverable, and no refit starts without their word.
 
+**Current step, 2026-12-09 - the labels-free line closes, and the read's two open terms are the plan.**
+EXP-153 composed the line's last two terms and the composition is `same-information`: the contiguous-column
+constraint on EXP-147's own soft map reads `0.545244`/`0.544633`/`0.550816` against bars
+`0.546658`/`0.543095`/`0.551066`, clearing the `0.020` floor in one seed of three while all three client
+medians hold, so the surface prior adds less than the programme's own floor to a map that already carries the
+orientation. With the partition (EXP-150), the capacity (EXP-151) and entropy (EXP-152) already excluded, the
+route is retired in [DIRECTION.md](DIRECTION.md) section 4 and no further labels-free card is admitted;
+`0.540030` remains the standing deployable read and nothing in the line ever shipped. The next work is on the
+read, whose two remaining terms are measured and priced: the exact frame's gap (`0.470291`/`0.455766`/
+`0.455776` against a `0.542488` bar, with EXP-144's mixed fit still reading `fourwide` at `0.0` there) and
+`fourwide`'s projection margin, refused by `0.003571` (`0.401248` against the `0.424819` bar). Neither has a
+registered card, and each must pass the admissibility gate in DIRECTION section 2 before it has one.
+
 ## 3. The deciding measurement, and what it says
 
 The information half of section 1 is now measured on the population EXP-001 and EXP-013 draw from:
