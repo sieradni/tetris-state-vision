@@ -13318,3 +13318,35 @@ the packaged artifact (`3.98%`) and `51` of `1,269` on `m20` (`4.02%`), so the t
 occupied cell in four and is right on about one in twenty-five of those. The `57` hold matches on both artifacts
 are `unknown` truths matched by an `unknown` read - counted beside settlement, never as a read - which is why the
 report keeps the two counts apart.
+
+## EXP-155 - card (2026-12-09) - can the read say `unknown` on the cells it cannot support?
+
+- Population: the `120` held-out boards EXP-154 scores (the three held-out `realmatch` clients x
+  `40`, seeds `700000 + client_index*1000 + index`, the same archetype rotation), at each artifact's
+  own predicted frame, one thread, read through `runtime.read_cells` so the document and the logits
+  come from one forward pass. Artifacts: the packaged `example-checkpoint` and
+  `m20-two-path-control-r1`.
+- Admission: label-free abstention only. For each board the read's own `|logit|` ranks its settled
+  cells and the declared share is refused; the truth never enters the ranking, and the instrument
+  recomputes the refusal with the truth permuted and requires it identical. Coverages `1.00`,
+  `0.95`, `0.90`, `0.80`, `0.70`, `0.50`. Nothing is refitted, retrained, re-thresholded or
+  re-framed: the shipped `logit > 0` decision, the head, the frame and the document are unchanged,
+  and coverage `1.00` must reproduce EXP-154's `0.4556379977009091` to `1e-12`.
+- Metric: settled-cell error (`wrong settled / settled`), the share of all wrong cells the rule
+  captures, pooled F1 with refusals counted as failures (the gate's rule), F1 among settled cells
+  (the reviewer's view), and boards with no wrong settled cell. Control: refuse the same number of
+  cells per board chosen by a seeded random permutation, three draws.
+- Kill: at coverage `0.90` the margin rule is refused unless it cuts settled-cell error to at most
+  `0.80x` the random control's error at the same coverage **and** captures at least `1.5x` the
+  refused share of all wrong cells. A shipped default also needs a `0.020` absolute error gain over
+  the random control at its own coverage, the programme's claim floor. If the rule is refused, the
+  read keeps writing every cell and no abstention ships. The smallest effect these `120` boards
+  resolve is recorded from this run's own per-board deltas by `tools/power_check.py` beside the
+  verdict, as a diagnostic; the deciding bars above are fixed here, before the run.
+- Cheapest instrument: this card is read-only and reuses EXP-154's forward passes - no fit, no
+  search, no new artifact, no label.
+- Cost: one read pass over `240` boards, `<= 1,200` s wall, `2,048` MiB declared, one thread.
+- Disk: one JSON report (about `2` MB) and its receipt; no snapshot, no optimizer state.
+- Decision: a pass admits a card that ships the abstention rule with the measured coverage as a
+  read option; a refusal closes the abstention rule for this head and leaves "unknown is not empty"
+  without an instrument, which is then stated in the read tool's own limits.
