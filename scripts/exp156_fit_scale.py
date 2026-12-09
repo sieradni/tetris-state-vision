@@ -131,11 +131,12 @@ def fit_head(blocks, limit):
     targets = np.concatenate([block["truth"][:limit][block["visible"][:limit]]
                               for block in blocks.values()]).astype(np.float64)
     mean, deviation = fit_features.mean(0), fit_features.std(0)+1e-9
+    cells = int(fit_features.shape[0])
     standardised = (fit_features-mean)/deviation
     del fit_features   # the largest rung's raw design; the fit is a function of the standardised one
     weight, bias, steps = fit_logistic(standardised, targets)
     return {"mean": mean, "deviation": deviation, "weight": weight, "bias": bias,
-            "iterations": steps, "cells": int(fit_features.shape[0]),
+            "iterations": steps, "cells": cells,
             "fit_boards": int(limit*len(blocks)),
             "train_f1": float(f1(targets > 0.5, standardised @ weight+bias > 0))}
 
