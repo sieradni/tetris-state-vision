@@ -1,6 +1,6 @@
 # Contributor handoff - current state
 
-Status: **2026-12-07**, at the commit that carries this page. This page is the entry point: the state, the gate,
+Status: **2026-12-09**, at the commit that carries this page. This page is the entry point: the state, the gate,
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
@@ -298,15 +298,17 @@ is unimplemented at this checkpoint.
    the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
 ## Next
 
-**Next now:** work the one deployable read, whose two open terms are measured and priced, and give each a card only
-after it passes the admissibility gate. The labels-free line is retired: four independent criteria fail on the same
-cells - the hard partition (EXP-146), the soft partition (EXP-150), the read (EXP-151) and the direction (EXP-152) -
-and EXP-153 closed the composition as `same-information`, so the route is now a retired direction in
-`docs/DIRECTION.md` section 4 with `docs/PLAN.md`, `docs/CORE_GOALS.md` and `README.md` in the same pass (`AGENTS.md`).
-The first open term is the exact-frame gap: the truth refit reads `0.470291`/`0.455766`/`0.455776` there against a
-`0.542488` bar (EXP-143), and EXP-144's mixed fit holds `fourtris`/`blueprint` at `0.90`/`0.87` there while `fourwide`
-reads `0.0`. The second is the `fourwide` projection margin EXP-142 refused by `0.003571` (`0.401248` against
-`0.424819`). No card is registered for either yet, and no figure is claimed for them here.
+**Next now:** the read's two open terms are closed as measured transfer limits, so no read-side card is admitted
+until a mechanism moves cross-client transfer. `fourwide`'s projection margin (`0.401248` against the `0.424819` bar,
+`0.003571` below the teacher's `0.404819`) sits `0.218038` under that client's own-row bound at the shipping frame
+(`0.642857` median, `0.651107` pooled, EXP-145); the exact-frame gap is `0.006238`/`0.004231` under a `0.542488` bar
+in two of three draws with that client at `0.0` in every draw (EXP-143/144), inside that arm's `0.010447` range.
+Neither moves a gate, the mechanisms that move transfer are spent (EXP-145's fit-side restriction, EXP-151's
+capacity, EXP-146 to EXP-153's labels-free repair), and transfer saturates at `540` boards of these three clients
+(EXP-140), so the admitted lever is the corpus scale-up that PLAN step 1b defers (DIRECTION addendum eighty). The
+fork this leaves is the owner's and is already on the record: fund the per-client column-`4` refit, or close the
+synthetic line on the readable read. The labels-free line itself is retired in `docs/DIRECTION.md` section 4, with
+`docs/CORE_GOALS.md` and `README.md` in the same pass.
 
 **Answered by EXP-149:** the contrast-normalised selector. The whole-direction cosine is refuted (EXP-148, V-369), so the
 next card commits each client on the source map's AUROC against that client's cluster-implied classes - a

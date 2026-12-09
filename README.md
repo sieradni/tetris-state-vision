@@ -526,6 +526,16 @@ exists: the margin-restricted fit recovers `0.183234`/`0.276779`/`0.212177` of t
 `0.120830`/`0.067434`/`0.099194` of shipped-frame F1
 ([docs/EXPERIMENT_CARDS.md](docs/EXPERIMENT_CARDS.md), EXP-145; report `docs/exp145-fourwide-limit.json`).
 
+**2026-12-09, the open read terms: both are transfer, and both are already bounded.** The record left the read two
+terms - the exact frame's gap and `fourwide`'s projection margin - and both resolve to one client's orientation at
+one placement. That client reads `0.401248` against the projection's `0.404819` and the `0.424819` bar, `0.003571`
+short, while a map fitted on its own rows reads `0.642857` at the board median and `0.651107` pooled at the shipping
+frame: `0.218038` above the bar, so the shortfall is the cross-client fit. The exact frame's arm reads
+`0.536250`/`0.546696`/`0.538257` against a `0.542488` bar - two draws short by `0.006238` and `0.004231`, inside its
+own `0.010447` range, with that client at `0.0` in every draw. No card on either is admitted: the mechanisms that
+move transfer are spent, and `0.540030` stays the deployable read ([docs/DIRECTION.md](docs/DIRECTION.md) addendum
+eighty; reports `docs/exp145-fourwide-limit.json`, `docs/exp143-seed-block.json`, `docs/exp144-frame-calibration.json`).
+
 **2026-12-09, EXP-153: the labels-free line closes on one signal.** EXP-138's contiguous-column constraint
 applied to EXP-147's selector map reads `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame against
 the selector's own `0.526658`/`0.523095`/`0.531066` - increments `+0.018586`/`+0.021538`/`+0.019751` - so it

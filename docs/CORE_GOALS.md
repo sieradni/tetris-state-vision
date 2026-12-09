@@ -101,6 +101,17 @@ costs `0.022` pooled and every client; all three claims are refused and the attr
 label-free criteria - hard partition, soft partition, entropy - now fail on the same cells, so the next card tests
 whether the surface constraint and the cluster orientation compose.
 
+**2026-12-09 (the open read terms, re-derived from EXP-143/144/145):** both are transfer on one client, not
+information. `fourwide`'s projection margin (`0.401248` against the `0.424819` bar, `0.003571` below the teacher's
+`0.404819`) sits `0.218038` under that client's own-row bound at the shipping frame (`0.642857` median, `0.651107`
+pooled, the same in every seed), so the shortfall is the cross-client fit and not the features; the exact frame's gap
+is `0.006238`/`0.004231` under a `0.542488` bar in two of three draws, with that client at `0.0` in all three and
+the arm's own range `0.010447`, so it cannot be decided by another block. Neither term moves a gate - the projection
+ships nothing and the exact frame is not computable at inference - and the mechanisms that could move transfer are
+spent (EXP-145's fit-side restriction, EXP-151's capacity, EXP-146 to EXP-153's labels-free repair) while transfer
+saturates at `540` boards of these clients (EXP-140). No read card on either is admitted; the standing deployable
+read stays `0.540030` (DIRECTION addendum eighty).
+
 **2026-12-09 (EXP-153):** the labels-free line closes on one signal. EXP-138's contiguous-column constraint applied
 to EXP-147's selector map reads `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame against the selector's
 `0.526658`/`0.523095`/`0.531066` - increments `+0.018586`/`+0.021538`/`+0.019751` - so the `0.020` floor is cleared

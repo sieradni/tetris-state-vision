@@ -323,11 +323,14 @@ constraint on EXP-147's own soft map reads `0.545244`/`0.544633`/`0.550816` agai
 medians hold, so the surface prior adds less than the programme's own floor to a map that already carries the
 orientation. With the partition (EXP-150), the capacity (EXP-151) and entropy (EXP-152) already excluded, the
 route is retired in [DIRECTION.md](DIRECTION.md) section 4 and no further labels-free card is admitted;
-`0.540030` remains the standing deployable read and nothing in the line ever shipped. The next work is on the
-read, whose two remaining terms are measured and priced: the exact frame's gap (`0.470291`/`0.455766`/
-`0.455776` against a `0.542488` bar, with EXP-144's mixed fit still reading `fourwide` at `0.0` there) and
-`fourwide`'s projection margin, refused by `0.003571` (`0.401248` against the `0.424819` bar). Neither has a
-registered card, and each must pass the admissibility gate in DIRECTION section 2 before it has one.
+`0.540030` remains the standing deployable read and nothing in the line ever shipped. The read's two remaining
+terms were then re-derived from EXP-143/144/145 and both close as transfer on one client, not as information: the
+exact-frame arm misses its `0.542488` bar by `0.006238`/`0.004231` inside its own `0.010447` range with that client
+at `0.0`, and the projection margin sits `0.218038` under that client's own-row bound at the shipping frame
+(`0.642857` median against the `0.424819` bar), so its `0.003571` shortfall is the cross-client fit. Neither moves
+a gate and every mechanism that moves transfer is spent, so **no read card on either is admitted** (DIRECTION
+addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
+and which this plan defers, and the fork is the owner's.
 
 ## 3. The deciding measurement, and what it says
 
@@ -398,6 +401,11 @@ Two honest limits of that number, stated so it is not over-read:
   median. The wall is stated in [EXP125_READ_WALL.md](EXP125_READ_WALL.md); the only measured target
   that admits is the column-`4` residual repair (`0.000696485`), which is a per-client fit and the
   owner's.
+- A third card on the exact-frame gap or on `fourwide`'s projection margin. Both are re-derived from
+  EXP-143/144/145 as transfer on one client and neither moves a gate: the projection margin sits `0.218038`
+  under that client's own-row bound at the shipping frame, and the exact-frame arm misses its bar by
+  `0.006238`/`0.004231` inside its own `0.010447` range (DIRECTION addendum eighty). Every mechanism that
+  moves transfer is spent; the lever is the fit population.
 
 ## 5. How progress is counted
 

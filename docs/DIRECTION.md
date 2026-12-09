@@ -3190,3 +3190,40 @@ requires be fitted on the client it decides - or close the synthetic line on the
 branch is taken on the owner's behalf here: the read tool is the deliverable the owner asked for on
 2026-12-02, and the refit is unstarted until the owner says so.
 
+## Addendum eighty - the read's two open terms are both transfer, and the record already bounds them (2026-12-09)
+
+The direction record left the read two terms - the exact frame's gap and `fourwide`'s projection margin - and two
+passes attacked them without closing either. This pass re-derived both from the committed receipts at the field
+paths those reports already carry - `seeds[*].oracle.own` and `seeds[*].oracle.truth` in
+[exp145-fourwide-limit.json](exp145-fourwide-limit.json), `seeds[*].totals.truth.mixed` and
+`mixed_client_median` in [exp144-frame-calibration.json](exp144-frame-calibration.json), and
+`seeds[*].totals.own` (`truth_client_median`, `projection_client_median`) in
+[exp143-seed-block.json](exp143-seed-block.json) - and both resolve to one quantity: a single client's orientation
+at a single placement.
+
+1. **The projection margin is not an information limit and not a form limit.** EXP-142 refused its second claim
+   because `fourwide`'s median reads `0.401248` against the projection's `0.404819` and the `0.424819` bar,
+   `0.003571` short. EXP-145's own-row instrument, at the **shipping** placement and under leave-one-board-out,
+   reads that client at `0.651107` pooled and `0.642857` at the board median - `0.218038` above the bar - against
+   `0.677575`/`0.705518` and `0.682353`/`0.681159` for `fourtris` and `blueprint`; the bound is identical in all
+   three seeds because the fit does not move with the seed. A map fitted on that client's rows therefore clears
+   the bar at the frame a deployment has, with `0.218038` to spare, so the `0.003571` is the cross-client fit's
+   transfer - the same failure the granted-frame bound (`0.955133`/`0.964071`) already named.
+2. **The exact-frame term is inside its own seed spread.** EXP-144's mixed fit reads
+   `0.536250`/`0.546696`/`0.538257` at the exact frame against the `0.542488` bar, so one draw clears it and two
+   miss by `0.006238` and `0.004231` while that arm's three-draw range is `0.010447`; its `fourwide` reads `0.0`
+   in every draw. A claim needs every draw, so another block of the same population cannot decide it, and the
+   exact frame is a granted-lattice diagnostic no deployment computes (EXP-145's shipping-frame clause).
+3. **Neither term moves a gate, and neither has an admitted mechanism left.** The projection ships nothing and
+   the exact frame cannot be computed at inference, so both are diagnostics on one client. The mechanisms that
+   could move transfer are spent: the fit-side row restriction (EXP-145's third claim) is refused on its own
+   shipped-frame cost, capacity (EXP-151) is under the floor, and the labels-free repair of this orientation
+   (EXP-146 to EXP-153) is retired. The one lever the record admits for a transfer gap is the fit population,
+   and EXP-140 measured transfer to saturate at `540` boards of these three clients, so a larger fit of the same
+   clients is not that lever; the corpus scale-up is, and PLAN step 1b defers it.
+4. **What stays true.** The truth refit remains the standing deployable read at `0.540030`, `0.084392` above the
+   shipped head and above the projection's `0.504390`; nothing in this addendum banks a read, moves a bar, a frame
+   or a number. **No read-side card on either term is admitted** until a mechanism moves cross-client transfer
+   rather than calibration, and the fork addendum seventy-nine declared stays the owner's and stays open: fund
+   the per-client column-`4` refit, or close the synthetic line on the readable read.
+
