@@ -132,6 +132,7 @@ def fit_head(blocks, limit):
                               for block in blocks.values()]).astype(np.float64)
     mean, deviation = fit_features.mean(0), fit_features.std(0)+1e-9
     standardised = (fit_features-mean)/deviation
+    del fit_features   # the largest rung's raw design; the fit is a function of the standardised one
     weight, bias, steps = fit_logistic(standardised, targets)
     return {"mean": mean, "deviation": deviation, "weight": weight, "bias": bias,
             "iterations": steps, "cells": int(fit_features.shape[0]),
