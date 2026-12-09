@@ -332,6 +332,17 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and which this plan defers, and the fork is the owner's.
 
+**Current step, 2026-12-09 (b) - the fork is taken, and the release surface is being scored.** The fork addendum
+seventy-nine left is closed on the readable read (DIRECTION addendum eighty-one), not by deferring it again. The
+per-client column-`4` refit is not funded because EXP-037/038's rule makes it a fit on the client it decides: it
+would buy one per-client number with that client's own labels and could not be a held-out-client claim, which is
+the only claim the gate reads, so it moves no gate. Every other lever on the same question is spent, and the one
+admitted lever - the fit population - is step 1b's scale-up, which this plan defers. The readable read is the
+deliverable, and its own document had never been scored, so **EXP-154** now scores it on the `120` held-out boards
+the read-side cards fix, for the wheel's packaged artifact and for the record's own frozen `m20` head, with
+refusals counted as failures and the queue, hold and `all_three` terms reported as measured numbers instead of
+"unmeasured". No bar, threshold, frame or gate moves in this step.
+
 ## 3. The deciding measurement, and what it says
 
 The information half of section 1 is now measured on the population EXP-001 and EXP-013 draw from:
@@ -406,6 +417,10 @@ Two honest limits of that number, stated so it is not over-read:
   under that client's own-row bound at the shipping frame, and the exact-frame arm misses its bar by
   `0.006238`/`0.004231` inside its own `0.010447` range (DIRECTION addendum eighty). Every mechanism that
   moves transfer is spent; the lever is the fit population.
+- A release claim from the per-client column-`4` refit. The two local repairs that admit (EXP-125 section 6)
+  are oracle repairs: the cells come from the label and the correction is fitted on the cells and the client
+  it recovers, so EXP-037/038's rule makes it a per-client fit and never a held-out-client claim. The fork is
+  taken the other way - the synthetic line closes on the readable read (DIRECTION addendum eighty-one).
 
 ## 5. How progress is counted
 

@@ -24,8 +24,14 @@ frontier is measured at `+0.016135` F1 for `96` reviewed cells against the `0.02
 does not reach ([REVIEW_FRONTIER_RESULT.md](docs/REVIEW_FRONTIER_RESULT.md)). **2026-12-04, the wall:**
 the read admits no further accuracy card on this family - the best granted point is `0.000833333`
 against the `0.000780200` admission and the frame requirement is `0.064041` cells
-([EXP125_READ_WALL.md](docs/EXP125_READ_WALL.md)) - so the release deliverable is the read tool, and
-the only admitting route, a per-client column-`4` refit, is the owner's. [docs/PLAN.md](docs/PLAN.md) states which step
+([EXP125_READ_WALL.md](docs/EXP125_READ_WALL.md)) - so the release deliverable is the read tool. **2026-12-09:**
+the fork that left is taken on the read itself: the per-client column-`4` refit is not funded, because
+EXP-037/038's rule fits it on the client it decides and a fit made on the client it decides cannot be a
+held-out-client claim ([docs/DIRECTION.md](docs/DIRECTION.md) addendum eighty-one), so EXP-154 scores the tool's
+own document on the `120` held-out boards instead: the packaged read reproduces the instrument's `0.455638`
+exactly (`0.4556379977009091`), reads `0` exact boards with all `24,000` cells settled, and settles no queue slot
+and no hold (`0` of `480`, `0` settled), so `all_three` exact is `0`
+([docs/exp154-release-read.json](docs/exp154-release-read.json)). [docs/PLAN.md](docs/PLAN.md) states which step
 is being worked and the measured reading that decides it. Read [docs/DIRECTION.md](docs/DIRECTION.md), then
 [docs/MODEL_DESIGN.md](docs/MODEL_DESIGN.md) and
 [docs/SYNTHETIC_CORPUS.md](docs/SYNTHETIC_CORPUS.md). The milestone history below is evidence,

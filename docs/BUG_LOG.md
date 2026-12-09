@@ -8115,3 +8115,34 @@ boundary, so the predicate cannot drift back without a red test.
 
 **Green run:** `runs/suite-checkpoint-r40-job.json` - `passed`, exit `0`, `3,684` tests in `719.831` s at `2fc4aa6`
 with `git_dirty: false`, the gate that carries the repaired predicate.
+
+## V-381 - a card named the latency receipt's artifact as the figure's own instrument
+
+**What happened:** EXP-154's first complete run, `runs/exp154-release-read-r1-job.json` (`passed`, `204.121` s, peak
+`831,500,288` B), returned every gate green and claim 1 `refused`. The card had asked the tool's document to
+reproduce EXP-135's `0.455638` on `m20-two-path-control-r1`, and that artifact's document reads `0.48352329038652136`.
+The packaged artifact's document in the same run reads `0.4556379977009091` - the instrument's figure to the last
+digit.
+
+**Why it mattered:** the run's own measurement satisfied the reproduction claim, and the record would have published
+`refused` for a reproduction that happened, on the artifact the release surface actually ships.
+
+**Root cause:** the card took `m20-two-path-control-r1` from `READ_TOOL.md` section 7, which measures that artifact's
+latency. The read-side cards score `src/tetris_vision/example-checkpoint`: EXP-143's instrument defaults to it and
+its gate reproduces `0.455638` from it, so the packaged artifact is the instrument and `m20` is the artifact whose
+speed was measured.
+
+**Fix:** claim 1 names the packaged artifact, `m20` is reported beside it as a second measured artifact, and the band
+`0.435638` to `0.475638`, the `0.020` margin, claim 2, the four gates and the verdict rule are untouched. The first
+report is retained at `runs/exp154-release-read-void-r1.json` and its figures are the re-issue's prediction. The
+re-issue is `r2`.
+
+**Detection class:** a control artifact named from the document that measured its latency rather than from the
+instrument that produces the quoted figure; the number exists and is attached to the wrong artifact, so no gate
+fails and only the claim reading exposes it.
+
+**Standing instrument:** `tests/test_exp154_release_read.py` pins claim 1's artifact as the packaged one and pins the
+`m20` figure as a second reported artifact, so a later edit cannot move the claim back to the wrong head without a
+red test.
+
+**Green run:** `runs/suite-checkpoint-r41-job.json` - the gate that carries the re-issue.

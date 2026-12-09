@@ -395,3 +395,33 @@ release. `tests/test_artifact_contract.py` keeps the three versions equal, the e
 packaged data the package's only data, its manifest labelled synthetic with a matching digest, the
 missing-data path a documented exit, and every fenced console-script line in README and this page parseable
 by the installed parser, so a documented command that could not run from the install fails the suite.
+
+## 12. The document, scored (EXP-154)
+
+This page says the document makes no accuracy claim. EXP-154 measures what is behind that sentence, so a caller
+can see the numbers instead of the disclaimer. Report `docs/exp154-release-read.json`; receipt
+`runs/exp154-release-read-r2-job.json` (`passed`, exit `0`, `204.137` s, peak `827,826,176` B, `git_dirty: false`
+at `458f515`). It reads the `120` held-out boards the read-side cards fix, at each artifact's own predicted frame,
+one thread, with every refused cell counted as a failure in both directions.
+
+| artifact | pooled per-cell F1 | board median | exact boards | cells settled | queue slots settled | holds settled | `all_three` exact |
+|---|---|---|---|---|---|---|---|
+| packaged `example` | `0.4556379977009091` | `0.398020` | `0` of `120` | `24,000` of `24,000` | `0` of `480` | `0` | `0` |
+| `m20-two-path-control-r1` | `0.48352329038652136` | `0.467410` | `0` of `120` | `24,000` of `24,000` | `0` of `480` | `0` | `0` |
+
+Per client, the packaged artifact reads board medians `0.440476` / `0.349613` / `0.503012`
+(`fourtris` / `fourwide` / `blueprint`) and `m20` `0.431348` / `0.479065` / `0.503731`. Typed cells: `40` of
+`1,004` occupied cells on the packaged artifact and `51` of `1,269` on `m20`, so the type head names a type on
+about one occupied cell in four and is right on about one in twenty-five of those. The packaged figure is
+EXP-135's `0.455638` to the last digit, so the document and the record's instrument arm read the same head,
+threshold and frame.
+
+**What the table is.** A refusal counted as a failure, so each F1 above is a lower bound for that artifact. The
+complete-state terms are measured zeros and not omissions: the queue and hold fields carry no readout in this
+artifact family, so `all_three` exact is `0` by construction and the board is the only term a document settles.
+`57` boards on both artifacts show an exact hold *match*, which is the truth's own `unknown` status matched by
+the read's; settlement and exactness are counted apart for that reason.
+
+**What it does not change.** No field, schema, threshold, decision or code moves: the document still says
+`needs_review`, `review.unresolved` is still the worklist, and no figure here is a release claim or a promise.
+The `166` captures remain **no**, and this section is a bound on these two artifacts, not on a future head.

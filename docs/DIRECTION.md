@@ -3227,3 +3227,31 @@ at a single placement.
    rather than calibration, and the fork addendum seventy-nine declared stays the owner's and stays open: fund
    the per-client column-`4` refit, or close the synthetic line on the readable read.
 
+## Addendum eighty-one - the fork is taken: the synthetic line closes on the readable read (2026-12-09)
+
+Addendum seventy-nine declared the read wall and left one choice open: fund the per-client column-`4` refit, or
+close the synthetic line on the readable read. Addendum eighty closed the read's two remaining terms as transfer.
+This pass takes the second branch, and states why the record supports it rather than deferring it again.
+
+1. **The refit cannot answer the question the gate asks.** EXP-125 section 6 measured the two local repairs -
+   column `4` at `0.000696485` and column-`4`-empty at `0.000768405` - as the only targets that admit, and both are
+   *oracle* repairs: the cells are chosen by the label and the correction is fitted on the cells it recovers.
+   EXP-037/038's rule requires such a fit to be made on the client it decides, and a fit made on the client it
+   decides is not a held-out-client claim; the held-out client is the programme's only claim (PLAN section 1,
+   CORE_GOALS goal 6). Funding it would buy one per-client number for a client whose labels the fit spent, and
+   would leave every gate where it is.
+2. **Every lever on the same question is spent.** The fit-side row restriction (EXP-145), capacity (EXP-151), the
+   labels-free repair (EXP-146 to EXP-153) and the frame family (EXP-095 to EXP-110b) are refused on measurement,
+   and the wall stands at `1.0681x` the admission point with an interval that covers it (EXP-125). The one lever the
+   record admits for a transfer gap is the fit population; PLAN step 1b defers it, and that is a corpus decision
+   rather than a refit.
+3. **The readable read is the deliverable and it has a measurable surface left.** The read tool ships, names every
+   refused slot and claims no accuracy ([READ_TOOL.md](READ_TOOL.md)). Its own document had never been scored, and
+   the record lists queue, hold and `all_three` as unmeasured on the release read. EXP-154 now scores it on the
+   `120` held-out boards, for the wheel's packaged artifact and for the record's own frozen head, which is the
+   statement the release surface needs and the one the closed synthetic line can still give.
+4. **What this does not do.** It moves no bar, threshold, frame or gate; it does not delete the synthetic record,
+   which stays as the record of what was measured and refused; it makes no product claim and no real-capture
+   claim, so the `166` stay **no**; and it does not forbid a later card with a new information source or the
+   corpus scale-up - it closes the two branches this fork named.
+

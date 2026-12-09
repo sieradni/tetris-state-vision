@@ -120,6 +120,17 @@ reproduces. A map that already carries the orientation gains less than the progr
 constraint, so the two label-free terms are one information, the arm ships nothing, and the standing deployable read
 remains the truth refit's `0.540030`.
 
+**2026-12-09 (the fork is taken, and the release read is now scored):** the fork addendum seventy-nine left is
+closed on the readable read, not on the refit: EXP-037/038's rule makes the per-client column-`4` refit a fit on
+the client it decides, so it cannot be a held-out-client claim and moves no gate (DIRECTION addendum eighty-one).
+The release surface then gets its first score. EXP-154 read the `120` held-out boards with the tool's own document
+at each artifact's own frame, refusals counted as failures: the packaged read reproduces the instrument's
+`0.455638` to the last digit (`0.4556379977009091`), `m20` reads `0.483523`, both read `0` exact boards with all
+`24,000` cells settled, and neither settles a queue slot or a hold (`0` of `480`, `0` settled), so `all_three`
+exact is `0` - the complete-state terms are measured zero rather than unmeasured. Typed cells are `40` of `1,004`
+and `51` of `1,269`. The document still says `needs_review`, no field it writes is an accuracy claim, nothing
+ships differently, and the `166` remain **no**.
+
 **2026-12-06 (EXP-151):** read capacity is excluded as `fourwide`'s limit. A three-width nonlinear read of the
 same frozen `64` features, fitted on the client's own labels and scored out-of-fold, reads `0.954907`/`0.953799`/
 `0.954115` against the `0.955133` bound and never above the linear read's `0.957051`; with the partition already

@@ -1,0 +1,6883 @@
+{
+  "card": "EXP-154",
+  "question": "what does the released read settle, and what does it refuse, on the `120` held-out boards the read-side cards fix?",
+  "bar": {
+    "margin": 0.02,
+    "boards_per_client": 40,
+    "seed_rule": "700000 + client_index*1000 + index for the held-out clients, the same block EXP-143/144/145 draw",
+    "artifacts": [
+      "example",
+      "m20-two-path-control-r1"
+    ],
+    "instrument_own_frame": 0.4556379977009091,
+    "refusal_rule": "a refused cell is counted as a failure in both directions: a miss where the truth is occupied and a false positive where the truth is empty, so no refused cell is ever a true positive or a true negative (CORE_GOALS goal 6)",
+    "claims": {
+      "document_matches_the_instrument": {
+        "artifact": "example",
+        "lower": 0.4356379977009091,
+        "upper": 0.47563799770090914,
+        "statistic": "pooled per-cell F1, refusals counted as failures"
+      },
+      "queue_and_hold_are_refused": {
+        "artifacts": [
+          "example",
+          "m20-two-path-control-r1"
+        ],
+        "settled_queue_slots": 0,
+        "hold_settled_boards": 0
+      }
+    }
+  },
+  "population": {
+    "clients": [
+      "realmatch_fourtris",
+      "realmatch_fourwide",
+      "realmatch_blueprint"
+    ],
+    "boards_per_client": 40,
+    "boards": 120,
+    "seed_rule": "700000 + client_index*1000 + index for the held-out clients, the same block EXP-143/144/145 draw",
+    "frame": "each artifact's own predicted frame",
+    "threads": 1,
+    "artifacts": [
+      {
+        "name": "example",
+        "path": "C:/Users/micha/Code/tetris-state-vision/src/tetris_vision/example-checkpoint",
+        "model_id": "4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c"
+      },
+      {
+        "name": "m20-two-path-control-r1",
+        "path": "C:/Users/micha/Code/tetris-state-vision/runs/attempts/m20-two-path-gate/m20-two-path-control-r1/checkpoint",
+        "model_id": "bf1ca8136a831d352b4f06ac461be7049dbd9594b7f6ac4228f0bf2371b32271"
+      }
+    ]
+  },
+  "gates": {
+    "every_artifact_loads": true,
+    "population_is_the_declared_block": true,
+    "every_document_is_a_review_request": true,
+    "abstentions_are_the_documents_own": true
+  },
+  "board": {
+    "example": {
+      "model_id": "4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c",
+      "packaged": true,
+      "boards": 120,
+      "pooled_f1_refusals_as_failures": 0.4556379977009091,
+      "board_median": 0.39801980198019804,
+      "client_median": {
+        "realmatch_fourtris": 0.44047619047619047,
+        "realmatch_fourwide": 0.3496131042106321,
+        "realmatch_blueprint": 0.5030120481927711
+      },
+      "client_boards": {
+        "realmatch_fourtris": 40,
+        "realmatch_fourwide": 40,
+        "realmatch_blueprint": 40
+      },
+      "exact_boards": 0,
+      "settled_cells": 24000,
+      "unknown_cells": 0,
+      "hidden_cells": 0,
+      "typed_cells_scored": 1004,
+      "typed_cells_correct": 40,
+      "queue_visibility_settled_boards": 0,
+      "queue_reported_slots": 0,
+      "queue_settled_slots": 0,
+      "queue_truth_slots": 480,
+      "queue_exact_boards": 0,
+      "hold_settled_boards": 0,
+      "hold_exact_boards": 57,
+      "all_three_exact_boards": 0
+    },
+    "m20-two-path-control-r1": {
+      "model_id": "bf1ca8136a831d352b4f06ac461be7049dbd9594b7f6ac4228f0bf2371b32271",
+      "packaged": false,
+      "boards": 120,
+      "pooled_f1_refusals_as_failures": 0.48352329038652136,
+      "board_median": 0.4674104521432766,
+      "client_median": {
+        "realmatch_fourtris": 0.43134842519685046,
+        "realmatch_fourwide": 0.4790654637982882,
+        "realmatch_blueprint": 0.5037313432835822
+      },
+      "client_boards": {
+        "realmatch_fourtris": 40,
+        "realmatch_fourwide": 40,
+        "realmatch_blueprint": 40
+      },
+      "exact_boards": 0,
+      "settled_cells": 24000,
+      "unknown_cells": 0,
+      "hidden_cells": 0,
+      "typed_cells_scored": 1269,
+      "typed_cells_correct": 51,
+      "queue_visibility_settled_boards": 0,
+      "queue_reported_slots": 0,
+      "queue_settled_slots": 0,
+      "queue_truth_slots": 480,
+      "queue_exact_boards": 0,
+      "hold_settled_boards": 0,
+      "hold_exact_boards": 57,
+      "all_three_exact_boards": 0
+    }
+  },
+  "claims": {
+    "document_matches_the_instrument": {
+      "artifact": "example",
+      "statistic": 0.4556379977009091,
+      "lower": 0.4356379977009091,
+      "upper": 0.47563799770090914,
+      "met": true
+    },
+    "queue_and_hold_are_refused": {
+      "settled_queue_slots": {
+        "example": 0,
+        "m20-two-path-control-r1": 0
+      },
+      "hold_settled_boards": {
+        "example": 0,
+        "m20-two-path-control-r1": 0
+      },
+      "met": true
+    }
+  },
+  "verdicts": {
+    "document_matches_the_instrument": "met",
+    "queue_and_hold_are_refused": "met"
+  },
+  "void": false,
+  "verdict": "release-read-scored",
+  "deployable": false,
+  "records": {
+    "example": [
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703000,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "T",
+            "O",
+            "S",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703001,
+        "f1": 0.23076923076923075,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "Z",
+            "L",
+            "I",
+            "J",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703002,
+        "f1": 0.425,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "T",
+            "S",
+            "L",
+            "I",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703003,
+        "f1": 0.5409836065573771,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "L",
+            "Z",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703004,
+        "f1": 0.5074626865671642,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "J",
+            "S",
+            "T",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703005,
+        "f1": 0.6239999999999999,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "L",
+            "O",
+            "S",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703006,
+        "f1": 0.34782608695652173,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "L",
+            "J",
+            "Z",
+            "T",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703007,
+        "f1": 0.29629629629629634,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "S",
+            "O",
+            "J",
+            "Z"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703008,
+        "f1": 0.06451612903225806,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "Z",
+            "O",
+            "L",
+            "T",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703009,
+        "f1": 0.617283950617284,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "J",
+            "L",
+            "O",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703010,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "L",
+            "Z",
+            "J",
+            "O",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703011,
+        "f1": 0.4150943396226415,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "O",
+            "T",
+            "S",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703012,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "T",
+            "Z",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703013,
+        "f1": 0.5625000000000001,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "Z",
+            "L",
+            "J",
+            "T",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703014,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "T",
+            "L",
+            "J",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703015,
+        "f1": 0.4090909090909091,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "O",
+            "I",
+            "Z",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703016,
+        "f1": 0.475,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "I",
+            "T",
+            "Z",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703017,
+        "f1": 0.7050359712230215,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "I",
+            "L",
+            "Z",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703018,
+        "f1": 0.3177570093457944,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "L",
+            "I",
+            "Z"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703019,
+        "f1": 0.5391304347826086,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "O",
+            "Z",
+            "T",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "O"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703020,
+        "f1": 0.3333333333333333,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "Z",
+            "S",
+            "L",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703021,
+        "f1": 0.45238095238095233,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "Z",
+            "O",
+            "J",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703022,
+        "f1": 0.45454545454545453,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "T",
+            "S",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "T"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703023,
+        "f1": 0.5785123966942148,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "T",
+            "I",
+            "Z",
+            "S",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703024,
+        "f1": 0.42857142857142855,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "J",
+            "T",
+            "O",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703025,
+        "f1": 0.3243243243243243,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "T",
+            "J",
+            "O",
+            "I",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703026,
+        "f1": 0.5714285714285715,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "L",
+            "O",
+            "I",
+            "Z"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703027,
+        "f1": 0.5306122448979592,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "I",
+            "L",
+            "S",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "T"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703028,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "L",
+            "I",
+            "S",
+            "Z"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703029,
+        "f1": 0.25925925925925924,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "J",
+            "O",
+            "T",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703030,
+        "f1": 0.375,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "L",
+            "T",
+            "O",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703031,
+        "f1": 0.4920634920634921,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "L",
+            "J",
+            "T",
+            "Z",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703032,
+        "f1": 0.7142857142857143,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "T",
+            "S",
+            "Z",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703033,
+        "f1": 0.5742574257425742,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "O",
+            "Z",
+            "T",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703034,
+        "f1": 0.6666666666666666,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "O",
+            "I",
+            "L",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703035,
+        "f1": 0.2926829268292683,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "T",
+            "L",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703036,
+        "f1": 0.5797101449275363,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "Z",
+            "T",
+            "S",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "T"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703037,
+        "f1": 0.5528455284552845,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "Z",
+            "S",
+            "L",
+            "I",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703038,
+        "f1": 0.5981308411214953,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "T",
+            "I",
+            "L",
+            "O",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703039,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "L",
+            "Z",
+            "O",
+            "I",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704000,
+        "f1": 0.11904761904761905,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704001,
+        "f1": 0.3826086956521739,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704002,
+        "f1": 0.39603960396039606,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704003,
+        "f1": 0.3953488372093023,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704004,
+        "f1": 0.3764705882352941,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704005,
+        "f1": 0.3695652173913043,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704006,
+        "f1": 0.2857142857142857,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704007,
+        "f1": 0.5057471264367817,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704008,
+        "f1": 0.4878048780487805,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704009,
+        "f1": 0.3956043956043956,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704010,
+        "f1": 0.2444444444444444,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704011,
+        "f1": 0.3181818181818182,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704012,
+        "f1": 0.2417582417582418,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704013,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704014,
+        "f1": 0.34408602150537637,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704015,
+        "f1": 0.467741935483871,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704016,
+        "f1": 0.3111111111111111,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704017,
+        "f1": 0.3777777777777778,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704018,
+        "f1": 0.39999999999999997,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704019,
+        "f1": 0.375,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            "S",
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704020,
+        "f1": 0.20454545454545456,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704021,
+        "f1": 0.4259259259259259,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704022,
+        "f1": 0.42,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704023,
+        "f1": 0.24719101123595508,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704024,
+        "f1": 0.31818181818181823,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704025,
+        "f1": 0.3695652173913043,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            "S",
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704026,
+        "f1": 0.32989690721649484,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704027,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            "S",
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704028,
+        "f1": 0.20454545454545456,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704029,
+        "f1": 0.45454545454545453,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704030,
+        "f1": 0.2826086956521739,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704031,
+        "f1": 0.21052631578947367,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704032,
+        "f1": 0.5,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704033,
+        "f1": 0.2298850574712644,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704034,
+        "f1": 0.20689655172413793,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704035,
+        "f1": 0.35514018691588783,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704036,
+        "f1": 0.37623762376237624,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            "S",
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704037,
+        "f1": 0.43373493975903615,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704038,
+        "f1": 0.1411764705882353,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704039,
+        "f1": 0.21978021978021978,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705000,
+        "f1": 0.23880597014925373,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705001,
+        "f1": 0.8076923076923078,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705002,
+        "f1": 0.8000000000000002,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705003,
+        "f1": 0.6771653543307087,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705004,
+        "f1": 0.5970149253731343,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705005,
+        "f1": 0.4533333333333333,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705006,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705007,
+        "f1": 0.6299212598425197,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705008,
+        "f1": 0.7323943661971831,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705009,
+        "f1": 0.4772727272727273,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705010,
+        "f1": 0.7818181818181817,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705011,
+        "f1": 0.5079365079365079,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705012,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705013,
+        "f1": 0.6,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705014,
+        "f1": 0.4126984126984127,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705015,
+        "f1": 0.7183098591549296,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705016,
+        "f1": 0.5535714285714285,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705017,
+        "f1": 0.6356589147286821,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705018,
+        "f1": 0.1111111111111111,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705019,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705020,
+        "f1": 0.5060240963855421,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705021,
+        "f1": 0.5217391304347826,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705022,
+        "f1": 0.56,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705023,
+        "f1": 0.15384615384615383,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705024,
+        "f1": 0.5000000000000001,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705025,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705026,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705027,
+        "f1": 0.5000000000000001,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705028,
+        "f1": 0.46875000000000006,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705029,
+        "f1": 0.7445255474452556,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705030,
+        "f1": 0.3272727272727273,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705031,
+        "f1": 0.634920634920635,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705032,
+        "f1": 0.21428571428571427,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705033,
+        "f1": 0.13333333333333333,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705034,
+        "f1": 0.33333333333333337,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705035,
+        "f1": 0.6229508196721312,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705036,
+        "f1": 0.45454545454545453,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705037,
+        "f1": 0.6060606060606061,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705038,
+        "f1": 0.34615384615384615,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705039,
+        "f1": 0.696969696969697,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      }
+    ],
+    "m20-two-path-control-r1": [
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703000,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "T",
+            "O",
+            "S",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703001,
+        "f1": 0.36065573770491804,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "Z",
+            "L",
+            "I",
+            "J",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703002,
+        "f1": 0.6114649681528662,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "T",
+            "S",
+            "L",
+            "I",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703003,
+        "f1": 0.8275862068965517,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "L",
+            "Z",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703004,
+        "f1": 0.6444444444444445,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "J",
+            "S",
+            "T",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703005,
+        "f1": 0.6538461538461539,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "L",
+            "O",
+            "S",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703006,
+        "f1": 0.36065573770491804,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "L",
+            "J",
+            "Z",
+            "T",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703007,
+        "f1": 0.24561403508771928,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "S",
+            "O",
+            "J",
+            "Z"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703008,
+        "f1": 0.41269841269841273,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "Z",
+            "O",
+            "L",
+            "T",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703009,
+        "f1": 0.6111111111111112,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "J",
+            "L",
+            "O",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703010,
+        "f1": 0.11320754716981131,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "L",
+            "Z",
+            "J",
+            "O",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703011,
+        "f1": 0.4251968503937008,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "O",
+            "T",
+            "S",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703012,
+        "f1": 0.18181818181818182,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "T",
+            "Z",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703013,
+        "f1": 0.43750000000000006,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "Z",
+            "L",
+            "J",
+            "T",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703014,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "T",
+            "L",
+            "J",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703015,
+        "f1": 0.36065573770491804,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "O",
+            "I",
+            "Z",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703016,
+        "f1": 0.576923076923077,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "I",
+            "T",
+            "Z",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703017,
+        "f1": 0.7654320987654321,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "I",
+            "L",
+            "Z",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703018,
+        "f1": 0.5777777777777778,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "L",
+            "I",
+            "Z"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703019,
+        "f1": 0.6258503401360545,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "O",
+            "Z",
+            "T",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "O"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703020,
+        "f1": 0.2758620689655173,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "Z",
+            "S",
+            "L",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703021,
+        "f1": 0.3870967741935484,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "Z",
+            "O",
+            "J",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703022,
+        "f1": 0.3779527559055118,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "T",
+            "S",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "T"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703023,
+        "f1": 0.6111111111111112,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "T",
+            "I",
+            "Z",
+            "S",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703024,
+        "f1": 0.41269841269841273,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "J",
+            "T",
+            "O",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703025,
+        "f1": 0.33333333333333337,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "T",
+            "J",
+            "O",
+            "I",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703026,
+        "f1": 0.4615384615384615,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "L",
+            "O",
+            "I",
+            "Z"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703027,
+        "f1": 0.43750000000000006,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "I",
+            "L",
+            "S",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "T"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703028,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "L",
+            "I",
+            "S",
+            "Z"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703029,
+        "f1": 0.36065573770491804,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "J",
+            "O",
+            "T",
+            "L"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703030,
+        "f1": 0.5732484076433122,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "L",
+            "T",
+            "O",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "I"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703031,
+        "f1": 0.7582417582417583,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "L",
+            "J",
+            "T",
+            "Z",
+            "O"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "L"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703032,
+        "f1": 0.7499999999999999,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "I",
+            "T",
+            "S",
+            "Z",
+            "J"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703033,
+        "f1": 0.6344827586206897,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "O",
+            "Z",
+            "T",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703034,
+        "f1": 0.36065573770491804,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            "O",
+            "I",
+            "L",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703035,
+        "f1": 0.3050847457627119,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "O",
+            "J",
+            "T",
+            "L",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703036,
+        "f1": 0.6114649681528662,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "J",
+            "Z",
+            "T",
+            "S",
+            "I"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "T"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703037,
+        "f1": 0.6153846153846153,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "Z",
+            "S",
+            "L",
+            "I",
+            "T"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703038,
+        "f1": 0.5294117647058824,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "T",
+            "I",
+            "L",
+            "O",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "J"
+        }
+      },
+      {
+        "client": "realmatch_fourtris",
+        "seed": 703039,
+        "f1": 0.16513761467889906,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "L",
+            "Z",
+            "O",
+            "I",
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "Z"
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704000,
+        "f1": 0.21428571428571425,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704001,
+        "f1": 0.5890410958904109,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704002,
+        "f1": 0.4848484848484848,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704003,
+        "f1": 0.5673758865248227,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704004,
+        "f1": 0.713375796178344,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704005,
+        "f1": 0.4732824427480916,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704006,
+        "f1": 0.3103448275862069,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704007,
+        "f1": 0.5517241379310345,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704008,
+        "f1": 0.6068965517241379,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704009,
+        "f1": 0.5185185185185186,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704010,
+        "f1": 0.3770491803278688,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704011,
+        "f1": 0.3220338983050847,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704012,
+        "f1": 0.29059829059829057,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704013,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704014,
+        "f1": 0.33333333333333337,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704015,
+        "f1": 0.5897435897435898,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704016,
+        "f1": 0.6967741935483871,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704017,
+        "f1": 0.6622516556291391,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704018,
+        "f1": 0.6751592356687898,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704019,
+        "f1": 0.5915492957746479,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            "S",
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704020,
+        "f1": 0.24561403508771928,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704021,
+        "f1": 0.4888888888888888,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704022,
+        "f1": 0.6056338028169014,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704023,
+        "f1": 0.2831858407079646,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704024,
+        "f1": 0.37398373983739835,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704025,
+        "f1": 0.4496124031007752,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            "S",
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "observed",
+          "piece": "S"
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704026,
+        "f1": 0.5401459854014599,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704027,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            "S",
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704028,
+        "f1": 0.26548672566371684,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704029,
+        "f1": 0.6322580645161291,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704030,
+        "f1": 0.4160000000000001,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704031,
+        "f1": 0.6444444444444445,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704032,
+        "f1": 0.6923076923076923,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704033,
+        "f1": 0.21428571428571425,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704034,
+        "f1": 0.25,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            "S",
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704035,
+        "f1": 0.44776119402985076,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704036,
+        "f1": 0.4962406015037593,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            "S",
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704037,
+        "f1": 0.6301369863013699,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704038,
+        "f1": 0.16513761467889906,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            "S"
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_fourwide",
+        "seed": 704039,
+        "f1": 0.33613445378151263,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705000,
+        "f1": 0.5095541401273885,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705001,
+        "f1": 0.8426966292134831,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705002,
+        "f1": 0.7374999999999999,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705003,
+        "f1": 0.713375796178344,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705004,
+        "f1": 0.48484848484848486,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705005,
+        "f1": 0.3870967741935484,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705006,
+        "f1": 0.3492063492063492,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705007,
+        "f1": 0.6111111111111112,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705008,
+        "f1": 0.717948717948718,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705009,
+        "f1": 0.5185185185185185,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705010,
+        "f1": 0.6666666666666666,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705011,
+        "f1": 0.43750000000000006,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705012,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705013,
+        "f1": 0.36065573770491804,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705014,
+        "f1": 0.5578231292517007,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705015,
+        "f1": 0.8114285714285714,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705016,
+        "f1": 0.6622516556291391,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705017,
+        "f1": 0.713375796178344,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705018,
+        "f1": 0.21428571428571425,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705019,
+        "f1": 0.24561403508771928,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705020,
+        "f1": 0.5,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705021,
+        "f1": 0.5074626865671642,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705022,
+        "f1": 0.5294117647058824,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705023,
+        "f1": 0.21428571428571425,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705024,
+        "f1": 0.33333333333333337,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705025,
+        "f1": 0.14814814814814814,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705026,
+        "f1": 0.0,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705027,
+        "f1": 0.36065573770491804,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705028,
+        "f1": 0.5294117647058824,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705029,
+        "f1": 0.7654320987654321,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705030,
+        "f1": 0.6000000000000001,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705031,
+        "f1": 0.713375796178344,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705032,
+        "f1": 0.21428571428571425,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705033,
+        "f1": 0.24561403508771928,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705034,
+        "f1": 0.41269841269841273,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705035,
+        "f1": 0.6111111111111112,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": false,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "empty",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705036,
+        "f1": 0.41269841269841273,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705037,
+        "f1": 0.41269841269841273,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705038,
+        "f1": 0.33333333333333337,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      },
+      {
+        "client": "realmatch_blueprint",
+        "seed": 705039,
+        "f1": 0.6486486486486487,
+        "exact": false,
+        "settled_cells": 200,
+        "unknown_cells": 0,
+        "hidden_cells": 0,
+        "queue_visibility": "unknown",
+        "queue_reported_slots": 0,
+        "queue_unknown_slots": 0,
+        "hold_status": "unknown",
+        "queue_exact": false,
+        "hold_exact": true,
+        "queue_truth": {
+          "visibility": "visible",
+          "pieces": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "hold_truth": {
+          "status": "unknown",
+          "piece": null
+        }
+      }
+    ]
+  },
+  "seconds": 201.577,
+  "git": {
+    "head": "458f515fd4a537082fd8c7c7a866deb43e65d1d6",
+    "dirty": true
+  }
+}

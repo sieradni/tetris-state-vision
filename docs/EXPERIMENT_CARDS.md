@@ -13232,7 +13232,7 @@ one question that makes the release surface measurable: what does `tetris_vision
 settle on the record's own held-out block, what does it refuse, and do the complete-state terms the record lists as
 unmeasured (queue, hold and `all_three`) survive at all?
 
-**Population and artifacts.** The `120` held-out boards the read-side cards fix: `40` per held-out real-match
+**Population:** the `120` held-out boards the read-side cards fix, `40` per held-out real-match
 client (`realmatch_fourtris`, `realmatch_fourwide`, `realmatch_blueprint`), drawn at seed
 `700000+client_index*1000+index` with EXP-143's archetype rotation and `queue_length`, so this is the block whose
 shipped-head figure at its own frame is `0.455638`. Two artifacts are read at their own predicted frame, one
@@ -13262,7 +13262,7 @@ head's own instrument figure. The first is the wheel's read, and its number is n
 **Verdict rule, fixed before any number.** `release-read-scored` iff all four gates hold, `void` otherwise, and a
 void run reports no claim. The two claims are reported as `met` or `refused` independently.
 
-**Gates, all of which must hold.** `every_artifact_loads` - both artifacts load and each declares its own
+**Admission:** four gates, all of which must hold. `every_artifact_loads` - both artifacts load and each declares its own
 `model_id`. `population_is_the_declared_block` - `120` records per artifact, three clients, `40` each.
 `every_document_is_a_review_request` - every document says `needs_review` and exits `0`. `abstentions_are_the_
 documents_own` - `unknown_board_cells` equals the count of `null` cells in the document's own board and
@@ -13298,3 +13298,20 @@ Claim 1 now names the packaged artifact, `m20` is reported beside it as a second
 report is retained at `runs/exp154-release-read-void-r1.json` and its figures are the re-issue's prediction:
 example `0.4556379977009091`, `m20` `0.48352329038652136`, `0` exact boards on both, `0` settled queue slots and
 `0` settled holds on both. The re-issue is `r2`.
+
+**Result (2026-12-09, `runs/exp154-release-read-r2-job.json`).** The re-issued run passed at clean head `458f515`
+(`204.137` s, peak `827,826,176` B) with every gate green, so the record is not void and the verdict is
+**`release-read-scored`**. Both claims are met. The packaged artifact's document - the read
+`tetris-vision read --checkpoint example` returns - reads pooled `0.4556379977009091` at its own frame with every
+refused cell counted as a failure, which is EXP-135's `0.455638` to the last digit, and its board median
+`0.398020` and client medians `0.440476`/`0.349613`/`0.503012` reproduce EXP-143's own base figures, so the tool's
+path carries the instrument's head, threshold and frame and the release document **is** the instrument's figure.
+`m20-two-path-control-r1` reads `0.48352329038652136`, `0.027885` above it, with median `0.467410` and client
+medians `0.431348`/`0.479065`/`0.503731`, and is reported as a second measured artifact rather than as the control.
+Neither artifact settles a queue slot or a hold: `0` of `480` truth queue slots are reported, `0` queue visibility
+is settled, `0` holds are settled, so `all_three` exact is `0` of `120` on both. The board terms are `0` exact
+boards of `120` with all `24,000` cells settled and none hidden. Typed cells are `40` of `1,004` occupied cells on
+the packaged artifact (`3.98%`) and `51` of `1,269` on `m20` (`4.02%`), so the type head reads a type on about one
+occupied cell in four and is right on about one in twenty-five of those. The `57` hold matches on both artifacts
+are `unknown` truths matched by an `unknown` read - counted beside settlement, never as a read - which is why the
+report keeps the two counts apart.
