@@ -288,14 +288,16 @@ is unimplemented at this checkpoint.
    the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
 ## Next
 
-**Next now:** whether the two label-free terms compose - the last question the labels-free line can put to the
-record. EXP-153 is pre-registered (`docs/EXPERIMENT_CARDS.md`, instrument `scripts/exp153_composition.py`) and its run
-is **blocked by host memory pressure**, not by its own declaration: the runner's guard stops every attempt at `90%`
-of the host commit limit (`os_commit_pressure`, exit `125`) while the host sat at `36.09` GiB of `40.44` GiB, and the
-receipts `runs/exp153-composition-r1/-r2/-r3/-r4/-r5/-r6/-r7-job.json` are retained (`r2` was refused as underpriced,
-`r4` completed seed `0` - composed `0.545244` against the `0.546658` bar, a `+0.018586` increment - before the stop).
-The instrument keeps each completed seed in `runs/exp153-composition-seeds.json`, so one uninterrupted launch finishes
-the record and writes `docs/exp153-composition.json`; no figure is claimed until it does.
+**Next now:** the void run, and its re-issue. EXP-153's first complete run (`runs/exp153-composition-r9-job.json`,
+`passed`, `2,211.208` s) computed all three seeds and returned `void` on one gate: `composed_is_contiguous` failed in
+every seed because it tested `holes()` - EXP-138's bottom-anchored count of an occupied cell with an empty cell
+beneath it - against `constrained()`'s top-anchored surface, whose lower boundary that count reports as a hole (`70`
+over `12` boards while all `12` are contiguous, `runs/_exp153_gate_check.py`; V-380). The kill clause names this an
+instrument failure, so the gate now reads the admission line's own phrase - contiguity in every visible column - with
+`is_monotone`, every bar and the closure rule untouched, and the void report is retained at
+`runs/exp153-composition-void-r9.json`. The re-issue is `r10`; its figures must reproduce r9's
+(`0.545244`/`0.544633`/`0.550816` against `0.526658`/`0.523095`/`0.531066`), and no attribution is claimed until the
+report exists.
 
 **Answered by EXP-149:** the contrast-normalised selector. The whole-direction cosine is refuted (EXP-148, V-369), so the
 next card commits each client on the source map's AUROC against that client's cluster-implied classes - a

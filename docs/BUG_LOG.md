@@ -8077,3 +8077,37 @@ populations; `tests/test_exp153_composition.py` pins the declared population and
 `runs/suite-checkpoint-r38-job.json` remains the last passing gate and `docs/CONTINUATION_STATE.md` says so rather than
 citing a receipt it does not have. `tests/test_workflow_contract.py` therefore fails its drift guard at this commit -
 the one red test in the tree, and the item the next gate exists to close. This entry gains the receipt then.
+
+## V-380 - a contiguity gate written for the truth grid voided every seed of a surface arm
+
+**What happened:** EXP-153's first complete run, `runs/exp153-composition-r9-job.json` (`passed`, `2,211.208` s, peak
+`1,000,099,840` B), computed all three seeds and wrote `docs/exp153-composition.json` with `void: true`. The only
+failing gate was `composed_is_contiguous`, false in seeds `0`, `1` and `2`; every reproduction gate and every
+non-gate claim computation ran (`composed` `0.545244`/`0.544633`/`0.550816` against selector
+`0.526658`/`0.523095`/`0.531066`; the client hold met in all three seeds).
+
+**Why it mattered:** the card's closure rule turns any gate failure into `void`, so a reading the run had already
+computed was suppressed by the harness and no attribution could be recorded.
+
+**Root cause:** the gate was `exp138_refusal_rule.holes(composed) == 0`. `holes()` counts an occupied cell with an
+empty cell beneath it - the bottom-anchored orientation of EXP-138's truth grids, where the pile sits on the floor.
+`constrained()` returns rows `r < cut` as occupied, a top-anchored surface whose occupied block ends at the cut with
+an empty cell below it, so `holes()` reports the surface's own terminal boundary. On `12` held-out boards every
+`visible` mask is fully true, every constrained prediction is `is_monotone` (one contiguous run per column) and
+`holes()` totals `70`. Zero is unreachable for any column whose cut is above the last row: the gate could not pass
+for any run, in any seed, on any population.
+
+**Fix:** the gate now tests the card's own admission phrase, "every composed prediction must be contiguous in every
+visible column", with `exp138_refusal_rule.is_monotone` - one contiguous run per column, which carries no
+orientation. No bar, closure rule, seed, population, map, crossing, constraint or attribution changed, and the
+card's kill clause pre-authorised exactly this repair and re-issue. The void report is retained at
+`runs/exp153-composition-void-r9.json` and its figures are the re-issue's prediction.
+
+**Detection class:** an orientation-bound predicate applied to an array written in the opposite orientation; it
+fails structurally in every seed rather than on some, which is what separates it from a measurement.
+
+**Standing instrument:** `scripts/exp153_composition.py` states the orientation in the gate's comment, and
+`tests/test_exp153_composition.py` pins a synthetic top-anchored surface as contiguous while `holes()` counts its
+boundary, so the predicate cannot drift back without a red test.
+
+**Green run:** not yet issued; the suite gate follows the re-issue at `r10`.

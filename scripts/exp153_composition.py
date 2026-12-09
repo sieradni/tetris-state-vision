@@ -42,7 +42,7 @@ from tetris_vision.render_v4 import render_case_v4
 from tetris_vision.runtime import ImageParser
 from tetris_vision.state import Lattice
 from exp135_head_at_frame import ARCHETYPE_ORDER, f1, lattice_dict, truth_grid
-from exp138_refusal_rule import constrained, holes, json_ready
+from exp138_refusal_rule import constrained, is_monotone, json_ready
 from exp139_surface_distillation import Features, fit_logistic
 from exp141_column_context import design
 
@@ -362,7 +362,12 @@ def main(argv=None):
                 for arm, key in (("adapted", "composed_hard"), ("soft", "composed_soft")):
                     logits = read_logits(data["features"], arm_maps[frame][name][arm], truth)
                     composed = constrained(logits, visible, visible) & visible
-                    composed_contiguous = composed_contiguous and holes(composed) == 0
+                    # V-380: `holes()` counts an occupied cell with an empty one below it, the bottom-anchored
+                    # reading of EXP-138's truth grids. The constraint's own surface is rows `< cut`, so
+                    # `holes(surface)` is the surface's lower boundary, never zero, and gating on it voided
+                    # every seed (r9). The claim is per-column contiguity, which `is_monotone` tests without
+                    # an orientation - the same predicate EXP-138 records for its truth grids.
+                    composed_contiguous = composed_contiguous and is_monotone(composed)
                     record["arms"][frame][f"f1_{key}"] = float(f1(truth, composed))
                     pooled[frame][key].append((truth[visible], composed[visible]))
                     pooled_client[frame][key][name].append((truth[visible], composed[visible]))

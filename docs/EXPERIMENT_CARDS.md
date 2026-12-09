@@ -13185,3 +13185,17 @@ between `40.4` and `44.9` GiB. The instrument now writes each completed seed to
 run. The rule, the constraint, the selector, the crossing, the population, the two claims, every bar and the closure
 rule are unchanged: the measurement is the same three seeds, and a resumed seed is the same deterministic
 computation.
+
+**Amended execution, 2026-12-09, after the void run (V-380).** The first complete run,
+`runs/exp153-composition-r9-job.json` (`passed`, `2,211.208` s, peak `1,000,099,840` B), computed all three seeds and
+returned `void`: the one failing gate was `composed_is_contiguous`, in every seed. It failed because it tested
+`holes()` - EXP-138's bottom-anchored count of an occupied cell with an empty cell beneath it - against
+`constrained()`'s top-anchored surface, whose own lower boundary that count reports as a hole: `70` such cells over
+`12` held-out boards while all `12` constrained predictions are contiguous per column
+(`runs/_exp153_gate_check.py`). Zero was unreachable, so no run of this card could pass the gate. This is the
+"instrument failure, not a finding" the kill clause names: the gate now tests the admission line's own phrase -
+contiguity in every visible column - with `is_monotone`, which is orientation-free. The void report is retained at
+`runs/exp153-composition-void-r9.json` and its figures are a prediction the re-issue must reproduce: composed
+`0.545244`/`0.544633`/`0.550816` against selector `0.526658`/`0.523095`/`0.531066`. Every bar, the closure rule, the
+constraint, the selector, the crossing, the population and the four attributions are untouched; the re-issue is
+`r10`.
