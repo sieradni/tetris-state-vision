@@ -38,6 +38,7 @@ from tetris_vision.runtime import ImageParser, read_cells
 from exp135_head_at_frame import ARCHETYPE_ORDER, truth_grid
 
 HELD_OUT = tuple(client for client in REAL_MATCH_CLIENTS_V4 if client.held_out)
+ROWS = 20
 BOARDS = 40
 SEED_BASE = 700000
 COVERAGES = (1.00, 0.95, 0.90, 0.80, 0.70, 0.50)
@@ -112,7 +113,7 @@ def read_artifact(name, path, boards):
                                 for row in state.board.rows])
             predicted = np.array([[bool(cell.occupied) for cell in row]
                                   for row in state.board.rows])
-            logits = cells["logits"].numpy()[:20]
+            logits = cells["logits"].numpy()[:ROWS]
             records.append({"client": client.name, "seed": seed,
                             "truth": truth_grid(drawn.state),
                             "settled": settled, "predicted": predicted,

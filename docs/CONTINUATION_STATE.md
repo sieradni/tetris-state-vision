@@ -345,8 +345,8 @@ Retired with the labels-free line: its three answered next-questions (EXP-147, E
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r43-job.json` - `passed`, exit `0`, at the head that carries this citation with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately after it);
-`runs/suite-checkpoint-r42-job.json` passed `3,693` tests in `366.024` s at `baca30b` before the abstention pass and is superseded. `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
+**Gate receipt:** `runs/suite-checkpoint-r44-job.json` - `passed`, exit `0`, at the head that carries this citation with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately after it);
+`runs/suite-checkpoint-r43-job.json` failed on one guard alone, a literal cell-map slice in the new instrument (`scripts/exp155_abstention.py`), and is retained as the record of that repair; `runs/suite-checkpoint-r42-job.json` passed `3,693` tests in `366.024` s at `baca30b` before the abstention pass and is superseded. `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
 (a relative child executable with forward slashes), so no receipt of that number ran a test.
 `runs/suite-checkpoint-r40-job.json` passed `3,684` tests in `719.831` s at `2fc4aa6` before the release-read pass and is superseded;
 `runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards (`test_plan_contract`'s
