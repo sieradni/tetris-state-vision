@@ -101,6 +101,14 @@ costs `0.022` pooled and every client; all three claims are refused and the attr
 label-free criteria - hard partition, soft partition, entropy - now fail on the same cells, so the next card tests
 whether the surface constraint and the cluster orientation compose.
 
+**2026-12-09 (EXP-153):** the labels-free line closes on one signal. EXP-138's contiguous-column constraint applied
+to EXP-147's selector map reads `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame against the selector's
+`0.526658`/`0.523095`/`0.531066` - increments `+0.018586`/`+0.021538`/`+0.019751` - so the `0.020` floor is cleared
+in one seed of three and the attribution is `same-information`; the client hold is met in every seed and every gate
+reproduces. A map that already carries the orientation gains less than the programme's own floor from the
+constraint, so the two label-free terms are one information, the arm ships nothing, and the standing deployable read
+remains the truth refit's `0.540030`.
+
 **2026-12-06 (EXP-151):** read capacity is excluded as `fourwide`'s limit. A three-width nonlinear read of the
 same frozen `64` features, fitted on the client's own labels and scored out-of-fold, reads `0.954907`/`0.953799`/
 `0.954115` against the `0.955133` bound and never above the linear read's `0.957051`; with the partition already

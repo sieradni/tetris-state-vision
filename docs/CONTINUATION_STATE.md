@@ -4,13 +4,17 @@ Status: **2026-12-07**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The in-domain direction is not recoverable without labels (EXP-152).** Entropy minimisation of the label-free
-cluster map at fixed norm under a balanced prior finds **no descent direction at all** on `fourwide` at the granted
-placement - entropy `0.034873` -> `0.034873`, rotation `0.000°`, `steps_used: 0` in every seed - and moves the
-shipping-frame direction by `0.10°`; what changes the read is the balanced-prior intercept, which costs `0.022`
-pooled (`0.495264` -> `0.473225`) and every client. With the partition (EXP-146/150) and the read (EXP-151) already
-excluded, three independent label-free criteria now fail on the same cells, so the labels-free route recovers the
-orientation and cannot be an upgrade. The next card composes the two label-free terms the record already holds.
+**The two label-free terms carry the same information, so the labels-free line closes (EXP-153).** EXP-138's
+contiguous-column constraint applied to EXP-147's selector map - the label-free arm EXP-149 adopted - reads
+`0.545244`/`0.544633`/`0.550816` pooled at the shipping frame on the same `120` held-out boards, `+0.018586`/
+`+0.021538`/`+0.019751` over the selector's own `0.526658`/`0.523095`/`0.531066`: the `0.020` floor is cleared in
+one seed of three, so the attribution is `same-information` and EXP-138's `+0.048752` on the head's logits is not a
+second signal once orientation is recovered. The client hold is met in every seed (`fourtris`
+`0.648730`/`0.630604`/`0.670186`, `blueprint` `0.662526`/`0.662526`/`0.664583`, `fourwide`
+`0.434165`/`0.441029`/`0.444444`), every gate reproduces, and the arm ships nothing: the standing deployable read
+stays the truth refit's `0.540030`. With the partition (EXP-146/150), the read (EXP-151) and the direction
+(EXP-152: stationary, `0.034873` -> `0.034873`, `steps_used: 0`) already excluded, every label-free route in the
+record is now measured and closed.
 
 ## What the programme is now
 
@@ -219,68 +223,74 @@ is unimplemented at this checkpoint.
 
 ## The latest checkpoints
 
-1. **2026-12-07 (fifty-one) - the labels-free direction stalls under a discriminative criterion.** Entropy
+1. **2026-12-09 (fifty-two) - the two label-free terms are the same information, and the line closes.** EXP-138's
+   constraint on EXP-147's selector map reads `0.545244`/`0.544633`/`0.550816` against `0.526658`/`0.523095`/
+   `0.531066` (`+0.018586`/`+0.021538`/`+0.019751`, the `0.020` floor cleared in one seed of three), the client
+   hold is met in all three seeds and the attribution is `same-information`; the arm is a diagnostic, so the
+   standing deployable read stays `0.540030`; report `docs/exp153-composition.json`. V-379 (host guard), V-380
+   (an orientation-bound gate voided the first complete run).
+2. **2026-12-07 (fifty-one) - the labels-free direction stalls under a discriminative criterion.** Entropy
    minimisation of EXP-146's cluster discriminant at fixed norm under a balanced prior accepts no step for `fourwide`
    at the granted placement (`0.034873` -> `0.034873`, rotation `0.000°`, `steps_used: 0`) and `0.10°` at the shipping
    frame; its intercept costs `0.022` pooled (`0.495264` -> `0.473225`) and every client, so all three claims are
    refused and the attribution is `refinement-stalls`; report `docs/exp152-entropy-refinement.json`. V-375
    (driver race), V-376 (a step that raised the objective), V-377 (a wall cap below the measured cost), V-378
    (two card numerals from the wrong field).
-2. **2026-12-07 (fifty) - `fourwide`'s gap is the fit population, not the feature or the read.** A three-width
+3. **2026-12-07 (fifty) - `fourwide`'s gap is the fit population, not the feature or the read.** A three-width
    nonlinear read fitted on the client's own labels reads `0.954907`/`0.953799`/`0.954115` out-of-fold against the
    `0.955133` bound and never above the linear read's `0.957051`; the rule's band verdict is `read-family-short`,
    both controls hold, and the term that separates `0.494`-class from `0.955`-class is where the map is fitted.
    V-374 (two gate expressions).
-3. **2026-12-06 (forty-nine) - the remaining `fourwide` gap is not the partition.** Soft-EM in place of hard
+4. **2026-12-06 (forty-nine) - the remaining `fourwide` gap is not the partition.** Soft-EM in place of hard
    two-means reads `fourwide` at `0.499601`/`0.527906` (`+0.005618`/`+0.008340`, bar `0.020`) with a `39%`
    direction rotation; the clients, the trade and the commitments hold. V-372, V-373 (report-side defects).
-4. **2026-12-06 (forty-eight) - the label-free per-client choice holds both ends.** Shipped `0.526658`-class
+5. **2026-12-06 (forty-eight) - the label-free per-client choice holds both ends.** Shipped `0.526658`-class
    with `fourtris`/`blueprint` at `0.638`/`0.657`; `fourwide` reoriented to `0.493983`-class / `0.519566` /
    AUROC `0.850461`-class, lifting the granted placement to `0.718530`-class. All claims met, V-370.
-5. **2026-12-06 (forty-seven) - the label-free choice never fires.** All `18` cosines are positive, so every
+6. **2026-12-06 (forty-seven) - the label-free choice never fires.** All `18` cosines are positive, so every
    client took the soft map: `0.526658`-class shipped with `fourtris`/`blueprint` at `0.638`/`0.657`, and
    `fourwide` still `0.002099`-class (AUROC `0.194816`-class). Claims (1) and (3) met, (2) refused; V-369.
-6. **2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient.** A KL-anchored
+7. **2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient.** A KL-anchored
    self-training rule reads `fourwide` at `0.002099`-class at the granted placement (AUROC `0.194816`-class,
    unadapted) while holding the shipped frame to `0.526658`/`0.523095`/`0.531066`, `0.001`-`0.013` below the
    truth refit and inside the `0.020` trade, and keeping `fourtris`/`blueprint` at `0.638`/`0.657`. Cost claim
    met, both mechanism claims refused, best pooled exact figure in the record on the clients it keeps.
-7. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the
+8. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the
    trade.** Two-cluster self-labelling oriented by the source means takes `fourwide`'s exact AUROC
    `0.186050`-class -> `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983`
    pooled (`0.519566` board median) with no target label; the shipped frame reads `0.495264`-class, above the
    head but `0.037`-`0.045` below the truth refit, so the cost claim is refused.
-8. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
+9. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
    Head logit AUROC `0.5797` at the granted placement against a `0.520` bar (per-board `0.598`,
    reproducing EXP-136), class separation `1.124` SD, and an own-row linear bound of `0.955133` pooled /
    `0.964071` board median against `0.9402`/`0.9711` for the two clients already read at `0.90`/`0.87` -
    while the cross-client map's logit is anti-ranked there (`0.186050`/`0.175564`/`0.173580`). The margin-restricted repair buys
    `0.183234`/`0.276779`/`0.212177` of exact-frame F1 at `0.070`-`0.121` of shipped-frame cost and is
    refused.
-9. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
+10. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
    EXP-143's instrument for three draws: the install convention is excluded (`raw` identical to `truth` at
    both frames), and a both-placements fit lifts the pooled exact frame `0.470`-class -> `0.536250`/
    `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
    `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
    holds both frames.
-10. **2026-12-06 (forty-two) - the truth refit banks at the shipped frame and loses the exact frame.** Three
+11. **2026-12-06 (forty-two) - the truth refit banks at the shipped frame and loses the exact frame.** Three
    paired fit draws, worst seed deciding: pooled `0.540030`/`0.534399`/`0.532207` against `0.475638`, board
    medians `0.616516`/`0.604826`/`0.614144`, every client's median up by more than `0.020` - met, with a
    spread of `0.007824` against an effect of `+0.077`..`+0.084`. Exact frame and the projection margin are
    refused in all three draws (`0.470`-class against `0.542488`; `fourwide` `0.401`/`0.405`/`0.391` against
    `0.424819`).
-11. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
+12. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
    control claim-bearing: pooled `0.540030` against a `0.475638` bar, board median `0.616516`, every
    client's median up by more than `0.020` - claim 1 met, the record's first deployable gain over the
    shipped read - while the projection bar is refused on `fourwide` (`0.401248` against `0.424819`).
    The gain reverses at the exact frame, so it is frame-specific.
-12. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
+13. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
    EXP-141's admission gate refused its own first execution and exposed two shared harness defects
    (V-365, V-366). Corrected and re-run: imitation `0.941045`/`0.939651`/`0.938870`, held out
    `0.481143`/`0.486124`/`0.484572`, control `0.534414`/`0.540030`/`0.534687`; the column-context
    offset lifts imitation `+0.014107` and costs `0.046856` of held-out F1, so both of its claims are
    refused.
-13. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
+14. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
    data.** EXP-140's ladder of `180`/`540`/`1,260` fit boards left imitation at `0.685569`/`0.684346`/
    `0.685966` (`+0.000397`, not monotone) while held-out pooled F1 rose `0.403824` -> `0.470887` ->
    `0.468747`, clearing the shipped baseline and losing two of three client medians to the projection
@@ -288,16 +298,15 @@ is unimplemented at this checkpoint.
    the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
 ## Next
 
-**Next now:** the void run, and its re-issue. EXP-153's first complete run (`runs/exp153-composition-r9-job.json`,
-`passed`, `2,211.208` s) computed all three seeds and returned `void` on one gate: `composed_is_contiguous` failed in
-every seed because it tested `holes()` - EXP-138's bottom-anchored count of an occupied cell with an empty cell
-beneath it - against `constrained()`'s top-anchored surface, whose lower boundary that count reports as a hole (`70`
-over `12` boards while all `12` are contiguous, `runs/_exp153_gate_check.py`; V-380). The kill clause names this an
-instrument failure, so the gate now reads the admission line's own phrase - contiguity in every visible column - with
-`is_monotone`, every bar and the closure rule untouched, and the void report is retained at
-`runs/exp153-composition-void-r9.json`. The re-issue is `r10`; its figures must reproduce r9's
-(`0.545244`/`0.544633`/`0.550816` against `0.526658`/`0.523095`/`0.531066`), and no attribution is claimed until the
-report exists.
+**Next now:** record the labels-free closure as a direction change, then work the one deployable read. Four
+independent label-free criteria now fail on the same cells - the hard partition (EXP-146), the soft partition
+(EXP-150), the read (EXP-151) and the direction (EXP-152), with EXP-153 closing the composition - so the route
+belongs in `docs/DIRECTION.md` section 4 as a retired direction, with `docs/PLAN.md`, `docs/CORE_GOALS.md` and
+`README.md` updated in the same pass (`AGENTS.md`). What the programme works after that is the read the record
+holds: the truth refit at `0.540030`-class, whose two remaining terms are measured and priced - the exact-frame gap
+(the same arm reads `0.470291`/`0.455766`/`0.455776` there, EXP-143/144) and the `fourwide` projection margin EXP-142
+refused by `0.003571` (`0.401248` against `0.424819`). No card is registered for either yet, and no figure is claimed
+for them here.
 
 **Answered by EXP-149:** the contrast-normalised selector. The whole-direction cosine is refuted (EXP-148, V-369), so the
 next card commits each client on the source map's AUROC against that client's cluster-implied classes - a

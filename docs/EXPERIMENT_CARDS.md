@@ -13199,3 +13199,19 @@ contiguity in every visible column - with `is_monotone`, which is orientation-fr
 `0.545244`/`0.544633`/`0.550816` against selector `0.526658`/`0.523095`/`0.531066`. Every bar, the closure rule, the
 constraint, the selector, the crossing, the population and the four attributions are untouched; the re-issue is
 `r10`.
+
+**Result (2026-12-09, `runs/exp153-composition-r10-job.json`).** The re-issued run passed at clean head `51c22bc`
+(`2,386.604` s, peak `1,008,308,224` B) and wrote `docs/exp153-composition.json` with every gate green, so the record
+is not void. The composed arm reads `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame against the
+selector's `0.526658`/`0.523095`/`0.531066` and the bars `0.546658`/`0.543095`/`0.551066`: increments
+`+0.018586`/`+0.021538`/`+0.019751`, so claim 1 is met in seed `1` only. Claim 2 is met in all three seeds
+(`fourtris` `0.648730`/`0.630604`/`0.670186`, `blueprint` `0.662526`/`0.662526`/`0.664583`, `fourwide`
+`0.434165`/`0.441029`/`0.444444`, board median `0.586425`/`0.578197`/`0.580186`, truth loss
+`-0.005214`/`-0.010234`/`-0.018610`). The attribution under the fixed closure rule is **`same-information`**: the
+constraint adds less than the `0.020` floor to a map that already carries the orientation, so the two label-free
+terms are the same information counted twice and the labels-free line closes. The constraint's own increment on the
+head's logits reproduces at `+0.048752` in every seed, and the hard map's composed arm reads `0.511562` against its
+selector's `0.495264`/`0.495297`/`0.495363` - a diagnostic that is not claimed. The arm ships nothing: the standing
+deployable read stays the truth refit's `0.540030`, and the composed figures' spread `0.006183` is smaller than the
+selector's `0.007971`, so no seed-level ordering between the two is claimed. This re-issue replaces the void first
+complete run (`r9`, V-380); bars, population and closure rule are untouched.
