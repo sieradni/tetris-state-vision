@@ -13526,6 +13526,9 @@ this card, so the run applies them mechanically and nothing can move after a res
   here ships.
 - Cheapest instrument: one hook on the published head module. `540` real-match reproduction reads, `120` decision
   reads and `6,912` corpus reads, with the ladder read once and reused by the nested rungs.
-- Cost: `10,272` read passes; declared `3,584` MiB, `3,600` s, `8,000` work items under
-  `runs/exp157-corpus-kind-r1-job.json`.
+- Cost: `10,272` read passes; declared `4,608` MiB, `3,600` s, `8,000` work items under
+  `runs/exp157-corpus-kind-r1-job.json`. **The memory line was raised from `3,584` to `4,608` MiB before the run
+  and before any result existed**, because the largest rung's fit design is `1.38`M rows by `65` columns (`719` MB)
+  and EXP-156 measured a peak `4.7x` its own `337` MB design, so `3,584` MiB would have sat within about `10%` of
+  its ceiling. No bar, population, population size, claim or gate moves with it; the wall stays `3,600` s.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.
