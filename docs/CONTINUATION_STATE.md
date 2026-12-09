@@ -335,8 +335,13 @@ the specialised clients while climbing toward the bound - scored against `0.9551
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r38-job.json` - `passed`, exit `0`, `3,675` tests in `770.403` s at
-`a2a9974` with `git_dirty: false` (this page's own run; it records the head it ran at and the tree's state). `runs/suite-checkpoint-r37-job.json` passed at `bb73c6b` before the entropy-refinement pass and is superseded; `runs/suite-checkpoint-r36-job.json` failed only on eight guard tests, each
+**Gate receipt:** `runs/suite-checkpoint-r40-job.json` - the gate for this head, pre-registered here and launched on
+the commit that carries this line; a run can only report on itself, so its figures are added at the next docs
+commit. `runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards (`test_plan_contract`'s
+`test_every_documented_gate_receipt_is_backed` and this page's `test_the_current_gate_receipt_covers_the_shipped_head`),
+each because `scripts/exp153_composition.py` moved after `r38`'s head, and is retained as the record of that repair;
+`runs/suite-checkpoint-r38-job.json` passed at `a2a9974` with `3,675` tests in `770.403` s before the composition
+pass and is superseded; `runs/suite-checkpoint-r37-job.json` passed at `bb73c6b` before the entropy-refinement pass and is superseded; `runs/suite-checkpoint-r36-job.json` failed only on eight guard tests, each
 because this pass's first edit of this line replaced the previous citation instead of extending it and so
 dropped the `r34` entry those guards pin, and is retained as the record of that repair;
 `runs/suite-checkpoint-r35-job.json` passed at `62b0921` before the
