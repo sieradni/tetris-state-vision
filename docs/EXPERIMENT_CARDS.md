@@ -13350,3 +13350,17 @@ report keeps the two counts apart.
 - Decision: a pass admits a card that ships the abstention rule with the measured coverage as a
   read option; a refusal closes the abstention rule for this head and leaves "unknown is not empty"
   without an instrument, which is then stated in the read tool's own limits.
+
+**Result (2026-12-09, refused at `0.90`).** `runs/exp155-abstention-r2-job.json` passed at `75768c1` in `625.399` s
+with an `819,458,048` B peak and four green gates; `docs/exp155-abstention.json` is the report, frozen by
+`tests/test_exp155_abstention.py`. Coverage `1.00` reproduces EXP-154's figure exactly (`gap 0.0` for both
+artifacts), so the instrument is reading the released path. The margin ranks its own errors: at `10%` refused it
+captures `2.096x` its share on the packaged read (`20.96%` of every wrong cell) and `1.520x` on `m20`, and the
+packaged read's settled error falls `0.2170` -> `0.2032` (`5%`), `-> 0.1906` (`10%`), `-> 0.1630` (`20%`),
+`-> 0.1242` (`30%`), `-> 0.0434` (`50%`, with `62` of `120` boards free of a wrong settled cell) against a control
+that stays `0.2162`-`0.2172` at every coverage. **Both error-ratio claims are refused**: `0.881x` and `0.943x`
+against the `0.80x` bar, so at `0.90` the rule buys `12%` and `6%` of the full error where the card demanded `20%`.
+Both capture-ratio claims hold. The verdict rule then applies as written: the read keeps writing all `24,000` cells,
+no `--support-coverage` flag ships, and the margin is recorded as an informative-but-weak refusal signal - strong
+enough to be worth a second mechanism, too weak to justify the first one. The curve is a real trade for a reviewer
+(half the cells at `4.34%` error) and is not a product claim; no bar, threshold, gate or frame moved.

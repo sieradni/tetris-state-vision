@@ -46,7 +46,10 @@ declared real-match clients the frozen read reads `0.371085` per-cell F1 at its 
 `0.506048` at the transferred correction over `240` boards (`+0.100004` on the held-out clients),
 with `0` exact boards, and the *exact* frame reads worse than the corrected one, so condition 1 is
 not met by a more accurate frame alone. The abstention half is refused (the margin's AUROC for the
-read's own error is `0.142212`), so "unknown is not empty" still has no instrument. The `166`
+read's own error is `0.142212`), and EXP-155 then refused the margin as a refusal rule at its own
+bar (`0.881x` the random control's settled error at `10%` refused, bar `0.80x`, while capturing
+`2.096x` its share of the wrong cells), so "unknown is not empty" still has no instrument and the
+released document still settles every cell. The `166`
 captures remain **no** for occupancy and no real `95%` number is claimed.
 
 **2026-12-05 (EXP-135):** the occupancy head is now measured at the frame EXP-134 admitted, and it

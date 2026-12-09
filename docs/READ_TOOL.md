@@ -425,3 +425,37 @@ the read's; settlement and exactness are counted apart for that reason.
 **What it does not change.** No field, schema, threshold, decision or code moves: the document still says
 `needs_review`, `review.unresolved` is still the worklist, and no figure here is a release claim or a promise.
 The `166` captures remain **no**, and this section is a bound on these two artifacts, not on a future head.
+
+## 13. Can the document refuse a cell? (EXP-155, refused)
+
+No. The document settles all `24,000` cells on the `120` held-out boards (`24,000` of `24,000` at coverage `1.00`
+below), because occupancy is written as `logit > 0` and there is no third value in the release path. CORE_GOALS
+goal 1 forbids exactly that - unknown must be expressible and never silently empty - and EXP-029's abstention half
+was refused when the margin's AUROC for the read's own error read `0.142212`.
+
+EXP-155 asked whether that margin can at least *rank* its own errors, read-only, on the boards EXP-154 scores. The
+rule refuses the share of each board's cells whose own `|logit|` is smallest, the truth never enters the ranking,
+and the same number of cells is refused at random as the control (`3` seeded draws). Bars, fixed before the run:
+the rule's settled error must fall to `0.80x` the control's at `10%` refused and it must capture `1.5x` its share of
+the wrong cells; a shipped default would also need a `0.020` absolute gain.
+
+| refused | settled error | random | ratio | wrong cells captured | packaged read, `example` |
+| --- | --- | --- | --- | --- | --- |
+| `0%` | `0.2170` | - | - | `0.000` | the shipped document |
+| `5%` | `0.2032` | - | - | `0.110` | |
+| `10%` | `0.1906` | `0.2164` | `0.881x` | `0.210` | **refused** (`0.80x` bar) |
+| `20%` | `0.1630` | `0.2163` | `0.815x` | `0.399` | |
+| `30%` | `0.1242` | `0.2162` | `0.575x` | `0.600` | `5` of `120` boards clean |
+| `50%` | `0.0434` | `0.2172` | `0.200x` | `0.900` | `62` of `120` boards clean |
+
+The `m20` artifact reads the same shape at a worse level: `0.3474` settled error with nothing refused, `0.3274` at
+`10%` (`0.943x` the control, also refused), `0.3558` at `50%` (worse than refusing nothing, because its margin does
+not rank its own errors there). So the margin carries real information - `2.096x` its share of the wrong cells on
+the packaged read, `1.520x` on `m20` - but not enough to clear the release bar at the coverage that matters, and
+the flag does not ship. `docs/exp155-abstention.json` is the report, `runs/exp155-abstention-r2-job.json` the
+receipt, and `tests/test_exp155_abstention.py` forbids a later edit from shipping the rule as if it had passed.
+
+What this costs a reader: a document cannot say "I am not sure about this cell". A cell the read cannot support is
+written as a guess and counted against the read, which is why refusals are scored as failures in section 12 and
+why `0` of `120` boards are exact. The curve says a reviewer who accepted "half the cells, at `4.34%` error" would
+get a much cleaner board, and the record does not offer that trade as a product.

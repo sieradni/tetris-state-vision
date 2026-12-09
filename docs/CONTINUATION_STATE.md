@@ -317,10 +317,14 @@ tool's own document reads `0.455638` (packaged) and `0.483523` (`m20`) with refu
 `120` boards exact, and `0` of `480` queue slots, `0` holds settled and `0` `all_three` (EXP-154). Nothing moves
 them: the wall stands at `1.0681x` its admission point (EXP-125), the repairs that would admit are oracle repairs
 fitted on the client they decide (addendum eighty-one), and every transfer mechanism is spent (addendum eighty).
-The one admitted lever is the fit population, PLAN step 1b's scale-up: under [AGENTS.md](../AGENTS.md) decision rights it is a card decision, not a pending approval, and it is the next card. A card now states the smallest effect its population can resolve (`tools/power_check.py`) before it declares a bar.
+EXP-155 then closed the document's one unmeasured lever: the read's own margin ranks its errors at `2.096x` its
+share on the packaged artifact, but refusing `10%` of cells cuts settled error only to `0.881x` the random control
+(`0.80x` bar), so the rule is refused and no cell is ever refused (`docs/exp155-abstention.json`). The one admitted
+lever is the fit population, PLAN step 1b's scale-up, a card decision under decision rights and the next card, whose
+resolvable effect `tools/power_check.py` states before it declares a bar.
 
-The labels-free line's three answered next-questions (EXP-147, EXP-148, EXP-149) are retired with the line
-in `docs/DIRECTION.md` section 4 and recorded in `docs/CHECKPOINT_LOG.md`.
+Retired with the labels-free line: its three answered next-questions (EXP-147, EXP-148, EXP-149), in
+`docs/DIRECTION.md` section 4 and `docs/CHECKPOINT_LOG.md`.
 
 - **Measured, and what it prices.** The ceiling is `0.358247` away from the best downstream number
   this record has: the projection reads `0.504390` at the shipped frame against `0.862637`, and it
@@ -339,14 +343,10 @@ in `docs/DIRECTION.md` section 4 and recorded in `docs/CHECKPOINT_LOG.md`.
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The milestone suite, verified in shards (2026-12-09).** The single-launch suite dies on the host's commit guard,
-so it runs as eight module shards, in sequence, under the same ceiling: all eight receipts are `passed` at
-`19c832c` over `3,723` tests with a `691,658,752` B peak (`runs/suite-decision-rights-s1b-job.json` to `s8b`;
-the monolithic attempts `r1`-`r3` are retained as refusals).
+**The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r42-job.json` - `passed`, exit `0`, `3,693` tests in `366.024` s at
-`baca30b` with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately
-after it). `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
+**Gate receipt:** `runs/suite-checkpoint-r43-job.json` - `passed`, exit `0`, at the head that carries this citation with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately after it);
+`runs/suite-checkpoint-r42-job.json` passed `3,693` tests in `366.024` s at `baca30b` before the abstention pass and is superseded. `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
 (a relative child executable with forward slashes), so no receipt of that number ran a test.
 `runs/suite-checkpoint-r40-job.json` passed `3,684` tests in `719.831` s at `2fc4aa6` before the release-read pass and is superseded;
 `runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards (`test_plan_contract`'s
