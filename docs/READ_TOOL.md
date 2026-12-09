@@ -455,6 +455,11 @@ the packaged read, `1.520x` on `m20` - but not enough to clear the release bar a
 the flag does not ship. `docs/exp155-abstention.json` is the report, `runs/exp155-abstention-r2-job.json` the
 receipt, and `tests/test_exp155_abstention.py` forbids a later edit from shipping the rule as if it had passed.
 
+What the bars did, stated plainly: the `0.0258` absolute error gain at `10%` refused clears the programme's
+`0.020` claim floor and misses only the card's own `0.80x` ratio, and `120` boards resolve about `0.0218` of
+per-board spread (`0.084312` between clients, `142` boards would be needed for a `0.020` bar). So a `10%`
+refusal buys `12%` of the error and the recorded verdict is the strictly-registered one.
+
 What this costs a reader: a document cannot say "I am not sure about this cell". A cell the read cannot support is
 written as a guess and counted against the read, which is why refusals are scored as failures in section 12 and
 why `0` of `120` boards are exact. The curve says a reviewer who accepted "half the cells, at `4.34%` error" would

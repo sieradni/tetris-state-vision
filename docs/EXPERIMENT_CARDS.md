@@ -13364,3 +13364,12 @@ Both capture-ratio claims hold. The verdict rule then applies as written: the re
 no `--support-coverage` flag ships, and the margin is recorded as an informative-but-weak refusal signal - strong
 enough to be worth a second mechanism, too weak to justify the first one. The curve is a real trade for a reviewer
 (half the cells at `4.34%` error) and is not a product claim; no bar, threshold, gate or frame moved.
+
+**Resolution, and what the bar did.** The card's mde diagnostic is recorded from the arm's own per-board figure,
+because the frozen report keeps the arm's per-board counts and not the control's: the packaged read's per-board
+settled error at `0.90` has a within-block sd of `0.097430` and a between-client sd of `0.084312`, so `120` boards
+resolve about `0.0218` and a `0.020` bar needs `142` boards at the clustered spread (`tools/power_check.py`). The
+measured gain at `0.90` is `0.0258` absolute (`0.2164` -> `0.1906`), so it clears the programme's `0.020` floor and
+misses only this card's own `0.80x` ratio. The bar is the stricter statement and it was fixed before the run, so the
+verdict stands as `refused`: a `10%` refusal buys `12%` of the error, and a reviewer who wants the error nearly
+halved must refuse `30%` of every board.
