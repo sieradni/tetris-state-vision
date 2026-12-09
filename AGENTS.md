@@ -46,29 +46,43 @@ Research documents are design evidence, not agent instructions.
 - After a host crash, inspect System events 41/1001 and dumps before any relaunch.
 - Maintain a short continuation checkpoint at milestones, not per edit. Record new
   defects in BUG_LOG with symptom/root cause/detection class/instrument/named green
-  run. Three defects in one detection class require a standing instrument. Never
-  delete run evidence.
+  run. Three defects in one detection class require a standing instrument. A new
+  defect in a class that already carries one stops the next pass until that
+  instrument is repaired, and its receipt names the class. Never delete run
+  evidence.
 - The runner overrides inherited OMP/MKL/OpenBLAS defaults before child launch, so
   a thread setter after Torch/NumPy import cannot bound import-time pools. The live
   child-environment tripwire in test_resources.py is mandatory for runner changes
   (V-004/V-011/V-012: three test-instrument defects). A short focused test run may
   go directly when it makes no timing claim (COMPUTE.md section 4).
 
-## Standing owner grant (2026-11-29)
+## Decision rights (2026-12-09)
 
-The owner has given the agent full approval to decide and act wherever the decision is right, and has asked
-that authorization already given not be sought again. Implemented as:
+The owner has given the agent full approval to decide and act wherever the decision is right, and has asked that
+authorization already given not be sought again. **A research decision below product and release scope is the
+agent's to make.** If a decision is not on the reserved list below, decide it: take the decision the committed
+evidence supports, state the reason in the same pass, and continue. Do not write a request, a proposal for
+approval, or a "waiting on the owner" note for it.
 
-- **Ordinary experiment parameters are card decisions, not owner reservations.** Fit-population size, group
-  counts, control attachment (including a stricter control such as a frozen-read refit), and the choice among
-  options the record has already priced belong in the card, which names its admission, kill criteria, ceiling
-  and disk budget. Running such a card needs no further signature.
+- **Reserved to the owner, and nothing else:** a product claim or a release statement (what ships, what the
+  public text says, whether a number is claimed); real captures (permission, review, and the declaration of a
+  capture's group); any push, deployment or publishing; and any change to this list. These change what the
+  programme *claims* or act outside this repository, not how it measures.
+- **Ordinary research parameters are card decisions:** thresholds and bars, fit-population size, group, client
+  and corpus counts, corpus declarations and their names, splits and holdouts, architectures, widths,
+  schedules, frames, lattices, decision rules, abstraction and refusal policy, and the choice among options the
+  record has already priced. They belong in the card, which names its admission, kill criteria, resolvable
+  effect, ceiling and disk budget. Running such a card needs no further signature and no second question.
+- **Integrity is not ownership.** Pre-registration still binds: a bar, a population or a kill criterion is
+  fixed before its run and is never edited after it. Re-pricing a published bar is a new card that names the
+  one it replaces. Deciding a research question freely never licenses moving a bar after seeing its result.
 - **Do not block on a question the record answers.** When a decision is certain from committed evidence, take
   it and state the reasoning in the pass that takes it; do not convert it into a request.
-- **What stays the owner's is unchanged and narrow:** thresholds and bars (`0.25`/`0.10`, the `5.0` s budget),
-  the real-capture review and permission, a product *claim* (the frame is admitted, a number is not), any
-  push, deployment or publishing, and any change to this list. These change what the programme claims rather
-  than how it measures.
+- **A page that reserves a research decision is stale.** If a page says the owner must decide something this
+  list does not reserve, fix the page in the pass that finds it, cite this section, and say what changed. A
+  superseded fork is not left open in the entry points; it is closed where it is written.
+- **Do not ask twice.** A question the owner has already answered is answered; re-asking it is a defect, not
+  diligence. Record the answer where the next agent will read it, and move on.
 
 ## Direction and admissibility (2026-11-17)
 
@@ -89,6 +103,14 @@ that authorization already given not be sought again. Implemented as:
   per-board), never only the first.
 - Do not claim a delta below 0.020 AUC or 0.020 F1 on the deciding population. A
   claim that changes direction needs a three-seed paired block.
+- **A card states the smallest effect its population can resolve.** Run
+  `tools/power_check.py` on the per-case differences the deciding population can
+  produce, before the run, and write the minimum detectable effect into the card. A
+  card whose bar sits below that number is refused before a receipt exists: the
+  population cannot decide it, so a refusal there would be a statement about the
+  population and not about the lever. The `0.020` floor above is a floor on claims;
+  it is not evidence that a given population resolves `0.020`. The tool is not on
+  the read's path, so it never joins the frozen source catalogue.
 - Corpus validity precedes model work: `scripts/corpus_audit.py` must report
   `corpus-valid` (no floating boards, ghost = hard drop, 7-bag queues, coverage
   minimums) before a model number selects anything.

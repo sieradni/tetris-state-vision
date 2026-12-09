@@ -8,7 +8,7 @@ named beside it rather than computed on this page.
 
 **Recorded answers.** **1** and **3** were approved on 2026-11-29; **2** was answered **no** on 2026-12-02. Ask 1 is closed rather
 than pending: the owner confirmed the authorization was already given, that resources do not restrict run
-length or size, and that the size is a card parameter - recorded as the standing grant in `AGENTS.md`. The
+length or size, and that the size is a card parameter - recorded as the decision rights in `AGENTS.md`. The
 frame approval admits a card against the stage frame and buys no product claim: the abstention instrument is
 still `coverage-null` until it is re-measured.
 
@@ -99,7 +99,7 @@ size:     1,024 / 2,048 / no enlargement
 ```
 
 **Recorded 2026-11-29: approved, and settled as a card decision.** The control is approved; the size is chosen
-by the card under the standing grant in `AGENTS.md`, which sets its own ceiling and disk budget. One
+by the card under the decision rights in `AGENTS.md`, which sets its own ceiling and disk budget. One
 consequence is already priced: the frozen-read control adds `~187` s on top of the option it guards, so at
 `1,024` groups the card must restate the ceiling and at `2,048` groups it fits under `3300` s.
 

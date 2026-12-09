@@ -3255,3 +3255,31 @@ This pass takes the second branch, and states why the record supports it rather 
    claim, so the `166` stay **no**; and it does not forbid a later card with a new information source or the
    corpus scale-up - it closes the two branches this fork named.
 
+## Addendum eighty-two - decision rights: a research decision is taken, not requested (2026-12-09)
+
+The owner has asked that authorization already given not be sought again, and that no question below product and
+release scope be a blocker. This amends the standing grant of 2026-11-29, which still left thresholds and bars
+with the owner. It moves no number: every measurement in this record keeps its scope, every bar it states stays
+the bar it was fixed at, and no gate moves.
+
+1. **One reserved list, and nothing else.** A product claim or release statement - what ships, what the public
+text says, whether a number is claimed; real captures, meaning permission, review, and the declaration of a
+capture's group; any push, deployment or publishing; and any change to the reserved list. These change what the
+programme claims or act outside the repository.
+2. **Everything below it is a card decision.** Thresholds and bars, populations, group and client counts, corpus
+declarations and their names, splits and holdouts, architectures, widths, schedules, frames, lattices, decision
+rules, abstraction and refusal policy, and every choice among options the record has already priced. The card
+states them; running it needs no signature. `0.25`, `0.10` and the `5.0` s budget are re-priceable by a card that
+names the one it replaces.
+3. **Integrity is not ownership.** Pre-registration still binds: a bar, a population or a kill criterion is
+fixed before its run and is never edited after it, and re-pricing a published bar is a new card. Deciding freely
+never licenses moving a bar after seeing its result - the failure this record spent `V-030` and `V-104` to learn.
+4. **A blocking sentence in a live page is a defect.** If a page tells the next agent to wait for the owner on
+something the list does not reserve, the page is fixed in the pass that finds it. The scale-up of the fit
+population, which PLAN step 1b declares and defers, is a card and not an ask; the fork addendum seventy-nine
+left is closed in both branches and no page keeps it open.
+5. **What this does not change.** No threshold, bar, frame, gate, population or receipt moves. The `166` captures
+stay **no** for occupancy, no real-population number is claimed, and a product claim still needs the evidence
+this record has not produced. `tests/test_decision_rights.py` holds the reservation list and refuses a live page
+that waits for a signature.
+

@@ -36,7 +36,7 @@ readable read with abstentions counted ([READ_TOOL.md](READ_TOOL.md)).
 `0.000833333` against the `0.000780200` admission; frame requirement `0.064041` cells against the
 stage's `0.159682` median), and EXP-127 measures the reviewer-record channel at `+0.016135` F1 for
 `96` cells against the `0.020` floor. There is therefore no admitted accuracy route on this read
-family except a per-client column-`4` refit, which is the owner's; the release deliverable is the
+family except a per-client column-`4` refit, and the record refuses it as a claim (addendum eighty-one); the release deliverable is the
 readable read with abstentions counted ([PLAN.md](PLAN.md), [DIRECTION.md](DIRECTION.md) addendum
 seventy-nine).
 

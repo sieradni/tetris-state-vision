@@ -8,7 +8,7 @@ since EXP-083 was the same `192`-board read counted again. The enlarged fit meas
 `444` at `0.000968` (`+83` against the committed decode's `315` at
 `0.003502`) but under a control chosen after that number was known, so the record holds it as
 `read103b-unadmitted`. **Settled 2026-11-29:** the control is the frozen-read refit (Option C, which needs no
-approval because it is stricter) and the size is a **card parameter** under the standing grant in
+approval because it is stricter) and the size is a **card parameter** under the decision rights in
 [AGENTS.md](../AGENTS.md) - the card declares its own size and ceiling and no signature is sought for the
 size. `EXP-111` is the first card to use the settlement, at `1,024` groups.
 
@@ -39,7 +39,7 @@ Two consequences follow, and they are stated here rather than left implied:
 
 **Settled 2026-11-29.** The owner answered that the authorization was already given, that resources do not
 restrict how long or how large an experiment may be (`COMPUTE.md` section 4: "The limits exist so work can
-run long"), and that the size is a card parameter - recorded as the standing grant in `AGENTS.md`. The
+run long"), and that the size is a card parameter - recorded as the decision rights in `AGENTS.md`. The
 options below are therefore prices for a card, not choices awaiting a signature: the census construction is
 approved, the frozen-read control needs no approval because it is stricter, and the card that supersedes
 EXP-103b declares its own size and ceiling.
@@ -128,7 +128,7 @@ reader's own wiring - nothing can without a second fit - but it makes the protoc
 **This option needs no approval.** It is stricter than the mandate rather than a substitute for it, so it can
 be pre-registered inside the card of whichever enlargement is licensed. It cannot repair `read103b-unadmitted`
 retroactively, and it does not lift the `8.0x` limit: a fit above `512` groups is a **card decision** that
-declares its own size and ceiling under the standing grant (settled 2026-11-29), so no signature is sought for
+declares its own size and ceiling under the decision rights (settled 2026-11-29), so no signature is sought for
 the size.
 
 ## What each option costs the programme
@@ -140,7 +140,7 @@ the size.
   question it answers is whether per-cell error follows the board count down.
 - **Option C** is the cheapest of the three and composes with B. It converts the failure mode that voided EXP-103
   into an automatic refusal. It also needs no approval of its own: the enlargement is licensed by
-  the standing grant and its size is the card's to declare, and this control rides on either size.
+  the decision rights and its size is the card's to declare, and this control rides on either size.
 
 No fit is launched under this request. The `166` captures (`0/166` admissible) and the product-frame ruling are
 untouched, and nothing here changes the ruling those two await.

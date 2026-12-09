@@ -384,7 +384,7 @@ eight times the training population - `1,535` procedural training-split boards i
 the stage control `34/446`, the arm read `42`, and the replacement control was chosen after the
 number was known. The finding that stands is arithmetic - the stage arm is the scored read, so it is
 read-dependent. `2026-11-29` settled the control (a frozen-read refit needs no approval) and the size (a card
-parameter under the standing grant, [docs/RULING_REQUEST_STAGE_CONTROL.md](docs/RULING_REQUEST_STAGE_CONTROL.md),
+parameter under the decision rights, [docs/RULING_REQUEST_STAGE_CONTROL.md](docs/RULING_REQUEST_STAGE_CONTROL.md),
 and **EXP-111** then ran the enlargement at `1,024` groups against a frozen-read control that reproduced
 `34/446` stage and `301/446` granted: `404` of `444` at `0.000833333`, clustered interval
 `[0.000564330, 0.001131243]` over `200` states, which **covers** the `0.000870657` requirement instead of
@@ -400,7 +400,7 @@ frame was decided on 2026-11-29: the deterministic stage may ship as a product i
 measured cross-domain `1.695097` cells
 ([docs/FRAME_ADMISSIBILITY.md](docs/FRAME_ADMISSIBILITY.md),
 [docs/OWNER_ACTION_SHEET.md](docs/OWNER_ACTION_SHEET.md)), while its number is still a measured null - the
-read at that frame is `0.756720` at `11.7667%` and its abstention instrument is `coverage-null`. **EXP-125** states the read wall in the gate's currency: admission at the declared `2,304`-state corpus needs a point at most `0.000780200` (`0.8961x` the requirement), the best measured granted-lattice read `0.000833333` (`404` of `444`) is `1.0681x` it and the census read is `1.2222x`, no corpus size to `6,737` admits, and the frame requirement is `0.064041` cells against the stage's `0.159682` median ([docs/EXP125_READ_WALL.md](docs/EXP125_READ_WALL.md)); the only measured target that would admit is the column-`4` residual repair (`0.000696485`), which is a per-client fit and the owner's. [docs/PLAN.md](docs/PLAN.md) states the current step.
+read at that frame is `0.756720` at `11.7667%` and its abstention instrument is `coverage-null`. **EXP-125** states the read wall in the gate's currency: admission at the declared `2,304`-state corpus needs a point at most `0.000780200` (`0.8961x` the requirement), the best measured granted-lattice read `0.000833333` (`404` of `444`) is `1.0681x` it and the census read is `1.2222x`, no corpus size to `6,737` admits, and the frame requirement is `0.064041` cells against the stage's `0.159682` median ([docs/EXP125_READ_WALL.md](docs/EXP125_READ_WALL.md)); the only measured target that would admit is the column-`4` residual repair (`0.000696485`), which is a per-client fit and refused as a claim (addendum eighty-one). [docs/PLAN.md](docs/PLAN.md) states the current step.
 
 **2026-12-05, the frame as an input.** The read now takes a granted lattice
 ([docs/CONTINUATION_STATE.md](docs/CONTINUATION_STATE.md)): at EXP-132's six declared

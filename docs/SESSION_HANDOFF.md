@@ -181,7 +181,7 @@ programme.
   mandate required the stage control `34/446`, the arm read `42`, and the replacement control was
   chosen after the number was known ([EXP103_ADJUDICATION.md](EXP103_ADJUDICATION.md)). The stage arm is the
   scored read and is read-dependent; no future card may use it as a control. The enlargement is a card parameter
-  under the standing grant ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)), and EXP-111
+  under the decision rights ([RULING_REQUEST_STAGE_CONTROL.md](RULING_REQUEST_STAGE_CONTROL.md)), and EXP-111
   decided it: `404` of `444` at `0.000833333`, clustered interval `[0.000564330, 0.001131243]` over `200`
   states, **not admitted** ([EXP111_ADMISSION.md](EXP111_ADMISSION.md)).
 - **A discrete basis-spanning family: EXP-108** (`basis-inert`, reach `2` of `145`, selector regressing

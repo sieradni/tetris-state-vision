@@ -10,7 +10,14 @@ corpus or training blocker. Approval is not a receipt; no EXP-016/EXP-017 run ex
 
 The three are grouped here for one reason. Each is not an ordinary experiment but a change to a
 **measurement basis** — the population a model is trained on, the ruler a verdict is judged
-against, or the device a number is measured on. The programme's own rules reserve basis changes
+against, or the device a number is measured on. **Amended 2026-12-09.** Under [AGENTS.md](../AGENTS.md) decision rights this page is a closed
+record. A basis change - a population, a ruler, a device - is a research parameter and therefore a
+card decision; the three asks below are answered in section 8 and none of them blocks work. What
+stays reserved is narrow: a product claim or release text, real captures, push and publishing,
+and the reserved list itself. The paragraphs below are kept as the record of why these three were
+once treated as reservations.
+
+The programme's own rules reserve basis changes
 to the owner: [PLAN.md](PLAN.md) section 2.1 leaves corpus-v4 admission and the pricing curve to
 the owner, [DECISION_AUDIT.md](DECISION_AUDIT.md) section 3 leaves `0.25`/`0.10` and the `5.0` s
 budget to the owner, and [COMPUTE.md](COMPUTE.md) section 3 says a run is comparable only with a

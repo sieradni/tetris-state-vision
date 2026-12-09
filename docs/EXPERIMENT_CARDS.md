@@ -4,7 +4,10 @@ Status: **binding, 2026-11-17.** Every run admitted under [DIRECTION.md](DIRECTI
 needs a card here before its receipt exists. A card states the deciding population, the admission
 conditions, a numeric kill criterion, the cheapest instrument, the cost and the retained disk
 budget. `tests/test_workflow_contract.py` fails if a card loses a field or its kill stops being
-numeric. Cards are not edited after a run; a re-run gets a new card and names the one it replaces.
+numeric. Cards are not edited after a run; a re-run gets a new card and names the one it replaces. A
+new card also states the smallest effect its population can resolve, measured by
+[`tools/power_check.py`](../tools/power_check.py) before the run (AGENTS.md); a card whose bar sits
+below that number is refused before its receipt exists, because the population cannot decide it.
 
 ## EXP-001 - learned corner probe on held-out clients
 

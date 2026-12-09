@@ -317,8 +317,7 @@ tool's own document reads `0.455638` (packaged) and `0.483523` (`m20`) with refu
 `120` boards exact, and `0` of `480` queue slots, `0` holds settled and `0` `all_three` (EXP-154). Nothing moves
 them: the wall stands at `1.0681x` its admission point (EXP-125), the repairs that would admit are oracle repairs
 fitted on the client they decide (addendum eighty-one), and every transfer mechanism is spent (addendum eighty).
-The one admitted lever is the fit population, PLAN step 1b's scale-up, which this plan defers: it is an owner
-decision, and until it is funded the read tool stays the release surface.
+The one admitted lever is the fit population, PLAN step 1b's scale-up: under [AGENTS.md](../AGENTS.md) decision rights it is a card decision, not a pending approval, and it is the next card. A card now states the smallest effect its population can resolve (`tools/power_check.py`) before it declares a bar.
 
 The labels-free line's three answered next-questions (EXP-147, EXP-148, EXP-149) are retired with the line
 in `docs/DIRECTION.md` section 4 and recorded in `docs/CHECKPOINT_LOG.md`.
@@ -330,6 +329,9 @@ in `docs/DIRECTION.md` section 4 and recorded in `docs/CHECKPOINT_LOG.md`.
   stays a better read. The release-gate arithmetic of
   [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) still prices a head that cannot reach `0.026%`
   per-cell error, and the `166` captures still cannot supervise refusal.
+- **Decision rights:** a research decision below product and release scope is the agent's to take and state, with
+  its reason, in the same pass ([AGENTS.md](../AGENTS.md)); thresholds, bars, populations, corpus declarations and
+  refusal policy are card parameters, pre-registration still binds, and a page that reserves one is stale.
 - **Do not** read RMS frame error as the objective, and do not read any pooled frame mean as a
   frame's value: EXP-136 refuses cross-frame monotonicity, the exact frame is the best arm on `65`
   of `120` boards and the worst on the `40` fourwide ones, and the rule is per client.
