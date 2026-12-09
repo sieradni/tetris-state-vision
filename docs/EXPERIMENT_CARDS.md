@@ -13473,3 +13473,59 @@ read both fit blocks and then failed on a return value that needed an array the 
   appearance axes and a held resolution band - is a different population, not a bigger one. That is the next card.
 - **Nothing ships.** No head, threshold, frame or document changes; the deployed read is unchanged at its measured
   `0.455638` and the banked refit at `0.540030` is untouched. Queue, hold and `all_three` remain unmeasured here.
+
+## EXP-157 - does the corpus's *kind* move the read where its size did not? (PLAN step 1b, remainder)
+
+Status: **pre-registered before its gated run**, 2026-12-09. Instrument `scripts/exp157_corpus_kind.py`; the rungs,
+the corpus block, every bar, the resolution figure and the gate constants are written into it and committed with
+this card, so the run applies them mechanically and nothing can move after a result is seen.
+
+- Question: EXP-156 closed the fit population's **size** - six times the same three clients' boards read
+  `0.532202`/`0.532285`/`0.529895` against the record's `0.540030`, flat then down - and left one object named:
+  a different *kind* of population. PLAN step 1b declared one: the `v4b` corpus, `20,736` training cases over
+  `20` training configurations and the continuous appearance axes, with its resolution band held outside training's
+  `11.82`-`23.15` px. Does a fit on that corpus read the held-out real-match clients better than the record's
+  same-kind refit, or is the corpus kind not the lever either?
+- Mechanism: none is added. Same frozen checkpoint, same cell view (`x(r, c)` from one forward pass on the case's
+  own pixels, no lattice granted), same standardised penalised-Newton fit, same V-365 un-standardising install,
+  same plain `logit > 0`. The one thing that changes is which population supplies the fit boards and the targets.
+- Information: targets are the v4b corpus's own generator truth (`case.frame.state`), never a human label, never a
+  real capture, never the deterministic stage. No ink override, no appearance override, no reference pool: the
+  corpus is drawn exactly as its declaration admits it.
+- Generalization: fitted on v4b's **training** split only (`list(split_groups("training"))[:2304]`, seed `20261119`,
+  views `0/1/2`, `space="v4b"`), decided on the three held-out `realmatch` clients at the `120` boards every card in
+  this line uses. The development and audit splits are not read, so the corpus's own holdouts stay unspent.
+- Population: the largest rung is `2,304` training groups x `3` views = `6,912` cases at the corpus's declared
+  render resolution and appearance axes; nested rungs take the first `180`/`720`/`2,304` groups, so the ladder is
+  `540`/`2,160`/`6,912` cases and each smaller rung is a prefix of the larger one. That is one third of the declared
+  `20,736` cases, and the reason is stated rather than hidden: `20,736` cases cost about `4,770` s of reads at the
+  measured `0.23` s per case, above this card's declared wall, and their fit design would not fit the declared
+  memory. The card measures the kind at a scale twelve times the record's `540` boards; it does not measure every
+  case of the corpus, and no claim is made about the unread two thirds.
+- Admission, and it is a hard gate before any rung is read: the deployed read must reproduce
+  `0.4556379977009091` pooled on the `120` boards, and EXP-142/143's `540`-board same-kind refit must reproduce
+  `0.5400303927057506` pooled with its board median `0.616516` and its client medians
+  `0.708277`/`0.401248`/`0.687293` at `1e-6`. A miss is a **void run**, not a finding.
+- Kill: one claim with `3` components, all fixed here and none from this run. **`corpus_kind_compounds` is met**
+  only if the `6,912`-case rung reads `>= 0.590030` pooled (`0.540030 + 0.050`), `>= 0.666516` at the board median
+  (`0.616516 + 0.050`) and `>=` every client's record median plus `0.050`
+  (`0.758277`/`0.451248`/`0.737293`). Any component short is a **plain refusal** with its numbers reported.
+  **`corpus_kind_is_orderly`** is a reported shape, not a kill: pooled F1 must not fall from `540` to `2,160` to
+  `6,912` cases, and a fall is reported as the curve it is.
+- Resolvable effect, stated before the run: on prior record the paired per-board difference this population
+  produces has `sd 0.179208` over `120` cases (EXP-142's), so the board unit resolves `MDE 0.046211` at
+  `alpha 0.05` / power `0.8` (`tools/power_check.py`); clustered on the three clients it resolves `0.308496`, so no
+  client-level claim of this size is made. The bar is above the board-level MDE. The card also requires the
+  **artifact determination** below, so a refusal cannot be passed off as a population statement.
+- **Artifact determination, required by this card:** the report must say, from its own numbers, whether the outcome
+  is (a) a corpus-kind effect, (b) a fit-budget artifact - any rung whose Newton steps hit the `25` cap or whose
+  training F1 is still moving at the cap, or (c) a statistical artifact - an effect below the run's own observed
+  MDE. A verdict that cannot name one of the three is not a result.
+- Refused by construction: no threshold or per-board adjustment; no per-client fit; no development/audit split; no
+  ink or appearance override; no seed-hunting (one deterministic fit per rung); no exact-frame claim; and nothing
+  here ships.
+- Cheapest instrument: one hook on the published head module. `540` real-match reproduction reads, `120` decision
+  reads and `6,912` corpus reads, with the ladder read once and reused by the nested rungs.
+- Cost: `10,272` read passes; declared `3,584` MiB, `3,600` s, `8,000` work items under
+  `runs/exp157-corpus-kind-r1-job.json`.
+- Disk: one report under `4` MiB, no snapshot and no optimizer state.
