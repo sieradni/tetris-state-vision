@@ -339,6 +339,11 @@ in `docs/DIRECTION.md` section 4 and recorded in `docs/CHECKPOINT_LOG.md`.
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
+**The milestone suite, verified in shards (2026-12-09).** The single-launch suite dies on the host's commit guard,
+so it runs as eight module shards, in sequence, under the same ceiling: all eight receipts are `passed` at
+`19c832c` over `3,723` tests with a `691,658,752` B peak (`runs/suite-decision-rights-s1b-job.json` to `s8b`;
+the monolithic attempts `r1`-`r3` are retained as refusals).
+
 **Gate receipt:** `runs/suite-checkpoint-r42-job.json` - `passed`, exit `0`, `3,693` tests in `366.024` s at
 `baca30b` with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately
 after it). `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
