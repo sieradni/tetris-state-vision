@@ -8042,3 +8042,38 @@ card's text and asserts the per-client and total population, so a numeral that d
 suite rather than the record.
 
 **Green run:** `runs/suite-checkpoint-r38-job.json` (`passed`, exit `0`, `3,675` tests in `770.403` s at `a2a9974`, `git_dirty: false`, `970,981,376` B peak).
+
+## V-379 - a long deterministic rule has no launch on a host held above 90% of its commit limit
+
+**What happened:** EXP-153's declaration was admitted and priced against EXP-152's passing pass - `2,048` MiB over a
+measured `951.0` MiB peak, `3,900` s over a measured `2,636.872` s - and the runner's own host guard then stopped every
+attempt with `status: memory_pressure`, exit `125`, while the job itself peaked between `463` and `969` MB:
+`runs/exp153-composition-r1-job.json` at `237.962` s, `-r3` at `65.044` s, `-r4` at `1,044.458` s (seed `0` complete),
+`-r5` at `499.620` s, `-r6` inside `100` s and `-r7` before the decision rows were built. A seventh receipt, `-r2`, is
+a different edge of the same class: `status: underpriced`, exit `126`, because `launch_budget.discover()` cannot price
+a command whose only record is itself a stopped attempt, so a re-issue needs `--price-against` a passing predecessor.
+
+**Why it mattered:** `pressure_status` stops a job when host commit reaches `commit_limit * 9 // 10`. On this host the
+limit moved between `40.4` and `44.9` GiB while other processes held `33`-`36` GiB, so the threshold was crossed by
+pages this job never allocated: at the last stop the host read `36.09` GiB of `40.44` GiB while the job's own peak was
+`604,450,816` B. A `2,700` s single-threaded rule therefore had no admissible launch, and the first six attempts spent
+about `1,900` s of measured CPU without producing a report.
+
+**Root cause:** the instrument held its whole result in memory and wrote only the final report, so a guard stop - the
+guard doing exactly its job - discarded every completed seed. The declaration was never the binding term and cannot
+be: the stop threshold does not read `--memory-mib`.
+
+**Fix:** `scripts/exp153_composition.py` takes `--resume runs/exp153-composition-seeds.json`, writes each completed seed
+there atomically with the population it was computed under, refuses a population mismatch, and skips the seeds it
+already holds. Every bar, the closure rule, the rule, the population and the attributions are unchanged; the seeds are
+independent and the instrument is deterministic at one thread, so a resumed seed is the same computation.
+
+**Detection class:** a long deterministic job with no durable per-stage state, stopped by the host's own guard.
+
+**Standing instrument:** the resume file carries its own population block and the instrument refuses to mix
+populations; `tests/test_exp153_composition.py` pins the declared population and every claim bar against the report.
+
+**Green run:** not yet issued. The same host commit guard that stops the experiment also stops a `770` s suite run, so
+`runs/suite-checkpoint-r38-job.json` remains the last passing gate and `docs/CONTINUATION_STATE.md` says so rather than
+citing a receipt it does not have. `tests/test_workflow_contract.py` therefore fails its drift guard at this commit -
+the one red test in the tree, and the item the next gate exists to close. This entry gains the receipt then.

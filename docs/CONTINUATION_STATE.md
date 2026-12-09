@@ -289,12 +289,13 @@ is unimplemented at this checkpoint.
 ## Next
 
 **Next now:** whether the two label-free terms compose - the last question the labels-free line can put to the
-record. EXP-153 is pre-registered and running: EXP-138's deterministic contiguous-column constraint, worth
-`+0.048752` at the shipping frame on the shipped head's logits, applied to the selector's own label-free map
-(EXP-147/149, `0.526658`/`0.523095`/`0.531066`), scored at the shipping frame against that figure plus the `0.020`
-floor, with the `0.020` trade and both specialised clients held. Above the floor the two terms are independent
-signals; below it in any seed they are the same information counted twice and the line closes. Report
-`docs/exp153-composition.json`.
+record. EXP-153 is pre-registered (`docs/EXPERIMENT_CARDS.md`, instrument `scripts/exp153_composition.py`) and its run
+is **blocked by host memory pressure**, not by its own declaration: the runner's guard stops every attempt at `90%`
+of the host commit limit (`os_commit_pressure`, exit `125`) while the host sat at `36.09` GiB of `40.44` GiB, and the
+receipts `runs/exp153-composition-r1/-r2/-r3/-r4/-r5/-r6/-r7-job.json` are retained (`r2` was refused as underpriced,
+`r4` completed seed `0` - composed `0.545244` against the `0.546658` bar, a `+0.018586` increment - before the stop).
+The instrument keeps each completed seed in `runs/exp153-composition-seeds.json`, so one uninterrupted launch finishes
+the record and writes `docs/exp153-composition.json`; no figure is claimed until it does.
 
 **Answered by EXP-149:** the contrast-normalised selector. The whole-direction cosine is refuted (EXP-148, V-369), so the
 next card commits each client on the source map's AUROC against that client's cluster-implied classes - a
@@ -369,3 +370,6 @@ and is superseded; `-r5` was refused at admission by the host guard (`memory_pre
 `125`); `-r6` and `-r7` were stopped by a runner restart and are retained as interrupted; `-r8`
 failed on two documentation gates (the stale `r4` citation and the stale shipped head) and is
 retained as the record of the repair.
+
+The suite gate for the EXP-153 commits is **not yet issued**: the same host commit guard that stops the experiment
+also stops a `770` s suite run, so `r38` remains the last passing gate and this page's citation stays with it (V-379).
