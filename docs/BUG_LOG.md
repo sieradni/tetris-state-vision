@@ -8073,10 +8073,13 @@ independent and the instrument is deterministic at one thread, so a resumed seed
 **Standing instrument:** the resume file carries its own population block and the instrument refuses to mix
 populations; `tests/test_exp153_composition.py` pins the declared population and every claim bar against the report.
 
-**Green run:** not yet issued. The same host commit guard that stops the experiment also stops a `770` s suite run, so
-`runs/suite-checkpoint-r38-job.json` remains the last passing gate and `docs/CONTINUATION_STATE.md` says so rather than
-citing a receipt it does not have. `tests/test_workflow_contract.py` therefore fails its drift guard at this commit -
-the one red test in the tree, and the item the next gate exists to close. This entry gains the receipt then.
+**Green run:** `runs/suite-checkpoint-r40-job.json` - `passed`, exit `0`, `3,684` tests in `719.831` s at `2fc4aa6`
+with `git_dirty: false`, after the host freed memory and one uninterrupted launch finished EXP-153 (`r10`). The
+intermediate `runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards
+(`test_plan_contract`'s `test_every_documented_gate_receipt_is_backed` and this page's
+`test_the_current_gate_receipt_covers_the_shipped_head`), each because `scripts/exp153_composition.py` moved after
+`r38`'s head; a failed receipt cannot be cited, so the page named `r40` before its launch and this line records the
+outcome.
 
 ## V-380 - a contiguity gate written for the truth grid voided every seed of a surface arm
 
@@ -8110,4 +8113,5 @@ fails structurally in every seed rather than on some, which is what separates it
 `tests/test_exp153_composition.py` pins a synthetic top-anchored surface as contiguous while `holes()` counts its
 boundary, so the predicate cannot drift back without a red test.
 
-**Green run:** not yet issued; the suite gate follows the re-issue at `r10`.
+**Green run:** `runs/suite-checkpoint-r40-job.json` - `passed`, exit `0`, `3,684` tests in `719.831` s at `2fc4aa6`
+with `git_dirty: false`, the gate that carries the repaired predicate.

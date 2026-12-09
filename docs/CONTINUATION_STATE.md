@@ -335,9 +335,9 @@ the specialised clients while climbing toward the bound - scored against `0.9551
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r40-job.json` - the gate for this head, pre-registered here and launched on
-the commit that carries this line; a run can only report on itself, so its figures are added at the next docs
-commit. `runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards (`test_plan_contract`'s
+**Gate receipt:** `runs/suite-checkpoint-r40-job.json` - `passed`, exit `0`, `3,684` tests in `719.831` s at
+`2fc4aa6` with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately
+after it). `runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards (`test_plan_contract`'s
 `test_every_documented_gate_receipt_is_backed` and this page's `test_the_current_gate_receipt_covers_the_shipped_head`),
 each because `scripts/exp153_composition.py` moved after `r38`'s head, and is retained as the record of that repair;
 `runs/suite-checkpoint-r38-job.json` passed at `a2a9974` with `3,675` tests in `770.403` s before the composition
