@@ -13215,3 +13215,71 @@ selector's `0.495264`/`0.495297`/`0.495363` - a diagnostic that is not claimed. 
 deployable read stays the truth refit's `0.540030`, and the composed figures' spread `0.006183` is smaller than the
 selector's `0.007971`, so no seed-level ordering between the two is claimed. This re-issue replaces the void first
 complete run (`r9`, V-380); bars, population and closure rule are untouched.
+
+## EXP-154 - card (2026-12-09) - what does the released read settle?
+
+Committed before execution. The two claims, their bars, the four gates, the verdict rule and the interpretation
+below are fixed by this commit; the report is written once every gate reproduces, and nothing here may be changed
+afterwards.
+
+**Question.** The fork DIRECTION addendum seventy-nine left open is taken in addendum eighty-one: the synthetic
+accuracy line closes on the readable read, and the per-client column-`4` refit is not run, because EXP-037/038's
+rule fits it on the client it decides and a fit made on the client it decides cannot answer the held-out-client
+question the release gate asks. The readable read is therefore the release surface - and it has never been scored.
+READ_TOOL section 9 says the tool makes no accuracy claim, and every read figure in the record is an instrument arm
+(`runtime.occupancy_at_frame`, a refit, a label-free map), not the document a caller receives. This card asks the
+one question that makes the release surface measurable: what does `tetris_vision.tool.read_image`'s own document
+settle on the record's own held-out block, what does it refuse, and do the complete-state terms the record lists as
+unmeasured (queue, hold and `all_three`) survive at all?
+
+**Population and artifacts.** The `120` held-out boards the read-side cards fix: `40` per held-out real-match
+client (`realmatch_fourtris`, `realmatch_fourwide`, `realmatch_blueprint`), drawn at seed
+`700000+client_index*1000+index` with EXP-143's archetype rotation and `queue_length`, so this is the block whose
+shipped-head figure at its own frame is `0.455638`. Two artifacts are read at their own predicted frame, one
+thread, exactly as a caller runs them: the wheel's packaged `example-checkpoint`
+(`src/tetris_vision/example-checkpoint`, the artifact `tetris-vision read --checkpoint example` loads), and the
+record's own frozen `m20-two-path-control-r1` head
+(`runs/attempts/m20-two-path-gate/m20-two-path-control-r1/checkpoint`, the artifact every read figure in this
+record is quoted from). The second is the reproduction control: a tool document carrying that head must read that
+head's own instrument figure. The first is the wheel's read, and its number is new either way.
+
+**Claims, judged separately, no averaging across boards or clients.**
+1. **`document_matches_the_instrument`** - the `m20-two-path-control-r1` document's pooled per-cell F1, with every
+   refused cell counted as a failure in both directions (a miss where the truth is occupied, a false positive where
+   the truth is empty), sits within `0.020` of EXP-135's `0.455638` for that head at its own frame on the same
+   boards: `0.435638` to `0.475638`. A document outside that band means the tool's own path - its visibility
+   refusal and its type head - differs from the instrument path, and the difference is the release surface's own
+   quantity, recorded and not adjusted away.
+2. **`queue_and_hold_are_refused`** - on **both** artifacts the read settles `0` queue slots and `0` holds over the
+   `120` boards: `settled_queue_slots == 0` and `hold_settled_boards == 0` for each. Settled means a definite read
+   (`visible`, `observed`, `empty`, `absent`), never a value that happens to equal the truth: where the truth's own
+   hold status is `unknown`, the read's `unknown` is an exact match and still not a read, so the exact count is
+   reported beside the settled count and only the settled count decides. The document's queue and hold fields
+   carry no readout in this artifact family (`decode_partial` writes `Queue((), "unknown", ...)` and
+   `Icon("unknown")`), so the claim is expected to hold: it is stated because the record lists these terms as
+   unmeasured, and a measured zero is what replaces the word.
+
+**Verdict rule, fixed before any number.** `release-read-scored` iff all four gates hold, `void` otherwise, and a
+void run reports no claim. The two claims are reported as `met` or `refused` independently.
+
+**Gates, all of which must hold.** `every_artifact_loads` - both artifacts load and each declares its own
+`model_id`. `population_is_the_declared_block` - `120` records per artifact, three clients, `40` each.
+`every_document_is_a_review_request` - every document says `needs_review` and exits `0`. `abstentions_are_the_
+documents_own` - `unknown_board_cells` equals the count of `null` cells in the document's own board and
+`review.unresolved` is exactly the set of refused abstentions, denominators excluded, on every document of both
+artifacts.
+
+- Kill: `1` card defect voids the run - a gate that does not reproduce, or a document that says `accepted` or
+  carries a nonzero exit - and each is fixed in the harness and re-issued with both bars and the verdict rule
+  untouched.
+
+**Cheapest instrument:** this card is the cheap instrument. It refits nothing, trains nothing, chooses no frame,
+threshold or rule, and renders only the `120` boards it scores twice.
+**Cost:** one gated run of about `900` seconds under a `2,048` MiB ceiling, a `2,400` s wall cap and `240` work
+items, one thread, no accelerator.
+**Disk:** one report (`docs/exp154-release-read.json`) and its receipt; no checkpoint, corpus or snapshot; retained
+bytes under `1 MiB`.
+
+**What it cannot show.** Not a real-capture number (the `166` remain **no**), not a release verdict, and not a
+complete-state claim: it measures the packaged artifact on a synthetic held-out block, and a refusal counted as a
+failure bounds this artifact and no future head.
