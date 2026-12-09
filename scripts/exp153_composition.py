@@ -203,6 +203,8 @@ def main(argv=None):
     parser.add_argument("--boards", type=int, default=BOARDS)
     parser.add_argument("--budget", type=int, default=BUDGET)
     parser.add_argument("--report", type=Path, default=ROOT / "docs/exp153-composition.json")
+    parser.add_argument("--resume", type=Path, default=ROOT / "runs/exp153-composition-seeds.json",
+                        help="V-379: completed seeds are kept here, so a host-guard stop costs one seed, not the run")
     parser.add_argument("--probe", action="store_true",
                         help="run one seed, print the arms and write no report")
     parser.add_argument("--overwrite-existing", action="store_true")
@@ -243,9 +245,30 @@ def main(argv=None):
     print(f"decision rows ready ({len(decision_rows)} boards, both frames) at "
           f"{time.perf_counter()-started:.1f} s", flush=True)
 
+    resume = {}
+    if arguments.resume.is_file() and not arguments.probe:
+        try:
+            resume = json.loads(arguments.resume.read_text(encoding="utf-8"))
+        except ValueError:
+            raise SystemExit(f"{arguments.resume} is not JSON; refusing to resume from it")
+        declared = resume.get("population") or {}
+        if (declared.get("held_out_boards_per_client"), declared.get("fit_boards_per_client")) \
+                != (arguments.boards, arguments.budget):
+            raise SystemExit("the resume file was written for a different population; refusing to mix it")
+        print(f"resuming from {arguments.resume}: seeds {sorted((resume.get('seeds') or {}).keys())}",
+              flush=True)
+
     blocks = SEEDS[:1] if arguments.probe else SEEDS
     per_seed = {}
+    computed, resumed = [], []
     for block in blocks:
+        kept = (resume.get("seeds") or {}).get(str(block))
+        if kept is not None and not arguments.probe:
+            per_seed[str(block)] = kept
+            resumed.append(block)
+            print(f"  seed {block} resumed from {arguments.resume}: composed "
+                  f"{kept['totals']['own']['composed_soft']:.6f}", flush=True)
+            continue
         rows = []
         for client_index, client in enumerate(REAL_MATCH_CLIENTS_V4):
             if client.held_out:
@@ -425,10 +448,19 @@ def main(argv=None):
 
         per_seed[str(block)] = {"gates": gates, "totals": totals, "claims": composed,
                                 "constraint": constraint}
+        computed.append(block)
         print(f"  seed {block}: composed {own['composed_soft']:.6f} (selector {own['soft']:.6f}, "
               f"+{own['composed_soft']-own['soft']:.6f}), soft-bar "
               f"{composed['composes']['pooled_bar']:.6f}, fourwide median "
               f"{composed['holds_clients']['fourwide_board_median']:.6f}", flush=True)
+        if not arguments.probe:
+            partial = {"experiment": "EXP-153",
+                       "population": {"held_out_boards_per_client": arguments.boards,
+                                      "fit_boards_per_client": arguments.budget, "seeds": list(SEEDS)},
+                       "seeds": {key: value for key, value in per_seed.items()}}
+            temporary = arguments.resume.with_suffix(".tmp")
+            temporary.write_text(json.dumps(partial, default=json_ready)+"\n", encoding="utf-8", newline="\n")
+            temporary.replace(arguments.resume)
         if arguments.probe:
             print(json.dumps({"probe": "EXP-153", "gates": gates,
                               "claims": {name: value["clears"] for name, value in composed.items()
@@ -437,6 +469,12 @@ def main(argv=None):
                              indent=1, default=json_ready), flush=True)
             print(f"probe seconds {time.perf_counter()-started:.1f}", flush=True)
             return 0
+
+    missing = [str(block) for block in SEEDS if str(block) not in per_seed]
+    if missing:
+        print(f"seeds {missing} are not computed yet; {arguments.resume} keeps the completed ones and a "
+              "re-issue continues from there (V-379)", flush=True)
+        return 3
 
     names = ("composes", "holds_clients")
     aggregation = {name: {"per_seed": {str(block): bool(per_seed[str(block)]["claims"][name]["clears"])
@@ -481,6 +519,9 @@ def main(argv=None):
               "shipping_frame": BAR["shipping_frame"], "bar": BAR, "deployable": False,
               "void": bool(void), "verdicts": verdicts, "attribution": attribution,
               "closure": closure, "aggregation": aggregation, "spread": spread, "seeds": per_seed,
+              "resume": {"path": str(arguments.resume.relative_to(ROOT)) if arguments.resume.is_relative_to(ROOT)
+                         else str(arguments.resume),
+                         "seeds_computed": computed, "seeds_resumed": resumed},
               "seconds": round(time.perf_counter()-started, 3),
               "population": {"held_out_boards_per_client": arguments.boards,
                              "fit_boards_per_client": arguments.budget, "seeds": list(SEEDS),

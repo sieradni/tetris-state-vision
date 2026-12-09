@@ -13175,3 +13175,13 @@ frames and the `540` fit boards at two frames per seed, with no refinement step 
 `3,900` s wall cap and `6,000` work items; no accelerator.
 **Disk:** one report (`docs/exp153-composition.json`), its receipts, and no new checkpoint, corpus or snapshot;
 retained bytes are under `2 MiB`.
+
+**Amended execution, 2026-12-09, before any report existed (V-379).** The declaration above was admitted and priced
+against EXP-152's passing pass - `2,048` MiB over a measured `951.0` MiB peak, `3,900` s over a measured `2,636.872` s
+- and the runner's host commit guard then stopped three attempts (`runs/exp153-composition-r1-job.json`, `-r3`, `-r4`,
+exit `125`, the job itself peaking at `969,052,160` B) while host commit sat at `33`-`36` GiB of a limit that moved
+between `40.4` and `44.9` GiB. The instrument now writes each completed seed to
+`runs/exp153-composition-seeds.json` and resumes from it (`--resume`), so a guard stop costs one seed instead of the
+run. The rule, the constraint, the selector, the crossing, the population, the two claims, every bar and the closure
+rule are unchanged: the measurement is the same three seeds, and a resumed seed is the same deterministic
+computation.
