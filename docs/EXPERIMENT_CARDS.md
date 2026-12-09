@@ -13411,7 +13411,7 @@ card, so the run applies them mechanically and nothing can move after a result i
   `MDE 0.046211` at `alpha 0.05` / power `0.8` (`tools/power_check.py`). Clustered on the three clients the same
   deltas resolve only `0.308496`, so no client-level claim of this size is made and the claim is written about the
   pooled `120`-board figure, as every card in this line writes it. The bar below is above the board-level MDE.
-- Kill: one claim, three components, all fixed here and none from this run.
+- Kill: one claim with `3` components, all fixed here and none from this run.
   **`scale_up_compounds` is met** only if the `3,240`-board rung reads `>= 0.590030` pooled
   (`0.540030 + 0.050`), `>= 0.666516` at the board median (`0.616516 + 0.050`) and `>=` every client's `540`-board
   median plus `0.050` (`0.758277`/`0.451248`/`0.737293`). Any component short is a **plain refusal** with its
@@ -13429,3 +13429,47 @@ card, so the run applies them mechanically and nothing can move after a result i
 - Cost: `3,900` read passes; declared `3,072` MiB, `2,700` s, `4,000` work items under
   `runs/exp156-fit-scale-r1-job.json`.
 - Disk: one report under `2` MiB, no snapshot and no optimizer state.
+
+### EXP-156 - result
+
+Result (2026-12-09): **run, `scale_up_compounds` refused and `ladder_is_monotone` refused.**
+`runs/exp156-fit-scale-r3-job.json` (`passed`, exit `0`, `1,271.8` s, `1,578,876,928` B peak under the declared
+`3,072` MiB, clean at `b762f84`); report `docs/exp156-fit-scale.json`. All five gates held: the untouched head
+reproduced `0.4556379977009091` exactly, the `540`-board reproduction block reproduced EXP-143's
+`0.5400303927057506` pooled with its board median `0.616516` and its three client medians at `1e-6`, so the
+ladder is the same instrument measuring the only thing this card changed - how many boards the head is fitted on.
+Two earlier attempts are retained as the record of the repairs they caused: `runs/exp156-fit-scale-r1-job.json`
+read both fit blocks and then failed on a return value that needed an array the run had freed, and
+`runs/exp156-fit-scale-r2-job.json` was refused at admission because a failed pass does not price a command.
+
+- **The curve is flat and then down.** `540` fit boards read `0.532202` pooled, `1,620` read `0.532285`, `3,240`
+  read `0.529895`; board medians `0.615385` / `0.613118` / `0.607226`. Against EXP-143's `0.540030` the three
+  rungs sit `-0.007828` / `-0.007745` / `-0.010135`; against the ladder's **own** `540` rung the last rung is
+  `-0.002307`. Six times the fit population bought nothing and cost `0.0023`; a plain re-draw of the same recipe
+  at `540` boards moved the read `0.0078` on its own, so the scale effect is smaller than the recipe's own
+  draw-to-draw wobble.
+- **Every component of the claim misses, not just the pooled one.** Pooled `0.529895` against `0.590030`, board
+  median `0.607226` against `0.666516`, and all three client medians are below their `540`-board values plus the
+  margin - `fourtris` `0.704839` (`0.714849` at its own `540` rung), `blueprint` `0.687485` (`0.699074`),
+  `fourwide` `0.392836` (`0.393548`). No bar is re-cut and no rung is dropped.
+- **It is not a fit-budget artifact.** All three rungs converged in `10` Newton steps against a cap of `25` and a
+  `1e-9` tolerance, so the comparison is three converged fits of the same recipe, which is the distinction EXP-140
+  made between a representation bound and a fit-budget bound. The training F1 itself falls with the population
+  (`0.720103` / `0.718780` / `0.717837`) and the held-out figure follows it: the extra boards do not carry a signal
+  the read is missing, and they move the converged map slightly away from what the held-out clients reward.
+- **The population resolves this, and more finely than the card claimed.** The run's own paired per-board deltas
+  between the `3,240` rung and the reproduced record refit have `sd 0.019679`, so `120` boards resolve `MDE
+  0.005075` (`tools/power_check.py`) against the `0.046211` the card pre-registered from the larger prior spread -
+  the registered bar was the conservative reading and the refusal is not a statement about the population. The
+  observed mean delta is `-0.008321`, which is above that resolution in magnitude, so "slightly worse" is measured
+  rather than assumed.
+- **What this closes.** The fit population's *size* is now measured as not the lever at two independent read-outs:
+  EXP-116's decoder path (`512`/`1,024`/`2,048` groups, largest worse) and this one (the occupancy head's truth
+  refit, `540`/`1,620`/`3,240` boards, largest worse), with a measured cause in both - the fit saturates and more
+  of the same distribution does not add information the read can use. That is the second mechanism DIRECTION
+  section 5 asks for, so the axis closes as a wall rather than as one refused arm. What has **not** been tested is
+  the *kind* of fit population: every board in this ladder is drawn from the three training clients' own
+  simulator, and PLAN step 1b's declared `20,736`-case `v4b` corpus - `20` configurations, the continuous
+  appearance axes and a held resolution band - is a different population, not a bigger one. That is the next card.
+- **Nothing ships.** No head, threshold, frame or document changes; the deployed read is unchanged at its measured
+  `0.455638` and the banked refit at `0.540030` is untouched. Queue, hold and `all_three` remain unmeasured here.

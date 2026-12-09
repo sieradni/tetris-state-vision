@@ -123,6 +123,18 @@ reproduces. A map that already carries the orientation gains less than the progr
 constraint, so the two label-free terms are one information, the arm ships nothing, and the standing deployable read
 remains the truth refit's `0.540030`.
 
+**2026-12-09 (the fit population's size is closed, and the next question is its kind):** PLAN step 1b's scale-up
+is measured and refused. EXP-156 fitted the truth-refit head on `540`, `1,620` and `3,240` boards, nested and on
+a fresh draw, reproducing EXP-143's `0.540030` before any rung was read: the ladder reads
+`0.532202`/`0.532285`/`0.529895`, every component of the claim is below the `0.590030` bar, and the largest rung
+costs `0.0023` against its own `540`-board rung while a plain re-draw of the same recipe moves the read `0.0078`.
+All three fits converged in `10` Newton steps and the training F1 falls with the population, so this is a
+representation bound and not a fit-budget artifact: more boards of the same distribution add no signal the read
+can use. With EXP-116's decoder-path ladder measuring the same shape, the fit population's **size** is a wall at
+two independent read-outs (DIRECTION addendum eighty-three). What is untested is the *kind*: step 1b's declared
+`20,736`-case `v4b` corpus, with its `20` configurations and its held resolution band, is the next card. Nothing
+ships and the deployed read stays `0.455638`.
+
 **2026-12-09 (the fork is taken, and the release read is now scored):** the fork addendum seventy-nine left is
 closed on the readable read, not on the refit: EXP-037/038's rule makes the per-client column-`4` refit a fit on
 the client it decides, so it cannot be a held-out-client claim and moves no gate (DIRECTION addendum eighty-one).

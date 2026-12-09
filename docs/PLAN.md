@@ -95,6 +95,12 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   `0` defects at clean head `6acd763` (`runs/corpus-v4b-audit-r3-job.json`, `561.562` s, `1,728`
   cases), the baseline control returned `corpus-valid` with `0` defects at the same commit, and the
   resolution axis measures `held`. Nothing is trained on it yet; Step 2 is the next admitted run.
+  **1b's fit-population half is measured and closed (2026-12-09):** EXP-156 scaled the banked truth refit's
+  fit population six-fold on a nested ladder (`540`/`1,620`/`3,240` boards, the record's `0.540030`
+  reproduced first) and the curve reads `0.532202`/`0.532285`/`0.529895` - flat, then down - so
+  `scale_up_compounds` is refused on every component and the axis joins EXP-116's decoder ladder as a wall
+  on two mechanisms (DIRECTION addendum eighty-three). The remaining 1b object is the `v4b` corpus itself:
+  its `20,736` cases and `20` configurations are a different *kind* of population, not a bigger one.
 - **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
   self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
   `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the
@@ -331,6 +337,15 @@ at `0.0`, and the projection margin sits `0.218038` under that client's own-row 
 a gate and every mechanism that moves transfer is spent, so **no read card on either is admitted** (DIRECTION
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
+
+**Current step, 2026-12-09 (d) - the fit population's size is closed, and the corpus kind is next.** EXP-156
+fitted the truth-refit head on `540`/`1,620`/`3,240` boards with EXP-143's own block as its admission gate and read
+`0.532202`/`0.532285`/`0.529895` against a `0.590030` bar: refused on pooled F1, the board median and every client
+median, non-monotone, and not a fit-budget artifact (all three fits converged in `10` Newton steps). With EXP-116's
+decoder ladder measuring the same shape, the fit population's size is a measured wall at two read-outs, so the only
+1b object left is the declared `v4b` corpus - a different population kind, with `20` configurations and a held
+resolution band - and it is the next card under decision rights. No bar, gate, frame or claim moves, and the
+deployed read stays `0.455638`.
 
 **Current step, 2026-12-09 (c) - decision rights: a research decision is taken, not requested.** The owner has
 asked that authorization already given not be sought again, so AGENTS.md now states one reserved list -

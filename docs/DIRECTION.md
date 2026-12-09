@@ -3283,3 +3283,37 @@ stay **no** for occupancy, no real-population number is claimed, and a product c
 this record has not produced. `tests/test_decision_rights.py` holds the reservation list and refuses a live page
 that waits for a signature.
 
+
+## Addendum eighty-three - the fit population's size is a wall, and the kind is the next question (2026-12-09)
+
+Addendum eighty-two left one lever admitted: the fit population. EXP-156 measured it on the read that carries the
+banked gain - the truth-target refit of the published `Linear(64, 1)` occupancy head - at `540`, `1,620` and
+`3,240` fit boards, nested, on a fresh draw, with EXP-143's own `540`-board block reproduced first so the baseline
+was a gate and not an assumption. Every gate held: the untouched head reproduced `0.455638`, the record refit
+`0.540030` with its board and client medians. The claim's bar was `0.540030 + 0.050`, above the `0.046211` the
+population resolves on prior record.
+
+1. **The curve is flat and then down.** `0.532202` -> `0.532285` -> `0.529895` pooled, board medians
+   `0.615385` -> `0.613118` -> `0.607226`. Against the record the three rungs sit `-0.0078`/`-0.0077`/`-0.0101`;
+   against the ladder's own `540` rung the largest costs `0.0023`, while a plain re-draw of the same recipe at
+   `540` boards moves the read `0.0078` by itself. The scale effect is smaller than the recipe's own wobble.
+2. **Refused on every component, and measured rather than assumed.** Pooled, board median and all three client
+   medians miss the registered bar. The run's own paired deltas have `sd 0.019679`, so `120` boards resolve
+   `0.005075`: the registered bar was conservative and the small *fall* (`-0.008321` mean) is above that resolution.
+   A refused claim here is a statement about the lever, not about the population.
+3. **Not a fit-budget artifact.** All three fits converged in `10` Newton steps (cap `25`, tolerance `1e-9`), so
+   three converged fits of one recipe were compared - the distinction EXP-140 drew between a representation bound
+   and a fit-budget bound. The training F1 falls with the population (`0.720103` -> `0.717837`) and the held-out
+   figure follows it: more boards of the same distribution add no signal the read can use.
+4. **The axis is a wall, on two mechanisms.** EXP-116 measured the same shape on the decoder path (`512`/`1,024`/
+   `2,048` groups, largest worse); EXP-156 measures it on the occupancy head's truth refit. Two independent
+   read-outs, the same direction, and a measured cause in both - the fit saturates. The fit population's **size**
+   is therefore closed as the programme's lever and no further size arm is admitted.
+5. **What is left is the kind, not the size.** Every board in both ladders comes from the same sampler population
+   the fit clients already are. PLAN step 1b declared a `20,736`-case `v4b` corpus: `20` training-drawable
+   configurations, the continuous appearance axes, and a resolution band held wholly outside training's
+   `11.82`-`23.15` px. That is a different population and it is the next card; its admission is a card decision
+   under addendum eighty-two, and its bar must clear the resolution its own population states first.
+6. **Nothing moves.** `0.540030` remains the banked refit, `0.455638` the deployed read, and no head, threshold,
+   frame, gate or claim changes. Queue, hold and `all_three` stay unmeasured, the `166` captures stay **no** for
+   occupancy, and nothing is pushed.

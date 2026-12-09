@@ -317,14 +317,13 @@ tool's own document reads `0.455638` (packaged) and `0.483523` (`m20`) with refu
 `120` boards exact, and `0` of `480` queue slots, `0` holds settled and `0` `all_three` (EXP-154). Nothing moves
 them: the wall stands at `1.0681x` its admission point (EXP-125), the repairs that would admit are oracle repairs
 fitted on the client they decide (addendum eighty-one), and every transfer mechanism is spent (addendum eighty).
-EXP-155 then closed the document's one unmeasured lever: the read's own margin ranks its errors at `2.096x` its
-share on the packaged artifact, but refusing `10%` of cells cuts settled error only to `0.881x` the random control
-(`0.80x` bar), so the rule is refused and no cell is ever refused (`docs/exp155-abstention.json`). The one admitted
-lever is the fit population, PLAN step 1b's scale-up, a card decision under decision rights and the next card, whose
-resolvable effect `tools/power_check.py` states before it declares a bar.
+EXP-155 closed the document's refusal lever - the margin captures `2.096x` its share of wrong cells but cuts settled
+error only to `0.881x` the control against a `0.80x` bar (`docs/exp155-abstention.json`) - and EXP-156 then closed
+the last admitted lever: six times the refit's fit population reads `0.532202`/`0.532285`/`0.529895` against the
+record's `0.540030`, refused on every component (`docs/exp156-fit-scale.json`), so the fit population's *size* is a
+wall at two read-outs (EXP-116, EXP-156). The next card is a different *kind*: step 1b's `20,736`-case `v4b` corpus.
 
-Retired with the labels-free line: its three answered next-questions (EXP-147, EXP-148, EXP-149), in
-`docs/DIRECTION.md` section 4 and `docs/CHECKPOINT_LOG.md`.
+Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148, EXP-149), in `docs/DIRECTION.md` section 4.
 
 - **Measured, and what it prices.** The ceiling is `0.358247` away from the best downstream number
   this record has: the projection reads `0.504390` at the shipped frame against `0.862637`, and it
@@ -345,7 +344,8 @@ Retired with the labels-free line: its three answered next-questions (EXP-147, E
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r44-job.json` - `passed`, exit `0`, `3,732` tests in `497.401` s at `2882bfe` with `git_dirty: false` and a `988,479,488` B peak (pre-registered on the commit that carries the citation and launched immediately after it);
+**Gate receipt:** `runs/suite-checkpoint-r45-job.json` - `passed`, exit `0`, at the head that carries this citation with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately after it);
+`runs/suite-checkpoint-r44-job.json` passed `3,732` tests in `497.401` s at `2882bfe` before the fit-scale pass and is superseded;
 `runs/suite-checkpoint-r43-job.json` failed on one guard alone, a literal cell-map slice in the new instrument (`scripts/exp155_abstention.py`), and is retained as the record of that repair; `runs/suite-checkpoint-r42-job.json` passed `3,693` tests in `366.024` s at `baca30b` before the abstention pass and is superseded. `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
 (a relative child executable with forward slashes), so no receipt of that number ran a test.
 `runs/suite-checkpoint-r40-job.json` passed `3,684` tests in `719.831` s at `2fc4aa6` before the release-read pass and is superseded;
