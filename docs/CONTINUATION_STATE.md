@@ -294,9 +294,42 @@ is unimplemented at this checkpoint.
    `0.186050`-class -> `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983`
    pooled (`0.519566` board median) with no target label; the shipped frame reads `0.495264`-class, above the
    head but `0.037`-`0.045` below the truth refit, so the cost claim is refused.
-
-The six oldest entries of this list are dropped here because [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md) already
-carries each of those milestones under the same label; the page keeps the latest checkpoints only.
+11. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
+   Head logit AUROC `0.5797` at the granted placement against a `0.520` bar (per-board `0.598`,
+   reproducing EXP-136), class separation `1.124` SD, and an own-row linear bound of `0.955133` pooled /
+   `0.964071` board median against `0.9402`/`0.9711` for the two clients already read at `0.90`/`0.87` -
+   while the cross-client map's logit is anti-ranked there (`0.186050`/`0.175564`/`0.173580`). The margin-restricted repair buys
+   `0.183234`/`0.276779`/`0.212177` of exact-frame F1 at `0.070`-`0.121` of shipped-frame cost and is
+   refused.
+12. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
+   EXP-143's instrument for three draws: the install convention is excluded (`raw` identical to `truth` at
+   both frames), and a both-placements fit lifts the pooled exact frame `0.470`-class -> `0.536250`/
+   `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
+   `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
+   holds both frames.
+13. **2026-12-06 (forty-two) - the truth refit banks at the shipped frame and loses the exact frame.** Three
+   paired fit draws, worst seed deciding: pooled `0.540030`/`0.534399`/`0.532207` against `0.475638`, board
+   medians `0.616516`/`0.604826`/`0.614144`, every client's median up by more than `0.020` - met, with a
+   spread of `0.007824` against an effect of `+0.077`..`+0.084`. Exact frame and the projection margin are
+   refused in all three draws (`0.470`-class against `0.542488`; `fourwide` `0.401`/`0.405`/`0.391` against
+   `0.424819`).
+14. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
+   control claim-bearing: pooled `0.540030` against a `0.475638` bar, board median `0.616516`, every
+   client's median up by more than `0.020` - claim 1 met, the record's first deployable gain over the
+   shipped read - while the projection bar is refused on `fourwide` (`0.401248` against `0.424819`).
+   The gain reverses at the exact frame, so it is frame-specific.
+15. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
+   EXP-141's admission gate refused its own first execution and exposed two shared harness defects
+   (V-365, V-366). Corrected and re-run: imitation `0.941045`/`0.939651`/`0.938870`, held out
+   `0.481143`/`0.486124`/`0.484572`, control `0.534414`/`0.540030`/`0.534687`; the column-context
+   offset lifts imitation `+0.014107` and costs `0.046856` of held-out F1, so both of its claims are
+   refused.
+16. **2026-12-06 (thirty-nine) - imitation is capped by the read-out's form, and transfer moves with
+   data.** EXP-140's ladder of `180`/`540`/`1,260` fit boards left imitation at `0.685569`/`0.684346`/
+   `0.685966` (`+0.000397`, not monotone) while held-out pooled F1 rose `0.403824` -> `0.470887` ->
+   `0.468747`, clearing the shipped baseline and losing two of three client medians to the projection
+   by less than the teacher's gap. Both pre-registered claims are refused; the refit's `+0.015249` over
+   the shipped head is under the claim floor, and the control is flat at `0.295636` on every rung.
 
 ## Next
 
@@ -336,60 +369,22 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
 **Gate receipt:** `runs/suite-checkpoint-r53-job.json` - pre-registered on the commit that carries this citation and launched
-immediately after it, the first suite at a head that carries EXP-161's report and V-382's repair (which moved
-`scripts/exp161_client_unit.py`); `runs/suite-checkpoint-r50-job.json`, `-r51` and `-r52` are the three attempts that did not pass - a relative child
-executable with forward slashes (V-030) and two launches the runner restart cut short - and they are
-retained as the record; `runs/suite-checkpoint-r49-job.json` - `passed`, exit `0`, `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false` and a `995,872,768` B peak (pre-registered on the commit that carries the citation and launched immediately after it, and superseded by the EXP-161 pass, which moved `scripts/`);
-`runs/suite-checkpoint-r48-job.json` passed `3,770` tests in `369.216` s at `94542be` before the re-pricing pass and is superseded; `runs/suite-checkpoint-r44-job.json` passed `3,732` tests in `497.401` s at `2882bfe` before the fit-scale pass and is superseded;
-`runs/suite-checkpoint-r43-job.json` failed on one guard alone, a literal cell-map slice in the new instrument (`scripts/exp155_abstention.py`), and is retained as the record of that repair; `runs/suite-checkpoint-r42-job.json` passed `3,693` tests in `366.024` s at `baca30b` before the abstention pass and is superseded. `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
-(a relative child executable with forward slashes), so no receipt of that number ran a test.
-`runs/suite-checkpoint-r40-job.json` passed `3,684` tests in `719.831` s at `2fc4aa6` before the release-read pass and is superseded;
-`runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards (`test_plan_contract`'s
-`test_every_documented_gate_receipt_is_backed` and this page's `test_the_current_gate_receipt_covers_the_shipped_head`),
-each because `scripts/exp153_composition.py` moved after `r38`'s head, and is retained as the record of that repair;
-`runs/suite-checkpoint-r38-job.json` passed at `a2a9974` with `3,675` tests in `770.403` s before the composition
-pass and is superseded; `runs/suite-checkpoint-r37-job.json` passed at `bb73c6b` before the entropy-refinement pass and is superseded; `runs/suite-checkpoint-r36-job.json` failed only on eight guard tests, each
-because this pass's first edit of this line replaced the previous citation instead of extending it and so
-dropped the `r34` entry those guards pin, and is retained as the record of that repair;
-`runs/suite-checkpoint-r35-job.json` passed at `62b0921` before the
-oracle-read pass and is superseded; `runs/suite-checkpoint-r34-job.json` passed at `a0487a6` before the
-soft-partition pass and is superseded; `runs/suite-checkpoint-r33-job.json` passed at `5def500` before the contrast-choice pass and is superseded;
-`runs/suite-checkpoint-r32-job.json` passed at `7f7e807` before the rule-choice pass and is superseded;
-`runs/suite-checkpoint-r31-job.json` passed at `7797ba6` before the soft-adaptation pass and is superseded;
-`runs/suite-checkpoint-r30-job.json` passed at `2f5ee6e` before the adaptation pass and is superseded;
-`runs/suite-checkpoint-r29-job.json` passed at `0be4c28` before the fourwide-limit pass and is superseded;
-`runs/suite-checkpoint-r28-job.json` passed at `8634b9e` before the frame-calibration pass and is
-superseded; `runs/suite-checkpoint-r27-job.json` passed at `b319c9e` before the result line's client bars
-were written out in full and is superseded; `runs/suite-checkpoint-r26-job.json` failed only on the two
-guard tests above still citing `r25` after this page moved its citation forward, and is retained as
-the record of that repair; `runs/suite-checkpoint-r24-job.json` passed at `9128390`
-before the three-draw block and is superseded by it; `runs/suite-checkpoint-r23-job.json` passed at
-`183a579` before the truth-refit pass and is superseded; `runs/suite-checkpoint-r22-job.json` passed at
-`24583c7` before the harness repair and is kept as the record of the state that preceded it.
-Earlier receipts are history: `runs/suite-checkpoint-r21-job.json` passed at `6e8113f` before the
-fit-ladder pass and is superseded; `runs/suite-checkpoint-r20-job.json` passed at `23c5cc4` before the
-distillation pass and is superseded; `runs/suite-checkpoint-r19-job.json` passed at `1025e41` before the
-refusal-rule pass and is superseded; `runs/suite-checkpoint-r18-job.json` was stopped at `304.968` s by the
-runner's own memory-pressure guard (exit `125`, `os_commit_pressure`, host commit `26.8` of `38.7`
-GiB) with no test failing, and is retained as the record of that condition; `runs/suite-checkpoint-r17-job.json` failed on a race in the pressure
-guard's own probe - it waited for the grandchild's pid file to exist rather than to hold a pid, V-363,
-now fixed - and is retained as the record of that repair; `runs/suite-checkpoint-r16-job.json` failed
-on the EXP-137 card's kill line, which did not carry its digits on that line (the instrument's
-`0.520`/`0.520`/`0.020` were unchanged), and is retained too; `runs/suite-checkpoint-r15-job.json` passed
-at `ffb085e` before the refusal-signal pass and is superseded; `runs/suite-checkpoint-r14-job.json` failed on the EXP-136
-card's own kill line, which said "numeric" without a digit (the bars themselves were unchanged), and
-is retained as the record of that repair; `runs/suite-checkpoint-r13-job.json` passed at `73257be` before the
-fourwide-mechanism pass and is superseded; `runs/suite-checkpoint-r12-job.json` passed at `6580757`
-before the head-at-frame pass and is superseded; `-r10` failed on the forward-signature contract and the
-source-catalogue digest and `-r11` failed on the leakage guard's vocabulary (a new docstring used a
-guarded word inside the slice that test scans), both retained as the record of their repairs.
-Earlier receipts are history: `runs/suite-checkpoint-r11-job.json` failed on the leakage guard's
-vocabulary alone (a new docstring used a guarded word inside the slice that test scans) and is
-retained as the record of the repair; `runs/suite-checkpoint-r10-job.json` failed on two gates this pass
-then repaired (the forward-signature contract, kept at pixels-and-validity by giving the granted
-frame its own entry point, and the source catalogue a new script moves) and is retained as the
-record of the repair; `runs/suite-checkpoint-r9-job.json` passed at `6df1b2a` before this pass
-and is superseded; `-r5` was refused at admission by the host guard (`memory_pressure`, exit
-`125`); `-r6` and `-r7` were stopped by a runner restart and are retained as interrupted; `-r8`
-failed on two documentation gates (the stale `r4` citation and the stale shipped head) and is
-retained as the record of the repair.
+immediately after it, the first suite at a head that carries EXP-161's report, EXP-162's card and the V-382/V-383 repairs.
+
+History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward
+slashes), `-r51` and `-r52` were cut short by runner restarts, and `-r53`'s first pass failed on the three guards this
+pass then repaired; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with
+`git_dirty: false` and is superseded. Earlier passes, all `runs/suite-checkpoint-<n>-job.json`, each retained as the
+record of its repair: `runs/suite-checkpoint-r38-job.json` passed `3,675` at `a2a9974`; `runs/suite-checkpoint-r37-job.json`
+passed at `bb73c6b`; `runs/suite-checkpoint-r35-job.json` passed at `62b0921`; `runs/suite-checkpoint-r34-job.json` passed
+at `a0487a6`; `runs/suite-checkpoint-r23-job.json` passed at `183a579`; `-r48` passed `3,770` at `94542be`, `-r47`,
+`-r46`, `-r45`, `-r44` passed before it, `-r43` failed on one guard alone (a literal cell-map slice in
+`scripts/exp155_abstention.py`), `-r42`, `-r40` passed, `-r41` was refused at admission by the V-030 path rule so no
+receipt of that number ran a test, `-r39` failed only on the two receipt guards (because `scripts/exp153_composition.py`
+moved after `r38`'s head), `-r36` failed on eight guard tests (an edit dropped the `r34` entry they pin), `-r33`, `-r32`,
+`-r31`, `-r30`, `-r29`, `-r28`, `-r27`, `-r26` (the same two guards, still citing `r25`), `-r24`, `-r22`, `-r21`, `-r20`,
+`-r19`, `-r18` (stopped by the memory-pressure guard, V-363), `-r17` (a race in that guard's own probe), `-r16`
+(EXP-137's kill line), `-r15`, `-r14` (EXP-136's kill line), `-r13`, `-r12`, `-r11` (the leakage guard's vocabulary),
+`-r10` (the forward-signature contract and the source catalogue), `-r9`, `-r8` (a stale `r4` citation and a stale
+shipped head); `-r5` was refused by the host guard (`memory_pressure`, exit `125`) and `-r6`/`-r7` were stopped by a
+runner restart.

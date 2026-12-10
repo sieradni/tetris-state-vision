@@ -156,13 +156,15 @@ def main(argv=None):
             abs(gate[repro_name]["client_median"][client]-value) <= 1e-6
             for client, value in BAR["record_client_median"].items())),
         "exp161_w8_reproduced": bool(
-            abs(claim["w8"]["pooled_f1"]-EXP161["pooled"]) <= 1e-9
+            "w8" in claim
+            and abs(claim["w8"]["pooled_f1"]-EXP161["pooled"]) <= 1e-9
             and abs(claim[repro_name]["pooled_f1"]-EXP161["base_pooled"]) <= 1e-9
             and abs(claim["w8"]["board_median"]-EXP161["board_median"]) <= 1e-6
             and all(abs(claim["w8"]["client_median"][client]-value) <= 1e-6
                     for client, value in EXP161["client_median"].items())),
         "exp160_prefix_reproduced": bool(
-            abs(pooled["w8"]["prefix"]-EXP161_W8) <= 1e-9
+            "w8" in pooled
+            and abs(pooled["w8"]["prefix"]-EXP161_W8) <= 1e-9
             and abs(pooled[repro_name]["prefix"]-EXP160["refit"]) <= 1e-9
             and abs(pooled[control["name"]]["prefix"]-EXP160["control"]) <= 1e-9),
     }
