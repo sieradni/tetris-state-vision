@@ -8174,7 +8174,7 @@ before the pooler runs, and the symptom appears only as a traceback after the ex
 **Standing instrument:** the `PrefixPoolingTests` fixture above, plus `test_the_claim_is_read_on_480_boards_per_client`
 which asserts `row["prefix"] == (row["index"] < 240)` on all `1,440` rows of the committed report.
 
-**Green run:** `runs/suite-checkpoint-r53-job.json` - pre-registered on the commit that carries this entry and
+**Green run:** `runs/suite-checkpoint-r55-job.json` - pre-registered on the commit that carries this entry and
 launched immediately after it, the first suite at a head that includes this repair and its pin.
 
 ## V-383 - EXP-161's own test module was red at the head that carried it, on two assertions its card cannot satisfy
@@ -8200,11 +8200,11 @@ names this entry so a later edit cannot tighten it back.
 **Detection class:** an assertion calibrated for the intended artefact rather than the frozen one - text or precision
 that the pre-registered source cannot contain - so the test is red at its own head with no defect in the result.
 
-**Standing instrument:** `runs/suite-checkpoint-r53-job.json` is the first suite at a head that carries both the report
+**Standing instrument:** `runs/suite-checkpoint-r55-job.json` is the first suite at a head that carries both the report
 and this repair; the module must pass there, and the pin `test_the_report_is_the_card_it_registered` binds every
 numeral the repair touched to the committed report.
 
-**Green run:** `runs/suite-checkpoint-r53-job.json` - pre-registered on the commit that carries this entry and
+**Green run:** `runs/suite-checkpoint-r55-job.json` - pre-registered on the commit that carries this entry and
 launched immediately after it.
 
 ## V-384 - EXP-161's card was registered without the two field labels the workflow contract reads
@@ -8229,5 +8229,5 @@ gate is red at the head that carries it with no defect in the measurement.
 **Standing instrument:** `test_every_experiment_card_is_complete` over every card, run in the first suite at the head
 that carries this repair.
 
-**Green run:** `runs/suite-checkpoint-r53-job.json` - pre-registered on the commit that carries this entry and
+**Green run:** `runs/suite-checkpoint-r55-job.json` - pre-registered on the commit that carries this entry and
 launched immediately after it.

@@ -368,12 +368,12 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r53-job.json` - pre-registered on the commit that carries this citation and launched
+**Gate receipt:** `runs/suite-checkpoint-r55-job.json` - pre-registered on the commit that carries this citation and launched
 immediately after it, the first suite at a head that carries EXP-161's report, EXP-162's card and the V-382/V-383 repairs.
 
 History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward
-slashes), `-r51` and `-r52` were cut short by runner restarts, and `-r53`'s first pass failed on the three guards this
-pass then repaired; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with
+slashes), `-r51` and `-r52` were cut short by runner restarts, `-r53` failed on the three guards this pass then
+repaired, and `-r54` failed only because the page still cited `r53`; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with
 `git_dirty: false` and is superseded. Earlier passes, all `runs/suite-checkpoint-<n>-job.json`, each retained as the
 record of its repair: `runs/suite-checkpoint-r38-job.json` passed `3,675` at `a2a9974`; `runs/suite-checkpoint-r37-job.json`
 passed at `bb73c6b`; `runs/suite-checkpoint-r35-job.json` passed at `62b0921`; `runs/suite-checkpoint-r34-job.json` passed
