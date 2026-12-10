@@ -335,11 +335,11 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r52-job.json` - pre-registered on the commit that carries this citation and launched
+**Gate receipt:** `runs/suite-checkpoint-r53-job.json` - pre-registered on the commit that carries this citation and launched
 immediately after it, the first suite at a head that carries EXP-161's report and V-382's repair (which moved
-`scripts/exp161_client_unit.py`); `runs/suite-checkpoint-r50-job.json` and `runs/suite-checkpoint-r51-job.json` are the two refused attempts that
-preceded it - a relative child executable with forward slashes (V-030) and a stopped, dirty launch - and are retained
-as the record; `runs/suite-checkpoint-r49-job.json` - `passed`, exit `0`, `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false` and a `995,872,768` B peak (pre-registered on the commit that carries the citation and launched immediately after it, and superseded by the EXP-161 pass, which moved `scripts/`);
+`scripts/exp161_client_unit.py`); `runs/suite-checkpoint-r50-job.json`, `-r51` and `-r52` are the three attempts that did not pass - a relative child
+executable with forward slashes (V-030) and two launches the runner restart cut short - and they are
+retained as the record; `runs/suite-checkpoint-r49-job.json` - `passed`, exit `0`, `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false` and a `995,872,768` B peak (pre-registered on the commit that carries the citation and launched immediately after it, and superseded by the EXP-161 pass, which moved `scripts/`);
 `runs/suite-checkpoint-r48-job.json` passed `3,770` tests in `369.216` s at `94542be` before the re-pricing pass and is superseded; `runs/suite-checkpoint-r44-job.json` passed `3,732` tests in `497.401` s at `2882bfe` before the fit-scale pass and is superseded;
 `runs/suite-checkpoint-r43-job.json` failed on one guard alone, a literal cell-map slice in the new instrument (`scripts/exp155_abstention.py`), and is retained as the record of that repair; `runs/suite-checkpoint-r42-job.json` passed `3,693` tests in `366.024` s at `baca30b` before the abstention pass and is superseded. `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
 (a relative child executable with forward slashes), so no receipt of that number ran a test.
