@@ -317,11 +317,10 @@ tool's own document reads `0.455638` (packaged) and `0.483523` (`m20`) with refu
 `120` boards exact, and `0` of `480` queue slots, `0` holds settled and `0` `all_three` (EXP-154). Nothing moves
 them: the wall stands at `1.0681x` its admission point (EXP-125), the repairs that would admit are oracle repairs
 fitted on the client they decide (addendum eighty-one), and every transfer mechanism is spent (addendum eighty).
-EXP-155 closed the document's refusal lever (`docs/exp155-abstention.json`); EXP-156 closed the fit population's **size** (`0.532202`/`0.532285`/`0.529895`, a wall at two read-outs, `docs/exp156-fit-scale.json`);
-EXP-157 closed its **kind** (`0.547452`/`0.558326`/`0.564779`, refused, `statistical-artifact` at `MDE 0.059250`, `docs/exp157-corpus-kind.json`); EXP-158 closed their **union** (refused on three of four components, pooled
-`+0.037955` inside `MDE 0.039942`, `docs/exp158-union-fit.json`); and EXP-159 closed the union's **weight**: `w in {4, 16, 64}` walked the trade exactly (`fourtris` `0.653125`->`0.700769`,
-`fourwide` `0.543293`->`0.358082`) and no rung met the bars - best pooled `0.578066` against `0.583645`, `blueprint` short by `0.000760` - so no weight is claimed and only `w = 64`'s `-0.027046` clears `MDE 0.026196` (`docs/exp159-weighted-union.json`).
-The next card **re-prices the bar** on a `720`-board population at `w = 16`, naming EXP-159's `0.050` as the bar it replaces.
+EXP-155 closed the refusal lever (`docs/exp155-abstention.json`); EXP-156 closed the fit population's **size** (`0.532202`/`0.532285`/`0.529895`, a wall, `docs/exp156-fit-scale.json`); EXP-157 closed its **kind** (refused, `statistical-artifact` at `MDE 0.059250`, `docs/exp157-corpus-kind.json`);
+EXP-158 closed their **union** (refused, pooled `+0.037955` inside `MDE 0.039942`, `docs/exp158-union-fit.json`); EXP-159 closed the union's **weight** (no rung met the bars, `docs/exp159-weighted-union.json`);
+and EXP-160 closed the **re-priced bar**: on `720` boards (`0.023062`) the pooled `+0.030` clears at every rung (`0.581149`/`0.579549`/`0.576536` vs `0.536372`) but no rung meets all four - `blueprint` by `0.008985` at `w=8`, `fourwide` at `w=32` - and the board means (`-0.002977` at `w=8`, mde `0.020734`) say the gain is in the largest boards (`docs/exp160-repriced-union.json`).
+The next card **decides the client unit**: `1,440` boards at `w = 8`, each client resolving `~0.038`, bars priced above it.
 
 Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148, EXP-149), in `docs/DIRECTION.md` section 4.
 
@@ -344,8 +343,8 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r48-job.json` - `passed`, exit `0`, `3,770` tests in `369.216` s at `94542be` with `git_dirty: false` and a `992,153,600` B peak (pre-registered on the commit that carries the citation and launched immediately after it);
-`runs/suite-checkpoint-r47-job.json` passed `3,759` tests in `362.464` s at `15088b3` before the weighting pass and is superseded; `runs/suite-checkpoint-r44-job.json` passed `3,732` tests in `497.401` s at `2882bfe` before the fit-scale pass and is superseded;
+**Gate receipt:** `runs/suite-checkpoint-r49-job.json` - `passed`, exit `0`, at the head that carries this citation with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately after it);
+`runs/suite-checkpoint-r48-job.json` passed `3,770` tests in `369.216` s at `94542be` before the re-pricing pass and is superseded; `runs/suite-checkpoint-r44-job.json` passed `3,732` tests in `497.401` s at `2882bfe` before the fit-scale pass and is superseded;
 `runs/suite-checkpoint-r43-job.json` failed on one guard alone, a literal cell-map slice in the new instrument (`scripts/exp155_abstention.py`), and is retained as the record of that repair; `runs/suite-checkpoint-r42-job.json` passed `3,693` tests in `366.024` s at `baca30b` before the abstention pass and is superseded. `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
 (a relative child executable with forward slashes), so no receipt of that number ran a test.
 `runs/suite-checkpoint-r40-job.json` passed `3,684` tests in `719.831` s at `2fc4aa6` before the release-read pass and is superseded;

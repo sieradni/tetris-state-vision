@@ -13865,3 +13865,48 @@ what nothing on the ladder reaches.
   `runs/exp160-repriced-union-r1-job.json`. The wall is priced from EXP-159's passing receipt (`2,066.6` s for
   `7,932` passes and four fits) plus `360` decision boards at the measured rate.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.
+
+Result (2026-12-09, `runs/exp160-repriced-union-r2-job.json`, `passed`, exit `0`, `2,210.8` s, peak
+`3,632,128,000` B = `3,464` MiB under the declared `4,608` MiB, head `841d815`, `git_dirty: false`, report
+`docs/exp160-repriced-union.json`). **All six gates held**: the deployed read `0.455638`, the record refit
+`0.5400303927057506` with its board and client medians, and the control at `w = 1` reproducing EXP-159's
+`0.5676362609432364` on the line's `120` boards.
+
+- **The re-pricing works: the pooled component clears its bar at every rung.** On `720` boards the same-kind refit
+  reads pooled `0.536372` (`fourtris 0.720902`, `fourwide 0.370814`, `blueprint 0.695652`), so the bar is
+  `0.566372`.
+
+  | rung | pooled | `fourtris` | `fourwide` | `blueprint` | met |
+  |---|---|---|---|---|---|
+  | control `w=1` | `0.578194` | `0.666667` | `0.526316` | `0.666667` | no |
+  | `w=8` | `0.581149` (`+0.044777`) | `0.711161` (holds) | `0.413978` (`+0.043164`, clears) | `0.666667` (misses by `0.008985`) | no |
+  | `w=16` | `0.579549` (`+0.043177`) | `0.716515` (holds) | `0.370651` (misses by `0.000163`) | `0.670996` (misses by `0.004656`) | no |
+  | `w=32` | `0.576536` (`+0.040164`) | `0.722813` (holds) | `0.348225` (misses by `0.022589`) | `0.688988` (holds) | no |
+
+  Every rung clears the pooled `+0.030`, so the earlier refusal is now understood: it was the bar, not the pooled
+  read. But **no rung meets all four components**: `w=8` fails `blueprint` by `0.008985`, `w=16` fails both the
+  `blueprint` hold and the `fourwide` direction by `0.000163`, and `w=32` fails `fourwide` by `0.022589`. The
+  selection rule therefore returns **no weight** and `repriced_union_decides` is refused.
+- **`repriced_union_is_orderly` is refused.** `0.581149` -> `0.579549` -> `0.576536`: pooled F1 falls as the
+  declared weight grows, so the curve is monotone *downward* and the rule's non-fall test fails.
+- **The pooled clearing is not a broad board-level gain, and that is the card's most important number.** The
+  paired per-board means are `+0.011702` (`w=1`), `-0.002977` (`w=8`), `-0.014783` (`w=16`) and `-0.023833`
+  (`w=32`) against the same-kind refit; the arm resolves `0.020734` on `720` boards, so only `w=32` is separable
+  and its sign is **negative**. The `+0.044777` pooled figure is a cell-pooled gain carried by the boards with the
+  most occupied cells, not a gain the average board sees. The determination at the rung the rule selects when none
+  meets it (`w=32`) is therefore **`repriced-effect` with a negative sign**: the heaviest weight is worse than the
+  same-kind refit at the board unit. All four heads stopped at `10` Newton steps, so it is not a fit-budget
+  artifact.
+- **Per client, at `w = 8` two of three moves are separable and both are losses.** `fourtris -0.023547` against
+  `0.018446` and `blueprint -0.019379` against `0.018309` are separable; `fourwide +0.033994` against `0.056953` is
+  not, so even the gain that the pooled figure is made of is not decidable at this population. At `w = 16` only
+  `fourtris -0.018369` (mde `0.016550`) separates; at `w = 32` only `fourtris -0.015620` (mde `0.014135`) does.
+- **What it closes and what it opens.** Three things are now measured rather than argued: the pooled component of
+  the union is real and clears a decidable bar; the compound cannot be met by any declared weight because one
+  client component is always short; and the client components are the undecidable ones, because `fourwide`'s own
+  resolution at `240` boards is `0.054`-`0.060`. The next card is therefore a **client-resolution card**: the same
+  union at `w = 8`, decided on `1,440` boards (`480` per client), where the per-client resolution falls to about
+  `0.038`, with each client's bar priced above that - so the client components are decided instead of being read
+  through a direction check. It names this card's compound as the one it replaces and claims nothing here.
+- **Nothing ships.** Deployed read `0.455638`, banked refit `0.540030`; no head, threshold, frame or claim moves,
+  the corpus's development and audit splits stay unread, and the `166` captures stay **no** for occupancy.

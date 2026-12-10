@@ -123,6 +123,19 @@ reproduces. A map that already carries the orientation gains less than the progr
 constraint, so the two label-free terms are one information, the arm ships nothing, and the standing deployable read
 remains the truth refit's `0.540030`.
 
+**2026-12-09 (the re-priced bar is cleared at the pool and missed at a client):** the re-priced union is measured and
+half-decided. EXP-160 doubled the deciding population to `720` boards - which resolves `0.023062` - and re-priced
+the pooled bar from `+0.050` to `+0.030`, naming the bar it replaces. All six gates held, including EXP-159's
+control at `w = 1`. The pooled component now clears at every declared rung: `0.581149` (`+0.044777`, `w=8`),
+`0.579549` (`+0.043177`), `0.576536` (`+0.040164`) against the re-fit's `0.536372`, so the pooled union gain is real
+at a decidable bar. The compound is still refused, by exactly one client at each rung: `blueprint` by `0.008985` at
+`w=8`, `blueprint` and `fourwide` at `w=16`, `fourwide` by `0.022589` at `w=32`; the curve is also monotone
+downward. The board unit explains it: paired means are `+0.011702`/`-0.002977`/`-0.014783`/`-0.023833` against a
+`0.020734` resolution, so the pooled gain is carried by the largest boards rather than the average one, and the only
+separable board-level move is negative. At `w=8` the separable client moves are both losses. The undecided part is
+the client unit (`fourwide` resolves `0.054`-`0.060` at `240` boards), so the next card widens to `1,440` boards at
+`w = 8`. Nothing ships (DIRECTION addendum eighty-seven).
+
 **2026-12-09 (the weight walks the trade curve, and the bar is now the binding term):** the mixture's balance is
 measured and refused. EXP-159 moved nothing but the declared weight on the same-kind cells (`w in {4, 16, 64}`,
 `w = 1` a bit-identical control that reproduced EXP-158's rung to the last digit), on a `360`-board population that

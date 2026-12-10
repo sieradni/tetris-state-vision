@@ -124,6 +124,15 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   meets all four components, and no pooled rung's paired mean clears the arm's `0.026196` except `w = 64`'s
   `-0.027046` (DIRECTION addendum eighty-six). The bar, not the lever, is binding: the next card **re-prices it**
   on a `720`-board population at `w = 16`, where the same spread resolves `~0.019`, and names EXP-159's `0.050`.
+  **1b's re-priced bar is measured too (2026-12-09):** EXP-160 doubled the deciding population to `720` boards
+  (`0.023062` at EXP-159's spread) and re-priced the pooled bar to `+0.030`, naming the `0.050` it replaces. All
+  six gates held, and the pooled component clears at every rung: `0.581149` (`+0.044777`, `w=8`), `0.579549`
+  (`w=16`), `0.576536` (`w=32`) against the same-kind refit's `0.536372`. The compound is still refused, by one
+  client at each rung (`blueprint` by `0.008985` at `w=8`; `blueprint` and `fourwide` at `w=16`; `fourwide` by
+  `0.022589` at `w=32`), and the curve is monotone downward. The board unit shows why: paired means are
+  `+0.011702`/`-0.002977`/`-0.014783`/`-0.023833` against a `0.020734` resolution, so the pooled gain is carried by
+  the largest boards, not the average one (DIRECTION addendum eighty-seven). The undecidable part is now the client
+  unit: the next card widens to `1,440` boards at `w = 8` and prices each client bar above its `~0.038`.
 - **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
   self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
   `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the
@@ -360,6 +369,15 @@ at `0.0`, and the projection margin sits `0.218038` under that client's own-row 
 a gate and every mechanism that moves transfer is spent, so **no read card on either is admitted** (DIRECTION
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
+
+**Current step, 2026-12-09 (h) - the re-priced bar is cleared at the pool, and the client unit is next.** EXP-160
+doubled the deciding population to `720` boards (`0.023062`), re-priced the pooled bar to `+0.030`, and cleared it at
+every rung: `0.581149`/`0.579549`/`0.576536` at `w = 8/16/32` against the same-kind refit's `0.536372`. No rung meets
+all four components - `blueprint` misses by `0.008985` at `w=8`, `fourwide` and `blueprint` at `w=16`, `fourwide`
+by `0.022589` at `w=32` - so no weight is selected and order is refused (the curve falls). The board-unit means
+(`+0.011702`/`-0.002977`/`-0.014783`/`-0.023833` at `w = 1/8/16/32`, mde `0.020734`) say the pooled gain is carried
+by the largest boards. The next card widens to `1,440` boards (`480` per client) at `w = 8`, where each client
+resolves `~0.038`, and prices the client bars above it: the client unit, not the pooled one, is what is undecided.
 
 **Current step, 2026-12-09 (g) - the weight is closed, and the bar is the binding term.** EXP-159 fitted the union
 at `w in {4, 16, 64}` on the same-kind cells (`w = 1` reproduced EXP-158's rung to the last digit) and read

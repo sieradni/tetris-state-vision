@@ -3414,3 +3414,33 @@ EXP-158's own number.
 5. **Nothing moves.** `0.540030` remains the banked same-kind refit and `0.455638` the deployed read; no head,
    threshold, frame, gate or claim changes, the corpus's development and audit splits stay unread and unspent, the
    `166` captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.
+
+## Addendum eighty-seven - the re-priced bar is cleared at the pool and missed at a client (2026-12-09)
+
+Addendum eighty-six left the bar as the binding term. EXP-160 re-priced it the only way the rules allow - a new card
+that doubles the deciding population to `720` boards, which resolves `0.023062`, and names the `0.050` it replaces
+with a `+0.030` - and moved nothing else. All six gates held, including the control at `w = 1` reproducing EXP-159's
+`0.5676362609432364` to the last digit.
+
+1. **The pooled component is real and now decidable.** Every declared rung clears the re-priced bar: `0.581149`
+   (`+0.044777`, `w=8`), `0.579549` (`+0.043177`, `w=16`), `0.576536` (`+0.040164`, `w=32`) against the same-kind
+   refit's `0.536372`. That closes the question the previous card could not answer: the pooled union gain exists at a
+   bar priced for its population.
+2. **The compound is still refused, by one client at each rung.** `w=8` misses `blueprint`'s hold by `0.008985`,
+   `w=16` misses the `blueprint` hold by `0.004656` *and* the `fourwide` direction by `0.000163`, `w=32` misses
+   `fourwide` by `0.022589`. No weight meets all four, so the selection rule returns no weight. The curve is also
+   monotone **downward** (`0.581149` -> `0.576536`), so order is refused.
+3. **The pooled gain is carried by a few large boards, not by the average board.** Paired per-board means are
+   `+0.011702`, `-0.002977`, `-0.014783` and `-0.023833` at `w = 1/8/16/32` against a `0.020734` resolution, so the
+   only separable board-level move is `w=32`'s and it is negative. At `w = 8` the separable client moves are both
+   losses (`fourtris -0.023547` against `0.018446`, `blueprint -0.019379` against `0.018309`); the `fourwide`
+   `+0.033994` against `0.056953` is not separable. The cell-pooled gain and the board unit disagree, and the
+   record now says so in the same breath.
+4. **The undecidable part is the client unit, and that is the next card.** `fourwide`'s own resolution at `240`
+   boards is `0.054`-`0.060`, which is why its gain could only be a direction check. The next card widens the
+   deciding population to `1,440` boards (`480` per client), where the per-client resolution is about `0.038`, and
+   prices every client bar above it at the weight the trade favours (`w = 8`). It replaces this card's compound and
+   claims nothing here.
+5. **Nothing moves.** `0.540030` remains the banked same-kind refit and `0.455638` the deployed read; no head,
+   threshold, frame, gate or claim changes, the corpus's development and audit splits stay unread and unspent, the
+   `166` captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.
