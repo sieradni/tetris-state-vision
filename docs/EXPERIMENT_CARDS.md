@@ -13582,3 +13582,66 @@ re-derivation. Two earlier attempts are kept: `runs/exp157-corpus-kind-r1-job.js
   the decision population before it claims anything.
 - **Nothing ships.** No head, threshold, frame or document changes; the deployed read stays `0.455638` and the
   banked refit `0.540030`. Queue, hold and `all_three` remain unmeasured here, and no real-domain number is claimed.
+
+## EXP-158 - does the union of the two fit populations hold both of their readings? (step 1b, next lever)
+
+Status: **pre-registered before its gated run**, 2026-12-09. Instrument `scripts/exp158_union_fit.py`; the union's
+members, the rungs, the widened decision population, every bar, the resolution arithmetic and the gate constants are
+written into it and committed with this card, so the run applies them mechanically and nothing can move after a
+result is seen.
+
+- Question: EXP-156 closed the fit population's **size** (`0.532202`/`0.532285`/`0.529895`, flat then down) and
+  EXP-157 closed its **kind** (`0.547452`/`0.558326`/`0.564779`, monotone and above the record but refused, with
+  `fourwide +0.166060` bought by `fourtris -0.049321` and `blueprint -0.028379`). Both are refused, and the two
+  measurements price exactly one form: **one map fitted on both populations at once**. Does a union hold the two
+  same-kind client medians *and* keep the corpus's `fourwide` gain, and does the pooled read clear the record by the
+  programme's margin?
+- Mechanism: none is added. Same frozen checkpoint, same cell view (`x(r, c)` from one forward pass on each case's
+  own pixels), same standardised penalised-Newton fit, same V-365 un-standardising install, same plain `logit > 0`.
+  The union is one head fitted on the concatenation of the two populations' cells and targets, in one design.
+- Information: targets are the same-kind block's generator truth (real-match training clients) and the `v4b`
+  corpus's generator truth (`case.frame.state`). No human label, no real capture, no deterministic-stage target,
+  no ink or appearance override.
+- Generalization: fitted on the three real-match **training** clients plus `v4b`'s **training** split, decided on
+  the three held-out `realmatch` clients. The corpus's development and audit splits are not read.
+- Population: the union is `540` real-match fit boards (EXP-142/143's own block, seeds
+  `600000 + client_index*1000 + index`, `index < 180`) plus `0`/`2,160`/`6,912` `v4b` cases (the first
+  `0`/`720`/`2,304` training groups at all three views, seed `20261119`, `space="v4b"`), so the fitted board counts
+  are `540` / `2,700` / `7,452`. **The decision population is widened to `240` boards**: `80` per held-out client at
+  the same seed rule (`700000 + client_index*1000 + index`, `index < 80`), of which the first `40` per client are the
+  `120` boards every prior card used and the gate is still read on. The widening is the card's answer to the
+  resolution problem below, and it is declared here rather than after a result.
+- Admission, a hard gate before any claim: on the `120`-board subset the deployed read must reproduce
+  `0.4556379977009091` pooled, and the `540`-board same-kind refit must reproduce `0.5400303927057506` pooled with its
+  board median `0.616516` and its client medians `0.708277`/`0.401248`/`0.687293`, all at `1e-6`. A miss is a **void
+  run**, not a finding.
+- Resolvable effect, and why the bar is what it is: EXP-157 measured the same-kind-versus-corpus arm resolving
+  `0.059250` on `120` boards from a paired spread of `0.229771`, which is wider than the effect any union of these
+  two populations can plausibly produce. This card therefore **widens the deciding population to `240` boards**
+  (`0.229771 / sqrt(240) x 2.824752 = 0.041909` at `alpha 0.05` / power `0.8`, the worst-case prior spread), and
+  states every bar above that number. The run also reports its own observed MDE from its own deltas.
+- Kill: one claim with `4` components, all fixed here, each in the currency its question needs, and none from this
+  run. All are read on the `240`-board population against **this run's own reproduced same-kind refit** on the same
+  boards (the gate above proves that object is the record's read), and `base(x)` below means that refit's value.
+  **`union_holds_both` is met** only if all four hold:
+  (1) **pooled effect** - pooled F1 `>= base(pooled) + 0.050`, which is above the `0.041909` worst-case resolution;
+  (2) **`fourtris` holds** - its median `>= base(median) - 0.020`, a non-inferiority hold at this programme's floor,
+  not an effect claim;
+  (3) **`blueprint` holds** - its median `>= base(median) - 0.020`, the same hold;
+  (4) **`fourwide` keeps the corpus gain** - its median `>= base(median) + 0.050`, at least `30%` of EXP-157's
+  measured `+0.166060`.
+  **`union_is_orderly`** is a reported shape, not a kill: pooled F1 must not fall from `540` to `2,700` to `7,452`
+  fitted boards. Any component short is a **plain refusal** with its numbers reported, and no bar is re-cut.
+- **Artifact determination, required by this card:** the report must state, from its own numbers, whether the outcome
+  is (a) a union effect, (b) a fit-budget artifact - any rung whose Newton steps hit the `25` cap, or (c) a
+  statistical artifact - the pooled delta at or below the run's own observed MDE. It must also state, separately,
+  whether each client's move is larger than that client's own board-to-board spread, so a per-client reallocation is
+  never reported as an effect when it is noise.
+- Refused by construction: no per-client fit; no threshold or per-board adjustment; no development/audit split; no
+  ink or appearance override; no seed-hunting (one deterministic fit per rung); no exact-frame claim; nothing ships.
+- Cheapest instrument: one hook on the published head module. `540` real-match reads, `6,912` corpus reads and `240`
+  decision reads, with the corpus read once and reused by the nested union rungs.
+- Cost: `7,692` read passes; declared `4,608` MiB, `3,600` s, `9,000` work items under
+  `runs/exp158-union-fit-r1-job.json`. The wall is priced from EXP-157's own passing receipt (`1,920.9` s for `540`
+  + `6,912` + `120` reads and its fits) plus the `120` extra decision boards.
+- Disk: one report under `4` MiB, no snapshot and no optimizer state.
