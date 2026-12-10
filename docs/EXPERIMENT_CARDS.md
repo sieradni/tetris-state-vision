@@ -13677,3 +13677,72 @@ three heads converged in `10` Newton steps.
   it needs no new mechanism, and its bar must stay above this arm's `0.039942`.
 - **Nothing ships.** Deployed read `0.455638`, banked refit `0.540030`; no head, threshold, frame or claim moves,
   the corpus's development and audit splits stay unread, and the `166` captures stay **no** for occupancy.
+
+## EXP-159 - does a declared weight on the same-kind cells hold its clients and keep the corpus's gain? (step 1b, next lever)
+
+Status: **pre-registered before its gated run**, 2026-12-09. Instrument `scripts/exp159_weighted_union.py`; the
+weights, their selection rule, the widened decision population, every bar, the resolution arithmetic and the gate
+constants are written into it and committed with this card, so the run applies them mechanically and nothing can
+move after a result is seen. PLAN's current step (f) and EXP-158's own result name this card: the union is `92.8%`
+corpus by fitted cells, so the mixture's balance - not its members - is the unmeasured parameter.
+
+- Question: EXP-158 fitted one head on both populations and read `0.573090` against the same-kind refit's `0.535136`
+  on `240` boards: `fourwide` gained `+0.213002` while `fourtris` lost `0.053662` and `blueprint` `0.049198`, both
+  beyond their `0.020` holds. Does a **pre-declared weight** on the same-kind cells let one head keep those two
+  clients at their same-kind level while keeping the corpus's `fourwide` gain, and does the pooled read then clear
+  the record by the programme's margin?
+- Mechanism: none is added. Same frozen checkpoint, same cell view, same standardised penalised-Newton fit, same
+  V-365 un-standardising install, same plain `logit > 0`. The one thing that changes is the weight each cell
+  carries in the fit's objective.
+- **Declared weights, fixed here.** The weight `w` multiplies the likelihood contribution of every visible
+  same-kind cell (the three training clients' `540` boards, added **once per client**, `180` boards each, the r2
+  defect's exact repair), and the L2 penalty is scaled by the design's mean weight so regularisation per effective
+  cell is constant. `w = 1` is therefore **bit-identical** to EXP-158's `union_7452` objective and is carried as a
+  **control rung, not a claim**. The ladder is `w in {4, 16, 64}`, chosen here and before any run:
+  `w=4` makes the same-kind block `24.8%` of the weighted cells, `w=16` `56.9%`, `w=64` `84.1%` (at `w=1` it is
+  `7.6%`). Three weights span "a quarter" to "dominant", at a spacing that is geometric in the declared weight.
+- **Selection rule, fixed here.** The verdict names the **smallest weight whose rung meets all four components**.
+  If no rung meets them, the claim is refused and **no weight is claimed**; a rung that meets them but is not the
+  smallest is reported as met and not selected. The rule is fixed so a heavier weight cannot be found by search.
+- Information: targets are the same-kind block's generator truth and the `v4b` corpus's generator truth
+  (`case.frame.state`). No human label, no real capture, no deterministic-stage target, no ink or appearance
+  override.
+- Generalization: fitted on the three real-match **training** clients plus `v4b`'s **training** split, decided on
+  the three held-out `realmatch` clients. The corpus's development and audit splits are not read.
+- Population: the union is the `540` same-kind boards (seeds `600000 + client_index*1000 + index`, `index < 180`)
+  plus the `6,912` `v4b` training cases (the first `2,304` training groups at all `3` views, seed `20261119`,
+  `space="v4b"`), so every rung fits the same `1,418,400` visible cells and only their weights differ.
+  **The decision population is widened to `360` boards**: `120` per held-out client at the same seed rule
+  (`700000 + client_index*1000 + index`, `index < 120`), of which the first `40` per client are the `120` boards
+  every prior card used and the gate is still read on.
+- **Admission:** a hard gate before any claim. On the `120`-board subset the deployed read must reproduce
+  `0.4556379977009091` pooled, the `540`-board same-kind refit must reproduce `0.5400303927057506` pooled with its
+  board median `0.616516` and its client medians `0.708277`/`0.401248`/`0.687293`, and the **weighted path at
+  `w = 1` must reproduce EXP-158's own union rung** `0.5676362609432364` pooled on the same boards, all at `1e-6`.
+  A miss is a **void run**, not a finding.
+- Resolvable effect, and why the bar is what it is: EXP-158's arm resolved `0.039942` on `240` boards from a paired
+  spread of `0.219968`. This card widens the deciding population to **`360` boards**, which resolves
+  `0.219968 / sqrt(360) x 2.813067 = 0.032613` at the same worst-case spread, and writes every bar above
+  **`0.039942`** so no bar can sit inside the previous arm's resolution either.
+- Kill: one claim with `4` components, none from this run, all read on the `360`-board population against **this
+  run's own reproduced same-kind refit** on the same boards (`base(x)`), at the selected weight.
+  **`weighted_union_holds_both` is met** only if all four hold:
+  (1) **pooled effect** - pooled F1 `>= base(pooled) + 0.050`, which is above both `0.032613` and `0.039942`;
+  (2) **`fourtris` holds** - its median `>= base(median) - 0.020`;
+  (3) **`blueprint` holds** - its median `>= base(median) - 0.020`;
+  (4) **`fourwide` keeps the corpus gain** - its median `>= base(median) + 0.050`.
+  **`weighted_union_is_orderly`** is a reported shape, not a kill: pooled F1 must not fall from `w=4` to `w=16`
+  to `w=64`. Any component short is a **plain refusal** with its numbers reported, and no bar is re-cut.
+- **Artifact determination, required by this card:** the report must state, from its own numbers, whether the
+  selected weight's pooled move is (a) a weighting effect, (b) a fit-budget artifact - any rung whose Newton steps
+  hit the `25` cap - or (c) a statistical artifact - the pooled delta at or below the run's own observed MDE. It
+  must also report, per client, whether that client's mean paired move exceeds its own MDE at `120` boards.
+- Refused by construction: no per-client fit; no threshold; no development/audit split; no ink or appearance
+  override; no seed-hunting (one deterministic fit per weight); no weight outside the declared ladder; nothing
+  ships.
+- Cheapest instrument: one hook on the published head module. `540` real-match reads, `6,912` corpus reads and
+  `480` decision reads (`120` gate plus `360` claim), with the corpus read once and reused by every rung.
+- Cost: `7,932` read passes; declared `4,608` MiB, `3,600` s, `9,000` work items under
+  `runs/exp159-weighted-union-r1-job.json`. The wall is priced from EXP-158's passing receipt (`2,096.5` s for
+  `540` + `6,912` + `360` reads and three fits) plus its fourth fit and `120` extra decision boards.
+- Disk: one report under `4` MiB, no snapshot and no optimizer state.
