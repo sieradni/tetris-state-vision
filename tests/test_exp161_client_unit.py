@@ -9,7 +9,15 @@ import json
 from pathlib import Path
 import unittest
 
+import sys
+
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
+from exp161_client_unit import pooled_entries  # noqa: E402
+
 CARDS = ROOT / "docs" / "EXPERIMENT_CARDS.md"
 REPORT = ROOT / "docs" / "exp161-client-unit.json"
 EXP160 = ROOT / "docs" / "exp160-repriced-union.json"
@@ -172,6 +180,25 @@ class ClientUnitTests(unittest.TestCase):
         for page in (read(DIRECTION), read(PLAN), read(CORE), read(STATE)):
             self.assertIn("EXP-161", page)
         self.assertIn("docs/exp161-client-unit.json", read(STATE))
+
+
+class PrefixPoolingTests(unittest.TestCase):
+    """The prefix gate pools only the declared boards; `r3` crashed here and wrote no number."""
+
+    def test_the_prefix_pooling_uses_the_declared_boards_only(self):
+        entries = [
+            {"truth": np.array([True, True]), "base": np.array([True, False]),
+             "rungs": {"w8": np.array([True, True])}, "prefix": True},
+            {"truth": np.array([False, False]), "base": np.array([True, True]),
+             "rungs": {"w8": np.array([False, False])}, "prefix": True},
+            {"truth": np.array([True, True]), "base": np.array([False, False]),
+             "rungs": {"w8": np.array([True, True])}, "prefix": False},
+        ]
+        ahead = [entry for entry in entries if entry["prefix"]]
+        self.assertEqual(len(ahead), 2)
+        self.assertEqual(pooled_entries(ahead, "w8"), 1.0)
+        self.assertLess(pooled_entries(entries, "base"), pooled_entries(ahead, "base"))
+        self.assertEqual(pooled_entries(entries, "w8"), 1.0)
 
 
 if __name__ == "__main__":

@@ -13991,5 +13991,10 @@ re-priced bar, and the client components are the ones no rung met and none could
   three times slower than EXP-160's receipt (`540` fit reads in about `550` s against `0.336` s per read, and `200`
   corpus groups in about `300` s against `145`), which puts the same `9,012` passes near `5,600` s. The declared
   ceiling is therefore raised from `3,600` s to **`7,200` s** (with `--unpriced` stating the reason) and the `12,000`
-  work items and `4,608` MiB are kept. The card's arithmetic and its bars are untouched.
+  work items and `4,608` MiB are kept. The card's arithmetic and its bars are untouched. A third attempt
+  (`runs/exp161-client-unit-r3-job.json`) then spent `3,584.9` s and failed at the decision pass with `exit 1` on a
+  defect in the instrument, not in the design: the per-board record was stored without the `prefix` flag the pooler
+  reads, so `score_boards` raised `KeyError: 'prefix'` before any number was written. The fix adds the flag, moves the
+  pooling into `pooled_entries` and pins it with a test; no population, weight, bar or gate moves, and the reported
+  result comes from the re-run `runs/exp161-client-unit-r4-job.json`.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.

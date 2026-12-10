@@ -115,7 +115,8 @@ def score_boards(heads, boards, read, capture, prefix):
             base = (cells["logits"].numpy() > 0) & visible
             record = {"client": client.name, "seed": seed, "index": index, "prefix": bool(index < prefix),
                       "f1_base": float(f1(truth, base)), "f1": {}}
-            item = {"truth": truth[visible], "base": base[visible], "rungs": {}}
+            item = {"truth": truth[visible], "base": base[visible], "rungs": {},
+                    "prefix": bool(index < prefix)}
             for name, head in heads.items():
                 predicted = predict(head, features, visible)
                 item["rungs"][name] = predicted[visible]
@@ -124,15 +125,18 @@ def score_boards(heads, boards, read, capture, prefix):
             rows.append(record)
         print(f"  read {client.name} {boards}/{boards}", flush=True)
 
-    def pool(items, name):
-        if name == "base":
-            return pooled_f1([(item["truth"], item["base"]) for item in items])
-        return pooled_f1([(item["truth"], item["rungs"][name]) for item in items])
-
     ahead = [item for item in entries if item["prefix"]]
-    base_pooled = {"all": pool(entries, "base"), "prefix": pool(ahead, "base")}
-    pooled = {name: {"all": pool(entries, name), "prefix": pool(ahead, name)} for name in heads}
+    base_pooled = {"all": pooled_entries(entries, "base"), "prefix": pooled_entries(ahead, "base")}
+    pooled = {name: {"all": pooled_entries(entries, name), "prefix": pooled_entries(ahead, name)}
+              for name in heads}
     return rows, base_pooled, pooled
+
+
+def pooled_entries(entries, name):
+    """Pool one rung's cell pairs over `entries`; `name="base"` pools the shipped read."""
+    if name == "base":
+        return pooled_f1([(item["truth"], item["base"]) for item in entries])
+    return pooled_f1([(item["truth"], item["rungs"][name]) for item in entries])
 
 
 def main(argv=None):
