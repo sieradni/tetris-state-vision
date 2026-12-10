@@ -127,10 +127,11 @@ def main(argv=None):
         corpus, names = read_corpus_block(capture, read, groups, arguments.seed)
         for name in names:
             coverage[name] = coverage.get(name, 0)+1
+        same_boards = REPRO_BOARDS*len(same)
         for rung in rungs:
-            name = f"union_{REPRO_BOARDS*len(same)+rung*len(VIEWS)}"
+            name = f"union_{same_boards+rung*len(VIEWS)}"
             merged = union_block(same, corpus, rung*len(VIEWS))
-            heads[name] = fit_head(merged, REPRO_BOARDS+rung*len(VIEWS))
+            heads[name] = fit_head(merged, same_boards+rung*len(VIEWS))
             heads[name]["corpus_cases"] = rung*len(VIEWS)
             del merged
             ladder.append(name)
