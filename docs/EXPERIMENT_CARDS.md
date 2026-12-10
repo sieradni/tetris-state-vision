@@ -13611,7 +13611,7 @@ result is seen.
   the same seed rule (`700000 + client_index*1000 + index`, `index < 80`), of which the first `40` per client are the
   `120` boards every prior card used and the gate is still read on. The widening is the card's answer to the
   resolution problem below, and it is declared here rather than after a result.
-- Admission, a hard gate before any claim: on the `120`-board subset the deployed read must reproduce
+- **Admission:** a hard gate before any claim. On the `120`-board subset the deployed read must reproduce
   `0.4556379977009091` pooled, and the `540`-board same-kind refit must reproduce `0.5400303927057506` pooled with its
   board median `0.616516` and its client medians `0.708277`/`0.401248`/`0.687293`, all at `1e-6`. A miss is a **void
   run**, not a finding.
