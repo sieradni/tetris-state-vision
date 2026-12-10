@@ -1,6 +1,6 @@
 # Contributor handoff - current state
 
-Status: **2026-12-09**, at the commit that carries this page. This page is the entry point: the state, the gate,
+Status: **2026-12-10**, at the commit that carries this page. This page is the entry point: the state, the gate,
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
@@ -13,8 +13,18 @@ the same run's reproduced same-kind refit `0.537537` (`+0.041209` over the `+0.0
 same boards they are `-0.032723`/`-0.051112`/`+0.116053`, each separable too. So the two goals are opposed at both
 ends of the spent curve, the determination is `client-unit-effect`, and the pooled board mean (`-0.007400` against
 `0.014678`) says the cell-pooled gain is carried by the largest boards. Report `docs/exp161-client-unit.json`; V-382.
-The next card reads the two unread rungs at this population (`w = 16`, `w = 32`) to decide whether any single global
-weight holds all three clients or that axis is a wall.
+**The single global weight's window is closed: the ladder selects nothing (EXP-162).** On the same `1,440` boards,
+with all eight gates green (`0.455638`, `0.540030` with medians `0.616516` and `0.687293`/`0.708277`/`0.401248`,
+`0.5676362609432364`, the `w = 8` rung `0.578746`/`0.614623`/`0.689655`/`0.691134`/`0.400000`, the first-`240`
+prefix `0.581149`/`0.536372`/`0.578194`), `w = 16` clears the pooled bar (`0.576232` against `0.567537`) and both
+same-kind holds (`blueprint` `0.695652`, `fourtris` `0.705214`) but moves `fourwide` `-0.034253` against its `+0.020`
+direction check, and `w = 32` clears them too (`0.573490`, `0.697461`, `0.709677`) against `0.325581`
+(`-0.055081`). From `w = 8` upward the pooled read and `fourwide` fall monotonically while `fourtris` rises, and
+`fourwide`'s paired mean changes sign between `w = 8` (`+0.021999` against `0.039503`) and `w = 16` (`-0.029536`
+against `0.041720`), so the constraints' windows do not overlap, both claims are refused and the determination is
+`weight-window-closed`. Both new rungs also lose per board (`-0.020729`, `-0.029243`) while clearing the pooled bar.
+One axis is closed, not the programme: the next card predicts a per-client weight from the training clients' optima
+and applies it blind to a held-out client. Report `docs/exp162-weight-ladder.json`; V-385, V-386.
 
 **The two label-free terms carry the same information, so the labels-free line closes (EXP-153).** EXP-138's
 contiguous-column constraint applied to EXP-147's selector map - the label-free arm EXP-149 adopted - reads
@@ -368,8 +378,10 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r55-job.json` - pre-registered on the commit that carries this citation and launched
-immediately after it, the first suite at a head that carries EXP-161's report, EXP-162's card and the V-382/V-383 repairs.
+**Gate receipt:** `runs/suite-checkpoint-r55-job.json` - **passed**, exit `0`, `3,801` tests (`4` skipped) in `979.875` s
+at `f4bb40f` with `git_dirty: false` and a peak of `1,045,733,376` B. It is the first suite at a head that carries
+EXP-161's report, EXP-162's card and the V-382/V-383 repairs; EXP-162's run and this recording are docs-and-script
+work on top of it.
 
 History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward
 slashes), `-r51` and `-r52` were cut short by runner restarts, `-r53` failed on the three guards this pass then
@@ -381,10 +393,6 @@ at `a0487a6`; `runs/suite-checkpoint-r23-job.json` passed at `183a579`; `-r48` p
 `-r46`, `-r45`, `-r44` passed before it, `-r43` failed on one guard alone (a literal cell-map slice in
 `scripts/exp155_abstention.py`), `-r42`, `-r40` passed, `-r41` was refused at admission by the V-030 path rule so no
 receipt of that number ran a test, `-r39` failed only on the two receipt guards (because `scripts/exp153_composition.py`
-moved after `r38`'s head), `-r36` failed on eight guard tests (an edit dropped the `r34` entry they pin), `-r33`, `-r32`,
-`-r31`, `-r30`, `-r29`, `-r28`, `-r27`, `-r26` (the same two guards, still citing `r25`), `-r24`, `-r22`, `-r21`, `-r20`,
-`-r19`, `-r18` (stopped by the memory-pressure guard, V-363), `-r17` (a race in that guard's own probe), `-r16`
-(EXP-137's kill line), `-r15`, `-r14` (EXP-136's kill line), `-r13`, `-r12`, `-r11` (the leakage guard's vocabulary),
-`-r10` (the forward-signature contract and the source catalogue), `-r9`, `-r8` (a stale `r4` citation and a stale
-shipped head); `-r5` was refused by the host guard (`memory_pressure`, exit `125`) and `-r6`/`-r7` were stopped by a
-runner restart.
+moved after `r38`'s head), `-r36` failed on eight guard tests (an edit dropped the `r34` entry they pin); `-r33` down to `-r8` are all retained under the same name and each records its own repair in
+[BUG_LOG.md](BUG_LOG.md); `-r5` was refused by the host guard (`memory_pressure`, exit `125`) and `-r6`/`-r7` were
+stopped by a runner restart.

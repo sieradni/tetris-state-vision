@@ -370,6 +370,18 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-10 (j) - the single global weight's window is closed, and the per-client weight is next.**
+EXP-162 read the two unread rungs at the same `1,440` boards with all eight gates green, and selected nothing:
+`w = 16` reads pooled `0.576232`, `blueprint` `0.695652` and `fourtris` `0.705214` (all clear) against `fourwide`
+`0.346410`, which moves `-0.034253` against its `+0.020` direction check; `w = 32` reads `0.573490`, `0.697461` and
+`0.709677` against `0.325581` (`-0.055081`). From `w = 8` upward the pooled read and `fourwide` fall monotonically
+while `fourtris` rises, and `fourwide`'s paired mean changes sign between `w = 8` (`+0.021999`) and `w = 16`
+(`-0.029536`), so the windows do not overlap, the determination is `weight-window-closed`, and the second claim is
+refused too. The pooled board mean is negative at both new rungs (`-0.020729`, `-0.029243`) while the cell-pooled
+F1 clears, so the pooled gain stays a large-board effect. The next card predicts a per-client weight from the
+training clients' optima and applies it blind to a held-out client, with its own seven answers, resolution
+arithmetic and gate (DIRECTION addendum eighty-nine, `docs/exp162-weight-ladder.json`).
+
 **Current step, 2026-12-09 (i) - the client unit is decided, and it is opposed.** EXP-161 read the union at `w = 8`
 on `1,440` boards (`480` per held-out client) where the same-kind clients resolve `0.012946`/`0.013044`. All seven
 gates held. The pooled read is `0.578746` against the reproduced same-kind refit `0.537537` (`+0.041209` over the

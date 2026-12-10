@@ -115,6 +115,18 @@ spent (EXP-145's fit-side restriction, EXP-151's capacity, EXP-146 to EXP-153's 
 saturates at `540` boards of these clients (EXP-140). No read card on either is admitted; the standing deployable
 read stays `0.540030` (DIRECTION addendum eighty).
 
+**2026-12-10 (EXP-162 - the single global weight's window is closed):** no global weight holds the three held-out
+clients at once. On the same `1,440` boards as EXP-161, with all eight gates green, `w = 16` clears the pooled bar
+(`0.576232` against `0.567537`) and both same-kind holds (`blueprint` `0.695652`, `fourtris` `0.705214`) but moves
+`fourwide` `-0.034253` against its `+0.020` direction check, and `w = 32` repeats it (`0.573490`, `0.697461`,
+`0.709677` against `fourwide` `0.325581`, `-0.055081`). Raising the weight from `w = 8` lowers the pooled read and
+`fourwide` monotonically while raising `fourtris` monotonically, and `fourwide`'s paired mean changes sign between
+`w = 8` (`+0.021999`) and `w = 16` (`-0.029536`), so the two constraints' windows do not overlap, nothing is
+selected and the determination is `weight-window-closed`. Both new rungs also lose per board (`-0.020729`,
+`-0.029243` against `0.015028`, `0.014683`) while clearing the pooled bar, so the pooled gain remains a large-board
+effect. One axis is closed, not the programme: the next card predicts a per-client weight from the training
+clients' optima and applies it blind to a held-out client. Nothing ships (DIRECTION addendum eighty-nine).
+
 **2026-12-09 (EXP-161 - the client unit is decided, and it is a trade, not a rule):** the union's pooled gain survives a
 population priced for it, and no weight read holds the three held-out clients together. EXP-161 read `w = 8` on
 `1,440` boards (`480` per client, resolving `0.012946`/`0.013044`/`0.040271`) with all seven gates green: pooled

@@ -3475,3 +3475,36 @@ first-`240` prefix at `1e-9`.
    a measured wall with the trade's own numbers. It re-reads each spent object as its gate.
 6. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no head,
    threshold, frame or claim changes; nothing ships.
+
+## Addendum eighty-nine - the single global weight's window is closed, and the next object is the per-client weight (2026-12-10)
+
+Addendum eighty-eight left the ladder to be read at the two rungs the `1,440`-board population had not seen. EXP-162
+read `w = 16` and `w = 32` there with the bars carried unchanged, `w = 1` and `w = 8` re-read as gates, and the
+smallest-clearing-rung rule fixed before the run. All eight gates held.
+
+1. **Nothing is selected.** `fourwide`'s direction check fails at both rungs - `0.346410` against `0.380663`'s
+   `+0.020` bar (`-0.034253`) at `w = 16` and `0.325581` (`-0.055081`) at `w = 32` - while the pooled read
+   (`0.576232`, `0.573490`), `blueprint` (`0.695652`, `0.697461`) and `fourtris` (`0.705214`, `0.709677`) all clear.
+   The ladder's claim `a_global_weight_holds_all_three` is **refused** and the determination is
+   `weight-window-closed`.
+2. **The windows do not overlap, and the arithmetic says why.** From `w = 8` to `w = 32` the pooled read and
+   `fourwide`'s median fall monotonically (`0.578746`/`0.576232`/`0.573490` and `0.400000`/`0.346410`/`0.325581`)
+   while `fourtris` rises monotonically (`0.691134`/`0.705214`/`0.709677`). `fourwide`'s paired mean changes sign
+   between `w = 8` (`+0.021999` against `0.039503`) and `w = 16` (`-0.029536` against `0.041720`), so the second
+   claim, `the_trade_is_opposed_at_every_rung`, is refused as well: the opposition is a property of the first rung,
+   not of the window.
+3. **The window is closed as measured, and the axis is not re-priced.** At `w = 8` the same-kind holds bind and
+   `fourwide`'s direction is short by `0.000663`; above `w = 8` the same-kind holds clear and `fourwide` is
+   separably negative. No global weight sits in both windows, and the two higher rungs also lose per board while
+   their cell-pooled F1 still clears (`-0.020729` and `-0.029243` against `0.015028` and `0.014683`), so the pooled
+   gain remains a large-board effect.
+4. **This is one closed axis, not a programme wall.** DIRECTION section 5 needs two independent mechanisms with a
+   measured cause before a wall is declared. The one mechanism measured here is that a single scalar cannot hold a
+   client whose optimum is below the lightest rung and clients whose holds need a heavier one. The candidate second
+   mechanism is the per-client unit itself, and it is not yet measured as a *rule*: choosing a weight per client
+   from the held-out boards would be a per-client fit, which every card on this line refuses.
+5. **Next object.** A per-client weight **predicted from the training clients' optima and applied blind to a
+   held-out client**, priced at the same cheap instrument because it reuses this ladder's fits and population
+   arithmetic. It needs its own card with the seven answers, its own resolution arithmetic and its own gate; it is
+   not an arm of EXP-162 and it does not re-open the global-weight window.
+6. **Nothing moves.** `0.540030` stays the banked same-kind refit, `0.455638` the deployed read, and nothing ships.

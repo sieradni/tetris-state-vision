@@ -8231,3 +8231,55 @@ that carries this repair.
 
 **Green run:** `runs/suite-checkpoint-r55-job.json` - pre-registered on the commit that carries this entry and
 launched immediately after it.
+
+## V-385 - EXP-162's gate block read the ladder's rung before the ladder existed
+
+**What happened:** `scripts/exp162_weight_ladder.py` built its `gates` dictionary with `claim["w8"]` and
+`pooled["w8"]` unconditionally. A `--gate-only` smoke run, which is the cheapest way to check the instrument before
+spending `6,385` s, would have raised `KeyError: 'w8'` before printing any gate. No receipt exists for that path
+because the defect was found by reading the block, not by running it.
+
+**Why it mattered:** the saved check is the one that catches a broken instrument cheaply. A crash there would have
+been read as a host fault and cost a re-launch.
+
+**Root cause:** the gate table assumed the full run had already produced the ladder; the two ladder-dependent gates
+were written as if they were population checks.
+
+**Fix:** both gate expressions are guarded by the rung's presence, so the gate-only path reports the population gates
+and the ladder gates read `False` rather than raising. No population, bar, rung or claim changes; committed with the
+card in the same pass.
+
+**Detection class:** an instrument whose self-check path cannot run, so its own cheapest lookup is unusable.
+
+**Standing instrument:** `tests/test_exp162_weight_ladder.py`, which imports the instrument's `BAR` and `RUNGS` and
+pins the report's numbers to the card.
+
+**Green run:** `runs/suite-checkpoint-r55-job.json`.
+
+## V-386 - a card's cost arithmetic counted one more fit and forgot the per-rung decision passes
+
+**What happened:** EXP-162's `Cost:` line priced the run as EXP-161's passing receipt (`3,931.236` s for `9,012`
+passes and four fits) "plus one fit at that receipt's measured rate", about `4,100` s. The run took `6,385.291` s.
+Each declared rung re-reads the whole `1,440`-board population (`480` per client) after its own fit, so the ladder
+adds two full decision passes of about `1,250` s each, not one fit of about `180` s.
+
+**Why it mattered:** the declared ceiling was `7,200` s and the run finished inside it, so nothing was lost - but a
+card that under-states its wall by a factor of `1.5` is one slow host away from being killed by its own receipt, and
+that kill would have been read as an instrument failure.
+
+**Root cause:** the estimate was extrapolated from a single-rung receipt and scaled by fit count, while the cost that
+scales with rungs is the decision pass, not the fit.
+
+**Fix:** the card's result records the measured cost beside the estimate and names the miss; the declaration itself is
+not edited after the run. The correction for future cards is in the same paragraph: price a ladder as
+`fits + rungs x population pass`.
+
+**Detection class:** a declared wall priced from an object count instead of from the pass that dominates the cost.
+The class already carries `scripts/run_bounded.py`'s launch-budget guard, and that guard held here: the run was
+admitted at `4,608` MiB and `7,200` s and closed at `3,569,401,856` B and `6,385.291` s.
+
+**Standing instrument:** `scripts/run_bounded.py`'s receipt (`wall_seconds`, `peak_job_commit_bytes`) against the
+card's `Cost:` line, read in `tests/test_exp162_weight_ladder.py`.
+
+**Green run:** `runs/suite-checkpoint-r55-job.json`.
+

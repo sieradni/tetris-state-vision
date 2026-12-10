@@ -14085,3 +14085,43 @@ by two margins that sit at opposite ends of the spent curve.
   `runs/exp162-weight-ladder-r1-job.json`. The wall is EXP-161's passing receipt (`3,931.236` s for the same reads
   and four fits) plus one fit at that receipt's measured rate.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.
+
+- **Result (2026-12-10; report `docs/exp162-weight-ladder.json`; job `runs/exp162-weight-ladder-r1-job.json`):
+  both claims refused, nothing selected, determination `weight-window-closed`.** All eight gates held - the deployed
+  read `0.455638` on the `120`-board subset, the `540`-board same-kind refit `0.540030` with board median `0.616516`
+  and client medians `0.687293`/`0.708277`/`0.401248`, the `w = 1` control `0.5676362609432364`, the `w = 8` rung
+  `0.578746` against its own base `0.537537` with board median `0.614623` and client medians
+  `0.689655`/`0.691134`/`0.400000`, the first-`240` prefix `0.581149`/`0.536372`/`0.578194` at `1e-9`, and the
+  weighted path reproducing EXP-159's control - so the run is not void and every figure is read on the card's
+  `1,440` boards.
+- **Component by component.** `w = 16`: pooled `0.576232` against a `0.567537` floor (clears), `blueprint`
+  `0.695652` against `0.687140` (holds), `fourtris` `0.705214` against `0.697099` (holds), `fourwide` `0.346410`
+  moving `-0.034253` against its `+0.020` direction check (fails). `w = 32`: pooled `0.573490` (clears),
+  `blueprint` `0.697461` (holds), `fourtris` `0.709677` (holds), `fourwide` `0.325581` moving `-0.055081` (fails).
+  So the one component that never clears is `fourwide`'s direction, and it fails by five to eight times the margin
+  `w = 8` missed it by.
+- **Where the window closes.** The pooled read falls monotonically (`0.578746`/`0.576232`/`0.573490`) and so does
+  `fourwide`'s median (`0.400000`/`0.346410`/`0.325581`), while `fourtris` rises monotonically
+  (`0.691134`/`0.705214`/`0.709677`). At `w = 8` the same-kind clients are the binding term (`fourtris` short by
+  `0.005965`) and `fourwide`'s direction is positive (`+0.019337`) but short by `0.000663`; above it the same-kind
+  holds clear and `fourwide` is separably negative. The two constraints' admissible windows do not overlap, so no
+  single global weight holds all three clients at these bars.
+- **Per-client paired means, each against its own MDE.** `w = 8`: `blueprint -0.017205` (`0.013346`), `fourtris
+  -0.026993` (`0.013649`), `fourwide +0.021999` (`0.039503`). `w = 16`: `-0.011802` (`0.012001`), `-0.020849`
+  (`0.012398`), `-0.029536` (`0.041720`). `w = 32`: `-0.009545` (`0.010763`), `-0.018330` (`0.010851`), `-0.059855`
+  (`0.041122`). `fourwide`'s paired mean changes sign between `w = 8` and `w = 16`, so
+  `the_trade_is_opposed_at_every_rung` is **refused**: the opposition exists at the first rung only.
+- **The pooled board unit agrees with the direction of the fall.** The pooled board mean is `-0.007400` (`0.014678`)
+  at `w = 8`, `-0.020729` (`0.015028`) at `w = 16` and `-0.029243` (`0.014683`) at `w = 32`: the two higher rungs
+  separate as *losses* per board while their cell-pooled F1 still clears, which is the V-036 lesson on this axis -
+  the pooled gain is carried by the largest boards.
+- **Cost.** The run spent `6,385.291` s at a peak of `3,569,401,856` B inside the declared `7,200` s and `4,608`
+  MiB; the card's wall arithmetic counted EXP-161's receipt plus one fit and therefore under-stated the three
+  rungs' decision passes by about `2,500` s, which the declared ceiling still covered (V-386). Nothing ships and
+  the standing deployable read stays `0.540030`.
+- **What this closes and what it does not.** The single-global-weight axis is closed at this design as measured:
+  the ladder's windows do not overlap and the ladder is never re-priced. That is a closure of one axis, not a
+  programme wall under DIRECTION section 5, which needs a second independent mechanism: the record's own per-client
+  spread says `fourwide`'s boards prefer a different weight, so the next object is a per-client weight **predicted
+  from the training clients' optima and applied blind to a held-out client** - a new card with its own seven
+  answers, its own resolution arithmetic and its own gate, not an arm of this one.
