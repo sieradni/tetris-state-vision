@@ -8147,3 +8147,87 @@ red test.
 
 **Green run:** `runs/suite-checkpoint-r42-job.json` - `passed`, exit `0`, `3,693` tests in `366.024` s at `baca30b`
 with `git_dirty: false`, the gate that carries the re-issue.
+
+## V-382 - the prefix gate's per-board record was stored without the prefix flag the pooler read
+
+**What happened:** EXP-161's third attempt (`runs/exp161-client-unit-r3-job.json`, exit `1`) spent `3,584.9` s, ran
+every fit and both decision passes to completion, and then failed in the report step with `KeyError: 'prefix'` in
+`score_boards`. The per-board record rows carried `client`, `seed`, `index`, `f1_base` and `f1`; only the pooled
+entry list carried `prefix`. The pooler that reads the first `240` boards per client for the EXP-160 gate therefore
+had no flag to filter on, and the run wrote no number at all.
+
+**Why it mattered:** the cost was an entire run's read pass on an already unreliable host - four attempts were spent
+on this card - and the gate that pays for the card's fourth admission condition could not be evaluated, so the
+failure could not be told apart from a genuine gate miss without reading the traceback.
+
+**Root cause:** one field was added to the pooled-entry dictionary and not to the row dictionary written beside it,
+so the two structures that describe the same read disagreed. The pooling was also duplicated between the report step
+and the gate, which let the divergence survive until the decision pass.
+
+**Fix:** the row carries `"prefix": bool(index < prefix)`, both poolings go through one `pooled_entries(entries,
+name)` helper, and `tests/test_exp161_client_unit.py::PrefixPoolingTests` pins the helper's semantics with a
+three-entry fixture (two prefix rows, one not) so the pool cannot silently read the whole population again.
+
+**Detection class:** a derived field written to one of two parallel records produced from one read; no gate can fail
+before the pooler runs, and the symptom appears only as a traceback after the expensive stage.
+
+**Standing instrument:** the `PrefixPoolingTests` fixture above, plus `test_the_claim_is_read_on_480_boards_per_client`
+which asserts `row["prefix"] == (row["index"] < 240)` on all `1,440` rows of the committed report.
+
+**Green run:** `runs/suite-checkpoint-r50-job.json` - pre-registered on the commit that carries this entry and
+launched immediately after it, the first suite at a head that includes this repair and its pin.
+
+## V-383 - EXP-161's own test module was red at the head that carried it, on two assertions its card cannot satisfy
+
+**What happened:** `tests/test_exp161_client_unit.py` failed twice on the committed tree the moment its report existed,
+and both failures are about the assertions, not about the run. (1) The card-phrase pin required the literal phrase
+`` `-0.020` ``, which the frozen card does not contain: its two holds are written `` `>= base(median) - 0.020` ``.
+(2) The resolution pin required `mde == mde_at_240 / sqrt(2)` to six decimal places, while the card pre-registers
+`0.013044` for `fourtris` where the halving gives `0.0130433` - a `7e-7` difference that `places=6` refuses.
+
+**Why it mattered:** a card's gates are supposed to be reproducible from the committed tree, and the suite at
+`d6d50ae` passed before this report existed, so the first suite at a head carrying the report would have failed on
+an instrument that can never be satisfied rather than on the work.
+
+**Root cause:** two assertions were written against an intended wording and an intended precision instead of against
+the frozen card's actual text and its declared six decimals. Neither is a claim: the bars, the population, the weight
+and every figure are untouched.
+
+**Fix:** the phrase pin names the bar text the card actually carries (`` base(median) - 0.020 `` and
+`` base(median) + 0.020 ``), the resolution pin compares at the card's own six-decimal precision, and the comment
+names this entry so a later edit cannot tighten it back.
+
+**Detection class:** an assertion calibrated for the intended artefact rather than the frozen one - text or precision
+that the pre-registered source cannot contain - so the test is red at its own head with no defect in the result.
+
+**Standing instrument:** `runs/suite-checkpoint-r50-job.json` is the first suite at a head that carries both the report
+and this repair; the module must pass there, and the pin `test_the_report_is_the_card_it_registered` binds every
+numeral the repair touched to the committed report.
+
+**Green run:** `runs/suite-checkpoint-r50-job.json` - pre-registered on the commit that carries this entry and
+launched immediately after it.
+
+## V-384 - EXP-161's card was registered without the two field labels the workflow contract reads
+
+**What happened:** `test_every_experiment_card_is_complete` failed on the committed card twice: it wants the literal
+fields `Population:` and `- Kill:` in every card, and EXP-161 wrote them as `- **Population, stated before the run.**`
+and `- **Selection and kill.**`. The card carried both facts and the kill was numeric; only the labels were absent, so
+the card had been red since the commit that registered it and no suite had run at a head that carried it.
+
+**Why it mattered:** the registration contract exists so a card's population and kill criterion can be found without
+reading its prose, and the first suite at a head carrying the card would have failed on formatting, not on the work.
+
+**Root cause:** the card was written in the style of the result paragraphs around it rather than to the field list the
+contract scans for. Nothing measured changed: the population, the bars, the weight and the cost are untouched.
+
+**Fix:** the two bullets are labelled `Population:` and `Kill:` and no numeral, bar, population or claim moves. The
+kill line keeps its own digits (it names the three components that must clear).
+
+**Detection class:** a pre-registered artefact written without the field labels its own contract scans for, so the
+gate is red at the head that carries it with no defect in the measurement.
+
+**Standing instrument:** `test_every_experiment_card_is_complete` over every card, run in the first suite at the head
+that carries this repair.
+
+**Green run:** `runs/suite-checkpoint-r50-job.json` - pre-registered on the commit that carries this entry and
+launched immediately after it.

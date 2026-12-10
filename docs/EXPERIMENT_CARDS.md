@@ -13929,7 +13929,7 @@ re-priced bar, and the client components are the ones no rung met and none could
   and the only rung at which `fourwide`'s direction component cleared. `w = 1` is the bit-identical control rung and
   is a gate, not a claim. There is **no ladder and no selection to make**: EXP-160 already spent the ladder and
   selected no weight, so this card names its weight and cannot choose one after its result.
-- **Population, stated before the run.** `1,440` boards: `480` per held-out client at
+- **Population:** stated before the run. `1,440` boards: `480` per held-out client at
   `700000 + client_index*1000 + index`, `index < 480` - the same sampler, seed base and stride as EXP-156/157/158/159/160,
   so **the first `240` per client are exactly EXP-160's `720` boards**. That prefix is this card's fourth gate. The
   line's own `120` gate boards are the first `40` per client.
@@ -13956,10 +13956,11 @@ re-priced bar, and the client components are the ones no rung met and none could
   (3) **`blueprint` holds** - its median `>= base(median) - 0.020`, `1.5x` its `0.012946` resolution;
   (4) **`fourwide` direction** - its median `>= base(median) + 0.020`, which is **below** its own `0.040271`
   resolution and is therefore a **direction check, never an effect claim**; it does not enter the verdict.
-- **Selection and kill.** The card names one weight; the claim `client_unit_resolves` is **met** only if (1), (2) and
-  (3) hold together, and is a plain **refusal** otherwise, reported with its numbers and never re-priced. A second
-  claim, `client_unit_moves_are_separable`, is a **reported shape**: each client's paired mean move against its own
-  MDE at `480` boards, met only if all three separate.
+- Kill: the claim `client_unit_resolves` is refused if any of (1), (2) or (3) misses its floor.
+- **Selection.** The card names one weight; the claim is **met** only if (1), (2) and (3) hold together, and is a
+  plain **refusal** otherwise, reported with its numbers and never re-priced. A second claim,
+  `client_unit_moves_are_separable`, is a **reported shape**: each client's paired mean move against its own MDE at
+  `480` boards, met only if all three separate.
 - Information: targets are the same-kind block's generator truth and the `v4b` corpus's generator truth. No human
   label, no real capture, no deterministic-stage target, no ink or appearance override.
 - Generalization: fitted on the three real-match **training** clients plus `v4b`'s **training** split, decided on the
@@ -13998,3 +13999,24 @@ re-priced bar, and the client components are the ones no rung met and none could
   pooling into `pooled_entries` and pins it with a test; no population, weight, bar or gate moves, and the reported
   result comes from the re-run `runs/exp161-client-unit-r4-job.json`.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.
+
+- **Result (2026-12-09; report `docs/exp161-client-unit.json`; job `runs/exp161-client-unit-r8-job.json`): both
+  claims refused.** All seven gates held - the deployed read `0.455638` on the `120`-board subset, the `540`-board
+  same-kind refit `0.540030` with board median `0.616516` and client medians `0.708277`/`0.401248`/`0.687293`, the
+  `w = 1` control `0.5676362609432364`, and EXP-160's first-`240` prefix `0.581149`/`0.536372`/`0.578194` at
+  `1e-9` - so the run is not void and every figure is read on the card's `1,440` boards. At `w = 8` the pooled read
+  is `0.578746` against the reproduced same-kind refit's `0.537537` (`+0.041209`, clearing the `+0.030` bar);
+  `blueprint` holds at `0.689655` against a `0.687140` floor, but `fourtris` reads `0.691134` against a `0.697099`
+  floor (`0.005965` short) and `fourwide` moves `+0.019337` against its `+0.020` direction bar (`0.000663` short),
+  so `client_unit_resolves` is **refused**. The per-client paired means are separable on both sides -
+  `blueprint -0.017205` against `0.013328`, `fourtris -0.026993` against `0.013630`, `fourwide +0.021999` against
+  `0.039449` - so `client_unit_moves_are_separable` is refused on `fourwide` alone and the determination is
+  `client-unit-effect`. The pooled board-unit mean is `-0.007400` against `0.014678`, so the cell-pooled `+0.041`
+  and the board unit disagree at this population too. The run cost `3,931.236` s at a peak of `3,542,515,712` B,
+  inside the declared `7,200` s and `4,608` MiB; nothing ships and the standing deployable read stays `0.540030`.
+- **The control rung's client shape, from the same committed per-board record.** At `w = 1` the same `1,440` boards
+  read `-0.032723`/`-0.051112`/`+0.116053` per client against `0.015865`/`0.016128`/`0.037274` - every one
+  separable - with a pooled board mean of `+0.010739`. Both spent weights therefore lose the two same-kind clients
+  separably and gain `fourwide` separably only at the control end: the two goals are opposed at both ends of the
+  spent curve, and no weight read here holds all three. That is the entry the next card (EXP-162) decides at the
+  two rungs the trade curve has not been read at this population.

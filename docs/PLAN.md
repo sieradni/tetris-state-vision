@@ -370,6 +370,18 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-09 (i) - the client unit is decided, and it is opposed.** EXP-161 read the union at `w = 8`
+on `1,440` boards (`480` per held-out client) where the same-kind clients resolve `0.012946`/`0.013044`. All seven
+gates held. The pooled read is `0.578746` against the reproduced same-kind refit `0.537537` (`+0.041209` over the
+`+0.030` bar), `blueprint` holds, and the compound is refused by `0.005965` on `fourtris` and `0.000663` on
+`fourwide`'s direction check. The paired means are separable on both sides (`-0.017205`/`-0.026993`/`+0.021999`),
+and at `w = 1` on the same boards they are `-0.032723`/`-0.051112`/`+0.116053`, so the two goals are opposed at both
+ends of the spent curve and no weight read here holds all three clients. The pooled board mean is `-0.007400`
+against `0.014678`, so the cell-pooled gain is still carried by the largest boards. The next card reads the two rungs
+the curve has not been read at this population - `w = 16` and `w = 32` - with the same four components, `w = 16` the
+smaller declared rung: it either produces the first union read that holds all three clients or closes the
+single-global-weight axis as a measured wall (DIRECTION addendum eighty-eight, `docs/exp161-client-unit.json`).
+
 **Current step, 2026-12-09 (h) - the re-priced bar is cleared at the pool, and the client unit is next.** EXP-160
 doubled the deciding population to `720` boards (`0.023062`), re-priced the pooled bar to `+0.030`, and cleared it at
 every rung: `0.581149`/`0.579549`/`0.576536` at `w = 8/16/32` against the same-kind refit's `0.536372`. No rung meets

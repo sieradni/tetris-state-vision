@@ -115,6 +115,18 @@ spent (EXP-145's fit-side restriction, EXP-151's capacity, EXP-146 to EXP-153's 
 saturates at `540` boards of these clients (EXP-140). No read card on either is admitted; the standing deployable
 read stays `0.540030` (DIRECTION addendum eighty).
 
+**2026-12-09 (EXP-161 - the client unit is decided, and it is a trade, not a rule):** the union's pooled gain survives a
+population priced for it, and no weight read holds the three held-out clients together. EXP-161 read `w = 8` on
+`1,440` boards (`480` per client, resolving `0.012946`/`0.013044`/`0.040271`) with all seven gates green: pooled
+`0.578746` against the same run's reproduced same-kind refit `0.537537` (`+0.041209` over a `+0.030` bar),
+`blueprint` holding at `0.689655`, `fourtris` short of its floor by `0.005965` and `fourwide`'s direction short by
+`0.000663`. The paired means are separable on both sides - `-0.017205`/`-0.026993`/`+0.021999` at `w = 8` and
+`-0.032723`/`-0.051112`/`+0.116053` at `w = 1` on the same boards - so the two goals are opposed at both ends of the
+spent curve and the determination is `client-unit-effect`. The pooled board mean (`-0.007400` against `0.014678`)
+says again that the cell-pooled gain is carried by the largest boards. The next card reads the two unread rungs
+(`w = 16`, `w = 32`) at this population to decide whether any single global weight holds all three clients, or
+whether that axis is a measured wall. Nothing ships (DIRECTION addendum eighty-eight).
+
 **2026-12-09 (EXP-153):** the labels-free line closes on one signal. EXP-138's contiguous-column constraint applied
 to EXP-147's selector map reads `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame against the selector's
 `0.526658`/`0.523095`/`0.531066` - increments `+0.018586`/`+0.021538`/`+0.019751` - so the `0.020` floor is cleared

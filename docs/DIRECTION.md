@@ -3444,3 +3444,34 @@ with a `+0.030` - and moved nothing else. All six gates held, including the cont
 5. **Nothing moves.** `0.540030` remains the banked same-kind refit and `0.455638` the deployed read; no head,
    threshold, frame, gate or claim changes, the corpus's development and audit splits stay unread and unspent, the
    `166` captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.
+
+## Addendum eighty-eight - the client unit is decided and it is opposed: both union claims are refused (2026-12-09)
+
+Addendum eighty-seven left the client unit undecided because `fourwide`'s spread resolved only `0.056953` at `240`
+boards. EXP-161 widened each client's read to `480` boards (`1,440` in all, resolving `0.012946`/`0.013044`/
+`0.040271`), named `w = 8` before the run and moved nothing else. All seven gates held, including EXP-160's
+first-`240` prefix at `1e-9`.
+
+1. **The pooled gain survives the wider population.** `0.578746` against the same run's reproduced same-kind refit
+   `0.537537`, `+0.041209` over a `+0.030` bar whose resolution is `0.014678`. The union's cell-pooled gain is now
+   measured twice on two populations and is not a small-sample effect.
+2. **The compound is refused by `0.005965` and `0.000663`.** `blueprint` holds (`0.689655` against a `0.687140`
+   floor); `fourtris` reads `0.691134` against `0.697099`; `fourwide`'s median moves `+0.019337` against its
+   `+0.020` direction bar. Both misses are smaller than the effect the population resolves about the pooled
+   statistic, and neither is a wall: they are the two ends of a trade.
+3. **The trade is measured on both sides, separably.** At `w = 8` the paired means are `blueprint -0.017205`
+   (`0.013328`), `fourtris -0.026993` (`0.013630`) and `fourwide +0.021999` (`0.039449`); at `w = 1` on the same
+   `1,440` boards they are `-0.032723` (`0.015865`), `-0.051112` (`0.016128`) and `+0.116053` (`0.037274`). So the
+   two same-kind clients lose separably at both spent weights and `fourwide` gains separably at the control end
+   only: no weight read here holds all three, and the loss is separable rather than noise.
+4. **The pooled statistic and the board unit still disagree.** The pooled board mean is `-0.007400` against
+   `0.014678` at `w = 8` (`+0.010739` at `w = 1`), while the cell-pooled F1 rises `+0.041`. EXP-160's reading
+   stands: the pooled gain is carried by the largest boards, so a pooled cell number is not a per-board gain.
+5. **Next card: the two rungs the curve has not been read at this population (EXP-162).** `w = 16` and `w = 32`,
+   the same `1,440` boards, the same fit population and the same four components, with `w = 16` the smaller declared
+   rung. EXP-160's `720`-board reading - `w = 16` missing `blueprint` by `0.004656` and `fourwide` by `0.000163`;
+   `w = 32` missing `fourwide` by `0.022589` - makes `w = 16` the rung the trade could hold at, so this card either
+   produces the programme's first union read that holds all three clients or closes the single-global-weight axis as
+   a measured wall with the trade's own numbers. It re-reads each spent object as its gate.
+6. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no head,
+   threshold, frame or claim changes; nothing ships.
