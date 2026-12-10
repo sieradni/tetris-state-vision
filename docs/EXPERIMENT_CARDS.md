@@ -13910,3 +13910,78 @@ Result (2026-12-09, `runs/exp160-repriced-union-r2-job.json`, `passed`, exit `0`
   through a direction check. It names this card's compound as the one it replaces and claims nothing here.
 - **Nothing ships.** Deployed read `0.455638`, banked refit `0.540030`; no head, threshold, frame or claim moves,
   the corpus's development and audit splits stay unread, and the `166` captures stay **no** for occupancy.
+
+## EXP-161 - does the client unit resolve at 480 boards per client? (step 1b, next lever)
+
+Status: **pre-registered before its gated run**, 2026-12-09. Instrument `scripts/exp161_client_unit.py`; the
+population, the declared weight, the bars, the resolution arithmetic and the gate constants are written into it and
+committed with this card. PLAN's current step (h) and EXP-160's own result name this card: the pooled read clears its
+re-priced bar, and the client components are the ones no rung met and none could resolve.
+
+- Question: EXP-160 read the union at `w = 8/16/32` on `720` boards and found every rung clearing the pooled `+0.030`
+  while no rung met all four components, because `fourwide`'s paired spread (`0.314531` per board) resolves only
+  `0.056953` at `240` boards. The compound was therefore refused for a reason that is about the population, not about
+  the lever. Does the client unit resolve when each client is read on `480` boards, and do the two same-kind clients
+  hold at a bar the population can actually decide?
+- Mechanism: none is added. Same frozen checkpoint, same cell view, same standardised penalised-Newton fit with the
+  same declared weight, same install, same plain `logit > 0`. Only the decided population grows.
+- **Declared weight, fixed here.** `w = 8`, the smallest rung of EXP-160's ladder, its best pooled read (`0.581149`)
+  and the only rung at which `fourwide`'s direction component cleared. `w = 1` is the bit-identical control rung and
+  is a gate, not a claim. There is **no ladder and no selection to make**: EXP-160 already spent the ladder and
+  selected no weight, so this card names its weight and cannot choose one after its result.
+- **Population, stated before the run.** `1,440` boards: `480` per held-out client at
+  `700000 + client_index*1000 + index`, `index < 480` - the same sampler, seed base and stride as EXP-156/157/158/159/160,
+  so **the first `240` per client are exactly EXP-160's `720` boards**. That prefix is this card's fourth gate. The
+  line's own `120` gate boards are the first `40` per client.
+- **Resolution arithmetic, stated before the run.** EXP-160 measured the `w = 8` per-client paired spreads on `240`
+  boards; with `sd = mde x 5.52258` at `n = 240` and `mde = 2.80539 x sd / sqrt(n)`, this card's `480` boards per client
+  resolve:
+
+  | client | EXP-160 `sd` | mde at `240` | **mde at `480`** |
+  |---|---|---|---|
+  | `realmatch_blueprint` | `0.101105` | `0.018309` | **`0.012946`** |
+  | `realmatch_fourtris` | `0.101868` | `0.018446` | **`0.013044`** |
+  | `realmatch_fourwide` | `0.314531` | `0.056953` | **`0.040271`** |
+
+  The pooled board-unit spread (`0.200493` at `720`) resolves `0.014822` at `1,440`. **The two same-kind clients
+  resolve about `0.013`; `fourwide` resolves `0.040`, three times wider, and it is the only one that does not.** The
+  earlier `~0.038` estimate in PLAN and CONTINUATION_STATE was `fourwide`'s, and this card corrects it in place. A
+  `+0.020` gain on `fourwide` needs `1,950` boards per client (`5,850` total, `~1,500` s more read than this card) and is
+  not this card's claim.
+- **Bars, priced above their own resolution, fixed here.** At `w = 8` against this run's own reproduced same-kind
+  refit on the same `1,440` boards:
+  (1) **pooled** - pooled F1 `>= base(pooled) + 0.030`, **carried from EXP-160 unchanged** (not re-cut; its `0.014822`
+  resolution is above it);
+  (2) **`fourtris` holds** - its median `>= base(median) - 0.020`, `1.5x` its `0.013044` resolution;
+  (3) **`blueprint` holds** - its median `>= base(median) - 0.020`, `1.5x` its `0.012946` resolution;
+  (4) **`fourwide` direction** - its median `>= base(median) + 0.020`, which is **below** its own `0.040271`
+  resolution and is therefore a **direction check, never an effect claim**; it does not enter the verdict.
+- **Selection and kill.** The card names one weight; the claim `client_unit_resolves` is **met** only if (1), (2) and
+  (3) hold together, and is a plain **refusal** otherwise, reported with its numbers and never re-priced. A second
+  claim, `client_unit_moves_are_separable`, is a **reported shape**: each client's paired mean move against its own
+  MDE at `480` boards, met only if all three separate.
+- Information: targets are the same-kind block's generator truth and the `v4b` corpus's generator truth. No human
+  label, no real capture, no deterministic-stage target, no ink or appearance override.
+- Generalization: fitted on the three real-match **training** clients plus `v4b`'s **training** split, decided on the
+  three held-out `realmatch` clients. The corpus's development and audit splits are not read.
+- Population of the fit, unchanged from EXP-159/160: the `540` same-kind boards (seeds `600000 + client_index*1000 +
+  index`, `index < 180`) plus the `6,912` `v4b` training cases (first `2,304` training groups at all `3` views, seed
+  `20261119`, `space="v4b"`): `7,452` boards and `1,490,400` visible cells.
+- **Admission:** a hard gate before any claim. On the `120`-board subset the deployed read must reproduce
+  `0.4556379977009091`, the `540`-board same-kind refit must reproduce `0.5400303927057506` with board median
+  `0.616516` and client medians `0.708277`/`0.401248`/`0.687293`, the control at `w = 1` must reproduce EXP-159's
+  `0.5676362609432364`, and **on the first `240` boards per client the `w = 8` rung must reproduce EXP-160's
+  `0.581148938130557`** (with its refit `0.5363716514072566` and its control `0.5781936764497377`) at `1e-9`. A miss
+  is a **void run**, not a finding.
+- **Artifact determination, required by this card:** the report states whether the client-unit read is a
+  `client-unit-effect` (at least two of the three clients' paired means exceed their own MDE), a `pooled-only-effect`
+  (the pooled board-unit mean separates and at most one client does), a `statistical-artifact` (neither separates), or
+  a `fit-budget-artifact` (any head at the `25`-step cap).
+- Refused by construction: no per-client fit; no threshold; no development/audit split; no ink or appearance
+  override; no seed-hunting; no weight outside the one named here; nothing ships.
+- Cheapest instrument: one hook on the published head module. `540` real-match reads, `6,912` corpus reads and `1,560`
+  decision reads (`120` gate plus `1,440` claim, the prefix taken from the same pass), with the corpus read once.
+- Cost: `9,012` read passes; declared `4,608` MiB, `3,600` s, `12,000` work items under
+  `runs/exp161-client-unit-r1-job.json`. The wall is EXP-160's passing receipt (`2,210.8` s for `8,292` passes and four
+  fits) plus `720` more decision boards at that receipt's measured rate.
+- Disk: one report under `4` MiB, no snapshot and no optimizer state.
