@@ -317,10 +317,11 @@ tool's own document reads `0.455638` (packaged) and `0.483523` (`m20`) with refu
 `120` boards exact, and `0` of `480` queue slots, `0` holds settled and `0` `all_three` (EXP-154). Nothing moves
 them: the wall stands at `1.0681x` its admission point (EXP-125), the repairs that would admit are oracle repairs
 fitted on the client they decide (addendum eighty-one), and every transfer mechanism is spent (addendum eighty).
-EXP-155 closed the document's refusal lever (`docs/exp155-abstention.json`), EXP-156 closed the fit population's **size** (`0.532202`/`0.532285`/`0.529895`, flat then down, a wall at two read-outs;
-`docs/exp156-fit-scale.json`), and EXP-157 closed its **kind**: the `v4b` corpus reads `0.547452`/`0.558326`/`0.564779` against the `0.540030` record, monotone and refused at the `0.050` bar,
-determined `statistical-artifact` at `MDE 0.059250` (`docs/exp157-corpus-kind.json`), buying `fourwide +0.166060` with `-0.049321`/`-0.028379` on the other two.
-The next card is the **union** fit: one map on both populations, holding both same-kind client medians and the corpus's `fourwide` gain.
+EXP-155 closed the document's refusal lever (`docs/exp155-abstention.json`); EXP-156 closed the fit population's **size** (`0.532202`/`0.532285`/`0.529895`, a wall at two read-outs, `docs/exp156-fit-scale.json`);
+EXP-157 closed its **kind** (`0.547452`/`0.558326`/`0.564779`, refused at the `0.050` bar, `statistical-artifact` at `MDE 0.059250`, `docs/exp157-corpus-kind.json`); and EXP-158 closed their **union**:
+on a widened `240`-board population the largest union reads `0.573090` against the reproduced same-kind refit's `0.535136`, with `fourwide +0.213002` clearing its bar while `fourtris`/`blueprint` miss their holds by
+`0.033662`/`0.029198`, so both claims are refused and the pooled `+0.037955` sits inside `MDE 0.039942` (`docs/exp158-union-fit.json`). The next card is a **declared weight on the same-kind cells**:
+same populations, same head, same boards, one pre-registered weight ladder, at a bar above `0.039942`.
 
 Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148, EXP-149), in `docs/DIRECTION.md` section 4.
 

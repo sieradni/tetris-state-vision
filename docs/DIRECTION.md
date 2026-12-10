@@ -3349,3 +3349,35 @@ gates held to the last digit.
 6. **Nothing moves.** `0.540030` remains the banked refit, `0.455638` the deployed read, and no head, threshold,
    frame, gate or claim changes. The corpus's development and audit splits stay unread and unspent, the `166`
    captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.
+
+## Addendum eighty-five - the union keeps the corpus's client and loses the same-kind two (2026-12-09)
+
+Addendum eighty-four closed the fit population's two forms separately and named their mixture as the only form left.
+EXP-158 fitted that mixture: one head on the `540` same-kind boards **and** the `v4b` training corpus in one design
+(`540` / `2,700` / `7,452` fitted boards; `2,160` and `6,912` corpus cases), decided on a **widened** `240`-board
+population because the `120`-board arm resolves `0.059250` from a spread of `0.229771` and no union of these two
+populations was expected to reach that. The widened population resolves `0.041909` at the same worst-case spread,
+so every bar sits above a number this population can decide. Both gates reproduced first.
+
+1. **The union buys `fourwide` and pays the same price the corpus did.** Against this run's own reproduced same-kind
+   refit on the same `240` boards (`0.535136` pooled), the largest union reads `0.573090` (`+0.037955`): `fourwide`
+   `0.351101 -> 0.564103` (`+0.213002`), `fourtris` `0.706787 -> 0.653125` (`-0.053662`), `blueprint`
+   `0.695804 -> 0.646606` (`-0.049198`). The same-kind boards do not hold their own clients once they are a
+   minority of the design.
+2. **It is refused, and the reason is arithmetic, not luck.** Pooled `+0.037955` against a `0.050` bar, the two
+   client holds short by `0.033662` and `0.029198`; only the `fourwide` component clears. `union_is_orderly` is
+   refused too: `0.573464` -> `0.573090`, a fall of `0.000374` as the corpus share grows.
+3. **The pooled delta is a statistical artifact; the two largest client moves are not.** Paired per-board mean
+   `+0.012808` with `sd 0.219968` over `240` boards resolves `0.039942`, so the pooled gain is inside the noise of
+   this population. Per client the same test separates `fourwide +0.140930` (mde `0.094497`) and `fourtris
+   -0.067532` (mde `0.041127`); `blueprint -0.034975` (mde `0.039249`) is not separable. All three heads stopped
+   at `10` Newton steps, so it is not a fit-budget artifact.
+4. **The mixture is now a measured trade, and the next card is its weight.** The corpus is `92.8%` of the union's
+   fitted boards, which is why the union reads like the corpus plus a small allowance. The one form the two
+   measurements do not yet price is a **declared weight on the same-kind cells** - the same populations, the same
+   head, the same `240`-board decision, with the same-kind block's cells multiplied by a fixed, pre-registered
+   ladder of weights. That keeps the mechanism fixed and moves only the fit population's balance, and its bar must
+   sit above this arm's `0.039942`.
+5. **Nothing moves.** `0.540030` remains the banked same-kind refit and `0.455638` the deployed read; no head,
+   threshold, frame, gate or claim changes, the corpus's development and audit splits stay unread and unspent, the
+   `166` captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.

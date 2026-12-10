@@ -13645,3 +13645,35 @@ result is seen.
   `runs/exp158-union-fit-r1-job.json`. The wall is priced from EXP-157's own passing receipt (`1,920.9` s for `540`
   + `6,912` + `120` reads and its fits) plus the `120` extra decision boards.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.
+
+Result (2026-12-09, `runs/exp158-union-fit-r3-job.json`, `passed`, exit `0`, `2,096.5` s, peak `4,044,091,392` B
+= `3,857` MiB under the declared `4,608` MiB, head `76d2962`, `git_dirty: false`, report
+`docs/exp158-union-fit.json`). Both gates held to the last digit: the deployed read `0.455638` and the `540`-board
+same-kind refit `0.5400303927057506` with its board median and all three client medians, on the line's own `120`
+boards. The run read `7,812` passes (`540` real-match, `6,912` corpus, `120` gate and `240` claim boards) and all
+three heads converged in `10` Newton steps.
+
+- **The claim is refused on three of its four components.** On the card's `240`-board population the same-kind
+  refit reads pooled `0.535136` / median `0.620345` / clients `fourtris 0.706787`, `fourwide 0.351101`,
+  `blueprint 0.695804`; the largest union (`7,452` fitted boards) reads pooled `0.573090` (`+0.037955`, bar
+  `+0.050` - short by `0.012046`) / median `0.617153` / clients `fourtris 0.653125` (floor `0.686787` - short by
+  `0.033662`), `blueprint 0.646606` (floor `0.675804` - short by `0.029198`), `fourwide 0.564103` (`+0.213002`,
+  clears, `128%` of the `0.050` gain bar). So the union **keeps the corpus's `fourwide` gain and does not hold the
+  two same-kind clients**, which was the whole question.
+- **It is not orderly.** `0.573464` at `2,700` fitted boards, `0.573090` at `7,452`: the curve falls by
+  `0.000374` as the corpus share grows, so `union_is_orderly` is refused as well. The fall is small, which says the
+  union is already dominated by the corpus at the smaller rung (`2,160` of `2,700` fitted boards are corpus).
+- **The determination is `statistical-artifact` for the pooled figure, and the client splits are not noise.**
+  The paired per-board delta at the largest rung has mean `+0.012808` and `sd 0.219968` over `240` boards, so this
+  arm resolves `MDE 0.039942` and the pooled `+0.037955` sits inside it. Per client, the same test separates two of
+  the three: `fourwide +0.140930` against `0.094497`, `fourtris -0.067532` against `0.041127` are both real moves;
+  `blueprint -0.034975` against `0.039249` is inside its own noise. All rungs stopped at `10` iterations, so this
+  is not a fit-budget artifact either.
+- **What it closes and what it opens.** The union does what the corpus alone did, and the same-kind block is too
+  small a share of the design (`540` of `7,452` fitted boards, `7.2%`) to hold its clients. The next card is
+  therefore a **declared union weight**: the same two populations, the same `240`-board population and the same
+  head, with the same-kind block's cells weighted by a fixed pre-registered ladder, so the mixture is a fitted
+  parameter of the design rather than a by-product of counting. A weighting card is a fit-population parameter, so
+  it needs no new mechanism, and its bar must stay above this arm's `0.039942`.
+- **Nothing ships.** Deployed read `0.455638`, banked refit `0.540030`; no head, threshold, frame or claim moves,
+  the corpus's development and audit splits stay unread, and the `166` captures stay **no** for occupancy.

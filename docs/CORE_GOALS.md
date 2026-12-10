@@ -123,6 +123,19 @@ reproduces. A map that already carries the orientation gains less than the progr
 constraint, so the two label-free terms are one information, the arm ships nothing, and the standing deployable read
 remains the truth refit's `0.540030`.
 
+**2026-12-09 (the mixture keeps the corpus's client and loses the same-kind two):** PLAN step 1b's last form is
+measured and refused, and the trade is now exact. EXP-158 fitted one head on both populations at once (`540`
+same-kind boards plus `0`/`2,160`/`6,912` corpus cases = `540`/`2,700`/`7,452` fitted boards), reproducing the
+deployed `0.455638` and the record's `0.540030` first. Because the `120`-board arm resolves `0.059250` and no union
+can reach that, the card **widened the deciding population to `240` boards**, which resolves `0.041909`, and put
+every bar above that number. On those boards the reproduced same-kind refit reads `0.535136` and the largest union
+`0.573090` (`+0.037955`, short of the `0.050` bar): `fourwide` `+0.213002` clears its bar by `0.163002`, while
+`fourtris` `-0.053662` and `blueprint` `-0.049198` miss their `0.020` holds. Both claims are refused, the pooled
+delta is inside the arm's own `0.039942` (`statistical-artifact`), and the per-client test separates `fourwide` and
+`fourtris` but not `blueprint`. The reading is structural: the corpus is `92.8%` of the fitted design, so the
+same-kind boards cannot hold their own clients. The next card is a **declared weight on the same-kind cells** at a
+bar above `0.039942`. Nothing ships (DIRECTION addendum eighty-five).
+
 **2026-12-09 (the corpus's kind reallocates the read, and the mixture is the next question):** PLAN step 1b's
 corpus-kind half is measured and refused at its bar, with an informative mechanism. EXP-157 fitted the truth-refit
 head on `6,912` cases of the declared `v4b` corpus (`2,304` training groups at all `3` views, nested

@@ -108,6 +108,14 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   `-0.049321`/`-0.028379`. The determination is `statistical-artifact` on the run's own `MDE 0.059250`, so
   the corpus kind reallocates the read and does not, on this population, claim it (DIRECTION addendum
   eighty-four). Step 1b has no unmeasured lever left; the next card is the mixture of the two populations.
+  **1b's mixture is measured too (2026-12-09):** EXP-158 fitted one head on `540` same-kind boards plus
+  `0`/`2,160`/`6,912` corpus cases (`540`/`2,700`/`7,452` fitted boards), decided on a widened `240`-board
+  population that resolves `0.041909`, and read `0.573464`/`0.573090` against the reproduced same-kind refit's
+  `0.535136` there. `fourwide` gains `+0.213002` and clears its bar, `fourtris` and `blueprint` fall `0.053662`
+  and `0.049198` and miss their `0.020` holds, so `union_holds_both` and `union_is_orderly` are both refused; the
+  pooled `+0.037955` sits inside the arm's own `0.039942`, and the two largest client moves are separable while
+  `blueprint`'s is not (DIRECTION addendum eighty-five). The corpus is `92.8%` of the design, which names the
+  next card: a declared weight on the same-kind cells, at a bar above `0.039942`.
 - **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
   self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
   `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the
@@ -344,6 +352,15 @@ at `0.0`, and the projection margin sits `0.218038` under that client's own-row 
 a gate and every mechanism that moves transfer is spent, so **no read card on either is admitted** (DIRECTION
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
+
+**Current step, 2026-12-09 (f) - the mixture is closed, and the mixture's weight is next.** EXP-158 fitted one head
+on both populations (`540` same-kind boards plus `2,160`/`6,912` corpus cases) and read `0.573464`/`0.573090`
+against the reproduced same-kind refit's `0.535136` on the widened `240`-board population. `fourwide` `+0.213002`
+clears its bar; `fourtris` `-0.053662` and `blueprint` `-0.049198` miss their `0.020` holds; the pooled `+0.037955`
+is inside the arm's `0.039942`. Both claims are refused, and the per-client test separates `fourwide` and `fourtris`
+while `blueprint` stays inside its own noise. The corpus is `92.8%` of the fitted design, so the next card is a
+**declared weight on the same-kind cells** - same populations, same head, same `240` boards, one pre-registered
+weight ladder, and a bar above `0.039942`. No bar, gate, frame or claim moves.
 
 **Current step, 2026-12-09 (e) - the fit population is closed in both forms, and the mixture is next.** EXP-157
 fitted the published head on `6,912` cases of the declared `v4b` corpus, reproducing the record's `0.540030` and the

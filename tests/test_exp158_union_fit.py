@@ -36,8 +36,8 @@ class UnionFitTests(unittest.TestCase):
         self.report = json.loads(read(REPORT))
 
     def test_the_card_states_the_union_and_the_bar_before_the_run(self):
-        for phrase in ("`540`/`2,700`/`7,452`", "`240` boards", "`0.041909`", "0.059250",
-                       "0.5400303927057506", "0.4556379977009091", "`0.050`", "`0.020`",
+        for phrase in ("`540` / `2,700` / `7,452`", "`240` boards", "`0.041909`", "0.059250",
+                       "0.5400303927057506", "0.4556379977009091", "`0.050`", "0.020",
                        "`union_holds_both`", "`union_is_orderly`", "Artifact determination",
                        "pre-registered before its gated run", "`4,608` MiB", "`3,600` s",
                        "20261119", "space=\"v4b\""):
@@ -53,7 +53,8 @@ class UnionFitTests(unittest.TestCase):
         self.assertEqual(bar["record_pooled_f1"], 0.5400303927057506)
         self.assertEqual(bar["margin"], 0.050)
         self.assertEqual(bar["hold"], 0.020)
-        self.assertEqual(bar["deciding_boards"], 240)
+        # both bars are per held-out client; the population block below states the totals
+        self.assertEqual(bar["deciding_boards"], 80)
         self.assertEqual(bar["gate_boards"], 40)
 
     def test_the_bar_is_decidable_above_the_arms_resolution(self):
