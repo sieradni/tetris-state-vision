@@ -13984,4 +13984,12 @@ re-priced bar, and the client components are the ones no rung met and none could
 - Cost: `9,012` read passes; declared `4,608` MiB, `3,600` s, `12,000` work items under
   `runs/exp161-client-unit-r1-job.json`. The wall is EXP-160's passing receipt (`2,210.8` s for `8,292` passes and four
   fits) plus `720` more decision boards at that receipt's measured rate.
+- **Pre-run amendment (2026-12-09, before any result).** No bar, population, weight or gate changes; only the cost
+  declaration does. Two attempts were lost to the host, not to the card. `runs/exp161-client-unit-r1-job.json` was
+  stopped at `1,136.1` s by the system commit guard (`os_commit_pressure`, exit `125`, our peak only `1,282,420,736`
+  B) while other work on the machine held `36.9` GB of commit; the second attempt measured the same host about
+  three times slower than EXP-160's receipt (`540` fit reads in about `550` s against `0.336` s per read, and `200`
+  corpus groups in about `300` s against `145`), which puts the same `9,012` passes near `5,600` s. The declared
+  ceiling is therefore raised from `3,600` s to **`7,200` s** (with `--unpriced` stating the reason) and the `12,000`
+  work items and `4,608` MiB are kept. The card's arithmetic and its bars are untouched.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.

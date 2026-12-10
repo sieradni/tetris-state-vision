@@ -44,7 +44,8 @@ class ClientUnitTests(unittest.TestCase):
                        "`0.040271`", "`+0.030`", "`-0.020`", "0.5400303927057506", "0.4556379977009091",
                        "0.5676362609432364", "0.581148938130557", "`client_unit_resolves`",
                        "`client_unit_moves_are_separable`", "Artifact determination",
-                       "pre-registered before its gated run", "`4,608` MiB", "`3,600` s", "20261119",
+                       "pre-registered before its gated run", "`4,608` MiB", "`3,600` s", "`7,200` s",
+                       "Pre-run amendment", "20261119",
                        "space=\"v4b\"", "direction check", "`1,950` boards per client"):
             self.assertIn(phrase, self.card, phrase)
 
