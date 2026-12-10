@@ -14020,3 +14020,68 @@ re-priced bar, and the client components are the ones no rung met and none could
   separably and gain `fourwide` separably only at the control end: the two goals are opposed at both ends of the
   spent curve, and no weight read here holds all three. That is the entry the next card (EXP-162) decides at the
   two rungs the trade curve has not been read at this population.
+
+## EXP-162 - does any single global weight hold all three held-out clients? (step 1b, the trade's window)
+
+Status: **pre-registered before its gated run**, 2026-12-10. Instrument `scripts/exp162_weight_ladder.py`; the
+population, the two declared rungs, the bars, the selection rule and the gate constants are written into it and
+committed with this card. EXP-161's own result names this card: its pooled read clears and its compound is refused
+by two margins that sit at opposite ends of the spent curve.
+
+- Question: EXP-161 read `w = 8` on `1,440` boards and refused the compound by `0.005965` on `fourtris` and
+  `0.000663` on `fourwide`'s direction check, while the same `1,440` boards at `w = 1` read `-0.032723`/`-0.051112`/
+  `+0.116053` per client, every one separable. EXP-160 read `w = 16` and `w = 32` at `720` boards and missed by
+  `0.004656`/`0.000163` and `0.022589` respectively. No run has read those two rungs at a population that resolves
+  the two same-kind holds. Is there a declared weight at which all four components clear at once?
+- Mechanism: none is added. Same frozen checkpoint, same cell view, same standardised penalised-Newton fit, same
+  install, same plain `logit > 0`; only the declared weight on the same-kind cells differs between rungs.
+- **Declared rungs, fixed here.** `w = 16` and `w = 32`, read in that order. `w = 16` is the smaller declared rung
+  and EXP-160's nearest miss. `w = 1` is the bit-identical control and is a gate; `w = 8` is EXP-161's rung and is
+  re-read as a gate, so this card's ladder shares its population with the record's own.
+- Population: the same `1,440` boards EXP-161 declares - `480` per held-out `realmatch` client at
+  `700000 + client_index*1000 + index`, `index < 480`, the same sampler, seed base and stride as
+  EXP-156/157/158/159/160/161. The line's `120` gate boards are the first `40` per client, and the first `240` per
+  client are EXP-160's `720`.
+- **Resolution arithmetic, stated before the run.** On this population EXP-161 measured per-client paired spreads
+  of `0.104154`/`0.106521`/`0.308292` and a pooled spread of `0.198680`, which resolve `0.013346`, `0.013649`,
+  `0.039503` and `0.014678`. The two holds are priced at `0.020` (above their own resolution) and `fourwide`'s
+  `+0.020` is a **direction check, never an effect claim**, because its own resolution is `0.039503`. A `+0.020`
+  gain on `fourwide` that could be claimed needs `1,950` boards per client and is not this card's claim.
+- **Bars, carried unchanged from EXP-160/161 and fixed here.** At each declared rung, against this run's own
+  reproduced same-kind refit on the same `1,440` boards: (1) **pooled** `>= base(pooled) + 0.030`; (2) **`fourtris`
+  holds** - median `>= base(median) - 0.020`; (3) **`blueprint` holds** - median `>= base(median) - 0.020`;
+  (4) **`fourwide` direction** - median `>= base(median) + 0.020`, a direction check that does not decide claim 1.
+- Kill: claim 1 is refused if no declared rung clears all four components; the ladder is then closed as measured and
+  never re-priced.
+- **Selection rule, fixed here.** The **smallest** declared rung that clears all four components is selected; a run
+  with no clearing rung selects nothing. There is no re-pricing and no third rung.
+- **Claims.** `a_global_weight_holds_all_three` - at least one declared rung clears (1)-(4) - is **met** iff a rung
+  clears, and is the first union read in the record to hold all three clients. `the_trade_is_opposed_at_every_rung`
+  is a **reported shape**: at every declared rung at least two clients' paired means are separable and their signs
+  are opposed.
+- **Admission:** a hard gate before any claim. On the `120`-board subset the deployed read reproduces
+  `0.4556379977009091`, the `540`-board same-kind refit reproduces `0.5400303927057506` with board median `0.616516`
+  and client medians `0.708277`/`0.401248`/`0.687293`, the `w = 1` control reproduces `0.5676362609432364`, and on
+  the `1,440` boards the `w = 8` rung reproduces EXP-161's `0.5787458776319734` with its base
+  `0.5375370309136429`, board median `0.6146230007616146` and client medians `0.689655`/`0.691134`/`0.400000`; the
+  first-`240` prefix reproduces `0.581148938130557`/`0.5363716514072566`/`0.5781936764497377` at `1e-9`. A miss is a
+  **void run**, not a finding.
+- **Artifact determination, required by this card:** `global-weight-holds` (a rung cleared), `trade-wall` (no rung
+  cleared and the opposed-sign shape holds at every rung), `weight-window-closed` (no rung cleared and the shape does
+  not hold), or `fit-budget-artifact` (any head at the `25`-step cap).
+- Information: targets are the same-kind block's generator truth and the `v4b` corpus's generator truth. No human
+  label, no real capture, no deterministic-stage target, no ink or appearance override.
+- Generalization: fitted on the three real-match **training** clients plus `v4b`'s **training** split, decided on the
+  three held-out `realmatch` clients; the corpus's development and audit splits are not read.
+- Population of the fit, unchanged from EXP-159/160/161: the `540` same-kind boards (seeds
+  `600000 + client_index*1000 + index`, `index < 180`) plus the `6,912` `v4b` training cases (first `2,304` training
+  groups at all `3` views, seed `20261119`, `space="v4b"`): `7,452` boards and `1,490,400` visible cells.
+- Refused by construction: no per-client fit or per-client weight; no threshold; no development/audit split; no ink
+  or appearance override; no seed-hunting; no rung outside the two named here; nothing ships.
+- Cheapest instrument: one hook on the published head module, reusing EXP-161's decision pass. `540` real-match
+  reads, `6,912` corpus reads and `1,560` decision reads (`120` gate plus `1,440` claim, the prefix taken from the
+  same pass), with the corpus read once and five fits.
+- Cost: `9,012` read passes and five fits; declared `4,608` MiB, `7,200` s, `14,000` work items under
+  `runs/exp162-weight-ladder-r1-job.json`. The wall is EXP-161's passing receipt (`3,931.236` s for the same reads
+  and four fits) plus one fit at that receipt's measured rate.
+- Disk: one report under `4` MiB, no snapshot and no optimizer state.
