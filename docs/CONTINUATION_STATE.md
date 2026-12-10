@@ -318,10 +318,10 @@ tool's own document reads `0.455638` (packaged) and `0.483523` (`m20`) with refu
 them: the wall stands at `1.0681x` its admission point (EXP-125), the repairs that would admit are oracle repairs
 fitted on the client they decide (addendum eighty-one), and every transfer mechanism is spent (addendum eighty).
 EXP-155 closed the document's refusal lever (`docs/exp155-abstention.json`); EXP-156 closed the fit population's **size** (`0.532202`/`0.532285`/`0.529895`, a wall at two read-outs, `docs/exp156-fit-scale.json`);
-EXP-157 closed its **kind** (`0.547452`/`0.558326`/`0.564779`, refused at the `0.050` bar, `statistical-artifact` at `MDE 0.059250`, `docs/exp157-corpus-kind.json`); and EXP-158 closed their **union**:
-on a widened `240`-board population the largest union reads `0.573090` against the reproduced same-kind refit's `0.535136`, with `fourwide +0.213002` clearing its bar while `fourtris`/`blueprint` miss their holds by
-`0.033662`/`0.029198`, so both claims are refused and the pooled `+0.037955` sits inside `MDE 0.039942` (`docs/exp158-union-fit.json`). The next card is a **declared weight on the same-kind cells**:
-same populations, same head, same boards, one pre-registered weight ladder, at a bar above `0.039942`.
+EXP-157 closed its **kind** (`0.547452`/`0.558326`/`0.564779`, refused, `statistical-artifact` at `MDE 0.059250`, `docs/exp157-corpus-kind.json`); EXP-158 closed their **union** (refused on three of four components, pooled
+`+0.037955` inside `MDE 0.039942`, `docs/exp158-union-fit.json`); and EXP-159 closed the union's **weight**: `w in {4, 16, 64}` walked the trade exactly (`fourtris` `0.653125`->`0.700769`,
+`fourwide` `0.543293`->`0.358082`) and no rung met the bars - best pooled `0.578066` against `0.583645`, `blueprint` short by `0.000760` - so no weight is claimed and only `w = 64`'s `-0.027046` clears `MDE 0.026196` (`docs/exp159-weighted-union.json`).
+The next card **re-prices the bar** on a `720`-board population at `w = 16`, naming EXP-159's `0.050` as the bar it replaces.
 
 Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148, EXP-149), in `docs/DIRECTION.md` section 4.
 

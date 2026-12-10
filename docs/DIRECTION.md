@@ -3381,3 +3381,36 @@ so every bar sits above a number this population can decide. Both gates reproduc
 5. **Nothing moves.** `0.540030` remains the banked same-kind refit and `0.455638` the deployed read; no head,
    threshold, frame, gate or claim changes, the corpus's development and audit splits stay unread and unspent, the
    `166` captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.
+
+## Addendum eighty-six - the weight walks the trade curve and cannot buy the bar (2026-12-09)
+
+Addendum eighty-five closed the mixture and named its balance as the parameter left. EXP-159 moved that balance and
+nothing else: one head, the same `1,490,400` visible cells (every cell of `7,452` boards), and a declared weight `w`
+on the same-kind block's cells, fixed before the run as `{4, 16, 64}` with `w = 1` carried as a bit-identical
+control. The deciding population was widened again, to `360` boards, which resolves `0.032613`; the bars were
+written above `0.039942`, the resolution of the previous arm. All six gates reproduced, including `w = 1` against
+EXP-158's own number.
+
+1. **The weight is a real control surface, and it behaves exactly as the trade predicts.** The same-kind block is
+   `7.25%` of the cells at `w = 1` and `83.3%` at `w = 64`. `fourtris` recovers `0.653125` -> `0.673333` -> `0.690590`
+   -> `0.700769` and `blueprint` `0.647854` -> `0.649906` -> `0.679768` -> `0.697051`, while `fourwide` decays
+   `0.543293` -> `0.484549` -> `0.404659` -> `0.358082`. The two goals meet in the middle and cross: at `w = 16`
+   both same-kind clients sit within `0.004` of their holds and `fourwide` still clears its gain bar.
+2. **No rung meets all four components, so the selection rule picks no weight.** The pooled bar is `0.583645` and the
+   best rung reads `0.578066`, short by `0.005579`; `blueprint` misses its hold by `0.000760` at that same rung.
+   `weighted_union_is_orderly` is refused too: the curve rises once and then falls.
+3. **There is no pooled weighting effect on this population, and the only separable move is negative.** Paired
+   per-board means against the same-kind refit are `+0.009827` at `w = 1`, `+0.004968` at `w = 4`, `-0.010336` at
+   `w = 16` and `-0.027046` at `w = 64`; the arm resolves `0.026196`, so only the last is separable, and it is the
+   wrong sign. All four heads stopped at `10` Newton steps, so it is not a budget artifact. At `w = 16` per client,
+   `fourtris -0.024940` (mde `0.024385`) is separable, `blueprint -0.019871` (mde `0.024095`) is not, and `fourwide
+   +0.013804` (mde `0.082851`) is not, because the weight has spent the corpus gain by then.
+4. **The bar, not the lever, is now the binding term.** The pooled read moves `0.533645` -> `0.578066` across the
+   ladder, which is `+0.044421` and is a larger move than any previous arm in this line - but it is not separable at
+   `360` boards and it is short of a `+0.050` margin that no declared weight reaches. The next card **re-prices the
+   bar** on a `720`-board population at the weight the trade favours (`w = 16`), where the same spread resolves
+   `~0.019`, and names EXP-159's `0.050` as the bar it replaces. Re-pricing is a new card by the rules; re-cutting
+   this one is not.
+5. **Nothing moves.** `0.540030` remains the banked same-kind refit and `0.455638` the deployed read; no head,
+   threshold, frame, gate or claim changes, the corpus's development and audit splits stay unread and unspent, the
+   `166` captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.

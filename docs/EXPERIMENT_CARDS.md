@@ -13746,3 +13746,54 @@ corpus by fitted cells, so the mixture's balance - not its members - is the unme
   `runs/exp159-weighted-union-r1-job.json`. The wall is priced from EXP-158's passing receipt (`2,096.5` s for
   `540` + `6,912` + `360` reads and three fits) plus its fourth fit and `120` extra decision boards.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.
+
+Result (2026-12-09, `runs/exp159-weighted-union-r1-job.json`, `passed`, exit `0`, `2,066.6` s, peak
+`3,593,871,360` B = `3,427` MiB under the declared `4,608` MiB, head `896bcde`, `git_dirty: false`, report
+`docs/exp159-weighted-union.json`). **All six gates held**, including the control: the deployed read `0.455638`, the
+`540`-board same-kind refit `0.5400303927057506` with its board and all three client medians, and the weighted path
+at `w = 1` reproducing EXP-158's own union rung `0.5676362609432364` on the line's `120` boards.
+
+- **One pre-registered figure was wrong and is corrected here, with nothing moving.** The card said the union fits
+  `1,418,400` visible cells; it fits **`1,490,400`** (`7,452` boards x `200` cells, every cell visible). That figure
+  was my misreading of EXP-158's stopped `r2` run, which had fitted `7,092` boards. The same-kind block is
+  `108,000` cells (`7.25%` of the total) and the corpus `1,382,400`, so the declared weights make the same-kind
+  block `23.8%` / `55.6%` / `83.3%` of the weighted cells at `w = 4` / `16` / `64` (the card's `24.8` / `56.9` /
+  `84.1` used the wrong corpus cell count). No bar, population, weight or selection rule changes.
+- **No rung meets the four components, so the selection rule returns no weight.** On the `360`-board population the
+  same-kind refit reads pooled `0.533645` / median `0.614193` / `fourtris 0.706787`, `fourwide 0.351101`,
+  `blueprint 0.700528`.
+
+  | rung | pooled | median | `fourtris` | `fourwide` | `blueprint` | met |
+  |---|---|---|---|---|---|---|
+  | control `w=1` | `0.570987` | `0.617153` | `0.653125` | `0.543293` | `0.647854` | no |
+  | `w=4` | `0.575183` | `0.607881` | `0.673333` | `0.484549` | `0.649906` | no |
+  | `w=16` | `0.578066` | `0.607714` | `0.690590` | `0.404659` | `0.679768` | no |
+  | `w=64` | `0.570359` | `0.601075` | `0.700769` | `0.358082` | `0.697051` | no |
+
+  The pooled bar was `0.583645`; the best rung is `0.005579` short. The client trade is clean and monotone in the
+  declared weight: `fourtris` recovers `0.653125` -> `0.700769` and `blueprint` `0.647854` -> `0.697051`, while
+  `fourwide` decays `0.543293` -> `0.358082`. At `w = 16` both same-kind clients are within `0.001`-`0.004` of their
+  holds (`fourtris` clears `0.686787` by `0.003803`; `blueprint` misses `0.680528` by `0.000760`) and `fourwide`
+  still clears its `+0.050` gain by `0.003559`, which is as close as the ladder comes.
+- **`weighted_union_is_orderly` is refused.** `0.575183` -> `0.578066` -> `0.570359`: the curve rises once and then
+  falls, so it is not monotone in the declared weight.
+- **The determination, at the rung the rule selects when none meets it (`w=64`), is `weighting-effect` and its sign
+  is negative.** The paired per-board delta there has mean `-0.027046` and `sd 0.176929` over `360` boards, so this
+  arm resolves `MDE 0.026196` and the move is separable: the heaviest weight makes the union *worse* than the
+  same-kind refit. The other rungs are not separable at the pooled unit - `w=1` `+0.009827` (mde `0.032010`),
+  `w=4` `+0.004968` (mde `0.030743`), `w=16` `-0.010336` (mde `0.029750`) - so no pooled weighting effect exists
+  on this population at any declared weight. All four heads stopped at `10` Newton steps, so it is not a
+  fit-budget artifact either.
+- **Per client, at `w = 16`, one move survives its own noise and one does not.** `fourtris -0.024940` against its
+  `0.024385` is separable; `blueprint -0.019871` against `0.024095` is not; `fourwide +0.013804` against `0.082851`
+  is not, because the weight has already spent most of the corpus gain by then. At `w = 64` no client move is
+  separable.
+- **What it closes and what it opens.** The weight is a real control surface: it walks the trade curve exactly as
+  the two prior cards priced it, and it cannot buy both the pooled margin and the two client holds at once, so the
+  `+0.050` bar is not reachable by re-weighting this population. The next card **re-prices the bar on a
+  higher-resolution population**: the same `w = 16` union, read on `720` boards (`240` per client) where the same
+  spread resolves `~0.019`, with a bar above that and far above the `0.050` it replaces - so the question becomes a
+  decidable one about a measured `+0.044421` pooled instead of a bar nothing on this ladder can reach. It names this
+  card's `0.050` bar as the one it replaces, and it claims nothing here.
+- **Nothing ships.** Deployed read `0.455638`, banked refit `0.540030`; no head, threshold, frame or claim moves,
+  the corpus's development and audit splits stay unread, and the `166` captures stay **no** for occupancy.

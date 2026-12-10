@@ -116,6 +116,14 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   pooled `+0.037955` sits inside the arm's own `0.039942`, and the two largest client moves are separable while
   `blueprint`'s is not (DIRECTION addendum eighty-five). The corpus is `92.8%` of the design, which names the
   next card: a declared weight on the same-kind cells, at a bar above `0.039942`.
+  **1b's weighting is measured and refused (2026-12-09):** EXP-159 moved only the balance - one head, the same
+  `1,490,400` cells, weight `w in {4, 16, 64}` on the same-kind block with `w = 1` as a bit-identical control -
+  on a `360`-board population that resolves `0.032613`. The trade walks exactly as priced (`fourtris`
+  `0.653125` -> `0.700769`, `blueprint` `0.647854` -> `0.697051`, `fourwide` `0.543293` -> `0.358082`), but the
+  best rung reads pooled `0.578066` against a `0.583645` bar, `blueprint` misses its hold by `0.000760`, no rung
+  meets all four components, and no pooled rung's paired mean clears the arm's `0.026196` except `w = 64`'s
+  `-0.027046` (DIRECTION addendum eighty-six). The bar, not the lever, is binding: the next card **re-prices it**
+  on a `720`-board population at `w = 16`, where the same spread resolves `~0.019`, and names EXP-159's `0.050`.
 - **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
   self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
   `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the
@@ -352,6 +360,15 @@ at `0.0`, and the projection margin sits `0.218038` under that client's own-row 
 a gate and every mechanism that moves transfer is spent, so **no read card on either is admitted** (DIRECTION
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
+
+**Current step, 2026-12-09 (g) - the weight is closed, and the bar is the binding term.** EXP-159 fitted the union
+at `w in {4, 16, 64}` on the same-kind cells (`w = 1` reproduced EXP-158's rung to the last digit) and read
+`0.575183`/`0.578066`/`0.570359` against the same-kind refit's `0.533645` on `360` boards, with `fourtris` recovering
+`0.673333`/`0.690590`/`0.700769` and `fourwide` decaying `0.484549`/`0.404659`/`0.358082`. No rung meets all four
+components - the best is `0.005579` short of the pooled bar and `blueprint` misses its hold by `0.000760` - so the
+selection rule returns no weight, and only `w = 64`'s `-0.027046` (mde `0.026196`) is separable from noise. The next
+card **re-prices the bar** on a `720`-board population at `w = 16` (same spread resolves `~0.019`) and names
+EXP-159's `0.050` as the one it replaces. No bar, gate, frame or claim moves in this pass.
 
 **Current step, 2026-12-09 (f) - the mixture is closed, and the mixture's weight is next.** EXP-158 fitted one head
 on both populations (`540` same-kind boards plus `2,160`/`6,912` corpus cases) and read `0.573464`/`0.573090`

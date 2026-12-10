@@ -123,6 +123,19 @@ reproduces. A map that already carries the orientation gains less than the progr
 constraint, so the two label-free terms are one information, the arm ships nothing, and the standing deployable read
 remains the truth refit's `0.540030`.
 
+**2026-12-09 (the weight walks the trade curve, and the bar is now the binding term):** the mixture's balance is
+measured and refused. EXP-159 moved nothing but the declared weight on the same-kind cells (`w in {4, 16, 64}`,
+`w = 1` a bit-identical control that reproduced EXP-158's rung to the last digit), on a `360`-board population that
+resolves `0.032613`, and its six gates all held. The two goals cross exactly as the prior cards priced them:
+`fourtris` recovers `0.653125` -> `0.673333` -> `0.690590` -> `0.700769` and `blueprint` `0.647854` -> `0.649906` ->
+`0.679768` -> `0.697051` while `fourwide` decays `0.543293` -> `0.484549` -> `0.404659` -> `0.358082`. No rung meets
+all four components - the best reads pooled `0.578066` against a `0.583645` bar, `blueprint` misses its hold by
+`0.000760` - so the pre-registered rule picks no weight and the claim is refused; the curve is not monotone either.
+The pooled move across the ladder is `+0.044421`, the largest in this line, but no rung's paired board mean clears
+the arm's `0.026196` except `w = 64`'s `-0.027046`, which is separable and the wrong sign, so there is no pooled
+weighting effect. At `w = 16` only `fourtris` moves beyond its own noise. The binding term is the bar, so the next
+card re-prices it on a `720`-board population at `w = 16`. Nothing ships (DIRECTION addendum eighty-six).
+
 **2026-12-09 (the mixture keeps the corpus's client and loses the same-kind two):** PLAN step 1b's last form is
 measured and refused, and the trade is now exact. EXP-158 fitted one head on both populations at once (`540`
 same-kind boards plus `0`/`2,160`/`6,912` corpus cases = `540`/`2,700`/`7,452` fitted boards), reproducing the

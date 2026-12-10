@@ -88,9 +88,12 @@ class WeightedUnionTests(unittest.TestCase):
         self.assertEqual(len({row["client"] for row in self.report["boards"]}), 3)
         for name, weight in zip(WEIGHTS, (4, 16, 64)):
             self.assertEqual(population["totals"][name]["weight"], weight)
-            self.assertEqual(population["totals"][name]["cells"], 1418400)
+            self.assertEqual(population["totals"][name]["cells"], 1490400)
+        # the card's 1,418,400 is corrected in its own result section; the run fits 7,452 boards x 200 cells
         cells = self.report["cells"]
-        self.assertEqual(cells["total"], 1418400)
+        self.assertEqual(cells["total"], 1490400)
+        self.assertEqual(cells["same_kind"], 108000)
+        self.assertEqual(cells["corpus"], 1382400)
         self.assertEqual(cells["same_kind"]+cells["corpus"], cells["total"])
 
     def test_the_selection_follows_the_declared_rule(self):
