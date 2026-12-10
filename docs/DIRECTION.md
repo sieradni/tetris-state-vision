@@ -3317,3 +3317,35 @@ population resolves on prior record.
 6. **Nothing moves.** `0.540030` remains the banked refit, `0.455638` the deployed read, and no head, threshold,
    frame, gate or claim changes. Queue, hold and `all_three` stay unmeasured, the `166` captures stay **no** for
    occupancy, and nothing is pushed.
+
+## Addendum eighty-four - the corpus's kind reallocates the read, and the mixture is the next question (2026-12-09)
+
+Addendum eighty-three closed the fit population's size and named its kind. EXP-157 measured the kind on the corpus
+PLAN step 1b declared: the `v4b` training split, `2,304` groups at all `3` views (`6,912` cases of its `20,736`), at
+the declared render resolution and appearance axes, nested as `540`/`2,160`/`6,912`, decided on the same `120`
+held-out `realmatch` boards, with the record's `540`-board same-kind refit and the deployed read as hard gates. Both
+gates held to the last digit.
+
+1. **The corpus kind moves the read, uphill and in order.** Pooled `0.547452` -> `0.558326` -> `0.564779`, board
+   median `0.586801` -> `0.610968` -> `0.630741`, against the record's `0.540030`. The ladder is monotone in cases
+   where EXP-156's size ladder was flat then down, so the two levers are not the same lever.
+2. **It is still refused at the registered bar.** `+0.024749` pooled against a `0.050` margin, the board median
+   `+0.014226`, and two of the three client medians below their bars. `fourwide` clears its bar by `0.116060`.
+3. **What it does is reallocate, and the card's own rule names the size of that as unmeasured.** Client deltas at
+   the largest rung: `fourwide +0.166060`, `fourtris -0.049321`, `blueprint -0.028379`. A trade, not a lift, so the
+   paired per-board spread is `0.229771` and the `120` boards resolve `0.059250`; the observed mean `+0.009734` is
+   inside that, and the determination is `statistical-artifact`. The pooled gain is in-sample positive and monotone
+   and it is not a claim. All three rungs converged in `10` Newton steps, so it is not a fit-budget artifact either.
+4. **The size lever and the kind lever disagree on `fourwide`, and that is the new information.** EXP-145 measured
+   that client's exact-placement logit as anti-ranked under a same-kind fit and `0.955133` under its own rows; this
+   card measures a cross-population fit moving that client `+0.166060` at the board median while costing the two
+   clients the same-kind fit reads at `0.66`-`0.71`. The corpus carries a transfer term the same-kind population
+   does not, and it carries it at the expense of the two easier clients.
+5. **What is left is a mixture, and it is the next card.** One map fitted on both populations at once - the `540`
+   same-kind boards and the corpus - is the only form the two measurements price: it must hold `fourtris`
+   `0.708277` and `blueprint` `0.687293` *and* keep `fourwide`'s corpus gain. Its deciding population must first
+   state its resolution: this arm resolves `0.0593` on `120` boards, so the next card declares a bar above that or
+   widens the decision population, and no card may read the `+0.024749` above as a met claim.
+6. **Nothing moves.** `0.540030` remains the banked refit, `0.455638` the deployed read, and no head, threshold,
+   frame, gate or claim changes. The corpus's development and audit splits stay unread and unspent, the `166`
+   captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.

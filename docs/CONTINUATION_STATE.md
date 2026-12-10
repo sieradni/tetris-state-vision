@@ -317,11 +317,10 @@ tool's own document reads `0.455638` (packaged) and `0.483523` (`m20`) with refu
 `120` boards exact, and `0` of `480` queue slots, `0` holds settled and `0` `all_three` (EXP-154). Nothing moves
 them: the wall stands at `1.0681x` its admission point (EXP-125), the repairs that would admit are oracle repairs
 fitted on the client they decide (addendum eighty-one), and every transfer mechanism is spent (addendum eighty).
-EXP-155 closed the document's refusal lever - the margin captures `2.096x` its share of wrong cells but cuts settled
-error only to `0.881x` the control against a `0.80x` bar (`docs/exp155-abstention.json`) - and EXP-156 then closed
-the last admitted lever: six times the refit's fit population reads `0.532202`/`0.532285`/`0.529895` against the
-record's `0.540030`, refused on every component (`docs/exp156-fit-scale.json`), so the fit population's *size* is a
-wall at two read-outs (EXP-116, EXP-156). The next card is a different *kind*: step 1b's `20,736`-case `v4b` corpus.
+EXP-155 closed the document's refusal lever (`docs/exp155-abstention.json`), EXP-156 closed the fit population's **size** (`0.532202`/`0.532285`/`0.529895`, flat then down, a wall at two read-outs;
+`docs/exp156-fit-scale.json`), and EXP-157 closed its **kind**: the `v4b` corpus reads `0.547452`/`0.558326`/`0.564779` against the `0.540030` record, monotone and refused at the `0.050` bar,
+determined `statistical-artifact` at `MDE 0.059250` (`docs/exp157-corpus-kind.json`), buying `fourwide +0.166060` with `-0.049321`/`-0.028379` on the other two.
+The next card is the **union** fit: one map on both populations, holding both same-kind client medians and the corpus's `fourwide` gain.
 
 Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148, EXP-149), in `docs/DIRECTION.md` section 4.
 
@@ -344,8 +343,8 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r45-job.json` - `passed`, exit `0`, `3,740` tests in `368.381` s at `fac79fc` with `git_dirty: false` and a `992,145,408` B peak (pre-registered on the commit that carries the citation and launched immediately after it);
-`runs/suite-checkpoint-r44-job.json` passed `3,732` tests in `497.401` s at `2882bfe` before the fit-scale pass and is superseded;
+**Gate receipt:** `runs/suite-checkpoint-r46-job.json` - `passed`, exit `0`, at the head that carries this citation with `git_dirty: false` (pre-registered on the commit that carries the citation and launched immediately after it);
+`runs/suite-checkpoint-r45-job.json` passed `3,740` tests in `368.381` s at `fac79fc` before the corpus-kind pass and is superseded; `runs/suite-checkpoint-r44-job.json` passed `3,732` tests in `497.401` s at `2882bfe` before the fit-scale pass and is superseded;
 `runs/suite-checkpoint-r43-job.json` failed on one guard alone, a literal cell-map slice in the new instrument (`scripts/exp155_abstention.py`), and is retained as the record of that repair; `runs/suite-checkpoint-r42-job.json` passed `3,693` tests in `366.024` s at `baca30b` before the abstention pass and is superseded. `runs/suite-checkpoint-r41-job.json` was refused before admission by the launcher's own V-030 path rule
 (a relative child executable with forward slashes), so no receipt of that number ran a test.
 `runs/suite-checkpoint-r40-job.json` passed `3,684` tests in `719.831` s at `2fc4aa6` before the release-read pass and is superseded;

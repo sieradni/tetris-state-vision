@@ -101,6 +101,13 @@ Each step is one question. Do not start a step's spend before its predecessor's 
   `scale_up_compounds` is refused on every component and the axis joins EXP-116's decoder ladder as a wall
   on two mechanisms (DIRECTION addendum eighty-three). The remaining 1b object is the `v4b` corpus itself:
   its `20,736` cases and `20` configurations are a different *kind* of population, not a bigger one.
+  **1b's corpus-kind half is measured and closed too (2026-12-09):** EXP-157 fitted the same head on `6,912`
+  of those cases (`2,304` training groups at all `3` views, nested `540`/`2,160`/`6,912`) and read
+  `0.547452`/`0.558326`/`0.564779` against the record's `0.540030` - monotone and above it, and still
+  `-0.025251` short of the card's `0.050` bar, with `fourwide` `+0.166060` and the other two clients
+  `-0.049321`/`-0.028379`. The determination is `statistical-artifact` on the run's own `MDE 0.059250`, so
+  the corpus kind reallocates the read and does not, on this population, claim it (DIRECTION addendum
+  eighty-four). Step 1b has no unmeasured lever left; the next card is the mixture of the two populations.
 - **1c** the corpus gate run as routine work rather than a milestone surprise - **routine and
   self-checking**: every gate run writes `docs/corpus-drift-pin.json`, and
   `tests/test_corpus_drift.py` recomputes its three parts on every checkout - the digests of the
@@ -337,6 +344,16 @@ at `0.0`, and the projection margin sits `0.218038` under that client's own-row 
 a gate and every mechanism that moves transfer is spent, so **no read card on either is admitted** (DIRECTION
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
+
+**Current step, 2026-12-09 (e) - the fit population is closed in both forms, and the mixture is next.** EXP-157
+fitted the published head on `6,912` cases of the declared `v4b` corpus, reproducing the record's `0.540030` and the
+deployed `0.455638` first, and read `0.547452`/`0.558326`/`0.564779` - monotone and above the record but `0.025251`
+short of the registered `0.050` bar, refused on the board median and two client medians. Its determination is
+`statistical-artifact` on the run's own `MDE 0.059250`, and its client split is the information: `fourwide`
+`+0.166060` against `fourtris` `-0.049321` and `blueprint` `-0.028379`. Size is a wall (EXP-156) and kind is a
+refused reallocation (EXP-157), so the next card is the **mixture**: one map on both populations, holding the two
+same-kind client medians and the corpus's `fourwide` gain, with its bar above the `0.0593` its own population
+resolves or a widened decision population. No bar, gate, frame or claim moves.
 
 **Current step, 2026-12-09 (d) - the fit population's size is closed, and the corpus kind is next.** EXP-156
 fitted the truth-refit head on `540`/`1,620`/`3,240` boards with EXP-143's own block as its admission gate and read

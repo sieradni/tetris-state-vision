@@ -13502,7 +13502,7 @@ this card, so the run applies them mechanically and nothing can move after a res
   measured `0.23` s per case, above this card's declared wall, and their fit design would not fit the declared
   memory. The card measures the kind at a scale twelve times the record's `540` boards; it does not measure every
   case of the corpus, and no claim is made about the unread two thirds.
-- Admission, and it is a hard gate before any rung is read: the deployed read must reproduce
+- **Admission:** a hard gate before any rung is read. The deployed read must reproduce
   `0.4556379977009091` pooled on the `120` boards, and EXP-142/143's `540`-board same-kind refit must reproduce
   `0.5400303927057506` pooled with its board median `0.616516` and its client medians
   `0.708277`/`0.401248`/`0.687293` at `1e-6`. A miss is a **void run**, not a finding.
@@ -13537,3 +13537,48 @@ this card, so the run applies them mechanically and nothing can move after a res
   and EXP-156 measured a peak `4.7x` its own `337` MB design, so `3,584` MiB would have sat within about `10%` of
   its ceiling. No bar, population, population size, claim or gate moves with it; the wall stays `3,600` s.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.
+
+### EXP-157 - result
+
+Result (2026-12-09): **run, `corpus_kind_compounds` refused, `corpus_kind_is_orderly` met, determination
+`statistical-artifact`.** `runs/exp157-corpus-kind-r3-job.json` (`passed`, exit `0`, `1,920.9` s,
+`3,551,969,280` B peak under the declared `4,608` MiB, clean at `bbdb972`); report
+`docs/exp157-corpus-kind.json`. All five gates held: the deployed read reproduced `0.4556379977009091`, and
+EXP-142/143's `540`-board same-kind refit reproduced `0.5400303927057506` with its board median and its three
+client medians at `1e-6`, so the corpus is being measured against the record's own read and not against a
+re-derivation. Two earlier attempts are kept: `runs/exp157-corpus-kind-r1-job.json` was stopped by the operator at
+`401` of `2,304` groups because its live throughput put the registered `3,600` s wall out of reach, and
+`runs/exp157-corpus-kind-r2-job.json` was refused at admission because that interrupted pass prices nothing.
+
+- **The curve is orderly and it rises.** `540` corpus cases read `0.547452` pooled, `2,160` read `0.558326`,
+  `6,912` read `0.564779`; board medians `0.586801` / `0.610968` / `0.630741`. Against the record's `0.540030`
+  the three rungs sit `+0.007421` / `+0.018296` / `+0.024749`, and the board median is `+0.014226` at the largest
+  rung. `corpus_kind_is_orderly` is **met**: more of the corpus is better in the same direction, which is the
+  opposite of EXP-156's size ladder.
+- **The claim is still refused on every component it was written about.** Pooled `0.564779` against `0.590030`,
+  board median `0.630741` against `0.666516`, and two of the three client medians miss their `0.050` bars:
+  `fourtris` `0.658956` (record `0.708277`, bar `0.758277`) and `blueprint` `0.658915` (record `0.687293`, bar
+  `0.737293`). `fourwide` is the one that clears, and it clears by a wide margin: `0.567308` against a `0.451248`
+  bar and a record `0.401248`.
+- **What the corpus kind actually does is reallocate the read, and the card's determination rule names it.** The
+  client deltas at the largest rung are `fourwide +0.166060`, `fourtris -0.049321`, `blueprint -0.028379`: the
+  corpus buys the client the same-kind fit cannot read (EXP-145's anti-ranked `fourwide`) and pays for it on the
+  two clients that fit reads well. Because that is a trade rather than a uniform lift, the paired per-board delta
+  has `sd 0.229771` - five times EXP-156's - so the `120` boards resolve `MDE 0.059250` and the observed mean
+  delta `+0.009734` sits inside it. The card's rule therefore returns **`statistical-artifact`**: the pooled
+  `+0.024749` is in-sample positive and monotone in cases, but it is not separable from board-level noise on this
+  population, and it is not a claim.
+- **It is not a fit-budget artifact.** All three rungs converged in `10` Newton steps (cap `25`, tolerance `1e-9`),
+  and nothing in the ladder sits at the cap. The corpus fits a lower training F1 than the real-match block
+  (`0.667995` / `0.667647` / `0.664791` against `0.722691`), which is expected - the corpus is the harder
+  population - so the arm is not under-fitted by the budget it ran at.
+- **What this closes and what it opens.** The fit population is now measured in both of its forms: **size** is a
+  wall (EXP-156, refused, flat then down) and **kind** is refused at the registered bar while moving the read in a
+  stated direction and by a stated client split (this card). PLAN step 1b's corpus-kind half is therefore closed as
+  a refused claim with an informative mechanism, not as an empty one. What it leaves is a **mixture**, not another
+  population: one map fitted on both populations at once, which the two measurements price - the union must hold
+  `fourtris`'s `0.708277` and `blueprint`'s `0.687293` *and* keep `fourwide`'s corpus gain. That is the next card,
+  and its deciding population resolves about `0.0593` for this arm, so it must declare a bar above that or widen
+  the decision population before it claims anything.
+- **Nothing ships.** No head, threshold, frame or document changes; the deployed read stays `0.455638` and the
+  banked refit `0.540030`. Queue, hold and `all_three` remain unmeasured here, and no real-domain number is claimed.

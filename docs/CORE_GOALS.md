@@ -123,6 +123,19 @@ reproduces. A map that already carries the orientation gains less than the progr
 constraint, so the two label-free terms are one information, the arm ships nothing, and the standing deployable read
 remains the truth refit's `0.540030`.
 
+**2026-12-09 (the corpus's kind reallocates the read, and the mixture is the next question):** PLAN step 1b's
+corpus-kind half is measured and refused at its bar, with an informative mechanism. EXP-157 fitted the truth-refit
+head on `6,912` cases of the declared `v4b` corpus (`2,304` training groups at all `3` views, nested
+`540`/`2,160`/`6,912`), reproducing the record's `0.540030` and the deployed `0.455638` first. The ladder reads
+`0.547452`/`0.558326`/`0.564779` - monotone in cases and above the record, the opposite of EXP-156's size ladder -
+but `0.025251` short of the card's `0.050` bar, with the board median `+0.014226` and two client medians short.
+The client split is the finding: `fourwide` `+0.166060` (the client EXP-145 found anti-ranked under a same-kind
+fit) bought by `fourtris` `-0.049321` and `blueprint` `-0.028379`, a trade whose paired spread `0.229771` makes the
+`120` boards resolve `MDE 0.059250`, so the card's own rule returns `statistical-artifact` and the pooled gain is
+not a claim. All three rungs converged in `10` Newton steps, so it is not a fit-budget artifact either
+(DIRECTION addendum eighty-four). The fit population is now closed in both forms; the next card is their **union**,
+which must hold the two same-kind client medians and the corpus's `fourwide` gain. Nothing ships.
+
 **2026-12-09 (the fit population's size is closed, and the next question is its kind):** PLAN step 1b's scale-up
 is measured and refused. EXP-156 fitted the truth-refit head on `540`, `1,620` and `3,240` boards, nested and on
 a fresh draw, reproducing EXP-143's `0.540030` before any rung was read: the ladder reads
