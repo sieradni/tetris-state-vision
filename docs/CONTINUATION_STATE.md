@@ -378,10 +378,11 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r55-job.json` - **passed**, exit `0`, `3,801` tests (`4` skipped) in `979.875` s
-at `f4bb40f` with `git_dirty: false` and a peak of `1,045,733,376` B. It is the first suite at a head that carries
-EXP-161's report, EXP-162's card and the V-382/V-383 repairs; EXP-162's run and this recording are docs-and-script
-work on top of it.
+**Gate receipt:** `runs/suite-checkpoint-r56-job.json` - **passed**, exit `0`, `3,801` tests and **no skips** in
+`887.359` s at `3eea743` with `git_dirty: false` and a peak of `995,368,960` B. It is the first suite at a head that
+carries EXP-162's report and its recording, and the four skips it used to report are gone because the report those
+pins wait for now exists. `runs/suite-checkpoint-r55-job.json` passed `3,801` tests (`4` skipped) in `979.875` s at
+`f4bb40f` and is the prior checkpoint.
 
 History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward
 slashes), `-r51` and `-r52` were cut short by runner restarts, `-r53` failed on the three guards this pass then
