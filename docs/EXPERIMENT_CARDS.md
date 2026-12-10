@@ -13797,3 +13797,71 @@ at `w = 1` reproducing EXP-158's own union rung `0.5676362609432364` on the line
   card's `0.050` bar as the one it replaces, and it claims nothing here.
 - **Nothing ships.** Deployed read `0.455638`, banked refit `0.540030`; no head, threshold, frame or claim moves,
   the corpus's development and audit splits stay unread, and the `166` captures stay **no** for occupancy.
+
+## EXP-160 - is the union's pooled gain decidable at a re-priced bar on 720 boards? (step 1b, next lever)
+
+Status: **pre-registered before its gated run**, 2026-12-09. Instrument `scripts/exp160_repriced_union.py`; the
+population, the weights, the selection rule, the re-pricing arithmetic and the gate constants are written into it and
+committed with this card, so the run applies them mechanically and nothing can move after a result is seen. PLAN's
+current step (g) and EXP-159's own result name this card: the weight walks the trade curve, and the `+0.050` bar is
+what nothing on the ladder reaches.
+
+- Question: EXP-159 read the union at `w in {4, 16, 64}` and found the best rung `0.578066` pooled against a
+  `0.583645` bar, with `blueprint` short by `0.000760` and `fourtris`/`fourwide` clearing at that rung. The pooled
+  read moved `0.533645` -> `0.578066` (`+0.044421`), the largest move in this line, but the arm's own resolution at
+  `360` boards is `0.026196`-`0.032613` and the bar sat above it. Is that pooled gain decidable at a bar priced for
+  a higher-resolution population, and does the weight that keeps both same-kind clients also keep `fourwide` ahead?
+- Mechanism: none is added. Same frozen checkpoint, same cell view, same standardised penalised-Newton fit with the
+  declared per-cell weight, same V-365 install, same plain `logit > 0`. The population and the bar change; the arm
+  does not.
+- **Re-pricing, stated before the run.** EXP-159's bar was pooled `+0.050` over the same-kind refit at `360` boards,
+  where that arm resolved `0.032613` from a spread of `0.219968`. **This card doubles the deciding population to
+  `720` boards** (`240` per held-out client), where the same spread resolves
+  `0.219968 / sqrt(720) x 2.813067 = 0.023062` (and EXP-159's own `w=16` spread of `0.200932` would resolve
+  `0.021064`). The pooled bar is **`+0.030`**: strictly above both numbers, and `0.020` - `40%` - below the `0.050`
+  bar it replaces. It names EXP-159's `0.050` as the bar it replaces; no other bar is re-cut.
+- **Declared weights, fixed here.** The weight multiplies the likelihood contribution of every visible same-kind
+  cell (the three training clients' `540` boards, added **once per client**, `180` each) and the L2 penalty is
+  scaled by the design's mean weight, exactly as EXP-159 defines it. `w = 1` is the bit-identical control and is not
+  a claim. The ladder is **`w in {8, 16, 32}`**, chosen here: it brackets EXP-159's crossing point (`w = 16`, where
+  both same-kind clients sat within `0.004` of their holds) without re-reading the weights that card already spent.
+- **Selection rule, fixed here.** The verdict names the **smallest weight whose rung meets all four components**;
+  if none does, the claim is refused and **no weight is claimed**.
+- Information: targets are the same-kind block's generator truth and the `v4b` corpus's generator truth. No human
+  label, no real capture, no deterministic-stage target, no ink or appearance override.
+- Generalization: fitted on the three real-match **training** clients plus `v4b`'s **training** split, decided on the
+  three held-out `realmatch` clients. The corpus's development and audit splits are not read.
+- Population: the union is the `540` same-kind boards (seeds `600000 + client_index*1000 + index`, `index < 180`)
+  plus the `6,912` `v4b` training cases (first `2,304` training groups at all `3` views, seed `20261119`,
+  `space="v4b"`): `7,452` boards and **`1,490,400`** visible cells, every cell of every board, which is EXP-159's
+  corrected count. Every rung fits the same cells and only their weights differ. **The deciding population is
+  `720` boards**: `240` per held-out client at `700000 + client_index*1000 + index`, `index < 240`, of which the
+  first `40` per client are the line's `120` gate boards.
+- **Admission:** a hard gate before any claim. On the `120`-board subset the deployed read must reproduce
+  `0.4556379977009091` pooled, the `540`-board same-kind refit must reproduce `0.5400303927057506` with its board
+  median `0.616516` and its client medians `0.708277`/`0.401248`/`0.687293`, and the weighted path at `w = 1` must
+  reproduce **EXP-159's control rung** `0.5676362609432364`, all at `1e-6`. A miss is a **void run**, not a
+  finding.
+- Kill: one claim with `4` components, none from this run, all read on the `720`-board population against **this
+  run's own reproduced same-kind refit** on the same boards (`base(x)`), at the selected weight.
+  **`repriced_union_decides` is met** only if all four hold:
+  (1) **pooled effect** - pooled F1 `>= base(pooled) + 0.030`, above the `0.023062` resolution;
+  (2) **`fourtris` holds** - its median `>= base(median) - 0.020`, above that client's `~0.017` resolution;
+  (3) **`blueprint` holds** - its median `>= base(median) - 0.020`, the same;
+  (4) **`fourwide` direction** - its median `>= base(median) + 0.030`. Its own resolution at `240` boards is
+  `~0.0527`, so this component is a **direction check**, never an effect claim: a miss refuses the compound and
+  says nothing about whether the corpus gain exists.
+  **`repriced_union_is_orderly`** is a reported shape, not a kill: pooled F1 must not fall from `w=8` to `w=16` to
+  `w=32`. Any component short is a **plain refusal** with its numbers reported, and no bar is re-cut.
+- **Artifact determination, required by this card:** the report must state whether the selected rung's pooled move
+  is (a) a re-priced effect, (b) a fit-budget artifact - any rung at the `25`-step cap - or (c) a statistical
+  artifact - the pooled delta at or below the run's own observed MDE. It must also report, per client, whether that
+  client's mean paired move exceeds its own MDE at `240` boards.
+- Refused by construction: no per-client fit; no threshold; no development/audit split; no ink or appearance
+  override; no seed-hunting; no weight outside the declared ladder; nothing ships.
+- Cheapest instrument: one hook on the published head module. `540` real-match reads, `6,912` corpus reads and
+  `840` decision reads (`120` gate plus `720` claim), with the corpus read once and reused by every rung.
+- Cost: `8,292` read passes; declared `4,608` MiB, `3,600` s, `9,600` work items under
+  `runs/exp160-repriced-union-r1-job.json`. The wall is priced from EXP-159's passing receipt (`2,066.6` s for
+  `7,932` passes and four fits) plus `360` decision boards at the measured rate.
+- Disk: one report under `4` MiB, no snapshot and no optimizer state.
