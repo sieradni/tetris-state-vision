@@ -511,6 +511,27 @@ class EvidenceContractTests(unittest.TestCase):
                        allowance, "## V-252 - CLOSED\n")
         self.assertIn("not recorded as OPEN", str(caught.exception))
 
+    def test_each_result_block_sits_under_its_own_cards_heading(self):
+        text = Path(CARDS).read_text(encoding="utf-8")
+        heading = None
+        placed = 0
+        for line in text.splitlines():
+            if line.startswith("## EXP-"):
+                heading = line[3:].split(" ")[0]
+                continue
+            match = re.match(r"- \*\*Result \(.*?report `docs/(exp\d+)-", line)
+            if not match:
+                continue
+            numeral = "EXP-" + match.group(1)[3:]
+            placed += 1
+            self.assertEqual(
+                numeral,
+                heading,
+                f"a result for {numeral} sits under {heading}: an insertion anchored on a line that also appears "
+                f"in the previous card put it in the wrong card",
+            )
+        self.assertGreaterEqual(placed, 5)
+
     def test_an_allowance_for_an_unknown_defect_is_refused(self):
         allowance = {"defect": "V-999", "registration": "0"*40,
                      "added": frozenset({"0"}), "removed": frozenset()}

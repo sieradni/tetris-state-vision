@@ -3596,4 +3596,7 @@ held.
 5. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no occupancy arm,
    threshold, frame, gate or claim changes; the development and audit splits stay unread and unspent; the `166`
    captures stay **no**; nothing is pushed and nothing ships. Report `docs/exp165-queue-panel.json`, receipt
-   `runs/exp165-queue-panel-r1-job.json`.
+   `runs/exp165-queue-panel-r1-job.json`. The result is closed at the repository's final head by
+   `runs/suite-checkpoint-r69-job.json` (`3,826` tests, no failures, no skips, `git_dirty: false`, at the last
+   commit, so no commit follows the receipt); the previous head's pass,
+   `runs/suite-checkpoint-r68-job.json`, took `622.401` s at a peak of `1,023,283,200` B at `f679bf4`.

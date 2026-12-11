@@ -14290,35 +14290,6 @@ and `all_three` as **unmeasured**.
   `2,000` work items under `runs/exp164-panel-icon-r1-job.json`.
 - Disk: one report well under `4` MiB, no snapshot and no optimizer state.
 
-- **Result (2026-12-11; report `docs/exp165-queue-panel.json`; job `runs/exp165-queue-panel-r1-job.json`): both claims
-  refused, determination `queue-fails`.** All seven gates held - the declared block, no rotated capture, the slot count
-  equal to each client's own `queue_count` on every board, every slot box inside the saved canvas and carrying content,
-  the corpus's icon label equal to the declared ink rule on every slot of both sides, and all seven pieces on both
-  sides - so every figure below is a measured slot.
-- **The panel carries every slot exactly on one held-out client.** `fourtris` reads `1,200` of `1,200` slots
-  (`1.000000`) and `240` of `240` boards joint-exact (`1.000000`), every slot index at `1.0`, against a `0.155833`
-  majority-class baseline. Reading the queue adds no error to the hold read on that client.
-- **`blueprint` is partial and cannot be exact.** `585` of `960` slots (`0.609375`, per index
-  `0.5875`/`0.5958`/`0.6958`/`0.5583`) against a `0.158333` baseline, and `17` of `240` boards joint-exact
-  (`0.070833`): its confusions keep structure (`O`, `I`, `Z` right; `T` read as `L` `152`, `L` as `J` `125`, `S` as `J`
-  `98`), so the panel carries part of the answer and not enough for the bar.
-- **`fourwide` carries no grey-level slot identity.** `0` of `720` slots, `0` of `240` boards joint, no index above
-  `0` - the same palette limit EXP-136 and EXP-164 measured, in a third place.
-- **The corpus's own label hides the queue on the same two clients.** On `blueprint` the state calls **every** slot
-  `unknown` (`960` of `960`, known fraction `0.0`); on `fourwide` it calls `628` of `720` unknown (known fraction
-  `0.127778`); on `fourtris` and the three training clients it hides nothing. So the release gate's queue term is
-  unreachable by label on two held-out clients whatever a read does, and the joint bar is unreachable on `blueprint` by
-  the read as well.
-- **The penalty is not the variable.** Leave-one-training-client-out slot accuracy is `0.177500` at all three declared
-  penalties, as in EXP-164, so the grid selected `0.1` by the tie rule and no figure depends on it.
-- **What this prices.** Every state term the release gate names is now measured at a granted box: occupancy (the read),
-  hold (EXP-164) and queue (this card). `fourtris` settles both panels exactly, `blueprint` settles neither, `fourwide`
-  settles neither, and the labels hide both on the two aliased clients. The next unread object is therefore **not**
-  another panel read: it is the step that turns a granted box into a predicted one (panel detection), and the
-  silhouette-declared icon truth that would let any of these terms be counted at the gate.
-- **Cost.** `126.893` s at a peak of `289,517,568` B inside the declared `1,800` s and `1,024` MiB, with the report's
-  own timer at `124.751` s.
-
 - **Result (2026-12-11; report `docs/exp164-panel-icon.json`; job `runs/exp164-panel-icon-r1-job.json`): both claims
   refused, determination `icon-fails`.** All six gates held - the block is the declared one, no client rotates its
   capture, every crop is the renderer's own slot inside the saved canvas, the corpus's own icon label is the declared
@@ -14452,3 +14423,8 @@ the component by policy. This card reads it.
   silhouette-declared icon truth that would let any of these terms be counted at the gate.
 - **Cost.** `126.893` s at a peak of `289,517,568` B inside the declared `1,800` s and `1,024` MiB, with the report's
   own timer at `124.751` s.
+- **Covered at the final head.** The result above is closed by `runs/suite-checkpoint-r69-job.json`: **passed**, exit
+  `0`, `3,826` tests and no failures with no skips, `git_dirty: false`, at the commit that carries this line - the
+  repository's last commit, so no commit comes after the receipt. Duration and peak are the receipt's own
+  `elapsed_seconds` and `peak_job_commit_bytes`; the same suite at the previous head
+  (`runs/suite-checkpoint-r68-job.json`) took `622.401` s at a peak of `1,023,283,200` B at `f679bf4`.
