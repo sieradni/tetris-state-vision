@@ -14125,3 +14125,74 @@ by two margins that sit at opposite ends of the spent curve.
   spread says `fourwide`'s boards prefer a different weight, so the next object is a per-client weight **predicted
   from the training clients' optima and applied blind to a held-out client** - a new card with its own seven
   answers, its own resolution arithmetic and its own gate, not an arm of this one.
+
+## EXP-163 - can a per-client weight be predicted from the training clients and applied blind? (step 1b, the per-client object)
+
+Status: **pre-registered before its gated run**, 2026-12-10. Instrument `scripts/exp163_per_client_weight.py`; the
+ladder, the descriptor, the rule, the bars and the gate constants are written into it and committed with this card.
+EXP-162's result and DIRECTION addendum eighty-nine name this card: the single global weight's window is closed, and
+the only object the rules leave is a weight **chosen per client**, whose one permitted source is the training clients.
+
+- Question: EXP-162 read `w = 16` and `w = 32` on the `1,440` boards and selected nothing - `fourwide`'s direction
+  check fails at both rungs (`-0.034253`, `-0.055081`) while the pooled read, `blueprint` and `fourtris` all clear -
+  so no single scalar holds all three clients. A per-client weight cannot be chosen from the held-out boards without
+  becoming a per-client fit on the client it decides. Is there a rule that takes each training client's own optimum and
+  predicts a held-out client's weight from observables alone, and does that prediction hold?
+- Mechanism: none is added to the read. The four heads `w in {1, 8, 16, 32}` are rebuilt from EXP-162's own seeds,
+  fit, standardisation, install and plain `logit > 0`; the held-out side is EXP-162's **committed per-board rows**,
+  re-read here. The only new object is a selection rule over those four rungs.
+- **Declared ladder, fixed here.** `w in {1, 8, 16, 32}`, the four weights EXP-162's report carries a per-board
+  column for. `w = 1` is the bit-identical control, `w = 8` is EXP-161's incumbent global rung, and `w = 16`/`w = 32`
+  are EXP-162's two higher rungs. No weight outside this set is read or reported.
+- **Declared rule, fixed here.** Each held-out client takes the optimum of the training client **nearest** to it in
+  the two frame parameters that identify a client in this record - playfield cell pitch and capture size, both
+  inference observable - standardised over the six `realmatch` clients. Distance is Euclidean on the two standardised
+  coordinates. The measurement mean and spread are `(29.666667, 925.833333)` and `(5.587685, 125.640249)`. The rule's
+  geometry alone, before any training read, is: `blueprint` at `0.0000` from `tetrio-singleplayer` (`1.3461` from
+  `tetra-league`, `3.7586` from `quickplay`), `fourtris` at `0.3579` from `singleplayer` (`1.6459`, `4.0061`), and
+  `fourwide` at `0.4440` from `tetra-league` (`1.7901` from `singleplayer`, `2.0337` from `quickplay`). A distance tie
+  goes to the smaller weight; a training client's own optimum is the ladder weight with the highest board median,
+  ties to the smaller weight. **The rule never reads a held-out label.**
+- Population: the held-out side is EXP-162's `1,440` boards - `480` per held-out `realmatch` client at
+  `700000 + client_index*1000 + index`, `index < 480`, the line's own sampler, seed base and stride. The training
+  side is `240` **fresh** boards per training client at `900000 + client_index*1000 + index`, `index < 240`, a draw
+  no prior card reads. The fit population is unchanged from EXP-159/160/161/162: `540` same-kind boards plus the
+  `6,912` `v4b` training cases of the declared `space="v4b"` split, `7,452` boards and `1,490,400` visible cells.
+- **Resolution arithmetic, stated before the run.** On this population EXP-161 measured per-client paired spreads of
+  `0.104154`/`0.106521`/`0.308292`, which resolve `0.013346`, `0.013649` and `0.039503` at `480` boards. At `240`
+  training boards the same-kind spread resolves `0.018860`, so a training client's optimum is **decided** only when it
+  beats the runner-up by more than `0.018860`; the run reports that flag per client and never calls an undecided
+  optimum a finding. The `0.020` margin is above the two same-kind clients' resolution and below `fourwide`'s
+  `0.039503`, so `fourwide`'s comparison is a **direction, never an effect claim**.
+- **Bars, fixed here.** (1) `training_optima_are_not_uniform` - the three training clients do not all have the same
+  ladder optimum; if they do, the rule cannot choose a per-client weight and the card says so. (2)
+  `the_blind_rule_holds_every_held_out_client` - each held-out client's board median at its predicted weight is at
+  least its own at the incumbent `w = 8` minus `0.020`. (3) `the_blind_rule_finds_the_label_chosen_rung` - each
+  held-out client's board median at its predicted weight is at least the best declared rung's median for that client
+  minus `0.020`, where the best rung is the **label-chosen bound** and is reported as a bound, never as a claim.
+- Kill: claim 2 is refused if any held-out client's median at its predicted weight falls more than `0.020` below its
+  own `w = 8` median; claim 3 is refused if any falls more than `0.020` below that client's label-chosen rung. A
+  refused claim is never re-priced and no fifth weight, no second descriptor and no second rule is read.
+- **Admission:** a hard gate before any claim. EXP-162's committed rows must be the declared block (`1,440` rows,
+  `480` per client, prefix flags at `240`), its ladder must be the declared one, its per-rung **board medians and
+  client medians must reproduce from those rows at `1e-9`**, and the rebuilt `w = 8`/`w = 16`/`w = 32` heads must
+  reproduce EXP-162's recorded `train_f1` to `1e-9` and its recorded step counts exactly, with no head at the
+  `25`-step cap. A miss is a **void run**, not a finding.
+- **Artifact determination, required by this card:** `per-client-rule-holds` (claims 1-3 met),
+  `per-client-rule-partial` (claim 2 met, claim 3 refused), `per-client-rule-misses` (claim 2 refused),
+  `rule-uniform` (the three training optima are one rung), or `void` (an admission gate failed).
+- Information: the training side's targets are the same-kind generator truth; the held-out side is EXP-162's own
+  record. No human label, no real capture, no deterministic-stage target, no ink or appearance override.
+- Generalization: the rule is fitted on nothing - it is the three training clients' measured optima plus a declared
+  geometric nearest-client map - and is applied to the three held-out `realmatch` clients. The corpus's development
+  and audit splits are not read, and the `166` captures are not read.
+- Refused by construction: no per-client fit; no weight chosen from a held-out board; no threshold; no fifth rung;
+  no second descriptor or distance; no development/audit split; no seed-hunting; nothing ships.
+- Cheapest instrument: one fit pass and one read pass, reusing EXP-159's union design and EXP-162's rung names.
+  `540` same-kind reads, `6,912` corpus reads and `720` fresh training reads, with `4` fits; the held-out side costs
+  no read because it is committed rows.
+- Cost: `8,172` read passes and four fits; declared `4,608` MiB, `7,200` s, `9,000` work items under
+  `runs/exp163-per-client-weight-r1-job.json`. The wall is EXP-162's passing receipt (`6,385.291` s for `9,012`
+  reads and five fits) scaled down for one fewer fit and `840` fewer reads, with the V-386 lesson applied: the
+  declared ceiling covers the projected shape by about `1.2x`, not by a single fit's margin.
+- Disk: one report under `4` MiB, no snapshot and no optimizer state.
