@@ -14192,7 +14192,8 @@ the only object the rules leave is a weight **chosen per client**, whose one per
   `540` same-kind reads, `6,912` corpus reads and `720` fresh training reads, with `4` fits; the held-out side costs
   no read because it is committed rows.
 - Cost: `8,172` read passes and four fits; declared `4,608` MiB, `7,200` s, `9,000` work items under
-  `runs/exp163-per-client-weight-r1-job.json`. The wall is EXP-162's passing receipt (`6,385.291` s for `9,012`
+  `runs/exp163-per-client-weight-r2-job.json` (the first launch, `-r1`, was killed by its launcher and is kept as
+  `runs/exp163-per-client-weight-r1-launch-killed.json`; V-387). The wall is EXP-162's passing receipt (`6,385.291` s for `9,012`
   reads and five fits) scaled down for one fewer fit and `840` fewer reads, with the V-386 lesson applied: the
   declared ceiling covers the projected shape by about `1.2x`, not by a single fit's margin.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.

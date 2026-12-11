@@ -8309,4 +8309,5 @@ reads `r1`.
 **Standing instrument:** `scripts/run_bounded.py`'s receipt (`status`, `exit_code`, `elapsed_seconds`) read beside the
 report the run writes; a receipt that says `running` with no report is a killed launch, not a live job.
 
-**Green run:** `runs/suite-checkpoint-r57-job.json`.
+**Green run:** `runs/suite-checkpoint-r62-job.json` (passed, exit `0`, `3,810` tests and no failures in
+`378.475` s at `2a0c163`, `git_dirty: false`).
