@@ -79,9 +79,9 @@ CARD = {
         "stride_slack": STRIDE_SLACK,
         "top_slack": TOP_SLACK,
         "width_slack": WIDTH_SLACK,
-        "rule": ("the slot is a thin line pair of one colour (each edge bracketed by a different colour) whose two"
-                 " vertical sides carry one other colour; the queue is a stack of them at one even stride and the hold"
-                 " is the one at its top"),
+        "rule": ("the slot is a thin line pair (each edge bracketed by a different colour) at one x-range whose two"
+                 " vertical sides carry one colour; the queue is a stack of them at one even stride and the hold is the"
+                 " one at its top"),
     },
     "diagnostic": ("the fill's inset inside each granted slot (EXP-166's measure), reported beside the outline read so"
                    " the two reads can be compared on the same boards"),
@@ -178,44 +178,51 @@ def detect(image):
     canvas = (quantised.shape[1], quantised.shape[0])
     keys, counts = np.unique(quantised.reshape(-1, 3), axis=0, return_counts=True)
     order = np.argsort(counts)[::-1][:COLOURS]
-    best = None
+    segments = []
     for index in order:
         colour = keys[index]
-        segments = row_segments(np.all(quantised == colour, axis=2))
-        if len(segments) > MAX_SEGMENTS:
+        found = row_segments(np.all(quantised == colour, axis=2))
+        if len(found) > MAX_SEGMENTS:
             continue
-        segments = [item for item in segments if is_line(quantised, colour, *item)]
-        boxes = outlined(quantised, colour, segments)
-        if not STACK <= len(boxes) <= MAX_RECTS:
-            continue
-        boxes.sort(key=lambda box: box[1])
-        best_column = []
-        for anchor in boxes:
-            width = anchor[2]-anchor[0]
-            column = [box for box in boxes if abs((box[2]-box[0])-width) <= WIDTH_SLACK
-                      and box[1] > anchor[1] and box[0] < anchor[2] and anchor[0] < box[2]]
-            column.sort(key=lambda box: box[1])
-            run, stride = [anchor], None
-            for box in column:
-                step = box[1]-run[-1][1]
-                if step <= 0:
-                    continue
-                if stride is None or abs(step-stride) <= STRIDE_SLACK:
-                    run.append(box)
-                    stride = step if stride is None else stride
-            if len(run) > len(best_column):
-                best_column = run
-        if not STACK <= len(best_column) <= MAX_STACK:
-            continue
-        width = best_column[0][2]-best_column[0][0]
-        holds = [box for box in boxes
-                 if abs((box[2]-box[0])-width) <= WIDTH_SLACK and abs(box[1]-best_column[0][1]) <= TOP_SLACK
-                 and not (box[0] < best_column[0][2] and best_column[0][0] < box[2])]
-        if not holds:
-            continue
-        score = (len(best_column), sum(box[3]-box[1] for box in best_column))
-        if best is None or score > best[0]:
-            best = (score, tuple(int(value) for value in keys[index].tolist()), holds[0], best_column)
+        segments.extend(item for item in found if is_line(quantised, colour, *item))
+    best = None
+    if STACK <= len(segments) <= MAX_SEGMENTS*COLOURS:
+        boxes = outlined(quantised, None, segments)
+        if STACK <= len(boxes) <= MAX_RECTS:
+            boxes.sort(key=lambda box: box[1])
+            best_column = []
+            for first in range(len(boxes)):
+                head = boxes[first]
+                width = head[2]-head[0]
+                for second in range(first+1, len(boxes)):
+                    stride = boxes[second][1]-head[1]
+                    if stride > MAX_HEIGHT:
+                        break
+                    if stride <= 0 or abs((boxes[second][2]-boxes[second][0])-width) > WIDTH_SLACK:
+                        continue
+                    if head[0] >= boxes[second][2] or boxes[second][0] >= head[2]:
+                        continue
+                    run = [head, boxes[second]]
+                    for box in boxes[second+1:]:
+                        step = box[1]-run[-1][1]
+                        if step <= 0 or abs(step-stride) > STRIDE_SLACK:
+                            continue
+                        if abs((box[2]-box[0])-width) > WIDTH_SLACK:
+                            continue
+                        if box[0] >= run[-1][2] or run[-1][0] >= box[2]:
+                            continue
+                        run.append(box)
+                    if len(run) > len(best_column):
+                        best_column = run
+            if STACK <= len(best_column) <= MAX_STACK:
+                width = best_column[0][2]-best_column[0][0]
+                holds = [box for box in boxes
+                         if abs((box[2]-box[0])-width) <= WIDTH_SLACK
+                         and abs(box[1]-best_column[0][1]) <= TOP_SLACK
+                         and not (box[0] < best_column[0][2] and best_column[0][0] < box[2])]
+                if holds:
+                    score = (len(best_column), sum(box[3]-box[1] for box in best_column))
+                    best = (score, "mixed", holds[0], best_column)
     if best is None:
         return None
     return {"colour": best[1], "hold": best[2], "queue": best[3]}

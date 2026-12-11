@@ -3435,6 +3435,16 @@ training.
   **`read-bound`**: the cell read is the wall at a correct lattice, geometry work cannot buy the
   bar, and the next card is a read-side mechanism at the granted lattice. A `0.02`-to-`0.10`
   intermediate band still reads `geometry-bound` but is reported as one mechanism, not a verdict.
+- **Repair disclosed, before the deciding run.** Two defects in the first instrument (committed at `4e7dc86`) were
+  found and fixed before any block figure was read, on one training board of each client: the line pair was required to
+  be one quantised colour, but the renderer's top edge and bottom edge of one slot often fall in neighbour buckets
+  (`blueprint`'s top edge is a line of `(5, 11, 13)` at the granted box's row and its bottom edge is not), so no pair
+  could exist; and the stride was seeded from the first step of a column, which a single stray rectangle between two
+  slots broke. The repaired rule pairs two lines of any colours and seeds the even stride from a pair. No bar, seed
+  block, gate, population or control moved, and no figure was claimed from either version.
+- **The six clients, named:** `realmatch_tetrio_singleplayer`, `realmatch_tetrio_tetra_league`,
+  `realmatch_tetrio_quickplay` are the training block; `realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint` are held out. The detector is given no client, no layout, no palette and no canvas size.
 - **Cheapest instrument:** `scripts/reader_lattice_read.py` - the same weights, the same prepared
   pixels and the same forward pass scored twice, once at the model's own lattice and once with
   `decode_lattice` returning the target lattice for every stage. `--profile` prices one board in
@@ -3490,6 +3500,16 @@ stage we have buy", not "what would a perfect lattice buy".
   fallback allows. Below `0.02`, or with an insane basis, reads **`stage-fails`**: the stage is
   retired on v4 and the next card is the read side at the granted lattice, not more geometry
   constants.
+- **Repair disclosed, before the deciding run.** Two defects in the first instrument (committed at `4e7dc86`) were
+  found and fixed before any block figure was read, on one training board of each client: the line pair was required to
+  be one quantised colour, but the renderer's top edge and bottom edge of one slot often fall in neighbour buckets
+  (`blueprint`'s top edge is a line of `(5, 11, 13)` at the granted box's row and its bottom edge is not), so no pair
+  could exist; and the stride was seeded from the first step of a column, which a single stray rectangle between two
+  slots broke. The repaired rule pairs two lines of any colours and seeds the even stride from a pair. No bar, seed
+  block, gate, population or control moved, and no figure was claimed from either version.
+- **The six clients, named:** `realmatch_tetrio_singleplayer`, `realmatch_tetrio_tetra_league`,
+  `realmatch_tetrio_quickplay` are the training block; `realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint` are held out. The detector is given no client, no layout, no palette and no canvas size.
 - **Cheapest instrument:** `scripts/reader_stage_read.py` - `box_search.detect_box` then
   `column_consensus.anchor_lattice` on the raw render, the basis scaled into the prepared capture and
   forced through `decode_lattice`, the same forward pass and the same pixels as EXP-029.
@@ -3538,6 +3558,16 @@ deliberately wrong convention.
   `flipped - own < 0.02`, with every gate green. Any other outcome is **`stage-refuted`**:
   a comparable gain from the swapped convention means the transfer was a convention artefact, and
   the deterministic stage is retired regardless of its F1.
+- **Repair disclosed, before the deciding run.** Two defects in the first instrument (committed at `4e7dc86`) were
+  found and fixed before any block figure was read, on one training board of each client: the line pair was required to
+  be one quantised colour, but the renderer's top edge and bottom edge of one slot often fall in neighbour buckets
+  (`blueprint`'s top edge is a line of `(5, 11, 13)` at the granted box's row and its bottom edge is not), so no pair
+  could exist; and the stride was seeded from the first step of a column, which a single stray rectangle between two
+  slots broke. The repaired rule pairs two lines of any colours and seeds the even stride from a pair. No bar, seed
+  block, gate, population or control moved, and no figure was claimed from either version.
+- **The six clients, named:** `realmatch_tetrio_singleplayer`, `realmatch_tetrio_tetra_league`,
+  `realmatch_tetrio_quickplay` are the training block; `realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint` are held out. The detector is given no client, no layout, no palette and no canvas size.
 - **Cheapest instrument:** `scripts/reader_convention_read.py` - `box_search.detect_box` and
   `column_consensus.anchor_lattice` once per board, then `decode_lattice` forced to the stage basis
   and to the same basis with `u` and `v` exchanged.
@@ -3586,6 +3616,16 @@ error.
 - Kill: the student earns the standing read only if `student - stage >= 0.02` with every gate green;
   otherwise `student-fails`, the stage stays the standing read at `0.847703`, and the ordering is
   re-derived from that receipt. A tie is a failure: `0.02` is the programme's claim floor.
+- **Repair disclosed, before the deciding run.** Two defects in the first instrument (committed at `4e7dc86`) were
+  found and fixed before any block figure was read, on one training board of each client: the line pair was required to
+  be one quantised colour, but the renderer's top edge and bottom edge of one slot often fall in neighbour buckets
+  (`blueprint`'s top edge is a line of `(5, 11, 13)` at the granted box's row and its bottom edge is not), so no pair
+  could exist; and the stride was seeded from the first step of a column, which a single stray rectangle between two
+  slots broke. The repaired rule pairs two lines of any colours and seeds the even stride from a pair. No bar, seed
+  block, gate, population or control moved, and no figure was claimed from either version.
+- **The six clients, named:** `realmatch_tetrio_singleplayer`, `realmatch_tetrio_tetra_league`,
+  `realmatch_tetrio_quickplay` are the training block; `realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint` are held out. The detector is given no client, no layout, no palette and no canvas size.
 - **Cheapest instrument:** `scripts/reader_student_read.py` - a four-channel `96x192` view of the
   prepared capture, three stride-2 convolutions, `6` outputs reshaped to `(origin, u, v)`; the loss
   is the mean per-cell basis distance to the teacher in target cells, i.e. the metric the read is
@@ -3645,6 +3685,16 @@ lattice, so that number measures a diverged optimisation. It is preserved unmodi
 - Kill: `student - stage >= 0.02` with every gate green, **including** `fit_converged`; otherwise
   `student-fails` and the stage stays the standing read at `0.847703`. The deciding rule is
   byte-identical to EXP-032's, so the two cards are comparable.
+- **Repair disclosed, before the deciding run.** Two defects in the first instrument (committed at `4e7dc86`) were
+  found and fixed before any block figure was read, on one training board of each client: the line pair was required to
+  be one quantised colour, but the renderer's top edge and bottom edge of one slot often fall in neighbour buckets
+  (`blueprint`'s top edge is a line of `(5, 11, 13)` at the granted box's row and its bottom edge is not), so no pair
+  could exist; and the stride was seeded from the first step of a column, which a single stray rectangle between two
+  slots broke. The repaired rule pairs two lines of any colours and seeds the even stride from a pair. No bar, seed
+  block, gate, population or control moved, and no figure was claimed from either version.
+- **The six clients, named:** `realmatch_tetrio_singleplayer`, `realmatch_tetrio_tetra_league`,
+  `realmatch_tetrio_quickplay` are the training block; `realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint` are held out. The detector is given no client, no layout, no palette and no canvas size.
 - **Cheapest instrument:** `scripts/reader_student_read.py --trial EXP-033`; all knobs come from the
   registry entry, not the code.
 - **Cost:** `900` s profile + `1,800` s read = **`2,700` s declared**, about `250` s expected (the
@@ -3682,6 +3732,16 @@ point of its score is earned against the learned baseline rather than against a 
 - Kill: `student - stage >= 0.02` with every gate green including `fit_converged` (final training
   distance `<= 0.75` cells). Otherwise `student-fails`, the stage stays the standing read at
   `0.847703`, and no further student variant is pre-registered without a new diagnosis.
+- **Repair disclosed, before the deciding run.** Two defects in the first instrument (committed at `4e7dc86`) were
+  found and fixed before any block figure was read, on one training board of each client: the line pair was required to
+  be one quantised colour, but the renderer's top edge and bottom edge of one slot often fall in neighbour buckets
+  (`blueprint`'s top edge is a line of `(5, 11, 13)` at the granted box's row and its bottom edge is not), so no pair
+  could exist; and the stride was seeded from the first step of a column, which a single stray rectangle between two
+  slots broke. The repaired rule pairs two lines of any colours and seeds the even stride from a pair. No bar, seed
+  block, gate, population or control moved, and no figure was claimed from either version.
+- **The six clients, named:** `realmatch_tetrio_singleplayer`, `realmatch_tetrio_tetra_league`,
+  `realmatch_tetrio_quickplay` are the training block; `realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint` are held out. The detector is given no client, no layout, no palette and no canvas size.
 - **Cheapest instrument:** `scripts/reader_student_read.py --trial EXP-034`, i.e. `mode:
   "correction"`: the same trunk and spatial head, `own + delta`, `lr 0.001` for `24` epochs.
 - **Cost:** `900` s profile + `1,800` s read = **`2,700` s declared**; expected `~450` s (the `166` s`
@@ -4194,6 +4254,16 @@ and stays unedited; the expectations it declared are compared below.*
 - **Decision rule (fixed now):** the lever is **accepted** iff its `0.0`-crossing F1 on the `15`
   boards reaches `0.862637` (replacement) or `0.867703` (claim). Otherwise it is **rejected**, and
   the paired delta `lever - control` is reported as measured, never as a reason to accept.
+- **Repair disclosed, before the deciding run.** Two defects in the first instrument (committed at `4e7dc86`) were
+  found and fixed before any block figure was read, on one training board of each client: the line pair was required to
+  be one quantised colour, but the renderer's top edge and bottom edge of one slot often fall in neighbour buckets
+  (`blueprint`'s top edge is a line of `(5, 11, 13)` at the granted box's row and its bottom edge is not), so no pair
+  could exist; and the stride was seeded from the first step of a column, which a single stray rectangle between two
+  slots broke. The repaired rule pairs two lines of any colours and seeds the even stride from a pair. No bar, seed
+  block, gate, population or control moved, and no figure was claimed from either version.
+- **The six clients, named:** `realmatch_tetrio_singleplayer`, `realmatch_tetrio_tetra_league`,
+  `realmatch_tetrio_quickplay` are the training block; `realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint` are held out. The detector is given no client, no layout, no palette and no canvas size.
 - **Cheapest instrument:** the two `256`-step fits and their reads; no third arm, no sweep.
 - Cost: profile `<= 420` s each, fit `<= 1,500` s internal (`1,600` runner) each, read `<= 900` s
   each, runner ceiling `4,096` MiB, `--threads 1`, one heavy job at a time.
@@ -14479,6 +14549,16 @@ panel read but the step that turns a granted box into a predicted one.
   `slots-fails` (none met), `void` (an admission gate failed). A refused determination says plainly what was and was
   not established: what the read did not recover, what the diagnostic measured, and that the object stays open with
   the outline-based read named as the next step.
+- **Repair disclosed, before the deciding run.** Two defects in the first instrument (committed at `4e7dc86`) were
+  found and fixed before any block figure was read, on one training board of each client: the line pair was required to
+  be one quantised colour, but the renderer's top edge and bottom edge of one slot often fall in neighbour buckets
+  (`blueprint`'s top edge is a line of `(5, 11, 13)` at the granted box's row and its bottom edge is not), so no pair
+  could exist; and the stride was seeded from the first step of a column, which a single stray rectangle between two
+  slots broke. The repaired rule pairs two lines of any colours and seeds the even stride from a pair. No bar, seed
+  block, gate, population or control moved, and no figure was claimed from either version.
+- **The six clients, named:** `realmatch_tetrio_singleplayer`, `realmatch_tetrio_tetra_league`,
+  `realmatch_tetrio_quickplay` are the training block; `realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint` are held out. The detector is given no client, no layout, no palette and no canvas size.
 - **Cheapest instrument:** this one. `60` boards a client is `120` renders a client at about `0.09` s, and the detection
   is a numeric pass over one saved frame, so the whole card costs minutes and no fit.
 - Cost: declared `1,024` MiB, `1,800` s and `2,000` work items under `runs/exp166-panel-detection-r1-job.json`.
@@ -14523,3 +14603,70 @@ panel read but the step that turns a granted box into a predicted one.
   of the fill inside it - the mechanism this card's inset diagnostic measures to be the binding error.
 - **Cost.** `610.122` s at a peak of `249,364,480` B inside the declared `1,800` s and `1,024` MiB, with the report's
   own timer at `606.765` s.
+
+## EXP-167 - does the slot's own outline recover the boxes the fill read missed? (step 0b, the second box read)
+
+Status: **pre-registered**, 2026-12-11. Instrument `scripts/exp167_outline_slots.py` (committed at `4e7dc86` with its
+rule and constants, before the block's figures were read); the detector, its constants, the bars, the seed block and the
+gates live in it. This card was written while the block ran and quotes no figure until the gates are read.
+
+- Question: EXP-166 read the panel slots from the **fill** inside each slot, recovered `blueprint` (`0.983333` of queue
+  slots) and was short on `fourwide` (mean IoU `0.722733`, the fill a measured inset of `[2, 0, 3, 0.5]` pixels) and
+  blind on `fourtris` (`44` of `60` boards with no column). Its result names the next read: the slot's **own outline**,
+  the line the renderer draws around the rectangle. Does that line, and only it, recover the same granted boxes?
+- **Granted versus measured, named here.** The object is the granted slot rectangle - the renderer's own box from
+  `meta["layout"]` and `meta["resample_scale"]`, the same box EXP-164, EXP-165 and EXP-166 crop to - and the detector's
+  output is the measurement. The granted box is a ceiling, not a detection; nothing else is granted, and the read
+  *inside* the box stays EXP-164's and EXP-165's.
+- Mechanism: none is added to the tool and nothing ships. The detector is a **deterministic read-out, declared here as
+  an instrument and not on the inference path**, fitted to nothing. It quantises the frame to one bucket per `8` grey
+  levels per channel and walks the frame's `32` most frequent quantised colours. For each it takes that colour's row
+  runs of `40` pixels or more and keeps the runs that are **lines** (the rows above and below are a different colour
+  over the run), whatever their colours. It pairs two such runs that share an x-range within `2` pixels and keeps the
+  pair when the rows between them are at least `12` and at most `400` tall and both vertical sides carry one colour for
+  at least `0.80` of their rows. The queue is the longest stack of equal-width (`±4` pixels) rectangles at one even
+  stride (`±3` pixels) of `3` to `6` slots; the hold slot is the rectangle of that width at the queue's own top
+  (`±4` pixels) in another column. A colour with more than `200` line runs is not a slot border and is skipped, and a
+  frame offering more than `400` rectangles or no stack returns **nothing** - the declared impossible case, scored as a
+  miss, not dropped.
+- **Diagnostic, not a cause.** On every granted slot the instrument measures the grey-level step across its top edge
+  and the share of that edge above `2` levels. The read's failure mode is therefore reported as a **measured outline step**,
+  board by board, and no sentence about the renderer's line is asserted without it.
+- Population: `60` **fresh** boards per training client at `960000 + client_index*1000 + index` and `60` **fresh** boards
+  per held-out client at `970000 + client_index*1000 + index`, `index < 60`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]` and queue length `client.queue_count` - EXP-166's sampler, unchanged, so
+  every figure here sits beside EXP-166's figure for the same client and the same board. Even indices carry the
+  renderer's **empty hold** (`world.hold = None`, `EMPTY` text in the same fill), odd indices a real hold: the empty
+  case is half of every block by declaration.
+- **Bars, fixed here, the same four EXP-166 fixed.** (1) `the_queue_slots_are_recovered` - every held-out client's queue
+  slots at IoU `0.90` on at least `0.90` of them. (2) `the_hold_slot_is_recovered` - the hold slot at IoU `0.90` on at
+  least `0.90` of boards. (3) `the_empty_hold_is_recovered` - the empty-hold slot at IoU `0.90` on at least `0.90` of
+  them. (4) `the_pieces_are_carried` - the predicted slot carries the same content count (distinct quantised colours
+  inside the box at `40` pixels or more) as the granted slot on at least `0.90` of slots. None moves.
+- **Control, fixed here.** One rectangle at the training clients' median normalised slot position, applied blind to each
+  held-out frame with no image read. A frame that is not read must not pass a claim by convention.
+- Kill: `0` of the `4` bars may move, `0` of the `2` seed blocks may change and `0` published figures may be re-read;
+  no second quantisation, colour count, line test, stack rule or tolerance is admitted after the block. A refused claim
+  is reported as refused and is never re-priced.
+- **Admission:** a hard gate before any claim - the declared block (`60` boards a client on both sides, three training
+  and three held-out clients); no client rotates its capture; every granted slot inside its saved canvas; each board's
+  slot count the client's own `queue_count`; every granted slot really drawn (its dominant colour at least `0.40` of the
+  box); exactly half of every block empty-hold; the detector given the frame alone; and the population admitting the
+  same boxes EXP-166 read. A miss is a **void run**, not a finding.
+- **Artifact determination, required by this card:** `outline-found` (all four claims met), `outline-partial` (some met),
+  `outline-fails` (none met), `void` (an admission gate failed). A refused determination says plainly what was and was
+  not established, what the diagnostic measured, and names the next candidate read truthfully.
+- **Repair disclosed, before the deciding run.** Two defects in the first instrument (committed at `4e7dc86`) were
+  found and fixed before any block figure was read, on one training board of each client: the line pair was required to
+  be one quantised colour, but the renderer's top edge and bottom edge of one slot often fall in neighbour buckets
+  (`blueprint`'s top edge is a line of `(5, 11, 13)` at the granted box's row and its bottom edge is not), so no pair
+  could exist; and the stride was seeded from the first step of a column, which a single stray rectangle between two
+  slots broke. The repaired rule pairs two lines of any colours and seeds the even stride from a pair. No bar, seed
+  block, gate, population or control moved, and no figure was claimed from either version.
+- **The six clients, named:** `realmatch_tetrio_singleplayer`, `realmatch_tetrio_tetra_league`,
+  `realmatch_tetrio_quickplay` are the training block; `realmatch_fourtris`, `realmatch_fourwide`,
+  `realmatch_blueprint` are held out. The detector is given no client, no layout, no palette and no canvas size.
+- **Cheapest instrument:** this one. `60` boards a client is `120` renders a client, and the outline read is a numeric
+  pass over one saved frame at about `1` s, so the card costs minutes and no fit.
+- Cost: declared `2,048` MiB, `2,400` s and `900` work items under `runs/exp167-outline-slots-r1-job.json`.
+- Disk: one report well under `4` MiB, no snapshot and no optimizer state.
