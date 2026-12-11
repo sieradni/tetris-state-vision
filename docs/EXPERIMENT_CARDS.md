@@ -14231,3 +14231,61 @@ the only object the rules leave is a weight **chosen per client**, whose one per
   committed rows instead. `runs/exp163-per-client-weight-r1-launch-killed.json` is the first launch, killed by its own
   launcher's pipeline at `0.177` s and kept as the record of that launch (V-387). Nothing ships and the standing
   deployable read stays `0.540030`.
+
+## EXP-164 - does the hold panel carry its piece, and does an icon read transfer blind? (step 0a, the unmeasured state term)
+
+Status: **pre-registered before its gated run**, 2026-12-11. Instrument `scripts/exp164_panel_icon.py`; the crop, the
+reader, the class set, the bars, the seed block and the gates are written into it and committed with this card.
+EXP-154's result and the handoff page name this card: the released read settles `0` of `120` boards' hold, `0` of `480`
+queue slots and `0` `all_three`, because the tool refuses both components by policy, and the page records queue, hold
+and `all_three` as **unmeasured**.
+
+- Question: the tool's refusal is a policy, not a measurement. Does the image carry the held piece at all, and does a
+  read fitted only on the three **training** clients name a **held-out** client's held piece? This is the release
+  gate's second component and it has never been scored against the world's own piece.
+- Mechanism: none is added to the tool and nothing ships. The panel box is **granted** from the client's declared
+  layout - the same standing EXP-029's granted lattice has - so the figure is an **information-and-transfer ceiling**,
+  not a deployable read; a deployable version needs panel detection, which is a separate card. The reader is one-vs-all
+  ridge regression over `7` pieces plus `empty`, on pooled grey levels, with per-client standardisation by that client's
+  own boards (label-free), and the penalty chosen by leave-one-training-client-out accuracy on training labels only from
+  the declared grid `{1e-3, 1e-2, 1e-1}` (ties to the larger penalty).
+- **Declared crop, fixed here.** `meta["layout"]` is the **source** layout and the saved image is the resampled capture,
+  so every rect and offset is scaled by `meta["resample_scale"]`. The content slot is the rect's rows from `y0 + 30 + 2`
+  to `y1 - 6` and its columns from `x0 + 6` to `x1 - 6` (`_panel_height` declares a `30`-pixel header and `_draw_hold`
+  insets by `6`). `_mini_icon` centres the piece's bounding box in that slot, so the read crops a centred
+  `4 * icon` by `2 * icon` box, `icon = max(6, min(14, _icon(client.cell)))` - the renderer's own hold icon size. Each
+  crop is pooled to `16 x 8` and `8 x 4` grey levels.
+- Population: `240` **fresh** boards per training client at `920000 + client_index*1000 + index` for the fit, and `240`
+  **fresh** boards per held-out client at `930000 + client_index*1000 + index` for the decision, both
+  `index < 240`, archetype `ARCHETYPE_ORDER[(client_index + index) % 8]` and queue length from the client - the line's
+  own sampler. No prior card reads either seed base.
+- **Truth, fixed here.** The world's own held piece (`empty` where the world holds nothing), **not** the corpus label.
+  That is the card's point: `ink_aliases_v4` marks a held piece `unknown` whenever its ink is shared with another
+  piece, a per-cell rule applied to a whole icon. The run's census reports how many held-out boards that hides.
+- **Bars, fixed here.** (1) `icon_identity_transfers` - every held-out client's eight-class exact accuracy on the
+  granted hold slot is at least `0.90`. (2) `empty_is_read_from_the_panel` - every held-out client's recall on the
+  boards whose world hold is empty is at least `0.90`, and the same recall pooled over the three held-out clients is at
+  least `0.95`.
+- Kill: no second feature family, a second reader, a second crop, a second seed block or a moved bar - `0` bars
+  move and `0` seeds change. A refused claim is reported as refused and is never re-priced.
+- **Admission:** a hard gate before any claim - the block is the declared one (`240` boards per client on both sides,
+  three training and three held-out clients); no client rotates its capture; every crop is inside the saved canvas and
+  carries non-zero content; the corpus's own icon label equals the declared ink rule on every board of both sides; and
+  all eight classes appear on both sides. A miss is a **void run**, not a finding.
+- **Artifact determination, required by this card:** `icon-transfers` (both claims met), `icon-partial` (one met),
+  `icon-fails` (neither), or `void` (an admission gate failed).
+- Information: the targets are the same-kind generator's own held piece; the corpus's icon label is reported beside it.
+  No human label, no real capture, no deterministic-stage target, no ink or appearance override.
+- Generalization: the reader is fitted on the three `realmatch` **training** clients and decided on the three
+  **held-out** ones; the development and audit splits and the `166` captures are not read.
+- Refused by construction: no per-client fit (one reader for all six clients), no label from a held-out board, no
+  occupancy arm, no threshold, no second panel and nothing shipped.
+- Cheapest instrument: one render pass and one closed-form fit per penalty; `1,440` renders, no training loop and no
+  optimizer state.
+- **Pilot, disclosed.** After two crop corrections (the source-rect read and the whole-slot pool, both before this card
+  was written) the reader was piloted on a **disjoint** block, `120` boards per client at `940000`/`950000`:
+  `realmatch_fourtris` `1.0` exact and `1.0` empty recall, `realmatch_blueprint` `0.9` and `1.0`, `realmatch_fourwide`
+  `0.0` and `0.0`. No bar, crop, reader or seed changed after that pilot; the pilot block is never a deciding block.
+- Cost: `1,440` renders measured at about `0.09` s each (`63.078` s for `720`); declared `1,024` MiB, `1,800` s and
+  `2,000` work items under `runs/exp164-panel-icon-r1-job.json`.
+- Disk: one report well under `4` MiB, no snapshot and no optimizer state.
