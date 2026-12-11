@@ -378,17 +378,17 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r61-job.json` - the milestone suite re-issued at the head that carries EXP-163's card, report and recording over `3,810` tests, which is the run this page's
-citation is written for, so the citation is validated for identity until that run closes. `runs/suite-checkpoint-r56-job.json` passed `3,801` tests with no skips in `887.359` s at `3eea743` (`git_dirty:
-false`, peak `995,368,960` B) and is the prior checkpoint; `runs/suite-checkpoint-r55-job.json` passed `3,801` tests (`4` skipped) in `979.875` s at `f4bb40f`.
+**Gate receipt:** `runs/suite-checkpoint-r62-job.json` - the milestone suite re-issued at the head that carries EXP-163's card, report and recording over `3,810` tests, which is the run this page's
+citation is written for, so the citation is validated for identity until that run closes. `runs/suite-checkpoint-r56-job.json` passed `3,801` tests with no skips in `887.359` s at `3eea743`
+(`git_dirty: false`, peak `995,368,960` B) and is the prior checkpoint; `runs/suite-checkpoint-r55-job.json` passed `3,801` tests (`4` skipped) in `979.875` s at `f4bb40f`.
 
-History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r53` failed on the three
-guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was repaired rather
-than the tests), `-r58` was killed by its own launcher's pipeline (V-387), `-r59` failed only on the two receipt guards because the page still cited `r56`, and `-r60` failed on the four receipt names this
-line had shortened; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false`. Earlier passes, all retained as the record of their repair: `runs/suite-
-checkpoint-r48-job.json` passed `3,770` at `94542be`, `-r47` to `-r44` passed before it, `-r43` failed on one guard alone (a literal cell-map slice in `scripts/exp155_abstention.py`), `-r42` and `-r40`
-passed, `-r41` was refused at admission by the V-030 path rule so no receipt of that number ran a test, `runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards (because
-`scripts/exp153_composition.py` moved after `r38`'s head), `runs/suite-checkpoint-r38-job.json` passed `3,675` at `a2a9974`, `runs/suite-checkpoint-r37-job.json` passed at `bb73c6b`, `-r36` failed on eight
-guard tests (an edit dropped the `r34` entry they pin), `runs/suite-checkpoint-r35-job.json` passed at `62b0921`, `runs/suite-checkpoint-r34-job.json` passed at `a0487a6`, `runs/suite-
-checkpoint-r23-job.json` passed at `183a579`, and `-r33` down to `-r8` are all retained under the same name and each records its own repair in [BUG_LOG.md](BUG_LOG.md); `-r5` was refused by the host guard
-(`memory_pressure`, exit `125`) and `-r6`/`-r7` were stopped by a runner restart.
+History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r53` failed on the
+three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
+repaired rather than the tests), `-r58` was killed by its own launcher's pipeline (V-387), `-r59` failed only on the two receipt guards because the page still cited `r56`, and `-r60` failed on the
+four receipt names this line had shortened; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false`. Earlier passes, all retained as the record of
+their repair: `runs/suite-checkpoint-r48-job.json` passed `3,770` at `94542be`, `-r47` to `-r44` passed before it, `-r43` failed on one guard alone (a literal cell-map slice in
+`scripts/exp155_abstention.py`), `-r42` and `-r40` passed, `-r41` was refused at admission by the V-030 path rule so no receipt of that number ran a test, `runs/suite-checkpoint-r39-job.json` failed
+only on the two receipt guards (because `scripts/exp153_composition.py` moved after `r38`'s head), `runs/suite-checkpoint-r38-job.json` passed `3,675` at `a2a9974`,
+`runs/suite-checkpoint-r37-job.json` passed at `bb73c6b`, `-r36` failed on eight guard tests (an edit dropped the `r34` entry they pin), `runs/suite-checkpoint-r35-job.json` passed at `62b0921`,
+`runs/suite-checkpoint-r34-job.json` passed at `a0487a6`, `runs/suite-checkpoint-r23-job.json` passed at `183a579`, and `-r33` down to `-r8` are all retained under the same name and each records its
+own repair in [BUG_LOG.md](BUG_LOG.md); `-r5` was refused by the host guard (`memory_pressure`, exit `125`) and `-r6`/`-r7` were stopped by a runner restart.
