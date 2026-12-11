@@ -8283,3 +8283,30 @@ card's `Cost:` line, read in `tests/test_exp162_weight_ladder.py`.
 
 **Green run:** `runs/suite-checkpoint-r55-job.json`.
 
+## V-387 - a launcher's pipeline teardown killed a run and left its receipt reading `running`
+
+**What happened:** EXP-163's first launch was started as a backgrounded shell whose output was piped through `tail`.
+The pipeline's reader closed when the shell was torn down, the runner's kill-on-close job object took the child with
+it at `0.177` s, and the receipt `runs/exp163-per-client-weight-r1-job.json` was left with `"status": "running"`,
+`"exit_code": null` and no report. The same tree, launched with its output redirected to a file instead of a pipe,
+ran to `passed` in `2,828.095` s (`runs/exp163-per-client-weight-r2-job.json`).
+
+**Why it mattered:** a receipt at `running` is indistinguishable from a live job by its status field alone, so a later
+reader could take a killed launch for a run in progress, or cite it as evidence of a run that never happened. The
+tree was not touched: `git_dirty` was `false` at launch and no report was written.
+
+**Root cause:** the pipe was the job's exit path. The runner's job object is kill-on-close, so when the pipeline's
+reader vanished the whole job tree closed with it, and the receipt is written by the supervisor at the end of its own
+life - which the kill pre-empted.
+
+**Fix:** the killed receipt is retained under its own name, `runs/exp163-per-client-weight-r1-launch-killed.json`, and
+the launch was re-issued as `r2` with `> logfile 2>&1` and no pipe. The card's result names both receipts. No claim
+reads `r1`.
+
+**Detection class:** a launch form whose pipe is the job's lifetime, recorded against a receipt that reports
+`running` with `elapsed_seconds` below one second and no `git_dirty` transition.
+
+**Standing instrument:** `scripts/run_bounded.py`'s receipt (`status`, `exit_code`, `elapsed_seconds`) read beside the
+report the run writes; a receipt that says `running` with no report is a killed launch, not a live job.
+
+**Green run:** `runs/suite-checkpoint-r57-job.json`.

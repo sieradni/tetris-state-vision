@@ -1,0 +1,563 @@
+{
+ "experiment": "EXP-163",
+ "git": {
+  "head": "5037582dd19432c1ceefc85e58f817d1216898b6",
+  "dirty": false
+ },
+ "question": "can a per-client weight be predicted from the three training clients' own optima and applied blind to a held-out client, at a bar the population can decide?",
+ "bar": {
+  "frame": "own",
+  "replaces": "EXP-162's single-global-weight ladder; that axis is closed as measured and this card reads the per-client object the rules leave, on the same four heads and the same held-out rows",
+  "record_fit_boards": 540,
+  "record_pooled_f1": 0.5400303927057506,
+  "record_board_median": 0.616516,
+  "record_client_median": {
+   "realmatch_fourtris": 0.708277,
+   "realmatch_fourwide": 0.401248,
+   "realmatch_blueprint": 0.687293
+  },
+  "baseline_pooled_f1": 0.4556379977009091,
+  "control_pooled_f1": 0.5676362609432364,
+  "margin": 0.02,
+  "hold": 0.02,
+  "deciding_boards": 480,
+  "train_boards": 240,
+  "train_seed": 900000,
+  "train_stride": 1000,
+  "ladder": [
+   1,
+   8,
+   16,
+   32
+  ],
+  "descriptor": [
+   "cell",
+   "capture"
+  ],
+  "selection_rule": "each held-out client takes the optimum of the training client nearest in the standardised (cell, capture) descriptor; ties in distance go to the smaller weight, and a training client's optimum is the ladder weight with the highest board median, ties to the smaller weight",
+  "exp162": {
+   "pooled": {
+    "w8": 0.5787458776319734,
+    "w16": 0.576232,
+    "w32": 0.57349
+   },
+   "client_median": {
+    "w8": {
+     "realmatch_blueprint": 0.6896551724137931,
+     "realmatch_fourtris": 0.6911335578002245,
+     "realmatch_fourwide": 0.39999999999999997
+    }
+   }
+  },
+  "resolvable": {
+   "unit": "board",
+   "held_out_cases": 1440,
+   "train_cases": 720,
+   "held_out_sd": {
+    "realmatch_blueprint": 0.104154,
+    "realmatch_fourtris": 0.106521,
+    "realmatch_fourwide": 0.308292
+   },
+   "held_out_mde": {
+    "realmatch_blueprint": 0.013346,
+    "realmatch_fourtris": 0.013649,
+    "realmatch_fourwide": 0.039503
+   },
+   "train_mde_at_240": 0.01886,
+   "note": "EXP-161 measured these held-out paired spreads on this same population; at `240` training boards the same spread resolves `0.018860` (`mde = 2.80539 x sd / sqrt(n)`, `sd = 0.104154`), so a training client's optimum is decided only when it beats the runner-up by more than that, and the `0.020` margin sits just above it. The held-out `0.020` bar sits above the two same-kind clients' `0.0133`/`0.0136` resolution and below `fourwide`'s `0.039503`, so `fourwide`'s comparison is a direction and never an effect claim."
+  },
+  "note": "the held-out side is read from `docs/exp162-weight-ladder.json`'s per-board rows, which this run gates by reproducing that report's own board medians and client medians; the training side is measured on fresh boards and the four heads are gated by reproducing EXP-162's recorded fit summaries"
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "committed_ladder_is_the_declared_one": true,
+  "w8_medians_reproduce_from_rows": true,
+  "w16_medians_reproduce_from_rows": true,
+  "w32_medians_reproduce_from_rows": true,
+  "w8_fit_reproduced": true,
+  "w16_fit_reproduced": true,
+  "w32_fit_reproduced": true,
+  "no_head_hit_the_step_cap": true
+ },
+ "gate_only": false,
+ "held_out": {
+  "boards_per_client": 480,
+  "boards": 1440,
+  "medians": {
+   "control_w1": {
+    "board_median": 0.625,
+    "client_median": {
+     "realmatch_blueprint": 0.6871843434343434,
+     "realmatch_fourtris": 0.6666666666666667,
+     "realmatch_fourwide": 0.5070646766169153
+    }
+   },
+   "w8": {
+    "board_median": 0.6146230007616146,
+    "client_median": {
+     "realmatch_blueprint": 0.6896551724137931,
+     "realmatch_fourtris": 0.6911335578002245,
+     "realmatch_fourwide": 0.39999999999999997
+    }
+   },
+   "w16": {
+    "board_median": 0.6116780045351474,
+    "client_median": {
+     "realmatch_blueprint": 0.6956521739130435,
+     "realmatch_fourtris": 0.7052139037433156,
+     "realmatch_fourwide": 0.3464102564102564
+    }
+   },
+   "w32": {
+    "board_median": 0.6040450658341252,
+    "client_median": {
+     "realmatch_blueprint": 0.6974610625133347,
+     "realmatch_fourtris": 0.7096774193548387,
+     "realmatch_fourwide": 0.32558139534883723
+    }
+   }
+  },
+  "source": "docs/exp162-weight-ladder.json"
+ },
+ "training": {
+  "boards_per_client": 240,
+  "seed": 900000,
+  "stride": 1000,
+  "clients": {
+   "realmatch_tetrio_singleplayer": {
+    "heads": {
+     "control_w1": {
+      "weight": 1,
+      "board_median": 0.6789083557951483
+     },
+     "w8": {
+      "weight": 8,
+      "board_median": 0.7161172161172161,
+      "delta_vs_control": {
+       "format": "tetris-vision-power-check/1",
+       "unit": "case",
+       "units": 240,
+       "cases": 240,
+       "mean": 0.0351827076538515,
+       "sd": 0.05728003812945842,
+       "se": 0.003697410562425305,
+       "df": 239,
+       "alpha": 0.05,
+       "power": 0.8,
+       "critical": 2.8130671625004045,
+       "mde": 0.010401064239440778,
+       "claim_floor": 0.02
+      }
+     },
+     "w16": {
+      "weight": 16,
+      "board_median": 0.7310710498409332,
+      "delta_vs_control": {
+       "format": "tetris-vision-power-check/1",
+       "unit": "case",
+       "units": 240,
+       "cases": 240,
+       "mean": 0.04507582834919302,
+       "sd": 0.07365810791440089,
+       "se": 0.004754610421093723,
+       "df": 239,
+       "alpha": 0.05,
+       "power": 0.8,
+       "critical": 2.8130671625004045,
+       "mde": 0.013375038446060972,
+       "claim_floor": 0.02
+      }
+     },
+     "w32": {
+      "weight": 32,
+      "board_median": 0.7382783882783883,
+      "delta_vs_control": {
+       "format": "tetris-vision-power-check/1",
+       "unit": "case",
+       "units": 240,
+       "cases": 240,
+       "mean": 0.05442622648643882,
+       "sd": 0.0895346072892159,
+       "se": 0.005779434049005906,
+       "df": 239,
+       "alpha": 0.05,
+       "power": 0.8,
+       "critical": 2.8130671625004045,
+       "mde": 0.016257936141095268,
+       "claim_floor": 0.02
+      }
+     }
+    },
+    "optimum": 32,
+    "runner_up": 16,
+    "gap": 0.007207338437455135,
+    "separable": false,
+    "boards": 240
+   },
+   "realmatch_tetrio_tetra_league": {
+    "heads": {
+     "control_w1": {
+      "weight": 1,
+      "board_median": 0.6534536891679747
+     },
+     "w8": {
+      "weight": 8,
+      "board_median": 0.6845710165825523,
+      "delta_vs_control": {
+       "format": "tetris-vision-power-check/1",
+       "unit": "case",
+       "units": 240,
+       "cases": 240,
+       "mean": 0.03732468417185964,
+       "sd": 0.05689253790041044,
+       "se": 0.003672397530196065,
+       "df": 239,
+       "alpha": 0.05,
+       "power": 0.8,
+       "critical": 2.8130671625004045,
+       "mde": 0.010330700899842138,
+       "claim_floor": 0.02
+      }
+     },
+     "w16": {
+      "weight": 16,
+      "board_median": 0.6936054421768708,
+      "delta_vs_control": {
+       "format": "tetris-vision-power-check/1",
+       "unit": "case",
+       "units": 240,
+       "cases": 240,
+       "mean": 0.04955806019293056,
+       "sd": 0.07031964731112086,
+       "se": 0.004539113715785838,
+       "df": 239,
+       "alpha": 0.05,
+       "power": 0.8,
+       "critical": 2.8130671625004045,
+       "mde": 0.012768831740732334,
+       "claim_floor": 0.02
+      }
+     },
+     "w32": {
+      "weight": 32,
+      "board_median": 0.7027027027027026,
+      "delta_vs_control": {
+       "format": "tetris-vision-power-check/1",
+       "unit": "case",
+       "units": 240,
+       "cases": 240,
+       "mean": 0.05636852085105534,
+       "sd": 0.08294685312878963,
+       "se": 0.00535419634646858,
+       "df": 239,
+       "alpha": 0.05,
+       "power": 0.8,
+       "critical": 2.8130671625004045,
+       "mde": 0.0150617139238304,
+       "claim_floor": 0.02
+      }
+     }
+    },
+    "optimum": 32,
+    "runner_up": 16,
+    "gap": 0.009097260525831818,
+    "separable": false,
+    "boards": 240
+   },
+   "realmatch_tetrio_quickplay": {
+    "heads": {
+     "control_w1": {
+      "weight": 1,
+      "board_median": 0.6141439205955335
+     },
+     "w8": {
+      "weight": 8,
+      "board_median": 0.644614543466375,
+      "delta_vs_control": {
+       "format": "tetris-vision-power-check/1",
+       "unit": "case",
+       "units": 240,
+       "cases": 240,
+       "mean": 0.02096431630845774,
+       "sd": 0.06663092040965496,
+       "se": 0.004301007418151092,
+       "df": 239,
+       "alpha": 0.05,
+       "power": 0.8,
+       "critical": 2.8130671625004045,
+       "mde": 0.012099022733671482,
+       "claim_floor": 0.02
+      }
+     },
+     "w16": {
+      "weight": 16,
+      "board_median": 0.6502032520325203,
+      "delta_vs_control": {
+       "format": "tetris-vision-power-check/1",
+       "unit": "case",
+       "units": 240,
+       "cases": 240,
+       "mean": 0.02512284209306142,
+       "sd": 0.08929026343954659,
+       "se": 0.005763661721330615,
+       "df": 239,
+       "alpha": 0.05,
+       "power": 0.8,
+       "critical": 2.8130671625004045,
+       "mde": 0.01621356752403571,
+       "claim_floor": 0.02
+      }
+     },
+     "w32": {
+      "weight": 32,
+      "board_median": 0.6697819314641745,
+      "delta_vs_control": {
+       "format": "tetris-vision-power-check/1",
+       "unit": "case",
+       "units": 240,
+       "cases": 240,
+       "mean": 0.030397899144013744,
+       "sd": 0.11999080520733377,
+       "se": 0.007745373171100365,
+       "df": 239,
+       "alpha": 0.05,
+       "power": 0.8,
+       "critical": 2.8130671625004045,
+       "mde": 0.02178825492893406,
+       "claim_floor": 0.02
+      }
+     }
+    },
+    "optimum": 32,
+    "runner_up": 16,
+    "gap": 0.019578679431654256,
+    "separable": true,
+    "boards": 240
+   }
+  }
+ },
+ "cells": {
+  "total": 1490400,
+  "same_kind": 108000,
+  "corpus": 1382400
+ },
+ "corpus_coverage": {
+  "cases": 6912,
+  "configurations": 20
+ },
+ "seconds": 2824.358,
+ "verdict": "per-client-weight-scored",
+ "void": false,
+ "rule": {
+  "descriptor": [
+   "cell",
+   "capture"
+  ],
+  "selection_rule": "each held-out client takes the optimum of the training client nearest in the standardised (cell, capture) descriptor; ties in distance go to the smaller weight, and a training client's optimum is the ladder weight with the highest board median, ties to the smaller weight",
+  "observation": {
+   "mean": [
+    29.666666666666668,
+    925.8333333333334
+   ],
+   "deviation": [
+    5.587684872413404,
+    125.6402492136716
+   ],
+   "standardised": {
+    "realmatch_tetrio_singleplayer": [
+     0.7755149820146713,
+     0.7813313590274588
+    ],
+    "realmatch_tetrio_tetra_league": [
+     -0.29827499308256616,
+     -0.030510392627558124
+    ],
+    "realmatch_tetrio_quickplay": [
+     -1.7299949598788829,
+     -2.0203186074682855
+    ],
+    "realmatch_fourtris": [
+     1.1334449737137504,
+     0.7813313590274588
+    ],
+    "realmatch_fourwide": [
+     -0.6562049847816454,
+     -0.29316507698653416
+    ],
+    "realmatch_blueprint": [
+     0.7755149820146713,
+     0.7813313590274588
+    ]
+   }
+  },
+  "per_client": {
+   "realmatch_blueprint": {
+    "nearest": "realmatch_tetrio_singleplayer",
+    "distances": {
+     "realmatch_tetrio_singleplayer": 0.0,
+     "realmatch_tetrio_tetra_league": 1.3461470723325932,
+     "realmatch_tetrio_quickplay": 3.7585665623603166
+    },
+    "predicted_weight": 32,
+    "descriptor": {
+     "cell": 34,
+     "capture": 1024
+    }
+   },
+   "realmatch_fourtris": {
+    "nearest": "realmatch_tetrio_singleplayer",
+    "distances": {
+     "realmatch_tetrio_singleplayer": 0.35792999169907913,
+     "realmatch_tetrio_tetra_league": 1.6458763905754077,
+     "realmatch_tetrio_quickplay": 4.006061755397511
+    },
+    "predicted_weight": 32,
+    "descriptor": {
+     "cell": 36,
+     "capture": 1024
+    }
+   },
+   "realmatch_fourwide": {
+    "nearest": "realmatch_tetrio_tetra_league",
+    "distances": {
+     "realmatch_tetrio_singleplayer": 1.7900739242640282,
+     "realmatch_tetrio_tetra_league": 0.443960991724967,
+     "realmatch_tetrio_quickplay": 2.033736518941159
+    },
+    "predicted_weight": 32,
+    "descriptor": {
+     "cell": 26,
+     "capture": 889
+    }
+   }
+  },
+  "predicted": {
+   "realmatch_blueprint": 32,
+   "realmatch_fourtris": 32,
+   "realmatch_fourwide": 32
+  }
+ },
+ "applied": {
+  "realmatch_blueprint": {
+   "predicted_weight": 32,
+   "predicted_rung": "w32",
+   "median": 0.6974610625133347,
+   "incumbent_w8": 0.6896551724137931,
+   "delta_vs_w8": 0.007805890099541579,
+   "clears_w8": true,
+   "label_chosen_weight": 32,
+   "label_chosen_rung": "w32",
+   "label_chosen_median": 0.6974610625133347,
+   "gap_to_label_chosen": 0.0,
+   "finds_label_chosen": true,
+   "direction_only": false
+  },
+  "realmatch_fourtris": {
+   "predicted_weight": 32,
+   "predicted_rung": "w32",
+   "median": 0.7096774193548387,
+   "incumbent_w8": 0.6911335578002245,
+   "delta_vs_w8": 0.018543861554614294,
+   "clears_w8": true,
+   "label_chosen_weight": 32,
+   "label_chosen_rung": "w32",
+   "label_chosen_median": 0.7096774193548387,
+   "gap_to_label_chosen": 0.0,
+   "finds_label_chosen": true,
+   "direction_only": false
+  },
+  "realmatch_fourwide": {
+   "predicted_weight": 32,
+   "predicted_rung": "w32",
+   "median": 0.32558139534883723,
+   "incumbent_w8": 0.39999999999999997,
+   "delta_vs_w8": -0.07441860465116273,
+   "clears_w8": false,
+   "label_chosen_weight": 1,
+   "label_chosen_rung": "control_w1",
+   "label_chosen_median": 0.5070646766169153,
+   "gap_to_label_chosen": 0.1814832812680781,
+   "finds_label_chosen": false,
+   "direction_only": true
+  }
+ },
+ "claims": {
+  "training_optima_are_not_uniform": {
+   "claim": "the three training clients do not all have the same ladder optimum",
+   "verdict": "refused",
+   "optima": {
+    "realmatch_tetrio_singleplayer": 32,
+    "realmatch_tetrio_tetra_league": 32,
+    "realmatch_tetrio_quickplay": 32
+   }
+  },
+  "the_blind_rule_holds_every_held_out_client": {
+   "claim": "every held-out client's board median at its predicted weight is within `0.020` of its own at the incumbent `w = 8`",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_blueprint": {
+     "value": 0.6974610625133347,
+     "incumbent": 0.6896551724137931,
+     "floor": 0.6696551724137931,
+     "clears": true
+    },
+    "realmatch_fourtris": {
+     "value": 0.7096774193548387,
+     "incumbent": 0.6911335578002245,
+     "floor": 0.6711335578002244,
+     "clears": true
+    },
+    "realmatch_fourwide": {
+     "value": 0.32558139534883723,
+     "incumbent": 0.39999999999999997,
+     "floor": 0.37999999999999995,
+     "clears": false
+    }
+   }
+  },
+  "the_blind_rule_finds_the_label_chosen_rung": {
+   "claim": "every held-out client's board median at its predicted weight is within `0.020` of the best declared rung's median for that client",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_blueprint": {
+     "value": 0.6974610625133347,
+     "label_chosen": "w32",
+     "label_chosen_median": 0.6974610625133347,
+     "floor": 0.6774610625133347,
+     "clears": true
+    },
+    "realmatch_fourtris": {
+     "value": 0.7096774193548387,
+     "label_chosen": "w32",
+     "label_chosen_median": 0.7096774193548387,
+     "floor": 0.6896774193548387,
+     "clears": true
+    },
+    "realmatch_fourwide": {
+     "value": 0.32558139534883723,
+     "label_chosen": "control_w1",
+     "label_chosen_median": 0.5070646766169153,
+     "floor": 0.4870646766169153,
+     "clears": false
+    }
+   }
+  }
+ },
+ "resolution": {
+  "held_out_mde": {
+   "realmatch_blueprint": 0.013346,
+   "realmatch_fourtris": 0.013649,
+   "realmatch_fourwide": 0.039503
+  },
+  "train_mde_at_240": 0.01886,
+  "note": "EXP-161 measured these held-out paired spreads on this same population; at `240` training boards the same spread resolves `0.018860` (`mde = 2.80539 x sd / sqrt(n)`, `sd = 0.104154`), so a training client's optimum is decided only when it beats the runner-up by more than that, and the `0.020` margin sits just above it. The held-out `0.020` bar sits above the two same-kind clients' `0.0133`/`0.0136` resolution and below `fourwide`'s `0.039503`, so `fourwide`'s comparison is a direction and never an effect claim."
+ },
+ "determination": {
+  "kind": "rule-uniform",
+  "detail": {
+   "optimum": 32,
+   "detail": "every training client's optimum is the same rung, so the rule cannot choose a per-client weight and the blind application is the global rung EXP-161/162 already refused"
+  }
+ },
+ "deployable": false
+}

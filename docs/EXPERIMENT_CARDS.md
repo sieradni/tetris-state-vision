@@ -14196,3 +14196,37 @@ the only object the rules leave is a weight **chosen per client**, whose one per
   reads and five fits) scaled down for one fewer fit and `840` fewer reads, with the V-386 lesson applied: the
   declared ceiling covers the projected shape by about `1.2x`, not by a single fit's margin.
 - Disk: one report under `4` MiB, no snapshot and no optimizer state.
+
+- **Result (2026-12-11; report `docs/exp163-per-client-weight.json`; job `runs/exp163-per-client-weight-r2-job.json`):
+  all three claims refused, determination `rule-uniform`.** All nine gates held: EXP-162's committed rows are the
+  declared block and reproduce their board and client medians at `1e-9` per rung, and the rebuilt `w = 8`/`w = 16`/
+  `w = 32` heads reproduce EXP-162's recorded `train_f1` (`0.674375`/`0.675523`/`0.673542`) at `10` steps, with no
+  head at the `25`-step cap - so the run is not void and every held-out figure is EXP-162's own board.
+- **The training clients' optima are one rung.** On `240` fresh boards each, the ladder `w = 1/8/16/32` reads
+  `0.678908`/`0.716117`/`0.731071`/`0.738278` on `tetrio-singleplayer`, `0.653454`/`0.684571`/`0.693605`/`0.702703` on
+  `tetra-league` and `0.614144`/`0.644615`/`0.650203`/`0.669782` on `quickplay`. Every curve rises monotonically and
+  peaks at the top declared rung, so all three optima are `w = 32` and `training_optima_are_not_uniform` is refused.
+- **The top rung is not decided by the card's own resolution.** The `w = 32` minus `w = 16` gaps are `0.007207`,
+  `0.009097` and `0.019579` against the pre-registered `0.018860`, so only `quickplay`'s optimum is separated from its
+  runner-up: the other two clients are still rising at the ladder's end. That is a property of the training
+  population, not a tie-break rule, and the ladder is not widened to find a turn-over.
+- **The blind application is the global rung, and it fails where the training population is silent.** All three
+  held-out clients are nearest in geometry to a training client whose optimum is `w = 32` - `blueprint` at `0.0000`
+  from `singleplayer`, `fourtris` at `0.3579`, `fourwide` at `0.4440` from `tetra-league` - so the rule hands each of
+  them `w = 32`: `blueprint` `0.697461` (`+0.007806` over its own `w = 8` median), `fourtris` `0.709677`
+  (`+0.018544`), `fourwide` `0.325581` (`-0.074419`). `the_blind_rule_holds_every_held_out_client` is refused.
+- **`fourwide`'s label-chosen rung is the control rung.** Its best declared rung is `w = 1` at `0.507065`, `0.181483`
+  above the rule's pick, so `the_blind_rule_finds_the_label_chosen_rung` is refused - while the two same-kind clients'
+  label-chosen rung is `w = 32`, which the rule reproduces exactly (`0.000000` gap). The rule is exact where the
+  training population speaks and silent exactly where it does not.
+- **This is the axis's second independent mechanism, and it closes the per-client object as a rule.** EXP-162
+  measured the first: no single global weight spans the two clients' windows. This run measures the second: the only
+  permitted source of a per-client weight - the training clients' own optima - is uniform and its curve does not turn
+  over, so no rule built from it can choose `fourwide`'s end of the ladder. Choosing the weight from the held-out
+  boards would be a per-client fit on the client it decides, so no third form is admitted and the ladder, the
+  descriptor and the bars are never re-priced.
+- **Cost.** The run spent `2,828.095` s at a peak of `3,600,449,536` B inside the declared `7,200` s and `4,608` MiB;
+  the card's `1.2x` arithmetic over-covered it because it priced EXP-162's decision passes, which this card reads from
+  committed rows instead. `runs/exp163-per-client-weight-r1-launch-killed.json` is the first launch, killed by its own
+  launcher's pipeline at `0.177` s and kept as the record of that launch (V-387). Nothing ships and the standing
+  deployable read stays `0.540030`.

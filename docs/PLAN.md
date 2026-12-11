@@ -370,6 +370,17 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-11 (k) - the per-client weight is closed too, and the axis has two mechanisms.**
+EXP-163 measured each training client's optimum on the declared ladder and applied the nearest-client rule blind to
+the three held-out clients, with all nine gates green (EXP-162's rows reproduce their medians at `1e-9` and the
+rebuilt heads reproduce the recorded `train_f1`). All three training optima are `w = 32` - the ladder rises
+monotonically on that population and two of the three top-rung gaps (`0.007207`, `0.009097`) sit under the card's
+`0.018860` - so the rule hands `w = 32` to every held-out client: `blueprint` `+0.007806`, `fourtris` `+0.018544`,
+`fourwide` `-0.074419` against their own `w = 8` medians. Both blind claims are refused, the determination is
+`rule-uniform`, and `fourwide`'s label-chosen rung (`w = 1` at `0.507065`) is `0.181483` above the pick. With
+EXP-162's closed window this is the axis's second independent mechanism, so the per-client object closes as a wall at
+this design and no card is admitted next on it (DIRECTION addendum ninety, `docs/exp163-per-client-weight.json`).
+
 **Current step, 2026-12-10 (j) - the single global weight's window is closed, and the per-client weight is next.**
 EXP-162 read the two unread rungs at the same `1,440` boards with all eight gates green, and selected nothing:
 `w = 16` reads pooled `0.576232`, `blueprint` `0.695652` and `fourtris` `0.705214` (all clear) against `fourwide`

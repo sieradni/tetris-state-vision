@@ -3508,3 +3508,35 @@ smallest-clearing-rung rule fixed before the run. All eight gates held.
    arithmetic. It needs its own card with the seven answers, its own resolution arithmetic and its own gate; it is
    not an arm of EXP-162 and it does not re-open the global-weight window.
 6. **Nothing moves.** `0.540030` stays the banked same-kind refit, `0.455638` the deployed read, and nothing ships.
+
+## Addendum ninety - the per-client weight is not predictable either, and the axis now has two mechanisms (2026-12-11)
+
+Addendum eighty-nine left one object: a weight chosen per client, predicted from the training clients' own optima.
+EXP-163 measured those optima on `240` fresh boards per training client at `900000 + client_index*1000 + index`, and
+applied the predicted weight blind through a descriptor fixed before the run - the held-out client's nearest training
+client in standardised playfield pitch and capture size. All nine gates held: EXP-162's committed per-board rows
+reproduce their board and client medians at `1e-9`, and the rebuilt heads reproduce the recorded
+`train_f1` (`0.674375`/`0.675523`/`0.673542`) at `10` steps.
+
+1. **The training population's ladder does not turn over.** `singleplayer` reads
+   `0.678908`/`0.716117`/`0.731071`/`0.738278`, `tetra-league` `0.653454`/`0.684571`/`0.693605`/`0.702703` and
+   `quickplay` `0.614144`/`0.644615`/`0.650203`/`0.669782` at `w = 1/8/16/32`: all three rise monotonically and all
+   three optima are the top declared rung. The `w = 32` minus `w = 16` gaps (`0.007207`, `0.009097`, `0.019579`)
+   sit under the card's own `0.018860` for two clients, so those optima are undecided and the record does not call
+   them decided.
+2. **The declared rule is therefore uniform, and the blind application fails.** Every held-out client is nearest to a
+   training client whose optimum is `w = 32` (`blueprint` `0.0000`, `fourtris` `0.3579`, `fourwide` `0.4440` in the
+   descriptor), so the rule gives all three `w = 32`: `blueprint` `+0.007806` and `fourtris` `+0.018544` against their
+   own `w = 8` medians, `fourwide` `-0.074419`. Both blind claims are refused and the determination is `rule-uniform`.
+3. **The failure is exactly where the training population is silent.** `fourwide`'s label-chosen best declared rung is
+   the control, `w = 1` at `0.507065`, `0.181483` above the rule's pick; the two same-kind clients' label-chosen rung
+   is also `w = 32`, which the rule reproduces with a `0.000000` gap. A rule can only be as per-client as its source,
+   and its source has one optimum for three clients.
+4. **The axis now carries two independent mechanisms, so it closes as a wall at this design.** EXP-162 measured that
+   no single global weight spans the two constraints' windows; this run measures that the only permitted source of a
+   per-client weight is uniform and does not turn over, so no rule built from it can reach the other end. Choosing the
+   weight on the held-out boards is a per-client fit on the client it decides (addendum eighty-one), so no third form
+   is admitted, and the ladder, the descriptor and the bars are never re-priced.
+5. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no head,
+   threshold, frame, gate or claim changes; the corpus's development and audit splits stay unread and unspent; the
+   `166` captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.

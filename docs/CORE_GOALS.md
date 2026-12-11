@@ -115,6 +115,19 @@ spent (EXP-145's fit-side restriction, EXP-151's capacity, EXP-146 to EXP-153's 
 saturates at `540` boards of these clients (EXP-140). No read card on either is admitted; the standing deployable
 read stays `0.540030` (DIRECTION addendum eighty).
 
+**2026-12-11 (EXP-163 - the per-client weight is not predictable either, and the axis closes):** a weight chosen per
+client cannot be predicted from the training clients at this design. On `240` fresh boards per training client the
+declared ladder reads `0.678908`/`0.716117`/`0.731071`/`0.738278` (`singleplayer`),
+`0.653454`/`0.684571`/`0.693605`/`0.702703` (`tetra-league`) and `0.614144`/`0.644615`/`0.650203`/`0.669782`
+(`quickplay`) at `w = 1/8/16/32`: every curve rises monotonically to its top, so all three optima are `w = 32`, and
+the top two rungs are `0.007207` and `0.009097` apart - under the card's `0.018860` - for two of the three. The
+declared nearest-client rule therefore gives `w = 32` to all three held-out clients (`blueprint` `+0.007806`,
+`fourtris` `+0.018544`, `fourwide` `-0.074419` against their own `w = 8` medians), both blind claims are refused and
+the determination is `rule-uniform`. The rule is exact where the training population speaks (`fourtris`'s and
+`blueprint`'s label-chosen rung is also `w = 32`) and silent where it does not (`fourwide`'s is `w = 1` at `0.507065`,
+`0.181483` above the pick). With EXP-162's closed window this is the axis's second independent mechanism, so the
+per-client object closes as a measured wall. Nothing ships (DIRECTION addendum ninety).
+
 **2026-12-10 (EXP-162 - the single global weight's window is closed):** no global weight holds the three held-out
 clients at once. On the same `1,440` boards as EXP-161, with all eight gates green, `w = 16` clears the pooled bar
 (`0.576232` against `0.567537`) and both same-kind holds (`blueprint` `0.695652`, `fourtris` `0.705214`) but moves
