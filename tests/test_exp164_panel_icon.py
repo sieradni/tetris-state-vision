@@ -58,7 +58,7 @@ class PanelIconCardTests(unittest.TestCase):
         self.assertEqual(INSET, 6)
         self.assertEqual(tuple(POOLS), ((16, 8), (8, 4)))
         self.assertEqual(tuple(RIDGE_GRID), (1e-3, 1e-2, 1e-1))
-        self.assertEqual(tuple(CLASSES), tuple(PIECES)+("empty",))
+        self.assertEqual(tuple(CLASSES), tuple(sorted(PIECES))+("empty",))
         self.assertEqual(IDENTITY_BAR, 0.90)
         self.assertEqual(EMPTY_BAR, 0.90)
         self.assertEqual(POOLED_EMPTY_BAR, 0.95)
