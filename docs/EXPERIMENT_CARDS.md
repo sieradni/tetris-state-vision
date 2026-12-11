@@ -14482,3 +14482,9 @@ panel read but the step that turns a granted box into a predicted one.
   is a numeric pass over one saved frame, so the whole card costs minutes and no fit.
 - Cost: declared `1,024` MiB, `1,800` s and `2,000` work items under `runs/exp166-panel-detection-r1-job.json`.
 - Disk: one report well under `4` MiB, no snapshot and no optimizer state.
+
+- **Repair disclosed, before the deciding run.** The first launch (`runs/exp166-panel-detection-r1-job.json`) died at
+  `574.386` s with a `MemoryError` inside the renderer: the instrument kept every saved frame in the block and passed
+  its declared `1,024` MiB at `1,076,391,936` B. No report was written and no figure was claimed. The instrument now
+  measures each board as it is rendered and retains no frame, and the run was re-issued as `r2`. No bar, gate, seed
+  block or threshold changed.
