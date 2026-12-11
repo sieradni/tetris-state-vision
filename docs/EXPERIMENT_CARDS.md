@@ -14428,3 +14428,57 @@ the component by policy. This card reads it.
   last commit, so no commit comes after the receipt. Its own `elapsed_seconds`, skipped count and
   `peak_job_commit_bytes` are the run's duration, skips and peak; the pass that closed the previous head
   (`runs/suite-checkpoint-r70-job.json`) took `381.237` s at a peak of `1,022,386,176` B at `6662c2c`.
+
+## EXP-166 - does the frame carry the panel's slot boxes, with no layout and no palette granted? (step 0b, the granted-to-measured step)
+
+Status: **pre-registered before its gated run**, 2026-12-11. Instrument `scripts/exp166_panel_detection.py`; the
+detector, its constants, the bars, the seed block and the gates are written into it and committed with this card.
+EXP-165's result names this card: both state terms are measured at a **granted** box, so the next object is not another
+panel read but the step that turns a granted box into a predicted one.
+
+- Question: the box EXP-164 and EXP-165 crop is the client's declared layout, and a deployable read has to find it. Does
+  a frame carry its panel's **slot rectangles** - the hold slot and the `queue_count` stacked queue slots - when the
+  detector is given no client, no layout, no palette and no canvas size, only the saved pixels?
+- **Granted versus measured, named here.** The slots are the object and the detector's output is the measurement. The
+  granted box is the renderer's own slot, computed from `meta["layout"]` and `meta["resample_scale"]` exactly as
+  EXP-165 computes its crop. Nothing else is granted. The read *inside* the predicted box stays EXP-164's and
+  EXP-165's: this card moves the granted-versus-measured line and claims no read of its own.
+- Mechanism: none is added to the tool and nothing ships. The detector is a **deterministic read-out, declared here as
+  an instrument and not on the inference path**, fitted to nothing. It quantises the frame to one bucket per `8` grey
+  levels per channel, keeps the frame's `24` most frequent quantised colours, takes the four-connected components of
+  each, and keeps components at least `40` wide, `12` tall and `300` pixels. A panel's queue is a column of equal-width
+  fills at one even stride (`±3` pixels) of `3` to `6` slots - the cap excludes the playfield's own twenty rows - and
+  the hold slot is the fill of that width at the queue's own top (`±4` pixels) in another column. Each fill is inflated
+  by the `1`-pixel outline the renderer draws inside the slot. A frame that offers no such column returns **nothing**,
+  which is the declared impossible case and is scored as a miss, not dropped from the population.
+- **Diagnostic, not a cause.** Inside every granted slot the instrument measures the dominant colour's share and that
+  fill's own bounding box, and reports its inset from the slot's four edges in pixels. A reconstruction error is
+  therefore reported as a **measured inset**, and no sentence about the renderer is asserted without it.
+- Population: `60` **fresh** boards per training client at `960000 + client_index*1000 + index` and `60` **fresh**
+  boards per held-out client at `970000 + client_index*1000 + index`, `index < 60`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]` and queue length `client.queue_count` - the line's own sampler. Every
+  board is rendered twice over: even indices carry the renderer's **empty hold** (`world.hold = None`, `EMPTY` text in
+  the same fill), odd indices a real hold, so the empty case is half of every block by declaration.
+- **Bars, fixed here.** (1) `the_queue_slots_are_recovered` - every held-out client's queue slots are recovered at IoU
+  `0.90` on at least `0.90` of them. (2) `the_hold_slot_is_recovered` - every held-out client's hold slot at IoU `0.90`
+  on at least `0.90` of boards. (3) `the_empty_hold_is_recovered` - every held-out client's empty-hold slots at IoU
+  `0.90` on at least `0.90` of them. (4) `the_pieces_are_carried` - the predicted slot carries the same content count
+  (distinct quantised colours inside the box at `40` pixels or more) as the granted slot on at least `0.90` of slots.
+  Every bar is stated before the run and none moves.
+- **Control, fixed here.** One rectangle at the training clients' median normalised slot position, applied blind to
+  each held-out frame with no image read at all. A frame that is not read must not pass the claims by convention.
+- Kill: no second quantisation, no second colour count, no second stack rule, no second tolerance, a moved bar or a
+  second seed block - `0` bars move and `0` seeds change. A refused claim is reported as refused and is never re-priced.
+- **Admission:** a hard gate before any claim - the block is the declared one (`60` boards per client on both sides,
+  three training and three held-out clients); no client rotates its capture; every granted slot box is inside the saved
+  canvas; each board's slot count is the client's own `queue_count`; every granted slot is really drawn (its dominant
+  colour covers at least `0.40` of the box); exactly half of every block is empty-hold; the detector takes the frame
+  and nothing else; and the control is one rectangle per frame. A miss is a **void run**, not a finding.
+- **Artifact determination, required by this card:** `slots-found` (all four claims met), `slots-partial` (some met),
+  `slots-fails` (none met), `void` (an admission gate failed). A refused determination says plainly what was and was
+  not established: what the read did not recover, what the diagnostic measured, and that the object stays open with
+  the outline-based read named as the next step.
+- **Cheapest instrument:** this one. `60` boards a client is `120` renders a client at about `0.09` s, and the detection
+  is a numeric pass over one saved frame, so the whole card costs minutes and no fit.
+- Cost: declared `1,024` MiB, `1,800` s and `2,000` work items under `runs/exp166-panel-detection-r1-job.json`.
+- Disk: one report well under `4` MiB, no snapshot and no optimizer state.
