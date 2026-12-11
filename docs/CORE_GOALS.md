@@ -122,7 +122,8 @@ unread state term was scored against the world's own queue with all seven admiss
 and `0` of `240`, the same palette limit EXP-136 and EXP-164 measured. Both claims are refused (`queue-fails`), and the
 census is tighter than the hold's: the corpus's ink rule calls every `blueprint` slot `unknown` (known fraction `0.0`)
 and `628` of `fourwide`'s `720` (`0.127778`). Occupancy, hold and queue now each have a measured granted-box figure, so
-the next object is panel detection, and behind it a silhouette-declared icon truth. Nothing ships.
+the next object is panel detection, and behind it a silhouette-declared icon truth. Nothing ships. Report
+`docs/exp165-queue-panel.json`; job `runs/exp165-queue-panel-r1-job.json`.
 
 **2026-12-11 (EXP-164 - the hold term is readable on one held-out client and hidden on two):** the release gate's
 hold component was scored against the world's own held piece for the first time, at the client's granted panel box,

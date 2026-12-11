@@ -3595,4 +3595,5 @@ held.
    silhouette-declared icon truth that would let the gate count these terms at all.
 5. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no occupancy arm,
    threshold, frame, gate or claim changes; the development and audit splits stay unread and unspent; the `166`
-   captures stay **no**; nothing is pushed and nothing ships.
+   captures stay **no**; nothing is pushed and nothing ships. Report `docs/exp165-queue-panel.json`, receipt
+   `runs/exp165-queue-panel-r1-job.json`.
