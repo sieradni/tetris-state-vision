@@ -370,6 +370,15 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-11 (m) - the queue panel is the last state term, and it closes like the hold.** EXP-165 read
+the granted queue panel with seven admission gates green. `fourtris` reads `1,200` of `1,200` slots (`1.000000`) and
+`240` of `240` boards joint-exact; `blueprint` reads `585` of `960` (`0.609375`) and `17` of `240` joint (`0.070833`);
+`fourwide` reads `0` of `720` and `0` of `240`, the palette limit EXP-136 and EXP-164 measured in a third place. Both
+claims are refused (`queue-fails`), and the census is tighter than the hold's: the ink rule calls **every** `blueprint`
+slot `unknown` (known fraction `0.0`) and `628` of `fourwide`'s `720`. Occupancy, hold and queue are now all measured at
+a granted box, so the next object is panel detection - the step that makes the box predicted - and behind it a
+silhouette-declared icon truth (DIRECTION addendum ninety-two, `docs/exp165-queue-panel.json`).
+
 **Current step, 2026-12-11 (l) - the hold term is readable on one held-out client and hidden on two.** EXP-164
 scored the release gate's hold component for the first time, against the world's own held piece at the granted panel
 box, with six admission gates green. `fourtris` reads `240` of `240` boards exact and `61` of `61` empty boards;

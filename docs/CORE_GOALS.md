@@ -115,6 +115,15 @@ spent (EXP-145's fit-side restriction, EXP-151's capacity, EXP-146 to EXP-153's 
 saturates at `540` boards of these clients (EXP-140). No read card on either is admitted; the standing deployable
 read stays `0.540030` (DIRECTION addendum eighty).
 
+**2026-12-11 (EXP-165 - the queue panel closes like the hold, and the granted box is now the ceiling):** the last
+unread state term was scored against the world's own queue with all seven admission gates green. `fourtris` reads
+`1,200` of `1,200` slots (`1.000000`) and `240` of `240` boards joint-exact against a `0.155833` majority baseline;
+`blueprint` reads `585` of `960` slots (`0.609375`) and `17` of `240` joint (`0.070833`); `fourwide` reads `0` of `720`
+and `0` of `240`, the same palette limit EXP-136 and EXP-164 measured. Both claims are refused (`queue-fails`), and the
+census is tighter than the hold's: the corpus's ink rule calls every `blueprint` slot `unknown` (known fraction `0.0`)
+and `628` of `fourwide`'s `720` (`0.127778`). Occupancy, hold and queue now each have a measured granted-box figure, so
+the next object is panel detection, and behind it a silhouette-declared icon truth. Nothing ships.
+
 **2026-12-11 (EXP-164 - the hold term is readable on one held-out client and hidden on two):** the release gate's
 hold component was scored against the world's own held piece for the first time, at the client's granted panel box,
 with all six admission gates green. `fourtris` reads `240` of `240` boards exact (`1.000000`, empty `61` of `61`)

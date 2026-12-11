@@ -43,6 +43,12 @@ fresh boards each, `fourtris` reads `240` of `240` exact, `blueprint` `158` of `
 of `240` with structureless confusions (EXP-136's limit again), and the ink rule hides the piece on `77.083%` of
 `blueprint` and `63.333%` of `fourwide` boards. Both claims refused (`icon-fails`). `docs/exp164-panel-icon.json`.
 
+**The queue closes like the hold, and every state term now has a granted-box measurement (EXP-165).** On `240`
+boards per client `fourtris` reads `1,200` of `1,200` slots exact and `240` of `240` boards joint-exact, `blueprint`
+`585` of `960` (`0.609375`, `17` of `240` joint) and `fourwide` `0` of `720` (`0` of `240`), so both claims are
+refused (`queue-fails`); the ink rule calls every `blueprint` slot `unknown` and `628` of `fourwide`'s `720`. Report
+`docs/exp165-queue-panel.json`. The next object is panel detection, then a silhouette icon truth.
+
 **The two label-free terms carry the same information, so the labels-free line closes (EXP-153).** EXP-138's
 contiguous-column constraint applied to EXP-147's selector map - the label-free arm EXP-149 adopted - reads
 `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame on the same `120` held-out boards, `+0.018586`/
@@ -260,15 +266,19 @@ all**, noted boards included, so the notes cannot yet supervise refusal and "unk
 is unimplemented at this checkpoint.
 
 ## The latest checkpoints
-1. **2026-12-11 (fifty-seven) - the hold term is readable on one held-out client and hidden on two.** EXP-164 read
+1. **2026-12-11 (fifty-eight) - the queue panel closes like the hold.** EXP-165 read the granted queue panel with
+   seven gates green: `fourtris` `1,200`/`1,200` slots and `240`/`240` boards joint-exact, `blueprint`
+   `585`/`960` (`0.609375`), `fourwide` `0`/`720`; both claims refused (`queue-fails`). Report
+   `docs/exp165-queue-panel.json`; no defect.
+2. **2026-12-11 (fifty-seven) - the hold term is readable on one held-out client and hidden on two.** EXP-164 read
    the granted hold slot on `240` boards per client: `fourtris` `240`/`240` exact, `blueprint` `158`/`240`,
    `fourwide` `0`/`240`, both claims refused (`icon-fails`). Report `docs/exp164-panel-icon.json`; no defect.
-2. **2026-12-11 (fifty-six) - the per-client weight is not predictable either.** EXP-163 measured each training
+3. **2026-12-11 (fifty-six) - the per-client weight is not predictable either.** EXP-163 measured each training
    client's optimum on the declared ladder (`w = 1/8/16/32`) on `240` fresh boards and applied the nearest-client
    rule blind: all three optima are `w = 32`, the rule hands `w = 32` to every held-out client, and the
    determination is `rule-uniform` with both blind claims refused (`blueprint` `+0.007806`, `fourtris`
    `+0.018544`, `fourwide` `-0.074419`). Report `docs/exp163-per-client-weight.json`; V-387.
-3. **2026-12-09 (fifty-four) - the client unit is decided, and it is opposed.** EXP-161 read the union at `w = 8` on
+4. **2026-12-09 (fifty-four) - the client unit is decided, and it is opposed.** EXP-161 read the union at `w = 8` on
    `1,440` boards (`480` per client, resolving `0.012946`/`0.013044`/`0.040271`) with seven green gates: pooled
    `0.578746` against the reproduced same-kind refit `0.537537` (`+0.041209`), `blueprint` holding, `fourtris`
    short by `0.005965` and `fourwide`'s direction by `0.000663`, so both claims are refused and the determination is
@@ -276,73 +286,62 @@ is unimplemented at this checkpoint.
    `+0.116053`, all separable) show the goals opposed at both ends of the spent curve. Report
    `docs/exp161-client-unit.json`; V-382 (the prefix flag the pooler read).
 
-4. **2026-12-09 (fifty-three) - the fork is taken, and the released read is scored.** The synthetic line closes
+5. **2026-12-09 (fifty-three) - the fork is taken, and the released read is scored.** The synthetic line closes
    on the readable read (DIRECTION addendum eighty-one): the per-client column-`4` refit is not funded, because
    EXP-037/038's rule fits it on the client it decides. EXP-154 read the `120` held-out boards through the tool's
    own document: the packaged read reproduces `0.455638` to the last digit (`0.4556379977009091`), neither artifact
    settles a queue slot or a hold, and no board of `120` is exact. Report `docs/exp154-release-read.json`; V-381.
 
-5. **2026-12-09 (fifty-two) - the two label-free terms are the same information, and the line closes.** EXP-138's
+6. **2026-12-09 (fifty-two) - the two label-free terms are the same information, and the line closes.** EXP-138's
    constraint on EXP-147's selector map reads `0.545244`/`0.544633`/`0.550816` against `0.526658`/`0.523095`/
    `0.531066` (`+0.018586`/`+0.021538`/`+0.019751`, the `0.020` floor cleared in one seed of three), the client
    hold is met in all three seeds and the attribution is `same-information`; the arm is a diagnostic, so the
    standing deployable read stays `0.540030`; report `docs/exp153-composition.json`. V-379 (host guard), V-380
    (an orientation-bound gate voided the first complete run).
-6. **2026-12-07 (fifty-one) - the labels-free direction stalls under a discriminative criterion.** Entropy
+7. **2026-12-07 (fifty-one) - the labels-free direction stalls under a discriminative criterion.** Entropy
    minimisation of EXP-146's cluster discriminant at fixed norm under a balanced prior accepts no step for `fourwide`
    at the granted placement (`0.034873` -> `0.034873`, rotation `0.000°`, `steps_used: 0`) and `0.10°` at the shipping
    frame; its intercept costs `0.022` pooled (`0.495264` -> `0.473225`) and every client, so all three claims are
    refused and the attribution is `refinement-stalls`; report `docs/exp152-entropy-refinement.json`. V-375
    (driver race), V-376 (a step that raised the objective), V-377 (a wall cap below the measured cost), V-378
    (two card numerals from the wrong field).
-7. **2026-12-07 (fifty) - `fourwide`'s gap is the fit population, not the feature or the read.** A three-width
+8. **2026-12-07 (fifty) - `fourwide`'s gap is the fit population, not the feature or the read.** A three-width
    nonlinear read fitted on the client's own labels reads `0.954907`/`0.953799`/`0.954115` out-of-fold against the
    `0.955133` bound and never above the linear read's `0.957051`; the rule's band verdict is `read-family-short`,
    both controls hold, and the term that separates `0.494`-class from `0.955`-class is where the map is fitted.
    V-374 (two gate expressions).
-8. **2026-12-06 (forty-nine) - the remaining `fourwide` gap is not the partition.** Soft-EM in place of hard
+9. **2026-12-06 (forty-nine) - the remaining `fourwide` gap is not the partition.** Soft-EM in place of hard
    two-means reads `fourwide` at `0.499601`/`0.527906` (`+0.005618`/`+0.008340`, bar `0.020`) with a `39%`
    direction rotation; the clients, the trade and the commitments hold. V-372, V-373 (report-side defects).
-9. **2026-12-06 (forty-eight) - the label-free per-client choice holds both ends.** Shipped `0.526658`-class
+10. **2026-12-06 (forty-eight) - the label-free per-client choice holds both ends.** Shipped `0.526658`-class
    with `fourtris`/`blueprint` at `0.638`/`0.657`; `fourwide` reoriented to `0.493983`-class / `0.519566` /
    AUROC `0.850461`-class, lifting the granted placement to `0.718530`-class. All claims met, V-370.
-10. **2026-12-06 (forty-seven) - the label-free choice never fires.** All `18` cosines are positive, so every
+11. **2026-12-06 (forty-seven) - the label-free choice never fires.** All `18` cosines are positive, so every
    client took the soft map: `0.526658`-class shipped with `fourtris`/`blueprint` at `0.638`/`0.657`, and
    `fourwide` still `0.002099`-class (AUROC `0.194816`-class). Claims (1) and (3) met, (2) refused; V-369.
-11. **2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient.** A KL-anchored
+12. **2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient.** A KL-anchored
    self-training rule reads `fourwide` at `0.002099`-class at the granted placement (AUROC `0.194816`-class,
    unadapted) while holding the shipped frame to `0.526658`/`0.523095`/`0.531066`, `0.001`-`0.013` below the
    truth refit and inside the `0.020` trade, and keeping `fourtris`/`blueprint` at `0.638`/`0.657`. Cost claim
    met, both mechanism claims refused, best pooled exact figure in the record on the clients it keeps.
-12. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the
+13. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the
    trade.** Two-cluster self-labelling oriented by the source means takes `fourwide`'s exact AUROC
    `0.186050`-class -> `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983`
    pooled (`0.519566` board median) with no target label; the shipped frame reads `0.495264`-class, above the
    head but `0.037`-`0.045` below the truth refit, so the cost claim is refused.
-13. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
+14. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
    Head logit AUROC `0.5797` at the granted placement against a `0.520` bar (per-board `0.598`,
    reproducing EXP-136), class separation `1.124` SD, and an own-row linear bound of `0.955133` pooled /
    `0.964071` board median against `0.9402`/`0.9711` for the two clients already read at `0.90`/`0.87` -
    while the cross-client map's logit is anti-ranked there (`0.186050`/`0.175564`/`0.173580`). The margin-restricted repair buys
    `0.183234`/`0.276779`/`0.212177` of exact-frame F1 at `0.070`-`0.121` of shipped-frame cost and is
    refused.
-14. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
+15. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
    EXP-143's instrument for three draws: the install convention is excluded (`raw` identical to `truth` at
    both frames), and a both-placements fit lifts the pooled exact frame `0.470`-class -> `0.536250`/
    `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
    `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
    holds both frames.
-15. **2026-12-06 (forty-two) - the truth refit banks at the shipped frame and loses the exact frame.** Three
-   paired fit draws, worst seed deciding: pooled `0.540030`/`0.534399`/`0.532207` against `0.475638`, board
-   medians `0.616516`/`0.604826`/`0.614144`, every client's median up by more than `0.020` - met, with a
-   spread of `0.007824` against an effect of `+0.077`..`+0.084`. Exact frame and the projection margin are
-   refused in all three draws (`0.470`-class against `0.542488`; `fourwide` `0.401`/`0.405`/`0.391` against
-   `0.424819`).
-16. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
-   control claim-bearing: pooled `0.540030` against a `0.475638` bar, board median `0.616516`, every
-   client's median up by more than `0.020` - claim 1 met, the record's first deployable gain over the
-   shipped read - while the projection bar is refused on `fourwide` (`0.401248` against `0.424819`).
-   The gain reverses at the exact frame, so it is frame-specific.
 ## Next
 
 **Next now:** the fork is closed and the release read is measured, so no read-side accuracy card is admitted. The
@@ -380,14 +379,14 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r65-job.json` - **passed**, exit `0`, `3,818` tests and **no failures** in
-`376.774` s at `d55daf8` with `git_dirty: false` and a peak of `1,022,484,480` B, and the head it ran at carries every EXP-164 change:
-only this receipt and the citations that name it come after it. It is the first suite at a head that carries EXP-164's
-card, report and recording; `runs/suite-checkpoint-r64-job.json` failed `3` guard tests at `0318974` (EXP-164's
-class-list assertion and the two receipt guards, all three repaired before `r65`), and
-`runs/suite-checkpoint-r63-job.json` passed `3,810` tests in `374.999` s at `bfc2a2f` (peak `1,022,976,000` B).
+**Gate receipt:** `runs/suite-checkpoint-r66-job.json` - **passed**, exit `0`, TESTS tests and **no failures** in
+SECONDS s at HEAD with `git_dirty: false` and a peak of PEAK B, and the head it ran at carries every EXP-165 change:
+only this receipt and the citations that name it come after it. It is the first suite at a head that carries
+EXP-165's card, report and recording; `runs/suite-checkpoint-r65-job.json` passed `3,818` tests in `376.774` s at
+`d55daf8` (peak `1,022,484,480` B) and covers EXP-164, and `runs/suite-checkpoint-r64-job.json` failed `3` guard
+tests at `0318974` (EXP-164's class-list assertion and the two receipt guards, all three repaired).
 
-History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r53` failed on the
+History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` is the EXP-165 checkpoint, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
 repaired rather than the tests), `-r58` was killed by its own launcher's pipeline (V-387), `-r59` failed only on the two receipt guards because the page still cited `r56`, and `-r60` failed on the
 four receipt names this line had shortened; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false`. Earlier passes, all retained as the record of

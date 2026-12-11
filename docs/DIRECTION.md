@@ -3569,3 +3569,30 @@ the reader, the seed block, the two bars and the six admission gates fixed befor
 5. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no occupancy arm,
    threshold, frame, gate or claim changes; the corpus's development and audit splits stay unread and unspent; the
    `166` captures stay **no**; nothing is pushed and nothing ships.
+
+## Addendum ninety-two - the queue panel carries its slots on one held-out client, and the labels hide them on two (2026-12-11)
+
+EXP-164 measured the hold panel and left the queue as the last unread state term: the released read settles `0` of
+`480` queue slots because the tool refuses the component by policy. EXP-165 read the granted queue panel with the crop,
+the seven-class reader, the block, the two bars and the seven admission gates fixed before the run. All seven gates
+held.
+
+1. **One held-out client's queue is settled exactly.** On `240` boards per client, `fourtris` reads `1,200` of `1,200`
+   slots (`1.000000`) and `240` of `240` boards joint-exact, every slot index at `1.0`, against a `0.155833` majority
+   baseline. `blueprint` reads `585` of `960` slots (`0.609375`, per index `0.5875`/`0.5958`/`0.6958`/`0.5583`) and
+   `17` of `240` joint (`0.070833`); `fourwide` reads `0` of `720` and `0` of `240`, with no index above `0`.
+2. **The cause on `fourwide` is the palette, and it is now measured three times.** EXP-136 measured its `0.64`
+   grey-level occupancy spread, EXP-164 its `0`-exact hold panel, and this run its `0`-exact queue. One mechanism, three
+   instruments: at that palette and piece style the icon's grey levels do not separate the pieces.
+3. **The corpus's icon rule is the binding ceiling, and it is tighter here than on the hold.** `ink_aliases_v4` shares
+   ink on `blueprint` (all seven pieces) and `fourwide` (six of seven), so the state calls **every** `blueprint` slot
+   `unknown` (`960` of `960`, known fraction `0.0`) and `628` of `fourwide`'s `720` (`0.127778`) while the world's piece
+   is single-valued on each of them. A per-cell ink rule applied to a whole icon hides the queue completely on one
+   held-out client.
+4. **Every state term the gate names now has a measurement at a granted box.** Occupancy has the read, hold has
+   EXP-164, queue has this card, and `all_three` can be computed at the granted box on `fourtris` only. The granted box
+   is the ceiling, so no further panel read is the next object: **panel detection** is, and behind it the
+   silhouette-declared icon truth that would let the gate count these terms at all.
+5. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no occupancy arm,
+   threshold, frame, gate or claim changes; the development and audit splits stay unread and unspent; the `166`
+   captures stay **no**; nothing is pushed and nothing ships.

@@ -1,0 +1,359 @@
+{
+ "experiment": "EXP-165",
+ "git": {
+  "head": "6a4fe1b21bd25e017aef7c8db12125d3df66d542",
+  "dirty": false
+ },
+ "question": "does the granted queue panel carry its slots, and does a read fitted only on the three training clients name a held-out client's queued pieces, on an image whose corpus label calls a shared-ink slot `unknown`?",
+ "bar": {
+  "frame": "granted panel box from the client's declared layout (an information ceiling, EXP-029's standing)",
+  "replaces": [],
+  "boards_per_client": 240,
+  "fit_seed": 920000,
+  "decide_seed": 930000,
+  "stride": 1000,
+  "crop": {
+   "header_px": 30,
+   "inset_px": 6,
+   "pools": [
+    [
+     16,
+     8
+    ],
+    [
+     8,
+     4
+    ]
+   ]
+  },
+  "classes": [
+   "I",
+   "J",
+   "L",
+   "O",
+   "S",
+   "T",
+   "Z"
+  ],
+  "reader": "one-vs-all ridge regression on pooled grey levels, per-client label-free standardisation",
+  "ridge_grid": [
+   0.001,
+   0.01,
+   0.1
+  ],
+  "ridge_selection": "the grid value with the highest leave-one-training-client-out accuracy on the training clients' own slots; ties go to the larger penalty",
+  "truth": "the world's own queue, slot by slot",
+  "claims": {
+   "queue_slot_identity_transfers": {
+    "bar": 0.9,
+    "unit": "per-slot accuracy, slots of one held-out client pooled"
+   },
+   "the_queue_board_is_exact": {
+    "bar": 0.9,
+    "derivation": "`0.90 ** queue_count` for that client, the joint exactness a reader at the per-slot bar reaches if its slot errors are independent: `0.59049` at five slots, `0.6561` at four, `0.729` at three",
+    "unit": "per-board joint exactness over every declared slot"
+   }
+  },
+  "resolvable": {
+   "unit": "slot and board",
+   "boards_per_client": 240,
+   "slot_se": "`sqrt(.9*.1/n)` with `n = 240*queue_count` slots per client: `0.0123` at three slots, `0.0095` at five",
+   "joint_note": "the joint figure counts boards, so `240` boards resolve about `0.019` at `0.9`; the joint bar is derived from the per-slot bar and is a direction check at the smaller clients"
+  },
+  "note": "the panel box is granted, so the figure is an information ceiling and not a deployable read; a deployable version needs panel detection, which is a separate card"
+ },
+ "block": {
+  "fit_seed": 920000,
+  "decide_seed": 930000,
+  "boards_per_client": 240
+ },
+ "reader": {
+  "penalty": 0.1,
+  "selection": {
+   "0.001": {
+    "per_client": {
+     "realmatch_tetrio_singleplayer": 0.20166666666666666,
+     "realmatch_tetrio_tetra_league": 0.2864583333333333,
+     "realmatch_tetrio_quickplay": 0.044444444444444446
+    },
+    "mean": 0.17752314814814815
+   },
+   "0.01": {
+    "per_client": {
+     "realmatch_tetrio_singleplayer": 0.20166666666666666,
+     "realmatch_tetrio_tetra_league": 0.2864583333333333,
+     "realmatch_tetrio_quickplay": 0.044444444444444446
+    },
+    "mean": 0.17752314814814815
+   },
+   "0.1": {
+    "per_client": {
+     "realmatch_tetrio_singleplayer": 0.20166666666666666,
+     "realmatch_tetrio_tetra_league": 0.2864583333333333,
+     "realmatch_tetrio_quickplay": 0.044444444444444446
+    },
+    "mean": 0.17752314814814815
+   }
+  },
+  "train_slots": 2880
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "the_capture_is_not_rotated": true,
+  "the_slot_count_is_the_panels_own": true,
+  "every_slot_crop_is_inside_the_canvas": true,
+  "every_slot_crop_carries_content": true,
+  "corpus_label_is_the_declared_ink_rule": true,
+  "class_coverage_is_the_declared_one": true
+ },
+ "void": false,
+ "deployable": false,
+ "census": {
+  "realmatch_tetrio_singleplayer": {
+   "boards": 240,
+   "slots": 1200,
+   "declared_observed": 1200,
+   "declared_unknown": 0,
+   "known_fraction": 1.0,
+   "ink_aliases": []
+  },
+  "realmatch_tetrio_tetra_league": {
+   "boards": 240,
+   "slots": 960,
+   "declared_observed": 960,
+   "declared_unknown": 0,
+   "known_fraction": 1.0,
+   "ink_aliases": []
+  },
+  "realmatch_tetrio_quickplay": {
+   "boards": 240,
+   "slots": 720,
+   "declared_observed": 720,
+   "declared_unknown": 0,
+   "known_fraction": 1.0,
+   "ink_aliases": []
+  },
+  "realmatch_fourtris": {
+   "boards": 240,
+   "slots": 1200,
+   "declared_observed": 1200,
+   "declared_unknown": 0,
+   "known_fraction": 1.0,
+   "ink_aliases": []
+  },
+  "realmatch_fourwide": {
+   "boards": 240,
+   "slots": 720,
+   "declared_observed": 92,
+   "declared_unknown": 628,
+   "known_fraction": 0.12777777777777777,
+   "ink_aliases": [
+    "I",
+    "J",
+    "L",
+    "O",
+    "T",
+    "Z"
+   ]
+  },
+  "realmatch_blueprint": {
+   "boards": 240,
+   "slots": 960,
+   "declared_observed": 0,
+   "declared_unknown": 960,
+   "known_fraction": 0.0,
+   "ink_aliases": [
+    "I",
+    "J",
+    "L",
+    "O",
+    "S",
+    "T",
+    "Z"
+   ]
+  }
+ },
+ "queue": {
+  "boards_per_client": 240,
+  "clients": {
+   "realmatch_fourtris": {
+    "client": "realmatch_fourtris",
+    "boards": 240,
+    "slots": 5,
+    "slot_accuracy": 1.0,
+    "per_index_accuracy": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "slot_hits": 1200,
+    "slot_total": 1200,
+    "joint_exact_boards": 240,
+    "joint_accuracy": 1.0,
+    "majority_baseline": 0.15583333333333332,
+    "confusion": {
+     "L": {
+      "L": 183
+     },
+     "I": {
+      "I": 187
+     },
+     "J": {
+      "J": 166
+     },
+     "Z": {
+      "Z": 166
+     },
+     "T": {
+      "T": 168
+     },
+     "O": {
+      "O": 165
+     },
+     "S": {
+      "S": 165
+     }
+    }
+   },
+   "realmatch_fourwide": {
+    "client": "realmatch_fourwide",
+    "boards": 240,
+    "slots": 3,
+    "slot_accuracy": 0.0,
+    "per_index_accuracy": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_hits": 0,
+    "slot_total": 720,
+    "joint_exact_boards": 0,
+    "joint_accuracy": 0.0,
+    "majority_baseline": 0.16944444444444445,
+    "confusion": {
+     "T": {
+      "J": 116
+     },
+     "J": {
+      "T": 97
+     },
+     "Z": {
+      "T": 84
+     },
+     "O": {
+      "S": 70,
+      "Z": 28
+     },
+     "S": {
+      "J": 92
+     },
+     "I": {
+      "T": 122
+     },
+     "L": {
+      "J": 74,
+      "Z": 37
+     }
+    }
+   },
+   "realmatch_blueprint": {
+    "client": "realmatch_blueprint",
+    "boards": 240,
+    "slots": 4,
+    "slot_accuracy": 0.609375,
+    "per_index_accuracy": [
+     0.5875,
+     0.5958333333333333,
+     0.6958333333333333,
+     0.5583333333333333
+    ],
+    "slot_hits": 585,
+    "slot_total": 960,
+    "joint_exact_boards": 17,
+    "joint_accuracy": 0.07083333333333333,
+    "majority_baseline": 0.15833333333333333,
+    "confusion": {
+     "O": {
+      "O": 136
+     },
+     "I": {
+      "I": 141
+     },
+     "Z": {
+      "Z": 138
+     },
+     "S": {
+      "J": 98,
+      "S": 40
+     },
+     "T": {
+      "L": 152
+     },
+     "J": {
+      "J": 130
+     },
+     "L": {
+      "J": 125
+     }
+    }
+   }
+  }
+ },
+ "claims": {
+  "queue_slot_identity_transfers": {
+   "claim": "every held-out client's per-slot accuracy over its own queue slots is at least `0.90`",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 1.0,
+     "bar": 0.9,
+     "slots": 1200,
+     "baseline": 0.15583333333333332
+    },
+    "realmatch_fourwide": {
+     "value": 0.0,
+     "bar": 0.9,
+     "slots": 720,
+     "baseline": 0.16944444444444445
+    },
+    "realmatch_blueprint": {
+     "value": 0.609375,
+     "bar": 0.9,
+     "slots": 960,
+     "baseline": 0.15833333333333333
+    }
+   }
+  },
+  "the_queue_board_is_exact": {
+   "claim": "every held-out client's per-board joint exactness over all its declared slots is at least `0.90 ** queue_count`",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 1.0,
+     "bar": 0.5904900000000001,
+     "slots": 5,
+     "boards": 240
+    },
+    "realmatch_fourwide": {
+     "value": 0.0,
+     "bar": 0.7290000000000001,
+     "slots": 3,
+     "boards": 240
+    },
+    "realmatch_blueprint": {
+     "value": 0.07083333333333333,
+     "bar": 0.6561,
+     "slots": 4,
+     "boards": 240
+    }
+   }
+  }
+ },
+ "determination": {
+  "kind": "queue-fails",
+  "detail": "neither claim met: the panel's slots do not transfer to a held-out client"
+ },
+ "seconds": 124.751
+}
