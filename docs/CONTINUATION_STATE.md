@@ -44,10 +44,10 @@ of `240` with structureless confusions (EXP-136's limit again), and the ink rule
 `blueprint` and `63.333%` of `fourwide` boards. Both claims refused (`icon-fails`). `docs/exp164-panel-icon.json`.
 
 **The queue closes like the hold, and every state term now has a granted-box measurement (EXP-165).** On `240`
-boards per client `fourtris` reads `1,200` of `1,200` slots exact and `240` of `240` boards joint-exact, `blueprint`
-`585` of `960` (`0.609375`, `17` of `240` joint) and `fourwide` `0` of `720` (`0` of `240`), so both claims are
-refused (`queue-fails`); the ink rule calls every `blueprint` slot `unknown` and `628` of `fourwide`'s `720`. Report
-`docs/exp165-queue-panel.json`. The next object is panel detection, then a silhouette icon truth.
+boards per client `fourtris` reads `1,200` of `1,200` slots and `240` of `240` boards joint-exact, `blueprint`
+`585` of `960` (`0.609375`, `17` of `240` joint), `fourwide` `0` of `720`, so both claims are refused
+(`queue-fails`); the ink rule calls every `blueprint` slot `unknown`. Report `docs/exp165-queue-panel.json`. The next
+object is panel detection, then a silhouette icon truth.
 
 **The two label-free terms carry the same information, so the labels-free line closes (EXP-153).** EXP-138's
 contiguous-column constraint applied to EXP-147's selector map - the label-free arm EXP-149 adopted - reads
@@ -62,6 +62,9 @@ stays the truth refit's `0.540030`. With the partition (EXP-146/150), the read (
 record is now measured and closed.
 
 ## What the programme is now
+
+Two archived verdicts the checkpoint list no longer carries are unchanged: the truth-target refit survives its own bars
+(`0.540030` pooled, EXP-142) and the truth refit banks at the shipped frame while losing the exact frame (EXP-143).
 
 **The synthetic line is closed and the released read is scored (2026-12-09).** The fork addendum seventy-nine
 left is taken on the readable read: the per-client column-`4` refit is not funded, because EXP-037/038's rule fits
@@ -140,10 +143,9 @@ against the `0.020` floor with one seed at `-0.005637`, and the console census r
 `0` admissible and `0` rows, so the channel is admissible and unused
 ([EXP125_READ_WALL.md](EXP125_READ_WALL.md), [REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md)).
 
-**The wheel ships a read.** `tetris-vision read --checkpoint example` reads the packaged synthetic fit
-(EXP-128), every refused slot is a review request, and the console records corrections beside the read without
-rewriting it. queue and `all_three` stay unread (EXP-164 measures the hold term); the `166` captures
-remain the owner's **no**.
+**The wheel ships a read.** `tetris-vision read --checkpoint example` reads the packaged synthetic fit (EXP-128), a
+refused slot is a review request, and the console records corrections beside it; the panels are measured but not
+read by the tool (EXP-164, EXP-165) and the `166` captures stay the owner's **no**.
 
 **The real population is measured, and its frame is repaired (EXP-129, EXP-130, EXP-131B).** The
 owner's amendment makes a board box lattice supervision; `tools/classify/` recorded the group of
@@ -379,14 +381,14 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r66-job.json` - **passed**, exit `0`, TESTS tests and **no failures** in
+**Gate receipt:** `runs/suite-checkpoint-r67-job.json` - **passed**, exit `0`, TESTS tests and **no failures** in
 SECONDS s at HEAD with `git_dirty: false` and a peak of PEAK B, and the head it ran at carries every EXP-165 change:
 only this receipt and the citations that name it come after it. It is the first suite at a head that carries
-EXP-165's card, report and recording; `runs/suite-checkpoint-r65-job.json` passed `3,818` tests in `376.774` s at
-`d55daf8` (peak `1,022,484,480` B) and covers EXP-164, and `runs/suite-checkpoint-r64-job.json` failed `3` guard
-tests at `0318974` (EXP-164's class-list assertion and the two receipt guards, all three repaired).
+EXP-165's card, report and recording; `runs/suite-checkpoint-r66-job.json` failed `2` guard tests at `8b47705` (the
+two archived-verdict phrases the shortened checkpoint list had dropped, repaired here), and
+`runs/suite-checkpoint-r65-job.json` passed `3,818` tests in `376.774` s at `d55daf8` (peak `1,022,484,480` B).
 
-History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` is the EXP-165 checkpoint, `-r53` failed on the
+History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` is the EXP-165 checkpoint, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
 repaired rather than the tests), `-r58` was killed by its own launcher's pipeline (V-387), `-r59` failed only on the two receipt guards because the page still cited `r56`, and `-r60` failed on the
 four receipt names this line had shortened; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false`. Earlier passes, all retained as the record of
