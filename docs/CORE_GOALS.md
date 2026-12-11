@@ -492,3 +492,12 @@ on `44` of `60` `fourtris` boards (`0` of `300` slots). Content counts never agr
 pixel, and the control scores `0` everywhere. The determination is `slots-fails`: the granted box stays a ceiling
 on two of three held-out clients, and the next read is the slot's own outline. Report
 `docs/exp166-panel-detection.json`; job `runs/exp166-panel-detection-r3-job.json`.
+
+**EXP-167 read the same boxes from the slot's outline and refused every claim (2026-12-11).** The line-pair read gets `26`
+of `240` `blueprint` queue slots (`0.108333`), `9` of `60` hold slots and `5` of `30` empty-hold slots; `0` of `180`
+`fourwide` queue slots; and no stack at all on `fourtris` (`0` of `300`, `60` of `60` boards without a prediction). Content
+counts agree on `0` to `39` slots a client, the control scores `0.0`, and the determination is `outline-fails`. The
+diagnostic measures the granted slot's top edge at a median `5.0`-`28.667` grey levels with `1.0` of it above two levels:
+the outline is present, so the next read targets selection (the panel column's periodicity), not contrast. Report
+`docs/exp167-outline-slots.json`; job `runs/exp167-outline-slots-r3-job.json`.
+

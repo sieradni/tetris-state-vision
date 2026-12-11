@@ -620,3 +620,12 @@ frame-only read of the slot boxes EXP-164 and EXP-165 were granted. `blueprint` 
 never agree; the control scores `0` everywhere. No claim is met, so the granted box stays a ceiling on two of three
 held-out clients (DIRECTION addendum ninety-four, report `docs/exp166-panel-detection.json`). The next card reads the
 slot's **outline** line pair.
+
+**Step (o), 2026-12-11 - the outline read is measured and refused: `outline-fails`.** EXP-167 read the slot boxes from the
+frame's thin line pairs instead of the fill: `blueprint` `0.108333` of `240` queue slots, `fourwide` `0` of `180`,
+`fourtris` no stack on `60` of `60` boards (`0` of `300` slots), all four claims refused, control `0.0`. The granted
+slot's top edge measures a median step of `5.0`-`28.667` grey levels, so the line is present and the read is the part that
+fails; the nearest correct boxes reach IoU `0.947734`, so selection and closure are the binding error. The next card reads
+the panel column's **periodicity** at the slot stride (DIRECTION addendum ninety-five, report
+`docs/exp167-outline-slots.json`).
+

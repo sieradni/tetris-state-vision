@@ -8420,3 +8420,32 @@ moved.
 refuses to price this command from a failed record and reports `underpriced` rather than admitting it silently.
 
 **Green run:** `runs/suite-checkpoint-r75-job.json` (the pass this entry is committed with).
+
+## V-392 - the instrument was right in prose and wrong in code: one colour for both edges of one rectangle
+
+**What happened:** EXP-167's first instrument paired two line runs only when they carried the same quantised colour,
+which the card's sentence "one colour's row runs ... pairs two such runs" said. On `blueprint`'s granted box the top edge
+is one bucket (`(5, 11, 13)`) and the bottom edge is its neighbour, so the pair could never form, and a probe on one
+training board a client returned a stack on one client of six. The same probe showed the stride was seeded from the
+first step of a column, which a single stray rectangle between two slots broke.
+
+**Why it mattered:** a block run with that version would have measured the instrument's arithmetic, not the frames, and
+its zeroes would have looked like a property of the renderer.
+
+**Root cause:** the rule named one colour because the renderer draws one nominal outline colour; after the frame is
+quantised and compressed, the four edges of one slot land in different buckets. The prose described the renderer; the
+code described the quantised image, and they disagree.
+
+**Fix:** the rule pairs two lines of any colours at one x-range whose two sides carry one colour, and seeds the even
+stride from a pair. No bar, seed block, gate, population or control moved, no figure was claimed from the first version,
+and the repair is disclosed in the card before the deciding launch. The killed launch's receipt (no measured cost) then
+made the runner refuse the re-issue as `underpriced`, which is the runner working as declared; the block was admitted as
+`r3` with the documented `--unpriced` reason in its receipt.
+
+**Detection class:** an instrument whose prose and code describe different objects.
+
+**Standing instrument:** the synthetic-frame test (`tests/test_exp167_outline_slots.py`), which draws a known stack and
+fails if the rule cannot find it - the case the real frames alone would not distinguish from a hard image.
+
+**Green run:** `runs/suite-checkpoint-r76-job.json` (the pass this entry is committed with).
+

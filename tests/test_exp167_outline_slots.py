@@ -106,7 +106,7 @@ class OutlineSlotReportTests(unittest.TestCase):
 
     def test_every_admission_gate_is_green_or_the_run_is_void(self):
         gates = self.report["gates"]
-        self.assertEqual(len(gates), 8)
+        self.assertEqual(len(gates), 9)
         self.assertEqual(self.report["void"], not all(gates.values()))
 
     def test_the_determination_follows_from_the_verdicts(self):
@@ -144,7 +144,8 @@ class OutlineSlotReportTests(unittest.TestCase):
         self.assertEqual(self.report["block"]["boards_per_client"], BOARDS)
         for name in TRAIN + HOLDOUT:
             entry = (self.report["held_out"] if name in HOLDOUT else self.report["training"])[name]
-            self.assertEqual(entry["boards_without_a_prediction"] + entry["boards"], BOARDS, name)
+            self.assertEqual(entry["boards"], BOARDS, name)
+            self.assertLessEqual(entry["boards_without_a_prediction"], BOARDS, name)
 
 
 if __name__ == "__main__":

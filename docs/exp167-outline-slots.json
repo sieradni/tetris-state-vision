@@ -1,0 +1,433 @@
+{
+ "experiment": "EXP-167",
+ "git": {
+  "head": "c2ea02623332e8dd532c66ffa2815d79a4c4d0ae",
+  "dirty": false
+ },
+ "question": "does the slot's own outline recover, from the frame alone, the boxes EXP-166's fill read missed on `fourwide` and `fourtris`?",
+ "bar": {
+  "frame": "the saved frame alone: no client, layout, palette or canvas is granted to the detector",
+  "replaces": "EXP-166's fill-based read (the same population, seeds, bars and gates)",
+  "boards_per_client": 60,
+  "fit_seed": 960000,
+  "decide_seed": 970000,
+  "stride": 1000,
+  "granted": "the renderer's own slot rectangles, from the client's declared layout",
+  "detector": {
+   "kind": "deterministic read-out, declared as an instrument and not on the inference path",
+   "quantisation": 8,
+   "colours_ranked": 32,
+   "min_run": 40,
+   "max_segments": 200,
+   "max_rects": 400,
+   "x_slack": 2,
+   "edge_share": 0.8,
+   "min_height": 12,
+   "max_height": 400,
+   "stack": 3,
+   "max_stack": 6,
+   "stride_slack": 3,
+   "top_slack": 4,
+   "width_slack": 4,
+   "rule": "the slot is a thin line pair (each edge bracketed by a different colour) at one x-range whose two vertical sides carry one colour; the queue is a stack of them at one even stride and the hold is the one at its top"
+  },
+  "diagnostic": "the fill's inset inside each granted slot (EXP-166's measure), reported beside the outline read so the two reads can be compared on the same boards",
+  "content": {
+   "blob_pixels": 40,
+   "unit": "distinct quantised colours inside the box, at least this many pixels"
+  },
+  "tolerance": 0.9,
+  "empty_share": 0.5,
+  "control": "one fixed rectangle at the training clients' median frame position, with no image read",
+  "claims": {
+   "the_queue_slots_are_recovered": {
+    "bar": 0.9,
+    "unit": "queue slots, per held-out client"
+   },
+   "the_hold_slot_is_recovered": {
+    "bar": 0.9,
+    "unit": "boards, the hold slot of each"
+   },
+   "the_empty_hold_is_recovered": {
+    "bar": 0.9,
+    "unit": "empty-hold boards, per held-out client"
+   },
+   "the_pieces_are_carried": {
+    "bar": 0.9,
+    "unit": "slots whose content count equals the granted box's"
+   }
+  },
+  "resolvable": {
+   "unit": "slot",
+   "slots_per_client": "`120`-`240` queue slots and `60` hold slots",
+   "se": "`sqrt(.9*.1/n)` at `n = 240` is `0.0194`"
+  },
+  "note": "the boxes are the slots a granted layout would give, so the read inside them stays EXP-164's and EXP-165's; this card compares a second box read against EXP-166's on the same boards"
+ },
+ "block": {
+  "fit_seed": 960000,
+  "decide_seed": 970000,
+  "boards_per_client": 60,
+  "empty_share": 0.5
+ },
+ "detector": {
+  "kind": "deterministic read-out, declared as an instrument and not on the inference path",
+  "quantisation": 8,
+  "colours_ranked": 32,
+  "min_run": 40,
+  "max_segments": 200,
+  "max_rects": 400,
+  "x_slack": 2,
+  "edge_share": 0.8,
+  "min_height": 12,
+  "max_height": 400,
+  "stack": 3,
+  "max_stack": 6,
+  "stride_slack": 3,
+  "top_slack": 4,
+  "width_slack": 4,
+  "rule": "the slot is a thin line pair (each edge bracketed by a different colour) at one x-range whose two vertical sides carry one colour; the queue is a stack of them at one even stride and the hold is the one at its top",
+  "fitted": false
+ },
+ "diagnostic": {
+  "the_granted_outline_step": {
+   "unit": "grey levels across the granted slot's top edge (median of that edge)",
+   "median": {
+    "realmatch_tetrio_singleplayer": 10.167,
+    "realmatch_tetrio_tetra_league": 5.0,
+    "realmatch_tetrio_quickplay": 28.667,
+    "realmatch_fourtris": 5.667,
+    "realmatch_fourwide": 12.333,
+    "realmatch_blueprint": 9.167
+   },
+   "share_above_2_levels": {
+    "realmatch_tetrio_singleplayer": 1.0,
+    "realmatch_tetrio_tetra_league": 1.0,
+    "realmatch_tetrio_quickplay": 1.0,
+    "realmatch_fourtris": 1.0,
+    "realmatch_fourwide": 1.0,
+    "realmatch_blueprint": 1.0
+   }
+  },
+  "the_stacks_found": {
+   "realmatch_tetrio_singleplayer": 7,
+   "realmatch_tetrio_tetra_league": 0,
+   "realmatch_tetrio_quickplay": 0,
+   "realmatch_fourtris": 0,
+   "realmatch_fourwide": 23,
+   "realmatch_blueprint": 56
+  }
+ },
+ "control": {
+  "normalised": [
+   0.7604790419161677,
+   0.24247750452838845,
+   0.9700598802395208,
+   0.3149707790781129
+  ],
+  "accuracy": {
+   "realmatch_fourtris": 0.0,
+   "realmatch_fourwide": 0.0,
+   "realmatch_blueprint": 0.0
+  },
+  "mean_iou": {
+   "realmatch_fourtris": 0.1420074299751665,
+   "realmatch_fourwide": 0.16255592207226296,
+   "realmatch_blueprint": 0.17693424702907057
+  }
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "the_capture_is_not_rotated": true,
+  "the_granted_box_is_the_renderers_own": true,
+  "the_slot_count_is_the_panels_own": true,
+  "every_granted_slot_is_drawn": true,
+  "the_empty_hold_is_half_of_every_block": true,
+  "the_detector_sees_no_layout": true,
+  "the_population_is_the_one_exp166_read": true,
+  "the_control_is_one_rectangle_per_frame": true
+ },
+ "void": false,
+ "deployable": false,
+ "held_out": {
+  "realmatch_fourtris": {
+   "client": "realmatch_fourtris",
+   "boards": 60,
+   "boards_without_a_prediction": 60,
+   "queue_slots": 300,
+   "queue_hits": 0,
+   "queue_accuracy": 0.0,
+   "hold_slots": 60,
+   "hold_hits": 0,
+   "hold_accuracy": 0.0,
+   "empty_boards": 30,
+   "empty_hits": 0,
+   "empty_accuracy": 0.0,
+   "content_slots": 360,
+   "content_agree": 0,
+   "content_accuracy": 0.0,
+   "mean_iou": 0.0,
+   "median_iou": 0.0,
+   "min_iou": 0.0,
+   "max_iou": 0.0,
+   "control_accuracy": 0.0,
+   "control_mean_iou": 0.1420074299751665,
+   "fill_share_mean": 0.8229697731762833,
+   "inset_median": [
+    2.0,
+    3.0,
+    0.0,
+    0.0
+   ]
+  },
+  "realmatch_fourwide": {
+   "client": "realmatch_fourwide",
+   "boards": 60,
+   "boards_without_a_prediction": 37,
+   "queue_slots": 180,
+   "queue_hits": 0,
+   "queue_accuracy": 0.0,
+   "hold_slots": 60,
+   "hold_hits": 0,
+   "hold_accuracy": 0.0,
+   "empty_boards": 30,
+   "empty_hits": 0,
+   "empty_accuracy": 0.0,
+   "content_slots": 240,
+   "content_agree": 2,
+   "content_accuracy": 0.008333333333333333,
+   "mean_iou": 0.17672567601610156,
+   "median_iou": 0.0,
+   "min_iou": 0.0,
+   "max_iou": 0.8351246239829944,
+   "control_accuracy": 0.0,
+   "control_mean_iou": 0.16255592207226296,
+   "fill_share_mean": 0.6852761997716471,
+   "inset_median": [
+    2.0,
+    0.0,
+    3.0,
+    0.5
+   ]
+  },
+  "realmatch_blueprint": {
+   "client": "realmatch_blueprint",
+   "boards": 60,
+   "boards_without_a_prediction": 4,
+   "queue_slots": 240,
+   "queue_hits": 26,
+   "queue_accuracy": 0.10833333333333334,
+   "hold_slots": 60,
+   "hold_hits": 9,
+   "hold_accuracy": 0.15,
+   "empty_boards": 30,
+   "empty_hits": 5,
+   "empty_accuracy": 0.16666666666666666,
+   "content_slots": 300,
+   "content_agree": 39,
+   "content_accuracy": 0.13,
+   "mean_iou": 0.13556156434920014,
+   "median_iou": 0.0,
+   "min_iou": 0.0,
+   "max_iou": 0.9477336140842358,
+   "control_accuracy": 0.0,
+   "control_mean_iou": 0.17693424702907057,
+   "fill_share_mean": 0.825718690644266,
+   "inset_median": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ },
+ "training": {
+  "realmatch_tetrio_singleplayer": {
+   "client": "realmatch_tetrio_singleplayer",
+   "boards": 60,
+   "boards_without_a_prediction": 53,
+   "queue_slots": 300,
+   "queue_hits": 0,
+   "queue_accuracy": 0.0,
+   "hold_slots": 60,
+   "hold_hits": 0,
+   "hold_accuracy": 0.0,
+   "empty_boards": 30,
+   "empty_hits": 0,
+   "empty_accuracy": 0.0,
+   "content_slots": 360,
+   "content_agree": 0,
+   "content_accuracy": 0.0,
+   "mean_iou": 0.0,
+   "median_iou": 0.0,
+   "min_iou": 0.0,
+   "max_iou": 0.0,
+   "control_accuracy": null,
+   "control_mean_iou": null,
+   "fill_share_mean": 0.8188375409555405,
+   "inset_median": [
+    2.0,
+    2.0,
+    1.0,
+    1.0
+   ]
+  },
+  "realmatch_tetrio_tetra_league": {
+   "client": "realmatch_tetrio_tetra_league",
+   "boards": 60,
+   "boards_without_a_prediction": 60,
+   "queue_slots": 240,
+   "queue_hits": 0,
+   "queue_accuracy": 0.0,
+   "hold_slots": 60,
+   "hold_hits": 0,
+   "hold_accuracy": 0.0,
+   "empty_boards": 30,
+   "empty_hits": 0,
+   "empty_accuracy": 0.0,
+   "content_slots": 300,
+   "content_agree": 0,
+   "content_accuracy": 0.0,
+   "mean_iou": 0.0,
+   "median_iou": 0.0,
+   "min_iou": 0.0,
+   "max_iou": 0.0,
+   "control_accuracy": null,
+   "control_mean_iou": null,
+   "fill_share_mean": 0.7418474470430599,
+   "inset_median": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "realmatch_tetrio_quickplay": {
+   "client": "realmatch_tetrio_quickplay",
+   "boards": 60,
+   "boards_without_a_prediction": 60,
+   "queue_slots": 180,
+   "queue_hits": 0,
+   "queue_accuracy": 0.0,
+   "hold_slots": 60,
+   "hold_hits": 0,
+   "hold_accuracy": 0.0,
+   "empty_boards": 30,
+   "empty_hits": 0,
+   "empty_accuracy": 0.0,
+   "content_slots": 240,
+   "content_agree": 0,
+   "content_accuracy": 0.0,
+   "mean_iou": 0.0,
+   "median_iou": 0.0,
+   "min_iou": 0.0,
+   "max_iou": 0.0,
+   "control_accuracy": null,
+   "control_mean_iou": null,
+   "fill_share_mean": 0.7023418700013979,
+   "inset_median": [
+    1.0,
+    0.0,
+    1.0,
+    0.5
+   ]
+  }
+ },
+ "claims": {
+  "the_queue_slots_are_recovered": {
+   "claim": "every held-out client's queue slots are recovered from the frame's outlines at IoU `0.90` on at least `0.90` of them",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.0,
+     "bar": 0.9,
+     "slots": 300,
+     "found": 0,
+     "control": 0.0
+    },
+    "realmatch_fourwide": {
+     "value": 0.0,
+     "bar": 0.9,
+     "slots": 180,
+     "found": 0,
+     "control": 0.0
+    },
+    "realmatch_blueprint": {
+     "value": 0.10833333333333334,
+     "bar": 0.9,
+     "slots": 240,
+     "found": 26,
+     "control": 0.0
+    }
+   }
+  },
+  "the_hold_slot_is_recovered": {
+   "claim": "every held-out client's hold slot is recovered from its outline at IoU `0.90` on at least `0.90` of boards",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.0,
+     "bar": 0.9,
+     "boards": 60
+    },
+    "realmatch_fourwide": {
+     "value": 0.0,
+     "bar": 0.9,
+     "boards": 60
+    },
+    "realmatch_blueprint": {
+     "value": 0.15,
+     "bar": 0.9,
+     "boards": 60
+    }
+   }
+  },
+  "the_empty_hold_is_recovered": {
+   "claim": "every held-out client's empty-hold slot is recovered at IoU `0.90` on at least `0.90` of them",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.0,
+     "bar": 0.9,
+     "boards": 30
+    },
+    "realmatch_fourwide": {
+     "value": 0.0,
+     "bar": 0.9,
+     "boards": 30
+    },
+    "realmatch_blueprint": {
+     "value": 0.16666666666666666,
+     "bar": 0.9,
+     "boards": 30
+    }
+   }
+  },
+  "the_pieces_are_carried": {
+   "claim": "every held-out client's predicted slot carries the same content count as the granted slot on at least `0.90` of its slots",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.0,
+     "bar": 0.9,
+     "slots": 360
+    },
+    "realmatch_fourwide": {
+     "value": 0.008333333333333333,
+     "bar": 0.9,
+     "slots": 240
+    },
+    "realmatch_blueprint": {
+     "value": 0.13,
+     "bar": 0.9,
+     "slots": 300
+    }
+   }
+  }
+ },
+ "determination": {
+  "kind": "outline-fails",
+  "detail": "no claim met: the slot outlines do not carry the granted boxes on a held-out client, and the granted box stays an unmeasured grant"
+ },
+ "seconds": 734.496
+}

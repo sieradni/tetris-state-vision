@@ -14670,3 +14670,40 @@ gates live in it. This card was written while the block ran and quotes no figure
   pass over one saved frame at about `1` s, so the card costs minutes and no fit.
 - Cost: declared `2,048` MiB, `2,400` s and `900` work items under `runs/exp167-outline-slots-r1-job.json`.
 - Disk: one report well under `4` MiB, no snapshot and no optimizer state.
+- **Result (2026-12-11; report `docs/exp167-outline-slots.json`; job `runs/exp167-outline-slots-r3-job.json`; first
+  launch `runs/exp167-outline-slots-r1-job.json` was killed before any figure, and the re-issue `r2` was refused as
+  `underpriced`): all four claims refused, determination `outline-fails`.** All nine admission gates held - the declared
+  block, no rotated capture, every granted slot inside its canvas and really drawn, each board's slot count the client's
+  own `queue_count`, exactly half of every block empty-hold, the detector given the frame alone, the population the one
+  EXP-166 read, and one control rectangle per frame - so every figure below is a measurement and not a void.
+- **`blueprint` misses the bar by a wide margin, and it is the best of the three.** `26` of `240` queue slots at IoU
+  `0.90` (`0.108333`), `9` of `60` hold slots (`0.15`), `5` of `30` empty-hold slots (`0.166667`), mean IoU `0.135562`
+  (median `0.0`, best `0.947734`), `4` of `60` boards with no prediction at all.
+- **`fourwide` is not recovered.** `0` of `180` queue slots, `0` of `60` hold slots, `0` of `30` empty-hold slots, mean
+  IoU `0.176726` (median `0.0`, best `0.835125`), `37` of `60` boards with no stack.
+- **`fourtris` is the declared impossible client: no stack on any board.** `0` of `300` queue slots, `0` of `60` hold
+  slots, `0` of `30` empty-hold slots, mean IoU `0.0` across all `60` boards - the frame offers no line-pair stack at the
+  declared stride, so the read returns nothing and every slot is scored as a miss, not dropped.
+- **Pieces are not carried.** Content counts agree on `2` of `240` (`fourwide` `0.008333`), `39` of `300` (`blueprint`
+  `0.13`) and `0` of `360` (`fourtris`) slots, so claim (4) is refused on every client. The control scores `0.0` on all
+  three, so nothing here passes by convention.
+- **The diagnostic measures the outline to be visible, and that is what makes the refusal sharp.** Across every board the
+  granted slot's top edge carries a median step of `5.0` (`tetra_league`), `5.667` (`fourtris`), `9.167` (`blueprint`),
+  `10.167` (`singleplayer`), `12.333` (`fourwide`) and `28.667` (`quickplay`) grey levels, and `1.0` of that edge is above
+  two levels on every client. The line is therefore **present and measurable**; the read still does not bound the slot,
+  because a pair of lines closed by a single side colour does not close around a rounded rectangle after quantisation.
+  What was established is that the outline exists and that this rule does not find it; what was not established is any
+  box recovered from it on a held-out client.
+- **The object stays open, and the next candidate is named.** The nearest correct reads are within a pixel when they
+  happen (best IoU `0.947734` on `blueprint`, `0.835125` on `fourwide`), so the failure is selection and closure, not
+  contrast. The next read is the panel column's own **periodicity** - a lattice found from the frame's row spectrum at
+  the slot stride - rather than a third colour rule.
+- **Cost.** `736.789` s at a peak of `250,884,096` B inside the declared `2,400` s and `2,048` MiB, with the report's own
+  timer at `734.496` s.
+- **Repair disclosed, at the launch.** The killing defect was in the instrument, not the frames: the first version paired
+  lines of one quantised colour, and on `blueprint` the top edge is one bucket while the bottom edge is its neighbour, so
+  no pair could exist; the stride was also seeded from the first step of a column. Both were fixed before any block
+  figure was read, on one board a client. The `r1` launch was then killed for the repair, and its receipt - a launch with
+  no measured cost - made `run_bounded.py` refuse the re-issue as `underpriced`; the block was admitted as `r3` through
+  the documented `--unpriced` path, with the reason in the receipt.
+

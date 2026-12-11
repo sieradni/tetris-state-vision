@@ -47,9 +47,9 @@ of `240` with structureless confusions (EXP-136's limit again), and the ink rule
 boards per client `fourtris` reads `1,200` of `1,200` slots and `240` of `240` boards joint-exact, `blueprint`
 `585` of `960` (`0.609375`, `17` of `240` joint), `fourwide` `0` of `720`, so both claims are refused
 (`queue-fails`); the ink rule calls every `blueprint` slot `unknown`, and every figure above is covered at the final
-head by the suite receipt below. EXP-166 measured that box: the frame-only read recovers `blueprint`'s slots
-(`0.983333` queue, `0.983333` hold, `0.966667` empty), is short on `fourwide`, finds no column on `44` of `60` `fourtris` boards: `slots-fails`. Next: the slot's **outline** line pair.
-
+head by the suite receipt below. EXP-166 recovered `blueprint`'s fill boxes (`0.983333` queue) and was short or blind
+on `fourwide` and `fourtris`; EXP-167's outline line-pair read is worse (`0.108333`/`0.0`/`0.0` queue, all four claims
+refused, `outline-fails`). Next: the panel column's own **periodicity** at the slot stride.
 **The two label-free terms carry the same information, so the labels-free line closes (EXP-153).** EXP-138's
 contiguous-column constraint applied to EXP-147's selector map - the label-free arm EXP-149 adopted - reads
 `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame on the same `120` held-out boards, `+0.018586`/
@@ -382,11 +382,11 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r75-job.json` - **passed**, exit `0`, every test green at the head that
+**Gate receipt:** `runs/suite-checkpoint-r76-job.json` - **passed**, exit `0`, every test green at the head that
 carries this page, the repository's last commit, so nothing follows the receipt that closes it. Its own `tests`,
 `elapsed_seconds`, skipped count and `peak_job_commit_bytes` are the run's counts; the previous pass,
-`runs/suite-checkpoint-r72-job.json`, ran `3,827` tests with no failures in `939.393` s at a peak of
-`1,022,615,552` B at `beb1542`.
+`runs/suite-checkpoint-r75-job.json`, ran `3,834` tests with no failures in `451.281` s at a peak of
+`1,015,214,080` B at `2863f8a`.
 
 History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was

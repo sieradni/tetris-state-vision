@@ -3637,3 +3637,22 @@ The determination is `slots-fails`, and it says exactly that: one held-out clien
 one offers no column, and the granted box stays an unmeasured grant on two of three. The object stays open and the next
 read is the **slot's own outline** - the constant-colour line pair that bounds the rectangle - because the inset
 diagnostic measures the fill's own position to be the binding error.
+
+## Addendum ninety-five - the slot's outline is visible and does not bound the slot; the object stays open (2026-12-11)
+
+EXP-166 named the slot's own outline as the next read, on the measured inset of its fill. EXP-167 registered that read
+before the block: the frame's thin line runs, paired at one x-range, closed by one side colour, stacked at one even
+stride, with the hold rectangle at the queue's top - and no client, layout, palette or canvas granted.
+
+All nine admission gates held. The determination is `outline-fails` and it is unambiguous: `blueprint` recovers `26` of
+`240` queue slots (`0.108333`), `9` of `60` hold slots (`0.15`) and `5` of `30` empty-hold slots (`0.166667`); `fourwide`
+recovers `0` of `180`, `0` of `60` and `0` of `30`; `fourtris` returns **no stack on any of `60` boards**, which is this
+card's declared impossible client and is scored as a miss on all `300` of its queue slots. Content counts agree on `0` to
+`39` slots a client and the control scores `0.0` everywhere.
+
+The diagnostic is the valuable part: the granted slot's top edge carries a median step of `5.0` to `28.667` grey levels
+and `1.0` of it is above two levels on every client, so the outline is **present**. The read fails on selection and
+closure, not contrast - a rounded rectangle whose sides carry a third colour does not close under a quantised line-pair
+rule. Where a box is found it is often right (best IoU `0.947734`), so the object is not hopeless; the next candidate is
+the panel column's own **periodicity**, read from the frame's row spectrum at the slot stride, not a third colour rule.
+
