@@ -14289,3 +14289,37 @@ and `all_three` as **unmeasured**.
 - Cost: `1,440` renders measured at about `0.09` s each (`63.078` s for `720`); declared `1,024` MiB, `1,800` s and
   `2,000` work items under `runs/exp164-panel-icon-r1-job.json`.
 - Disk: one report well under `4` MiB, no snapshot and no optimizer state.
+
+- **Result (2026-12-11; report `docs/exp164-panel-icon.json`; job `runs/exp164-panel-icon-r1-job.json`): both claims
+  refused, determination `icon-fails`.** All six gates held - the block is the declared one, no client rotates its
+  capture, every crop is the renderer's own slot inside the saved canvas, the corpus's own icon label is the declared
+  ink rule on every board of both sides, and all eight classes appear on both sides - so every figure below is a
+  measured board and not a void arm.
+- **The panel carries the held piece on one held-out client, exactly.** `fourtris` reads `240` of `240` boards exact
+  (`1.000000`) with `61` of `61` empty boards called empty, against a `0.254167` majority-class baseline: there is no
+  error to report on that client at this block. `blueprint` reads `158` of `240` (`0.658333`) with every empty board
+  right (`55` of `55`) and its piece boards `103` of `185` (`0.556818`), so its identity read is **partial**. The pilot
+  block had read `blueprint` at `0.900000`, so that client's figure is **block-sensitive** and the pilot is the
+  optimistic one; `fourtris` read `1.000000` on both blocks.
+- **`fourwide` carries no grey-level identity at all.** `0` of `240` boards exact, `0` of `53` empty boards called
+  empty, and a confusion table with no structure - every empty panel read as `L` (`53` of `53`), `Z` read as empty
+  (`27`), `I` as `J` (`21`), `O` as `J` (`26`). That is the client EXP-136 measured at `0.64` grey levels of
+  occupancy spread at its own frame and EXP-145 measured as an anti-ranked cross-client fit: at this palette and piece
+  style the slot's grey levels do not separate the pieces, and the pooled empty recall is `0.686391` (`116` of `169`)
+  against the card's `0.95`.
+- **The corpus's own label hides the term on two of the three held-out clients.** `ink_aliases_v4` shares ink between
+  pieces on `blueprint` (all seven) and `fourwide` (six of seven), so the state calls the held piece `unknown` on `185`
+  of `240` `blueprint` boards (`77.083%`) and `152` of `240` `fourwide` boards (`63.333%`), with known fractions of
+  `0.229167` and `0.366667`; on `fourtris` and the three training clients it hides nothing (`0`). The world's piece is
+  single-valued on every one of those boards, so the release gate's hold term is **unreachable by label** there
+  whatever a read does, and it is unreachable by pixels on `fourwide` too. `all_three` exact therefore cannot be
+  claimed on `2` of `3` held-out clients at this corpus declaration.
+- **The penalty is not the variable.** Leave-one-training-client-out accuracy is `0.319444` at all three declared
+  penalties (`1e-3`, `1e-2`, `1e-1`), so the grid selected `0.1` by the tie rule and no fitted figure depends on it -
+  the same conclusion EXP-144 reached on its standardisation at `10^5` rows.
+- **What this prices.** The hold term is decidable from pixels on one held-out client and hidden by the corpus's own
+  icon rule on the other two; the queue panel is the same geometry with more slots per board and is unread, and a
+  silhouette-declared icon truth is a corpus amendment that no run has yet been read under. Neither is admitted by
+  this card, and nothing ships: the released read still settles `0` holds.
+- **Cost.** `126.236` s at a peak of `271,757,312` B inside the declared `1,800` s and `1,024` MiB, with the report's
+  own timer at `124.032` s; the `0.09` s-per-render arithmetic held.

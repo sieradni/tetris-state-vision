@@ -115,6 +115,17 @@ spent (EXP-145's fit-side restriction, EXP-151's capacity, EXP-146 to EXP-153's 
 saturates at `540` boards of these clients (EXP-140). No read card on either is admitted; the standing deployable
 read stays `0.540030` (DIRECTION addendum eighty).
 
+**2026-12-11 (EXP-164 - the hold term is readable on one held-out client and hidden on two):** the release gate's
+hold component was scored against the world's own held piece for the first time, at the client's granted panel box,
+with all six admission gates green. `fourtris` reads `240` of `240` boards exact (`1.000000`, empty `61` of `61`)
+against a `0.254167` majority baseline; `blueprint` reads `158` of `240` (`0.658333`, every empty board right, pieces
+`103` of `185`); `fourwide` reads `0` of `240` with a structureless confusion table - its palette's grey levels do not
+separate the pieces, the same content limit EXP-136 measured. Both claims are refused, the determination is
+`icon-fails`, and the census names the binding limit: the corpus's ink rule marks the held piece `unknown` on `185` of
+`240` `blueprint` boards (`77.083%`) and `152` of `240` `fourwide` ones (`63.333%`), so `all_three` exact is
+unreachable by label on `2` of `3` held-out clients whatever a read does. Nothing ships; the released read still
+settles `0` holds.
+
 **2026-12-11 (EXP-163 - the per-client weight is not predictable either, and the axis closes):** a weight chosen per
 client cannot be predicted from the training clients at this design. On `240` fresh boards per training client the
 declared ladder reads `0.678908`/`0.716117`/`0.731071`/`0.738278` (`singleplayer`),

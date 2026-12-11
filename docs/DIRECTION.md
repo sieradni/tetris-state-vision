@@ -3540,3 +3540,32 @@ reproduce their board and client medians at `1e-9`, and the rebuilt heads reprod
 5. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no head,
    threshold, frame, gate or claim changes; the corpus's development and audit splits stay unread and unspent; the
    `166` captures stay **no** for occupancy, queue/hold/`all_three` stay unmeasured, and nothing is pushed.
+
+## Addendum ninety-one - the hold panel carries its piece on one held-out client, and the corpus's label hides it on two (2026-12-11)
+
+EXP-154 measured the released read's document and EXP-163 closed the weight axis; the handoff page has carried
+queue, hold and `all_three` as **unmeasured** since EXP-154 because the tool refuses both components by policy.
+EXP-164 scored the hold term against the world's own held piece at the client's **granted** panel box, with the crop,
+the reader, the seed block, the two bars and the six admission gates fixed before the run. All six gates held.
+
+1. **The panel carries the piece on one held-out client, exactly.** On `240` fresh boards per client, `fourtris` reads
+   `240` of `240` exact (`1.000000`, empty `61` of `61`) against a `0.254167` majority baseline. `blueprint` reads
+   `158` of `240` (`0.658333`), empty `55` of `55`, pieces `103` of `185` - partial. The pilot block had read
+   `blueprint` at `0.900000`, so that client's figure is block-sensitive and the pilot is the optimistic block.
+2. **`fourwide` carries no grey-level identity at all.** `0` of `240` boards exact and `0` of `53` empty boards right,
+   with a structureless confusion table (empty read as `L` `53` of `53`, `Z` as empty `27`, `O` as `J` `26`). That is
+   EXP-136's `0.64`-grey-level occupancy spread and EXP-145's anti-ranked cross-client fit showing up in a second
+   place: at this palette the icon's grey levels do not separate the pieces, and the pooled empty recall is `0.686391`
+   against the card's `0.95`.
+3. **The binding limit is the corpus's own icon rule, not the reader.** `ink_aliases_v4` shares ink between pieces on
+   `blueprint` (all seven) and `fourwide` (six of seven), so the state calls the held piece `unknown` on `77.083%` of
+   `blueprint` boards and `63.333%` of `fourwide` boards while the world's piece is single-valued there. A per-cell
+   ink rule applied to a whole icon hides a truth the image carries, so `all_three` exact is unreachable **by label**
+   on `2` of `3` held-out clients at this declaration, whatever any read does.
+4. **What this closes and what it opens.** The hold term closes as one client's success and two clients' limits: one
+   label-hidden, one pixel-hidden. The queue panel is the same declared geometry with `3`-`5` slots per board and is
+   unread; a silhouette-declared icon truth is a corpus amendment, not a rewrite of any committed label or digest,
+   and no run has been read under one. Neither is admitted here.
+5. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no occupancy arm,
+   threshold, frame, gate or claim changes; the corpus's development and audit splits stay unread and unspent; the
+   `166` captures stay **no**; nothing is pushed and nothing ships.

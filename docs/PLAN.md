@@ -370,6 +370,16 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-11 (l) - the hold term is readable on one held-out client and hidden on two.** EXP-164
+scored the release gate's hold component for the first time, against the world's own held piece at the granted panel
+box, with six admission gates green. `fourtris` reads `240` of `240` boards exact and `61` of `61` empty boards;
+`blueprint` reads `158` of `240` (`0.658333`, pieces `103` of `185`, every empty board right); `fourwide` reads `0` of
+`240` with no structure in its confusions, which is the `0.64`-grey-level content limit EXP-136 measured in a second
+place. Both claims are refused and the determination is `icon-fails`. The census names the binding limit: the corpus
+marks the held piece `unknown` on `185` of `240` `blueprint` boards and `152` of `240` `fourwide` ones, so `all_three`
+exact is unreachable by label on `2` of `3` held-out clients. The queue panel is unread and a silhouette-declared icon
+truth is an amendment no run has been read under (DIRECTION addendum ninety-one, `docs/exp164-panel-icon.json`).
+
 **Current step, 2026-12-11 (k) - the per-client weight is closed too, and the axis has two mechanisms.**
 EXP-163 measured each training client's optimum on the declared ladder and applied the nearest-client rule blind to
 the three held-out clients, with all nine gates green (EXP-162's rows reproduce their medians at `1e-9` and the
