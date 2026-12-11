@@ -1,7 +1,7 @@
 {
  "experiment": "EXP-164",
  "git": {
-  "head": "e67a219b76c0aa6662d775dc84327ab3a8f3067e",
+  "head": "02cfafd6c4acbaf5121504d55ab0bf9402094cac",
   "dirty": false
  },
  "question": "does the granted hold panel carry its piece, and does a read fitted only on the three training clients name a held-out client's held piece, on an image whose corpus label calls a shared-ink piece `unknown`?",
@@ -27,13 +27,13 @@
    ]
   },
   "classes": [
-   "T",
    "I",
-   "S",
-   "Z",
    "J",
    "L",
    "O",
+   "S",
+   "T",
+   "Z",
    "empty"
   ],
   "reader": "one-vs-all ridge regression on pooled grey levels, per-client label-free standardisation",
@@ -193,13 +193,13 @@
     "piece_boards": 179,
     "piece_accuracy": 1.0,
     "class_counts": {
-     "T": 30,
      "I": 16,
-     "S": 24,
-     "Z": 24,
      "J": 22,
      "L": 33,
      "O": 30,
+     "S": 24,
+     "T": 30,
+     "Z": 24,
      "empty": 61
     },
     "confusion": {
@@ -241,13 +241,13 @@
     "piece_boards": 187,
     "piece_accuracy": 0.0,
     "class_counts": {
-     "T": 30,
      "I": 21,
-     "S": 35,
-     "Z": 27,
      "J": 20,
      "L": 28,
      "O": 26,
+     "S": 35,
+     "T": 30,
+     "Z": 27,
      "empty": 53
     },
     "confusion": {
@@ -289,13 +289,13 @@
     "piece_boards": 185,
     "piece_accuracy": 0.5567567567567567,
     "class_counts": {
-     "T": 20,
      "I": 25,
-     "S": 26,
-     "Z": 26,
      "J": 27,
      "L": 29,
      "O": 32,
+     "S": 26,
+     "T": 20,
+     "Z": 26,
      "empty": 55
     },
     "confusion": {
@@ -381,5 +381,5 @@
   "kind": "icon-fails",
   "detail": "neither claim met: the panel's piece does not transfer to a held-out client"
  },
- "seconds": 124.032
+ "seconds": 121.933
 }

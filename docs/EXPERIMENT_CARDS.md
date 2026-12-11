@@ -14323,3 +14323,8 @@ and `all_three` as **unmeasured**.
   this card, and nothing ships: the released read still settles `0` holds.
 - **Cost.** `126.236` s at a peak of `271,757,312` B inside the declared `1,800` s and `1,024` MiB, with the report's
   own timer at `124.032` s; the `0.09` s-per-render arithmetic held.
+- **Re-issue (format only).** `state.PIECES` is a `frozenset`, so the first report carried the writing process's hash
+  order in `bar.classes`; the list is now `tuple(sorted(PIECES)) + ("empty",)` and the report was re-issued under
+  `runs/exp164-panel-icon-r2-job.json` (`124.049` s, peak `271,847,424` B, head `02cfafd`, clean) with `r1` kept as
+  the record of that run. The one-hot rows permute with that order, so the reader's decisions do not: every figure
+  above reproduced to the digit - `240`/`158`/`0` exact and `61`/`55`/`0` empty boards - and no bar or claim moved.
