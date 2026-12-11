@@ -120,28 +120,18 @@ The structural-target refit is still refused (`0.481143`, `-0.023246` against th
 smaller margin than recorded. The paragraphs below on EXP-140 and EXP-139 are superseded on their refit
 numbers and kept as the record; the corrected figures are the ones above.
 
-**The read wall is declared (EXP-125).** At the declared `2,304`-state non-training corpus,
-admission needs a per-cell point of at most `0.000780200`; the best measured granted-lattice fit is
-`0.000833333` (`1.0681x` it) and its interval covers the requirement. The deterministic frame's
-median displacement is `0.159682` against the `0.064041`-cell requirement, and every frame estimator
-in the record is refused. No corpus size to `6,737` admits and the fit curve peaks at `1,024`. The
-residual is `64` cells, `97.6616%` of them in the lowest-`|margin|` quartile and `196` in column `4`;
-only per-client oracle repairs admit, which is a refit and the owner's
-([EXP125_READ_WALL.md](EXP125_READ_WALL.md)).
+**The read wall and the review channel are measured (EXP-125, EXP-126, EXP-127).** At the declared `2,304`-state
+corpus admission needs a per-cell point of at most `0.000780200`; the best granted-lattice fit is `0.000833333`
+(`1.0681x` it) and its interval covers the requirement, the frame needs `0.064041` cells against the stage's
+`0.159682`, no corpus size to `6,737` admits, and the residual is `64` cells, `97.6616%` in the lowest-`|margin|`
+quartile and `196` in column `4`. A simulated reviewer frontier buys `+0.016135` F1 at `96` reviewed cells
+against the `0.020` floor with one seed at `-0.005637`, and the console census reads `1` record, `1` opted out,
+`0` admissible and `0` rows, so the channel is admissible and unused
+([EXP125_READ_WALL.md](EXP125_READ_WALL.md), [REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md)).
 
-**The review channel is measured and below its floor (EXP-126, EXP-127).** A reviewer's recorded
-correction is the only human supervision (AGENTS rule 1), but the simulated frontier buys
-`+0.016135` F1 at `96` reviewed cells against the `0.020` floor, with one seed at `-0.005637`; the
-census of the console demo state directory (`scripts/review_labels.py --state-dir runs/viewer-demo`)
-reads `1` record, `1` opted out, `0` admissible and `0` rows, and the default `runs/viewer` holds no
-sessions at all. The channel is admissible and unused, and it
-is not a route past the wall at this declaration
-([REVIEW_FRONTIER_RESULT.md](REVIEW_FRONTIER_RESULT.md)).
-
-**The wheel ships a read.** `tetris-vision read --checkpoint example` reads the packaged synthetic
-fit (EXP-128), every refused slot is a review request, and the console records corrections beside
-the read without rewriting it. queue, hold and `all_three` remain unmeasured; the `166` captures
-remain the owner's **no**.
+**The wheel ships a read.** `tetris-vision read --checkpoint example` reads the packaged synthetic fit
+(EXP-128), every refused slot is a review request, and the console records corrections beside the read without
+rewriting it. queue, hold and `all_three` remain unmeasured; the `166` captures remain the owner's **no**.
 
 **The real population is measured, and its frame is repaired (EXP-129, EXP-130, EXP-131B).** The
 owner's amendment makes a board box lattice supervision; `tools/classify/` recorded the group of
@@ -270,7 +260,6 @@ is unimplemented at this checkpoint.
    rule blind: all three optima are `w = 32`, the rule hands `w = 32` to every held-out client, and the
    determination is `rule-uniform` with both blind claims refused (`blueprint` `+0.007806`, `fourtris`
    `+0.018544`, `fourwide` `-0.074419`). Report `docs/exp163-per-client-weight.json`; V-387.
-
 2. **2026-12-09 (fifty-four) - the client unit is decided, and it is opposed.** EXP-161 read the union at `w = 8` on
    `1,440` boards (`480` per client, resolving `0.012946`/`0.013044`/`0.040271`) with seven green gates: pooled
    `0.578746` against the reproduced same-kind refit `0.537537` (`+0.041209`), `blueprint` holding, `fourtris`
@@ -278,6 +267,80 @@ is unimplemented at this checkpoint.
    `client-unit-effect`. The `w = 1` control's per-client means on the same boards (`-0.032723`/`-0.051112`/
    `+0.116053`, all separable) show the goals opposed at both ends of the spent curve. Report
    `docs/exp161-client-unit.json`; V-382 (the prefix flag the pooler read).
+
+3. **2026-12-09 (fifty-three) - the fork is taken, and the released read is scored.** The synthetic line closes
+   on the readable read (DIRECTION addendum eighty-one): the per-client column-`4` refit is not funded, because
+   EXP-037/038's rule fits it on the client it decides. EXP-154 read the `120` held-out boards through the tool's
+   own document: the packaged read reproduces `0.455638` to the last digit (`0.4556379977009091`), neither artifact
+   settles a queue slot or a hold, and no board of `120` is exact. Report `docs/exp154-release-read.json`; V-381.
+
+4. **2026-12-09 (fifty-two) - the two label-free terms are the same information, and the line closes.** EXP-138's
+   constraint on EXP-147's selector map reads `0.545244`/`0.544633`/`0.550816` against `0.526658`/`0.523095`/
+   `0.531066` (`+0.018586`/`+0.021538`/`+0.019751`, the `0.020` floor cleared in one seed of three), the client
+   hold is met in all three seeds and the attribution is `same-information`; the arm is a diagnostic, so the
+   standing deployable read stays `0.540030`; report `docs/exp153-composition.json`. V-379 (host guard), V-380
+   (an orientation-bound gate voided the first complete run).
+5. **2026-12-07 (fifty-one) - the labels-free direction stalls under a discriminative criterion.** Entropy
+   minimisation of EXP-146's cluster discriminant at fixed norm under a balanced prior accepts no step for `fourwide`
+   at the granted placement (`0.034873` -> `0.034873`, rotation `0.000°`, `steps_used: 0`) and `0.10°` at the shipping
+   frame; its intercept costs `0.022` pooled (`0.495264` -> `0.473225`) and every client, so all three claims are
+   refused and the attribution is `refinement-stalls`; report `docs/exp152-entropy-refinement.json`. V-375
+   (driver race), V-376 (a step that raised the objective), V-377 (a wall cap below the measured cost), V-378
+   (two card numerals from the wrong field).
+6. **2026-12-07 (fifty) - `fourwide`'s gap is the fit population, not the feature or the read.** A three-width
+   nonlinear read fitted on the client's own labels reads `0.954907`/`0.953799`/`0.954115` out-of-fold against the
+   `0.955133` bound and never above the linear read's `0.957051`; the rule's band verdict is `read-family-short`,
+   both controls hold, and the term that separates `0.494`-class from `0.955`-class is where the map is fitted.
+   V-374 (two gate expressions).
+7. **2026-12-06 (forty-nine) - the remaining `fourwide` gap is not the partition.** Soft-EM in place of hard
+   two-means reads `fourwide` at `0.499601`/`0.527906` (`+0.005618`/`+0.008340`, bar `0.020`) with a `39%`
+   direction rotation; the clients, the trade and the commitments hold. V-372, V-373 (report-side defects).
+8. **2026-12-06 (forty-eight) - the label-free per-client choice holds both ends.** Shipped `0.526658`-class
+   with `fourtris`/`blueprint` at `0.638`/`0.657`; `fourwide` reoriented to `0.493983`-class / `0.519566` /
+   AUROC `0.850461`-class, lifting the granted placement to `0.718530`-class. All claims met, V-370.
+9. **2026-12-06 (forty-seven) - the label-free choice never fires.** All `18` cosines are positive, so every
+   client took the soft map: `0.526658`-class shipped with `fourtris`/`blueprint` at `0.638`/`0.657`, and
+   `fourwide` still `0.002099`-class (AUROC `0.194816`-class). Claims (1) and (3) met, (2) refused; V-369.
+10. **2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient.** A KL-anchored
+   self-training rule reads `fourwide` at `0.002099`-class at the granted placement (AUROC `0.194816`-class,
+   unadapted) while holding the shipped frame to `0.526658`/`0.523095`/`0.531066`, `0.001`-`0.013` below the
+   truth refit and inside the `0.020` trade, and keeping `fourtris`/`blueprint` at `0.638`/`0.657`. Cost claim
+   met, both mechanism claims refused, best pooled exact figure in the record on the clients it keeps.
+11. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the
+   trade.** Two-cluster self-labelling oriented by the source means takes `fourwide`'s exact AUROC
+   `0.186050`-class -> `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983`
+   pooled (`0.519566` board median) with no target label; the shipped frame reads `0.495264`-class, above the
+   head but `0.037`-`0.045` below the truth refit, so the cost claim is refused.
+12. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
+   Head logit AUROC `0.5797` at the granted placement against a `0.520` bar (per-board `0.598`,
+   reproducing EXP-136), class separation `1.124` SD, and an own-row linear bound of `0.955133` pooled /
+   `0.964071` board median against `0.9402`/`0.9711` for the two clients already read at `0.90`/`0.87` -
+   while the cross-client map's logit is anti-ranked there (`0.186050`/`0.175564`/`0.173580`). The margin-restricted repair buys
+   `0.183234`/`0.276779`/`0.212177` of exact-frame F1 at `0.070`-`0.121` of shipped-frame cost and is
+   refused.
+13. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
+   EXP-143's instrument for three draws: the install convention is excluded (`raw` identical to `truth` at
+   both frames), and a both-placements fit lifts the pooled exact frame `0.470`-class -> `0.536250`/
+   `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
+   `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
+   holds both frames.
+14. **2026-12-06 (forty-two) - the truth refit banks at the shipped frame and loses the exact frame.** Three
+   paired fit draws, worst seed deciding: pooled `0.540030`/`0.534399`/`0.532207` against `0.475638`, board
+   medians `0.616516`/`0.604826`/`0.614144`, every client's median up by more than `0.020` - met, with a
+   spread of `0.007824` against an effect of `+0.077`..`+0.084`. Exact frame and the projection margin are
+   refused in all three draws (`0.470`-class against `0.542488`; `fourwide` `0.401`/`0.405`/`0.391` against
+   `0.424819`).
+15. **2026-12-06 (forty-one) - the truth-target refit survives its own bars.** EXP-142 made the corrected
+   control claim-bearing: pooled `0.540030` against a `0.475638` bar, board median `0.616516`, every
+   client's median up by more than `0.020` - claim 1 met, the record's first deployable gain over the
+   shipped read - while the projection bar is refused on `fourwide` (`0.401248` against `0.424819`).
+   The gain reverses at the exact frame, so it is frame-specific.
+16. **2026-12-06 (forty) - the refit was reading the wrong cells, and the repair changes the headline.**
+   EXP-141's admission gate refused its own first execution and exposed two shared harness defects
+   (V-365, V-366). Corrected and re-run: imitation `0.941045`/`0.939651`/`0.938870`, held out
+   `0.481143`/`0.486124`/`0.484572`, control `0.534414`/`0.540030`/`0.534687`; the column-context
+   offset lifts imitation `+0.014107` and costs `0.046856` of held-out F1, so both of its claims are
+   refused.
 ## Next
 
 **Next now:** the fork is closed and the release read is measured, so no read-side accuracy card is admitted. The
@@ -293,10 +356,6 @@ EXP-161 then **decided the client unit**: on `1,440` boards the pooled `+0.04120
 weights (`docs/exp161-client-unit.json`). The next card (EXP-162) reads the two unread rungs at this population,
 `w = 16` and `w = 32`, with `w = 16` the smaller declared rung: it either gives the first union read that holds all
 three clients or closes the single-global-weight axis as a measured wall.
-EXP-162 did close it and EXP-163 then measured the second mechanism on the same axis - the training
-clients' optima are one rung, so no rule can choose a per-client weight either - so no card is admitted
-next on the read's unit, and what is left is the owner's capture decision and the queue/hold terms no
-read settles.
 
 Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148, EXP-149), in `docs/DIRECTION.md` section 4.
 
