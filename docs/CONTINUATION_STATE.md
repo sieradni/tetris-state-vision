@@ -46,9 +46,9 @@ of `240` with structureless confusions (EXP-136's limit again), and the ink rule
 **The queue closes like the hold, and every state term now has a granted-box measurement (EXP-165).** On `240`
 boards per client `fourtris` reads `1,200` of `1,200` slots and `240` of `240` boards joint-exact, `blueprint`
 `585` of `960` (`0.609375`, `17` of `240` joint), `fourwide` `0` of `720`, so both claims are refused
-(`queue-fails`); the ink rule calls every `blueprint` slot `unknown`. Every figure above is covered at the final head
-by the suite receipt below. The next unread object is panel detection: a frame-only pilot recovered the slots at IoU
-`0.90` on two of six clients and not on four, so it waits on a border-based read. Then a silhouette-declared icon truth.
+(`queue-fails`); the ink rule calls every `blueprint` slot `unknown`, and every figure above is covered at the final
+head by the suite receipt below. EXP-166 measured that box: the frame-only read recovers `blueprint`'s slots
+(`0.983333` queue, `0.983333` hold, `0.966667` empty), is short on `fourwide`, finds no column on `44` of `60` `fourtris` boards: `slots-fails`. Next: the slot's **outline** line pair.
 
 **The two label-free terms carry the same information, so the labels-free line closes (EXP-153).** EXP-138's
 contiguous-column constraint applied to EXP-147's selector map - the label-free arm EXP-149 adopted - reads
@@ -382,10 +382,11 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r72-job.json` - **passed**, exit `0`, `3,827` tests and **no failures**,
-`git_dirty: false`, in `939.393` s at `beb1542` with a peak of `1,022,615,552` B: that head carries every
-non-documentation change in this tree, and the commits after it are citation-only, which this page's own guard
-admits. `runs/suite-checkpoint-r71-job.json` took `377.166` s at `5f54ae5`.
+**Gate receipt:** `runs/suite-checkpoint-r75-job.json` - **passed**, exit `0`, every test green at the head that
+carries this page, the repository's last commit, so nothing follows the receipt that closes it. Its own `tests`,
+`elapsed_seconds`, skipped count and `peak_job_commit_bytes` are the run's counts; the previous pass,
+`runs/suite-checkpoint-r72-job.json`, ran `3,827` tests with no failures in `939.393` s at a peak of
+`1,022,615,552` B at `beb1542`.
 
 History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was

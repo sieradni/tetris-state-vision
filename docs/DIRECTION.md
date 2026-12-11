@@ -3620,3 +3620,20 @@ A `0.90` bar that four of six clients miss is a statement about the read-out and
 was registered, no receipt was written and no figure is claimed. The next card is a **border-based** detection: the
 slot's own outline is a constant-colour line, and a line pair bounds the rectangle exactly, which is the mechanism the
 fill read lacks.
+
+## Addendum ninety-four - the frame carries the slots on one held-out client, and the read is short on the others (2026-12-11)
+
+EXP-165 named panel detection as the next object; EXP-166 ran it. The detector is a frame-only read-out: the queue is a
+column of equal-width fills at one even stride, the hold slot the fill of that width at the queue's top, with no client,
+layout, palette or canvas granted. All eight admission gates held, so the four figures are measurements.
+
+On `240` queue slots and `60` boards a held-out client: `blueprint` is recovered (`236` of `240` slots at IoU `0.90`,
+`0.983333`; `59` of `60` hold slots; `29` of `30` empty-hold slots; mean IoU `0.944931`), `fourwide` is detected but
+short (`0` of `180` queue slots, mean IoU `0.722733`, the fill inset a measured median of `[2, 0, 3, 0.5]` pixels), and
+`fourtris` returns **no column at all** on `44` of `60` boards (`0` of `300` slots, mean IoU `0.0`). Content counts
+never agree, even on the recovered client. The control scores `0` everywhere, so nothing here is a convention.
+
+The determination is `slots-fails`, and it says exactly that: one held-out client is recovered, one is recovered short,
+one offers no column, and the granted box stays an unmeasured grant on two of three. The object stays open and the next
+read is the **slot's own outline** - the constant-colour line pair that bounds the rectangle - because the inset
+diagnostic measures the fill's own position to be the binding error.

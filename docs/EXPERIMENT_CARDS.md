@@ -14467,8 +14467,9 @@ panel read but the step that turns a granted box into a predicted one.
   Every bar is stated before the run and none moves.
 - **Control, fixed here.** One rectangle at the training clients' median normalised slot position, applied blind to
   each held-out frame with no image read at all. A frame that is not read must not pass the claims by convention.
-- Kill: no second quantisation, no second colour count, no second stack rule, no second tolerance, a moved bar or a
-  second seed block - `0` bars move and `0` seeds change. A refused claim is reported as refused and is never re-priced.
+- Kill: `0` of the `4` bars may move, `0` of the `2` seed blocks may change and `0` published figures may be re-read;
+  no second quantisation, colour count, stack rule or tolerance is admitted. A refused claim is reported as refused
+  and is never re-priced.
 - **Admission:** a hard gate before any claim - the block is the declared one (`60` boards per client on both sides,
   three training and three held-out clients); no client rotates its capture; every granted slot box is inside the saved
   canvas; each board's slot count is the client's own `queue_count`; every granted slot is really drawn (its dominant
@@ -14488,3 +14489,37 @@ panel read but the step that turns a granted box into a predicted one.
   its declared `1,024` MiB at `1,076,391,936` B. No report was written and no figure was claimed. The instrument now
   measures each board as it is rendered and retains no frame, and the run was re-issued as `r2`. No bar, gate, seed
   block or threshold changed.
+
+- **Result (2026-12-11; report `docs/exp166-panel-detection.json`; job `runs/exp166-panel-detection-r3-job.json`; first
+  launch `runs/exp166-panel-detection-r1-job.json` failed on memory): all four claims refused, determination
+  `slots-fails`.** All eight admission gates held - the declared block, no rotated capture, every granted slot inside
+  its canvas and really drawn (fill share `0.685276`-`0.825719` inside the granted boxes), each board's slot count the
+  client's own `queue_count`, exactly half of every block empty-hold, the detector given the frame alone, and one control
+  rectangle per frame - so every figure below is a measurement and not a void.
+- **`blueprint` is recovered, and it is the only held-out client that is.** `236` of `240` queue slots at IoU `0.90`
+  (`0.983333`), `59` of `60` hold slots (`0.983333`), `29` of `30` empty-hold slots (`0.966667`), mean IoU `0.944931`
+  (median `0.955586`, best `0.977912`), against a control that scores `0.0` at mean IoU `0.176934`. The read finds its
+  own boxes on that frame.
+- **`fourwide` is detected and not recovered.** Every board returns a column, but the predicted box sits inside the
+  granted one: `0` of `180` queue slots and `0` of `60` hold slots at IoU `0.90`, mean IoU `0.722733` (median `0.703729`,
+  range `0.696783`-`0.786693`). The diagnostic reports the cause as a **measured inset** of the slot fill inside the
+  granted slot: median `[2, 0, 3, 0.5]` pixels on the four edges, with the fill covering `0.685276` of the slot. So the
+  miss is a `0.90`-bar miss on a systematic reconstruction error, not a failure to see the panel.
+- **`fourtris` is the declared impossible case, and it happens.** `44` of `60` boards return **nothing at all** - no
+  column of equal-width fills at the declared stride - and the remaining `16` return a column that misses every slot, so
+  `0` of `300` queue slots, `0` of `60` hold slots, `0` of `30` empty-hold slots, mean IoU `0.0`. Its diagnostic inset
+  is `[2, 3, 0, 0]` with a fill share of `0.822970`: the slot fill is there and the read does not bound it.
+- **The pieces are not carried, on any client.** The content count agrees with the granted box on `0` of `360` slots on
+  `fourtris`, `0` of `240` on `fourwide` and `0` of `300` on `blueprint` - including the boards whose box IoU is
+  `0.955586`. A box within a pixel of the granted one still does not carry the same number of colours at `40` pixels,
+  so this claim fails for a reason the IoU figure does not show.
+- **The control does not price the read.** One rectangle at the training clients' median normalised position scores `0`
+  of `300`, `0` of `180` and `0` of `240` slots (mean IoU `0.142007`/`0.162556`/`0.176934`), so the `blueprint` figure
+  is the frame's own evidence and not a convention.
+- **What this prices.** The granted box is **not** yet measurable on a held-out client by this read: one of three is
+  recovered, one is recovered short, one offers no column. The box EXP-164 and EXP-165 were granted therefore stays a
+  ceiling on two of three held-out clients, and the read inside those boxes is untouched. The object stays open, and the
+  next read is named: the **slot's own outline**, a constant-colour line pair that bounds the rectangle exactly, instead
+  of the fill inside it - the mechanism this card's inset diagnostic measures to be the binding error.
+- **Cost.** `610.122` s at a peak of `249,364,480` B inside the declared `1,800` s and `1,024` MiB, with the report's
+  own timer at `606.765` s.

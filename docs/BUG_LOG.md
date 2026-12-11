@@ -8393,3 +8393,30 @@ numeral with the heading that encloses it.
 **Green run:** `runs/suite-checkpoint-r71-job.json` (passed, exit `0`, `3,827` tests and no failures at the head that
 carries this entry, `git_dirty: false`); the pass that closed the previous head,
 `runs/suite-checkpoint-r70-job.json`, took `381.237` s at a peak of `1,022,386,176` B at `6662c2c`.
+
+## V-391 - an instrument that kept every frame in a block ran its declared ceiling down to a MemoryError
+
+**What happened:** EXP-166's first launch (`runs/exp166-panel-detection-r1-job.json`) held each rendered frame in the
+block until scoring, so the child's commit grew with the population and passed its declared `1,024` MiB at
+`1,076,391,936` B. It died at `574.386` s with a `MemoryError` inside `render_case_v4`'s resize, after five of the six
+clients, with no report written. The repaired instrument measures each board as it is rendered and retains nothing; the
+re-issued run (`runs/exp166-panel-detection-r3-job.json`) passed in `610.122` s at a peak of `249,364,480` B, a
+`4.3x` smaller peak for the same population.
+
+**Why it mattered:** the declared ceiling is the only bound that makes a run reproducible on this host, and an
+instrument that accumulates its population converts a memory accident into a lost run. The failed receipt is retained
+and the card discloses it before the deciding launch.
+
+**Root cause:** the collector returned the frames with the rows and the scorer read them afterwards, so peak memory was
+set by `boards x frame`, not by one frame.
+
+**Fix:** `declared_block` now computes every per-board number - the detection, the IoUs, the content agreement and the
+granted slot's fill inset - while that frame is live, and stores only those numbers. No bar, gate, seed or threshold
+moved.
+
+**Detection class:** an instrument whose peak memory is a multiple of its population.
+
+**Standing instrument:** the runner's own receipt (`peak_job_commit_bytes` against the declared `--memory-mib`), which
+refuses to price this command from a failed record and reports `underpriced` rather than admitting it silently.
+
+**Green run:** `runs/suite-checkpoint-r75-job.json` (the pass this entry is committed with).

@@ -612,3 +612,11 @@ fills at one even stride, the hold slot as the fill of that width at the queue's
 at IoU `0.90` on two of the six clients and missed on four, because each slot's fill sits inside its own outline and
 is mixed per palette, so its component is not the slot rectangle. No card was registered, no receipt written and no
 figure claimed (DIRECTION addendum ninety-three). The next card detects the slot's **border** line pair instead.
+
+**Step (n), 2026-12-11 - panel detection measured: `slots-fails`, with one held-out client recovered.** EXP-166 ran the
+frame-only read of the slot boxes EXP-164 and EXP-165 were granted. `blueprint` is recovered (`0.983333` of queue slots,
+`0.983333` of hold slots, `0.966667` of empty-hold slots, mean IoU `0.944931`), `fourwide` is detected short (mean IoU
+`0.722733`, fill inset `[2, 0, 3, 0.5]` pixels) and `fourtris` returns no column on `44` of `60` boards; content counts
+never agree; the control scores `0` everywhere. No claim is met, so the granted box stays a ceiling on two of three
+held-out clients (DIRECTION addendum ninety-four, report `docs/exp166-panel-detection.json`). The next card reads the
+slot's **outline** line pair.

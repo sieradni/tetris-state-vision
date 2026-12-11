@@ -482,3 +482,13 @@ meaningful verification, named source/artifact/run identities, an honest result
 and its limits, and an updated next-action checkpoint. Record new defects at fix
 time, keep the machine guards armed, and never turn a missing or failed gate into
 a completion claim.
+
+**EXP-166 measured the box EXP-164 and EXP-165 were granted (2026-12-11).** A frame-only read-out - the queue as a
+column of equal-width fills at one even stride, the hold slot at its top, no client, layout, palette or canvas
+granted - recovers `blueprint`'s slots (`236` of `240` queue slots at IoU `0.90`, `0.983333`; `59` of `60` hold
+slots; `29` of `30` empty-hold slots; mean IoU `0.944931`), is detected short on `fourwide` (`0` of `180` queue
+slots, mean IoU `0.722733`, the fill inset a measured median of `[2, 0, 3, 0.5]` pixels) and finds no column at all
+on `44` of `60` `fourtris` boards (`0` of `300` slots). Content counts never agree, even where the box is within a
+pixel, and the control scores `0` everywhere. The determination is `slots-fails`: the granted box stays a ceiling
+on two of three held-out clients, and the next read is the slot's own outline. Report
+`docs/exp166-panel-detection.json`; job `runs/exp166-panel-detection-r3-job.json`.
