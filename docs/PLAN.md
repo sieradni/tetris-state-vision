@@ -605,3 +605,10 @@ question to decisive instrument; and the milestone gate's cost.
   change tiers, [SPACE_PLAN.md](SPACE_PLAN.md), [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md) and every
   [BUG_LOG.md](BUG_LOG.md) entry. Those pages are the policy, the register and the record; this one
   is the sequence.
+
+**Next step (n), 2026-12-11 - panel detection, refused at admission on its pilot.** EXP-165's closing line names the
+step that turns a granted box into a predicted one. A frame-only read-out - the queue slots as a column of equal-width
+fills at one even stride, the hold slot as the fill of that width at the queue's top - recovered the granted slot boxes
+at IoU `0.90` on two of the six clients and missed on four, because each slot's fill sits inside its own outline and
+is mixed per palette, so its component is not the slot rectangle. No card was registered, no receipt written and no
+figure claimed (DIRECTION addendum ninety-three). The next card detects the slot's **border** line pair instead.

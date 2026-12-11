@@ -3600,3 +3600,23 @@ held.
    `runs/suite-checkpoint-r71-job.json` (`3,827` tests, no failures, `git_dirty: false`, at the commit that
    carries the citation, so no commit follows the receipt); the pass that closed the previous head,
    `runs/suite-checkpoint-r70-job.json`, took `381.237` s at a peak of `1,022,386,176` B at `6662c2c`.
+
+## Addendum ninety-three - panel detection is refused at admission on its own pilot (2026-12-11)
+
+EXP-165's closing line names panel detection as the next object. This pass took it up and refused it before a card
+existed, which is the rule for a proposal its own pilot cannot carry.
+
+The declared read was a frame-only read-out: the renderer fills every panel slot from one colour, so the queue's slots
+are a column of equal-width fills at one even stride and the hold slot is the fill of that width at the queue's own top.
+Tested on one board of each of the six clients at `960000`, outside any registered card, the read recovered the granted
+slot boxes at IoU `0.90` on `tetrio_singleplayer` (`0.91`-`0.98`) and `blueprint` (`0.95`-`0.98`), and not on
+`fourtris` (no column at the declared stride), `tetra_league` (`0.75`-`0.82`), `quickplay` (`0.60`-`0.71`) or
+`fourwide` (`0.70`-`0.79`). The cause is measured and is in
+the renderer: each slot's fill is drawn inside its own outline and mixed per palette, so the fill's component is
+smaller than the slot rectangle by a margin that varies with the client, and three clients' fills do not bound their
+slots at the width the granted box uses.
+
+A `0.90` bar that four of six clients miss is a statement about the read-out and not about the frames, so no EXP-166
+was registered, no receipt was written and no figure is claimed. The next card is a **border-based** detection: the
+slot's own outline is a constant-colour line, and a line pair bounds the rectangle exactly, which is the mechanism the
+fill read lacks.

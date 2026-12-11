@@ -47,7 +47,8 @@ of `240` with structureless confusions (EXP-136's limit again), and the ink rule
 boards per client `fourtris` reads `1,200` of `1,200` slots and `240` of `240` boards joint-exact, `blueprint`
 `585` of `960` (`0.609375`, `17` of `240` joint), `fourwide` `0` of `720`, so both claims are refused
 (`queue-fails`); the ink rule calls every `blueprint` slot `unknown`. Every figure above is covered at the final head
-by the suite receipt below. The next unread object is panel detection, then a silhouette-declared icon truth.
+by the suite receipt below. The next unread object is panel detection: a frame-only pilot recovered the slots at IoU
+`0.90` on two of six clients and not on four, so it waits on a border-based read. Then a silhouette-declared icon truth.
 
 **The two label-free terms carry the same information, so the labels-free line closes (EXP-153).** EXP-138's
 contiguous-column constraint applied to EXP-147's selector map - the label-free arm EXP-149 adopted - reads
@@ -381,12 +382,11 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r71-job.json` - **passed**, exit `0`, `3,827` tests and **no failures**, with
-`git_dirty: false`, at the commit that carries this page: the receipt's head is this page's own commit, the
-repository's last commit, so nothing follows the receipt that closes it. Its own `elapsed_seconds`, skipped count
-and `peak_job_commit_bytes` are the run's duration, skips and peak; the pass that closed the previous head
-(`runs/suite-checkpoint-r70-job.json`) took `381.237` s at a peak of `1,022,386,176` B at `6662c2c`, and `r66`
-failed `2` guard tests at `8b47705` on the archived verdicts this page restored.
+**Gate receipt:** `runs/suite-checkpoint-r72-job.json` - **passed**, exit `0`, `3,827` tests and **no failures**,
+`git_dirty: false`, at the commit that carries this page: its head is the repository's last commit, so nothing
+follows the receipt. Its own `elapsed_seconds`, skipped count and `peak_job_commit_bytes` are the run's
+duration, skips and peak; `runs/suite-checkpoint-r71-job.json` took `377.166` s at a peak of `1,027,178,496` B
+at `5f54ae5`.
 
 History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
