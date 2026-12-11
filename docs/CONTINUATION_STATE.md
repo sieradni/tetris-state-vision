@@ -380,8 +380,8 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r65-job.json` - **passed**, exit `0`, TESTS tests and **no failures** in
-SECONDS s at HEAD with `git_dirty: false` and a peak of PEAK B, and the head it ran at carries every EXP-164 change:
+**Gate receipt:** `runs/suite-checkpoint-r65-job.json` - **passed**, exit `0`, `3,818` tests and **no failures** in
+`376.774` s at `d55daf8` with `git_dirty: false` and a peak of `1,022,484,480` B, and the head it ran at carries every EXP-164 change:
 only this receipt and the citations that name it come after it. It is the first suite at a head that carries EXP-164's
 card, report and recording; `runs/suite-checkpoint-r64-job.json` failed `3` guard tests at `0318974` (EXP-164's
 class-list assertion and the two receipt guards, all three repaired before `r65`), and
