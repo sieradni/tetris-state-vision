@@ -381,12 +381,12 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r70-job.json` - **passed**, exit `0`, `3,827` tests and **no failures**, with
+**Gate receipt:** `runs/suite-checkpoint-r71-job.json` - **passed**, exit `0`, `3,827` tests and **no failures**, with
 `git_dirty: false`, at the commit that carries this page: the receipt's head is this page's own commit, the
 repository's last commit, so nothing follows the receipt that closes it. Its own `elapsed_seconds`, skipped count
-and `peak_job_commit_bytes` are the run's duration, skips and peak; the pass at the previous head
-(`runs/suite-checkpoint-r69-job.json`) took `415.826` s with `1` skip at a peak of `999,915,520` B at `1d85901`, and
-`r66` failed `2` guard tests at `8b47705` on the archived verdicts this page restored.
+and `peak_job_commit_bytes` are the run's duration, skips and peak; the pass that closed the previous head
+(`runs/suite-checkpoint-r70-job.json`) took `381.237` s at a peak of `1,022,386,176` B at `6662c2c`, and `r66`
+failed `2` guard tests at `8b47705` on the archived verdicts this page restored.
 
 History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was

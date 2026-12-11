@@ -14423,8 +14423,8 @@ the component by policy. This card reads it.
   silhouette-declared icon truth that would let any of these terms be counted at the gate.
 - **Cost.** `126.893` s at a peak of `289,517,568` B inside the declared `1,800` s and `1,024` MiB, with the report's
   own timer at `124.751` s.
-- **Covered at the final head.** The result above is closed by `runs/suite-checkpoint-r70-job.json`: **passed**, exit
+- **Covered at the final head.** The result above is closed by `runs/suite-checkpoint-r71-job.json`: **passed**, exit
   `0`, `3,827` tests and no failures, `git_dirty: false`, at the commit that carries this line - the repository's
   last commit, so no commit comes after the receipt. Its own `elapsed_seconds`, skipped count and
-  `peak_job_commit_bytes` are the run's duration, skips and peak; the pass at the previous head
-  (`runs/suite-checkpoint-r69-job.json`) took `415.826` s with `1` skip at a peak of `999,915,520` B at `1d85901`.
+  `peak_job_commit_bytes` are the run's duration, skips and peak; the pass that closed the previous head
+  (`runs/suite-checkpoint-r70-job.json`) took `381.237` s at a peak of `1,022,386,176` B at `6662c2c`.

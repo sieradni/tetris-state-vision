@@ -8363,3 +8363,33 @@ and the page is `400` lines. No test was weakened, and the archive still carries
 
 **Green run:** `runs/suite-checkpoint-r67-job.json` (passed, exit `0`, `3,826` tests and no failures with `1` skip in
 `482.149` s at `d0d4e07`, `git_dirty: false`).
+
+## V-390 - a result block landed in the previous card because its anchor line also occurred there
+
+**What happened:** EXP-165's result block was inserted after a `- Disk:` bullet that the recording script matched by
+text, and that same bullet ends EXP-164's card. The block went inside EXP-164's card, above EXP-164's own result, so
+the hold card carried the queue card's figures and its `queue-fails` determination while EXP-165's card carried its
+own copy. The full milestone suite was green on that tree: `runs/suite-checkpoint-r67-job.json` passed `3,826` tests at
+`d0d4e07` with the block in the wrong card, because no test read where a result block sits. The repair landed in
+commit `1d85901`, and `runs/suite-checkpoint-r69-job.json` passed `3,827` tests at that head.
+
+**Why it mattered:** a card is the pre-registered record of one experiment, and a result under the wrong heading makes
+EXP-164's card assert a queue measurement it never made. The evidence contract checked that a numeral's receipts were
+clean, ancestral and one head, and never that the block stood under that numeral's own heading.
+
+**Root cause:** the insertion anchor was a bullet that ends two cards, and the script took the last match of a line that
+is not unique in the file; the card tests read for the presence of fields, not for their position.
+
+**Fix:** the stray block is removed from EXP-164's card, so the queue result stands only under EXP-165, and
+`tests/test_evidence_contract.py` gained `test_each_result_block_sits_under_its_own_cards_heading`, which walks the
+cards in order and fails any `- **Result (` line whose report numeral differs from the `## EXP-` heading above it.
+
+**Detection class:** a documentation insertion anchored on a line that is not unique in the file.
+
+**Standing instrument:** `test_each_result_block_sits_under_its_own_cards_heading` in
+`tests/test_evidence_contract.py`, which reads `docs/EXPERIMENT_CARDS.md` and compares each result block's report
+numeral with the heading that encloses it.
+
+**Green run:** `runs/suite-checkpoint-r71-job.json` (passed, exit `0`, `3,827` tests and no failures at the head that
+carries this entry, `git_dirty: false`); the pass that closed the previous head,
+`runs/suite-checkpoint-r70-job.json`, took `381.237` s at a peak of `1,022,386,176` B at `6662c2c`.
