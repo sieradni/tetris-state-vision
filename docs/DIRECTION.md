@@ -3597,9 +3597,9 @@ held.
    threshold, frame, gate or claim changes; the development and audit splits stay unread and unspent; the `166`
    captures stay **no**; nothing is pushed and nothing ships. Report `docs/exp165-queue-panel.json`, receipt
    `runs/exp165-queue-panel-r1-job.json`. The result is closed at the repository's final head by
-   `runs/suite-checkpoint-r71-job.json` (`3,827` tests, no failures, `git_dirty: false`, at the commit that
+   `runs/suite-checkpoint-r73-job.json` (`3,827` tests, no failures, `git_dirty: false`, at the commit that
    carries the citation, so no commit follows the receipt); the pass that closed the previous head,
-   `runs/suite-checkpoint-r70-job.json`, took `381.237` s at a peak of `1,022,386,176` B at `6662c2c`.
+   `runs/suite-checkpoint-r72-job.json`, took `939.393` s at a peak of `1,022,615,552` B at `beb1542`.
 
 ## Addendum ninety-three - panel detection is refused at admission on its own pilot (2026-12-11)
 
