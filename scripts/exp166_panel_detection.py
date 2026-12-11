@@ -282,7 +282,7 @@ def slot_boxes(drawn, client):
 
 
 def declared_block(client, name, seed_base, boards):
-    """Render the declared block and keep the granted slots, the images and the truth the card scores."""
+    """Render the declared block and keep only the numbers the card scores: no frame is retained (V-391)."""
     rows = []
     for index in range(boards):
         seed = seed_base+REAL_MATCH_CLIENTS_V4.index(client)*STRIDE+index
@@ -295,14 +295,36 @@ def declared_block(client, name, seed_base, boards):
         granted = slot_boxes(drawn, client)
         if granted is None:
             return None
-        rows.append({"image": drawn.image, "canvas": drawn.image.size, "granted": granted,
-                     "empty": bool(empty), "queue_count": client.queue_count, "seed": seed})
+        canvas = drawn.image.size
+        quantised = quantise(drawn.image)
+        detection = detect(drawn.image)
+        invalids = all(0 <= box[0] < box[2] <= canvas[0] and 0 <= box[1] < box[3] <= canvas[1]
+                       for box in [granted["hold"]]+list(granted["queue"]))
+        drawn = None
+        hold_guess = detection["hold"] if detection else None
+        queue_predicted = detection["queue"] if detection else []
+        slots = [granted["hold"]]+list(granted["queue"])
+        insets = [fill_inset(quantised, box) for box in slots]
+        content = []
+        for position, slot in enumerate(slots):
+            guess = hold_guess if position == 0 else (
+                max(queue_predicted, key=lambda box: iou(slot, box)) if queue_predicted else None)
+            agrees = guess is not None and content_count(quantised, slot) == content_count(quantised, guess)
+            content.append(bool(agrees))
+        rows.append({"canvas": canvas, "empty": bool(empty), "inside": bool(invalids),
+                     "granted": granted, "found": detection is not None,
+                     "hold_iou": iou(granted["hold"], hold_guess) if hold_guess else 0.0,
+                     "queue_ious": [max((iou(slot, box) for box in queue_predicted), default=0.0)
+                                    for slot in granted["queue"]],
+                     "content_agree": content,
+                     "insets": [item for item in insets if item is not None],
+                     "drawn": all(item is not None and item["share"] >= FILL_SHARE for item in insets)})
         if (index+1) % 20 == 0:
             print(f"  {name}: {index+1} boards", flush=True)
     return rows
 
 
-def score_client(name, rows, detector_rows, control_box):
+def score_client(name, rows, control_box):
     """Queue-slot, hold-slot, empty-case, content and reconstruction figures for one client's block."""
     queue_hits = queue_total = 0
     hold_hits = empty_hits = empty_boards = 0
@@ -310,40 +332,27 @@ def score_client(name, rows, detector_rows, control_box):
     control_hits = 0
     io_us, control_io_us, insets = [], [], []
     misses = 0
-    empty_clients = 0
-    for row, detection in zip(rows, detector_rows):
-        quantised = quantise(row["image"])
-        predicted = detection["queue"] if detection else []
-        granted = row["granted"]
-        if detection is None:
+    for row in rows:
+        predicted = row["queue_ious"]
+        if not row["found"]:
             misses += 1
-        for slot in list(granted["queue"])+[granted["hold"]]:
-            measured = fill_inset(quantised, slot)
-            if measured is not None:
-                insets.append(measured)
-        for slot in granted["queue"]:
+        insets.extend(row["insets"])
+        for value in predicted:
             queue_total += 1
-            best = max((iou(slot, box) for box in predicted), default=0.0)
-            io_us.append(best)
-            if best >= TOLERANCE:
+            io_us.append(value)
+            if value >= TOLERANCE:
                 queue_hits += 1
-        hold_guess = detection["hold"] if detection else None
-        hold_iou = iou(granted["hold"], hold_guess) if hold_guess is not None else 0.0
-        io_us.append(hold_iou)
-        if hold_iou >= TOLERANCE:
+        io_us.append(row["hold_iou"])
+        if row["hold_iou"] >= TOLERANCE:
             hold_hits += 1
         if row["empty"]:
             empty_boards += 1
-            if hold_iou >= TOLERANCE:
+            if row["hold_iou"] >= TOLERANCE:
                 empty_hits += 1
-        for slot in [granted["hold"]]+list(granted["queue"]):
-            content_total += 1
-            guess = hold_guess if slot is granted["hold"] else (
-                max(predicted, key=lambda box: iou(slot, box)) if predicted else None)
-            if guess is not None and content_count(quantised, slot) == content_count(quantised, guess):
-                content_agree += 1
+        content_total += len(row["content_agree"])
+        content_agree += sum(1 for value in row["content_agree"] if value)
         if control_box is not None:
-            for slot in list(granted["queue"])+[granted["hold"]]:
+            for slot in [row["granted"]["hold"]]+list(row["granted"]["queue"]):
                 value = iou(slot, control_box)
                 control_io_us.append(value)
                 control_hits += 1 if value >= TOLERANCE else 0
@@ -380,7 +389,7 @@ def main(argv=None):
 
     started = time.perf_counter()
     clients = {client.name: client for client in REAL_MATCH_CLIENTS_V4}
-    blocks, detections, gates = {}, {}, {}
+    blocks, gates = {}, {}
 
     for name in TRAIN+HOLDOUT:
         client = clients[name]
@@ -389,29 +398,18 @@ def main(argv=None):
         if rows is None:
             raise SystemExit(f"{name}: a declared slot box is missing, so the card cannot be scored there")
         blocks[name] = rows
-        detections[name] = [detect(row["image"]) for row in rows]
         print(f"{name}: {arguments.boards} boards detected", flush=True)
 
     gates["population_is_the_declared_block"] = bool(
         all(len(blocks[name]) == arguments.boards for name in TRAIN+HOLDOUT))
     gates["the_capture_is_not_rotated"] = not any(client.rotate for client in clients.values())
     gates["the_granted_box_is_the_renderers_own"] = bool(
-        all(0 <= box[0] < box[2] <= row["canvas"][0] and 0 <= box[1] < box[3] <= row["canvas"][1]
-            for rows in blocks.values() for row in rows
-            for box in [row["granted"]["hold"]]+list(row["granted"]["queue"])))
+        all(row["inside"] for rows in blocks.values() for row in rows))
     gates["the_slot_count_is_the_panels_own"] = bool(
         all(len(row["granted"]["queue"]) == clients[name].queue_count for name, rows in blocks.items()
             for row in rows))
 
-    def drawn(row):
-        quantised = quantise(row["image"])
-        for box in [row["granted"]["hold"]]+list(row["granted"]["queue"]):
-            measured = fill_inset(quantised, box)
-            if measured is None or measured["share"] < FILL_SHARE:
-                return False
-        return True
-
-    gates["every_granted_slot_is_drawn"] = bool(all(drawn(row) for rows in blocks.values() for row in rows))
+    gates["every_granted_slot_is_drawn"] = bool(all(row["drawn"] for rows in blocks.values() for row in rows))
     gates["the_empty_hold_is_half_of_every_block"] = bool(
         all(abs(sum(1 for row in rows if row["empty"])/len(rows) - EMPTY_SHARE) < 1e-9 for rows in blocks.values()))
     gates["the_detector_sees_no_layout"] = bool(detect.__code__.co_argcount == 1)
@@ -430,8 +428,8 @@ def main(argv=None):
     gates["the_control_is_one_rectangle_per_frame"] = bool(
         all(left < right and top < bottom for left, top, right, bottom in control_boxes.values()))
 
-    held = {name: score_client(name, blocks[name], detections[name], control_boxes[name]) for name in HOLDOUT}
-    train = {name: score_client(name, blocks[name], detections[name], None) for name in TRAIN}
+    held = {name: score_client(name, blocks[name], control_boxes[name]) for name in HOLDOUT}
+    train = {name: score_client(name, blocks[name], None) for name in TRAIN}
 
     claims = {
         "the_queue_slots_are_recovered": {
