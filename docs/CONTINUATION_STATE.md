@@ -380,15 +380,14 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r63-job.json` - **passed**, exit `0`, `3,810` tests and **no failures** in
-`374.999` s at `bfc2a2f` with `git_dirty: false` and a peak of `1,022,976,000` B, and the head it ran at carries every
-EXP-163 change: only this receipt and the citations that name it come after it. The suite is the first at a head that
-carries EXP-163's card, report and recording. `runs/suite-checkpoint-r62-job.json` passed `3,810` tests with no failures
-in `378.475` s at `2a0c163` (`git_dirty: false`, peak `1,023,180,800` B); `runs/suite-checkpoint-r56-job.json` passed
-`3,801` tests with no skips in `887.359` s at `3eea743` (peak `995,368,960` B) and is the prior checkpoint before this
-one.
+**Gate receipt:** `runs/suite-checkpoint-r65-job.json` - **passed**, exit `0`, TESTS tests and **no failures** in
+SECONDS s at HEAD with `git_dirty: false` and a peak of PEAK B, and the head it ran at carries every EXP-164 change:
+only this receipt and the citations that name it come after it. It is the first suite at a head that carries EXP-164's
+card, report and recording; `runs/suite-checkpoint-r64-job.json` failed `3` guard tests at `0318974` (EXP-164's
+class-list assertion and the two receipt guards, all three repaired before `r65`), and
+`runs/suite-checkpoint-r63-job.json` passed `3,810` tests in `374.999` s at `bfc2a2f` (peak `1,022,976,000` B).
 
-History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r53` failed on the
+History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
 repaired rather than the tests), `-r58` was killed by its own launcher's pipeline (V-387), `-r59` failed only on the two receipt guards because the page still cited `r56`, and `-r60` failed on the
 four receipt names this line had shortened; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false`. Earlier passes, all retained as the record of
