@@ -8311,3 +8311,55 @@ report the run writes; a receipt that says `running` with no report is a killed 
 
 **Green run:** `runs/suite-checkpoint-r62-job.json` (passed, exit `0`, `3,810` tests and no failures in
 `378.475` s at `2a0c163`, `git_dirty: false`).
+
+## V-388 - a queue-slot crop compared a source-pixel height with a saved-pixel one and dropped the last slot
+
+**What happened:** EXP-165's first draft of `slot_boxes` computed `max(3*icon + 10, (y1 - top - 6) // count)` with
+`y1`, `top` and the inset already scaled by the capture's `resample_scale`, then multiplied the maximum by that scale
+again. On every real-match client the last slot's top landed below its clipped bottom - `-3.8` px on
+`realmatch_tetrio_singleplayer` - so `slot_boxes` returned `None` and the instrument refused the whole block before
+any fit.
+
+**Why it mattered:** the reader would have read a band that the renderer never drew if the check had been looser, and
+a card whose crop is not the renderer's slot measures the wrong pixels. The refusal was loud, so nothing ran.
+
+**Root cause:** two pixel spaces in one expression. `meta["layout"]` is the source layout and the saved image is the
+resampled capture; a mixed expression is only correct when the whole slot arithmetic is done in one of them.
+
+**Fix:** the slot arithmetic is now computed in the source layout's pixels and the finished box is scaled once, with
+the renderer's own `30`-pixel header, `6`-pixel inset and `y1 - 4` bottom clip. The card discloses the correction in
+its pilot paragraph and `tests/test_exp165_queue_panel.py` re-derives every box from the renderer's declarations on
+all six clients.
+
+**Detection class:** a crop expression that mixes the source layout's coordinates with the saved image's.
+
+**Standing instrument:** the queue instrument's own slot-count and box-size gates (`every_slot_crop_is_inside_the_canvas`,
+`the_slot_count_is_the_panels_own`) plus the card test that asserts each box is `4 * icon` by `2 * icon` in saved
+pixels.
+
+**Green run:** `runs/suite-checkpoint-r67-job.json` (passed, exit `0`, `3,826` tests and no failures with `1` skip in
+`482.149` s at `d0d4e07`, `git_dirty: false`).
+
+## V-389 - the checkpoint list was the only place two archived verdict phrases were written
+
+**What happened:** the handoff page had shrunk to fit its `400`-line bound by dropping two numbered checkpoint entries,
+and the only copies of two phrases the verdict guards require - `the truth-target refit survives its own bars` and
+`the truth refit banks at the shipped frame` - went with them. `runs/suite-checkpoint-r66-job.json` failed exactly
+those two tests on a tree whose measurements were unchanged.
+
+**Why it mattered:** the guards exist so an older verdict cannot vanish from the record while its numbers are still
+quoted. Dropping an entry to make room silently removed the statement they hold, and the failure looked like a broken
+guard rather than a page that had stopped carrying the verdict.
+
+**Root cause:** a page trimmed for length was treated as redundant with the archive, but the guards read the page.
+
+**Fix:** the two verdicts are stated in one sentence beside the programme section, both phrases contiguous on one line,
+and the page is `400` lines. No test was weakened, and the archive still carries the entries in full.
+
+**Detection class:** a documentation edit that removes the only copy of a phrase a guard requires.
+
+**Standing instrument:** `tests/test_seed_block_verdict.py` and `tests/test_truth_refit_verdict.py` read the page, and
+`tests/test_workflow_contract.py` bounds it, so a trim that drops a verdict fails the suite by name.
+
+**Green run:** `runs/suite-checkpoint-r67-job.json` (passed, exit `0`, `3,826` tests and no failures with `1` skip in
+`482.149` s at `d0d4e07`, `git_dirty: false`).
