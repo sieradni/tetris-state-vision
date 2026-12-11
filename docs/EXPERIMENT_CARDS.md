@@ -14328,3 +14328,69 @@ and `all_three` as **unmeasured**.
   `runs/exp164-panel-icon-r2-job.json` (`124.049` s, peak `271,847,424` B, head `02cfafd`, clean) with `r1` kept as
   the record of that run. The one-hot rows permute with that order, so the reader's decisions do not: every figure
   above reproduced to the digit - `240`/`158`/`0` exact and `61`/`55`/`0` empty boards - and no bar or claim moved.
+
+## EXP-165 - does the queue panel carry its slots, and does an icon read transfer blind? (step 0a, the last unread state term)
+
+Status: **pre-registered before its gated run**, 2026-12-11. Instrument `scripts/exp165_queue_panel.py`; the crop, the
+reader, the class set, the bars, the seed block and the gates are written into it and committed with this card.
+EXP-164's result names this card: the hold term is decidable on one held-out client and hidden by the corpus's ink rule
+on two, and the queue is the same kind of panel drawn by the same `_mini_icon` at the same icon size with `3`-`5`
+slots per board. EXP-154 measured that the released read settles `0` of `480` queue slots, because the tool refuses
+the component by policy. This card reads it.
+
+- Question: the tool's refusal is a policy, not a measurement. Does the queue panel carry its slots, and does a read
+  fitted only on the three **training** clients name a **held-out** client's queued pieces, slot by slot?
+- Mechanism: none is added to the tool and nothing ships. The panel box is **granted** from the client's declared
+  layout - the same standing EXP-029's granted lattice and EXP-164's granted box have - so the figure is an
+  **information-and-transfer ceiling**, not a deployable read; a deployable version needs panel detection, which is a
+  separate card. The reader is one-vs-all ridge regression over the **seven pieces** (a queue slot has no empty state)
+  on pooled grey levels, with per-client standardisation by that client's own slots (label-free), and the penalty
+  chosen by leave-one-training-client-out accuracy on training labels only from the declared grid
+  `{1e-3, 1e-2, 1e-1}` (ties to the larger penalty).
+- **Declared crop, fixed here.** `meta["layout"]` is the **source** layout and the saved image is the resampled capture,
+  so every finished box is scaled by `meta["resample_scale"]`. The slot arithmetic is the renderer's, in source pixels:
+  the panel's content starts `30` rows below its rect (`_panel_height`'s declared header), the slots are inset `6`
+  columns and are `max(3 * icon + 10, (height - 30 - 6) / queue_count)` rows tall, and `_draw_next` clips the bottom of
+  the last one at `y1 - 4` and its top at `y0 + 30 + index * slot_height`. `_mini_icon` centres each piece in its slot,
+  so each slot is read as a centred `4 * icon` by `2 * icon` box, `icon = max(6, min(14, _icon(client.cell)))`, pooled
+  to `16 x 8` and `8 x 4` grey levels.
+- Population: `240` **fresh** boards per training client at `920000 + client_index*1000 + index` for the fit, and `240`
+  **fresh** boards per held-out client at `930000 + client_index*1000 + index` for the decision, both `index < 240`,
+  archetype `ARCHETYPE_ORDER[(client_index + index) % 8]` and queue length `client.queue_count` - the line's own
+  sampler, and the same blocks EXP-164 read. Reading a different panel on the same boards is not a re-read of a decided
+  number: no slot figure exists anywhere in the record.
+- **Truth, fixed here.** The world's own queue, slot by slot, **not** the corpus label. The census reports what
+  `ink_aliases_v4` hides, per client.
+- **Bars, fixed here.** (1) `queue_slot_identity_transfers` - every held-out client's per-slot accuracy, its own slots
+  pooled, is at least `0.90`. (2) `the_queue_board_is_exact` - every held-out client's per-board joint exactness over
+  all its declared slots is at least `0.90 ** queue_count`: `0.59049` at five slots, `0.6561` at four, `0.729` at
+  three, the jointness a reader at the per-slot bar reaches when its slot errors are independent. Both bars are stated
+  before the run and neither moves.
+- Kill: no second feature family, a second reader, a second crop, a second seed block or a moved bar - `0` bars move
+  and `0` seeds change. A refused claim is reported as refused and is never re-priced.
+- **Admission:** a hard gate before any claim - the block is the declared one (`240` boards per client on both sides,
+  three training and three held-out clients); no client rotates its capture; each board's slot count is the client's
+  own `queue_count` and matches the panel; every slot box is inside the saved canvas and carries non-zero content; the
+  corpus's own label equals the declared ink rule on every slot of both sides; and all seven pieces appear on both
+  sides. A miss is a **void run**, not a finding.
+- **Artifact determination, required by this card:** `queue-transfers` (both claims met), `queue-partial` (one met),
+  `queue-fails` (neither), or `void` (an admission gate failed).
+- Information: the targets are the same-kind generator's own queue; the corpus's slot labels are reported beside them.
+  No human label, no real capture, no deterministic-stage target, no ink or appearance override.
+- Generalization: the reader is fitted on the three `realmatch` **training** clients and decided on the three
+  **held-out** ones; the development and audit splits and the `166` captures are not read. One reader serves all six
+  clients, so no per-client fit exists.
+- Refused by construction: no per-client fit, no label from a held-out board, no occupancy arm, no threshold, no second
+  panel and nothing shipped. The queue's length is never inferred: every slot read is one the panel draws and the state
+  declares.
+- Cheapest instrument: one render pass and one closed-form fit per penalty; `1,440` renders, no training loop and no
+  optimizer state.
+- **Pilot, disclosed.** The reader was piloted on a **disjoint** block, `60` boards per client at `960000`/`970000`,
+  after one crop repair (the slot height was compared across two pixel spaces and overflowed the last slot; it is now
+  computed in the source layout's pixels and scaled once). The pilot read all seven gates green,
+  `realmatch_fourtris` `1.0` per-slot with `1.0` joint, `realmatch_blueprint` `0.6` with `0.066667` joint, and
+  `realmatch_fourwide` `0.0` with `0.0`, refusal `queue-fails`. No bar, crop rule, reader or seed changed after it, and
+  the pilot block is never a deciding block.
+- Cost: `1,440` renders measured at about `0.09` s each (`31.246` s for `360` boards); declared `1,024` MiB, `1,800` s
+  and `2,000` work items under `runs/exp165-queue-panel-r1-job.json`.
+- Disk: one report well under `4` MiB, no snapshot and no optimizer state.
