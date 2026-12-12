@@ -10,7 +10,6 @@ unusable input becomes one record with its reason and the batch continues.
 from __future__ import annotations
 
 import ctypes
-from ctypes import wintypes
 import json
 import statistics
 import sys
@@ -80,7 +79,7 @@ def slot_refused(value) -> bool:
 
 
 class _ProcessMemoryCounters(ctypes.Structure):
-    _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+    _fields_ = [("cb", ctypes.c_uint32), ("PageFaultCount", ctypes.c_uint32),
                 ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
                 ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
                 ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
@@ -88,6 +87,11 @@ class _ProcessMemoryCounters(ctypes.Structure):
 
 
 def _windows_peak_rss_bytes() -> int | None:
+    # `ctypes.wintypes` exists on Windows only, so it is imported here: this module
+    # must import on macOS and Linux, where `peak_rss_bytes` uses `resource` instead.
+    if sys.platform != "win32":
+        return None
+    from ctypes import wintypes
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
     psapi = ctypes.WinDLL("psapi", use_last_error=True)
     get_info = getattr(psapi, "GetProcessMemoryInfo", None)

@@ -39,6 +39,7 @@ This is the tool you can try today. It is not a finished screenshot parser.
 |---|---|
 | `tetris-vision generate` | writes synthetic board pictures, so you need no screenshot to start. Flags: `--output`, `--count`, `--seed`, `--profile`. |
 | `tetris-vision read` | reads one image, or a folder of images, into one JSON document (section 6). |
+| `tetris-vision draw` | draws a read document, or its state, as a PNG picture for a person (section 7). |
 | `tetris-vision validate` | checks that a state JSON file follows the contract (section 7). |
 | `tetris-vision evaluate` | scores predictions against a manifest. Flags: `--manifest` and `--predictions`, both required. Not run for this page. |
 | `tetris-vision version` | prints the four version numbers (section 5). |
@@ -233,6 +234,35 @@ read refused). Build your review screen from this list. Do not guess it.
 
 A slot that is absent from `unresolved` is settled by the read.
 
+### See the state as a picture
+
+The document can become a picture, so a person can look at the board without
+reading JSON:
+
+```bash
+.venv/Scripts/tetris-vision.exe draw --input runs/read.json --out runs/board.png
+```
+
+Expected output:
+
+```json
+{"out": "runs/board.png", "size": [496, 708], "cell": 28}
+```
+
+The picture is a **diagram**, not a copy of your image. Each cell is the same
+size, so the picture does not show where the board was in the image. What it
+does show is what the read decided:
+
+- a coloured cell is an occupied cell with a known type,
+- a grey cell with `?` is occupied, but the type is unknown,
+- a cell with dots is unknown, and a cell with a line is hidden or cropped,
+- a white outline marks the falling piece, and a dashed outline marks where
+  it will land,
+- the `HOLD` and `NEXT` panels mark every slot the read left `unknown`.
+
+The footer gives the decision, the state schema, the model and the number of
+cells the read did not settle. `--cell` sets the cell size, from `8` to `64`.
+
 ### Work on one part of the document
 
 The `state` block is itself a state document. `tetris-vision validate` reads
@@ -404,6 +434,7 @@ On Windows, in a new empty folder, with the wheel from `dist/feed`:
 | install `==0.5.0`, then `generate` + `read` (section 10) | version `0.5.0`; document `tool_version 0.5.0`, `needs_review` | `0` |
 | `--upgrade` to `0.5.1`, then `generate` + `read` (section 10) | version `0.5.1`; document `tool_version 0.5.1`, `needs_review` | `0` |
 | roll back to `==0.5.0`, then `generate` + `read` (section 10) | version `0.5.0`; document `tool_version 0.5.0`, `needs_review` | `0` |
+| `draw` on the read document (section 7) | `{"out": ..., "size": [496, 708], "cell": 28}` | `0` |
 | the Python API block (section 8) | the version object, then `needs_review` | `0` |
 | `sha256sum` on the wheel (section 4) | the digest in section 4 | `0` |
 

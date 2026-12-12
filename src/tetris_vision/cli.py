@@ -64,6 +64,13 @@ def build_parser():
     score = commands.add_parser("evaluate", help="score predictions against a manifest; missing predictions fail")
     score.add_argument("--manifest", type=Path, required=True)
     score.add_argument("--predictions", type=Path, required=True)
+    picture = commands.add_parser("draw", help="draw a read document, or its state, as a PNG for a person")
+    picture.add_argument("--input", type=Path, required=True, metavar="INPUT",
+                         help="a read document, or a state JSON file")
+    picture.add_argument("--out", type=Path, required=True, metavar="PNG",
+                         help="the PNG file to write; parent folders are created")
+    picture.add_argument("--cell", type=int, default=28, metavar="PIXELS",
+                         help="cell edge in pixels, 8..64 (default 28)")
     commands.add_parser("version", help="print tool, API, document and state versions as JSON")
     return parser
 
@@ -113,6 +120,17 @@ def _dispatch(args):
     elif args.command == "version":
         from .api import version_info
         print(json.dumps(version_info()))
+    elif args.command == "draw":
+        from .draw import draw
+        try:
+            document = json.loads(args.input.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            raise InputError(f"document is not readable JSON: {error}") from error
+        try:
+            image = draw(document, cell=args.cell, path=args.out)
+        except ValueError as error:
+            raise InputError(f"document cannot be drawn: {error}") from error
+        print(json.dumps({"out": args.out.as_posix(), "size": list(image.size), "cell": args.cell}))
     elif args.command == "generate":
         from .dataset import generate
         try:

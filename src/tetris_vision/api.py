@@ -23,7 +23,7 @@ from .state import SCHEMA_VERSION as STATE_SCHEMA
 EXIT_CODES = dict(REASON_EXITS)
 
 __all__ = ["API_VERSION", "DOCUMENT_SCHEMA", "STATE_SCHEMA", "TOOL", "EXIT_CODES",
-           "ReadError", "version_info", "load", "read", "read_many"]
+           "ReadError", "version_info", "load", "read", "read_many", "draw"]
 
 
 def version_info() -> dict:
@@ -94,3 +94,16 @@ def read_many(inputs, *, checkpoint="example", solver_hold=None, threads=1) -> d
         raise _missing(error) from error
     return batch_document(inputs, checkpoint=resolve_checkpoint(checkpoint),
                           solver_hold=solver_hold, threads=threads)
+
+
+def draw(document, *, cell=28, path=None):
+    """Draw a read document, or its `state` block, as a schematic PNG image.
+
+    The reverse of `read`, for a person: the board, the hold, the queue and every
+    slot the read refused. It needs only Pillow, so a base install draws with no
+    `train` extra and no checkpoint. `path` writes the PNG and the returned PIL
+    image is the same one; `ValueError` means the document cannot be drawn (a
+    batch document, or a state that is not valid).
+    """
+    from .draw import draw as draw_document
+    return draw_document(document, cell=cell, path=path)

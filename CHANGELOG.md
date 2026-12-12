@@ -10,6 +10,22 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+### Added
+
+- `tetris-vision draw` and `api.draw`: a read document, or its `state` block, becomes a
+  schematic PNG for a person. Unknown cells are drawn as dots, hidden cells with a line,
+  the falling piece with a white outline and the landing position dashed, so a refusal
+  stays visible. Pillow only: no `train` extra and no checkpoint.
+- [docs/IMPROVEMENT_ANALYSIS.md](docs/IMPROVEMENT_ANALYSIS.md): where the core loop is
+  still weak - host platforms, the undecoded queue and hold, per-cell confidence - and
+  the recommended order to close the gaps.
+
+### Fixed
+
+- `tetris_vision.tool` imported `ctypes.wintypes` at module import, which is a Windows-only
+  module, so `api.read` and `tetris-vision read` failed to import on macOS and Linux. The
+  import now sits inside the Windows-only memory counter.
+
 ## [0.5.1] - 2026-12-12
 
 ### Added

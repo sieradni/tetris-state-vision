@@ -112,6 +112,19 @@ document = api.read("board.png", checkpoint="example")
 rows = document["review"]["unresolved"]   # the worklist a person writes into
 ```
 
+A document can go back to a picture, for a person or for a report:
+
+```powershell
+tetris-vision draw --input runs/install-read.json --out runs/install-board.png
+```
+
+It is a schematic diagram, not a copy of the source: an unknown cell is drawn as dots
+and a hidden cell with a line, so a refusal never looks like an empty cell
+([examples/state-draw.png](examples/state-draw.png)). It needs only Pillow, so a base
+install draws. Where the tool is still weak against this use - host platforms, the
+undecoded queue and hold, per-cell confidence - is
+[docs/IMPROVEMENT_ANALYSIS.md](docs/IMPROVEMENT_ANALYSIS.md).
+
 The `[train]` extra is what `read` needs; the base install still generates, validates and
 evaluates, and it can import `api` and read the versions. Update by installing the next
 wheel into the same environment, and pin the exact version in a production caller.
