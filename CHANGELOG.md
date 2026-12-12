@@ -12,12 +12,20 @@ release does not promise a complete screenshot parser.
 
 ### Added
 
-- `tetris_vision.panelread`: a learned, position-free panel read - a dense piece classifier over a
-  dedicated queue/hold crop placed by the read's own board lattice - with its bounded fit
-  (`scripts/fit_panel_reader.py`) and an artifact format beside a checkpoint. `ImageParser` uses it
-  only when that artifact declares `component_read: admitted`. No artifact carries one yet, so every
-  shipped read still reports the queue and the hold `unknown`; the measured read is `3/15` queues and
-  `5/15` holds on held-out synthetic scenes, and no accuracy is claimed.
+- `tetris_vision.panelread`: a learned panel read - one small classifier that names a single icon
+  crop, and a layout measured by that same classifier over the generator's declared flows, icon sizes
+  and origins. A candidate lattice is accepted only when every slot answers a piece and every box
+  between two neighbours answers none, so one icon per slot with a gap between is what is chosen, and
+  the ranking uses the weakest slot's margin over the gaps rather than a peak.
+  The card is fitted on the crops the search cuts - half-icon shifts, gaps, the panel's outline, the
+  side region, the black frame - beside the true slots of three appearance families.
+  `src/tetris_vision/example-checkpoint/panel-reader` is the admitted artifact
+  (`component_read: admitted`), so the shipped read now names the queue and the hold from the image:
+  the constructed scene (queue `T I Z O S J L T I S`, hold `Z`) decodes all ten slots and the hold
+  exactly in all three visible families (`3/3`, [docs/panel-proof-r3.json](docs/panel-proof-r3.json)),
+  and the fifteen held-out rows are `13/15` queues and `6/15` holds
+  ([docs/panel-read-r25.json](docs/panel-read-r25.json)). No accuracy is claimed on any real
+  population ([docs/QUEUE_HOLD_READ.md](docs/QUEUE_HOLD_READ.md) section 5).
 - The queue and the hold carry every slot state in the document: `observed`,
   `untyped` (a piece is there, the read will not name it), `empty`, `absent`, `cropped`
   and `unknown`. Only `observed` carries a piece, so a guess can never be read as an

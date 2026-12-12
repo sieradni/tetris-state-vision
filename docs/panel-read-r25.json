@@ -1,0 +1,1808 @@
+{
+  "check": "panel-reader-fit",
+  "seed": 20261212,
+  "steps": 3000,
+  "learning_rate": 0.002,
+  "max_side": 960,
+  "train_seeds": [
+    20261101,
+    20261102,
+    20261103,
+    20261104,
+    20261105,
+    20261106,
+    20261107,
+    20261108,
+    20261109,
+    20261110,
+    20261111,
+    20261112,
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117,
+    20261118,
+    20261119,
+    20261120,
+    20261121,
+    20261122,
+    20261123,
+    20261124,
+    20261125,
+    20261126,
+    20261127,
+    20261128,
+    20261129,
+    20261130,
+    20261131,
+    20261132,
+    20261133,
+    20261134,
+    20261135,
+    20261136,
+    20261137,
+    20261138,
+    20261139,
+    20261140
+  ],
+  "train_families": [
+    "clean",
+    "no_grid",
+    "independent_previews"
+  ],
+  "held_out_seeds": [
+    20261202,
+    20261203,
+    20261204,
+    20261205,
+    20261206
+  ],
+  "held_out_families": [
+    "clean",
+    "no_grid",
+    "independent_previews"
+  ],
+  "corpus_images": 120,
+  "losses": [
+    {
+      "step": 1,
+      "loss": 4.8007
+    },
+    {
+      "step": 200,
+      "loss": 0.25532
+    },
+    {
+      "step": 400,
+      "loss": 0.23848
+    },
+    {
+      "step": 600,
+      "loss": 0.2381
+    },
+    {
+      "step": 800,
+      "loss": 0.13034
+    },
+    {
+      "step": 1000,
+      "loss": 0.22457
+    },
+    {
+      "step": 1200,
+      "loss": 1.06277
+    },
+    {
+      "step": 1400,
+      "loss": 0.22594
+    },
+    {
+      "step": 1600,
+      "loss": 0.44154
+    },
+    {
+      "step": 1800,
+      "loss": 0.08838
+    },
+    {
+      "step": 2000,
+      "loss": 0.00109
+    },
+    {
+      "step": 2200,
+      "loss": 0.00157
+    },
+    {
+      "step": 2400,
+      "loss": 0.00024
+    },
+    {
+      "step": 2600,
+      "loss": 0.00026
+    },
+    {
+      "step": 2800,
+      "loss": 0.00013
+    },
+    {
+      "step": 3000,
+      "loss": 0.00048
+    }
+  ],
+  "fit_seconds": 245.341,
+  "threads": 4,
+  "queue_slot_exact": "13/15",
+  "hold_slot_exact": "6/15",
+  "constructed_queue_exact": "3/3",
+  "constructed_hold_exact": "3/3",
+  "status": "admitted",
+  "rows": [
+    {
+      "seed": 20261202,
+      "family": "clean",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 6,
+        "length": 7,
+        "origin": [
+          284,
+          26
+        ]
+      },
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "decoded_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "O"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "horizontal",
+        "icon": 6.0,
+        "length": 7,
+        "origin": [
+          284.4,
+          24.0
+        ],
+        "margin": 0.9991,
+        "gap_piece": 0.0002,
+        "confidence": [
+          0.999,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "L",
+        "probability": 1.0
+      },
+      "truth_hold": "I",
+      "decoded_hold": "L",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261202,
+      "family": "no_grid",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 6,
+        "length": 7,
+        "origin": [
+          284,
+          26
+        ]
+      },
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "decoded_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "O"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "horizontal",
+        "icon": 6.0,
+        "length": 7,
+        "origin": [
+          284.2,
+          24.0
+        ],
+        "margin": 0.9991,
+        "gap_piece": 0.0001,
+        "confidence": [
+          0.999,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "L",
+        "probability": 1.0
+      },
+      "truth_hold": "I",
+      "decoded_hold": "L",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261202,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 6,
+        "length": 7,
+        "origin": [
+          284,
+          26
+        ]
+      },
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "decoded_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "O"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "horizontal",
+        "icon": 6.0,
+        "length": 7,
+        "origin": [
+          285.6,
+          28.0
+        ],
+        "margin": 0.9825,
+        "gap_piece": 0.0003,
+        "confidence": [
+          1.0,
+          0.983,
+          0.999,
+          0.999,
+          0.983,
+          0.999,
+          0.999
+        ]
+      },
+      "hold_read": {
+        "piece": "L",
+        "probability": 1.0
+      },
+      "truth_hold": "I",
+      "decoded_hold": "L",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261203,
+      "family": "clean",
+      "layout": {
+        "flow": "vertical",
+        "icon": 12,
+        "length": 7,
+        "origin": [
+          339,
+          32
+        ]
+      },
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "decoded_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "T"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "vertical",
+        "icon": 12.0,
+        "length": 7,
+        "origin": [
+          339.2,
+          32.0
+        ],
+        "margin": 1.0,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "O",
+        "probability": 1.0
+      },
+      "truth_hold": "O",
+      "decoded_hold": "O",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261203,
+      "family": "no_grid",
+      "layout": {
+        "flow": "vertical",
+        "icon": 12,
+        "length": 7,
+        "origin": [
+          339,
+          32
+        ]
+      },
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "decoded_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "T"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "vertical",
+        "icon": 12.0,
+        "length": 7,
+        "origin": [
+          338.8,
+          32.0
+        ],
+        "margin": 1.0,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "O",
+        "probability": 1.0
+      },
+      "truth_hold": "O",
+      "decoded_hold": "O",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261203,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "vertical",
+        "icon": 12,
+        "length": 7,
+        "origin": [
+          339,
+          32
+        ]
+      },
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "decoded_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "T"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "vertical",
+        "icon": 12.0,
+        "length": 7,
+        "origin": [
+          341.4,
+          32.0
+        ],
+        "margin": 0.9906,
+        "gap_piece": 0.0001,
+        "confidence": [
+          0.997,
+          0.997,
+          0.997,
+          0.991,
+          0.997,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "O",
+        "probability": 1.0
+      },
+      "truth_hold": "O",
+      "decoded_hold": "O",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261204,
+      "family": "clean",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 6,
+        "length": 4,
+        "origin": [
+          273,
+          25
+        ]
+      },
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "decoded_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 6.0,
+        "length": 4,
+        "origin": [
+          272.6,
+          24.0
+        ],
+        "margin": 1.0,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261204,
+      "family": "no_grid",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 6,
+        "length": 4,
+        "origin": [
+          273,
+          25
+        ]
+      },
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "decoded_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 6.0,
+        "length": 4,
+        "origin": [
+          271.5,
+          24.0
+        ],
+        "margin": 0.9999,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261204,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 6,
+        "length": 4,
+        "origin": [
+          273,
+          25
+        ]
+      },
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "decoded_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 6.0,
+        "length": 4,
+        "origin": [
+          271.7,
+          24.0
+        ],
+        "margin": 0.9999,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261205,
+      "family": "clean",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 12,
+        "length": 9,
+        "origin": [
+          338,
+          33
+        ]
+      },
+      "truth_queue": [],
+      "decoded_queue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "queue_slots": [
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "vertical",
+        "icon": 6.0,
+        "length": 10,
+        "origin": [
+          285.8,
+          136.0
+        ],
+        "margin": -0.3426,
+        "gap_piece": 0.8875,
+        "confidence": [
+          0.572,
+          0.545,
+          0.717,
+          0.651,
+          0.627,
+          0.565,
+          0.566,
+          0.637,
+          0.751,
+          0.652
+        ]
+      },
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": false,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261205,
+      "family": "no_grid",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 12,
+        "length": 9,
+        "origin": [
+          338,
+          33
+        ]
+      },
+      "truth_queue": [],
+      "decoded_queue": [],
+      "queue_slots": [],
+      "queue_visibility": "absent",
+      "align": null,
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261205,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 12,
+        "length": 9,
+        "origin": [
+          338,
+          33
+        ]
+      },
+      "truth_queue": [],
+      "decoded_queue": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "queue_slots": [
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "vertical",
+        "icon": 6.0,
+        "length": 10,
+        "origin": [
+          285.8,
+          136.0
+        ],
+        "margin": -0.3447,
+        "gap_piece": 0.88,
+        "confidence": [
+          0.568,
+          0.535,
+          0.718,
+          0.65,
+          0.626,
+          0.554,
+          0.572,
+          0.635,
+          0.757,
+          0.653
+        ]
+      },
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": false,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261206,
+      "family": "clean",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 12,
+        "length": 4,
+        "origin": [
+          351,
+          32
+        ]
+      },
+      "truth_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "decoded_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 12.0,
+        "length": 4,
+        "origin": [
+          354.3,
+          28.0
+        ],
+        "margin": 0.9416,
+        "gap_piece": 0.0558,
+        "confidence": [
+          0.999,
+          1.0,
+          1.0,
+          0.997
+        ]
+      },
+      "hold_read": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "truth_hold": "Z",
+      "decoded_hold": "Z",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261206,
+      "family": "no_grid",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 12,
+        "length": 4,
+        "origin": [
+          351,
+          32
+        ]
+      },
+      "truth_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "decoded_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 12.0,
+        "length": 4,
+        "origin": [
+          349.2,
+          32.0
+        ],
+        "margin": 0.9957,
+        "gap_piece": 0.0042,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "truth_hold": "Z",
+      "decoded_hold": "Z",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261206,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 12,
+        "length": 4,
+        "origin": [
+          351,
+          32
+        ]
+      },
+      "truth_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "decoded_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 12.0,
+        "length": 4,
+        "origin": [
+          349.7,
+          32.0
+        ],
+        "margin": 0.9785,
+        "gap_piece": 0.0055,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          0.984
+        ]
+      },
+      "hold_read": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "truth_hold": "Z",
+      "decoded_hold": "Z",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    }
+  ],
+  "constructed": [
+    {
+      "family": "clean",
+      "expected": [
+        "T",
+        "I",
+        "Z",
+        "O",
+        "S",
+        "J",
+        "L",
+        "T",
+        "I",
+        "S"
+      ],
+      "hold": "Z",
+      "decoded": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ]
+      ],
+      "hold_status": "observed",
+      "decoded_hold": "Z",
+      "align": {
+        "flow": "vertical",
+        "icon": 10.0,
+        "length": 10,
+        "origin": [
+          285.9,
+          40.0
+        ],
+        "margin": 0.9999,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "read_hold": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "queue_slot_match": true,
+      "hold_slot_match": true,
+      "slots": [
+        {
+          "index": 0,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 1,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 2,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 3,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 4,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 5,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 6,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 7,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 8,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 9,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        }
+      ]
+    },
+    {
+      "family": "no_grid",
+      "expected": [
+        "T",
+        "I",
+        "Z",
+        "O",
+        "S",
+        "J",
+        "L",
+        "T",
+        "I",
+        "S"
+      ],
+      "hold": "Z",
+      "decoded": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ]
+      ],
+      "hold_status": "observed",
+      "decoded_hold": "Z",
+      "align": {
+        "flow": "vertical",
+        "icon": 10.0,
+        "length": 10,
+        "origin": [
+          288.4,
+          40.0
+        ],
+        "margin": 0.9999,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "read_hold": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "queue_slot_match": true,
+      "hold_slot_match": true,
+      "slots": [
+        {
+          "index": 0,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 1,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 2,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 3,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 4,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 5,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 6,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 7,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 8,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 9,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        }
+      ]
+    },
+    {
+      "family": "independent_previews",
+      "expected": [
+        "T",
+        "I",
+        "Z",
+        "O",
+        "S",
+        "J",
+        "L",
+        "T",
+        "I",
+        "S"
+      ],
+      "hold": "Z",
+      "decoded": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ]
+      ],
+      "hold_status": "observed",
+      "decoded_hold": "Z",
+      "align": {
+        "flow": "vertical",
+        "icon": 10.0,
+        "length": 10,
+        "origin": [
+          287.8,
+          40.0
+        ],
+        "margin": 0.995,
+        "gap_piece": 0.0045,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "read_hold": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "queue_slot_match": true,
+      "hold_slot_match": true,
+      "slots": [
+        {
+          "index": 0,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 1,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 2,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 3,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 4,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 5,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 6,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 7,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 8,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 9,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "seconds": 351.307,
+  "artifact": "src/tetris_vision/example-checkpoint/panel-reader",
+  "parameters": 178090,
+  "weights_sha256": "7ed7de65edafa542627cd7b12812b0e5fb93ed91b9687292fb7fd016fde04406"
+}

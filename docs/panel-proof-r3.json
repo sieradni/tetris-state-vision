@@ -1,0 +1,474 @@
+{
+  "check": "queue-hold-round-trip",
+  "checkpoint": "example",
+  "scene": "constructed",
+  "seed": 20261202,
+  "families": [
+    "clean",
+    "no_grid",
+    "independent_previews"
+  ],
+  "queue_capacity": 10,
+  "component_read": "admitted",
+  "rows": 3,
+  "queue_slot_exact": "3/3",
+  "hold_slot_exact": "3/3",
+  "status": "passed",
+  "rule": "every constructed queue slot must decode to that exact piece in that exact position, the queue must end after the last one, and the hold must decode to the constructed piece; a refusal where the construction shows a piece is a failure, never a near miss",
+  "seconds": 32.342,
+  "details": [
+    {
+      "family": "clean",
+      "image": "clean/image.png",
+      "picture": "clean.png",
+      "expected": {
+        "queue": [
+          "T",
+          "I",
+          "Z",
+          "O",
+          "S",
+          "J",
+          "L",
+          "T",
+          "I",
+          "S"
+        ],
+        "hold": "Z"
+      },
+      "decoded": {
+        "queue_slots": [
+          [
+            "observed",
+            "T"
+          ],
+          [
+            "observed",
+            "I"
+          ],
+          [
+            "observed",
+            "Z"
+          ],
+          [
+            "observed",
+            "O"
+          ],
+          [
+            "observed",
+            "S"
+          ],
+          [
+            "observed",
+            "J"
+          ],
+          [
+            "observed",
+            "L"
+          ],
+          [
+            "observed",
+            "T"
+          ],
+          [
+            "observed",
+            "I"
+          ],
+          [
+            "observed",
+            "S"
+          ]
+        ],
+        "queue_visibility": "visible",
+        "queue_end": false,
+        "hold_status": "observed",
+        "hold": "Z"
+      },
+      "slots": [
+        {
+          "index": 0,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 1,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 2,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 3,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 4,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 5,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 6,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 7,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 8,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 9,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 10,
+          "expected": "end",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        }
+      ],
+      "hold_match": true,
+      "queue_match": true,
+      "component_read": "admitted",
+      "decision": "needs_review"
+    },
+    {
+      "family": "no_grid",
+      "image": "no_grid/image.png",
+      "picture": "no_grid.png",
+      "expected": {
+        "queue": [
+          "T",
+          "I",
+          "Z",
+          "O",
+          "S",
+          "J",
+          "L",
+          "T",
+          "I",
+          "S"
+        ],
+        "hold": "Z"
+      },
+      "decoded": {
+        "queue_slots": [
+          [
+            "observed",
+            "T"
+          ],
+          [
+            "observed",
+            "I"
+          ],
+          [
+            "observed",
+            "Z"
+          ],
+          [
+            "observed",
+            "O"
+          ],
+          [
+            "observed",
+            "S"
+          ],
+          [
+            "observed",
+            "J"
+          ],
+          [
+            "observed",
+            "L"
+          ],
+          [
+            "observed",
+            "T"
+          ],
+          [
+            "observed",
+            "I"
+          ],
+          [
+            "observed",
+            "S"
+          ]
+        ],
+        "queue_visibility": "visible",
+        "queue_end": false,
+        "hold_status": "observed",
+        "hold": "Z"
+      },
+      "slots": [
+        {
+          "index": 0,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 1,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 2,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 3,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 4,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 5,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 6,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 7,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 8,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 9,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 10,
+          "expected": "end",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        }
+      ],
+      "hold_match": true,
+      "queue_match": true,
+      "component_read": "admitted",
+      "decision": "needs_review"
+    },
+    {
+      "family": "independent_previews",
+      "image": "independent_previews/image.png",
+      "picture": "independent_previews.png",
+      "expected": {
+        "queue": [
+          "T",
+          "I",
+          "Z",
+          "O",
+          "S",
+          "J",
+          "L",
+          "T",
+          "I",
+          "S"
+        ],
+        "hold": "Z"
+      },
+      "decoded": {
+        "queue_slots": [
+          [
+            "observed",
+            "T"
+          ],
+          [
+            "observed",
+            "I"
+          ],
+          [
+            "observed",
+            "Z"
+          ],
+          [
+            "observed",
+            "O"
+          ],
+          [
+            "observed",
+            "S"
+          ],
+          [
+            "observed",
+            "J"
+          ],
+          [
+            "observed",
+            "L"
+          ],
+          [
+            "observed",
+            "T"
+          ],
+          [
+            "observed",
+            "I"
+          ],
+          [
+            "observed",
+            "S"
+          ]
+        ],
+        "queue_visibility": "visible",
+        "queue_end": false,
+        "hold_status": "observed",
+        "hold": "Z"
+      },
+      "slots": [
+        {
+          "index": 0,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 1,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 2,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 3,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 4,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 5,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 6,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 7,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 8,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 9,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 10,
+          "expected": "end",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        }
+      ],
+      "hold_match": true,
+      "queue_match": true,
+      "component_read": "admitted",
+      "decision": "needs_review"
+    }
+  ]
+}

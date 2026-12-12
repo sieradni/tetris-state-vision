@@ -22,7 +22,10 @@ README = ROOT / "README.md"
 READ_TOOL = ROOT / "docs" / "READ_TOOL.md"
 DOCUMENTS = {"README.md": README, "docs/READ_TOOL.md": READ_TOOL}
 STATE_SCHEMA = "1.1"
-PACKAGE_DATA = ["example-checkpoint/manifest.json", "example-checkpoint/weights.pt"]
+PACKAGE_DATA = ["example-checkpoint/manifest.json",
+                "example-checkpoint/panel-reader/manifest.json",
+                "example-checkpoint/panel-reader/weights.pt",
+                "example-checkpoint/weights.pt"]
 
 
 def project():

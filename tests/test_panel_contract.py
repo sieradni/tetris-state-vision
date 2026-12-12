@@ -1,4 +1,4 @@
-"""The learned panel read: crops, the six states, and no fabricated empty slot."""
+"""The learned panel read: measured layout, one decision per icon, and no fabricated slot."""
 import pathlib
 import sys
 import unittest
@@ -10,12 +10,15 @@ sys.path.insert(0, str(ROOT/"src"))
 
 from tetris_vision.draw import draw                                  # noqa: E402
 from tetris_vision.layout import Layout                              # noqa: E402
-from tetris_vision.panelread import (BACKGROUND, PANEL_EOS, PANEL_PIECES,  # noqa: E402
-                                     STRIDE, PanelConfig, PanelReaderNet, panel_boxes,
-                                     panel_crops, panel_targets, read_panels)
+from tetris_vision.panelread import (NO_PIECE, PANEL_EOS, PANEL_PIECES,  # noqa: E402
+                                     PanelConfig, PanelReaderNet, align_queue, panel_boxes,
+                                     panel_targets, read_panels, side_crops, slot_box,
+                                     slot_examples)
 from tetris_vision.preprocess import prepare_image                    # noqa: E402
 from tetris_vision.render import Appearance, Scene, render            # noqa: E402
-from tetris_vision.runtime import COMPONENT_CONFIDENCE, decode_components, decode_partial  # noqa: E402
+from tetris_vision.example import resolve_checkpoint                      # noqa: E402
+from tetris_vision.runtime import (COMPONENT_CONFIDENCE, ImageParser,      # noqa: E402
+                                   decode_components, decode_partial)
 
 
 def logits(size, index, value=8.):
@@ -43,6 +46,19 @@ def panel_payload(*, pieces=(), slots=None, hold=("observed", None), capacity=4)
             "capacity": capacity}
 
 
+def _prepared(pixels=None, scale=1.):
+    class Prepared:
+        pass
+    prepared = Prepared()
+    prepared.pixels = torch.zeros(3, 240, 640) if pixels is None else pixels
+    prepared.valid = torch.ones(1, 240, 640, dtype=torch.bool)
+    prepared.resized_size = (640, 240)
+    prepared.padded_size = (640, 240)
+    prepared.scale_x = scale
+    prepared.scale_y = scale
+    return prepared
+
+
 class PanelDecodeTests(unittest.TestCase):
     def test_a_named_queue_keeps_its_order_and_identity(self):
         queue, hold = decode_components(panel_payload(pieces=("T", "I", "Z")))
@@ -52,7 +68,6 @@ class PanelDecodeTests(unittest.TestCase):
 
     def test_a_slot_below_the_bar_is_untyped_never_observed_or_empty(self):
         payload = panel_payload(pieces=("T", "I"), capacity=2)
-        # A near-tie keeps the identity below the document's bar.
         payload["queue_tokens"][0, 1] = torch.zeros(8)
         intact, _ = decode_components(panel_payload(pieces=("T", "I"), capacity=2))
         self.assertEqual(intact.items[1].status, "observed")
@@ -81,7 +96,6 @@ class PanelDecodeTests(unittest.TestCase):
         self.assertIsNone(empty.piece)
 
     def test_a_slot_with_no_read_at_all_stays_unknown(self):
-        # No panel and no admitted declaration: the document refuses, it never invents.
         state = decode_partial({"occupancy": torch.zeros(1, 26, 10), "observability": torch.ones(1, 26, 10),
                                 "semantic": torch.zeros(1, 26, 10, 8), "lattice": torch.zeros(1, 3, 2),
                                 "registration": torch.zeros(1), "layer_known": torch.zeros(1, 2),
@@ -93,20 +107,6 @@ class PanelDecodeTests(unittest.TestCase):
         self.assertEqual(state.queue.items, ())
 
 
-QUEUE_ROWS, QUEUE_COLUMNS = PanelConfig().queue_height//STRIDE, PanelConfig().crop_width//STRIDE
-
-
-def _prepared():
-    class Prepared:
-        pixels = torch.zeros(3, 32, 32)
-        valid = torch.ones(1, 32, 32, dtype=torch.bool)
-        resized_size = (32, 32)
-        padded_size = (32, 32)
-        scale_x = 1.
-        scale_y = 1.
-    return Prepared()
-
-
 class PanelCropTests(unittest.TestCase):
     def setUp(self):
         self.config = PanelConfig()
@@ -115,16 +115,16 @@ class PanelCropTests(unittest.TestCase):
         self.geometry = torch.tensor([[40/320, 220/240], [10/320, 0.], [0., -10/240]])
 
     def test_the_crops_have_the_declared_shape_and_sit_beside_the_board(self):
-        queue, hold = panel_crops(self.pixels, self.geometry, self.config)
+        queue, hold = side_crops(self.pixels, self.geometry, self.config)
         self.assertEqual(tuple(queue.shape), (1, 3, self.config.queue_height, self.config.crop_width))
         self.assertEqual(tuple(hold.shape), (1, 3, self.config.hold_height, self.config.crop_width))
-        (queue_left, _, queue_right, _), (_, _, hold_right, _) = panel_boxes(self.geometry, (320, 240))
+        (queue_left, _, _, _), (_, _, hold_right, _) = panel_boxes(self.geometry, (320, 240))
         self.assertGreater(queue_left, 140.)      # right of the board
         self.assertLess(hold_right, 41.)          # left of the board
 
     def test_a_side_the_frame_cuts_away_reads_as_a_blank_crop(self):
         geometry = torch.tensor([[0., 1.], [10/320, 0.], [0., -10/240]])
-        queue, hold = panel_crops(self.pixels, geometry, self.config)
+        queue, hold = side_crops(self.pixels, geometry, self.config)
         self.assertEqual(float(hold.abs().sum()), 0.)
         self.assertGreater(float(queue.abs().sum()), 0.)
 
@@ -137,6 +137,39 @@ class PanelCropTests(unittest.TestCase):
         self.assertEqual(tuple(output["hold_piece"].shape), (1, 7))
 
 
+class PanelLayoutTests(unittest.TestCase):
+    def test_the_slot_formula_mirrors_the_generator(self):
+        for icon, flow, length in ((6, "vertical", 5), (12, "horizontal", 4), (9, "wrapped", 7)):
+            layout = Layout((900, 700), 100, 600, 20, (400, 40), (8, 80), icon, flow)
+            for index in range(length):
+                relative = slot_box(icon, flow, index)
+                absolute = layout.slot_box(index)
+                self.assertEqual(tuple(round(relative[i]+(400, 40)[i % 2], 6) for i in range(4)),
+                                 tuple(float(value) for value in absolute))
+
+    def test_no_layout_is_found_on_a_frame_with_no_icon(self):
+        net = PanelReaderNet(PanelConfig())
+        with torch.no_grad():
+            self.assertIsNone(align_queue(net, _prepared(), torch.tensor(
+                [[0.1, 0.9], [0.03, 0.], [0., -0.03]])))
+
+    def test_a_panel_the_read_cannot_place_is_unknown_not_empty(self):
+        net = PanelReaderNet(PanelConfig())
+        with torch.no_grad():
+            net.presence.weight.zero_()                 # a panel is there
+            net.presence.bias.zero_()
+            net.presence.bias[0] = 6.
+            net.slot[-1].weight.zero_()                 # and no crop names a piece
+            net.slot[-1].bias.zero_()
+            net.slot[-1].bias[NO_PIECE] = 6.
+            payload = read_panels(net, _prepared(), torch.tensor(
+                [[0.1, 0.9], [0.03, 0.], [0., -0.03]]))
+        self.assertIsNone(payload["align"])
+        queue, hold = decode_components(payload)
+        self.assertEqual(queue.visibility, "unknown")
+        self.assertEqual(queue.items, ())
+
+
 class PanelTargetTests(unittest.TestCase):
     def sample(self, **changes):
         layout = Layout()
@@ -144,34 +177,99 @@ class PanelTargetTests(unittest.TestCase):
         fields = {"locked": tuple(tuple(row) for row in rows), "queue": ("T", "I"), "hold": "O"}
         fields.update(changes)
         scene = Scene(**fields)
-        image = render(scene, Appearance(), layout).image
-        prepared = prepare_image(image, max_side=960)
-        width, height = layout.canvas
-        geometry = torch.tensor([[(layout.board_left)/width, (layout.board_bottom)/height],
-                                 [layout.cell_size/width, 0.],
-                                 [0., -layout.cell_size/height]])
-        return scene, layout, prepared, geometry
+        prepared = prepare_image(render(scene, Appearance(), layout).image, max_side=960)
+        return scene, layout, prepared
 
-    def test_a_position_past_the_end_carries_no_label(self):
-        scene, layout, prepared, geometry = self.sample()
-        target = panel_targets(scene, layout, prepared, geometry)
-        self.assertEqual(tuple(target["queue"].shape), (1, QUEUE_ROWS, QUEUE_COLUMNS))
-        labelled = target["queue"][target["queue"] != BACKGROUND]
-        self.assertGreaterEqual(int(labelled.numel()), 2)
-        self.assertTrue(set(labelled.tolist()) <= {PANEL_PIECES.index(piece) for piece in scene.queue})
+    def test_one_crop_per_piece_and_one_for_each_background_sample(self):
+        import random
+        scene, layout, prepared = self.sample()
+        crops, labels, elsewhere, hold_label = slot_examples(scene, layout, prepared,
+                                                             random.Random(0), PanelConfig())
+        # One crop per piece, then the hard negatives the layout search will cut: half-icon
+        # shifts, the gap between neighbours, the panel's outline and the side region.
+        self.assertGreaterEqual(len(crops), len(scene.queue)+8)
+        self.assertGreater(sum(1 for label in labels.tolist() if label != NO_PIECE), 0)
+        self.assertEqual(labels.tolist()[:len(scene.queue)],
+                         [PANEL_PIECES.index(piece) for piece in scene.queue])
+        self.assertTrue(all(label == NO_PIECE for label in labels.tolist()[len(scene.queue):]))
+        self.assertEqual(hold_label, PANEL_PIECES.index("O"))
+        for box in crops+elsewhere:
+            self.assertEqual(len(box), 4)
+            self.assertGreater(box[2], box[0])
+            self.assertGreater(box[3], box[1])
 
     def test_an_absent_panel_is_not_taught_as_an_empty_one(self):
-        scene, layout, prepared, geometry = self.sample(queue=("T",), queue_present=False)
-        target = panel_targets(scene, layout, prepared, geometry)
-        self.assertEqual(target["queue_present"], 1)
-        self.assertEqual(int((target["queue"] != BACKGROUND).sum()), 0)
+        scene, layout, prepared = self.sample(queue=("T",), queue_present=False)
+        self.assertEqual(panel_targets(scene)["queue_present"], 1)
 
     def test_an_empty_hold_is_a_target_and_an_absent_hold_is_another(self):
-        for hold, present, expected in ((None, True, 1), (None, False, 2)):
-            scene, layout, prepared, geometry = self.sample(hold=hold, hold_present=present)
-            target = panel_targets(scene, layout, prepared, geometry)
-            self.assertEqual(target["hold_present"], 0 if present else 1)
-            self.assertEqual(int((target["hold"] != BACKGROUND).sum()), 0)
+        for hold, present, expected in ((None, True, 0), (None, False, 1)):
+            scene, layout, prepared = self.sample(hold=hold, hold_present=present)
+            self.assertEqual(panel_targets(scene)["hold_present"], expected)
+
+
+def _fixture():
+    """The verifier's constructed scene, so the fixture has one source and one owner."""
+    import importlib.util
+    path = ROOT/"scripts"/"verify_panels.py"
+    spec = importlib.util.spec_from_file_location("verify_panels_fixture", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class PanelExactnessTests(unittest.TestCase):
+    """The constructed scene, read through the product's own path and drawn."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fixture = _fixture()
+        cls.parser = ImageParser.from_checkpoint(resolve_checkpoint("example"))
+
+    def test_the_admitted_reader_is_what_the_checkpoint_ships(self):
+        self.assertEqual(self.parser.component_read, "admitted")
+        self.assertIsNotNone(self.parser.panel)
+
+    def test_every_constructed_slot_decodes_to_its_own_piece(self):
+        scene, layout, styles = self.fixture.constructed()
+        for family in self.fixture.FAMILIES:
+            with self.subTest(family=family):
+                image = render(scene, styles[family], layout).image
+                with torch.no_grad():
+                    state = self.parser.parse_image(image)
+                queue, hold = state.queue, state.hold
+                self.assertEqual([(item.status, item.piece) for item in queue.items],
+                                 [("observed", piece) for piece in self.fixture.QUEUE])
+                self.assertEqual((hold.status, hold.piece), ("observed", self.fixture.HOLD))
+                # The states the contract keeps apart must stay apart: nothing here is
+                # `empty`, `unknown` or `untyped`, because the image shows every piece.
+                self.assertNotIn("empty", [item.status for item in queue.items])
+                self.assertNotIn("unknown", [item.status for item in queue.items])
+                self.assertNotEqual(queue.visibility, "unknown")
+                self.assertEqual(draw(state).size[0] > 0, True)
+
+    def test_an_untyped_slot_is_never_reported_empty(self):
+        # The regression this guards: a read that cannot name a slot must not claim the
+        # slot is empty. One slot is untyped, one is unknown, and neither may be `empty`.
+        document = decode_partial({"occupancy": torch.zeros(1, 26, 10), "observability": torch.ones(1, 26, 10),
+                                   "semantic": torch.zeros(1, 26, 10, 8), "lattice": torch.zeros(1, 3, 2),
+                                   "registration": torch.zeros(1), "layer_known": torch.zeros(1, 2),
+                                   "layer_type": torch.zeros(1, 2, 8), "pose_rotation": torch.zeros(1, 2, 4),
+                                   "pose_column": torch.zeros(1, 2, 10), "pose_row": torch.zeros(1, 2, 26)},
+                                  _prepared(), model_id="none", components_admitted=True,
+                                  panel=panel_payload(pieces=("T", "I", "Z"),
+                                                      slots=[0, 1, 2], capacity=3))
+        # Slot 2 is the one the read could not place; slot 1 is a piece it could not name.
+        payload = panel_payload(pieces=("T", "I", "Z"), slots=[0, 0, 1], capacity=3)
+        # Below the document's 0.9 bar, but clearly one piece: `untyped`, not `unknown`.
+        import math
+        payload["queue_tokens"][0, 1] = torch.tensor(
+            [0.]+[math.log(.3/7)]*7)
+
+        queue, _ = decode_components(payload)
+        self.assertEqual([item.status for item in queue.items], ["observed", "untyped", "unknown"])
+        self.assertTrue(all(item.status != "empty" for item in queue.items))
+        self.assertEqual(document.queue.items[0].piece, "T")
 
 
 class PanelDrawTests(unittest.TestCase):

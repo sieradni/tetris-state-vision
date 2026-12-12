@@ -117,22 +117,25 @@ class QueueAndHoldContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Queue((Icon("empty"),), "visible", True, True)   # an empty queue slot is not a slot
 
-    def test_the_packaged_artifact_declares_no_measured_panel_head(self):
+    def test_the_packaged_artifact_declares_its_measured_panel_head(self):
+        # The checkpoint ships a `panel-reader/` artifact whose manifest declares the read
+        # measured, so the shipped path may name a slot. What it may not do is invent one:
+        # a frame with no panel still reports no slot and never `empty`.
         from tetris_vision.example import resolve_checkpoint
         from tetris_vision.runtime import ImageParser
-        from tetris_vision.tool import open_image, read_image
-        from tetris_vision.layout import Layout
-        from tetris_vision.render import Appearance, render, sample_scene
+        from tetris_vision.draw import draw
         parser = ImageParser.from_checkpoint(resolve_checkpoint("example"))
-        self.assertEqual(parser.component_read, "uncalibrated")
-        frame = render(sample_scene(7, "sparse", varied=True), Appearance(), Layout())
-        state = parser.parse_image(frame.image)
-        self.assertEqual((state.queue.visibility, len(state.queue.items)), ("unknown", 0))
-        self.assertEqual(state.hold.status, "unknown")
+        self.assertEqual(parser.component_read, "admitted")
+        self.assertIsNotNone(parser.panel)
+        self.assertIs(parser.panel.admitted, True)
+        from PIL import Image
+        blank = Image.new("RGB", (480, 480), (0, 0, 0))
+        state = parser.parse_image(blank)
+        self.assertEqual(len(state.queue.items), 0)
+        self.assertEqual(state.queue.visibility, "absent")   # a panel that is not there
+        self.assertEqual(state.hold.status, "absent")        # and never `empty`
         self.assertNotEqual(state.decision, "accepted")
-        document = read_image(parser, frame.image)
-        self.assertEqual(document["abstentions"]["queue_reported_slots"], 0)
-        self.assertEqual(document["abstentions"]["hold_status"], "unknown")
+        self.assertEqual(draw(state).mode, "RGB")
 
     def test_an_unread_panel_reports_no_slot_and_never_empty(self):
         state = state_with(Queue((), "unknown", False, False), Icon("unknown"))

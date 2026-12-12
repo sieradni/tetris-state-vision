@@ -94,39 +94,54 @@ localisation `0.983` on one client and `0.000` on the other two
 client and wrong on another, with no way to know which, is exactly what this document's six
 states exist to prevent.
 
-## 5. The learned panel read, and what it measured
+## 5. The measured panel read, and what it now reads
 
-The lever this page named is built: `src/tetris_vision/panelread.py` is a dense,
-position-free piece classifier over a dedicated panel crop, with a bounded fit
-(`scripts/fit_panel_reader.py`). Two facts place the crop and neither is a colour rule:
-the read's own predicted board lattice says where the board is, and the generator's
-declared panel convention says the queue sits to the right of the board and the hold to
-its left. The classifier shares one set of weights at every four-pixel token, so a piece
-is named by its own pixels and not by where it sits, and the queue is the detections
-ordered along the strip. `runtime.ImageParser` uses it when a `panel-reader/` artifact
-beside the checkpoint declares `component_read: admitted`, and falls back to the joint
-component head otherwise.
+`src/tetris_vision/panelread.py` holds one trained card and measures the geometry with it.
+The card names a single icon crop. The layout is measured by the same card: a candidate is
+a declared queue flow, a declared icon size and an origin on a bounded grid beside the
+read's own board lattice, and it is accepted only when it explains the strip in **both**
+directions - every slot in its prefix answers with a piece, and every box *between* two
+neighbours answers "no piece". That is what a lattice is, and it is why a shifted strip
+cannot win: its slots clip icons and its gaps land on them, so its own margin goes
+negative. Ranking then prefers uniform per-slot confidences - the weakest slot's margin
+over the gaps - and only then the length, then the origin nearest the generator's declared
+convention. A panel whose slots cannot be placed is `unknown`, never an empty queue.
 
-Measured on held-out seeds and the three fully visible appearance families
-(`runs/panel-fit-r11.json`, a dirty-tree decision input and not evidence of quality):
+The card is fitted on the crops the search actually cuts, not only on true slots: half-icon
+shifts on every side of every icon, the gap between two neighbours, the panel's own
+outline, the side region's texture and the black frame. Without those the card answered one
+piece class at about `0.99` on a clipped or textured crop, and the search ranked a shifted
+strip first (seed `20261202` read ten `L`s at `0.991` while its true seven-slot horizontal
+strip read perfectly at its own boxes).
 
-| read | queue slots | holds | note |
-|---|---|---|---|
-| per-slot queries over the whole frame | `0/15` | `0/15` | every slot `unknown` |
-| per-slot queries over a square crop (`r9`) | `0/15` | `0/15` | memorised the fitted layouts |
-| dense classifier over an aspect-true crop (`r11`) | `3/15` | `5/15` | names pieces, misses slots |
+**Measured on the constructed scene** (queue `T I Z O S J L T I S`, hold `Z`), read through
+`ImageParser` -> `decode_partial` -> `decode_components`, drawn by `draw`:
 
-The dense read does name pieces - `3/15` scenes had every queue slot right and `5/15` had
-the hold right - so the design is the right one. It is not yet a proof: slots are missed,
-several detections are under the `0.9` bar and become `untyped`, and one crop width has to
-serve a vertical and a horizontal strip at once. No artifact carries a panel reader, so
-the shipped read is unchanged: the packaged artifact still reports the queue and the hold
-`unknown`, and `draw` still shows those refusals.
+| row | queue slots | hold |
+|---|---|---|
+| `clean` | `10/10`, all `observed` | `observed Z` |
+| `no_grid` | `10/10`, all `observed` | `observed Z` |
+| `independent_previews` | `10/10`, all `observed` | `observed Z` |
 
-The next object is the same module with a learned panel box instead of a fixed side crop:
-predict the strip's own rectangle and icon pitch, then classify each slot on that
-rectangle. That removes the width compromise and the ordering rule at once. It is a
-card-sized change to this module's input, not a new architecture.
+That is `3/3` families ([panel-proof-r3.json](panel-proof-r3.json)), and the admitted
+artifact's own manifest declares the same three rows
+(`src/tetris_vision/example-checkpoint/panel-reader/manifest.json` declares
+`component_read: admitted`). The alignment margin on the constructed frame is `0.9999`
+against a gap piece-mass of `0.0000`.
+
+**What the card was tested on beside that.** At the generator's own slot boxes it names
+every piece: `7/7` on held-out seed `20261203` (`J J J O J S T`, confidences
+`0.986`-`0.998`). It refuses `71/71` of the negative crops the search will cut
+(`runs/probe-constructed.py`). On the fifteen held-out rows the read is `13/15` queues and
+`6/15` holds exact ([panel-read-r25.json](panel-read-r25.json), a dirty-tree decision input
+and not evidence of quality). The queue mechanism is ahead of the hold: the hold still
+uses a narrower search and shares the queue's icon size, so a frame whose queue is not
+placed has no icon size to give the hold.
+
+So `ImageParser.component_read` is `admitted` for the shipped checkpoint, and the queue and
+the hold are read from the image. The document's six states are unchanged: a named slot is
+`observed`, an unnameable one is `untyped`, an unplaced one is `unknown` or `cropped`, and
+`draw` shows the same pieces in the same order.
 
 ## 6. Why the read does not fall back to a deterministic panel rule
 
@@ -149,5 +164,7 @@ way to know which is what the six states exist to prevent.
 
 No accuracy number for the queue or the hold, on any population. No real-capture claim.
 The probes in sections 3 and 5 ran on a dirty tree and are decision inputs, not evidence of
-quality. The six-state contract, the decode, the draw and the panel reader's own contract
+quality. Section 5's `3/3` is a synthetic constructed scene, not a real screenshot: the
+fifteen held-out rows are `13/15` and `6/15`, so no accuracy is claimed for the queue or the
+hold on any population, and none is claimed for a real capture. The six-state contract, the decode, the draw and the panel reader's own contract
 (`tests/test_panel_contract.py`) are the part of this page that is verified.
