@@ -95,9 +95,9 @@ def check() -> dict:
     for value in (contract.API_VERSION, contract.DOCUMENT_SCHEMA, state_schema()):
         if value not in releases:
             problems.append(f"docs/RELEASES.md does not state {value}")
-    for wheel_path in sorted(DIST.glob("*.whl")) if DIST.is_dir() else []:
-        if version not in wheel_path.name:
-            problems.append(f"{wheel_path.name} is not the current version {version}")
+    wheels = sorted(DIST.glob("*.whl")) if DIST.is_dir() else []
+    if wheels and not any(version in wheel.name for wheel in wheels):
+        problems.append(f"dist holds no {version} wheel, only {[wheel.name for wheel in wheels]}")
     if problems:
         raise ReleaseError("; ".join(problems))
     return {"status": "ok", "tool": contract.TOOL, "version": version,
@@ -122,9 +122,10 @@ def manifest(dist=None, output=None) -> dict:
         raise ReleaseError(f"no wheel or sdist under {directory.as_posix()}")
     version = project_version()
     contract = _contract()
-    for artifact in artifacts:
-        if version not in artifact["name"]:
-            raise ReleaseError(f"{artifact['name']} is not version {version}")
+    if not any(version in artifact["name"] for artifact in artifacts):
+        raise ReleaseError(f"no artifact for the current version {version}: "
+                           f"[{[artifact['name'] for artifact in artifacts]}]")
+
     document = {"format": "tetris-vision-release", "tool": contract.TOOL,
                 "version": version, "api_version": contract.API_VERSION,
                 "document_schema": contract.DOCUMENT_SCHEMA,

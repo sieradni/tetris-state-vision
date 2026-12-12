@@ -162,6 +162,19 @@ class ReleaseToolTests(unittest.TestCase):
             "name": wheel.name, "bytes": len(b"wheel bytes"),
             "sha256": hashlib.sha256(b"wheel bytes").hexdigest()}])
 
+    def test_the_manifest_and_check_keep_older_wheels_for_the_feed(self):
+        release = release_module()
+        version = tetris_vision.__version__
+        with tempfile.TemporaryDirectory() as scratch:
+            dist = Path(scratch) / "dist"
+            dist.mkdir()
+            (dist / "tetris_state_vision-0.4.9-py3-none-any.whl").write_bytes(b"old")
+            (dist / f"tetris_state_vision-{version}-py3-none-any.whl").write_bytes(b"new")
+            document = release.manifest(dist=dist, output=dist / "release.json")
+        self.assertEqual([item["name"] for item in document["artifacts"]],
+                         ["tetris_state_vision-0.4.9-py3-none-any.whl",
+                          f"tetris_state_vision-{version}-py3-none-any.whl"])
+
     def test_the_manifest_refuses_a_directory_with_no_artifact(self):
         release = release_module()
         with tempfile.TemporaryDirectory() as scratch:

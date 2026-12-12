@@ -10,6 +10,8 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-12
+
 ### Added
 
 - A local wheel feed: `scripts/release.py feed` writes `dist/feed/` (wheels, a PEP 503

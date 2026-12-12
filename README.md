@@ -53,7 +53,7 @@ Requires Python 3.11+ and uv.
 
 ```powershell
 uv venv .venv
-uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.5.0-py3-none-any.whl[train]"
+uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.5.1-py3-none-any.whl[train]"
 tetris-vision generate --count 3 --seed 20261202 --output runs/install-demo
 tetris-vision read runs/install-demo/state-20261204-dense-diverse-clean/image.png --checkpoint example --out runs/install-read.json
 ```
@@ -86,7 +86,7 @@ and `weights.pt`); this repository's are kept outside the wheel under
 the packaged data is missing, `read --checkpoint example` exits `6` with reason
 `checkpoint-missing` and names the path, so a broken install never looks like an
 empty read. The wheel's metadata version, `tetris_vision.__version__` and the
-document's `tool_version` are the same `0.5.0`.
+document's `tool_version` are the same `0.5.1`.
 
 ### Releases and updates
 
