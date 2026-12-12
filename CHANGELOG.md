@@ -10,6 +10,15 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+### Added
+
+- A local wheel feed: `scripts/release.py feed` writes `dist/feed/` (wheels, a PEP 503
+  `simple/` tree and `feed.json` with every digest) from the wheels in `dist/`. Install and
+  upgrade use `uv pip install [--upgrade] --find-links <feed> "tetris-state-vision[train]"`.
+  `scripts/verify_feed.py` proves both commands in one clean environment: install the
+  current wheel, upgrade the same environment to the next one, and use the installed tool
+  for a CLI read and the console export/validate round trip.
+
 ## [0.5.0] - 2026-12-12
 
 ### Added

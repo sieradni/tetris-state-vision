@@ -5,6 +5,7 @@ Three commands, all read-mostly and none of them a research run:
     python scripts/release.py check      # versions and documents agree
     python scripts/release.py bump 0.5.0 # move the version in every file that carries it
     python scripts/release.py manifest   # sha256 and size for each built artifact
+    python scripts/release.py feed       # a local wheel feed from dist/
 
 `check` is also called from `tests/test_release_contract.py`, so a version that
 drifts between `pyproject.toml`, the package, the changelog and the docs fails a
@@ -21,6 +22,7 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 import tomllib
 
@@ -138,6 +140,62 @@ def manifest(dist=None, output=None) -> dict:
     return document
 
 
+PROJECT = "tetris-state-vision"
+
+
+def feed(dist=None, output=None) -> dict:
+    """Write a local wheel feed: flat wheels, a PEP 503 tree and a digest list.
+
+    The feed holds every wheel in `dist`, so an older release stays available for
+    rollback, and the current version must be present. The pages are written from
+    the sorted names and digests alone, so regenerating the feed from the same
+    wheels writes the same index.
+    """
+    directory = Path(dist) if dist else DIST
+    target = Path(output) if output else directory / "feed"
+    wheels = sorted(path for path in directory.glob("*.whl") if path.is_file())
+    if not wheels:
+        raise ReleaseError(f"no wheel under {directory.as_posix()}: build one first")
+    version = project_version()
+    if not any(version in wheel.name for wheel in wheels):
+        raise ReleaseError(f"no {version} wheel under {directory.as_posix()}")
+    packages = target / "packages"
+    if packages.is_dir():
+        shutil.rmtree(packages)
+    packages.mkdir(parents=True)
+    entries = []
+    for wheel in wheels:
+        data = wheel.read_bytes()
+        (packages / wheel.name).write_bytes(data)
+        entries.append({"name": wheel.name, "bytes": len(data),
+                        "sha256": hashlib.sha256(data).hexdigest()})
+    project = target / "simple" / PROJECT
+    project.mkdir(parents=True, exist_ok=True)
+    project.joinpath("index.html").write_text(
+        "<!DOCTYPE html>\n<html><head><meta name=\"pypi:repository-version\" content=\"1.0\">"
+        "<title>Links for " + PROJECT + "</title></head><body>\n<h1>Links for " + PROJECT +
+        "</h1>\n" + "\n".join(
+            '<a href="../../packages/' + entry["name"] + '#sha256=' + entry["sha256"] + '">' +
+            entry["name"] + "</a><br/>" for entry in entries) + "\n</body></html>\n",
+        encoding="utf-8")
+    (target / "simple" / "index.html").write_text(
+        "<!DOCTYPE html>\n<html><head><meta name=\"pypi:repository-version\" content=\"1.0\">"
+        "<title>Simple index</title></head><body>\n<a href=\"" + PROJECT + "/\">" + PROJECT +
+        "</a><br/>\n</body></html>\n", encoding="utf-8")
+    (target / "index.html").write_text(
+        "<!DOCTYPE html>\n<html><head><title>tetris-state-vision feed</title></head><body>\n"
+        "<p>Install with <code>uv pip install --find-links &lt;this directory&gt; "
+        "&quot;" + PROJECT + "[train]&quot;</code>.</p>\n<ul>\n" + "\n".join(
+            '<li><a href="packages/' + entry["name"] + '">' + entry["name"] + "</a> (" +
+            str(entry["bytes"]) + " B, <code>sha256 " + entry["sha256"] + "</code>)</li>"
+            for entry in entries) + "\n</ul>\n</body></html>\n", encoding="utf-8")
+    document = {"format": "tetris-vision-feed", "tool": PROJECT, "version": version,
+                "packages": entries}
+    (target / "feed.json").write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+    return {"status": "fed", "feed": target.as_posix(), "version": version,
+            "packages": entries}
+
+
 def bump(new_version: str, day: str | None = None) -> dict:
     """Move the version in the metadata, the code, the README and the changelog."""
     old = project_version()
@@ -186,6 +244,9 @@ def main(argv=None) -> int:
     build = commands.add_parser("manifest", help="sha256 and size for each built artifact")
     build.add_argument("--dist", type=Path, default=None)
     build.add_argument("--output", type=Path, default=None)
+    served = commands.add_parser("feed", help="write a local wheel feed from dist/")
+    served.add_argument("--dist", type=Path, default=None)
+    served.add_argument("--output", type=Path, default=None)
     move = commands.add_parser("bump", help="raise the version in every file that carries it")
     move.add_argument("version")
     move.add_argument("--date", default=None, help="release date, YYYY-MM-DD (default: today)")
@@ -195,6 +256,8 @@ def main(argv=None) -> int:
             print(json.dumps(check(), indent=2))
         elif args.command == "manifest":
             print(json.dumps(manifest(args.dist, args.output), indent=2))
+        elif args.command == "feed":
+            print(json.dumps(feed(args.dist, args.output), indent=2))
         else:
             print(json.dumps(bump(args.version, args.date), indent=2))
     except ReleaseError as error:

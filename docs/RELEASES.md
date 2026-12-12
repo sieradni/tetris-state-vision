@@ -63,28 +63,46 @@ The JSON document is the integration format. It carries no binary payload, so a 
 bot or store can keep it without importing this package. Its fields are the table in
 [READ_TOOL.md](READ_TOOL.md) section 6; `review` is the worklist a person writes into.
 
-## 4. Install and update
+## 4. Install and update from the local feed
 
-From a built wheel:
+A release reaches a user through a local wheel feed. `scripts/release.py feed` writes
+`dist/feed/` from the wheels in `dist/`: a flat directory of wheels, a PEP 503 `simple/`
+tree, `index.html` and `feed.json` with every digest. It lists every wheel in `dist`, so an
+older version stays available, and it refuses to write a feed without the current version.
+
+Regenerate the feed from a clean checkout (only `uv` and the checkout are needed; `dist/`
+is generated, not tracked):
+
+```powershell
+uv build --wheel -o dist
+.venv/Scripts/python.exe scripts/release.py feed
+```
+
+Install the feed's current wheel into a new environment. The checkout does not need to be
+on the import path; only the feed path is given:
 
 ```powershell
 uv venv .venv
-uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.5.0-py3-none-any.whl[train]"
-tetris-vision version
+uv pip install --python .venv/Scripts/python.exe --find-links "C:/path/to/dist/feed" "tetris-state-vision[train]"
 ```
 
-To update, install the higher wheel into the same environment. The base wheel reads and
-validates without `train`; `[train]` adds CPU-only torch and is needed by `read`.
+Upgrade that same environment to a newer wheel in the same feed:
 
 ```powershell
-uv pip install --upgrade --python .venv/Scripts/python.exe "dist/tetris_state_vision-<new>-py3-none-any.whl[train]"
+uv pip install --upgrade --python .venv/Scripts/python.exe --find-links "C:/path/to/dist/feed" "tetris-state-vision[train]"
 ```
 
-Production callers should pin the exact version (`tetris-state-vision==0.5.0`), keep the
-wheel and its digest, and read `api.version_info()` at startup. To roll back, reinstall
-the previous wheel: stored review records name the `tool_version` that wrote them and an
-older install refuses a record from a newer one, so keep the wheel that wrote a record
-with the record.
+Then check what is installed:
+
+```powershell
+.venv/Scripts/tetris-vision.exe version
+```
+
+The base wheel reads and validates without `train`; `[train]` adds CPU-only torch and is
+needed by `read`. A caller that needs one exact version appends `==0.5.0` to the package
+name; a rollback installs the older wheel from the same feed the same way. Stored review
+records name the `tool_version` that wrote them and an older install refuses a record
+from a newer one, so keep the wheel that wrote a record with the record.
 
 Before believing a copied digest, run `scripts/release.py manifest` against the wheel
 you received and compare `sha256`; the manifest is generated from the bytes, not typed.
@@ -179,7 +197,23 @@ digest and the proven artifact name the same bytes. This is one build on one hos
 synthetic example artifact: it establishes that the release installs and runs, not an
 accuracy claim and not a public release.
 
-## 8. Reproducing this page
+## 8. The local feed, verified
+
+`scripts/verify_feed.py` is the instrument that proves the two documented commands. It
+installs from the feed into one environment, checks that the import resolves inside
+`site-packages`, and then uses the installed tool: `tetris-vision version`, a synthetic
+`generate`, a CLI `read`, and the review console's read -> record -> export -> validate
+round trip. `--action upgrade` repeats the same checks on the same environment after a
+newer wheel is in the feed.
+
+```powershell
+.venv/Scripts/python.exe scripts/verify_feed.py --action install --feed dist/feed --venv C:/tmp/feed-env --expect-version 0.5.0 --report docs/feed-install-r1.json
+```
+
+Run it through `scripts/run_bounded.py` with a receipt when it may exceed 30 s. The two
+reports and the measured results are recorded below once the run closes.
+
+## 9. Reproducing this page
 
 The release check, the manifest and the version command are code, not prose:
 

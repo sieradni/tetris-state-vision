@@ -168,6 +168,39 @@ class ReleaseToolTests(unittest.TestCase):
             with self.assertRaises(release.ReleaseError):
                 release.manifest(dist=Path(scratch))
 
+    def test_the_feed_lists_every_wheel_with_its_digest(self):
+        release = release_module()
+        version = tetris_vision.__version__
+        with tempfile.TemporaryDirectory() as scratch:
+            dist = Path(scratch) / "dist"
+            dist.mkdir()
+            older = dist / "tetris_state_vision-0.4.9-py3-none-any.whl"
+            older.write_bytes(b"old wheel")
+            current = dist / f"tetris_state_vision-{version}-py3-none-any.whl"
+            current.write_bytes(b"new wheel")
+            document = release.feed(dist=dist, output=dist / "feed")
+            page = (dist / "feed" / "simple" / "tetris-state-vision" / "index.html")
+            page_text = page.read_text(encoding="utf-8")
+            root = (dist / "feed" / "simple" / "index.html").read_text(encoding="utf-8")
+            feed = json.loads((dist / "feed" / "feed.json").read_text(encoding="utf-8"))
+            copied = (dist / "feed" / "packages" / current.name).read_bytes()
+        self.assertEqual([item["name"] for item in document["packages"]],
+                         [older.name, current.name])
+        self.assertEqual(copied, b"new wheel")
+        self.assertIn(f'#sha256={hashlib.sha256(b"new wheel").hexdigest()}', page_text)
+        self.assertIn("tetris-state-vision/", root)
+        self.assertEqual(feed["format"], "tetris-vision-feed")
+        self.assertEqual(feed["version"], version)
+
+    def test_the_feed_refuses_without_the_current_version(self):
+        release = release_module()
+        with tempfile.TemporaryDirectory() as scratch:
+            dist = Path(scratch) / "dist"
+            dist.mkdir()
+            (dist / "tetris_state_vision-0.4.9-py3-none-any.whl").write_bytes(b"old")
+            with self.assertRaises(release.ReleaseError):
+                release.feed(dist=dist, output=dist / "feed")
+
 
 if __name__ == "__main__":
     unittest.main()
