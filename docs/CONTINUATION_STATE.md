@@ -382,13 +382,13 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**Gate receipt:** `runs/suite-checkpoint-r76-job.json` - **passed**, exit `0`, every test green at the head that
-carries this page, the repository's last commit, so nothing follows the receipt that closes it. Its own `tests`,
-`elapsed_seconds`, skipped count and `peak_job_commit_bytes` are the run's counts; the previous pass,
-`runs/suite-checkpoint-r75-job.json`, ran `3,834` tests with no failures in `451.281` s at a peak of
-`1,015,214,080` B at `2863f8a`.
+**Gate receipt:** `runs/suite-checkpoint-r78-job.json` - **passed**, exit `0`, at the head that carries this page, the
+repository's last commit, so nothing follows the receipt that closes it; its own `tests`, `elapsed_seconds`, skipped
+count and `peak_job_commit_bytes` are the run's counts. `-r77` ran `3,844` tests in `567.703` s at a peak of
+`1,068,593,152` B at `632a39f` and failed only on this line's `r76` citation; `-r75` ran `3,834` tests in `451.281` s
+at `1,015,214,080` B at `2863f8a`.
 
-History, every receipt retained: `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
+History, every receipt retained: `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
 repaired rather than the tests), `-r58` was killed by its own launcher's pipeline (V-387), `-r59` failed only on the two receipt guards because the page still cited `r56`, and `-r60` failed on the
 four receipt names this line had shortened; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false`. Earlier passes, all retained as the record of

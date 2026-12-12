@@ -8447,5 +8447,5 @@ made the runner refuse the re-issue as `underpriced`, which is the runner workin
 **Standing instrument:** the synthetic-frame test (`tests/test_exp167_outline_slots.py`), which draws a known stack and
 fails if the rule cannot find it - the case the real frames alone would not distinguish from a hard image.
 
-**Green run:** `runs/suite-checkpoint-r76-job.json` (the pass this entry is committed with).
+**Green run:** `runs/suite-checkpoint-r78-job.json` (the pass this entry is committed with; `-r76` was launched at the same head and cut short by the host going offline, and `-r77` failed only on the `r76` gate citation, so both are history, never closing evidence).
 
