@@ -20,12 +20,16 @@ release does not promise a complete screenshot parser.
   The card is fitted on the crops the search cuts - half-icon shifts, gaps, the panel's outline, the
   side region, the black frame - beside the true slots of three appearance families.
   `src/tetris_vision/example-checkpoint/panel-reader` is the admitted artifact
-  (`component_read: admitted`), so the shipped read now names the queue and the hold from the image:
-  the constructed scene (queue `T I Z O S J L T I S`, hold `Z`) decodes all ten slots and the hold
-  exactly in all three visible families (`3/3`, [docs/panel-proof-r3.json](docs/panel-proof-r3.json)),
-  and the fifteen held-out rows are `13/15` queues and `6/15` holds
-  ([docs/panel-read-r25.json](docs/panel-read-r25.json)). No accuracy is claimed on any real
-  population ([docs/QUEUE_HOLD_READ.md](docs/QUEUE_HOLD_READ.md) section 5).
+  (`component_read: admitted`, capacity `16`), so the shipped read now names the queue and the hold
+  from the image: the constructed scene (queue `T I Z O S J L T I S O Z L J T`, 15 slots, hold `Z`)
+  decodes every slot and the hold exactly in all three visible families (`3/3`,
+  [docs/panel-proof-r4.json](docs/panel-proof-r4.json)), and the fifteen held-out rows are `14/15`
+  queues and `6/15` holds ([docs/panel-read-r26.json](docs/panel-read-r26.json)). No accuracy is
+  claimed on any real population ([docs/QUEUE_HOLD_READ.md](docs/QUEUE_HOLD_READ.md) section 5).
+  The lattice's own test now covers the strip's end as well as the gaps between neighbours, and the
+  fit teaches the two boxes past the last icon, so a strip is not read as one slot too long.
+  `tetris_vision.render.Scene` draws a queue of up to 16 pieces (it was 10), which is a generator
+  limit and not a read change.
 - The queue and the hold carry every slot state in the document: `observed`,
   `untyped` (a piece is there, the read will not name it), `empty`, `absent`, `cropped`
   and `unknown`. Only `observed` carries a piece, so a guess can never be read as an

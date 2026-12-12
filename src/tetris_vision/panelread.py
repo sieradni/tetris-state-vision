@@ -44,7 +44,7 @@ NO_PIECE = PANEL_EOS
 QUEUE_STATES = ("visible", "absent", "cropped", "unknown")
 HOLD_STATES = ("observed", "empty", "absent", "cropped", "unknown")
 SLOT_STATES = ("observed", "unknown", "cropped")
-CAPACITY = 10
+CAPACITY = 16
 # One prepared pixel per crop pixel.
 CROP_WIDTH, QUEUE_HEIGHT, HOLD_HEIGHT = 640, 448, 192
 SLOT_WIDTH, SLOT_HEIGHT = 32, 16
@@ -78,7 +78,7 @@ class PanelConfig:
     def __post_init__(self):
         check(type(self.width) is int and 8 <= self.width <= 64, "panel width 8..64")
         check(type(self.dimension) is int and 32 <= self.dimension <= 192, "panel dimension 32..192")
-        check(type(self.capacity) is int and 1 <= self.capacity <= CAPACITY, "panel capacity 1..10")
+        check(type(self.capacity) is int and 1 <= self.capacity <= CAPACITY, "panel capacity 1..16")
         check(type(self.crop_width) is int and 128 <= self.crop_width <= 768, "crop width 128..768")
         check(type(self.queue_height) is int and 128 <= self.queue_height <= 768, "queue height 128..768")
         check(type(self.hold_height) is int and 64 <= self.hold_height <= 512, "hold height 64..512")
@@ -281,6 +281,14 @@ def align_queue(model, prepared, geometry, config=None):
             continue
         gaps = _slot_scores(model, sampler,
                             gap_boxes(icon, flow, origin, len(named)-1))[0]
+        # The strip ends where the panel does, so the box one slot past the last icon is
+        # part of the lattice's own test: a candidate that can only explain the image by
+        # running one slot into the panel's border has not measured the strip. It is
+        # scored beside the gaps, and it is what stops a strip being extended by one.
+        if len(named) <= config.capacity:
+            past = _slot_scores(model, sampler,
+                                slot_boxes(icon, flow, origin, len(named)+1)[len(named):])[0]
+            gaps = torch.cat((gaps, past))
         # A gap must answer "no piece". Its piece *mass* is what the margin is measured
         # against - the strongest piece probability any gap shows.
         gap_piece = float(gaps.max()) if len(gaps) else 0.
@@ -402,6 +410,19 @@ def slot_examples(scene, layout, prepared, generator, config=None, jitter=2.):
         for edge in ((panel[0], (panel[1]+panel[3])/2), (panel[2], (panel[1]+panel[3])/2),
                      ((panel[0]+panel[2])/2, panel[3])):
             add((edge[0]-width/2, edge[1]-height/2, edge[0]+width/2, edge[1]+height/2), NO_PIECE)
+        # The box one and two slots past the last icon is the crop a lattice one slot too
+        # long cuts: the panel's own fill and its bottom border. It must answer "nothing",
+        # or the search can extend a strip by a slot and still claim one token per icon.
+        for step in (1, 2):
+            add(layout.slot_box(len(pieces)-1+step), NO_PIECE)
+        # The border straddle, half an icon off that box on each side, so the card does not
+        # learn one exact offset of the panel's edge.
+        for step in (1, 2):
+            box = layout.slot_box(len(pieces)-1+step)
+            for shift_y in (-icon/2, icon/2):
+                add((box[0], box[1]+shift_y, box[2], box[3]+shift_y), NO_PIECE)
+            for shift_x in (-icon/2, icon/2):
+                add((box[0]+shift_x, box[1], box[2]+shift_x, box[3]), NO_PIECE)
         taken = [layout.slot_box(index) for index in range(len(pieces))]
         for _ in range(6):
             left = generator.uniform(panel[0]-180, panel[2]+180)

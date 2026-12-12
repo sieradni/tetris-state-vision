@@ -271,6 +271,23 @@ class PanelExactnessTests(unittest.TestCase):
         self.assertTrue(all(item.status != "empty" for item in queue.items))
         self.assertEqual(document.queue.items[0].piece, "T")
 
+    def test_a_hold_that_is_untyped_or_unread_is_never_reported_empty(self):
+        # `empty` says the hold is there and holds no piece. A piece the read could not
+        # name is `untyped`; a hold it could not resolve is `cropped` or `unknown`. None
+        # of those is an empty hold, and none may be reported as one.
+        import math
+        payload = panel_payload(pieces=("T",), capacity=1, hold=("observed", "T"))
+        payload["hold_piece"][0] = torch.tensor([0.]+[math.log(.3/6)]*6)   # 0.7, unnamed
+        hold = decode_components(payload)[1]
+        self.assertEqual(hold.status, "untyped")
+        self.assertIsNone(hold.piece)
+        for state in ("cropped", "unknown", "absent"):
+            with self.subTest(state=state):
+                hold = decode_components(panel_payload(pieces=("T",), capacity=1,
+                                                       hold=(state, None)))[1]
+                self.assertEqual(hold.status, state)
+                self.assertNotEqual(hold.status, "empty")
+
 
 class PanelDrawTests(unittest.TestCase):
     def test_the_draw_shows_a_named_slot_and_an_untyped_one_apart(self):

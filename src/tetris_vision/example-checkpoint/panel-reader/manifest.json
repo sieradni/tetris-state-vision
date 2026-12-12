@@ -4,7 +4,7 @@
   "config": {
     "width": 32,
     "dimension": 96,
-    "capacity": 10,
+    "capacity": 16,
     "crop_width": 640,
     "queue_height": 448,
     "hold_height": 192,
@@ -79,7 +79,7 @@
       "no_grid",
       "independent_previews"
     ],
-    "queue_slot_exact": "13/15",
+    "queue_slot_exact": "14/15",
     "hold_slot_exact": "6/15",
     "constructed_queue_exact": "3/3",
     "constructed_hold_exact": "3/3",

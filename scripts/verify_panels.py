@@ -33,7 +33,7 @@ from tetris_vision.runtime import ImageParser                    # noqa: E402
 from tetris_vision.tool import read_image                        # noqa: E402
 
 # The constructed scene. Every position is named here and nowhere else.
-QUEUE = ("T", "I", "Z", "O", "S", "J", "L", "T", "I", "S")
+QUEUE = ("T", "I", "Z", "O", "S", "J", "L", "T", "I", "S", "O", "Z", "L", "J", "T")
 HOLD = "Z"
 FAMILIES = ("clean", "no_grid", "independent_previews")
 SEED = 20261202
@@ -48,7 +48,9 @@ def constructed():
     # The queue sits at the generator's declared offset from the board's right edge
     # (`sample_layout` draws it 24..50 pixels out), so the constructed frame is one the
     # read's own search box contains.
-    layout = Layout((720, 480), 96, 416, 16, (286, 40), (8, 80), 10, "vertical")
+    # Fifteen slots at the generator's own pitch need a frame that holds the whole strip:
+    # 40 px of header plus fifteen rows of `3*icon+4`, which is 460 at this icon size.
+    layout = Layout((720, 520), 96, 416, 16, (286, 30), (8, 80), 8, "vertical")
     return scene, layout, diverse_families(SEED, scene, layout)
 
 

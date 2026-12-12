@@ -1,0 +1,1887 @@
+{
+  "check": "panel-reader-fit",
+  "seed": 20261212,
+  "steps": 3000,
+  "learning_rate": 0.002,
+  "max_side": 960,
+  "train_seeds": [
+    20261101,
+    20261102,
+    20261103,
+    20261104,
+    20261105,
+    20261106,
+    20261107,
+    20261108,
+    20261109,
+    20261110,
+    20261111,
+    20261112,
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117,
+    20261118,
+    20261119,
+    20261120,
+    20261121,
+    20261122,
+    20261123,
+    20261124,
+    20261125,
+    20261126,
+    20261127,
+    20261128,
+    20261129,
+    20261130,
+    20261131,
+    20261132,
+    20261133,
+    20261134,
+    20261135,
+    20261136,
+    20261137,
+    20261138,
+    20261139,
+    20261140
+  ],
+  "train_families": [
+    "clean",
+    "no_grid",
+    "independent_previews"
+  ],
+  "held_out_seeds": [
+    20261202,
+    20261203,
+    20261204,
+    20261205,
+    20261206
+  ],
+  "held_out_families": [
+    "clean",
+    "no_grid",
+    "independent_previews"
+  ],
+  "corpus_images": 120,
+  "losses": [
+    {
+      "step": 1,
+      "loss": 4.80498
+    },
+    {
+      "step": 200,
+      "loss": 0.22936
+    },
+    {
+      "step": 400,
+      "loss": 0.24777
+    },
+    {
+      "step": 600,
+      "loss": 0.24058
+    },
+    {
+      "step": 800,
+      "loss": 0.13062
+    },
+    {
+      "step": 1000,
+      "loss": 0.22457
+    },
+    {
+      "step": 1200,
+      "loss": 1.06285
+    },
+    {
+      "step": 1400,
+      "loss": 0.22606
+    },
+    {
+      "step": 1600,
+      "loss": 0.44157
+    },
+    {
+      "step": 1800,
+      "loss": 0.08838
+    },
+    {
+      "step": 2000,
+      "loss": 0.00105
+    },
+    {
+      "step": 2200,
+      "loss": 0.00157
+    },
+    {
+      "step": 2400,
+      "loss": 0.00024
+    },
+    {
+      "step": 2600,
+      "loss": 0.00025
+    },
+    {
+      "step": 2800,
+      "loss": 0.00014
+    },
+    {
+      "step": 3000,
+      "loss": 0.00048
+    }
+  ],
+  "fit_seconds": 246.967,
+  "threads": 4,
+  "queue_slot_exact": "14/15",
+  "hold_slot_exact": "6/15",
+  "constructed_queue_exact": "3/3",
+  "constructed_hold_exact": "3/3",
+  "status": "admitted",
+  "rows": [
+    {
+      "seed": 20261202,
+      "family": "clean",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 6,
+        "length": 7,
+        "origin": [
+          284,
+          26
+        ]
+      },
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "decoded_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "O"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "horizontal",
+        "icon": 6.0,
+        "length": 7,
+        "origin": [
+          284.4,
+          24.0
+        ],
+        "margin": 0.9818,
+        "gap_piece": 0.0161,
+        "confidence": [
+          0.998,
+          0.999,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "L",
+        "probability": 1.0
+      },
+      "truth_hold": "I",
+      "decoded_hold": "L",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261202,
+      "family": "no_grid",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 6,
+        "length": 7,
+        "origin": [
+          284,
+          26
+        ]
+      },
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "decoded_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "O"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "horizontal",
+        "icon": 6.0,
+        "length": 7,
+        "origin": [
+          284.2,
+          24.0
+        ],
+        "margin": 0.9945,
+        "gap_piece": 0.003,
+        "confidence": [
+          0.998,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "L",
+        "probability": 1.0
+      },
+      "truth_hold": "I",
+      "decoded_hold": "L",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261202,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 6,
+        "length": 7,
+        "origin": [
+          284,
+          26
+        ]
+      },
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "decoded_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "O"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "horizontal",
+        "icon": 6.0,
+        "length": 7,
+        "origin": [
+          281.6,
+          24.0
+        ],
+        "margin": 0.9543,
+        "gap_piece": 0.0092,
+        "confidence": [
+          0.997,
+          0.997,
+          0.999,
+          1.0,
+          0.963,
+          0.999,
+          0.999
+        ]
+      },
+      "hold_read": {
+        "piece": "L",
+        "probability": 1.0
+      },
+      "truth_hold": "I",
+      "decoded_hold": "L",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261203,
+      "family": "clean",
+      "layout": {
+        "flow": "vertical",
+        "icon": 12,
+        "length": 7,
+        "origin": [
+          339,
+          32
+        ]
+      },
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "decoded_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "T"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "vertical",
+        "icon": 12.0,
+        "length": 7,
+        "origin": [
+          339.2,
+          32.0
+        ],
+        "margin": 1.0,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "O",
+        "probability": 1.0
+      },
+      "truth_hold": "O",
+      "decoded_hold": "O",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261203,
+      "family": "no_grid",
+      "layout": {
+        "flow": "vertical",
+        "icon": 12,
+        "length": 7,
+        "origin": [
+          339,
+          32
+        ]
+      },
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "decoded_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "T"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "vertical",
+        "icon": 12.0,
+        "length": 7,
+        "origin": [
+          338.8,
+          32.0
+        ],
+        "margin": 1.0,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "O",
+        "probability": 1.0
+      },
+      "truth_hold": "O",
+      "decoded_hold": "O",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261203,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "vertical",
+        "icon": 12,
+        "length": 7,
+        "origin": [
+          339,
+          32
+        ]
+      },
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "decoded_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "T"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "vertical",
+        "icon": 12.0,
+        "length": 7,
+        "origin": [
+          341.4,
+          36.0
+        ],
+        "margin": 0.9938,
+        "gap_piece": 0.0006,
+        "confidence": [
+          0.994,
+          0.994,
+          0.994,
+          1.0,
+          0.994,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "O",
+        "probability": 1.0
+      },
+      "truth_hold": "O",
+      "decoded_hold": "O",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261204,
+      "family": "clean",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 6,
+        "length": 4,
+        "origin": [
+          273,
+          25
+        ]
+      },
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "decoded_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 6.0,
+        "length": 4,
+        "origin": [
+          272.6,
+          24.0
+        ],
+        "margin": 1.0,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261204,
+      "family": "no_grid",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 6,
+        "length": 4,
+        "origin": [
+          273,
+          25
+        ]
+      },
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "decoded_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 6.0,
+        "length": 4,
+        "origin": [
+          271.5,
+          24.0
+        ],
+        "margin": 0.9999,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261204,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 6,
+        "length": 4,
+        "origin": [
+          273,
+          25
+        ]
+      },
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "decoded_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 6.0,
+        "length": 4,
+        "origin": [
+          271.7,
+          24.0
+        ],
+        "margin": 0.9999,
+        "gap_piece": 0.0001,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261205,
+      "family": "clean",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 12,
+        "length": 9,
+        "origin": [
+          338,
+          33
+        ]
+      },
+      "truth_queue": [],
+      "decoded_queue": [],
+      "queue_slots": [],
+      "queue_visibility": "absent",
+      "align": null,
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261205,
+      "family": "no_grid",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 12,
+        "length": 9,
+        "origin": [
+          338,
+          33
+        ]
+      },
+      "truth_queue": [],
+      "decoded_queue": [],
+      "queue_slots": [],
+      "queue_visibility": "absent",
+      "align": null,
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": true,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261205,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "horizontal",
+        "icon": 12,
+        "length": 9,
+        "origin": [
+          338,
+          33
+        ]
+      },
+      "truth_queue": [],
+      "decoded_queue": [
+        null,
+        null,
+        null
+      ],
+      "queue_slots": [
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ],
+        [
+          "untyped",
+          null
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "vertical",
+        "icon": 7.0,
+        "length": 3,
+        "origin": [
+          285.8,
+          108.0
+        ],
+        "margin": -0.2882,
+        "gap_piece": 0.7956,
+        "confidence": [
+          0.669,
+          0.507,
+          0.559
+        ]
+      },
+      "hold_read": null,
+      "truth_hold": null,
+      "decoded_hold": null,
+      "hold_status": "absent",
+      "queue_slot_match": false,
+      "hold_slot_match": false
+    },
+    {
+      "seed": 20261206,
+      "family": "clean",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 12,
+        "length": 4,
+        "origin": [
+          351,
+          32
+        ]
+      },
+      "truth_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "decoded_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 12.0,
+        "length": 4,
+        "origin": [
+          350.3,
+          32.0
+        ],
+        "margin": 0.9008,
+        "gap_piece": 0.0992,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hold_read": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "truth_hold": "Z",
+      "decoded_hold": "Z",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261206,
+      "family": "no_grid",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 12,
+        "length": 4,
+        "origin": [
+          351,
+          32
+        ]
+      },
+      "truth_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "decoded_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 12.0,
+        "length": 4,
+        "origin": [
+          349.2,
+          28.0
+        ],
+        "margin": 0.9256,
+        "gap_piece": 0.0369,
+        "confidence": [
+          0.996,
+          0.963,
+          0.963,
+          0.975
+        ]
+      },
+      "hold_read": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "truth_hold": "Z",
+      "decoded_hold": "Z",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    },
+    {
+      "seed": 20261206,
+      "family": "independent_previews",
+      "layout": {
+        "flow": "wrapped",
+        "icon": 12,
+        "length": 4,
+        "origin": [
+          351,
+          32
+        ]
+      },
+      "truth_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "decoded_queue": [
+        "I",
+        "S",
+        "S",
+        "J"
+      ],
+      "queue_slots": [
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ]
+      ],
+      "queue_visibility": "visible",
+      "align": {
+        "flow": "wrapped",
+        "icon": 11.5,
+        "length": 4,
+        "origin": [
+          353.7,
+          32.0
+        ],
+        "margin": 0.9876,
+        "gap_piece": 0.0007,
+        "confidence": [
+          1.0,
+          1.0,
+          0.992,
+          0.988
+        ]
+      },
+      "hold_read": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "truth_hold": "Z",
+      "decoded_hold": "Z",
+      "hold_status": "observed",
+      "queue_slot_match": true,
+      "hold_slot_match": true
+    }
+  ],
+  "constructed": [
+    {
+      "family": "clean",
+      "expected": [
+        "T",
+        "I",
+        "Z",
+        "O",
+        "S",
+        "J",
+        "L",
+        "T",
+        "I",
+        "S",
+        "O",
+        "Z",
+        "L",
+        "J",
+        "T"
+      ],
+      "hold": "Z",
+      "decoded": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "T"
+        ]
+      ],
+      "hold_status": "observed",
+      "decoded_hold": "Z",
+      "align": {
+        "flow": "vertical",
+        "icon": 8.0,
+        "length": 15,
+        "origin": [
+          284.1,
+          32.0
+        ],
+        "margin": 0.9993,
+        "gap_piece": 0.0004,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "read_hold": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "queue_slot_match": true,
+      "hold_slot_match": true,
+      "slots": [
+        {
+          "index": 0,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 1,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 2,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 3,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 4,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 5,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 6,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 7,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 8,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 9,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 10,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 11,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 12,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 13,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 14,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        }
+      ]
+    },
+    {
+      "family": "no_grid",
+      "expected": [
+        "T",
+        "I",
+        "Z",
+        "O",
+        "S",
+        "J",
+        "L",
+        "T",
+        "I",
+        "S",
+        "O",
+        "Z",
+        "L",
+        "J",
+        "T"
+      ],
+      "hold": "Z",
+      "decoded": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "T"
+        ]
+      ],
+      "hold_status": "observed",
+      "decoded_hold": "Z",
+      "align": {
+        "flow": "vertical",
+        "icon": 8.0,
+        "length": 15,
+        "origin": [
+          287.7,
+          28.0
+        ],
+        "margin": 0.9953,
+        "gap_piece": 0.0046,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "read_hold": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "queue_slot_match": true,
+      "hold_slot_match": true,
+      "slots": [
+        {
+          "index": 0,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 1,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 2,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 3,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 4,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 5,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 6,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 7,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 8,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 9,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 10,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 11,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 12,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 13,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 14,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        }
+      ]
+    },
+    {
+      "family": "independent_previews",
+      "expected": [
+        "T",
+        "I",
+        "Z",
+        "O",
+        "S",
+        "J",
+        "L",
+        "T",
+        "I",
+        "S",
+        "O",
+        "Z",
+        "L",
+        "J",
+        "T"
+      ],
+      "hold": "Z",
+      "decoded": [
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "T"
+        ],
+        [
+          "observed",
+          "I"
+        ],
+        [
+          "observed",
+          "S"
+        ],
+        [
+          "observed",
+          "O"
+        ],
+        [
+          "observed",
+          "Z"
+        ],
+        [
+          "observed",
+          "L"
+        ],
+        [
+          "observed",
+          "J"
+        ],
+        [
+          "observed",
+          "T"
+        ]
+      ],
+      "hold_status": "observed",
+      "decoded_hold": "Z",
+      "align": {
+        "flow": "vertical",
+        "icon": 8.0,
+        "length": 15,
+        "origin": [
+          287.6,
+          32.0
+        ],
+        "margin": 0.9993,
+        "gap_piece": 0.0,
+        "confidence": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.999,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.999,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "read_hold": {
+        "piece": "Z",
+        "probability": 1.0
+      },
+      "queue_slot_match": true,
+      "hold_slot_match": true,
+      "slots": [
+        {
+          "index": 0,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 1,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 2,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 3,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 4,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 5,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 6,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 7,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        },
+        {
+          "index": 8,
+          "expected": "I",
+          "status": "observed",
+          "decoded": "I",
+          "match": true
+        },
+        {
+          "index": 9,
+          "expected": "S",
+          "status": "observed",
+          "decoded": "S",
+          "match": true
+        },
+        {
+          "index": 10,
+          "expected": "O",
+          "status": "observed",
+          "decoded": "O",
+          "match": true
+        },
+        {
+          "index": 11,
+          "expected": "Z",
+          "status": "observed",
+          "decoded": "Z",
+          "match": true
+        },
+        {
+          "index": 12,
+          "expected": "L",
+          "status": "observed",
+          "decoded": "L",
+          "match": true
+        },
+        {
+          "index": 13,
+          "expected": "J",
+          "status": "observed",
+          "decoded": "J",
+          "match": true
+        },
+        {
+          "index": 14,
+          "expected": "T",
+          "status": "observed",
+          "decoded": "T",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "seconds": 363.285,
+  "artifact": "runs/panel-reader-r26",
+  "parameters": 178090,
+  "weights_sha256": "4624f822ce511e2e4c91f9d53cbcd89f2b60b0ae13f29b425c214ceceaaf0352"
+}

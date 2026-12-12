@@ -99,44 +99,53 @@ states exist to prevent.
 `src/tetris_vision/panelread.py` holds one trained card and measures the geometry with it.
 The card names a single icon crop. The layout is measured by the same card: a candidate is
 a declared queue flow, a declared icon size and an origin on a bounded grid beside the
-read's own board lattice, and it is accepted only when it explains the strip in **both**
-directions - every slot in its prefix answers with a piece, and every box *between* two
-neighbours answers "no piece". That is what a lattice is, and it is why a shifted strip
-cannot win: its slots clip icons and its gaps land on them, so its own margin goes
-negative. Ranking then prefers uniform per-slot confidences - the weakest slot's margin
-over the gaps - and only then the length, then the origin nearest the generator's declared
-convention. A panel whose slots cannot be placed is `unknown`, never an empty queue.
+read's own board lattice, and it is accepted only when it explains the strip in every
+direction - every slot in its prefix answers with a piece, every box *between* two
+neighbours answers "no piece", and the box one slot *past* the last icon answers "no
+piece" too, because the strip ends where the panel does. That is what a lattice is, and it
+is why a shifted strip cannot win: its slots clip icons and its gaps land on them, so its
+own margin goes negative. Ranking then prefers uniform per-slot confidences - the weakest
+slot's margin over the gaps and over the strip's own end - and only then the length, then
+the origin nearest the generator's declared convention. A panel whose slots cannot be
+placed is `unknown`, never an empty queue.
 
 The card is fitted on the crops the search actually cuts, not only on true slots: half-icon
-shifts on every side of every icon, the gap between two neighbours, the panel's own
-outline, the side region's texture and the black frame. Without those the card answered one
-piece class at about `0.99` on a clipped or textured crop, and the search ranked a shifted
-strip first (seed `20261202` read ten `L`s at `0.991` while its true seven-slot horizontal
-strip read perfectly at its own boxes).
+shifts on every side of every icon, the gap between two neighbours, the two boxes past the
+last icon (the panel's fill and its bottom border, at the icon size and half an icon off on
+each side), the panel's own outline, the side region's texture and the black frame. Without
+those the card answered one piece class at about `0.99` on a clipped or textured crop, and
+the search ranked a shifted strip first (seed `20261202` read ten `L`s at `0.991` while its
+true seven-slot horizontal strip read perfectly at its own boxes). The two boxes past the
+strip are what stopped a strip being read as one slot too long: the panel's bottom border
+crossed the next slot box and the card named a piece there at `0.796`.
 
-**Measured on the constructed scene** (queue `T I Z O S J L T I S`, hold `Z`), read through
-`ImageParser` -> `decode_partial` -> `decode_components`, drawn by `draw`:
+**Measured on the constructed scene** (queue `T I Z O S J L T I S O Z L J T`, 15 slots,
+hold `Z`), read through `ImageParser` -> `decode_partial` -> `decode_components`, drawn by
+`draw`:
 
-| row | queue slots | hold |
-|---|---|---|
-| `clean` | `10/10`, all `observed` | `observed Z` |
-| `no_grid` | `10/10`, all `observed` | `observed Z` |
-| `independent_previews` | `10/10`, all `observed` | `observed Z` |
+| row | queue slots | hold | lattice |
+|---|---|---|---|
+| `clean` | `15/15`, all `observed` | `observed Z` | icon `8`, margin `0.9993`, gap `0.0004` |
+| `no_grid` | `15/15`, all `observed` | `observed Z` | icon `8`, margin `0.9953`, gap `0.0046` |
+| `independent_previews` | `15/15`, all `observed` | `observed Z` | icon `8`, margin `0.9993`, gap `0.0000` |
 
-That is `3/3` families ([panel-proof-r3.json](panel-proof-r3.json)), and the admitted
+That is `3/3` families ([panel-proof-r4.json](panel-proof-r4.json)), and the admitted
 artifact's own manifest declares the same three rows
 (`src/tetris_vision/example-checkpoint/panel-reader/manifest.json` declares
-`component_read: admitted`). The alignment margin on the constructed frame is `0.9999`
-against a gap piece-mass of `0.0000`.
+`component_read: admitted`, `capacity: 16`). Every slot's confidence is `1.000` except two
+at `0.999`, and the strip is read as exactly fifteen slots: no slot is added past the last
+icon in any family.
 
 **What the card was tested on beside that.** At the generator's own slot boxes it names
 every piece: `7/7` on held-out seed `20261203` (`J J J O J S T`, confidences
 `0.986`-`0.998`). It refuses `71/71` of the negative crops the search will cut
-(`runs/probe-constructed.py`). On the fifteen held-out rows the read is `13/15` queues and
-`6/15` holds exact ([panel-read-r25.json](panel-read-r25.json), a dirty-tree decision input
-and not evidence of quality). The queue mechanism is ahead of the hold: the hold still
-uses a narrower search and shares the queue's icon size, so a frame whose queue is not
-placed has no icon size to give the hold.
+(`runs/probe-constructed.py`). On the fifteen held-out rows the read is `14/15` queues and
+`6/15` holds exact ([panel-read-r26.json](panel-read-r26.json), a dirty-tree decision input
+and not evidence of quality). The one queue miss is a scene with **no** queue at all, read
+as three untyped slots: a false strip on an absent panel, which is the error the states
+keep apart (`untyped`, not `empty`) but still an error. The queue mechanism is ahead of the
+hold: the hold still uses a narrower search and shares the queue's icon size, so a frame
+whose queue is not placed has no icon size to give the hold.
 
 So `ImageParser.component_read` is `admitted` for the shipped checkpoint, and the queue and
 the hold are read from the image. The document's six states are unchanged: a named slot is
@@ -165,6 +174,6 @@ way to know which is what the six states exist to prevent.
 No accuracy number for the queue or the hold, on any population. No real-capture claim.
 The probes in sections 3 and 5 ran on a dirty tree and are decision inputs, not evidence of
 quality. Section 5's `3/3` is a synthetic constructed scene, not a real screenshot: the
-fifteen held-out rows are `13/15` and `6/15`, so no accuracy is claimed for the queue or the
+fifteen held-out rows are `14/15` and `6/15`, so no accuracy is claimed for the queue or the
 hold on any population, and none is claimed for a real capture. The six-state contract, the decode, the draw and the panel reader's own contract
 (`tests/test_panel_contract.py`) are the part of this page that is verified.

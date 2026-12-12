@@ -51,7 +51,10 @@ class Scene:
         check(len(self.locked) == 20 and all(len(row) == 10 for row in self.locked), "10x20 scene required")
         check(all(value is None or value in PALETTE for row in self.locked for value in row),
               "invalid locked semantic label")
-        check(len(self.queue) <= 10 and all(piece in SHAPES for piece in self.queue), "scene queue capacity 10")
+        # A strip longer than the panel reader's own token capacity is still a scene the
+        # generator can draw; the read names the prefix it can place and no more.
+        check(len(self.queue) <= 16 and all(piece in SHAPES for piece in self.queue),
+              "scene queue capacity 16")
         check(self.hold is None or self.hold in SHAPES, "invalid hold")
         for pose in (self.active, self.ghost):
             if pose is not None:
