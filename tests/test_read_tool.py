@@ -92,7 +92,9 @@ class ReadToolTests(unittest.TestCase):
             "queue_visibility": state["queue"]["visibility"] in {"unknown", "cropped"},
             "queue_unknown_slots": sum(item["status"] != "observed"
                                        for item in state["queue"]["items"]),
-            "hold_status": state["hold"]["status"] in {"unknown", "cropped"},
+            "queue_untyped_slots": sum(item["status"] == "untyped"
+                                       for item in state["queue"]["items"]),
+            "hold_status": state["hold"]["status"] in {"unknown", "cropped", "untyped"},
         }
         self.assertEqual(set(refused), set(REVIEW_TARGETS))
         self.assertEqual({name for name, value in refused.items() if value != 0}, listed)
