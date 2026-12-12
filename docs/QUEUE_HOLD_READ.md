@@ -129,7 +129,11 @@ hold `Z`), read through `ImageParser` -> `decode_partial` -> `decode_components`
 | `no_grid` | `15/15`, all `observed` | `observed Z` | icon `8`, margin `0.9953`, gap `0.0046` |
 | `independent_previews` | `15/15`, all `observed` | `observed Z` | icon `8`, margin `0.9993`, gap `0.0000` |
 
-That is `3/3` families ([panel-proof-r4.json](panel-proof-r4.json)), and the admitted
+That is `3/3` families ([panel-proof-r5.json](panel-proof-r5.json)), whose `slots` list carries
+exactly one row per constructed queue slot and whose `hold_slots` list carries the hold, each
+with the expected piece and the piece this read decoded; the strip's own extent - fifteen slots
+returned, no extra slot named, the end token seen - is a separate record labelled non-slot. The
+admitted
 artifact's own manifest declares the same three rows
 (`src/tetris_vision/example-checkpoint/panel-reader/manifest.json` declares
 `component_read: admitted`, `capacity: 16`). Every slot's confidence is `1.000` except two

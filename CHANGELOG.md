@@ -28,6 +28,11 @@ release does not promise a complete screenshot parser.
   claimed on any real population ([docs/QUEUE_HOLD_READ.md](docs/QUEUE_HOLD_READ.md) section 5).
   The lattice's own test now covers the strip's end as well as the gaps between neighbours, and the
   fit teaches the two boxes past the last icon, so a strip is not read as one slot too long.
+  The per-slot measurement artifact ([docs/panel-proof-r5.json](docs/panel-proof-r5.json)) lists
+  exactly the fifteen constructed queue slots and the hold, each with the expected piece and the
+  decoded piece from `ImageParser` -> `decode_partial` -> `decode_components`; the strip's extent
+  is a separate record labelled non-slot, because an earlier copy carried an `end` row that
+  repeated the last piece and asserted nothing.
   `tetris_vision.render.Scene` draws a queue of up to 16 pieces (it was 10), which is a generator
   limit and not a read change.
 - The queue and the hold carry every slot state in the document: `observed`,

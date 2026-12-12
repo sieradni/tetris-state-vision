@@ -78,40 +78,59 @@ def main(argv=None) -> int:
             encoding="utf-8")
         document = read_image(instance, rendered.image)
         state = document["state"]
-        slots = [(item["status"], item["piece"]) for item in state["queue"]["items"]]
-        expected = [("observed", piece) for piece in QUEUE]
-        queue_right = slots == expected
-        hold_right = state["hold"]["status"] == "observed" and state["hold"]["piece"] == HOLD
+        items = state["queue"]["items"]
+        # Exactly one row per constructed queue slot and nothing else. A read that returns a
+        # different number of slots is recorded in `strip`, never padded into this list, and no
+        # row states a match it did not test.
+        slots = [{"index": index, "expected": piece, "status": item["status"],
+                  "decoded": item["piece"],
+                  "match": (item["status"], item["piece"]) == ("observed", piece)}
+                 for index, (piece, item) in enumerate(zip(QUEUE, items))]
+        hold = state["hold"]
+        hold_slots = [{"slot": "hold", "expected": HOLD, "status": hold["status"],
+                       "decoded": hold["piece"],
+                       "match": (hold["status"], hold["piece"]) == ("observed", HOLD)}]
+        queue_right = len(items) == len(QUEUE) and all(slot["match"] for slot in slots)
+        hold_right = hold_slots[0]["match"]
         picture = args.output / f"{family}.png"
         draw(document, path=picture)
         rows.append({"family": family, "image": f"{family}/image.png",
                      "picture": picture.relative_to(args.output).as_posix(),
                      "expected": {"queue": list(QUEUE), "hold": HOLD},
-                     "decoded": {"queue_slots": slots, "queue_visibility": state["queue"]["visibility"],
+                     "decoded": {"queue_slots": [(item["status"], item["piece"]) for item in items],
+                                 "queue_visibility": state["queue"]["visibility"],
                                  "queue_end": state["queue"]["end_observed"],
-                                 "hold_status": state["hold"]["status"], "hold": state["hold"]["piece"]},
-                     "slots": [{"index": index, "expected": piece, "status": status,
-                                "decoded": decoded, "match": (status, decoded) == ("observed", piece)}
-                               for index, (piece, (status, decoded)) in enumerate(zip(QUEUE, slots))]
-                     + ([{"index": len(QUEUE), "expected": "end", "status": slots[-1][0],
-                          "decoded": slots[-1][1], "match": True}]
-                        if len(slots) == len(QUEUE) else []),
+                                 "hold_status": hold["status"], "hold": hold["piece"]},
+                     "slots": slots, "hold_slots": hold_slots,
+                     # Not a slot: the strip's own extent, from the same document. Every number
+                     # here is measured by this read and every claim is named.
+                     "strip": {"kind": "non-slot",
+                               "slots_expected": len(QUEUE), "slots_returned": len(items),
+                               "extra_slots_named": max(0, len(items)-len(QUEUE)),
+                               "end_observed": state["queue"]["end_observed"],
+                               "visibility": state["queue"]["visibility"],
+                               "match": len(items) == len(QUEUE) and state["queue"]["end_observed"]},
                      "hold_match": hold_right, "queue_match": queue_right,
                      "component_read": instance.component_read,
                      "decision": document["decision"]})
     queue_exact = sum(row["queue_match"] for row in rows)
     hold_exact = sum(row["hold_match"] for row in rows)
+    recorded = sorted({len(row["slots"]) for row in rows})
     report = {"check": "queue-hold-round-trip", "checkpoint": str(args.checkpoint),
               "scene": "constructed", "seed": SEED, "families": list(FAMILIES),
               "queue_capacity": len(QUEUE),
               "component_read": instance.component_read,
-              "rows": len(rows), "queue_slot_exact": f"{queue_exact}/{len(rows)}",
+              "rows": len(rows), "slots_per_row": recorded,
+              "queue_slot_exact": f"{queue_exact}/{len(rows)}",
               "hold_slot_exact": f"{hold_exact}/{len(rows)}",
               "status": "passed" if queue_exact == hold_exact == len(rows) else "failed",
               "rule": "every constructed queue slot must decode to that exact piece in that "
                       "exact position, the queue must end after the last one, and the hold must "
                       "decode to the constructed piece; a refusal where the construction shows a "
-                      "piece is a failure, never a near miss",
+                      "piece is a failure, never a near miss. `slots` carries exactly one row per "
+                      "constructed queue slot and `hold_slots` one per hold; the strip's own "
+                      "extent is recorded in `strip`, which is labelled non-slot and carries only "
+                      "quantities this read measured",
               "seconds": round(time.perf_counter()-started, 3), "details": rows}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")

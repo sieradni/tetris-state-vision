@@ -11,11 +11,14 @@
   "queue_capacity": 15,
   "component_read": "admitted",
   "rows": 3,
+  "slots_per_row": [
+    15
+  ],
   "queue_slot_exact": "3/3",
   "hold_slot_exact": "3/3",
   "status": "passed",
-  "rule": "every constructed queue slot must decode to that exact piece in that exact position, the queue must end after the last one, and the hold must decode to the constructed piece; a refusal where the construction shows a piece is a failure, never a near miss",
-  "seconds": 47.043,
+  "rule": "every constructed queue slot must decode to that exact piece in that exact position, the queue must end after the last one, and the hold must decode to the constructed piece; a refusal where the construction shows a piece is a failure, never a near miss. `slots` carries exactly one row per constructed queue slot and `hold_slots` one per hold; the strip's own extent is recorded in `strip`, which is labelled non-slot and carries only quantities this read measured",
+  "seconds": 35.527,
   "details": [
     {
       "family": "clean",
@@ -214,15 +217,26 @@
           "status": "observed",
           "decoded": "T",
           "match": true
-        },
+        }
+      ],
+      "hold_slots": [
         {
-          "index": 15,
-          "expected": "end",
+          "slot": "hold",
+          "expected": "Z",
           "status": "observed",
-          "decoded": "T",
+          "decoded": "Z",
           "match": true
         }
       ],
+      "strip": {
+        "kind": "non-slot",
+        "slots_expected": 15,
+        "slots_returned": 15,
+        "extra_slots_named": 0,
+        "end_observed": true,
+        "visibility": "visible",
+        "match": true
+      },
       "hold_match": true,
       "queue_match": true,
       "component_read": "admitted",
@@ -425,15 +439,26 @@
           "status": "observed",
           "decoded": "T",
           "match": true
-        },
+        }
+      ],
+      "hold_slots": [
         {
-          "index": 15,
-          "expected": "end",
+          "slot": "hold",
+          "expected": "Z",
           "status": "observed",
-          "decoded": "T",
+          "decoded": "Z",
           "match": true
         }
       ],
+      "strip": {
+        "kind": "non-slot",
+        "slots_expected": 15,
+        "slots_returned": 15,
+        "extra_slots_named": 0,
+        "end_observed": true,
+        "visibility": "visible",
+        "match": true
+      },
       "hold_match": true,
       "queue_match": true,
       "component_read": "admitted",
@@ -636,15 +661,26 @@
           "status": "observed",
           "decoded": "T",
           "match": true
-        },
+        }
+      ],
+      "hold_slots": [
         {
-          "index": 15,
-          "expected": "end",
+          "slot": "hold",
+          "expected": "Z",
           "status": "observed",
-          "decoded": "T",
+          "decoded": "Z",
           "match": true
         }
       ],
+      "strip": {
+        "kind": "non-slot",
+        "slots_expected": 15,
+        "slots_returned": 15,
+        "extra_slots_named": 0,
+        "end_observed": true,
+        "visibility": "visible",
+        "match": true
+      },
       "hold_match": true,
       "queue_match": true,
       "component_read": "admitted",

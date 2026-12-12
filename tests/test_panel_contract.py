@@ -1,4 +1,5 @@
 """The learned panel read: measured layout, one decision per icon, and no fabricated slot."""
+import json
 import pathlib
 import sys
 import unittest
@@ -270,6 +271,42 @@ class PanelExactnessTests(unittest.TestCase):
         self.assertEqual([item.status for item in queue.items], ["observed", "untyped", "unknown"])
         self.assertTrue(all(item.status != "empty" for item in queue.items))
         self.assertEqual(document.queue.items[0].piece, "T")
+
+    def test_the_committed_artifact_records_exactly_the_constructed_slots(self):
+        # The measurement artifact is the evidence for this read, so it must carry one row per
+        # constructed queue slot and one per hold - each with the expected piece and the piece
+        # the product's own path decoded - and no row inside those lists that stands for
+        # anything else. The strip's extent is a separate, labelled non-slot record, and every
+        # number in it is measured by the same read.
+        artifact = ROOT/"docs"/"panel-proof-r5.json"
+        self.assertTrue(artifact.is_file(), f"the proof artifact is missing: {artifact}")
+        report = json.loads(artifact.read_text(encoding="utf-8"))
+        self.assertEqual((report["check"], report["status"]), ("queue-hold-round-trip", "passed"))
+        self.assertEqual(report["slots_per_row"], [len(self.fixture.QUEUE)])
+        self.assertEqual(len(report["details"]), len(self.fixture.FAMILIES))
+        for row in report["details"]:
+            with self.subTest(family=row["family"]):
+                self.assertEqual([slot["index"] for slot in row["slots"]],
+                                 list(range(len(self.fixture.QUEUE))))
+                self.assertEqual([slot["expected"] for slot in row["slots"]],
+                                 list(self.fixture.QUEUE))
+                for slot in row["slots"]:
+                    self.assertEqual((slot["status"], slot["decoded"]), ("observed", slot["expected"]))
+                    self.assertTrue(slot["match"])
+                self.assertEqual([hold["expected"] for hold in row["hold_slots"]],
+                                 [self.fixture.HOLD])
+                for hold in row["hold_slots"]:
+                    self.assertEqual((hold["status"], hold["decoded"]), ("observed", self.fixture.HOLD))
+                    self.assertTrue(hold["match"])
+                strip = row["strip"]
+                self.assertEqual(strip["kind"], "non-slot")
+                self.assertEqual((strip["slots_expected"], strip["slots_returned"]),
+                                 (len(self.fixture.QUEUE), len(self.fixture.QUEUE)))
+                self.assertEqual(strip["extra_slots_named"], 0)
+                self.assertIs(strip["end_observed"], True)
+                self.assertIs(strip["match"], True)
+                self.assertEqual([item[0] for item in row["decoded"]["queue_slots"]],
+                                 ["observed"]*len(self.fixture.QUEUE))
 
     def test_a_hold_that_is_untyped_or_unread_is_never_reported_empty(self):
         # `empty` says the hold is there and holds no piece. A piece the read could not
