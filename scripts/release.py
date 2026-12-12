@@ -159,14 +159,16 @@ def feed(dist=None, output=None) -> dict:
     version = project_version()
     if not any(version in wheel.name for wheel in wheels):
         raise ReleaseError(f"no {version} wheel under {directory.as_posix()}")
-    packages = target / "packages"
-    if packages.is_dir():
-        shutil.rmtree(packages)
-    packages.mkdir(parents=True)
+    target.mkdir(parents=True, exist_ok=True)
+    stale = target / "packages"
+    if stale.is_dir():
+        shutil.rmtree(stale)
+    for old in target.glob("*.whl"):
+        old.unlink()
     entries = []
     for wheel in wheels:
         data = wheel.read_bytes()
-        (packages / wheel.name).write_bytes(data)
+        (target / wheel.name).write_bytes(data)
         entries.append({"name": wheel.name, "bytes": len(data),
                         "sha256": hashlib.sha256(data).hexdigest()})
     project = target / "simple" / PROJECT
@@ -175,7 +177,7 @@ def feed(dist=None, output=None) -> dict:
         "<!DOCTYPE html>\n<html><head><meta name=\"pypi:repository-version\" content=\"1.0\">"
         "<title>Links for " + PROJECT + "</title></head><body>\n<h1>Links for " + PROJECT +
         "</h1>\n" + "\n".join(
-            '<a href="../../packages/' + entry["name"] + '#sha256=' + entry["sha256"] + '">' +
+            '<a href="../../' + entry["name"] + '#sha256=' + entry["sha256"] + '">' +
             entry["name"] + "</a><br/>" for entry in entries) + "\n</body></html>\n",
         encoding="utf-8")
     (target / "simple" / "index.html").write_text(
@@ -186,7 +188,7 @@ def feed(dist=None, output=None) -> dict:
         "<!DOCTYPE html>\n<html><head><title>tetris-state-vision feed</title></head><body>\n"
         "<p>Install with <code>uv pip install --find-links &lt;this directory&gt; "
         "&quot;" + PROJECT + "[train]&quot;</code>.</p>\n<ul>\n" + "\n".join(
-            '<li><a href="packages/' + entry["name"] + '">' + entry["name"] + "</a> (" +
+            '<li><a href="' + entry["name"] + '">' + entry["name"] + "</a> (" +
             str(entry["bytes"]) + " B, <code>sha256 " + entry["sha256"] + "</code>)</li>"
             for entry in entries) + "\n</ul>\n</body></html>\n", encoding="utf-8")
     document = {"format": "tetris-vision-feed", "tool": PROJECT, "version": version,

@@ -183,11 +183,12 @@ class ReleaseToolTests(unittest.TestCase):
             page_text = page.read_text(encoding="utf-8")
             root = (dist / "feed" / "simple" / "index.html").read_text(encoding="utf-8")
             feed = json.loads((dist / "feed" / "feed.json").read_text(encoding="utf-8"))
-            copied = (dist / "feed" / "packages" / current.name).read_bytes()
+            copied = (dist / "feed" / current.name).read_bytes()
         self.assertEqual([item["name"] for item in document["packages"]],
                          [older.name, current.name])
         self.assertEqual(copied, b"new wheel")
-        self.assertIn(f'#sha256={hashlib.sha256(b"new wheel").hexdigest()}', page_text)
+        self.assertIn(f'../../{current.name}#sha256={hashlib.sha256(b"new wheel").hexdigest()}',
+                      page_text)
         self.assertIn("tetris-state-vision/", root)
         self.assertEqual(feed["format"], "tetris-vision-feed")
         self.assertEqual(feed["version"], version)

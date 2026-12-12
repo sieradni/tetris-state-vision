@@ -66,8 +66,9 @@ bot or store can keep it without importing this package. Its fields are the tabl
 ## 4. Install and update from the local feed
 
 A release reaches a user through a local wheel feed. `scripts/release.py feed` writes
-`dist/feed/` from the wheels in `dist/`: a flat directory of wheels, a PEP 503 `simple/`
-tree, `index.html` and `feed.json` with every digest. It lists every wheel in `dist`, so an
+`dist/feed/` from the wheels in `dist/`: the wheels themselves at the feed root (which is
+what `--find-links` reads), a PEP 503 `simple/` tree that links to them, `index.html` and
+`feed.json` with every digest. It lists every wheel in `dist`, so an
 older version stays available, and it refuses to write a feed without the current version.
 
 Regenerate the feed from a clean checkout (only `uv` and the checkout are needed; `dist/`
