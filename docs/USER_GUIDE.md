@@ -120,6 +120,19 @@ uv pip install --python .venv/Scripts/python.exe --find-links "C:/path/to/feed" 
 - On Linux the Python path is `.venv/bin/python` instead of
   `.venv/Scripts/python.exe`. Those Linux lines were not run for this page.
 
+The feed also carries a PEP 503 index at `simple/`. Use it as an **extra** index, so
+Pillow and PyTorch still come from PyPI:
+
+```bash
+uv pip install --python .venv/Scripts/python.exe --extra-index-url "file:///C:/path/to/feed/simple" "tetris-state-vision[train]"
+```
+
+Write `file:///` and then the full path with forward slashes. Do **not** give the simple
+folder as the only index (`--index-url`). It lists this package alone, so the install
+fails with `No solution found when resolving dependencies` and `pillow was not found in
+the package registry`. I saw that failure on 2026-12-12; the `--extra-index-url` form
+installed `0.5.1` with no warning.
+
 `[train]` installs PyTorch, which `read` needs. The environment took `592` MB on
 disk in the check for this page, and the first download can take several
 minutes. Without `[train]`, the base install still generates, validates,
@@ -316,11 +329,20 @@ A review record names the tool version that wrote it, and an install refuses a
 record written by a different version. Keep the wheel that wrote a stored
 record with the record.
 
-This upgrade path is proven. One clean environment installed `0.5.0`, then
-upgraded to `0.5.1`, and read a board and ran the review console round trip at
-both versions: [feed-install-r1.json](feed-install-r1.json) and
-[feed-upgrade-r1.json](feed-upgrade-r1.json). The steps that cut a release are
-in [RELEASES.md](RELEASES.md) section 5.
+This cycle was re-run on 2026-12-12 in one temporary folder with one new
+environment on Windows:
+
+| step | `version` | `generate` | `read` |
+|---|---|---|---|
+| install `0.5.0` | `0.5.0`, exit `0` | exit `0`, `15` images | exit `0`, document `tool_version 0.5.0`, `needs_review` |
+| `--upgrade` to `0.5.1` | `0.5.1`, exit `0` | exit `0`, `15` images | exit `0`, document `tool_version 0.5.1`, `needs_review` |
+| roll back to `0.5.0` | `0.5.0`, exit `0` | exit `0`, `15` images | exit `0`, document `tool_version 0.5.0`, `needs_review` |
+
+Each `read` wrote `3` rows in `review.unresolved`. The earlier receipted halves
+are [feed-install-r1.json](feed-install-r1.json) and
+[feed-upgrade-r1.json](feed-upgrade-r1.json); [RELEASES.md](RELEASES.md)
+section 8 records this run. The steps that cut a release are in
+[RELEASES.md](RELEASES.md) section 5.
 
 ## 11. Troubleshooting
 
@@ -377,10 +399,16 @@ On Windows, in a new empty folder, with the wheel from `dist/feed`:
 | `read` on a missing path | `input-invalid` | `2` |
 | `read --checkpoint nowhere` | `checkpoint-missing` | `6` |
 | `read` without `--checkpoint` | `usage-invalid` | `9` |
+| `install` with `--extra-index-url` and the `simple/` tree (section 5) | `0.5.1` installed, `version` reported `0.5.1` | `0` |
+| `install` with `--index-url` and the `simple/` tree only | `No solution found ... pillow was not found` | `1` |
+| install `==0.5.0`, then `generate` + `read` (section 10) | version `0.5.0`; document `tool_version 0.5.0`, `needs_review` | `0` |
+| `--upgrade` to `0.5.1`, then `generate` + `read` (section 10) | version `0.5.1`; document `tool_version 0.5.1`, `needs_review` | `0` |
+| roll back to `==0.5.0`, then `generate` + `read` (section 10) | version `0.5.0`; document `tool_version 0.5.0`, `needs_review` | `0` |
 | the Python API block (section 8) | the version object, then `needs_review` | `0` |
 | `sha256sum` on the wheel (section 4) | the digest in section 4 | `0` |
 
 Not run for this page: the Linux lines, macOS, `evaluate`, `--solver-hold`,
-`--threads` other than `1`, the `2.34x` thread comparison, and the upgrade and
-roll-back lines (their proof is the two cited reports). The `Get-FileHash` line
-was not run: the digest was checked with `sha256sum` in Git Bash.
+`--threads` other than `1`, the `2.34x` thread comparison, and the first
+install at `0.5.1` with a round trip (the cycle began at `0.5.0`). The
+`Get-FileHash` line was not run: the digest was checked with `sha256sum` in Git
+Bash.

@@ -87,10 +87,28 @@ uv venv .venv
 uv pip install --python .venv/Scripts/python.exe --find-links "C:/path/to/dist/feed" "tetris-state-vision[train]"
 ```
 
+The feed also carries a PEP 503 `simple/` index. Use it as an **extra** index, so that
+Pillow and PyTorch still resolve from PyPI:
+
+```powershell
+uv pip install --python .venv/Scripts/python.exe --extra-index-url "file:///C:/path/to/dist/feed/simple" "tetris-state-vision[train]"
+```
+
+The `file:///` form needs the full path with forward slashes. Do **not** give the simple
+tree as the only index (`--index-url`): it lists this package alone, so resolution fails
+with `No solution found when resolving dependencies` and `pillow was not found in the
+package registry` (observed 2026-12-12).
+
 Upgrade that same environment to a newer wheel in the same feed:
 
 ```powershell
 uv pip install --upgrade --python .venv/Scripts/python.exe --find-links "C:/path/to/dist/feed" "tetris-state-vision[train]"
+```
+
+Roll back to the previous wheel in the same feed:
+
+```powershell
+uv pip install --python .venv/Scripts/python.exe --find-links "C:/path/to/dist/feed" "tetris-state-vision[train]==0.5.0"
 ```
 
 Then check what is installed:
@@ -102,8 +120,8 @@ Then check what is installed:
 The base wheel reads and validates without `train`; `[train]` adds CPU-only torch and is
 needed by `read`. A caller that needs one exact version appends `==0.5.1` to the package
 name; a rollback installs the older wheel from the same feed the same way. Stored review
-records name the `tool_version` that wrote them and an older install refuses a record
-from a newer one, so keep the wheel that wrote a record with the record.
+records name the `tool_version` that wrote them, and an install refuses a record written
+by a different version, so keep the wheel that wrote a record with the record.
 
 Before believing a copied digest, run `scripts/release.py manifest` against the wheel
 you received and compare `sha256`; the manifest is generated from the bytes, not typed.
@@ -250,6 +268,28 @@ upgrades the same environment to the next wheel with the documented command, and
 reports the new version and the unchanged schema. What it does not establish: any accuracy
 claim, or a public release. The feed is a file path on this machine; a public destination is
 still not chosen, so publishing is the one step that waits for the owner.
+
+### The install, upgrade and roll-back cycle, re-run 2026-12-12
+
+One temporary folder and one new environment, on Windows with Python `3.13.5`, using only
+`dist/feed`. Each version was followed by the same round trip: `generate --count 3 --seed
+20261202 --output runs/<tag>`, then `read
+runs/<tag>/state-20261204-dense-diverse-clean/image.png --checkpoint example --out
+runs/<tag>-read.json`. This is a documentation check, not a receipted evidence run; the
+receipted halves are the two reports above.
+
+| step | command | installed | `version` | round trip |
+|---|---|---|---|---|
+| install the simple index as an extra index | `uv pip install --extra-index-url "file:///<feed>/simple" "tetris-state-vision[train]"` | `0.5.1` | exit `0`, `tool_version 0.5.1` | not run at this step |
+| install the previous wheel | `uv pip install --find-links <feed> "tetris-state-vision[train]==0.5.0"` | `0.5.0` | exit `0`, `tool_version 0.5.0` | `generate` exit `0`, `read` exit `0`, document `tool_version 0.5.0`, `needs_review`, `3` rows |
+| upgrade | `uv pip install --upgrade --find-links <feed> "tetris-state-vision[train]"` | `0.5.1` | exit `0`, `tool_version 0.5.1` | `generate` exit `0`, `read` exit `0`, document `tool_version 0.5.1`, `needs_review`, `3` rows |
+| roll back | `uv pip install --find-links <feed> "tetris-state-vision[train]==0.5.0"` | `0.5.0` | exit `0`, `tool_version 0.5.0` | `generate` exit `0`, `read` exit `0`, document `tool_version 0.5.0`, `needs_review`, `3` rows |
+
+The extra-index install printed no warning. The only failure in the run was the same
+command with `--index-url` instead of `--extra-index-url`: exit `1`, no package installed,
+`No solution found when resolving dependencies` naming `pillow`. The two wheels carry
+`generator_source_sha256` `411926a8...e0c286` (`0.5.0`) and `8903e3bd...164b87` (`0.5.1`),
+and each `generate` printed the digest of the version that ran it.
 
 ## 9. Reproducing this page
 
