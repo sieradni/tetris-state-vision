@@ -1,0 +1,171 @@
+# Releases and updates
+
+Status: **release engineering, 2026-12-12.** This page states what a release is, which
+version means what, how a user updates, and the steps that cut a release. It makes no
+accuracy claim and changes no measurement.
+
+## 1. What a release is
+
+A release is a built wheel plus its sha256. The wheel carries the package, the one
+console script `tetris-vision`, and the synthetic example checkpoint that lets a clean
+install read a board with no external artifact ([READ_TOOL.md](READ_TOOL.md) sections 2
+and 11).
+
+A release is a **review tool**. Every read says `needs_review` or `unsupported`, and no
+document is an accepted state. The project has no validated complete screenshot parser
+and no real-capture claim. A release changes what a user can run and integrate; it does
+not change what the program claims about accuracy.
+
+## 2. The four versions
+
+| identifier | where it is | changes when |
+|---|---|---|
+| `tool_version` | package metadata, `tetris_vision.__version__`, `tetris-vision version` | any release |
+| `api_version` | `tetris_vision.api.version_info()` (`1.0`) | a Python function is removed, renamed or changes meaning |
+| `document_schema` | every document's `schema_version` (`1.4`) | a document field is removed, renamed or changes meaning |
+| `state_schema` | the `state` object's `schema_version` (`1.1`) | a state field is removed, renamed or changes meaning |
+
+Adding a field or a function does not change `api_version` or a schema. Removing or
+renaming one does, and needs a new major version with the changelog entry that states
+it. A consumer that needs to survive an update pins the tool version and checks
+`api_version` and `document_schema` before it reads a document.
+
+`tetris-vision version` prints all four as one JSON object.
+
+## 3. The stable interface
+
+The supported Python surface is `tetris_vision.api`, importable without the optional
+`train` extra:
+
+```python
+from tetris_vision import api
+
+info = api.version_info()
+document = api.read("board.png", checkpoint="example")
+if document["decision"] == "needs_review":
+    worklist = document["review"]["unresolved"]
+```
+
+| function | what it does |
+|---|---|
+| `api.read(image, *, checkpoint, solver_hold, threads)` | one path or PIL image in, one document out |
+| `api.read_many(inputs, ...)` | images or directories in one process, one batch document |
+| `api.load(checkpoint)` | the parser handle, for repeated reads |
+| `api.version_info()` | the four identifiers above |
+| `api.EXIT_CODES` | reason -> process status, the same table the command line uses |
+
+`api.ReadError` carries `reason` and `detail`. A bad request raises it before any
+document exists; use the reason and `api.EXIT_CODES[reason]` exactly as a script would
+use the command line ([READ_TOOL.md](READ_TOOL.md) section 4). No call returns an
+accepted state.
+
+The JSON document is the integration format. It carries no binary payload, so a solver,
+bot or store can keep it without importing this package. Its fields are the table in
+[READ_TOOL.md](READ_TOOL.md) section 6; `review` is the worklist a person writes into.
+
+## 4. Install and update
+
+From a built wheel:
+
+```powershell
+uv venv .venv
+uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.5.0-py3-none-any.whl[train]"
+tetris-vision version
+```
+
+To update, install the higher wheel into the same environment. The base wheel reads and
+validates without `train`; `[train]` adds CPU-only torch and is needed by `read`.
+
+```powershell
+uv pip install --upgrade --python .venv/Scripts/python.exe "dist/tetris_state_vision-<new>-py3-none-any.whl[train]"
+```
+
+Production callers should pin the exact version (`tetris-state-vision==0.5.0`), keep the
+wheel and its digest, and read `api.version_info()` at startup. To roll back, reinstall
+the previous wheel: stored review records name the `tool_version` that wrote them and an
+older install refuses a record from a newer one, so keep the wheel that wrote a record
+with the record.
+
+Before believing a copied digest, run `scripts/release.py manifest` against the wheel
+you received and compare `sha256`; the manifest is generated from the bytes, not typed.
+
+## 5. Cutting a release
+
+Run from a clean tree. [COMPUTE.md](COMPUTE.md) section 4 says which tier each step
+costs; a version bump and a docs edit are local changes, while the artifact proof is an
+evidence run and carries a receipt.
+
+1. **Add the changelog entry** under `## [Unreleased]` in [CHANGELOG.md](../CHANGELOG.md).
+   Say what changed for a user, and say when a version or schema moved.
+2. **Bump** the version in every file that carries it:
+
+   ```powershell
+   .venv/Scripts/python.exe scripts/release.py bump 0.5.0 --date 2026-12-12
+   ```
+
+   It updates `pyproject.toml`, `tetris_vision.__version__`, the README wheel name and
+   version line, the changelog heading and the version-pinned test fixtures. Historical
+   pages keep the version they recorded; it never rewrites evidence.
+3. **Check** that the tree agrees with itself:
+
+   ```powershell
+   .venv/Scripts/python.exe scripts/release.py check
+   ```
+
+   The same check runs in `tests/test_release_contract.py`.
+4. **Run the tests** the change needs ([COMPUTE.md](COMPUTE.md) section 4). A release
+   that moves shared machinery takes the full suite; a docs-only release does not.
+5. **Build the wheel** into a new directory:
+
+   ```powershell
+   uv build --wheel -o dist
+   ```
+
+6. **Prove the artifact** through the bounded launcher, with its ceiling stated in the
+   transcript first, writing a new report and receipt:
+
+   ```powershell
+   .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 2048 --wall-seconds 900 --work-items 60 --threads 1 --receipt runs/artifact-check-r<new>-job.json -- .venv/Scripts/python.exe -X utf8 scripts/verify_artifact.py --report docs/artifact-check-r<new>.json
+   ```
+
+   The report records the wheel name, size and digest, both clean-environment installs,
+   the quickstart, the base install and the missing-data exit.
+7. **Write the manifest** beside the wheel:
+
+   ```powershell
+   .venv/Scripts/python.exe scripts/release.py manifest
+   ```
+
+   `dist/release.json` carries the versions, the artifact names, their byte sizes and
+   their sha256.
+8. **Record and hand over.** Add the wheel name and digest to the release note. Upload,
+   publishing and any public text are outside this repository's commands; where a
+   release goes is not decided here.
+
+## 6. What an update may not do
+
+- It may not change a bar, threshold, gate or frozen scope. Those are research records,
+  not release parameters.
+- It may not drop a document field or a stated reason without a schema change and a
+  changelog entry that names the break.
+- It may not turn an unknown into an empty cell, a hidden cell, a guessed piece or an
+  accepted state.
+- It may not publish a claim. Product claims and public text are reserved decisions
+  ([AGENTS.md](../AGENTS.md)).
+- It may not delete older wheels, reports or receipts. A release is additive history.
+
+## 7. Reproducing this page
+
+The release check, the manifest and the version command are code, not prose:
+
+```powershell
+.venv/Scripts/python.exe scripts/release.py check
+.venv/Scripts/python.exe scripts/release.py manifest
+.venv/Scripts/python.exe -m tetris_vision version
+```
+
+Their contracts are `tests/test_release_contract.py` (versions agree, the API imports
+without torch, the version command matches, the changelog and this page state the
+current identifiers, the release check passes, the manifest hashes what it names) and
+`tests/test_artifact_contract.py` (the wheel is the artifact, the entry point resolves,
+the documented commands parse).

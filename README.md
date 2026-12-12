@@ -53,7 +53,7 @@ Requires Python 3.11+ and uv.
 
 ```powershell
 uv venv .venv
-uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.4.0-py3-none-any.whl[train]"
+uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.5.0-py3-none-any.whl[train]"
 tetris-vision generate --count 3 --seed 20261202 --output runs/install-demo
 tetris-vision read runs/install-demo/state-20261204-dense-diverse-clean/image.png --checkpoint example --out runs/install-read.json
 ```
@@ -86,7 +86,34 @@ and `weights.pt`); this repository's are kept outside the wheel under
 the packaged data is missing, `read --checkpoint example` exits `6` with reason
 `checkpoint-missing` and names the path, so a broken install never looks like an
 empty read. The wheel's metadata version, `tetris_vision.__version__` and the
-document's `tool_version` are the same `0.4.0`.
+document's `tool_version` are the same `0.5.0`.
+
+### Releases and updates
+
+A release is a built wheel plus its sha256, and the wheel is the artifact a user
+installs. The version policy, the stable Python interface and the release steps are in
+[docs/RELEASES.md](docs/RELEASES.md); every change to a user-visible surface is in
+[CHANGELOG.md](CHANGELOG.md). Four identifiers move independently - the package version,
+`api.API_VERSION`, and the document and state schemas - and one command prints all four:
+
+```powershell
+tetris-vision version
+```
+
+The supported Python surface needs no checkout or launcher:
+
+```python
+from tetris_vision import api
+
+document = api.read("board.png", checkpoint="example")
+rows = document["review"]["unresolved"]   # the worklist a person writes into
+```
+
+The `[train]` extra is what `read` needs; the base install still generates, validates and
+evaluates, and it can import `api` and read the versions. Update by installing the next
+wheel into the same environment, and pin the exact version in a production caller.
+Releases are built and proven locally; publishing is a reserved decision
+([AGENTS.md](AGENTS.md)).
 
 To rebuild the artifact, run the instrument through the bounded launcher on a
 clean tree, writing a new directory and a new report:

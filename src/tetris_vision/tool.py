@@ -22,6 +22,7 @@ from PIL import Image, UnidentifiedImageError
 
 from . import __version__
 from .adapter import solver_refusals
+from .contract import DOCUMENT_SCHEMA
 from .reasons import (DecodeError, InputError, READ_REASONS, REASON_DOCUMENTS, REASON_EXITS,
                        ReadError)
 from .state import VisionState, check
@@ -36,7 +37,6 @@ MANIFEST_NAME = "manifest.jsonl"
 EXCLUSION_REASON = "not-a-render"
 INPUT_ORDER = "records are sorted by their resolved input path in POSIX form"
 DECISIONS = frozenset({"needs_review", "unsupported"})
-DOCUMENT_SCHEMA = "1.4"
 SUMMARY_EXITS = tuple(str(code) for code in sorted(set(REASON_EXITS.values())))
 SUMMARY_REASONS = tuple(READ_REASONS)
 # What a caller can do with each unknown. The reader never fills a slot it

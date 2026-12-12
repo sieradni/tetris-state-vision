@@ -1,0 +1,45 @@
+# Changelog
+
+All notable changes to this project are recorded here. Versions follow the policy in
+[docs/RELEASES.md](docs/RELEASES.md): the package version, `api.API_VERSION` and the
+document schemas move independently, and a release is cut only after the wheel is
+built and verified.
+
+Every read is a review request. Nothing in this changelog is an accuracy claim, and a
+release does not promise a complete screenshot parser.
+
+## [Unreleased]
+
+## [0.5.0] - 2026-12-12
+
+### Added
+
+- `tetris_vision.api`: the supported Python surface (`read`, `read_many`, `load`,
+  `version_info`, `EXIT_CODES`, `ReadError`). It imports without the `train` extra,
+  so a base install can check versions before it installs torch. `API_VERSION` is
+  `1.0`.
+- `tetris_vision.contract`: the tool name, `API_VERSION` and `DOCUMENT_SCHEMA` as a
+  torch-free module.
+- `tetris-vision version`: prints the tool, API, document and state versions as one
+  JSON object, for update checks and compatibility pins.
+- `scripts/release.py`: `check` (version, changelog and documentation agreement),
+  `bump` (move the version in every file that carries it) and `manifest` (sha256 and
+  sizes for built artifacts).
+- [docs/RELEASES.md](docs/RELEASES.md): the version policy, the update path and the
+  release steps.
+- `examples/integration/`: one runnable program that reads a board through the public
+  API and shows what a caller may use.
+
+## [0.4.0] - 2026-12-02
+
+### Added
+
+- `tetris-vision read`: one image or a batch, one checkpoint load, one JSON document
+  with `needs_review` or `unsupported`, every refused slot named in `review`, and ten
+  registered outcome reasons with their own exit codes.
+- A packaged synthetic example checkpoint (`--checkpoint example`) so a clean install
+  reads without an external artifact. It is a deterministic fit of the shipped
+  generator, not a capture.
+- Review console (`tools/viewer`) for a person's recorded corrections, and
+  `tetris-vision generate` / `evaluate` / `validate`.
+- Document schema `1.4`, state schema `1.1`.

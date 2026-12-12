@@ -13,6 +13,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from .reasons import (DependencyMissing, InputError, REASON_EXITS, ReadError, reason_table)
 from .state import VisionState, check
 
@@ -34,6 +35,8 @@ def _report(command, reason, detail):
 def build_parser():
     """The one parser: a documented command line and the command line are the same text."""
     parser = _Parser(prog="tetris-vision")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}",
+                        help="print the package version and exit")
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="validate a rich state JSON")
     validate.add_argument("state", type=Path)
@@ -61,6 +64,7 @@ def build_parser():
     score = commands.add_parser("evaluate", help="score predictions against a manifest; missing predictions fail")
     score.add_argument("--manifest", type=Path, required=True)
     score.add_argument("--predictions", type=Path, required=True)
+    commands.add_parser("version", help="print tool, API, document and state versions as JSON")
     return parser
 
 
@@ -106,6 +110,9 @@ def _dispatch(args):
         else:
             write_document(args.out, document)
         return code
+    elif args.command == "version":
+        from .api import version_info
+        print(json.dumps(version_info()))
     elif args.command == "generate":
         from .dataset import generate
         try:
