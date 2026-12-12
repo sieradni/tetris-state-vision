@@ -40,6 +40,6 @@
     "src/tetris_vision/render.py": "83a6030fbf54793d121746240a8b371336f652a851335172c0bef8b940b91983",
     "src/tetris_vision/render_v3.py": "713fe4177c7e0a35b8cbea7b7f98b4f4c667e0fea1a5c009b73cd689bee78d26",
     "src/tetris_vision/shapes.py": "1136fd9970638996680e9815e1b60ceed76e5371583c71802beea0e9f650bbb0",
-    "src/tetris_vision/state.py": "c67513edfa023562fc7b1c77e3ce73ef5ebf49e99465e8f8906ac69811161190"
+    "src/tetris_vision/state.py": "1debb26547baac50807944ff677fa5cbff322fe734905c0a0648e36a5cc285a4"
   }
 }
