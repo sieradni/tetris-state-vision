@@ -100,7 +100,7 @@ Then check what is installed:
 ```
 
 The base wheel reads and validates without `train`; `[train]` adds CPU-only torch and is
-needed by `read`. A caller that needs one exact version appends `==0.5.0` to the package
+needed by `read`. A caller that needs one exact version appends `==0.5.1` to the package
 name; a rollback installs the older wheel from the same feed the same way. Stored review
 records name the `tool_version` that wrote them and an older install refuses a record
 from a newer one, so keep the wheel that wrote a record with the record.
@@ -157,7 +157,18 @@ evidence run and carries a receipt.
 
    `dist/release.json` carries the versions, the artifact names, their byte sizes and
    their sha256.
-8. **Record and hand over.** Add the wheel name and digest to the release note. Upload,
+8. **Serve it from the local feed.** Rebuild `dist/feed` from the wheels in `dist/`, then
+   upgrade one existing environment with the documented command and check the version:
+
+   ```powershell
+   .venv/Scripts/python.exe scripts/release.py feed
+   uv pip install --upgrade --python <env>/Scripts/python.exe --find-links "<feed>" "tetris-state-vision[train]"
+   <env>/Scripts/tetris-vision.exe version
+   ```
+
+   `scripts/verify_feed.py` runs the install and the upgrade against one environment and
+   writes a report for each.
+9. **Record and hand over.** Add the wheel name and digest to the release note. Upload,
    publishing and any public text are outside this repository's commands; where a
    release goes is not decided here.
 
@@ -209,10 +220,36 @@ newer wheel is in the feed.
 
 ```powershell
 .venv/Scripts/python.exe scripts/verify_feed.py --action install --feed dist/feed --venv C:/tmp/feed-env --expect-version 0.5.0 --report docs/feed-install-r1.json
+.venv/Scripts/python.exe scripts/verify_feed.py --action upgrade --feed dist/feed --venv C:/tmp/feed-env --expect-version 0.5.1 --report docs/feed-upgrade-r1.json
 ```
 
-Run it through `scripts/run_bounded.py` with a receipt when it may exceed 30 s. The two
-reports and the measured results are recorded below once the run closes.
+Run each through `scripts/run_bounded.py` with a receipt when it may exceed 30 s. The two
+halves were run that way against one environment at two clean heads:
+
+| step | receipt | head | wall | peak job commit | installed |
+|---|---|---|---|---|---|
+| install | `runs/feed-install-r2-job.json` | `92f9485` | `76.179` s | `553,828,352` B | `0.5.0` |
+| upgrade | `runs/feed-upgrade-r1-job.json` | `013fbf0` | `15.315` s | `553,209,856` B | `0.5.1` |
+
+Both receipts are `passed`, exit `0`, `git_dirty: false`, under the declared `2,048` MiB.
+The reports [feed-install-r1.json](feed-install-r1.json) and
+[feed-upgrade-r1.json](feed-upgrade-r1.json) carry the facts:
+
+| fact | install | upgrade |
+|---|---|---|
+| wheel | `tetris_state_vision-0.5.0-py3-none-any.whl`, `sha256 70b3ac...f0bf3d` | `tetris_state_vision-0.5.1-py3-none-any.whl`, `sha256 aec01f...30e826` |
+| command | `uv pip install --find-links <feed> "tetris-state-vision[train]"` | the same with `--upgrade` |
+| installed | metadata `0.5.0`, code `0.5.0` | metadata `0.5.1`, code `0.5.1` |
+| API and schema | `api 1.0`, document `1.4`, state `1.1` | `api 1.0`, document `1.4`, state `1.1` |
+| import | the install's `site-packages`, not the checkout | the same install, upgraded in place |
+| CLI read | exit `0`, `needs_review`, `required`, 3 rows, 200 settled cells | exit `0`, `needs_review`, `required`, 3 rows, 200 settled cells |
+| console | 3 work rows, one recorded, exported pair `valid`, export equals the stored read | the same on `0.5.1` |
+
+What this establishes: a user with only the feed installs the current wheel, uses it, and
+upgrades the same environment to the next wheel with the documented command, and the tool
+reports the new version and the unchanged schema. What it does not establish: any accuracy
+claim, or a public release. The feed is a file path on this machine; a public destination is
+still not chosen, so publishing is the one step that waits for the owner.
 
 ## 9. Reproducing this page
 

@@ -64,13 +64,6 @@ record is now measured and closed.
 
 ## What the programme is now
 
-**The release surface is versioned and importable (2026-12-12).** `tetris_vision.api` is the supported Python
-interface (`API_VERSION` `1.0`, importable without the `train` extra), `tetris-vision version` prints the tool,
-API and schema versions, and `scripts/release.py` checks, bumps and manifests a release ([RELEASES.md](RELEASES.md),
-[CHANGELOG.md](../CHANGELOG.md)). Version `0.5.0` is built locally and installs clean without a checkout; the artifact proof passed both clean
-environments at `0b2b70b` (`runs/artifact-check-r21-job.json`, `docs/artifact-check-r12.json`), and its wheel
-digest is in `dist/release.json`. No read, gate, bar or claim moved: every document is still a review request.
-
 Two archived verdicts the checkpoint list no longer carries are unchanged: the truth-target refit survives its own bars
 (`0.540030` pooled, EXP-142) and the truth refit banks at the shipped frame while losing the exact frame (EXP-143).
 
