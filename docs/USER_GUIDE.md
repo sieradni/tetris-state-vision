@@ -50,7 +50,11 @@ lists that command's flags.
 
 ## 3. What it cannot do
 
-- It does not read the **queue** or the **hold**. Those stay `unknown`.
+- It does not read the **queue** or the **hold** with the packaged model. The document
+  can carry them, and it marks each slot `observed`, `untyped`, `empty`, `absent`,
+  `cropped` or `unknown`. The packaged model has no queue/hold reader, so you see
+  `unknown` - a refusal, not an empty panel
+  ([QUEUE_HOLD_READ.md](QUEUE_HOLD_READ.md)).
 - It cannot refuse a single board cell. It writes a value for every cell, so a
   wrong cell looks like a read cell.
 - It does not read **real screenshots** from this project. The owner did not
@@ -400,7 +404,9 @@ section 8 records this run. The steps that cut a release are in
   exact boards, per-cell F1 `0.455638`, a piece type named on `40` of `1,004`
   occupied cells, and no queue slot or hold settled
   ([READ_TOOL.md](READ_TOOL.md) section 12).
-- **The queue and hold stay unknown.** A read never guesses them.
+- **The queue and hold stay unknown with the packaged model.** Their slots are in the
+  document with their own states, and the packaged model refuses them. A read never
+  guesses them.
 - **No cell-level refusal.** A cell the read is unsure about is written as a
   value. The refusal worklist covers layers and slots, not single cells.
 - **One host, one model.** The speed figures come from one machine and one

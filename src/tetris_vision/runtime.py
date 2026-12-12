@@ -60,9 +60,79 @@ def cell_read(output, prepared, *, rows=20):
     return {"logits": logits, "visible": visible, "registered": bool(registered)}
 
 
+# The learned queue/hold head's own vocabulary and the bar it must pass to name a
+# piece. A slot below the bar keeps its occupancy and loses only the identity, so a
+# guess can never be read as an observation. The bar is a declared operating point:
+# it is high on purpose, and the read refuses more slots when it is raised.
+COMPONENT_PIECES = tuple("IOTSZJL")
+COMPONENT_QUEUE_STATUSES = ("visible", "absent", "cropped", "unknown")
+COMPONENT_HOLD_STATUSES = ("observed", "empty", "absent", "cropped", "unknown")
+COMPONENT_SLOT_STATUSES = ("observed", "unknown", "cropped")
+COMPONENT_CONFIDENCE = .9
+
+
+def _certainty(logits):
+    probability, identity = logits.softmax(-1).max(-1)
+    return int(identity), float(probability)
+
+
 @torch.no_grad()
-def decode_partial(output, prepared, *, model_id):
-    """Deterministic serialization only; no game-playability repairs or acceptance."""
+def decode_components(components):
+    """The learned queue/hold head as a `Queue` and an `Icon`, refusals included.
+
+    Every slot keeps its own status: `observed` names the piece above
+    `COMPONENT_CONFIDENCE`, `untyped` says a piece is there but was not named,
+    `unknown`/`cropped` say the slot was not resolved, and an absent or unread
+    panel is `absent`/`unknown` with no items. The hold distinguishes `empty`
+    from `absent` and `unknown` the same way. No slot is filled from a guess, and
+    no panel is given a length the image did not show.
+    """
+    tokens = components["queue_tokens"][0]
+    slots = components["queue_slot_status"][0]
+    capacity = int(tokens.shape[0])-1
+    status = COMPONENT_QUEUE_STATUSES[_certainty(components["queue_status"][0])[0]]
+    if status != "visible":
+        return Queue((), status, False, False), _hold_icon(components)
+    items = []
+    ended = False
+    # The head emits one token per slot plus a final end-of-queue token, so the last
+    # position answers "is this the end" and never holds an item.
+    for index in range(capacity+1):
+        identity, probability = _certainty(tokens[index])
+        if identity == len(COMPONENT_PIECES):
+            ended = True
+            break
+        if index == capacity:
+            break
+        slot = COMPONENT_SLOT_STATUSES[_certainty(slots[index])[0]]
+        if slot != "observed":
+            items.append(Icon(slot))
+        elif probability < COMPONENT_CONFIDENCE:
+            items.append(Icon("untyped"))
+        else:
+            items.append(Icon("observed", COMPONENT_PIECES[identity]))
+    start, end = (bool(value) for value in components["queue_anchors"][0] > 0)
+    return Queue(tuple(items), "visible", end and ended, start), _hold_icon(components)
+
+
+def _hold_icon(components) -> Icon:
+    """The hold's own status; its piece only above the same bar, always as `untyped`."""
+    status = COMPONENT_HOLD_STATUSES[_certainty(components["hold_status"][0])[0]]
+    if status != "observed":
+        return Icon(status)
+    identity, probability = _certainty(components["hold_piece"][0])
+    return (Icon("observed", COMPONENT_PIECES[identity]) if probability >= COMPONENT_CONFIDENCE
+            else Icon("untyped"))
+
+
+@torch.no_grad()
+def decode_partial(output, prepared, *, model_id, components_admitted=False):
+    """Deterministic serialization only; no game-playability repairs or acceptance.
+
+    `components_admitted` is the artifact's own declaration that its queue/hold head was
+    measured and may name a slot. Without it the panels stay `unknown`, because a head
+    that was never measured cannot turn a logit into an observation.
+    """
     columns, rows = 10, 20
     geometry, registered, cell_visible = cell_frame(output, prepared)
     factors = torch.tensor([prepared.padded_size[0]/prepared.scale_x, prepared.padded_size[1]/prepared.scale_y])
@@ -109,8 +179,11 @@ def decode_partial(output, prepared, *, model_id):
             return FallingPiece("unknown")
         return FallingPiece("observed", piece, cells)
 
+    queue, hold = (decode_components(output["components"])
+                   if "components" in output and components_admitted
+                   else (Queue((), "unknown", False, False), Icon("unknown")))
     return VisionState(Board(tuple(board_rows), lattice), layer(0), layer(1),
-                       Queue((), "unknown", False, False), Icon("unknown"), "needs_review",
+                       queue, hold, "needs_review",
                        producer="TetrisStateNet-M3-uncalibrated" if "components" in output else "TetrisStateNet-M2-uncalibrated", model_id=model_id)
 
 
@@ -120,6 +193,10 @@ class ImageParser:
         self.model = model.cpu().eval()
         self.record = record
         self.max_side = record.get("metadata", {}).get("arguments", {}).get("max_side", 960)
+        # A head the artifact does not declare as measured may not name a panel slot.
+        # `admitted` is set only with the fit's own measurement behind it, so the default
+        # keeps every existing artifact reporting the panels `unknown`.
+        self.component_read = record.get("metadata", {}).get("component_read", "uncalibrated")
 
     @classmethod
     def from_checkpoint(cls, path: str | Path):
@@ -141,7 +218,8 @@ class ImageParser:
                                producer="TetrisStateNet-M2-uncalibrated", model_id=self.record["weights_sha256"])
         output = run_model(self.model, prepared,
                            None if lattice is None else granted_tensor(lattice, prepared))
-        return decode_partial(output, prepared, model_id=self.record["weights_sha256"])
+        return decode_partial(output, prepared, model_id=self.record["weights_sha256"],
+                              components_admitted=self.component_read == "admitted")
 
 
 @torch.no_grad()
@@ -152,7 +230,8 @@ def read_cells(parser, image, lattice=None):
         return None, None
     output = run_model(parser.model, prepared,
                        None if lattice is None else granted_tensor(lattice, prepared))
-    return (decode_partial(output, prepared, model_id=parser.record["weights_sha256"]),
+    return (decode_partial(output, prepared, model_id=parser.record["weights_sha256"],
+                           components_admitted=getattr(parser, "component_read", "uncalibrated") == "admitted"),
             cell_read(output, prepared))
 
 

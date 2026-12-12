@@ -1,0 +1,495 @@
+{
+  "check": "queue-hold-round-trip",
+  "checkpoint": "example",
+  "seed": 20261202,
+  "count": 3,
+  "generator": {
+    "status": "complete",
+    "groups": 3,
+    "images": 15,
+    "seed": 20261202,
+    "profile": "diverse",
+    "generator_version": "0.5.1",
+    "max_groups": 64,
+    "max_image_pixels": 2359296,
+    "generator_source_sha256": "fe9431785fd93a6cf77fbe247928a73d89933c1f15d74efe694aece90391c39e",
+    "pillow_version": "12.3.0",
+    "note": "Synthetic annotation/label-integrity pilot; no released model or real-image score."
+  },
+  "rows": 15,
+  "queue_slot_exact": "0/15",
+  "hold_slot_exact": "0/15",
+  "status": "failed",
+  "rule": "every visible queue slot and the hold must match the scene's own queue and hold, order and piece identity, with no refusal where a piece is shown",
+  "seconds": 5.365,
+  "details": [
+    {
+      "sample": "state-20261202-empty-diverse-clean",
+      "truth": {
+        "queue": [
+          "Z",
+          "I",
+          "L",
+          "T",
+          "J",
+          "O",
+          "O"
+        ],
+        "hold": "I",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261202-empty-diverse-clean.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261202-empty-diverse-cropped",
+      "truth": {
+        "queue": [
+          "Z",
+          "I",
+          "L",
+          "T",
+          "J",
+          "O",
+          "O"
+        ],
+        "hold": "I",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261202-empty-diverse-cropped.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261202-empty-diverse-independent_previews",
+      "truth": {
+        "queue": [
+          "Z",
+          "I",
+          "L",
+          "T",
+          "J",
+          "O",
+          "O"
+        ],
+        "hold": "I",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261202-empty-diverse-independent_previews.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261202-empty-diverse-no_grid",
+      "truth": {
+        "queue": [
+          "Z",
+          "I",
+          "L",
+          "T",
+          "J",
+          "O",
+          "O"
+        ],
+        "hold": "I",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261202-empty-diverse-no_grid.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261202-empty-diverse-occluded",
+      "truth": {
+        "queue": [
+          "Z",
+          "I",
+          "L",
+          "T",
+          "J",
+          "O",
+          "O"
+        ],
+        "hold": "I",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261202-empty-diverse-occluded.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261203-sparse-diverse-clean",
+      "truth": {
+        "queue": [
+          "J",
+          "J",
+          "J",
+          "O",
+          "J",
+          "S",
+          "T"
+        ],
+        "hold": "O",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261203-sparse-diverse-clean.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261203-sparse-diverse-cropped",
+      "truth": {
+        "queue": [
+          "J",
+          "J",
+          "J",
+          "O",
+          "J",
+          "S",
+          "T"
+        ],
+        "hold": "O",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261203-sparse-diverse-cropped.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261203-sparse-diverse-independent_previews",
+      "truth": {
+        "queue": [
+          "J",
+          "J",
+          "J",
+          "O",
+          "J",
+          "S",
+          "T"
+        ],
+        "hold": "O",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261203-sparse-diverse-independent_previews.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261203-sparse-diverse-no_grid",
+      "truth": {
+        "queue": [
+          "J",
+          "J",
+          "J",
+          "O",
+          "J",
+          "S",
+          "T"
+        ],
+        "hold": "O",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261203-sparse-diverse-no_grid.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261203-sparse-diverse-occluded",
+      "truth": {
+        "queue": [
+          "J",
+          "J",
+          "J",
+          "O",
+          "J",
+          "S",
+          "T"
+        ],
+        "hold": "O",
+        "queue_present": true,
+        "hold_present": true
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261203-sparse-diverse-occluded.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261204-dense-diverse-clean",
+      "truth": {
+        "queue": [
+          "T",
+          "S",
+          "L",
+          "J"
+        ],
+        "hold": null,
+        "queue_present": true,
+        "hold_present": false
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261204-dense-diverse-clean.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261204-dense-diverse-cropped",
+      "truth": {
+        "queue": [
+          "T",
+          "S",
+          "L",
+          "J"
+        ],
+        "hold": null,
+        "queue_present": true,
+        "hold_present": false
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261204-dense-diverse-cropped.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261204-dense-diverse-independent_previews",
+      "truth": {
+        "queue": [
+          "T",
+          "S",
+          "L",
+          "J"
+        ],
+        "hold": null,
+        "queue_present": true,
+        "hold_present": false
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261204-dense-diverse-independent_previews.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261204-dense-diverse-no_grid",
+      "truth": {
+        "queue": [
+          "T",
+          "S",
+          "L",
+          "J"
+        ],
+        "hold": null,
+        "queue_present": true,
+        "hold_present": false
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261204-dense-diverse-no_grid.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    },
+    {
+      "sample": "state-20261204-dense-diverse-occluded",
+      "truth": {
+        "queue": [
+          "T",
+          "S",
+          "L",
+          "J"
+        ],
+        "hold": null,
+        "queue_present": true,
+        "hold_present": false
+      },
+      "read": {
+        "queue": [],
+        "queue_slots": [],
+        "queue_visibility": "unknown",
+        "queue_end": false,
+        "hold_status": "unknown",
+        "hold": null
+      },
+      "queue_slot_match": false,
+      "hold_slot_match": false,
+      "picture": "state-20261204-dense-diverse-occluded.png",
+      "decision": "needs_review",
+      "queue_abstention": 0,
+      "queue_untyped": 0,
+      "hold_abstention": "unknown"
+    }
+  ],
+  "receipt": "runs/panel-proof-r1-job.json",
+  "git_head": "69cd21d366901804b47fa95fac1ef6fc3aa18260",
+  "note": "the packaged example checkpoint carries no queue/hold head, so the round trip cannot name a slot; this file records that failure rather than a guess"
+}

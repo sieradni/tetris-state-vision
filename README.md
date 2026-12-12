@@ -119,11 +119,14 @@ tetris-vision draw --input runs/install-read.json --out runs/install-board.png
 ```
 
 It is a schematic diagram, not a copy of the source: an unknown cell is drawn as dots
-and a hidden cell with a line, so a refusal never looks like an empty cell
+and a hidden cell with a line, so a refusal never looks like an empty cell; the queue and
+the hold are drawn slot by slot, an unnamed piece as a grey block with `?`
 ([examples/state-draw.png](examples/state-draw.png)). It needs only Pillow, so a base
 install draws. Where the tool is still weak against this use - host platforms, the
 undecoded queue and hold, per-cell confidence - is
-[docs/IMPROVEMENT_ANALYSIS.md](docs/IMPROVEMENT_ANALYSIS.md).
+[docs/IMPROVEMENT_ANALYSIS.md](docs/IMPROVEMENT_ANALYSIS.md). The queue and the hold now have
+their own six slot states in the document; the packaged model still refuses them, and
+[docs/QUEUE_HOLD_READ.md](docs/QUEUE_HOLD_READ.md) states why and what would close it.
 
 The `[train]` extra is what `read` needs; the base install still generates, validates and
 evaluates, and it can import `api` and read the versions. Update by installing the next

@@ -58,6 +58,8 @@ REVIEW_TARGETS = {
                          "rule": "a reviewer records whether the queue is visible or cropped"},
     "queue_unknown_slots": {"write": "queue", "slot": "items[*].status, items[*].piece",
                             "rule": "a reviewer records each refused slot, or that it is empty"},
+    "queue_untyped_slots": {"write": "queue", "slot": "items[*].status, items[*].piece",
+                            "rule": "a reviewer names the piece of a slot whose piece was not read"},
     "hold_status": {"write": "hold", "slot": "status, piece",
                     "rule": "a reviewer records the hold's identity, its emptiness or its absence"},
 }
@@ -68,14 +70,14 @@ def slot_refused(value) -> bool:
     """Whether one abstention says the read refused that slot (a count of nothing is settled).
 
     A counted slot is refused when it is positive, a status the read cannot settle
-    (`unknown`, `cropped`) is refused, and every other value - `0`, `False`,
+    (`unknown`, `cropped`, `untyped`) is refused, and every other value - `0`, `False`,
     `observed`, `empty`, `absent`, `visible` - is a definite read of that slot.
     """
     if type(value) is bool:
         return value
     if type(value) is int:
         return value > 0
-    return value in {"unknown", "cropped"}
+    return value in {"unknown", "cropped", "untyped"}
 
 
 class _ProcessMemoryCounters(ctypes.Structure):
@@ -167,6 +169,7 @@ def abstention_counts(state: VisionState) -> dict:
             "queue_visibility": state.queue.visibility,
             "queue_reported_slots": len(items),
             "queue_unknown_slots": sum(item.status != "observed" for item in items),
+            "queue_untyped_slots": sum(item.status == "untyped" for item in items),
             "hold_status": state.hold.status}
 
 
@@ -186,7 +189,10 @@ def review_contract(document: dict) -> dict:
     unresolved = [{"abstention": name, "value": document["abstentions"][name],
                     "write": spec["write"], "slot": spec["slot"], "rule": spec["rule"]}
                    for name, spec in REVIEW_TARGETS.items()
-                   if slot_refused(document["abstentions"][name])]
+                   # A document written before a target existed carries no key for it;
+                   # reading it must not invent a row, so an absent key is skipped.
+                   if name in document["abstentions"]
+                   and slot_refused(document["abstentions"][name])]
     return {"status": "required", "unresolved": unresolved,
             "rule": "the read is uncalibrated and fills no slot above: a reviewer "
                     "records each one and it is read again"}

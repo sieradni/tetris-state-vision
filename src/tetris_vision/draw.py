@@ -106,6 +106,29 @@ def _dashed(draw, box, color):
         draw.line((x1, y, x1, min(y+4, y1)), fill=color)
 
 
+def _slot(draw, status, piece, x, y):
+    """One panel slot: a named piece, an unnamed piece, an empty slot, or a refusal.
+
+    An `untyped` slot is a grey block with `?`, so a caller can see a piece the read
+    would not name; `unknown` and `cropped` are text, so they cannot be read as a
+    piece; `empty` and `absent` name the panel's own state rather than silence.
+    """
+    if status == "observed":
+        _icon(draw, piece, x, y, ICON, PIECE_COLORS[piece])
+        _text(draw, (x + 5*ICON, y + 4), piece)
+    elif status == "untyped":
+        draw.rectangle((x, y, x + 4*ICON - 1, y + 2*ICON - 1), fill=UNTYPED)
+        _text(draw, (x + 4, y + 3), "?", fill=(24, 29, 42))
+    elif status == "empty":
+        _text(draw, (x, y + 4), "empty", fill=MUTED)
+    elif status == "absent":
+        _text(draw, (x, y + 4), "not present", fill=MUTED)
+    elif status == "cropped":
+        _text(draw, (x, y + 4), "cropped", fill=MUTED)
+    else:
+        _text(draw, (x, y + 4), "unknown", fill=MUTED)
+
+
 def _board(state: VisionState):
     """Rows bottom-first as the state stores them; a boardless state gets an empty 10x20."""
     if state.board is None:
@@ -174,35 +197,31 @@ def render_state(state: VisionState, *, cell: int = CELL) -> Image.Image:
 
     panel_left = left + width*cell + PAD
     _text(draw, (panel_left, top), "HOLD")
-    if state.hold.status == "observed":
-        _icon(draw, state.hold.piece, panel_left, top + 16, ICON, PIECE_COLORS[state.hold.piece])
-        _text(draw, (panel_left + 5*ICON, top + 20), state.hold.piece)
-    else:
-        _text(draw, (panel_left, top + 18), state.hold.status, fill=MUTED)
+    _slot(draw, state.hold.status, state.hold.piece, panel_left, top + 16)
     queue_top = top + 56
     _text(draw, (panel_left, queue_top), "NEXT")
     if state.queue.visibility != "visible":
-        _text(draw, (panel_left, queue_top + 18), state.queue.visibility, fill=MUTED)
+        _slot(draw, state.queue.visibility, None, panel_left, queue_top + 16)
     else:
         items = state.queue.items
         for index, item in enumerate(items[:QUEUE_DRAWN]):
-            y = queue_top + 18 + index*(2*ICON + 4)
-            if item.status == "observed":
-                _icon(draw, item.piece, panel_left, y, ICON, PIECE_COLORS[item.piece])
-                _text(draw, (panel_left + 5*ICON, y + 4), item.piece)
-            else:
-                _text(draw, (panel_left, y + 4), "?", fill=MUTED)
+            _slot(draw, item.status, item.piece, panel_left, queue_top + 16 + index*(2*ICON + 6))
         if len(items) > QUEUE_DRAWN:
-            _text(draw, (panel_left, queue_top + 18 + QUEUE_DRAWN*(2*ICON + 4)),
+            _text(draw, (panel_left, queue_top + 16 + QUEUE_DRAWN*(2*ICON + 6)),
                   f"+{len(items)-QUEUE_DRAWN} more", fill=MUTED)
+        elif state.queue.end_observed:
+            _text(draw, (panel_left, queue_top + 16 + len(items)*(2*ICON + 6)),
+                  "end seen", fill=MUTED)
 
     cells = [] if board is None else [value for row in rows for value in row]
     unknown = sum(value.occupied is None for value in cells)
     untyped = sum(value.occupied is True and value.semantic is None for value in cells)
     footer = top + height*cell + 10
+    slots = state.queue.items
     _text(draw, (PAD, footer), f"board {width}x{height} - {unknown} unknown, {untyped} untyped cells")
     _text(draw, (PAD, footer + 15),
-          "white = falling, dashed = landing, dots = unknown, line = hidden", fill=MUTED)
+          f"queue {len(slots)} shown - {sum(item.status != 'observed' for item in slots)} unnamed "
+          f"- hold {state.hold.status}", fill=MUTED)
     _text(draw, (PAD, footer + 30),
           f"decision {state.decision} - state schema {state.schema_version} - {state.producer}",
           fill=MUTED)

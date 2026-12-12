@@ -12,6 +12,16 @@ release does not promise a complete screenshot parser.
 
 ### Added
 
+- The queue and the hold carry every slot state in the document: `observed`,
+  `untyped` (a piece is there, the read will not name it), `empty`, `absent`, `cropped`
+  and `unknown`. Only `observed` carries a piece, so a guess can never be read as an
+  observation. `abstentions` gains `queue_untyped_slots` and `review` lists it.
+- `tetris_vision.runtime.decode_components`: the model's queue/hold head becomes a `Queue`
+  and an `Icon`, with a declared `0.9` confidence bar below which a slot is `untyped`.
+  An artifact with no head reports the panels `unknown`, never empty
+  ([docs/QUEUE_HOLD_READ.md](docs/QUEUE_HOLD_READ.md)).
+- `scripts/verify_panels.py`: generate, read, compare the queue and hold slot by slot
+  against the scene, and draw the document.
 - `tetris-vision draw` and `api.draw`: a read document, or its `state` block, becomes a
   schematic PNG for a person. Unknown cells are drawn as dots, hidden cells with a line,
   the falling piece with a white outline and the landing position dashed, so a refusal

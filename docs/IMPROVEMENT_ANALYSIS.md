@@ -68,7 +68,7 @@ Ordered by what a caller cannot do today. Each is a real limit, not a bug.
 
 | # | gap | evidence | why it matters |
 |---|---|---|---|
-| 1 | the queue and the hold are never decoded | `runtime.decode_partial` writes `Queue((), "unknown", ...)` and `Icon("unknown")`; the record scores `0` of `480` queue slots and `0` holds settled (`READ_TOOL.md` section 12) | a solver or an LLM needs the next pieces; without them the document cannot plan |
+| 1 | the queue and the hold are carried but not decoded by the packaged model | the document has six slot states and `runtime.decode_components` reads a head when the artifact has one; the packaged artifact has none, and a head fitted on the shipped generator names `0/15` queues and `6/15` holds at `3,000` steps (`QUEUE_HOLD_READ.md`) | a solver or an LLM needs the next pieces; without them the document cannot plan |
 | 2 | no per-cell confidence in the document | `runtime.cell_read` exposes logits for a measurement, but the document has only `abstentions` counts | a caller cannot tell a sure cell from a guess, so it must treat all 200 cells the same |
 | 3 | no cell-level refusal | a visible cell is written `occupied` when its logit passes `0`; only hidden or cropped cells can be `None` | one wrong cell looks exactly like a read cell, and `review` cannot list it |
 | 4 | no JSON Schema for the document | the format is described in prose (`READ_TOOL.md` section 6) and code | an LLM tool definition has to be written by hand, and can drift from the tool |

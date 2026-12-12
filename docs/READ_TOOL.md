@@ -206,7 +206,7 @@ and exited `2` with no traceback, and the batch's own table reads `25` renders a
 | `model_id` | the checkpoint's `weights_sha256`, so a document names its artifact |
 | `decision` | `needs_review` or `unsupported`; never `accepted` |
 | `reason`, `detail` | one identifier from section 4, and its prose detail (null where the cause needs none); `detail` is never parsed |
-| `abstentions` | `board_cells`, `unknown_board_cells`, `hidden_board_cells`, `untyped_occupied_cells`, `active_unknown`, `ghost_unknown`, `queue_visibility`, `queue_reported_slots`, `queue_unknown_slots`, `hold_status` |
+| `abstentions` | `board_cells`, `unknown_board_cells`, `hidden_board_cells`, `untyped_occupied_cells`, `active_unknown`, `ghost_unknown`, `queue_visibility`, `queue_reported_slots`, `queue_unknown_slots`, `queue_untyped_slots`, `hold_status` |
 | `review` | `required` with one `unresolved` row per refused slot (`abstention`, `value`, `write`, `slot`, `rule`), or `unavailable` when no board survived |
 | `solver` | `not_requested`, or `refused` with every reason, or `ready` with `hold_available` |
 | `runtime` | `device`, `threads`, `latency_ms`, `peak_rss_bytes` (null where the platform has no counter), `image_size` |
@@ -214,6 +214,17 @@ and exited `2` with no traceback, and the batch's own table reads `25` renders a
 
 An unknown is never turned into an empty cell, a hidden cell is never filled, and a guessed active piece
 never deletes a locked block.
+
+**The queue and the hold.** Each panel slot is one of six states, and no state can pass for another:
+`observed` names the piece, `untyped` says a piece is there but the read would not name it, `empty` is a
+looked-at empty slot, `absent` is a panel that is not there, `cropped` is a slot cut by the frame, and
+`unknown` is a slot the read could not resolve. Only `observed` carries a piece, so an `untyped` slot
+cannot be read as an empty one and an empty one cannot be read as a piece. The queue keeps its own
+`visibility`, its `start_observed` and `end_observed`, and the order of its items; the hold keeps
+`empty` apart from `absent` and `unknown`. A model that has no queue/hold head reports an empty item
+list with `visibility: unknown` and `hold_status: unknown`, which is a refusal, never an empty panel.
+When an artifact carries the head, a slot is `observed` only above the head's declared confidence bar;
+below it the slot is `untyped` and appears in `review` as `queue_untyped_slots`.
 
 **What a caller can do with the unknowns.** `review` is the field that acts on `abstentions`: every
 count it refuses appears there once with the state field a reviewer writes into, the place inside it and

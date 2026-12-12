@@ -1,0 +1,547 @@
+{
+  "check": "queue-hold-head-probe",
+  "question": "does the committed component head, fitted on the shipped generator, name the queue and the hold of held-out demo scenes?",
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "runs/panels-probe.py",
+    "3000"
+  ],
+  "receipt": "runs/panels-probe-r4-job.json",
+  "receipt_status": "passed",
+  "git_head": "69cd21d366901804b47fa95fac1ef6fc3aa18260",
+  "git_dirty": true,
+  "memory_mib": 4096,
+  "wall_seconds": 1800.0,
+  "threads": 4,
+  "capacity": 12,
+  "steps": 3000,
+  "fit_seconds": 903.2,
+  "corpus": {
+    "seeds": [
+      20261101,
+      20261112
+    ],
+    "densities": [
+      "empty",
+      "sparse",
+      "dense"
+    ],
+    "families": [
+      "clean",
+      "no_grid",
+      "independent_previews"
+    ],
+    "images": 36
+  },
+  "probe": "runs/panels-probe.py",
+  "seeds": [
+    20261202,
+    20261203,
+    20261204
+  ],
+  "queue_slot_exact": "0/15",
+  "hold_slot_exact": "6/15",
+  "training_losses": [
+    {
+      "step": 1,
+      "loss": 14.3304,
+      "components": 5.3701
+    },
+    {
+      "step": 100,
+      "loss": 3.8488,
+      "components": 4.7215
+    },
+    {
+      "step": 200,
+      "loss": 3.7102,
+      "components": 2.7958
+    },
+    {
+      "step": 300,
+      "loss": 4.2847,
+      "components": 2.8348
+    },
+    {
+      "step": 400,
+      "loss": 2.9761,
+      "components": 4.0565
+    },
+    {
+      "step": 500,
+      "loss": 4.5589,
+      "components": 1.4285
+    },
+    {
+      "step": 600,
+      "loss": 4.3437,
+      "components": 3.6903
+    },
+    {
+      "step": 700,
+      "loss": 3.6085,
+      "components": 3.3464
+    },
+    {
+      "step": 800,
+      "loss": 3.8656,
+      "components": 3.7602
+    },
+    {
+      "step": 900,
+      "loss": 8.5683,
+      "components": 4.2543
+    },
+    {
+      "step": 1000,
+      "loss": 5.5183,
+      "components": 5.0329
+    },
+    {
+      "step": 1100,
+      "loss": 5.5698,
+      "components": 3.1572
+    },
+    {
+      "step": 1200,
+      "loss": 2.6301,
+      "components": 3.385
+    },
+    {
+      "step": 1300,
+      "loss": 4.0834,
+      "components": 3.186
+    },
+    {
+      "step": 1400,
+      "loss": 2.5107,
+      "components": 2.4712
+    },
+    {
+      "step": 1500,
+      "loss": 3.7079,
+      "components": 3.1306
+    },
+    {
+      "step": 1600,
+      "loss": 2.0359,
+      "components": 1.2223
+    },
+    {
+      "step": 1700,
+      "loss": 1.4157,
+      "components": 1.8543
+    },
+    {
+      "step": 1800,
+      "loss": 1.7614,
+      "components": 2.3719
+    },
+    {
+      "step": 1900,
+      "loss": 1.5569,
+      "components": 2.5741
+    },
+    {
+      "step": 2000,
+      "loss": 1.2795,
+      "components": 1.92
+    },
+    {
+      "step": 2100,
+      "loss": 1.8131,
+      "components": 1.7508
+    },
+    {
+      "step": 2200,
+      "loss": 1.2863,
+      "components": 1.2675
+    },
+    {
+      "step": 2300,
+      "loss": 2.2194,
+      "components": 1.0108
+    },
+    {
+      "step": 2400,
+      "loss": 5.4222,
+      "components": 0.0655
+    },
+    {
+      "step": 2500,
+      "loss": 18.6725,
+      "components": 14.0568
+    },
+    {
+      "step": 2600,
+      "loss": 10.9958,
+      "components": 9.5154
+    },
+    {
+      "step": 2700,
+      "loss": 6.857,
+      "components": 5.0128
+    },
+    {
+      "step": 2800,
+      "loss": 8.0321,
+      "components": 2.4911
+    },
+    {
+      "step": 2900,
+      "loss": 4.1523,
+      "components": 2.8969
+    },
+    {
+      "step": 3000,
+      "loss": 5.0723,
+      "components": 3.1253
+    }
+  ],
+  "rows": [
+    {
+      "seed": 20261202,
+      "family": "clean",
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "truth_hold": "I",
+      "read_queue": [
+        "L",
+        "L",
+        "L"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": false
+    },
+    {
+      "seed": 20261202,
+      "family": "no_grid",
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "truth_hold": "I",
+      "read_queue": [
+        "S",
+        "S"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "I",
+      "queue_match": false,
+      "hold_match": true
+    },
+    {
+      "seed": 20261202,
+      "family": "independent_previews",
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "truth_hold": "I",
+      "read_queue": [
+        "L",
+        "L",
+        "L"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": false
+    },
+    {
+      "seed": 20261202,
+      "family": "occluded",
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "truth_hold": "I",
+      "read_queue": [
+        "S",
+        "L",
+        "L",
+        "Z",
+        "Z",
+        "S",
+        "S",
+        "S"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": false
+    },
+    {
+      "seed": 20261202,
+      "family": "cropped",
+      "truth_queue": [
+        "Z",
+        "I",
+        "L",
+        "T",
+        "J",
+        "O",
+        "O"
+      ],
+      "truth_hold": "I",
+      "read_queue": [
+        "L",
+        "L",
+        "L"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "I",
+      "queue_match": false,
+      "hold_match": true
+    },
+    {
+      "seed": 20261203,
+      "family": "clean",
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "truth_hold": "O",
+      "read_queue": [
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": true
+    },
+    {
+      "seed": 20261203,
+      "family": "no_grid",
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "truth_hold": "O",
+      "read_queue": [
+        "L",
+        "L",
+        "L"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": true
+    },
+    {
+      "seed": 20261203,
+      "family": "independent_previews",
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "truth_hold": "O",
+      "read_queue": [
+        "L",
+        "L",
+        "L",
+        "L"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": true
+    },
+    {
+      "seed": 20261203,
+      "family": "occluded",
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "truth_hold": "O",
+      "read_queue": [
+        "L",
+        "L",
+        "L"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": true
+    },
+    {
+      "seed": 20261203,
+      "family": "cropped",
+      "truth_queue": [
+        "J",
+        "J",
+        "J",
+        "O",
+        "J",
+        "S",
+        "T"
+      ],
+      "truth_hold": "O",
+      "read_queue": [
+        "S",
+        "S",
+        "Z",
+        "Z",
+        "Z",
+        "Z",
+        "S",
+        "S"
+      ],
+      "read_hold_status": "absent",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": false
+    },
+    {
+      "seed": 20261204,
+      "family": "clean",
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "truth_hold": "absent",
+      "read_queue": [
+        "S",
+        "S",
+        "S"
+      ],
+      "read_hold_status": "unknown",
+      "read_hold": "J",
+      "queue_match": false,
+      "hold_match": false
+    },
+    {
+      "seed": 20261204,
+      "family": "no_grid",
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "truth_hold": "absent",
+      "read_queue": [
+        "S",
+        "S",
+        "Z"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": false
+    },
+    {
+      "seed": 20261204,
+      "family": "independent_previews",
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "truth_hold": "absent",
+      "read_queue": [
+        "S",
+        "S",
+        "S"
+      ],
+      "read_hold_status": "unknown",
+      "read_hold": "J",
+      "queue_match": false,
+      "hold_match": false
+    },
+    {
+      "seed": 20261204,
+      "family": "occluded",
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "truth_hold": "absent",
+      "read_queue": [
+        "L",
+        "L",
+        "L"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": false
+    },
+    {
+      "seed": 20261204,
+      "family": "cropped",
+      "truth_queue": [
+        "T",
+        "S",
+        "L",
+        "J"
+      ],
+      "truth_hold": "absent",
+      "read_queue": [
+        "T",
+        "L"
+      ],
+      "read_hold_status": "observed",
+      "read_hold": "O",
+      "queue_match": false,
+      "hold_match": false
+    }
+  ],
+  "note": "a provisional probe on a dirty tree, not a card and not evidence of accuracy: it decides whether the read can grow a queue/hold step at this budget. The head is fitted on the shipped generator only, no capture and no real image.",
+  "status": "failed"
+}

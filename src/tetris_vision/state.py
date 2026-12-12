@@ -96,11 +96,21 @@ class FallingPiece:
 
 @dataclass(frozen=True)
 class Icon:
+    """One panel slot. `untyped` is occupied but its piece was not named.
+
+    The status vocabulary keeps every case a panel can be in apart: `observed`
+    names the piece, `untyped` says a piece is there but the read would not name
+    it, `empty` is a looked-at empty slot, `absent` is a panel that is not there,
+    `cropped` is a slot cut by the frame and `unknown` is a slot the read could
+    not resolve. Only `observed` carries a piece, so no status can pass for
+    another.
+    """
     status: str
     piece: str | None = None
 
     def __post_init__(self):
-        check(self.status in {"observed", "empty", "absent", "unknown", "cropped"}, "invalid icon status")
+        check(self.status in {"observed", "untyped", "empty", "absent", "unknown", "cropped"},
+              "invalid icon status")
         check((self.status == "observed" and self.piece in PIECES) or
               (self.status != "observed" and self.piece is None), "status/identity mismatch")
 
@@ -119,7 +129,7 @@ class Queue:
         check(type(self.end_observed) is bool, "boolean end flag required")
         check(type(self.start_observed) is bool, "boolean start flag required")
         check(len(self.items) <= 64, "queue capacity exceeded (64)")
-        check(all(item.status in {"observed", "unknown", "cropped"} for item in self.items),
+        check(all(item.status in {"observed", "untyped", "unknown", "cropped"} for item in self.items),
               "queue slots cannot be empty/absent; retain an unknown slot")
         check(self.visibility != "absent" or (not self.items and not self.end_observed),
               "absent queue is not known empty")
