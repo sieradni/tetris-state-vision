@@ -8,6 +8,13 @@ It is not a research page and it makes no accuracy claim. The measurements it
 quotes are in [READ_TOOL.md](READ_TOOL.md) section 12 and the release record is
 in [RELEASES.md](RELEASES.md).
 
+**What was checked for this page.** A new empty folder was made on **Windows**,
+a new environment was installed from the feed in section 4 with the `0.5.1`
+wheel, and every command below was run there with Python `3.13.5`. Section 13
+lists the commands and what they printed. The **Linux** paths were not run, and
+**macOS** was not tested; the text says so where it matters. A figure that comes
+from the project's record instead of that run is marked as such.
+
 ## 1. What this is
 
 `tetris-state-vision` is a Python package. It installs one command,
@@ -30,12 +37,15 @@ This is the tool you can try today. It is not a finished screenshot parser.
 
 | command | what it does |
 |---|---|
-| `tetris-vision generate` | writes synthetic board pictures, so you need no screenshot to start |
-| `tetris-vision read` | reads one image, or a folder of images, into one JSON document |
-| `tetris-vision validate` | checks that a state JSON file follows the contract |
-| `tetris-vision evaluate` | scores a file of predictions against a manifest |
-| `tetris-vision version` | prints the four version numbers |
-| `tetris_vision.api` | the stable Python interface for your own program |
+| `tetris-vision generate` | writes synthetic board pictures, so you need no screenshot to start. Flags: `--output`, `--count`, `--seed`, `--profile`. |
+| `tetris-vision read` | reads one image, or a folder of images, into one JSON document (section 6). |
+| `tetris-vision validate` | checks that a state JSON file follows the contract (section 7). |
+| `tetris-vision evaluate` | scores predictions against a manifest. Flags: `--manifest` and `--predictions`, both required. Not run for this page. |
+| `tetris-vision version` | prints the four version numbers (section 5). |
+| `tetris_vision.api` | the stable Python interface for your own program (section 8). |
+
+`tetris-vision --help` lists the commands, and `tetris-vision <command> --help`
+lists that command's flags.
 
 ## 3. What it cannot do
 
@@ -45,19 +55,23 @@ This is the tool you can try today. It is not a finished screenshot parser.
 - It does not read **real screenshots** from this project. The owner did not
   approve that image set. The packaged model is trained on synthetic images
   only.
-- It does not claim accuracy. On the held-out test boards the packaged model
-  gets `0` of `120` boards exactly right, with a per-cell F1 of
-  `0.455638` and `0` of `480` queue slots and `0` holds settled
-  ([READ_TOOL.md](READ_TOOL.md) section 12).
+- It does not claim accuracy. The project's instrument measured the packaged
+  model on `120` held-out synthetic boards: `0` exact boards, a per-cell F1 of
+  `0.455638`, `0` of `480` queue slots and `0` holds settled
+  ([READ_TOOL.md](READ_TOOL.md) section 12). Those are record figures, not
+  re-measured for this page.
 - It is not published. There is no PyPI page and no public download. The wheel
-  is built and proven locally, and the guide tells you how to install it from a
+  is built and proven locally, and this guide tells you how to install it from a
   local folder.
 
 ## 4. What you need
 
-- **Windows or Linux.** Windows is the tested system. Other systems are not
-  tested.
-- **Python 3.11 or newer.**
+- **Windows.** Tested. Every command in this page was run there.
+- **Linux.** The same commands are expected to work. The `.venv/bin/python`
+  lines in this page were **not run for this page**, so treat them as
+  unverified.
+- **macOS.** Not tested. No command in this page was run there.
+- **Python 3.11 or newer.** The check for this page used Python `3.13.5`.
 - **`uv`**, the installer tool: <https://docs.astral.sh/uv/getting-started/installation/>
 - **The release folder.** Ask the project owner for a copy of `dist/feed/`.
   It holds the wheel files, a `simple/` tree and `feed.json`. It is a plain
@@ -73,32 +87,44 @@ The current release is `0.5.1`. Its wheel is:
 | size | `2,637,718` bytes |
 | sha256 | `aec01f7277f9c08988c8605a5f5ca009da17211a876d933dfd12e55b5430e826` |
 
-To compute the digest on Windows:
+To compute the digest on Windows PowerShell:
 
 ```powershell
 Get-FileHash tetris_state_vision-0.5.1-py3-none-any.whl -Algorithm SHA256
+```
+
+In Git Bash or on Linux:
+
+```bash
+sha256sum tetris_state_vision-0.5.1-py3-none-any.whl
 ```
 
 The feed also carries `0.5.0`, so you can go back to it later (section 10).
 
 ## 5. Install
 
-Open a terminal in an empty folder. Keep the `feed` folder inside it, or write
-its full path in the commands below.
+Open a terminal in a new, empty folder. In the commands below, replace
+`C:/path/to/feed` with the full path of the folder that holds the wheel files
+and `feed.json`. Keep the quotes.
 
 ```bash
 uv venv .venv
 uv pip install --python .venv/Scripts/python.exe --find-links "C:/path/to/feed" "tetris-state-vision[train]"
 ```
 
-Use `--find-links` with the folder that holds the `.whl` files. On Linux the
-Python path is `.venv/bin/python` instead of `.venv/Scripts/python.exe`.
+- `uv venv .venv` makes a private Python environment in a folder named `.venv`
+  in your current folder. Use that folder as your working folder for the rest
+  of this page.
+- `--find-links` points at the folder with the `.whl` files, not at the wheel
+  itself.
+- On Linux the Python path is `.venv/bin/python` instead of
+  `.venv/Scripts/python.exe`. Those Linux lines were not run for this page.
 
-`[train]` installs PyTorch, which `read` needs. The environment took `627` MB on
-disk in the clean check for this page, and the first download can take several
-minutes. Without `[train]`, the base install
-still generates, validates, evaluates and reports versions, but `read` exits `8`
-with reason `read-unavailable`.
+`[train]` installs PyTorch, which `read` needs. The environment took `592` MB on
+disk in the check for this page, and the first download can take several
+minutes. Without `[train]`, the base install still generates, validates,
+evaluates and reports versions, but `read` exits `8` with reason
+`read-unavailable`.
 
 To install one exact version, add it to the package name:
 
@@ -134,18 +160,24 @@ them.
 
 - `generate` writes 3 groups of 5 pictures: 15 images in all. Each group is one
   board under 5 appearances. It prints a JSON summary.
+- The folder it makes is named after the seed and the group, which is why the
+  read command names `state-20261204-dense-diverse-clean`. Use `--seed
+  20261202` for the command above to work as written.
 - `read` reads one picture and writes `runs/read.json`.
 - `--checkpoint example` uses the small model the wheel itself carries. You do
   not need a separate model file.
 - `--out` writes the document to a file. Without `--out`, the document goes to
   the terminal.
-- `--threads 4` reads faster. The default of `1` keeps timings comparable with
-  the published figures. On one measured host, 4 threads read the same pictures
-  `2.34x` faster per image ([READ_TOOL.md](READ_TOOL.md) section 7).
-- Most of the time goes to starting Python and loading PyTorch. On the test
-  machine one read in a fresh process reported `9,159.7` ms, and a read of `15`
-  images in one call took `9.8` s in total, of which `3.4` s was reading. Peak
-  memory was about `330` MB. Your machine will differ.
+- `--threads N` declares the CPU thread count, `1` to `32` according to
+  `read --help`, and defaults to `1`. The default keeps
+  timings comparable with the published figures. The project's record measured
+  4 threads as `2.34x` faster per image than 1 ([READ_TOOL.md](READ_TOOL.md)
+  section 7); that comparison was not re-run for this page.
+- Starting Python and loading PyTorch takes most of the time. In the check for
+  this page, the first read took `19.3` s in a fresh process, and the document
+  reported `7.4` s of read time. A batch of `15` images then took `5.7` s in
+  total (`2.7` s of reading). Peak memory was about `330` MB. Your machine will
+  differ.
 
 ### Read a whole folder
 
@@ -158,7 +190,9 @@ Give `read` a folder, or several files:
 One document. One record per image. Records are sorted by path. If the folder
 came from `generate`, it also holds mask pages and a montage; those are listed
 under `inputs.excluded` with a reason and are never opened. On the demo folder
-the document holds `15` records, `summary.excluded` of `61`, and exit `0`.
+the document held `15` records and `summary.excluded` of `61`, and the command
+exited `0`.
+
 The batch document has `records`, `summary`, `inputs` and `runtime` at the top
 level; each record has the same fields as a single-image document.
 
@@ -202,12 +236,14 @@ Expected output:
 {"valid": true, "schema_version": "1.1", "decision": "needs_review"}
 ```
 
-On the demo image the read document holds `schema_version` `1.4`, `state`
-`schema_version` `1.1`, `model_id`
+On the demo image the read document holds `schema_version` `1.4`, the `state`
+block's own `schema_version` `1.1`, `model_id`
 `4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c`, and `3`
 rows in `review.unresolved`.
 
 ## 8. Use it from Python
+
+Replace `board.png` with the path of your own image:
 
 ```python
 from tetris_vision import api
@@ -220,7 +256,7 @@ for row in document["review"]["unresolved"]:
 
 | function | what it does |
 |---|---|
-| `api.read(image, *, checkpoint, solver_hold, threads)` | one path or PIL image in, one document out |
+| `api.read(image, *, checkpoint, solver_hold, threads)` | one path or PIL image in, one document out; `checkpoint` defaults to `"example"` |
 | `api.read_many(inputs, ...)` | images or folders in one process, one batch document |
 | `api.load(checkpoint)` | the parser handle, for repeated reads |
 | `api.version_info()` | the four version numbers |
@@ -243,7 +279,7 @@ document to review". It does not mean "correct".
 |---|---|---|
 | `0` | `needs-review` | a board was read; the document needs review |
 | `1` | `internal-failure` | an unexpected failure inside the command |
-| `2` | `input-invalid` | the request is unusable: missing file, folder where an image belongs, too large |
+| `2` | `input-invalid` | the request is unusable: a missing file, a folder given to the Python API, an image over the size ceiling |
 | `3` | `no-board-pixels` | the image decoded, but no board was found in it |
 | `4` | `solver-refused` | `--solver-hold` was given and the state cannot feed a solver; every reason is listed |
 | `5` | `decode-failed` | the file is not a usable image: damaged, empty or not an image |
@@ -276,8 +312,9 @@ To roll back, install the older wheel from the same feed:
 uv pip install --python .venv/Scripts/python.exe --find-links "C:/path/to/feed" "tetris-state-vision[train]==0.5.0"
 ```
 
-Keep the wheel that wrote a stored review record with the record. An older
-install refuses a record written by a newer one.
+A review record names the tool version that wrote it, and an install refuses a
+record written by a different version. Keep the wheel that wrote a stored
+record with the record.
 
 This upgrade path is proven. One clean environment installed `0.5.0`, then
 upgraded to `0.5.1`, and read a board and ran the review console round trip at
@@ -290,13 +327,13 @@ in [RELEASES.md](RELEASES.md) section 5.
 | what you see | what to do |
 |---|---|
 | `read` exits `8` | install with `[train]`; PyTorch is missing |
-| `read` exits `6` or `7` | the packaged model is missing or damaged; reinstall with `--force-reinstall` |
+| `read` exits `6` or `7` | the packaged model is missing or damaged; install the same wheel again into a new environment (section 5) |
 | `read` exits `2` | give a real image path; a folder is a batch root, and an empty folder has no image |
 | `read` exits `3` | the picture has no board in it; try another image |
 | `read` exits `5` | the file is not a usable image; check that it opens in a viewer |
 | `read` exits `9` | check the flags; `read` needs `--checkpoint` |
 | `validate` exits `2` on a read document | write out the `state` block first; `validate` reads a state (section 7) |
-| `No solution found when resolving dependencies` | the feed path does not hold the `.whl` files; point `--find-links` at the folder with `feed.json` |
+| the install fails to resolve the package | the feed path does not hold the `.whl` files; point `--find-links` at the folder with `feed.json` |
 | `tetris-vision` is not found | use the full path `.venv/Scripts/tetris-vision.exe` |
 | a read is slow | add `--threads 4`, or read a folder in one call instead of one process per image |
 | the review console does not start | it lives in the source repository (`tools/viewer/`), not in the wheel |
@@ -322,3 +359,28 @@ in [RELEASES.md](RELEASES.md) section 5.
 
 If you find a difference between this page and what the tool does, the tool is
 right: report the page.
+
+## 13. How this page was checked
+
+On Windows, in a new empty folder, with the wheel from `dist/feed`:
+
+| step | what it printed | exit |
+|---|---|---|
+| `uv venv .venv` and the `uv pip install` line in section 5 | a `0.5.1` environment, `592` MB, Python `3.13.5` | `0` |
+| `version` (section 5) | the JSON object shown there | `0` |
+| `generate` (section 6) | `3` groups, `15` images, `generator_version` `0.5.1` | `0` |
+| `read` with `--out` (section 6) | no text; `needs_review`, `3` review rows, schema `1.4` | `0` |
+| `read` without `--out` | the document JSON on the terminal | `0` |
+| `read runs/demo` (section 6) | no text; `15` records, `61` excluded | `0` |
+| `validate` on the `state` block (section 7) | `{"valid": true, "schema_version": "1.1", "decision": "needs_review"}` | `0` |
+| `read` on a text file named `.png` | `decode-failed` | `5` |
+| `read` on a missing path | `input-invalid` | `2` |
+| `read --checkpoint nowhere` | `checkpoint-missing` | `6` |
+| `read` without `--checkpoint` | `usage-invalid` | `9` |
+| the Python API block (section 8) | the version object, then `needs_review` | `0` |
+| `sha256sum` on the wheel (section 4) | the digest in section 4 | `0` |
+
+Not run for this page: the Linux lines, macOS, `evaluate`, `--solver-hold`,
+`--threads` other than `1`, the `2.34x` thread comparison, and the upgrade and
+roll-back lines (their proof is the two cited reports). The `Get-FileHash` line
+was not run: the digest was checked with `sha256sum` in Git Bash.
