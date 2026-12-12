@@ -90,6 +90,9 @@ document's `tool_version` are the same `0.5.1`.
 
 ### Releases and updates
 
+New to the tool? Read [docs/USER_GUIDE.md](docs/USER_GUIDE.md): it walks a
+newcomer from the release folder to a read, the output document and an update.
+
 A release is a built wheel plus its sha256, and the wheel is the artifact a user
 installs. The version policy, the stable Python interface and the release steps are in
 [docs/RELEASES.md](docs/RELEASES.md); every change to a user-visible surface is in
