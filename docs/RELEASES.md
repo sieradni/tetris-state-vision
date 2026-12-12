@@ -154,7 +154,32 @@ evidence run and carries a receipt.
   ([AGENTS.md](../AGENTS.md)).
 - It may not delete older wheels, reports or receipts. A release is additive history.
 
-## 7. Reproducing this page
+## 7. The 0.5.0 artifact, proven
+
+Receipt `runs/artifact-check-r21-job.json` (`passed`, exit `0`, `148.707` s, peak job commit
+`582,025,216` B under the declared `2,048` MiB, `git_dirty: false` at `0b2b70b`) and report
+[artifact-check-r12.json](artifact-check-r12.json). The instrument builds the wheel from the
+committed tree, installs it into two clean environments where the checkout is not on the
+import path, and follows the quickstart verbatim with no file supplied from the checkout.
+
+| fact | value |
+|---|---|
+| wheel | `tetris_state_vision-0.5.0-py3-none-any.whl`, `2,637,718` B, `sha256 70b3ac36715e2dc93154efc5ce62edebbf602e18eef2a4e7d6e21970fff0bf3d` |
+| package data | `example-checkpoint/manifest.json` and `weights.pt` - the only non-module files |
+| versions | metadata, code, document and generator all `0.5.0`, under Python `3.14.7` |
+| quickstart `read` | exit `0`, schema `1.4`, `needs_review`, review `required` with 3 rows, `model_id` the packaged digest |
+| console | 3 work rows, one hold recorded, the exported pair validates, `review_status: valid` |
+| library | the same document as the CLI in state, review, abstentions, reason, decision and versions |
+| exits | `2`, `3`, `4`, `5`, `6`, `9`, no traceback |
+| base install | `read` exits `8` `read-unavailable`; `generate` completes |
+| missing package data | `read` exits `6` `checkpoint-missing` |
+
+The digest is the one `dist/release.json` records for the locally built wheel, so the shipped
+digest and the proven artifact name the same bytes. This is one build on one host of the
+synthetic example artifact: it establishes that the release installs and runs, not an
+accuracy claim and not a public release.
+
+## 8. Reproducing this page
 
 The release check, the manifest and the version command are code, not prose:
 
