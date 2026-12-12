@@ -12,6 +12,12 @@ release does not promise a complete screenshot parser.
 
 ### Added
 
+- `tetris_vision.panelread`: a learned, position-free panel read - a dense piece classifier over a
+  dedicated queue/hold crop placed by the read's own board lattice - with its bounded fit
+  (`scripts/fit_panel_reader.py`) and an artifact format beside a checkpoint. `ImageParser` uses it
+  only when that artifact declares `component_read: admitted`. No artifact carries one yet, so every
+  shipped read still reports the queue and the hold `unknown`; the measured read is `3/15` queues and
+  `5/15` holds on held-out synthetic scenes, and no accuracy is claimed.
 - The queue and the hold carry every slot state in the document: `observed`,
   `untyped` (a piece is there, the read will not name it), `empty`, `absent`, `cropped`
   and `unknown`. Only `observed` carries a piece, so a guess can never be read as an

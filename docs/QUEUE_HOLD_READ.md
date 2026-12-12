@@ -94,24 +94,60 @@ localisation `0.983` on one client and `0.000` on the other two
 client and wrong on another, with no way to know which, is exactly what this document's six
 states exist to prevent.
 
-## 5. What would close it
+## 5. The learned panel read, and what it measured
 
-The record's own next lever for the queue is *a positional-query read-out over a dedicated
-queue-strip crop*, and for the hold *a crop-and-classify read*, both followed by a fit
-([FULLPARSE_RESULT.md](FULLPARSE_RESULT.md) section "What would move each component"). As a
-card that needs, before any run: mechanism (crop the panel strip, then read identity at each
-position), information (piece identity and order are in the strip's own pixels), population
-(held-out client split, reported beside the training mix), kill criterion (the card's own
-bar), cost (a bounded CPU fit), and disk (procedural corpus, no rendered cache). It is a
-structural change to the model's input, not a threshold move, and no committed arm has tried
-it.
+The lever this page named is built: `src/tetris_vision/panelread.py` is a dense,
+position-free piece classifier over a dedicated panel crop, with a bounded fit
+(`scripts/fit_panel_reader.py`). Two facts place the crop and neither is a colour rule:
+the read's own predicted board lattice says where the board is, and the generator's
+declared panel convention says the queue sits to the right of the board and the hold to
+its left. The classifier shares one set of weights at every four-pixel token, so a piece
+is named by its own pixels and not by where it sits, and the queue is the detections
+ordered along the strip. `runtime.ImageParser` uses it when a `panel-reader/` artifact
+beside the checkpoint declares `component_read: admitted`, and falls back to the joint
+component head otherwise.
 
-Until that lands, the honest read is the one this page documents: the document carries every
-slot and its state, the draw shows what the document claims, and the packaged model refuses
-the panels instead of guessing them.
+Measured on held-out seeds and the three fully visible appearance families
+(`runs/panel-fit-r11.json`, a dirty-tree decision input and not evidence of quality):
 
-## 6. What is not claimed
+| read | queue slots | holds | note |
+|---|---|---|---|
+| per-slot queries over the whole frame | `0/15` | `0/15` | every slot `unknown` |
+| per-slot queries over a square crop (`r9`) | `0/15` | `0/15` | memorised the fitted layouts |
+| dense classifier over an aspect-true crop (`r11`) | `3/15` | `5/15` | names pieces, misses slots |
 
-No accuracy number for the queue or the hold, on any population. No real-capture claim. The
-probe in section 3 ran on a dirty tree and is a decision input, not evidence of quality. The
-six-state contract and the draw are the part of this page that is verified.
+The dense read does name pieces - `3/15` scenes had every queue slot right and `5/15` had
+the hold right - so the design is the right one. It is not yet a proof: slots are missed,
+several detections are under the `0.9` bar and become `untyped`, and one crop width has to
+serve a vertical and a horizontal strip at once. No artifact carries a panel reader, so
+the shipped read is unchanged: the packaged artifact still reports the queue and the hold
+`unknown`, and `draw` still shows those refusals.
+
+The next object is the same module with a learned panel box instead of a fixed side crop:
+predict the strip's own rectangle and icon pitch, then classify each slot on that
+rectangle. That removes the width compromise and the ordering rule at once. It is a
+card-sized change to this module's input, not a new architecture.
+
+## 6. Why the read does not fall back to a deterministic panel rule
+
+Re-read on 2026-12-12. [DIRECTION.md](DIRECTION.md) line 35 states that "hand-designed
+read-outs and decision rules are teachers and instruments, never the product", and the
+synthetic-corpus rule in `AGENTS.md` allows such a stage to ship only "with a measured
+cross-domain generalization result on the held-out client split that the learned baseline
+does not have". The record already measured that result and it is absent: slot identity
+`1.000`/`0.609`/`0.000` across the three held-out clients
+([exp165-queue-panel.json](exp165-queue-panel.json)), hold identity
+`1.000`/`0.658`/`0.000` ([exp164-panel-icon.json](exp164-panel-icon.json)), and frame-only
+localisation `0.983` on one client and `0.000` on the other two
+([exp166-panel-detection.json](exp166-panel-detection.json),
+[exp167-outline-slots.json](exp167-outline-slots.json)). The constraint is therefore not
+narrower than the page assumed: a deterministic panel reader is refused by the text and by
+its own measurement, and a read that is right on one client and wrong on another with no
+way to know which is what the six states exist to prevent.
+
+## 7. What is not claimed
+
+No accuracy number for the queue or the hold, on any population. No real-capture claim.
+The probes in sections 3 and 5 ran on a dirty tree and are decision inputs, not evidence of
+quality. The six-state contract, the decode, the draw and the panel reader's own contract
+(`tests/test_panel_contract.py`) are the part of this page that is verified.

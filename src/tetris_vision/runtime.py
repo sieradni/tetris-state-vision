@@ -6,6 +6,7 @@ from torch.nn import functional as F
 
 from .checkpoint import load_checkpoint
 from .losses import PIECE_NAMES, TYPE_NAMES
+from .panelread import find_panel_reader
 from .preprocess import prepare_image
 from .shapes import rotated_shape
 from .state import Board, Cell, FallingPiece, Icon, Lattice, Queue, VisionState
@@ -126,12 +127,14 @@ def _hold_icon(components) -> Icon:
 
 
 @torch.no_grad()
-def decode_partial(output, prepared, *, model_id, components_admitted=False):
+def decode_partial(output, prepared, *, model_id, components_admitted=False, panel=None):
     """Deterministic serialization only; no game-playability repairs or acceptance.
 
-    `components_admitted` is the artifact's own declaration that its queue/hold head was
-    measured and may name a slot. Without it the panels stay `unknown`, because a head
-    that was never measured cannot turn a logit into an observation.
+    `components_admitted` is the artifact's own declaration that its panel read was
+    measured and may name a slot. Without it the panels stay `unknown`, because a read
+    that was never measured cannot turn a logit into an observation. `panel` is that
+    read's own output - the learned panel reader's queue and hold, from the image - and
+    it is preferred over the model's optional joint component head when both exist.
     """
     columns, rows = 10, 20
     geometry, registered, cell_visible = cell_frame(output, prepared)
@@ -179,8 +182,9 @@ def decode_partial(output, prepared, *, model_id, components_admitted=False):
             return FallingPiece("unknown")
         return FallingPiece("observed", piece, cells)
 
-    queue, hold = (decode_components(output["components"])
-                   if "components" in output and components_admitted
+    components = panel if (panel is not None and components_admitted) else (
+        output["components"] if "components" in output and components_admitted else None)
+    queue, hold = (decode_components(components) if components is not None
                    else (Queue((), "unknown", False, False), Icon("unknown")))
     return VisionState(Board(tuple(board_rows), lattice), layer(0), layer(1),
                        queue, hold, "needs_review",
@@ -189,18 +193,34 @@ def decode_partial(output, prepared, *, model_id, components_admitted=False):
 
 class ImageParser:
     """One-image API around an owned M2 artifact; never returns accepted."""
-    def __init__(self, model, record):
+    def __init__(self, model, record, path=None):
         self.model = model.cpu().eval()
         self.record = record
         self.max_side = record.get("metadata", {}).get("arguments", {}).get("max_side", 960)
-        # A head the artifact does not declare as measured may not name a panel slot.
+        # A read the artifact does not declare as measured may not name a panel slot.
         # `admitted` is set only with the fit's own measurement behind it, so the default
-        # keeps every existing artifact reporting the panels `unknown`.
-        self.component_read = record.get("metadata", {}).get("component_read", "uncalibrated")
+        # keeps every existing artifact reporting the panels `unknown`. The optional
+        # `panel-reader/` artifact beside the checkpoint is that measured read.
+        self.panel = find_panel_reader(path) if path is not None else None
+        self.component_read = ("admitted" if self.panel is not None and self.panel.admitted
+                               else record.get("metadata", {}).get("component_read", "uncalibrated"))
 
     @classmethod
     def from_checkpoint(cls, path: str | Path):
-        return cls(*load_checkpoint(path))
+        model, record = load_checkpoint(path)
+        return cls(model, record, path)
+
+    @torch.no_grad()
+    def panels(self, output, prepared):
+        """The learned panel read at the frame this pass sampled, or `None`.
+
+        The crop geometry is the read's own predicted lattice, the same frame the board
+        columns are sampled on, so the panels and the board cannot describe two frames.
+        """
+        if self.panel is None:
+            return None
+        geometry = cell_frame(output, prepared)[0]
+        return self.panel.read(prepared, geometry)
 
     @torch.no_grad()
     def parse_image(self, image, lattice=None):
@@ -219,7 +239,8 @@ class ImageParser:
         output = run_model(self.model, prepared,
                            None if lattice is None else granted_tensor(lattice, prepared))
         return decode_partial(output, prepared, model_id=self.record["weights_sha256"],
-                              components_admitted=self.component_read == "admitted")
+                              components_admitted=self.component_read == "admitted",
+                              panel=self.panels(output, prepared))
 
 
 @torch.no_grad()
@@ -230,8 +251,10 @@ def read_cells(parser, image, lattice=None):
         return None, None
     output = run_model(parser.model, prepared,
                        None if lattice is None else granted_tensor(lattice, prepared))
+    panel = parser.panels(output, prepared) if hasattr(parser, "panels") else None
     return (decode_partial(output, prepared, model_id=parser.record["weights_sha256"],
-                           components_admitted=getattr(parser, "component_read", "uncalibrated") == "admitted"),
+                           components_admitted=getattr(parser, "component_read", "uncalibrated") == "admitted",
+                           panel=panel),
             cell_read(output, prepared))
 
 
