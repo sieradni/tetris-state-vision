@@ -55,6 +55,7 @@ SLOT_MARGIN = 2              # the fill's measured inset from its slot, EXP-166'
 WIDTH_SLACK = 4              # every slot of a panel is drawn at one width
 TOP_SLACK = 4                # the hold fill starts at the queue's own top
 GRANTED = "the renderer's own slot rectangles, from the client's declared layout"
+DETECTED_KEYS = ("hold", "queue", "period", "strength")
 CARD = {
     "frame": "the saved frame alone: no client, layout, palette or canvas is granted to the detector",
     "replaces": "EXP-167's outline read (the same population, seeds, bars and gates)",

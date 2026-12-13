@@ -370,6 +370,17 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-13 (n) - panel detection closes as a wall, on three measured causes.** The next object after the
+state terms was panel detection, the step that would make the granted box predicted. Three independent read-outs were
+registered and run against it and all three are refused with every admission gate green. The fill (EXP-166) is `[2, 0,
+3, 0.5]` px inside the slot. The outline (EXP-167) is present and does not close, on a diagnostic that names selection and
+closure. The panel's own periodicity (EXP-168) recovers the granted stride within `1` px on all six clients - measured in
+the pilot, before the card existed - and still recovers `0` of `720` held-out queue slots at IoU `0.90`, because the
+tiling's extent is the frequent colour's connected component, which is the panel and its margins, and the column search
+drops `5`-`37` of `60` boards. The object is a wall: at these renders the granted slot rectangle is not the boundary of
+any single colour region. What would move it is a learned box read or a corpus amendment that declares slot geometry as
+supervision; neither is priced or admitted here (DIRECTION addendum ninety-six, `docs/exp168-period-slots.json`).
+
 **Current step, 2026-12-11 (m) - the queue panel is the last state term, and it closes like the hold.** EXP-165 read
 the granted queue panel with seven admission gates green. `fourtris` reads `1,200` of `1,200` slots (`1.000000`) and
 `240` of `240` boards joint-exact; `blueprint` reads `585` of `960` (`0.609375`) and `17` of `240` joint (`0.070833`);

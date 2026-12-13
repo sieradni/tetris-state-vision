@@ -3656,3 +3656,29 @@ closure, not contrast - a rounded rectangle whose sides carry a third colour doe
 rule. Where a box is found it is often right (best IoU `0.947734`), so the object is not hopeless; the next candidate is
 the panel column's own **periodicity**, read from the frame's row spectrum at the slot stride, not a third colour rule.
 
+
+## Addendum ninety-six - the panel's periodicity carries the stride and not the box, so the object closes (2026-12-13)
+
+EXP-167 named the panel column's own periodicity as the next read. The pilot ran first, before a card existed
+(`docs/exp168-period-pilot.json`, six frames): inside the granted column the granted stride is the strongest
+autocorrelation lag on all six clients (`0.50`-`0.62`), and with the column searched from the frame alone the stride is
+recovered within `1` px on all six. That measurement is why EXP-168 was registered at all.
+
+1. **The block refuses all four claims with all nine gates green.** Queue slots at IoU `0.90`: `0` of `300`, `0` of
+   `180`, `0` of `240` on the three held-out clients; hold slot `0` of `60` each; empty hold `0` of `30` each; content
+   counts `2` of `240`, `23` of `240`, `32` of `300`. Mean IoU `0.286`/`0.187`/`0.349` with a best single slot of
+   `0.498`/`0.445`/`0.477`, so the read is near and never at the tolerance.
+2. **The cause is measured on both sides of the rectangle.** The tiling's extent is the frequent colour's connected
+   component, which is the panel and its margins, not the slot; the fill sits `[2, 0, 3, 0.5]` px *inside* the granted
+   slot (EXP-166's own measurement). Neither bounds the granted rectangle, and the column search drops `5`-`37` of `60`
+   boards because the `3`-to-`6`-slot candidate rejects components that merge across the panel's frame.
+3. **Three independent mechanisms now fail on the same object with three different measured causes:** the fill's inset
+   (EXP-166), closure and selection on a line that is present (EXP-167), and a correct stride with the wrong extent
+   (EXP-168). The object closes as a wall: at these renders the granted slot rectangle is not the boundary of any single
+   colour region, and no read-out that assumes one reaches it.
+4. **What would move it, stated and not admitted:** a learned box read - a regressor on the panel crop - or a corpus
+   amendment that declares slot geometry as supervision. Neither is priced by this pass and neither is admitted here.
+5. **Nothing moves.** `0.540030` stays the banked same-kind refit and `0.455638` the deployed read; no gate, frame,
+   threshold or claim changes; the development and audit splits stay unread and unspent; the `166` captures stay **no**;
+   nothing ships. Report `docs/exp168-period-slots.json`, receipt `runs/exp168-period-slots-r1-job.json`, clean at
+   `5e01b36` as `periodic-fails`.

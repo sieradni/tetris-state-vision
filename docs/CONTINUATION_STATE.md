@@ -146,7 +146,9 @@ against the `0.020` floor with one seed at `-0.005637`, and the console census r
 
 **The wheel ships a read.** `tetris-vision read --checkpoint example` reads the packaged synthetic fit (EXP-128), a
 refused slot is a review request, and the console records corrections beside it; the panels are measured but not
-read by the tool (EXP-164, EXP-165) and the `166` captures stay the owner's **no**.
+read by the tool (EXP-164, EXP-165), the box stays unpredicted after three independent reads - fill (EXP-166), outline
+(EXP-167), periodicity (EXP-168) - all refused with every admission gate green, so the object closes as a wall, and the
+`166` captures stay the owner's **no**.
 
 **The real population is measured, and its frame is repaired (EXP-129, EXP-130, EXP-131B).** The
 owner's amendment makes a board box lattice supervision; `tools/classify/` recorded the group of

@@ -14760,3 +14760,29 @@ block figure.
   `2,000` work items, and the run's receipt carries the measured wall, peak commit and head.
 - **Disk.** Report `docs/exp168-period-slots.json` only: no frame, crop, weight or array is retained (V-391), so the
   retained bytes are the report and the receipt.
+
+### Result (2026-12-13, `runs/exp168-period-slots-r1-job.json`, clean at `5e01b36` as `periodic-fails`)
+
+Receipt `runs/exp168-period-slots-r1-job.json` (`passed`, exit `0`, `462.814` s at a peak of `252,071,936` B inside the
+declared `1,536` MiB and `1,800` s, `git_dirty: false`) and report
+[exp168-period-slots.json](exp168-period-slots.json). All nine admission gates held - the declared block, no rotated
+capture, every granted slot inside its canvas and really drawn, each board's slot count the client's own `queue_count`,
+exactly half of every block empty-hold, the detector given the frame alone, the stride band containing the granted
+stride, and one control rectangle per frame - so every figure is a measurement.
+
+- **Every claim is refused, and the misses are systematic rather than occasional.** Queue slots at IoU `0.90`:
+  `fourtris` `0` of `300`, `fourwide` `0` of `180`, `blueprint` `0` of `240`. Hold slot: `0` of `60` on each. Empty
+  hold: `0` of `30` on each. Content counts agree on `2` of `240`, `23` of `240` and `32` of `300` slots. The control
+  scores `0` everywhere, as it must.
+- **The boxes are near and never at the tolerance.** Mean IoU `0.286`/`0.187`/`0.349` and median `0.394`/`0.174`/`0.360`
+  on the three held-out clients, with a best single slot of `0.498`/`0.445`/`0.477`: the tiling finds the stride
+  (the pilot measured it within `1` px) but its **extent** is the frequent colour's connected component, which is the
+  panel and its margins, not the slot. The read's own measured inset says the same on the other side: the fill sits
+  `[2, 0, 3, 0.5]` px inside the granted slot (EXP-166), so the granted rectangle is bounded by neither the fill nor the
+  component.
+- **The column search is the second binding term.** Boards with no prediction at all: `14` of `60` (`fourtris`), `30`
+  of `60` (`fourwide`), `5` of `60` (`blueprint`), and `37`/`25`/`23` on the training clients, because the
+  `3`-to-`6`-slot candidate rule rejects components whose fill merges across the panel's frame.
+- Determination **`periodic-fails`**. Nothing ships, no document field moves, `0.540030` stays the banked same-kind
+  refit and `0.455638` the deployed read, the development and audit splits stay unread and unspent, the `166` captures
+  stay **no**, and no card is admitted next on this object without a new mechanism.
