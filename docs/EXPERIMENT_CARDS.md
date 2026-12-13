@@ -14786,3 +14786,55 @@ stride, and one control rectangle per frame - so every figure is a measurement.
 - Determination **`periodic-fails`**. Nothing ships, no document field moves, `0.540030` stays the banked same-kind
   refit and `0.455638` the deployed read, the development and audit splits stay unread and unspent, the `166` captures
   stay **no**, and no card is admitted next on this object without a new mechanism.
+
+## EXP-169 - does a queue slot's own silhouette carry its piece where the palette's grey levels do not? (step 0b, the icon read)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp169_silhouette_slots.py`; the read,
+its constants, the block, the claims and the gates live in it and are committed with this card, and the card quotes no
+block figure.
+
+- Question: EXP-165 read the granted queue panel from pooled grey levels: `fourtris` `1.000000`, `blueprint`
+  `0.609375`, `fourwide` `0.000000`. EXP-164 and EXP-136 measured the cause twice - at `fourwide`'s palette the pieces'
+  grey levels sit `0.64` apart - so a descriptor of absolute levels cannot separate them. The record names the object
+  behind that as a silhouette-declared icon truth. Does the icon's **shape** name the piece on the held-out clients
+  where its colour does not?
+- **Granted versus measured, named here.** The crop is the renderer's own queue slot box from `meta["layout"]` and
+  `meta["resample_scale"]`, the box EXP-164 and EXP-165 read, so the frame stays a granted ceiling and panel detection
+  stays closed (EXP-168). The measured object is the piece's identity at that box.
+- **Admission measurement, run before this card existed.** `docs/exp169-shape-pilot.json`: on `3` fresh boards a client
+  at `980000` the declared template read named `72` of `72` slots on all six clients, `fourwide` and `blueprint`
+  included. The pilot is why the card is registered; it is not a result and it quotes no block figure.
+- Admission: the read is a **deterministic instrument, declared here and not on the inference path**. The renderer draws
+  a preview with `_mini_icon`, which takes `rotated_shape(piece, 0)` at rotation `0` and paints one mino per cell inside
+  a `4*icon` by `2*icon` slot crop, so the icon's silhouette is a `4`-by-`2` cell grid with seven declared patterns and
+  **no orientation unknown**. The read removes each crop's own background (median of its border, each pixel's distance
+  from it divided by the crop's own largest distance), samples the grid's `8` cells as means of that map, and scores
+  every piece as the ink its own cells carry minus the ink the other cells of the same grid carry, at the centred
+  offset, searched over a `-12`-to-`+12` px pixel offset in steps of `2` for the renderer's own integer rounding. It fits
+  nothing: the seven templates come from the declared pieces and no slot is used to build them. The incumbent is
+  refitted here on the same boards by EXP-165's own rule, so the comparison is paired.
+- Population: `240` boards per training client at `920000 + client_index*1000 + index` and `240` per held-out client at
+  `930000 + client_index*1000 + index`, `index < 240`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]` and queue length `client.queue_count` - EXP-165's block and seeds,
+  unchanged, so every figure sits beside EXP-165's own and the two reads see the same pixels. `2,880` pooled held-out
+  slots (`1,200` at five, `720` at three, `960` at four) and `2,160` fit slots.
+- **Resolution, stated before the run.** `tools/power_check.py --sd 0.3 --bar 0.020` plans `1,768` cases at `0.8` power,
+  and this block carries `2,880` pooled slots, so the `+0.020` claim floor is above what this population resolves and the
+  smallest resolvable effect is `0.006`.
+- **Claims, fixed here.** (1) `the_silhouette_reads_every_held_out_client` - per-slot identity at least `0.90` on every
+  held-out client. (2) `the_silhouette_is_not_worse_on_any_held_out_client` - the paired per-slot difference against the
+  incumbent is at least `0.0` on every held-out client. (3) `the_silhouette_gain_is_real_on_the_pool` - the pooled paired
+  per-slot difference is at least `+0.020`, this programme's claim floor.
+- Admission gates, all eight required or the run is **void**: the declared block; no client rotates its capture; each
+  board's slot count the client's own `queue_count`; every slot crop inside its saved canvas; both reads given the same
+  crops; the silhouette read given no fitted parameter (its own signature and the seven declared templates); every one
+  of the seven pieces present in every client's block; and the corpus label the declared ink rule.
+- **Artifact determination, required by this card:** `silhouette-reads` (all three claims met), `silhouette-partial`
+  (some met), `silhouette-fails` (none met), `void` (an admission gate failed).
+- Kill: any claim refused on a held-out client refuses that claim; the bars stay at `0.90`, `0.0` and `0.020`, and no
+  constant is re-tuned after the run. A re-issue is a new card naming this one.
+- Cost: the block renders `1,440` frames of the six declared clients and refits one ridge; the declared ceiling is
+  `1,536` MiB, `1,800` s and `2,000` work items, and the receipt carries the measured wall, peak commit and head.
+- Disk: report `docs/exp169-silhouette-slots.json` and the pilot's `docs/exp169-shape-pilot.json` only; no frame, crop,
+  weight or array is retained (V-391).
+- Cheapest instrument: this card is the instrument - the read fits nothing, and its pilot cost seconds.

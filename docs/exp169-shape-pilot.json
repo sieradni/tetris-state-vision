@@ -1,0 +1,64 @@
+{
+ "experiment": "EXP-169-pilot",
+ "seed": 980000,
+ "boards": 3,
+ "grid": [
+  4,
+  2
+ ],
+ "ink_share": 0.35,
+ "clients": {
+  "realmatch_tetrio_singleplayer": {
+   "held_out": false,
+   "queue_count": 5,
+   "slots": 15,
+   "silhouette_accuracy": 1.0,
+   "exact_silhouettes": 1.0,
+   "misses": []
+  },
+  "realmatch_tetrio_tetra_league": {
+   "held_out": false,
+   "queue_count": 4,
+   "slots": 12,
+   "silhouette_accuracy": 1.0,
+   "exact_silhouettes": 1.0,
+   "misses": []
+  },
+  "realmatch_tetrio_quickplay": {
+   "held_out": false,
+   "queue_count": 3,
+   "slots": 9,
+   "silhouette_accuracy": 1.0,
+   "exact_silhouettes": 1.0,
+   "misses": []
+  },
+  "realmatch_fourtris": {
+   "held_out": true,
+   "queue_count": 5,
+   "slots": 15,
+   "silhouette_accuracy": 1.0,
+   "exact_silhouettes": 1.0,
+   "misses": []
+  },
+  "realmatch_fourwide": {
+   "held_out": true,
+   "queue_count": 3,
+   "slots": 9,
+   "silhouette_accuracy": 1.0,
+   "exact_silhouettes": 1.0,
+   "misses": []
+  },
+  "realmatch_blueprint": {
+   "held_out": true,
+   "queue_count": 4,
+   "slots": 12,
+   "silhouette_accuracy": 1.0,
+   "exact_silhouettes": 1.0,
+   "misses": []
+  }
+ },
+ "accuracy": 1.0,
+ "held_out_accuracy": 1.0,
+ "weakest_client": "realmatch_tetrio_singleplayer",
+ "seconds": 3.384
+}
