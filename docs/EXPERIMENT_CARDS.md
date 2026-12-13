@@ -14838,3 +14838,30 @@ block figure.
 - Disk: report `docs/exp169-silhouette-slots.json` and the pilot's `docs/exp169-shape-pilot.json` only; no frame, crop,
   weight or array is retained (V-391).
 - Cheapest instrument: this card is the instrument - the read fits nothing, and its pilot cost seconds.
+
+### Result (2026-12-13, `runs/exp169-silhouette-slots-r1-job.json`, clean at `d2b6a09` as `silhouette-reads`)
+
+Receipt `runs/exp169-silhouette-slots-r1-job.json` (`passed`, exit `0`, `267.829` s at a peak of `280,907,776` B inside the
+declared `1,536` MiB and `1,800` s, `git_dirty: false`) and report
+[exp169-silhouette-slots.json](exp169-silhouette-slots.json). All eight admission gates held, so every figure below is a
+measurement on EXP-165's own block and seeds.
+
+- **The silhouette names every held-out slot, and the incumbent is its own gate.** `fourtris` `1,200` of `1,200`,
+  `fourwide` `720` of `720`, `blueprint` `960` of `960` - `2,880` of `2,880` slots at `1.000000` - and `240` of `240`
+  boards joint-exact on each client. The same read on the same boards, refitted here by EXP-165's own rule
+  (penalty `0.1`), reads `1,200` of `1,200`, `0` of `720` and `585` of `960` (`0.609375`, `17` of `240` joint), which is
+  EXP-165's published figure to the last digit.
+- **The three claims are met, and the gain is far above the claim floor.** Paired per-slot difference:
+  `fourtris` `0.000000`, `fourwide` `+1.000000`, `blueprint` `+0.390625`; pooled over the `2,880` held-out slots
+  **`+0.380208`** against the `+0.020` floor, with no client worse and a majority baseline of `0.155833`.
+- **The mechanism is the record's own and it fits nothing.** The renderer draws every preview with `_mini_icon` from
+  `rotated_shape(piece, 0)` at rotation `0`, one mino per cell, inside a `4*icon` by `2*icon` crop, so the icon's
+  silhouette is a `4`-by-`2` occupancy grid with seven declared patterns. Removing each crop's own background and
+  matching those patterns reads the piece on every client, while a descriptor of absolute grey levels cannot separate
+  the pieces on `fourwide`'s `0.64`-level palette. The read has no fitted parameter, no threshold chosen from results and
+  no training slot.
+- **What this changes and what it does not.** The queue term now has a mechanism that reads all three held-out clients at
+  the granted box, which no earlier read of it did (EXP-165 `queue-fails`, EXP-164's hold read `icon-fails` on the same
+  palette). It does not ship: the frame is still the granted box, panel detection stays closed (EXP-168), and
+  `0.540030` stays the banked same-kind refit, `0.455638` the deployed read. The development and audit splits stay
+  unread and unspent and the `166` captures stay **no**.

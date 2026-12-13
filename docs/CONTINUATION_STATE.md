@@ -47,9 +47,9 @@ of `240` with structureless confusions (EXP-136's limit again), and the ink rule
 boards per client `fourtris` reads `1,200` of `1,200` slots and `240` of `240` boards joint-exact, `blueprint`
 `585` of `960` (`0.609375`, `17` of `240` joint), `fourwide` `0` of `720`, so both claims are refused
 (`queue-fails`); the ink rule calls every `blueprint` slot `unknown`, and every figure above is covered at the final
-head by the suite receipt below. EXP-166 recovered `blueprint`'s fill boxes (`0.983333` queue) and was short or blind
-on `fourwide` and `fourtris`; EXP-167's outline line-pair read is worse (`0.108333`/`0.0`/`0.0` queue, all four claims
-refused, `outline-fails`). Next: the panel column's own **periodicity** at the slot stride.
+head by the suite receipt below. EXP-166 got `blueprint`'s fill boxes (`0.983333` queue), EXP-167's outline read
+`0.108333`/`0.0`/`0.0` and EXP-168's periodicity closed the box object (`periodic-fails`); EXP-169 then read the slot icon
+by its **silhouette**: `2,880` of `2,880` held-out slots, `+0.380208` pooled (`silhouette-reads`). Next: the hold slot.
 **The two label-free terms carry the same information, so the labels-free line closes (EXP-153).** EXP-138's
 contiguous-column constraint applied to EXP-147's selector map - the label-free arm EXP-149 adopted - reads
 `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame on the same `120` held-out boards, `+0.018586`/

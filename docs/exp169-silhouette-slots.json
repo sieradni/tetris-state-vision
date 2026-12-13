@@ -1,0 +1,434 @@
+{
+ "experiment": "EXP-169",
+ "git": {
+  "head": "d2b6a09cc3bbd56e8564762b2ed0d7672ab3e3eb",
+  "dirty": true
+ },
+ "question": "does a queue slot's own silhouette name its piece on the held-out clients where the palette's grey levels do not separate the pieces?",
+ "bar": {
+  "frame": "granted queue panel box from the client's declared layout (an information ceiling, EXP-029's standing)",
+  "boards_per_client": 240,
+  "fit_seed": 920000,
+  "decide_seed": 930000,
+  "stride": 1000,
+  "replaces": [],
+  "reads": {
+   "incumbent": "EXP-165's one-vs-all ridge over pooled grey levels, refitted here on the training clients",
+   "silhouette": "the seven declared `4`-by-`2` cell templates matched on each crop's own background-removed occupancy; it fits nothing"
+  },
+  "silhouette": {
+   "grid": [
+    4,
+    2
+   ],
+   "ink_share": 0.35,
+   "offset_grid_px": [
+    -12,
+    12,
+    2
+   ]
+  },
+  "claims": {
+   "the_silhouette_reads_every_held_out_client": {
+    "bar": 0.9,
+    "unit": "per-slot identity, slots of one client pooled"
+   },
+   "the_silhouette_is_not_worse_on_any_held_out_client": {
+    "bar": 0.0,
+    "unit": "paired per-slot difference"
+   },
+   "the_silhouette_gain_is_real_on_the_pool": {
+    "bar": 0.02,
+    "unit": "pooled paired per-slot difference"
+   }
+  },
+  "resolvable": {
+   "unit": "slot",
+   "slots": {
+    "per_client": {
+     "5": 1200,
+     "3": 720,
+     "4": 960
+    },
+    "pooled": 2880
+   },
+   "mde": 0.006,
+   "note": "`tools/power_check.py --sd 0.3 --bar 0.020` plans `1,768` cases at `0.8` power, and this block carries `2,880` pooled slots, so the `0.020` claim floor is above what this population resolves"
+  },
+  "note": "granted box, instrument read, nothing ships; the panel is still not detected (EXP-168 closed that)"
+ },
+ "block": {
+  "fit_seed": 920000,
+  "decide_seed": 930000,
+  "boards_per_client": 240
+ },
+ "incumbent": {
+  "penalty": 0.1,
+  "selection": {
+   "0.001": {
+    "per_client": {
+     "realmatch_tetrio_singleplayer": 0.20166666666666666,
+     "realmatch_tetrio_tetra_league": 0.2864583333333333,
+     "realmatch_tetrio_quickplay": 0.044444444444444446
+    },
+    "mean": 0.17752314814814815
+   },
+   "0.01": {
+    "per_client": {
+     "realmatch_tetrio_singleplayer": 0.20166666666666666,
+     "realmatch_tetrio_tetra_league": 0.2864583333333333,
+     "realmatch_tetrio_quickplay": 0.044444444444444446
+    },
+    "mean": 0.17752314814814815
+   },
+   "0.1": {
+    "per_client": {
+     "realmatch_tetrio_singleplayer": 0.20166666666666666,
+     "realmatch_tetrio_tetra_league": 0.2864583333333333,
+     "realmatch_tetrio_quickplay": 0.044444444444444446
+    },
+    "mean": 0.17752314814814815
+   }
+  },
+  "clients": {
+   "realmatch_fourtris": {
+    "client": "realmatch_fourtris",
+    "boards": 240,
+    "slots": 5,
+    "slot_accuracy": 1.0,
+    "per_index_accuracy": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "slot_hits": 1200,
+    "slot_total": 1200,
+    "joint_exact_boards": 240,
+    "joint_accuracy": 1.0,
+    "majority_baseline": 0.15583333333333332,
+    "confusion": {
+     "L": {
+      "L": 183
+     },
+     "I": {
+      "I": 187
+     },
+     "J": {
+      "J": 166
+     },
+     "Z": {
+      "Z": 166
+     },
+     "T": {
+      "T": 168
+     },
+     "O": {
+      "O": 165
+     },
+     "S": {
+      "S": 165
+     }
+    }
+   },
+   "realmatch_fourwide": {
+    "client": "realmatch_fourwide",
+    "boards": 240,
+    "slots": 3,
+    "slot_accuracy": 0.0,
+    "per_index_accuracy": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "slot_hits": 0,
+    "slot_total": 720,
+    "joint_exact_boards": 0,
+    "joint_accuracy": 0.0,
+    "majority_baseline": 0.16944444444444445,
+    "confusion": {
+     "T": {
+      "J": 116
+     },
+     "J": {
+      "T": 97
+     },
+     "Z": {
+      "T": 84
+     },
+     "O": {
+      "S": 70,
+      "Z": 28
+     },
+     "S": {
+      "J": 92
+     },
+     "I": {
+      "T": 122
+     },
+     "L": {
+      "J": 74,
+      "Z": 37
+     }
+    }
+   },
+   "realmatch_blueprint": {
+    "client": "realmatch_blueprint",
+    "boards": 240,
+    "slots": 4,
+    "slot_accuracy": 0.609375,
+    "per_index_accuracy": [
+     0.5875,
+     0.5958333333333333,
+     0.6958333333333333,
+     0.5583333333333333
+    ],
+    "slot_hits": 585,
+    "slot_total": 960,
+    "joint_exact_boards": 17,
+    "joint_accuracy": 0.07083333333333333,
+    "majority_baseline": 0.15833333333333333,
+    "confusion": {
+     "O": {
+      "O": 136
+     },
+     "I": {
+      "I": 141
+     },
+     "Z": {
+      "Z": 138
+     },
+     "S": {
+      "J": 98,
+      "S": 40
+     },
+     "T": {
+      "L": 152
+     },
+     "J": {
+      "J": 130
+     },
+     "L": {
+      "J": 125
+     }
+    }
+   }
+  }
+ },
+ "silhouette": {
+  "clients": {
+   "realmatch_fourtris": {
+    "client": "realmatch_fourtris",
+    "boards": 240,
+    "slots": 5,
+    "slot_accuracy": 1.0,
+    "per_index_accuracy": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "slot_hits": 1200,
+    "slot_total": 1200,
+    "joint_exact_boards": 240,
+    "joint_accuracy": 1.0,
+    "majority_baseline": 0.15583333333333332,
+    "confusion": {
+     "L": {
+      "L": 183
+     },
+     "I": {
+      "I": 187
+     },
+     "J": {
+      "J": 166
+     },
+     "Z": {
+      "Z": 166
+     },
+     "T": {
+      "T": 168
+     },
+     "O": {
+      "O": 165
+     },
+     "S": {
+      "S": 165
+     }
+    }
+   },
+   "realmatch_fourwide": {
+    "client": "realmatch_fourwide",
+    "boards": 240,
+    "slots": 3,
+    "slot_accuracy": 1.0,
+    "per_index_accuracy": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "slot_hits": 720,
+    "slot_total": 720,
+    "joint_exact_boards": 240,
+    "joint_accuracy": 1.0,
+    "majority_baseline": 0.16944444444444445,
+    "confusion": {
+     "T": {
+      "T": 116
+     },
+     "J": {
+      "J": 97
+     },
+     "Z": {
+      "Z": 84
+     },
+     "O": {
+      "O": 98
+     },
+     "S": {
+      "S": 92
+     },
+     "I": {
+      "I": 122
+     },
+     "L": {
+      "L": 111
+     }
+    }
+   },
+   "realmatch_blueprint": {
+    "client": "realmatch_blueprint",
+    "boards": 240,
+    "slots": 4,
+    "slot_accuracy": 1.0,
+    "per_index_accuracy": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "slot_hits": 960,
+    "slot_total": 960,
+    "joint_exact_boards": 240,
+    "joint_accuracy": 1.0,
+    "majority_baseline": 0.15833333333333333,
+    "confusion": {
+     "O": {
+      "O": 136
+     },
+     "I": {
+      "I": 141
+     },
+     "Z": {
+      "Z": 138
+     },
+     "S": {
+      "S": 138
+     },
+     "T": {
+      "T": 152
+     },
+     "J": {
+      "J": 130
+     },
+     "L": {
+      "L": 125
+     }
+    }
+   }
+  }
+ },
+ "paired": {
+  "per_client": {
+   "realmatch_fourtris": {
+    "incumbent": 1.0,
+    "silhouette": 1.0,
+    "difference": 0.0,
+    "slots": 1200
+   },
+   "realmatch_fourwide": {
+    "incumbent": 0.0,
+    "silhouette": 1.0,
+    "difference": 1.0,
+    "slots": 720
+   },
+   "realmatch_blueprint": {
+    "incumbent": 0.609375,
+    "silhouette": 1.0,
+    "difference": 0.390625,
+    "slots": 960
+   }
+  },
+  "pooled_difference": 0.3802083333333333
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "the_capture_is_not_rotated": true,
+  "the_slot_count_is_the_panels_own": true,
+  "every_slot_crop_is_inside_the_canvas": true,
+  "both_reads_see_the_same_crops": true,
+  "the_silhouette_fits_nothing": true,
+  "class_coverage_is_the_declared_one": true,
+  "the_corpus_label_is_the_declared_ink_rule": true
+ },
+ "void": false,
+ "deployable": false,
+ "claims": {
+  "the_silhouette_reads_every_held_out_client": {
+   "claim": "every held-out client's per-slot silhouette identity is at least `0.90`",
+   "verdict": "met",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 1.0,
+     "bar": 0.9,
+     "slots": 1200
+    },
+    "realmatch_fourwide": {
+     "value": 1.0,
+     "bar": 0.9,
+     "slots": 720
+    },
+    "realmatch_blueprint": {
+     "value": 1.0,
+     "bar": 0.9,
+     "slots": 960
+    }
+   }
+  },
+  "the_silhouette_is_not_worse_on_any_held_out_client": {
+   "claim": "the paired per-slot difference is at least `0.0` on every held-out client",
+   "verdict": "met",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.0,
+     "bar": 0.0,
+     "slots": 1200
+    },
+    "realmatch_fourwide": {
+     "value": 1.0,
+     "bar": 0.0,
+     "slots": 720
+    },
+    "realmatch_blueprint": {
+     "value": 0.390625,
+     "bar": 0.0,
+     "slots": 960
+    }
+   }
+  },
+  "the_silhouette_gain_is_real_on_the_pool": {
+   "claim": "the pooled paired per-slot difference over the three held-out clients is at least `+0.020`",
+   "verdict": "met",
+   "pooled": 0.3802083333333333,
+   "bar": 0.02,
+   "slots": 2880
+  }
+ },
+ "determination": {
+  "kind": "silhouette-reads",
+  "detail": "the declared cell template names the piece on every held-out client, where the grey-level read is blind on two"
+ },
+ "seconds": 265.626
+}

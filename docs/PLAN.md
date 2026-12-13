@@ -370,6 +370,18 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-13 (o) - the queue term gets a mechanism that reads all three held-out clients.** Panel detection
+closed as a wall, so the granted box stays the frame and the read inside it is the object. EXP-165's grey-level read of
+the queue is blind on `fourwide` (`0.0`, its palette separates pieces by `0.64` levels) and partial on `blueprint`
+(`0.609375`). The record names the icon's silhouette as the object behind it, and the pilot measured it before any card:
+`72` of `72` slots on six clients. EXP-169 then ran the block with all eight gates green - `2,880` of `2,880` held-out
+slots at `1.000000`, `240` of `240` joint boards a client, and the incumbent on the same crops reproducing EXP-165's
+`1,200`/`585`/`0` to the last digit - so the paired gain is `+0.380208` pooled against the `+0.020` floor with no client
+worse (`silhouette-reads`). The read fits nothing: the renderer draws every preview at rotation `0` on a declared
+`4`-by-`2` grid, so the seven templates are the declared pieces. The frame is still granted, so nothing ships and the
+next cheap card is the hold slot under the same declaration (DIRECTION addendum ninety-seven,
+`docs/exp169-silhouette-slots.json`).
+
 **Current step, 2026-12-13 (n) - panel detection closes as a wall, on three measured causes.** The next object after the
 state terms was panel detection, the step that would make the granted box predicted. Three independent read-outs were
 registered and run against it and all three are refused with every admission gate green. The fill (EXP-166) is `[2, 0,

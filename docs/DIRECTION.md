@@ -3682,3 +3682,35 @@ recovered within `1` px on all six. That measurement is why EXP-168 was register
    threshold or claim changes; the development and audit splits stay unread and unspent; the `166` captures stay **no**;
    nothing ships. Report `docs/exp168-period-slots.json`, receipt `runs/exp168-period-slots-r1-job.json`, clean at
    `5e01b36` as `periodic-fails`.
+
+## Addendum ninety-seven - the slot's silhouette reads every held-out client, and the queue gets its first mechanism (2026-12-13)
+
+Addendum ninety-six closed panel detection and named two options behind it. This pass prices them in one paragraph and
+then takes the object the record itself names beside them - the icon read - because it needs no frame and no label.
+
+1. **The pilot ran first and predicted the win.** `docs/exp169-shape-pilot.json`, three fresh boards a client at
+   `980000`: the declared `4`-by-`2` cell template named `72` of `72` slots on all six clients, `fourwide` and
+   `blueprint` included, where the grey-level read is blind on both. A pilot that finds the information is what admits a
+   card; a pilot that does not is a refusal before any receipt exists.
+2. **The block reads every held-out slot, with the incumbent as its own gate.** All eight gates held. The silhouette
+   reads `2,880` of `2,880` slots (`1.000000` on each client) and `240` of `240` boards joint-exact on each; the same
+   read on the same crops, refitted here by EXP-165's own rule, reads `1,200` of `1,200`, `0` of `720` and `585` of `960`
+   - EXP-165's published figure to the last digit. The paired per-slot difference is `0.000000`/`+1.000000`/`+0.390625`
+   and pooled **`+0.380208`** against the `+0.020` floor, with no client worse.
+3. **Why it lands where three box reads did not.** A box read asks for the boundary of a colour region, and EXP-166,
+   EXP-167 and EXP-168 measured that no single region's boundary is the slot. The icon read asks only for the *pattern*
+   of ink inside the granted slot, and the renderer draws that pattern at rotation `0` on a declared `4`-by-`2` grid, so
+   it needs no colour and fits no geometry. The mechanism is the record's, declared, and it fits nothing.
+4. **What this opens, and what stays closed.** The queue term now has a mechanism that holds all three held-out clients
+   at the granted box. The hold term is the same panel and the same icon rule with one slot, so the next cheap card is
+   its read under the same declaration. The frame is still granted, so the deplorable read does not move: `0.455638`
+   stays deployed and `0.540030` stays the banked same-kind refit.
+5. **The two panel-detection options are priced and not admitted.** A learned box read needs a crop corpus with slot
+   boxes for supervision - roughly the `2,304` deciding boxes of the declared six-client block, one fit at the measured
+   `1,024`-step CPU price (`~2,255` s) plus its gates, and it would need the corpus to emit box targets it does not
+   emit today. A corpus amendment that declares slot geometry needs the standing paired-raster instrument, a new corpus
+   revision and its digests re-issued. Neither is worth buying while every card reads at a granted box and the same
+   icon rule closes the state terms; both stay priced and unadmitted.
+6. **Nothing moves.** No gate, frame, threshold or claim changes, the development and audit splits stay unread and
+   unspent, the `166` captures stay **no**, and nothing is pushed or shipped. Report `docs/exp169-silhouette-slots.json`,
+   receipt `runs/exp169-silhouette-slots-r1-job.json`, clean at `d2b6a09` as `silhouette-reads`.

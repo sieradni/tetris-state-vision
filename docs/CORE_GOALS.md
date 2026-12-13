@@ -115,6 +115,16 @@ spent (EXP-145's fit-side restriction, EXP-151's capacity, EXP-146 to EXP-153's 
 saturates at `540` boards of these clients (EXP-140). No read card on either is admitted; the standing deployable
 read stays `0.540030` (DIRECTION addendum eighty).
 
+**2026-12-13 (EXP-169 - the queue term gets a mechanism that reads every held-out client):** the granted queue panel
+now has a read that holds all three held-out clients. The pilot measured it first (`72` of `72` slots on six clients,
+`docs/exp169-shape-pilot.json`), and EXP-169's block then read `2,880` of `2,880` held-out slots at `1.000000` and `240`
+of `240` joint-exact boards a client, with all eight admission gates green. On the same crops EXP-165's grey-level read
+reproduces its published `1,200` of `1,200`, `0` of `720` and `585` of `960` (`0.609375`), so the paired gain is
+`0.000000`/`+1.000000`/`+0.390625` and `+0.380208` pooled against the `+0.020` floor. The mechanism is the icon's own
+silhouette on the renderer's declared `4`-by-`2` grid at rotation `0`; it fits nothing, it is an instrument, and the
+frame stays granted, so nothing ships and `0.455638`/`0.540030` do not move (`silhouette-reads`). Report
+`docs/exp169-silhouette-slots.json`; job `runs/exp169-silhouette-slots-r1-job.json`.
+
 **2026-12-11 (EXP-165 - the queue panel closes like the hold, and the granted box is now the ceiling):** the last
 unread state term was scored against the world's own queue with all seven admission gates green. `fourtris` reads
 `1,200` of `1,200` slots (`1.000000`) and `240` of `240` boards joint-exact against a `0.155833` majority baseline;
