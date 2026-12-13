@@ -14707,3 +14707,56 @@ gates live in it. This card was written while the block ran and quotes no figure
   no measured cost - made `run_bounded.py` refuse the re-issue as `underpriced`; the block was admitted as `r3` through
   the documented `--unpriced` path, with the reason in the receipt.
 
+
+## EXP-168 - does the panel's own periodicity carry the slot boxes the fill and outline reads missed? (step 0b, the third box read)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp168_period_slots.py`; the detector, its
+constants, the bars, the seed block and the gates live in it and are committed with this card, and the card quotes no
+block figure.
+
+- Question: EXP-166 read the slot **fills** and recovered one held-out client; EXP-167 read the slot **outlines** and
+  recovered none, on a diagnostic that says the line is present and the read fails on selection and closure. EXP-167
+  names the next candidate as the panel column's own **periodicity**. Does the frame's periodic line structure inside the
+  panel carry the same granted slot boxes?
+- **Granted versus measured, named here.** The object is the granted slot rectangle - the renderer's own box from
+  `meta["layout"]` and `meta["resample_scale"]`, the box EXP-164, EXP-165, EXP-166 and EXP-167 crop to - and the
+  detector's output is the measurement. The granted box is a ceiling, not a detection, and the read *inside* the box
+  stays EXP-164's and EXP-165's.
+- **Admission measurement, run before this card existed.** `docs/exp168-period-pilot.json` (one frame per client, receipt
+  `runs/exp168-period-pilot-r3-job.json`): inside the *granted* column the granted stride is the strongest
+  autocorrelation lag on all six clients (`0.50`-`0.62`), and with the column searched from the frame alone the stride
+  is recovered within `1` px on all six. The pilot is why this card is registered; it is not a result and it quotes no
+  IoU.
+- Mechanism: none is added to the tool and nothing ships. The detector is a **deterministic read-out, declared here as an
+  instrument and not on the inference path**: inside every frequent quantised colour's connected component it takes the
+  horizontal line profile, the strongest autocorrelation lag in `6`-`90` px at a `3`-to-`6`-slot count, the strongest
+  boundary line as its anchor, a tiling widened by the record's measured fill inset, and the fill of that width at the
+  queue's own top as the hold slot. It is fitted to nothing: every constant is written here and in the instrument.
+- Population: `60` **fresh** boards per training client at `960000 + client_index*1000 + index` and `60` **fresh** boards
+  per held-out client at `970000 + client_index*1000 + index`, `index < 60`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]` and queue length `client.queue_count` - EXP-166's and EXP-167's sampler,
+  unchanged, so every figure sits beside both reads' figures for the same client and the same board. Even indices carry
+  the renderer's **empty hold** (`world.hold = None`, `EMPTY` text in the same fill), odd indices a real hold: the empty
+  case is half of every block by declaration.
+- **Bars, fixed here, the same four EXP-166 fixed.** (1) `the_queue_slots_are_recovered` - every held-out client's queue
+  slots at IoU `0.90` on at least `0.90` of them. (2) `the_hold_slot_is_recovered` - the hold slot at IoU `0.90` on at
+  least `0.90` of boards. (3) `the_empty_hold_is_recovered` - the empty-hold slot at IoU `0.90` on at least `0.90` of
+  them. (4) `the_pieces_are_carried` - the predicted slot carries the same content count (distinct quantised colours at
+  the declared blob size) as the granted slot on at least `0.90` of slots. IoU `0.90` is the tolerance a predicted slot
+  must reach to be the granted one.
+- Admission gates, all eight required or the run is **void**: the declared block (three training clients and three
+  held-out clients); no client rotates its capture; every granted slot inside its saved canvas; each board's slot count
+  the client's own `queue_count`; every granted slot really drawn (its dominant colour at least `0.40` of the box);
+  exactly half of every block empty-hold; the detector given the frame alone (`detect` takes one argument); the stride
+  band `6`-`90` px containing the granted stride; and one control rectangle per frame from the training clients' median
+  position, with no image read.
+- **Artifact determination, required by this card:** `periodic-found` (all four claims met), `periodic-partial` (some
+  met), `periodic-fails` (none met), `void` (an admission gate failed). A refused determination says plainly what was and
+  was not established, what the diagnostic measured, and names the next candidate read truthfully.
+- Control, fixed here: one rectangle per frame at the training clients' median granted position, with no image read.
+- **Kill.** Any claim refused on a held-out client refuses the read for that client; no constant is re-tuned after the
+  run, and a re-issue is a new card naming this one.
+- **Cost.** The block renders `360` frames of the six declared clients; the declared ceiling is `1,536` MiB, `1,800` s and
+  `2,000` work items, and the run's receipt carries the measured wall, peak commit and head.
+- **Disk.** Report `docs/exp168-period-slots.json` only: no frame, crop, weight or array is retained (V-391), so the
+  retained bytes are the report and the receipt.
