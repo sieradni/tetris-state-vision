@@ -15655,3 +15655,68 @@ target split into hold / first queue / later queue instead of "a slot". That is 
 bar was resolvable and the two shares are counts; `fourwide`'s `1` of `20` and the never-fitted layouts' `0` of `24` are
 not near their bars, so the refusal is a statement about the mechanism and not about the population size. Cost was
 `240` boards at `6.24` s a board. No frame, crop, weight or array is retained beyond the temp fit cache.
+
+## EXP-181 - the same slot detector with its target split by role: does the role make it generalize? (a target, not a box)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp181_role_slots.py`, which imports
+EXP-179's `sample_crops`, `candidates`, `jitter`, `suppress`, `board_sample` and populations unchanged.
+
+- Question: EXP-180 measured that the box is no longer the limit - the score reaches the hold on `0.800` of `fourtris`
+  and `0.850` of `blueprint` boards - and that the target is: a crop is positive when it is *any* declared slot, so a hold
+  slot and a queue slot share one label, the score cannot prefer one, and identity falls to a structure rule that needs a
+  clean hold column. Pooled held-out queue recall was `7` of `240` (`0.029`) and the two never-fitted layouts accepted
+  `0` of `24` hold boxes while accepting `0.370` of their slots. Does splitting the target by role - `hold`, `first
+  queue`, `later queue`, `background` - raise queue recall without collapsing hold accuracy, and give the never-fitted
+  layouts a hold box at all?
+- **The pilot, disclosed.** One board of a fitted real-match client, `60` steps: `8` hold, `8` first-queue, `32`
+  later-queue and `300` background crops; loss `0.1867`; the search accepted `4` queue boxes and `0` hold boxes, and the
+  role diagnostic read `background` at the declared hold. It is one board and is not evidence; it shows the pipeline runs
+  and that the hold head is the part that may not separate.
+- **The arm, declared here.** EXP-179's body unchanged (`Conv(16)-pool-Conv(32)-pool-Conv(32)-max-pool`), with a
+  `Linear(32, 4)` head over `background`/`hold`/`first_queue`/`later_queue`, `14,180` parameters. Same `16` by `32` grey
+  crop of the prepared frame, Adam `lr 2e-3`, `weight decay 1e-4`, batch `64`, `30` epochs, `torch.manual_seed(0)`, `4`
+  threads, cross-entropy.
+- **The target, declared here.** EXP-179's candidate domain unchanged. A candidate at IoU `0.5` or more with a declared
+  slot carries **that slot's role** (the hold slot, queue index `0`, or a later queue index); one at `0.2` or less with
+  every declared slot is `background`; the band between is not fitted. `300` background crops a board, sampled with a
+  per-board seed.
+- **The search, declared here.** EXP-179's, one refinement per role: the `8` strongest candidates **for that role**, each
+  refined at `0.10` cells, kept at or above `0.5`, reduced by greedy suppression at IoU `0.30`. The hold box is the
+  strongest accepted `hold` box; the queue boxes are the accepted `first_queue` and `later_queue` boxes. Naming uses
+  EXP-170's declared read unchanged at the hold box.
+- **The diagnostic the verdict is read against.** `role_at_declared_share`: at each board's declared hold slot and its
+  declared first queue slot, the role the score itself prefers. It says whether the crop carries role at all, which is
+  the mechanism this card claims.
+- Population: **identical to EXP-180's compact block**, so every figure is comparable. Fit (`90` boards) - `16` a client
+  on the three real-match training clients, `6` on each of seven admitted layout clients. Evaluation (`150`, all unseen)
+  - `20` a held-out real-match client on EXP-154's block (`700000 + client_index*1000 + index`); `12` each on
+  `minimal_light_v4` and `custom_tile_v4` (`860000 + ...`); `8` fresh boards a fitted client at `810000`/`815000 + ...`.
+- Admission: rendered boards only; the frame and pitch are the shipped read's own prediction; the truth is the
+  renderer's declared layout through EXP-164's hold slot and EXP-165's queue arithmetic; `src/` untouched.
+- **Claims, fixed here, each per layout group** - the seven fitted layouts, `fourtris`, `fourwide`, `minimal_light_v4`
+  and `custom_tile_v4`: (1) `the_hold_head_finds_the_hold` - every group reaches `0.90` of its boards with the hold
+  head's box at IoU `>= 0.5`; (2) `the_queue_head_recovers_the_queue_slots` - every group recovers `0.90` of its declared
+  queue slots at IoU `>= 0.5`; (3) `the_first_queue_slot_is_found` - every group recovers `0.90` of its first queue
+  slots; (4) `the_hold_does_not_regress_on_the_fitted_layouts` - the seven fitted layouts keep at least EXP-180's
+  `0.839` hold box share; (5) `the_hold_is_named` - each held-out real-match client names `0.50` of its boards and the
+  pool names `0.60` (above EXP-180's pooled `0.450`).
+- **Resolution.** The unit is the board; `20` boards a client resolve `0.167` and `12` boards an unseen layout `0.215` at
+  a `0.3` spread (`tools/power_check.py --sd 0.3 --bar 0.200` plans `20` cases), so the `0.90` shares are counts decided
+  by their own arithmetic and claim 5's `0.20`-wide gap is resolvable.
+- Admission gates, all seven required or the run is **void**: the declared block with no repeated seed; `git status`
+  clean under `src/`; the fit disjoint from every evaluation population; the input a function of the prepared pixels
+  alone; the naming read EXP-170's; every scored board has a declared hold slot; and the fit holds every one of the four
+  roles.
+- **Artifact determination:** `role-generalizes` (all five claims), `role-partial` (three or four), `role-fails` (two or
+  fewer), `void` (a gate failed). A `role-generalizes` verdict wires the detector into the state read path in a following
+  card; a refusal records the measured obstacle and names it.
+- Kill: the arm, the four roles, the `0.5`/`0.2` IoU thresholds, the `300` background crops, the search bands, the
+  `0.10` refine, the `0.30` suppression, the `0.90`/`0.839`/`0.50`/`0.60` bars and both populations are fixed before this
+  run; a re-issue is a new card naming this one.
+- Cost: `240` boards at EXP-180's measured `6.24` s a board (~`1,500` s), ceiling **`1,152` MiB** (EXP-180's `1.1%`
+  overrun over `1,024`, V-394), `3,600` s and `400` work items.
+- Disk: the report `docs/exp181-role-slots.json`, the pilot report, and the fit cache
+  `checkpoints/exp181-role-fit.pt` (`~60` KB, in the repository's ignored `checkpoints/` folder, no optimizer state); no
+  frame, crop or array is retained.
+- Cheapest instrument: **the role diagnostic at the declared slots**, which needs no search and no naming - two
+  argmaxes a board.
