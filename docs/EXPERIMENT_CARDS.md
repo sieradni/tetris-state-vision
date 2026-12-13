@@ -14941,3 +14941,44 @@ on EXP-164's block and seeds.
   held-out client: the queue (EXP-169, `+0.380208`) and the hold (this card, `+0.447222`). Nothing ships: the frame is
   still the granted box, panel detection stays closed (EXP-168), `0.455638` stays the deployed read and `0.540030` the
   banked same-kind refit. The development and audit splits stay unread and unspent and the `166` captures stay **no**.
+
+## EXP-171 - does the silhouette hold read survive the box the shipped path actually finds? (step 0b, the shipped frame)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp171_shipped_hold.py`; the read, the
+frame, the block, the claims and the gates live in it and are committed with this card, and the card quotes no block
+figure.
+
+- Question: EXP-170 read the held piece by its silhouette at the **granted** panel box (`240` of `240` a held-out
+  client, `+0.447222` pooled over the grey-level read). The shipped path has no granted box: `ImageParser.panels` calls
+  `panelread.read_panels` at the predicted lattice and `read_panels` finds the hold with `align_hold`, a learned crop
+  search. Does the same declared read name the piece at the box that search returns?
+- **The frame, named here.** Not a granted rectangle: `align_hold`'s own returned box in prepared pixels, with the
+  renderer's declared slot margins removed - its box is the slot plus `4` px a side and `2` px top and bottom, so the
+  read's crop is `(x0+4, y0+2, x1-4, y1-2)` of it, which is the `(x0+6, y0+32, x1-6, y1-6)` slot `_draw_hold` cuts,
+  carried through the shipped path's own preparation.
+- Admission: the read is a **deterministic instrument, declared here and not on the inference path**. It is EXP-169's
+  seven `4`-by-`2` cell templates and EXP-170's declared `0.10` ink floor for the empty slot, applied in `prepared`
+  pixels. It fits nothing, no panel is detected, no model is trained and no label is created. Nothing under `src/`
+  changes; the shipped document's occupancy is scored as a gate so a touch of that path would show.
+- Population: `40` boards per held-out client at `700000 + client_index*1000 + index`, `index < 40`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]` and queue length `client.queue_count` - EXP-154's block, on which the
+  release page's `0.455638` was measured. `120` pooled held-out boards.
+- **Resolution, stated before the run.** `tools/power_check.py --sd 0.3 --bar 0.020` plans `1,768` cases, so `120`
+  boards do not resolve the `0.020` floor and it is not claimed here; `--sd 0.3 --bar 0.200` plans `20`, so the `+0.20`
+  bar is resolvable and `120` boards resolve about `0.077`.
+- **Claims, fixed here.** (1) `the_hold_is_named_at_the_shipped_frame` - eight-class exact accuracy against the world's
+  held piece at least `0.90` on every held-out client. (2) `the_empty_hold_is_named` - recall at least `0.90` a client
+  and `0.95` pooled. (3) `the_read_is_not_worse_than_the_shipped_hold` - the paired per-board difference against the
+  shipped document's own hold term at least `0.0` on every held-out client. (4) `the_read_gain_is_real_on_the_block` -
+  the pooled paired per-board difference at least `+0.20`.
+- Admission gates, all five required or the run is **void**: the declared block; every board parsed; `git status` clean
+  under `src/`; the document reproducing the release page's `0.455638` on these `120` boards within `1e-6`; and the read
+  given no fitted parameter.
+- **Artifact determination, required by this card:** `shipped-frame-reads` (all four claims met),
+  `shipped-frame-partial` (some met), `shipped-frame-fails` (none met), `void` (a gate failed, named in the report).
+- Kill: any claim refused on a held-out client refuses that claim; bars stay at `0.90`, `0.90`/`0.95`, `0.0` and `0.20`,
+  the ink floor stays at `0.10`, and no constant is re-tuned after the run. A re-issue is a new card naming this one.
+- Cost: `120` frames, one `read_image` and one `align_hold` search a board; declared ceiling `1,536` MiB, `1,800` s and
+  `2,000` work items, and the receipt carries the measured wall, peak commit and head.
+- Disk: report `docs/exp171-shipped-hold.json` only; no frame, crop, weight or array is retained (V-391).
+- Cheapest instrument: this card is the instrument - it fits nothing, and it reads the frame the tool actually uses.
