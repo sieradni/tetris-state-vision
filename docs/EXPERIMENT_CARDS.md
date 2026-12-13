@@ -15005,3 +15005,42 @@ is **`0.4556379977009091`**, the release page's `0.455638` to every digit the re
 - **Nothing is wired and nothing moves.** The shipped read is unchanged and its figure is reproduced here rather than
   quoted. `0.540030` stays the banked same-kind refit, `0.455638` the deployed read, no gate, frame, threshold or claim
   changes, the development and audit splits stay unread and unspent, the `166` captures stay **no**.
+
+## EXP-172 - does a no-neighbour guard remove the shipped read's impossible cells, and does it pay? (a board-level validator, no box and no model)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp172_no_neighbour.py`; the rule, the
+block, the claims and the gates live in it and are committed with this card.
+
+- Question: EXP-171 closed the last box-dependent term. This card asks the one question left that needs neither a box nor
+  a model: the shipped read's board carries cells no piece can occupy, and a deterministic rule can reject them. Does
+  rejecting them raise the pooled per-cell F1?
+- **The rule, declared here.** Every cell of every tetromino has at least one face neighbour in the same piece. So an
+  occupied cell whose four face neighbours are all **settled and empty** is impossible, unless the read is blind around
+  it. The guard flips exactly those cells, and keeps three cases: a **refused** (`None`) neighbour is not a gap, a cell
+  on the **floor row** (`row 0`) is kept, and a cell the document names in its **active** piece is kept, because the
+  active piece may hover. Nothing is filled, moved or re-read.
+- Admission: the guard is a **deterministic instrument, declared here and not on the inference path**. It fits nothing,
+  reads no label, trains nothing, and adds no parameter. Nothing under `src/` changes.
+- Population: `40` boards per held-out client at `700000 + client_index*1000 + index`, `index < 40`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]` and queue length `client.queue_count` - EXP-154's block, on which the
+  release page's `0.455638` was measured. `120` pooled held-out boards.
+- **Resolution, stated before the run.** The scored unit is the **cell**: `120` boards of `10` by `20` is `24,000` cells,
+  and `tools/power_check.py --bar 0.020` plans `1,768` cases, so the `+0.020` floor is resolvable on this block.
+- **Pilot, disclosed.** The rule was fixed on `12` boards of the same block (not the first `12` of the run, and not
+  scored as evidence): `23` false and `4` true cells removed, mean per-board F1 `0.3888` to `0.3970`. The pilot set the
+  rule and no other constant; a wider connectivity-fill variant was measured at `-0.0200` on the same `12` boards and is
+  recorded in DIRECTION as a refused rule, not as this card's arm.
+- **Claims, fixed here.** (1) `no_held_out_client_is_worse` - every held-out client's pooled per-cell F1 after the guard
+  is at least its own before. (2) `the_guard_pays_on_the_pool` - the pooled per-cell F1 after the guard is at least
+  `+0.020` over the shipped `0.455638`.
+- Admission gates, all five required or the run is **void**: the declared block; every board parsed; `git status` clean
+  under `src/`; the document reproducing the release page's `0.455638` on these `120` boards within `1e-6`; and every
+  flipped cell having four settled-and-empty neighbours.
+- **Artifact determination:** `guard-pays` (both claims met), `guard-below-floor` (no client worse, gain under `0.020`),
+  `guard-pool-only` (pool gains, a client loses), `guard-hurts`, `void` (a gate failed, named in the report).
+- Kill: a claim refused is refused, the `0.020` floor does not move, and the rule is not re-tuned after the run. A
+  re-issue is a new card naming this one.
+- Cost: `120` frames, one `read_image` a board, one pass over `200` cells; declared ceiling `1,536` MiB, `1,800` s and
+  `2,000` work items, and the receipt carries the measured wall, peak commit and head.
+- Disk: report `docs/exp172-no-neighbour.json` only; no frame, crop, weight or array is retained (V-391).
+- Cheapest instrument: this card's rule - it is a few lines of arithmetic over a document that already exists.
