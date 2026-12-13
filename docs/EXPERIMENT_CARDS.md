@@ -15549,3 +15549,25 @@ five disclosed pilots, the claims and the gates live in it and are committed wit
 - Disk: the report `docs/exp179-slot-detector.json` and its pilot only; no frame, crop, weight or array is retained.
 - Cheapest instrument: **whether the strongest accepted box is a declared slot**, which needs no naming and no identity
   term - one IoU a board.
+
+## EXP-180 - the EXP-179 detector at a population this host can carry (same mechanism, smaller block; it names EXP-179)
+
+Status: **pre-registered before its gated run**, 2026-12-13. This card names **EXP-179** and is the same mechanism, the
+same target, the same search, the same claims and the same bars; only the population is smaller, because EXP-179's run
+was **stopped by host load** before it scored a single board: `32` fit boards took `364.7` s where the pilot measured
+`5.2` s a board, and a second process on the host held the CPU while the declared `480` boards could not fit in the
+declared `3,600` s ceiling. No number from that attempt is used, and the receipt is kept as the record of the stop.
+
+- Question, arm, target, search, identity, naming and gates: **identical to EXP-179**, in
+  `scripts/exp179_slot_detector.py` and unchanged. The run adds `--compact`.
+- Population, declared here: fit (`90` boards) - `16` boards a client on the three real-match training clients and `6`
+  boards on each of the seven admitted layout clients. Evaluation (`150` boards, all unseen) - `20` boards a held-out
+  real-match client on EXP-154's block (`700000 + client_index*1000 + index`); `12` boards each on `minimal_light_v4`
+  and `custom_tile_v4` (`860000 + client_index*1000 + index`); and `8` fresh boards on each of the ten fitted clients
+  (`810000 + client_index*1000 + index`, `815000 + client_index*1000 + index`).
+- **Resolution.** The unit is the board; `20` boards a client resolve `0.167` at a `0.3` spread
+  (`tools/power_check.py --sd 0.3 --bar 0.200` plans `20` cases), so the `+0.20` naming bar is still resolvable on this
+  block and the `0.90` shares are counts decided by their own arithmetic.
+- Claims, bars, kill, disk: unchanged from EXP-179. Cost: `240` boards, ceiling `1,024` MiB, `3,600` s and `400` work
+  items; the pilot and EXP-179's stop measure `5.2`-`11.4` s a board depending on host load.
+- **Artifact determination:** as EXP-179 - `detector-generalizes`, `detector-partial`, `detector-fails`, `void`.

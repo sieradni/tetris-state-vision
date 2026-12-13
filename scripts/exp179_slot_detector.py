@@ -319,6 +319,8 @@ def main(argv=None):
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--boards", type=int, default=FIT_BOARDS)
     parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument("--compact", action="store_true",
+                        help="the reduced population declared by EXP-180, for a host that cannot carry 480 boards")
     parser.add_argument("--report", type=Path, default=None)
     arguments = parser.parse_args(argv)
 
@@ -329,8 +331,12 @@ def main(argv=None):
     torch.set_num_threads(4)
     fit_clients = [(index, client) for index, client in enumerate(REAL_MATCH_CLIENTS_V4) if not client.held_out]
     diversity = [(CLIENTS_BY_NAME_V4.get(name) or CLIENTS_BY_NAME_V4B[name]) for name in DIVERSITY_CLIENTS]
-    fit_boards = 3 if arguments.pilot else arguments.boards
-    diversity_boards = 3 if arguments.pilot else DIVERSITY_BOARDS
+    compact = bool(arguments.compact)
+    fit_boards = 3 if arguments.pilot else (16 if compact else arguments.boards)
+    diversity_boards = 3 if arguments.pilot else (6 if compact else DIVERSITY_BOARDS)
+    eval_boards = 3 if arguments.pilot else (20 if compact else EVAL_BOARDS)
+    swap_boards = 3 if arguments.pilot else (12 if compact else SWAP_BOARDS)
+    fitted_boards = 3 if arguments.pilot else (8 if compact else FITTED_BOARDS)
 
     positives, negatives, fit_rows = [], [], []
     for index, client in fit_clients:
@@ -390,26 +396,26 @@ def main(argv=None):
         if not client.held_out:
             continue
         rows = evaluate(detector, read_parser, shapes, client, index,
-                        3 if arguments.pilot else EVAL_BOARDS, EVAL_SEED_BASE, "held-out real-match")
+                        eval_boards, EVAL_SEED_BASE, "held-out real-match")
         groups[client.name] = {"group": "held-out real-match", "rows": rows, **summarise(rows)}
         print(f"  eval {client.name}: top1 {groups[client.name]['hold_top1_share']}", flush=True)
     for name in SWAP_CLIENTS:
         client = CLIENTS_BY_NAME_V4.get(name) or CLIENTS_BY_NAME_V4B[name]
         index = client_index(client)
         rows = evaluate(detector, read_parser, shapes, client, index,
-                        3 if arguments.pilot else SWAP_BOARDS, SWAP_SEED_BASE, "held-out layout")
+                        swap_boards, SWAP_SEED_BASE, "held-out layout")
         groups[client.name] = {"group": "held-out layout", "rows": rows, **summarise(rows)}
         print(f"  eval {client.name}: top1 {groups[client.name]['hold_top1_share']}", flush=True)
     for name in DIVERSITY_CLIENTS:
         client = CLIENTS_BY_NAME_V4.get(name) or CLIENTS_BY_NAME_V4B[name]
         index = client_index(client)
         rows = evaluate(detector, read_parser, shapes, client, index,
-                        3 if arguments.pilot else FITTED_BOARDS, FIT_SEED_BASE+5000, "fitted layout")
+                        fitted_boards, FIT_SEED_BASE+5000, "fitted layout")
         groups[client.name] = {"group": "fitted layout", "rows": rows, **summarise(rows)}
         print(f"  eval {client.name}: top1 {groups[client.name]['hold_top1_share']}", flush=True)
     for index, client in fit_clients:
         rows = evaluate(detector, read_parser, shapes, client, index,
-                        3 if arguments.pilot else FITTED_BOARDS, FIT_SEED_BASE, "fitted real-match")
+                        fitted_boards, FIT_SEED_BASE, "fitted real-match")
         groups[client.name] = {"group": "fitted real-match", "rows": rows, **summarise(rows)}
         print(f"  eval {client.name}: top1 {groups[client.name]['hold_top1_share']}", flush=True)
 
@@ -485,6 +491,9 @@ def main(argv=None):
                          "accept": ACCEPT, "identity": "the column with one slot is the hold"},
               "fit": {"real_match": [client.name for _, client in fit_clients],
                       "layouts": list(DIVERSITY_CLIENTS), "boards": len(fit_rows)},
+              "population": {"compact": compact, "fit_boards": fit_boards,
+                             "diversity_boards": diversity_boards, "eval_boards": eval_boards,
+                             "swap_boards": swap_boards, "fitted_boards": fitted_boards},
               "groups": groups, "per_client": per_client, "claims": claims, "gates": gates,
               "void": void, "determination": determination,
               "seconds": round(time.perf_counter()-started, 3)}
