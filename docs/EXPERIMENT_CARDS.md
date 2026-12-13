@@ -15044,3 +15044,30 @@ block, the claims and the gates live in it and are committed with this card.
   `2,000` work items, and the receipt carries the measured wall, peak commit and head.
 - Disk: report `docs/exp172-no-neighbour.json` only; no frame, crop, weight or array is retained (V-391).
 - Cheapest instrument: this card's rule - it is a few lines of arithmetic over a document that already exists.
+
+### Result (2026-12-13, `runs/exp172-no-neighbour-r1-job.json`, clean at `35c3dda` as `guard-hurts`)
+
+Receipt `runs/exp172-no-neighbour-r1-job.json` (`passed`, exit `0`, `1,156.681` s at a peak of `856,088,576` B inside the
+declared `1,536` MiB and `1,800` s, `git_dirty: false`) and report
+[exp172-no-neighbour.json](exp172-no-neighbour.json). All seven gates held, including the control: the document's pooled
+per-cell F1 on these `120` boards is **`0.455638`** before any guard.
+
+| held-out client | before | after | difference | cells flipped | true / false removed |
+|---|---|---|---|---|---|
+| `fourtris` | `0.500179` | `0.513462` | **`+0.013284`** | 162 | 23 / 139 |
+| `fourwide` | `0.324588` | `0.320914` | **`-0.003674`** | 20 | 10 / 10 |
+| `blueprint` | `0.572730` | `0.587916` | **`+0.015186`** | 127 | 14 / 113 |
+| **pooled** | `0.455638` | **`0.460691`** | **`+0.005053`** | 309 | 47 / 262 |
+
+- **The pool moves up and the claim is still refused.** `+0.005053` is a quarter of the `+0.020` floor, and `fourwide`
+  loses `0.003674` - on that client the rule flipped only `20` cells and half of them were true, so the rule is a coin
+  flip where the read is coarse. `47` true cells were removed against `262` false ones.
+- **The wider rule was measured first and refused.** A floor-connectivity closure on `12` boards removed `21` true and
+  `34` false cells and cost `-0.0200` F1: the read's own fragmentation makes a valid stack look floating, so closure
+  deletes real cells. It is recorded here as a refused rule of the same family.
+- **What this says about the board read.** Its error is not structural. Impossible cells are a small share of it
+  (`309` cells over `24,000`, `1.3%`), and the rest is plain misclassification: `fourwide` reads `72` cells on a board
+  with `12` and `11` on a board with `56`. No validator, closure or guard reaches `+0.020` while the per-cell decision is
+  that unstable. The term is the cell read and the frame under it, not the logical consistency of its output.
+- **Nothing is wired and nothing moves.** `src/` is untouched, the guard is an instrument and stays off the inference
+  path, `0.455638` stays deployed and `0.540030` the banked refit, and no gate, threshold or claim changes.

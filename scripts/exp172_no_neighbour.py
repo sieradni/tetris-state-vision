@@ -177,7 +177,7 @@ def main(argv=None):
         else:
             determination = {"kind": "guard-pool-only", "detail": "the pool gains, a client loses"}
     else:
-        determination = {"kind": "guard-hurts", "detail": "no client worse and no pooled gain"}
+        determination = {"kind": "guard-hurts", "detail": "a held-out client loses and the pool does not clear"}
 
     report = {"experiment": "EXP-172", "git": git_state(),
               "question": ("does a no-neighbour guard, keeping the floor row and the active piece, remove the shipped"

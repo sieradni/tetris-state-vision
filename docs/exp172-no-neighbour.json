@@ -1,0 +1,123 @@
+{
+ "experiment": "EXP-172",
+ "git": {
+  "head": "35c3dda89d3fe043fd98f60fa4f7e4e999a1b52c",
+  "dirty": false,
+  "src_dirty": false
+ },
+ "question": "does a no-neighbour guard, keeping the floor row and the active piece, remove the shipped read's impossible cells and raise its pooled per-cell F1?",
+ "card": {
+  "frame": "the shipped read's own predicted frame; no box and no lattice is used by this card",
+  "boards_per_client": 40,
+  "seed_rule": "700000 + client_index*1000 + index for the three held-out clients (EXP-154's block)",
+  "artifact": "src/tetris_vision/example-checkpoint",
+  "guard": "flip an occupied cell whose four face neighbours are all settled and empty, unless the cell is on the floor row or the document names it as part of its active piece; refused neighbours are not gaps",
+  "pilot": "`12` boards at the same rule removed `23` false and `4` true cells, mean per-board F1 `0.3888` to `0.3970`; the pilot set the rule and no other constant",
+  "baseline": 0.4556379977009091,
+  "claims": {
+   "no_held_out_client_is_worse": {
+    "bar": 0.0,
+    "unit": "paired per-client pooled per-cell F1"
+   },
+   "the_guard_pays_on_the_pool": {
+    "bar": 0.02,
+    "unit": "pooled per-cell F1, refusals as failures"
+   }
+  }
+ },
+ "block": {
+  "boards_per_client": 40,
+  "seed_base": 700000
+ },
+ "totals": {
+  "before": 0.4556379977009091,
+  "after": 0.4606911447084233,
+  "difference": 0.0050531470075141915,
+  "flipped_cells": 309,
+  "boards_with_a_flip": 75
+ },
+ "per_client": {
+  "realmatch_fourtris": {
+   "boards": 40,
+   "before": 0.5001786352268668,
+   "after": 0.5134622677284794,
+   "difference": 0.013283632501612574,
+   "flipped_cells": 162,
+   "boards_with_a_flip": 32,
+   "true_cells_removed": 23,
+   "false_cells_removed": 139
+  },
+  "realmatch_fourwide": {
+   "boards": 40,
+   "before": 0.3245875033811198,
+   "after": 0.3209137884144683,
+   "difference": -0.0036737149666514757,
+   "flipped_cells": 20,
+   "boards_with_a_flip": 13,
+   "true_cells_removed": 10,
+   "false_cells_removed": 10
+  },
+  "realmatch_blueprint": {
+   "boards": 40,
+   "before": 0.5727302310445818,
+   "after": 0.5879158180583843,
+   "difference": 0.01518558701380257,
+   "flipped_cells": 127,
+   "boards_with_a_flip": 30,
+   "true_cells_removed": 14,
+   "false_cells_removed": 113
+  }
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "every_board_was_parsed": true,
+  "the_shipped_source_is_untouched": true,
+  "the_guard_only_removes_cells": true,
+  "no_flipped_cell_had_an_occupied_or_refused_neighbour": true,
+  "no_active_cell_was_flipped": true,
+  "the_document_reproduces_the_release_figure": true
+ },
+ "void": false,
+ "deployable": false,
+ "claims": {
+  "no_held_out_client_is_worse": {
+   "claim": "every held-out client's pooled per-cell F1 after the guard is at least its own before",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.013283632501612574,
+     "bar": 0.0,
+     "before": 0.5001786352268668,
+     "after": 0.5134622677284794
+    },
+    "realmatch_fourwide": {
+     "value": -0.0036737149666514757,
+     "bar": 0.0,
+     "before": 0.3245875033811198,
+     "after": 0.3209137884144683
+    },
+    "realmatch_blueprint": {
+     "value": 0.01518558701380257,
+     "bar": 0.0,
+     "before": 0.5727302310445818,
+     "after": 0.5879158180583843
+    }
+   }
+  },
+  "the_guard_pays_on_the_pool": {
+   "claim": "the pooled per-cell F1 after the guard is at least `+0.020` over the shipped `0.455638`",
+   "verdict": "refused",
+   "pooled": {
+    "before": 0.4556379977009091,
+    "after": 0.4606911447084233,
+    "difference": 0.0050531470075141915,
+    "bar": 0.02
+   }
+  }
+ },
+ "determination": {
+  "kind": "guard-hurts",
+  "detail": "no client worse and no pooled gain"
+ },
+ "seconds": 1154.435
+}

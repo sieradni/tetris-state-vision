@@ -370,6 +370,16 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-13 (s) - the board read has no structural error to remove either.**
+EXP-172 removed every cell whose four face neighbours are settled and empty - `309` of `24,000`, `1.3%` - and carried
+the pooled per-cell F1 from `0.455638` to `0.460691` (`+0.005053`, `fourtris` `+0.013284`, `blueprint` `+0.015186`,
+`fourwide` `-0.003674`); a floor-connectivity closure, measured on `12` boards first, cost `-0.0200`. Both claims are
+refused, and the reason is the finding: the read's error is ordinary misclassification, not impossible structure, so no
+validator over the document can reach the `+0.020` floor. Five walls - regions, outlines, periodicity, `align_hold`'s
+box and logical structure - are one wall: the frame does not deliver a clean cell. The only two routes are the priced
+ones, a learned box read or a corpus amendment declaring slot geometry (DIRECTION addendum one hundred and one,
+`docs/exp172-no-neighbour.json`).
+
 **Current step, 2026-12-13 (r) - the silhouette hold read is a granted-box result; at the shipped frame the box binds.**
 EXP-171 read the declared hold term at `align_hold`'s own box on EXP-154's `120` boards with all five gates green, the
 document's `0.4556379977009091` proving the shipped path untouched. The read names `7`/`13`/`3` of `40` - pooled `23` of

@@ -3805,3 +3805,29 @@ five gates green and answers the question in one line.
    amendment declaring slot geometry) are the only paths to reopening it.
 6. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed and `0.540030` the banked refit, the development
    and audit splits stay unread and unspent, the `166` captures stay **no**, nothing is pushed or shipped.
+
+## Addendum one hundred and one - the board read has no structural error to remove: a validator cannot reach the floor (2026-12-13)
+
+EXP-171 closed the last box-dependent term, so this pass asked the only question left that needs no box and no model:
+the shipped read's board carries cells no piece can occupy, and a deterministic rule can reject them. Answer: it can
+reject them, and it does not matter.
+
+1. **The no-neighbour guard carries the pool and loses a client.** `309` cells of `24,000` (`1.3%`) are cells whose four
+   face neighbours are settled and empty. Removing them takes the pooled per-cell F1 from `0.455638` to `0.460691`
+   (`+0.005053`): `fourtris` `+0.013284`, `blueprint` `+0.015186`, `fourwide` **`-0.003674`**. Both claims are refused -
+   the `+0.020` floor by a factor of four and the no-client-worse bar on `fourwide`.
+2. **The stronger version of the same idea is actively wrong.** A floor-connectivity closure, keeping the active piece
+   and passing through refused cells, removes `21` true cells against `34` false ones and costs `-0.0200` on the same
+   `12` boards. The read's own fragmentation makes a valid stack look floating. A validator that trusts connectivity is
+   not available at this error rate.
+3. **What the two numbers together establish.** The board read's error is not logical. `1.3%` of cells are structurally
+   impossible; the other `98.7%` are ordinary misclassification, and it is large and client-dependent (`fourwide` reads
+   `72` cells on a board with `12`, and `11` on a board with `56`). No post-rule over the document can reach `+0.020`
+   while the per-cell decision is that unstable: the term is the read and the frame under it.
+4. **The walls now number five and they are all the same wall.** Regions, outlines, periodicity, `align_hold`'s box, and
+   now logical structure. Each one fails because the frame the tool uses does not deliver a clean cell. That is the whole
+   of the programme's remaining problem, and its two options are unchanged and priced: a learned box read, or a corpus
+   amendment that declares slot geometry.
+5. **Nothing moves.** `src/` is untouched, the guard is an instrument off the inference path, `0.455638` stays deployed,
+   `0.540030` stays the banked refit, the development and audit splits stay unread and unspent, the `166` captures stay
+   **no**, nothing is pushed or shipped.
