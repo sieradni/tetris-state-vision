@@ -14744,7 +14744,7 @@ block figure.
   them. (4) `the_pieces_are_carried` - the predicted slot carries the same content count (distinct quantised colours at
   the declared blob size) as the granted slot on at least `0.90` of slots. IoU `0.90` is the tolerance a predicted slot
   must reach to be the granted one.
-- Admission gates, all eight required or the run is **void**: the declared block (three training clients and three
+- Admission: all eight gates, each required or the run is **void** - the declared block (three training clients and three
   held-out clients); no client rotates its capture; every granted slot inside its saved canvas; each board's slot count
   the client's own `queue_count`; every granted slot really drawn (its dominant colour at least `0.40` of the box);
   exactly half of every block empty-hold; the detector given the frame alone (`detect` takes one argument); the stride
@@ -14754,8 +14754,8 @@ block figure.
   met), `periodic-fails` (none met), `void` (an admission gate failed). A refused determination says plainly what was and
   was not established, what the diagnostic measured, and names the next candidate read truthfully.
 - Control, fixed here: one rectangle per frame at the training clients' median granted position, with no image read.
-- **Kill.** Any claim refused on a held-out client refuses the read for that client; no constant is re-tuned after the
-  run, and a re-issue is a new card naming this one.
+- Kill: any claim refused on a held-out client refuses the read for that client, and the four bars stay at `0.90`; no
+  constant is re-tuned after the run, and a re-issue is a new card naming this one.
 - **Cost.** The block renders `360` frames of the six declared clients; the declared ceiling is `1,536` MiB, `1,800` s and
   `2,000` work items, and the run's receipt carries the measured wall, peak commit and head.
 - **Disk.** Report `docs/exp168-period-slots.json` only: no frame, crop, weight or array is retained (V-391), so the

@@ -40,7 +40,7 @@ class PeriodicityCardTests(unittest.TestCase):
                        "Granted versus measured", "deterministic read-out", "960000", "970000", "`60` **fresh** boards",
                        "`0.90`", "every frequent quantised colour", "`6`-`90` px", "`3`-to-`6`-slot",
                        "the detector given the frame alone", "empty hold", "`EMPTY`",
-                       "Control, fixed here", "Population:", "Admission gates", "- **Kill.**", "- **Cost.**",
+                       "Control, fixed here", "Population:", "Admission:", "- Kill:", "- **Cost.**",
                        "- **Disk.**", "Artifact determination", "periodic-found", "periodic-partial", "periodic-fails",
                        "void", "`1,536` MiB", "`1,800` s", "`2,000` work items", "Admission measurement"):
             self.assertIn(phrase, self.card, phrase)
