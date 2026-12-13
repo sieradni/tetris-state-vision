@@ -318,30 +318,8 @@ def summarise(rows):
             if scored else None}
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--pilot", action="store_true")
-    parser.add_argument("--boards", type=int, default=FIT_BOARDS)
-    parser.add_argument("--epochs", type=int, default=None)
-    parser.add_argument("--compact", action="store_true",
-                        help="the reduced population declared by EXP-180, for a host that cannot carry 480 boards")
-    parser.add_argument("--report", type=Path, default=None)
-    arguments = parser.parse_args(argv)
-
-    started = time.perf_counter()
-    read_parser = ImageParser.from_checkpoint(ARTIFACT)
-    shapes = patterns()
-    torch.manual_seed(0)
-    torch.set_num_threads(4)
-    fit_clients = [(index, client) for index, client in enumerate(REAL_MATCH_CLIENTS_V4) if not client.held_out]
-    diversity = [(CLIENTS_BY_NAME_V4.get(name) or CLIENTS_BY_NAME_V4B[name]) for name in DIVERSITY_CLIENTS]
-    compact = bool(arguments.compact)
-    fit_boards = 3 if arguments.pilot else (16 if compact else arguments.boards)
-    diversity_boards = 3 if arguments.pilot else (6 if compact else DIVERSITY_BOARDS)
-    eval_boards = 3 if arguments.pilot else (20 if compact else EVAL_BOARDS)
-    swap_boards = 3 if arguments.pilot else (12 if compact else SWAP_BOARDS)
-    fitted_boards = 3 if arguments.pilot else (8 if compact else FITTED_BOARDS)
-
+def fit_detector(read_parser, fit_clients, diversity, fit_boards, diversity_boards, epochs, started):
+    """Fit the detector on the declared population, printing each client's cost as it goes."""
     positives, negatives, fit_rows = [], [], []
     for index, client in fit_clients:
         for slot in range(fit_boards):
@@ -372,7 +350,6 @@ def main(argv=None):
     fit_started = time.perf_counter()
     detector = SlotDetector()
     optimiser = torch.optim.Adam(detector.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
-    epochs = EPOCHS if arguments.epochs is None else arguments.epochs
     losses = []
     counts = (len(positive_crops), len(negative_crops))
     crops = torch.cat([positive_crops, negative_crops])
@@ -395,6 +372,56 @@ def main(argv=None):
     fit_seconds = time.perf_counter()-fit_started
     print(f"  fitted {counts[0]} positives and {counts[1]} negatives in {fit_seconds:.1f} s;"
           f" loss {losses[0]:.4f} -> {losses[-1]:.4f}", flush=True)
+    return {"detector": detector, "counts": counts, "losses": losses,
+            "fit_seconds": fit_seconds, "fit_rows": fit_rows}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--boards", type=int, default=FIT_BOARDS)
+    parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument("--compact", action="store_true",
+                        help="the reduced population declared by EXP-180, for a host that cannot carry 480 boards")
+    parser.add_argument("--report", type=Path, default=None)
+    parser.add_argument("--fit-cache", type=Path, default=None,
+                        help="save the fitted detector here and reuse it, so a stopped run keeps its fit")
+    arguments = parser.parse_args(argv)
+
+    started = time.perf_counter()
+    read_parser = ImageParser.from_checkpoint(ARTIFACT)
+    shapes = patterns()
+    torch.manual_seed(0)
+    torch.set_num_threads(4)
+    fit_clients = [(index, client) for index, client in enumerate(REAL_MATCH_CLIENTS_V4) if not client.held_out]
+    diversity = [(CLIENTS_BY_NAME_V4.get(name) or CLIENTS_BY_NAME_V4B[name]) for name in DIVERSITY_CLIENTS]
+    compact = bool(arguments.compact)
+    fit_boards = 3 if arguments.pilot else (16 if compact else arguments.boards)
+    diversity_boards = 3 if arguments.pilot else (6 if compact else DIVERSITY_BOARDS)
+    eval_boards = 3 if arguments.pilot else (20 if compact else EVAL_BOARDS)
+    swap_boards = 3 if arguments.pilot else (12 if compact else SWAP_BOARDS)
+    fitted_boards = 3 if arguments.pilot else (8 if compact else FITTED_BOARDS)
+
+    epochs = EPOCHS if arguments.epochs is None else arguments.epochs
+
+    cache = arguments.fit_cache
+    restored = torch.load(cache, weights_only=False) if cache is not None and cache.exists() else None
+    if restored is not None:
+        detector = SlotDetector()
+        detector.load_state_dict(restored["state"])
+        counts = (int(restored["counts"][0]), int(restored["counts"][1]))
+        losses, fit_rows = list(restored["losses"]), list(restored["fit_rows"])
+        fit_seconds = float(restored["fit_seconds"])
+        print(f"  fit restored from {cache}: {counts[0]} positives, {counts[1]} negatives,"
+              f" {len(fit_rows)} boards", flush=True)
+    else:
+        fitted = fit_detector(read_parser, fit_clients, diversity, fit_boards, diversity_boards, epochs, started)
+        detector, counts = fitted["detector"], fitted["counts"]
+        losses, fit_seconds, fit_rows = fitted["losses"], fitted["fit_seconds"], fitted["fit_rows"]
+        if cache is not None:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            torch.save({"state": detector.state_dict(), "counts": counts, "losses": losses,
+                        "fit_seconds": fit_seconds, "fit_rows": fit_rows}, cache)
 
     groups = {}
     for index, client in enumerate(REAL_MATCH_CLIENTS_V4):
