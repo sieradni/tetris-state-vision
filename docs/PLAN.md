@@ -370,6 +370,15 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-13 (q) - the silhouette hold term is one code change from the shipped path, and the change is
+the owner's.** The seam is open: `runtime.decode_partial` admits panels because the packaged artifact's
+`panel-reader/manifest.json` says `component_read: "admitted"`, so naming the hold by silhouette inside
+`panelread.read_panels`, on the box `align_hold` already finds, needs no new label and no truth-policy change. It is not
+taken, because it changes what the shipped tool reports and the number claimed for it, which the decision-rights section
+reserves to the owner. The read is also measured at the **granted** box, not at the path's own learned box, so the next
+object is the measurement that decision needs: EXP-171 on EXP-154's `120` boards, priced and unrun (DIRECTION addendum
+ninety-nine).
+
 **Current step, 2026-12-13 (p) - the hold reads the same way, and both state terms now hold every held-out client.**
 EXP-169 left the hold slot as the next cheap card, and EXP-170 ran it with the queue's own instrument plus one declared
 rule. The renderer was checked first: `_draw_hold` draws `_mini_icon` at rotation `0` in the same `4*icon` by `2*icon`

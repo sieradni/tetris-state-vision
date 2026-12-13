@@ -3744,3 +3744,38 @@ it with EXP-169's instrument unchanged plus one declared rule, and the object cl
    development and audit splits stay unread and unspent, the `166` captures stay **no**, and nothing is pushed or
    shipped. Report `docs/exp170-hold-silhouette.json`, receipt `runs/exp170-hold-silhouette-r1-job.json`, clean at
    `b13bda4` as `hold-reads`.
+
+## Addendum ninety-nine - the silhouette hold term is a code change at an open seam, and what it needs before it ships (2026-12-13)
+
+EXP-170 measured the silhouette hold read at the granted box (`+0.447222` pooled, `hold-reads`). This pass asked
+whether it can be wired onto the shipped inference path, and answered by reading that path rather than by guessing.
+
+1. **Where the shipped read is computed.** `runtime.decode_partial` builds the document; the panels enter through
+   `ImageParser.panels`, which calls `panelread.read_panels` at the frame the board's own lattice predicts.
+   `read_panels` locates the hold with `align_hold` - a learned crop search - and `runtime._hold_icon` names a piece
+   only above `COMPONENT_CONFIDENCE = .9`, else `untyped`; `decode_partial` names no slot at all unless
+   `components_admitted`, whose docstring is the standing rule: *"a read that was never measured cannot turn a logit
+   into an observation."*
+2. **The seam is open, so the wiring would be a code change and not a truth-policy change.** The packaged artifact
+   carries `panel-reader/manifest.json` with `component_read: "admitted"` and its own `queue_slot_exact`/
+   `hold_slot_exact` metadata, so `ImageParser.component_read == "admitted"` and the document does name panels today.
+   Substituting the silhouette naming for `_slot_scores`' piece name inside `read_panels`, on the same box
+   `align_hold` finds, needs no new label, no new corpus rule and no new truth.
+3. **It is not taken here, and the reason is one clause.** The change alters what the shipped tool reports and the
+   number that would be claimed for it. [AGENTS.md](../AGENTS.md) section *Decision rights* reserves exactly that to
+   the owner: *"a product claim or a release statement (what ships, what the public text says, whether a number is
+   claimed)"*. A research decision below release scope is the agent's; the shipped read's own output is not below it.
+   The second clause is unchanged and independent: the release gate's `all_three` term still cannot count these slots,
+   because the corpus's ink rule calls the held piece `unknown` on `77.083%` of `blueprint` and `63.333%` of
+   `fourwide` boards (addendum ninety-one), and a silhouette-declared icon truth is an amendment no run has been read
+   under.
+4. **What is owed before that decision can be priced.** The measured read is at the **granted** box; the shipped path's
+   box comes from `align_hold`'s learned search at the predicted lattice, which is a different frame and is unmeasured
+   for this read. The next card is therefore a measurement, not a wiring: `EXP-171`, the `120` boards EXP-154 already
+   scores (`700000 + client_index*1000 + index`, `40` a held-out client), one `parse_image` pass a board, the silhouette
+   naming applied to the box `align_hold` returns and scored against the **world's** held piece, with bars at `0.90`
+   identity a client and a pooled paired gain of `+0.20` over the current document's own hold term; ceiling `1,536` MiB,
+   `1,800` s and `2,000` work items. It fits nothing, trains nothing and claims nothing about the shipped document.
+5. **Nothing moves.** `0.455638` stays the deployed read and `0.540030` the banked same-kind refit, no gate, frame,
+   threshold or claim changes, panel detection stays closed (EXP-168), the development and audit splits stay unread,
+   the `166` captures stay **no**, and no source file under `src/` changes in this pass.
