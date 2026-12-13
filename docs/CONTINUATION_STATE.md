@@ -278,18 +278,18 @@ all**, noted boards included, so the notes cannot yet supervise refusal and "unk
 is unimplemented at this checkpoint.
 
 ## The latest checkpoints
-1. **2026-12-11 (fifty-eight) - the queue panel closes like the hold.** EXP-165 read the granted queue panel with
-   seven gates green: `fourtris` `1,200`/`1,200` slots and `240`/`240` boards joint-exact, `blueprint`
-   `585`/`960` (`0.609375`), `fourwide` `0`/`720`; both claims refused (`queue-fails`). Report
-   `docs/exp165-queue-panel.json`; no defect.
-2. **2026-12-11 (fifty-seven) - the hold term is readable on one held-out client and hidden on two.** EXP-164 read
-   the granted hold slot on `240` boards per client: `fourtris` `240`/`240` exact, `blueprint` `158`/`240`,
-   `fourwide` `0`/`240`, both claims refused (`icon-fails`). Report `docs/exp164-panel-icon.json`; no defect.
-3. **2026-12-11 (fifty-six) - the per-client weight is not predictable either.** EXP-163 measured each training
-   client's optimum on the declared ladder (`w = 1/8/16/32`) on `240` fresh boards and applied the nearest-client
-   rule blind: all three optima are `w = 32`, the rule hands `w = 32` to every held-out client, and the
-   determination is `rule-uniform` with both blind claims refused (`blueprint` `+0.007806`, `fourtris`
-   `+0.018544`, `fourwide` `-0.074419`). Report `docs/exp163-per-client-weight.json`; V-387.
+1. **2026-12-13 (sixty-one) - the shipped ranking saturates even when its domain contains the truth.** EXP-178 gave
+   `align_hold`'s own ranking a domain in cells of the read's lattice: the truth is inside the candidate set on
+   `120` of `120` boards, is the search's first choice on `0` of `120`, and sits at a median rank of `9,560` of
+   `10,350`; naming `+0.066667` pooled, oracle `40`/`40` a client (`units-necessary-not-sufficient`).
+2. **2026-12-13 (sixty) - the learned box read fits its canvases and transfers to none.** EXP-176's `60,498`-parameter
+   net fits `348` boards to `0.0156` and locates the hold `40` of `40` on `blueprint`, `0` of `40` on `fourtris` and
+   `fourwide` and `0` of `30` on two held-out layouts (`learned-box-fails`, `+0.050000` pooled). Report
+   `docs/exp176-panel-box.json`.
+3. **2026-12-13 (fifty-nine) - the panel box is a domain defect and a mechanism defect.** EXP-175 put every true slot
+   outside the domain `align_hold` scans (`0` of `120` reachable, `0` of `120` sizes expressible) and a whole-frame
+   scan over the same classifier recovered `2` of `120` boxes (`box-widening-fails`). Report
+   `docs/exp175-panel-box.json`; V-393.
 4. **2026-12-09 (fifty-four) - the client unit is decided, and it is opposed.** EXP-161 read the union at `w = 8` on
    `1,440` boards (`480` per client, resolving `0.012946`/`0.013044`/`0.040271`) with seven green gates: pooled
    `0.578746` against the reproduced same-kind refit `0.537537` (`+0.041209`), `blueprint` holding, `fourtris`
