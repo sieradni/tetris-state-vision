@@ -540,6 +540,33 @@ behaviour, over a verified TLS connection, and keeps its configuration and files
 it does not establish: a GitHub-hosted run, or a release the owner has chosen to publish.
 The server is local, and the certificate is a test CA.
 
+### The published release, checked from the real address
+
+`v0.5.3` is published at
+<https://github.com/sieradni/tetris-state-vision/releases/tag/v0.5.3>.
+`scripts/verify_release_feed.py` reads it the way a user does: the public certificate with no
+trust override, the feed at `.../latest/download/feed.json`, the wheel at its tagged URL, the
+documented install, and the tool's own `update --check`.
+
+Receipt `runs/release-feed-check-r1-job.json` (`passed`, exit `0`, `31.539` s, peak job
+commit `602,697,728` B under the declared `4,096` MiB, `git_dirty: false` at `6d469db`) and
+report [release-feed-check-r1.json](release-feed-check-r1.json):
+
+| fact | value |
+|---|---|
+| feed | `.../releases/latest/download/feed.json`, format `tetris-vision-feed`, lists `0.5.0` to `0.5.3` |
+| wheel served | `tetris_state_vision-0.5.3-py3-none-any.whl`, `3,326,591` B, `sha256 96a991e3...b85afd6`, the digest `feed.json` names |
+| install | `uv pip install "tetris-state-vision[train] @ https://.../releases/download/v0.5.3/..."`, exit `0` |
+| update | `update --feed <the https URL> --save --check`, exit `0`, `available 0.5.3`, `status up-to-date` |
+| versions | `tool_version 0.5.3`, `api 1.0`, `document 1.4`, `state 1.1` |
+| read | exit `0`, `needs_review`, run from the install |
+
+What this establishes: the published address serves the feed and the wheel with a certificate the
+standard library trusts, the digest the feed states is the digest of the bytes served, and the two
+documented commands give a working install that reports `up-to-date`. It does not exercise the
+*apply* step on the public host, which needs a newer published release; the local TLS proof above
+covers that step.
+
 ## 10. Reproducing this page
 
 The release check, the manifest and the version command are code, not prose:
