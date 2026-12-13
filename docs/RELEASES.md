@@ -132,7 +132,7 @@ tetris-vision update --feed "C:/path/to/feed" --save
 `TETRIS_VISION_CONFIG`) and keeps every other key that file already holds.
 `TETRIS_VISION_FEED` supplies a feed for one run. `--feed` takes a folder, a `file://` URL
 or an `http(s)://` URL, so the same command reads a folder on this machine and a web host
-([section 10](#10-hosting-the-update-channel)). After the feed is saved, two commands are
+([section 9](#9-hosting-the-update-channel)). After the feed is saved, two commands are
 the whole update:
 
 ```powershell
@@ -338,7 +338,86 @@ command with `--index-url` instead of `--extra-index-url`: exit `1`, no package 
 `generator_source_sha256` `411926a8...e0c286` (`0.5.0`) and `8903e3bd...164b87` (`0.5.1`),
 and each `generate` printed the digest of the version that ran it.
 
-## 9. Reproducing this page
+## 9. Hosting the update channel
+
+The channel is the feed, and nothing else. A feed is one folder with three things:
+`feed.json` (every wheel, its size and its sha256), the wheels themselves at the root,
+and a PEP 503 `simple/` tree that links to them. `scripts/release.py feed` writes all
+three from the wheels in `dist/`. Because the tool takes the feed as a URL, a folder
+copied by hand and a web host are the same channel to the same code.
+
+**What a real host must supply.** This repository builds, proves and documents the
+channel; it does not publish it ([AGENTS.md](../AGENTS.md), reserved decisions). To put the
+channel in front of people, the owner supplies:
+
+| what | why |
+|---|---|
+| an **HTTPS URL** that serves the feed folder, with `feed.json` at its root and the wheels beside it | `tetris-vision update --feed <url>` reads exactly that URL; a static file host, an object store with static site hosting, or an internal web server all work, and no server code is needed |
+| a **TLS certificate** a user's Python trusts | the fetch uses the standard library's TLS and the system trust store; a self-signed host needs its certificate installed on each machine |
+| the **decision to publish** and the **public URL** | publishing, deployment and public text are the owner's decisions; the URL is also what a user saves with `--save` |
+| for a **private feed**, a way for the tool to authenticate | the command sends the URL and nothing else today: a private host must accept a URL that carries a token, or sit behind a network the user is already on. A username and password prompt is not implemented |
+
+What the channel does and does not check, stated plainly: the tool picks the wheel the
+feed lists with the highest version, reports that wheel's size and sha256, and hands the
+feed to the installer, which verifies the hash the `simple/` index states for a file it
+downloads. It does not re-hash the installed files afterwards, and it does not sign
+anything. `scripts/release.py manifest` is how a builder produces the digest list, and
+`feed.json` is generated from the bytes rather than typed.
+
+**Serve a feed locally, to see the same code path.** In the folder that holds the feed:
+
+```powershell
+python -m http.server 8000 --directory <feed>
+```
+
+then, in another terminal, `tetris-vision update --feed http://127.0.0.1:8000 --check`.
+That URL exercises the `http(s)://` branch of `tetris_vision.update`, which is the branch
+a web host reaches.
+
+**Publish and prove.** Publish by rebuilding the feed and putting the folder where the
+URL points:
+
+```powershell
+uv build --wheel -o dist
+.venv/Scripts/python.exe scripts/release.py feed
+```
+
+### The whole cycle, proven on a real install
+
+`scripts/verify_update.py` runs the cycle a user lives through, with no step read from
+this checkout. Receipt `runs/update-proof-r1-job.json` (`passed`, exit `0`, `39.335` s,
+peak job commit `608,894,976` B under the declared `4,096` MiB, `git_dirty: false` at
+`c2116a1`) and report [update-proof-r1.json](update-proof-r1.json):
+
+| step | what ran | result |
+|---|---|---|
+| publish | `release.feed` from a folder holding only the current wheel | feed names `0.5.2` |
+| install | `uv pip install --python <venv> --find-links <feed> "tetris-state-vision[train]"` | exit `0`, `0.5.2` installed, console script present |
+| save and use | `update --feed <feed> --save --config <config> --check`, `version`, `generate`, `read`, `draw` | exit `0`, feed saved, document `tool_version 0.5.2`, `needs_review`, `review.required` |
+| publish a newer wheel | a `0.5.3` wheel built from a copy of the tree with only the version changed, then `release.feed` | feed lists both wheels |
+| untouched install | `version` after publishing | still `0.5.2`: publishing does not change an install |
+| discover | `update --check` (no `--feed`: the saved one) | `update-available`, `0.5.3`, sha256 `1dd54a94...e19932` |
+| apply | `tetris-vision update` | `status: scheduled`, helper record `status: updated`, `installed 0.5.3`, installer exit `0` |
+| after | `version`, `read` of the same image, `draw`, `update --check` | `tool_version 0.5.3`, `needs_review`, `required`, `up-to-date` |
+| kept bytes | `config.json`, the earlier read document, its drawing, the source image | identical sha256 before and after the update |
+
+| wheel | bytes | sha256 |
+|---|---|---|
+| `tetris_state_vision-0.5.2-py3-none-any.whl` | `3,326,147` | `4cf990a2546036f5946de70aa63f63c8456255b3352b6edceee7f79f74133c1d` |
+| `tetris_state_vision-0.5.3-py3-none-any.whl` | `3,326,145` | `1dd54a9439d69fd2f7f3286aba5140ac34b3f6ecdb39c143f251ff674fe19932` |
+
+The `0.5.3` wheel is a **test artifact**: `scripts/make_successor_wheel.py` builds it from
+a copy of the tree with `pyproject.toml` and `tetris_vision.__init__` moved from `0.5.2` to
+`0.5.3` and nothing else changed, and the report records that change. It exists so the
+channel has a second release to carry; it is not published and it claims nothing.
+
+What this establishes: an install built from this tree, installed by the documented
+command, discovers a newer release in the feed, applies it with one command, reports the
+new version, and keeps its settings and its files. What it does not establish: a public
+release, a real host, or a wheel that differs in code. The successor differs in its version
+string only, so this proves the channel and not a code update.
+
+## 10. Reproducing this page
 
 The release check, the manifest and the version command are code, not prose:
 

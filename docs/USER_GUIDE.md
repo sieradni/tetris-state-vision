@@ -1,6 +1,8 @@
 # User guide: install, run and update the read tool
 
-Status: **0.5.1, checked 2026-12-12.** This page is for a person who has never
+Status: **0.5.2, checked 2026-12-13.** The update path was checked end to end at
+`0.5.2` in [update-proof-r1.json](update-proof-r1.json); the rest of this page was
+checked at `0.5.1` on 2026-12-12 and is unchanged by that. This page is for a person who has never
 seen this project. It says what the tool is, what it can and cannot do, how to
 install it, how to run it, how to read its output, and how to update it.
 
@@ -85,13 +87,17 @@ lists that command's flags.
 
 ### Check that you have the right file
 
-The current release is `0.5.1`. Its wheel is:
+The current release is `0.5.2`. Its wheel is:
 
 | fact | value |
 |---|---|
-| file | `tetris_state_vision-0.5.1-py3-none-any.whl` |
-| size | `2,637,718` bytes |
-| sha256 | `aec01f7277f9c08988c8605a5f5ca009da17211a876d933dfd12e55b5430e826` |
+| file | `tetris_state_vision-0.5.2-py3-none-any.whl` |
+| size | `3,326,147` bytes |
+| sha256 | `4cf990a2546036f5946de70aa63f63c8456255b3352b6edceee7f79f74133c1d` |
+
+That size and digest belong to the wheel the update proof installed
+([update-proof-r1.json](update-proof-r1.json)); a wheel you build yourself carries its own
+build time, so compare the name and the version, and use the digest your feed states.
 
 To compute the digest on Windows PowerShell:
 
@@ -478,6 +484,9 @@ On Windows, in a new empty folder, with the wheel from `dist/feed`:
 | `read --checkpoint nowhere` | `checkpoint-missing` | `6` |
 | `read` without `--checkpoint` | `usage-invalid` | `9` |
 | `install` with `--extra-index-url` and the `simple/` tree (section 5) | `0.5.1` installed, `version` reported `0.5.1` | `0` |
+| `update --feed <feed> --save --config <config> --check`, then `update --check` (section 10) | feed saved; `update-available` with the newer wheel's sha256 | `0` |
+| `update` on Windows, then `version` (section 10) | `scheduled`, helper record `updated`, then `tool_version 0.5.3` | `0` |
+| the same image, read again after the update (section 10) | document `tool_version 0.5.3`, `needs_review`, `3` rows; `config.json` and the earlier files unchanged | `0` |
 | `install` with `--index-url` and the `simple/` tree only | `No solution found ... pillow was not found` | `1` |
 | install `==0.5.0`, then `generate` + `read` (section 10) | version `0.5.0`; document `tool_version 0.5.0`, `needs_review` | `0` |
 | `--upgrade` to `0.5.1`, then `generate` + `read` (section 10) | version `0.5.1`; document `tool_version 0.5.1`, `needs_review` | `0` |

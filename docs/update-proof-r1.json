@@ -1,0 +1,310 @@
+{
+  "check": "update-cycle",
+  "baseline": "0.5.2",
+  "successor": "0.5.3",
+  "feed": "<user>/feed",
+  "venv": "<venv>",
+  "user": "<user>",
+  "wheels": {
+    "0.5.2": {
+      "name": "tetris_state_vision-0.5.2-py3-none-any.whl",
+      "bytes": 3326147,
+      "sha256": "4cf990a2546036f5946de70aa63f63c8456255b3352b6edceee7f79f74133c1d"
+    },
+    "0.5.3": {
+      "name": "tetris_state_vision-0.5.3-py3-none-any.whl",
+      "bytes": 3326145,
+      "sha256": "1dd54a9439d69fd2f7f3286aba5140ac34b3f6ecdb39c143f251ff674fe19932"
+    }
+  },
+  "install_command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    "<venv>\\Scripts\\python.exe",
+    "--find-links",
+    "<user>\\feed",
+    "tetris-state-vision[train]"
+  ],
+  "update_command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    "<venv>\\Scripts\\python.exe",
+    "--upgrade",
+    "--find-links",
+    "<user>/feed",
+    "tetris-state-vision[train]"
+  ],
+  "update_apply": {
+    "mode": "scheduled",
+    "helper": [
+      "<venv>\\Scripts\\python.exe",
+      "-m",
+      "tetris_vision.update",
+      "apply",
+      "--feed",
+      "<user>/feed",
+      "--expect",
+      "0.5.3",
+      "--report",
+      "<user>/last-update.json"
+    ],
+    "completion": {
+      "feed": "<user>/feed",
+      "expect": "0.5.3",
+      "python": "<venv>\\Scripts\\python.exe",
+      "started": "2026-12-12T20:34:43",
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "<venv>\\Scripts\\python.exe",
+        "--upgrade",
+        "--find-links",
+        "<user>/feed",
+        "tetris-state-vision[train]"
+      ],
+      "installer_exit": 0,
+      "installed": "0.5.3",
+      "status": "updated",
+      "applied": true,
+      "finished": "2026-12-12T20:34:43"
+    }
+  },
+  "discovered": {
+    "before_publish": "0.5.2",
+    "after_publish": "0.5.3",
+    "status": "update-available",
+    "wheel": {
+      "name": "tetris_state_vision-0.5.3-py3-none-any.whl",
+      "bytes": 3326145,
+      "sha256": "1dd54a9439d69fd2f7f3286aba5140ac34b3f6ecdb39c143f251ff674fe19932"
+    }
+  },
+  "versions": {
+    "installed": "0.5.2",
+    "after_update": "0.5.3",
+    "document_before": "0.5.2",
+    "document_after": "0.5.3",
+    "document_schema": "1.4"
+  },
+  "kept_bytes": {
+    "config.json": "a6a621225e89ecdb1bf4102d3305c58324d904f77fbe430fa781b39a8439f612",
+    "data/read-before.json": "4827dd821b6c43f9dae8ff6438975817514633444326ace5c3ee4138598c10ed",
+    "data/read-before.png": "4f5c4906700b8340581b1d413f1a66e601e6b1cc03645574d7c292782542fbc4",
+    "data/state-20261204-dense-diverse-clean/image.png": "7332faa8c09fb6a209eef6a79d603ebc611541ebd2730ae0935b0d447bca4d75"
+  },
+  "kept_unchanged": true,
+  "read": {
+    "decision_before": "needs_review",
+    "decision_after": "needs_review",
+    "review_before": "required",
+    "review_after": "required"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "command": [
+        "uv",
+        "venv",
+        "<venv>"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.13.5\nCreating virtual environment at: <venv>\nActivate with: <venv>\\Scripts\\activate",
+      "seconds": 0.04
+    },
+    {
+      "step": 2,
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "<venv>\\Scripts\\python.exe",
+        "--find-links",
+        "<user>\\feed",
+        "tetris-state-vision[train]"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.13.5 environment at: <venv>\nResolved 13 packages in 220ms\nPrepared 1 package in 49ms\nInstalled 13 packages in 5.57s\n + filelock==4.5.2\n + fsspec==2026.9.0\n + jinja2==3.1.6\n + markupsafe==3.0.4\n + mpmath==1.3.0\n + networkx==3.7\n + numpy==2.5.5\n + pillow==12.3.0\n + setuptools==84.2.1\n + sympy==1.14.0\n + tetris-state-vision==0.5.2\n + torch==2.14.1\n + typing-extensions==4.16.0",
+      "seconds": 5.899
+    },
+    {
+      "step": 3,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "update",
+        "--feed",
+        "<user>\\feed",
+        "--save",
+        "--config",
+        "<user>\\config.json",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"feed\": \"<user>/feed\",\n  \"current\": \"0.5.2\",\n  \"available\": \"0.5.2\",\n  \"wheel\": {\n    \"name\": \"tetris_state_vision-0.5.2-py3-none-any.whl\",\n    \"bytes\": 3326147,\n    \"sha256\": \"4cf990a2546036f5946de70aa63f63c8456255b3352b6edceee7f79f74133c1d\"\n  },\n  \"newer\": false,\n  \"status\": \"up-to-date\",\n  \"saved\": \"<user>/config.json\"\n}",
+      "stderr": "",
+      "seconds": 0.352
+    },
+    {
+      "step": 4,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "{\"tool\": \"tetris-state-vision\", \"tool_version\": \"0.5.2\", \"api_version\": \"1.0\", \"document_schema\": \"1.4\", \"state_schema\": \"1.1\"}",
+      "stderr": "",
+      "seconds": 0.17
+    },
+    {
+      "step": 5,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "generate",
+        "--count",
+        "3",
+        "--seed",
+        "20261202",
+        "--output",
+        "<user>\\data"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"complete\", \"groups\": 3, \"images\": 15, \"seed\": 20261202, \"profile\": \"diverse\", \"generator_version\": \"0.5.2\", \"max_groups\": 64, \"max_image_pixels\": 2359296, \"generator_source_sha256\": \"fab07d180667781d5db42db5dab623f4037d8108611ac0fbd3c8a4ecb3abcda4\", \"pillow_version\": \"12.3.0\", \"note\": \"Synthetic annotation/label-integrity pilot; no released model or real-image score.\"}",
+      "stderr": "",
+      "seconds": 0.886
+    },
+    {
+      "step": 6,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "read",
+        "<user>\\data\\state-20261204-dense-diverse-clean\\image.png",
+        "--checkpoint",
+        "example",
+        "--out",
+        "<user>\\data\\read-before.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 15.772
+    },
+    {
+      "step": 7,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "draw",
+        "--input",
+        "<user>\\data\\read-before.json",
+        "--out",
+        "<user>\\data\\read-before.png"
+      ],
+      "exit": 0,
+      "stdout": "{\"out\": \"<user>/data/read-before.png\", \"size\": [496, 708], \"cell\": 28}",
+      "stderr": "",
+      "seconds": 0.325
+    },
+    {
+      "step": 8,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "{\"tool\": \"tetris-state-vision\", \"tool_version\": \"0.5.2\", \"api_version\": \"1.0\", \"document_schema\": \"1.4\", \"state_schema\": \"1.1\"}",
+      "stderr": "",
+      "seconds": 0.192
+    },
+    {
+      "step": 9,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "update",
+        "--check",
+        "--config",
+        "<user>\\config.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"feed\": \"<user>/feed\",\n  \"current\": \"0.5.2\",\n  \"available\": \"0.5.3\",\n  \"wheel\": {\n    \"name\": \"tetris_state_vision-0.5.3-py3-none-any.whl\",\n    \"bytes\": 3326145,\n    \"sha256\": \"1dd54a9439d69fd2f7f3286aba5140ac34b3f6ecdb39c143f251ff674fe19932\"\n  },\n  \"newer\": true,\n  \"status\": \"update-available\"\n}",
+      "stderr": "",
+      "seconds": 0.234
+    },
+    {
+      "step": 10,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "update",
+        "--config",
+        "<user>\\config.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"feed\": \"<user>/feed\",\n  \"current\": \"0.5.2\",\n  \"available\": \"0.5.3\",\n  \"wheel\": {\n    \"name\": \"tetris_state_vision-0.5.3-py3-none-any.whl\",\n    \"bytes\": 3326145,\n    \"sha256\": \"1dd54a9439d69fd2f7f3286aba5140ac34b3f6ecdb39c143f251ff674fe19932\"\n  },\n  \"newer\": true,\n  \"status\": \"scheduled\",\n  \"python\": \"C:\\\\tmp\\\\ctx-env\\\\Scripts\\\\python.exe\",\n  \"applied\": false,\n  \"helper\": [\n    \"C:\\\\tmp\\\\ctx-env\\\\Scripts\\\\python.exe\",\n    \"-m\",\n    \"tetris_vision.update\",\n    \"apply\",\n    \"--feed\",\n    \"<user>/feed\",\n    \"--expect\",\n    \"0.5.3\",\n    \"--report\",\n    \"<user>/last-update.json\"\n  ],\n  \"report\": \"<user>/last-update.json\",\n  \"note\": \"Windows keeps a running launcher locked, so a detached helper installs the wheel as soon as this command exits; the next command reports the new version\"\n}",
+      "stderr": "",
+      "seconds": 0.243
+    },
+    {
+      "step": 11,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "{\"tool\": \"tetris-state-vision\", \"tool_version\": \"0.5.3\", \"api_version\": \"1.0\", \"document_schema\": \"1.4\", \"state_schema\": \"1.1\"}",
+      "stderr": "",
+      "seconds": 0.224
+    },
+    {
+      "step": 12,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "read",
+        "<user>\\data\\state-20261204-dense-diverse-clean\\image.png",
+        "--checkpoint",
+        "example",
+        "--out",
+        "<user>\\data\\read-after.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 11.98
+    },
+    {
+      "step": 13,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "draw",
+        "--input",
+        "<user>\\data\\read-after.json",
+        "--out",
+        "<user>\\data\\read-after.png"
+      ],
+      "exit": 0,
+      "stdout": "{\"out\": \"<user>/data/read-after.png\", \"size\": [496, 708], \"cell\": 28}",
+      "stderr": "",
+      "seconds": 0.291
+    },
+    {
+      "step": 14,
+      "command": [
+        "<venv>\\Scripts\\tetris-vision.exe",
+        "update",
+        "--check",
+        "--config",
+        "<user>\\config.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"feed\": \"<user>/feed\",\n  \"current\": \"0.5.3\",\n  \"available\": \"0.5.3\",\n  \"wheel\": {\n    \"name\": \"tetris_state_vision-0.5.3-py3-none-any.whl\",\n    \"bytes\": 3326145,\n    \"sha256\": \"1dd54a9439d69fd2f7f3286aba5140ac34b3f6ecdb39c143f251ff674fe19932\"\n  },\n  \"newer\": false,\n  \"status\": \"up-to-date\",\n  \"last_update\": {\n    \"feed\": \"<user>/feed\",\n    \"expect\": \"0.5.3\",\n    \"python\": \"C:\\\\tmp\\\\ctx-env\\\\Scripts\\\\python.exe\",\n    \"started\": \"2026-12-12T20:34:43\",\n    \"command\": [\n      \"C:\\\\Users\\\\micha\\\\.local\\\\bin\\\\uv.EXE\",\n      \"pip\",\n      \"install\",\n      \"--python\",\n      \"C:\\\\tmp\\\\ctx-env\\\\Scripts\\\\python.exe\",\n      \"--upgrade\",\n      \"--find-links\",\n      \"<user>/feed\",\n      \"tetris-state-vision[train]\"\n    ],\n    \"installer_exit\": 0,\n    \"installed\": \"0.5.3\",\n    \"status\": \"updated\",\n    \"applied\": true,\n    \"finished\": \"2026-12-12T20:34:43\"\n  }\n}",
+      "stderr": "",
+      "seconds": 0.233
+    }
+  ],
+  "status": "passed"
+}
