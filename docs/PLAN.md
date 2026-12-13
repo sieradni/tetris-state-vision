@@ -370,6 +370,18 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-13 (u) - the cardinality premise is false on the corpus, so it is refused as a general parser rule.**
+EXP-173 closed tetromino cardinality on a measured loss, but that rule also assumed what Tetris does not promise: a board is a whole
+number of four-cell pieces. The owner's objection is measured, not argued. A census of the sampler's own truth on EXP-173's `120` boards
+(`docs/exp174-garbage-premise.json`, `9.272` s, no image and no read) finds `91` of `147` true connected groups are **not** multiples of
+four - `29` hold garbage (`583` garbage cells on `23` boards) and `62` are pieces broken by a line clear - and `68` of the `120` boards
+hold one. Applied to a perfect read, the rule deletes `2` true cells on `1` board; it spares the rest only because `90` of the `91` groups
+touch the floor row or the active piece, where `2,019` true cells sit. A floating-garbage map has no floor row to touch, so the rule would
+cut a correct stack there. The durable result is the standing clause this pass adds to [AGENTS.md](../AGENTS.md) clause 8: a board
+assumption is a property of the population, never of the game, and every rule, validator, decoder or corpus declaration resting on board
+structure names the populations it must hold on - a plain stack, a garbage mode and a floating-garbage custom mode - or it is refused
+whatever it scores on a plain corpus (DIRECTION addendum one hundred and three).
+
 **Current step, 2026-12-13 (t) - tetromino cardinality is closed; no board-level rule reaches the floor.**
 EXP-173 measured the multiplicity error first (`410` error cells inside groups that hold correct cells against `41` in
 groups of nothing but errors) and then applied the strongest rule that measurement admits - drop every connected group

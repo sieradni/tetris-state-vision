@@ -3856,3 +3856,32 @@ rather than by taste.
    amendment declaring slot geometry - and neither is decidable inside this pass's budget.
 5. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed, `0.540030` stays the banked refit, the development
    and audit splits stay unread and unspent, the `166` captures stay **no**, nothing is pushed or shipped.
+
+## Addendum one hundred and three - the cardinality premise is not a property of Tetris, and the corpus proves it (2026-12-13)
+
+EXP-173 refused its cardinality rule on a measured loss. That refusal is the smaller reason to refuse it. The bigger one is that
+the rule's premise - a board is a whole number of four-cell pieces - is not true of the game, and the sampler's own truth already
+breaks it.
+
+1. **Tetris does not promise tetrominoes.** Garbage arrives as a ten-cell row with a hole, a custom mode or a puzzle map may hold
+   floating material that is no piece, and a line clear can leave a fragment of a piece. A rule that drops every group of a
+   non-multiple-of-four size therefore deletes real cells on any board of those kinds, and the parser must stay general enough to
+   read them.
+2. **The sampler's truth breaks the premise on the block EXP-173 used.** Census over the same `120` boards
+   (`scripts/exp174_garbage_premise.py`, `docs/exp174-garbage-premise.json`, `9.272` s, no image, no parser, no label): of `147` true
+   connected groups, **`91` are not multiples of four** - `29` hold garbage cells (`583` garbage cells on `23` of the `120` boards) and
+   `62` are pieces broken by a clear. `68` of the `120` boards hold at least one such group.
+3. **A perfect read still loses cells to the rule.** Applied to the truth itself, the rule drops `2` true cells on `1` board. It drops
+   so few only because `90` of the `91` groups touch the floor row or the active piece, which the rule exempts: `2,019` true cells sit
+   in those groups and are saved by that accident, not by the rule. A floating-garbage map has no floor row to touch, so the same rule
+   would cut a stack that is correct.
+4. **So the rule is refused twice, and the second reason is the durable one.** EXP-173 measured `-0.008825` pooled with `fourwide` at
+   `-0.020022`; this census shows the rule cannot be made safe by a better read, because its premise is false on a board the programme
+   already simulates. Addendum one hundred and two's premise line ("a board is always a whole number of tetrominoes") is corrected here
+   and kept unedited as the record of what was believed when the card was written.
+5. **The standing rule is [AGENTS.md](../AGENTS.md) clause 8.** A board assumption is a property of the population, never of the game;
+   any rule, validator, decoder or corpus declaration resting on board structure names the populations it must hold on (a plain stack, a
+   garbage mode, a floating-garbage custom mode), and a rule that fails one of them is refused however well it scores on a plain corpus.
+   Engineered structure stays a teacher and an instrument, never a gate on the read.
+6. **Nothing moves.** `src/` is untouched, the census is an instrument off the inference path, `0.455638` stays deployed and `0.540030` the
+   banked refit, the development and audit splits stay unread and unspent, the `166` captures stay **no**, nothing is pushed or shipped.

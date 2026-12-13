@@ -15135,5 +15135,55 @@ All five gates held, including the control: the document's pooled per-cell F1 on
 - **The object is closed.** Global tetromino cardinality, component-size selection and floor connectivity are all refused
   on measurement: `-0.008825`, `-0.0200` and `+0.005053 with a client below zero`. The multiplicity error is inside the
   read's own groups, not in their sizes, so no board-level rule over the document reaches the `+0.020` floor.
+
+## EXP-174 - is a board a whole number of tetrominoes? A census of the sampler's own truth (board level, no read, no model)
+
+Status: **registered with its receipt**, 2026-12-13, by the owner's objection that the EXP-173 rule assumes what Tetris does not
+promise. The determination, population and kill below were fixed in the instrument before its first execution; the second execution
+added census counters to the same block and chose no rule, and its verdict is identical. Instrument
+`scripts/exp174_garbage_premise.py`; report [exp174-garbage-premise.json](exp174-garbage-premise.json).
+
+- Question: EXP-173 dropped every connected group whose size is not a multiple of four, which needs one premise - the board is made
+  only of four-cell pieces. Garbage arrives as a ten-cell row with a hole, a custom mode or a puzzle map may hold floating material
+  that is no piece, and a clear can leave a fragment. Does that premise hold on the sampler's own truth?
+- Population: EXP-173's exact block - the three held-out clients, `40` boards each at `700000 + client_index*1000 + index`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]`, `client.queue_count`-length queues: `120` boards, `4,163` occupied cells, `583` of
+  them garbage. Read from `World.locked`, so the census is exact: no image, no read, no label, no lattice.
+- Admission: a deterministic census of the committed sampler. It fits nothing, trains nothing, adds no parameter and stays off the
+  inference path; `src/` is untouched.
+- Kill: the premise is refused if either (1) any true connected group has a size that is not a multiple of four, or (2) the EXP-173
+  rule applied to the truth (keep the floor row and the active cells, drop every other non-multiple-of-four group) deletes `1` or more
+  true cells. Both are measured, so the declared determination is `premise-false`.
+- Cost: `120` simulated worlds with no rendering; measured `8.566` s on the first execution and `9.272` s on the re-run, one thread.
+- Disk: the single report `docs/exp174-garbage-premise.json`; no image, frame, crop, weight or array retained.
+- Cheapest instrument: the letters `World.locked` already carries - no parser is involved, so a number here cannot be an artefact of
+  the read it is meant to constrain.
+
+### Result (2026-12-13, `docs/exp174-garbage-premise.json`, `premise-false`)
+
+| measure | value |
+|---|---|
+| boards / true occupied cells | `120` / `4,163` |
+| boards holding garbage / garbage cells | `23` / `583` |
+| true connected groups | `147` |
+| true groups whose size is not a multiple of four | **`91`** |
+| - of those, holding garbage cells | `29` |
+| - of those, pieces broken by a clear | `62` |
+| boards holding such a group | `68` |
+| true cells in those groups | `2,019` |
+| true cells the rule deletes on a perfect read | **`2`** (on `1` board, `realmatch_fourtris`) |
+| such groups exempt by touching the floor row or the active cells | `90` of `91` |
+
+- **The premise is false on the programme's own corpus.** `62%` of true groups are not multiples of four, on a block where only `23`
+  of `120` boards hold garbage at all: the rest are pieces that a line clear broke, which the simulator's `_settle` docstring already
+  declares.
+- **The rule survives here by an accident, not by validity.** It deletes only `2` true cells because `90` of the `91` groups touch the
+  floor row or the active piece, the two exemptions it carries. `2,019` true cells sit in those groups. On a floating-garbage puzzle
+  map there is no floor row to touch, so the same rule cuts a correct stack.
+- **This is the durable reason the cardinality object is closed.** EXP-173's `-0.008825` is a result about this corpus; this census is
+  a statement about the rule, and no better read repairs it.
+- **The standing rule is [AGENTS.md](../AGENTS.md) clause 8.** A board assumption is a property of the population, never of the game;
+  any rule, validator, decoder or corpus declaration resting on board structure names the populations it must hold on. Nothing is
+  wired, `src/` is untouched, `0.455638` stays deployed and `0.540030` the banked refit.
 - **Nothing is wired.** `src/` is untouched, the rule is an instrument off the inference path, `0.455638` stays deployed
   and `0.540030` the banked refit, and no gate, threshold or claim changes.

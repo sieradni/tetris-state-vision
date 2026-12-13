@@ -247,6 +247,21 @@ by the instrument rather than by the data.
    lever cited the failed first attempt while `receipts` held the passing re-issue (V-275), so the
    same test now refuses any arm receipt that is missing, failed, dirty or unanchored.
 
+8. **A board assumption is a property of the population, never of the game (EXP-174).** Tetris does
+   not promise that a board is a whole number of four-cell pieces. Garbage arrives as a ten-cell row
+   with a hole, a custom mode or a puzzle map may hold floating material that is no piece at all, and
+   a line clear can leave a fragment of a piece. So "a group whose size is not a multiple of four is
+   a misread" is a statement about one corpus, not a rule about boards. Measured on EXP-173's block
+   against the sampler's own truth (`scripts/exp174_garbage_premise.py`, `docs/exp174-garbage-premise.json`):
+   `91` of `147` true connected groups are **not** multiples of four (`29` hold garbage, `62` are
+   pieces broken by a clear), and EXP-173's rule deletes `2` true cells on `1` board **even with a
+   perfect read**; `90` of those `91` groups escape only because they touch the floor row or the
+   active piece. Any rule, validator, decoder or corpus declaration that rests on board structure
+   must name the board populations it must hold on - a plain stack, a garbage mode, a
+   floating-garbage custom mode - and a rule that fails one of them is refused as a parser or product
+   rule however well it scores on a plain corpus. Engineered structure is a teacher and an instrument
+   (DIRECTION section 3), never a gate on the read.
+
 ## Error corrections do not transfer across populations (2026-11-22)
 
 Binding with [docs/EXP038_REFINE.md](docs/EXP038_REFINE.md),
