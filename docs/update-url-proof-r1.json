@@ -1,0 +1,339 @@
+{
+  "check": "update-cycle-https",
+  "url": "https://127.0.0.1:51909/releases/latest/download",
+  "install_url": "https://127.0.0.1:51909/releases/download/v0.5.3/tetris_state_vision-0.5.3-py3-none-any.whl",
+  "server": "127.0.0.1:51909",
+  "tls": {
+    "leaf": "cert.pem",
+    "ca_bundle": "bundle.pem",
+    "trust_environment": "SSL_CERT_FILE",
+    "verification": "enabled; the server certificate is verified against the CA",
+    "ca_sha256": "62bbbd83b351fd60de9ba0aa390cce30b2c601a86a2218a7df774208f38b5ed3"
+  },
+  "baseline": "0.5.3",
+  "successor": "0.5.4",
+  "wheels": {
+    "0.5.3": {
+      "name": "tetris_state_vision-0.5.3-py3-none-any.whl",
+      "bytes": 3326591,
+      "sha256": "96a991e3c6e10501d3f9089ea43e6b679eb71c6e3234cb7cdc9ec8bf6b85afd6"
+    },
+    "0.5.4": {
+      "name": "tetris_state_vision-0.5.4-py3-none-any.whl",
+      "bytes": 3326672,
+      "sha256": "f6705c94fab20198589be7e6791468178e80d7c79c8da113ccb6c33038ab45ab"
+    }
+  },
+  "behaviour": {
+    "before": "`about` exits 9 (usage-invalid)",
+    "after": "`about` exits 0 and prints the installed version and feed",
+    "evidence": {
+      "before": {
+        "command": [
+          "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+          "about"
+        ],
+        "exit": 9,
+        "stdout": "",
+        "stderr": "usage: tetris-vision [-h] [--version]\n                     {validate,read,generate,evaluate,draw,update,version} ...\ntetris-vision: usage-invalid: argument command: invalid choice: 'about' (choose from validate, read, generate, evaluate, draw, update, version)",
+        "seconds": 0.227
+      },
+      "after": {
+        "command": [
+          "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+          "about"
+        ],
+        "exit": 0,
+        "stdout": "{\"tool\": \"tetris-vision\", \"version\": \"0.5.4\", \"feed\": \"https://127.0.0.1:51909/releases/latest/download\"}",
+        "stderr": "",
+        "seconds": 0.299
+      }
+    }
+  },
+  "install_command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    "C:\\tmp\\ctx-url-env\\Scripts\\python.exe",
+    "tetris-state-vision[train] @ https://127.0.0.1:51909/releases/download/v0.5.3/tetris_state_vision-0.5.3-py3-none-any.whl"
+  ],
+  "update_command": [
+    "C:\\Users\\micha\\.local\\bin\\uv.EXE",
+    "pip",
+    "install",
+    "--python",
+    "C:\\tmp\\ctx-url-env\\Scripts\\python.exe",
+    "--upgrade",
+    "https://127.0.0.1:51909/releases/latest/download/tetris_state_vision-0.5.4-py3-none-any.whl"
+  ],
+  "update_apply": {
+    "mode": "scheduled",
+    "helper": [
+      "C:\\tmp\\ctx-url-env\\Scripts\\python.exe",
+      "-m",
+      "tetris_vision.update",
+      "apply",
+      "--feed",
+      "https://127.0.0.1:51909/releases/latest/download",
+      "--expect",
+      "0.5.4",
+      "--wheel",
+      "tetris_state_vision-0.5.4-py3-none-any.whl",
+      "--report",
+      "C:/tmp/ctx-url-user/last-update.json"
+    ],
+    "completion": {
+      "feed": "https://127.0.0.1:51909/releases/latest/download",
+      "expect": "0.5.4",
+      "wheel": "tetris_state_vision-0.5.4-py3-none-any.whl",
+      "python": "C:\\tmp\\ctx-url-env\\Scripts\\python.exe",
+      "started": "2026-12-12T21:35:48",
+      "command": [
+        "C:\\Users\\micha\\.local\\bin\\uv.EXE",
+        "pip",
+        "install",
+        "--python",
+        "C:\\tmp\\ctx-url-env\\Scripts\\python.exe",
+        "--upgrade",
+        "https://127.0.0.1:51909/releases/latest/download/tetris_state_vision-0.5.4-py3-none-any.whl"
+      ],
+      "installer_exit": 0,
+      "installed": "0.5.4",
+      "status": "updated",
+      "applied": true,
+      "finished": "2026-12-12T21:35:48"
+    }
+  },
+  "discovered": {
+    "before_publish": "0.5.3",
+    "after_publish": "0.5.4",
+    "status": "update-available",
+    "wheel": {
+      "name": "tetris_state_vision-0.5.4-py3-none-any.whl",
+      "bytes": 3326672,
+      "sha256": "f6705c94fab20198589be7e6791468178e80d7c79c8da113ccb6c33038ab45ab"
+    }
+  },
+  "versions": {
+    "installed": "0.5.3",
+    "after_update": "0.5.4",
+    "document_before": "0.5.3",
+    "document_after": "0.5.4",
+    "document_schema": "1.4"
+  },
+  "kept_bytes": {
+    "config.json": "e9a872fed5905209f56a4bd021d88ba22add3c207182ec655d62a964638fe56a",
+    "data/read-before.json": "6cc3deb68cca54900a255cf13a89025c251daada4ec54e6f703bf8dda3e2c2f4",
+    "data/read-before.png": "4f5c4906700b8340581b1d413f1a66e601e6b1cc03645574d7c292782542fbc4",
+    "data/state-20261204-dense-diverse-clean/image.png": "7332faa8c09fb6a209eef6a79d603ebc611541ebd2730ae0935b0d447bca4d75"
+  },
+  "kept_unchanged": true,
+  "steps": [
+    {
+      "step": 1,
+      "command": [
+        "uv",
+        "venv",
+        "C:\\tmp\\ctx-url-env"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.13.5\nCreating virtual environment at: C:\\tmp\\ctx-url-env\nActivate with: C:\\tmp\\ctx-url-env\\Scripts\\activate",
+      "seconds": 0.046
+    },
+    {
+      "step": 2,
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "C:\\tmp\\ctx-url-env\\Scripts\\python.exe",
+        "tetris-state-vision[train] @ https://127.0.0.1:51909/releases/download/v0.5.3/tetris_state_vision-0.5.3-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.13.5 environment at: C:\\tmp\\ctx-url-env\nResolved 13 packages in 128ms\nDownloading tetris-state-vision (3.2MiB)\n Downloaded tetris-state-vision\nPrepared 1 package in 58ms\nInstalled 13 packages in 5.35s\n + filelock==4.5.2\n + fsspec==2026.9.0\n + jinja2==3.1.6\n + markupsafe==3.0.4\n + mpmath==1.3.0\n + networkx==3.7\n + numpy==2.5.5\n + pillow==12.3.0\n + setuptools==84.2.1\n + sympy==1.14.0\n + tetris-state-vision==0.5.3 (from https://127.0.0.1:51909/releases/download/v0.5.3/tetris_state_vision-0.5.3-py3-none-any.whl)\n + torch==2.14.1\n + typing-extensions==4.16.0",
+      "seconds": 5.615
+    },
+    {
+      "step": 3,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "update",
+        "--feed",
+        "https://127.0.0.1:51909/releases/latest/download",
+        "--save",
+        "--config",
+        "C:\\tmp\\ctx-url-user\\config.json",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"feed\": \"https://127.0.0.1:51909/releases/latest/download\",\n  \"current\": \"0.5.3\",\n  \"available\": \"0.5.3\",\n  \"wheel\": {\n    \"name\": \"tetris_state_vision-0.5.3-py3-none-any.whl\",\n    \"bytes\": 3326591,\n    \"sha256\": \"96a991e3c6e10501d3f9089ea43e6b679eb71c6e3234cb7cdc9ec8bf6b85afd6\"\n  },\n  \"newer\": false,\n  \"status\": \"up-to-date\",\n  \"saved\": \"C:/tmp/ctx-url-user/config.json\"\n}",
+      "stderr": "",
+      "seconds": 0.716
+    },
+    {
+      "step": 4,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "{\"tool\": \"tetris-state-vision\", \"tool_version\": \"0.5.3\", \"api_version\": \"1.0\", \"document_schema\": \"1.4\", \"state_schema\": \"1.1\"}",
+      "stderr": "",
+      "seconds": 0.229
+    },
+    {
+      "step": 5,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "generate",
+        "--count",
+        "3",
+        "--seed",
+        "20261202",
+        "--output",
+        "C:\\tmp\\ctx-url-user\\data"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"complete\", \"groups\": 3, \"images\": 15, \"seed\": 20261202, \"profile\": \"diverse\", \"generator_version\": \"0.5.3\", \"max_groups\": 64, \"max_image_pixels\": 2359296, \"generator_source_sha256\": \"618a2b976b292cb1b2da866200b81de98a1bf8ae3a83ffc49d09c89bfd66aa8d\", \"pillow_version\": \"12.3.0\", \"note\": \"Synthetic annotation/label-integrity pilot; no released model or real-image score.\"}",
+      "stderr": "",
+      "seconds": 0.995
+    },
+    {
+      "step": 6,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "read",
+        "C:\\tmp\\ctx-url-user\\data\\state-20261204-dense-diverse-clean\\image.png",
+        "--checkpoint",
+        "example",
+        "--out",
+        "C:\\tmp\\ctx-url-user\\data\\read-before.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 16.543
+    },
+    {
+      "step": 7,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "draw",
+        "--input",
+        "C:\\tmp\\ctx-url-user\\data\\read-before.json",
+        "--out",
+        "C:\\tmp\\ctx-url-user\\data\\read-before.png"
+      ],
+      "exit": 0,
+      "stdout": "{\"out\": \"C:/tmp/ctx-url-user/data/read-before.png\", \"size\": [496, 708], \"cell\": 28}",
+      "stderr": "",
+      "seconds": 0.383
+    },
+    {
+      "step": 8,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "about"
+      ],
+      "exit": 9,
+      "stdout": "",
+      "stderr": "usage: tetris-vision [-h] [--version]\n                     {validate,read,generate,evaluate,draw,update,version} ...\ntetris-vision: usage-invalid: argument command: invalid choice: 'about' (choose from validate, read, generate, evaluate, draw, update, version)",
+      "seconds": 0.227
+    },
+    {
+      "step": 9,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "{\"tool\": \"tetris-state-vision\", \"tool_version\": \"0.5.3\", \"api_version\": \"1.0\", \"document_schema\": \"1.4\", \"state_schema\": \"1.1\"}",
+      "stderr": "",
+      "seconds": 0.222
+    },
+    {
+      "step": 10,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "update",
+        "--check",
+        "--config",
+        "C:\\tmp\\ctx-url-user\\config.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"feed\": \"https://127.0.0.1:51909/releases/latest/download\",\n  \"current\": \"0.5.3\",\n  \"available\": \"0.5.4\",\n  \"wheel\": {\n    \"name\": \"tetris_state_vision-0.5.4-py3-none-any.whl\",\n    \"bytes\": 3326672,\n    \"sha256\": \"f6705c94fab20198589be7e6791468178e80d7c79c8da113ccb6c33038ab45ab\"\n  },\n  \"newer\": true,\n  \"status\": \"update-available\"\n}",
+      "stderr": "",
+      "seconds": 0.56
+    },
+    {
+      "step": 11,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "update",
+        "--config",
+        "C:\\tmp\\ctx-url-user\\config.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"feed\": \"https://127.0.0.1:51909/releases/latest/download\",\n  \"current\": \"0.5.3\",\n  \"available\": \"0.5.4\",\n  \"wheel\": {\n    \"name\": \"tetris_state_vision-0.5.4-py3-none-any.whl\",\n    \"bytes\": 3326672,\n    \"sha256\": \"f6705c94fab20198589be7e6791468178e80d7c79c8da113ccb6c33038ab45ab\"\n  },\n  \"newer\": true,\n  \"status\": \"scheduled\",\n  \"python\": \"C:\\\\tmp\\\\ctx-url-env\\\\Scripts\\\\python.exe\",\n  \"applied\": false,\n  \"helper\": [\n    \"C:\\\\tmp\\\\ctx-url-env\\\\Scripts\\\\python.exe\",\n    \"-m\",\n    \"tetris_vision.update\",\n    \"apply\",\n    \"--feed\",\n    \"https://127.0.0.1:51909/releases/latest/download\",\n    \"--expect\",\n    \"0.5.4\",\n    \"--wheel\",\n    \"tetris_state_vision-0.5.4-py3-none-any.whl\",\n    \"--report\",\n    \"C:/tmp/ctx-url-user/last-update.json\"\n  ],\n  \"report\": \"C:/tmp/ctx-url-user/last-update.json\",\n  \"note\": \"Windows keeps a running launcher locked, so a detached helper installs the wheel as soon as this command exits; the next command reports the new version\"\n}",
+      "stderr": "",
+      "seconds": 0.553
+    },
+    {
+      "step": 12,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "{\"tool\": \"tetris-state-vision\", \"tool_version\": \"0.5.4\", \"api_version\": \"1.0\", \"document_schema\": \"1.4\", \"state_schema\": \"1.1\"}",
+      "stderr": "",
+      "seconds": 0.273
+    },
+    {
+      "step": 13,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "about"
+      ],
+      "exit": 0,
+      "stdout": "{\"tool\": \"tetris-vision\", \"version\": \"0.5.4\", \"feed\": \"https://127.0.0.1:51909/releases/latest/download\"}",
+      "stderr": "",
+      "seconds": 0.299
+    },
+    {
+      "step": 14,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "read",
+        "C:\\tmp\\ctx-url-user\\data\\state-20261204-dense-diverse-clean\\image.png",
+        "--checkpoint",
+        "example",
+        "--out",
+        "C:\\tmp\\ctx-url-user\\data\\read-after.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 12.777
+    },
+    {
+      "step": 15,
+      "command": [
+        "C:\\tmp\\ctx-url-env\\Scripts\\tetris-vision.exe",
+        "update",
+        "--check",
+        "--config",
+        "C:\\tmp\\ctx-url-user\\config.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"feed\": \"https://127.0.0.1:51909/releases/latest/download\",\n  \"current\": \"0.5.4\",\n  \"available\": \"0.5.4\",\n  \"wheel\": {\n    \"name\": \"tetris_state_vision-0.5.4-py3-none-any.whl\",\n    \"bytes\": 3326672,\n    \"sha256\": \"f6705c94fab20198589be7e6791468178e80d7c79c8da113ccb6c33038ab45ab\"\n  },\n  \"newer\": false,\n  \"status\": \"up-to-date\",\n  \"last_update\": {\n    \"feed\": \"https://127.0.0.1:51909/releases/latest/download\",\n    \"expect\": \"0.5.4\",\n    \"wheel\": \"tetris_state_vision-0.5.4-py3-none-any.whl\",\n    \"python\": \"C:\\\\tmp\\\\ctx-url-env\\\\Scripts\\\\python.exe\",\n    \"started\": \"2026-12-12T21:35:48\",\n    \"command\": [\n      \"C:\\\\Users\\\\micha\\\\.local\\\\bin\\\\uv.EXE\",\n      \"pip\",\n      \"install\",\n      \"--python\",\n      \"C:\\\\tmp\\\\ctx-url-env\\\\Scripts\\\\python.exe\",\n      \"--upgrade\",\n      \"https://127.0.0.1:51909/releases/latest/download/tetris_state_vision-0.5.4-py3-none-any.whl\"\n    ],\n    \"installer_exit\": 0,\n    \"installed\": \"0.5.4\",\n    \"status\": \"updated\",\n    \"applied\": true,\n    \"finished\": \"2026-12-12T21:35:48\"\n  }\n}",
+      "stderr": "",
+      "seconds": 0.452
+    }
+  ],
+  "status": "passed"
+}

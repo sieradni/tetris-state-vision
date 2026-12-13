@@ -493,8 +493,9 @@ test artifact (`scripts/make_successor_wheel.py --add-about-command`) that carri
 user-visible change on top of its version: a new `about` command, so the update can be
 told apart from a no-op by running it.
 
-Receipt `runs/update-url-proof-r1-job.json` (`passed`, exit `0`, `82.174` s, peak job
-commit `611,389,440` B under the declared `4,096` MiB) and report
+Receipt `runs/update-url-proof-r1-job.json` (`passed`, exit `0`, `43.030` s, peak job
+commit `610,828,288` B under the declared `4,096` MiB, `git_dirty: false` at `478db2a`)
+and report
 [update-url-proof-r1.json](update-url-proof-r1.json):
 
 | step | what ran | result |
@@ -513,7 +514,7 @@ commit `611,389,440` B under the declared `4,096` MiB) and report
 
 | wheel | bytes | sha256 |
 |---|---|---|
-| `tetris_state_vision-0.5.3-py3-none-any.whl` | `3,326,591` | the report records it |
+| `tetris_state_vision-0.5.3-py3-none-any.whl` | `3,326,591` | `96a991e3c6e10501d3f9089ea43e6b679eb71c6e3234cb7cdc9ec8bf6b85afd6` |
 | `tetris_state_vision-0.5.4-py3-none-any.whl` (test artifact) | `3,326,672` | `f6705c94fab20198589be7e6791468178e80d7c79c8da113ccb6c33038ab45ab` |
 
 The `0.5.4` wheel is not published and claims nothing: `scripts/make_successor_wheel.py`
