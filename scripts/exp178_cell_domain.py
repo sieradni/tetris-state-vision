@@ -138,6 +138,7 @@ def main(argv=None):
                 record["frame"] = None
                 records.append(record)
                 continue
+            record["board"] = [float(value) for value in board]
             found = search(model, prepared, board, cell, record["declared_slot"])
             record.update(found)
             record["iou"] = union_iou(found["box"], record["declared_slot"])
@@ -170,9 +171,47 @@ def main(argv=None):
                               "difference": (hits/len(rows)-baseline) if rows else None}
         if rows:
             pooled.append(per_client[client]["difference"])
+    shares = {name: block["slot_at_iou_half"]/block["boards"] for name, block in per_client.items() if block["boards"]}
+    pooled_difference = float(np.mean(pooled)) if pooled else None
+    claims = {
+        "the_cell_domain_contains_the_true_slot": {
+            "claim": "the declared slot is inside the candidate set on at least `0.95` of scored boards",
+            "verdict": "met" if scored and all(row["truth_in_domain"] for row in scored) else "refused",
+            "boards": len(scored), "bar": 0.95},
+        "the_shipped_ranking_finds_the_slot": {
+            "claim": "the truth is the search's first choice on at least `0.50` of scored boards",
+            "verdict": "met" if scored and summary["truth_ranked_first"]/len(scored) >= .5 else "refused",
+            "share": summary["truth_ranked_first"]/len(scored) if scored else None, "bar": 0.50},
+        "the_hold_is_named_at_the_cell_domain_box": {
+            "claim": "the pooled difference against the shipped hold term is at least `+0.20` and every client "
+                     "reaches slot IoU `>= 0.5` on `0.90` of its boards",
+            "verdict": "met" if (pooled_difference is not None and pooled_difference >= GAIN_BAR
+                                 and all(share >= IOU_BAR for share in shares.values())) else "refused",
+            "pooled": pooled_difference, "shares": shares, "bar": GAIN_BAR, "iou_bar": IOU_BAR},
+    }
+    gates = {
+        "population_is_the_declared_block": bool(len(records) == len({row["seed"] for row in records})
+                                                 and len(records) == (6 if arguments.pilot
+                                                                      else 40*len(set(row["client"] for row in records)))),
+        "the_shipped_source_is_untouched": not git_state()["src_dirty"],
+        "every_scored_board_has_a_lattice_and_a_slot": bool(scored and all(row.get("board")
+                                                                           and row["declared_slot"] for row in scored)),
+        "the_naming_read_is_exp170s_declared_one": bool(set(shapes) == set(PIECES)
+                                                         and silhouette_guess.__module__ == "exp175_panel_box"),
+        "the_oracle_read_is_reported_beside_the_arm": bool(scored and all("oracle_guess" in row for row in scored)),
+    }
+    void = not all(gates.values())
+    met = sum(1 for claim in claims.values() if claim["verdict"] == "met")
+    determination = "void" if void else {3: "units-repaired", 1: "units-necessary-not-sufficient",
+                                         2: "units-necessary-not-sufficient",
+                                         0: "units-insufficient"}[met] if met < 3 else "units-repaired"
+    if void:
+        determination = "void"
+
     report = {"experiment": "EXP-178", "git": git_state(), "pilot": bool(arguments.pilot),
               "boards": arguments.boards, "summary": summary, "per_client": per_client,
-              "pooled_difference": float(np.mean(pooled)) if pooled else None,
+              "pooled_difference": pooled_difference, "claims": claims, "gates": gates,
+              "void": void, "determination": determination,
               "domain": {"x_cells": list(X_RANGE), "y_cells": list(Y_RANGE), "step_cells": STEP,
                          "icon_ratios": list(ICON_RATIOS), "refine_cells": REFINE,
                          "units": "ratios of the read's own lattice cell pitch"},
@@ -181,8 +220,8 @@ def main(argv=None):
                                                  else "exp178-cell-domain.json"))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=1)+"\n", encoding="utf-8", newline="\n")
-    print(json.dumps({"summary": summary, "per_client": per_client,
-                      "pooled": report["pooled_difference"]}, indent=1))
+    print(json.dumps({"summary": summary, "gates": gates, "claims": claims,
+                      "determination": determination, "pooled": pooled_difference}, indent=1))
     print(f"pilot={arguments.pilot} seconds={report['seconds']}")
     return 0
 
