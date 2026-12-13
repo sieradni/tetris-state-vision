@@ -15187,3 +15187,52 @@ added census counters to the same block and chose no rule, and its verdict is id
   wired, `src/` is untouched, `0.455638` stays deployed and `0.540030` the banked refit.
 - **Nothing is wired.** `src/` is untouched, the rule is an instrument off the inference path, `0.455638` stays deployed
   and `0.540030` the banked refit, and no gate, threshold or claim changes.
+
+## EXP-175 - is the hold-panel box a search-domain defect, or does the trained box read not identify the panel? (the box, no model, no fit)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp175_panel_box.py`; the block, the
+claims, the gates and the arm live in it and are committed with this card. The pilot below was run before the card and
+chose nothing.
+
+- Question: EXP-171 measured the silhouette hold read at the box the shipped `align_hold` search returns - `7`/`13`/`3`
+  of `40` boards a held-out client - against `240` of `240` at the renderer's granted box (EXP-170). The box is the term.
+  Is the wrong box a **search-domain** defect (the true slot lies outside the window the search scans, so no ranking
+  could find it), or a **scoring** defect (the slot is inside the window and ranked wrongly)?
+- **The pilot, disclosed** (`docs/exp175-panel-box-pilot.json`, `6` scored boards at the block's first seed a client, not
+  scored as evidence): the true slot is at `67.0`-`96.2` prepared pixels on x and `63.8`-`177.7` on y, its piece is
+  `55`-`77` pixels wide and `27`-`39` tall, and **not one of the `6` boards has its truth inside the scanned domain** -
+  `HOLD_LIMITS` scans x in `[-24, 40]` and y in `[0, 128]` **saved-image pixels**, and `ICON_SIZES` spans `6..12`, which
+  cannot express a `14`-source-pixel icon resampled into a `1.2`-`1.4x` capture. The pilot also measured the repair the
+  card then declares: a whole-frame scan over the same trained slot classifier picks a **queue** icon at probability
+  `1.0` and never the hold, because the classifier resamples every crop to `32` by `16` and is therefore **scale-blind**
+  and **identity-blind**.
+- **The arm, declared here.** One domain-free search of the whole prepared frame over the same trained slot classifier,
+  icon sizes the renderer's `_icon` rule over a short ratio ladder of the measured cell pitch
+  (`0.34`/`0.40`/`0.46`/`0.50`), stride half an icon, the eight strongest crops refined at one pixel and decided by the
+  classifier's own value, then EXP-169's seven declared `4`-by-`2` silhouettes with EXP-170's `0.10` ink floor. It fits
+  nothing, adds no parameter and changes nothing under `src/`.
+- Admission: a **deterministic instrument, declared here and not on the inference path**. No fit, no label, no new
+  truth: the true slot is the renderer's own declared layout (`meta["layout"]["hold"]`, `_draw_hold`'s `30`-pixel header
+  and `6`-pixel inset, `_mini_icon`'s centred `4*icon` by `2*icon` piece), which EXP-164 already writes.
+- Population: `40` boards per held-out client at `700000 + client_index*1000 + index`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]`, `client.queue_count`-length queues - EXP-154's block, the one EXP-171's
+  `7`/`13`/`3` was measured on. `120` pooled held-out boards.
+- **Resolution.** The unit is the board; `120` boards resolve `0.077` per board at the block's spread, and
+  `tools/power_check.py --sd 0.3 --bar 0.200` plans `20` cases, so the `+0.20` bar below is resolvable and the `0.020`
+  floor is not claimed here.
+- **Claims, fixed here.** (1) `the_hold_is_named_at_the_domain_free_box` - every held-out client's eight-class exact
+  accuracy against the world is at least `0.90`. (2) `the_repaired_box_beats_the_shipped_hold_term` - the pooled paired
+  per-board difference against the shipped document's own hold term (`0.150000`, EXP-171) is at least `+0.20`.
+- Admission gates, all five required or the run is **void**: the declared block with no repeated seed; `git status`
+  clean under `src/`; the silhouette read at the **shipped** search's box reproducing EXP-171's `7`/`13`/`3` per client
+  to `1e-9`; the read using exactly the seven declared silhouettes and the `0.10` floor; and every scored board having
+  a declared box.
+- **Artifact determination:** `box-widening-fails` (no claim met), `box-widening-partial` (one met), `box-widening-reads`
+  (both met), `void` (a gate failed, named in the report).
+- Kill: the `0.90` per-client identity bar and the `+0.20` pooled bar are not moved after the run, the ratio ladder and
+  the stride are not re-tuned, and a re-issue is a new card naming this one.
+- Cost: `120` renders and `120` prepared frames, one whole-frame scan each; ceiling `1,024` MiB, `1,800` s and `2,400`
+  work items; the pilot measured `3.2` s a board.
+- Disk: the report `docs/exp175-panel-box.json` and its pilot only; no frame, crop, weight or array is retained (V-391).
+- Cheapest instrument: this card's three arithmetic tests per board - the true slot against the domain the search
+  declares - which need no read, no fit and no parser.

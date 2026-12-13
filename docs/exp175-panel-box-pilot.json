@@ -1,0 +1,736 @@
+{
+ "experiment": "EXP-175",
+ "git": {
+  "head": "20dfee3a56efb64f5a9616e93bd5957d25c087c9",
+  "dirty": true,
+  "src_dirty": false
+ },
+ "boards": 2,
+ "clients": "held-out",
+ "void": true,
+ "question": "why does the shipped hold-panel search return the wrong box, and does a domain-free search over the same trained classifier find the slot?",
+ "domain": {
+  "HOLD_LIMITS": [
+   -24,
+   40,
+   0,
+   128
+  ],
+  "ICON_SIZES": [
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0
+  ],
+  "ORIGIN_STEP": 4,
+  "REFINE_STEP": 1,
+  "units": "saved-image pixels (the constants are multiplied by the prepared scale)"
+ },
+ "scan": {
+  "ratios": [
+   0.34,
+   0.4,
+   0.46,
+   0.5
+  ],
+  "stride_fraction": 0.5,
+  "top_candidates": 8,
+  "read": "EXP-169's seven `4`-by-`2` silhouettes and EXP-170's `0.10` ink floor"
+ },
+ "summary": {
+  "boards": 6,
+  "scored": 6,
+  "found": 6,
+  "found_box_matches_truth": 0,
+  "truth_in_search_range": 0,
+  "truth_reachable": 0,
+  "truth_out_of_x_range": 6,
+  "truth_out_of_y_range": 0,
+  "truth_size_outside_ladder": 6,
+  "scan_box_found": 6,
+  "scan_box_matches_truth": 0,
+  "mean_found_iou": 0.0,
+  "median_found_iou": 0.0,
+  "mean_scan_iou": 0.0,
+  "median_scan_iou": 0.0,
+  "median_scan_offset_cells": 17.798706427015254
+ },
+ "per_client": {
+  "realmatch_blueprint": {
+   "shipped": {
+    "boards": 2,
+    "exact": 0,
+    "accuracy": 0.0,
+    "recorded": 0.075
+   },
+   "repaired": {
+    "boards": 2,
+    "exact": 0,
+    "accuracy": 0.0,
+    "unknown": 0,
+    "mean_iou": 0.0,
+    "scan_mean_iou": 0.0
+   },
+   "difference": 0.0
+  },
+  "realmatch_fourtris": {
+   "shipped": {
+    "boards": 2,
+    "exact": 1,
+    "accuracy": 0.5,
+    "recorded": 0.15
+   },
+   "repaired": {
+    "boards": 2,
+    "exact": 0,
+    "accuracy": 0.0,
+    "unknown": 0,
+    "mean_iou": 0.0,
+    "scan_mean_iou": 0.0
+   },
+   "difference": -0.5
+  },
+  "realmatch_fourwide": {
+   "shipped": {
+    "boards": 2,
+    "exact": 1,
+    "accuracy": 0.5,
+    "recorded": 0.225
+   },
+   "repaired": {
+    "boards": 2,
+    "exact": 0,
+    "accuracy": 0.0,
+    "unknown": 0,
+    "mean_iou": 0.0,
+    "scan_mean_iou": 0.0
+   },
+   "difference": -0.5
+  }
+ },
+ "claims": {
+  "the_hold_is_named_at_the_domain_free_box": {
+   "claim": "every client's eight-class exact accuracy against the world is at least `0.90`",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_blueprint": 0.0,
+    "realmatch_fourtris": 0.0,
+    "realmatch_fourwide": 0.0
+   },
+   "bar": 0.9
+  },
+  "the_repaired_box_beats_the_shipped_hold_term": {
+   "claim": "the pooled paired per-board difference against the shipped hold term is at least `+0.20`",
+   "verdict": "refused",
+   "pooled": -0.3333333333333333,
+   "bar": 0.2
+  }
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "the_shipped_source_is_untouched": true,
+  "the_reproduced_shipped_term_matches_exp171": false,
+  "the_read_fits_nothing": true,
+  "every_scored_board_has_a_declared_box": true
+ },
+ "seconds": 19.14,
+ "records": [
+  {
+   "client": "realmatch_fourtris",
+   "seed": 703000,
+   "held_out": true,
+   "world": "empty",
+   "declared_box": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "cell_px": 40.75471698113207,
+   "icon_px": 15.849056603773585,
+   "found_box": [
+    33.75,
+    21.56407447973713,
+    86.25,
+    47.815991237677984
+   ],
+   "scan_box": [
+    807,
+    130,
+    896.5094339622641,
+    174.75471698113208
+   ],
+   "scan_mass": 1.0,
+   "scan_candidates": [
+    {
+     "box": [
+      807,
+      130,
+      896.5094339622641,
+      174.75471698113208
+     ],
+     "mass": 1.1920928955078125e-07,
+     "piece": 7,
+     "probability": 0.9999998807907104
+    },
+    {
+     "box": [
+      806,
+      130,
+      895.5094339622641,
+      174.75471698113208
+     ],
+     "mass": 2.384185791015625e-07,
+     "piece": 7,
+     "probability": 0.9999997615814209
+    },
+    {
+     "box": [
+      801,
+      143,
+      874.2075471698113,
+      179.60377358490567
+     ],
+     "mass": 3.5762786865234375e-07,
+     "piece": 7,
+     "probability": 0.9999996423721313
+    },
+    {
+     "box": [
+      801,
+      144,
+      874.2075471698113,
+      180.60377358490567
+     ],
+     "mass": 3.5762786865234375e-07,
+     "piece": 7,
+     "probability": 0.9999996423721313
+    }
+   ],
+   "found_iou": 0.0,
+   "found_offset_cells": [
+    -1.6666666666666674,
+    -1.1164009573648133
+   ],
+   "scan_iou": 0.0,
+   "scan_offset_cells": [
+    17.760648148148153,
+    1.7712973104539373
+   ],
+   "search_point": {
+    "dx": 109.48427672955977,
+    "dy": 73.19213983424441,
+    "size_x": 16.03270440251572,
+    "size_y": 16.031387762299413
+   },
+   "search": {
+    "in_range": false,
+    "size_nearest": 12.0,
+    "size_gap": 4.032046082407568,
+    "on_origin_lattice": false,
+    "reachable": false
+   },
+   "shipped_guess": "I",
+   "scan_guess": "T"
+  },
+  {
+   "client": "realmatch_fourtris",
+   "seed": 703001,
+   "held_out": true,
+   "world": "I",
+   "declared_box": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "cell_px": 40.75471698113207,
+   "icon_px": 15.849056603773585,
+   "found_box": [
+    33.75,
+    21.56407447973713,
+    86.25,
+    47.815991237677984
+   ],
+   "scan_box": [
+    808,
+    150,
+    890.988679245283,
+    191.49433962264152
+   ],
+   "scan_mass": 0.9999999403953552,
+   "scan_candidates": [
+    {
+     "box": [
+      808,
+      150,
+      890.988679245283,
+      191.49433962264152
+     ],
+     "mass": 1.0728836059570312e-06,
+     "piece": 7,
+     "probability": 0.999998927116394
+    },
+    {
+     "box": [
+      810,
+      150,
+      892.988679245283,
+      191.49433962264152
+     ],
+     "mass": 1.1920928955078125e-06,
+     "piece": 7,
+     "probability": 0.9999988079071045
+    },
+    {
+     "box": [
+      809,
+      150,
+      891.988679245283,
+      191.49433962264152
+     ],
+     "mass": 1.1920928955078125e-06,
+     "piece": 7,
+     "probability": 0.9999988079071045
+    },
+    {
+     "box": [
+      806,
+      143,
+      888.988679245283,
+      184.49433962264152
+     ],
+     "mass": 0.999999463558197,
+     "piece": 6,
+     "probability": 0.9999986886978149
+    }
+   ],
+   "found_iou": 0.0,
+   "found_offset_cells": [
+    -1.6666666666666674,
+    -1.1164009573648133
+   ],
+   "scan_iou": 0.0,
+   "scan_offset_cells": [
+    17.70518518518519,
+    2.222038051194678
+   ],
+   "search_point": {
+    "dx": 109.48427672955977,
+    "dy": 73.19213983424441,
+    "size_x": 16.03270440251572,
+    "size_y": 16.031387762299413
+   },
+   "search": {
+    "in_range": false,
+    "size_nearest": 12.0,
+    "size_gap": 4.032046082407568,
+    "on_origin_lattice": false,
+    "reachable": false
+   },
+   "shipped_guess": "I",
+   "scan_guess": "L"
+  },
+  {
+   "client": "realmatch_fourwide",
+   "seed": 704000,
+   "held_out": true,
+   "world": "J",
+   "declared_box": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "cell_px": 37.160771704180064,
+   "icon_px": 18.580385852090032,
+   "found_box": [
+    40.0,
+    19.0,
+    96.0,
+    47.0
+   ],
+   "scan_box": [
+    838,
+    253,
+    920.3215434083602,
+    294.1607717041801
+   ],
+   "scan_mass": 0.9999995231628418,
+   "scan_candidates": [
+    {
+     "box": [
+      838,
+      253,
+      920.3215434083602,
+      294.1607717041801
+     ],
+     "mass": 0.999999463558197,
+     "piece": 6,
+     "probability": 0.9999958276748657
+    },
+    {
+     "box": [
+      837,
+      253,
+      919.3215434083602,
+      294.1607717041801
+     ],
+     "mass": 0.999999463558197,
+     "piece": 6,
+     "probability": 0.9999958276748657
+    },
+    {
+     "box": [
+      858,
+      761,
+      916.5386495176849,
+      790.2693247588425
+     ],
+     "mass": 4.649162292480469e-06,
+     "piece": 7,
+     "probability": 0.9999953508377075
+    },
+    {
+     "box": [
+      834,
+      253,
+      916.3215434083602,
+      294.1607717041801
+     ],
+     "mass": 0.9999995231628418,
+     "piece": 6,
+     "probability": 0.9999951124191284
+    }
+   ],
+   "found_iou": 0.0,
+   "found_offset_cells": [
+    -1.4008825819849438,
+    -1.4465691788526436
+   ],
+   "scan_iou": 0.0,
+   "scan_offset_cells": [
+    20.427533096824437,
+    5.027472527472528
+   ],
+   "search_point": {
+    "dx": 82.89710610932475,
+    "dy": 68.17524115755627,
+    "size_x": 16.58038585209003,
+    "size_y": 16.580385852090032
+   },
+   "search": {
+    "in_range": false,
+    "size_nearest": 12.0,
+    "size_gap": 4.580385852090032,
+    "on_origin_lattice": true,
+    "reachable": false
+   },
+   "shipped_guess": "empty",
+   "scan_guess": "L"
+  },
+  {
+   "client": "realmatch_fourwide",
+   "seed": 704001,
+   "held_out": true,
+   "world": "empty",
+   "declared_box": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "cell_px": 37.160771704180064,
+   "icon_px": 18.580385852090032,
+   "found_box": [
+    40.0,
+    19.0,
+    96.0,
+    47.0
+   ],
+   "scan_box": [
+    838,
+    253,
+    920.3215434083602,
+    294.1607717041801
+   ],
+   "scan_mass": 0.9999995231628418,
+   "scan_candidates": [
+    {
+     "box": [
+      838,
+      253,
+      920.3215434083602,
+      294.1607717041801
+     ],
+     "mass": 0.999999463558197,
+     "piece": 6,
+     "probability": 0.9999958276748657
+    },
+    {
+     "box": [
+      837,
+      253,
+      919.3215434083602,
+      294.1607717041801
+     ],
+     "mass": 0.999999463558197,
+     "piece": 6,
+     "probability": 0.9999958276748657
+    },
+    {
+     "box": [
+      858,
+      761,
+      916.5386495176849,
+      790.2693247588425
+     ],
+     "mass": 4.649162292480469e-06,
+     "piece": 7,
+     "probability": 0.9999953508377075
+    },
+    {
+     "box": [
+      834,
+      253,
+      916.3215434083602,
+      294.1607717041801
+     ],
+     "mass": 0.9999995231628418,
+     "piece": 6,
+     "probability": 0.9999951124191284
+    }
+   ],
+   "found_iou": 0.0,
+   "found_offset_cells": [
+    -1.4008825819849438,
+    -1.4465691788526436
+   ],
+   "scan_iou": 0.0,
+   "scan_offset_cells": [
+    20.427533096824437,
+    5.027472527472528
+   ],
+   "search_point": {
+    "dx": 82.89710610932475,
+    "dy": 68.17524115755627,
+    "size_x": 16.58038585209003,
+    "size_y": 16.580385852090032
+   },
+   "search": {
+    "in_range": false,
+    "size_nearest": 12.0,
+    "size_gap": 4.580385852090032,
+    "on_origin_lattice": true,
+    "reachable": false
+   },
+   "shipped_guess": "empty",
+   "scan_guess": "L"
+  },
+  {
+   "client": "realmatch_blueprint",
+   "seed": 705000,
+   "held_out": true,
+   "world": "L",
+   "declared_box": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "cell_px": 40.59701492537314,
+   "icon_px": 16.716417910447763,
+   "found_box": [
+    33.75,
+    22.495049504950494,
+    86.25,
+    48.73927392739274
+   ],
+   "scan_box": [
+    807,
+    80,
+    889.6985074626866,
+    121.34925373134328
+   ],
+   "scan_mass": 1.0,
+   "scan_candidates": [
+    {
+     "box": [
+      807,
+      80,
+      889.6985074626866,
+      121.34925373134328
+     ],
+     "mass": 4.76837158203125e-07,
+     "piece": 7,
+     "probability": 0.9999995231628418
+    },
+    {
+     "box": [
+      806,
+      80,
+      888.6985074626866,
+      121.34925373134328
+     ],
+     "mass": 4.76837158203125e-07,
+     "piece": 7,
+     "probability": 0.9999995231628418
+    },
+    {
+     "box": [
+      808,
+      80,
+      890.6985074626866,
+      121.34925373134328
+     ],
+     "mass": 8.344650268554688e-07,
+     "piece": 7,
+     "probability": 0.9999991655349731
+    },
+    {
+     "box": [
+      805,
+      295,
+      894.1940298507462,
+      339.5970149253731
+     ],
+     "mass": 8.344650268554688e-07,
+     "piece": 7,
+     "probability": 0.9999991655349731
+    }
+   ],
+   "found_iou": 0.0,
+   "found_offset_cells": [
+    -1.683823529411764,
+    -1.1453132077913675
+   ],
+   "scan_iou": 0.0,
+   "scan_offset_cells": [
+    17.735073529411764,
+    0.4572052352294051
+   ],
+   "search_point": {
+    "dx": 108.00398009950247,
+    "dy": 74.44424006726929,
+    "size_x": 17.0195688225539,
+    "size_y": 17.023754467101117
+   },
+   "search": {
+    "in_range": false,
+    "size_nearest": 12.0,
+    "size_gap": 5.02166164482751,
+    "on_origin_lattice": true,
+    "reachable": false
+   },
+   "shipped_guess": "I",
+   "scan_guess": "S"
+  },
+  {
+   "client": "realmatch_blueprint",
+   "seed": 705001,
+   "held_out": true,
+   "world": "Z",
+   "declared_box": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "cell_px": 40.59701492537314,
+   "icon_px": 16.716417910447763,
+   "found_box": [
+    33.75,
+    22.495049504950494,
+    86.25,
+    48.73927392739274
+   ],
+   "scan_box": [
+    816,
+    80,
+    888.955223880597,
+    116.47761194029852
+   ],
+   "scan_mass": 1.0,
+   "scan_candidates": [
+    {
+     "box": [
+      816,
+      80,
+      888.955223880597,
+      116.47761194029852
+     ],
+     "mass": 2.384185791015625e-07,
+     "piece": 7,
+     "probability": 0.9999997615814209
+    },
+    {
+     "box": [
+      815,
+      64,
+      887.955223880597,
+      100.47761194029852
+     ],
+     "mass": 5.960464477539062e-07,
+     "piece": 7,
+     "probability": 0.9999994039535522
+    },
+    {
+     "box": [
+      814,
+      64,
+      886.955223880597,
+      100.47761194029852
+     ],
+     "mass": 7.152557373046875e-07,
+     "piece": 7,
+     "probability": 0.9999992847442627
+    },
+    {
+     "box": [
+      807,
+      225,
+      889.6985074626866,
+      266.3492537313433
+     ],
+     "mass": 7.152557373046875e-07,
+     "piece": 7,
+     "probability": 0.9999992847442627
+    }
+   ],
+   "found_iou": 0.0,
+   "found_offset_cells": [
+    -1.683823529411764,
+    -1.1453132077913675
+   ],
+   "scan_iou": 0.0,
+   "scan_offset_cells": [
+    17.836764705882352,
+    0.39720523522940526
+   ],
+   "search_point": {
+    "dx": 108.00398009950247,
+    "dy": 74.44424006726929,
+    "size_x": 17.0195688225539,
+    "size_y": 17.023754467101117
+   },
+   "search": {
+    "in_range": false,
+    "size_nearest": 12.0,
+    "size_gap": 5.02166164482751,
+    "on_origin_lattice": true,
+    "reachable": false
+   },
+   "shipped_guess": "I",
+   "scan_guess": "L"
+  }
+ ]
+}
