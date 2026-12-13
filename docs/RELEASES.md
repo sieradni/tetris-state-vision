@@ -65,7 +65,8 @@ bot or store can keep it without importing this package. Its fields are the tabl
 
 ## 4. Install and update from the local feed
 
-A release reaches a user through a local wheel feed. `scripts/release.py feed` writes
+A release reaches a user through a wheel feed: a local folder, a static host or a
+GitHub release (section 9). `scripts/release.py feed` writes
 `dist/feed/` from the wheels in `dist/`: the wheels themselves at the feed root (which is
 what `--find-links` reads), a PEP 503 `simple/` tree that links to them, `index.html` and
 `feed.json` with every digest. It lists every wheel in `dist`, so an
@@ -340,22 +341,85 @@ and each `generate` printed the digest of the version that ran it.
 
 ## 9. Hosting the update channel
 
-The channel is the feed, and nothing else. A feed is one folder with three things:
-`feed.json` (every wheel, its size and its sha256), the wheels themselves at the root,
-and a PEP 503 `simple/` tree that links to them. `scripts/release.py feed` writes all
-three from the wheels in `dist/`. Because the tool takes the feed as a URL, a folder
-copied by hand and a web host are the same channel to the same code.
+The channel is the feed, and nothing else. A feed is `feed.json` (every wheel, its size
+and its sha256) with the wheels beside it. `scripts/release.py feed` writes one from the
+wheels in `dist/`. The tool takes the feed as a URL and installs by the wheel's own URL,
+so a folder, a static host and a GitHub release are the same channel to the same code.
 
-**What a real host must supply.** This repository builds, proves and documents the
-channel; it does not publish it ([AGENTS.md](../AGENTS.md), reserved decisions). To put the
-channel in front of people, the owner supplies:
+**GitHub Releases needs no web host.** The repository is public, and a release serves
+every attached file by name at a stable address:
 
-| what | why |
+| address | what it is |
 |---|---|
-| an **HTTPS URL** that serves the feed folder, with `feed.json` at its root and the wheels beside it | `tetris-vision update --feed <url>` reads exactly that URL; a static file host, an object store with static site hosting, or an internal web server all work, and no server code is needed |
-| a **TLS certificate** a user's Python trusts | the fetch uses the standard library's TLS and the system trust store; a self-signed host needs its certificate installed on each machine |
-| the **decision to publish** and the **public URL** | publishing, deployment and public text are the owner's decisions; the URL is also what a user saves with `--save` |
-| for a **private feed**, a way for the tool to authenticate | the command sends the URL and nothing else today: a private host must accept a URL that carries a token, or sit behind a network the user is already on. A username and password prompt is not implemented |
+| `https://github.com/sieradni/tetris-state-vision/releases/download/v0.5.3/<wheel>` | one tagged release's file |
+| `https://github.com/sieradni/tetris-state-vision/releases/latest/download/feed.json` | the newest release's feed document |
+| `https://github.com/sieradni/tetris-state-vision/releases/latest/download/<wheel>` | the newest release's file |
+
+`.../releases/latest/download` is the value `--feed` takes, and
+`.../latest/download/<wheel>` is where the tool installs from. Upload both, and the
+release is the update channel.
+
+**Publish a release.** The feed is built and checked first, then attached to a tag:
+
+```powershell
+uv build --wheel -o dist
+.venv/Scripts/python.exe scripts/release.py feed
+.venv/Scripts/python.exe scripts/github_release.py --notes-file <notes.md>           # plan only
+.venv/Scripts/python.exe scripts/github_release.py --notes-file <notes.md> --publish
+```
+
+`scripts/github_release.py` reads `dist/feed/feed.json`, checks every wheel's size and
+digest against it, and runs `gh release create` with `feed.json` and every listed wheel
+as assets, so an older version stays downloadable for a rollback. Without `--publish` it
+prints the plan and uploads nothing. Publishing needs the owner's release notes: public
+text is a reserved decision ([AGENTS.md](../AGENTS.md)).
+
+**Install from a release.** The wheel's name is on the release page:
+
+```powershell
+uv venv .venv
+uv pip install --python .venv/Scripts/python.exe "tetris-state-vision[train] @ https://github.com/sieradni/tetris-state-vision/releases/download/v0.5.3/tetris_state_vision-0.5.3-py3-none-any.whl"
+tetris-vision update --feed https://github.com/sieradni/tetris-state-vision/releases/latest/download --save
+tetris-vision update --check
+tetris-vision update
+```
+
+The requirement is spelled `name[extra] @ URL` because a bare URL cannot carry the
+`[train]` extra, and `read` needs torch.
+
+**Trust needs no setup for a public release.** GitHub serves a certificate from a public
+authority. The feed fetch uses the standard library's TLS and the system trust store,
+and the installer verifies the same certificate, so there is no certificate to install
+and no verification switch to turn off. A **private** CA or self-signed host is the other
+case, and both halves must trust it:
+
+| half | what to set |
+|---|---|
+| the tool's own fetch (`urllib`) | `SSL_CERT_FILE=<bundle>` or the certificate in the system store |
+| the installer (uv, or pip from the interpreter) | the same `SSL_CERT_FILE`; uv reads it and verifies against it |
+| Python that resolves dependencies from PyPI | the bundle must hold the **public roots as well as** your CA, because `SSL_CERT_FILE` replaces the default set |
+
+That last row was measured: with only the test CA in `SSL_CERT_FILE`, `uv` fetched the
+wheel and then failed on `https://pypi.org/simple/pillow/` with
+`invalid peer certificate: UnknownIssuer`, and a bundle of the public roots plus the CA
+installed cleanly.
+
+**Why a release page is not read with `--find-links`.** `--find-links <url>` needs the
+host to list the folder, which a release page does not do, so an `http(s)` feed is
+installed by naming the wheel's URL. A folder and a `file://` URL keep `--find-links`.
+
+**One install may need a hand.** `0.5.2` and older build `--find-links <feed>`, so they
+cannot update from a release page. Install `0.5.3` once with the command above; after
+that the tool installs the named wheel and the cycle needs no hand copy.
+
+**A private repository does not work without a token.** The command sends the URL and
+nothing else: a private host must accept a URL that carries a token, or sit behind a
+network the user is already on. A username and password prompt is not implemented.
+
+**What stays the owner's decision.** This repository builds, proves and documents the
+channel; it does not publish it ([AGENTS.md](../AGENTS.md), reserved decisions). The
+owner supplies the decision to publish, the release notes, and - for anything other than
+the public GitHub releases - the URL and its certificate.
 
 What the channel does and does not check, stated plainly: the tool picks the wheel the
 feed lists with the highest version, reports that wheel's size and sha256, and hands the
@@ -364,7 +428,8 @@ downloads. It does not re-hash the installed files afterwards, and it does not s
 anything. `scripts/release.py manifest` is how a builder produces the digest list, and
 `feed.json` is generated from the bytes rather than typed.
 
-**Serve a feed locally, to see the same code path.** In the folder that holds the feed:
+**Serve a feed locally, to see the same code path.** A static host is the alternative when
+a repository is private. In the folder that holds the feed:
 
 ```powershell
 python -m http.server 8000 --directory <feed>
@@ -416,6 +481,48 @@ command, discovers a newer release in the feed, applies it with one command, rep
 new version, and keeps its settings and its files. What it does not establish: a public
 release, a real host, or a wheel that differs in code. The successor differs in its version
 string only, so this proves the channel and not a code update.
+
+### The https cycle, on a real TLS server, with a release whose code changes
+
+`scripts/verify_update_url.py` runs the release-page cycle with verification left on. It
+serves a folder as `https://127.0.0.1:<port>/releases/...` from a leaf certificate signed
+by a test CA, sets `SSL_CERT_FILE` to a bundle of the public roots plus that CA, installs
+the baseline **by its tagged wheel URL**, saves `.../releases/latest/download` as the
+feed, publishes a successor to the same address, and then updates. The successor is a
+test artifact (`scripts/make_successor_wheel.py --add-about-command`) that carries one
+user-visible change on top of its version: a new `about` command, so the update can be
+told apart from a no-op by running it.
+
+Receipt `runs/update-url-proof-r1-job.json` (`passed`, exit `0`, `82.174` s, peak job
+commit `611,389,440` B under the declared `4,096` MiB) and report
+[update-url-proof-r1.json](update-url-proof-r1.json):
+
+| step | what ran | result |
+|---|---|---|
+| serve | a `ThreadingHTTPServer` wrapped in `ssl.SSLContext(PROTOCOL_TLS_SERVER)`, leaf signed by the test CA | certificate verified, not disabled |
+| install | `uv pip install --python <venv> "tetris-state-vision[train] @ https://.../releases/download/v0.5.3/<wheel>"` | exit `0`, `0.5.3` installed, console script present |
+| use | `update --feed <https> --save --check`, `version`, `generate`, `read`, `draw` | exit `0`, feed saved, document `needs_review`, `0.5.3` |
+| the old behaviour | `tetris-vision about` | exit `9` `usage-invalid`: the command does not exist yet |
+| publish a newer wheel | `release.feed` over `0.5.3` and `0.5.4` at `.../latest/download` | both wheels listed |
+| untouched install | `version` after publishing | still `0.5.3` |
+| discover | `update --check` (the saved https feed) | `update-available`, `0.5.4`, sha256 `f6705c94...ab45ab` |
+| apply | `tetris-vision update` | `status: scheduled`, helper record `status: updated`, `installed 0.5.4` |
+| the new behaviour | `tetris-vision about` | exit `0`, `{"version": "0.5.4", "feed": "https://.../releases/latest/download"}` |
+| after | `version`, `read` of the same image, `update --check` | `0.5.4`, `needs_review`, `up-to-date` |
+| kept bytes | `config.json`, the earlier read document, its drawing, the source image | identical sha256 before and after |
+
+| wheel | bytes | sha256 |
+|---|---|---|
+| `tetris_state_vision-0.5.3-py3-none-any.whl` | `3,326,591` | the report records it |
+| `tetris_state_vision-0.5.4-py3-none-any.whl` (test artifact) | `3,326,672` | `f6705c94fab20198589be7e6791468178e80d7c79c8da113ccb6c33038ab45ab` |
+
+The `0.5.4` wheel is not published and claims nothing: `scripts/make_successor_wheel.py`
+builds it from a copy of the tree with the two version strings moved and the `about`
+command added, and the report records that change. What this establishes: an install
+that came from a release URL discovers and applies a newer release that changes
+behaviour, over a verified TLS connection, and keeps its configuration and files. What
+it does not establish: a GitHub-hosted run, or a release the owner has chosen to publish.
+The server is local, and the certificate is a test CA.
 
 ## 10. Reproducing this page
 

@@ -68,9 +68,11 @@ lists that command's flags.
   `0.455638`, `0` of `480` queue slots and `0` holds settled
   ([READ_TOOL.md](READ_TOOL.md) section 12). Those are record figures, not
   re-measured for this page.
-- It is not published. There is no PyPI page and no public download. The wheel
-  is built and proven locally, and this guide tells you how to install it from a
-  local folder.
+- It is not on PyPI, and its public text makes no claim. The wheel is built and
+  proven locally and attached to
+  [GitHub Releases](https://github.com/sieradni/tetris-state-vision/releases) when
+  the owner publishes a release. You can install from that page (section 5) or
+  from a copy of the feed folder.
 
 ## 4. What you need
 
@@ -81,9 +83,10 @@ lists that command's flags.
 - **macOS.** Not tested. No command in this page was run there.
 - **Python 3.11 or newer.** The check for this page used Python `3.13.5`.
 - **`uv`**, the installer tool: <https://docs.astral.sh/uv/getting-started/installation/>
-- **The release folder.** Ask the project owner for a copy of `dist/feed/`.
-  It holds the wheel files, a `simple/` tree and `feed.json`. It is a plain
-  folder, so you can copy it with a USB stick or a network share.
+- **The release.** The public GitHub Releases page, or a copy of `dist/feed/`
+  from the owner. The page lists the wheel files and needs no other setup. The
+  folder also holds `feed.json` and a `simple/` tree, and copies with a USB stick
+  or a network share.
 
 ### Check that you have the right file
 
@@ -115,7 +118,32 @@ The feed also carries `0.5.0`, so you can go back to it later (section 10).
 
 ## 5. Install
 
-Open a terminal in a new, empty folder. In the commands below, replace
+Open a terminal in a new, empty folder.
+
+### From GitHub Releases
+
+Open the [releases page](https://github.com/sieradni/tetris-state-vision/releases), copy
+the current wheel's name from the newest release, and put it in the command. The part
+before `@` is the package with the `[train]` extra; the part after it is the file's own
+address.
+
+```bash
+uv venv .venv
+uv pip install --python .venv/Scripts/python.exe "tetris-state-vision[train] @ https://github.com/sieradni/tetris-state-vision/releases/download/v0.5.3/tetris_state_vision-0.5.3-py3-none-any.whl"
+```
+
+Then save the feed once, so updates need no address again:
+
+```bash
+.venv/Scripts/tetris-vision.exe update --feed https://github.com/sieradni/tetris-state-vision/releases/latest/download --save
+```
+
+A public GitHub page needs no certificate and no proxy setting. Section 10 continues from
+here.
+
+### From a feed folder
+
+In the commands below, replace
 `C:/path/to/feed` with the full path of the folder that holds the wheel files
 and `feed.json`. Keep the quotes.
 
@@ -376,7 +404,13 @@ Then, whenever you want the newest release:
   `$XDG_CONFIG_HOME/tetris-vision/config.json` (`~/.config/...` when that is unset) on
   Linux and macOS. Other keys in that file are kept.
 - `--feed` also takes a `file://` or an `https://` URL, so the same command works against
-  a web host. The address must end at the folder that holds `feed.json`.
+  a web host. The address must end where `feed.json` is. On `https` the tool installs the
+  wheel by its own URL, because a release page lists no folder. If you installed from
+  GitHub Releases, this is the address to save:
+
+  ```bash
+  .venv/Scripts/tetris-vision.exe update --feed https://github.com/sieradni/tetris-state-vision/releases/latest/download --save
+  ```
 - An update leaves your images, your read documents and that configuration file exactly
   as they were. Only the files of the package inside the environment change.
 - On Windows, `update` finishes just after it returns: Windows does not let a running
@@ -386,7 +420,9 @@ Then, whenever you want the newest release:
   finishes the install itself and prints `"status": "updated"`.
 
 The first wheel that carries this command is `0.5.2`. If your install is older, use the
-`uv` command below for that one step; after that, the tool updates itself.
+`uv` command below for that one step; after that, the tool updates itself. An install of
+`0.5.2` or older also cannot update from a release page, because it asks the host for a
+folder listing: install `0.5.3` once by URL (section 5) and the cycle works from there.
 
 ### Update with `uv`
 
@@ -459,9 +495,9 @@ section 8 records this run. The steps that cut a release are in
   value. The refusal worklist covers layers and slots, not single cells.
 - **One host, one model.** The speed figures come from one machine and one
   local model. They are not a budget and not a promise.
-- **No publishing.** Distribution, public text and product claims are the
-  owner's decision. This guide ships with the repository, not with a release
-  channel.
+- **No PyPI page and no claim.** Public text and product claims are the owner's
+  decision. The wheels are attached to GitHub Releases; this guide ships with the
+  repository and makes no accuracy promise.
 
 If you find a difference between this page and what the tool does, the tool is
 right: report the page.

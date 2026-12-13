@@ -10,6 +10,29 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-13
+
+### Added
+
+- A GitHub release is an update channel. `update`, `update --check` and
+  `update --feed <url> --save` install an `http(s)` feed by naming the newest wheel's own
+  URL - `https://github.com/<owner>/<repo>/releases/latest/download/<wheel>` - instead of
+  handing the folder to `--find-links`, because a release page serves files by name and
+  lists no folder. Nothing else about the command changes, no TLS certificate has to be
+  installed for a public repository, and a folder or `file://` feed still uses
+  `--find-links`. A wheel installed by URL keeps the `[train]` dependency the environment
+  already has, and is never given one it lacks.
+- `scripts/github_release.py`: attaches `feed.json` and every wheel it lists to a release
+  with `gh release create`, after checking each wheel's size and digest against
+  `feed.json`. Without `--publish` it only prints the plan, and `--publish` refuses to run
+  without the owner's release notes.
+
+### Changed
+
+- An install older than `0.5.3` reads a feed with `--find-links`, which a release page
+  cannot answer, so it must install `0.5.3` once by URL before `update` works from
+  Releases. [docs/RELEASES.md](docs/RELEASES.md) section 9 states it.
+
 ## [0.5.2] - 2026-12-13
 
 ### Added

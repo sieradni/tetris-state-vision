@@ -160,10 +160,36 @@ class ApplyTests(unittest.TestCase):
     def test_without_uv_the_running_interpreter_runs_pip(self):
         with mock.patch.object(update, "shutil_which", return_value=None), \
                 mock.patch.object(update, "_extras", return_value=""):
-            command = update.installer_command("https://host/feed", "/venv/python")
+            command = update.installer_command("file:///feeds/current", "/venv/python")
         self.assertEqual(command[:4], ["/venv/python", "-m", "pip", "install"])
         self.assertEqual(command[-1], "tetris-state-vision")
+        self.assertEqual(command[command.index("--find-links") + 1], "file:///feeds/current")
+
+    def test_an_https_feed_installs_the_named_wheel_by_its_url(self):
+        """A release page serves files by name; it lists no folder for `--find-links`."""
+        with mock.patch.object(update, "shutil_which", return_value="/usr/bin/uv"), \
+                mock.patch.object(update, "_extras") as extras:
+            command = update.installer_command(
+                "https://github.com/o/r/releases/latest/download", "/venv/python",
+                "tetris_state_vision-0.5.3-py3-none-any.whl")
+        extras.assert_not_called()
+        self.assertNotIn("--find-links", command)
+        self.assertEqual(command[:5], ["/usr/bin/uv", "pip", "install", "--python", "/venv/python"])
+        self.assertEqual(command[-1], "https://github.com/o/r/releases/latest/download/"
+                                      "tetris_state_vision-0.5.3-py3-none-any.whl")
+
+    def test_an_https_feed_without_a_wheel_name_still_names_the_feed(self):
+        with mock.patch.object(update, "shutil_which", return_value=None), \
+                mock.patch.object(update, "_extras", return_value=""):
+            command = update.installer_command("https://host/feed", "/venv/python")
         self.assertEqual(command[command.index("--find-links") + 1], "https://host/feed")
+        self.assertEqual(command[-1], "tetris-state-vision")
+
+    def test_a_folder_feed_is_never_addressed_by_wheel_url(self):
+        self.assertIsNone(update.wheel_url("C:/feed", "tetris_state_vision-0.5.3-py3-none-any.whl"))
+        self.assertIsNone(update.wheel_url("file:///C:/feed", "x.whl"))
+        self.assertEqual(update.wheel_url("https://host/feed/", "x.whl"),
+                         "https://host/feed/x.whl")
 
     def test_an_up_to_date_install_runs_no_installer(self):
         with tempfile.TemporaryDirectory() as scratch:

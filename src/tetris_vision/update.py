@@ -1,9 +1,10 @@
 """Find and apply a newer release from the wheel feed.
 
 The feed is the project's update channel: a folder, a `file://` URL or an `http(s)://`
-URL that holds `feed.json`, the wheels that document lists, and a PEP 503 `simple/`
-index. `scripts/release.py feed` writes one. The same code path reads a folder on this
-machine and a static web host, so an install that can reach the feed can update
+URL that holds `feed.json` and the wheels that document lists. `scripts/release.py feed`
+writes one, and a GitHub release is one too: its attached files are served by name at
+`https://github.com/<owner>/<repo>/releases/latest/download/<file>`, which is a feed base
+this module reads and installs from. So an install that can reach the feed updates
 itself without a hand copy of any file:
 
     tetris-vision update --feed C:/path/to/feed --check   # what is offered?
@@ -168,15 +169,36 @@ def _extras(python: str) -> str:
     return "[train]" if done.returncode == 0 and done.stdout.strip() == "1" else ""
 
 
-def installer_command(source: str, python: str) -> list:
-    """The real install command: the environment's installer, pointed at the feed."""
-    requirement = f"{PROJECT}{_extras(python)}"
+def wheel_url(source: str, wheel: str) -> str | None:
+    """The URL of one named wheel in an http(s) feed, or None for a folder feed.
+
+    A static host can be read with `--find-links`, because it lists its folder. A
+    release page cannot: it serves files by name and has no directory listing. Naming
+    the file works on both, so an http(s) feed installs the wheel's own URL.
+    """
+    location = find_links(source)
+    if not location.startswith(("http://", "https://")):
+        return None
+    return f"{location}/{wheel}"
+
+
+def installer_command(source: str, python: str, wheel: str | None = None) -> list:
+    """The real install command: the environment's installer, pointed at the feed.
+
+    A folder or `file://` feed is read with `--find-links`. An `http(s)` feed names the
+    newest wheel's URL instead, which is what a GitHub release serves. The `[train]`
+    extra is asked for only where a requirement name can carry it; installing a wheel
+    by URL leaves the optional dependency the environment already has in place.
+    """
     links = find_links(source)
+    direct = wheel_url(source, wheel) if wheel else None
+    requirement = direct or f"{PROJECT}{_extras(python)}"
     uv = shutil_which("uv")
-    if uv:
-        return [uv, "pip", "install", "--python", python, "--upgrade",
-                "--find-links", links, requirement]
-    return [python, "-m", "pip", "install", "--upgrade", "--find-links", links, requirement]
+    command = ([uv, "pip", "install", "--python", python] if uv
+               else [python, "-m", "pip", "install"])
+    if not direct:
+        command += ["--find-links", links]
+    return command + ["--upgrade", requirement]
 
 
 def shutil_which(name: str) -> str | None:
@@ -211,9 +233,9 @@ def last_update(path: Path | None = None) -> dict | None:
         return None
 
 
-def _install(source: str, expect: str, interpreter: str) -> dict:
+def _install(source: str, expect: str, interpreter: str, wheel: str | None = None) -> dict:
     """Run the installer until it succeeds or the settle window closes."""
-    command = installer_command(source, interpreter)
+    command = installer_command(source, interpreter, wheel)
     deadline = time.monotonic() + SETTLE_SECONDS
     while True:
         done = subprocess.run(command, capture_output=True, text=True)
@@ -254,7 +276,7 @@ def apply(source: str, current: str | None = None, *, python: str | None = None,
         record.parent.mkdir(parents=True, exist_ok=True)
         helper = [interpreter, "-m", "tetris_vision.update", "apply",
                   "--feed", find_links(source), "--expect", found["available"],
-                  "--report", record.as_posix()]
+                  "--wheel", found["wheel"]["name"], "--report", record.as_posix()]
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
         subprocess.Popen(helper, close_fds=True, creationflags=flags,
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
@@ -265,8 +287,9 @@ def apply(source: str, current: str | None = None, *, python: str | None = None,
                                "installs the wheel as soon as this command exits; the next "
                                "command reports the new version"})
         return result
-    result.update({"status": "updated", "applied": True, **_install(source, found["available"],
-                                                                   interpreter)})
+    result.update({"status": "updated", "applied": True,
+                   **_install(source, found["available"], interpreter,
+                              found["wheel"]["name"])})
     return result
 
 
@@ -277,12 +300,16 @@ def main(argv=None) -> int:
     helper = commands.add_parser("apply", help="install the feed's newest wheel and write a record")
     helper.add_argument("--feed", required=True)
     helper.add_argument("--expect", required=True)
+    helper.add_argument("--wheel", default=None,
+                        help="the wheel's file name; read from the feed when absent")
     helper.add_argument("--report", required=True, type=Path)
     args = parser.parse_args(argv)
-    record = {"feed": find_links(args.feed), "expect": args.expect,
+    if args.wheel is None:
+        args.wheel = check(args.feed, "0.0.0")["wheel"]["name"]
+    record = {"feed": find_links(args.feed), "expect": args.expect, "wheel": args.wheel,
               "python": sys.executable, "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     try:
-        record.update(_install(args.feed, args.expect, sys.executable))
+        record.update(_install(args.feed, args.expect, sys.executable, args.wheel))
         record.update({"status": "updated", "applied": True})
         print(json.dumps(record))
         code = 0
