@@ -1,0 +1,102 @@
+{
+ "experiment": "EXP-173",
+ "git": {
+  "head": "0d7457441250636c9c53aa184cfdda2656ffec03",
+  "dirty": false,
+  "src_dirty": false
+ },
+ "rule": {
+  "name": "tetromino-cardinality-component",
+  "statement": "a locked or active group of cells is a whole number of tetrominoes, so a connected group whose size is not a multiple of four cannot be read as pieces and is dropped whole; the floor row and the document's own active cells are never dropped",
+  "derived_from": "the pilot on `18` boards: the read's error mass is `410` cells inside groups that also hold correct cells against `41` in groups of nothing but errors, and `45` of `78` groups are of size `1`-`3`, so per-cell and per-group trimming cannot separate error from truth and only a whole-group cardinality rule can be tested"
+ },
+ "deployable": false,
+ "block": {
+  "boards_per_client": 40,
+  "seed_base": 700000
+ },
+ "totals": {
+  "before": 0.4556379977009091,
+  "after": 0.4468132356206973,
+  "difference": -0.008824762080211823
+ },
+ "per_client": {
+  "realmatch_fourtris": {
+   "boards": 40,
+   "before": 0.5001786352268668,
+   "after": 0.5005903187721369,
+   "difference": 0.00041168354527010287,
+   "cells_removed": 258,
+   "true_cells_removed": 64,
+   "false_cells_removed": 194
+  },
+  "realmatch_fourwide": {
+   "boards": 40,
+   "before": 0.3245875033811198,
+   "after": 0.3045657015590201,
+   "difference": -0.020021801822099727,
+   "cells_removed": 105,
+   "true_cells_removed": 53,
+   "false_cells_removed": 52
+  },
+  "realmatch_blueprint": {
+   "boards": 40,
+   "before": 0.5727302310445818,
+   "after": 0.5770971110337626,
+   "difference": 0.0043668799891808385,
+   "cells_removed": 200,
+   "true_cells_removed": 51,
+   "false_cells_removed": 149
+  }
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "every_board_was_parsed": true,
+  "the_shipped_source_is_untouched": true,
+  "the_document_reproduces_the_release_figure": true,
+  "the_rule_keeps_the_floor_and_the_active_piece": true,
+  "every_removed_cell_lay_in_a_group_of_a_wrong_size": true
+ },
+ "void": false,
+ "claims": {
+  "no_held_out_client_is_worse": {
+   "claim": "every held-out client's pooled per-cell F1 after the rule is at least its own before",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.00041168354527010287,
+     "bar": 0.0,
+     "before": 0.5001786352268668,
+     "after": 0.5005903187721369
+    },
+    "realmatch_fourwide": {
+     "value": -0.020021801822099727,
+     "bar": 0.0,
+     "before": 0.3245875033811198,
+     "after": 0.3045657015590201
+    },
+    "realmatch_blueprint": {
+     "value": 0.0043668799891808385,
+     "bar": 0.0,
+     "before": 0.5727302310445818,
+     "after": 0.5770971110337626
+    }
+   }
+  },
+  "the_rule_pays_on_the_pool": {
+   "claim": "the pooled per-cell F1 after the rule is at least `+0.020` over the shipped `0.455638`",
+   "verdict": "refused",
+   "pooled": {
+    "before": 0.4556379977009091,
+    "after": 0.4468132356206973,
+    "difference": -0.008824762080211823,
+    "bar": 0.02
+   }
+  }
+ },
+ "determination": {
+  "kind": "cardinality-hurts",
+  "detail": "a client loses and the pool does not clear"
+ },
+ "seconds": 1168.448
+}

@@ -3831,3 +3831,28 @@ reject them, and it does not matter.
 5. **Nothing moves.** `src/` is untouched, the guard is an instrument off the inference path, `0.455638` stays deployed,
    `0.540030` stays the banked refit, the development and audit splits stay unread and unspent, the `166` captures stay
    **no**, nothing is pushed or shipped.
+
+## Addendum one hundred and two - tetromino cardinality is closed: the multiplicity error is inside the read's groups (2026-12-13)
+
+EXP-172 named the error as multiplicity and EXP-173 attacked it directly, with the repair rule chosen by a measurement
+rather than by taste.
+
+1. **The diagnostic came first and it decided the rule.** On `18` boards the read's `78` connected groups contain `410`
+   error cells **inside groups that also hold correct cells** and `41` in groups of nothing but errors; `45` of the `78`
+   are of size `1`-`3`, the rest run to `79` cells, and the read's best row/column shift against the truth is `(0, 0)` or
+   `(0, 2)`. Multiplicity is not a lattice offset, not a doubled grid and not a pure-error fringe: the read inflates the
+   same blob that holds its correct cells.
+2. **The rule was the strongest one that measurement admits, and it loses.** A group whose size is not a multiple of four
+   is dropped whole, keeping the floor row and the active piece: `0.455638 -> 0.446813`, **`-0.008825`**, with `fourtris`
+   `+0.000412`, `blueprint` `+0.004367` and `fourwide` **`-0.020022`** (`53`
+   true against `52` false cells removed). Both claims refused.
+3. **Three rules of one family are now measured and all three fail.** Closure `-0.0200`, no-neighbour `+0.005053` with a
+   client below zero, cardinality `-0.008825`. Together they bound the whole class: the read's `1.3%` structural error is
+   not where the mass is, and the remaining `98.7%` is a per-cell decision no post-rule can repair. The object is closed
+   in EXPERIMENT_CARDS and PLAN.
+4. **What is left, decided without the owner.** Nothing measured is reachable here: every remaining object that could move
+   the cell decision needs either the frame (`align_hold`'s box, refused by EXP-171; panel detection, refused by
+   EXP-166 to EXP-168) or the weights. Both routes are the owner's reserved choice - a learned box read or a corpus
+   amendment declaring slot geometry - and neither is decidable inside this pass's budget.
+5. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed, `0.540030` stays the banked refit, the development
+   and audit splits stay unread and unspent, the `166` captures stay **no**, nothing is pushed or shipped.

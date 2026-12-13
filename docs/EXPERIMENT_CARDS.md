@@ -15110,3 +15110,28 @@ rule, the block, the claims and the gates live in it and are committed with this
   items.
 - Disk: report `docs/exp173-cardinality.json` and its pilot only; no frame, crop, weight or array is retained (V-391).
 - Cheapest instrument: this card's rule - a group count over a document that already exists.
+
+### Result (2026-12-13, `runs/exp173-cardinality-r1-job.json`, clean at `0d74574` as `cardinality-hurts`)
+
+Receipt `runs/exp173-cardinality-r1-job.json` (`passed`, exit `0`, `1,170.699` s, `git_dirty: false`) and report
+[exp173-cardinality.json](exp173-cardinality.json); the pilot is [exp173-cardinality-pilot.json](exp173-cardinality-pilot.json).
+All five gates held, including the control: the document's pooled per-cell F1 on these `120` boards is **`0.455638`**.
+
+| held-out client | before | after | difference | cells removed | true / false removed |
+|---|---|---|---|---|---|
+| `realmatch_fourtris` | `0.500179` | `0.500590` | **`+0.000412`** | 258 | 64 / 194 |
+| `realmatch_fourwide` | `0.324588` | `0.304566` | **`-0.020022`** | 105 | 53 / 52 |
+| `realmatch_blueprint` | `0.572730` | `0.577097` | **`+0.004367`** | 200 | 51 / 149 |
+| **pooled** | `0.455638` | `0.446813` | **`-0.008825`** | | |
+
+- **The cardinality rule loses the pool and one client.** `-0.008825` pooled, with `fourwide` at
+  `-0.020022` and `53` true cells removed
+  against `52` false ones.
+- **Why, from the pilot that chose the rule.** The read's error cells sit **`410` inside groups that also hold correct
+  cells against `41` in groups of nothing but errors**. A group-size rule therefore has to cut into a group that is
+  mostly right, and on the client whose read is coarsest it removes as many true cells as false ones.
+- **The object is closed.** Global tetromino cardinality, component-size selection and floor connectivity are all refused
+  on measurement: `-0.008825`, `-0.0200` and `+0.005053 with a client below zero`. The multiplicity error is inside the
+  read's own groups, not in their sizes, so no board-level rule over the document reaches the `+0.020` floor.
+- **Nothing is wired.** `src/` is untouched, the rule is an instrument off the inference path, `0.455638` stays deployed
+  and `0.540030` the banked refit, and no gate, threshold or claim changes.

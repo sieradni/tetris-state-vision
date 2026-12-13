@@ -370,6 +370,15 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-13 (t) - tetromino cardinality is closed; no board-level rule reaches the floor.**
+EXP-173 measured the multiplicity error first (`410` error cells inside groups that hold correct cells against `41` in
+groups of nothing but errors) and then applied the strongest rule that measurement admits - drop every connected group
+whose size is not a multiple of four - for **`-0.008825`** pooled (`fourtris` `+0.000412`, `blueprint` `+0.004367`,
+`fourwide` `-0.020022`). With closure `-0.0200` and the no-neighbour guard `+0.005053` (a client below zero), the whole
+post-rule family is measured and refused. Nothing measured is reachable without the owner's choice between a learned box
+read and a corpus amendment declaring slot geometry; this step does not open either (DIRECTION addendum one hundred and
+two, `docs/exp173-cardinality.json`).
+
 **Current step, 2026-12-13 (s) - the board read has no structural error to remove either.**
 EXP-172 removed every cell whose four face neighbours are settled and empty - `309` of `24,000`, `1.3%` - and carried
 the pooled per-cell F1 from `0.455638` to `0.460691` (`+0.005053`, `fourtris` `+0.013284`, `blueprint` `+0.015186`,
