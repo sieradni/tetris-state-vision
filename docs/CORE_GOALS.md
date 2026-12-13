@@ -115,6 +115,17 @@ spent (EXP-145's fit-side restriction, EXP-151's capacity, EXP-146 to EXP-153's 
 saturates at `540` boards of these clients (EXP-140). No read card on either is admitted; the standing deployable
 read stays `0.540030` (DIRECTION addendum eighty).
 
+**2026-12-13 (EXP-170 - the hold reads by the same silhouette, and both state terms hold every held-out client):** the
+granted hold panel now has a read that names all three held-out clients. The renderer was checked first - `_draw_hold`
+draws `_mini_icon` at rotation `0` in the same `4*icon` by `2*icon` crop, one slot, with `EMPTY` text when nothing is
+held - so EXP-169's instrument applied unchanged, plus one declared rule (a hold is a piece when its own
+background-removed ink covers at least `0.10` of the crop). All nine gates held, the incumbent among them: the refitted
+grey-level read reproduces EXP-164's `240`/`0`/`158`, and the silhouette reads `240` of `240` on each held-out client with
+empty recall `61`/`61`, `53`/`53`, `55`/`55`. The paired gain is `0.000000`/`+1.000000`/`+0.341667` and **`+0.447222`**
+pooled - `398` of `720` to `720` of `720` - against the card's `+0.20` bar. Nothing ships: the frame stays granted and
+`0.455638`/`0.540030` do not move (`hold-reads`). Report `docs/exp170-hold-silhouette.json`; job
+`runs/exp170-hold-silhouette-r1-job.json`.
+
 **2026-12-13 (EXP-169 - the queue term gets a mechanism that reads every held-out client):** the granted queue panel
 now has a read that holds all three held-out clients. The pilot measured it first (`72` of `72` slots on six clients,
 `docs/exp169-shape-pilot.json`), and EXP-169's block then read `2,880` of `2,880` held-out slots at `1.000000` and `240`

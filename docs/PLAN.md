@@ -370,6 +370,17 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-13 (p) - the hold reads the same way, and both state terms now hold every held-out client.**
+EXP-169 left the hold slot as the next cheap card, and EXP-170 ran it with the queue's own instrument plus one declared
+rule. The renderer was checked first: `_draw_hold` draws `_mini_icon` at rotation `0` in the same `4*icon` by `2*icon`
+crop, one slot, with the text `EMPTY` when nothing is held. All nine gates held, the incumbent among them (it reproduces
+EXP-164's `240`/`0`/`158` at its own `0.1` penalty), and the silhouette reads `240` of `240` on every held-out client
+with empty recall `61` of `61`, `53` of `53` and `55` of `55`: a paired gain of `0.000000`/`+1.000000`/`+0.341667` and
+**`+0.447222`** pooled, against the card's `+0.20` bar and the block's `0.031` resolution (`hold-reads`). The empty slot
+is decided by declared ink coverage (`0.10`), not by a threshold read off results. Both state terms now have a mechanism
+that names every held-out client; nothing ships, because the frame is still granted and panel detection stays closed
+(DIRECTION addendum ninety-eight, `docs/exp170-hold-silhouette.json`).
+
 **Current step, 2026-12-13 (o) - the queue term gets a mechanism that reads all three held-out clients.** Panel detection
 closed as a wall, so the granted box stays the frame and the read inside it is the object. EXP-165's grey-level read of
 the queue is blind on `fourwide` (`0.0`, its palette separates pieces by `0.64` levels) and partial on `blueprint`

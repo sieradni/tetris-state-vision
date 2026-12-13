@@ -3714,3 +3714,33 @@ then takes the object the record itself names beside them - the icon read - beca
 6. **Nothing moves.** No gate, frame, threshold or claim changes, the development and audit splits stay unread and
    unspent, the `166` captures stay **no**, and nothing is pushed or shipped. Report `docs/exp169-silhouette-slots.json`,
    receipt `runs/exp169-silhouette-slots-r1-job.json`, clean at `d2b6a09` as `silhouette-reads`.
+
+## Addendum ninety-eight - the hold reads by the same silhouette, and both state terms now hold every held-out client (2026-12-13)
+
+Addendum ninety-seven left one cheap card: the hold slot is the same panel with the same icon and one slot. EXP-170 ran
+it with EXP-169's instrument unchanged plus one declared rule, and the object closes as a win.
+
+1. **The renderer fact was checked before any instrument was written.** `_draw_hold` cuts its slot at
+   `(x0 + 6, y0 + 30 + 2, x1 - 6, y1 - 6)`, draws `_mini_icon` from `rotated_shape(piece, 0)` at rotation `0` with
+   `icon = max(6, min(14, _icon(client.cell)))`, and writes the text `EMPTY` in the slot's centre when the world holds
+   nothing. One slot, so EXP-169's `4`-by-`2` grid is the same grid and the read needed no new geometry.
+2. **All nine gates held, the incumbent among them.** The grey-level read refitted here reproduces EXP-164's published
+   `240`/`0`/`158` at its own `0.1` penalty, so the comparison is paired on identical crops.
+3. **The hold is named on every held-out client.** `fourtris` `240` of `240`, `fourwide` `240` of `240`, `blueprint`
+   `240` of `240` eight-class exact; empty recall `61` of `61`, `53` of `53`, `55` of `55`. The paired per-board
+   difference is `0.000000`/`+1.000000`/`+0.341667` and pooled **`+0.447222`** - `398` of `720` to `720` of `720` -
+   against this block's declared `+0.20` bar, with no client worse.
+4. **The empty slot is decided by declared geometry, not by a tuned threshold.** A hold is a piece when its own
+   background-removed ink covers at least `0.10` of the crop, because four minos at their declared size cover an eighth
+   to a third of the slot and five glyph strokes about a twentieth. The pilot measured the margin before the card:
+   empties at most `0.082`, pieces at least `0.124`. A `0.0`-score rule was tried first in the pilot and refused by it -
+   the renderer's glyphs can score above zero - and the refusal is in the pilot's own run history.
+5. **Both state terms now hold.** The queue (EXP-169, `+0.380208`) and the hold (this card, `+0.447222`) each have a
+   mechanism that names every held-out client at the granted box, which neither had before this pass. `all_three` is
+   still not a claim the gate can count, because the corpus's ink rule calls most `blueprint` and `fourwide` slots
+   `unknown`; that is a label question, not a read question, and no run has been read under a silhouette-declared truth.
+6. **Nothing moves.** The frame stays the granted ceiling and panel detection stays closed with both options priced and
+   unadmitted (addendum ninety-seven); `0.455638` stays deployed, `0.540030` stays the banked same-kind refit, the
+   development and audit splits stay unread and unspent, the `166` captures stay **no**, and nothing is pushed or
+   shipped. Report `docs/exp170-hold-silhouette.json`, receipt `runs/exp170-hold-silhouette-r1-job.json`, clean at
+   `b13bda4` as `hold-reads`.

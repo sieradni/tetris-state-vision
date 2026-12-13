@@ -49,7 +49,7 @@ boards per client `fourtris` reads `1,200` of `1,200` slots and `240` of `240` b
 (`queue-fails`); the ink rule calls every `blueprint` slot `unknown`, and every figure above is covered at the final
 head by the suite receipt below. EXP-166 got `blueprint`'s fill boxes (`0.983333` queue), EXP-167's outline read
 `0.108333`/`0.0`/`0.0` and EXP-168's periodicity closed the box object (`periodic-fails`); EXP-169 then read the slot icon
-by its **silhouette**: `2,880` of `2,880` held-out slots, `+0.380208` pooled (`silhouette-reads`). Next: the hold slot.
+by its **silhouette** (`2,880` of `2,880` slots, `+0.380208`); EXP-170 read the hold the same way (`240` of `240` a client, empty `61`/`53`/`55`, `+0.447222` pooled, `hold-reads`), so both state terms now hold.
 **The two label-free terms carry the same information, so the labels-free line closes (EXP-153).** EXP-138's
 contiguous-column constraint applied to EXP-147's selector map - the label-free arm EXP-149 adopted - reads
 `0.545244`/`0.544633`/`0.550816` pooled at the shipping frame on the same `120` held-out boards, `+0.018586`/

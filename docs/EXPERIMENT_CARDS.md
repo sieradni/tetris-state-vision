@@ -14892,8 +14892,7 @@ block figure.
   refitted here by its own rule on the same boards, so the comparison is paired and the incumbent is a control.
 - Population: `240` boards per training client at `920000 + client_index*1000 + index` and `240` per held-out client at
   `930000 + client_index*1000 + index`, `index < 240`, archetype
-  `ARCHITECT_ORDER[(client_index + index) % 8]` - corrected to `ARCHETYPE_ORDER[...]` as the instrument uses it - and
-  queue length `client.queue_count`: EXP-164's block and seeds, unchanged, so every figure sits beside EXP-164's own on
+  `ARCHETYPE_ORDER[(client_index + index) % 8]` and queue length `client.queue_count`: EXP-164's block and seeds, unchanged, so every figure sits beside EXP-164's own on
   the same pixels. `720` pooled held-out boards.
 - **Resolution, stated before the run.** `tools/power_check.py --sd 0.3 --bar 0.020` plans `1,768` cases, so `720`
   pooled boards do **not** resolve the `0.020` floor and it is not claimed here; `--sd 0.3 --bar 0.200` plans `20`, so
@@ -14918,3 +14917,27 @@ block figure.
 - Disk: report `docs/exp170-hold-silhouette.json` and the pilot's `docs/exp170-hold-pilot.json` only; no frame, crop,
   weight or array is retained (V-391).
 - Cheapest instrument: this card is the instrument - the read fits nothing and its pilot cost eight seconds.
+
+### Result (2026-12-13, `runs/exp170-hold-silhouette-r1-job.json`, clean at `b13bda4` as `hold-reads`)
+
+Receipt `runs/exp170-hold-silhouette-r1-job.json` (`passed`, exit `0`, `159.510` s at a peak of `267,911,168` B inside the
+declared `1,536` MiB and `1,800` s, `git_dirty: false`) and report
+[exp170-hold-silhouette.json](exp170-hold-silhouette.json). All nine admission gates held - including the incumbent
+reproducing EXP-164's published `240`/`0`/`158` exact counts at its own `0.1` penalty - so every figure is a measurement
+on EXP-164's block and seeds.
+
+- **The hold is named on every held-out client, and the empty hold reads as empty.** `fourtris` `240` of `240`,
+  `fourwide` `240` of `240`, `blueprint` `240` of `240` eight-class exact, and empty recall `61` of `61`, `53` of `53`
+  and `55` of `55`. The incumbent on the same crops reads `240`, `0` and `158` with empty recall `61` of `61`, `0` of
+  `53` and `55` of `55`.
+- **The paired gain is `+0.447222` pooled.** Per board: `fourtris` `0.000000`, `fourwide` `+1.000000`, `blueprint`
+  `+0.341667`; pooled `398` of `720` (`0.552778`) to `720` of `720` (`1.000000`), against the card's `+0.20` bar and
+  this block's `0.031` smallest resolvable effect. No client is worse.
+- **One declared rule carries the empty case, and it is not a tuned threshold.** A hold is a piece when its own
+  background-removed ink covers at least `0.10` of the crop: four minos at their declared size cover an eighth to a
+  third of the slot and the renderer's five glyph strokes cover about a twentieth. On the pilot's `72` boards the
+  largest empty share was `0.082` and the smallest piece share `0.124`.
+- **What this changes and what it does not.** Both state terms at the granted box now have a mechanism that holds every
+  held-out client: the queue (EXP-169, `+0.380208`) and the hold (this card, `+0.447222`). Nothing ships: the frame is
+  still the granted box, panel detection stays closed (EXP-168), `0.455638` stays the deployed read and `0.540030` the
+  banked same-kind refit. The development and audit splits stay unread and unspent and the `166` captures stay **no**.
