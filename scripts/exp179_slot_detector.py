@@ -374,6 +374,7 @@ def main(argv=None):
     optimiser = torch.optim.Adam(detector.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
     epochs = EPOCHS if arguments.epochs is None else arguments.epochs
     losses = []
+    counts = (len(positive_crops), len(negative_crops))
     crops = torch.cat([positive_crops, negative_crops])
     labels = torch.cat([torch.ones(len(positive_crops)), torch.zeros(len(negative_crops))])
     del positives, negatives, positive_crops, negative_crops
@@ -392,7 +393,7 @@ def main(argv=None):
             total += float(loss.detach())*len(batch)
         losses.append(total/len(crops))
     fit_seconds = time.perf_counter()-fit_started
-    print(f"  fitted {len(positive_crops)} positives and {len(negative_crops)} negatives in {fit_seconds:.1f} s;"
+    print(f"  fitted {counts[0]} positives and {counts[1]} negatives in {fit_seconds:.1f} s;"
           f" loss {losses[0]:.4f} -> {losses[-1]:.4f}", flush=True)
 
     groups = {}
@@ -488,7 +489,7 @@ def main(argv=None):
     report = {"experiment": "EXP-179", "git": git_state(), "pilot": bool(arguments.pilot),
               "form": {"crop": list(CROP), "parameters": sum(p.numel() for p in detector.parameters()),
                        "epochs": epochs, "batch": BATCH, "lr": LR, "weight_decay": WEIGHT_DECAY,
-                       "positives": int(len(positive_crops)), "negatives": int(len(negative_crops)),
+                       "positives": int(counts[0]), "negatives": int(counts[1]),
                        "loss_first": losses[0], "loss_last": losses[-1], "fit_seconds": fit_seconds},
               "search": {"x_cells": list(X_RANGE), "y_cells": list(Y_RANGE), "step_cells": STEP,
                          "icon_ratios": list(ICON_RATIOS), "refine_cells": REFINE, "top": TOP,
