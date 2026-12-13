@@ -493,6 +493,21 @@ test artifact (`scripts/make_successor_wheel.py --add-about-command`) that carri
 user-visible change on top of its version: a new `about` command, so the update can be
 told apart from a no-op by running it.
 
+The certificate is a test CA and a leaf, made with `openssl`; no key or certificate is
+stored in the repository:
+
+```bash
+openssl req -x509 -newkey rsa:2048 -keyout ca-key.pem -out ca.pem -days 30 -nodes \
+  -subj "/CN=tetris-vision test CA" -addext "basicConstraints=critical,CA:TRUE"
+openssl req -newkey rsa:2048 -keyout key.pem -out leaf.csr -nodes -subj "/CN=localhost"
+printf 'basicConstraints=critical,CA:FALSE\nsubjectAltName=DNS:localhost,IP:127.0.0.1\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n' > leaf.ext
+openssl x509 -req -in leaf.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial -out cert.pem -days 30 -extfile leaf.ext
+cat <a public root bundle> ca.pem > bundle.pem
+```
+
+`bundle.pem` holds the public roots as well as the test CA, for the reason in the trust
+table above.
+
 Receipt `runs/update-url-proof-r1-job.json` (`passed`, exit `0`, `43.030` s, peak job
 commit `610,828,288` B under the declared `4,096` MiB, `git_dirty: false` at `478db2a`)
 and report
