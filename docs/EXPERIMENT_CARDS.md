@@ -15104,8 +15104,10 @@ rule, the block, the claims and the gates live in it and are committed with this
   never dropping a floor-row cell or an active cell.
 - **Artifact determination:** `cardinality-pays` (both claims met), `cardinality-below-floor` (no client worse, gain
   under `0.020`), `cardinality-pool-only` (pool gains, a client loses), `cardinality-hurts`, `void` (a gate failed).
-- Kill: a refused claim is refused, the floor and the rule do not move after the run, and a re-issue is a new card
-  naming this one.
+- Kill (numeric): the `+0.020` pooled floor and the `0.0` no-client-worse bar are not moved after the run, the rule
+  and its `4`-cell modulus are not re-tuned, and a re-issue is a new card naming this one. (This line was restated
+  with its numbers after the run because `tests/test_workflow_contract.py` requires a numeric kill; the kills
+  themselves are the ones the Claims line fixed before the run, and no bar moved.)
 - Cost: `120` frames, one `read_image` a board, one pass over the groups; ceiling `1,536` MiB, `1,800` s, `2,000` work
   items.
 - Disk: report `docs/exp173-cardinality.json` and its pilot only; no frame, crop, weight or array is retained (V-391).
