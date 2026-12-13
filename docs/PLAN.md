@@ -736,3 +736,16 @@ its own target** - a score trained to separate an icon slot from its panel backg
 board-relative geometry at the read's own lattice, with EXP-176's and EXP-178's blocks, bars and gates reused unchanged
 (DIRECTION addendum one hundred and five). No re-weighting of the packaged classifier is admitted. `src/` is untouched
 and no gate, threshold or claim moves (`docs/exp176-panel-box.json`, `docs/exp178-cell-domain.json`).
+
+**Current step, 2026-12-13 (vii) - the detector is measured and refused; the next term is the slot's role, not its box.**
+EXP-179/EXP-180 built the score addendum one hundred and five priced: `14,081` parameters over a `16` by `32` grey crop,
+the domain in EXP-178's cells, target "a declared slot", threshold `0.5`, greedy suppression, identity by structure, named
+by EXP-170's read. Every claim is refused (`detector-fails`, six gates green): hold top1 `0.750`/`0.050`/`0.850` on
+`fourtris`/`fourwide`/`blueprint`, queue `7` of `240` slots pooled, hold naming pooled `0.450` against the shipped
+`0.150000`, and the two never-fitted layouts `0` of `24` on the hold box while accepting `0.370` of their slots. The box
+is no longer the binding term; the **target's single positive class** is, because it makes the score role-blind - a hold
+slot and a queue slot are the same label, so identity rests entirely on a structure rule that needs a clean hold column.
+The next card reuses this domain, crop, search and read with the target split into hold / first queue / later queue, and
+reuses EXP-176's and EXP-178's populations, bars and gates unchanged (DIRECTION addendum one hundred and six). No box
+model and no re-weighting of the packaged classifier is admitted. `src/` is untouched, `0.455638` stays deployed and
+`0.540030` banked (`docs/exp180-slot-detector.json`).

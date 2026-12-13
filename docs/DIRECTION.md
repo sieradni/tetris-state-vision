@@ -3969,3 +3969,36 @@ that can be widened.
    stay **no**, and nothing is pushed or shipped. Reports `docs/exp176-panel-box.json`, `docs/exp178-cell-domain.json`;
    receipts `runs/exp176-panel-box-job.json`, `runs/exp178-cell-domain-job.json`; V-393 stays OPEN with both runs as
    its instruments.
+
+### 2026-12-13 - addendum one hundred and six: the detector measured, and what it leaves is the role (EXP-179/EXP-180)
+
+1. **The mechanism addendum one hundred and five priced is built and measured, and it is refused.** A `14,081`-parameter
+   convolutional score over one `16` by `32` grey crop of the prepared frame, on the domain declared in EXP-178's cells,
+   trained on `90` boards to separate a declared slot from everything else and then searched, read the four claims as
+   `refused`, `refused`, `refused`, `refused`: determination **`detector-fails`**, six admission gates green, not void
+   (`docs/exp180-slot-detector.json`, `runs/exp180-slot-detector-r4-job.json`, `passed`, `1,496.96` s, clean at `05f87a7`).
+2. **What it does find.** The strongest accepted box is the declared hold slot on `0.750` of `fourtris` boards and
+   `0.850` of `blueprint`; the search reaches the hold on `0.800` and `0.850`; the hold is named at that box on `0.550`
+   and `0.750`, pooled `0.450` against the shipped hold naming `0.150000`. The box is no longer the binding term: the
+   domain reaches the truth and the score ranks it where the panel is where the fit saw it.
+3. **What it does not find, and the term that explains both.** The queue is not separated anywhere: pooled held-out
+   queue recall `7` of `240` (`0.029`), best group `0.177`, seven fitted layouts `0.085`. On the two never-fitted
+   layouts, whose hold column is on the right and queue on the left, the detector accepts `0.370` of slots -
+   `0.750` of `minimal_light_v4`'s queue - and **no** hold box at all (`0` of `24`), while `fourwide` accepts `1` of
+   `20`. The cause is in the target the card declared: a crop is positive when it is *any* declared slot, so the hold
+   and the queue share one label, the score is **role-blind by construction**, and identity is left to a structure rule
+   that cannot fire on an accepted set with no hold box in it.
+4. **What the next mechanism must carry.** Not a box, not a weight, not a wider domain: the **role**. The same declared
+   domain, crop and naming read, with the target split into hold / first queue / later queue, so the score itself
+   prefers the hold box on a panel it has never seen. That is a new card; it names EXP-179 and this addendum, and it
+   reuses the populations, bars and gates unchanged.
+5. **What stops.** No further box model, no re-weighting of the packaged classifier (measured twice, `120` boards, two
+   parameterisations), no second width or seed hunt on this detector, and no card that reports a pooled share without
+   its per-layout counterpart: the pooled `0.600` strongest-box naming on the held-out block contains `fourwide`'s
+   `0.150`, and the pooled number alone would have read as a gain.
+6. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed and `0.540030` banked - the instrument reads a slot
+   and names a hold, so it never produces that occupancy figure - the `166` captures stay **no**, and nothing is pushed
+   or shipped. The four failed attempts before the passing run are retained as history (`runs/exp179-slot-detector-job.json`,
+   `runs/exp180-slot-detector-job.json`, `runs/exp180-slot-detector-r2-job.json`, `runs/exp180-slot-detector-r3-job.json`),
+   none of them closing evidence. V-393 stays OPEN with the detector as its third instrument, and V-394 records the
+   `1.1%` memory-ceiling overrun the chunked score leaves.

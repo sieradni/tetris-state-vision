@@ -8476,3 +8476,28 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   reproduction of EXP-171's `7`/`13`/`3`.
 - OPEN, and deliberately not closed in this pass: the fix is a *mechanism* - a learned box read with global context, or
   a corpus amendment that declares slot geometry - not a wider window, which this run measured and refused.
+- Third instrument, measured 2026-12-13: a `14,081`-parameter slot score on EXP-178's domain reaches the hold box on
+  `0.800` of `fourtris` and `0.850` of `blueprint` boards - so the box itself is found there - and still fails the panel
+  as a whole: `7` of `240` held-out queue slots, `0` of `24` hold boxes on the two never-fitted layouts, and naming
+  pooled `0.450` against the shipped `0.150000` (`detector-fails`, `runs/exp180-slot-detector-r4-job.json`). The domain
+  defect this entry records is therefore repaired by cells and a score, and what remains open is the slot's *role*.
+
+
+## V-394 - a chunked score still took the declared memory ceiling over by 1.1%, and the run passed
+
+- Symptom: EXP-180's fourth attempt read a peak of `1,085,665,280` B against the card's declared `1,024` MiB
+  (`1,073,741,824` B), an overrun of `11,923,456` B (`1.1%`), while the job nevertheless finished `passed` with exit
+  `0` (`runs/exp180-slot-detector-r4-job.json`). The ceiling is a declared stop threshold, so a pass above it is
+  reported as an overrun rather than quietly accepted.
+- Root cause: the chained evaluation keeps one board's candidate grid (`5,460` boxes), its chunk of `1,024` resampled
+  crops (`1,024` by `1` by `16` by `32` floats), the refined subset and the report's per-board rows live at the same
+  time, and the supervisor's own bookkeeping sits inside the same job; the margin the chunking buys is real (the
+  previous attempt died at `1,079,238,656` B) but thinner than the ceiling.
+- Detection class: **resource-budget** (a declared ceiling that the instrument crosses without naming it). The
+  instrument is the runner's `peak_job_commit_bytes` beside the card's `Cost:` line, read in the pass that quotes the
+  receipt; the repair is either a smaller chunk or a larger declared ceiling on the next card, and the record now says
+  which of the two it chose.
+- Named green run: `runs/exp180-slot-detector-r4-job.json` (`passed`, exit `0`, `1,496.96` s, peak
+  `1,085,665,280` B, `work_items 400`, `git_dirty: false`, clean at `05f87a7`), report
+  [exp180-slot-detector.json](exp180-slot-detector.json). The next card declares `1,152` MiB.
+- OPEN, and bounded: the overrun is `1.1%` of the ceiling on one instrument, no number moves, and nothing shipped.

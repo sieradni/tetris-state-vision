@@ -15542,8 +15542,9 @@ five disclosed pilots, the claims and the gates live in it and are committed wit
 - **Artifact determination:** `detector-generalizes` (all four claims), `detector-partial` (one to three),
   `detector-fails` (none), `void` (a gate failed, named in the report). A `detector-generalizes` verdict wires it into
   the state read path in a following card; a refusal records the measured obstacle and names it.
-- Kill: the form, the target's two thresholds, the negative count, the search bands, the step, the refine, the
-  suppression, the bars and both populations are not changed after this run; a re-issue is a new card naming this one.
+- Kill: the form, the target's two thresholds (`0.5` and `0.2`), the negative count (`300`), the search bands, the
+  step, the refine, the suppression, the bars (`0.90`, `+0.20`) and both populations are not changed after this run; a
+  re-issue is a new card naming this one, as EXP-180 is.
 - Cost: `480` renders, prepared frames and shipped read passes, `180` of them with a candidate grid; ceiling `1,024` MiB,
   `3,600` s and `700` work items. The fifth pilot measured `5.2` s a board.
 - Disk: the report `docs/exp179-slot-detector.json` and its pilot only; no frame, crop, weight or array is retained.
@@ -15560,7 +15561,7 @@ declared `3,600` s ceiling. No number from that attempt is used, and the receipt
 
 - Question, arm, target, search, identity, naming and gates: **identical to EXP-179**, in
   `scripts/exp179_slot_detector.py` and unchanged. The run adds `--compact`.
-- Population, declared here: fit (`90` boards) - `16` boards a client on the three real-match training clients and `6`
+- Population: fit (`90` boards) - `16` boards a client on the three real-match training clients and `6`
   boards on each of the seven admitted layout clients. Evaluation (`150` boards, all unseen) - `20` boards a held-out
   real-match client on EXP-154's block (`700000 + client_index*1000 + index`); `12` boards each on `minimal_light_v4`
   and `custom_tile_v4` (`860000 + client_index*1000 + index`); and `8` fresh boards on each of the ten fitted clients
@@ -15568,6 +15569,89 @@ declared `3,600` s ceiling. No number from that attempt is used, and the receipt
 - **Resolution.** The unit is the board; `20` boards a client resolve `0.167` at a `0.3` spread
   (`tools/power_check.py --sd 0.3 --bar 0.200` plans `20` cases), so the `+0.20` naming bar is still resolvable on this
   block and the `0.90` shares are counts decided by their own arithmetic.
-- Claims, bars, kill, disk: unchanged from EXP-179. Cost: `240` boards, ceiling `1,024` MiB, `3,600` s and `400` work
-  items; the pilot and EXP-179's stop measure `5.2`-`11.4` s a board depending on host load.
+- Admission: identical to EXP-179 - one trained net fitted on rendered boards only, the frame origin and pitch from the
+  shipped read's own prediction (`ImageParser.parse_image`), the truth from the renderer's declared layout, nothing
+  wired and `src/` untouched.
+- Claims and bars: unchanged from EXP-179.
+- Kill: as EXP-179's - the form, the target's `0.5`/`0.2` thresholds, the negative count, the search bands, the step, the
+  refine, the suppression, the `0.90`/`+0.20` bars and both populations are fixed before this run.
+- Cost: `240` boards, ceiling `1,024` MiB, `3,600` s and `400` work items; the pilot and EXP-179's stop measure
+  `5.2`-`11.4` s a board depending on host load. The passing run measured `6.24` s a board and `1,496.96` s.
+- Disk: the report `docs/exp180-slot-detector.json` only; no frame, crop, weight or array is retained, and the fitted
+  detector lives in a temp file that is reused, not committed.
 - **Artifact determination:** as EXP-179 - `detector-generalizes`, `detector-partial`, `detector-fails`, `void`.
+
+## Result: EXP-179 / EXP-180 - `detector-fails`: the score finds slot-shaped boxes and cannot order them (measured 2026-12-13)
+
+Read from `docs/exp180-slot-detector.json` (receipt `runs/exp180-slot-detector-r4-job.json`: `passed`, exit `0`,
+`1,496.96` s, peak `1,085,665,280` B, `work_items 400`, clean at `05f87a7`). All six admission gates are true, so the run
+is **not void**, and every one of the four pre-registered claims is **refused**: one to four met would be
+`detector-partial`, so the determination the instrument writes is **`detector-fails`**. The form is the one this card
+declared - `14,081` parameters, `16` by `32` grey crop, `2,028` positives and `27,000` negatives from `90` fit boards,
+loss `0.185670` -> `0.018297` in `84.6` s, Adam `lr 2e-3`, `weight decay 1e-4`, `30` epochs, `4` threads.
+
+**Four attempts, and what each one cost.** The first EXP-179 attempt was stopped by host load before it scored a board
+(`32` fit boards in `364.7` s against the pilot's `5.2` s a board, `runs/exp179-slot-detector-job.json`); EXP-180's first
+attempt died at its own memory ceiling (`3221225477`, peak `1,079,238,656` B, `runs/exp180-slot-detector-job.json`); its
+second died on a `NameError` after the fit print (`runs/exp180-slot-detector-r2-job.json`); its third was killed by a
+host disconnect after its fit and before one evaluation board (exit `1073807364`,
+`runs/exp180-slot-detector-r3-job.json`). No number from those four is used. The two instrument repairs that followed are
+declared: the fit tensors are built once and the domain is scored in chunks (which is what took the peak over the card's
+`1,024` MiB by `11,923,456` B, `1.1%`, recorded in BUG_LOG as V-394), and the fitted detector is written to disk and
+reused (`--fit-cache`), which is why the fourth attempt could run at all. Neither repair touches the form, the target,
+the search, the bars or the population.
+
+**Hold and queue slot accuracy, per layout** (`20` held-out boards a real-match client, `12` an unseen layout, `8` a
+fitted one; "hold top1" is the strongest accepted box at IoU `>= 0.5` with the declared hold slot, "hold reached" is any
+accepted box at IoU `>= 0.5`, "queue" is declared queue slots recovered at IoU `>= 0.5`, "named" is the structural
+read's hold-piece accuracy):
+
+| layout | group | boards | hold top1 | hold reached | queue | named |
+|---|---|---|---|---|---|---|
+| `fourtris` | held-out real-match | 20 | `0.750` | `0.800` | `0.020` | `0.550` |
+| `fourwide` | held-out real-match | 20 | `0.050` | `0.050` | `0.000` | `0.050` |
+| `blueprint` | held-out real-match | 20 | `0.850` | `0.850` | `0.062` | `0.750` |
+| `minimal_light_v4` | never fitted | 12 | `0.000` | `0.000` | `0.750` | `0.000` |
+| `custom_tile_v4` | never fitted | 12 | `0.000` | `0.000` | `0.271` | `0.000` |
+| seven fitted layouts | fitted layout | 56 | `0.607` | `0.839` | `0.085` | `0.357` |
+| three fitted real-match | fitted real-match | 24 | `0.500` | `0.500` | `0.177` | `0.333` |
+
+Per held-out real-match client the four claims read: top1 `0.750`/`0.050`/`0.850` against the `0.90` bar (claim 1
+refused on `fourwide` and `fourtris`); queue `0.020`/`0.000`/`0.062`, pooled `7` of `240` slots, `0.029` (claim 2
+refused on all three); named `0.550`/`0.050`/`0.750`, pooled **`0.450`** against the shipped hold naming `0.150000`
+(EXP-171's per-client `6`/`9`/`3` of `40`), a pooled `+0.300` that is refused on `fourwide` and on the `0.90` per-client
+bar (claim 3); and the two never-fitted layouts reach `0` of `24` (claim 4). The strongest-box naming is pooled `0.600`
+on the same `60` boards, per client `0.800`/`0.150`/`0.850` - higher, and still `fourwide`-bound.
+
+**The pooled figure against the deployed number, stated plainly.** `0.455638` is the deployed pooled occupancy F1 on
+EXP-154's `120` held-out boards; this instrument reads slots and names the hold, so it does not produce that quantity and
+does not change it. On the same block's first `20` boards a client the hold naming is the comparison: pooled `0.450`
+(structural) and `0.600` (strongest box) against the shipped hold read's `0.150000`. `0.455638` stays deployed, `0.540030`
+stays banked, `src/` is untouched, and no gate, threshold or claim moves.
+
+**The measured obstacle, named.** It is no longer the box. The domain reaches the truth, and on `fourtris` and
+`blueprint` the search puts the hold slot in the accepted set on `0.80` and `0.85` of boards. Three terms remain, each
+measured:
+
+1. **The queue is not separated on any layout.** Pooled held-out queue recall is `7` of `240` slots (`0.029`), and no
+   group does better than `0.177`: `0.085` on the seven fitted layouts, `0.177` on the fitted real-match clients. The
+   score accepts `1.4`-`3.25` boxes out of `5,460` candidates a board, so the `0.5` threshold keeps the hold box and
+   drops the queue's.
+2. **The target is role-blind, and that is the mechanism.** A crop is positive when it is *any* declared slot, so the
+   hold slot and a queue slot carry the same label, and nothing in the score can prefer one. Identity is left entirely
+   to the structure rule ("the column with exactly one accepted slot is the hold"), and that rule cannot fire when the
+   accepted set holds no hold box - which is exactly what the two never-fitted layouts measure.
+3. **A mirrored panel is where the role-blind score shows.** With the hold column on the right and the queue on the left
+   (`minimal_light_v4`, `custom_tile_v4`) the detector accepts `0.370` of slots - `0.750` of `minimal_light_v4`'s queue -
+   and **no** hold box on either layout (`0` of `24`). `fourwide` is the same failure in the shipped block: `1` of `20`
+   hold boxes accepted.
+
+**What this bounds.** A slot score trained on one crop with one positive class is worth the hold box where the panel is
+where the fit saw it (`0.80`/`0.85` on `fourtris`/`blueprint`) and nothing where it is not. The next object is therefore
+not another box or another weight but the **role**: the same declared domain, the same crop and the same read, with the
+target split into hold / first queue / later queue instead of "a slot". That is a new card, and it names this one.
+
+**Resolution and why the refusal stands.** `20` boards a client resolve `0.167` at a `0.3` spread, so the `+0.20` naming
+bar was resolvable and the two shares are counts; `fourwide`'s `1` of `20` and the never-fitted layouts' `0` of `24` are
+not near their bars, so the refusal is a statement about the mechanism and not about the population size. Cost was
+`240` boards at `6.24` s a board. No frame, crop, weight or array is retained beyond the temp fit cache.

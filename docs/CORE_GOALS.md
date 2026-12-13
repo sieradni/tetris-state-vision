@@ -547,3 +547,16 @@ constants reached `0` of `120`, but the truth is the search's first choice on `0
 `1.0` (`units-necessary-not-sufficient`). The oracle silhouette read names `40` of `40` boards a client at the declared
 slot, so the failure is the box and not the naming term. The next mechanism is a slot detector with its own target, not
 another re-weighting of this classifier; `src/` is untouched, `0.455638` stays deployed and `0.540030` banked.
+
+**2026-12-13 (EXP-179 and EXP-180 - the slot detector is refused, and the role is the term):** the score DIRECTION
+addendum one hundred and five priced is built and measured. A `14,081`-parameter convolutional discriminator over one
+`16` by `32` grey crop of the prepared frame, on EXP-178's declared domain, fitted on `90` boards to separate a declared
+slot from its panel's background and its neighbours, and searched at threshold `0.5`: all four claims are refused and
+the determination is `detector-fails`, with six admission gates green. It ranks the hold first on `0.750` of `fourtris`
+boards and `0.850` of `blueprint`, and it recovers `7` of `240` held-out queue slots (`0.029`) and `0` of `24` hold boxes
+on the two never-fitted layouts while accepting `0.370` of their slots. Hold naming is pooled `0.450` against the shipped
+`0.150000` and `0.600` at the strongest box, with `fourwide` at `0.050`/`0.150`. The box is therefore no longer the
+binding term: the target's single positive class makes the score **role-blind**, so a hold slot and a queue slot are the
+same label and identity falls to a structure rule that needs a clean hold column. The next object is the slot's role,
+on the same domain, crop, search and read. `src/` is untouched, `0.455638` stays deployed and `0.540030` banked
+(`docs/exp180-slot-detector.json`, `runs/exp180-slot-detector-r4-job.json`).

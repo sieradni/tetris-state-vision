@@ -4,12 +4,13 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The panel box is closed on three mechanisms, and the term it needs is a detector's score.** EXP-175 put every true
-slot outside the domain `align_hold` scans (`0` of `120`); EXP-176's convolutional read of the whole prepared frame
-fits its `348` boards to `0.0156` and locates the hold on one held-out client (`0`/`0`/`40` of `40`, `+0.050000`
-pooled, `learned-box-fails`); EXP-178 gives the shipped ranking a domain in cells of the read's own lattice - truth
-inside it on `120` of `120`, first choice on `0` of `120`, median rank `9,560` of `10,350` - so the next mechanism is a
-slot detector with its own target (EXP-177's pilot, DIRECTION 105); `0.455638` stays deployed and `0.540030` banked.
+**The slot detector is measured and refused, and what it leaves is the slot's role.** EXP-179/EXP-180 trained a
+`14,081`-parameter score on a `16` by `32` crop over EXP-178's cells and searched it: hold first on `0.750` of
+`fourtris` and `0.850` of `blueprint` boards, queue `7` of `240` slots, hold naming pooled `0.450` against the shipped
+`0.150000`, and `0` of `24` hold boxes on the two never-fitted layouts while accepting `0.370` of their slots
+(`detector-fails`, six gates green). The box is no longer the binding term: one positive class makes the score
+role-blind, so identity waits on a structure rule that needs a clean hold column. `0.455638` stays deployed,
+`0.540030` banked; the next card splits the target by role (DIRECTION 106).
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against
@@ -290,13 +291,10 @@ is unimplemented at this checkpoint.
    outside the domain `align_hold` scans (`0` of `120` reachable, `0` of `120` sizes expressible) and a whole-frame
    scan over the same classifier recovered `2` of `120` boxes (`box-widening-fails`). Report
    `docs/exp175-panel-box.json`; V-393.
-4. **2026-12-09 (fifty-four) - the client unit is decided, and it is opposed.** EXP-161 read the union at `w = 8` on
-   `1,440` boards (`480` per client, resolving `0.012946`/`0.013044`/`0.040271`) with seven green gates: pooled
-   `0.578746` against the reproduced same-kind refit `0.537537` (`+0.041209`), `blueprint` holding, `fourtris`
-   short by `0.005965` and `fourwide`'s direction by `0.000663`, so both claims are refused and the determination is
-   `client-unit-effect`. The `w = 1` control's per-client means on the same boards (`-0.032723`/`-0.051112`/
-   `+0.116053`, all separable) show the goals opposed at both ends of the spent curve. Report
-   `docs/exp161-client-unit.json`; V-382 (the prefix flag the pooler read).
+1. **2026-12-13 (sixty-two) - the slot detector is refused, and it leaves the role.** Hold top1
+   `0.750`/`0.050`/`0.850` on `fourtris`/`fourwide`/`blueprint`, queue `7` of `240` slots pooled, hold naming `0.450`
+   against the shipped `0.150000`, never-fitted layouts `0` of `24` on the hold box (`detector-fails`, six gates
+   green). Report `docs/exp180-slot-detector.json`; DIRECTION addendum 106.
 
 5. **2026-12-09 (fifty-three) - the fork is taken, and the released read is scored.** The synthetic line closes
    on the readable read (DIRECTION addendum eighty-one): the per-client column-`4` refit is not funded, because
