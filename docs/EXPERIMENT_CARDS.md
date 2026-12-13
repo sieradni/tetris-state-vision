@@ -14756,9 +14756,9 @@ block figure.
 - Control, fixed here: one rectangle per frame at the training clients' median granted position, with no image read.
 - Kill: any claim refused on a held-out client refuses the read for that client, and the four bars stay at `0.90`; no
   constant is re-tuned after the run, and a re-issue is a new card naming this one.
-- **Cost.** The block renders `360` frames of the six declared clients; the declared ceiling is `1,536` MiB, `1,800` s and
+- Cost: the block renders `360` frames of the six declared clients; the declared ceiling is `1,536` MiB, `1,800` s and
   `2,000` work items, and the run's receipt carries the measured wall, peak commit and head.
-- **Disk.** Report `docs/exp168-period-slots.json` only: no frame, crop, weight or array is retained (V-391), so the
+- Disk: report `docs/exp168-period-slots.json` only: no frame, crop, weight or array is retained (V-391), so the
   retained bytes are the report and the receipt.
 
 ### Result (2026-12-13, `runs/exp168-period-slots-r1-job.json`, clean at `5e01b36` as `periodic-fails`)
