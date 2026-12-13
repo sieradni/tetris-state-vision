@@ -15380,3 +15380,55 @@ input tensor bit-identical, so the net saw pixels and nothing else.
   board**, not by appearance: the read already returns the board box, and the panel is defined relative to it.
 - **Nothing is wired.** `src/` is untouched, `0.455638` stays deployed, `0.540030` the banked refit, and no gate,
   threshold or claim changes.
+
+## EXP-178 - does the shipped hold search read the slot once its domain is expressed in the read's own cells? (units only, no fit)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp178_cell_domain.py`; the domain,
+the two disclosed pilots, the claims and the gates live in it and are committed with this card.
+
+- Question: EXP-175 measured the box as a **domain** defect (`0` of `120` true slots reachable from `HOLD_LIMITS` and
+  `ICON_SIZES`, both absolute pixel constants) and found widening with the same classifier does not help. EXP-176 then
+  fitted a convolutional read of the whole prepared frame and `learned-box-fails` on every held-out client. If the
+  defect is only **units** - the constants are absolute where the panel is sized from the cell - then the shipped
+  ranking, told the same domain in cells, should find the slot.
+- **Pilot one, disclosed** (`docs/exp177-board-relative-pilot.json`, `12` boards, not scored as evidence): a
+  board-anchored scan over the same trained slot classifier, with the hold identified structurally as the column with
+  one slot, found **no** accepted slot on any board, because the declared band began at the board's edge while the
+  true slot sits about `3.9` cells outside it. The probe behind the card also measured the quantity the scan cannot
+  see: the **true slot scores `0.9919`** and the strongest background crop scores `1.0`. It chose nothing.
+- **Pilot two, disclosed** (`docs/exp178-cell-domain-pilot.json`, `6` boards, not scored as evidence): the domain this
+  card declares, on `6` boards, puts the truth inside the candidate set, chooses a box at the domain's own edge
+  (`-6.1` cells, `-4.1` cells), and ranks the truth at a median of **`9,257` of `10,350` candidates** while its own
+  probability is `0.9919`-`1.0`. The oracle silhouette read at the declared slot named `6` of `6`.
+- **The arm, declared here.** The shipped `align_hold` ranking unchanged - the packaged panel reader's own slot
+  classifier over `32` by `16` crops - run over one declared domain: origins in **cells of the read's own lattice**
+  (`x` in `-6.0` to `0.0` left of the board, `y` in `-4.0` to `13.0` down from its top, step `0.25` cells, a
+  three-by-three refine at `0.10` cells) and icon sizes as a declared ratio ladder of that pitch
+  (`0.30`/`0.35`/`0.40`/`0.45`/`0.50`/`0.55`). The board origin and pitch are the **shipped read's own prediction**
+  (`ImageParser.parse_image`), computed in prepared pixels, so nothing is granted. Naming is EXP-170's declared read
+  through EXP-175's `silhouette_guess`. No fit, no parameter, `src/` untouched.
+- Admission: a deterministic instrument off the inference path; the truth is the renderer's declared layout
+  (`meta["layout"]`), through EXP-164's `slot_box`, and every scored board carries one.
+- Population: EXP-154's block - `40` boards per held-out client at `700000 + client_index*1000 + index`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]` - the block EXP-171's `7`/`13`/`3` and EXP-175 ran on. `120` boards.
+- **Resolution.** The unit is the board; `120` boards resolve `0.077` per board at the block's spread, and
+  `tools/power_check.py --sd 0.3 --bar 0.200` plans `20` cases, so the `+0.20` bar is resolvable.
+- **Claims, fixed here.** (1) `the_cell_domain_contains_the_true_slot` - the declared slot lies inside the candidate
+  set on at least `0.95` of scored boards. (2) `the_shipped_ranking_finds_the_slot` - the truth is the search's own
+  first choice on at least `0.50` of scored boards. (3) `the_hold_is_named_at_the_cell_domain_box` - the pooled paired
+  per-board naming difference against the shipped hold term (`0.150000`, EXP-171) is at least `+0.20`, and every
+  client reaches `0.90` of its boards at slot IoU `>= 0.5`.
+- Admission gates, all five required or the run is **void**: the declared block with no repeated seed; `git status`
+  clean under `src/`; every scored board has the read's own lattice and a declared slot; the naming read is EXP-170's
+  declared one, imported unchanged; and the oracle read at the declared slot is reported beside the arm's, so a
+  failure cannot be blamed on the naming term.
+- **Artifact determination:** `units-repaired` (all three met), `units-necessary-not-sufficient` (claim 1 met,
+  claims 2-3 refused), `units-insufficient` (claim 1 refused), `void` (a gate failed, named in the report).
+- Kill: the domain bands, the ratio ladder, the step, the refine, the bars and the population are not changed after
+  the run; a re-issue is a new card naming this one.
+- Cost: `120` renders and prepared frames, one `10,350`-candidate scan each, two silhouette reads per board; ceiling
+  `1,024` MiB, `1,800` s and `600` work items. The second pilot measured `28.217` s for `6` boards.
+- Disk: the report `docs/exp178-cell-domain.json` and its pilot, plus EXP-177's pilot report; no frame, crop, weight
+  or array is retained.
+- Cheapest instrument: **where the truth ranks**, which needs no choice at all - one number per board from the
+  candidate set the domain already builds.

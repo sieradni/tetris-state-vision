@@ -1,0 +1,259 @@
+{
+ "experiment": "EXP-178",
+ "git": {
+  "head": "5eb86fd3fe0d97d8f78de0f8d8a74f371d6ba543",
+  "dirty": true,
+  "src_dirty": false
+ },
+ "pilot": true,
+ "boards": 40,
+ "summary": {
+  "boards": 6,
+  "scored": 6,
+  "slot_at_iou_half": 0,
+  "median_iou": 0.0,
+  "truth_ranked_first": 0,
+  "truth_in_top_eight": 0,
+  "median_truth_rank": 9257.0
+ },
+ "per_client": {
+  "realmatch_blueprint": {
+   "boards": 2,
+   "slot_at_iou_half": 0,
+   "median_iou": 0.0,
+   "truth_ranked_first": 0,
+   "named": 0,
+   "accuracy": 0.0,
+   "oracle_named": 2,
+   "baseline": 0.075,
+   "difference": -0.075
+  },
+  "realmatch_fourtris": {
+   "boards": 2,
+   "slot_at_iou_half": 0,
+   "median_iou": 0.0,
+   "truth_ranked_first": 0,
+   "named": 0,
+   "accuracy": 0.0,
+   "oracle_named": 2,
+   "baseline": 0.15,
+   "difference": -0.15
+  },
+  "realmatch_fourwide": {
+   "boards": 2,
+   "slot_at_iou_half": 0,
+   "median_iou": 0.0,
+   "truth_ranked_first": 0,
+   "named": 1,
+   "accuracy": 0.5,
+   "oracle_named": 2,
+   "baseline": 0.225,
+   "difference": 0.275
+  }
+ },
+ "pooled_difference": 0.01666666666666668,
+ "domain": {
+  "x_cells": [
+   -6.0,
+   -0.0
+  ],
+  "y_cells": [
+   -4.0,
+   13.0
+  ],
+  "step_cells": 0.25,
+  "icon_ratios": [
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55
+  ],
+  "refine_cells": 0.1,
+  "units": "ratios of the read's own lattice cell pitch"
+ },
+ "seconds": 28.217,
+ "records": [
+  {
+   "client": "realmatch_fourtris",
+   "seed": 703000,
+   "cell": 32.58225345611572,
+   "world": "empty",
+   "declared_slot": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "box": [
+    14.623131847381591,
+    67.01603994369506,
+    61.72183599472046,
+    90.5653920173645
+   ],
+   "probability": 1.0,
+   "column": -6.1,
+   "row": -4.1,
+   "icon": 9.774676036834716,
+   "truth_probability": 0.9918545484542847,
+   "truth_rank": 9890,
+   "candidates": 10350,
+   "truth_in_domain": true,
+   "iou": 0.0,
+   "guess": "J",
+   "guess_score": 0.3715277777777778,
+   "oracle_guess": "empty"
+  },
+  {
+   "client": "realmatch_fourtris",
+   "seed": 703001,
+   "cell": 32.066161155700684,
+   "world": "I",
+   "declared_slot": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "box": [
+    12.676278400421143,
+    107.74754147529602,
+    59.155671787261966,
+    130.98723816871643
+   ],
+   "probability": 1.0,
+   "column": -6.1,
+   "row": -2.85,
+   "icon": 9.619848346710205,
+   "truth_probability": 0.9998843669891357,
+   "truth_rank": 9394,
+   "candidates": 10350,
+   "truth_in_domain": true,
+   "iou": 0.0,
+   "guess": "empty",
+   "guess_score": 0.40229640151515156,
+   "oracle_guess": "I"
+  },
+  {
+   "client": "realmatch_fourwide",
+   "seed": 704000,
+   "cell": 22.999314308166504,
+   "world": "J",
+   "declared_slot": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "box": [
+    19.50839195251465,
+    204.02124557495117,
+    55.10756912231445,
+    221.82083415985107
+   ],
+   "probability": 1.0,
+   "column": -3.6,
+   "row": 2.4,
+   "icon": 6.899794292449951,
+   "truth_probability": 0.9997249245643616,
+   "truth_rank": 7994,
+   "candidates": 10350,
+   "truth_in_domain": true,
+   "iou": 0.0,
+   "guess": "empty",
+   "guess_score": 0.5,
+   "oracle_guess": "J"
+  },
+  {
+   "client": "realmatch_fourwide",
+   "seed": 704001,
+   "cell": 24.238659858703613,
+   "world": "empty",
+   "declared_slot": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "box": [
+    22.075259017944337,
+    203.48949961662294,
+    59.161650848388675,
+    222.0326955318451
+   ],
+   "probability": 1.0,
+   "column": -3.6,
+   "row": 2.15,
+   "icon": 7.271597957611084,
+   "truth_probability": 0.9999208450317383,
+   "truth_rank": 2417,
+   "candidates": 10350,
+   "truth_in_domain": true,
+   "iou": 0.0,
+   "guess": "empty",
+   "guess_score": 0.5,
+   "oracle_guess": "empty"
+  },
+  {
+   "client": "realmatch_blueprint",
+   "seed": 705000,
+   "cell": 31.306304931640625,
+   "world": "L",
+   "declared_slot": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "box": [
+    13.367813110351562,
+    66.5789794921875,
+    58.93537902832031,
+    89.36276245117188
+   ],
+   "probability": 1.0,
+   "column": -6.0,
+   "row": -4.1,
+   "icon": 9.391891479492188,
+   "truth_probability": 0.9986934065818787,
+   "truth_rank": 9693,
+   "candidates": 10350,
+   "truth_in_domain": true,
+   "iou": 0.0,
+   "guess": "J",
+   "guess_score": 0.45045045045045046,
+   "oracle_guess": "L"
+  },
+  {
+   "client": "realmatch_blueprint",
+   "seed": 705001,
+   "cell": 29.90656852722168,
+   "world": "Z",
+   "declared_slot": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "box": [
+    -6.099150657653809,
+    64.13203144073486,
+    37.78873157501221,
+    86.07597255706787
+   ],
+   "probability": 1.0,
+   "column": -6.1,
+   "row": -4.1,
+   "icon": 8.971970558166504,
+   "truth_probability": 0.999972939491272,
+   "truth_rank": 9120,
+   "candidates": 10350,
+   "truth_in_domain": true,
+   "iou": 0.0,
+   "guess": "O",
+   "guess_score": 0.6382955771305288,
+   "oracle_guess": "Z"
+  }
+ ]
+}
