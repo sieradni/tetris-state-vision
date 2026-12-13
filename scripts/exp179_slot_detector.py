@@ -191,9 +191,13 @@ def candidates(board, cell):
     return rows
 
 
-def score(detector, pixels, boxes):
+def score(detector, pixels, boxes, chunk=1024):
+    """The detector's probability for each box, in chunks so one pass never holds the whole domain."""
+    out = torch.empty(len(boxes))
     with torch.no_grad():
-        return torch.sigmoid(detector(sample_crops(pixels, boxes)))
+        for start in range(0, len(boxes), chunk):
+            out[start:start+chunk] = torch.sigmoid(detector(sample_crops(pixels, boxes[start:start+chunk])))
+    return out
 
 
 def search(detector, pixels, board, cell):
@@ -370,23 +374,23 @@ def main(argv=None):
     optimiser = torch.optim.Adam(detector.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
     epochs = EPOCHS if arguments.epochs is None else arguments.epochs
     losses = []
+    crops = torch.cat([positive_crops, negative_crops])
+    labels = torch.cat([torch.ones(len(positive_crops)), torch.zeros(len(negative_crops))])
+    del positives, negatives, positive_crops, negative_crops
     for epoch in range(epochs):
         detector.train()
         generator = torch.Generator().manual_seed(1000+epoch)
-        order = torch.cat([torch.zeros(len(positive_crops), dtype=torch.long),
-                           torch.ones(len(negative_crops), dtype=torch.long)])
-        crops = torch.cat([positive_crops, negative_crops])
-        permutation = order[torch.randperm(len(order), generator=generator)]
+        permutation = torch.randperm(len(crops), generator=generator)
         total = 0.
         for start in range(0, len(permutation), BATCH):
             batch = permutation[start:start+BATCH]
             logits = detector(crops[batch])
-            loss = F.binary_cross_entropy_with_logits(logits, (1.-batch.float()))
+            loss = F.binary_cross_entropy_with_logits(logits, labels[batch])
             optimiser.zero_grad()
             loss.backward()
             optimiser.step()
             total += float(loss.detach())*len(batch)
-        losses.append(total/len(order))
+        losses.append(total/len(crops))
     fit_seconds = time.perf_counter()-fit_started
     print(f"  fitted {len(positive_crops)} positives and {len(negative_crops)} negatives in {fit_seconds:.1f} s;"
           f" loss {losses[0]:.4f} -> {losses[-1]:.4f}", flush=True)
