@@ -15071,3 +15071,42 @@ per-cell F1 on these `120` boards is **`0.455638`** before any guard.
   that unstable. The term is the cell read and the frame under it, not the logical consistency of its output.
 - **Nothing is wired and nothing moves.** `src/` is untouched, the guard is an instrument and stays off the inference
   path, `0.455638` stays deployed and `0.540030` the banked refit, and no gate, threshold or claim changes.
+
+## EXP-173 - is a global tetromino-cardinality rule a parser gain, or is the read's error inside its own groups? (board level, no model, no box)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp173_cardinality.py`; the pilot, the
+rule, the block, the claims and the gates live in it and are committed with this card.
+
+- Question: EXP-172 measured the board read's error as **multiplicity** - `fourwide` reads `72` cells on a board of `12`
+  and `11` on a board of `56` - and both of its local guards were refused (`+0.005053` pooled with a client below zero,
+  `-0.0200` for closure). Can a **whole-group cardinality** rule do better, on the ground that a board is always a whole
+  number of tetrominoes?
+- **Step one, measured before the rule** (`docs/exp173-cardinality-pilot.json`, `18` boards, `6` a client). Of `78`
+  connected groups, `45` are of size `1`-`3` and `33` are large (`25` to `79` cells). The error cells sit **`410` inside
+  groups that also hold correct cells against `41` in groups of nothing but errors**, and the best row/column shift of the
+  read against the truth is `(0, 0)` or `(0, 2)` at most, so multiplicity is not a lattice offset and not a pure-error
+  fringe: it is the read inflating the same blob that holds its correct cells. That measurement is what fixes the rule.
+- **The rule, declared here.** A connected group whose size is not a multiple of four is dropped **whole**; a group whose
+  size is a multiple of four is untouched. The floor row and the document's own active cells are never dropped, whatever
+  the group size. Nothing is filled, split, moved or re-read, and no cell is decided by its own value.
+- Admission: a **deterministic instrument, declared here and not on the inference path**. It fits nothing, reads no
+  label, trains nothing and adds no parameter; `src/` is untouched.
+- Population: `40` boards per held-out client at `700000 + client_index*1000 + index`, `index < 40`, archetype
+  `ARCHETYPE_ORDER[(client_index + index) % 8]`, queue length `client.queue_count` - EXP-154's block at EXP-172's seeds,
+  so the before/after is paired per board. `120` pooled held-out boards, `24,000` cells.
+- **Resolution.** The unit is the cell, `24,000` of them; `tools/power_check.py --bar 0.020` plans `1,768` cases, so the
+  `+0.020` floor is resolvable on this block.
+- **Claims, fixed here.** (1) `no_held_out_client_is_worse` - every held-out client's pooled per-cell F1 after the rule
+  is at least its own before. (2) `the_rule_pays_on_the_pool` - the pooled per-cell F1 after the rule is at least
+  `+0.020` over the shipped `0.455638`.
+- Admission gates, all five required or the run is **void**: the declared block; every board parsed; `git status` clean
+  under `src/`; the document reproducing the release page's `0.455638` on these `120` boards within `1e-6`; and the rule
+  never dropping a floor-row cell or an active cell.
+- **Artifact determination:** `cardinality-pays` (both claims met), `cardinality-below-floor` (no client worse, gain
+  under `0.020`), `cardinality-pool-only` (pool gains, a client loses), `cardinality-hurts`, `void` (a gate failed).
+- Kill: a refused claim is refused, the floor and the rule do not move after the run, and a re-issue is a new card
+  naming this one.
+- Cost: `120` frames, one `read_image` a board, one pass over the groups; ceiling `1,536` MiB, `1,800` s, `2,000` work
+  items.
+- Disk: report `docs/exp173-cardinality.json` and its pilot only; no frame, crop, weight or array is retained (V-391).
+- Cheapest instrument: this card's rule - a group count over a document that already exists.
