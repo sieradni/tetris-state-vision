@@ -14982,3 +14982,26 @@ figure.
   `2,000` work items, and the receipt carries the measured wall, peak commit and head.
 - Disk: report `docs/exp171-shipped-hold.json` only; no frame, crop, weight or array is retained (V-391).
 - Cheapest instrument: this card is the instrument - it fits nothing, and it reads the frame the tool actually uses.
+
+### Result (2026-12-13, `runs/exp171-shipped-hold-r1-job.json`, clean at `1f0cba7` as `shipped-frame-partial`)
+
+Receipt `runs/exp171-shipped-hold-r1-job.json` (`passed`, exit `0`, `1,221.122` s at a peak of `902,713,344` B inside the
+declared `1,536` MiB and `1,800` s, `git_dirty: false`) and report
+[exp171-shipped-hold.json](exp171-shipped-hold.json). All five admission gates held, and the first of them is the proof
+that the shipped path was not touched: the document's pooled per-cell F1 with refusals as failures on these `120` boards
+is **`0.4556379977009091`**, the release page's `0.455638` to every digit the record carries.
+
+- **The read does not survive the shipped frame.** At the **granted** box it named `240` of `240` boards a client
+  (EXP-170). At `align_hold`'s own box it names `7` of `40` (`0.175`) on `fourtris`, `13` of `40` (`0.325`) on
+  `fourwide` and `3` of `40` (`0.075`) on `blueprint`: `23` of `120` pooled (`0.191667`). The box was found on every
+  board (`unknown` on `0`), so the loss is the frame and not a missing search.
+- **Against the shipped document's own hold term the read is not worse, and that is all it is.** The shipped term names
+  `6` of `40`, `9` of `40` and `3` of `40` (`18` of `120`, `0.150000`) with every board settled, so the paired per-board
+  difference is `+0.025000`/`+0.100000`/`0.000000` and **`+0.041667`** pooled - met at the `0.0` no-regression bar,
+  refused at the `+0.20` bar and far under the `0.90` identity bar. Empty recall is `0.0`/`1.0`/`0.0`.
+- **What that means.** The declared read is not the binding term at the frame the tool uses; the **box** is, exactly as
+  the panel-detection wall (EXP-166 to EXP-168) and EXP-164/165's palette findings already said. The two numbers above
+  are the same mechanism on two frames: `1.000000` where the frame is granted, `0.191667` where it is searched.
+- **Nothing is wired and nothing moves.** The shipped read is unchanged and its figure is reproduced here rather than
+  quoted. `0.540030` stays the banked same-kind refit, `0.455638` the deployed read, no gate, frame, threshold or claim
+  changes, the development and audit splits stay unread and unspent, the `166` captures stay **no**.

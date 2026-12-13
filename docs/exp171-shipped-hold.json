@@ -1,0 +1,221 @@
+{
+ "experiment": "EXP-171",
+ "git": {
+  "head": "1f0cba7f53afe250b55589115ae490d47b6f973a",
+  "dirty": false,
+  "src_dirty": false
+ },
+ "question": "does the declared silhouette hold read name the held piece at the box the shipped path's own `align_hold` search returns, on the predicted lattice?",
+ "bar": {
+  "frame": "the shipped path's own box: `align_hold`'s search on the predicted lattice (not a granted panel box)",
+  "boards_per_client": 40,
+  "seed_rule": "700000 + client_index*1000 + index for the three held-out clients (EXP-154's block)",
+  "artifact": "src/tetris_vision/example-checkpoint",
+  "slot_rule": "`align_hold`'s box with the renderer's declared `4`-px side and `2`-px top/bottom margins removed",
+  "read": "EXP-169's seven `4`-by-`2` cell templates and EXP-170's `0.10` ink floor; it fits nothing",
+  "claims": {
+   "the_hold_is_named_at_the_shipped_frame": {
+    "bar": 0.9,
+    "unit": "per-board eight-class exact vs the world"
+   },
+   "the_empty_hold_is_named": {
+    "bar": 0.9,
+    "pooled_bar": 0.95,
+    "unit": "recall on empty boards"
+   },
+   "the_read_is_not_worse_than_the_shipped_hold": {
+    "bar": 0.0,
+    "unit": "paired per-board difference"
+   },
+   "the_read_gain_is_real_on_the_block": {
+    "bar": 0.2,
+    "unit": "pooled paired per-board difference"
+   }
+  },
+  "gates": {
+   "the_document_reproduces_the_release_figure": 0.4556379977009091,
+   "the_shipped_source_is_untouched": "`git status --porcelain -- src` is empty at the run"
+  },
+  "resolvable": {
+   "unit": "board",
+   "boards": 120,
+   "mde": 0.077,
+   "note": "`tools/power_check.py --sd 0.3 --bar 0.020` plans `1,768` cases, so `120` boards do not resolve the `0.020` floor and it is not claimed; `--sd 0.3 --bar 0.200` plans `20`, so the `+0.20` bar is resolvable here"
+  }
+ },
+ "block": {
+  "boards_per_client": 40,
+  "seed_base": 700000
+ },
+ "document": {
+  "pooled_f1_refusals_as_failures": 0.4556379977009091,
+  "release_figure": 0.4556379977009091
+ },
+ "silhouette": {
+  "clients": {
+   "realmatch_fourtris": {
+    "boards": 40,
+    "exact": 7,
+    "exact_accuracy": 0.175,
+    "empty_boards": 9,
+    "empty_recall": 0.0,
+    "unknown_boards": 0
+   },
+   "realmatch_fourwide": {
+    "boards": 40,
+    "exact": 13,
+    "exact_accuracy": 0.325,
+    "empty_boards": 13,
+    "empty_recall": 1.0,
+    "unknown_boards": 0
+   },
+   "realmatch_blueprint": {
+    "boards": 40,
+    "exact": 3,
+    "exact_accuracy": 0.075,
+    "empty_boards": 8,
+    "empty_recall": 0.0,
+    "unknown_boards": 0
+   }
+  }
+ },
+ "shipped": {
+  "clients": {
+   "realmatch_fourtris": {
+    "boards": 40,
+    "exact": 6,
+    "exact_accuracy": 0.15,
+    "settled": 40
+   },
+   "realmatch_fourwide": {
+    "boards": 40,
+    "exact": 9,
+    "exact_accuracy": 0.225,
+    "settled": 40
+   },
+   "realmatch_blueprint": {
+    "boards": 40,
+    "exact": 3,
+    "exact_accuracy": 0.075,
+    "settled": 40
+   }
+  }
+ },
+ "paired": {
+  "per_client": {
+   "realmatch_fourtris": {
+    "silhouette": 0.175,
+    "shipped": 0.15,
+    "difference": 0.025,
+    "boards": 40
+   },
+   "realmatch_fourwide": {
+    "silhouette": 0.325,
+    "shipped": 0.225,
+    "difference": 0.1,
+    "boards": 40
+   },
+   "realmatch_blueprint": {
+    "silhouette": 0.075,
+    "shipped": 0.075,
+    "difference": 0.0,
+    "boards": 40
+   }
+  },
+  "pooled_difference": 0.041666666666666664
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "every_board_was_parsed": true,
+  "the_shipped_source_is_untouched": true,
+  "the_document_reproduces_the_release_figure": true,
+  "the_read_fits_nothing": true
+ },
+ "void": false,
+ "deployable": false,
+ "claims": {
+  "the_hold_is_named_at_the_shipped_frame": {
+   "claim": "every held-out client's eight-class exact accuracy against the world is at least `0.90`",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.175,
+     "bar": 0.9,
+     "exact": 7,
+     "boards": 40
+    },
+    "realmatch_fourwide": {
+     "value": 0.325,
+     "bar": 0.9,
+     "exact": 13,
+     "boards": 40
+    },
+    "realmatch_blueprint": {
+     "value": 0.075,
+     "bar": 0.9,
+     "exact": 3,
+     "boards": 40
+    }
+   }
+  },
+  "the_empty_hold_is_named": {
+   "claim": "every held-out client's recall on the boards whose world hold is empty is at least `0.90` and the pooled recall is at least `0.95`",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.0,
+     "bar": 0.9,
+     "boards": 9
+    },
+    "realmatch_fourwide": {
+     "value": 1.0,
+     "bar": 0.9,
+     "boards": 13
+    },
+    "realmatch_blueprint": {
+     "value": 0.0,
+     "bar": 0.9,
+     "boards": 8
+    }
+   },
+   "pooled": {
+    "value": 0.43333333333333335,
+    "bar": 0.95,
+    "boards": 30
+   }
+  },
+  "the_read_is_not_worse_than_the_shipped_hold": {
+   "claim": "the paired per-board difference against the shipped document's own hold term is at least `0.0`",
+   "verdict": "met",
+   "per_client": {
+    "realmatch_fourtris": {
+     "value": 0.025,
+     "bar": 0.0,
+     "boards": 40
+    },
+    "realmatch_fourwide": {
+     "value": 0.1,
+     "bar": 0.0,
+     "boards": 40
+    },
+    "realmatch_blueprint": {
+     "value": 0.0,
+     "bar": 0.0,
+     "boards": 40
+    }
+   }
+  },
+  "the_read_gain_is_real_on_the_block": {
+   "claim": "the pooled paired per-board difference against the shipped hold term is at least `+0.20`",
+   "verdict": "refused",
+   "pooled": 0.041666666666666664,
+   "bar": 0.2,
+   "boards": 120
+  }
+ },
+ "determination": {
+  "kind": "shipped-frame-partial",
+  "detail": "some claims met; at least one refused"
+ },
+ "seconds": 1218.877
+}

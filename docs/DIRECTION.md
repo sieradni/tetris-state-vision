@@ -3779,3 +3779,29 @@ whether it can be wired onto the shipped inference path, and answered by reading
 5. **Nothing moves.** `0.455638` stays the deployed read and `0.540030` the banked same-kind refit, no gate, frame,
    threshold or claim changes, panel detection stays closed (EXP-168), the development and audit splits stay unread,
    the `166` captures stay **no**, and no source file under `src/` changes in this pass.
+
+## Addendum one hundred - the silhouette hold read is a granted-box result: at the shipped frame the box is the binding term (2026-12-13)
+
+Addendum ninety-nine priced EXP-171 and left it unrun, on the ground that the shipped path takes its box from
+`align_hold`'s learned search rather than from the renderer's layout. EXP-171 ran on EXP-154's own `120` boards with all
+five gates green and answers the question in one line.
+
+1. **The control is exact.** The shipped document's pooled per-cell F1 on those boards is `0.4556379977009091` - the
+   release page's `0.455638` - so the measurement ran on the untouched path and the receipt proves it.
+2. **The read does not survive the frame.** EXP-170 named `240` of `240` boards a client at the **granted** box; at
+   `align_hold`'s box the same read, with no constant changed, names `7`/`13`/`3` of `40` (`0.175`/`0.325`/
+   `0.075`, pooled `23` of `120` = `0.191667`). The search returns a box on every board, so nothing is missing: the box
+   is in the wrong place or the wrong size by enough to break a `4`-by-`2` cell template.
+3. **Against the shipped hold term it is not worse and not more.** The shipped term reads `18` of `120` (`0.150000`)
+   with every board settled; the paired difference is `+0.041667` pooled, met at `0.0` and refused at `+0.20`.
+4. **The lesson is the programme's own.** The read is not the binding term at the frame the tool uses; the box is, which
+   is what EXP-166, EXP-167 and EXP-168 measured for three other mechanisms and what EXP-164 and EXP-165 measured on two
+   palettes. A silhouette-declared icon truth would not change that either: the term fails at the frame before any
+   label question is reached.
+5. **No owner decision is written for the shipped path.** The one-line description addendum ninety-nine prepared would
+   have read "ship the silhouette hold term, `+0.447222` at the granted box". This run refutes its premise: at the frame
+   that would ship there is `+0.041667`, so the reserved question is not worth the owner's time until a box read exists
+   that reaches the slot. Panel detection stays closed, and its two priced options (a learned box read; a corpus
+   amendment declaring slot geometry) are the only paths to reopening it.
+6. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed and `0.540030` the banked refit, the development
+   and audit splits stay unread and unspent, the `166` captures stay **no**, nothing is pushed or shipped.

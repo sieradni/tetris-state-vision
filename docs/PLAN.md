@@ -370,6 +370,14 @@ a gate and every mechanism that moves transfer is spent, so **no read card on ei
 addendum eighty); the admitted lever for a transfer gap is the fit population, which step 1b's scale-up changes
 and the fork is taken: it is a card decision, not a signature (addendum eighty-two).
 
+**Current step, 2026-12-13 (r) - the silhouette hold read is a granted-box result; at the shipped frame the box binds.**
+EXP-171 read the declared hold term at `align_hold`'s own box on EXP-154's `120` boards with all five gates green, the
+document's `0.4556379977009091` proving the shipped path untouched. The read names `7`/`13`/`3` of `40` - pooled `23` of
+`120` (`0.191667`) - against `240` of `240` at the granted box, and `+0.041667` pooled over the shipped hold term's
+`18` of `120`: not worse, not enough. The frame, not the read, is the binding term at the path the tool uses, so there is
+no owner decision worth writing for a shipped path until a box read reaches the slot; panel detection stays closed with
+its two options priced (DIRECTION addendum one hundred, `docs/exp171-shipped-hold.json`).
+
 **Current step, 2026-12-13 (q) - the silhouette hold term is one code change from the shipped path, and the change is
 the owner's.** The seam is open: `runtime.decode_partial` admits panels because the packaged artifact's
 `panel-reader/manifest.json` says `component_read: "admitted"`, so naming the hold by silhouette inside
