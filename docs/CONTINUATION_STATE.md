@@ -382,27 +382,11 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
 
-**The delivery channel (2026-12-13).** A user can now install a release and keep it current
-without a shell command copied from a page. `tetris-vision update` reads the wheel feed (a
-folder, a `file://` URL or an `http(s)://` URL), `--check` reports the running version, the
-feed's newest version and that wheel's size and sha256 without changing anything, and
-`--save` remembers the feed in a per-user configuration file. Applying an update runs the
-environment's own installer, asks a fresh interpreter what is installed, and refuses to
-report success unless the answer is the version it asked for; on Windows, where a running
-launcher cannot be replaced, a detached helper finishes the install as the command exits.
-`scripts/verify_update.py` proves the cycle on a real install: publish `0.5.2`, install it
-with the documented command, save the feed, generate, read and draw, publish a `0.5.3`
-successor, discover it, apply it, report `0.5.3`, read again, and compare the user's
-configuration, image and earlier document byte for byte. Report
-[update-proof-r1.json](update-proof-r1.json), receipt `runs/update-proof-r1-job.json`
-(`passed`, `39.335` s, clean at `c2116a1`). The hosting prerequisites a real channel needs -
-an HTTPS URL serving the feed, TLS, the publish decision, and what a private feed would need
-- are stated in [RELEASES.md](RELEASES.md) section 9, together with what the channel checks
-and what it does not; publishing itself stays a reserved decision.
+**The delivery channel (2026-12-13).** `tetris-vision update` reads the wheel feed (folder, `file://`, `http(s)://`), reports or applies the newest release, remembers the feed per user, and finishes a Windows install through a helper because a running launcher cannot be replaced. `scripts/verify_update.py` proves publish -> install -> discover -> apply -> version `0.5.3` -> read again with the user's configuration, image and earlier document byte-identical ([update-proof-r1.json](update-proof-r1.json), receipt `runs/update-proof-r1-job.json`, clean at `c2116a1`); what a real host must supply is [RELEASES.md](RELEASES.md) section 9, and publishing stays reserved.
 
 **Gate receipt:** `runs/suite-checkpoint-r100-job.json` - **passed**, exit `0`, `3,924` tests, at the clean head that carries this page, the fifteen-slot panel read and the update channel with its install-to-update proof. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `3,890` tests at `e2f1d05`, the head that carried the panel read before it admitted. `-r87` passed `3,877` tests in `546.028` s at `1be8936` before the panel reader existed, and `-r88` was lost when the host restarted mid-run, leaving its receipt unfinalised.
 
-History, every receipt retained: `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
+History, every receipt retained: `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
 repaired rather than the tests), `-r58` was killed by its own launcher's pipeline (V-387), `-r59` failed only on the two receipt guards because the page still cited `r56`, and `-r60` failed on the
 four receipt names this line had shortened; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false`. Earlier passes, all retained as the record of
