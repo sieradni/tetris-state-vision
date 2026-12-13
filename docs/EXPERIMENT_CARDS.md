@@ -15424,8 +15424,9 @@ the two disclosed pilots, the claims and the gates live in it and are committed 
   failure cannot be blamed on the naming term.
 - **Artifact determination:** `units-repaired` (all three met), `units-necessary-not-sufficient` (claim 1 met,
   claims 2-3 refused), `units-insufficient` (claim 1 refused), `void` (a gate failed, named in the report).
-- Kill: the domain bands, the ratio ladder, the step, the refine, the bars and the population are not changed after
-  the run; a re-issue is a new card naming this one.
+- Kill: the `-6.0` to `0.0` and `-4.0` to `13.0` cell bands, the `0.30`-`0.55` ladder, the `0.25`-cell step, the
+  `0.10`-cell refine, the `0.95`/`0.50`/`0.90`/`+0.20` bars and the `120`-board population are not changed after the
+  run; a re-issue is a new card naming this one.
 - Cost: `120` renders and prepared frames, one `10,350`-candidate scan each, two silhouette reads per board; ceiling
   `1,024` MiB, `1,800` s and `600` work items. The second pilot measured `28.217` s for `6` boards.
 - Disk: the report `docs/exp178-cell-domain.json` and its pilot, plus EXP-177's pilot report; no frame, crop, weight
