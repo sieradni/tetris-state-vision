@@ -3930,3 +3930,42 @@ that can be widened.
    `0.540030` the banked refit, the development and audit splits stay unread and unspent, the `166` captures stay **no**,
    and nothing is pushed or shipped. Report `docs/exp175-panel-box.json`, receipt
    `runs/exp175-panel-box-r3-job.json`, clean at `a9c861b` as `box-widening-fails`.
+
+### 2026-12-13 - addendum one hundred and five: the box object is closed on three mechanisms, and the term it needs is a detector's score
+
+1. **The question this addendum settles.** Addendum one hundred and four left two options standing for the panel box: a
+   learned box read, and a corpus amendment declaring slot geometry. Both are card decisions under
+   [AGENTS.md](../AGENTS.md) *Decision rights*. Three runs now price the first and one prices the second's premise.
+2. **The learned box read is refused by measurement, and the reason is its input geometry (EXP-176).** One `60,498`-
+   parameter fully convolutional net on the prepared frame resampled to `160` by `160`, predicting a coarse occupancy
+   map per panel channel: `348` fit boards, loss `0.606187` -> `0.015643`, all seven gates green including a bit-identity
+   gate that erases the declared layout from a rendered board and compares the input tensors. It locates the hold
+   `40` of `40` on `blueprint` and **`0` of `40`** on `fourtris` and `fourwide`, `0` of `30` on both held-out layout
+   clients, and names `+0.050000` pooled against the shipped hold term; determination `learned-box-fails`. The
+   mechanism is the frame's own scale: a fixed-square resample makes a panel's size on the grid a function of the
+   capture's size, so the fit can only hold where panels sat on the canvases it saw, and identity - which side of the
+   board a panel is on - has no other term.
+3. **The units are a real defect and repairing them is necessary and not sufficient (EXP-178).** The shipped ranking,
+   unchanged, over a domain declared in cells of the read's own lattice and an icon ladder as ratios of that pitch,
+   **contains the true slot on `120` of `120`** boards where `HOLD_LIMITS` reached `0` of `120`. The truth is still the
+   search's first choice on `0` of `120`, sits at a median rank of **`9,560` of `10,350`** candidates, and the selected
+   box reaches IoU `0.5` on none of them; naming is `0.100`/`0.325`/`0.225`, `+0.066667` pooled; determination
+   `units-necessary-not-sufficient`. The oracle read at the declared slot names `40` of `40` a client, so the failure is
+   the box and not the naming term.
+4. **Why the ranking cannot be repaired.** The classifier answers the true slot at `0.99`-`1.0` and a background crop
+   at `1.0` (EXP-177's disclosed pilot, `12` boards): it resamples every crop to `32` by `16`, so it is scale-blind and
+   identity-blind, and its output saturates across the domain. Re-weighting, re-laddering, anchoring the band to the
+   board and expressing the band in cells are all measured and all leave the hold at or below its shipped term.
+5. **What the next mechanism must be, stated as an information claim.** Not a box model but a **slot detector with its
+   own target**: a score trained to separate an icon slot from the panel's background, its border and a neighbouring
+   slot, evaluated at IoU and then named by EXP-170's silhouette read. The population, the block (`EXP-154`'s `120`
+   held-out boards), the bars (`0.90` of boards at IoU `0.5`, `+0.20` pooled naming) and the fit populations are
+   already declared in EXP-176 and EXP-178 and can be reused unchanged; what changes is the head's target and the
+   input's geometry - board-relative, at the read's own lattice, so the frame's scale is not a free parameter.
+6. **What stops.** No box card is admitted that re-weights the packaged slot classifier: that is measured on `120`
+   boards, twice, in two parameterisations. The corpus amendment declaring slot geometry stays available and stays a
+   card decision, but it cannot supply the ranking term either.
+7. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed, `0.540030` the banked refit, the `166` captures
+   stay **no**, and nothing is pushed or shipped. Reports `docs/exp176-panel-box.json`, `docs/exp178-cell-domain.json`;
+   receipts `runs/exp176-panel-box-job.json`, `runs/exp178-cell-domain-job.json`; V-393 stays OPEN with both runs as
+   its instruments.

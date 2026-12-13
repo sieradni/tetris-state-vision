@@ -15432,3 +15432,46 @@ the two disclosed pilots, the claims and the gates live in it and are committed 
   or array is retained.
 - Cheapest instrument: **where the truth ranks**, which needs no choice at all - one number per board from the
   candidate set the domain already builds.
+
+### Result (2026-12-13, `runs/exp178-cell-domain-job.json`, clean at `52bba79` as `units-necessary-not-sufficient`)
+
+Receipt `runs/exp178-cell-domain-job.json` (`passed`, exit `0`, `623.22` s at a peak of `1,047,568,384` B inside the
+declared `1,024` MiB and `1,800` s, `git_dirty: false`) and report [exp178-cell-domain.json](exp178-cell-domain.json).
+All five gates held; the oracle read at the declared slot named `40` of `40` boards on every held-out client, so the
+naming term is not what failed.
+
+| measure | value |
+|---|---|
+| boards / scored | `120` / `120` |
+| truth inside the cell-relative candidate set | **`120`** of `120` (claim 1 met) |
+| truth is the search's first choice | **`0`** of `120` (claim 2 refused) |
+| truth in the top eight of `10,350` candidates | **`0`** of `120` |
+| median rank of the truth | **`9,560`** of `10,350` |
+| selected slot at IoU `>= 0.5` | `0` of `120` |
+| hold named (`fourtris`/`fourwide`/`blueprint`) | `4`/`13`/`9` of `40` - `0.100`/`0.325`/`0.225` |
+| shipped hold term, same block | `0.150`/`0.225`/`0.075` |
+| pooled naming difference | `+0.066667` (bar `+0.20`; claim 3 refused) |
+| oracle naming at the declared slot | `40`/`40`/`40` |
+
+- **The units were a real defect, and fixing them is necessary and not sufficient.** In cells the domain contains the
+  true slot on **all `120`** boards, where the shipped absolute constants reached `0` of `120` (EXP-175). So V-393's
+  two declarations are confirmed as the reason the search could not see the panel.
+- **The ranking is the second defect, and it is saturated rather than mis-weighted.** The truth's own probability is
+  `0.99`-`1.0` on every board, and `9,560` of `10,350` candidates score at least as high, so the search's first choice
+  is never the slot and the truth is not even in the top eight. The chosen box sits at the domain's own edge
+  (`-6.1` cells, `-4.1` cells) on the pilot boards: when the score is flat at its ceiling, an `argmax` reports the
+  enumeration's corner.
+- **This is the same wall EXP-175 named, now with a number.** The classifier resamples every crop to `32` by `16`, so a
+  correct slot, a background crop and a queue icon all read as `1.0`. No domain, ladder, stride or refine can order
+  what the score does not separate, which is why widening, anchoring the band and expressing it in cells all leave the
+  hold at or below its shipped term (`+0.066667` pooled; claim 3 refused on the `0.90` per-client share at slot IoU
+  `0.5`, which is `0` everywhere).
+- **The oracle column is what keeps the failure honest.** At the declared slot the same silhouette read names `40` of
+  `40` boards on each held-out client, so the `0` at the searched box is a **box** result and not a naming result.
+- **The box object is now closed on three mechanisms:** a widened window over this classifier (EXP-175), a learned
+  whole-frame read (EXP-176, `learned-box-fails`), and the shipped ranking given cell-relative units (this card,
+  `units-necessary-not-sufficient`). What a box mechanism needs is a **score that separates an icon from its
+  surroundings** - a slot detector with its own target - which the record does not have and this line does not supply by
+  re-weighting.
+- **Nothing is wired.** `src/` is untouched, V-393 stays OPEN with this run as its second instrument, `0.455638` stays
+  deployed, `0.540030` the banked refit, and no gate, threshold or claim changes.

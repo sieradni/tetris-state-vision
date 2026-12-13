@@ -4,12 +4,12 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The panel box is a domain defect and a mechanism defect (EXP-175).** The hold reads `7`/`13`/`3` boards a held-out
-client at the shipped search's box (EXP-171) against `240` of `240` granted (EXP-170); EXP-175 puts every true slot
-into that search's own `(origin, size)` parameterisation and **`0` of `120`** boards have their truth inside the
-scanned domain. Widening it with the same classifier does not help (`2` of `120` boxes, `-0.016667` pooled): it
-resamples every crop, so it is scale-blind and identity-blind. V-393 records both declarations; the next object is a
-**learned box read** with global context, a card decision. `0.455638` stays deployed, `0.540030` banked, gates green.
+**The panel box is closed on three mechanisms, and the term it needs is a detector's score.** EXP-175 put every true
+slot outside the domain `align_hold` scans (`0` of `120`); EXP-176's convolutional read of the whole prepared frame
+fits its `348` boards to `0.0156` and locates the hold on one held-out client (`0`/`0`/`40` of `40`, `+0.050000`
+pooled, `learned-box-fails`); EXP-178 gives the shipped ranking a domain in cells of the read's own lattice - truth
+inside it on `120` of `120`, first choice on `0` of `120`, median rank `9,560` of `10,350` - so the next mechanism is a
+slot detector with its own target (EXP-177's pilot, DIRECTION 105); `0.455638` stays deployed and `0.540030` banked.
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against

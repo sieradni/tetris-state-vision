@@ -723,3 +723,16 @@ the panel, and the step that follows is a **learned box read** with global conte
 [AGENTS.md](../AGENTS.md) *Decision rights*, priced in DIRECTION addendum one hundred and four section 5, with the truth
 already in `meta["layout"]` and no new corpus needed. `src/` is untouched and no gate, threshold or claim moves
 (V-393, `docs/exp175-panel-box.json`).
+
+**Current step, 2026-12-13 (vi) - the box object is closed on three mechanisms; the next term is a detector's score.**
+EXP-176 fitted a convolutional read of the whole prepared frame (`learned-box-fails`: hold panel `40` of `40` on
+`blueprint`, `0` of `40` on `fourtris` and `0` of `40` on `fourwide`, `0` of `30` on both held-out layout clients,
+`+0.050000` pooled) and EXP-178 gave the shipped ranking a domain in cells of the read's own lattice
+(`units-necessary-not-sufficient`: the truth is inside the candidate set on **`120` of `120`** boards, is the search's
+first choice on `0` of `120`, and sits at a median rank of **`9,560` of `10,350`**, while the oracle read names `40` of
+`40` a client at the declared slot). EXP-177's disclosed pilot gives the reason: the classifier answers the true slot at
+`0.99` and a background crop at `1.0`, so it cannot order slots at all. The step that follows is a **slot detector with
+its own target** - a score trained to separate an icon slot from its panel background and its neighbours - on
+board-relative geometry at the read's own lattice, with EXP-176's and EXP-178's blocks, bars and gates reused unchanged
+(DIRECTION addendum one hundred and five). No re-weighting of the packaged classifier is admitted. `src/` is untouched
+and no gate, threshold or claim moves (`docs/exp176-panel-box.json`, `docs/exp178-cell-domain.json`).

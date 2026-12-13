@@ -535,3 +535,15 @@ box read** with global context - a card decision under [AGENTS.md](../AGENTS.md)
 [DIRECTION.md](DIRECTION.md) addendum one hundred and four section 5, with its truth already in the renderer's
 `meta["layout"]`. `src/` is untouched, `0.455638` stays deployed, `0.540030` stays the banked refit, and no gate,
 threshold or claim changes (V-393, `docs/exp175-panel-box.json`, `runs/exp175-panel-box-r3-job.json`).
+
+**2026-12-13 (EXP-176 and EXP-178 - the panel box is closed on three mechanisms):** the box is the gate on both state
+terms (goal 2), and three independent mechanisms are now measured and refused. A `60,498`-parameter convolutional read
+of the whole prepared frame fits its `348` boards to a loss of `0.0156` and transfers to no held-out client: the hold
+panel is located `40` of `40` on `blueprint` and `0` of `40` on `fourtris` and on `fourwide`, `0` of `30` on two
+held-out layout clients, naming `+0.050000` pooled (`learned-box-fails`). Expressing the shipped search's domain in
+cells of the read's own lattice puts the truth inside the candidate set on **`120` of `120`** boards where the absolute
+constants reached `0` of `120`, but the truth is the search's first choice on `0` of `120` and sits at a median rank of
+**`9,560` of `10,350`** candidates, because the classifier answers the true slot at `0.99` and a background crop at
+`1.0` (`units-necessary-not-sufficient`). The oracle silhouette read names `40` of `40` boards a client at the declared
+slot, so the failure is the box and not the naming term. The next mechanism is a slot detector with its own target, not
+another re-weighting of this classifier; `src/` is untouched, `0.455638` stays deployed and `0.540030` banked.
