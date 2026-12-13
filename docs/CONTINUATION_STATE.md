@@ -4,17 +4,15 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The panel box is a domain defect and a mechanism defect, both now measured (EXP-175).** The hold reads `7`/`13`/`3`
-boards a held-out client at the shipped search's box (EXP-171) against `240` of `240` granted (EXP-170). EXP-175 put
-every true slot into that search's own `(origin, size)` parameterisation: **`0` of `120`** boards have their truth inside
-the scanned domain, `120` of `120` sit outside `HOLD_LIMITS` on x, `0` of `120` have a size `ICON_SIZES` can express, and
-the found box's IoU with the truth is `0.0` on all `120`. A whole-frame scan over the same trained classifier does not
-repair it (`2` of `120` boxes, `17.81` cells of median error, `-0.016667` pooled naming): it resamples every crop to `32`
-by `16`, so it is scale-blind and identity-blind and cannot order a hold icon above a queue one. All five gates held,
-including an exact reproduction of `7`/`13`/`3` (`runs/exp175-panel-box-r3-job.json`, clean at `a9c861b`,
-`box-widening-fails`); V-393 records the two misstated declarations. The next object is a **learned box read** with global
-context - a card decision under [AGENTS.md](../AGENTS.md) *Decision rights*, priced in DIRECTION addendum one hundred and
-four section 5, truth already in `meta["layout"]`. Nothing is wired: `0.455638` stays deployed, `0.540030` banked.
+**The panel box is a domain defect and a mechanism defect (EXP-175).** The hold reads `7`/`13`/`3` boards a held-out
+client at the shipped search's box (EXP-171) against `240` of `240` granted (EXP-170), and EXP-175 puts every true slot
+into that search's own `(origin, size)` parameterisation: **`0` of `120`** boards have their truth inside the scanned
+domain, and the found box's IoU is `0.0` on all `120`. A whole-frame scan over the same classifier does not repair it
+(`2` of `120` boxes, `-0.016667` pooled naming) because it resamples every crop, so it is scale-blind and
+identity-blind. Gates green (`runs/exp175-panel-box-r3-job.json`, clean at `a9c861b`, `box-widening-fails`); V-393
+records both misstated declarations. Next object: a **learned box read** with global context, a card decision under
+[AGENTS.md](../AGENTS.md) *Decision rights* (DIRECTION addendum one hundred and four section 5). Nothing is wired:
+`0.455638` stays deployed, `0.540030` banked.
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against
@@ -341,11 +339,12 @@ is unimplemented at this checkpoint.
    unadapted) while holding the shipped frame to `0.526658`/`0.523095`/`0.531066`, `0.001`-`0.013` below the
    truth refit and inside the `0.020` trade, and keeping `fourtris`/`blueprint` at `0.638`/`0.657`. Cost claim
    met, both mechanism claims refused, best pooled exact figure in the record on the clients it keeps.
-13. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the
-   trade.** Two-cluster self-labelling oriented by the source means takes `fourwide`'s exact AUROC
-   `0.186050`-class -> `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983`
-   pooled (`0.519566` board median) with no target label; the shipped frame reads `0.495264`-class, above the
-   head but `0.037`-`0.045` below the truth refit, so the cost claim is refused.
+14. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
+   EXP-143's instrument for three draws: the install convention is excluded (`raw` identical to `truth` at
+   both frames), and a both-placements fit lifts the pooled exact frame `0.470`-class -> `0.536250`/
+   `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
+   `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
+   holds both frames.
 ## Next
 
 **Next now:** the fork is closed and the release read is measured, so no read-side accuracy card is admitted. The

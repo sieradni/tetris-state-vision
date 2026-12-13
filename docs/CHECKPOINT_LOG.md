@@ -9577,7 +9577,7 @@ whether the deterministic constraint composes with them.
 
 ## Archived from the entry point, 2026-12-13
 
-Two checkpoint items moved unchanged out of the entry point when its length guard reached `400` lines in the EXP-175 pass.
+One checkpoint item moved unchanged out of the entry point when its length guard reached `400` lines in the EXP-175 pass. The other candidate, `(forty-three)`, is pinned in the entry point by `tests/test_frame_calibration_verdict.py` and stayed.
 
 14. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
    Head logit AUROC `0.5797` at the granted placement against a `0.520` bar (per-board `0.598`,
@@ -9592,3 +9592,11 @@ Two checkpoint items moved unchanged out of the entry point when its length guar
    `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
    `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
    holds both frames.
+
+Moved here unchanged in the EXP-175 pass, when the entry point's `400`-line guard needed three more lines.
+
+13. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the
+   trade.** Two-cluster self-labelling oriented by the source means takes `fourwide`'s exact AUROC
+   `0.186050`-class -> `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983`
+   pooled (`0.519566` board median) with no target label; the shipped frame reads `0.495264`-class, above the
+   head but `0.037`-`0.045` below the truth refit, so the cost claim is refused.
