@@ -15333,3 +15333,50 @@ before the card and decides nothing.
   retained.
 - Cheapest instrument: the pilot's capacity check - `30` boards, one form, one loss curve. A form that cannot fit
   `30` boards cannot be refused for transfer, and this one fits `19` of them.
+
+### Result (2026-12-13, `runs/exp176-panel-box-job.json`, clean at `a504a13` as `learned-box-fails`)
+
+Receipt `runs/exp176-panel-box-job.json` (`passed`, exit `0`, `144.62` s at a peak of `695,603,200` B inside the
+declared `1,024` MiB, `1,800` s and `1,200` work items, `git_dirty: false`) and report
+[exp176-panel-box.json](exp176-panel-box.json); the disclosed pilot is [exp176-panel-box-pilot.json](exp176-panel-box-pilot.json).
+All seven gates held, including the pixel-only gate: erasing the declared layout from a rendered board leaves the
+input tensor bit-identical, so the net saw pixels and nothing else.
+
+| measure | value |
+|---|---|
+| fit boards / form | `348` / `60,498` parameters, loss `0.606187` -> `0.015643` |
+| hold panel at IoU `>= 0.5` (`fourtris`/`fourwide`/`blueprint`) | **`0` / `0` / `40`** of `40` |
+| queue panel at IoU `>= 0.5` (same order) | `40` / `0` / `40` of `40` |
+| hold slot IoU, median | `0.0` / `0.0` / `0.222020` |
+| hold named (`fourtris`/`fourwide`/`blueprint`) | `9` / `1` / `14` of `40` (`0.225`/`0.025`/`0.350`) |
+| boards with no panel above `0.5` (`fourwide`) | **`37`** of `40` |
+| held-out layout block (`minimal_light_v4`/`custom_tile_v4`) | `0` / `0` of `30` panels at IoU `>= 0.5` |
+| pooled naming difference against the shipped hold term | `+0.050000` (bar `+0.20`) |
+
+- **The claims are refused, and the fit is not the cause.** The net drives its own fit population to a loss of
+  `0.0156`, and the pilot's capacity check reads `19` of `30` fit boards at IoU `>= 0.5` at a higher epoch count. So
+  the form can represent the task; what fails is every board it was not fitted on, on both evaluation populations.
+  This is a transfer result, not an underfit result.
+- **It learns each canvas as a place, not a panel as an object.** The input is the whole prepared frame resampled to
+  a fixed `160` by `160`, so a panel's size on the net's grid is set by the capture's own size (`672` to `1024`
+  pixels across the population) and its position by the canvas' aspect. A convolution is translation-equivariant,
+  not scale-invariant: the same panel appears at a different scale on every client, so the only thing the fit can
+  memorise is where panels sat on the three canvases it saw. `blueprint` (`1024` pixels, the training clients' own
+  size) is the one held-out client the read locates, on both channels, `40` of `40`.
+- **Identity is carried by position alone, and position does not transfer.** On `fourtris` the hold channel answers
+  with the **queue** panel on all `40` boards (`40` of `40` on the `next` channel too), because the two panels have
+  the same content kind - a piece icon in a frame - and the only thing that separates them is which side of the board
+  they sit on. A read that memorises "hold is here on this canvas" has no other term to fall back on.
+- **`fourwide` is invisible to it, as it is to every appearance read in the record.** `37` of `40` boards decode no
+  panel at all above `0.5`, which is EXP-164's and EXP-165's structureless-panel limit showing through a learned form
+  rather than a hand-written rule.
+- **The coarse decode caps the naming term, so the naming figure is a floor, not a comparison.** A panel box is
+  decoded at `20`-cell granularity, so `blueprint`'s panel passes IoU `0.5` while its slot lands at a median IoU of
+  `0.222`; the naming read is then asked to name a piece from a slot that is roughly a quarter right. The claim is
+  refused either way, but a finer decode is a separate question this card did not ask.
+- **What this establishes.** The pixels do carry panel location - one held-out client is located `40` of `40` on both
+  channels - but a read of the *frame as a picture* has to learn each canvas rather than each panel. The next
+  mechanism must be **invariant to the frame's scale by construction** and must decide identity by **relation to the
+  board**, not by appearance: the read already returns the board box, and the panel is defined relative to it.
+- **Nothing is wired.** `src/` is untouched, `0.455638` stays deployed, `0.540030` the banked refit, and no gate,
+  threshold or claim changes.
