@@ -238,10 +238,13 @@ def main(argv=None):
         not (record["predicted"][r, c] and not out[r, c])
         for record, out in zip(records, after_rows)
         for r, c in [(0, column) for column in range(record["predicted"].shape[1])] + record["active"]))
-    gates["every_removed_cell_lay_in_a_component_of_a_wrong_size"] = bool(all(
-        len(group) % 4 != 0 for record, out in zip(records, after_rows)
-        for group in components(record["predicted"] - (record["predicted"] & ~out) + out)
-        if False))
+    def wrong_sized(record, out):
+        groups = components(record["predicted"])
+        removed = {(int(r), int(c)) for r, c in zip(*np.nonzero(record["predicted"] & ~out))}
+        home = {cell: len(group) for group in groups for cell in group}
+        return all(home[cell] % 4 != 0 for cell in removed)
+    gates["every_removed_cell_lay_in_a_group_of_a_wrong_size"] = all(wrong_sized(record, out)
+                                                                     for record, out in zip(records, after_rows))
     after = pooled([{"truth": r["truth"], "settled": r["settled"], "predicted": out}
                     for r, out in zip(records, after_rows)])
     per_client = {}
