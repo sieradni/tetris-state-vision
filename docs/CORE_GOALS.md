@@ -522,3 +522,16 @@ diagnostic measures the granted slot's top edge at a median `5.0`-`28.667` grey 
 the outline is present, so the next read targets selection (the panel column's periodicity), not contrast. Report
 `docs/exp167-outline-slots.json`; job `runs/exp167-outline-slots-r3-job.json`.
 
+**2026-12-13 (EXP-175 - the panel box is a domain defect and a mechanism defect, both measured):** the hold term reads
+`7`/`13`/`3` boards a held-out client at the box the shipped `align_hold` search returns (EXP-171) against `240` of `240`
+at the granted box (EXP-170), so the box is the term. EXP-175 converted each board's true slot into the search's own
+`(origin, size)` parameterisation: **`0` of `120`** held-out boards have their truth inside the scanned domain, `120` of
+`120` sit outside `HOLD_LIMITS` on x, `0` of `120` have a size `ICON_SIZES` can express, and the found box's IoU with the
+truth is `0.0` on all `120`. A whole-frame scan over the **same** trained classifier recovers `2` of `120` boxes (median
+centre error `17.81` cells) and names `-0.016667` pooled against the shipped hold term, because the classifier resamples
+every crop to `32` by `16`: it is scale-blind and identity-blind. Both claims are refused (`box-widening-fails`), so the
+box is not a window to widen but an unmodelled quantity and an unmodelled identity, and the next object is a **learned
+box read** with global context - a card decision under [AGENTS.md](../AGENTS.md) *Decision rights*, priced in
+[DIRECTION.md](DIRECTION.md) addendum one hundred and four section 5, with its truth already in the renderer's
+`meta["layout"]`. `src/` is untouched, `0.455638` stays deployed, `0.540030` stays the banked refit, and no gate,
+threshold or claim changes (V-393, `docs/exp175-panel-box.json`, `runs/exp175-panel-box-r3-job.json`).

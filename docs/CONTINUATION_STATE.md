@@ -4,6 +4,18 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
+**The panel box is a domain defect and a mechanism defect, both now measured (EXP-175).** The hold reads `7`/`13`/`3`
+boards a held-out client at the shipped search's box (EXP-171) against `240` of `240` granted (EXP-170). EXP-175 put
+every true slot into that search's own `(origin, size)` parameterisation: **`0` of `120`** boards have their truth inside
+the scanned domain, `120` of `120` sit outside `HOLD_LIMITS` on x, `0` of `120` have a size `ICON_SIZES` can express, and
+the found box's IoU with the truth is `0.0` on all `120`. A whole-frame scan over the same trained classifier does not
+repair it (`2` of `120` boxes, `17.81` cells of median error, `-0.016667` pooled naming): it resamples every crop to `32`
+by `16`, so it is scale-blind and identity-blind and cannot order a hold icon above a queue one. All five gates held,
+including an exact reproduction of `7`/`13`/`3` (`runs/exp175-panel-box-r3-job.json`, clean at `a9c861b`,
+`box-widening-fails`); V-393 records the two misstated declarations. The next object is a **learned box read** with global
+context - a card decision under [AGENTS.md](../AGENTS.md) *Decision rights*, priced in DIRECTION addendum one hundred and
+four section 5, truth already in `meta["layout"]`. Nothing is wired: `0.455638` stays deployed, `0.540030` banked.
+
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against
 the same run's reproduced same-kind refit `0.537537` (`+0.041209` over the `+0.030` bar), `blueprint` holds
@@ -334,19 +346,6 @@ is unimplemented at this checkpoint.
    `0.186050`-class -> `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983`
    pooled (`0.519566` board median) with no target label; the shipped frame reads `0.495264`-class, above the
    head but `0.037`-`0.045` below the truth refit, so the cost claim is refused.
-14. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
-   Head logit AUROC `0.5797` at the granted placement against a `0.520` bar (per-board `0.598`,
-   reproducing EXP-136), class separation `1.124` SD, and an own-row linear bound of `0.955133` pooled /
-   `0.964071` board median against `0.9402`/`0.9711` for the two clients already read at `0.90`/`0.87` -
-   while the cross-client map's logit is anti-ranked there (`0.186050`/`0.175564`/`0.173580`). The margin-restricted repair buys
-   `0.183234`/`0.276779`/`0.212177` of exact-frame F1 at `0.070`-`0.121` of shipped-frame cost and is
-   refused.
-15. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
-   EXP-143's instrument for three draws: the install convention is excluded (`raw` identical to `truth` at
-   both frames), and a both-placements fit lifts the pooled exact frame `0.470`-class -> `0.536250`/
-   `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
-   `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
-   holds both frames.
 ## Next
 
 **Next now:** the fork is closed and the release read is measured, so no read-side accuracy card is admitted. The
@@ -386,7 +385,7 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The delivery channel (2026-12-13).** `tetris-vision update` reads the wheel feed (folder, `file://`, `http(s)://`), reports or applies the newest release, remembers the feed per user, and finishes a Windows install through a helper because a running launcher cannot be replaced. `scripts/verify_update.py` proves publish -> install -> discover -> apply -> version `0.5.3` -> read again with the user's configuration, image and earlier document byte-identical ([update-proof-r1.json](update-proof-r1.json), receipt `runs/update-proof-r1-job.json`, clean at `c2116a1`), and `scripts/verify_update_url.py` proves the same cycle over a real TLS server with verification on, where the successor's new `about` command answers exit `0` after the update and `9` before it ([update-url-proof-r1.json](update-url-proof-r1.json), `runs/update-url-proof-r1-job.json`). [RELEASES.md](RELEASES.md) section 9 makes a GitHub release the channel - `.../releases/latest/download` is the feed and the wheel is installed by its URL - with `scripts/github_release.py` attaching the assets after a size and digest check and the trust rules for a private CA. `0.5.3` is the first published release, and `scripts/verify_release_feed.py` reads it from the real address over the public certificate: feed and served wheel digest equal, the documented install, and `update --check` reporting `up-to-date` ([release-feed-check-r1.json](release-feed-check-r1.json), `runs/release-feed-check-r1-job.json`, clean at `6d469db`).
 
-**Gate receipt:** `runs/suite-checkpoint-r113-job.json` - **passed**, exit `0`, `3,945` tests, at the clean head that carries this page, the fifteen-slot panel read, the panel object's closure as a wall after three refused reads, the silhouette queue and hold reads that hold all three held-out clients, and the update channel with its install-to-update proof, its release-page URL form and its https cycle. `-r110` passed `3,945` tests before the cardinality rule. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `3,890` tests at `e2f1d05`, the head that carried the panel read before it admitted. `-r87` passed `3,877` tests in `546.028` s at `1be8936` before the panel reader existed, and `-r88` was lost when the host restarted mid-run, leaving its receipt unfinalised.
+**Gate receipt:** `runs/exp175-panel-box-r3-job.json` - **passed**, exit `0`, `184.49` s, at the clean head `a9c861b` that registered EXP-175 and its instrument, with no source or script changed after it; it is the gate for the head this page carries, and it reproduces EXP-171's `7`/`13`/`3` exactly. The last **milestone suite** is `runs/suite-checkpoint-r113-job.json` - **passed**, exit `0`, `3,945` tests, at the clean head that carried the fifteen-slot panel read, the panel object's closure as a wall after three refused reads, the silhouette queue and hold reads that hold all three held-out clients, and the update channel with its install-to-update proof, its release-page URL form and its https cycle. `-r110` passed `3,945` tests before the cardinality rule. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `3,890` tests at `e2f1d05`, the head that carried the panel read before it admitted. `-r87` passed `3,877` tests in `546.028` s at `1be8936` before the panel reader existed, and `-r88` was lost when the host restarted mid-run, leaving its receipt unfinalised.
 
 History, every receipt retained: `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was

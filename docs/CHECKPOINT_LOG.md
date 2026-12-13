@@ -9574,3 +9574,21 @@ against the shipped-frame gain it must not spend - and it must show the orientat
 **Closed by EXP-146 to EXP-152:** the labels-free rules recover the orientation (`0.493983`-class granted) and
 none is an upgrade; the third criterion is stationary on the cells (`steps_used: 0`), and EXP-153 measures
 whether the deterministic constraint composes with them.
+
+## Archived from the entry point, 2026-12-13
+
+Two checkpoint items moved unchanged out of the entry point when its length guard reached `400` lines in the EXP-175 pass.
+
+14. **2026-12-06 (forty-four) - `fourwide`'s exact-frame zero is a fit limit with an inverted direction.**
+   Head logit AUROC `0.5797` at the granted placement against a `0.520` bar (per-board `0.598`,
+   reproducing EXP-136), class separation `1.124` SD, and an own-row linear bound of `0.955133` pooled /
+   `0.964071` board median against `0.9402`/`0.9711` for the two clients already read at `0.90`/`0.87` -
+   while the cross-client map's logit is anti-ranked there (`0.186050`/`0.175564`/`0.173580`). The margin-restricted repair buys
+   `0.183234`/`0.276779`/`0.212177` of exact-frame F1 at `0.070`-`0.121` of shipped-frame cost and is
+   refused.
+15. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144 ran four arms on
+   EXP-143's instrument for three draws: the install convention is excluded (`raw` identical to `truth` at
+   both frames), and a both-placements fit lifts the pooled exact frame `0.470`-class -> `0.536250`/
+   `0.546696`/`0.538257` and the board median to `0.8353`/`0.8473`/`0.8235` while reading `fourwide` at
+   `0.0` there in all three seeds and paying `0.023912`/`0.022942`/`0.015902` of shipped-frame gain. No head
+   holds both frames.

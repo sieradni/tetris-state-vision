@@ -8449,3 +8449,30 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 
 **Green run:** `runs/suite-checkpoint-r78-job.json` (the pass this entry is committed with; `-r76` was launched at the same head and cut short by the host going offline, and `-r77` failed only on the `r76` gate citation, so both are history, never closing evidence).
 
+
+## V-393 - OPEN (measured, instrumented): the panel search's window is written in absolute saved pixels and its icon ladder in absolute source pixels, so it cannot contain a v4 panel
+
+- Symptom: EXP-171 measured the silhouette hold read at the box the shipped `align_hold` search returns as `7`/`13`/`3`
+  of `40` boards a held-out client, against `240` of `240` at the renderer's granted box (EXP-170). EXP-175 then
+  converted each board's true slot into the search's own `(origin, size)` parameterisation: **`0` of `120`** boards have
+  their truth inside the scanned domain, on x range and size both, and the found box's IoU with the truth is `0.0` on
+  all `120`.
+- Root cause: two declarations in `src/tetris_vision/panelread.py` describe a frame the corpus no longer draws.
+  `HOLD_LIMITS` scans `x` in `[-24, 40]` and `y` in `[0, 128]` *saved-image* pixels, while v4 panels are placed from the
+  cell: the measured true slot sits at `67`-`96` prepared pixels on x. `ICON_SIZES` spans `6..12` absolute pixels while
+  `_draw_hold` sizes the icon from the cell (`max(6, min(14, cell//2))`) and the capture resamples by up to `1.43x`, so
+  the true icon is `14`-`19` prepared pixels and no ladder entry can express it. The trained slot classifier does not
+  repair either, because it resamples every crop to `32` by `16`: it is scale-blind (any box size reads as an icon) and
+  identity-blind (a queue icon scores `1.0` exactly as a hold icon does), so rescoring a wider domain picks a queue slot
+  - `2` of `120` boxes within IoU `0.5`, and a naming gain of `-0.016667` against the shipped hold term.
+- Detection class: **pre-registration-metric** (a module's declared search domain is a claim about a population, and it
+  was carried across a layout change without being re-derived). Standing instrument: EXP-175's `search_parameters` /
+  `reachable` arithmetic in `scripts/exp175_panel_box.py`, which turns any board's true slot into the search's own
+  parameterisation and says whether it is reachable; the counterpart for a *new* module is the same test written before
+  its first run.
+- Named green run: `runs/exp175-panel-box-r3-job.json` (`passed`, exit `0`, `184.49` s at a peak of `1,036,152,832` B
+  inside the declared `1,024` MiB and `1,800` s, `git_dirty: false`, clean at `a9c861b`), report
+  [exp175-panel-box.json](exp175-panel-box.json). All five admission gates held, including the exact
+  reproduction of EXP-171's `7`/`13`/`3`.
+- OPEN, and deliberately not closed in this pass: the fix is a *mechanism* - a learned box read with global context, or
+  a corpus amendment that declares slot geometry - not a wider window, which this run measured and refused.

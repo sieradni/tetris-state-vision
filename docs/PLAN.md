@@ -387,9 +387,10 @@ EXP-173 measured the multiplicity error first (`410` error cells inside groups t
 groups of nothing but errors) and then applied the strongest rule that measurement admits - drop every connected group
 whose size is not a multiple of four - for **`-0.008825`** pooled (`fourtris` `+0.000412`, `blueprint` `+0.004367`,
 `fourwide` `-0.020022`). With closure `-0.0200` and the no-neighbour guard `+0.005053` (a client below zero), the whole
-post-rule family is measured and refused. Nothing measured is reachable without the owner's choice between a learned box
-read and a corpus amendment declaring slot geometry; this step does not open either (DIRECTION addendum one hundred and
-two, `docs/exp173-cardinality.json`).
+post-rule family is measured and refused. Nothing measured is reachable without a learned box read or a corpus amendment
+declaring slot geometry - both card decisions under [AGENTS.md](../AGENTS.md) *Decision rights*, not owner decisions
+(corrected 2026-12-13, DIRECTION addendum one hundred and four); this step opens neither (DIRECTION addendum one hundred
+and two, `docs/exp173-cardinality.json`).
 
 **Current step, 2026-12-13 (s) - the board read has no structural error to remove either.**
 EXP-172 removed every cell whose four face neighbours are settled and empty - `309` of `24,000`, `1.3%` - and carried
@@ -711,3 +712,14 @@ fails; the nearest correct boxes reach IoU `0.947734`, so selection and closure 
 the panel column's **periodicity** at the slot stride (DIRECTION addendum ninety-five, report
 `docs/exp167-outline-slots.json`).
 
+
+**Current step, 2026-12-13 (v) - the panel box is a domain defect and a mechanism defect, both now measured.** EXP-171
+left the hold read at `7`/`13`/`3` boards a held-out client at the box the shipped search returns. EXP-175 took that box
+apart: the truth is outside the scanned domain on **`120` of `120`** held-out boards, on the x range and on the icon size
+at once, and the search's box has IoU `0.0` with the truth on every board; a whole-frame scan over the same trained
+classifier then recovers `2` of `120` boxes and names `-0.016667` pooled against the shipped hold term, because the
+classifier resamples every crop and is scale-blind and identity-blind. So no window, tolerance or re-weighting reaches
+the panel, and the step that follows is a **learned box read** with global context - a card decision under
+[AGENTS.md](../AGENTS.md) *Decision rights*, priced in DIRECTION addendum one hundred and four section 5, with the truth
+already in `meta["layout"]` and no new corpus needed. `src/` is untouched and no gate, threshold or claim moves
+(V-393, `docs/exp175-panel-box.json`).

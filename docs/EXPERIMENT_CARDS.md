@@ -15236,3 +15236,41 @@ chose nothing.
 - Disk: the report `docs/exp175-panel-box.json` and its pilot only; no frame, crop, weight or array is retained (V-391).
 - Cheapest instrument: this card's three arithmetic tests per board - the true slot against the domain the search
   declares - which need no read, no fit and no parser.
+
+### Result (2026-12-13, `runs/exp175-panel-box-r3-job.json`, clean at `a9c861b` as `box-widening-fails`)
+
+Receipt `runs/exp175-panel-box-r3-job.json` (`passed`, exit `0`, `184.49` s at a peak of `1,036,152,832` B inside the
+declared `1,024` MiB and `1,800` s, `git_dirty: false`) and report [exp175-panel-box.json](exp175-panel-box.json); the
+pilot is [exp175-panel-box-pilot.json](exp175-panel-box-pilot.json). All five gates held, including the exact
+reproduction of EXP-171's `7`/`13`/`3` by the silhouette read at the shipped search's box.
+
+| measure | value |
+|---|---|
+| boards / boards with a declared slot | `120` / `120` |
+| truth inside the scanned domain | **`0`** |
+| truth outside `HOLD_LIMITS` on x / on y | **`120`** / `0` |
+| truth's icon size expressible by `ICON_SIZES` | **`0`** |
+| shipped search's box, mean / median IoU with the truth | `0.000000` / `0.000000` |
+| domain-free scan's box within IoU `0.5` | `2` of `120` |
+| domain-free scan's median centre error | `17.81` cells |
+| naming accuracy at the scan's box (`fourtris`/`fourwide`/`blueprint`) | `0.075` / `0.150` / `0.175` |
+| paired difference against the shipped hold term, pooled | **`-0.016667`** (bar `+0.20`) |
+
+- **The question is answered: it is a domain defect, and widening the domain does not repair it.** The true slot is
+  outside the window the search scans on **all `120`** boards, on the x range and on the icon size at once, so no
+  ranking inside that search could have found it. That is now measured rather than inferred from EXP-171's count.
+- **The window is not the mechanism.** A whole-frame scan over the same trained slot classifier recovers `2` of `120`
+  boxes and names fewer boards than the shipped document does (`-0.016667` pooled), so "scan further" is refused. The
+  cause is the classifier's own form: it resamples every crop to `32` by `16`, so it cannot tell a right-sized box from
+  a wrong-sized one, and it answers a **queue** icon with probability `1.0` exactly as it answers a hold icon. It is
+  scale-blind and identity-blind, and the search's ranking can only compare what the classifier can distinguish.
+- **Both defects are one arithmetic line each, and both are in `panelread`'s declarations.** `HOLD_LIMITS` is in
+  saved-image pixels and was written for a layout that placed the panel at the frame's corner; `ICON_SIZES` is in
+  absolute source pixels while `_draw_hold` sizes the icon from the cell and the capture resamples by up to `1.43x`.
+  V-393 records both, with this run as the instrument.
+- **What the two numbers together establish.** The box term is not a window to widen, a tolerance to loosen or a ranker
+  to re-weight: it is an unmodelled quantity (where the panel is) and an unmodelled identity (which panel it is). A
+  mechanism that supplies either must be **trained on the layout**, which is what the record's "learned box read"
+  option is, and it now has a measured cause instead of a narrative one.
+- **Nothing is wired and nothing moves.** `src/` is untouched, the search is an instrument off the inference path,
+  `0.455638` stays deployed and `0.540030` the banked refit, and no gate, threshold or claim changes.

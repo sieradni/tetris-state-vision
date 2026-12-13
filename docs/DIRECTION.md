@@ -3852,8 +3852,11 @@ rather than by taste.
    in EXPERIMENT_CARDS and PLAN.
 4. **What is left, decided without the owner.** Nothing measured is reachable here: every remaining object that could move
    the cell decision needs either the frame (`align_hold`'s box, refused by EXP-171; panel detection, refused by
-   EXP-166 to EXP-168) or the weights. Both routes are the owner's reserved choice - a learned box read or a corpus
-   amendment declaring slot geometry - and neither is decidable inside this pass's budget.
+   EXP-166 to EXP-168) or the weights. Both routes are card decisions under [AGENTS.md](../AGENTS.md) *Decision rights*
+   - a learned box read (an architecture) and a corpus amendment declaring slot geometry (a corpus declaration and its
+   name) are research parameters, not a product claim - and neither is decidable inside this pass's budget.
+   *[Corrected 2026-12-13 by addendum one hundred and four: this sentence reserved a decision the list does not
+   reserve. The options are unchanged; their owner is.]*
 5. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed, `0.540030` stays the banked refit, the development
    and audit splits stay unread and unspent, the `166` captures stay **no**, nothing is pushed or shipped.
 
@@ -3885,3 +3888,45 @@ breaks it.
    Engineered structure stays a teacher and an instrument, never a gate on the read.
 6. **Nothing moves.** `src/` is untouched, the census is an instrument off the inference path, `0.455638` stays deployed and `0.540030` the
    banked refit, the development and audit splits stay unread and unspent, the `166` captures stay **no**, nothing is pushed or shipped.
+
+## Addendum one hundred and four - the panel box is a domain defect and a mechanism defect, and both are now measured (2026-12-13)
+
+EXP-171 left one reading: the hold read names `7`/`13`/`3` boards a held-out client at the box the shipped `align_hold`
+search returns, against `240` of `240` at the granted box. EXP-175 took that box apart, and the answer is not a window
+that can be widened.
+
+1. **The search cannot contain the truth, on any board.** Converting each board's true slot into the search's own
+   `(origin, size)` parameterisation: `0` of `120` held-out boards have their truth inside the scanned domain, `120` of
+   `120` are outside `HOLD_LIMITS` on x, and `0` of `120` have a size `ICON_SIZES` can express. The found box's IoU with
+   the truth is `0.0` on all `120`. So the box term is a **domain** defect before it is anything else, and that is now
+   measured rather than inferred from a count.
+2. **Widening the domain does not repair it, and the reason is the classifier's form.** A whole-frame scan over the same
+   trained slot classifier recovers `2` of `120` boxes within IoU `0.5`, with a median centre error of `17.81` cells, and
+   names `0.075`/`0.150`/`0.175` boards a client - `-0.016667` pooled against the shipped hold term. The classifier
+   resamples every crop to `32` by `16`, so it is **scale-blind** (a wrong-sized box still reads as an icon) and
+   **identity-blind** (a queue icon scores `1.0` exactly as a hold icon does). No window, tolerance or re-weighting of a
+   scale-blind, identity-blind score can order what the score cannot distinguish.
+3. **Two declarations in `panelread` describe a frame the corpus no longer draws.** `HOLD_LIMITS` is in saved-image
+   pixels and was written for a layout that put the panel at the frame's corner; the measured true slot sits at `67`-`96`
+   prepared pixels on x. `ICON_SIZES` spans `6..12` absolute source pixels while `_draw_hold` sizes the icon from the cell
+   and the capture resamples by up to `1.43x`, so the true icon is `14`-`19` prepared pixels. V-393 records both, with
+   this run as the instrument.
+4. **The two options the record prices are the ones this leaves standing, and both are card decisions.** A **learned box
+   read** is an architecture; a **corpus amendment declaring slot geometry** is a corpus declaration and its name. Under
+   [AGENTS.md](../AGENTS.md) *Decision rights* both are ordinary research parameters, and addendum one hundred and two's
+   sentence that called them the owner's choice is corrected in place. What stays the owner's is what it always was: what
+   the shipped tool reports and what is claimed for it.
+5. **The learned box read now has its seven answers, priced from this block.** *Mechanism*: a trained module that maps the
+   prepared image to panel rectangles, with global context so it can relate a panel to the board - the one thing the
+   crop classifier provably cannot do. *Information*: the image's layout, which the shipped search discards by scanning a
+   fixed window in fixed pixels. *Generalization*: the target is board-relative geometry, so the held-out client split is
+   the test and a per-client layout is not a feature. *Population*: EXP-154's `120` held-out boards, plus the training
+   clients for the fit. *Kill*: a box that does not reach IoU `0.5` on the held-out clients, or a hold term below the
+   shipped `0.150000`, retires it. *Cost*: one small fit plus one read, no new data - the truth is the renderer's own
+   `meta["layout"]`, which every case already carries. *Learning-path check*: it moves condition 1 of section 1, and
+   through the box it is the gate on every state term (the queue's `+0.380208` and the hold's `+0.447222` both wait on
+   it).
+6. **Nothing moves.** `src/` is untouched, both panel searches stay instruments, `0.455638` stays deployed and
+   `0.540030` the banked refit, the development and audit splits stay unread and unspent, the `166` captures stay **no**,
+   and nothing is pushed or shipped. Report `docs/exp175-panel-box.json`, receipt
+   `runs/exp175-panel-box-r3-job.json`, clean at `a9c861b` as `box-widening-fails`.
