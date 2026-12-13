@@ -1,0 +1,1058 @@
+{
+ "experiment": "EXP-176",
+ "git": {
+  "head": "7c372ac72ff41e2a68970a7a354334ad60b31beb",
+  "dirty": true,
+  "src_dirty": false
+ },
+ "pilot": true,
+ "form": {
+  "input": "the prepared frame's grey and validity planes on a 160 by 160 grid",
+  "output": "20 by 20 coarse occupancy per panel",
+  "channels": [
+   "hold",
+   "next"
+  ],
+  "epochs": 60,
+  "batch": 8,
+  "lr": 0.001,
+  "pos_weight": 4.0,
+  "parameters": 60498
+ },
+ "fit": {
+  "real_match": [
+   "realmatch_tetrio_singleplayer",
+   "realmatch_tetrio_tetra_league",
+   "realmatch_tetrio_quickplay"
+  ],
+  "layouts": [
+   "web_grid_v4",
+   "web_sticker_v4",
+   "arcade_tile_v4",
+   "access_mono_v4",
+   "battle_v4",
+   "custom_glass_v4",
+   "minimal_pixel_v4"
+  ],
+  "boards": 30,
+  "loss_first": 0.8150468309720357,
+  "loss_last": 0.17913895746072134,
+  "seconds": 39.63824260000183
+ },
+ "evaluation": {
+  "realmatch_fourtris": {
+   "population": "held-out real-match",
+   "rows": [
+    {
+     "client": "realmatch_fourtris",
+     "seed": 703000,
+     "ui": "side",
+     "size": [
+      960,
+      864
+     ],
+     "hold_side": "left",
+     "queue_side": "right",
+     "world": "empty",
+     "panels": {
+      "hold": [
+       20.377358490566035,
+       20.378846432040337,
+       235.47169811320754,
+       110.95149724110851
+      ],
+      "next": [
+       724.5283018867924,
+       20.378846432040337,
+       939.622641509434,
+       416.63419372171353
+      ]
+     },
+     "slot": [
+      96.22641509433963,
+      64.33858934881894,
+      159.62264150943398,
+      96.03670255636612
+     ],
+     "predicted_panels": {
+      "hold": [
+       0.0,
+       172.8,
+       96.0,
+       259.2
+      ],
+      "next": [
+       720.0,
+       86.4,
+       960.0,
+       432.0
+      ]
+     },
+     "iou": {
+      "hold": 0.0,
+      "next": 0.7311922311351557
+     },
+     "predicted_slot": [
+      16.30188679245283,
+      214.6734175122445,
+      79.69811320754717,
+      246.37153071979168
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.17837502309682188
+    },
+    {
+     "client": "realmatch_fourtris",
+     "seed": 703001,
+     "ui": "side",
+     "size": [
+      960,
+      864
+     ],
+     "hold_side": "left",
+     "queue_side": "right",
+     "world": "I",
+     "panels": {
+      "hold": [
+       20.377358490566035,
+       20.378846432040337,
+       235.47169811320754,
+       110.95149724110851
+      ],
+      "next": [
+       724.5283018867924,
+       20.378846432040337,
+       939.622641509434,
+       416.63419372171353
+      ]
+     },
+     "slot": [
+      96.22641509433963,
+      64.33858934881894,
+      159.62264150943398,
+      96.03670255636612
+     ],
+     "predicted_panels": {
+      "hold": [
+       0.0,
+       172.8,
+       96.0,
+       259.2
+      ],
+      "next": [
+       720.0,
+       86.4,
+       960.0,
+       432.0
+      ]
+     },
+     "iou": {
+      "hold": 0.0,
+      "next": 0.7311922311351557
+     },
+     "predicted_slot": [
+      16.30188679245283,
+      214.6734175122445,
+      79.69811320754717,
+      246.37153071979168
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.17837502309682188
+    },
+    {
+     "client": "realmatch_fourtris",
+     "seed": 703002,
+     "ui": "side",
+     "size": [
+      960,
+      864
+     ],
+     "hold_side": "left",
+     "queue_side": "right",
+     "world": "S",
+     "panels": {
+      "hold": [
+       20.377358490566035,
+       20.378846432040337,
+       235.47169811320754,
+       110.95149724110851
+      ],
+      "next": [
+       724.5283018867924,
+       20.378846432040337,
+       939.622641509434,
+       416.63419372171353
+      ]
+     },
+     "slot": [
+      96.22641509433963,
+      64.33858934881894,
+      159.62264150943398,
+      96.03670255636612
+     ],
+     "predicted_panels": {
+      "hold": [
+       0.0,
+       172.8,
+       96.0,
+       259.2
+      ],
+      "next": [
+       720.0,
+       86.4,
+       960.0,
+       432.0
+      ]
+     },
+     "iou": {
+      "hold": 0.0,
+      "next": 0.7311922311351557
+     },
+     "predicted_slot": [
+      16.30188679245283,
+      214.6734175122445,
+      79.69811320754717,
+      246.37153071979168
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.17837502309682188
+    }
+   ],
+   "boards": 3,
+   "scored": 3,
+   "hold_panel_at_iou_half": 0,
+   "hold_panel_share": 0.0,
+   "queue_panel_at_iou_half": 3,
+   "slot_iou_median": 0.0,
+   "named": 1,
+   "unknown": 0,
+   "accuracy": 0.3333333333333333
+  },
+  "realmatch_fourwide": {
+   "population": "held-out real-match",
+   "rows": [
+    {
+     "client": "realmatch_fourwide",
+     "seed": 704000,
+     "ui": "side",
+     "size": [
+      896,
+      784
+     ],
+     "hold_side": "left",
+     "queue_side": "right",
+     "world": "J",
+     "panels": {
+      "hold": [
+       18.580385852090032,
+       18.580385852090032,
+       221.53536977491962,
+       118.62861736334405
+      ],
+      "next": [
+       667.4646302250804,
+       18.580385852090032,
+       870.41961414791,
+       271.5594855305466
+      ]
+     },
+     "slot": [
+      82.89710610932475,
+      68.17524115755627,
+      157.21864951768487,
+      105.33601286173634
+     ],
+     "predicted_panels": {
+      "hold": [
+       134.4,
+       78.4,
+       179.2,
+       156.8
+      ],
+      "next": [
+       89.6,
+       78.4,
+       313.6,
+       627.2
+      ]
+     },
+     "iou": {
+      "hold": 0.08186291913761366,
+      "next": 0.0
+     },
+     "predicted_slot": [
+      119.63922829581995,
+      117.17073954983924,
+      193.96077170418008,
+      154.3315112540193
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.30492424242424243
+    },
+    {
+     "client": "realmatch_fourwide",
+     "seed": 704001,
+     "ui": "side",
+     "size": [
+      896,
+      784
+     ],
+     "hold_side": "left",
+     "queue_side": "right",
+     "world": "empty",
+     "panels": {
+      "hold": [
+       18.580385852090032,
+       18.580385852090032,
+       221.53536977491962,
+       118.62861736334405
+      ],
+      "next": [
+       667.4646302250804,
+       18.580385852090032,
+       870.41961414791,
+       271.5594855305466
+      ]
+     },
+     "slot": [
+      82.89710610932475,
+      68.17524115755627,
+      157.21864951768487,
+      105.33601286173634
+     ],
+     "predicted_panels": {
+      "hold": [
+       89.6,
+       78.4,
+       224.0,
+       117.6
+      ],
+      "next": [
+       89.6,
+       78.4,
+       313.6,
+       705.6
+      ]
+     },
+     "iou": {
+      "hold": 0.2534992482059828,
+      "next": 0.0
+     },
+     "predicted_slot": [
+      119.63922829581992,
+      97.57073954983923,
+      193.96077170418005,
+      134.7315112540193
+     ],
+     "slot_iou": 0.055776245856569706,
+     "guess": "I",
+     "guess_score": 0.29558404558404555
+    },
+    {
+     "client": "realmatch_fourwide",
+     "seed": 704002,
+     "ui": "side",
+     "size": [
+      896,
+      784
+     ],
+     "hold_side": "left",
+     "queue_side": "right",
+     "world": "empty",
+     "panels": {
+      "hold": [
+       18.580385852090032,
+       18.580385852090032,
+       221.53536977491962,
+       118.62861736334405
+      ],
+      "next": [
+       667.4646302250804,
+       18.580385852090032,
+       870.41961414791,
+       271.5594855305466
+      ]
+     },
+     "slot": [
+      82.89710610932475,
+      68.17524115755627,
+      157.21864951768487,
+      105.33601286173634
+     ],
+     "predicted_panels": {
+      "hold": [
+       89.6,
+       78.4,
+       224.0,
+       117.6
+      ],
+      "next": [
+       89.6,
+       78.4,
+       313.6,
+       705.6
+      ]
+     },
+     "iou": {
+      "hold": 0.2534992482059828,
+      "next": 0.0
+     },
+     "predicted_slot": [
+      119.63922829581992,
+      97.57073954983923,
+      193.96077170418005,
+      134.7315112540193
+     ],
+     "slot_iou": 0.055776245856569706,
+     "guess": "I",
+     "guess_score": 0.29558404558404555
+    }
+   ],
+   "boards": 3,
+   "scored": 3,
+   "hold_panel_at_iou_half": 0,
+   "hold_panel_share": 0.0,
+   "queue_panel_at_iou_half": 0,
+   "slot_iou_median": 0.055776245856569706,
+   "named": 0,
+   "unknown": 0,
+   "accuracy": 0.0
+  },
+  "realmatch_blueprint": {
+   "population": "held-out real-match",
+   "rows": [
+    {
+     "client": "realmatch_blueprint",
+     "seed": 705000,
+     "ui": "side",
+     "size": [
+      960,
+      864
+     ],
+     "hold_side": "left",
+     "queue_side": "right",
+     "world": "L",
+     "panels": {
+      "hold": [
+       20.29850746268657,
+       20.29404134443295,
+       236.4179104477612,
+       113.40787810124297
+      ],
+      "next": [
+       723.5820895522388,
+       20.29404134443295,
+       939.7014925373134,
+       347.3862371311758
+      ]
+     },
+     "slot": [
+      94.92537313432834,
+      65.40019375071836,
+      161.79104477611938,
+      98.83302957161388
+     ],
+     "predicted_panels": {
+      "hold": [
+       0.0,
+       86.4,
+       240.0,
+       129.6
+      ],
+      "next": [
+       720.0,
+       43.2,
+       960.0,
+       345.6
+      ]
+     },
+     "iou": {
+      "hold": 0.23674623808263418,
+      "next": 0.8388196865025093
+     },
+     "predicted_slot": [
+      86.56716417910448,
+      106.5492340278804,
+      153.43283582089552,
+      139.98206984877592
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.5697216386554622
+    },
+    {
+     "client": "realmatch_blueprint",
+     "seed": 705001,
+     "ui": "side",
+     "size": [
+      960,
+      864
+     ],
+     "hold_side": "left",
+     "queue_side": "right",
+     "world": "Z",
+     "panels": {
+      "hold": [
+       20.29850746268657,
+       20.29404134443295,
+       236.4179104477612,
+       113.40787810124297
+      ],
+      "next": [
+       723.5820895522388,
+       20.29404134443295,
+       939.7014925373134,
+       347.3862371311758
+      ]
+     },
+     "slot": [
+      94.92537313432834,
+      65.40019375071836,
+      161.79104477611938,
+      98.83302957161388
+     ],
+     "predicted_panels": {
+      "hold": [
+       0.0,
+       172.8,
+       96.0,
+       259.2
+      ],
+      "next": [
+       720.0,
+       43.2,
+       960.0,
+       345.6
+      ]
+     },
+     "iou": {
+      "hold": 0.0,
+      "next": 0.8388196865025093
+     },
+     "predicted_slot": [
+      14.56716417910448,
+      214.5492340278804,
+      81.43283582089552,
+      247.98206984877595
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.16178498053633217
+    },
+    {
+     "client": "realmatch_blueprint",
+     "seed": 705002,
+     "ui": "side",
+     "size": [
+      960,
+      864
+     ],
+     "hold_side": "left",
+     "queue_side": "right",
+     "world": "I",
+     "panels": {
+      "hold": [
+       20.29850746268657,
+       20.29404134443295,
+       236.4179104477612,
+       113.40787810124297
+      ],
+      "next": [
+       723.5820895522388,
+       20.29404134443295,
+       939.7014925373134,
+       347.3862371311758
+      ]
+     },
+     "slot": [
+      94.92537313432834,
+      65.40019375071836,
+      161.79104477611938,
+      98.83302957161388
+     ],
+     "predicted_panels": {
+      "hold": [
+       0.0,
+       86.4,
+       240.0,
+       129.6
+      ],
+      "next": [
+       720.0,
+       43.2,
+       960.0,
+       345.6
+      ]
+     },
+     "iou": {
+      "hold": 0.23674623808263418,
+      "next": 0.8388196865025093
+     },
+     "predicted_slot": [
+      86.56716417910448,
+      106.5492340278804,
+      153.43283582089552,
+      139.98206984877592
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.5697216386554622
+    }
+   ],
+   "boards": 3,
+   "scored": 3,
+   "hold_panel_at_iou_half": 0,
+   "hold_panel_share": 0.0,
+   "queue_panel_at_iou_half": 3,
+   "slot_iou_median": 0.0,
+   "named": 0,
+   "unknown": 0,
+   "accuracy": 0.0
+  }
+ },
+ "swap": {
+  "minimal_light_v4": {
+   "population": "held-out layout (hold right, queue left)",
+   "rows": [
+    {
+     "client": "minimal_light_v4",
+     "seed": 870000,
+     "ui": "minimal",
+     "size": [
+      512,
+      448
+     ],
+     "hold_side": "right",
+     "queue_side": "left",
+     "world": "empty",
+     "panels": {
+      "hold": [
+       382.561797752809,
+       11.50561797752809,
+       500.49438202247194,
+       74.78651685393258
+      ],
+      "next": [
+       11.50561797752809,
+       11.50561797752809,
+       129.43820224719101,
+       163.95505617977528
+      ]
+     },
+     "slot": [
+      420.434456928839,
+      45.10486891385767,
+      462.62172284644197,
+      66.19850187265918
+     ],
+     "predicted_panels": {
+      "hold": [
+       0.0,
+       22.4,
+       128.0,
+       403.2
+      ],
+      "next": [
+       179.2,
+       22.4,
+       512.0,
+       403.2
+      ]
+     },
+     "iou": {
+      "hold": 0.0,
+      "next": 0.0
+     },
+     "predicted_slot": [
+      42.9063670411985,
+      214.75880149812733,
+      85.09363295880149,
+      235.85243445692882
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.0
+    },
+    {
+     "client": "minimal_light_v4",
+     "seed": 870001,
+     "ui": "minimal",
+     "size": [
+      512,
+      448
+     ],
+     "hold_side": "right",
+     "queue_side": "left",
+     "world": "O",
+     "panels": {
+      "hold": [
+       382.561797752809,
+       11.50561797752809,
+       500.49438202247194,
+       74.78651685393258
+      ],
+      "next": [
+       11.50561797752809,
+       11.50561797752809,
+       129.43820224719101,
+       163.95505617977528
+      ]
+     },
+     "slot": [
+      420.434456928839,
+      45.10486891385767,
+      462.62172284644197,
+      66.19850187265918
+     ],
+     "predicted_panels": {
+      "hold": [
+       0.0,
+       22.4,
+       128.0,
+       403.2
+      ],
+      "next": [
+       179.2,
+       22.4,
+       512.0,
+       403.2
+      ]
+     },
+     "iou": {
+      "hold": 0.0,
+      "next": 0.0
+     },
+     "predicted_slot": [
+      42.9063670411985,
+      214.75880149812733,
+      85.09363295880149,
+      235.85243445692882
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.0
+    },
+    {
+     "client": "minimal_light_v4",
+     "seed": 870002,
+     "ui": "minimal",
+     "size": [
+      512,
+      448
+     ],
+     "hold_side": "right",
+     "queue_side": "left",
+     "world": "empty",
+     "panels": {
+      "hold": [
+       382.561797752809,
+       11.50561797752809,
+       500.49438202247194,
+       74.78651685393258
+      ],
+      "next": [
+       11.50561797752809,
+       11.50561797752809,
+       129.43820224719101,
+       163.95505617977528
+      ]
+     },
+     "slot": [
+      420.434456928839,
+      45.10486891385767,
+      462.62172284644197,
+      66.19850187265918
+     ],
+     "predicted_panels": {
+      "hold": [
+       0.0,
+       22.4,
+       128.0,
+       403.2
+      ],
+      "next": [
+       179.2,
+       22.4,
+       512.0,
+       403.2
+      ]
+     },
+     "iou": {
+      "hold": 0.0,
+      "next": 0.0
+     },
+     "predicted_slot": [
+      42.9063670411985,
+      214.75880149812733,
+      85.09363295880149,
+      235.85243445692882
+     ],
+     "slot_iou": 0.0,
+     "guess": "empty",
+     "guess_score": 0.0
+    }
+   ],
+   "boards": 3,
+   "scored": 3,
+   "hold_panel_at_iou_half": 0,
+   "hold_panel_share": 0.0,
+   "queue_panel_at_iou_half": 0,
+   "slot_iou_median": 0.0,
+   "named": 2,
+   "unknown": 0,
+   "accuracy": 0.6666666666666666
+  },
+  "custom_tile_v4": {
+   "population": "held-out layout (hold right, queue left)",
+   "rows": [
+    {
+     "client": "custom_tile_v4",
+     "seed": 878000,
+     "ui": "custom",
+     "size": [
+      512,
+      448
+     ],
+     "hold_side": "right",
+     "queue_side": "left",
+     "world": "S",
+     "panels": {
+      "hold": [
+       375.53507014028054,
+       12.312625250501,
+       492.50501002004006,
+       77.97995991983967
+      ],
+      "next": [
+       12.312625250501,
+       12.312625250501,
+       129.2825651302605,
+       207.26252505010018
+      ]
+     },
+     "slot": [
+      413.49899799599194,
+      48.198396793587165,
+      454.54108216432866,
+      68.71943887775551
+     ],
+     "predicted_panels": {
+      "hold": null,
+      "next": [
+       332.8,
+       44.8,
+       435.2,
+       403.2
+      ]
+     },
+     "iou": {
+      "hold": null,
+      "next": 0.0
+     }
+    },
+    {
+     "client": "custom_tile_v4",
+     "seed": 878001,
+     "ui": "custom",
+     "size": [
+      512,
+      448
+     ],
+     "hold_side": "right",
+     "queue_side": "left",
+     "world": "empty",
+     "panels": {
+      "hold": [
+       375.53507014028054,
+       12.312625250501,
+       492.50501002004006,
+       77.97995991983967
+      ],
+      "next": [
+       12.312625250501,
+       12.312625250501,
+       129.2825651302605,
+       207.26252505010018
+      ]
+     },
+     "slot": [
+      413.49899799599194,
+      48.198396793587165,
+      454.54108216432866,
+      68.71943887775551
+     ],
+     "predicted_panels": {
+      "hold": [
+       204.8,
+       179.2,
+       256.0,
+       201.6
+      ],
+      "next": [
+       358.4,
+       44.8,
+       512.0,
+       403.2
+      ]
+     },
+     "iou": {
+      "hold": 0.0,
+      "next": 0.0
+     },
+     "predicted_slot": [
+      209.87895791583168,
+      193.4521042084168,
+      250.92104208416833,
+      213.97314629258517
+     ],
+     "slot_iou": 0.0,
+     "guess": "I",
+     "guess_score": 0.4878490078963353
+    },
+    {
+     "client": "custom_tile_v4",
+     "seed": 878002,
+     "ui": "custom",
+     "size": [
+      512,
+      448
+     ],
+     "hold_side": "right",
+     "queue_side": "left",
+     "world": "Z",
+     "panels": {
+      "hold": [
+       375.53507014028054,
+       12.312625250501,
+       492.50501002004006,
+       77.97995991983967
+      ],
+      "next": [
+       12.312625250501,
+       12.312625250501,
+       129.2825651302605,
+       207.26252505010018
+      ]
+     },
+     "slot": [
+      413.49899799599194,
+      48.198396793587165,
+      454.54108216432866,
+      68.71943887775551
+     ],
+     "predicted_panels": {
+      "hold": null,
+      "next": [
+       435.2,
+       44.8,
+       512.0,
+       403.2
+      ]
+     },
+     "iou": {
+      "hold": null,
+      "next": 0.0
+     }
+    }
+   ],
+   "boards": 3,
+   "scored": 3,
+   "hold_panel_at_iou_half": 0,
+   "hold_panel_share": 0.0,
+   "queue_panel_at_iou_half": 0,
+   "slot_iou_median": 0.0,
+   "named": 0,
+   "unknown": 2,
+   "accuracy": 0.0
+  }
+ },
+ "fit_check": {
+  "boards": 30,
+  "hold_panel_at_iou_half": 19
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "the_shipped_source_is_untouched": true,
+  "the_fit_holds_no_held_out_client": true,
+  "the_input_is_the_prepared_frame_only": true,
+  "every_scored_board_has_a_declared_panel": true,
+  "the_pilot_is_disclosed_and_not_scored": false,
+  "the_naming_read_is_exp170s_declared_one": true
+ },
+ "void": true,
+ "per_client": {
+  "realmatch_fourtris": {
+   "population": "held-out real-match",
+   "boards": 3,
+   "hold_panel_share": 0.0,
+   "accuracy": 0.3333333333333333,
+   "baseline": 0.15,
+   "difference": 0.18333333333333332
+  },
+  "realmatch_fourwide": {
+   "population": "held-out real-match",
+   "boards": 3,
+   "hold_panel_share": 0.0,
+   "accuracy": 0.0,
+   "baseline": 0.225,
+   "difference": -0.225
+  },
+  "realmatch_blueprint": {
+   "population": "held-out real-match",
+   "boards": 3,
+   "hold_panel_share": 0.0,
+   "accuracy": 0.0,
+   "baseline": 0.075,
+   "difference": -0.075
+  },
+  "minimal_light_v4": {
+   "population": "held-out layout (hold right, queue left)",
+   "boards": 3,
+   "hold_panel_share": 0.0,
+   "accuracy": 0.6666666666666666,
+   "baseline": 0.15,
+   "difference": 0.5166666666666666
+  },
+  "custom_tile_v4": {
+   "population": "held-out layout (hold right, queue left)",
+   "boards": 3,
+   "hold_panel_share": 0.0,
+   "accuracy": 0.0,
+   "baseline": 0.15,
+   "difference": -0.15
+  }
+ },
+ "claims": {
+  "the_hold_panel_is_located_on_the_held_out_clients": {
+   "claim": "every held-out real-match client has at least `0.90` of its boards with hold-panel IoU `>= 0.5`",
+   "verdict": "refused",
+   "per_client": {
+    "realmatch_fourtris": 0.0,
+    "realmatch_fourwide": 0.0,
+    "realmatch_blueprint": 0.0
+   },
+   "bar": 0.9
+  },
+  "the_hold_is_named_at_the_predicted_box": {
+   "claim": "the pooled paired per-board difference against the shipped hold term `0.150000` is at least `+0.20`",
+   "verdict": "refused",
+   "pooled": -0.038888888888888896,
+   "bar": 0.2
+  },
+  "the_box_read_carries_across_a_layout_it_was_not_fitted_on": {
+   "claim": "both held-out layout clients (hold right, queue left) reach `0.90` of their boards at IoU `>= 0.5`",
+   "verdict": "refused",
+   "per_client": {
+    "minimal_light_v4": 0.0,
+    "custom_tile_v4": 0.0
+   },
+   "bar": 0.9
+  }
+ },
+ "determination": "void",
+ "seconds": 47.014
+}

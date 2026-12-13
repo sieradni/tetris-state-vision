@@ -15274,3 +15274,62 @@ reproduction of EXP-171's `7`/`13`/`3` by the silhouette read at the shipped sea
   option is, and it now has a measured cause instead of a narrative one.
 - **Nothing is wired and nothing moves.** `src/` is untouched, the search is an instrument off the inference path,
   `0.455638` stays deployed and `0.540030` the banked refit, and no gate, threshold or claim changes.
+
+## EXP-176 - does a small convolutional read of the prepared frame locate the hold and queue panels? (a learned box read, no search constant)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp176_panel_box_net.py`; the block,
+the form, the claims, the gates and the arms live in it and are committed with this card. The pilot below was run
+before the card and decides nothing.
+
+- Question: EXP-175 measured the box as an **unmodelled quantity** - every true slot outside the domain the shipped
+  `align_hold` search scans (`0` of `120` boards reachable) and a trained slot classifier that is scale-blind and
+  identity-blind, so widening the window recovers only `2` of `120` boxes. Nothing measured in the record supplies
+  *where* the panel is. Does the prepared frame carry that under a form that is not a hard-coded window?
+- **The pilot, disclosed** (`docs/exp176-panel-box-pilot.json`, not scored as evidence): `30` fit boards, the declared
+  form at `150` epochs, loss `0.8150` -> `0.1791`, and **`19` of `30` fit boards decode their hold panel at IoU
+  `>= 0.5`**. That is a capacity check of the pipeline, not a result: it says the decode, the target maps and the
+  prepared-frame input agree with the renderer's own layout, and that the form can fit at this scale at all.
+- **The arm, declared here.** One small fully convolutional net, `60,498` parameters: four strided convolutions
+  (`2` -> `16` -> `32` -> `64` -> `64`, two one-pixel contractions) and a `1x1` head that returns one occupancy logit
+  per coarse cell per panel channel (`hold`, `next`). Input is the **prepared frame only**: its grey plane and its
+  validity plane, resampled to `160` by `160`. Output is `20` by `20` cells per channel; a cell is positive when its
+  centre lies inside that panel's declared rectangle; the largest connected group of cells above `0.5` is decoded to
+  a box in prepared pixels; the hold slot is that box's declared `_draw_hold` inset. Fit: Adam, lr `1e-3`, batch `8`,
+  `60` epochs, positive weight `4.0`, `torch.manual_seed(0)`, `4` threads, deterministic order. Naming uses EXP-170's
+  declared read unchanged, through EXP-175's `silhouette_guess` (seven `4`-by-`2` silhouettes, `0.10` ink floor).
+- Admission: **one trained net, fitted on rendered boards only**. No held-out board, no label, no owner capture and
+  no truth enters the fit. The truth a score is read against is the renderer's own declared layout
+  (`meta["layout"]["hold"|"next"]`), which the corpus already carries; nothing is wired and `src/` is untouched.
+- Population, fit (`348` boards): `60` boards a client on the three real-match training clients (`realmatch_tetrio_*`)
+  plus `24` boards on each of seven admitted layout clients that place the hold on the right or use another UI family
+  (`web_grid_v4`, `web_sticker_v4`, `arcade_tile_v4`, `access_mono_v4`, `battle_v4`, `custom_glass_v4`,
+  `minimal_pixel_v4`), so "which panel is the hold" has an answer inside the fit.
+- Population, evaluation (`180` boards, both unseen): (a) EXP-154's block - `40` boards per held-out real-match client
+  at `700000 + client_index*1000 + index`, the block EXP-171's `7`/`13`/`3` was measured on; (b) a declared
+  **held-out layout** block of `30` boards each on `minimal_light_v4` and `custom_tile_v4` at
+  `860000 + client_index*1000 + index`, which put the hold on the **right** and the queue on the **left** and are in
+  neither the fit nor the real-match family.
+- **Resolution.** The unit is the board; `40` boards a client resolve `0.118` per board at a `0.3` spread, and
+  `tools/power_check.py --sd 0.3 --bar 0.200` plans `20` cases, so the `+0.20` bar is resolvable. The `0.90` shares
+  are counts, decided by their own arithmetic.
+- **Claims, fixed here.** (1) `the_hold_panel_is_located_on_the_held_out_clients` - every held-out real-match client
+  has at least `0.90` of its boards with hold-panel IoU `>= 0.5`. (2) `the_hold_is_named_at_the_predicted_box` - the
+  pooled paired per-board naming difference against the shipped document's own hold term (`0.150000`, EXP-171) is at
+  least `+0.20`. (3) `the_box_read_carries_across_a_layout_it_was_not_fitted_on` - both held-out layout clients reach
+  `0.90` of their boards at IoU `>= 0.5`.
+- Admission gates, all seven required or the run is **void**: the declared block with no repeated seed; `git status`
+  clean under `src/`; the fit population disjoint from both evaluation populations; **the input is a function of the
+  prepared pixels alone** (the declared layout is erased from a rendered board and the input tensor is bit-identical);
+  every scored board has a declared hold and queue panel; the disclosed pilot's numbers are the numbers in its report;
+  and the naming read is EXP-170's declared one, imported unchanged.
+- **Artifact determination:** `learned-box-reads` (all three claims met), `learned-box-partial` (one or two),
+  `learned-box-fails` (none), `void` (a gate failed, named in the report).
+- Kill: the `0.90` and `+0.20` bars, the form, the epoch count, the fit and evaluation populations are not changed
+  after the run, and a re-issue is a new card naming this one.
+- Cost: `528` renders and prepared frames, one forward pass each, and one fit; ceiling `1,024` MiB, `1,800` s and
+  `1,200` work items. Two executions of the pilot measured `9.764` s and `47.014` s for the same work (the second
+  under host load), so the ceiling covers the run at these settings with a wide margin.
+- Disk: the report `docs/exp176-panel-box.json` and its disclosed pilot only; no frame, crop, weight or array is
+  retained.
+- Cheapest instrument: the pilot's capacity check - `30` boards, one form, one loss curve. A form that cannot fit
+  `30` boards cannot be refused for transfer, and this one fits `19` of them.
