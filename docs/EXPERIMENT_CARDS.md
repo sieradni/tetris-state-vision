@@ -15300,11 +15300,11 @@ before the card and decides nothing.
 - Admission: **one trained net, fitted on rendered boards only**. No held-out board, no label, no owner capture and
   no truth enters the fit. The truth a score is read against is the renderer's own declared layout
   (`meta["layout"]["hold"|"next"]`), which the corpus already carries; nothing is wired and `src/` is untouched.
-- Population, fit (`348` boards): `60` boards a client on the three real-match training clients (`realmatch_tetrio_*`)
+- Population: fit (`348` boards) - `60` boards a client on the three real-match training clients (`realmatch_tetrio_*`)
   plus `24` boards on each of seven admitted layout clients that place the hold on the right or use another UI family
   (`web_grid_v4`, `web_sticker_v4`, `arcade_tile_v4`, `access_mono_v4`, `battle_v4`, `custom_glass_v4`,
   `minimal_pixel_v4`), so "which panel is the hold" has an answer inside the fit.
-- Population, evaluation (`180` boards, both unseen): (a) EXP-154's block - `40` boards per held-out real-match client
+- Population: evaluation (`180` boards, both unseen) - (a) EXP-154's block - `40` boards per held-out real-match client
   at `700000 + client_index*1000 + index`, the block EXP-171's `7`/`13`/`3` was measured on; (b) a declared
   **held-out layout** block of `30` boards each on `minimal_light_v4` and `custom_tile_v4` at
   `860000 + client_index*1000 + index`, which put the hold on the **right** and the queue on the **left** and are in
