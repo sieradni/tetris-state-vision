@@ -10,8 +10,22 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-13
+
 ### Added
 
+- `tetris-vision update`: the tool finds and applies a newer release from the wheel feed
+  itself. `--feed` takes a folder, a `file://` URL or an `http(s)://` URL; `--check` reports
+  what is offered and changes nothing; `--save` remembers the feed in the per-user
+  configuration (`%APPDATA%/tetris-vision/config.json` on Windows,
+  `$XDG_CONFIG_HOME/tetris-vision/config.json` elsewhere, or `TETRIS_VISION_CONFIG`), and
+  `TETRIS_VISION_FEED` can supply one for a single run. Applying a release runs that
+  environment's own installer (`uv` when it is on the path, otherwise `pip` from the running
+  interpreter) against the feed, asks a fresh interpreter what is installed now, and refuses
+  to report success unless the version it asked for is the version that answers. The user's
+  images, read documents and the configuration file are not touched, and the newest wheel is
+  chosen by version rather than by position in the feed. `tetris_vision.update` is the same
+  code the command line calls, so a program can check a feed without a subprocess.
 - `tetris_vision.panelread`: a learned panel read - one small classifier that names a single icon
   crop, and a layout measured by that same classifier over the generator's declared flows, icon sizes
   and origins. A candidate lattice is accepted only when every slot answers a piece and every box

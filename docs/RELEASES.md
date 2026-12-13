@@ -117,6 +117,53 @@ Then check what is installed:
 .venv/Scripts/tetris-vision.exe version
 ```
 
+### Update with the tool itself
+
+A wheel from `0.5.2` on can find and apply a newer release with no shell command and no
+hand copy. Point it at the feed once, and it remembers:
+
+```powershell
+tetris-vision update --feed "C:/path/to/feed" --save
+```
+
+`--save` writes the feed into the per-user configuration
+(`%APPDATA%/tetris-vision/config.json` on Windows,
+`$XDG_CONFIG_HOME/tetris-vision/config.json` elsewhere, overridable with
+`TETRIS_VISION_CONFIG`) and keeps every other key that file already holds.
+`TETRIS_VISION_FEED` supplies a feed for one run. `--feed` takes a folder, a `file://` URL
+or an `http(s)://` URL, so the same command reads a folder on this machine and a web host
+([section 10](#10-hosting-the-update-channel)). After the feed is saved, two commands are
+the whole update:
+
+```powershell
+tetris-vision update --check    # what does the feed offer? changes nothing
+tetris-vision update            # install it into this environment
+```
+
+`--check` prints the running version, the newest version the feed lists, and that wheel's
+name, size and sha256. `update` runs this environment's own installer (`uv` when it is on
+the path, otherwise `pip` from the running interpreter) against the feed with `--upgrade`,
+then starts a fresh interpreter and prints the version the environment holds now. It
+refuses to report an update unless that interpreter answers with the version it asked for.
+The newest wheel is chosen by version, not by its place in the feed. Exit `2` means the
+feed or the request is unusable and nothing was applied; exit `1` means the installer
+failed, and its own message is printed.
+
+An update does not touch the saved configuration, the user's images or a document already
+written: only the package files inside the environment change. `[train]` is kept if the
+install has it, and is never added to an install that does not.
+
+Windows does not let a running program replace its own launcher, and
+`Scripts/tetris-vision.exe` is that launcher. When the command that asks for the update is
+the launcher itself, the tool starts a small helper (`python -m tetris_vision.update
+apply`) that begins the moment the command exits and installs the wheel, retrying only
+while the launcher is still locked. The command then prints `status: scheduled` with the
+path of the record it will write - `last-update.json`, beside the configuration - and the
+next command reports the new version. Every other case, including the same update run on
+Linux or macOS, installs in place and prints `status: updated` straight away. The helper
+records `status: failed` with the installer's own message instead of leaving a half
+install, and `update --check` prints that record as `last_update` when it is there.
+
 The base wheel reads and validates without `train`; `[train]` adds CPU-only torch and is
 needed by `read`. A caller that needs one exact version appends `==0.5.1` to the package
 name; a rollback installs the older wheel from the same feed the same way. Stored review

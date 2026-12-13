@@ -43,6 +43,7 @@ This is the tool you can try today. It is not a finished screenshot parser.
 | `tetris-vision validate` | checks that a state JSON file follows the contract (section 7). |
 | `tetris-vision evaluate` | scores predictions against a manifest. Flags: `--manifest` and `--predictions`, both required. Not run for this page. |
 | `tetris-vision version` | prints the four version numbers (section 5). |
+| `tetris-vision update` | finds a newer release in the feed and installs it into this environment; `--check` only reports (section 10). |
 | `tetris_vision.api` | the stable Python interface for your own program (section 8). |
 
 `tetris-vision --help` lists the commands, and `tetris-vision <command> --help`
@@ -341,6 +342,47 @@ and `1` wins over all others. The full table with examples of each cause is in
 [READ_TOOL.md](READ_TOOL.md) section 4.
 
 ## 10. Upgrade and roll back
+
+There are two ways to update, and both read the same feed.
+
+### Let the tool update itself
+
+Tell the tool where the feed is, once:
+
+```bash
+.venv/Scripts/tetris-vision.exe update --feed "C:/path/to/feed" --save
+```
+
+Then, whenever you want the newest release:
+
+```bash
+.venv/Scripts/tetris-vision.exe update --check
+.venv/Scripts/tetris-vision.exe update
+```
+
+- `update --check` reads the feed and prints your version, the newest version the feed
+  lists, and that wheel's name, size and sha256. It changes nothing.
+- `update` installs that wheel into this environment, then prints the version the
+  environment holds now. It runs the same installer you would run by hand, so you need
+  `uv` on the path (or the environment's own `pip`).
+- `--save` writes the feed into a small configuration file, so you type it once:
+  `%APPDATA%/tetris-vision/config.json` on Windows, or
+  `$XDG_CONFIG_HOME/tetris-vision/config.json` (`~/.config/...` when that is unset) on
+  Linux and macOS. Other keys in that file are kept.
+- `--feed` also takes a `file://` or an `https://` URL, so the same command works against
+  a web host. The address must end at the folder that holds `feed.json`.
+- An update leaves your images, your read documents and that configuration file exactly
+  as they were. Only the files of the package inside the environment change.
+- On Windows, `update` finishes just after it returns: Windows does not let a running
+  program replace its own launcher. The command prints `"status": "scheduled"` and the
+  path of `last-update.json`, and the next command shows the new version. `update --check`
+  prints that record as `last_update` when it is there. On Linux and macOS the command
+  finishes the install itself and prints `"status": "updated"`.
+
+The first wheel that carries this command is `0.5.2`. If your install is older, use the
+`uv` command below for that one step; after that, the tool updates itself.
+
+### Update with `uv`
 
 Put the new wheel in the same feed folder. Then upgrade the same environment:
 

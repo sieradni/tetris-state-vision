@@ -71,6 +71,26 @@ def build_parser():
                          help="the PNG file to write; parent folders are created")
     picture.add_argument("--cell", type=int, default=28, metavar="PIXELS",
                          help="cell edge in pixels, 8..64 (default 28)")
+    update = commands.add_parser("update", help="check a wheel feed for a newer release, and apply it",
+                                 epilog="A feed is a folder, a file:// URL or an http(s) URL that holds "
+                                        "feed.json, the wheels it lists and a simple/ index; "
+                                        "scripts/release.py feed writes one. The command installs the "
+                                        "newest wheel the feed lists into this environment, then reports "
+                                        "the version the environment holds. Exit 2 means the feed or the "
+                                        "request is unusable and nothing was applied; exit 1 means the "
+                                        "installer failed.",
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    update.add_argument("--feed", default=None, metavar="SOURCE",
+                        help="a feed folder or URL; default: $TETRIS_VISION_FEED, then the saved "
+                             "configuration")
+    update.add_argument("--check", action="store_true",
+                        help="report what the feed offers and change nothing")
+    update.add_argument("--save", action="store_true",
+                        help="remember --feed in the per-user configuration")
+    update.add_argument("--config", type=Path, default=None, metavar="PATH",
+                        help="the configuration file (default: the per-user one)")
+    update.add_argument("--out", type=Path, default=None, metavar="PATH",
+                        help="write the JSON result here as well")
     commands.add_parser("version", help="print tool, API, document and state versions as JSON")
     return parser
 
@@ -117,6 +137,29 @@ def _dispatch(args):
         else:
             write_document(args.out, document)
         return code
+    elif args.command == "update":
+        from . import update as releases
+        configuration = Path(args.config) if args.config else releases.config_path()
+        try:
+            source = releases.feed_of(args.feed, args.config)
+            if args.save:
+                releases.save_feed(source, args.config)
+            record = configuration.parent / "last-update.json"
+            result = (releases.check(source) if args.check
+                      else releases.apply(source, report=record))
+            if args.check:
+                done = releases.last_update(record)
+                if done is not None:
+                    result["last_update"] = done
+            if args.save:
+                result["saved"] = configuration.as_posix()
+        except releases.UpdateError as error:
+            raise InputError(str(error)) from error
+        text = json.dumps(result, indent=2)
+        print(text)
+        if args.out is not None:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(text + "\n", encoding="utf-8")
     elif args.command == "version":
         from .api import version_info
         print(json.dumps(version_info()))

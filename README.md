@@ -53,7 +53,7 @@ Requires Python 3.11+ and uv.
 
 ```powershell
 uv venv .venv
-uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.5.1-py3-none-any.whl[train]"
+uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.5.2-py3-none-any.whl[train]"
 tetris-vision generate --count 3 --seed 20261202 --output runs/install-demo
 tetris-vision read runs/install-demo/state-20261204-dense-diverse-clean/image.png --checkpoint example --out runs/install-read.json
 ```
@@ -86,7 +86,7 @@ and `weights.pt`); this repository's are kept outside the wheel under
 the packaged data is missing, `read --checkpoint example` exits `6` with reason
 `checkpoint-missing` and names the path, so a broken install never looks like an
 empty read. The wheel's metadata version, `tetris_vision.__version__` and the
-document's `tool_version` are the same `0.5.1`.
+document's `tool_version` are the same `0.5.2`.
 
 ### Releases and updates
 
@@ -129,10 +129,20 @@ their own six slot states in the document; the packaged model still refuses them
 [docs/QUEUE_HOLD_READ.md](docs/QUEUE_HOLD_READ.md) states why and what would close it.
 
 The `[train]` extra is what `read` needs; the base install still generates, validates and
-evaluates, and it can import `api` and read the versions. Update by installing the next
-wheel into the same environment, and pin the exact version in a production caller.
-Releases are built and proven locally; publishing is a reserved decision
-([AGENTS.md](AGENTS.md)).
+evaluates, and it can import `api` and read the versions. From `0.5.2` the installed copy
+can update itself from the same feed, with no hand copy of a file. Save the feed once and
+ask for the newest release when you want it:
+
+```powershell
+tetris-vision update --feed "C:/path/to/feed" --save
+tetris-vision update --check
+tetris-vision update
+```
+
+`--feed` also takes an `https://` URL, and the tool decides what to install from
+`feed.json`, not from a file name. A caller that needs one exact version pins it, and the
+`uv pip install --upgrade` line still works for an install older than `0.5.2`. Releases
+are built and proven locally; publishing is a reserved decision ([AGENTS.md](AGENTS.md)).
 
 To rebuild the artifact, run the instrument through the bounded launcher on a
 clean tree, writing a new directory and a new report:
