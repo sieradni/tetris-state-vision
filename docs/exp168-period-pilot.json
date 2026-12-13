@@ -1,0 +1,519 @@
+{
+ "experiment": "EXP-168-pilot",
+ "git": {
+  "head": "b38b85ac421eff20825ed81c539c13f27dab7b41",
+  "dirty": true
+ },
+ "question": "does the panel's own periodic line structure carry the slot stride, from the frame alone?",
+ "detector": {
+  "kind": "deterministic read-out, declared as an instrument and not on the inference path",
+  "quantisation": 8,
+  "colours_ranked": 24,
+  "min_width": 24,
+  "min_height": 24,
+  "min_pixels": 200,
+  "stride_band": [
+   6,
+   90
+  ],
+  "min_strength": 0.35,
+  "min_slots": 3,
+  "period_slack": 2,
+  "phase_slack": 3,
+  "rule": "inside every frequent colour's connected component, the strongest autocorrelation of the horizontal line profile at 6..90 px is the slot stride; its phase is the line offset carrying most evidence"
+ },
+ "gates": {
+  "the_pilot_is_one_board_per_client": true,
+  "the_summary_is_all_six_clients": true,
+  "the_detector_sees_only_the_frame": true,
+  "the_detector_is_not_fitted": true
+ },
+ "claims": {
+  "the_stride_is_recovered": {
+   "claim": "on at least five of the six declared clients the frame alone carries the slot stride within 2 px",
+   "clients": [
+    "realmatch_tetrio_singleplayer",
+    "realmatch_tetrio_tetra_league",
+    "realmatch_tetrio_quickplay",
+    "realmatch_fourtris",
+    "realmatch_fourwide",
+    "realmatch_blueprint"
+   ],
+   "of": 6,
+   "verdict": "met"
+  },
+  "the_held_out_stride_is_recovered": {
+   "claim": "on every held-out client the frame alone carries the slot stride within 2 px",
+   "clients": [
+    "realmatch_fourtris",
+    "realmatch_fourwide",
+    "realmatch_blueprint"
+   ],
+   "of": 3,
+   "verdict": "met"
+  },
+  "the_phase_is_recovered": {
+   "claim": "the first slot starts within 3 px of its granted top on every client",
+   "clients": [],
+   "of": 6,
+   "verdict": "refused"
+  }
+ },
+ "determination": {
+  "kind": "admitted",
+  "detail": "the frame's own periodicity carries the slot stride on at least five of six clients; the full card may be registered"
+ },
+ "rows": [
+  {
+   "client": "realmatch_tetrio_singleplayer",
+   "held_out": false,
+   "queue_count": 5,
+   "granted_stride": 78,
+   "granted_phase": 169.39303482587064,
+   "granted_columns": [
+    779.4626865671642,
+    994.7064676616915
+   ],
+   "canvas": [
+    1024,
+    1019
+   ],
+   "detected": {
+    "colour": [
+     4,
+     6,
+     8
+    ],
+    "box": [
+     775,
+     134,
+     1001,
+     556
+    ],
+    "period": 78,
+    "strength": 0.564268225335467,
+    "phase": 160,
+    "phase_share": 0.022556390977443608,
+    "slots": 5,
+    "across": {
+     "period": 6,
+     "strength": 0.2369661747851651
+    }
+   },
+   "diagnostic": {
+    "column": [
+     779,
+     169,
+     995,
+     553
+    ],
+    "granted_stride": 78,
+    "correlation_at_stride": 0.5729343318909336,
+    "best_lags": [
+     {
+      "lag": 78,
+      "correlation": 0.5729343318909336
+     },
+     {
+      "lag": 77,
+      "correlation": 0.5412769452194602
+     },
+     {
+      "lag": 79,
+      "correlation": 0.5245034877982757
+     },
+     {
+      "lag": 80,
+      "correlation": 0.49628724563004073
+     },
+     {
+      "lag": 76,
+      "correlation": 0.4621294245128327
+     },
+     {
+      "lag": 75,
+      "correlation": 0.4519511738002694
+     }
+    ]
+   },
+   "period_recovered": true,
+   "phase_recovered": false
+  },
+  {
+   "client": "realmatch_tetrio_tetra_league",
+   "held_out": false,
+   "queue_count": 4,
+   "granted_stride": 72,
+   "granted_phase": 171.14970059880238,
+   "granted_columns": [
+    701.1616766467066,
+    894.3952095808382
+   ],
+   "canvas": [
+    922,
+    922
+   ],
+   "detected": {
+    "colour": [
+     3,
+     3,
+     4
+    ],
+    "box": [
+     697,
+     136,
+     901,
+     455
+    ],
+    "period": 72,
+    "strength": 0.6217070732929586,
+    "phase": 152,
+    "phase_share": 0.02100840336134454,
+    "slots": 4,
+    "across": {
+     "period": 87,
+     "strength": 0.08970807576126884
+    }
+   },
+   "diagnostic": {
+    "column": [
+     701,
+     171,
+     894,
+     453
+    ],
+    "granted_stride": 72,
+    "correlation_at_stride": 0.6156976629041372,
+    "best_lags": [
+     {
+      "lag": 72,
+      "correlation": 0.6156976629041372
+     },
+     {
+      "lag": 71,
+      "correlation": 0.5498596021521475
+     },
+     {
+      "lag": 73,
+      "correlation": 0.5384109122343209
+     },
+     {
+      "lag": 70,
+      "correlation": 0.48431354931820364
+     },
+     {
+      "lag": 74,
+      "correlation": 0.43113630857871676
+     },
+     {
+      "lag": 69,
+      "correlation": 0.41598853648877926
+     }
+    ]
+   },
+   "period_recovered": true,
+   "phase_recovered": false
+  },
+  {
+   "client": "realmatch_tetrio_quickplay",
+   "held_out": false,
+   "queue_count": 3,
+   "granted_stride": 55,
+   "granted_phase": 57.36585365853659,
+   "granted_columns": [
+    508.0975609756098,
+    647.4146341463415
+   ],
+   "canvas": [
+    672,
+    579
+   ],
+   "detected": {
+    "colour": [
+     30,
+     29,
+     30
+    ],
+    "box": [
+     504,
+     21,
+     654,
+     218
+    ],
+    "period": 56,
+    "strength": 0.6254663777953814,
+    "phase": 37,
+    "phase_share": 0.03305785123966942,
+    "slots": 3,
+    "across": {
+     "period": 78,
+     "strength": 0.16293383378318
+    }
+   },
+   "diagnostic": {
+    "column": [
+     508,
+     57,
+     647,
+     216
+    ],
+    "granted_stride": 55,
+    "correlation_at_stride": 0.5000840529818089,
+    "best_lags": [
+     {
+      "lag": 56,
+      "correlation": 0.5483034712545418
+     },
+     {
+      "lag": 55,
+      "correlation": 0.5000840529818089
+     },
+     {
+      "lag": 54,
+      "correlation": 0.4545304529074932
+     },
+     {
+      "lag": 57,
+      "correlation": 0.4443707299265749
+     },
+     {
+      "lag": 53,
+      "correlation": 0.4082685118354581
+     },
+     {
+      "lag": 58,
+      "correlation": 0.35823282060828654
+     }
+    ]
+   },
+   "period_recovered": true,
+   "phase_recovered": false
+  },
+  {
+   "client": "realmatch_fourtris",
+   "held_out": true,
+   "queue_count": 5,
+   "granted_stride": 77,
+   "granted_phase": 57.9622641509434,
+   "granted_columns": [
+    780.0754716981132,
+    995.0188679245283
+   ],
+   "canvas": [
+    1024,
+    913
+   ],
+   "detected": {
+    "colour": [
+     4,
+     6,
+     8
+    ],
+    "box": [
+     776,
+     25,
+     1001,
+     443
+    ],
+    "period": 77,
+    "strength": 0.5962991814419517,
+    "phase": 25,
+    "phase_share": 0.024,
+    "slots": 5,
+    "across": {
+     "period": 6,
+     "strength": 0.12667828853519716
+    }
+   },
+   "diagnostic": {
+    "column": [
+     780,
+     58,
+     995,
+     440
+    ],
+    "granted_stride": 77,
+    "correlation_at_stride": 0.5941019064045542,
+    "best_lags": [
+     {
+      "lag": 77,
+      "correlation": 0.5941019064045542
+     },
+     {
+      "lag": 76,
+      "correlation": 0.5611290486783125
+     },
+     {
+      "lag": 75,
+      "correlation": 0.5446861992382293
+     },
+     {
+      "lag": 78,
+      "correlation": 0.5292496061045316
+     },
+     {
+      "lag": 79,
+      "correlation": 0.46036350705579615
+     },
+     {
+      "lag": 74,
+      "correlation": 0.4551894159915071
+     }
+    ]
+   },
+   "period_recovered": true,
+   "phase_recovered": false
+  },
+  {
+   "client": "realmatch_fourwide",
+   "held_out": true,
+   "queue_count": 3,
+   "granted_stride": 70,
+   "granted_phase": 61.458199356913184,
+   "granted_columns": [
+    676.040192926045,
+    861.8440514469454
+   ],
+   "canvas": [
+    889,
+    780
+   ],
+   "detected": {
+    "colour": [
+     5,
+     9,
+     1
+    ],
+    "box": [
+     672,
+     23,
+     867,
+     268
+    ],
+    "period": 70,
+    "strength": 0.606888427117746,
+    "phase": 40,
+    "phase_share": 0.02857142857142857,
+    "slots": 3,
+    "across": {
+     "period": 6,
+     "strength": 0.2236718579258334
+    }
+   },
+   "diagnostic": {
+    "column": [
+     676,
+     61,
+     862,
+     266
+    ],
+    "granted_stride": 70,
+    "correlation_at_stride": 0.5362212460014314,
+    "best_lags": [
+     {
+      "lag": 70,
+      "correlation": 0.5362212460014314
+     },
+     {
+      "lag": 68,
+      "correlation": 0.45765531777154866
+     },
+     {
+      "lag": 69,
+      "correlation": 0.425344178182352
+     },
+     {
+      "lag": 67,
+      "correlation": 0.4182223023764658
+     },
+     {
+      "lag": 72,
+      "correlation": 0.389447558477788
+     },
+     {
+      "lag": 71,
+      "correlation": 0.386236270001289
+     }
+    ]
+   },
+   "period_recovered": true,
+   "phase_recovered": false
+  },
+  {
+   "client": "realmatch_blueprint",
+   "held_out": true,
+   "queue_count": 4,
+   "granted_stride": 78,
+   "granted_phase": 59.86069651741293,
+   "granted_columns": [
+    779.4626865671642,
+    994.7064676616915
+   ],
+   "canvas": [
+    1024,
+    909
+   ],
+   "detected": {
+    "colour": [
+     5,
+     6,
+     7
+    ],
+    "box": [
+     775,
+     24,
+     1001,
+     369
+    ],
+    "period": 77,
+    "strength": 0.6175373542370333,
+    "phase": 24,
+    "phase_share": 0.025,
+    "slots": 4,
+    "across": {
+     "period": 83,
+     "strength": 0.07901846039184883
+    }
+   },
+   "diagnostic": {
+    "column": [
+     779,
+     60,
+     995,
+     366
+    ],
+    "granted_stride": 78,
+    "correlation_at_stride": 0.5742876450881728,
+    "best_lags": [
+     {
+      "lag": 77,
+      "correlation": 0.6027368296378445
+     },
+     {
+      "lag": 78,
+      "correlation": 0.5742876450881728
+     },
+     {
+      "lag": 76,
+      "correlation": 0.5338344731275361
+     },
+     {
+      "lag": 75,
+      "correlation": 0.4596931651192107
+     },
+     {
+      "lag": 79,
+      "correlation": 0.44703919118417235
+     },
+     {
+      "lag": 74,
+      "correlation": 0.38247064066216346
+     }
+    ]
+   },
+   "period_recovered": true,
+   "phase_recovered": false
+  }
+ ],
+ "seconds": 6.772
+}
