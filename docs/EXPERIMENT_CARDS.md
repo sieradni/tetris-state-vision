@@ -14865,3 +14865,56 @@ measurement on EXP-165's own block and seeds.
   palette). It does not ship: the frame is still the granted box, panel detection stays closed (EXP-168), and
   `0.540030` stays the banked same-kind refit, `0.455638` the deployed read. The development and audit splits stay
   unread and unspent and the `166` captures stay **no**.
+
+## EXP-170 - does the held piece read by its own silhouette, where the grey-level read is blind on two clients? (step 0b, the hold)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp170_hold_silhouette.py`; the read,
+its constants, the block, the claims and the gates live in it and are committed with this card, and the card quotes no
+block figure.
+
+- Question: EXP-164 read the granted hold panel from pooled grey levels - `fourtris` `240` of `240`, `blueprint` `158`
+  of `240` (`0.658333`), `fourwide` `0` of `240`, the palette limit EXP-136 measured - and EXP-169 then read the queue
+  slots from the icon's own silhouette at `2,880` of `2,880`. The hold is the same panel, the same `_mini_icon` at the
+  same `max(6, min(14, _icon(cell)))` size, the same `4*icon` by `2*icon` crop and the same rotation `0`. Does it read
+  the same way, and does the renderer's **empty** slot read as empty under the same declaration?
+- **What the hold preview is, checked in the renderer before this instrument was written.** `_draw_hold` takes the
+  panel rect, cuts the slot at `(x0 + 6, y0 + 30 + 2, x1 - 6, y1 - 6)`, and draws either `_mini_icon` from
+  `rotated_shape(piece, 0)` at rotation `0` - one mino per cell, `icon = max(6, min(14, _icon(client.cell)))` - or the
+  text `EMPTY` in the slot's centre when `world.hold is None`. One slot, not a column: the crop is exactly the
+  `4*icon` by `2*icon` box EXP-164 crops, so EXP-169's declared `4`-by-`2` grid is the same grid here.
+- Admission: the read is a **deterministic instrument, declared here and not on the inference path**. It is EXP-169's
+  read unchanged - remove each crop's own background, sample the `4`-by-`2` cells, score every piece as the ink its own
+  cells carry minus the ink the others carry, at the centred offset, searched over a `-12`-to-`+12` px pixel offset in
+  steps of `2`. It adds exactly one declared rule for the empty slot: a hold is a **piece** when the background-removed
+  ink covers at least `0.10` of the crop and **empty** otherwise, because four minos at their declared size cover about
+  an eighth to a third of the slot while five glyph strokes cover about a twentieth. It fits nothing: the seven
+  templates are the declared pieces and no board, slot or result builds them. The incumbent is EXP-164's own read,
+  refitted here by its own rule on the same boards, so the comparison is paired and the incumbent is a control.
+- Population: `240` boards per training client at `920000 + client_index*1000 + index` and `240` per held-out client at
+  `930000 + client_index*1000 + index`, `index < 240`, archetype
+  `ARCHITECT_ORDER[(client_index + index) % 8]` - corrected to `ARCHETYPE_ORDER[...]` as the instrument uses it - and
+  queue length `client.queue_count`: EXP-164's block and seeds, unchanged, so every figure sits beside EXP-164's own on
+  the same pixels. `720` pooled held-out boards.
+- **Resolution, stated before the run.** `tools/power_check.py --sd 0.3 --bar 0.020` plans `1,768` cases, so `720`
+  pooled boards do **not** resolve the `0.020` floor and it is not claimed here; `--sd 0.3 --bar 0.200` plans `20`, so
+  the `+0.20` bar is resolvable on this block and the smallest resolvable effect is `0.031` per board.
+- **Claims, fixed here.** (1) `the_hold_piece_is_named_on_every_held_out_client` - eight-class exact accuracy at least
+  `0.90` on every held-out client, EXP-164's own bar. (2) `the_empty_hold_is_named` - recall at least `0.90` on every
+  held-out client's empty boards and `0.95` pooled, EXP-164's own bars. (3) `the_silhouette_is_not_worse_per_board` -
+  the paired per-board difference is at least `0.0` on every held-out client. (4)
+  `the_silhouette_gain_is_real_on_the_block` - the pooled paired per-board difference is at least `+0.20`.
+- Admission gates, all nine required or the run is **void**: the declared block; no client rotates its capture; every
+  crop inside its canvas; every crop carries content; both reads given the same crops; the silhouette read given no
+  fitted parameter; every one of the eight classes present in every client's block; the corpus label the declared ink
+  rule; and the incumbent reproducing EXP-164's published per-client exact counts (`240`/`0`/`158`) at its own
+  `0.1` penalty.
+- **Artifact determination, required by this card:** `hold-reads` (all four claims met), `hold-partial` (some met),
+  `hold-fails` (none met), `void` (an admission gate failed, named in the report).
+- Kill: any claim refused on a held-out client refuses that claim; the bars stay at `0.90`, `0.90`/`0.95`, `0.0` and
+  `0.20`, the empty rule stays at `0.10`, and no constant is re-tuned after the run. A re-issue is a new card naming
+  this one.
+- Cost: the block renders `1,440` frames of the six declared clients and refits one ridge; the declared ceiling is
+  `1,536` MiB, `1,800` s and `2,000` work items, and the receipt carries the measured wall, peak commit and head.
+- Disk: report `docs/exp170-hold-silhouette.json` and the pilot's `docs/exp170-hold-pilot.json` only; no frame, crop,
+  weight or array is retained (V-391).
+- Cheapest instrument: this card is the instrument - the read fits nothing and its pilot cost eight seconds.

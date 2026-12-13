@@ -1,0 +1,84 @@
+{
+ "experiment": "EXP-170-pilot",
+ "seed": 982000,
+ "boards": 12,
+ "empty_rule": "a slot whose background-removed ink covers under 0.10 of the crop is empty",
+ "clients": {
+  "realmatch_tetrio_singleplayer": {
+   "held_out": false,
+   "boards": 12,
+   "ink_floor": 0.1,
+   "exact_accuracy": 1.0,
+   "empty_boards": 2,
+   "empty_recall": 1.0,
+   "piece_boards": 10,
+   "piece_accuracy": 1.0,
+   "ink_share_min": 0.07098765432098765,
+   "ink_share_max": 0.29822530864197533
+  },
+  "realmatch_tetrio_tetra_league": {
+   "held_out": false,
+   "boards": 12,
+   "ink_floor": 0.1,
+   "exact_accuracy": 1.0,
+   "empty_boards": 2,
+   "empty_recall": 1.0,
+   "piece_boards": 10,
+   "piece_accuracy": 1.0,
+   "ink_share_min": 0.03827751196172249,
+   "ink_share_max": 0.30656185919343815
+  },
+  "realmatch_tetrio_quickplay": {
+   "held_out": false,
+   "boards": 12,
+   "ink_floor": 0.1,
+   "exact_accuracy": 1.0,
+   "empty_boards": 3,
+   "empty_recall": 1.0,
+   "piece_boards": 9,
+   "piece_accuracy": 1.0,
+   "ink_share_min": 0.06531986531986532,
+   "ink_share_max": 0.16026936026936026
+  },
+  "realmatch_fourtris": {
+   "held_out": true,
+   "boards": 12,
+   "ink_floor": 0.1,
+   "exact_accuracy": 1.0,
+   "empty_boards": 4,
+   "empty_recall": 1.0,
+   "piece_boards": 8,
+   "piece_accuracy": 1.0,
+   "ink_share_min": 0.08231569425599276,
+   "ink_share_max": 0.30257801899592945
+  },
+  "realmatch_fourwide": {
+   "held_out": true,
+   "boards": 12,
+   "ink_floor": 0.1,
+   "exact_accuracy": 1.0,
+   "empty_boards": 1,
+   "empty_recall": 1.0,
+   "piece_boards": 11,
+   "piece_accuracy": 1.0,
+   "ink_share_min": 0.04967129291453616,
+   "ink_share_max": 0.38276113951789625
+  },
+  "realmatch_blueprint": {
+   "held_out": true,
+   "boards": 12,
+   "ink_floor": 0.1,
+   "exact_accuracy": 1.0,
+   "empty_boards": 4,
+   "empty_recall": 1.0,
+   "piece_boards": 8,
+   "piece_accuracy": 1.0,
+   "ink_share_min": 0.06547619047619048,
+   "ink_share_max": 0.3496031746031746
+  }
+ },
+ "accuracy": 1.0,
+ "held_out_accuracy": 1.0,
+ "weakest_client": "realmatch_tetrio_singleplayer",
+ "seconds": 7.805
+}
