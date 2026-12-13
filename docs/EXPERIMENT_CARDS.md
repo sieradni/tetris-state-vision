@@ -15476,3 +15476,76 @@ naming term is not what failed.
   re-weighting.
 - **Nothing is wired.** `src/` is untouched, V-393 stays OPEN with this run as its second instrument, `0.455638` stays
   deployed, `0.540030` the banked refit, and no gate, threshold or claim changes.
+
+## EXP-179 - a board-relative slot detector with its own target: does it find the hold and queue slots? (a detector, not a re-weighting)
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp179_slot_detector.py`; the form, the
+five disclosed pilots, the claims and the gates live in it and are committed with this card.
+
+- Question: EXP-175 measured the whole true slot outside the domain `align_hold` scans (`0` of `120`); EXP-176 fitted a
+  convolutional read of the whole prepared frame and it transferred to no held-out client (`learned-box-fails`); EXP-178
+  gave the shipped ranking a domain in cells of the read's own lattice and the truth landed inside it on `120` of `120`
+  boards yet ranked at a median of `9,560` of `10,350`, because the packaged classifier answers the true slot at `0.99`
+  and a background crop at `1.0`. So the missing term is a score with its own target. Does one, trained on the search's
+  own candidates, rank a declared slot first on a board it was not fitted on?
+- **The pilots, disclosed.** All five are `docs/exp179-slot-detector-pilot.json` or the probe behind it, none is scored
+  as evidence, and each one refused the form before it:
+  1. exact slots as positives and their jitters as negatives (`30` boards, `8` epochs, loss `0.3425` -> `0.0075`): the
+     detector became a **framing memoriser** - on its own fit board it answered the exact slot at `0.59` and every
+     candidate within IoU `0.5` of it at `0.129`, so the search never accepted a slot.
+  2. the search's own candidates as positives (IoU `>= 0.5`) against random negatives (`30` boards, `8` epochs): it
+     separated its fit crops (`0.64` against `0.04`) and **saturated** in the search - `72` accepted boxes at `0.999`,
+     the truth's own candidates at `0.129`.
+  3. hard negatives in the `0.05`-`0.5` band instead: positives fell to `0.153` against `0.040`, because at this crop
+     size the difference between IoU `0.49` and `0.51` is smaller than the difference between a slot and anything else.
+  4. a `2`-times context crop around the slot (`6` boards, `120` epochs): `0.465` against `0.078`, and a max score of
+     `0.514` over `20,700` candidates - too little data to learn anything at all.
+  5. **the form this card declares**, `30` fit boards, `20` epochs, loss `0.3241` -> `0.000009`: perfect on its fit set
+     and slot recall `0.222`/`0.133`/`0.133` on fresh boards of the three fitted real-match clients, `0.056` on
+     `fourtris`, `0` in every other group. It memorises its boards.
+- **The arm, declared here.** One small convolutional discriminator, `14,081` parameters, over one `16` by `32` crop -
+  the packaged classifier's own crop shape - resampled from the prepared frame's **grey plane only**:
+  `Conv(16)-pool-Conv(32)-pool-Conv(32)-max-pool-Linear(32, 1)`, Adam `lr 2e-3` with `weight decay 1e-4`, batch `64`,
+  `30` epochs, `torch.manual_seed(0)`, `4` threads.
+- **The target, declared here.** The search's **own candidates**: the domain of EXP-178 (`x` `0.0`-`6.0` cells outward
+  from the board's edge, `y` `-4.0`-`13.0` cells down from its top, step `0.5` cells, icon ratios
+  `0.30`/`0.35`/`0.40`/`0.45`/`0.50`/`0.55` of the read's own pitch, both sides). A candidate is **positive** when it
+  reaches IoU `0.5` with the hold slot or with any queue slot, and **negative** when it reaches at most `0.2`; the band
+  between them is not fitted. Negatives are sampled `300` a board with a per-board seed.
+- **The search, declared here.** The same candidates, scored; the `8` strongest refined at `0.10` cells; everything at
+  or above `0.5` kept and reduced by greedy non-maximum suppression at IoU `0.30`, so the accepted set is a set of
+  distinct boxes. Identity by **structure**: the column that holds exactly one accepted slot is the hold; ties go to the
+  strongest. Naming uses EXP-170's declared read unchanged, through EXP-175's `silhouette_guess`.
+- Admission: **one trained net, fitted on rendered boards only**; the frame origin and pitch are the shipped read's own
+  prediction (`ImageParser.parse_image`), so no truth enters the inference path; the truth a score is read against is the
+  renderer's declared layout (`meta["layout"]`) through EXP-164's hold slot and EXP-165's queue slot arithmetic. Nothing
+  is wired and `src/` is untouched.
+- Population: fit (`180` boards) - `32` boards a client on the three real-match training clients plus `12` boards on each
+  of seven admitted layout clients (`web_grid_v4`, `web_sticker_v4`, `arcade_tile_v4`, `access_mono_v4`, `battle_v4`,
+  `custom_glass_v4`, `minimal_pixel_v4`). Evaluation (`300` boards, all unseen) - EXP-154's block, `40` boards a
+  held-out real-match client at `700000 + client_index*1000 + index`; `30` boards each on `minimal_light_v4` and
+  `custom_tile_v4` (hold right, queue left) at `860000 + client_index*1000 + index`; and `12` fresh boards on each
+  fitted client at `810000 + client_index*1000 + index` and `815000 + client_index*1000 + index`.
+- **Resolution.** The unit is the board; `40` boards a client resolve `0.118` at a `0.3` spread and
+  `tools/power_check.py --sd 0.3 --bar 0.200` plans `20` cases, so the `+0.20` naming bar is resolvable. The `0.90`
+  shares are counts, decided by their own arithmetic.
+- **Claims, fixed here.** (1) `the_detector_ranks_the_hold_slot_first` - every held-out real-match client has at least
+  `0.90` of its boards with the strongest accepted box at IoU `>= 0.5` with the hold slot. (2) `the_detector_recovers_
+  the_queue_slots` - every held-out real-match client recovers at least `0.90` of its declared queue slots at IoU `>= 0.5`.
+  (3) `the_hold_is_named_at_the_detector_box` - the pooled per-board naming difference against the shipped hold term
+  (`0.150000`, EXP-171) is at least `+0.20` and every held-out client reaches `0.90` of its boards named. (4)
+  `the_detector_carries_to_a_layout_it_was_not_fitted_on` - both held-out layout clients reach `0.90` of their boards
+  with the strongest accepted box at IoU `>= 0.5`.
+- Admission gates, all six required or the run is **void**: the declared block with no repeated seed; `git status` clean
+  under `src/`; the fit population disjoint from both evaluation populations; the input is a function of the prepared
+  pixels alone; the naming read is EXP-170's declared one, imported unchanged; every scored board has a declared slot.
+- **Artifact determination:** `detector-generalizes` (all four claims), `detector-partial` (one to three),
+  `detector-fails` (none), `void` (a gate failed, named in the report). A `detector-generalizes` verdict wires it into
+  the state read path in a following card; a refusal records the measured obstacle and names it.
+- Kill: the form, the target's two thresholds, the negative count, the search bands, the step, the refine, the
+  suppression, the bars and both populations are not changed after this run; a re-issue is a new card naming this one.
+- Cost: `480` renders, prepared frames and shipped read passes, `180` of them with a candidate grid; ceiling `1,024` MiB,
+  `3,600` s and `700` work items. The fifth pilot measured `5.2` s a board.
+- Disk: the report `docs/exp179-slot-detector.json` and its pilot only; no frame, crop, weight or array is retained.
+- Cheapest instrument: **whether the strongest accepted box is a declared slot**, which needs no naming and no identity
+  term - one IoU a board.
