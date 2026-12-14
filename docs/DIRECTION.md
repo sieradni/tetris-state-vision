@@ -4174,3 +4174,34 @@ that can be widened.
    sees the channel's structure instead of one `16` by `32` window of it. That object is the next card's question.
 5. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
    **no**, nothing is pushed or shipped.
+
+### 2026-12-14 - addendum one hundred and fourteen: the cross-client inversion is not a feature-moment shift (EXP-188)
+
+1. **The one repair the record had not tried was measured against its own control, and it separates.** Every output-side
+   repair - self-labelling (EXP-146), a soft anchored map (EXP-147), a choice rule (EXP-148, EXP-149), a soft partition
+   (EXP-150), entropy (EXP-152) - was spent on the anti-ranked held-out client, while EXP-145's `0.955133` bound said the
+   frozen features carry the information. EXP-188 put the question at the input instead: align each client's own unlabelled
+   cell features to the fit corpus's first and second moments, recomputed per client from its own `40` boards, with no fit,
+   no parameter and no label, and compare it with the same transform using another client's statistics.
+2. **The second-order transform lifts the shipped read and beats its control.** At the shipped frame `0.455638` becomes
+   `0.512253`/`0.516568`/`0.515912` pooled (board median `0.398020` to `0.517224`/`0.525926`/`0.502874`, seed spread
+   `0.004315`), against a control arm - identical pixels, forward pass, head and cost, a different client's statistics - at
+   `0.438827`/`0.434540`/`0.440602`: a separation of `0.073426`/`0.082028`/`0.075310`. No client is harmed and two gain
+   more than `0.12` at the median.
+3. **The mechanism claim is refused, and the refusal is exact.** The first-order transform reproduces the inverted
+   client's granted-frame AUROC to the last digit (`0.186100`/`0.175564`/`0.173580`), which is a theorem about constants,
+   not a null result; the second-order one moves it to `0.313100`/`0.304700`/`0.305000` and leaves it below chance. So the
+   anti-ranking that EXP-145 measured is **not** a first- or second-order shift of the cell-feature distribution: it is in
+   the feature map itself or in a higher-order property of that client's distribution. Verdict **`alignment-fails`** on the
+   card's rule (claim 1 refused), while claim 2 and the control are met; the card's kill clause requires both mechanism and
+   read refused, so the family stays open and no wall is declared.
+4. **The granted-frame deficit is dominated by calibration, and that is now priced.** A per-client constant alone reads
+   `0.698814`/`0.697751`/`0.698297` against the `mixed` arm's `0.536250`/`0.546696`/`0.538257` - `+0.16` pooled, board
+   median `0.899256`/`0.903035`/`0.895084`, seed spread `0.001063` - with no ranking change at all. Any future card that
+   scores at a granted placement must say which part of its gain is this level term.
+5. **What is adopted, and what the next object is.** Nothing: `0.512253` is above the deployed `0.455638` and below the
+   banked `0.540030`, `src/` is untouched, the `166` captures stay **no**, nothing is pushed. The next card composes the
+   transform with the banked read (alignment applied to the truth refit's own head and space, which was not measured here)
+   and names the remaining question as the feature map, not its moments: a per-client direction that the features support
+   at `0.955133` and that no label-free criterion in the record - cosine (EXP-148), contrast (EXP-149), mixture (EXP-150),
+   entropy (EXP-152), moments (this card) - recovers from unlabelled cells.

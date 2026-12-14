@@ -188,30 +188,62 @@ def beats(entry, baseline, arm, prefix, margin):
             "clears": bool(pooled_ok and board_ok and clients_ok)}
 
 
+def card_rule_shipped(totals, margin):
+    """Claim (2) exactly as the card wrote it: two bars plus `no client harmed` (V-398).
+
+    The per-seed claim in the first version of this instrument applied `beats`, which asks every client's
+    median to clear the shipped one by the margin. The card registered `no client's median falls more than
+    the margin below the shipped path's own`, which is a different and weaker conjunction. The measurement
+    stays where it was recorded; this is the registered rule applied to the same retained totals.
+    """
+    own, base = totals["own"], BAR["own"]
+    change = {name: float(own[f"coral_client_median"][name]-base["base_client_median"][name])
+              for name in CLIENTS}
+    pooled = bool(own["coral"] >= base["base_pooled"]+margin)
+    board = bool(own["coral_board_median"] >= base["base_board_median"]+margin)
+    unharmed = bool(all(value >= -margin for value in change.values()))
+    return {"pooled": own["coral"], "pooled_bar": base["base_pooled"]+margin,
+            "pooled_clears": pooled, "board_median": own["coral_board_median"],
+            "board_median_bar": base["base_board_median"]+margin, "board_median_clears": board,
+            "client_median_change": change, "no_client_harmed": unharmed,
+            "clears": bool(pooled and board and unharmed)}
+
+
 def summarise(per_seed, seeds):
     """Every verdict from the per-seed blocks, so a part-merged report is the same arithmetic."""
     names = ("realignment_recovers_the_inverted_client", "realignment_lifts_the_shipped_read")
-    aggregation = {name: {"per_seed": {str(block): bool(per_seed[str(block)]["claims"][name]["clears"])
-                                       for block in seeds}} for name in names}
+    card_rule = {str(block): card_rule_shipped(per_seed[str(block)]["totals"], MARGIN)
+                 for block in seeds}
+    aggregation = {names[0]: {"per_seed": {str(block): bool(per_seed[str(block)]["claims"][names[0]]["clears"])
+                                            for block in seeds}}}
+    aggregation[names[1]] = {"per_seed": {str(block): card_rule[str(block)]["clears"]
+                                           for block in seeds}}
+    aggregation["realignment_lifts_the_shipped_read"]["coded_stricter"] = {
+        str(block): bool(per_seed[str(block)]["claims"][names[1]]["clears"]) for block in seeds}
     for name in names:
         aggregation[name]["met"] = bool(all(aggregation[name]["per_seed"].values()))
     control = {"per_seed": {str(block): bool(per_seed[str(block)]["claims"]
                                              ["realignment_lifts_the_shipped_read"]["control_clears"])
                             for block in seeds}}
     control["met"] = bool(all(control["per_seed"].values()))
+    control["coral_minus_swapped"] = {str(block): float(
+        per_seed[str(block)]["totals"]["own"]["coral"]
+        - per_seed[str(block)]["totals"]["own"]["coral_swapped"]) for block in seeds}
     void = not all(all(per_seed[str(block)]["gates"].values()) for block in seeds)
     verdicts = {name: ("void" if void else ("met" if aggregation[name]["met"] else "refused"))
                 for name in names}
     verdicts["the_control_does_not_lift"] = ("void" if void else
                                              ("met" if control["met"] else "refused"))
+    # The card's own three branches, in the card's order (V-398): a locally invented label set is a
+    # verdict that the registration never named.
     if void:
         attribution = "void"
-    elif aggregation["realignment_lifts_the_shipped_read"]["met"] and control["met"]:
-        attribution = "alignment-lifts-and-the-control-separates"
-    elif aggregation["realignment_lifts_the_shipped_read"]["met"]:
-        attribution = "alignment-lifts-but-not-over-its-control"
-    elif aggregation["realignment_recovers_the_inverted_client"]["met"]:
-        attribution = "orientation-recovered-read-not"
+    elif (aggregation["realignment_recovers_the_inverted_client"]["met"]
+          and aggregation["realignment_lifts_the_shipped_read"]["met"] and control["met"]):
+        attribution = "alignment-generalizes"
+    elif (aggregation["realignment_recovers_the_inverted_client"]["met"]
+          and not aggregation["realignment_lifts_the_shipped_read"]["met"]):
+        attribution = "orientation-only"
     else:
         attribution = "alignment-fails"
     spread = {}
@@ -220,7 +252,7 @@ def summarise(per_seed, seeds):
             values = [per_seed[str(block)]["totals"][frame][arm] for block in seeds]
             spread[f"{frame}_{arm}_pooled"] = {"values": values,
                                                "spread": float(max(values)-min(values))}
-    return aggregation, control, bool(void), verdicts, attribution, spread
+    return aggregation, control, card_rule, bool(void), verdicts, attribution, spread
 
 
 def main(argv=None):
@@ -249,11 +281,13 @@ def main(argv=None):
         merged_seeds = tuple(sorted(int(block) for block in per_seed))
         if population is not None:
             population = dict(population, seeds=list(merged_seeds))
-        aggregation, control, void, verdicts, attribution, spread = summarise(per_seed, merged_seeds)
+        aggregation, control, card_rule, void, verdicts, attribution, spread = summarise(
+            per_seed, merged_seeds)
         report = {"experiment": "EXP-188", "git": git_state(), "question": parts[0]["question"],
                   "shipping_frame": BAR["ships_at"], "bar": BAR, "void": void,
                   "verdicts": verdicts, "attribution": attribution, "aggregation": aggregation,
-                  "control": control, "spread": spread, "seeds": per_seed,
+                  "control": control, "claims_by_the_card_rule": card_rule, "spread": spread,
+                  "seeds": per_seed,
                   "seconds": round(elapsed, 3), "merged_from": [str(name) for name in
                                                                 arguments.parts.split(",") if name.strip()],
                   "population": population}
@@ -261,7 +295,8 @@ def main(argv=None):
         arguments.report.write_text(json.dumps(json_ready(report), indent=1)+"\n", encoding="utf-8",
                                     newline="\n")
         print(json.dumps({"void": void, "attribution": attribution, "verdicts": verdicts,
-                          "aggregation": aggregation, "control": control}, indent=1))
+                          "aggregation": aggregation, "control": control,
+                          "claims_by_the_card_rule": card_rule}, indent=1))
         return 0
 
     read = ImageParser.from_checkpoint(arguments.checkpoint)
@@ -478,13 +513,14 @@ def main(argv=None):
               f"{measured['truth']['coral']['realmatch_fourwide']:.4f} mean "
               f"{measured['truth']['mean']['realmatch_fourwide']:.4f}", flush=True)
 
-    aggregation, control, void, verdicts, attribution, spread = summarise(per_seed, seeds)
+    aggregation, control, card_rule, void, verdicts, attribution, spread = summarise(per_seed, seeds)
     report = {"experiment": "EXP-188", "git": git_state(),
               "question": ("is the cross-client anti-ranking of the occupancy read a shift of the "
                            "client's feature distribution that a label-free moment alignment can "
                            "repair?"),
               "shipping_frame": BAR["ships_at"], "bar": BAR, "void": bool(void), "verdicts": verdicts,
               "attribution": attribution, "aggregation": aggregation, "control": control,
+              "claims_by_the_card_rule": card_rule,
               "spread": spread, "seeds": per_seed, "seconds": round(time.perf_counter()-started, 3),
               "population": {"fit_clients": [client.name for client in training],
                              "fit_boards_per_client": arguments.budget,
@@ -501,7 +537,8 @@ def main(argv=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(json_ready(report), indent=1)+"\n", encoding="utf-8", newline="\n")
     print(json.dumps({"void": bool(void), "attribution": attribution, "verdicts": verdicts,
-                      "aggregation": aggregation, "control": control}, indent=1))
+                      "aggregation": aggregation, "control": control,
+                      "claims_by_the_card_rule": card_rule}, indent=1))
     return 0
 
 

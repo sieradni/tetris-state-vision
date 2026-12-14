@@ -612,6 +612,23 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-188 measured whether the cross-client inversion is a shift of a client's own feature distribution, and it is
+not.** EXP-145's bound - `0.955133` when the map is fitted on a client's own rows - said the information is in the frozen
+features; every repair in the record acted on the output. A label-free moment alignment of each client's own unlabelled
+cell features (computed from that client's `40` boards, no fit, no label, no parameter) was measured against a
+wrong-statistics control arm on the same pixels and the same forward pass. The **second-order** transform raises the
+deployed read from `0.455638` to `0.512253`/`0.516568`/`0.515912` pooled at the shipped frame - board median
+`0.398020` to `0.517224`/`0.525926`/`0.502874`, seed spread `0.004315` - and beats its control by `0.073426`/`0.082028`/
+`0.075310`, so the gain is the covariance term and not a convention artefact. The **first-order** transform reproduces
+the inverted client's granted-frame AUROC to the last digit (`0.186100`/`0.175564`/`0.173580`), exactly as one constant
+per client must, and the second-order one moves it only to `0.313100`/`0.304700`/`0.305000` - still below chance - so the
+anti-ranking is **not** in the feature moments. At the granted placement the level is the larger term: a per-client
+constant alone reads `0.698814`/`0.697751`/`0.698297` against the `mixed` arm's `0.536250`/`0.546696`/`0.538257`, board
+median `0.899256`/`0.903035`/`0.895084`, with no ranking gain at all. The verdict on the mechanism claim is
+**`alignment-fails`** by the card's rule, and the kill clause did not fire because the read claim was met
+(`docs/exp188-feature-alignment.json`, DIRECTION addendum one hundred and fourteen). `src/` is untouched, `0.455638`
+stays deployed and `0.540030` banked.
+
 **EXP-187 separated the panel's column from its row.** Predicting the hold panel's rectangle from the playfield,
 the pitch and the panel offsets fitted on the seven fitted layouts put its **column** within `0.12`, `0.14` and `0.71`
 cells on the fitted layouts, the held-out real-match clients and the two never-fitted layouts - against `22.7` cells for

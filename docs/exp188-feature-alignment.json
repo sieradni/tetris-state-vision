@@ -1,7 +1,7 @@
 {
  "experiment": "EXP-188",
  "git": {
-  "head": "fff945f05c0794e395bbadd71de388bd807be7d7",
+  "head": "047179ba5557aa0c45630f2fe2bf8e4d2aad4c83",
   "dirty": true
  },
  "question": "is the cross-client anti-ranking of the occupancy read a shift of the client's feature distribution that a label-free moment alignment can repair?",
@@ -90,7 +90,7 @@
   "realignment_lifts_the_shipped_read": "met",
   "the_control_does_not_lift": "met"
  },
- "attribution": "alignment-lifts-and-the-control-separates",
+ "attribution": "alignment-fails",
  "aggregation": {
   "realignment_recovers_the_inverted_client": {
    "per_seed": {

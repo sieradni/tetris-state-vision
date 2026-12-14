@@ -385,6 +385,15 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-188 (2026-12-14): the cross-client inversion is not a feature-moment shift.** A label-free second-order alignment
+of a held-out client's own unlabelled cell features raises the deployed read from `0.455638` to
+`0.512253`/`0.516568`/`0.515912` pooled at the shipped frame, with a `0.073`-`0.082` separation from a wrong-statistics
+control arm and no client harmed; it takes the inverted client's granted-frame AUROC only from `0.186`-class to
+`0.305`-class, so the mechanism claim is refused and the direction is not a first- or second-order shift of the feature
+distribution ([docs/exp188-feature-alignment.json](docs/exp188-feature-alignment.json)). A first-order shift cannot move
+an AUROC, and it does not: it reads the price of calibration instead (`+0.16` pooled at a granted placement). `src/` is
+untouched, `0.455638` stays deployed and `0.540030` banked.
+
 The measured wall is the **read-out**, and it has moved. The committed thirty statistics - the same
 `3x3` interior means the record has measured since M48 - read **`356`-`380` of `446` held-out boards
 exactly** (`79.8%`-`85.2%`, mean `371`) at `0.1984%`-`0.2724%` per-cell error across three declared seeds,

@@ -8541,3 +8541,46 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   evidence was deleted: the killed receipts stay as history (`runs/exp185-pool-diagnostic-job*.json`).
 - Named green runs: the `15` slice receipts `runs/exp185-slice-*-job.json` and the milestone suite
   `runs/suite-checkpoint-r129-job.json`.
+
+## V-398 - EXP-188's verdict arithmetic applied a stricter conjunction than its card registered
+
+- Symptom: the merged report first read `realignment_lifts_the_shipped_read` as refused in all three seeds while the
+  card's claim (2) was met on its own numbers - pooled `0.512253`/`0.516568`/`0.515912` against `0.475638`, board median
+  `0.517224`/`0.525926`/`0.502874` against `0.418020`, and the smallest client move `+0.007973` rather than a fall. Two
+  defects, both in the verdict layer and neither in a measurement: (a) claim (2) was coded with `beats`, which asks every
+  client's median to clear the shipped one by the margin, where the card registered *no client's median falls more than the
+  margin below the shipped path's own*; (b) the attribution label set (`alignment-lifts-and-the-control-separates`,
+  `orientation-recovered-read-not`) was a different partition from the card's three branches
+  (`alignment-generalizes`, `orientation-only`, `alignment-fails`).
+- Root cause: the instrument was written from EXP-146's `beats` helper rather than from the card's own sentence, and the
+  attribution names were invented locally instead of read from the card. Both are the pre-registration being re-derived
+  in code, which is what the card rule exists to prevent.
+- Repair: `card_rule_shipped` applies the registered sentence to the same retained per-seed totals, and the merged report
+  carries it in `claims_by_the_card_rule` beside the coded measure (`coded_stricter`) - the three block reports are not
+  edited, no number is recomputed from a different population, and the verdict is read from the card's rule. The
+  attribution stays `alignment-fails`, which is the card's remaining branch once claim (1) is refused; the positive
+  finding is reported as a claim, not as a branch.
+- Detection class: **verdict-arithmetic** (a claim rule that disagrees with the sentence that registered it). The
+  instrument is `tests/test_feature_alignment_verdict.py::test_the_card_rule_is_the_registered_one`, which reads the
+  merged report's `claims_by_the_card_rule` and requires the coded stricter conjunction to be the refused one, so the two
+  cannot be confused again. Named green run: `runs/suite-checkpoint-r133-job.json`.
+
+## V-397 - EXP-188's cost line was priced for one launch and the population needs three
+
+- Symptom: `scripts/exp188_feature_alignment.py` was admitted at `1,536` MiB and `2,700` s over the whole three-seed
+  population and was killed by hand at `~600` s, having completed the `240` decision reads and one of the nine fit-corpus
+  clients. Measured on that launch, one forward read costs about `0.83` s, so one seed needs `1,320` reads (`~1,100` s) and
+  three seeds about `3,300` s - over the card's own wall. Two further attempts are retained as history: one at
+  `1,043`-class scale that was stopped for the same reason, and one refused by the runner with `status: underpriced`
+  because the only receipt carrying that argv was a killed attempt with no measured cost; each admitted block carries
+  `launch_budget.verdict: launch-budget-unpriced` and its reason in the receipt, which is the runner's designed route.
+- Root cause: the cost line was copied from EXP-146's `1,043.407` s for five fitted heads without pricing this instrument's
+  own read count, so the pre-registration under-priced the population by a factor of about `2.8`.
+- Repair: the population is unchanged and is read as three bounded per-seed blocks, each inside the declared ceiling
+  (`runs/exp188-feature-alignment-s0-job.json`, `-s1`, `-s2`, peaks `957,726,720`, `991,105,024` and `993,898,496` B,
+  `1,174.024` s of block time) and merged in process by `--parts`. The card carries the disclosure as a run-shape
+  paragraph beside its cost line, and no gate, bar or kill criterion moved.
+- Detection class: **resource-budget** (a declared wall priced from a neighbouring instrument instead of this one's own
+  read count). The standing instrument is the runner's `peak_job_commit_bytes` and `elapsed_seconds` beside
+  `--wall-seconds`, read per block; a block that would exceed the cap is split, never re-declared upward after admission.
+  Named green runs: the three block receipts above and `runs/suite-checkpoint-r133-job.json`.
