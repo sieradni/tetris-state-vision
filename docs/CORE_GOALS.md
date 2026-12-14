@@ -612,6 +612,20 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-189 attacked the located cause at the map and refused it.** EXP-188 left one object: `realmatch_fourwide`'s direction
+is wrong while its features separate it at `0.955133` fitted on its own rows. The read's map was therefore fitted in a
+geometry the client itself supplies - a self-tuned `k = 10` nearest-neighbour graph over that client's own unlabelled cells
+and a symmetric normalised Laplacian, added to the ridge estimator with the manifold term trace-normalised to the labelled
+data term - against a wrong-structure control on the same pixels and the same cost. The candidate reads
+`0.285642`/`0.273936`/`0.283881` pooled at the shipped frame against `0.455638` shipped and `0.540030` banked, and composed
+with the banked map `0.371222`/`0.369644`/`0.360716`, so it destroys the read it was meant to repair. Its control reads
+`0.238035`/`0.224465`/`0.233523`, so the client's own graph is worth `+0.048`-`+0.050` and the structure is real - what
+fails is the step from that structure to the direction. `fourwide`'s granted-frame AUROC moves `0.186`-class ->
+`0.329`-class and stays below chance, against the `0.520` bar and the `0.955133` bound. Determination
+**`graph-map-fails`**, the card's kill clause fires and the label-free read-side line is closed: the direction is a
+property of the frozen trunk, and the next object is the trunk itself (`docs/exp189-graph-map.json`, DIRECTION addendum one
+hundred and fifteen). `src/` is untouched, `0.455638` stays deployed and `0.540030` banked.
+
 **EXP-188 measured whether the cross-client inversion is a shift of a client's own feature distribution, and it is
 not.** EXP-145's bound - `0.955133` when the map is fitted on a client's own rows - said the information is in the frozen
 features; every repair in the record acted on the output. A label-free moment alignment of each client's own unlabelled

@@ -16592,3 +16592,53 @@ not that level; without it the pilot read `0.0000`, a level artefact and not a d
 the pilot reads `0.105850`/`0.122563` for the candidate and its control, which is what it reads on `4` boards and `800`
 rows - not a deciding number, and the deciding read is the three-seed block below. The pilot's `fourwide` granted-frame
 AUROC is `0.248244` against the `mixed` arm's `0.199`, so the pilot does not decide the direction question either.
+
+## Result: EXP-189 - `graph-map-fails`: the client's own manifold carries information and the estimator destroys the read
+
+Merged report `docs/exp189-graph-map.json` from three bounded per-seed blocks (`docs/exp189-graph-map-part1.json` to
+`part3`, receipts `runs/exp189-graph-map-s0-job.json` to `s2`, all `passed`, `git_dirty: false`, peaks `963,366,912`-
+`992,620,544` B, `1,247.996` s of block time), merged in process by `--parts`. `120` held-out boards, `540` fit boards a
+seed at both placements, `src/` untouched, five admission gates green in every block, not void.
+
+**The gates reproduce the record exactly.** Shipped path `0.455638` at both frames (`0.522488` at the granted one, board
+median `0.398020`), truth refit `0.540030`/`0.534399`/`0.532207` and `0.470291`/`0.455766`/`0.455776`, `mixed` arm
+`0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its three granted-frame client medians - so the
+graph term is the only difference from EXP-143 and EXP-188.
+
+| seed | shipped | banked | `graph` (candidate) | `graph_swapped` (control) | `composed` | `fourwide` AUROC: `mixed` -> `graph` -> `composed` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0.455638 | 0.540030 | **0.285642** | 0.238035 | 0.371222 | 0.186100 -> 0.336278 -> 0.500831 |
+| 1 | 0.455638 | 0.534399 | **0.273936** | 0.224465 | 0.369644 | 0.175564 -> 0.329372 -> 0.496863 |
+| 2 | 0.455638 | 0.532207 | **0.283881** | 0.233523 | 0.360716 | 0.173580 -> 0.329137 -> 0.491026 |
+
+The candidate's board median is `0.256410`/`0.250000`/`0.260064` against the shipped path's `0.398020`, its per-client
+medians are `0.263028`/`0.252660`/`0.253205`, `0.259141`/`0.242449`/`0.248077` and `0.268064`/`0.235294`/`0.278889`, and
+its seed spread is `0.011707`.
+
+**The decision, re-derived from the card's rule and this receipt.**
+
+1. `the_graph_map_beats_the_banked_read` - **refused in all three seeds**. The candidate reads `0.285642`/`0.273936`/
+   `0.283881` against the `0.560030` bar, every client median is far below its banked median (`-0.445` to `-0.169`), and
+   `fourwide`'s granted-frame AUROC `0.336278`/`0.329372`/`0.329137` is below chance, let alone the `0.520` bar.
+2. `the_control_does_not_lift` - **met**: the candidate beats its wrong-structure control by `0.047607`/`0.049471`/
+   `0.050358` against the `0.020` bar. The client's own graph therefore carries real client-specific information; what
+   fails is what this estimator does with it.
+3. `composition_is_additive` - **refused**: the composed arm reads `0.371222`/`0.369644`/`0.360716` against the
+   `0.560030` bar, and its own wrong-structure control is not worse (`0.384462`/`0.372873`/`0.382295`), so the manifold
+   term does not improve the banked map - it displaces it, by about `0.17` pooled.
+
+Not all three claims are met, so the determination is **`graph-map-fails`**, and the kill clause fires as written: claim (1)
+is refused in all three seeds and `fourwide`'s AUROC stays below `0.520` in all three. **The axis is closed** - label-free
+manifold refinement of this feature set is a measured wall, and the object becomes the frozen trunk itself rather than any
+read of it.
+
+**The adoption rule, applied.** `src/` takes nothing: the worst seed does not beat `0.540030`, two clients are harmed and
+`fourwide` is below chance. `0.455638` stays deployed, `0.540030` stays banked, no partial adoption, no per-client switch,
+no re-priced bar, nothing pushed.
+
+**What the refusals add to the record.** Two independent label-free mechanisms now fail on the same client and in the same
+direction: a moment alignment moves `fourwide`'s granted-frame AUROC `0.186`-class -> `0.313`-class (EXP-188) and a graph
+manifold moves it `0.186`-class -> `0.329`-class, and neither crosses chance. At the same time each mechanism's control arm
+is clearly worse than its own arm, so the information they use is real and client-specific. The refusal is therefore not
+"the client has no structure to use": it is that **no label-free statistic in this record turns that structure into the
+direction the features support at `0.955133`**.

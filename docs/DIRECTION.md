@@ -4205,3 +4205,33 @@ that can be widened.
    and names the remaining question as the feature map, not its moments: a per-client direction that the features support
    at `0.955133` and that no label-free criterion in the record - cosine (EXP-148), contrast (EXP-149), mixture (EXP-150),
    entropy (EXP-152), moments (this card) - recovers from unlabelled cells.
+
+### 2026-12-14 - addendum one hundred and fifteen: the client's own manifold carries real information and does not carry the direction (EXP-189)
+
+1. **The located cause was attacked at the map, and it is refused.** EXP-188 left one object: `realmatch_fourwide`'s
+   direction is wrong while its features separate it at `0.955133` fitted on its own rows. EXP-189 changed the geometry the
+   map is fitted in, per client, from that client's own unlabelled cells - a self-tuned `k = 10` nearest-neighbour graph and
+   a symmetric normalised Laplacian, added to the ridge estimator with `lambda1 = lambda2 = 1.0` and the manifold term
+   trace-normalised to the labelled data term - against a wrong-structure control on the same pixels and the same cost.
+2. **The candidate destroys the read, and the refusal is not the control's fault.** Pooled at the shipped frame
+   `0.285642`/`0.273936`/`0.283881` against the shipped `0.455638` and the banked `0.540030`, board median
+   `0.256410`/`0.250000`/`0.260064` against `0.398020`, every client median far below its banked median. Its control - the
+   identical estimator on another client's graph - reads `0.238035`/`0.224465`/`0.233523`, so the client's own graph is
+   worth `+0.047607`/`+0.049471`/`+0.050358` and the mechanism is real and client-specific. What fails is the step from
+   that structure to the direction.
+3. **Composition is not additive; it displaces the banked map.** Starting from the truth refit and adding the same
+   manifold term reads `0.371222`/`0.369644`/`0.360716` - about `0.17` below the `0.540030` it starts from - and its own
+   wrong-structure control is not worse (`0.384462`/`0.372873`/`0.382295`). So the banked direction is not "a good start
+   this term completes"; the term moves it away from the answer.
+4. **`fourwide` is above its source direction in every mechanism the record has measured, and below chance in all of them.**
+   Moments took it `0.186`-class -> `0.313`-class (EXP-188) and this manifold took `0.186`-class -> `0.329`-class, against a
+   `0.520` bar and a `0.955133` information bound. That is three label-free devices aimed at one client, each with a
+   control that separates, none crossing chance.
+5. **The kill fires and the axis is closed.** The card's clause needed claim (1) refused and `fourwide` below `0.520` in all
+   three seeds; both hold. No further label-free moment, manifold, cluster, entropy or choice card is admitted at this
+   feature set, and no composition of them is admitted either. The object is the **frozen trunk**: the read's direction is
+   a property of the feature map, which no read of that map can recover without a label. The next card must change the
+   trunk (its training objective or its supervision mix) or establish a real-domain supervision channel; it may not
+   re-measure a statistic on these `64` dimensions.
+6. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
+   **no**, nothing is pushed or shipped.

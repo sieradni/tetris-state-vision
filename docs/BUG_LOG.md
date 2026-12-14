@@ -8584,3 +8584,39 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   read count). The standing instrument is the runner's `peak_job_commit_bytes` and `elapsed_seconds` beside
   `--wall-seconds`, read per block; a block that would exceed the cap is split, never re-declared upward after admission.
   Named green runs: the three block receipts above and `runs/suite-checkpoint-r133-job.json`.
+
+## V-400 - EXP-189's second and third blocks were admitted on a dirty tree and re-issued clean
+
+- Symptom: `runs/exp189-graph-map-s1-dirty-job.json` and `-s2-dirty-job.json` both record `git_dirty: true` at admission,
+  while the first block's receipt records `false`. Every number in them reproduced exactly in the clean re-issue
+  (`0.273936` and `0.283881` pooled for the candidate, with `totals`, `claims` and `signal` byte-identical), but a receipt
+  that says the tree was dirty cannot attribute its numbers to a commit.
+- Root cause: the first block wrote `docs/exp189-graph-map-part1.json` into the tree, and the next two launches were made
+  before that file was committed, so the working tree carried an untracked artifact. The runner's guard was right; the
+  launch order was wrong.
+- Repair: the block reports were committed first (`764e7ad`), then seeds `1` and `2` were re-issued one at a time from a
+  clean head and the dirty receipts and logs are retained beside them as history. The merged report cites only the clean
+  receipts.
+- Detection class: **receipt-attribution** (an untracked artifact between two launches of one card). The standing
+  instrument is the runner's `git_dirty` field, read on every block receipt before its numbers are used; the rule it
+  enforces here is that a multi-block card commits each block's report before the next block is armed.
+- Named green runs: `runs/exp189-graph-map-s0-job.json`, `-s1-job.json`, `-s2-job.json` and
+  `runs/suite-checkpoint-r137-job.json`.
+
+## V-399 - EXP-189's estimator had two undeclared scale terms, and both were repaired before the deciding run
+
+- Symptom: the first `4`-board pilot of `scripts/exp189_graph_map.py` read the candidate at `0.0106` pooled and, after the
+  scale repair alone, at `0.0000` - both of them structural failures of the estimator rather than measurements of the
+  mechanism.
+- Root cause: two properties of the estimator were implicit. (a) The manifold term's magnitude is a property of the client's
+  graph, so `lambda2 = 1.0` meant a different thing on every client and could swamp both the labelled data term and the
+  anchor. (b) A new direction has its own level, and the source head's intercept is not that level, so a direction change
+  and a crossing change arrived together and the arm was scored on the second instead of the first.
+- Repair, declared in the card before the deciding run and disclosed with the pilot's numbers: the manifold term is divided
+  by its own trace and multiplied by the labelled data term's trace, and the graph arms' intercept is rate-matched so that
+  the client's own positive share equals the source head's positive share on that seed's labelled rows - one scalar, no
+  target label. No bar, population, claim or kill criterion moved.
+- Detection class: **estimator-scale** (a declared constant whose meaning depends on the data it multiplies). The standing
+  instrument is a `4`-board pilot that reads the candidate against its own control before the deciding blocks: a candidate
+  at `0.01` or at `0.00` is a scale or a level artefact, never a mechanism result.
+- Named green runs: the three block receipts above and `runs/suite-checkpoint-r137-job.json`.
