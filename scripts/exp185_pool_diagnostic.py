@@ -385,8 +385,11 @@ def main(argv=None):
             part_report = json.loads(Path(path).read_text(encoding="utf-8"))
             if form is None:
                 form = {"counts": part_report["form"]["counts"], "loss_last": part_report["form"]["loss_last"]}
-            rows.extend({**{key: value for key, value in row.items() if key != "pool"},
-                         "grids": {"pool": row["pool"]}} for row in part_report["rows"])
+            for row in part_report["rows"]:
+                pool = row["pool"]
+                pool["accepted"] = {int(heading): value for heading, value in pool["accepted"].items()}
+                pool["naming"] = {float(threshold): value for threshold, value in pool["naming"].items()}
+                rows.append({**{key: value for key, value in row.items() if key != "pool"}, "grids": {"pool": pool}})
         report = analyse(rows, form, started)
         report["merged_from"] = [str(path) for path in arguments.merge]
     else:
