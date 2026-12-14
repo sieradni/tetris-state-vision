@@ -385,6 +385,14 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-193 (2026-12-14): the contrast that protects a client loses the direction, and the receptive-field axis closes.** The
+mirror of EXP-192 - a low-frequency pass plus a gain-limited high-pass, so a flat region keeps its own level, then the same
+quarter-scale context - restores `blueprint` (`+0.013`-`+0.031` of its median) and drops `fourwide` from `0.401`-class to
+`0.311`-`0.364` with its AUROC `0.5797` -> `0.458`-`0.489`, below chance, while the row-reversed control reads higher than
+the candidate in every seed. With EXP-191 and EXP-192 this closes the architecture/receptive-field line: the term that
+carries the direction is the term that destroys a client's contrast. `src/` takes nothing, and the per-client trade is the
+owner's to set.
+
 **EXP-192 (2026-12-14): the pixels a cell receives carry the cross-client direction, and the trade refuses them.** One
 transform on the input image - a quarter-scale copy blended at `0.5`, then a local contrast normalisation - with no
 parameter added and nothing trained moves the read from the banked `0.540030` to
