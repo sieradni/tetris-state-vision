@@ -4504,3 +4504,32 @@ pays `0.044909`-`0.054426`.
 stays open as a ground. What the record now carries is sharper: the read is capacity-limited on pixels it already sees, global
 capacity charge the solved clients (EXP-197), and per-region capacity must share its calibration or it loses to its own
 permutation (EXP-198). `src/` takes nothing; the deployed read is `0.455638` and the banked read is `0.540030`.
+
+
+### 2026-12-14 - addendum one hundred and twenty-five: one intercept is not one calibration (EXP-199)
+
+EXP-198 lost to its own permutation because four per-band intercepts were mixed at pooled decision time. This
+addendum prices the repair: capacity as structure-conditioned slopes (`[1[band=k] * x for k in 0..3]`, `256`
+columns) fitted on all `540` fit boards with exactly **one** intercept, and a control with the same `256` columns
+on the same rows and the same single intercept, with the band supplied by one seeded permutation.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| banked truth refit | `0.540030` | `0.534399` | `0.532207` |
+| shared-intercept read | `0.491723` | `0.490300` | `0.493835` |
+| permuted-partition control | `0.532957` | `0.535732` | `0.520343` |
+| `fourwide` granted AUROC | `0.502332` | `0.532742` | `0.473886` |
+| largest band call-rate drift | `0.211042` | `0.212818` | `0.192072` |
+
+The card declared its account before the run: one intercept should hold every band's calibration while the
+slopes buy the structure bands. The per-band table falsifies it. Band `0` - `77,377` of `108,000` fit rows,
+almost all empty - moves its call rate from `0.017949` to `0.228991`/`0.202815`/`0.210022`, a drift of `0.211042`/`0.212818`/`0.192072` against the
+declared `0.10`, and band `1` from `0.149774` to `0.343783`/`0.362591`/`0.315569`. So one intercept is not one calibration: per-band
+slopes move the decision boundary in each band and a single global bias cannot absorb that. The read sits
+`-0.048307`-`-0.038372` below the banked read and `-0.045433`-`-0.026509` below its own permuted control, and `fourwide` loses `-0.067362`-`-0.064393`.
+
+**The kill does not fire.** `fourwide`'s granted-frame AUROC is above `0.520` in seed `1` (`0.532742`), so the
+shared-calibration ground stays open. The record now reads: global capacity charges the solved clients (EXP-197),
+per-region intercepts lose to their own permutation (EXP-198), and per-region slopes under one intercept move
+calibration anyway (EXP-199). The next card on this ground calibrates after the fact rather than by construction.
+`src/` takes nothing; the deployed read is `0.455638` and the banked read is `0.540030`.

@@ -17875,3 +17875,48 @@ and the block re-runs from a clean tree. No gate is adjusted.
 trained, the fit population unchanged at `540` boards, the inference image unchanged. The read's design grows from `64` to
 `256` columns and its parameter count from `65` to `257` (`256` slopes plus one intercept); the control has the same `256`
 columns and the same one intercept on the same rows with the partition permuted.
+
+
+### Result: EXP-199 - `capacity-fails`, the calibration account is falsified, and the kill does not fire
+
+Run at `docs/exp199-shared-intercepts.json` (three blocks, `2063.647000` s, `void: false`, all five gates green in every seed).
+Shipped frame, `120` held-out boards, pooled F1:
+
+| seed | base | truth (banked) | **sib** | sib control | sib - banked | sib - control |
+|---|---|---|---|---|---|---|
+| 0 | `0.455638` | `0.540030` | **`0.491723`** | `0.532957` | `-0.048307` | `-0.041234` |
+| 1 | `0.455638` | `0.534399` | **`0.490300`** | `0.535732` | `-0.044099` | `-0.045433` |
+| 2 | `0.455638` | `0.532207` | **`0.493835`** | `0.520343` | `-0.038372` | `-0.026509` |
+
+Board median ``0.603847`/`0.572202`/`0.583974`` against the banked ``0.616516`/`0.604826`/`0.614144``. Granted frame ``0.470339`/`0.443186`/`0.468900`` against the control's ``0.475090`/`0.467724`/`0.476520``. Per-client own medians
+against the banked read: `fourtris` `0.000697/0.005310/-0.006642`, `fourwide` `-0.067362/-0.064393/-0.064524`, `blueprint` `0.003213/-0.001244/-0.013580`. Granted-frame `fourwide` AUROC
+`0.502332/0.532742/0.473886` against the shipped head's `0.5797`, and the control's `0.500265/0.495559/0.435238`.
+
+**The calibration account, checked as the card declared it.** Call rate per band (`s = 0`, `s in {1,2}`,
+`s in {3,5}`, `s in {6,8}`), shipped frame: `base` `0.017949/0.149774/0.647415/0.873371`; `sib` seed 0 `0.228991/0.343783/0.666583/0.940554`, seed 1 `0.202815/0.362591/0.655485/0.855049`, seed 2 `0.210022/0.315569/0.752837/0.911238`. The largest drift
+is `0.211042`/`0.212818`/`0.192072` against the declared `0.10` tolerance, so **the account is falsified**: one intercept does not keep
+per-band calibration. The sparse bands do gain F1 (`base` `0.084396`/`0.301262` -> seed 0 `0.243512/0.632329/0.587050/0.601849`, seed 1 `0.271803/0.620543/0.565681/0.573338`, seed 2
+`0.255983/0.619266/0.585550/0.579701`), and bands `2`/`3` read `0.587050/0.601849` in seed 0 against `0.503175`/`0.574655`.
+
+- `the_shared_intercept_read_beats_the_banked_read` - **refused.** The bar is `0.560030` and the best seed reads
+  `0.493835`, `0.066195` short; every seed is below the banked read (`-0.048307`/`-0.044099`/`-0.038372`). The per-client clause fails in every seed:
+  `fourwide` loses `-0.067362` to `-0.064393`, beyond the `0.020` bound.
+- `the_control_does_not_lift` - **refused, and inverted.** The gap is `-0.041234`/`-0.045433`/`-0.026509`: the permuted partition reads
+  *higher* than the structured one in every seed (`0.532957`/`0.535732`/`0.520343` against `0.491723`/`0.490300`/`0.493835`).
+- `the_calibration_holds` - **refused.** Every seed moves at least one band's call rate by `0.192072` to `0.212818`, above the
+  declared `0.10`; seed 0 moves band `0` from `0.017949` to `0.228991` and band `1` from `0.149774` to `0.343783`.
+
+**The measured cause, named.** The card's account was that one intercept would hold calibration while the slopes bought
+the structure bands. It does not: band `0` is `77,377` of `108,000` fit rows and almost all empty, so its slopes are
+straightened against the empty class and its call rate rises from `0.017949` to `0.228991` (`0.202815`/`0.210022`); the pooled cell set inherits
+that shift, and the read sits `-0.048307` to `-0.038372` below the banked read and `-0.045433` to `-0.026509` below its own permuted control.
+`fourwide` pays `-0.067362`-`-0.064393`. A single intercept is not sufficient for shared calibration: per-band slopes move each
+band's decision boundary and one global bias cannot absorb that.
+
+**The kill does not fire, and the card says so.** The kill needs claim `1` refused in all three seeds **and**
+`fourwide`'s granted-frame AUROC below `0.520` in all three; the first half holds, the second does not
+(`0.502332`/`0.532742`/`0.473886` - above `0.520` in seed `1`). The shared-calibration capacity ground is therefore **not** closed. What
+this card settles is that one intercept over band-conditioned slopes neither beats the banked read nor holds
+calibration. A further card on this ground must calibrate after the fact - one pooled calibration step fitted on the
+same rows and applied to every band - and must show in its own per-band table that no band's call rate moves beyond
+the declared tolerance.

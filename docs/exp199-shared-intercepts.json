@@ -1,0 +1,1134 @@
+{
+ "experiment": "EXP-199",
+ "git": {
+  "head": "3b89fc80481eab1bda7e9aaf435b7e89cb39b712",
+  "dirty": false
+ },
+ "question": "does capacity added as structure-conditioned slopes over ONE shared intercept beat the banked read without the per-region calibration cost EXP-198 measured?",
+ "shipping_frame": "the shipped frame - the checkpoint's own placement, `lattice=None`; the granted placement is a diagnostic no deployment can compute and is where a client's direction is measured",
+ "bar": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "margin": 0.02,
+  "mechanism": "one shared calibration: the read's own predicted map at the shipped frame gives every cell a neighbour count `s` in `0..8` and one of four declared bands (`s = 0`, `s in {1,2}`, `s in {3,5}`, `s in {6,8}`); the design is `[1[band=k] * x for k in 0..3]`, `256` columns and the solver's single bias, fitted on all `540` fit boards' cells at once, so the capacity is structure-conditioned slopes and the calibration is one intercept shared by every band",
+  "control": "`sib_control` uses the same `256` columns and the same fit rows with the band supplied by one seeded random permutation of the fit rows (`199000 + block`), so model size and rows are fixed and the structure is destroyed; both arms carry exactly one intercept, so the control cannot win by averaging a shared calibration back",
+  "account": "the card's stated account is that EXP-198 failed because four per-band intercepts were mixed at pooled decision time, so capacity that keeps one intercept should gain the structure bands without moving any band's calibration. The account is checked, not asserted: the report records each band's call rate (the share of visible cells the read calls occupied) and F1 for `base` and `sib` in every seed, and the account survives only if no band's call rate moves more than `0.10` absolute while the two sparse bands gain F1",
+  "drift_tolerance": 0.1,
+  "ships_at": "the shipped frame - the checkpoint's own placement, `lattice=None`; the granted placement is a diagnostic no deployment can compute and is where a client's direction is measured",
+  "seed_definition": "fit-data draw: training boards at 600000+20000*s+client_index*1000+index, index < 180, for s in {0,1,2}; the 120 held-out boards at 700000+client_index*1000+index are identical in every seed, and the read is fitted by deterministic Newton from zero",
+  "aggregation": "a claim is met only if all three seeds clear every component it names; the worst seed decides and no statistic is averaged across seeds or frames",
+  "own": {
+   "base_pooled": 0.4556379977009091,
+   "base_board_median": 0.39801980198019804,
+   "base_client_median": {
+    "realmatch_fourtris": 0.44047619047619047,
+    "realmatch_fourwide": 0.3496131042106321,
+    "realmatch_blueprint": 0.5030120481927711
+   }
+  },
+  "truth": {
+   "base_pooled": 0.5224876680530032
+  },
+  "prior": {
+   "exp143_truth_own": {
+    "0": 0.5400303927057506,
+    "1": 0.5343989453736508,
+    "2": 0.5322066326530612
+   },
+   "exp143_truth_truth": {
+    "0": 0.47029055056277813,
+    "1": 0.4557660474526393,
+    "2": 0.45577617328519854
+   },
+   "exp144_mixed_own": {
+    "0": 0.5161182318066443,
+    "1": 0.5114567468980337,
+    "2": 0.5163052137571388
+   },
+   "exp144_mixed_truth": {
+    "0": 0.5362502459639557,
+    "1": 0.5466961290317365,
+    "2": 0.5382567568226883
+   },
+   "exp144_mixed_exact_fourwide": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "exp144_mixed_exact_fourtris": {
+    "0": 0.896741,
+    "1": 0.906297,
+    "2": 0.897255
+   },
+   "exp144_mixed_exact_blueprint": {
+    "0": 0.873993,
+    "1": 0.87537,
+    "2": 0.870006
+   }
+  },
+  "banked": {
+   "pooled": 0.5400303927057506,
+   "client_median": {
+    "realmatch_fourtris": {
+     "0": 0.708277,
+     "1": 0.702022,
+     "2": 0.701795
+    },
+    "realmatch_fourwide": {
+     "0": 0.401248,
+     "1": 0.40483,
+     "2": 0.390751
+    },
+    "realmatch_blueprint": {
+     "0": 0.687293,
+     "1": 0.692121,
+     "2": 0.691608
+    }
+   }
+  },
+  "auc": {
+   "chance": 0.5,
+   "oriented_above": 0.52
+  },
+  "shape": {
+   "feature_width": 64,
+   "parameters_added": 0,
+   "checkpoint": "unchanged",
+   "training": "none",
+   "bands": 4,
+   "band_edges": [
+    1,
+    3,
+    6
+   ],
+   "design_width": 256,
+   "intercepts": 1,
+   "lambda": 0.001,
+   "iterations": 25,
+   "tolerance": 1e-09,
+   "inference_image": "unchanged"
+  },
+  "note": "the bar is the banked read plus the programme's `0.020` floor; every other figure is a committed prior the admission gates reproduce per seed at the tolerance the card that published it used",
+  "diagnostics": {
+   "what": "the board median, the shipped read and EXP-198's per-region failure the capacity gap is measured against, quoted from the committed reports rather than recomputed here",
+   "rows": {
+    "exp193_board_median": 0.633031,
+    "shipped_board_median": 0.39802,
+    "banked_pooled": 0.54003,
+    "exp198_band0_fit_rows": 77377,
+    "exp198_band0_of_rows": 108000
+   },
+   "reproduce": "docs/exp193-input-contrast.json, docs/exp198-banded-read.json"
+  }
+ },
+ "void": false,
+ "verdicts": {
+  "the_shared_intercept_read_beats_the_banked_read": "refused",
+  "the_control_does_not_lift": "refused",
+  "the_calibration_holds": "refused"
+ },
+ "attribution": "capacity-fails",
+ "aggregation": {
+  "the_shared_intercept_read_beats_the_banked_read": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  },
+  "the_control_does_not_lift": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  },
+  "the_calibration_holds": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  }
+ },
+ "spread": {
+  "own_base_pooled": {
+   "values": [
+    0.4556379977009091,
+    0.4556379977009091,
+    0.4556379977009091
+   ],
+   "spread": 0.0
+  },
+  "own_truth_pooled": {
+   "values": [
+    0.5400303927057506,
+    0.5343989453736508,
+    0.5322066326530612
+   ],
+   "spread": 0.007823760052689366
+  },
+  "own_mixed_pooled": {
+   "values": [
+    0.5161184748813615,
+    0.5114573785517873,
+    0.5163047964996285
+   ],
+   "spread": 0.004847417947841159
+  },
+  "own_sib_pooled": {
+   "values": [
+    0.49172296043352376,
+    0.4902995498991153,
+    0.49383454151408707
+   ],
+   "spread": 0.003534991614971783
+  },
+  "own_sib_control_pooled": {
+   "values": [
+    0.5329572925060436,
+    0.5357322175732218,
+    0.5203434716314903
+   ],
+   "spread": 0.015388745941731452
+  },
+  "truth_base_pooled": {
+   "values": [
+    0.5224876680530032,
+    0.5224876680530032,
+    0.5224876680530032
+   ],
+   "spread": 0.0
+  },
+  "truth_truth_pooled": {
+   "values": [
+    0.47029055056277813,
+    0.4557660474526393,
+    0.45577617328519854
+   ],
+   "spread": 0.014524503110138809
+  },
+  "truth_mixed_pooled": {
+   "values": [
+    0.5362496464598849,
+    0.5466961623545255,
+    0.5382570723371939
+   ],
+   "spread": 0.010446515894640518
+  },
+  "truth_sib_pooled": {
+   "values": [
+    0.47033898305084754,
+    0.4431857790170791,
+    0.4688995215311005
+   ],
+   "spread": 0.02715320403376842
+  },
+  "truth_sib_control_pooled": {
+   "values": [
+    0.47509038003703385,
+    0.46772366930917325,
+    0.4765198398252639
+   ],
+   "spread": 0.008796170516090662
+  }
+ },
+ "seeds": {
+  "0": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "shipped_board_median_reproduced": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "base_board_median": 0.39801980198019804,
+     "base_client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "truth": 0.5400303927057506,
+     "truth_board_median": 0.6165158371040723,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.7082765335929893,
+      "realmatch_fourwide": 0.4012478485370052,
+      "realmatch_blueprint": 0.6872933396315541
+     },
+     "mixed": 0.5161184748813615,
+     "mixed_board_median": 0.5445197740112995,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6395304808784552,
+      "realmatch_fourwide": 0.37412635963897245,
+      "realmatch_blueprint": 0.6571428571428571
+     },
+     "sib": 0.49172296043352376,
+     "sib_board_median": 0.6038471209454362,
+     "sib_client_median": {
+      "realmatch_fourtris": 0.7089743589743589,
+      "realmatch_fourwide": 0.33388617318435754,
+      "realmatch_blueprint": 0.6905058043117744
+     },
+     "sib_control": 0.5329572925060436,
+     "sib_control_board_median": 0.6059701492537314,
+     "sib_control_client_median": {
+      "realmatch_fourtris": 0.7098022805732818,
+      "realmatch_fourwide": 0.40039447731755423,
+      "realmatch_blueprint": 0.6881118881118882
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "base_board_median": 0.5773524720893142,
+     "base_client_median": {
+      "realmatch_fourtris": 0.6764753610645319,
+      "realmatch_fourwide": 0.061072261072261075,
+      "realmatch_blueprint": 0.6709129511677282
+     },
+     "truth": 0.47029055056277813,
+     "truth_board_median": 0.5378151260504203,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.22380129313104152,
+      "realmatch_blueprint": 0.680446465481604
+     },
+     "mixed": 0.5362496464598849,
+     "mixed_board_median": 0.8352713178294573,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.8967407858665853,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.873992673992674
+     },
+     "sib": 0.47033898305084754,
+     "sib_board_median": 0.5985167837626854,
+     "sib_client_median": {
+      "realmatch_fourtris": 0.7126984126984126,
+      "realmatch_fourwide": 0.23399014778325125,
+      "realmatch_blueprint": 0.6996021220159152
+     },
+     "sib_control": 0.47509038003703385,
+     "sib_control_board_median": 0.5556750298685783,
+     "sib_control_client_median": {
+      "realmatch_fourtris": 0.679622641509434,
+      "realmatch_fourwide": 0.22739018087855298,
+      "realmatch_blueprint": 0.6854634146341463
+     }
+    }
+   },
+   "signal": {
+    "own": {
+     "base": {
+      "realmatch_fourtris": 0.8408302510160292,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632305870949176
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.907327865872121,
+      "realmatch_fourwide": 0.6674964520698194,
+      "realmatch_blueprint": 0.9016940592126631
+     },
+     "sib": {
+      "realmatch_fourtris": 0.9368133896319009,
+      "realmatch_fourwide": 0.6019184775111082,
+      "realmatch_blueprint": 0.9241153692755848
+     },
+     "sib_control": {
+      "realmatch_fourtris": 0.9301449819288883,
+      "realmatch_fourwide": 0.7044297564460326,
+      "realmatch_blueprint": 0.9225333876892993
+     }
+    },
+    "truth": {
+     "base": {
+      "realmatch_fourtris": 0.9252956645051148,
+      "realmatch_fourwide": 0.5797336127058016,
+      "realmatch_blueprint": 0.9327605762742098
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9955924461571501,
+      "realmatch_fourwide": 0.18605052197941038,
+      "realmatch_blueprint": 0.9958700825100003
+     },
+     "sib": {
+      "realmatch_fourtris": 0.9221987662925389,
+      "realmatch_fourwide": 0.5023319360156915,
+      "realmatch_blueprint": 0.9132156728612274
+     },
+     "sib_control": {
+      "realmatch_fourtris": 0.9188453741824257,
+      "realmatch_fourwide": 0.5002650987934077,
+      "realmatch_blueprint": 0.911944597303069
+     }
+    }
+   },
+   "bands": {
+    "own": {
+     "base": {
+      "f1": {
+       "0": 0.08439646712463199,
+       "1": 0.3012618296529968,
+       "2": 0.5031753786028335,
+       "3": 0.57465495608532
+      },
+      "call_rate": {
+       "0": 0.017949415284199074,
+       "1": 0.1497735980494601,
+       "2": 0.6474148802017654,
+       "3": 0.873371335504886
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     },
+     "sib": {
+      "f1": {
+       "0": 0.24351200582100413,
+       "1": 0.6323287671232877,
+       "2": 0.5870503597122302,
+       "3": 0.6018490903668358
+      },
+      "call_rate": {
+       "0": 0.2289910252923579,
+       "1": 0.3437826541274817,
+       "2": 0.6665825977301387,
+       "3": 0.9405537459283387
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     }
+    },
+    "truth": {
+     "base": {
+      "f1": {
+       "0": 0.10945273631840798,
+       "1": 0.11241610738255035,
+       "2": 0.5010172939979655,
+       "3": 0.7572446555819478
+      },
+      "call_rate": {
+       "0": 0.014916684857745761,
+       "1": 0.18645161290322582,
+       "2": 0.6475658047985092,
+       "3": 0.9123603351955307
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     },
+     "sib": {
+      "f1": {
+       "0": 0.28723135271807837,
+       "1": 0.39017916390179164,
+       "2": 0.4656788630178409,
+       "3": 0.6867924528301886
+      },
+      "call_rate": {
+       "0": 0.22957141817652624,
+       "1": 0.2880645161290323,
+       "2": 0.5019799673887724,
+       "3": 0.8303072625698324
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     }
+    }
+   },
+   "band_counts": [
+    77377,
+    12506,
+    11966,
+    6151
+   ],
+   "calibration": {
+    "call_rate_drift": {
+     "0": 0.21104161000815883,
+     "1": 0.1940090560780216,
+     "2": 0.019167717528373318,
+     "3": 0.06718241042345274
+    },
+    "tolerance": 0.1,
+    "largest": 0.21104161000815883,
+    "every_band_within_tolerance": false,
+    "sparse_bands_gain": true,
+    "clears": false
+   },
+   "claims": {
+    "the_shared_intercept_read_beats_the_banked_read": {
+     "pooled": 0.49172296043352376,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": false,
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": 0.0006973589743588526,
+      "realmatch_fourwide": -0.06736182681564246,
+      "realmatch_blueprint": 0.0032128043117743976
+     },
+     "fourwide_auroc": 0.5023319360156915,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": false,
+     "fourwide_above_chance": false,
+     "clears": false
+    },
+    "the_control_does_not_lift": {
+     "sib_minus_control": -0.041234332072519864,
+     "margin": 0.02,
+     "clears": false
+    },
+    "the_calibration_holds": {
+     "call_rate_drift": {
+      "0": 0.21104161000815883,
+      "1": 0.1940090560780216,
+      "2": 0.019167717528373318,
+      "3": 0.06718241042345274
+     },
+     "tolerance": 0.1,
+     "largest": 0.21104161000815883,
+     "every_band_within_tolerance": false,
+     "sparse_bands_gain": true,
+     "clears": false
+    }
+   },
+   "fit": {
+    "truth": {
+     "steps": 10,
+     "design": "linear"
+    },
+    "mixed": {
+     "steps": 10,
+     "design": "linear"
+    },
+    "sib": {
+     "steps": 11,
+     "design": "structured"
+    },
+    "sib_control": {
+     "steps": 10,
+     "design": "structured"
+    }
+   }
+  },
+  "1": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "shipped_board_median_reproduced": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "base_board_median": 0.39801980198019804,
+     "base_client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "truth": 0.5343989453736508,
+     "truth_board_median": 0.6048256285482563,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.702022231150395,
+      "realmatch_fourwide": 0.40483036227717084,
+      "realmatch_blueprint": 0.6921212121212121
+     },
+     "mixed": 0.5114573785517873,
+     "mixed_board_median": 0.5452380952380953,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6451695786228161,
+      "realmatch_fourwide": 0.36682959555299977,
+      "realmatch_blueprint": 0.649110807113543
+     },
+     "sib": 0.4902995498991153,
+     "sib_board_median": 0.5722017752760338,
+     "sib_client_median": {
+      "realmatch_fourtris": 0.7073317307692308,
+      "realmatch_fourwide": 0.34043727153596803,
+      "realmatch_blueprint": 0.6908771929824562
+     },
+     "sib_control": 0.5357322175732218,
+     "sib_control_board_median": 0.6077163247100803,
+     "sib_control_client_median": {
+      "realmatch_fourtris": 0.6959273527793066,
+      "realmatch_fourwide": 0.4206745635317064,
+      "realmatch_blueprint": 0.6933760683760684
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "base_board_median": 0.5773524720893142,
+     "base_client_median": {
+      "realmatch_fourtris": 0.6764753610645319,
+      "realmatch_fourwide": 0.061072261072261075,
+      "realmatch_blueprint": 0.6709129511677282
+     },
+     "truth": 0.4557660474526393,
+     "truth_board_median": 0.5333333333333333,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.14394538268056056,
+      "realmatch_blueprint": 0.6801730920535012
+     },
+     "mixed": 0.5466961623545255,
+     "mixed_board_median": 0.8473193473193472,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.9062966650074663,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.8753698224852071
+     },
+     "sib": 0.4431857790170791,
+     "sib_board_median": 0.49770642201834864,
+     "sib_client_median": {
+      "realmatch_fourtris": 0.6421832884097035,
+      "realmatch_fourwide": 0.2467948717948718,
+      "realmatch_blueprint": 0.6437632135306555
+     },
+     "sib_control": 0.46772366930917325,
+     "sib_control_board_median": 0.5603603603603604,
+     "sib_control_client_median": {
+      "realmatch_fourtris": 0.6722222222222223,
+      "realmatch_fourwide": 0.1586672879776328,
+      "realmatch_blueprint": 0.6904161412358134
+     }
+    }
+   },
+   "signal": {
+    "own": {
+     "base": {
+      "realmatch_fourtris": 0.8408302510160292,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632305870949176
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9075456580277224,
+      "realmatch_fourwide": 0.6498306736946873,
+      "realmatch_blueprint": 0.899920653752497
+     },
+     "sib": {
+      "realmatch_fourtris": 0.9360146377142946,
+      "realmatch_fourwide": 0.625670600919434,
+      "realmatch_blueprint": 0.9169847247955761
+     },
+     "sib_control": {
+      "realmatch_fourtris": 0.9281799741576435,
+      "realmatch_fourwide": 0.7002323399128828,
+      "realmatch_blueprint": 0.9186311804668554
+     }
+    },
+    "truth": {
+     "base": {
+      "realmatch_fourtris": 0.9252956645051148,
+      "realmatch_fourwide": 0.5797336127058016,
+      "realmatch_blueprint": 0.9327605762742098
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9960200082585398,
+      "realmatch_fourwide": 0.17556460693213424,
+      "realmatch_blueprint": 0.9963339172813266
+     },
+     "sib": {
+      "realmatch_fourtris": 0.9150119503824155,
+      "realmatch_fourwide": 0.5327415791009725,
+      "realmatch_blueprint": 0.9065564359651381
+     },
+     "sib_control": {
+      "realmatch_fourtris": 0.9156652184409789,
+      "realmatch_fourwide": 0.495558997628339,
+      "realmatch_blueprint": 0.9097039913770907
+     }
+    }
+   },
+   "bands": {
+    "own": {
+     "base": {
+      "f1": {
+       "0": 0.08439646712463199,
+       "1": 0.3012618296529968,
+       "2": 0.5031753786028335,
+       "3": 0.57465495608532
+      },
+      "call_rate": {
+       "0": 0.017949415284199074,
+       "1": 0.1497735980494601,
+       "2": 0.6474148802017654,
+       "3": 0.873371335504886
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     },
+     "sib": {
+      "f1": {
+       "0": 0.27180310326377743,
+       "1": 0.6205428419372007,
+       "2": 0.5656810470189045,
+       "3": 0.5733375755647471
+      },
+      "call_rate": {
+       "0": 0.2028147946695676,
+       "1": 0.3625914315569488,
+       "2": 0.6554854981084489,
+       "3": 0.8550488599348535
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     }
+    },
+    "truth": {
+     "base": {
+      "f1": {
+       "0": 0.10945273631840798,
+       "1": 0.11241610738255035,
+       "2": 0.5010172939979655,
+       "3": 0.7572446555819478
+      },
+      "call_rate": {
+       "0": 0.014916684857745761,
+       "1": 0.18645161290322582,
+       "2": 0.6475658047985092,
+       "3": 0.9123603351955307
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     },
+     "sib": {
+      "f1": {
+       "0": 0.281820519413731,
+       "1": 0.36116768499660556,
+       "2": 0.5182281458251665,
+       "3": 0.5994948077462812
+      },
+      "call_rate": {
+       "0": 0.2247689732954959,
+       "1": 0.2770967741935484,
+       "2": 0.3258793384579548,
+       "3": 0.6864525139664804
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     }
+    }
+   },
+   "band_counts": [
+    77035,
+    12664,
+    11976,
+    6325
+   ],
+   "calibration": {
+    "call_rate_drift": {
+     "0": 0.1848653793853685,
+     "1": 0.21281783350748867,
+     "2": 0.008070617906683508,
+     "3": 0.018322475570032526
+    },
+    "tolerance": 0.1,
+    "largest": 0.21281783350748867,
+    "every_band_within_tolerance": false,
+    "sparse_bands_gain": true,
+    "clears": false
+   },
+   "claims": {
+    "the_shared_intercept_read_beats_the_banked_read": {
+     "pooled": 0.4902995498991153,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": false,
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": 0.005309730769230803,
+      "realmatch_fourwide": -0.06439272846403199,
+      "realmatch_blueprint": -0.0012438070175437854
+     },
+     "fourwide_auroc": 0.5327415791009725,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": false,
+     "fourwide_above_chance": true,
+     "clears": false
+    },
+    "the_control_does_not_lift": {
+     "sib_minus_control": -0.045432667674106475,
+     "margin": 0.02,
+     "clears": false
+    },
+    "the_calibration_holds": {
+     "call_rate_drift": {
+      "0": 0.1848653793853685,
+      "1": 0.21281783350748867,
+      "2": 0.008070617906683508,
+      "3": 0.018322475570032526
+     },
+     "tolerance": 0.1,
+     "largest": 0.21281783350748867,
+     "every_band_within_tolerance": false,
+     "sparse_bands_gain": true,
+     "clears": false
+    }
+   },
+   "fit": {
+    "truth": {
+     "steps": 10,
+     "design": "linear"
+    },
+    "mixed": {
+     "steps": 10,
+     "design": "linear"
+    },
+    "sib": {
+     "steps": 11,
+     "design": "structured"
+    },
+    "sib_control": {
+     "steps": 10,
+     "design": "structured"
+    }
+   }
+  },
+  "2": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "shipped_board_median_reproduced": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "base_board_median": 0.39801980198019804,
+     "base_client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "truth": 0.5322066326530612,
+     "truth_board_median": 0.6141439205955335,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.7017947537965945,
+      "realmatch_fourwide": 0.39075144508670523,
+      "realmatch_blueprint": 0.6916083916083915
+     },
+     "mixed": 0.5163047964996285,
+     "mixed_board_median": 0.5545505935556811,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6392171976704351,
+      "realmatch_fourwide": 0.37297200927081475,
+      "realmatch_blueprint": 0.6553896726475825
+     },
+     "sib": 0.49383454151408707,
+     "sib_board_median": 0.583974358974359,
+     "sib_client_median": {
+      "realmatch_fourtris": 0.6951530612244898,
+      "realmatch_fourwide": 0.3262265834076717,
+      "realmatch_blueprint": 0.6780281690140846
+     },
+     "sib_control": 0.5203434716314903,
+     "sib_control_board_median": 0.594997594997595,
+     "sib_control_client_median": {
+      "realmatch_fourtris": 0.6932612841703751,
+      "realmatch_fourwide": 0.37260765550239233,
+      "realmatch_blueprint": 0.6713615023474178
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "base_board_median": 0.5773524720893142,
+     "base_client_median": {
+      "realmatch_fourtris": 0.6764753610645319,
+      "realmatch_fourwide": 0.061072261072261075,
+      "realmatch_blueprint": 0.6709129511677282
+     },
+     "truth": 0.45577617328519854,
+     "truth_board_median": 0.5346370143149284,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6888888888888889,
+      "realmatch_fourwide": 0.15939730372720062,
+      "realmatch_blueprint": 0.6803967488634799
+     },
+     "mixed": 0.5382570723371939,
+     "mixed_board_median": 0.8235294117647058,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.8972554539057002,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.8700059630292188
+     },
+     "sib": 0.4688995215311005,
+     "sib_board_median": 0.5884665792922674,
+     "sib_client_median": {
+      "realmatch_fourtris": 0.7155555555555556,
+      "realmatch_fourwide": 0.21604938271604937,
+      "realmatch_blueprint": 0.7409948542024014
+     },
+     "sib_control": 0.4765198398252639,
+     "sib_control_board_median": 0.5488066095471236,
+     "sib_control_client_median": {
+      "realmatch_fourtris": 0.7047930283224402,
+      "realmatch_fourwide": 0.1646341463414634,
+      "realmatch_blueprint": 0.7084409991386735
+     }
+    }
+   },
+   "signal": {
+    "own": {
+     "base": {
+      "realmatch_fourtris": 0.8408302510160292,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632305870949176
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9053761923144845,
+      "realmatch_fourwide": 0.6563610506699521,
+      "realmatch_blueprint": 0.899429262357568
+     },
+     "sib": {
+      "realmatch_fourtris": 0.9359511104852342,
+      "realmatch_fourwide": 0.608730799403192,
+      "realmatch_blueprint": 0.9211774335233268
+     },
+     "sib_control": {
+      "realmatch_fourtris": 0.9279918858599988,
+      "realmatch_fourwide": 0.6740933029374631,
+      "realmatch_blueprint": 0.918280096460804
+     }
+    },
+    "truth": {
+     "base": {
+      "realmatch_fourtris": 0.9252956645051148,
+      "realmatch_fourwide": 0.5797336127058016,
+      "realmatch_blueprint": 0.9327605762742098
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9957364123008229,
+      "realmatch_fourwide": 0.17358006529921674,
+      "realmatch_blueprint": 0.9959201472154768
+     },
+     "sib": {
+      "realmatch_fourtris": 0.9216825262502424,
+      "realmatch_fourwide": 0.4738862322096969,
+      "realmatch_blueprint": 0.9137359881931437
+     },
+     "sib_control": {
+      "realmatch_fourtris": 0.9165983965770749,
+      "realmatch_fourwide": 0.4352381518254596,
+      "realmatch_blueprint": 0.9124725906255311
+     }
+    }
+   },
+   "bands": {
+    "own": {
+     "base": {
+      "f1": {
+       "0": 0.08439646712463199,
+       "1": 0.3012618296529968,
+       "2": 0.5031753786028335,
+       "3": 0.57465495608532
+      },
+      "call_rate": {
+       "0": 0.017949415284199074,
+       "1": 0.1497735980494601,
+       "2": 0.6474148802017654,
+       "3": 0.873371335504886
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     },
+     "sib": {
+      "f1": {
+       "0": 0.25598335067637873,
+       "1": 0.6192660550458715,
+       "2": 0.5855496453900709,
+       "3": 0.5797013105760439
+      },
+      "call_rate": {
+       "0": 0.21002175686701116,
+       "1": 0.3155694879832811,
+       "2": 0.7528373266078184,
+       "3": 0.9112377850162866
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     }
+    },
+    "truth": {
+     "base": {
+      "f1": {
+       "0": 0.10945273631840798,
+       "1": 0.11241610738255035,
+       "2": 0.5010172939979655,
+       "3": 0.7572446555819478
+      },
+      "call_rate": {
+       "0": 0.014916684857745761,
+       "1": 0.18645161290322582,
+       "2": 0.6475658047985092,
+       "3": 0.9123603351955307
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     },
+     "sib": {
+      "f1": {
+       "0": 0.2758430071862908,
+       "1": 0.3713872832369942,
+       "2": 0.46038781163434905,
+       "3": 0.6889002036659877
+      },
+      "call_rate": {
+       "0": 0.2050498435567198,
+       "1": 0.24838709677419354,
+       "2": 0.5725599813650128,
+       "3": 0.8138966480446927
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     }
+    }
+   },
+   "band_counts": [
+    76605,
+    12488,
+    12458,
+    6449
+   ],
+   "calibration": {
+    "call_rate_drift": {
+     "0": 0.19207234158281208,
+     "1": 0.165795889933821,
+     "2": 0.10542244640605303,
+     "3": 0.03786644951140061
+    },
+    "tolerance": 0.1,
+    "largest": 0.19207234158281208,
+    "every_band_within_tolerance": false,
+    "sparse_bands_gain": true,
+    "clears": false
+   },
+   "claims": {
+    "the_shared_intercept_read_beats_the_banked_read": {
+     "pooled": 0.49383454151408707,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": false,
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": -0.0066419387755101145,
+      "realmatch_fourwide": -0.06452441659232833,
+      "realmatch_blueprint": -0.01357983098591542
+     },
+     "fourwide_auroc": 0.4738862322096969,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": false,
+     "fourwide_above_chance": false,
+     "clears": false
+    },
+    "the_control_does_not_lift": {
+     "sib_minus_control": -0.02650893011740324,
+     "margin": 0.02,
+     "clears": false
+    },
+    "the_calibration_holds": {
+     "call_rate_drift": {
+      "0": 0.19207234158281208,
+      "1": 0.165795889933821,
+      "2": 0.10542244640605303,
+      "3": 0.03786644951140061
+     },
+     "tolerance": 0.1,
+     "largest": 0.19207234158281208,
+     "every_band_within_tolerance": false,
+     "sparse_bands_gain": true,
+     "clears": false
+    }
+   },
+   "fit": {
+    "truth": {
+     "steps": 10,
+     "design": "linear"
+    },
+    "mixed": {
+     "steps": 10,
+     "design": "linear"
+    },
+    "sib": {
+     "steps": 11,
+     "design": "structured"
+    },
+    "sib_control": {
+     "steps": 10,
+     "design": "structured"
+    }
+   }
+  }
+ },
+ "seconds": 2063.647,
+ "merged_from": [
+  "runs/exp199-read-s0.json",
+  "runs/exp199-read-s1.json",
+  "runs/exp199-read-s2.json"
+ ],
+ "population": {
+  "fit_clients": [
+   "realmatch_tetrio_singleplayer",
+   "realmatch_tetrio_tetra_league",
+   "realmatch_tetrio_quickplay"
+  ],
+  "fit_boards_per_client": 180,
+  "held_out_boards": 120,
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+}
