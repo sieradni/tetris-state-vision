@@ -100,8 +100,8 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("**The adoption rule, applied.** `src/` takes nothing", cards)
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("the pixels carry the cross-client direction", state)
-        self.assertIn("the input featurisation is the live axis", state)
-        self.assertIn("the input featurisation is the live axis", DIRECTION.read_text(encoding="utf-8"))
+        self.assertIn("receptive-field axis is closed", state)
+        self.assertIn("the receptive-field axis is closed", DIRECTION.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -8738,3 +8738,33 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **page-compression**, the class V-401, V-404 and V-407 carry for this page. Its standing instrument - the
   focused guard set before the suite - was skipped for the page edits and the full suite found the four in `484.847` s.
 - Named green runs: `runs/suite-checkpoint-r143-job.json` and the focused guard set at the same commit.
+
+## V-409 - the EXP-193 instrument was copied from EXP-192 and kept its arm names
+
+- Symptom: after the copy-and-patch that made `scripts/exp193_input_contrast.py`, the arm keys were renamed but three
+  references were not: the role check still looked up `totals["own"]["pyramid"]`, the print line named `pyramid` and
+  `pyramid_control`, and the control claim's key was `pyramid_minus_control`. Any of the three would have raised
+  `KeyError` after a full fit corpus had been paid for, not before.
+- Root cause: a mechanical rename by whole-word substitution does not see a key that is spelled through a f-string or a
+  dictionary literal, and the copy inherited EXP-192's `ARMS` tuple at the same time as its body.
+- Repair: the keys are `featurisation` and `featurisation_control` throughout, the print line reads them, and the control
+  claim is `featurisation_minus_control`. The `2`-board smoke at seed `0` then ran end to end in `33` s. No bar, population,
+  claim or kill criterion moved.
+- Detection class: **instrument-shape**, the class V-403, V-405 and V-409 carry. Its standing instrument - a grep of the
+  inherited names plus the card's own cheapest instrument before the block - caught it in the same pass.
+- Named green runs: `runs/exp193-read-s0-job.json` to `-s2-job.json` and `runs/suite-checkpoint-r144-job.json`.
+
+## V-410 - the EXP-193 card and page missed two literals their contracts require, and one verdict test pinned a page phrase that moved
+
+- Symptom: the focused guard set failed three tests and none of them on the experiment: the EXP-193 card's cost line read
+  `Cost, from the measured ...` and the card contract needs the literal `Cost:`; the page's new lead put the closing
+  sentence in capitals, so EXP-192's pinning test no longer found the phrase it asserts; and the page went to `404` lines
+  against its `400` guard.
+- Root cause: three compressions under one cap - a label written as prose, a phrase whose case is part of it, and four
+  lines of new checkpoint text spent without freeing the same number.
+- Repair: the card says `Cost:`; the pinning test asserts `receptive-field axis is closed`, the phrase the page's closing
+  statement actually carries, rather than a phrase that has moved on; and five old entries are compressed by a line each,
+  keeping every phrase they are pinned for, so the page is `400`. No bar, population, claim or kill criterion moved.
+- Detection class: **page-compression**, the class V-401, V-404 and V-408 carry. Its standing instrument - the focused
+  guard set before the suite - caught all three before a suite was spent.
+- Named green runs: `runs/suite-checkpoint-r144-job.json` and the focused guard set at the same commit.

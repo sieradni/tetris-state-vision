@@ -17118,7 +17118,7 @@ fixed and the block re-runs from a clean tree. No gate is adjusted.
   features (EXP-191) and two input featurisations, one that removes a flat region's level (EXP-192) and one that keeps it
   (EXP-193), have all been measured against the same five gates. The next card then starts from a closed line, not from
   another transform on the same pixels.
-- Cost, from the measured EXP-192 blocks: `1,514.762`/`1,594.2`/`1,557.4` s and peaks `1,938,370,560`/`1,938,784,256`/
+- Cost: from the measured EXP-192 blocks, `1,514.762`/`1,594.2`/`1,557.4` s and peaks `1,938,370,560`/`1,938,784,256`/
   `1,883,521,024` B a read block, at `2,048` MiB of job commit and `2,400` s a block. Expected: three read blocks, each
   carrying all five gates before its decision numbers, `1,500`-`1,600` s a block solo and up to `2,100` s with two in
   parallel, `4,500`-`5,200` s of block wall in total, plus one `4`-board clean smoke and one `60`-board probe at `~2` min.
@@ -17162,3 +17162,48 @@ in the report's `diagnostics`, are not claims, and enter no admission test.
 - Cost, as measured: the probe above `120.7` s, the three read blocks `1,500`-`1,600` s solo and up to `2,100` s with two in
   parallel at `2,048` MiB each, and one `4`-board clean smoke at about `30` s. Declared caps: `2,048` MiB and `2,400` s a
   block, `4,096` MiB and `2,400` s for the suite.
+
+## Result: EXP-193 - `input-featurisation-fails`: the contrast that keeps a flat region's level does not carry the direction
+
+Merged report `docs/exp193-input-contrast.json` from three bounded per-seed blocks (parts `runs/exp193-read-s0.json` to
+`-s2`, receipts `runs/exp193-read-s0-job.json` to `-s2-job.json`, all `passed`, all `git_dirty: false`, all admitted
+clean at `ef7486a`, `1,769.5` s for seed `0` solo and `1,927.4`/`1,902.6` s for the two in parallel, peaks
+`1,957,928,960`/`1,938,046,976`/`1,884,418,048` B). `void: false`, `merged_from` three, `5,591.6` s of block wall. All five gates reproduced in every
+seed, so the input change is the only difference.
+
+| seed | shipped | banked | candidate | control | composed | `fourwide` AUROC before -> after |
+|---|---|---|---|---|---|---|
+| 0 | 0.455638 | 0.540030 | 0.565487 | 0.575271 | 0.546039 | 0.5797 -> 0.4891 |
+| 1 | 0.455638 | 0.534399 | 0.561734 | 0.567869 | 0.556932 | 0.5797 -> 0.4582 |
+| 2 | 0.455638 | 0.532207 | 0.570539 | 0.583751 | 0.543186 | 0.5797 -> 0.4761 |
+
+Pooled, shipped frame, `120` held-out boards, `540` fit boards a seed. The board median moves `0.398020` ->
+`0.633031`/`0.620541`/`0.597872`, the highest of any arm in the record, and the candidate's pooled read clears `0.560030`
+in all three seeds. Every claim is still refused, and each one for its own reason:
+
+- **Claim 1 refused.** `blueprint` is repaired - it *gains* `0.0306`/`0.0130`/`0.0127` of its own median, where EXP-192
+  cost it `0.0206`/`0.0355`/`0.0217` - and `fourtris` pays only `0.0042`/`0.0028`/`0.0126`. But `fourwide` loses
+  `0.0373`/`0.0945`/`0.0539` of its median (`0.3639`/`0.3103`/`0.3369` against the banked
+  `0.401248`/`0.404830`/`0.390751`), so a client is harmed past the `0.020` trade, and its granted-frame AUROC **falls**
+  `0.5797` -> `0.4891`/`0.4582`/`0.4761`, below chance in all three seeds.
+- **Claim 2 refused, in the same direction as claim 1.** The row-reversed control reads `0.575271`/`0.567869`/`0.583751`,
+  *above* the candidate in every seed by `0.009784`/`0.006135`/`0.013212`, and its `fourwide` AUROC reads
+  `0.8177`/`0.8057`/`0.8287`. A mis-scoped board carries more of this kernel's direction than the correctly scoped one, so
+  the pooled gain this kernel finds is not the board's spatial structure.
+- **Claim 3 refused.** Native and candidate concatenated read `0.546039`/`0.556932`/`0.543186`, below the banked read and
+  far below `max(0.540030, candidate) + 0.020`.
+
+**The measured cause, and why the axis closes here.** EXP-192 and EXP-193 sit at the two ends of one parameter - how much
+of a flat region's own level the normalisation removes. EXP-192 removed it: `fourwide`'s direction appeared (AUROC `0.90`)
+and `blueprint`'s contrast was destroyed (`0.2588` legibility against `0.4758` native, `-0.021` to `-0.036` of its median).
+EXP-193 kept it, by construction, and its pre-block probe reads `0.5023` - the only transform of the line that reads
+*above* the native image - and the direction is gone (`0.458`-`0.489`, below chance) while `blueprint` is restored. The
+term that carries the cross-client direction on the unsolved client **is** the term that deletes a flat region's level, and
+the term that preserves the level carries nothing. No input featurisation can hold both clients inside the `0.020` trade
+by this route, because the two clients ask for opposite values of the one parameter that matters.
+
+- Kill: fires. Claim `1` is refused in all three seeds and `fourwide`'s granted-frame AUROC is below `0.520` in all three
+  (`0.4891`/`0.4582`/`0.4761`). With EXP-191's closed aggregation axis and EXP-192's refused kernel inside the same
+  receptive-field line, the **architecture/receptive-field axis is closed as a whole** (DIRECTION addendum 119).
+- Instrument: `scripts/exp193_input_contrast.py` (`--seeds`, `--report`, `--parts`, `--legibility`), the five attribution
+  rows in the report's `diagnostics`, and `tests/test_input_contrast_verdict.py` pinning the verdict.

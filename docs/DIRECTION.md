@@ -4317,3 +4317,41 @@ additive, because the native half dilutes the pyramid's. The next card on this a
 flat-region contrast: the row-reversed control's own legibility (`0.3461`) sits above the declared transform's
 (`0.2588`), which says the blend strength is where the shipped read is lost, and a transform that keeps it may hold
 `blueprint` while keeping `fourwide`.
+
+### 2026-12-14 - addendum one hundred and nineteen: the receptive-field axis is closed, and the reason is one parameter (EXP-193)
+
+EXP-192 and EXP-193 are the same experiment at the two ends of one parameter: how much of a flat region's own level the
+input normalisation removes. EXP-192 removed it and EXP-193 keeps it by construction - a low-frequency pass `blur_3R(I)`
+plus a gain-limited high-pass clipped to `+/-2` local standard deviations, so the high-pass term is zero wherever the
+region is flat, then the same `0.25` quarter-scale context blend. Nothing is trained and no parameter is added in either.
+
+The two outcomes mirror each other exactly, and that is the closing measurement:
+
+| | EXP-192 (level removed) | EXP-193 (level kept) |
+|---|---|---|
+| pooled read, shipped frame | `0.606689`/`0.602261`/`0.595558` | `0.565487`/`0.561734`/`0.570539` |
+| board median | `0.622845`/`0.618803`/`0.611111` | `0.633031`/`0.620541`/`0.597872` |
+| `fourwide` median change | `+0.1531`/`+0.1104`/`+0.1105` | `-0.0373`/`-0.0945`/`-0.0539` |
+| `blueprint` median change | `-0.0206`/`-0.0355`/`-0.0217` | `+0.0306`/`+0.0130`/`+0.0127` |
+| `fourwide` granted-frame AUROC | `0.9039`/`0.9026`/`0.9042` | `0.4891`/`0.4582`/`0.4761` |
+| its row-reversed control, pooled | `0.584794`/`0.581527`/`0.573088` | `0.575271`/`0.567869`/`0.583751` |
+| shipped-head legibility probe | `0.2588` | `0.5023` |
+
+**The axis is closed as a whole.** Four mechanisms have now been measured against the same five gates on the same
+population: an additive neighbour-mean context map on the features (EXP-191, `0.4917`-`0.5138`, below the banked read), a
+pixel pyramid that removes a flat region's level (EXP-192, `0.5956`-`0.6067`, refused because it costs `blueprint`
+`0.0206`-`0.0355`), and the contrast-preserving successor this addendum closes (EXP-193, `0.5617`-`0.5705`, refused because
+the mis-scoped control beats it and `fourwide`'s AUROC falls below chance). The mechanism's own terms separate the failure:
+the term that carries the cross-client direction on the unsolved client is exactly the term that deletes a flat region's
+level, and the term that keeps the level carries no direction at all. The two held-out clients that matter call for
+opposite values of one parameter, so no input featurisation of this family holds both inside the `0.020` trade. A further
+transform on the same pixels is not a new mechanism; a card that proposes one has to say which of these two measurements
+it overturns.
+
+What the axis did deliver, and what it bounds: the pooled read and the board median are the record's best
+(`0.633031` against the shipped `0.398020`), so the featurisation is a real capacity for pooled accuracy and it is *not*
+where the per-client direction lives in a usable form. What blocks adoption is a per-client trade the programme's own rule
+forbids, and that trade is the owner's to set: `+0.11` to `+0.15` on `fourwide` for `0.021` to `0.036` on `blueprint`. The
+next card starts from the closed line - the read, the lattice, the decoding and the corpus are open - and from the one
+measurement this family produced that no earlier card had: a fixed, untrained input transform moves the pooled board
+median by `0.235`, which means the read is capacity-limited on pixels it can already see.

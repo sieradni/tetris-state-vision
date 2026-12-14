@@ -612,6 +612,15 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-193 closed the receptive-field axis with the mirror image of EXP-192.** Keeping a flat region's own level - a
+low-frequency pass plus a gain-limited high-pass clipped to `+/-2` local standard deviations, then the same quarter-scale
+context - restores `blueprint` (`+0.013` to `+0.031` of its median) and loses the direction: `fourwide` falls
+`0.0373`/`0.0945`/`0.0539` and its AUROC goes `0.5797` -> `0.458`-`0.489`, below chance, while the row-reversed control
+reads higher than the candidate in all three seeds. The term that carries the cross-client direction is exactly the term
+that deletes a flat region's level, so no input featurisation of this family holds both clients inside the `0.020` trade.
+The axis is closed; the pooled board median `0.398020` -> `0.633031` is the best in the record and says the read is
+capacity-limited on pixels it can already see.
+
 **EXP-192 attacked the pixels a cell receives and found the first mechanism that carries the direction.** A
 quarter-scale copy of the image blended into every pixel plus a local contrast normalisation, applied before the unchanged
 `prepare_image`: no parameter, no training, the encoder and checkpoint untouched. The read goes `0.540030` banked ->
