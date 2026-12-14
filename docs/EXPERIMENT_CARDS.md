@@ -17207,3 +17207,79 @@ by this route, because the two clients ask for opposite values of the one parame
   receptive-field line, the **architecture/receptive-field axis is closed as a whole** (DIRECTION addendum 119).
 - Instrument: `scripts/exp193_input_contrast.py` (`--seeds`, `--report`, `--parts`, `--legibility`), the five attribution
   rows in the report's `diagnostics`, and `tests/test_input_contrast_verdict.py` pinning the verdict.
+
+## EXP-194 - the fit population's appearance diversity: a corpus axis for the per-client read
+
+**Why this ground, from the receipts.** The measured state at the EXP-193 close is: board median `0.633031` (EXP-193's
+featurisation, refused), banked read `0.540030`/`0.534399`/`0.532207`, and the per-client medians `fourtris`
+`0.708277`/`0.702022`/`0.701795`, `fourwide` `0.401248`/`0.404830`/`0.390751`, `blueprint` `0.687293`/`0.692121`/`0.691608`.
+The gap between `fourwide` and the other two is `0.30` and no read-side, trunk-side or input-side mechanism closed it. Of the
+three untouched grounds, two are already priced by the record and one is not:
+
+- **Decoding** is priced at `0.005`: EXP-040 measured the checkpoint's own head at `0.847703` at its `0.0` crossing and
+  `0.862637` with the labels choosing the threshold, so every decoding rule on that logit is worth at most `0.005066` -
+  below this programme's `0.020` claim floor. A card there cannot resolve its own bar.
+- **The lattice** is closed by three measurements: EXP-029's granted-lattice read is `0.898894` against `0.656766` at the
+  own lattice, EXP-030 refused a real `+0.190937` for crossing a cell-count ceiling, and EXP-045 measured the deterministic
+  stage at `0.756720` against the checkpoint's own `0.675567` (`stage-over-learned`), so the learned lattice is the worse
+  term and the oracle is below the bar at this baseline.
+- **The corpus** is untouched on the one property that matters here: the read is fitted on `540` boards a seed with **one
+  appearance per client**, so its boundary cannot separate "occupied" from "this client's palette". The per-client trade is
+  the binding constraint the pages name, and it is a property of the fit population.
+
+**Mechanism, one.** The truth-refit read is fitted on the `540` native fit rows **plus** a photometric-jittered copy of each
+fit board: `J(I) = clip(0.85 * I[channels (2,0,1)] + 0.10*255, 0, 255)`. The permutation and the gain are fixed here, the
+jitter is applied to fit images only, and the inference image, encoder, head, checkpoint and training length are unchanged.
+This is a corpus mechanism: the deployed path never sees a jittered image.
+
+**Primary statistic.** The shipped-frame pooled F1 of the `jitter` arm on the `120` held-out boards, per seed, with the
+per-client medians beside it. Nothing is averaged across seeds or frames.
+
+**Wrong-mechanism control, same pixels and same cost.** `jitter_control` fits on the identical extra rows with the truth grid
+flipped top-to-bottom, so the extra rows are real pixels at the same cost and their labels belong to the wrong cells.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; a deterministic linear read fitted from zero by
+Newton. Arms: `base`, `truth`, `mixed` (the gates), `jitter`, `jitter_control`.
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its
+three granted-frame client medians, all at `1e-6`. A gate that does not reproduce stops the card: the cause is found and
+fixed and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, fixed here.**
+
+1. `the_jittered_fit_beats_the_banked_read` - **met** only if, in all three seeds, the shipped-frame pooled read is
+   `>= 0.560030`, **no held-out client's own median is more than `0.020` below its banked median**, and `fourwide`'s
+   granted-frame AUROC is `>= 0.520`. The per-client clause is the admission rule, not a diagnostic: a pooled gain that
+   costs one client more than the trade is refused.
+2. `the_control_does_not_lift` - **met** only if `jitter - jitter_control >= 0.020` pooled at the shipped frame in all
+   three seeds.
+
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at both
+  placements, seeds `0/1/2`, the read fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched and the mechanism claim is refused
+  outright, with the measured cause named in the same closing work.
+- Kill: claim `1` refused in all three seeds **and** `fourwide`'s granted-frame AUROC below `0.520` in all three closes the
+  corpus-appearance ground as a whole.
+- Cost: three read blocks at `2,048` MiB and `2,400` s each, one seed a block. A seed renders `660` boards and runs
+  `1,860` forwards (`540` fit boards at native-own, jittered-own and native-granted, plus `120` decision boards at both
+  placements), against EXP-193's `3,960` forwards at `1,769`-`1,927` s a block, so `800`-`1,000` s a block is expected and
+  `2,400` s is the declared cap. Plus one `60`-board legibility probe and one `4`-board smoke. No accelerator.
+- Disk: one merged report and three part reports under `10` MB against the `1.5` GiB a card may retain; no checkpoint.
+
+**Shape change, disclosed.** Feature width `64`, head, encoder, checkpoint and training length unchanged, parameters added
+`0`, nothing trained. The fit population grows from `180` to `360` rows a training client (`180` native, `180` jittered);
+the inference image is unchanged, so the deployed path is byte-identical to the EXP-193 close. Data touched: the same `540`
+fit boards a seed, each rendered once and jittered once; no held-out label enters any fit.
+
+**Cheapest decisive instrument.** A `60`-board probe of the shipped head's own read on the native and the jittered image
+(`--legibility`): if the jitter is not a legible board at all (below `0.30` against the native `0.4758`), the extra rows
+carry no board and the block is not launched.
+
+**Pre-block legibility probe (run before any block, disclosed).** The shipped head's own read (`logit > 0`, no refit) on
+`60` held-out boards at the shipped frame, `35` s: native `0.4758`, jittered `0.4436`. The jitter is a legible board - it
+costs `0.0322` of the shipped read, far above the card's `0.30` stop rule - so the extra fit rows carry a real board and the
+block is launched unchanged. Both rows are carried in the report's `diagnostics` and enter no admission test.
