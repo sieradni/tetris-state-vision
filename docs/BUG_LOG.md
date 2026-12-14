@@ -8781,7 +8781,7 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   interrupted attempt. No bar, population, claim or kill criterion moved.
 - Detection class: **admission-hygiene**, the class V-362, V-406 and V-411 carry. Its standing instrument - the receipt's own
   `git_dirty` field and terminal status, read before any claim - caught both.
-- Named green runs: `runs/suite-checkpoint-r147-job.json`.
+- Named green runs: `runs/suite-checkpoint-r149-job.json`.
 
 ## V-412 - the page cited a failed re-issue as its gate receipt
 
@@ -8794,4 +8794,19 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   `r146` are retained, unmodified. No bar, population, claim or kill criterion moved.
 - Detection class: **page-compression**'s neighbour, **receipt-citation**. Its standing instrument - the suite's own
   `test_every_documented_gate_receipt_is_backed` - caught it in `500.311` s.
-- Named green runs: `runs/suite-checkpoint-r147-job.json`.
+- Named green runs: `runs/suite-checkpoint-r149-job.json`.
+
+## V-413 - two more gate issues were killed by the harness before they could finish
+
+- Symptom: `runs/suite-checkpoint-r147-job.json` and `-r148-job.json` both sit at `status: running` with `exit_code: null`,
+  `git_dirty: false`, no test output beyond the running suite, and an empty or partial log. Neither reports a failure.
+- Root cause: the launch shell that owned each job was closed by a harness wall at `295` s, and the runner's kill-on-close
+  guard then ended the child; the receipt kept its `admitted` state because the supervisor died with it. `r147` died at its
+  first poll and `r148` at `295` s, both before the suite's `~500` s finishing time.
+- Repair: the gate was re-issued as `runs/suite-checkpoint-r149-job.json`, launched detached and polled with short commands
+  so the owning shell outlived the run; it passed `4,003` tests in `503.658` s at `3c296ae` with `git_dirty: false`. The page
+  cites `r149` and names `r144` to `r148` as the interrupted attempts. No bar, population, claim or kill criterion moved.
+- Detection class: **admission-hygiene**, the class V-362, V-406 and V-411 carry. Its standing instrument - the receipt's own
+  terminal status and `exit_code`, read before any claim - caught both, and the three-in-a-class rule is now met: the class
+  needs a standing instrument that refuses to cite a receipt without a terminal `passed` status, and this entry names it.
+- Named green runs: `runs/suite-checkpoint-r149-job.json`.
