@@ -270,9 +270,12 @@ def analyse(rows, constants, fit_block, started, seeds):
         verdict = "rectangle-localizes-naming-binds"
     else:
         verdict = "rectangle-fails"
-    dead = [name for name in BAR_CLIENTS if (getc(name, "iou_share") or 0.) == 0. and (getc(name, "naming") or 0.) == 0.]
-    family = ("the_panel_localization_family_is_exhausted_here"
-              if [name for name in ("minimal_light_v4", "custom_tile_v4") if name in dead] else "no_kill")
+    never_zero = [name for name in ("minimal_light_v4", "custom_tile_v4") if (getc(name, "iou_share") or 0.) == 0.]
+    dead = [name for name in BAR_CLIENTS
+            if (getc(name, "iou_share") or 0.) == 0. and (getc(name, "naming") or 0.) == 0.]
+    family = ("the_panel_localization_family_is_exhausted" if never_zero else
+              "the_mapping_localizes" if all((getc(name, "iou_share") or 0.) >= SHARE_BAR for name in BAR_CLIENTS)
+              else "no_kill")
     gates = {
         "the_shipped_source_is_untouched": not git_state()["src_dirty"],
         "the_mapping_was_fitted_on_the_seven_fitted_layouts": bool(fit_block["boards"] == 56),
@@ -293,7 +296,11 @@ def analyse(rows, constants, fit_block, started, seeds):
               "per_group": per_group, "per_client": per_client, "claims": claims,
               "gates": gates, "void": not all(gates.values()), "verdict": verdict, "family": family,
               "pooled_naming_held_out": pooled, "pooled_naming_deployed": pooled_deployed,
-              "never_fitted_offset_median": never_offset, "rows": rows,
+              "never_fitted_offset_median": never_offset, "kill": {"dead_groups": dead, "never_zero": never_zero,
+                                                                 "rule": "dead when IoU share and naming are both "
+                                                                         "0.000; the family is exhausted when either "
+                                                                         "never-fitted layout's IoU share is 0.000"},
+              "rows": rows,
               "seconds": round(time.perf_counter()-started, 3)}
     print(json.dumps({"gates": gates, "void": report["void"], "verdict": verdict, "family": family,
                       "claims": {name: claim["verdict"] for name, claim in claims.items()},
