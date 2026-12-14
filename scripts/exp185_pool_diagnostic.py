@@ -385,8 +385,8 @@ def main(argv=None):
             part_report = json.loads(Path(path).read_text(encoding="utf-8"))
             if form is None:
                 form = {"counts": part_report["form"]["counts"], "loss_last": part_report["form"]["loss_last"]}
-            rows.extend({**row, "grids": {"pool": {"hold_best": row["hold_best"], "diagnosis": row["diagnosis"]}}}
-                        for row in part_report["rows"])
+            rows.extend({**{key: value for key, value in row.items() if key != "pool"},
+                         "grids": {"pool": row["pool"]}} for row in part_report["rows"])
         report = analyse(rows, form, started)
         report["merged_from"] = [str(path) for path in arguments.merge]
     else:
@@ -400,8 +400,7 @@ def main(argv=None):
         if arguments.part is not None:
             block = {"part": arguments.part, "form": form,
                      "rows": [{key: value for key, value in row.items() if key != "grids"}
-                              | {"hold_best": row["grids"]["pool"]["hold_best"],
-                                 "diagnosis": row["grids"]["pool"]["diagnosis"]} for row in rows]}
+                              | {"pool": row["grids"]["pool"]} for row in rows]}
             path = arguments.report or (ROOT / "docs" / ("exp185-pool-diagnostic-part%d.json" % arguments.part))
             if arguments.clients and arguments.report is None:
                 path = ROOT / "docs" / ("exp185-slice-%s.json" % arguments.clients.split(",")[0])
