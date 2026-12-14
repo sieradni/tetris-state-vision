@@ -391,7 +391,7 @@ for `0.021`-`0.036` on `blueprint`) stays outside the tree.
 - **Decision rights:** a research decision below product and release scope is the agent's to take and state, with its reason, in the same pass ([AGENTS.md](../AGENTS.md)); thresholds, bars, populations and refusal policy are card parameters.
 - **Do not** read RMS frame error as the objective, and do not read any pooled frame mean as a frame's value: EXP-136 refuses cross-frame monotonicity, the exact frame is best on `65` of `120` boards and worst on the `40` fourwide ones.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md). Defects go to [BUG_LOG.md](BUG_LOG.md); the full receipt record is below.
-**Gate receipt:** `runs/suite-checkpoint-r161-job.json` - the full suite at the commit that carries this page, and it carries
+**Gate receipt:** `runs/suite-checkpoint-r162-job.json` - the full suite at the commit that carries this page, and it carries
 the EXP-183 to EXP-201 verdicts; `-r158` passed `4,090` tests in `698.013` s at `1ec5147`, `-r157` passed `4,075` in
 `735.761` s at `38d6c19`, `-r156` passed `4,062` in `689.394` s at `dde3786`, and `-r144` to `-r151` are V-411 to V-418.
 

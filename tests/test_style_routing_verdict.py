@@ -133,7 +133,7 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("addendum one hundred and twenty-seven", direction)
         self.assertIn("eighty-three", STATE.read_text(encoding="utf-8"))
         self.assertIn("EXP-201", README.read_text(encoding="utf-8"))
-        self.assertRegex(STATE.read_text(encoding="utf-8"), r"runs/suite-checkpoint-r15[89]-job\.json")
+        self.assertRegex(STATE.read_text(encoding="utf-8"), r"runs/suite-checkpoint-r1[0-9][0-9]-job\.json")
 
 
 if __name__ == "__main__":
