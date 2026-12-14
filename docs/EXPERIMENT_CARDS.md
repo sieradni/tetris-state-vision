@@ -16074,3 +16074,57 @@ that never saw the extent vary. The next card must let the extent enter the **fi
 factors with the slot's own size as the label - because a post-hoc search over a dimension the head did not learn is
 measurably worse than leaving it fixed. No extent-search card and no side card is admitted again; the layouts' left panel
 remains the second named obstacle.
+
+## EXP-185 - diagnose before searching: where the confident box lands, and whether the pool can express the slot
+
+Status: **pre-registered before its diagnostic run**, 2026-12-14. Instrument `scripts/exp185_pool_diagnostic.py`; the head
+is `checkpoints/exp183-side-fit.pt`, read with **no refit** and no change to the classifier, the domain, the crop, the
+refinement, the suppression or the label scheme.
+
+- Question: four search terms have been refused (threshold, grid, side, extent). Is the remaining miss the **pool** - no
+  candidate can express the slot at all - the **selection** - a correct candidate exists but ranks low - or a genuine
+  alternative hold-like **region**? Nothing is searched in this card; the board is measured first.
+- What each board records, in board coordinates: the playfield rectangle and cell pitch, the declared hold slot, every
+  declared queue slot, the strongest `hold` box the head produces, its IoU and offset in cells against the hold and every
+  queue slot, whether its centre is inside the playfield, and its region label (`hold`, `queue_<k>`, `playfield`,
+  `elsewhere`). It also records the **candidate-pool ceiling**: the best IoU any candidate in the search's own pool
+  reaches with the true hold slot, that candidate's rank in the head's `hold` order, the pool size, the slot's size in
+  cells and the largest candidate's size in cells.
+- Population: EXP-183's, unchanged, `164` boards - `20` a held-out real-match client at `700000 + client_index*1000 +
+  index`, `12` each on `minimal_light_v4` and `custom_tile_v4` at `860000 + ...`, `8` a fitted layout at `815000 + ...`,
+  `8` a fitted real-match client at `810000 + ...`.
+- Admission: rendered boards only, the shipped read's own frame and pitch, the renderer's declared layout as truth, `src/`
+  untouched, the head read from the cache with no refit, threshold calibrated on the fitted groups only.
+- **Claims, fixed here, per group** (seven fitted layouts, `fourtris`, `fourwide`, `minimal_light_v4`,
+  `custom_tile_v4`), each with hold, queue and first queue apart and the accept rate beside them: (1)
+  `the_hold_box_beats_the_deployed_read` - all four bar clients reach `0.50`; (2)
+  `the_hold_does_not_regress_on_the_fitted_layouts` - `0.839`; (3) `the_queue_head_recovers_the_queue_slots` - `0.50`
+  every group; (4) `the_first_queue_slot_is_found` - `0.50` every group; (5) `the_hold_is_named` - each held-out
+  real-match client `0.50` and the pool `0.455638`; (6) `the_pool_can_express_the_slot` - on every bar client at least
+  `0.50` of boards carry a candidate at IoU `0.5` with the true hold slot; (7) `the_offset_shrinks_below_exp182` - the
+  never-fitted median absolute horizontal offset is below `22.7` cells.
+- **Kill line per group, fixed here:** a group is dead for this head when its hold share is `0.000` and its pool ceiling
+  is below `0.5` on more than half its boards, and it is dead for the *bar* when its pool ceiling is below `0.5` on more
+  than half its boards whatever the head does.
+- **The arm is chosen by the measurement, by this rule, fixed before the run:** (a) if any bar client's pool reaches IoU
+  `0.5` on fewer than `0.50` of its boards, the **pool** is binding, the arm is **none**, and the card records a no-go
+  with the plan pivot, because no head can admit a box the pool cannot express; (b) else if the best pool candidate's
+  median rank on any bar client exceeds `10`, the **selection** is binding and the arm is **board-anchored
+  disambiguation**: the `hold` order is re-scored as `log p + w * anchor`, where `anchor` is the fitted groups' own
+  empirical distribution of the slot's offset from the board's edge (side, column bucket, row bucket, occupancy of the
+  crop's inner border), with `w` calibrated on the fitted groups only and applied unchanged to the held-out groups; (c)
+  else the score's ranking is binding and the arm is **none** with the pivot. Exactly one branch is run.
+- **Resolution.** The unit is the board; `20` boards resolve `0.167` and `12` boards `0.215` at a `0.3` spread. A pool
+  ceiling is an IoU, a rank is an integer, an offset is a median in cells.
+- **Artifact determination:** `pool-ceiling` (branch a), `selection-generalizes` / `selection-fails` (branch b),
+  `score-binding` (branch c), `void` (a gate failed). Only `selection-generalizes` wires anything into the read.
+- Cost: `164` boards at EXP-183's `7.0` s a board (~`1,550` s), no fit; ceiling `1,280` MiB, `2,400` s and `400` work
+  items. Branch b adds one re-scored pass over stored boxes, priced at under `60` s.
+- Disk: the report `docs/exp185-pool-diagnostic.json` (~`1` MB of per-board records) and, on branch b, the same file
+  rewritten with the arm's figures; no frame, crop or array is retained.
+- Cheapest instrument: **the candidate-pool ceiling and the best candidate's rank** - two numbers a board, and they say
+  whether anything is left to select.
+- Disclosed pilot: six boards of the three held-out real-match clients, `35.2` s, pool ceiling met on `6` of `6` with a
+  median `0.668` and a median best rank of `14.5` - so on that pair the pool can express the slot and the selection is
+  the term. It times the instrument; the full run decides, and the four bar clients include two the pilot did not read
+  with layouts.
