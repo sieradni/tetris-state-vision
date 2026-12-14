@@ -15885,3 +15885,58 @@ panel's **side** - and it must enter as an input the score can read, not as a ru
 `0.3` spread, so the `0.50` shares were resolvable; `0` of `24` and `6` of `60` are not near their bars, and the offsets
 are `22.7` cells against a `0.5`-cell slot, so the refusal is about the mechanism and not the population. Cost was `164`
 boards at `7.07` s a board. No ceiling was breached.
+
+## EXP-183 - the candidate's board side as an explicit input to the four-outcome head: does it restore the hold box?
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp183_side_channel.py`, built on
+`exp179_slot_detector.py`, `exp181_role_slots.py` and `exp182_accept_calibration.py` - the crop, the domain, the
+refinement, the suppression, the naming read, the four-role label scheme, the fit and evaluation populations and the
+seeds are theirs, unchanged.
+
+- Question: EXP-182 measured the binding term and named it. The strongest `hold` box sits a median **`22.7` cells**
+  horizontally from the declared hold slot on the two never-fitted layouts, at a mean probability of `0.95`, while it
+  sits `0.2` cells away on the fitted ones - the head learned the fit population's **side of the board**, not the crop's
+  role - and the accept threshold (`0.20`-`0.50`, flat) and the grid (`0.25`-cell step, worse) are both spent. Does
+  feeding the side in as a feature restore the hold box on the never-fitted layouts?
+- **The one change.** One extra scalar on the head's input: `+1` when the candidate sits to the right of the board, `-1`
+  when it sits to the left, read from the candidate's own declared side. `Linear(33, 4)` replaces `Linear(32, 4)`,
+  `14,184` parameters against `14,180`. The packaged classifier is not re-weighted or retuned, the domain, crop,
+  refinement, suppression and label scheme are unchanged, and `0.455638`/`0.540030` do not move.
+- **Side as a feature, not a rule.** Nothing is applied after the score: the scalar enters the same linear head that
+  produces the four outcomes, so a `side`-conditional preference is learned rather than imposed.
+- **The pilot, disclosed.** Two boards of one fitted real-match client with an **untrained** head: `48` positive and
+  `300` background crops, the stored structure correct, `forward` `[5, 4]`, figures all `0.000` because the head is
+  untrained. It shows the plumbing only and is not evidence.
+- **The threshold is calibrated, not fixed.** The sweep is EXP-182's - `0.20`, `0.25`, `0.30`, `0.35`, `0.40`, `0.45`,
+  `0.50` from stored scores - and the setting is chosen on the **seven fitted layouts only** by EXP-182's rule (highest
+  fitted hold share, then queue, then first queue, then the higher threshold), then applied unchanged to `fourtris`,
+  `fourwide`, `minimal_light_v4` and `custom_tile_v4`. No per-layout setting exists in the report.
+- Population: EXP-181's, unchanged. Fit `90` boards (`16` a real-match training client, `6` a fitted layout);
+  evaluation `164` boards - `20` a held-out real-match client at `700000 + client_index*1000 + index`, `12` each on
+  `minimal_light_v4` and `custom_tile_v4` at `860000 + ...`, `8` a fitted layout at `815000 + ...`, `8` a fitted
+  real-match client at `810000 + ...`.
+- Admission: rendered boards only, the shipped read's own frame and pitch, the renderer's declared layout as truth,
+  `src/` untouched, the fit disjoint from every evaluation population, the fit carrying all four roles.
+- **Claims, fixed here, each per layout group** - the seven fitted layouts, `fourtris`, `fourwide`,
+  `minimal_light_v4`, `custom_tile_v4` - with hold, queue and first-queue apart and the accept rate at the hold slot
+  beside them: (1) `the_hold_box_beats_the_deployed_read` - `fourtris`, `fourwide`, `minimal_light_v4` and
+  `custom_tile_v4` each reach `0.50` of their boards with a hold box at IoU `>= 0.5`; (2)
+  `the_hold_does_not_regress_on_the_fitted_layouts` - the seven fitted layouts keep `0.839`; (3)
+  `the_queue_head_recovers_the_queue_slots` - `0.50` every group; (4) `the_first_queue_slot_is_found` - `0.50` every
+  group; (5) `the_hold_is_named` - each held-out real-match client `0.50` and the pool `0.455638`.
+- **The geometry claim, reported beside them and not counted in the verdict:** the median absolute horizontal offset of
+  the strongest `hold` box on the never-fitted layouts, against EXP-182's `22.7` cells, with a `5.0`-cell bar. The
+  verdict is the five claims above; this figure says whether the mechanism worked even when the boxes do not.
+- **Resolution.** The unit is the board; `20` boards a client resolve `0.167` and `12` boards a layout `0.215` at a
+  `0.3` spread, so a `0.50` share is a count and a `0.20`-wide naming gap is resolvable; the offset is a median in cells.
+- **Artifact determination:** `side-generalizes` (all five), `side-partial` (three or four), `side-fails` (two or
+  fewer), `void` (a gate failed). `side-generalizes` wires the detector into the state read path in a following card.
+- Kill: the one added scalar, the four roles, the seven thresholds, the calibration rule, the `0.10` refine, the `0.30`
+  suppression, the `0.50`/`0.839`/`0.50`/`0.455638` bars and the population are fixed before this run; a re-issue is a
+  new card naming this one.
+- Cost: `90` fit boards plus `164` evaluation boards at EXP-182's `7.0` s a board (~`1,800` s), ceiling `1,280` MiB,
+  `3,600` s and `300` work items.
+- Disk: the report `docs/exp183-side-channel.json` and the fit cache `checkpoints/exp183-side-fit.pt` (~`64` KB, in the
+  repository's ignored `checkpoints/` folder, no optimizer state); no frame, crop or array is retained.
+- Cheapest instrument: **the horizontal offset of the strongest `hold` box on the never-fitted layouts** - one argmax a
+  board, and the exact figure EXP-182 named.
