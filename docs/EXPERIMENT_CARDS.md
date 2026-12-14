@@ -16262,6 +16262,58 @@ declared `1,280` MiB; `docs/BUG_LOG.md` V-395 carries the earlier kills and the 
 
 **Nothing wired in.** `src/` untouched, `0.455638` stays deployed and `0.540030` banked, nothing pushed.
 
+## EXP-187 - the panel rectangle is determined, not searched: does a mapping fitted on the seven fitted layouts predict
+the two never-fitted layouts' hold panel, and does naming it read the piece?
+
+Status: **pre-registered before its run**, 2026-12-14. Instrument `scripts/exp187_panel_rectangle.py`. Read first: EXP-186's
+report `docs/exp186-panel-window.json`, its result block, DIRECTION addendum 112 and PLAN step (xiii); the working tree
+sits at `0347e69`, `runs/suite-checkpoint-r130-job.json` is green (`3,945` tests), `0.455638` is deployed and `0.540030`
+is banked.
+
+- Question: EXP-186 put the panel inside the pool (`0.658` and `0.819` best IoU, met on `24` of `24`) and the unchanged
+  score still ranked the true slot at `504.5` and `2392`, so the search picks channel panels at any window width. EXP-186's
+  reframe is that the rectangle is **determined** - the hold panel sits a near-constant `2.7`-`4.9` cells from the frame
+  edge on its declared side, so the playfield rectangle, the cell pitch and the declared panel side and offsets fix it. Does
+  a mapping fitted on the seven fitted layouts predict the panel on the four bar clients, and does the existing naming read
+  then name it?
+- **The one change.** A predicted rectangle replaces the candidate grid: `pad` (far edge to the frame edge in cells),
+  `width`, `height` and the panel's top offset from the playfield top, each a **median over the 56 fitted-layout boards**,
+  pooled per declared side when that side has at least eight fitted boards, and applied **unchanged** to all four bar
+  clients. The rectangle is named by the existing read (`silhouette_guess`, unchanged). No threshold, candidate grid, crop,
+  head, refinement, suppression or label changes; nothing is searched.
+- Population: EXP-186's, unchanged, `164` boards on the same seeds - `20` a held-out real-match client at `700000 +
+  client_index*1000 + index`, `12` each on `minimal_light_v4` and `custom_tile_v4` at `860000 + ...`, `8` a fitted layout
+  at `815000 + ...`, `8` a fitted real-match client at `810000 + ...`.
+- Admission: rendered boards only, the shipped read's own frame and playfield, the renderer's declared layout as truth, the
+  renderer's client declaration for the panel's side, `src/` untouched, every fitted constant estimated on the fitted
+  layouts only.
+- **Claims, fixed here, per group** (the seven fitted layouts, `fourtris`, `fourwide`, `minimal_light_v4`,
+  `custom_tile_v4`): (1) `the_mapping_localizes_the_panel` - on each of the four bar clients at least `0.50` of boards reach
+  IoU `0.5` between the predicted rectangle and the true panel; (2) `the_naming_reads_the_predicted_rectangle` - naming
+  that rectangle recovers `0.50` of each bar client's declared hold piece; (3) `the_naming_beats_the_deployed_read` - the
+  pooled naming over the three held-out real-match clients is at least `0.455638` and no bar client is below the deployed
+  path's accuracy on the same boards, read from EXP-186's committed report; (4) `the_fitted_layouts_do_not_regress` - the
+  seven fitted layouts name `0.839`; (5) `the_offset_shrinks_below_exp182` - the never-fitted median absolute horizontal
+  offset of the predicted centre is below `22.7` cells.
+- Kill: per group, fixed here, a group is dead when its IoU share is `0.000` and its naming is `0.000`; the mapping is dead
+  outright if **either** never-fitted layout's IoU share is `0.000` - that is the statement that the panel-localization
+  family is exhausted, and the reframed question is handed back instead of a further variant being proposed.
+- **The decision rule, fixed before the run.** `rectangle-generalizes` if all five claims are met; then, and only then, the
+  minimal wiring into `src/` is added and proven on a real read. `rectangle-localizes-naming-binds` if claim 1 holds on all
+  four bar clients and claim 4 holds, but claim 2 or 3 is refused - then the rectangle is determined and the naming read is
+  the obstacle. `rectangle-fails` otherwise, with the measured IoU share named per client.
+- **Resolution.** The unit is the board; `20` boards resolve `0.167` and `12` boards `0.215` at a `0.3` spread. The
+  rectangle measure is an IoU and the offset a cell count.
+- Cost: `164` boards at roughly `1.2` s a board, so about `200` s plus fifteen renders; one bounded launch, ceiling `1,280`
+  MiB, `900` s and `400` work items.
+- Disk: the merged report `docs/exp187-panel-rectangle.json` (~`1.5` MB, per-board rows); no frame, crop or array retained.
+- Cheapest instrument: **the predicted rectangle's IoU on the two never-fitted layouts** - the number EXP-186 left at a
+  `504.5` and `2392` median rank for the search to reach.
+- Disclosed pilot: the fit ran once on `8` fitted-layout boards of a single client (`web_grid_v4`) as a smoke test, in
+  sample only (`IoU 0.888`, naming `0.75`, band naming `0.125`). It checked that the instrument runs; it says nothing
+  about any bar client, and the card's bars are above.
+
+
 **Run shape, disclosed.** Five single launches of this instrument were killed by the host memory guard (exit `125`,
 `os_commit_pressure`) at `973`, `13`, `336` and `742` s with the job's own peak under `925` MB, so the same population was
 read as `15` short bounded blocks (`runs/exp185-slice-*-job.json`, all `passed`, peaks `808`-`874` MB inside the declared
