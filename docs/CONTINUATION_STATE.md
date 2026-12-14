@@ -282,9 +282,8 @@ is unimplemented at this checkpoint.
 
 ## The latest checkpoints
 1. **2026-12-14 (seventy) - the cross-client inversion is not a feature-moment shift.** A label-free second-order
-   alignment lifts the shipped read `0.455638` -> `0.512253`/`0.516568`/`0.515912` and beats its wrong-statistics
-   control by `0.073`-`0.082`, while the inverted client's granted-frame AUROC stays below chance and the
-   first-order arm reproduces it exactly. Report `docs/exp188-feature-alignment.json`; V-397, V-398.
+   alignment lifts the shipped read `0.455638` -> `0.512253`/`0.516568`/`0.515912` and beats its control by
+   `0.073`-`0.082`, while the inverted client stays below chance. Report `docs/exp188-feature-alignment.json`; V-397/398.
 2. **2026-12-13 (sixty-one) - the shipped ranking saturates even when its domain contains the truth.** EXP-178 gave
    `align_hold`'s own ranking a domain in cells of the read's lattice: the truth is inside the candidate set on
    `120` of `120` boards, is the search's first choice on `0` of `120`, and sits at a median rank of `9,560` of
