@@ -17517,3 +17517,42 @@ fixed and the block re-runs from a clean tree. No gate is adjusted.
 **Shape change, disclosed.** Feature width `64`, head, encoder, checkpoint and training length unchanged, parameters added
 `0`, nothing trained, the fit's board count unchanged at `180` a training client. Only the identity of those boards changes,
 and the selection is a declared function of each candidate's own label grid.
+
+### Result: EXP-196 - `board-population-fails`, and the kill fires
+
+Run at `docs/exp196-board-population.json` (three blocks, `2,263.860` s, `void: false`, all five gates green in every seed).
+Shipped frame, `120` held-out boards, pooled F1:
+
+| seed | base | truth (banked) | mixed | **holes** | holes control | holes - banked | holes - control |
+|---|---|---|---|---|---|---|---|
+| 0 | `0.455638` | `0.540030` | `0.516118` | **`0.526283`** | `0.535449` | `-0.013747` | `-0.009166` |
+| 1 | `0.455638` | `0.534399` | `0.511457` | **`0.525620`** | `0.536027` | `-0.008779` | `-0.010408` |
+| 2 | `0.455638` | `0.532207` | `0.516305` | **`0.526734`** | `0.525016` | `-0.005473` | `+0.001718` |
+
+Board median `0.615385`/`0.609851`/`0.612040` against the banked `0.616516`/`0.604826`/`0.614144`. Per-client own medians
+against the banked read: `fourtris` `-0.009792`/`-0.003319`/`-0.005285`, `fourwide`
+`-0.016358`/`-0.003647`/`-0.002631`, `blueprint` `-0.009257`/`-0.004009`/`-0.024941`. Granted-frame `fourwide` AUROC
+`0.4492`/`0.4613`/`0.4063` against the shipped head's `0.5797`, and the control's `0.4572`/`0.4546`/`0.4516`. The selection's
+own hole means are `134.0`/`132.6`/`132.3` chosen against `132.6`/`131.6`/`131.2` natural and `130.5`/`130.2`/`133.5`
+scrambled.
+
+- `the_hole_stratified_fit_beats_the_banked_read` - **refused.** The bar is `0.560030` and the worst seed reads `0.525620`,
+  `0.034410` short; every seed is *below* the banked read (`-0.013747`/`-0.008779`/`-0.005473`), and seed `2` breaks the
+  per-client clause with `blueprint` at `-0.024941` against the `0.020` bound.
+- `the_control_does_not_lift` - **refused.** The control gap is `-0.009166`/`-0.010408`/`+0.001718`, all below the `0.020`
+  margin, and the control reads *higher* than the candidate in seeds `0` and `1`.
+
+**The measured cause, named.** The board population is not the lever, and the sparse end is where the direction lives. Giving
+each hole-count tercile a third of the fit moves the pooled read *down* by `0.005473` to `0.013747` and takes `fourwide`'s
+granted-frame AUROC from `0.5797` to `0.4063`-`0.4613`, below chance in all three seeds - the same client whose boards are
+the sparsest (`141.6` mean holes against `blueprint`'s `125.7`). The transposed-selection control is level with the candidate
+(`-0.009166`/`-0.010408`/`+0.001718`), so the tercile structure carries no effect of its own, and the selection's mean hole
+count barely moves (`134.0`/`132.6`/`132.3` against `132.6`/`131.6`/`131.2` natural): re-sorting a `360`-board pool changes
+which boards enter the fit but not the population's centre.
+
+**The kill fires.** Claim `1` is refused in all three seeds **and** `fourwide`'s granted-frame AUROC is below `0.520` in all
+three, which is the card's kill condition, so the hole-stratified board population is closed as a whole. With EXP-194
+(appearance), EXP-195 (cell depth) and this card, the fit population's composition is now priced on all three of its axes -
+how the boards look, how their cells are weighted, and which boards they are - and none of them moves the read. What is left
+is not the fit's composition but the read's capacity on pixels it already sees, which is the `0.633031` board median EXP-193
+measured and the `0.026%` per-cell error the release gate needs.

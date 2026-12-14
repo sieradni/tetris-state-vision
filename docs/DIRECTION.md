@@ -4419,3 +4419,32 @@ that statistic below `0.520` in all three, so **the ground is not closed**: what
 cells cannot be the lever. The measured split is therefore a property of the shipped head's error and not of the read's
 weighting, and the next card on this ground has to change *which boards* the fit is drawn from rather than how they are
 weighted. `src/` takes nothing; the deployed read is `0.455638` and the banked read is `0.540030`.
+
+### 2026-12-14 - addendum one hundred and twenty-two: the fit's board population is not the lever either, and the kill fires (EXP-196)
+
+The last addendum priced a weight on the same cells. This one prices **which boards** the fit is drawn from. The reason came
+from the hole profile of the six clients' boards: the client the read loses, `fourwide`, has the sparsest boards of all six
+(`141.6` mean holes, `154` median, `178` q90), and the client it reads best, `blueprint`, the densest (`125.7`/`136`/`167`),
+while stack height does not separate them (`31.8`-`39.7` filled cells). EXP-196 therefore selected `180` boards a training
+client from `360` candidates so that each hole-count tercile contributed `60`, and changed nothing else.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| banked truth refit | `0.540030` | `0.534399` | `0.532207` |
+| hole-stratified fit | `0.526283` | `0.525620` | `0.526734` |
+| scrambled-tercile control | `0.535449` | `0.536027` | `0.525016` |
+| `fourwide` granted AUROC | `0.4492` | `0.4613` | `0.4063` |
+| control's `fourwide` AUROC | `0.4572` | `0.4546` | `0.4516` |
+
+The bar was `0.560030` and the worst seed is `0.034410` short; every seed is below the banked read, the scrambled-tercile
+control is level with the candidate and above it in two of three seeds, and `fourwide`'s granted-frame AUROC falls below
+chance in all three. The selection's own mean hole count barely moves (`134.0`/`132.6`/`132.3` against `132.6`/`131.6`/`131.2`
+natural), so re-sorting a `360`-board pool changes which boards enter the fit but not the population's centre.
+
+**The kill fires.** Claim `1` is refused in all three seeds and `fourwide`'s granted-frame AUROC is below `0.520` in all
+three, which is the card's condition, so the hole-stratified board population is closed as a whole. With EXP-194
+(appearance), EXP-195 (cell depth) and this card, the fit population's composition is priced on all three of its axes - how
+the boards look, how their cells are weighted, and which boards they are - and none of them moves the read. The remaining
+term is the read's capacity on pixels it already sees: the `0.633031` board median EXP-193 measured and the `0.026%`
+per-cell error the release gate needs. `src/` takes nothing; the deployed read is `0.455638` and the banked read is
+`0.540030`.

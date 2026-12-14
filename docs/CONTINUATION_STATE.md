@@ -4,11 +4,12 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Depth reweighting of the same fit cells is not a lever, and the direction survives it (EXP-195).** Reweighting the
-identical `540` boards' cells so four depth bands each hold `1/4` of the fit reads `0.536099`/`0.535341`/`0.543115` against
-the banked `0.540030`/`0.534399`/`0.532207` - `0.024689` short of the `0.560030` bar in the worst seed - with its control
-within `0.007294` and `fourtris` down `0.025551`. Both claims are refused; the receptive-field axis is closed and the
-corpus-appearance ground is closed. `fourwide`'s AUROC holds `0.5657`-`0.5921`, so the kill does not fire.
+**The fit's board population is not the lever either, and the kill fires (EXP-196).** Selecting `180` boards a
+training client from `360` candidates so each hole-count tercile contributes `60` reads `0.526283`/`0.525620`/`0.526734`
+against the banked `0.540030`/`0.534399`/`0.532207` - below the banked read in every seed and `0.034410` short of the
+`0.560030` bar in the worst - with its scrambled-tercile control level and `fourwide`'s granted-frame AUROC down to
+`0.4063`-`0.4613`. Both claims are refused and the kill fires; the receptive-field axis is closed and the
+corpus-appearance ground is closed with it.
 
 **The panel's column is determined, its row is not (EXP-187), and the refusal wall's levers are closed (EXP-155 to
 EXP-160).** The predicted panel column lands within `0.12`-`0.71` cells while its row is `1.99`-`4.67` out on a
@@ -284,22 +285,22 @@ all**, noted boards included, so the notes cannot yet supervise refusal and "unk
 is unimplemented at this checkpoint.
 
 ## The latest checkpoints
-1. **2026-12-14 (seventy-seven) - depth reweighting of the same fit cells is not a lever.** The identical `540` boards'
+1. **2026-12-14 (seventy-eight) - the fit's board population is not the lever, and the kill fires.** `180` boards a
+   training client selected from `360` candidates so each hole-count tercile contributes `60`: `0.526283`/`0.525620`/
+   `0.526734` against the banked `0.540030`/`0.534399`/`0.532207`, control level, `fourwide` AUROC `0.4063`-`0.4613`. Both claims refused; kill fires. `docs/exp196-board-population.json`.
+2. **2026-12-14 (seventy-seven) - depth reweighting of the same fit cells is not a lever.** The identical `540` boards'
    cells, weighted so four depth bands each hold `1/4` of the fit, read `0.536099`/`0.535341`/`0.543115` against the
-   banked `0.540030`/`0.534399`/`0.532207` with the control within `0.007294` and `fourtris` `-0.025551`. Both claims refused; `fourwide`'s AUROC `0.5657`-`0.5921` keeps the ground open. `docs/exp195-depth-support.json`.
-2. **2026-12-14 (seventy-six) - appearance diversity in the fit population lifts the pooled read and destroys the
+   banked `0.540030`/`0.534399`/`0.532207` with the control within `0.007294` and `fourtris` `-0.025551`. Both claims refused; `fourwide`'s AUROC `0.5657`-`0.5921` keeps the ground open. `docs/exp195-depth-support.json`. 3. **2026-12-14 (seventy-six) - appearance diversity in the fit population lifts the pooled read and destroys the
    direction.** A jittered copy of every fit board reads `0.547846`/`0.537023`/`0.537753` against the banked
    `0.540030`/`0.534399`/`0.532207`, but `fourwide`'s granted AUROC falls to `0.4229`-`0.4740` while the control collapses to
-   `0.186`-`0.208`. Refused; kill fires. 3. **2026-12-14 (seventy-five) - the contrast that protects a client loses the direction, and the axis closes.** A
+   `0.186`-`0.208`. Refused; kill fires. 4. **2026-12-14 (seventy-five) - the contrast that protects a client loses the direction, and the axis closes.** A
    low-frequency pass plus a gain-limited high-pass clipped to `+/-2` local standard deviations reads `0.565487`/`0.561734`/
    `0.570539`, `blueprint` `+0.013`-`+0.031`, but `fourwide` `-0.037`-`-0.095` at AUROC `0.458`-`0.489`. Refused.
-4. **2026-12-14 (seventy-four) - the pixels carry the cross-client direction, and the trade refuses them.** A
-   quarter-scale copy blended at `0.5` plus a local contrast normalisation reads `0.606689`/`0.602261`/`0.595558` against the
+5. **2026-12-14 (seventy-four) - the pixels carry the cross-client direction, and the trade refuses them.** A quarter-scale copy blended at `0.5` plus a local contrast normalisation reads `0.606689`/`0.602261`/`0.595558` against the
    banked `0.540030`, `fourwide` granted AUROC `0.5797` -> `0.90`, the control `0.0207`-`0.0225` behind, `blueprint` down.
-5. **2026-12-14 (seventy-three) - the field of view buys a fit inside a client and no transfer.** Neighbour means through a
-   `192 -> 64` map read `0.491655`/`0.494227`/`0.513775` and lose to their column-major control in two of three seeds;
-   `fourwide` AUROC `0.2550`-`0.3726` is still below chance. Kill fires. `docs/exp191-cell-context.json`.
-6. **2026-12-14 (seventy-one) - the graph manifold carries the client's structure and not its direction.** A self-tuned
+6. **2026-12-14 (seventy-three) - the field of view buys a fit inside a client and no transfer.** Neighbour means through a
+   `192 -> 64` map read `0.491655`/`0.494227`/`0.513775` and lose to their column-major control in two of three seeds; `fourwide` AUROC `0.2550`-`0.3726` is still below chance. Kill fires. `docs/exp191-cell-context.json`.
+7. **2026-12-14 (seventy-one) - the graph manifold carries the client's structure and not its direction.** A self-tuned
    kNN graph on each client's own unlabelled cells beats its wrong-structure control by `+0.048`-`+0.050` and still reads
    `0.285642`/`0.273936`/`0.283881` against `0.455638`. Kill fires: the trunk's objective does not carry the direction either. `docs/exp189-graph-map.json`.
 7. **2026-12-14 (seventy) - the cross-client inversion is not a feature-moment shift.** A label-free second-order alignment
@@ -383,9 +384,9 @@ on `blueprint`) stays outside the tree.
 - **Defects:** a new defect goes to [BUG_LOG.md](BUG_LOG.md) with symptom, cause, detection class, instrument, green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r153-job.json` - the full suite at the commit that carries this page, and it carries
-the EXP-183 to EXP-195 verdicts; `-r152` passed `4,014` tests in `489.858` s at `120168e`, `-r151` failed only on this
-page's stale citation, and `-r144` to `-r150` are the attempts V-411 to V-414 record.
+**Gate receipt:** `runs/suite-checkpoint-r154-job.json` - the full suite at the commit that carries this page, and it carries
+the EXP-183 to EXP-196 verdicts; `-r153` passed `4,025` tests in `502.381` s at `8346d61`, `-r152` passed `4,014` at
+`120168e`, and `-r144` to `-r151` are the attempts V-411 to V-415 record.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
