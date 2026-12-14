@@ -289,20 +289,20 @@ is unimplemented at this checkpoint.
    banked `0.540030`/`0.534399`/`0.532207`, board median `0.613856`-`0.618037`, no client harmed, but `fourwide`'s granted
    AUROC `0.5797` -> `0.4229`-`0.4740` while the control collapses to `0.186`-`0.208`. Refused; kill fires.
 2. **2026-12-14 (seventy-five) - the contrast that protects a client loses the direction, and the axis closes.** A
-   low-frequency pass plus a gain-limited high-pass clipped to `+/-2` local standard deviations, so flat regions keep their
-   level, then the quarter-scale context: `0.565487`/`0.561734`/`0.570539` pooled, `blueprint` `+0.013`-`+0.031`, but
-   `fourwide` `-0.037`-`-0.095`, its AUROC `0.458`-`0.489`, and the control above the candidate in all three seeds. Refused.
+   low-frequency pass plus a gain-limited high-pass clipped to `+/-2` local standard deviations, then the quarter-scale
+   context: `0.565487`/`0.561734`/`0.570539` pooled, `blueprint` `+0.013`-`+0.031`, but `fourwide` `-0.037`-`-0.095` at
+   AUROC `0.458`-`0.489`, the control above the candidate in all three seeds. Refused.
 3. **2026-12-14 (seventy-four) - the pixels carry the cross-client direction, and the trade refuses them.** A
-   quarter-scale copy blended at `0.5` plus a local contrast normalisation, before the unchanged `prepare_image`, with no
-   parameter and no training: `0.606689`/`0.602261`/`0.595558` against the banked `0.540030`, board median `0.398020` ->
-   `0.611111`-`0.622845`, `fourwide` granted AUROC `0.5797` -> `0.90`, the control `0.0207`-`0.0225` behind, `blueprint` `0.021`-`0.036` down.
+   quarter-scale copy blended at `0.5` plus a local contrast normalisation: `0.606689`/`0.602261`/`0.595558` against the
+   banked `0.540030`, board median `0.398020` -> `0.611111`-`0.622845`, `fourwide` granted AUROC `0.5797` -> `0.90`, the
+   control `0.0207`-`0.0225` behind, `blueprint` `0.021`-`0.036` down.
 4. **2026-12-14 (seventy-three) - the field of view buys a fit inside a client and no transfer.** Neighbour means through a
    `192 -> 64` map read `0.491655`/`0.494227`/`0.513775`, lose to their column-major control in two of three seeds, and fit
    the rows within `0.004` BCE; `fourwide` AUROC `0.2550`-`0.3726` is still below chance. Kill fires. `docs/exp191-cell-context.json`.
 5. **2026-12-14 (seventy-one) - the graph manifold carries the client's structure and not its direction.** A self-tuned
    kNN graph on each client's own unlabelled cells beats its wrong-structure control by `+0.048`-`+0.050` and still reads
-   `0.285642`/`0.273936`/`0.283881` against `0.455638` shipped, `0.371222`/`0.369644`/`0.360716` composed, `fourwide` below
-   chance. Kill fires. Report `docs/exp189-graph-map.json`; V-399, V-400.
+   `0.285642`/`0.273936`/`0.283881` against `0.455638` shipped, `0.371222`/`0.369644`/`0.360716` composed, `fourwide` below chance;
+   chance; before it the trunk's objective does not carry the direction either. Kill fires. `docs/exp189-graph-map.json`.
 6. **2026-12-14 (seventy) - the cross-client inversion is not a feature-moment shift.** A label-free second-order alignment
    lifts the shipped read `0.455638` -> `0.512253`/`0.516568`/`0.515912` and beats its control by `0.073`-`0.082`, with the inverted client below chance. `docs/exp188-feature-alignment.json`; V-397/398.
 7. **2026-12-13 (sixty-one) - the shipped ranking saturates even when its domain contains the truth.** EXP-178 gave
@@ -384,9 +384,9 @@ on `blueprint`) stays outside the tree.
 - **Defects:** a new defect goes to [BUG_LOG.md](BUG_LOG.md) with symptom, cause, detection class, instrument, green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r150-job.json` - the full suite at the commit that carries this page, and it carries
-the EXP-183 to EXP-193 verdicts; `-r149` passed `4,003` tests in `503.658` s at `3c296ae` with `git_dirty: false`, and
-`-r144` to `-r148` are the five interrupted attempts V-411 to V-413 record.
+**Gate receipt:** `runs/suite-checkpoint-r152-job.json` - the full suite at the commit that carries this page, and it carries
+the EXP-183 to EXP-194 verdicts; `-r151` failed only on this page's stale `r150` citation, `-r150` and `-r149` passed
+`4,003` tests in `502.515` s and `503.658` s, and `-r144` to `-r148` are the interrupted attempts V-411 to V-413 record.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
