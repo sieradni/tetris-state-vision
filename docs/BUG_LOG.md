@@ -8777,8 +8777,21 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   (`M README.md`), and the job was already dead when the receipt was first read - the supervisor never wrote a terminal
   status, so the receipt kept its `admitted` state.
 - Repair: the readme was committed, the tree verified clean before the next admission, and the gate re-issued as
-  `runs/suite-checkpoint-r145-job.json`, which is the receipt this page cites. `r144` is retained, unmodified, as the
+  `runs/suite-checkpoint-r146-job.json`, which is the receipt this page then cited. `r144` is retained, unmodified, as the
   interrupted attempt. No bar, population, claim or kill criterion moved.
 - Detection class: **admission-hygiene**, the class V-362, V-406 and V-411 carry. Its standing instrument - the receipt's own
   `git_dirty` field and terminal status, read before any claim - caught both.
-- Named green runs: `runs/suite-checkpoint-r145-job.json`.
+- Named green runs: `runs/suite-checkpoint-r147-job.json`.
+
+## V-412 - the page cited a failed re-issue as its gate receipt
+
+- Symptom: `runs/suite-checkpoint-r146-job.json` passed `4,003` tests with one failure, and the failure was this page:
+  `test_every_documented_gate_receipt_is_backed` refused `runs/suite-checkpoint-r145-job.json` because that receipt's
+  status is `failed`.
+- Root cause: V-411 re-issued the gate as `r145` and the page cited it before `r145` ran; `r145` was then killed by its own
+  job object at `276.7` s (exit `4294967295`, no test failure), so the citation pointed at a failed receipt.
+- Repair: the page cites `r147`, the next issue, and names `r144` to `r146` as the attempts this and V-411 record. `r145` and
+  `r146` are retained, unmodified. No bar, population, claim or kill criterion moved.
+- Detection class: **page-compression**'s neighbour, **receipt-citation**. Its standing instrument - the suite's own
+  `test_every_documented_gate_receipt_is_backed` - caught it in `500.311` s.
+- Named green runs: `runs/suite-checkpoint-r147-job.json`.
