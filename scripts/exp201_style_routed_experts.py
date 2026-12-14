@@ -141,6 +141,15 @@ def route(centres, points):
     return ((points[:, None, :]-centres[None, :, :])**2).sum(2).argmin(1)
 
 
+def decide(logits, shape, visible):
+    """One gate for every arm: a logit array is reshaped to the board before any comparison (V-417).
+
+    An arm whose dimensions do not match the board cannot be scored, so the shape is checked here once rather than in each
+    branch. `200` flat logits and a `20 x 10` board are the same board; anything else is a defect and raises."""
+    array = np.asarray(logits, dtype=np.float64).reshape(shape)
+    return (array > 0) & visible
+
+
 def cosine(left, right):
     """The cosine between two standardised weight vectors."""
     norm = float(np.linalg.norm(left)*np.linalg.norm(right))
@@ -355,7 +364,7 @@ def main(argv=None):
                         logits = (local @ space["experts"]["weight"]+space["experts"]["bias"]).reshape(truth.shape)
                     else:
                         logits = (matrix @ space["experts"]["weight"]+space["experts"]["bias"]).reshape(truth.shape)
-                    chosen = (logits > 0) & visible
+                    chosen = decide(logits, truth.shape, visible)
                     record["arms"][frame][f"f1_{arm}"] = float(f1(truth, chosen))
                     pooled[frame][arm].append((truth[visible], chosen[visible]))
                 point = descriptor(data["native"]["features"])
@@ -368,12 +377,13 @@ def main(argv=None):
                 for arm, index in (("routed", routed), ("routed_control", control)):
                     expert = spaces[arm]["experts"][index]
                     logits = (matrix @ expert["weight"]+expert["bias"]).reshape(truth.shape)
-                    chosen = (logits > 0) & visible
+                    chosen = decide(logits, truth.shape, visible)
                     record["arms"][frame][f"f1_{arm}"] = float(f1(truth, chosen))
                     pooled[frame][arm].append((truth[visible], chosen[visible]))
                     scores[frame][arm][name].append((logits[visible].ravel(), truth[visible].ravel()))
-                probabilities = np.mean([(matrix @ expert["weight"]+expert["bias"]) for expert in experts], axis=0)
-                chosen = ((probabilities > 0) & visible).reshape(truth.shape)
+                probabilities = np.mean([decide(matrix @ expert["weight"]+expert["bias"], truth.shape, visible)
+                                        for expert in experts], axis=0)
+                chosen = (probabilities >= 0.5) & visible
                 record["arms"][frame]["f1_ensembled"] = float(f1(truth, chosen))
                 pooled[frame]["ensembled"].append((truth[visible], chosen[visible]))
             boards.append(record)

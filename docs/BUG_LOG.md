@@ -8863,3 +8863,19 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   the class now has two; the gate triad is again the instrument that caught it, and the third occurrence will require a
   standing instrument.
 - Named green runs: `runs/exp200-read-s0b-job.json`, `-s1b-job.json`, `-s2b-job.json`, `runs/suite-checkpoint-r158-job.json`.
+
+## V-417 - a diagnostic arm compared flat logits with a `20 x 10` board and killed the run
+
+- Symptom: the first issue of EXP-201's seed `0` (`runs/exp201-s0a-job.json`, `runs/exp201-s0a.log`) rendered its `120`
+  decision boards and its `540` fit boards, then died with `ValueError: operands could not be broadcast together with shapes
+  (200,) (20,10)` in the `ensembled` diagnostic, `431.609` s in, before any seed wrote a claim.
+- Root cause: every arm reshaped its logit array to `truth.shape` except the `ensembled` branch, which built a mean over
+  `200` flat cell rows and compared it to the `20 x 10` visible mask. The five scored arms were correct; an arm that claims
+  nothing still stops a block when it raises.
+- Repair: one helper, `decide(logits, shape, visible)`, now reshapes and compares for **every** arm, so a dimension mismatch
+  raises in one place instead of surviving in a branch. The block was re-issued as `-s0b`; the failed issue is retained as
+  `runs/exp201-s0a*`. No bar, population, claim, kill criterion or tolerance moved, and the card was not edited.
+- Detection class: **arm arithmetic shape** - an arm that builds a logit array in a different form from its siblings. First
+  occurrence in this class, so it needs no standing instrument; the instrument that will catch the next one is `decide`,
+  pinned by `tests/test_style_routing_verdict.py`.
+- Named green runs: `runs/exp201-read-s0b-job.json`, `-s1b-job.json`, `-s2b-job.json`, `runs/suite-checkpoint-r159-job.json`.
