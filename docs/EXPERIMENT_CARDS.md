@@ -16039,3 +16039,38 @@ prices it is `scripts/exp184_extent_probe.py`.
   retained.
 - Cheapest instrument: **the median slot/box width ratio on `fourwide`** - one argmax a board, and the exact figure the
   probe named.
+
+## Result: EXP-184 - `scale-fails`: the extent is real, and a search over it without a head that scores it is worse
+
+Run `runs/exp184-scale-search-job.json`: **passed**, exit `0`, `999.564` s at a peak of `1,030,938,624` B against the
+declared `1,280` MiB, clean at `dc1fedf`; report `docs/exp184-scale-search.json`. Determination **`scale-fails`**: seven
+gates green (`the_head_is_exp183s_unrefit` checks the counts and the loss), not void, **none of the five claims met**.
+
+| group | boards | hold | queue | first queue | accept at hold | naming |
+| --- | --- | --- | --- | --- | --- | --- |
+| 7 fitted layouts | 56 | 0.464 | 0.161 | 0.214 | 2.71 | 0.500 |
+| `fourtris` | 20 | 0.200 | 0.030 | 0.000 | 2.30 | 0.400 |
+| `fourwide` | 20 | 0.000 | 0.000 | 0.000 | 5.05 | 0.000 |
+| `minimal_light_v4` | 12 | 0.000 | 0.000 | 0.000 | 4.83 | 0.000 |
+| `custom_tile_v4` | 12 | 0.000 | 0.000 | 0.000 | 3.58 | 0.083 |
+
+Pooled naming `0.1833` against the deployed `0.455638` and EXP-183's `0.3833`. Threshold `scale@0.20`, flat again for the
+fitted layouts (`0.464` at every threshold from `0.20` to `0.50`).
+
+**The scale search is an anti-lever, and the measurement says why.** Every figure that EXP-183 lifted went back down:
+fitted hold `0.679 -> 0.464`, fitted naming `0.607 -> 0.500`, `fourtris` hold `0.450 -> 0.200` and naming `0.700 -> 0.400`,
+pooled naming `0.3833 -> 0.1833`, while the accept rate rose (`1.80 -> 2.71` fitted, `3.55 -> 5.05` `fourwide`) - so the
+bigger boxes are admitted and rank *below* the smaller ones. The probe's extent error was real and the search shrinks it
+(`fourwide`'s median slot/box ratio `2.00 -> 1.50`) without producing an admitted box: no board of `fourwide` reaches
+IoU `0.5` at any threshold. The head scores a crop, and a slot-sized crop of a slot is not what it was fitted to prefer.
+
+**The geometry figure did not move, and by construction.** The median absolute horizontal offset on the never-fitted
+layouts is `24.09` cells on `0` of `24` boards, identical to EXP-183, because the diagnostic reads the strongest
+**unrefined** candidate and the scale set acts only in the refinement; that figure cannot move under this card.
+
+**What is now measured, and what the next mechanism must carry.** The extent is a **fit-population** term: `fourwide`'s
+hold slot is `3.2` cells wide and the fitted population's slots are not, so a search over extent is refused by a score
+that never saw the extent vary. The next card must let the extent enter the **fit** - boxes drawn at several scale
+factors with the slot's own size as the label - because a post-hoc search over a dimension the head did not learn is
+measurably worse than leaving it fixed. No extent-search card and no side card is admitted again; the layouts' left panel
+remains the second named obstacle.

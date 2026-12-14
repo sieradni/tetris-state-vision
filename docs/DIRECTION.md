@@ -4083,3 +4083,22 @@ that can be widened.
    score. No accept-threshold card, no candidate-grid card and no side card is admitted again.
 6. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
    **no**, nothing is pushed or shipped.
+
+### 2026-12-14 - addendum one hundred and ten: a search over a dimension the head never learned is an anti-lever (EXP-184)
+
+1. **The extent is real and the search is worse.** EXP-183 named the box's extent as the next term and EXP-184's probe
+   measured it: on `realmatch_fourwide` the accepted box keeps the slot's aspect and is short by a median linear factor of
+   `2.00`, with `IoU = 1/4`. EXP-184 added one isotropic scale set to a refinement that had only position
+   (`SCALES = (1.0, 1.35, 1.65, 2.0)`), on the same head with no refit, and reads **`scale-fails`**: seven gates green, none
+   of the five claims met (`runs/exp184-scale-search-job.json`, `passed`, `999.564` s, peak `1,030,938,624` B, clean at
+   `dc1fedf`; `docs/exp184-scale-search.json`).
+2. **Every lifted figure fell.** Fitted hold `0.679 -> 0.464`, fitted naming `0.607 -> 0.500`, `fourtris` hold
+   `0.450 -> 0.200`, pooled naming `0.3833 -> 0.1833`, while the accept rate rose (`1.80 -> 2.71` fitted, `3.55 -> 5.05`
+   `fourwide`): the bigger boxes are admitted and rank below the smaller ones, and `fourwide` reaches IoU `0.5` on `0` of
+   `20` boards at every threshold. The extent error shrank (`2.00 -> 1.50`) and bought nothing.
+3. **The rule this establishes.** A dimension the head was not fitted to score cannot be recovered by searching it after
+   the fact - the same shape of result as EXP-182's flat threshold and EXP-183's side input. The next card puts the
+   extent into the **fit**: boxes at several scale factors, the slot's own size as the label.
+4. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, nothing is pushed or
+   shipped. No scale-search card and no side card is admitted again; the two layouts' panel left of the playfield
+   remains the second named obstacle.

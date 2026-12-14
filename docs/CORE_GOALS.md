@@ -600,3 +600,14 @@ hold slot, `74.3` by `37.1` px, where the box is on the slot (median `dx` `0.11`
 wrong at IoU `0.16`-`0.31` because the refinement jitters position only, and the two layouts' panel **left of the
 playfield**, a renderer-appearance term. The next card is a scale search on the accepted box (DIRECTION addendum one
 hundred and nine).
+
+**EXP-184 prices that scale search and refuses it.** The probe measured the obstacle exactly: the accepted `fourwide`
+box keeps the slot's aspect and is short by a median linear factor of `2.00`, so `IoU = 1/4`. A scale set added to a
+refinement that had only position, on the same head with no refit, reads **`scale-fails`**: fitted hold
+`0.679 -> 0.464`, `fourtris` hold `0.450 -> 0.200`, pooled naming `0.3833 -> 0.1833`, accept rate up (`1.80 -> 2.71`),
+and `fourwide` at IoU `0.5` on `0` of `20` boards at every threshold, while the extent error itself shrank
+(`2.00 -> 1.50`) (`docs/exp184-scale-search.json`, `runs/exp184-scale-search-job.json`). The rule it establishes is the
+third of its kind: a dimension the head was not fitted to score cannot be recovered by searching it after the fact, as
+EXP-182's flat threshold and EXP-183's side input already showed. The next card puts the extent into the **fit** - boxes
+at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
+untouched, `0.455638` stays deployed and `0.540030` banked.

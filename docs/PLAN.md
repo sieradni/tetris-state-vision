@@ -787,3 +787,12 @@ obstacles are two: `fourwide`'s hold slot, where the box is on the slot (median 
 at IoU `0.16`-`0.31`, and the two layouts' panel **left of the playfield**, a renderer-appearance term. The next card is a
 **scale search** on the accepted box, priced against `fourwide`'s measured extent error; no threshold, grid or side card
 is admitted again (DIRECTION addendum one hundred and nine, `docs/exp183-side-channel.json`).
+
+**Current step, 2026-12-14 (xi) - a dimension the head never learned cannot be searched afterwards.** EXP-184 priced
+EXP-183's extent obstacle with a probe (the accepted `fourwide` box keeps the slot's aspect and is short by a median
+linear `2.00`) and then swept a scale set on the same head with no refit: **`scale-fails`**, seven gates green, none of
+the five claims met. Fitted hold `0.679 -> 0.464`, `fourtris` hold `0.450 -> 0.200`, pooled naming
+`0.3833 -> 0.1833`, accept rate up (`1.80 -> 2.71`), `fourwide` at IoU `0.5` on `0` of `20` boards at every threshold
+(`docs/exp184-scale-search.json`). The next card puts the extent into the **fit** itself - boxes at several scale factors
+with the slot's own size as the label - because a post-hoc search over an unlearned dimension is measurably worse than
+leaving it fixed (DIRECTION addendum one hundred and ten).
