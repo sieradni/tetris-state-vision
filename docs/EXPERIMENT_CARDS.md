@@ -17350,7 +17350,8 @@ corpus's appearance at EXP-194. So the card varies **which spatial cells the fit
 cell weight**: each cell's depth is its distance to its column's surface (`|r - top_c|`, `top_c` the highest filled cell;
 `99` when the column is empty), the cells are bucketed `b = 0` for depth `0`-`2`, `b = 1` for `3`-`6`, `b = 2` for `>= 7`,
 `b = 3` for an empty column, and each cell carries weight `1/n_b` so that every bucket carries total weight `1/4`. The
-weighted fit is the same L2 logistic model, fitted from zero by Newton, with the weights in the gradient and the Hessian.
+weighted fit is the same L2 logistic model the line has used since EXP-139, fitted from zero by Newton with its own solver
+constants (`lambda = 1e-3`, `25` iterations, tolerance `1e-9`), with the cell weights in the gradient and the Hessian.
 Nothing is added, nothing is trained, the encoder, head, checkpoint and the inference image are unchanged, and the deployed
 path is byte-identical to the EXP-194 close.
 
