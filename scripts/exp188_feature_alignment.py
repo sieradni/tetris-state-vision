@@ -273,7 +273,6 @@ def main(argv=None):
         heads["mixed"] = {"weight": weight, "bias": bias, "mean": mixed_mean,
                           "deviation": mixed_deviation, "steps": steps}
         source = moments(standardised_union)
-        source["mu_empty"] = standardised_union[union_truth <= 0.5].mean(0)
 
         targets = {}
         for frame in RULED:
