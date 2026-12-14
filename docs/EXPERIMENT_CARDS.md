@@ -15774,3 +15774,61 @@ measured mechanisms above, the accept threshold and the candidate grid, read by 
 `0.3` spread, so the `0.90` shares are counts and were resolvable; `0` of `240` held-out queue slots and `0` of `24`
 never-fitted hold boxes are not near their bars, so the refusal is about the mechanism and not the population. Cost was
 `240` boards at `6.49` s a board. No ceiling was breached (peak `1,079,951,360` B against `1,152` MiB).
+
+## EXP-182 - the EXP-181 head re-read at a calibrated accept rule and two candidate grids: threshold, grid or role?
+
+Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts/exp182_accept_calibration.py`. It
+**does not fit anything**: it loads EXP-181's fitted head and re-reads the scores that head gives.
+
+- Question: EXP-181 refused the role split but its own diagnostic separated the causes. The score preferred `hold` at the
+  declared hold slot on `50` of `56` fitted-layout boards and `23` of `24` never-fitted ones, yet the search accepted a
+  hold box on `30` of `56` and `0` of `24`; and the first-queue role never won anywhere. Is the remaining failure the
+  **accept threshold** (a four-way softmax read against EXP-179's two-way `0.5`) and the **candidate grid**, rather than
+  the role target? Can a calibrated threshold get the hold box back on the never-fitted layouts?
+- **No refit, and why that is enough.** The stored artifact is the fitted head itself (`checkpoints/exp181-role-fit.pt`,
+  `63,485` B, `sha256 0c86c191...fb9907`), so a re-read of *its* scores needs no training. The instrument checks that
+  this cache is EXP-181's fit before it uses it - crop counts `[27000, 1010, 218, 800]` and final loss
+  `0.06301106757459865` - and records the check as a gate. A full refit is not needed and is not run.
+- **The two things this card may change, and nothing else.** (1) The accept threshold applied to the existing four-way
+  head, swept over `0.20`, `0.25`, `0.30`, `0.35`, `0.40`, `0.45`, `0.50` from the stored scores, so the sweep costs no
+  forward pass. (2) The candidate grid's density: `declared` (EXP-179's `0.5`-cell step, ratios `0.30`-`0.55`) and
+  `dense` (`0.25`-cell step, same extent and ratios). The domain, the `16` by `32` crop, the `0.10`-cell refinement of
+  the `8` strongest per role, the `IoU 0.30` suppression, the naming read and the label scheme are EXP-181's, unchanged.
+- **The pilot, disclosed.** `1` board a client (`15` boards, `105` s): the calibration chose `dense@0.40`; the fitted
+  layouts read `0.571` hold, `fourtris` `1.000`, and `minimal_light_v4` `0.000`. It also showed why the hold box is
+  missed: the strongest `hold` box under the `dense` grid sits `28.31` cells from `minimal_light_v4`'s declared hold slot
+  and `22.47` from `custom_tile_v4`'s, with probabilities `0.979` and `0.963`. One board a client is not evidence.
+- **Calibration, declared here.** The setting is chosen on the **seven fitted layouts only**, by a fixed rule: highest
+  fitted-layout hold-box share, then highest fitted-layout queue recall, then highest fitted-layout first-queue recall,
+  then the higher threshold. The chosen setting is then applied unchanged to `fourtris`, `fourwide`,
+  `minimal_light_v4` and `custom_tile_v4`. No per-layout setting exists anywhere in the report.
+- Population: EXP-181's evaluation block, unchanged - `20` boards a held-out real-match client on EXP-154's seeds
+  (`700000 + client_index*1000 + index`), `12` each on `minimal_light_v4` and `custom_tile_v4` (`860000 + ...`), `8` a
+  fitted layout (`815000 + ...`) and `8` a fitted real-match client (`810000 + ...`): `164` boards, no fit.
+- Admission: the cache is EXP-181's fit (counts and loss); `src/` untouched; the label scheme is EXP-181's four roles;
+  the calibration reads the fitted groups only; every scored board has a declared hold slot; the population is the
+  declared block.
+- **Claims, fixed here, each per layout group** - the seven fitted layouts, `fourtris`, `fourwide`, `minimal_light_v4`
+  and `custom_tile_v4` - with hold, queue and first-queue apart and the accept rate at the hold slot reported beside
+  them: (1) `the_hold_box_beats_the_deployed_read` - each of `fourtris`, `fourwide`, `minimal_light_v4` and
+  `custom_tile_v4` reaches `0.50` of its boards with a hold box at IoU `>= 0.5` (EXP-171's best shipped hold term is
+  `0.225`, and the shipped read settles no hold slot at all on the never-fitted layouts); (2)
+  `the_hold_does_not_regress_on_the_fitted_layouts` - the seven fitted layouts keep EXP-180's `0.839`; (3)
+  `the_queue_head_recovers_the_queue_slots` - `0.50` in every group; (4) `the_first_queue_slot_is_found` - `0.50` in
+  every group; (5) `the_hold_is_named` - each held-out real-match client names `0.50` of its boards and the pool names
+  `0.455638`, the deployed figure this card compares against.
+- **Resolution.** The unit is the board; `20` boards a client resolve `0.167` and `12` boards an unseen layout `0.215` at
+  a `0.3` spread, so a `0.50` share is a count decided by its own arithmetic, and a `0.20`-wide name gap is resolvable.
+- **Artifact determination:** `threshold-generalizes` (all five), `threshold-partial` (three or four),
+  `threshold-fails` (two or fewer), `void` (a gate failed). `threshold-generalizes` wires the detector into the state read
+  path in a following card; a refusal names whether the role, the threshold or the grid is the binding limit, and the
+  layout and the cell offset where the hold box is missed.
+- Kill: the two grids, the seven thresholds, the calibration rule, the `0.10` refine, the `0.30` suppression, the
+  `0.50`/`0.839`/`0.50`/`0.455638` bars and the population are fixed before this run; a re-issue is a new card naming
+  this one.
+- Cost: `164` boards, no fit; the pilot measured `7.0` s a board (~`1,150` s), ceiling `1,152` MiB, `3,600` s and `300`
+  work items.
+- Disk: the report `docs/exp182-accept-calibration.json` only; the head is read from `checkpoints/exp181-role-fit.pt`,
+  no frame, crop or array is written.
+- Cheapest instrument: **the strongest `hold` box's distance from the declared slot, in cells** - one argmax a board,
+  which says whether the miss is a threshold (small offset) or a region (large offset).
