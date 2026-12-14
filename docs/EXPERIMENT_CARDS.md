@@ -17437,3 +17437,83 @@ granted-frame AUROC below `0.520` in all three. The first half holds; the second
 spatial support is exhausted. A further card on this ground has to vary *which boards* the fit is drawn from - a different
 board population, not a different weight on the same one - and has to explain why the depth split it measures is not
 reachable by a weight on the same cells.
+
+## EXP-196 - the fit population's board population: hole-stratified fit boards
+
+**Why this ground, from the receipts.** The measured state at the EXP-195 close is board median `0.633031` (EXP-193's
+featurisation, refused), banked read `0.540030`/`0.534399`/`0.532207`, EXP-193's featurisation
+`0.565487`/`0.561734`/`0.570539`, EXP-194's `0.547846`/`0.537023`/`0.537753` (`appearance-fit-fails`), EXP-195's depth
+weights `0.536099`/`0.535341`/`0.543115` against its transposed-bucket control `0.541402`/`0.528047`/`0.538619`
+(`depth-support-fails`, `fourwide` granted-frame AUROC `0.5657`-`0.5921` surviving), and the trade `+0.11`-`+0.15` on
+`fourwide` against `0.021`-`0.036` on `blueprint`. EXP-195 priced a weight on the same cells; this card changes **which
+boards** the fit is drawn from, and nothing about how they look or how their cells are weighted.
+
+The measured reason is the hole profile of the six clients' boards, `24` boards a client at the card's own seeds (filled
+cells below a column's top cell, so a sparse column counts its whole height):
+
+| client | mean holes | median | q90 |
+|---|---|---|---|
+| `realmatch_tetrio_singleplayer` (train) | `137.0` | `160` | `179` |
+| `realmatch_tetrio_tetra_league` (train) | `126.4` | `143` | `172` |
+| `realmatch_tetrio_quickplay` (train) | `126.9` | `147` | `172` |
+| `realmatch_fourtris` (held out) | `126.7` | `136` | `176` |
+| `realmatch_fourwide` (held out) | `141.6` | `154` | `178` |
+| `realmatch_blueprint` (held out) | `125.7` | `136` | `167` |
+
+The client the read loses, `fourwide`, has the sparsest boards of all six (`141.6` mean, `154` median, `178` q90), and the
+client it reads best, `blueprint`, has the densest (`125.7`/`136`/`167`). The fit's `180` boards a training client are the
+first `180` seeds of the cycle, so they sit in the middle of that spread and the sparse end is under-represented. Stack
+height does not separate the clients (means `31.8`-`39.7` filled cells, `blueprint` the tallest at `39.7`), so the axis this
+card varies is the board's **hole population**, not its size.
+
+**Mechanism, one.** The truth-refit read is fitted on `180` boards a training client **selected from `360` candidates** so
+that the three hole-count terciles of that client's candidate pool each contribute `60` boards: the candidates are sorted by
+their own hole count, split at the `1/3` and `2/3` quantiles, and `60` are taken evenly from each tercile. The boards, the
+clients, the appearance, the cells, the solver and the inference image are unchanged; only which boards enter the fit
+changes.
+
+**Wrong-mechanism control, same boards and same cost.** `holes_control` permutes each client's hole counts among its own
+candidates (a fixed permutation seeded by the block) and selects `60` per scrambled tercile. It therefore keeps the board
+count, the candidate pool, the cost and the tercile sizes, and destroys the relation between a board's holes and its
+selection.
+
+**Primary statistic.** The shipped-frame pooled F1 of the `holes` arm on the `120` held-out boards, per seed, with the
+per-client own medians beside it. Nothing is averaged across seeds or frames.
+
+**Population and protocol (unchanged).** Candidates at `600000 + 20000*s + client_index*1000 + index`, `index < 360`, for
+`s` in `{0,1,2}`; the natural fit is the first `180` of them, which is the population every prior card used. Decision on the
+`120` held-out boards at `700000 + client_index*1000 + index` (`40` a held-out client). Seeds `0/1/2`; the read fitted from
+zero by Newton with the line's published solver (`lambda = 1e-3`, `25` iterations, tolerance `1e-9`, read from
+`scripts/exp139_surface_distillation.py`, not typed - V-415). Arms: `base`, `truth`, `mixed` (the gates), `holes`,
+`holes_control`.
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its
+three granted-frame client medians, all at `1e-6`. A gate that does not reproduce stops the card: the cause is found and
+fixed and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, fixed here.**
+
+1. `the_hole_stratified_fit_beats_the_banked_read` - **met** only if, in all three seeds, the shipped-frame pooled read is
+   `>= 0.560030`, **no held-out client's own median is more than `0.020` below its banked median**, and `fourwide`'s
+   granted-frame AUROC is `>= 0.520`. The per-client clause is the admission rule: a pooled gain that costs one client more
+   than the trade is refused.
+2. `the_control_does_not_lift` - **met** only if `holes - holes_control >= 0.020` pooled at the shipped frame in all three
+   seeds.
+
+- Population: `120` held-out boards (`40` a held-out client) and `180` selected fit boards a training client from `360`
+  candidates, seeds `0/1/2`, the read fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched and the mechanism claim is refused
+  outright, with the measured cause named in the same closing work.
+- Kill: claim `1` refused in all three seeds **and** `fourwide`'s granted-frame AUROC below `0.520` in all three closes the
+  board-population ground as a whole.
+- Cost: three read blocks at `2,048` MiB and `2,400` s each, one seed a block. A seed renders `1,200` boards and runs
+  `2,400` forwards (`1,080` candidate boards at both placements, `120` decision boards at both placements), against EXP-193's
+  `3,960` at `1,769`-`1,927` s a block, so `1,000`-`1,300` s a block is expected and `2,400` s is the declared cap. Plus the
+  `144`-board hole probe above, already run in `95` s. No accelerator.
+- Disk: one merged report and three part reports under `10` MB against the `1.5` GiB a card may retain; no checkpoint.
+
+**Shape change, disclosed.** Feature width `64`, head, encoder, checkpoint and training length unchanged, parameters added
+`0`, nothing trained, the fit's board count unchanged at `180` a training client. Only the identity of those boards changes,
+and the selection is a declared function of each candidate's own label grid.
