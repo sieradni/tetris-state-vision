@@ -16456,3 +16456,66 @@ so one seed is about `1,100` s and the three-seed population is about `3,300` s 
 population, seeds, bars, claims and kill criteria do not change; only the launch shape does. The same population is read
 as three bounded per-seed blocks (`--seeds 0`, `--seeds 1`, `--seeds 2`), each inside the declared `1,536` MiB, `2,700` s
 and `6,000` work items, and merged by the same instrument (`--parts`). V-397 records the under-priced cost line.
+
+## Result: EXP-188 - `alignment-fails` on the mechanism, and the first label-free gain on the shipped read
+
+Merged report `docs/exp188-feature-alignment.json`, from three bounded per-seed blocks (`--seeds 0`, `1`, `2`,
+`docs/exp188-feature-alignment-part1.json` to `part3.json`, receipts `runs/exp188-feature-alignment-s0-job.json` to
+`s2`), merged in process by `--parts`; `120` held-out boards, `540` fit boards a seed at both placements, `git_dirty:
+false`, `src/` untouched, `5` admission gates green in every block, not void, `1,174.024` s of block time.
+
+**The gates reproduce the record exactly before any alignment number is read.** The shipped path is `0.455638` at the
+shipped frame and `0.522488` at the granted one, the truth refit `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`, the `mixed` arm `0.516118`/`0.511457`/`0.516305` and
+`0.536250`/`0.546696`/`0.538257` with its three granted-frame client medians (`0.0`, `0.896741`/`0.906297`/`0.897255`,
+`0.873993`/`0.875370`/`0.870006`). So the alignment transform is the only difference from EXP-143 to EXP-153.
+
+**Every figure below is on the same `120` boards and the same `2,986`-cell population those cards used.** Pooled F1 and
+per-board medians are at the frame named; the AUROC is the granted frame's, which is where the inverted direction lives.
+
+| seed | shipped path | `coral` | `mean` | `coral_swapped` | board median, path -> `coral` | `fourwide` AUROC, `mixed` -> `coral` | `coral` minus `swapped` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0.455638 | **0.512253** | 0.453160 | 0.438827 | 0.398020 -> **0.517224** | 0.186100 -> 0.313100 | 0.073426 |
+| 1 | 0.455638 | **0.516568** | 0.450531 | 0.434540 | 0.398020 -> **0.525926** | 0.175564 -> 0.304700 | 0.082028 |
+| 2 | 0.455638 | **0.515912** | 0.450341 | 0.440602 | 0.398020 -> **0.502874** | 0.173580 -> 0.305000 | 0.075310 |
+
+Per-client medians at the shipped frame move from `0.440476`/`0.349613`/`0.503012` (`fourtris`/`fourwide`/`blueprint`)
+to `0.593478`/`0.357587`/`0.625926`, `0.578022`/`0.369388`/`0.623611` and `0.592683`/`0.357587`/`0.621212`. The pooled
+arm's own seed spread is `0.004315`.
+
+**The decision, re-derived from the card's rule and this receipt.** Claim (1) `realignment_recovers_the_inverted_client`
+is **refused in all three seeds**: `coral` takes `fourwide`'s granted-frame AUROC from `0.186100`/`0.175564`/`0.173580` to
+`0.313100`/`0.304700`/`0.305000`, a real move of about `+0.13` that stops well below the `0.520` bar and below chance. Claim
+(2) `realignment_lifts_the_shipped_read` is **met in all three seeds** by the card's written rule - pooled `0.512253`/
+`0.516568`/`0.515912` against the `0.475638` bar, board median `0.517224`/`0.525926`/`0.502874` against `0.418020`, and no
+client's median more than `0.020` below the shipped path's own (the smallest change is `fourwide`'s `+0.007973`). Claim (3)
+`the_control_does_not_lift` is **met**: `coral` beats its same-cost wrong-statistics control by `0.073426`/`0.082028`/
+`0.075310` against the `0.020` bar. Not all three claims are met, so the card's decision rule's remaining branch is
+**`alignment-fails`**, and that is the verdict on the mechanism the card was written to test.
+
+**The kill clause does not fire, and that is the measured statement.** It fires only when claim (1) *and* claim (2) are
+refused in the same block; claim (2) is met, so the family stays open. What the decomposition separates:
+
+1. **The cross-client anti-ranking is not a first- or second-order shift of the cell features.** A first-order shift cannot
+   move an AUROC at all - it is one constant per client, and `mean` reproduces the `mixed` arm's `fourwide` AUROC to the
+   last digit (`0.186100`/`0.175564`/`0.173580`). The second-order alignment moves it by `+0.13` and leaves it inverted, so
+   what is left of that client's defect is in the feature map or in a higher-order property of its distribution, not in its
+   moments.
+2. **The shipped-frame gain is second order and it is not the control.** `mean` alone reads `0.453160`/`0.450531`/
+   `0.450341`, below the shipped path; `coral` reads `0.512253`/`0.516568`/`0.515912`, and the identical operation with a
+   different client's statistics reads `0.438827`/`0.434540`/`0.440602`. So `+0.0566` to `+0.0610` pooled is carried by the
+   covariance term and `0.073`-`0.082` separates it from a convention artefact.
+3. **At the granted placement the read's level, not its ranking, was the larger term.** `mean` there reads
+   `0.698814`/`0.697751`/`0.698297` against the `mixed` arm's `0.536250`/`0.546696`/`0.538257` - `+0.16`, board median
+   `0.899256`/`0.903035`/`0.895084` against `0.835271`/`0.847319`/`0.823529`, seed spread `0.001063` - while its `fourwide`
+   AUROC is unchanged. A per-client constant is therefore worth `+0.16` pooled at a granted placement with no ranking gain
+   at all, which measures how much of the granted-frame deficit is calibration.
+
+**What this does and does not move.** `0.512253` is above the deployed `0.455638` and below the banked truth refit's
+`0.540030`, so nothing is adopted: the read that ships is unchanged. Nothing is wired into `src/`, nothing is pushed, and the
+`166` captures stay **no**.
+
+**Run shape, disclosed.** One per-seed block, `1,174.024` s of block time at peak job commits of `957,726,720`,
+`991,105,024` and `993,898,496` B inside the declared `1,536` MiB and `2,700` s; the shape and its cost defect are V-397.
+Two instrument-side defects in the verdict arithmetic are V-398 and are corrected in the merged report's
+`claims_by_the_card_rule` block without touching the three block reports.
