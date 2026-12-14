@@ -8620,3 +8620,21 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   instrument is a `4`-board pilot that reads the candidate against its own control before the deciding blocks: a candidate
   at `0.01` or at `0.00` is a scale or a level artefact, never a mechanism result.
 - Named green runs: the three block receipts above and `runs/suite-checkpoint-r137-job.json`.
+
+## V-401 - The EXP-189 page compression dropped six report paths that six guards pin
+
+- Symptom: `runs/suite-checkpoint-r137-job.json` failed `6` of `3,964` tests in `490.376` s at clean head `f0f2df6` -
+  `test_exp155_abstention` to `test_exp160_repriced_union`, each on one missing `docs/expNNN-*.json` path - plus one
+  length failure once the paragraph was restored (`401` lines against `400`).
+- Root cause: to fit the new checkpoint under the page's line cap the pass deleted the paragraph that carried the
+  refusal-wall chain, and with it the six report paths those cards' page contracts read. The line cap and the path
+  contracts are both real, and the compression satisfied one by breaking the other.
+- Repair: the chain returned as a compact paragraph that keeps every path exactly as its guard reads it, and the cap was
+  met by shortening the panel and next-step sentences instead of deleting the citations. No guard was weakened. The
+  verdict test's page phrase was also corrected: it had asserted a sentence that the page wraps across two lines.
+- Detection class: **documentation-contract** (a page edit that satisfies a length or style rule by removing text another
+  test pins). The standing instrument is the focused guard run before the full suite: `python -m unittest
+  tests.test_workflow_contract tests.test_exp155_abstention ... tests.test_exp160_repriced_union` costs under a second and
+  names the missing path.
+- Named green runs: `runs/suite-checkpoint-r137-job.json` (the failure this entry records) and
+  `runs/suite-checkpoint-r138-job.json` (the repair).

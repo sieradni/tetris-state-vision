@@ -6,11 +6,18 @@ the latest three checkpoints and what comes next. Every earlier checkpoint, unch
 
 **The label-free line is closed: two mechanisms reach the client's structure and neither reaches its direction
 (EXP-188, EXP-189).** A label-free moment alignment lifts the shipped read `0.455638` -> `0.512253`/`0.516568`/
-`0.515912` with a `0.073`-`0.082` separation from its wrong-statistics control; a label-free graph manifold over each
-client's own unlabelled cells is worth `+0.048`-`+0.050` over its wrong-structure control and still reads `0.285642`/
-`0.273936`/`0.283881`, with composition against the banked `0.540030` at `0.371222`/`0.369644`/`0.360716`. `fourwide`'s
-granted-frame AUROC moves `0.186`-class -> `0.313`-class -> `0.329`-class and never crosses chance, against a
-`0.955133` bound: the direction belongs to the frozen trunk. `src/` untouched, `0.455638` deployed, `0.540030` banked.
+`0.515912`, `0.073`-`0.082` over its wrong-statistics control; a graph manifold over each client's own unlabelled cells
+is worth `+0.048`-`+0.050` over its wrong-structure control and still reads `0.285642`/`0.273936`/`0.283881`, with
+composition against the banked `0.540030` at `0.371222`/`0.369644`/`0.360716`. `fourwide`'s granted-frame AUROC moves
+`0.186`-class -> `0.313`-class -> `0.329`-class and never crosses chance, against a `0.955133` bound: the direction
+belongs to the frozen trunk. `src/` untouched, `0.455638` deployed, `0.540030` banked.
+
+**The panel's column is determined, its row is not (EXP-187), and the refusal wall's levers are closed (EXP-155 to
+EXP-160).** The predicted panel column lands within `0.12`-`0.71` cells while its row is `1.99`-`4.67` out on a
+`1.17`-cell-tall panel (`rectangle-fails`, addendum 113), and the wall stands at `1.0681x` its admission point. EXP-155
+closed the refusal lever, EXP-156 the fit population's size, EXP-157 its kind, EXP-158 their union, EXP-159 the union's
+weight and EXP-160 the re-priced bar (`docs/exp155-abstention.json`, `docs/exp156-fit-scale.json`,
+`docs/exp157-corpus-kind.json`, `docs/exp158-union-fit.json`, `docs/exp159-weighted-union.json`, `docs/exp160-repriced-union.json`).
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against
@@ -356,9 +363,9 @@ is unimplemented at this checkpoint.
    holds both frames.
 ## Next
 
-**Next now:** both label-free read-side routes are measured and closed (EXP-188, EXP-189), so the next card changes the
-frozen trunk - its objective or its supervision mix - or opens a real-domain supervision channel; no statistic is
-re-measured on these `64` dimensions.
+**Next now:** both label-free read-side routes are closed (EXP-188, EXP-189), so the next card changes the frozen trunk
+- its objective or its supervision mix - or opens a real-domain supervision channel; no statistic is re-measured
+on these `64` dimensions.
 
 Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148, EXP-149), in `docs/DIRECTION.md` section 4.
 
@@ -377,7 +384,7 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r137-job.json` - the full suite at the commit that carries this page, and it
+**Gate receipt:** `runs/suite-checkpoint-r138-job.json` - the full suite at the commit that carries this page, and it
 carries the EXP-183 to EXP-189 verdicts; `-r135` (`3,954` tests in `499.984` s, clean at `e15ba27`) is the previous
 green, and every earlier number keeps its own receipt and its own repair.
 
