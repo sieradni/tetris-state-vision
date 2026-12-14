@@ -188,6 +188,41 @@ def beats(entry, baseline, arm, prefix, margin):
             "clears": bool(pooled_ok and board_ok and clients_ok)}
 
 
+def summarise(per_seed, seeds):
+    """Every verdict from the per-seed blocks, so a part-merged report is the same arithmetic."""
+    names = ("realignment_recovers_the_inverted_client", "realignment_lifts_the_shipped_read")
+    aggregation = {name: {"per_seed": {str(block): bool(per_seed[str(block)]["claims"][name]["clears"])
+                                       for block in seeds}} for name in names}
+    for name in names:
+        aggregation[name]["met"] = bool(all(aggregation[name]["per_seed"].values()))
+    control = {"per_seed": {str(block): bool(per_seed[str(block)]["claims"]
+                                             ["realignment_lifts_the_shipped_read"]["control_clears"])
+                            for block in seeds}}
+    control["met"] = bool(all(control["per_seed"].values()))
+    void = not all(all(per_seed[str(block)]["gates"].values()) for block in seeds)
+    verdicts = {name: ("void" if void else ("met" if aggregation[name]["met"] else "refused"))
+                for name in names}
+    verdicts["the_control_does_not_lift"] = ("void" if void else
+                                             ("met" if control["met"] else "refused"))
+    if void:
+        attribution = "void"
+    elif aggregation["realignment_lifts_the_shipped_read"]["met"] and control["met"]:
+        attribution = "alignment-lifts-and-the-control-separates"
+    elif aggregation["realignment_lifts_the_shipped_read"]["met"]:
+        attribution = "alignment-lifts-but-not-over-its-control"
+    elif aggregation["realignment_recovers_the_inverted_client"]["met"]:
+        attribution = "orientation-recovered-read-not"
+    else:
+        attribution = "alignment-fails"
+    spread = {}
+    for frame in RULED:
+        for arm in ARMS:
+            values = [per_seed[str(block)]["totals"][frame][arm] for block in seeds]
+            spread[f"{frame}_{arm}_pooled"] = {"values": values,
+                                               "spread": float(max(values)-min(values))}
+    return aggregation, control, bool(void), verdicts, attribution, spread
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--checkpoint", type=Path, default=ROOT / "src/tetris_vision/example-checkpoint")
@@ -195,9 +230,39 @@ def main(argv=None):
     parser.add_argument("--budget", type=int, default=BUDGET)
     parser.add_argument("--seeds", type=str, default=",".join(str(seed) for seed in SEEDS))
     parser.add_argument("--report", type=Path, default=ROOT / "docs/exp188-feature-alignment.json")
+    parser.add_argument("--parts", type=str, default=None,
+                        help="comma list of per-seed part reports to merge instead of running")
     parser.add_argument("--overwrite-existing", action="store_true")
     arguments = parser.parse_args(argv)
     seeds = tuple(int(value) for value in arguments.seeds.split(",") if value.strip())
+
+    if arguments.parts:
+        parts = [json.loads(Path(name).read_text(encoding="utf-8"))
+                 for name in arguments.parts.split(",") if name.strip()]
+        if not parts:
+            raise SystemExit("no part reports to merge")
+        per_seed, population, elapsed = {}, None, 0.0
+        for part in parts:
+            per_seed.update(part["seeds"])
+            population = population or part["population"]
+            elapsed += float(part.get("seconds", 0.0))
+        merged_seeds = tuple(sorted(int(block) for block in per_seed))
+        if population is not None:
+            population = dict(population, seeds=list(merged_seeds))
+        aggregation, control, void, verdicts, attribution, spread = summarise(per_seed, merged_seeds)
+        report = {"experiment": "EXP-188", "git": git_state(), "question": parts[0]["question"],
+                  "shipping_frame": BAR["ships_at"], "bar": BAR, "void": void,
+                  "verdicts": verdicts, "attribution": attribution, "aggregation": aggregation,
+                  "control": control, "spread": spread, "seeds": per_seed,
+                  "seconds": round(elapsed, 3), "merged_from": [str(name) for name in
+                                                                arguments.parts.split(",") if name.strip()],
+                  "population": population}
+        arguments.report.parent.mkdir(parents=True, exist_ok=True)
+        arguments.report.write_text(json.dumps(json_ready(report), indent=1)+"\n", encoding="utf-8",
+                                    newline="\n")
+        print(json.dumps({"void": void, "attribution": attribution, "verdicts": verdicts,
+                          "aggregation": aggregation, "control": control}, indent=1))
+        return 0
 
     read = ImageParser.from_checkpoint(arguments.checkpoint)
     model = read.model
@@ -413,36 +478,7 @@ def main(argv=None):
               f"{measured['truth']['coral']['realmatch_fourwide']:.4f} mean "
               f"{measured['truth']['mean']['realmatch_fourwide']:.4f}", flush=True)
 
-    names = ("realignment_recovers_the_inverted_client", "realignment_lifts_the_shipped_read")
-    aggregation = {name: {"per_seed": {str(block): bool(per_seed[str(block)]["claims"][name]["clears"])
-                                       for block in seeds}} for name in names}
-    for name in names:
-        aggregation[name]["met"] = bool(all(aggregation[name]["per_seed"].values()))
-    control = {"per_seed": {str(block): bool(per_seed[str(block)]["claims"]
-                                             ["realignment_lifts_the_shipped_read"]["control_clears"])
-                            for block in seeds}}
-    control["met"] = bool(all(control["per_seed"].values()))
-    void = not all(all(per_seed[str(block)]["gates"].values()) for block in seeds)
-    verdicts = {name: ("void" if void else ("met" if aggregation[name]["met"] else "refused"))
-                for name in names}
-    verdicts["the_control_does_not_lift"] = ("void" if void else
-                                             ("met" if control["met"] else "refused"))
-    if void:
-        attribution = "void"
-    elif aggregation["realignment_lifts_the_shipped_read"]["met"] and control["met"]:
-        attribution = "alignment-lifts-and-the-control-separates"
-    elif aggregation["realignment_lifts_the_shipped_read"]["met"]:
-        attribution = "alignment-lifts-but-not-over-its-control"
-    elif aggregation["realignment_recovers_the_inverted_client"]["met"]:
-        attribution = "orientation-recovered-read-not"
-    else:
-        attribution = "alignment-fails"
-    spread = {}
-    for frame in RULED:
-        for arm in ARMS:
-            values = [per_seed[str(block)]["totals"][frame][arm] for block in seeds]
-            spread[f"{frame}_{arm}_pooled"] = {"values": values,
-                                               "spread": float(max(values)-min(values))}
+    aggregation, control, void, verdicts, attribution, spread = summarise(per_seed, seeds)
     report = {"experiment": "EXP-188", "git": git_state(),
               "question": ("is the cross-client anti-ranking of the occupancy read a shift of the "
                            "client's feature distribution that a label-free moment alignment can "

@@ -16448,3 +16448,11 @@ tree sits at `e738902`, `runs/suite-checkpoint-r132-job.json` is green (`3,945` 
   snapshot retained.
 - Cheapest instrument: **the `fourwide` granted-frame AUROC under `coral` against the `mixed` arm's committed
   `0.186050`** - one number, one seed, no fit of any kind, and it is the number the whole axis rests on.
+
+**Run shape, disclosed before the run completes.** The card's cost line priced one launch at `2,700` s from EXP-146's
+`1,043.407` s for `5` fitted heads. Measured on this instrument's first admitted launch, a single block costs about
+`0.83` s a forward read and one seed needs `1,320` reads (`240` decision rows plus `540` fit boards at both placements),
+so one seed is about `1,100` s and the three-seed population is about `3,300` s - over this card's own wall cap. The
+population, seeds, bars, claims and kill criteria do not change; only the launch shape does. The same population is read
+as three bounded per-seed blocks (`--seeds 0`, `--seeds 1`, `--seeds 2`), each inside the declared `1,536` MiB, `2,700` s
+and `6,000` work items, and merged by the same instrument (`--parts`). V-397 records the under-priced cost line.
