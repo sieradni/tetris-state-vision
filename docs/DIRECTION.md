@@ -4389,3 +4389,33 @@ say which of these measurements it overturns. What remains unmeasured is the fit
 boards the read is fitted on rather than how they look - and the record's best pooled number (`0.633031`) still comes from
 changing what a cell sees, not from anything the fit was given. `src/` takes nothing; the deployed read is `0.455638` and the
 banked read is `0.540030`.
+
+### 2026-12-14 - addendum one hundred and twenty-one: the depth split is the shipped head's error, not the linear read's weight (EXP-195)
+
+The last two addenda priced appearance. This one prices the fit population's spatial support. The reason to try it came
+from the shipped head's own error split: on `60` held-out boards, `fourwide`'s surface band reads `0.4876`, level with
+`fourtris`'s `0.4889`, while its interior reads `0.3235` against `0.4797` and `0.6067`. If the gap lives away from the
+surface, the fit's uniform sampling of cells - dominated by the surface band and by empty space high in the board - is the
+term to change. EXP-195 changed exactly that and nothing else: the identical `540` boards' cells, the identical solver,
+with a depth-balanced weight so the surface band (`0`-`2`), the mid band (`3`-`6`), the deep band (`>= 7`) and empty
+columns each hold `1/4` of the fit.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| banked truth refit | `0.540030` | `0.534399` | `0.532207` |
+| depth-balanced fit | `0.536099` | `0.535341` | `0.543115` |
+| transposed-bucket control | `0.541402` | `0.528047` | `0.538619` |
+| `fourwide` granted AUROC | `0.5921` | `0.5657` | `0.5713` |
+| control's `fourwide` AUROC | `0.5144` | `0.4748` | `0.4673` |
+
+The bar was `0.560030` and the worst seed is `0.024689` short; the control sits within `0.007294` of the candidate in every
+seed and above it in seed `0`, and seed `0` costs `fourtris` `0.025551` of its own median against the `0.020` bound. So the
+depth scoping is not a lever: the same cells with a different weight move the read less than the population resolves, and
+the deep band is where `fourtris` already reads well, so up-weighting it dilutes the surface fit that carries that client.
+
+What survives is the direction. `fourwide`'s granted-frame AUROC is `0.5657`-`0.5921`, above the `0.520` bar and above the
+shipped head's `0.5797` in two of three seeds, while the control's collapses to `0.4673`-`0.5144`. The card's kill needs
+that statistic below `0.520` in all three, so **the ground is not closed**: what is settled is that a weight on the same
+cells cannot be the lever. The measured split is therefore a property of the shipped head's error and not of the read's
+weighting, and the next card on this ground has to change *which boards* the fit is drawn from rather than how they are
+weighted. `src/` takes nothing; the deployed read is `0.455638` and the banked read is `0.540030`.

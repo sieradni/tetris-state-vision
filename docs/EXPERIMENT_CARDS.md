@@ -17383,6 +17383,8 @@ fixed and the block re-runs from a clean tree. No gate is adjusted.
 2. `the_control_does_not_lift` - **met** only if `depth - depth_control >= 0.020` pooled at the shipped frame in all three
    seeds.
 
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at
+  both placements, seeds `0/1/2`, the read fitted by deterministic Newton from zero.
 - Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched and the mechanism claim is refused
   outright, with the measured cause named in the same closing work.
 - Kill: claim `1` refused in all three seeds **and** `fourwide`'s granted-frame AUROC below `0.520` in all three closes the
@@ -17397,3 +17399,41 @@ fixed and the block re-runs from a clean tree. No gate is adjusted.
 `0`, nothing trained, the fit population's boards and cells unchanged at `540` boards and theirs cells. Only the per-cell
 weight vector of the fit changes, and it is a declared function of the label grid's own geometry, computed from the fit
 labels and never from a held-out one.
+
+### Result: EXP-195 - `depth-support-fails`, and depth reweighting is not a lever
+
+Run at `docs/exp195-depth-support.json` (three blocks, `1,189.985` s, `void: false`, all five gates green in every seed;
+the first issue of the three blocks is void on its gates - see V-415). Shipped frame, `120` held-out boards, pooled F1:
+
+| seed | base | truth (banked) | mixed | **depth** | depth control | depth - banked | depth - control |
+|---|---|---|---|---|---|---|---|
+| 0 | `0.455638` | `0.540030` | `0.516118` | **`0.536099`** | `0.541402` | `-0.003931` | `-0.005304` |
+| 1 | `0.455638` | `0.534399` | `0.511457` | **`0.535341`** | `0.528047` | `+0.000942` | `+0.007294` |
+| 2 | `0.455638` | `0.532207` | `0.516305` | **`0.543115`** | `0.538619` | `+0.010908` | `+0.004496` |
+
+Board median `0.603797`/`0.615385`/`0.607919` against the banked `0.616516`/`0.604826`/`0.614144`. Per-client own medians
+against the banked read: `fourtris` `-0.025551`/`-0.011041`/`-0.008297`, `fourwide`
+`-0.003309`/`-0.008359`/`+0.015187`, `blueprint` `-0.009088`/`+0.000700`/`-0.008474`. Granted-frame `fourwide` AUROC
+`0.5921`/`0.5657`/`0.5713` against the shipped head's `0.5797`, and the control's `0.5144`/`0.4748`/`0.4673`.
+
+- `the_depth_balanced_fit_beats_the_banked_read` - **refused.** The pooled bar is `0.560030` and the worst seed reads
+  `0.535341`, a shortfall of `0.024689`; seed `0` reads `0.536099`, `0.003931` *below* the banked read. Seed `0` also breaks
+  the per-client clause: `fourtris` loses `0.025551` of its own median against the `0.020` bound.
+- `the_control_does_not_lift` - **refused.** The control gap is `-0.005304`/`+0.007294`/`+0.004496`, all below the `0.020`
+  margin, and in seed `0` the control reads *higher* than the candidate (`0.541402` against `0.536099`).
+
+**The measured cause, named.** The depth scoping carries no effect. Reweighting the identical `540` boards' cells so the
+surface band, the mid band, the deep band and empty columns each hold `1/4` of the fit moves the pooled read by
+`-0.003931` to `+0.010908` - the worst seed is `0.024689` short of the bar - and its own transposed-bucket control sits
+within `0.007294` of it in every seed, so the change is inside the noise the population resolves. It also costs `fourtris`
+`0.025551` of its median in seed `0`, because the deep band is where `fourtris`'s filled cells already read well and
+up-weighting it dilutes the surface fit that carries that client. What it does *not* cost is the direction: `fourwide`'s
+granted-frame AUROC stays `0.5657`-`0.5921`, above the `0.520` bar and above the shipped head's `0.5797` in two of three
+seeds, and the control's falls to `0.4673`-`0.5144`.
+
+**The kill does not fire, and the card says so.** The kill needs claim `1` refused in all three seeds **and** `fourwide`'s
+granted-frame AUROC below `0.520` in all three. The first half holds; the second does not, so the depth-support ground is
+**not** closed as a whole: what this card settles is that reweighting the same cells' depth is not the lever, not that the
+spatial support is exhausted. A further card on this ground has to vary *which boards* the fit is drawn from - a different
+board population, not a different weight on the same one - and has to explain why the depth split it measures is not
+reachable by a weight on the same cells.

@@ -1,0 +1,761 @@
+{
+ "experiment": "EXP-195",
+ "git": {
+  "head": "5b598df16a3235af67dd7e2890dead00885f64ea",
+  "dirty": false
+ },
+ "question": "does fitting the read on a depth-balanced spatial support of the same fit boards carry the client whose error sits in the interior, and beat the banked read?",
+ "shipping_frame": "the shipped frame - the checkpoint's own placement, `lattice=None`; the granted placement is a diagnostic no deployment can compute and is where a client's direction is measured",
+ "bar": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "margin": 0.02,
+  "mechanism": "the truth-refit read is fitted on the same `540` native own-frame fit cells with a depth-balanced cell weight: each cell's depth is its distance to its column's highest filled cell, the cells are bucketed `0`-`2`, `3`-`6`, `>= 7` and `empty column`, and each carries weight `1/n_b` so every bucket holds total weight `1/4`; the encoder, head, checkpoint, training length and the inference image are unchanged",
+  "control": "`depth_control` computes the same four buckets on the transposed board (rows and columns exchanged), so the same cells carry the same weight magnitudes under a spatially wrong scoping, at the same cost",
+  "ships_at": "the shipped frame - the checkpoint's own placement, `lattice=None`; the granted placement is a diagnostic no deployment can compute and is where a client's direction is measured",
+  "seed_definition": "fit-data draw: training boards at 600000+20000*s+client_index*1000+index, index < 180, for s in {0,1,2}; the 120 held-out boards at 700000+client_index*1000+index are identical in every seed, and the read is fitted by deterministic Newton from zero",
+  "aggregation": "a claim is met only if all three seeds clear every component it names; the worst seed decides and no statistic is averaged across seeds or frames",
+  "own": {
+   "base_pooled": 0.4556379977009091,
+   "base_board_median": 0.39801980198019804,
+   "base_client_median": {
+    "realmatch_fourtris": 0.44047619047619047,
+    "realmatch_fourwide": 0.3496131042106321,
+    "realmatch_blueprint": 0.5030120481927711
+   }
+  },
+  "truth": {
+   "base_pooled": 0.5224876680530032
+  },
+  "prior": {
+   "exp143_truth_own": {
+    "0": 0.5400303927057506,
+    "1": 0.5343989453736508,
+    "2": 0.5322066326530612
+   },
+   "exp143_truth_truth": {
+    "0": 0.47029055056277813,
+    "1": 0.4557660474526393,
+    "2": 0.45577617328519854
+   },
+   "exp144_mixed_own": {
+    "0": 0.5161182318066443,
+    "1": 0.5114567468980337,
+    "2": 0.5163052137571388
+   },
+   "exp144_mixed_truth": {
+    "0": 0.5362502459639557,
+    "1": 0.5466961290317365,
+    "2": 0.5382567568226883
+   },
+   "exp144_mixed_exact_fourwide": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "exp144_mixed_exact_fourtris": {
+    "0": 0.896741,
+    "1": 0.906297,
+    "2": 0.897255
+   },
+   "exp144_mixed_exact_blueprint": {
+    "0": 0.873993,
+    "1": 0.87537,
+    "2": 0.870006
+   }
+  },
+  "banked": {
+   "pooled": 0.5400303927057506,
+   "client_median": {
+    "realmatch_fourtris": {
+     "0": 0.708277,
+     "1": 0.702022,
+     "2": 0.701795
+    },
+    "realmatch_fourwide": {
+     "0": 0.401248,
+     "1": 0.40483,
+     "2": 0.390751
+    },
+    "realmatch_blueprint": {
+     "0": 0.687293,
+     "1": 0.692121,
+     "2": 0.691608
+    }
+   }
+  },
+  "auc": {
+   "chance": 0.5,
+   "oriented_above": 0.52
+  },
+  "shape": {
+   "feature_width": 64,
+   "parameters_added": 0,
+   "checkpoint": "unchanged",
+   "training": "none",
+   "fit_rows_per_client": 180,
+   "buckets": 4,
+   "lambda": 0.001,
+   "iterations": 25,
+   "inference_image": "unchanged"
+  },
+  "note": "the bar is the banked read plus the programme's `0.020` floor; every other figure is a committed prior the admission gates reproduce per seed at the tolerance the card that published it used",
+  "diagnostics": {
+   "what": "the shipped head's own read (`logit > 0`, no refit) on the held-out boards at the shipped frame, split by depth to the column's surface, so the card names the spatial population the fit is starved of before the block",
+   "boards": 60,
+   "rows": {
+    "realmatch_fourtris": {
+     "band": 0.4889,
+     "interior": 0.4797,
+     "all": 0.4813
+    },
+    "realmatch_fourwide": {
+     "band": 0.4876,
+     "interior": 0.3235,
+     "all": 0.3451
+    },
+    "realmatch_blueprint": {
+     "band": 0.6419,
+     "interior": 0.6067,
+     "all": 0.6128
+    }
+   },
+   "reproduce": "scripts/exp195_depth_support.py --depth-probe"
+  }
+ },
+ "void": false,
+ "verdicts": {
+  "the_depth_balanced_fit_beats_the_banked_read": "refused",
+  "the_control_does_not_lift": "refused"
+ },
+ "attribution": "depth-support-fails",
+ "aggregation": {
+  "the_depth_balanced_fit_beats_the_banked_read": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  },
+  "the_control_does_not_lift": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  }
+ },
+ "spread": {
+  "own_base_pooled": {
+   "values": [
+    0.4556379977009091,
+    0.4556379977009091,
+    0.4556379977009091
+   ],
+   "spread": 0.0
+  },
+  "own_truth_pooled": {
+   "values": [
+    0.5400303927057506,
+    0.5343989453736508,
+    0.5322066326530612
+   ],
+   "spread": 0.007823760052689366
+  },
+  "own_mixed_pooled": {
+   "values": [
+    0.5161184748813615,
+    0.5114573785517873,
+    0.5163047964996285
+   ],
+   "spread": 0.004847417947841159
+  },
+  "own_depth_pooled": {
+   "values": [
+    0.5360987967067764,
+    0.5353405248752214,
+    0.5431145431145431
+   ],
+   "spread": 0.007774018239321667
+  },
+  "own_depth_control_pooled": {
+   "values": [
+    0.5414023372287147,
+    0.5280467445742905,
+    0.5386185777475332
+   ],
+   "spread": 0.013355592654424209
+  },
+  "truth_base_pooled": {
+   "values": [
+    0.5224876680530032,
+    0.5224876680530032,
+    0.5224876680530032
+   ],
+   "spread": 0.0
+  },
+  "truth_truth_pooled": {
+   "values": [
+    0.47029055056277813,
+    0.4557660474526393,
+    0.45577617328519854
+   ],
+   "spread": 0.014524503110138809
+  },
+  "truth_mixed_pooled": {
+   "values": [
+    0.5362496464598849,
+    0.5466961623545255,
+    0.5382570723371939
+   ],
+   "spread": 0.010446515894640518
+  },
+  "truth_depth_pooled": {
+   "values": [
+    0.4800206682741991,
+    0.470447431412263,
+    0.47554867498406334
+   ],
+   "spread": 0.009573236861936119
+  },
+  "truth_depth_control_pooled": {
+   "values": [
+    0.45315394364824024,
+    0.435977392321185,
+    0.4565792149684767
+   ],
+   "spread": 0.020601822647291712
+  }
+ },
+ "seeds": {
+  "0": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "shipped_board_median_reproduced": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "base_board_median": 0.39801980198019804,
+     "base_client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "truth": 0.5400303927057506,
+     "truth_board_median": 0.6165158371040723,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.7082765335929893,
+      "realmatch_fourwide": 0.4012478485370052,
+      "realmatch_blueprint": 0.6872933396315541
+     },
+     "mixed": 0.5161184748813615,
+     "mixed_board_median": 0.5445197740112995,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6395304808784552,
+      "realmatch_fourwide": 0.37412635963897245,
+      "realmatch_blueprint": 0.6571428571428571
+     },
+     "depth": 0.5360987967067764,
+     "depth_board_median": 0.6037974683544304,
+     "depth_client_median": {
+      "realmatch_fourtris": 0.6827264239028945,
+      "realmatch_fourwide": 0.39793930310977893,
+      "realmatch_blueprint": 0.6782053186747883
+     },
+     "depth_control": 0.5414023372287147,
+     "depth_control_board_median": 0.6145104895104895,
+     "depth_control_client_median": {
+      "realmatch_fourtris": 0.6926884996191927,
+      "realmatch_fourwide": 0.416659576278397,
+      "realmatch_blueprint": 0.6804511278195489
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "base_board_median": 0.5773524720893142,
+     "base_client_median": {
+      "realmatch_fourtris": 0.6764753610645319,
+      "realmatch_fourwide": 0.061072261072261075,
+      "realmatch_blueprint": 0.6709129511677282
+     },
+     "truth": 0.47029055056277813,
+     "truth_board_median": 0.5378151260504203,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.22380129313104152,
+      "realmatch_blueprint": 0.680446465481604
+     },
+     "mixed": 0.5362496464598849,
+     "mixed_board_median": 0.8352713178294573,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.8967407858665853,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.873992673992674
+     },
+     "depth": 0.4800206682741991,
+     "depth_board_median": 0.5448361162646876,
+     "depth_client_median": {
+      "realmatch_fourtris": 0.6506410256410255,
+      "realmatch_fourwide": 0.27362637362637365,
+      "realmatch_blueprint": 0.6606060606060606
+     },
+     "depth_control": 0.45315394364824024,
+     "depth_control_board_median": 0.5209039548022599,
+     "depth_control_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.15875928352992574,
+      "realmatch_blueprint": 0.6666666666666666
+     }
+    }
+   },
+   "signal": {
+    "own": {
+     "base": {
+      "realmatch_fourtris": 0.8408302510160292,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632305870949176
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.907327865872121,
+      "realmatch_fourwide": 0.6674964520698194,
+      "realmatch_blueprint": 0.9016940592126631
+     },
+     "depth": {
+      "realmatch_fourtris": 0.9251498554213498,
+      "realmatch_fourwide": 0.7549517358564273,
+      "realmatch_blueprint": 0.9187719085675436
+     },
+     "depth_control": {
+      "realmatch_fourtris": 0.9292364124634352,
+      "realmatch_fourwide": 0.7062695124777415,
+      "realmatch_blueprint": 0.9225955478593342
+     }
+    },
+    "truth": {
+     "base": {
+      "realmatch_fourtris": 0.9252956645051148,
+      "realmatch_fourwide": 0.5797336127058016,
+      "realmatch_blueprint": 0.9327605762742098
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9955924461571501,
+      "realmatch_fourwide": 0.18605052197941038,
+      "realmatch_blueprint": 0.9958700825100003
+     },
+     "depth": {
+      "realmatch_fourtris": 0.9004938103772921,
+      "realmatch_fourwide": 0.5921265544532727,
+      "realmatch_blueprint": 0.8949308013213717
+     },
+     "depth_control": {
+      "realmatch_fourtris": 0.9014843364727275,
+      "realmatch_fourwide": 0.5144380383645419,
+      "realmatch_blueprint": 0.8972630172441357
+     }
+    }
+   },
+   "claims": {
+    "the_depth_balanced_fit_beats_the_banked_read": {
+     "pooled": 0.5360987967067764,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": false,
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": -0.025550576097105537,
+      "realmatch_fourwide": -0.0033086968902210634,
+      "realmatch_blueprint": -0.00908768132521176
+     },
+     "fourwide_auroc": 0.5921265544532727,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": false,
+     "fourwide_above_chance": true,
+     "clears": false
+    },
+    "the_control_does_not_lift": {
+     "depth_minus_control": -0.005303540521938266,
+     "margin": 0.02,
+     "clears": false
+    }
+   },
+   "fit": {
+    "truth": {
+     "steps": 10
+    },
+    "mixed": {
+     "steps": 10
+    },
+    "depth": {
+     "steps": 10
+    },
+    "depth_control": {
+     "steps": 10
+    }
+   }
+  },
+  "1": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "shipped_board_median_reproduced": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "base_board_median": 0.39801980198019804,
+     "base_client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "truth": 0.5343989453736508,
+     "truth_board_median": 0.6048256285482563,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.702022231150395,
+      "realmatch_fourwide": 0.40483036227717084,
+      "realmatch_blueprint": 0.6921212121212121
+     },
+     "mixed": 0.5114573785517873,
+     "mixed_board_median": 0.5452380952380953,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6451695786228161,
+      "realmatch_fourwide": 0.36682959555299977,
+      "realmatch_blueprint": 0.649110807113543
+     },
+     "depth": 0.5353405248752214,
+     "depth_board_median": 0.6153846153846153,
+     "depth_client_median": {
+      "realmatch_fourtris": 0.6909814323607427,
+      "realmatch_fourwide": 0.3964708282333741,
+      "realmatch_blueprint": 0.6928205128205128
+     },
+     "depth_control": 0.5280467445742905,
+     "depth_control_board_median": 0.596875,
+     "depth_control_client_median": {
+      "realmatch_fourtris": 0.6904307524536533,
+      "realmatch_fourwide": 0.39897939897939894,
+      "realmatch_blueprint": 0.6752380952380952
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "base_board_median": 0.5773524720893142,
+     "base_client_median": {
+      "realmatch_fourtris": 0.6764753610645319,
+      "realmatch_fourwide": 0.061072261072261075,
+      "realmatch_blueprint": 0.6709129511677282
+     },
+     "truth": 0.4557660474526393,
+     "truth_board_median": 0.5333333333333333,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.14394538268056056,
+      "realmatch_blueprint": 0.6801730920535012
+     },
+     "mixed": 0.5466961623545255,
+     "mixed_board_median": 0.8473193473193472,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.9062966650074663,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.8753698224852071
+     },
+     "depth": 0.470447431412263,
+     "depth_board_median": 0.5448361162646876,
+     "depth_client_median": {
+      "realmatch_fourtris": 0.6602564102564102,
+      "realmatch_fourwide": 0.24483539917366387,
+      "realmatch_blueprint": 0.6560898699251083
+     },
+     "depth_control": 0.435977392321185,
+     "depth_control_board_median": 0.5116822429906542,
+     "depth_control_client_median": {
+      "realmatch_fourtris": 0.6766392160950694,
+      "realmatch_fourwide": 0.13688688688688688,
+      "realmatch_blueprint": 0.6683864915572233
+     }
+    }
+   },
+   "signal": {
+    "own": {
+     "base": {
+      "realmatch_fourtris": 0.8408302510160292,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632305870949176
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9075456580277224,
+      "realmatch_fourwide": 0.6498306736946873,
+      "realmatch_blueprint": 0.899920653752497
+     },
+     "depth": {
+      "realmatch_fourtris": 0.927987983163333,
+      "realmatch_fourwide": 0.740322926526771,
+      "realmatch_blueprint": 0.9195733645669781
+     },
+     "depth_control": {
+      "realmatch_fourtris": 0.9309511056068633,
+      "realmatch_fourwide": 0.6896028913411381,
+      "realmatch_blueprint": 0.9211744885406516
+     }
+    },
+    "truth": {
+     "base": {
+      "realmatch_fourtris": 0.9252956645051148,
+      "realmatch_fourwide": 0.5797336127058016,
+      "realmatch_blueprint": 0.9327605762742098
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9960200082585398,
+      "realmatch_fourwide": 0.17556460693213424,
+      "realmatch_blueprint": 0.9963339172813266
+     },
+     "depth": {
+      "realmatch_fourtris": 0.9026792121019155,
+      "realmatch_fourwide": 0.5657134264969488,
+      "realmatch_blueprint": 0.8964710272604425
+     },
+     "depth_control": {
+      "realmatch_fourtris": 0.9019294607091135,
+      "realmatch_fourwide": 0.47481584227657603,
+      "realmatch_blueprint": 0.8955175891193828
+     }
+    }
+   },
+   "claims": {
+    "the_depth_balanced_fit_beats_the_banked_read": {
+     "pooled": 0.5353405248752214,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": false,
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": -0.011040567639257315,
+      "realmatch_fourwide": -0.008359171766625928,
+      "realmatch_blueprint": 0.0006995128205128376
+     },
+     "fourwide_auroc": 0.5657134264969488,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": true,
+     "fourwide_above_chance": true,
+     "clears": false
+    },
+    "the_control_does_not_lift": {
+     "depth_minus_control": 0.007293780300930974,
+     "margin": 0.02,
+     "clears": false
+    }
+   },
+   "fit": {
+    "truth": {
+     "steps": 10
+    },
+    "mixed": {
+     "steps": 10
+    },
+    "depth": {
+     "steps": 10
+    },
+    "depth_control": {
+     "steps": 10
+    }
+   }
+  },
+  "2": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "shipped_board_median_reproduced": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "base_board_median": 0.39801980198019804,
+     "base_client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "truth": 0.5322066326530612,
+     "truth_board_median": 0.6141439205955335,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.7017947537965945,
+      "realmatch_fourwide": 0.39075144508670523,
+      "realmatch_blueprint": 0.6916083916083915
+     },
+     "mixed": 0.5163047964996285,
+     "mixed_board_median": 0.5545505935556811,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6392171976704351,
+      "realmatch_fourwide": 0.37297200927081475,
+      "realmatch_blueprint": 0.6553896726475825
+     },
+     "depth": 0.5431145431145431,
+     "depth_board_median": 0.6079192546583851,
+     "depth_client_median": {
+      "realmatch_fourtris": 0.6934979838709677,
+      "realmatch_fourwide": 0.40593812375249494,
+      "realmatch_blueprint": 0.6831340918911133
+     },
+     "depth_control": 0.5386185777475332,
+     "depth_control_board_median": 0.5985074626865672,
+     "depth_control_client_median": {
+      "realmatch_fourtris": 0.7040215163934427,
+      "realmatch_fourwide": 0.39230769230769225,
+      "realmatch_blueprint": 0.6699183026460187
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "base_board_median": 0.5773524720893142,
+     "base_client_median": {
+      "realmatch_fourtris": 0.6764753610645319,
+      "realmatch_fourwide": 0.061072261072261075,
+      "realmatch_blueprint": 0.6709129511677282
+     },
+     "truth": 0.45577617328519854,
+     "truth_board_median": 0.5346370143149284,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6888888888888889,
+      "realmatch_fourwide": 0.15939730372720062,
+      "realmatch_blueprint": 0.6803967488634799
+     },
+     "mixed": 0.5382570723371939,
+     "mixed_board_median": 0.8235294117647058,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.8972554539057002,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.8700059630292188
+     },
+     "depth": 0.47554867498406334,
+     "depth_board_median": 0.5319727891156463,
+     "depth_client_median": {
+      "realmatch_fourtris": 0.6410162002945508,
+      "realmatch_fourwide": 0.23531073446327683,
+      "realmatch_blueprint": 0.6638418079096045
+     },
+     "depth_control": 0.4565792149684767,
+     "depth_control_board_median": 0.5240219629375429,
+     "depth_control_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.10753931544865863,
+      "realmatch_blueprint": 0.6666666666666666
+     }
+    }
+   },
+   "signal": {
+    "own": {
+     "base": {
+      "realmatch_fourtris": 0.8408302510160292,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632305870949176
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9053761923144845,
+      "realmatch_fourwide": 0.6563610506699521,
+      "realmatch_blueprint": 0.899429262357568
+     },
+     "depth": {
+      "realmatch_fourtris": 0.9241730971724854,
+      "realmatch_fourwide": 0.74247274228937,
+      "realmatch_blueprint": 0.9179784460925129
+     },
+     "depth_control": {
+      "realmatch_fourtris": 0.928878123227864,
+      "realmatch_fourwide": 0.687112396880098,
+      "realmatch_blueprint": 0.9193312449199049
+     }
+    },
+    "truth": {
+     "base": {
+      "realmatch_fourtris": 0.9252956645051148,
+      "realmatch_fourwide": 0.5797336127058016,
+      "realmatch_blueprint": 0.9327605762742098
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9957364123008229,
+      "realmatch_fourwide": 0.17358006529921674,
+      "realmatch_blueprint": 0.9959201472154768
+     },
+     "depth": {
+      "realmatch_fourtris": 0.9000878215158052,
+      "realmatch_fourwide": 0.5712501098412777,
+      "realmatch_blueprint": 0.8946387221467745
+     },
+     "depth_control": {
+      "realmatch_fourtris": 0.901489540068282,
+      "realmatch_fourwide": 0.4672503393127965,
+      "realmatch_blueprint": 0.8950049517780122
+     }
+    }
+   },
+   "claims": {
+    "the_depth_balanced_fit_beats_the_banked_read": {
+     "pooled": 0.5431145431145431,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": false,
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": -0.00829701612903222,
+      "realmatch_fourwide": 0.015187123752494924,
+      "realmatch_blueprint": -0.008473908108886707
+     },
+     "fourwide_auroc": 0.5712501098412777,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": true,
+     "fourwide_above_chance": true,
+     "clears": false
+    },
+    "the_control_does_not_lift": {
+     "depth_minus_control": 0.004495965367009913,
+     "margin": 0.02,
+     "clears": false
+    }
+   },
+   "fit": {
+    "truth": {
+     "steps": 10
+    },
+    "mixed": {
+     "steps": 10
+    },
+    "depth": {
+     "steps": 10
+    },
+    "depth_control": {
+     "steps": 10
+    }
+   }
+  }
+ },
+ "seconds": 1189.985,
+ "merged_from": [
+  "runs/exp195-read-s0b.json",
+  "runs/exp195-read-s1b.json",
+  "runs/exp195-read-s2b.json"
+ ],
+ "population": {
+  "fit_clients": [
+   "realmatch_tetrio_singleplayer",
+   "realmatch_tetrio_tetra_league",
+   "realmatch_tetrio_quickplay"
+  ],
+  "fit_boards_per_client": 180,
+  "held_out_boards": 120,
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+}

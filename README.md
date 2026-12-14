@@ -385,6 +385,8 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-195 (2026-12-14): depth reweighting of the same fit cells is not a lever.** The identical `540` boards' cells, weighted so the surface band, the mid band, the deep band and empty columns each hold `1/4` of the fit, read `0.536099`/`0.535341`/`0.543115` against the banked `0.540030`/`0.534399`/`0.532207`, `0.024689` short of the `0.560030` bar in the worst seed, while the transposed-bucket control sits within `0.007294` of the candidate and above it in seed `0`. Seed `0` also costs `fourtris` `0.025551` of its median. Both claims are refused; `fourwide`'s granted-frame AUROC still holds at `0.5657`-`0.5921`, so the ground is not closed and the next card must change which boards the fit is drawn from. `src/` takes nothing.
+
 **EXP-194 (2026-12-14): appearance diversity in the fit population lifts the pooled read and destroys the direction.** A photometric-jittered copy of every fit board, fit images only, reads `0.547846`/`0.537023`/`0.537753` against the banked `0.540030`/`0.534399`/`0.532207` (`+0.0026` to `+0.0078`, below the `0.020` floor) with the board median `0.613856`-`0.618037` and no client harmed beyond the trade, while `fourwide`'s granted-frame AUROC falls `0.5797` -> `0.4229`-`0.4740`. The mis-scoped control collapses to `0.186`-`0.208`, so the rows are not dead: they teach the map to ignore the appearance that carries that client's direction. `src/` takes nothing and the corpus-appearance ground is closed.
 
 **EXP-193 (2026-12-14): the contrast that protects a client loses the direction, and the receptive-field axis closes.** The

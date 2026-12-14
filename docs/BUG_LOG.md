@@ -8830,3 +8830,18 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   standing instrument is named here: run the verdict guards (`tests.test_*_verdict`) whenever the current page is edited for
   length, before the full suite, because a phrase pinned by a closed card is not visible from the paragraph being trimmed.
 - Named green runs: `runs/suite-checkpoint-r152-job.json`.
+
+## V-415 - the card's solver constants were typed from memory, and the gate arms read a different number
+
+- Symptom: the first issue of EXP-195's three blocks (`runs/exp195-read-s0-job.json`, `-s1-job.json`, `-s2-job.json`) read the
+  gate arm `truth` at `0.539507` where EXP-143's committed prior is `0.540030`, so `truth_arm_reproduces_exp143` was false in
+  every seed and the three blocks were void before any decision number was readable.
+- Root cause: the card's solver was written with `lambda = 1.0`, `60` iterations and tolerance `1e-10`, while the line's
+  published solver (`scripts/exp139_surface_distillation.py`) uses `lambda = 1e-3`, `25` iterations and `1e-9`. The gate
+  reproduced the wrong read-out, which is exactly what the gate exists for.
+- Repair: the constants were set to the line's published values, the card's mechanism sentence now states them, and the
+  three blocks were re-issued as `-s0b`/`-s1b`/`-s2b`. All five gates then reproduced in every seed. The void issue is
+  retained; no bar, population, claim or kill criterion moved.
+- Detection class: **specification transcription** - a value in the card that is a copy of a committed constant was typed
+  rather than read. First occurrence, so it needs no standing instrument; the gate triad is the instrument that caught it.
+- Named green runs: `runs/exp195-read-s0b-job.json`, `-s1b-job.json`, `-s2b-job.json`, `runs/suite-checkpoint-r153-job.json`.
