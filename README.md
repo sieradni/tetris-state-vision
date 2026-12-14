@@ -385,6 +385,15 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-191 (2026-12-14): a wider field of view buys a better fit inside a client and no transfer across clients.**
+Each cell's feature vector gained the means of its one-cell and two-cell neighbours, mapped back to `64` dimensions by
+a learned block, against a column-major control at the same pixels and cost. The read is
+`0.491655`/`0.494227`/`0.513775` pooled against `0.455638` shipped and `0.540030` banked, the board median rises
+`0.398020` -> `0.571429`-`0.617216`, and the candidate loses to its wrong-layout control in two of three seeds. The
+correct neighbourhood and the column-major one fit the training rows within `0.004` BCE, so the neighbours are
+redundant and the client difference is not local geometry. No adoption: `src/` untouched, `0.455638` deployed,
+`0.540030` banked ([docs/exp191-cell-context.json](docs/exp191-cell-context.json)).
+
 **EXP-190 (2026-12-14): the trunk's features are already client-invariant, and its objective carries no
 direction.** Fine-tuning the trunk with a paired-render consistency term - the same board in two clients' styles must
 expose the same per-cell numbers, against a wrong-pairing control at the same cost - reads
