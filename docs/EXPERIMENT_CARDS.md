@@ -16988,7 +16988,7 @@ the shipped frame, and no truth-refit number was read:
 | the same on the row-reversed image | `0.3461` | `60` |
 | pyramid at `0.25` blend, **no** LCN | `0.4758` | `60` |
 | per-channel LCN alone, no pyramid | `0.2557` | `60` |
-| luminance LCN with a variance floor (`kappa = 1`) and a gain clip `0.25..4` | `0.2850` | `60` |
+| luminance LCN with a variance floor (`kappa = 1`) and a gain clip `0.25..4` | `0.2790` | `60` |
 
 The finding is in the first and fourth rows together. At `0.25` the pyramid changes **no** cell decision on `60` boards; at
 the declared `0.5` with LCN it removes `46%` of the read's F1, and the LCN alone removes `46%` too. The encoder consumes
