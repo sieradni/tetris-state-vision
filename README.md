@@ -385,6 +385,13 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-192 (2026-12-14): the pixels a cell receives carry the cross-client direction, and the trade refuses them.** One
+transform on the input image - a quarter-scale copy blended at `0.5`, then a local contrast normalisation - with no
+parameter added and nothing trained moves the read from the banked `0.540030` to
+`0.606689`/`0.602261`/`0.595558` and the unsolved client's AUROC from `0.5797` to `0.90` in all three seeds, while the
+row-reversed control gains `0.0207`-`0.0225` less. `src/` takes nothing: `blueprint` loses `0.0206`-`0.0355` of its
+median, past the `0.020` trade, so the first mechanism that works is refused on its price.
+
 **EXP-191 (2026-12-14): a wider field of view buys a better fit inside a client and no transfer across clients.**
 Each cell's feature vector gained the means of its one-cell and two-cell neighbours, mapped back to `64` dimensions by
 a learned block, against a column-major control at the same pixels and cost. The read is
