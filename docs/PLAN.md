@@ -749,3 +749,15 @@ The next card reuses this domain, crop, search and read with the target split in
 reuses EXP-176's and EXP-178's populations, bars and gates unchanged (DIRECTION addendum one hundred and six). No box
 model and no re-weighting of the packaged classifier is admitted. `src/` is untouched, `0.455638` stays deployed and
 `0.540030` banked (`docs/exp180-slot-detector.json`).
+
+**Current step, 2026-12-13 (viii) - the role split is measured and refused; threshold and grid are the next terms.**
+EXP-181 kept EXP-179's domain, crop, refinement, suppression, naming and block and split the target into
+`background`/`hold`/`first_queue`/`later_queue`. All five claims are refused (`role-fails`, seven gates green): hold box
+`0.536` on the fitted layouts against EXP-180's `0.839`, `0.200` `fourtris`, `0.000` `fourwide`, `0` of `24` on the two
+never-fitted layouts; queue `0.031`/`0.020`/`0.000`/`0.028`/`0.208`; first queue `0.000` on six of seven fitted layouts;
+pooled naming `0.0833` against the shipped `0.150000`. The cheap diagnostic localises the loss: the score prefers `hold`
+at the declared slot on `50` of `56` fitted boards and on `23` of `24` never-fitted ones, but accepts the box on `30` of
+`56` and `0` of `24`, because a four-way softmax is read against EXP-179's two-way `0.5` accept bar; and it prefers
+`first_queue` on `0` of `240` boards anywhere, so that class is starved by its `218` crops against `800`. The next card
+reads the accept threshold and the candidate grid with this diagnostic, on the same block, and does not split the target
+again (DIRECTION addendum one hundred and seven, `docs/exp181-role-slots.json`).

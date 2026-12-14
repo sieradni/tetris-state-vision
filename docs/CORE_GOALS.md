@@ -560,3 +560,16 @@ binding term: the target's single positive class makes the score **role-blind**,
 same label and identity falls to a structure rule that needs a clean hold column. The next object is the slot's role,
 on the same domain, crop, search and read. `src/` is untouched, `0.455638` stays deployed and `0.540030` banked
 (`docs/exp180-slot-detector.json`, `runs/exp180-slot-detector-r4-job.json`).
+
+**2026-12-13 (EXP-181 - the role split is refused, and it separates role from threshold):** the target split DIRECTION
+addendum one hundred and six named is measured. The same `14,180`-parameter score, on the same domain, crop, refinement,
+suppression, naming read and block, with four outcomes (`background`/`hold`/`first_queue`/`later_queue`), refuses all
+five claims at seven green gates (`role-fails`): hold box `0.536` on the seven fitted layouts against EXP-180's `0.839`,
+`0.200` `fourtris`, `0.000` `fourwide`, `0` of `24` on the never-fitted layouts; queue `0.031`/`0.020`/`0.000`/`0.028`/
+`0.208`; first queue `0.000` on six of seven fitted layouts and on both never-fitted ones; pooled hold naming `0.0833`
+against the shipped `0.150000`. The card's cheap diagnostic localises the loss in two measured parts: the score prefers
+`hold` at the declared slot on `50` of `56` fitted boards and `23` of `24` never-fitted ones yet accepts the box on `30`
+of `56` and `0` of `24`, because a four-way softmax is read against EXP-179's two-way `0.5` bar; and it prefers
+`first_queue` on `0` of `240` boards anywhere, because that class has `218` crops against the later queue's `800`. So the
+next terms are the accept threshold and the candidate grid, not another role scheme. `src/` is untouched, `0.455638`
+stays deployed and `0.540030` banked (`docs/exp181-role-slots.json`, `runs/exp181-role-slots-job.json`).

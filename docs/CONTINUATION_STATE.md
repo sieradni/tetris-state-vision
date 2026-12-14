@@ -4,13 +4,14 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The slot detector is measured and refused, and what it leaves is the slot's role.** EXP-179/EXP-180 trained a
-`14,081`-parameter score on a `16` by `32` crop over EXP-178's cells and searched it: hold first on `0.750` of
-`fourtris` and `0.850` of `blueprint` boards, queue `7` of `240` slots, hold naming pooled `0.450` against the shipped
-`0.150000`, and `0` of `24` hold boxes on the two never-fitted layouts while accepting `0.370` of their slots
-(`detector-fails`, six gates green). The box is no longer the binding term: one positive class makes the score
-role-blind, so identity waits on a structure rule that needs a clean hold column. `0.455638` stays deployed,
-`0.540030` banked; the next card splits the target by role (DIRECTION 106).
+**The role split is measured and refused, and it separates role from threshold.** EXP-181 kept EXP-179's domain, crop,
+refinement, suppression, naming and block and split the label into four outcomes: all five claims are refused
+(`role-fails`, seven gates green), the hold box at `0.536` on the fitted layouts against `0.839`, `0.000` on `fourwide`,
+queue `0.031` and first queue `0.000` there, and pooled naming `0.0833` against the shipped `0.150000`. The cheap
+diagnostic localises it: the score prefers `hold` at the declared slot on `50` of `56` fitted and `23` of `24`
+never-fitted boards yet accepts the box on `30` of `56` and `0` of `24`, because a four-way softmax is read against a
+two-way `0.5` bar, and it prefers `first_queue` on `0` of `240` boards anywhere. `0.455638` stays deployed and
+`0.540030` banked; the next card reads the accept threshold and the candidate grid (DIRECTION 107).
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against
@@ -291,10 +292,11 @@ is unimplemented at this checkpoint.
    outside the domain `align_hold` scans (`0` of `120` reachable, `0` of `120` sizes expressible) and a whole-frame
    scan over the same classifier recovered `2` of `120` boxes (`box-widening-fails`). Report
    `docs/exp175-panel-box.json`; V-393.
-1. **2026-12-13 (sixty-two) - the slot detector is refused, and it leaves the role.** Hold top1
-   `0.750`/`0.050`/`0.850` on `fourtris`/`fourwide`/`blueprint`, queue `7` of `240` slots pooled, hold naming `0.450`
-   against the shipped `0.150000`, never-fitted layouts `0` of `24` on the hold box (`detector-fails`, six gates
-   green). Report `docs/exp180-slot-detector.json`; DIRECTION addendum 106.
+1. **2026-12-13 (sixty-three) - the role split is refused, and it separates role from threshold.** Hold box `0.536`
+   on the fitted layouts against EXP-180's `0.839`, `0.200`/`0.000` on `fourtris`/`fourwide`, `0` of `24` never-fitted;
+   queue `0.031`, first queue `0.000`, pooled naming `0.0833` (`role-fails`, seven gates green). The score prefers
+   `hold` at the declared slot on `50` of `56` fitted and `23` of `24` never-fitted boards but accepts the box on `30`
+   of `56` and `0` of `24`. Report `docs/exp181-role-slots.json`; DIRECTION addendum 107.
 
 5. **2026-12-09 (fifty-three) - the fork is taken, and the released read is scored.** The synthetic line closes
    on the readable read (DIRECTION addendum eighty-one): the per-client column-`4` refit is not funded, because
@@ -384,7 +386,7 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The delivery channel (2026-12-13).** `tetris-vision update` reads the wheel feed (folder, `file://`, `http(s)://`), reports or applies the newest release, remembers the feed per user, and finishes a Windows install through a helper because a running launcher cannot be replaced. `scripts/verify_update.py` proves publish -> install -> discover -> apply -> version `0.5.3` -> read again with the user's configuration, image and earlier document byte-identical ([update-proof-r1.json](update-proof-r1.json), receipt `runs/update-proof-r1-job.json`, clean at `c2116a1`), and `scripts/verify_update_url.py` proves the same cycle over a real TLS server with verification on, where the successor's new `about` command answers exit `0` after the update and `9` before it ([update-url-proof-r1.json](update-url-proof-r1.json), `runs/update-url-proof-r1-job.json`). [RELEASES.md](RELEASES.md) section 9 makes a GitHub release the channel - `.../releases/latest/download` is the feed and the wheel is installed by its URL - with `scripts/github_release.py` attaching the assets after a size and digest check and the trust rules for a private CA. `0.5.3` is the first published release, and `scripts/verify_release_feed.py` reads it from the real address over the public certificate: feed and served wheel digest equal, the documented install, and `update --check` reporting `up-to-date` ([release-feed-check-r1.json](release-feed-check-r1.json), `runs/release-feed-check-r1-job.json`, clean at `6d469db`).
 
-**Gate receipt:** `runs/suite-checkpoint-r122-job.json` - **passed**, exit `0`, `3,945` tests in `518.334` s at a peak of `1,224,708,096` B, at the clean head `cd8d9c1` that carries this page and the EXP-179/EXP-180 verdict. It replaces `runs/suite-checkpoint-r120-job.json` only because `scripts/exp179_slot_detector.py` gained the fit cache after it; `-r121` ran the same suite one commit before this citation was corrected and failed on these two guards alone (`3,945` tests in `571.797` s at `ee0cfde`). `-r119` failed only on the EXP-178 kill's missing numeral, and `-r118` on the three guards this pass then repaired; `-r117` passed `3,945` tests before EXP-176 and EXP-178 added their instruments. The instrument's own gate is `runs/exp175-panel-box-r3-job.json` (`passed`, `184.49` s, clean at `a9c861b`), which reproduces EXP-171's `7`/`13`/`3` exactly. `-r110` passed `3,945` tests before the cardinality rule. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `3,890` tests at `e2f1d05`, the head that carried the panel read before it admitted. `-r87` passed `3,877` tests in `546.028` s at `1be8936` before the panel reader existed, and `-r88` was lost when the host restarted mid-run, leaving its receipt unfinalised.
+**Gate receipt:** `runs/suite-checkpoint-r123-job.json` - the pass this page is committed with, at the head that carries the EXP-179 to EXP-181 verdicts; it replaces `runs/suite-checkpoint-r122-job.json` (`3,945` tests in `518.334` s at a peak of `1,224,708,096` B, clean at `cd8d9c1`) only because `scripts/exp181_role_slots.py` did not exist when that pass ran. `-r121` failed on these two guards alone (`3,945` tests in `571.797` s at `ee0cfde`). `-r119` failed only on the EXP-178 kill's missing numeral, and `-r118` on the three guards this pass then repaired; `-r117` passed `3,945` tests before EXP-176 and EXP-178 added their instruments. The instrument's own gate is `runs/exp175-panel-box-r3-job.json` (`passed`, `184.49` s, clean at `a9c861b`), which reproduces EXP-171's `7`/`13`/`3` exactly. `-r110` passed `3,945` tests before the cardinality rule. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `3,890` tests at `e2f1d05`, the head that carried the panel read before it admitted. `-r87` passed `3,877` tests in `546.028` s at `1be8936` before the panel reader existed, and `-r88` was lost when the host restarted mid-run, leaving its receipt unfinalised.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was

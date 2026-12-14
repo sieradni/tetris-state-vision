@@ -15720,3 +15720,57 @@ EXP-179's `sample_crops`, `candidates`, `jitter`, `suppress`, `board_sample` and
   frame, crop or array is retained.
 - Cheapest instrument: **the role diagnostic at the declared slots**, which needs no search and no naming - two
   argmaxes a board.
+
+## Result: EXP-181 - `role-fails`: the hold role is learnable, the first-queue role is not, and the box is lost at the accept step
+
+Read from `docs/exp181-role-slots.json` (receipt `runs/exp181-role-slots-job.json`: `passed`, exit `0`, `1,560.82` s,
+peak `1,079,951,360` B inside the declared `1,152` MiB, clean at `72c610c`). All seven admission gates are true, so the
+run is **not void**, and **all five** pre-registered claims are refused: the determination is **`role-fails`**. The form
+is the one the card declared: `14,180` parameters, four outcomes, `29,028` fit crops (`27,000` background, `1,010` hold,
+`218` first queue, `800` later queue), loss `0.2750` -> `0.0630` in `82.1` s, `30` epochs, `4` threads. The fit cache is
+`checkpoints/exp181-role-fit.pt`, `63,485` B, in the repository's ignored `checkpoints/` folder.
+
+**Per layout group**, with hold, queue and first-queue apart, and "role" the share of boards whose declared hold slot the
+score itself labels `hold` (the cheap diagnostic, no search, no naming):
+
+| group | boards | hold box | queue | first queue | role at hold | naming |
+|---|---|---|---|---|---|---|
+| seven fitted layouts | 56 | `0.536` | `0.031` | `0.000` | `0.893` | `0.375` |
+| `fourtris` | 20 | `0.200` | `0.020` | `0.000` | `0.200` | `0.200` |
+| `fourwide` | 20 | `0.000` | `0.000` | `0.000` | `0.300` | `0.000` |
+| `blueprint` | 20 | `0.100` | `0.038` | `0.050` | `0.200` | `0.050` |
+| `minimal_light_v4` | 12 | `0.000` | `0.028` | `0.000` | `1.000` | `0.000` |
+| `custom_tile_v4` | 12 | `0.000` | `0.208` | `0.250` | `0.917` | `0.083` |
+
+Per-client counts: hold box `4`/`20` (`fourtris`), `0`/`20` (`fourwide`), `2`/`20` (`blueprint`), `0`/`12` and `0`/`12`
+on the two never-fitted layouts, `30` of `56` on the fitted layouts. Queue slots `2` of `100`, `0` of `60`, `3` of `80`,
+`1` of `36`, `10` of `48`. First queue slots `0` of `20`, `0` of `20`, `1` of `20`, `0` of `12`, `3` of `12`.
+
+**Pooled naming against the deployed number.** Hold naming is pooled **`0.0833`** over the three held-out real-match
+clients (`0.200`/`0.000`/`0.050`) against EXP-180's `0.450` and the shipped hold naming `0.150000`. `0.455638` is the
+deployed pooled occupancy F1, which this instrument does not produce and does not change: it stays deployed, and
+`0.540030` stays banked.
+
+**The named measured obstacle, in two parts, both measured by this run.**
+
+1. **The first-queue role is not in the crop.** At the declared first queue slot the score prefers `first_queue` on
+   **`0` of `20`, `0` of `20`, `0` of `20`, `0` of `12` and `0` of `12`** boards, and on `0` of `8` for every one of the
+   seven fitted layouts too, with the mean probability it assigns there `0.000`-`0.182`. So this is not a transfer
+   failure: the class never wins anywhere, including on the layouts it was fitted on. It has `218` crops against the
+   later queue's `800`, and its only visible difference from a later slot is its place in the stack.
+2. **The hold role is learnable, and the box is lost after it.** At the declared hold slot the score prefers `hold` on
+   `12` of `12` (`minimal_light_v4`), `11` of `12` (`custom_tile_v4`) and `50` of `56` fitted-layout boards - including
+   `fourwide`'s `6` of `20`, where EXP-180 accepted `1` hold box in `20`. Yet the search accepts a hold box on `0` of
+   `24` on the never-fitted layouts and on `30` of `56` fitted ones, and the fitted-layout share fell from EXP-180's
+   `0.839` to `0.536`. A four-way softmax splits one probability four ways and the card's `0.5` accept bar was EXP-179's
+   two-way bar, so the box is now dropped at the accept step - and the candidate grid that carries it was never measured
+   for these layouts.
+
+**What this bounds.** Splitting one label into three costs more than it buys: it starves the rarest role and dilutes the
+one role that did learn. It does not close the queue, and the next step is not another role scheme - it is the two
+measured mechanisms above, the accept threshold and the candidate grid, read by the cheap diagnostic this card built.
+
+**Resolution and why the refusal stands.** `20` boards a client resolve `0.167` and `12` boards a layout `0.215` at a
+`0.3` spread, so the `0.90` shares are counts and were resolvable; `0` of `240` held-out queue slots and `0` of `24`
+never-fitted hold boxes are not near their bars, so the refusal is about the mechanism and not the population. Cost was
+`240` boards at `6.49` s a board. No ceiling was breached (peak `1,079,951,360` B against `1,152` MiB).

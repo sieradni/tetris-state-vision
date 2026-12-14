@@ -4002,3 +4002,33 @@ that can be widened.
    `runs/exp180-slot-detector-job.json`, `runs/exp180-slot-detector-r2-job.json`, `runs/exp180-slot-detector-r3-job.json`),
    none of them closing evidence. V-393 stays OPEN with the detector as its third instrument, and V-394 records the
    `1.1%` memory-ceiling overrun the chunked score leaves.
+
+### 2026-12-13 - addendum one hundred and seven: the role split is measured and refused, and it separates role from threshold (EXP-181)
+
+1. **The target addendum one hundred and six named is built and measured, and it is refused.** EXP-181 kept EXP-179's
+   domain, `16` by `32` crop, refinement, suppression, naming read and block unchanged and split the label into
+   `background`/`hold`/`first_queue`/`later_queue` with a `Linear(32,4)` head (`14,180` parameters). All five claims are
+   refused at seven green gates, determination **`role-fails`** (`docs/exp181-role-slots.json`,
+   `runs/exp181-role-slots-job.json`, `passed`, `1,560.82` s, clean at `72c610c`).
+2. **The queue did not rise; it fell.** Queue recall is `0.031` on the fitted layouts (EXP-180 `0.085`), `0.020`
+   `fourtris`, `0.000` `fourwide`, `0.028` `minimal_light_v4` and `0.208` `custom_tile_v4`; first-queue recall is `0.000`
+   on six of seven fitted layouts and on every held-out and never-fitted layout but one. So the hypothesis that the
+   shared label, and not the crop, held the queue is **wrong as stated**.
+3. **The mechanism that replaces it, measured by the cheap diagnostic.** At the declared first queue slot the score
+   prefers `first_queue` on `0` of `240` sampled boards and on `0` of `56` fitted-layout boards, with a mean probability
+   of `0.000`-`0.182`: the class never wins anywhere, so its `218` fit crops against the later queue's `800` make it a
+   starved class, and its only visual difference from a later slot is its place in the stack. At the declared hold slot
+   the score prefers `hold` on `12` of `12` (`minimal_light_v4`), `11` of `12` (`custom_tile_v4`) and `50` of `56`
+   fitted-layout boards - the hold role *is* learnable, and it is right on `fourwide`'s `6` of `20` where EXP-180
+   accepted `1` hold box in `20`.
+4. **Where the box is lost now.** The search accepts a hold box on `0` of `24` never-fitted boards and `30` of `56`
+   fitted ones, down from EXP-180's `0.839`. A four-way softmax splits one probability four ways while the accept bar
+   stayed EXP-179's two-way `0.5`, so the box is dropped after the role is right. The next card therefore reads the
+   **accept threshold and the candidate grid** with this card's diagnostic, not another role scheme: a target split that
+   costs the rarest class its data does not pay for itself, and that is now measured rather than argued.
+5. **What stops.** No fourth role, no class-reweighting sweep, no seed hunt on this head, and no card that reports a
+   pooled share without its per-layout counterpart - pooled naming here is `0.0833` against EXP-180's `0.450` and the
+   shipped `0.150000`, and the pooled figure alone would have hidden that `custom_tile_v4` is the one client that moved up.
+6. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
+   **no**, and nothing is pushed or shipped. The fit cache is `checkpoints/exp181-role-fit.pt` (`63,485` B, ignored like
+   `runs/`), so the evaluation can be repeated without a fit.
