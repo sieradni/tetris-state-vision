@@ -761,3 +761,15 @@ at the declared slot on `50` of `56` fitted boards and on `23` of `24` never-fit
 `first_queue` on `0` of `240` boards anywhere, so that class is starved by its `218` crops against `800`. The next card
 reads the accept threshold and the candidate grid with this diagnostic, on the same block, and does not split the target
 again (DIRECTION addendum one hundred and seven, `docs/exp181-role-slots.json`).
+
+**Current step, 2026-12-13 (ix) - threshold and grid are spent; the crop's side prior is the next term.** EXP-182
+re-reads EXP-181's fitted head with no refit (the cache is checked against EXP-181's counts and loss as a gate) at seven
+accept thresholds and two grids, calibrating on the seven fitted layouts only. All five claims are refused
+(`threshold-fails`, six gates green): the fitted-layout hold share is `0.536` at **every** threshold from `0.20` to
+`0.50` and `fourtris` `0.200`, while `fourwide`, `minimal_light_v4` and `custom_tile_v4` stay `0.000` at every value; the
+dense grid is worse (`0.482`); queue `0.062` fitted and first queue `0.018`; pooled naming `0.0833`. The card's cheapest
+instrument names what is left: the strongest `hold` box is on the declared slot on `27` of `56` fitted boards but on
+`0` of `24` never-fitted ones, where it sits a median `22.7` cells horizontally away at a mean probability of `0.95`, so
+the head carries the fit population's **side of the board** rather than the crop's role. The next card declares that side
+as an input the score can read; no accept-rule or grid card is admitted again on this head (DIRECTION addendum one
+hundred and eight, `docs/exp182-accept-calibration.json`).

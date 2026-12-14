@@ -4032,3 +4032,27 @@ that can be widened.
 6. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
    **no**, and nothing is pushed or shipped. The fit cache is `checkpoints/exp181-role-fit.pt` (`63,485` B, ignored like
    `runs/`), so the evaluation can be repeated without a fit.
+
+### 2026-12-13 - addendum one hundred and eight: the accept rule and the grid are spent, and the crop's side prior is the limit (EXP-182)
+
+1. **The two mechanisms addendum one hundred and seven left unnamed are measured, and neither is the limit.** EXP-182
+   re-read EXP-181's fitted head with no refit - the cache is checked against EXP-181's counts and loss as a gate - at
+   seven accept thresholds (`0.20`-`0.50`) and two grids (`declared`, a `0.5`-cell step, and `dense`, `0.25`). All five
+   claims are refused, determination **`threshold-fails`**, six gates green (`docs/exp182-accept-calibration.json`,
+   `runs/exp182-accept-calibration-job.json`, `passed`, `1,161.35` s, clean at `1cbfaf2`).
+2. **The threshold is flat across its whole range.** The fitted-layout hold-box share is `0.536` at every threshold from
+   `0.20` to `0.50`, `fourtris` `0.200` at every one, and `fourwide`, `minimal_light_v4` and `custom_tile_v4` `0.000` at
+   every one, while the accept rate already runs at `2.52`-`5.42` boxes a board. Loosening the bar adds boxes and not the
+   hold box, so no accept-rule card is admitted on this head again.
+3. **The grid is not the limit either, and denser is worse:** `0.482` fitted hold against `0.536`.
+4. **What is left is the crop's side prior, measured in cells.** The strongest `hold` box anywhere in the domain is on
+   the declared slot on `27` of `56` fitted-layout boards, `14` of `24` fitted real-match, `6` of `60` held-out real-match
+   and **`0` of `24` never-fitted** ones, at a median centre distance of `0.2` cells where it is right. On the
+   never-fitted layouts the median horizontal distance is **`22.7` cells**: `minimal_light_v4` is `26.8`-`29.0` cells to
+   the **left** of its declared hold slot on all twelve boards and `custom_tile_v4` `7.0`-`22.7` to the left, at a mean
+   probability of `0.95`. The head learned the fit population's side of the board, not the crop's own role.
+5. **What the next mechanism must carry.** The panel's **side** as an input the score can read - a declared geometry
+   channel beside the crop - because a crop-only score cannot see which side of the board it is on, and a rule that
+   applies the side after the score is the structure rule EXP-180 already refused. That is a new card; it names this one.
+6. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
+   **no**, nothing is pushed or shipped, and the head stays at `checkpoints/exp181-role-fit.pt`.

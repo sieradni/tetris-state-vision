@@ -573,3 +573,16 @@ of `56` and `0` of `24`, because a four-way softmax is read against EXP-179's tw
 `first_queue` on `0` of `240` boards anywhere, because that class has `218` crops against the later queue's `800`. So the
 next terms are the accept threshold and the candidate grid, not another role scheme. `src/` is untouched, `0.455638`
 stays deployed and `0.540030` banked (`docs/exp181-role-slots.json`, `runs/exp181-role-slots-job.json`).
+
+**2026-12-13 (EXP-182 - threshold and grid are spent, and the side prior is the term):** the two mechanisms the role
+card left unnamed are measured on the same fitted head, with no refit (the cache's counts and loss are checked against
+EXP-181's report as a gate). Seven accept thresholds (`0.20`-`0.50`) and two grids are swept, calibrated on the seven
+fitted layouts only, and all five claims are refused (`threshold-fails`, six gates green). The fitted-layout hold share
+is `0.536` at **every** threshold, `fourtris` `0.200`, and `fourwide`, `minimal_light_v4` and `custom_tile_v4` `0.000` at
+every one, while the accept rate already runs at `2.52`-`5.42` boxes a board; the dense grid is worse (`0.482`); queue is
+`0.062` fitted, first queue `0.018`, and pooled hold naming `0.0833`. The cheapest instrument names the binding term: the
+strongest `hold` box is on the declared slot on `27` of `56` fitted boards and `0` of `24` never-fitted ones, where it
+sits a median `22.7` cells horizontally away at a mean probability of `0.95` - the head carries the fit population's side
+of the board. The next card declares that side as an input the score can read; no accept-rule or grid card is admitted
+again on this head. `src/` is untouched, `0.455638` stays deployed and `0.540030` banked
+(`docs/exp182-accept-calibration.json`, `runs/exp182-accept-calibration-job.json`).

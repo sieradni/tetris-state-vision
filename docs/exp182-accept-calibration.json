@@ -1,0 +1,9126 @@
+{
+ "experiment": "EXP-182",
+ "git": {
+  "head": "1cbfaf2db2412115db03a863aff5a6c022c238bf",
+  "dirty": false,
+  "src_dirty": false
+ },
+ "pilot": false,
+ "provenance": {
+  "cache": "C:\\Users\\micha\\Code\\tetris-state-vision\\checkpoints\\exp181-role-fit.pt",
+  "sha256": "0c86c191cd5b1004acfcda8a4da5e8af855d307899ebaff763f9b38640fb9907",
+  "counts": [
+   27000,
+   1010,
+   218,
+   800
+  ],
+  "loss_last": 0.06301106757459865,
+  "source_report": "C:\\Users\\micha\\Code\\tetris-state-vision\\docs\\exp181-role-slots.json",
+  "counts_match": true,
+  "loss_matches": true
+ },
+ "form": {
+  "grids": {
+   "declared": {
+    "step": 0.5,
+    "ratios": [
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55
+    ]
+   },
+   "dense": {
+    "step": 0.25,
+    "ratios": [
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55
+    ]
+   }
+  },
+  "thresholds": [
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5
+  ],
+  "refine": 0.1,
+  "top": 8,
+  "suppress": 0.3,
+  "parameters": 14180
+ },
+ "calibration": {
+  "chosen": "declared@0.2",
+  "rule": "highest fitted-layout hold share, then queue, then first queue, then the higher threshold",
+  "table": {
+   "declared@0.2": {
+    "grid": "declared",
+    "threshold": 0.2,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 30,
+     "accepted": 141,
+     "queue_hit": 14,
+     "queue_total": 224,
+     "first_hit": 1,
+     "first_total": 56,
+     "named": 21,
+     "hold_share": 0.5357142857142857,
+     "queue_share": 0.0625,
+     "first_share": 0.017857142857142856,
+     "accept_rate": 2.517857142857143,
+     "accuracy": 0.375
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 67,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 3.35,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 67,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.35,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 42,
+     "queue_hit": 2,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.05555555555555555,
+     "first_share": 0.0,
+     "accept_rate": 3.5,
+     "accuracy": 0.0
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 65,
+     "queue_hit": 10,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.20833333333333334,
+     "first_share": 0.25,
+     "accept_rate": 5.416666666666667,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "declared@0.25": {
+    "grid": "declared",
+    "threshold": 0.25,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 30,
+     "accepted": 139,
+     "queue_hit": 11,
+     "queue_total": 224,
+     "first_hit": 1,
+     "first_total": 56,
+     "named": 21,
+     "hold_share": 0.5357142857142857,
+     "queue_share": 0.049107142857142856,
+     "first_share": 0.017857142857142856,
+     "accept_rate": 2.482142857142857,
+     "accuracy": 0.375
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 66,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 3.3,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 66,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.3,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 42,
+     "queue_hit": 2,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.05555555555555555,
+     "first_share": 0.0,
+     "accept_rate": 3.5,
+     "accuracy": 0.0
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 65,
+     "queue_hit": 10,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.20833333333333334,
+     "first_share": 0.25,
+     "accept_rate": 5.416666666666667,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "declared@0.3": {
+    "grid": "declared",
+    "threshold": 0.3,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 30,
+     "accepted": 139,
+     "queue_hit": 11,
+     "queue_total": 224,
+     "first_hit": 1,
+     "first_total": 56,
+     "named": 21,
+     "hold_share": 0.5357142857142857,
+     "queue_share": 0.049107142857142856,
+     "first_share": 0.017857142857142856,
+     "accept_rate": 2.482142857142857,
+     "accuracy": 0.375
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 65,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 3.25,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 66,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.3,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 42,
+     "queue_hit": 2,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.05555555555555555,
+     "first_share": 0.0,
+     "accept_rate": 3.5,
+     "accuracy": 0.0
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 65,
+     "queue_hit": 10,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.20833333333333334,
+     "first_share": 0.25,
+     "accept_rate": 5.416666666666667,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "declared@0.35": {
+    "grid": "declared",
+    "threshold": 0.35,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 30,
+     "accepted": 139,
+     "queue_hit": 10,
+     "queue_total": 224,
+     "first_hit": 0,
+     "first_total": 56,
+     "named": 21,
+     "hold_share": 0.5357142857142857,
+     "queue_share": 0.044642857142857144,
+     "first_share": 0.0,
+     "accept_rate": 2.482142857142857,
+     "accuracy": 0.375
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 64,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 3.2,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 66,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.3,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 42,
+     "queue_hit": 2,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.05555555555555555,
+     "first_share": 0.0,
+     "accept_rate": 3.5,
+     "accuracy": 0.0
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 65,
+     "queue_hit": 10,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.20833333333333334,
+     "first_share": 0.25,
+     "accept_rate": 5.416666666666667,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "declared@0.4": {
+    "grid": "declared",
+    "threshold": 0.4,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 30,
+     "accepted": 139,
+     "queue_hit": 8,
+     "queue_total": 224,
+     "first_hit": 0,
+     "first_total": 56,
+     "named": 21,
+     "hold_share": 0.5357142857142857,
+     "queue_share": 0.03571428571428571,
+     "first_share": 0.0,
+     "accept_rate": 2.482142857142857,
+     "accuracy": 0.375
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 63,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 3.15,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 66,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.3,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 42,
+     "queue_hit": 2,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.05555555555555555,
+     "first_share": 0.0,
+     "accept_rate": 3.5,
+     "accuracy": 0.0
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 64,
+     "queue_hit": 10,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.20833333333333334,
+     "first_share": 0.25,
+     "accept_rate": 5.333333333333333,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "declared@0.45": {
+    "grid": "declared",
+    "threshold": 0.45,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 30,
+     "accepted": 138,
+     "queue_hit": 7,
+     "queue_total": 224,
+     "first_hit": 0,
+     "first_total": 56,
+     "named": 21,
+     "hold_share": 0.5357142857142857,
+     "queue_share": 0.03125,
+     "first_share": 0.0,
+     "accept_rate": 2.4642857142857144,
+     "accuracy": 0.375
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 62,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 3.1,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 65,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.25,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 42,
+     "queue_hit": 1,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.027777777777777776,
+     "first_share": 0.0,
+     "accept_rate": 3.5,
+     "accuracy": 0.0
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 64,
+     "queue_hit": 10,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.20833333333333334,
+     "first_share": 0.25,
+     "accept_rate": 5.333333333333333,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "declared@0.5": {
+    "grid": "declared",
+    "threshold": 0.5,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 30,
+     "accepted": 138,
+     "queue_hit": 7,
+     "queue_total": 224,
+     "first_hit": 0,
+     "first_total": 56,
+     "named": 21,
+     "hold_share": 0.5357142857142857,
+     "queue_share": 0.03125,
+     "first_share": 0.0,
+     "accept_rate": 2.4642857142857144,
+     "accuracy": 0.375
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 61,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 3.05,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 64,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.2,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 42,
+     "queue_hit": 1,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.027777777777777776,
+     "first_share": 0.0,
+     "accept_rate": 3.5,
+     "accuracy": 0.0
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 64,
+     "queue_hit": 10,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.20833333333333334,
+     "first_share": 0.25,
+     "accept_rate": 5.333333333333333,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "dense@0.2": {
+    "grid": "dense",
+    "threshold": 0.2,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 27,
+     "accepted": 127,
+     "queue_hit": 10,
+     "queue_total": 224,
+     "first_hit": 2,
+     "first_total": 56,
+     "named": 18,
+     "hold_share": 0.48214285714285715,
+     "queue_share": 0.044642857142857144,
+     "first_share": 0.03571428571428571,
+     "accept_rate": 2.267857142857143,
+     "accuracy": 0.32142857142857145
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 56,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 2.8,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 54,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 2.7,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 39,
+     "queue_hit": 0,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.25,
+     "accuracy": 0.08333333333333333
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 47,
+     "queue_hit": 13,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.2708333333333333,
+     "first_share": 0.25,
+     "accept_rate": 3.9166666666666665,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "dense@0.25": {
+    "grid": "dense",
+    "threshold": 0.25,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 27,
+     "accepted": 127,
+     "queue_hit": 8,
+     "queue_total": 224,
+     "first_hit": 1,
+     "first_total": 56,
+     "named": 18,
+     "hold_share": 0.48214285714285715,
+     "queue_share": 0.03571428571428571,
+     "first_share": 0.017857142857142856,
+     "accept_rate": 2.267857142857143,
+     "accuracy": 0.32142857142857145
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 56,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 2.8,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 53,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 2.65,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 39,
+     "queue_hit": 0,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.25,
+     "accuracy": 0.08333333333333333
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 47,
+     "queue_hit": 13,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.2708333333333333,
+     "first_share": 0.25,
+     "accept_rate": 3.9166666666666665,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "dense@0.3": {
+    "grid": "dense",
+    "threshold": 0.3,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 27,
+     "accepted": 127,
+     "queue_hit": 8,
+     "queue_total": 224,
+     "first_hit": 1,
+     "first_total": 56,
+     "named": 18,
+     "hold_share": 0.48214285714285715,
+     "queue_share": 0.03571428571428571,
+     "first_share": 0.017857142857142856,
+     "accept_rate": 2.267857142857143,
+     "accuracy": 0.32142857142857145
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 56,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 2.8,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 53,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 2.65,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 39,
+     "queue_hit": 0,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.25,
+     "accuracy": 0.08333333333333333
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 47,
+     "queue_hit": 13,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.2708333333333333,
+     "first_share": 0.25,
+     "accept_rate": 3.9166666666666665,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "dense@0.35": {
+    "grid": "dense",
+    "threshold": 0.35,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 27,
+     "accepted": 126,
+     "queue_hit": 8,
+     "queue_total": 224,
+     "first_hit": 1,
+     "first_total": 56,
+     "named": 18,
+     "hold_share": 0.48214285714285715,
+     "queue_share": 0.03571428571428571,
+     "first_share": 0.017857142857142856,
+     "accept_rate": 2.25,
+     "accuracy": 0.32142857142857145
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 56,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 2.8,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 53,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 2.65,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 39,
+     "queue_hit": 0,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.25,
+     "accuracy": 0.08333333333333333
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 47,
+     "queue_hit": 13,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.2708333333333333,
+     "first_share": 0.25,
+     "accept_rate": 3.9166666666666665,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "dense@0.4": {
+    "grid": "dense",
+    "threshold": 0.4,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 27,
+     "accepted": 126,
+     "queue_hit": 8,
+     "queue_total": 224,
+     "first_hit": 1,
+     "first_total": 56,
+     "named": 18,
+     "hold_share": 0.48214285714285715,
+     "queue_share": 0.03571428571428571,
+     "first_share": 0.017857142857142856,
+     "accept_rate": 2.25,
+     "accuracy": 0.32142857142857145
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 55,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 2.75,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 51,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 2.55,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 39,
+     "queue_hit": 0,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.25,
+     "accuracy": 0.08333333333333333
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 47,
+     "queue_hit": 13,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.2708333333333333,
+     "first_share": 0.25,
+     "accept_rate": 3.9166666666666665,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "dense@0.45": {
+    "grid": "dense",
+    "threshold": 0.45,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 27,
+     "accepted": 125,
+     "queue_hit": 7,
+     "queue_total": 224,
+     "first_hit": 1,
+     "first_total": 56,
+     "named": 18,
+     "hold_share": 0.48214285714285715,
+     "queue_share": 0.03125,
+     "first_share": 0.017857142857142856,
+     "accept_rate": 2.232142857142857,
+     "accuracy": 0.32142857142857145
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 55,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 2.75,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 51,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 2.55,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 39,
+     "queue_hit": 0,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.25,
+     "accuracy": 0.08333333333333333
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 47,
+     "queue_hit": 13,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.2708333333333333,
+     "first_share": 0.25,
+     "accept_rate": 3.9166666666666665,
+     "accuracy": 0.08333333333333333
+    }
+   },
+   "dense@0.5": {
+    "grid": "dense",
+    "threshold": 0.5,
+    "fitted_layouts": {
+     "boards": 56,
+     "hold": 27,
+     "accepted": 125,
+     "queue_hit": 7,
+     "queue_total": 224,
+     "first_hit": 1,
+     "first_total": 56,
+     "named": 18,
+     "hold_share": 0.48214285714285715,
+     "queue_share": 0.03125,
+     "first_share": 0.017857142857142856,
+     "accept_rate": 2.232142857142857,
+     "accuracy": 0.32142857142857145
+    },
+    "fourtris": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 4,
+     "accepted": 55,
+     "queue_hit": 2,
+     "queue_total": 100,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 4,
+     "hold_box": null,
+     "hold_share": 0.2,
+     "queue_share": 0.02,
+     "first_share": 0.0,
+     "accept_rate": 2.75,
+     "accuracy": 0.2
+    },
+    "fourwide": {
+     "group": "held-out real-match",
+     "boards": 20,
+     "hold": 0,
+     "accepted": 50,
+     "queue_hit": 0,
+     "queue_total": 60,
+     "first_hit": 0,
+     "first_total": 20,
+     "named": 0,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 2.5,
+     "accuracy": 0.0
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 38,
+     "queue_hit": 0,
+     "queue_total": 36,
+     "first_hit": 0,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.0,
+     "first_share": 0.0,
+     "accept_rate": 3.1666666666666665,
+     "accuracy": 0.08333333333333333
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "boards": 12,
+     "hold": 0,
+     "accepted": 47,
+     "queue_hit": 13,
+     "queue_total": 48,
+     "first_hit": 3,
+     "first_total": 12,
+     "named": 1,
+     "hold_box": null,
+     "hold_share": 0.0,
+     "queue_share": 0.2708333333333333,
+     "first_share": 0.25,
+     "accept_rate": 3.9166666666666665,
+     "accuracy": 0.08333333333333333
+    }
+   }
+  }
+ },
+ "per_group": {
+  "fitted layouts": {
+   "boards": 56,
+   "hold_share": 0.5357142857142857,
+   "queue_share": 0.0625,
+   "first_share": 0.017857142857142856,
+   "accept_rate": 2.517857142857143,
+   "naming": 0.375
+  },
+  "realmatch_fourtris": {
+   "boards": 20,
+   "hold_share": 0.2,
+   "queue_share": 0.02,
+   "first_share": 0.0,
+   "accept_rate": 3.35,
+   "naming": 0.2
+  },
+  "realmatch_fourwide": {
+   "boards": 20,
+   "hold_share": 0.0,
+   "queue_share": 0.0,
+   "first_share": 0.0,
+   "accept_rate": 3.35,
+   "naming": 0.0
+  },
+  "minimal_light_v4": {
+   "boards": 12,
+   "hold_share": 0.0,
+   "queue_share": 0.05555555555555555,
+   "first_share": 0.0,
+   "accept_rate": 3.5,
+   "naming": 0.0
+  },
+  "custom_tile_v4": {
+   "boards": 12,
+   "hold_share": 0.0,
+   "queue_share": 0.20833333333333334,
+   "first_share": 0.25,
+   "accept_rate": 5.416666666666667,
+   "naming": 0.08333333333333333
+  }
+ },
+ "per_client": {
+  "realmatch_fourtris": {
+   "group": "held-out real-match",
+   "boards": 20,
+   "hold": 4,
+   "accepted": 67,
+   "queue_hit": 2,
+   "queue_total": 100,
+   "first_hit": 0,
+   "first_total": 20,
+   "named": 4,
+   "hold_box": null,
+   "hold_share": 0.2,
+   "queue_share": 0.02,
+   "first_share": 0.0,
+   "accept_rate": 3.35,
+   "accuracy": 0.2
+  },
+  "realmatch_fourwide": {
+   "group": "held-out real-match",
+   "boards": 20,
+   "hold": 0,
+   "accepted": 67,
+   "queue_hit": 0,
+   "queue_total": 60,
+   "first_hit": 0,
+   "first_total": 20,
+   "named": 0,
+   "hold_box": null,
+   "hold_share": 0.0,
+   "queue_share": 0.0,
+   "first_share": 0.0,
+   "accept_rate": 3.35,
+   "accuracy": 0.0
+  },
+  "realmatch_blueprint": {
+   "group": "held-out real-match",
+   "boards": 20,
+   "hold": 2,
+   "accepted": 73,
+   "queue_hit": 3,
+   "queue_total": 80,
+   "first_hit": 1,
+   "first_total": 20,
+   "named": 1,
+   "hold_box": null,
+   "hold_share": 0.1,
+   "queue_share": 0.0375,
+   "first_share": 0.05,
+   "accept_rate": 3.65,
+   "accuracy": 0.05
+  },
+  "minimal_light_v4": {
+   "group": "held-out layout",
+   "boards": 12,
+   "hold": 0,
+   "accepted": 42,
+   "queue_hit": 2,
+   "queue_total": 36,
+   "first_hit": 0,
+   "first_total": 12,
+   "named": 0,
+   "hold_box": null,
+   "hold_share": 0.0,
+   "queue_share": 0.05555555555555555,
+   "first_share": 0.0,
+   "accept_rate": 3.5,
+   "accuracy": 0.0
+  },
+  "custom_tile_v4": {
+   "group": "held-out layout",
+   "boards": 12,
+   "hold": 0,
+   "accepted": 65,
+   "queue_hit": 10,
+   "queue_total": 48,
+   "first_hit": 3,
+   "first_total": 12,
+   "named": 1,
+   "hold_box": null,
+   "hold_share": 0.0,
+   "queue_share": 0.20833333333333334,
+   "first_share": 0.25,
+   "accept_rate": 5.416666666666667,
+   "accuracy": 0.08333333333333333
+  },
+  "web_grid_v4": {
+   "group": "fitted layout",
+   "boards": 8,
+   "hold": 6,
+   "accepted": 18,
+   "queue_hit": 3,
+   "queue_total": 32,
+   "first_hit": 0,
+   "first_total": 8,
+   "named": 1,
+   "hold_box": null,
+   "hold_share": 0.75,
+   "queue_share": 0.09375,
+   "first_share": 0.0,
+   "accept_rate": 2.25,
+   "accuracy": 0.125
+  },
+  "web_sticker_v4": {
+   "group": "fitted layout",
+   "boards": 8,
+   "hold": 7,
+   "accepted": 13,
+   "queue_hit": 0,
+   "queue_total": 40,
+   "first_hit": 0,
+   "first_total": 8,
+   "named": 4,
+   "hold_box": null,
+   "hold_share": 0.875,
+   "queue_share": 0.0,
+   "first_share": 0.0,
+   "accept_rate": 1.625,
+   "accuracy": 0.5
+  },
+  "arcade_tile_v4": {
+   "group": "fitted layout",
+   "boards": 8,
+   "hold": 2,
+   "accepted": 28,
+   "queue_hit": 0,
+   "queue_total": 32,
+   "first_hit": 0,
+   "first_total": 8,
+   "named": 3,
+   "hold_box": null,
+   "hold_share": 0.25,
+   "queue_share": 0.0,
+   "first_share": 0.0,
+   "accept_rate": 3.5,
+   "accuracy": 0.375
+  },
+  "access_mono_v4": {
+   "group": "fitted layout",
+   "boards": 8,
+   "hold": 7,
+   "accepted": 11,
+   "queue_hit": 0,
+   "queue_total": 24,
+   "first_hit": 0,
+   "first_total": 8,
+   "named": 7,
+   "hold_box": null,
+   "hold_share": 0.875,
+   "queue_share": 0.0,
+   "first_share": 0.0,
+   "accept_rate": 1.375,
+   "accuracy": 0.875
+  },
+  "battle_v4": {
+   "group": "fitted layout",
+   "boards": 8,
+   "hold": 3,
+   "accepted": 25,
+   "queue_hit": 3,
+   "queue_total": 40,
+   "first_hit": 0,
+   "first_total": 8,
+   "named": 1,
+   "hold_box": null,
+   "hold_share": 0.375,
+   "queue_share": 0.075,
+   "first_share": 0.0,
+   "accept_rate": 3.125,
+   "accuracy": 0.125
+  },
+  "custom_glass_v4": {
+   "group": "fitted layout",
+   "boards": 8,
+   "hold": 2,
+   "accepted": 29,
+   "queue_hit": 4,
+   "queue_total": 40,
+   "first_hit": 1,
+   "first_total": 8,
+   "named": 2,
+   "hold_box": null,
+   "hold_share": 0.25,
+   "queue_share": 0.1,
+   "first_share": 0.125,
+   "accept_rate": 3.625,
+   "accuracy": 0.25
+  },
+  "minimal_pixel_v4": {
+   "group": "fitted layout",
+   "boards": 8,
+   "hold": 3,
+   "accepted": 17,
+   "queue_hit": 4,
+   "queue_total": 16,
+   "first_hit": 0,
+   "first_total": 8,
+   "named": 3,
+   "hold_box": null,
+   "hold_share": 0.375,
+   "queue_share": 0.25,
+   "first_share": 0.0,
+   "accept_rate": 2.125,
+   "accuracy": 0.375
+  },
+  "realmatch_tetrio_singleplayer": {
+   "group": "fitted real-match",
+   "boards": 8,
+   "hold": 2,
+   "accepted": 32,
+   "queue_hit": 15,
+   "queue_total": 40,
+   "first_hit": 3,
+   "first_total": 8,
+   "named": 2,
+   "hold_box": null,
+   "hold_share": 0.25,
+   "queue_share": 0.375,
+   "first_share": 0.375,
+   "accept_rate": 4.0,
+   "accuracy": 0.25
+  },
+  "realmatch_tetrio_tetra_league": {
+   "group": "fitted real-match",
+   "boards": 8,
+   "hold": 6,
+   "accepted": 17,
+   "queue_hit": 0,
+   "queue_total": 32,
+   "first_hit": 0,
+   "first_total": 8,
+   "named": 3,
+   "hold_box": null,
+   "hold_share": 0.75,
+   "queue_share": 0.0,
+   "first_share": 0.0,
+   "accept_rate": 2.125,
+   "accuracy": 0.375
+  },
+  "realmatch_tetrio_quickplay": {
+   "group": "fitted real-match",
+   "boards": 8,
+   "hold": 6,
+   "accepted": 14,
+   "queue_hit": 1,
+   "queue_total": 24,
+   "first_hit": 0,
+   "first_total": 8,
+   "named": 2,
+   "hold_box": null,
+   "hold_share": 0.75,
+   "queue_share": 0.041666666666666664,
+   "first_share": 0.0,
+   "accept_rate": 1.75,
+   "accuracy": 0.25
+  }
+ },
+ "claims": {
+  "the_hold_box_beats_the_deployed_read": {
+   "claim": "each of `fourtris`, `fourwide`, `minimal_light_v4` and `custom_tile_v4` reaches `0.50` of its boards with the hold box at IoU `>= 0.5` (EXP-171's best shipped hold term is `0.225`)",
+   "bar": 0.5,
+   "per_client": {
+    "realmatch_fourtris": 0.2,
+    "realmatch_fourwide": 0.0,
+    "minimal_light_v4": 0.0,
+    "custom_tile_v4": 0.0
+   },
+   "verdict": "refused"
+  },
+  "the_hold_does_not_regress_on_the_fitted_layouts": {
+   "claim": "the seven fitted layouts keep at least EXP-180's `0.839` hold box share",
+   "bar": 0.839,
+   "measured": 0.5357142857142857,
+   "verdict": "refused"
+  },
+  "the_queue_head_recovers_the_queue_slots": {
+   "claim": "every group recovers `0.50` of its declared queue slots at IoU `>= 0.5`",
+   "bar": 0.5,
+   "per_group": {
+    "fitted layouts": 0.0625,
+    "realmatch_fourtris": 0.02,
+    "realmatch_fourwide": 0.0,
+    "minimal_light_v4": 0.05555555555555555,
+    "custom_tile_v4": 0.20833333333333334
+   },
+   "verdict": "refused"
+  },
+  "the_first_queue_slot_is_found": {
+   "claim": "every group recovers `0.50` of its first queue slots at IoU `>= 0.5`",
+   "bar": 0.5,
+   "per_group": {
+    "fitted layouts": 0.017857142857142856,
+    "realmatch_fourtris": 0.0,
+    "realmatch_fourwide": 0.0,
+    "minimal_light_v4": 0.0,
+    "custom_tile_v4": 0.25
+   },
+   "verdict": "refused"
+  },
+  "the_hold_is_named": {
+   "claim": "each held-out real-match client names `0.50` of its boards and the pool names `0.455638`",
+   "bar": 0.5,
+   "pooled_bar": 0.455638,
+   "per_client": {
+    "realmatch_fourtris": 0.2,
+    "realmatch_fourwide": 0.0,
+    "realmatch_blueprint": 0.05
+   },
+   "pooled": 0.08333333333333333,
+   "verdict": "refused"
+  }
+ },
+ "pooled_naming_held_out": 0.08333333333333333,
+ "gates": {
+  "the_detector_is_the_exp181_fit": true,
+  "the_shipped_source_is_untouched": true,
+  "the_calibration_read_the_fitted_groups_only": true,
+  "every_board_has_a_declared_hold": true,
+  "population_is_the_declared_block": true,
+  "the_label_scheme_is_exp181s": true
+ },
+ "void": false,
+ "determination": "threshold-fails",
+ "rows": [
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703000,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.5801206188165184,
+    "probability": 0.9980764389038086,
+    "offset": [
+     0.14537025955799143,
+     0.20709560313474168
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703001,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9289406538009644,
+    "offset": [
+     -2.269333413217597,
+     3.8218105341848405
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703002,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9792969822883606,
+    "offset": [
+     -2.3458475944558743,
+     4.779653231312453
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703003,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9713082909584045,
+    "offset": [
+     -2.6785748032747616,
+     4.110984374044033
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703004,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.2443307582359965,
+    "probability": 0.7125856280326843,
+    "offset": [
+     0.20215728670998057,
+     0.599192305700762
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703005,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.7919453382492065,
+    "offset": [
+     -2.011821004419681,
+     4.687876084171916
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703006,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.907842755317688,
+    "offset": [
+     -2.0079734568624454,
+     3.8474738648588196
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703007,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.7451935410499573,
+    "offset": [
+     -2.511120494543139,
+     3.8096212078406535
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703008,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.6115924493134501,
+    "probability": 0.9648299813270569,
+    "offset": [
+     0.04445201454630495,
+     0.14175815476638415
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703009,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.67998378763953,
+    "probability": 0.9874776601791382,
+    "offset": [
+     0.10010058041565902,
+     -0.09399470525301332
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703010,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9623984098434448,
+    "offset": [
+     -2.4025773598113376,
+     3.804906375883807
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703011,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9398000240325928,
+    "offset": [
+     -2.3352809402209886,
+     3.835056413743933
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703012,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.5461743474006653,
+    "offset": [
+     -2.4209065099116227,
+     3.7416555697674485
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703013,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8696931004524231,
+    "offset": [
+     -2.0669274163619185,
+     3.8423113076606796
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703014,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.5387744359045423,
+    "probability": 0.9875756502151489,
+    "offset": [
+     0.13562803066737486,
+     0.10859625674399828
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703015,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.6382620930671692,
+    "offset": [
+     -2.3540800406105613,
+     4.844469970882207
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703016,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9490732550621033,
+    "offset": [
+     -2.622383395447073,
+     4.785533497896888
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703017,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.7432054877281189,
+    "offset": [
+     -2.474389314059962,
+     3.4610908725663614
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703018,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9330359697341919,
+    "offset": [
+     -2.3400149275614552,
+     3.697623960462079
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourtris",
+   "group": "held-out real-match",
+   "seed": 703019,
+   "declared_hold": [
+    96.22641509433964,
+    64.33842402198847,
+    159.62264150943398,
+    96.03885180516234
+   ],
+   "declared_queue": [
+    [
+     800.377358490566,
+     73.02419971481122,
+     863.7735849056604,
+     104.72462749798507
+    ],
+    [
+     800.377358490566,
+     145.48232036206576,
+     863.7735849056604,
+     177.1827481452396
+    ],
+    [
+     800.377358490566,
+     217.94044100932027,
+     863.7735849056604,
+     249.64086879249413
+    ],
+    [
+     800.377358490566,
+     290.39856165657477,
+     863.7735849056604,
+     322.09898943974866
+    ],
+    [
+     800.377358490566,
+     362.29060323627266,
+     863.7735849056604,
+     393.9910310194465
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9401572942733765,
+    "offset": [
+     -2.401807627369179,
+     3.7483074476528353
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704000,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9057621955871582,
+    "offset": [
+     0.5020727739811311,
+     5.835616273914588
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704001,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.3183505840163726,
+    "probability": 0.7738624811172485,
+    "offset": [
+     0.4226139249992923,
+     0.09853310956680437
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704002,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8207249045372009,
+    "offset": [
+     0.6457546392108269,
+     5.792124237612423
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704003,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.7581100463867188,
+    "offset": [
+     -3.6538396390588113,
+     6.080027835477567
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704004,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9388944506645203,
+    "offset": [
+     1.1428269457253548,
+     5.303647390721559
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704005,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.21983424735065218,
+    "probability": 0.6932297945022583,
+    "offset": [
+     0.10218256511588933,
+     0.7107757697035831
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704006,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.5001873484571037,
+    "probability": 0.8177570104598999,
+    "offset": [
+     -0.40040061329337295,
+     0.3091997830961141
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704007,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.4679173195143717,
+    "probability": 0.8347517251968384,
+    "offset": [
+     -0.14217900430987548,
+     0.40516536575137624
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704008,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.867296040058136,
+    "offset": [
+     -3.749747416314771,
+     1.1167970574805304
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704009,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.21929689791286097,
+    "probability": 0.8121790289878845,
+    "offset": [
+     -0.4823150321380739,
+     0.7127618023890994
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704010,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.17285443647804394,
+    "probability": 0.7072625160217285,
+    "offset": [
+     0.1072577488030327,
+     0.5837510953886079
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704011,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.645634114742279,
+    "offset": [
+     -3.727292553408128,
+     1.1086862871907914
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704012,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.7676700949668884,
+    "offset": [
+     0.563685366936579,
+     5.827565693182801
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704013,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8927018046379089,
+    "offset": [
+     -3.835388437924699,
+     1.1491711851946502
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704014,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.49434359512123743,
+    "probability": 0.7855228781700134,
+    "offset": [
+     -0.4128618019001738,
+     0.31263914365955087
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704015,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.5036162696061572,
+    "probability": 0.6356009244918823,
+    "offset": [
+     0.426929286014351,
+     0.2801178062368765
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704016,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9622870087623596,
+    "offset": [
+     1.038988796626454,
+     5.347288623621336
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704017,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.4465938044333663,
+    "probability": 0.8555921316146851,
+    "offset": [
+     0.49172601369418223,
+     0.33737348079054164
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704018,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9462624192237854,
+    "offset": [
+     1.0606410551404761,
+     5.325155318626728
+    ]
+   }
+  },
+  {
+   "client": "realmatch_fourwide",
+   "group": "held-out real-match",
+   "seed": 704019,
+   "declared_hold": [
+    82.89710610932475,
+    68.17524115755627,
+    157.21864951768487,
+    105.33601286173634
+   ],
+   "declared_queue": [
+    [
+     731.7813504823151,
+     75.7508038585209,
+     806.1028938906753,
+     112.91157556270097
+    ],
+    [
+     731.7813504823151,
+     145.78456591639872,
+     806.1028938906753,
+     182.94533762057878
+    ],
+    [
+     731.7813504823151,
+     215.10369774919616,
+     806.1028938906753,
+     252.26446945337622
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.18621056262576985,
+    "probability": 0.7884020209312439,
+    "offset": [
+     -0.7058305330779306,
+     0.5457582528334984
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705000,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.7938230037689209,
+    "offset": [
+     -2.5453045871528825,
+     3.6676760431038775
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705001,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8925690650939941,
+    "offset": [
+     -2.862164100977758,
+     5.015621485399664
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705002,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8220102190971375,
+    "offset": [
+     -2.273766892646272,
+     3.7029697499021688
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705003,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9820976853370667,
+    "offset": [
+     -2.5567604986704175,
+     3.7070243254609148
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705004,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8310930132865906,
+    "offset": [
+     -2.24144693022009,
+     3.7380817722566526
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705005,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9933261871337891,
+    "offset": [
+     -2.2617021923150453,
+     3.64689449987853
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705006,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9835644960403442,
+    "offset": [
+     -2.154538022887941,
+     3.655934896423502
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705007,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9882688522338867,
+    "offset": [
+     -2.3838417076622505,
+     3.3727589412753245
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705008,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9574759602546692,
+    "offset": [
+     -2.1809049389021187,
+     3.717071564499992
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705009,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9941906929016113,
+    "offset": [
+     -2.2707852667860564,
+     3.4194481907889327
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705010,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9670510292053223,
+    "offset": [
+     -2.3405700289285023,
+     3.4414596624699882
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705011,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9623481631278992,
+    "offset": [
+     -2.2993722107234267,
+     3.6573328466135258
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705012,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9965434670448303,
+    "offset": [
+     -2.424340077675128,
+     3.7150897744536464
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705013,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.973293662071228,
+    "offset": [
+     -2.286468042666133,
+     3.681324500295217
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705014,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9978083968162537,
+    "offset": [
+     -2.207278955993303,
+     3.7333123009189673
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705015,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8844678401947021,
+    "offset": [
+     -2.1768601832838343,
+     3.6210239301267784
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705016,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9611884951591492,
+    "offset": [
+     -2.4709744873602855,
+     3.670065066280758
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705017,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.971889853477478,
+    "offset": [
+     -2.098583591253461,
+     3.7021441266480717
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705018,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9348933100700378,
+    "offset": [
+     -1.9958769166737942,
+     4.719010312920067
+    ]
+   }
+  },
+  {
+   "client": "realmatch_blueprint",
+   "group": "held-out real-match",
+   "seed": 705019,
+   "declared_hold": [
+    94.92537313432834,
+    65.40071917639526,
+    161.7910447761194,
+    98.82619903781423
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     74.01356255028487,
+     865.0746268656717,
+     107.43904241170387
+    ],
+    [
+     798.2089552238806,
+     146.83335796266195,
+     865.0746268656717,
+     180.25883782408093
+    ],
+    [
+     798.2089552238806,
+     219.65315337503898,
+     865.0746268656717,
+     253.078633236458
+    ],
+    [
+     798.2089552238806,
+     291.87606521846214,
+     865.0746268656717,
+     325.3015450798811
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9728150963783264,
+    "offset": [
+     -2.3492008928464467,
+     3.7742089505885232
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870000,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.944295346736908,
+    "offset": [
+     -27.558291743812177,
+     3.6335048873371947
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870001,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9559012651443481,
+    "offset": [
+     -27.459861152240883,
+     2.6608146857177477
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870002,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9327208995819092,
+    "offset": [
+     -26.773507018900837,
+     -0.36105618864609806
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870003,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9233880043029785,
+    "offset": [
+     -27.544584796000382,
+     0.17531599131291606
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870004,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.938974142074585,
+    "offset": [
+     -27.50230827519358,
+     -0.3275888680671793
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870005,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.924714207649231,
+    "offset": [
+     -27.32841304858011,
+     3.193686748698313
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870006,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9520233273506165,
+    "offset": [
+     -27.96679862113871,
+     0.12568344993837866
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870007,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9272374510765076,
+    "offset": [
+     -28.99162025852644,
+     3.4693081757956654
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870008,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.946558952331543,
+    "offset": [
+     -28.230431841336333,
+     3.6286500319476227
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870009,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9514448046684265,
+    "offset": [
+     -11.079399683994378,
+     14.764558433205117
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870010,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9296221137046814,
+    "offset": [
+     -26.049865414937734,
+     3.375283323358831
+    ]
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870011,
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_queue": [
+    [
+     49.37827715355805,
+     48.89887640449438,
+     91.56554307116104,
+     69.99250936329588
+    ],
+    [
+     49.37827715355805,
+     90.12734082397004,
+     91.56554307116104,
+     111.22097378277154
+    ],
+    [
+     49.37827715355805,
+     130.87640449438203,
+     91.56554307116104,
+     151.97003745318352
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9339938759803772,
+    "offset": [
+     -23.52197550577132,
+     2.8019741807675316
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878000,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9396159052848816,
+    "offset": [
+     -22.665495111716464,
+     2.8600244048174166
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878001,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.98967045545578,
+    "offset": [
+     -7.002488071232127,
+     3.3106674132360667
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878002,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9611814022064209,
+    "offset": [
+     -21.56207870041418,
+     2.6563089322132947
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878003,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9922742247581482,
+    "offset": [
+     -8.087964620660797,
+     9.72152215784919
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878004,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9943643808364868,
+    "offset": [
+     -9.903380350884348,
+     14.26603264018801
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878005,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9693676233291626,
+    "offset": [
+     -9.235789394482946,
+     10.430033603997238
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878006,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9504170417785645,
+    "offset": [
+     -9.39335797261168,
+     1.4250271831592936
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878007,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9657386541366577,
+    "offset": [
+     -22.749794106224453,
+     5.477679037678429
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878008,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.950598418712616,
+    "offset": [
+     -7.626818826097631,
+     11.69617827163805
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878009,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9881615042686462,
+    "offset": [
+     -8.476547708308086,
+     10.902483341522109
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878010,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9512993693351746,
+    "offset": [
+     -21.64250542119835,
+     5.263010934619835
+    ]
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878011,
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_queue": [
+    [
+     50.27655310621242,
+     51.815631262525045,
+     91.31863727454909,
+     72.33667334669337
+    ],
+    [
+     50.27655310621242,
+     92.85771543086172,
+     91.31863727454909,
+     113.37875751503005
+    ],
+    [
+     50.27655310621242,
+     133.8997995991984,
+     91.31863727454909,
+     154.42084168336672
+    ],
+    [
+     50.27655310621242,
+     174.42885771543084,
+     91.31863727454909,
+     194.9498997995992
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9769588112831116,
+    "offset": [
+     -7.222363365830375,
+     1.4395266894320227
+    ]
+   }
+  },
+  {
+   "client": "web_grid_v4",
+   "group": "fitted layout",
+   "seed": 855000,
+   "declared_hold": [
+    44.258064516129025,
+    107.58064516129033,
+    80.38709677419354,
+    125.64516129032259
+   ],
+   "declared_queue": [
+    [
+     364.0,
+     110.64516129032258,
+     400.1290322580645,
+     128.70967741935485
+    ],
+    [
+     364.0,
+     146.7741935483871,
+     400.1290322580645,
+     164.83870967741936
+    ],
+    [
+     364.0,
+     182.90322580645162,
+     400.1290322580645,
+     200.96774193548387
+    ],
+    [
+     364.0,
+     218.5806451612903,
+     400.1290322580645,
+     236.64516129032256
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.8290932603987095,
+    "probability": 0.9887465834617615,
+    "offset": [
+     0.04138773667865678,
+     0.056394043349389716
+    ]
+   }
+  },
+  {
+   "client": "web_grid_v4",
+   "group": "fitted layout",
+   "seed": 855001,
+   "declared_hold": [
+    44.258064516129025,
+    107.58064516129033,
+    80.38709677419354,
+    125.64516129032259
+   ],
+   "declared_queue": [
+    [
+     364.0,
+     110.64516129032258,
+     400.1290322580645,
+     128.70967741935485
+    ],
+    [
+     364.0,
+     146.7741935483871,
+     400.1290322580645,
+     164.83870967741936
+    ],
+    [
+     364.0,
+     182.90322580645162,
+     400.1290322580645,
+     200.96774193548387
+    ],
+    [
+     364.0,
+     218.5806451612903,
+     400.1290322580645,
+     236.64516129032256
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.5388686925310241,
+    "probability": 0.9653993844985962,
+    "offset": [
+     0.44620215173996536,
+     0.10698964705556382
+    ]
+   }
+  },
+  {
+   "client": "web_grid_v4",
+   "group": "fitted layout",
+   "seed": 855002,
+   "declared_hold": [
+    44.258064516129025,
+    107.58064516129033,
+    80.38709677419354,
+    125.64516129032259
+   ],
+   "declared_queue": [
+    [
+     364.0,
+     110.64516129032258,
+     400.1290322580645,
+     128.70967741935485
+    ],
+    [
+     364.0,
+     146.7741935483871,
+     400.1290322580645,
+     164.83870967741936
+    ],
+    [
+     364.0,
+     182.90322580645162,
+     400.1290322580645,
+     200.96774193548387
+    ],
+    [
+     364.0,
+     218.5806451612903,
+     400.1290322580645,
+     236.64516129032256
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8719097375869751,
+    "offset": [
+     19.638824311312792,
+     4.246790154617398
+    ]
+   }
+  },
+  {
+   "client": "web_grid_v4",
+   "group": "fitted layout",
+   "seed": 855003,
+   "declared_hold": [
+    44.258064516129025,
+    107.58064516129033,
+    80.38709677419354,
+    125.64516129032259
+   ],
+   "declared_queue": [
+    [
+     364.0,
+     110.64516129032258,
+     400.1290322580645,
+     128.70967741935485
+    ],
+    [
+     364.0,
+     146.7741935483871,
+     400.1290322580645,
+     164.83870967741936
+    ],
+    [
+     364.0,
+     182.90322580645162,
+     400.1290322580645,
+     200.96774193548387
+    ],
+    [
+     364.0,
+     218.5806451612903,
+     400.1290322580645,
+     236.64516129032256
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.45561306660246925,
+    "probability": 0.9483734965324402,
+    "offset": [
+     0.1818038697102259,
+     -0.3677419940683831
+    ]
+   }
+  },
+  {
+   "client": "web_grid_v4",
+   "group": "fitted layout",
+   "seed": 855004,
+   "declared_hold": [
+    44.258064516129025,
+    107.58064516129033,
+    80.38709677419354,
+    125.64516129032259
+   ],
+   "declared_queue": [
+    [
+     364.0,
+     110.64516129032258,
+     400.1290322580645,
+     128.70967741935485
+    ],
+    [
+     364.0,
+     146.7741935483871,
+     400.1290322580645,
+     164.83870967741936
+    ],
+    [
+     364.0,
+     182.90322580645162,
+     400.1290322580645,
+     200.96774193548387
+    ],
+    [
+     364.0,
+     218.5806451612903,
+     400.1290322580645,
+     236.64516129032256
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.5182505452223111,
+    "probability": 0.9560197591781616,
+    "offset": [
+     0.3711239887875812,
+     0.045925016129607595
+    ]
+   }
+  },
+  {
+   "client": "web_grid_v4",
+   "group": "fitted layout",
+   "seed": 855005,
+   "declared_hold": [
+    44.258064516129025,
+    107.58064516129033,
+    80.38709677419354,
+    125.64516129032259
+   ],
+   "declared_queue": [
+    [
+     364.0,
+     110.64516129032258,
+     400.1290322580645,
+     128.70967741935485
+    ],
+    [
+     364.0,
+     146.7741935483871,
+     400.1290322580645,
+     164.83870967741936
+    ],
+    [
+     364.0,
+     182.90322580645162,
+     400.1290322580645,
+     200.96774193548387
+    ],
+    [
+     364.0,
+     218.5806451612903,
+     400.1290322580645,
+     236.64516129032256
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.5691210154266855,
+    "probability": 0.9992662072181702,
+    "offset": [
+     0.1968881413773491,
+     -0.2181870550639295
+    ]
+   }
+  },
+  {
+   "client": "web_grid_v4",
+   "group": "fitted layout",
+   "seed": 855006,
+   "declared_hold": [
+    44.258064516129025,
+    107.58064516129033,
+    80.38709677419354,
+    125.64516129032259
+   ],
+   "declared_queue": [
+    [
+     364.0,
+     110.64516129032258,
+     400.1290322580645,
+     128.70967741935485
+    ],
+    [
+     364.0,
+     146.7741935483871,
+     400.1290322580645,
+     164.83870967741936
+    ],
+    [
+     364.0,
+     182.90322580645162,
+     400.1290322580645,
+     200.96774193548387
+    ],
+    [
+     364.0,
+     218.5806451612903,
+     400.1290322580645,
+     236.64516129032256
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.2955779910685176,
+    "probability": 0.9202477931976318,
+    "offset": [
+     0.39031277893727834,
+     -0.41677859960355634
+    ]
+   }
+  },
+  {
+   "client": "web_grid_v4",
+   "group": "fitted layout",
+   "seed": 855007,
+   "declared_hold": [
+    44.258064516129025,
+    107.58064516129033,
+    80.38709677419354,
+    125.64516129032259
+   ],
+   "declared_queue": [
+    [
+     364.0,
+     110.64516129032258,
+     400.1290322580645,
+     128.70967741935485
+    ],
+    [
+     364.0,
+     146.7741935483871,
+     400.1290322580645,
+     164.83870967741936
+    ],
+    [
+     364.0,
+     182.90322580645162,
+     400.1290322580645,
+     200.96774193548387
+    ],
+    [
+     364.0,
+     218.5806451612903,
+     400.1290322580645,
+     236.64516129032256
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9603778719902039,
+    "offset": [
+     1.8202433131167417,
+     4.425879309709464
+    ]
+   }
+  },
+  {
+   "client": "web_sticker_v4",
+   "group": "fitted layout",
+   "seed": 856000,
+   "declared_hold": [
+    52.56737588652483,
+    45.36879432624113,
+    98.86524822695036,
+    68.5177304964539
+   ],
+   "declared_queue": [
+    [
+     445.13475177304963,
+     49.673758865248224,
+     491.43262411347513,
+     72.822695035461
+    ],
+    [
+     445.13475177304963,
+     94.04255319148936,
+     491.43262411347513,
+     117.19148936170212
+    ],
+    [
+     445.13475177304963,
+     138.4113475177305,
+     491.43262411347513,
+     161.56028368794324
+    ],
+    [
+     445.13475177304963,
+     182.78014184397162,
+     491.43262411347513,
+     205.9290780141844
+    ],
+    [
+     445.13475177304963,
+     226.66666666666666,
+     491.43262411347513,
+     249.8156028368794
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.5518291813100251,
+    "probability": 0.9652518630027771,
+    "offset": [
+     -0.11503246286622942,
+     0.14151718608233074
+    ]
+   }
+  },
+  {
+   "client": "web_sticker_v4",
+   "group": "fitted layout",
+   "seed": 856001,
+   "declared_hold": [
+    52.56737588652483,
+    45.36879432624113,
+    98.86524822695036,
+    68.5177304964539
+   ],
+   "declared_queue": [
+    [
+     445.13475177304963,
+     49.673758865248224,
+     491.43262411347513,
+     72.822695035461
+    ],
+    [
+     445.13475177304963,
+     94.04255319148936,
+     491.43262411347513,
+     117.19148936170212
+    ],
+    [
+     445.13475177304963,
+     138.4113475177305,
+     491.43262411347513,
+     161.56028368794324
+    ],
+    [
+     445.13475177304963,
+     182.78014184397162,
+     491.43262411347513,
+     205.9290780141844
+    ],
+    [
+     445.13475177304963,
+     226.66666666666666,
+     491.43262411347513,
+     249.8156028368794
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.7219283183285629,
+    "probability": 0.9862788319587708,
+    "offset": [
+     -0.08165954053710375,
+     0.13086964648680177
+    ]
+   }
+  },
+  {
+   "client": "web_sticker_v4",
+   "group": "fitted layout",
+   "seed": 856002,
+   "declared_hold": [
+    52.56737588652483,
+    45.36879432624113,
+    98.86524822695036,
+    68.5177304964539
+   ],
+   "declared_queue": [
+    [
+     445.13475177304963,
+     49.673758865248224,
+     491.43262411347513,
+     72.822695035461
+    ],
+    [
+     445.13475177304963,
+     94.04255319148936,
+     491.43262411347513,
+     117.19148936170212
+    ],
+    [
+     445.13475177304963,
+     138.4113475177305,
+     491.43262411347513,
+     161.56028368794324
+    ],
+    [
+     445.13475177304963,
+     182.78014184397162,
+     491.43262411347513,
+     205.9290780141844
+    ],
+    [
+     445.13475177304963,
+     226.66666666666666,
+     491.43262411347513,
+     249.8156028368794
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.7017343910753465,
+    "probability": 0.9827305674552917,
+    "offset": [
+     -0.10658210816007602,
+     0.1499623598136555
+    ]
+   }
+  },
+  {
+   "client": "web_sticker_v4",
+   "group": "fitted layout",
+   "seed": 856003,
+   "declared_hold": [
+    52.56737588652483,
+    45.36879432624113,
+    98.86524822695036,
+    68.5177304964539
+   ],
+   "declared_queue": [
+    [
+     445.13475177304963,
+     49.673758865248224,
+     491.43262411347513,
+     72.822695035461
+    ],
+    [
+     445.13475177304963,
+     94.04255319148936,
+     491.43262411347513,
+     117.19148936170212
+    ],
+    [
+     445.13475177304963,
+     138.4113475177305,
+     491.43262411347513,
+     161.56028368794324
+    ],
+    [
+     445.13475177304963,
+     182.78014184397162,
+     491.43262411347513,
+     205.9290780141844
+    ],
+    [
+     445.13475177304963,
+     226.66666666666666,
+     491.43262411347513,
+     249.8156028368794
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.7104492354944363,
+    "probability": 0.9807073473930359,
+    "offset": [
+     0.1282309482012411,
+     0.14085284354250727
+    ]
+   }
+  },
+  {
+   "client": "web_sticker_v4",
+   "group": "fitted layout",
+   "seed": 856004,
+   "declared_hold": [
+    52.56737588652483,
+    45.36879432624113,
+    98.86524822695036,
+    68.5177304964539
+   ],
+   "declared_queue": [
+    [
+     445.13475177304963,
+     49.673758865248224,
+     491.43262411347513,
+     72.822695035461
+    ],
+    [
+     445.13475177304963,
+     94.04255319148936,
+     491.43262411347513,
+     117.19148936170212
+    ],
+    [
+     445.13475177304963,
+     138.4113475177305,
+     491.43262411347513,
+     161.56028368794324
+    ],
+    [
+     445.13475177304963,
+     182.78014184397162,
+     491.43262411347513,
+     205.9290780141844
+    ],
+    [
+     445.13475177304963,
+     226.66666666666666,
+     491.43262411347513,
+     249.8156028368794
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.3536781441067003,
+    "probability": 0.8498854041099548,
+    "offset": [
+     -0.03217510758673581,
+     -0.03262501487307515
+    ]
+   }
+  },
+  {
+   "client": "web_sticker_v4",
+   "group": "fitted layout",
+   "seed": 856005,
+   "declared_hold": [
+    52.56737588652483,
+    45.36879432624113,
+    98.86524822695036,
+    68.5177304964539
+   ],
+   "declared_queue": [
+    [
+     445.13475177304963,
+     49.673758865248224,
+     491.43262411347513,
+     72.822695035461
+    ],
+    [
+     445.13475177304963,
+     94.04255319148936,
+     491.43262411347513,
+     117.19148936170212
+    ],
+    [
+     445.13475177304963,
+     138.4113475177305,
+     491.43262411347513,
+     161.56028368794324
+    ],
+    [
+     445.13475177304963,
+     182.78014184397162,
+     491.43262411347513,
+     205.9290780141844
+    ],
+    [
+     445.13475177304963,
+     226.66666666666666,
+     491.43262411347513,
+     249.8156028368794
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.6118788645461399,
+    "probability": 0.9835895299911499,
+    "offset": [
+     -0.16008651460981496,
+     0.18112851713704226
+    ]
+   }
+  },
+  {
+   "client": "web_sticker_v4",
+   "group": "fitted layout",
+   "seed": 856006,
+   "declared_hold": [
+    52.56737588652483,
+    45.36879432624113,
+    98.86524822695036,
+    68.5177304964539
+   ],
+   "declared_queue": [
+    [
+     445.13475177304963,
+     49.673758865248224,
+     491.43262411347513,
+     72.822695035461
+    ],
+    [
+     445.13475177304963,
+     94.04255319148936,
+     491.43262411347513,
+     117.19148936170212
+    ],
+    [
+     445.13475177304963,
+     138.4113475177305,
+     491.43262411347513,
+     161.56028368794324
+    ],
+    [
+     445.13475177304963,
+     182.78014184397162,
+     491.43262411347513,
+     205.9290780141844
+    ],
+    [
+     445.13475177304963,
+     226.66666666666666,
+     491.43262411347513,
+     249.8156028368794
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.5606220467916082,
+    "probability": 0.9619274735450745,
+    "offset": [
+     -0.19416591694492208,
+     0.17310199314728641
+    ]
+   }
+  },
+  {
+   "client": "web_sticker_v4",
+   "group": "fitted layout",
+   "seed": 856007,
+   "declared_hold": [
+    52.56737588652483,
+    45.36879432624113,
+    98.86524822695036,
+    68.5177304964539
+   ],
+   "declared_queue": [
+    [
+     445.13475177304963,
+     49.673758865248224,
+     491.43262411347513,
+     72.822695035461
+    ],
+    [
+     445.13475177304963,
+     94.04255319148936,
+     491.43262411347513,
+     117.19148936170212
+    ],
+    [
+     445.13475177304963,
+     138.4113475177305,
+     491.43262411347513,
+     161.56028368794324
+    ],
+    [
+     445.13475177304963,
+     182.78014184397162,
+     491.43262411347513,
+     205.9290780141844
+    ],
+    [
+     445.13475177304963,
+     226.66666666666666,
+     491.43262411347513,
+     249.8156028368794
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.6138641971095458,
+    "probability": 0.9829161167144775,
+    "offset": [
+     -0.13974967996937723,
+     0.17736324480246565
+    ]
+   }
+  },
+  {
+   "client": "arcade_tile_v4",
+   "group": "fitted layout",
+   "seed": 859000,
+   "declared_hold": [
+    107.2,
+    148.2,
+    148.8,
+    169.0
+   ],
+   "declared_queue": [
+    [
+     488.0,
+     152.0,
+     529.6,
+     172.8
+    ],
+    [
+     488.0,
+     191.20000000000002,
+     529.6,
+     212.0
+    ],
+    [
+     488.0,
+     230.4,
+     529.6,
+     251.20000000000002
+    ],
+    [
+     488.0,
+     269.2,
+     529.6,
+     290.0
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9802259206771851,
+    "offset": [
+     -1.468342908614529,
+     10.479151387561998
+    ]
+   }
+  },
+  {
+   "client": "arcade_tile_v4",
+   "group": "fitted layout",
+   "seed": 859001,
+   "declared_hold": [
+    107.2,
+    148.2,
+    148.8,
+    169.0
+   ],
+   "declared_queue": [
+    [
+     488.0,
+     152.0,
+     529.6,
+     172.8
+    ],
+    [
+     488.0,
+     191.20000000000002,
+     529.6,
+     212.0
+    ],
+    [
+     488.0,
+     230.4,
+     529.6,
+     251.20000000000002
+    ],
+    [
+     488.0,
+     269.2,
+     529.6,
+     290.0
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.5322597566567961,
+    "probability": 0.989439070224762,
+    "offset": [
+     0.048485838463385375,
+     -0.15504798122994495
+    ]
+   }
+  },
+  {
+   "client": "arcade_tile_v4",
+   "group": "fitted layout",
+   "seed": 859002,
+   "declared_hold": [
+    107.2,
+    148.2,
+    148.8,
+    169.0
+   ],
+   "declared_queue": [
+    [
+     488.0,
+     152.0,
+     529.6,
+     172.8
+    ],
+    [
+     488.0,
+     191.20000000000002,
+     529.6,
+     212.0
+    ],
+    [
+     488.0,
+     230.4,
+     529.6,
+     251.20000000000002
+    ],
+    [
+     488.0,
+     269.2,
+     529.6,
+     290.0
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.7402393182704604,
+    "probability": 0.9643541574478149,
+    "offset": [
+     0.13478012569270573,
+     0.07433516296307721
+    ]
+   }
+  },
+  {
+   "client": "arcade_tile_v4",
+   "group": "fitted layout",
+   "seed": 859003,
+   "declared_hold": [
+    107.2,
+    148.2,
+    148.8,
+    169.0
+   ],
+   "declared_queue": [
+    [
+     488.0,
+     152.0,
+     529.6,
+     172.8
+    ],
+    [
+     488.0,
+     191.20000000000002,
+     529.6,
+     212.0
+    ],
+    [
+     488.0,
+     230.4,
+     529.6,
+     251.20000000000002
+    ],
+    [
+     488.0,
+     269.2,
+     529.6,
+     290.0
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9724428653717041,
+    "offset": [
+     -0.9183644710966448,
+     10.480633679970214
+    ]
+   }
+  },
+  {
+   "client": "arcade_tile_v4",
+   "group": "fitted layout",
+   "seed": 859004,
+   "declared_hold": [
+    107.2,
+    148.2,
+    148.8,
+    169.0
+   ],
+   "declared_queue": [
+    [
+     488.0,
+     152.0,
+     529.6,
+     172.8
+    ],
+    [
+     488.0,
+     191.20000000000002,
+     529.6,
+     212.0
+    ],
+    [
+     488.0,
+     230.4,
+     529.6,
+     251.20000000000002
+    ],
+    [
+     488.0,
+     269.2,
+     529.6,
+     290.0
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.7998095469209462,
+    "probability": 0.998717188835144,
+    "offset": [
+     0.18907643183771417,
+     0.01496483367863683
+    ]
+   }
+  },
+  {
+   "client": "arcade_tile_v4",
+   "group": "fitted layout",
+   "seed": 859005,
+   "declared_hold": [
+    107.2,
+    148.2,
+    148.8,
+    169.0
+   ],
+   "declared_queue": [
+    [
+     488.0,
+     152.0,
+     529.6,
+     172.8
+    ],
+    [
+     488.0,
+     191.20000000000002,
+     529.6,
+     212.0
+    ],
+    [
+     488.0,
+     230.4,
+     529.6,
+     251.20000000000002
+    ],
+    [
+     488.0,
+     269.2,
+     529.6,
+     290.0
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9509422779083252,
+    "offset": [
+     -1.6811420237131085,
+     11.017597765287116
+    ]
+   }
+  },
+  {
+   "client": "arcade_tile_v4",
+   "group": "fitted layout",
+   "seed": 859006,
+   "declared_hold": [
+    107.2,
+    148.2,
+    148.8,
+    169.0
+   ],
+   "declared_queue": [
+    [
+     488.0,
+     152.0,
+     529.6,
+     172.8
+    ],
+    [
+     488.0,
+     191.20000000000002,
+     529.6,
+     212.0
+    ],
+    [
+     488.0,
+     230.4,
+     529.6,
+     251.20000000000002
+    ],
+    [
+     488.0,
+     269.2,
+     529.6,
+     290.0
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9740220308303833,
+    "offset": [
+     -1.5033620140066866,
+     10.848650050602812
+    ]
+   }
+  },
+  {
+   "client": "arcade_tile_v4",
+   "group": "fitted layout",
+   "seed": 859007,
+   "declared_hold": [
+    107.2,
+    148.2,
+    148.8,
+    169.0
+   ],
+   "declared_queue": [
+    [
+     488.0,
+     152.0,
+     529.6,
+     172.8
+    ],
+    [
+     488.0,
+     191.20000000000002,
+     529.6,
+     212.0
+    ],
+    [
+     488.0,
+     230.4,
+     529.6,
+     251.20000000000002
+    ],
+    [
+     488.0,
+     269.2,
+     529.6,
+     290.0
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8581291437149048,
+    "offset": [
+     15.418531738920857,
+     -1.1972087631428325
+    ]
+   }
+  },
+  {
+   "client": "access_mono_v4",
+   "group": "fitted layout",
+   "seed": 860000,
+   "declared_hold": [
+    46.543535620052765,
+    33.928759894459105,
+    82.00527704485488,
+    51.65963060686016
+   ],
+   "declared_queue": [
+    [
+     397.99472295514516,
+     37.678100263852244,
+     433.45646437994725,
+     55.4089709762533
+    ],
+    [
+     397.99472295514516,
+     74.40633245382587,
+     433.45646437994725,
+     92.13720316622693
+    ],
+    [
+     397.99472295514516,
+     110.8179419525066,
+     433.45646437994725,
+     128.54881266490767
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.5521786645229901,
+    "probability": 0.9542942643165588,
+    "offset": [
+     0.17725715024850056,
+     0.19967302074039905
+    ]
+   }
+  },
+  {
+   "client": "access_mono_v4",
+   "group": "fitted layout",
+   "seed": 860001,
+   "declared_hold": [
+    46.543535620052765,
+    33.928759894459105,
+    82.00527704485488,
+    51.65963060686016
+   ],
+   "declared_queue": [
+    [
+     397.99472295514516,
+     37.678100263852244,
+     433.45646437994725,
+     55.4089709762533
+    ],
+    [
+     397.99472295514516,
+     74.40633245382587,
+     433.45646437994725,
+     92.13720316622693
+    ],
+    [
+     397.99472295514516,
+     110.8179419525066,
+     433.45646437994725,
+     128.54881266490767
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.65894828429248,
+    "probability": 0.9329276084899902,
+    "offset": [
+     -0.05460867630979399,
+     0.22235555045896258
+    ]
+   }
+  },
+  {
+   "client": "access_mono_v4",
+   "group": "fitted layout",
+   "seed": 860002,
+   "declared_hold": [
+    46.543535620052765,
+    33.928759894459105,
+    82.00527704485488,
+    51.65963060686016
+   ],
+   "declared_queue": [
+    [
+     397.99472295514516,
+     37.678100263852244,
+     433.45646437994725,
+     55.4089709762533
+    ],
+    [
+     397.99472295514516,
+     74.40633245382587,
+     433.45646437994725,
+     92.13720316622693
+    ],
+    [
+     397.99472295514516,
+     110.8179419525066,
+     433.45646437994725,
+     128.54881266490767
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.6616898431652192,
+    "probability": 0.9973089694976807,
+    "offset": [
+     0.11516148422268524,
+     -0.06016339200608106
+    ]
+   }
+  },
+  {
+   "client": "access_mono_v4",
+   "group": "fitted layout",
+   "seed": 860003,
+   "declared_hold": [
+    46.543535620052765,
+    33.928759894459105,
+    82.00527704485488,
+    51.65963060686016
+   ],
+   "declared_queue": [
+    [
+     397.99472295514516,
+     37.678100263852244,
+     433.45646437994725,
+     55.4089709762533
+    ],
+    [
+     397.99472295514516,
+     74.40633245382587,
+     433.45646437994725,
+     92.13720316622693
+    ],
+    [
+     397.99472295514516,
+     110.8179419525066,
+     433.45646437994725,
+     128.54881266490767
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.5973592176880391,
+    "probability": 0.9944669008255005,
+    "offset": [
+     0.35588121123101146,
+     -0.047542694562259326
+    ]
+   }
+  },
+  {
+   "client": "access_mono_v4",
+   "group": "fitted layout",
+   "seed": 860004,
+   "declared_hold": [
+    46.543535620052765,
+    33.928759894459105,
+    82.00527704485488,
+    51.65963060686016
+   ],
+   "declared_queue": [
+    [
+     397.99472295514516,
+     37.678100263852244,
+     433.45646437994725,
+     55.4089709762533
+    ],
+    [
+     397.99472295514516,
+     74.40633245382587,
+     433.45646437994725,
+     92.13720316622693
+    ],
+    [
+     397.99472295514516,
+     110.8179419525066,
+     433.45646437994725,
+     128.54881266490767
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.6393507025300517,
+    "probability": 0.9826272130012512,
+    "offset": [
+     -0.06091190638015493,
+     0.00971754819000169
+    ]
+   }
+  },
+  {
+   "client": "access_mono_v4",
+   "group": "fitted layout",
+   "seed": 860005,
+   "declared_hold": [
+    46.543535620052765,
+    33.928759894459105,
+    82.00527704485488,
+    51.65963060686016
+   ],
+   "declared_queue": [
+    [
+     397.99472295514516,
+     37.678100263852244,
+     433.45646437994725,
+     55.4089709762533
+    ],
+    [
+     397.99472295514516,
+     74.40633245382587,
+     433.45646437994725,
+     92.13720316622693
+    ],
+    [
+     397.99472295514516,
+     110.8179419525066,
+     433.45646437994725,
+     128.54881266490767
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.6265857889799661,
+    "probability": 0.9565461874008179,
+    "offset": [
+     -0.31233835442949787,
+     -0.022466344725291205
+    ]
+   }
+  },
+  {
+   "client": "access_mono_v4",
+   "group": "fitted layout",
+   "seed": 860006,
+   "declared_hold": [
+    46.543535620052765,
+    33.928759894459105,
+    82.00527704485488,
+    51.65963060686016
+   ],
+   "declared_queue": [
+    [
+     397.99472295514516,
+     37.678100263852244,
+     433.45646437994725,
+     55.4089709762533
+    ],
+    [
+     397.99472295514516,
+     74.40633245382587,
+     433.45646437994725,
+     92.13720316622693
+    ],
+    [
+     397.99472295514516,
+     110.8179419525066,
+     433.45646437994725,
+     128.54881266490767
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.250557411037719,
+    "probability": 0.47328731417655945,
+    "offset": [
+     0.1202956685373661,
+     0.5300019999400309
+    ]
+   }
+  },
+  {
+   "client": "access_mono_v4",
+   "group": "fitted layout",
+   "seed": 860007,
+   "declared_hold": [
+    46.543535620052765,
+    33.928759894459105,
+    82.00527704485488,
+    51.65963060686016
+   ],
+   "declared_queue": [
+    [
+     397.99472295514516,
+     37.678100263852244,
+     433.45646437994725,
+     55.4089709762533
+    ],
+    [
+     397.99472295514516,
+     74.40633245382587,
+     433.45646437994725,
+     92.13720316622693
+    ],
+    [
+     397.99472295514516,
+     110.8179419525066,
+     433.45646437994725,
+     128.54881266490767
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.42390782686258544,
+    "probability": 0.7144199013710022,
+    "offset": [
+     0.7103064661313973,
+     0.18159070840213246
+    ]
+   }
+  },
+  {
+   "client": "battle_v4",
+   "group": "fitted layout",
+   "seed": 834000,
+   "declared_hold": [
+    48.17712177121771,
+    118.13653136531363,
+    89.74169741697418,
+    138.91881918819186
+   ],
+   "declared_queue": [
+    [
+     412.81180811808116,
+     121.85977859778598,
+     454.3763837638376,
+     142.6420664206642
+    ],
+    [
+     412.81180811808116,
+     162.47970479704796,
+     454.3763837638376,
+     183.2619926199262
+    ],
+    [
+     412.81180811808116,
+     203.09963099630997,
+     454.3763837638376,
+     223.88191881918817
+    ],
+    [
+     412.81180811808116,
+     243.71955719557195,
+     454.3763837638376,
+     264.5018450184502
+    ],
+    [
+     412.81180811808116,
+     283.8671586715867,
+     454.3763837638376,
+     304.64944649446494
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9343734979629517,
+    "offset": [
+     18.137839262305842,
+     -1.5953742712540795
+    ]
+   }
+  },
+  {
+   "client": "battle_v4",
+   "group": "fitted layout",
+   "seed": 834001,
+   "declared_hold": [
+    48.17712177121771,
+    118.13653136531363,
+    89.74169741697418,
+    138.91881918819186
+   ],
+   "declared_queue": [
+    [
+     412.81180811808116,
+     121.85977859778598,
+     454.3763837638376,
+     142.6420664206642
+    ],
+    [
+     412.81180811808116,
+     162.47970479704796,
+     454.3763837638376,
+     183.2619926199262
+    ],
+    [
+     412.81180811808116,
+     203.09963099630997,
+     454.3763837638376,
+     223.88191881918817
+    ],
+    [
+     412.81180811808116,
+     243.71955719557195,
+     454.3763837638376,
+     264.5018450184502
+    ],
+    [
+     412.81180811808116,
+     283.8671586715867,
+     454.3763837638376,
+     304.64944649446494
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.5895764058467772,
+    "probability": 0.996442973613739,
+    "offset": [
+     -0.029391856003840526,
+     -0.277577969347723
+    ]
+   }
+  },
+  {
+   "client": "battle_v4",
+   "group": "fitted layout",
+   "seed": 834002,
+   "declared_hold": [
+    48.17712177121771,
+    118.13653136531363,
+    89.74169741697418,
+    138.91881918819186
+   ],
+   "declared_queue": [
+    [
+     412.81180811808116,
+     121.85977859778598,
+     454.3763837638376,
+     142.6420664206642
+    ],
+    [
+     412.81180811808116,
+     162.47970479704796,
+     454.3763837638376,
+     183.2619926199262
+    ],
+    [
+     412.81180811808116,
+     203.09963099630997,
+     454.3763837638376,
+     223.88191881918817
+    ],
+    [
+     412.81180811808116,
+     243.71955719557195,
+     454.3763837638376,
+     264.5018450184502
+    ],
+    [
+     412.81180811808116,
+     283.8671586715867,
+     454.3763837638376,
+     304.64944649446494
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9446357488632202,
+    "offset": [
+     18.433952867269085,
+     -1.7293910026071575
+    ]
+   }
+  },
+  {
+   "client": "battle_v4",
+   "group": "fitted layout",
+   "seed": 834003,
+   "declared_hold": [
+    48.17712177121771,
+    118.13653136531363,
+    89.74169741697418,
+    138.91881918819186
+   ],
+   "declared_queue": [
+    [
+     412.81180811808116,
+     121.85977859778598,
+     454.3763837638376,
+     142.6420664206642
+    ],
+    [
+     412.81180811808116,
+     162.47970479704796,
+     454.3763837638376,
+     183.2619926199262
+    ],
+    [
+     412.81180811808116,
+     203.09963099630997,
+     454.3763837638376,
+     223.88191881918817
+    ],
+    [
+     412.81180811808116,
+     243.71955719557195,
+     454.3763837638376,
+     264.5018450184502
+    ],
+    [
+     412.81180811808116,
+     283.8671586715867,
+     454.3763837638376,
+     304.64944649446494
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8645386099815369,
+    "offset": [
+     -1.1644357127422897,
+     8.808837534007038
+    ]
+   }
+  },
+  {
+   "client": "battle_v4",
+   "group": "fitted layout",
+   "seed": 834004,
+   "declared_hold": [
+    48.17712177121771,
+    118.13653136531363,
+    89.74169741697418,
+    138.91881918819186
+   ],
+   "declared_queue": [
+    [
+     412.81180811808116,
+     121.85977859778598,
+     454.3763837638376,
+     142.6420664206642
+    ],
+    [
+     412.81180811808116,
+     162.47970479704796,
+     454.3763837638376,
+     183.2619926199262
+    ],
+    [
+     412.81180811808116,
+     203.09963099630997,
+     454.3763837638376,
+     223.88191881918817
+    ],
+    [
+     412.81180811808116,
+     243.71955719557195,
+     454.3763837638376,
+     264.5018450184502
+    ],
+    [
+     412.81180811808116,
+     283.8671586715867,
+     454.3763837638376,
+     304.64944649446494
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9188668131828308,
+    "offset": [
+     18.152970643754216,
+     -2.05357782351809
+    ]
+   }
+  },
+  {
+   "client": "battle_v4",
+   "group": "fitted layout",
+   "seed": 834005,
+   "declared_hold": [
+    48.17712177121771,
+    118.13653136531363,
+    89.74169741697418,
+    138.91881918819186
+   ],
+   "declared_queue": [
+    [
+     412.81180811808116,
+     121.85977859778598,
+     454.3763837638376,
+     142.6420664206642
+    ],
+    [
+     412.81180811808116,
+     162.47970479704796,
+     454.3763837638376,
+     183.2619926199262
+    ],
+    [
+     412.81180811808116,
+     203.09963099630997,
+     454.3763837638376,
+     223.88191881918817
+    ],
+    [
+     412.81180811808116,
+     243.71955719557195,
+     454.3763837638376,
+     264.5018450184502
+    ],
+    [
+     412.81180811808116,
+     283.8671586715867,
+     454.3763837638376,
+     304.64944649446494
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.4997680054865394,
+    "probability": 0.9893993735313416,
+    "offset": [
+     0.5019996148341502,
+     -0.11248008605690105
+    ]
+   }
+  },
+  {
+   "client": "battle_v4",
+   "group": "fitted layout",
+   "seed": 834006,
+   "declared_hold": [
+    48.17712177121771,
+    118.13653136531363,
+    89.74169741697418,
+    138.91881918819186
+   ],
+   "declared_queue": [
+    [
+     412.81180811808116,
+     121.85977859778598,
+     454.3763837638376,
+     142.6420664206642
+    ],
+    [
+     412.81180811808116,
+     162.47970479704796,
+     454.3763837638376,
+     183.2619926199262
+    ],
+    [
+     412.81180811808116,
+     203.09963099630997,
+     454.3763837638376,
+     223.88191881918817
+    ],
+    [
+     412.81180811808116,
+     243.71955719557195,
+     454.3763837638376,
+     264.5018450184502
+    ],
+    [
+     412.81180811808116,
+     283.8671586715867,
+     454.3763837638376,
+     304.64944649446494
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.795329749584198,
+    "offset": [
+     -0.07631014727056488,
+     3.7862447689637855
+    ]
+   }
+  },
+  {
+   "client": "battle_v4",
+   "group": "fitted layout",
+   "seed": 834007,
+   "declared_hold": [
+    48.17712177121771,
+    118.13653136531363,
+    89.74169741697418,
+    138.91881918819186
+   ],
+   "declared_queue": [
+    [
+     412.81180811808116,
+     121.85977859778598,
+     454.3763837638376,
+     142.6420664206642
+    ],
+    [
+     412.81180811808116,
+     162.47970479704796,
+     454.3763837638376,
+     183.2619926199262
+    ],
+    [
+     412.81180811808116,
+     203.09963099630997,
+     454.3763837638376,
+     223.88191881918817
+    ],
+    [
+     412.81180811808116,
+     243.71955719557195,
+     454.3763837638376,
+     264.5018450184502
+    ],
+    [
+     412.81180811808116,
+     283.8671586715867,
+     454.3763837638376,
+     304.64944649446494
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.6730010413134483,
+    "probability": 0.9972134232521057,
+    "offset": [
+     0.1824108162714263,
+     -0.15378604810479113
+    ]
+   }
+  },
+  {
+   "client": "custom_glass_v4",
+   "group": "fitted layout",
+   "seed": 832000,
+   "declared_hold": [
+    49.011152416356865,
+    115.20074349442378,
+    90.88475836431225,
+    136.13754646840147
+   ],
+   "declared_queue": [
+    [
+     417.30855018587357,
+     118.95910780669145,
+     459.182156133829,
+     139.89591078066914
+    ],
+    [
+     417.30855018587357,
+     159.8810408921933,
+     459.182156133829,
+     180.817843866171
+    ],
+    [
+     417.30855018587357,
+     200.80297397769516,
+     459.182156133829,
+     221.73977695167287
+    ],
+    [
+     417.30855018587357,
+     241.724907063197,
+     459.182156133829,
+     262.6617100371747
+    ],
+    [
+     417.30855018587357,
+     282.1710037174721,
+     459.182156133829,
+     303.1078066914498
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.516665007932325,
+    "probability": 0.9462056756019592,
+    "offset": [
+     0.04596208655284771,
+     0.08304040680187026
+    ]
+   }
+  },
+  {
+   "client": "custom_glass_v4",
+   "group": "fitted layout",
+   "seed": 832001,
+   "declared_hold": [
+    49.011152416356865,
+    115.20074349442378,
+    90.88475836431225,
+    136.13754646840147
+   ],
+   "declared_queue": [
+    [
+     417.30855018587357,
+     118.95910780669145,
+     459.182156133829,
+     139.89591078066914
+    ],
+    [
+     417.30855018587357,
+     159.8810408921933,
+     459.182156133829,
+     180.817843866171
+    ],
+    [
+     417.30855018587357,
+     200.80297397769516,
+     459.182156133829,
+     221.73977695167287
+    ],
+    [
+     417.30855018587357,
+     241.724907063197,
+     459.182156133829,
+     262.6617100371747
+    ],
+    [
+     417.30855018587357,
+     282.1710037174721,
+     459.182156133829,
+     303.1078066914498
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9351456165313721,
+    "offset": [
+     -1.4885799879391772,
+     5.047654180821372
+    ]
+   }
+  },
+  {
+   "client": "custom_glass_v4",
+   "group": "fitted layout",
+   "seed": 832002,
+   "declared_hold": [
+    49.011152416356865,
+    115.20074349442378,
+    90.88475836431225,
+    136.13754646840147
+   ],
+   "declared_queue": [
+    [
+     417.30855018587357,
+     118.95910780669145,
+     459.182156133829,
+     139.89591078066914
+    ],
+    [
+     417.30855018587357,
+     159.8810408921933,
+     459.182156133829,
+     180.817843866171
+    ],
+    [
+     417.30855018587357,
+     200.80297397769516,
+     459.182156133829,
+     221.73977695167287
+    ],
+    [
+     417.30855018587357,
+     241.724907063197,
+     459.182156133829,
+     262.6617100371747
+    ],
+    [
+     417.30855018587357,
+     282.1710037174721,
+     459.182156133829,
+     303.1078066914498
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9558718204498291,
+    "offset": [
+     18.48896224817999,
+     -1.5312473035626009
+    ]
+   }
+  },
+  {
+   "client": "custom_glass_v4",
+   "group": "fitted layout",
+   "seed": 832003,
+   "declared_hold": [
+    49.011152416356865,
+    115.20074349442378,
+    90.88475836431225,
+    136.13754646840147
+   ],
+   "declared_queue": [
+    [
+     417.30855018587357,
+     118.95910780669145,
+     459.182156133829,
+     139.89591078066914
+    ],
+    [
+     417.30855018587357,
+     159.8810408921933,
+     459.182156133829,
+     180.817843866171
+    ],
+    [
+     417.30855018587357,
+     200.80297397769516,
+     459.182156133829,
+     221.73977695167287
+    ],
+    [
+     417.30855018587357,
+     241.724907063197,
+     459.182156133829,
+     262.6617100371747
+    ],
+    [
+     417.30855018587357,
+     282.1710037174721,
+     459.182156133829,
+     303.1078066914498
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.3979177824606263,
+    "probability": 0.9027904868125916,
+    "offset": [
+     -0.42283885722322934,
+     -0.29713360713076276
+    ]
+   }
+  },
+  {
+   "client": "custom_glass_v4",
+   "group": "fitted layout",
+   "seed": 832004,
+   "declared_hold": [
+    49.011152416356865,
+    115.20074349442378,
+    90.88475836431225,
+    136.13754646840147
+   ],
+   "declared_queue": [
+    [
+     417.30855018587357,
+     118.95910780669145,
+     459.182156133829,
+     139.89591078066914
+    ],
+    [
+     417.30855018587357,
+     159.8810408921933,
+     459.182156133829,
+     180.817843866171
+    ],
+    [
+     417.30855018587357,
+     200.80297397769516,
+     459.182156133829,
+     221.73977695167287
+    ],
+    [
+     417.30855018587357,
+     241.724907063197,
+     459.182156133829,
+     262.6617100371747
+    ],
+    [
+     417.30855018587357,
+     282.1710037174721,
+     459.182156133829,
+     303.1078066914498
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.935581624507904,
+    "offset": [
+     -1.7811314592578347,
+     5.287859227220425
+    ]
+   }
+  },
+  {
+   "client": "custom_glass_v4",
+   "group": "fitted layout",
+   "seed": 832005,
+   "declared_hold": [
+    49.011152416356865,
+    115.20074349442378,
+    90.88475836431225,
+    136.13754646840147
+   ],
+   "declared_queue": [
+    [
+     417.30855018587357,
+     118.95910780669145,
+     459.182156133829,
+     139.89591078066914
+    ],
+    [
+     417.30855018587357,
+     159.8810408921933,
+     459.182156133829,
+     180.817843866171
+    ],
+    [
+     417.30855018587357,
+     200.80297397769516,
+     459.182156133829,
+     221.73977695167287
+    ],
+    [
+     417.30855018587357,
+     241.724907063197,
+     459.182156133829,
+     262.6617100371747
+    ],
+    [
+     417.30855018587357,
+     282.1710037174721,
+     459.182156133829,
+     303.1078066914498
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.927976131439209,
+    "offset": [
+     18.88507655495649,
+     -1.551412528205701
+    ]
+   }
+  },
+  {
+   "client": "custom_glass_v4",
+   "group": "fitted layout",
+   "seed": 832006,
+   "declared_hold": [
+    49.011152416356865,
+    115.20074349442378,
+    90.88475836431225,
+    136.13754646840147
+   ],
+   "declared_queue": [
+    [
+     417.30855018587357,
+     118.95910780669145,
+     459.182156133829,
+     139.89591078066914
+    ],
+    [
+     417.30855018587357,
+     159.8810408921933,
+     459.182156133829,
+     180.817843866171
+    ],
+    [
+     417.30855018587357,
+     200.80297397769516,
+     459.182156133829,
+     221.73977695167287
+    ],
+    [
+     417.30855018587357,
+     241.724907063197,
+     459.182156133829,
+     262.6617100371747
+    ],
+    [
+     417.30855018587357,
+     282.1710037174721,
+     459.182156133829,
+     303.1078066914498
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.4668574921156121,
+    "probability": 0.9290023446083069,
+    "offset": [
+     0.42230816713200503,
+     0.008101429913067447
+    ]
+   }
+  },
+  {
+   "client": "custom_glass_v4",
+   "group": "fitted layout",
+   "seed": 832007,
+   "declared_hold": [
+    49.011152416356865,
+    115.20074349442378,
+    90.88475836431225,
+    136.13754646840147
+   ],
+   "declared_queue": [
+    [
+     417.30855018587357,
+     118.95910780669145,
+     459.182156133829,
+     139.89591078066914
+    ],
+    [
+     417.30855018587357,
+     159.8810408921933,
+     459.182156133829,
+     180.817843866171
+    ],
+    [
+     417.30855018587357,
+     200.80297397769516,
+     459.182156133829,
+     221.73977695167287
+    ],
+    [
+     417.30855018587357,
+     241.724907063197,
+     459.182156133829,
+     262.6617100371747
+    ],
+    [
+     417.30855018587357,
+     282.1710037174721,
+     459.182156133829,
+     303.1078066914498
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.6432708063322379,
+    "probability": 0.9089648723602295,
+    "offset": [
+     0.05550582677254021,
+     0.05643879367094935
+    ]
+   }
+  },
+  {
+   "client": "minimal_pixel_v4",
+   "group": "fitted layout",
+   "seed": 857000,
+   "declared_hold": [
+    268.66666666666663,
+    183.0,
+    307.66666666666663,
+    202.5
+   ],
+   "declared_queue": [
+    [
+     268.66666666666663,
+     54.166666666666664,
+     307.66666666666663,
+     73.66666666666666
+    ],
+    [
+     268.66666666666663,
+     93.70833333333333,
+     307.66666666666663,
+     113.20833333333333
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9569050073623657,
+    "offset": [
+     -0.06623111843893867,
+     -9.393282628599492
+    ]
+   }
+  },
+  {
+   "client": "minimal_pixel_v4",
+   "group": "fitted layout",
+   "seed": 857001,
+   "declared_hold": [
+    268.66666666666663,
+    183.0,
+    307.66666666666663,
+    202.5
+   ],
+   "declared_queue": [
+    [
+     268.66666666666663,
+     54.166666666666664,
+     307.66666666666663,
+     73.66666666666666
+    ],
+    [
+     268.66666666666663,
+     93.70833333333333,
+     307.66666666666663,
+     113.20833333333333
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.7371347168106097,
+    "probability": 0.9359080195426941,
+    "offset": [
+     0.28102231293351504,
+     0.02310947906867695
+    ]
+   }
+  },
+  {
+   "client": "minimal_pixel_v4",
+   "group": "fitted layout",
+   "seed": 857002,
+   "declared_hold": [
+    268.66666666666663,
+    183.0,
+    307.66666666666663,
+    202.5
+   ],
+   "declared_queue": [
+    [
+     268.66666666666663,
+     54.166666666666664,
+     307.66666666666663,
+     73.66666666666666
+    ],
+    [
+     268.66666666666663,
+     93.70833333333333,
+     307.66666666666663,
+     113.20833333333333
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9109118580818176,
+    "offset": [
+     0.052173150545815124,
+     -7.123892447666614
+    ]
+   }
+  },
+  {
+   "client": "minimal_pixel_v4",
+   "group": "fitted layout",
+   "seed": 857003,
+   "declared_hold": [
+    268.66666666666663,
+    183.0,
+    307.66666666666663,
+    202.5
+   ],
+   "declared_queue": [
+    [
+     268.66666666666663,
+     54.166666666666664,
+     307.66666666666663,
+     73.66666666666666
+    ],
+    [
+     268.66666666666663,
+     93.70833333333333,
+     307.66666666666663,
+     113.20833333333333
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.778636754945721,
+    "probability": 0.9983308911323547,
+    "offset": [
+     -0.0979148371199534,
+     -0.11064874628498045
+    ]
+   }
+  },
+  {
+   "client": "minimal_pixel_v4",
+   "group": "fitted layout",
+   "seed": 857004,
+   "declared_hold": [
+    268.66666666666663,
+    183.0,
+    307.66666666666663,
+    202.5
+   ],
+   "declared_queue": [
+    [
+     268.66666666666663,
+     54.166666666666664,
+     307.66666666666663,
+     73.66666666666666
+    ],
+    [
+     268.66666666666663,
+     93.70833333333333,
+     307.66666666666663,
+     113.20833333333333
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9694027900695801,
+    "offset": [
+     -0.0016112023434598911,
+     -7.170018297997583
+    ]
+   }
+  },
+  {
+   "client": "minimal_pixel_v4",
+   "group": "fitted layout",
+   "seed": 857005,
+   "declared_hold": [
+    268.66666666666663,
+    183.0,
+    307.66666666666663,
+    202.5
+   ],
+   "declared_queue": [
+    [
+     268.66666666666663,
+     54.166666666666664,
+     307.66666666666663,
+     73.66666666666666
+    ],
+    [
+     268.66666666666663,
+     93.70833333333333,
+     307.66666666666663,
+     113.20833333333333
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.5340048354074992,
+    "probability": 0.9346277117729187,
+    "offset": [
+     0.593637032453206,
+     -0.016880551490285278
+    ]
+   }
+  },
+  {
+   "client": "minimal_pixel_v4",
+   "group": "fitted layout",
+   "seed": 857006,
+   "declared_hold": [
+    268.66666666666663,
+    183.0,
+    307.66666666666663,
+    202.5
+   ],
+   "declared_queue": [
+    [
+     268.66666666666663,
+     54.166666666666664,
+     307.66666666666663,
+     73.66666666666666
+    ],
+    [
+     268.66666666666663,
+     93.70833333333333,
+     307.66666666666663,
+     113.20833333333333
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.4856213409636343,
+    "probability": 0.9563714265823364,
+    "offset": [
+     0.10488859886980487,
+     0.01464169262108234
+    ]
+   }
+  },
+  {
+   "client": "minimal_pixel_v4",
+   "group": "fitted layout",
+   "seed": 857007,
+   "declared_hold": [
+    268.66666666666663,
+    183.0,
+    307.66666666666663,
+    202.5
+   ],
+   "declared_queue": [
+    [
+     268.66666666666663,
+     54.166666666666664,
+     307.66666666666663,
+     73.66666666666666
+    ],
+    [
+     268.66666666666663,
+     93.70833333333333,
+     307.66666666666663,
+     113.20833333333333
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9579899907112122,
+    "offset": [
+     0.42679765933202285,
+     -10.111860467343838
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_singleplayer",
+   "group": "fitted real-match",
+   "seed": 810000,
+   "declared_hold": [
+    94.92537313432834,
+    168.04669000434532,
+    161.7910447761194,
+    201.46858933985618
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     176.65861077341458,
+     865.0746268656717,
+     210.08051010892544
+    ],
+    [
+     798.2089552238806,
+     249.47060575434898,
+     865.0746268656717,
+     282.89250508985987
+    ],
+    [
+     798.2089552238806,
+     322.2826007352833,
+     865.0746268656717,
+     355.7045000707942
+    ],
+    [
+     798.2089552238806,
+     395.0945957162177,
+     865.0746268656717,
+     428.5164950517286
+    ],
+    [
+     798.2089552238806,
+     467.30977106616086,
+     865.0746268656717,
+     500.7316704016717
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.6895461539618516,
+    "probability": 0.9948322772979736,
+    "offset": [
+     -0.06635276828473209,
+     -0.0496893264735731
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_singleplayer",
+   "group": "fitted real-match",
+   "seed": 810001,
+   "declared_hold": [
+    94.92537313432834,
+    168.04669000434532,
+    161.7910447761194,
+    201.46858933985618
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     176.65861077341458,
+     865.0746268656717,
+     210.08051010892544
+    ],
+    [
+     798.2089552238806,
+     249.47060575434898,
+     865.0746268656717,
+     282.89250508985987
+    ],
+    [
+     798.2089552238806,
+     322.2826007352833,
+     865.0746268656717,
+     355.7045000707942
+    ],
+    [
+     798.2089552238806,
+     395.0945957162177,
+     865.0746268656717,
+     428.5164950517286
+    ],
+    [
+     798.2089552238806,
+     467.30977106616086,
+     865.0746268656717,
+     500.7316704016717
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.812731146812439,
+    "offset": [
+     17.235375342182934,
+     -1.0837958881774652
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_singleplayer",
+   "group": "fitted real-match",
+   "seed": 810002,
+   "declared_hold": [
+    94.92537313432834,
+    168.04669000434532,
+    161.7910447761194,
+    201.46858933985618
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     176.65861077341458,
+     865.0746268656717,
+     210.08051010892544
+    ],
+    [
+     798.2089552238806,
+     249.47060575434898,
+     865.0746268656717,
+     282.89250508985987
+    ],
+    [
+     798.2089552238806,
+     322.2826007352833,
+     865.0746268656717,
+     355.7045000707942
+    ],
+    [
+     798.2089552238806,
+     395.0945957162177,
+     865.0746268656717,
+     428.5164950517286
+    ],
+    [
+     798.2089552238806,
+     467.30977106616086,
+     865.0746268656717,
+     500.7316704016717
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8957133293151855,
+    "offset": [
+     17.27447789283527,
+     -1.084314281088276
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_singleplayer",
+   "group": "fitted real-match",
+   "seed": 810003,
+   "declared_hold": [
+    94.92537313432834,
+    168.04669000434532,
+    161.7910447761194,
+    201.46858933985618
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     176.65861077341458,
+     865.0746268656717,
+     210.08051010892544
+    ],
+    [
+     798.2089552238806,
+     249.47060575434898,
+     865.0746268656717,
+     282.89250508985987
+    ],
+    [
+     798.2089552238806,
+     322.2826007352833,
+     865.0746268656717,
+     355.7045000707942
+    ],
+    [
+     798.2089552238806,
+     395.0945957162177,
+     865.0746268656717,
+     428.5164950517286
+    ],
+    [
+     798.2089552238806,
+     467.30977106616086,
+     865.0746268656717,
+     500.7316704016717
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.8145656132907055,
+    "probability": 0.9983495473861694,
+    "offset": [
+     -0.0454407171502619,
+     -0.0031418608701303547
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_singleplayer",
+   "group": "fitted real-match",
+   "seed": 810004,
+   "declared_hold": [
+    94.92537313432834,
+    168.04669000434532,
+    161.7910447761194,
+    201.46858933985618
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     176.65861077341458,
+     865.0746268656717,
+     210.08051010892544
+    ],
+    [
+     798.2089552238806,
+     249.47060575434898,
+     865.0746268656717,
+     282.89250508985987
+    ],
+    [
+     798.2089552238806,
+     322.2826007352833,
+     865.0746268656717,
+     355.7045000707942
+    ],
+    [
+     798.2089552238806,
+     395.0945957162177,
+     865.0746268656717,
+     428.5164950517286
+    ],
+    [
+     798.2089552238806,
+     467.30977106616086,
+     865.0746268656717,
+     500.7316704016717
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.35762583427541,
+    "probability": 0.8013312816619873,
+    "offset": [
+     0.10473436886458087,
+     0.31458507475691283
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_singleplayer",
+   "group": "fitted real-match",
+   "seed": 810005,
+   "declared_hold": [
+    94.92537313432834,
+    168.04669000434532,
+    161.7910447761194,
+    201.46858933985618
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     176.65861077341458,
+     865.0746268656717,
+     210.08051010892544
+    ],
+    [
+     798.2089552238806,
+     249.47060575434898,
+     865.0746268656717,
+     282.89250508985987
+    ],
+    [
+     798.2089552238806,
+     322.2826007352833,
+     865.0746268656717,
+     355.7045000707942
+    ],
+    [
+     798.2089552238806,
+     395.0945957162177,
+     865.0746268656717,
+     428.5164950517286
+    ],
+    [
+     798.2089552238806,
+     467.30977106616086,
+     865.0746268656717,
+     500.7316704016717
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9631545543670654,
+    "offset": [
+     -1.9216609612071995,
+     2.425088177226949
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_singleplayer",
+   "group": "fitted real-match",
+   "seed": 810006,
+   "declared_hold": [
+    94.92537313432834,
+    168.04669000434532,
+    161.7910447761194,
+    201.46858933985618
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     176.65861077341458,
+     865.0746268656717,
+     210.08051010892544
+    ],
+    [
+     798.2089552238806,
+     249.47060575434898,
+     865.0746268656717,
+     282.89250508985987
+    ],
+    [
+     798.2089552238806,
+     322.2826007352833,
+     865.0746268656717,
+     355.7045000707942
+    ],
+    [
+     798.2089552238806,
+     395.0945957162177,
+     865.0746268656717,
+     428.5164950517286
+    ],
+    [
+     798.2089552238806,
+     467.30977106616086,
+     865.0746268656717,
+     500.7316704016717
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.8492189645767212,
+    "offset": [
+     -2.05026891948775,
+     3.423992659552121
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_singleplayer",
+   "group": "fitted real-match",
+   "seed": 810007,
+   "declared_hold": [
+    94.92537313432834,
+    168.04669000434532,
+    161.7910447761194,
+    201.46858933985618
+   ],
+   "declared_queue": [
+    [
+     798.2089552238806,
+     176.65861077341458,
+     865.0746268656717,
+     210.08051010892544
+    ],
+    [
+     798.2089552238806,
+     249.47060575434898,
+     865.0746268656717,
+     282.89250508985987
+    ],
+    [
+     798.2089552238806,
+     322.2826007352833,
+     865.0746268656717,
+     355.7045000707942
+    ],
+    [
+     798.2089552238806,
+     395.0945957162177,
+     865.0746268656717,
+     428.5164950517286
+    ],
+    [
+     798.2089552238806,
+     467.30977106616086,
+     865.0746268656717,
+     500.7316704016717
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.0,
+    "probability": 0.9770740866661072,
+    "offset": [
+     -1.9556588862157882,
+     3.438759130531811
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_tetra_league",
+   "group": "fitted real-match",
+   "seed": 811000,
+   "declared_hold": [
+    85.57485029940119,
+    177.67065868263472,
+    162.86826347305387,
+    216.31736526946105
+   ],
+   "declared_queue": [
+    [
+     759.131736526946,
+     185.64221556886227,
+     836.4251497005988,
+     224.28892215568862
+    ],
+    [
+     759.131736526946,
+     257.4146706586826,
+     836.4251497005988,
+     296.061377245509
+    ],
+    [
+     759.131736526946,
+     329.187125748503,
+     836.4251497005988,
+     367.8338323353293
+    ],
+    [
+     759.131736526946,
+     400.2694610778443,
+     836.4251497005988,
+     438.91616766467064
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.7624665153260376,
+    "probability": 0.9769257307052612,
+    "offset": [
+     0.13220859020224726,
+     0.06694120552444628
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_tetra_league",
+   "group": "fitted real-match",
+   "seed": 811001,
+   "declared_hold": [
+    85.57485029940119,
+    177.67065868263472,
+    162.86826347305387,
+    216.31736526946105
+   ],
+   "declared_queue": [
+    [
+     759.131736526946,
+     185.64221556886227,
+     836.4251497005988,
+     224.28892215568862
+    ],
+    [
+     759.131736526946,
+     257.4146706586826,
+     836.4251497005988,
+     296.061377245509
+    ],
+    [
+     759.131736526946,
+     329.187125748503,
+     836.4251497005988,
+     367.8338323353293
+    ],
+    [
+     759.131736526946,
+     400.2694610778443,
+     836.4251497005988,
+     438.91616766467064
+    ]
+   ],
+   "world": "L",
+   "hold_best": {
+    "iou": 0.7627782282423798,
+    "probability": 0.9629221558570862,
+    "offset": [
+     0.14529481632367344,
+     0.06304387543069363
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_tetra_league",
+   "group": "fitted real-match",
+   "seed": 811002,
+   "declared_hold": [
+    85.57485029940119,
+    177.67065868263472,
+    162.86826347305387,
+    216.31736526946105
+   ],
+   "declared_queue": [
+    [
+     759.131736526946,
+     185.64221556886227,
+     836.4251497005988,
+     224.28892215568862
+    ],
+    [
+     759.131736526946,
+     257.4146706586826,
+     836.4251497005988,
+     296.061377245509
+    ],
+    [
+     759.131736526946,
+     329.187125748503,
+     836.4251497005988,
+     367.8338323353293
+    ],
+    [
+     759.131736526946,
+     400.2694610778443,
+     836.4251497005988,
+     438.91616766467064
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.49732427334350965,
+    "probability": 0.9912292957305908,
+    "offset": [
+     -0.00032359101600523156,
+     0.018700052360034143
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_tetra_league",
+   "group": "fitted real-match",
+   "seed": 811003,
+   "declared_hold": [
+    85.57485029940119,
+    177.67065868263472,
+    162.86826347305387,
+    216.31736526946105
+   ],
+   "declared_queue": [
+    [
+     759.131736526946,
+     185.64221556886227,
+     836.4251497005988,
+     224.28892215568862
+    ],
+    [
+     759.131736526946,
+     257.4146706586826,
+     836.4251497005988,
+     296.061377245509
+    ],
+    [
+     759.131736526946,
+     329.187125748503,
+     836.4251497005988,
+     367.8338323353293
+    ],
+    [
+     759.131736526946,
+     400.2694610778443,
+     836.4251497005988,
+     438.91616766467064
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.6866271271908876,
+    "probability": 0.9874404668807983,
+    "offset": [
+     -0.15198363226504377,
+     0.1557446923978183
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_tetra_league",
+   "group": "fitted real-match",
+   "seed": 811004,
+   "declared_hold": [
+    85.57485029940119,
+    177.67065868263472,
+    162.86826347305387,
+    216.31736526946105
+   ],
+   "declared_queue": [
+    [
+     759.131736526946,
+     185.64221556886227,
+     836.4251497005988,
+     224.28892215568862
+    ],
+    [
+     759.131736526946,
+     257.4146706586826,
+     836.4251497005988,
+     296.061377245509
+    ],
+    [
+     759.131736526946,
+     329.187125748503,
+     836.4251497005988,
+     367.8338323353293
+    ],
+    [
+     759.131736526946,
+     400.2694610778443,
+     836.4251497005988,
+     438.91616766467064
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.40878940052283014,
+    "probability": 0.9724563956260681,
+    "offset": [
+     0.29431558043593886,
+     -0.4067787131160956
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_tetra_league",
+   "group": "fitted real-match",
+   "seed": 811005,
+   "declared_hold": [
+    85.57485029940119,
+    177.67065868263472,
+    162.86826347305387,
+    216.31736526946105
+   ],
+   "declared_queue": [
+    [
+     759.131736526946,
+     185.64221556886227,
+     836.4251497005988,
+     224.28892215568862
+    ],
+    [
+     759.131736526946,
+     257.4146706586826,
+     836.4251497005988,
+     296.061377245509
+    ],
+    [
+     759.131736526946,
+     329.187125748503,
+     836.4251497005988,
+     367.8338323353293
+    ],
+    [
+     759.131736526946,
+     400.2694610778443,
+     836.4251497005988,
+     438.91616766467064
+    ]
+   ],
+   "world": "Z",
+   "hold_best": {
+    "iou": 0.8256663414858989,
+    "probability": 0.9155133366584778,
+    "offset": [
+     -0.050296193844739746,
+     -0.0934549038853204
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_tetra_league",
+   "group": "fitted real-match",
+   "seed": 811006,
+   "declared_hold": [
+    85.57485029940119,
+    177.67065868263472,
+    162.86826347305387,
+    216.31736526946105
+   ],
+   "declared_queue": [
+    [
+     759.131736526946,
+     185.64221556886227,
+     836.4251497005988,
+     224.28892215568862
+    ],
+    [
+     759.131736526946,
+     257.4146706586826,
+     836.4251497005988,
+     296.061377245509
+    ],
+    [
+     759.131736526946,
+     329.187125748503,
+     836.4251497005988,
+     367.8338323353293
+    ],
+    [
+     759.131736526946,
+     400.2694610778443,
+     836.4251497005988,
+     438.91616766467064
+    ]
+   ],
+   "world": "S",
+   "hold_best": {
+    "iou": 0.8374145415621786,
+    "probability": 0.9274460077285767,
+    "offset": [
+     0.17857899891319798,
+     -0.018837216817483328
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_tetra_league",
+   "group": "fitted real-match",
+   "seed": 811007,
+   "declared_hold": [
+    85.57485029940119,
+    177.67065868263472,
+    162.86826347305387,
+    216.31736526946105
+   ],
+   "declared_queue": [
+    [
+     759.131736526946,
+     185.64221556886227,
+     836.4251497005988,
+     224.28892215568862
+    ],
+    [
+     759.131736526946,
+     257.4146706586826,
+     836.4251497005988,
+     296.061377245509
+    ],
+    [
+     759.131736526946,
+     329.187125748503,
+     836.4251497005988,
+     367.8338323353293
+    ],
+    [
+     759.131736526946,
+     400.2694610778443,
+     836.4251497005988,
+     438.91616766467064
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.7406165401853949,
+    "probability": 0.9427817463874817,
+    "offset": [
+     0.32673169107666294,
+     0.017351666712088307
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_quickplay",
+   "group": "fitted real-match",
+   "seed": 812000,
+   "declared_hold": [
+    66.92682926829269,
+    63.82926829268294,
+    121.56097560975613,
+    91.14634146341464
+   ],
+   "declared_queue": [
+    [
+     550.439024390244,
+     68.97560975609757,
+     605.0731707317074,
+     96.29268292682927
+    ],
+    [
+     550.439024390244,
+     123.60975609756099,
+     605.0731707317074,
+     150.9268292682927
+    ],
+    [
+     550.439024390244,
+     177.5609756097561,
+     605.0731707317074,
+     204.87804878048783
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.40673985432975635,
+    "probability": 0.9178383946418762,
+    "offset": [
+     0.3397142390297215,
+     0.03292039222257577
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_quickplay",
+   "group": "fitted real-match",
+   "seed": 812001,
+   "declared_hold": [
+    66.92682926829269,
+    63.82926829268294,
+    121.56097560975613,
+    91.14634146341464
+   ],
+   "declared_queue": [
+    [
+     550.439024390244,
+     68.97560975609757,
+     605.0731707317074,
+     96.29268292682927
+    ],
+    [
+     550.439024390244,
+     123.60975609756099,
+     605.0731707317074,
+     150.9268292682927
+    ],
+    [
+     550.439024390244,
+     177.5609756097561,
+     605.0731707317074,
+     204.87804878048783
+    ]
+   ],
+   "world": "empty",
+   "hold_best": {
+    "iou": 0.6460669746664934,
+    "probability": 0.9403536319732666,
+    "offset": [
+     -0.0815939845096825,
+     -0.12675951145714415
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_quickplay",
+   "group": "fitted real-match",
+   "seed": 812002,
+   "declared_hold": [
+    66.92682926829269,
+    63.82926829268294,
+    121.56097560975613,
+    91.14634146341464
+   ],
+   "declared_queue": [
+    [
+     550.439024390244,
+     68.97560975609757,
+     605.0731707317074,
+     96.29268292682927
+    ],
+    [
+     550.439024390244,
+     123.60975609756099,
+     605.0731707317074,
+     150.9268292682927
+    ],
+    [
+     550.439024390244,
+     177.5609756097561,
+     605.0731707317074,
+     204.87804878048783
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.5597959211303546,
+    "probability": 0.8920443058013916,
+    "offset": [
+     0.21493869308538532,
+     0.20962149791697568
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_quickplay",
+   "group": "fitted real-match",
+   "seed": 812003,
+   "declared_hold": [
+    66.92682926829269,
+    63.82926829268294,
+    121.56097560975613,
+    91.14634146341464
+   ],
+   "declared_queue": [
+    [
+     550.439024390244,
+     68.97560975609757,
+     605.0731707317074,
+     96.29268292682927
+    ],
+    [
+     550.439024390244,
+     123.60975609756099,
+     605.0731707317074,
+     150.9268292682927
+    ],
+    [
+     550.439024390244,
+     177.5609756097561,
+     605.0731707317074,
+     204.87804878048783
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.7431838874002822,
+    "probability": 0.9091418385505676,
+    "offset": [
+     0.09457159156388248,
+     -0.1446095842213491
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_quickplay",
+   "group": "fitted real-match",
+   "seed": 812004,
+   "declared_hold": [
+    66.92682926829269,
+    63.82926829268294,
+    121.56097560975613,
+    91.14634146341464
+   ],
+   "declared_queue": [
+    [
+     550.439024390244,
+     68.97560975609757,
+     605.0731707317074,
+     96.29268292682927
+    ],
+    [
+     550.439024390244,
+     123.60975609756099,
+     605.0731707317074,
+     150.9268292682927
+    ],
+    [
+     550.439024390244,
+     177.5609756097561,
+     605.0731707317074,
+     204.87804878048783
+    ]
+   ],
+   "world": "T",
+   "hold_best": {
+    "iou": 0.4109441217420289,
+    "probability": 0.9033727049827576,
+    "offset": [
+     0.3770489452704948,
+     0.08272211461418301
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_quickplay",
+   "group": "fitted real-match",
+   "seed": 812005,
+   "declared_hold": [
+    66.92682926829269,
+    63.82926829268294,
+    121.56097560975613,
+    91.14634146341464
+   ],
+   "declared_queue": [
+    [
+     550.439024390244,
+     68.97560975609757,
+     605.0731707317074,
+     96.29268292682927
+    ],
+    [
+     550.439024390244,
+     123.60975609756099,
+     605.0731707317074,
+     150.9268292682927
+    ],
+    [
+     550.439024390244,
+     177.5609756097561,
+     605.0731707317074,
+     204.87804878048783
+    ]
+   ],
+   "world": "I",
+   "hold_best": {
+    "iou": 0.5401716771084091,
+    "probability": 0.9148709177970886,
+    "offset": [
+     0.23060891867391162,
+     -0.2688055304502498
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_quickplay",
+   "group": "fitted real-match",
+   "seed": 812006,
+   "declared_hold": [
+    66.92682926829269,
+    63.82926829268294,
+    121.56097560975613,
+    91.14634146341464
+   ],
+   "declared_queue": [
+    [
+     550.439024390244,
+     68.97560975609757,
+     605.0731707317074,
+     96.29268292682927
+    ],
+    [
+     550.439024390244,
+     123.60975609756099,
+     605.0731707317074,
+     150.9268292682927
+    ],
+    [
+     550.439024390244,
+     177.5609756097561,
+     605.0731707317074,
+     204.87804878048783
+    ]
+   ],
+   "world": "J",
+   "hold_best": {
+    "iou": 0.8815173030386146,
+    "probability": 0.9005872011184692,
+    "offset": [
+     0.0686829167417015,
+     -0.05000943759112912
+    ]
+   }
+  },
+  {
+   "client": "realmatch_tetrio_quickplay",
+   "group": "fitted real-match",
+   "seed": 812007,
+   "declared_hold": [
+    66.92682926829269,
+    63.82926829268294,
+    121.56097560975613,
+    91.14634146341464
+   ],
+   "declared_queue": [
+    [
+     550.439024390244,
+     68.97560975609757,
+     605.0731707317074,
+     96.29268292682927
+    ],
+    [
+     550.439024390244,
+     123.60975609756099,
+     605.0731707317074,
+     150.9268292682927
+    ],
+    [
+     550.439024390244,
+     177.5609756097561,
+     605.0731707317074,
+     204.87804878048783
+    ]
+   ],
+   "world": "O",
+   "hold_best": {
+    "iou": 0.5192265956533586,
+    "probability": 0.8963516354560852,
+    "offset": [
+     -0.0694598884058688,
+     0.09314320978763387
+    ]
+   }
+  }
+ ],
+ "seconds": 1158.549
+}

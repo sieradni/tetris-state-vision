@@ -15832,3 +15832,56 @@ Status: **pre-registered before its gated run**, 2026-12-13. Instrument `scripts
   no frame, crop or array is written.
 - Cheapest instrument: **the strongest `hold` box's distance from the declared slot, in cells** - one argmax a board,
   which says whether the miss is a threshold (small offset) or a region (large offset).
+
+## Result: EXP-182 - `threshold-fails`: the sweep is flat, the dense grid is worse, and the hold head has a side prior
+
+Read from `docs/exp182-accept-calibration.json` (receipt `runs/exp182-accept-calibration-job.json`: `passed`, exit `0`,
+`1,161.35` s, peak `1,037,729,792` B inside the declared `1,152` MiB, clean at `1cbfaf2`). All six admission gates are
+true - including `the_detector_is_the_exp181_fit`, which checks the cache's crop counts `[27000, 1010, 218, 800]` and
+loss `0.06301106757459865` against EXP-181's report - so the run is **not void**, no refit was run, and **all five**
+claims are refused: the determination is **`threshold-fails`**.
+
+**The calibration chose `declared@0.20` and the choice did not matter.** On the seven fitted layouts the hold-box share is
+`0.536` at **every** threshold from `0.20` to `0.50` on the declared grid and `0.482` at every threshold on the dense
+one, so the rule fell through to the queue tie-break and the lowest threshold. The dense grid (a `0.25`-cell step) is
+**worse** on the fitted layouts, `0.482` against `0.536`.
+
+**Per layout group at the chosen setting**, with hold, queue and first-queue apart and the accept rate at the hold slot
+(accepted hold boxes a board) beside them:
+
+| group | boards | hold box | queue | first queue | accept rate | naming |
+|---|---|---|---|---|---|---|
+| seven fitted layouts | 56 | `0.536` | `0.062` | `0.018` | `2.52` | `0.375` |
+| `fourtris` | 20 | `0.200` | `0.020` | `0.000` | `3.35` | `0.200` |
+| `fourwide` | 20 | `0.000` | `0.000` | `0.000` | `3.35` | `0.000` |
+| `minimal_light_v4` | 12 | `0.000` | `0.056` | `0.000` | `3.50` | `0.000` |
+| `custom_tile_v4` | 12 | `0.000` | `0.208` | `0.250` | `5.42` | `0.083` |
+
+`blueprint` reads `0.000` hold, `0.038` queue and `0.050` naming; the fitted real-match clients are in the report.
+Hold naming is pooled **`0.0833`** over the three held-out real-match clients against EXP-181's `0.0833`, EXP-180's
+`0.450` and the shipped hold naming `0.150000`. `0.455638` is the deployed pooled occupancy F1, which this instrument
+does not produce: it stays deployed, and `0.540030` stays banked.
+
+**The named measured obstacle, and which of the three limits is binding.** Neither the threshold nor the grid:
+
+1. **The threshold is not binding.** No threshold from `0.20` to `0.50` moves one layout's hold share by a single board
+   (`0.536` fitted, `0.200` `fourtris`, `0.000` on `fourwide`, `minimal_light_v4` and `custom_tile_v4` at every value),
+   while the accept rate already runs at `2.52`-`5.42` boxes a board. Loosening the bar adds boxes, not the hold box.
+2. **The grid is not binding, and denser is worse:** `0.482` against `0.536` on the fitted layouts.
+3. **The crop-only score carries a side prior, and that is the limit.** The card's cheapest instrument measures the
+   strongest `hold` box anywhere in the domain: it is on the declared slot (IoU `>= 0.5`) on `27` of `56` fitted-layout
+   boards, `14` of `24` fitted real-match, `6` of `60` held-out real-match and **`0` of `24` never-fitted** boards, at a
+   median centre distance of `0.2` cells where it is right. On the never-fitted layouts the median horizontal distance is
+   **`22.7` cells** - `minimal_light_v4` sits `26.8`-`29.0` cells to the **left** of its declared hold slot on every one
+   of twelve boards, `custom_tile_v4` `7.0`-`22.7` to the left - at a mean probability of `0.95`. The head learned "the
+   hold is the panel on the fit population's side of the board", not "this crop is a hold slot"; on a mirrored layout it
+   answers confidently and 27 cells away.
+
+**What this bounds.** Thresholds and grid density are spent: both are measured flat or worse across the whole swept
+range, so no accept-rule card is admitted again on this head. The remaining term is the one the crop cannot carry - the
+panel's **side** - and it must enter as an input the score can read, not as a rule after the score.
+
+**Resolution and why the refusal stands.** `20` boards a client resolve `0.167` and `12` boards a layout `0.215` at a
+`0.3` spread, so the `0.50` shares were resolvable; `0` of `24` and `6` of `60` are not near their bars, and the offsets
+are `22.7` cells against a `0.5`-cell slot, so the refusal is about the mechanism and not the population. Cost was `164`
+boards at `7.07` s a board. No ceiling was breached.
