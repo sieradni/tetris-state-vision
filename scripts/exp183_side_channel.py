@@ -213,11 +213,10 @@ def main(argv=None):
     fitted_boards = 3 if pilot else 8
     epochs = EPOCHS if arguments.epochs is None else arguments.epochs
     fit_clients = [(index, client) for index, client in enumerate(REAL_MATCH_CLIENTS_V4) if not client.held_out]
-    population = ([(index, client, fit_boards, 0) for index, client in fit_clients]
-                  +[(base.client_index(CLIENTS_BY_NAME_V4.get(name) or CLIENTS_BY_NAME_V4B[name]), client,
-                     diversity_boards, 5000)
-                    for client in (CLIENTS_BY_NAME_V4.get(name) or CLIENTS_BY_NAME_V4B[name]
-                                   for name in FITTED_LAYOUTS)])
+    population = [(index, client, fit_boards, 0) for index, client in fit_clients]
+    for name in FITTED_LAYOUTS:
+        layout = CLIENTS_BY_NAME_V4.get(name) or CLIENTS_BY_NAME_V4B[name]
+        population.append((base.client_index(layout), layout, diversity_boards, 5000))
 
     cache = arguments.fit_cache
     restored = torch.load(cache, weights_only=False) if cache is not None and Path(cache).exists() else None
