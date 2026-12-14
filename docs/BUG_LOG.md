@@ -8723,3 +8723,18 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **launch-procedure**. Its standing instrument - the receipt file and the block's own log, read before
   trusting a launch - caught it in `1` s.
 - Named green runs: `runs/exp192-read-s2-job.json` and `runs/suite-checkpoint-r142-job.json`.
+
+## V-408 - the EXP-192 lead dropped two checkpoint entries and one phrase the live pages pin
+
+- Symptom: the full suite `runs/suite-checkpoint-r142-job.json` failed four guard tests, all on this page's text and none on
+  the experiment: `recoverable without labels` (the forty-five entry), `the frame split is a measured two-part mechanism`
+  (the forty-three entry), `EXP-188` in the lead's measured bullet, and the phrase `stays the owner's` in `## Next`.
+- Root cause: three independent compressions under the `400`-line cap. Two old entries were deleted to make room for the new
+  checkpoint when they could have been compressed, the lead rewrite removed the only mention of `EXP-188`, and the new
+  next-step sentence reserved a decision in the one wording the decision-rights guard forbids.
+- Repair: both entries are back, compressed to four and three lines, with their pinned phrases intact; the measured bullet
+  names `EXP-188` again; the next step names the closed real-capture channel instead of reserving it. The page is `400`
+  lines and the guard set passes. No bar, population, claim or kill criterion moved.
+- Detection class: **page-compression**, the class V-401, V-404 and V-407 carry for this page. Its standing instrument - the
+  focused guard set before the suite - was skipped for the page edits and the full suite found the four in `484.847` s.
+- Named green runs: `runs/suite-checkpoint-r143-job.json` and the focused guard set at the same commit.

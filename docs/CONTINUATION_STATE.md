@@ -4,10 +4,10 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The pixels carry the direction that no read of the features reached, and its price is refused.** A quarter-scale
-copy of the image blended into every pixel plus a local contrast normalisation, before the unchanged `prepare_image`
-(EXP-192) reads `0.606689`/`0.602261`/`0.595558` against the banked `0.540030` and lifts the unsolved client's AUROC
-`0.5797` -> `0.90`; `blueprint` pays `0.021`-`0.036`, past the `0.020` trade, so `src/` takes nothing and the axis stays open.
+**The pixels carry the direction no read of the features reached, and its price is refused.** A quarter-scale copy of
+the image blended into every pixel plus a local contrast normalisation, before the unchanged `prepare_image` (EXP-192),
+reads `0.606689`/`0.602261`/`0.595558` against the banked `0.540030` and lifts the unsolved client's AUROC `0.5797` ->
+`0.90`; `blueprint` pays `0.021`-`0.036`, past the `0.020` trade, so `src/` takes nothing and the axis stays open.
 
 **The panel's column is determined, its row is not (EXP-187), and the refusal wall's levers are closed (EXP-155 to
 EXP-160).** The predicted panel column lands within `0.12`-`0.71` cells while its row is `1.99`-`4.67` out on a
@@ -284,10 +284,9 @@ is unimplemented at this checkpoint.
 
 ## The latest checkpoints
 1. **2026-12-14 (seventy-four) - the pixels carry the cross-client direction, and the trade refuses them.** A
-   quarter-scale copy blended at `0.5` into every pixel plus a local contrast normalisation, before the unchanged
-   `prepare_image`: no parameter, no training. The read is `0.606689`/`0.602261`/`0.595558` against the banked
-   `0.540030`, the board median `0.398020` -> `0.611111`-`0.622845`, `fourwide`'s granted AUROC `0.5797` -> `0.90`, and
-   the row-reversed control gains `0.0207`-`0.0225` less; `blueprint` loses `0.021`-`0.036`, so `src/` takes nothing.
+   quarter-scale copy blended at `0.5` plus a local contrast normalisation, before the unchanged `prepare_image`, with no
+   parameter and no training: `0.606689`/`0.602261`/`0.595558` against the banked `0.540030`, board median `0.398020` ->
+   `0.611111`-`0.622845`, `fourwide` granted AUROC `0.5797` -> `0.90`, the control `0.0207`-`0.0225` behind, `blueprint` `0.021`-`0.036` down.
 2. **2026-12-14 (seventy-three) - the field of view buys a fit inside a client and no transfer.** Each cell gained its
    one-cell and two-cell neighbour means through a `192 -> 64` map. The read is `0.491655`/`0.494227`/`0.513775`, it loses
    to its column-major control in two of three seeds, and the two layouts fit the rows within `0.004` BCE; `fourwide`
@@ -355,25 +354,29 @@ is unimplemented at this checkpoint.
 16. **2026-12-06 (forty-seven) - the label-free choice never fires.** All `18` cosines are positive, so every
    client took the soft map: `0.526658`-class shipped with `fourtris`/`blueprint` at `0.638`/`0.657`, and
    `fourwide` still `0.002099`-class (AUROC `0.194816`-class). Claims (1) and (3) met, (2) refused; V-369.
-17. **2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient.** A KL-anchored
-   self-training rule reads `fourwide` at `0.002099`-class at the granted placement (AUROC `0.194816`-class,
-   unadapted) while holding the shipped frame to `0.526658`/`0.523095`/`0.531066`, `0.001`-`0.013` below the
-   truth refit and inside the `0.020` trade, and keeping `fourtris`/`blueprint` at `0.638`/`0.657`. Cost claim
-   met, both mechanism claims refused, best pooled exact figure in the record on the clients it keeps.
+17. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the trade.**
+   Two-cluster self-labelling oriented by the source means takes `fourwide`'s exact AUROC `0.186050`-class ->
+   `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983` pooled (`0.519566` median, no
+   target label); the shipped frame reads `0.495264`-class, `0.037`-`0.045` below the refit, so the cost claim is refused.
+18. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144's four arms on EXP-143's
+   instrument exclude the install convention and lift the pooled exact frame `0.470`-class -> `0.536250`/`0.546696`/`0.538257`
+   at board median `0.8353`/`0.8473`/`0.8235`, reading `fourwide` at `0.0` and paying `0.015902`-`0.023912`.
+19. **2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient.** A KL-anchored self-training rule
+   reads `fourwide` at `0.002099`-class at the granted placement (AUROC `0.194816`-class, unadapted) while holding the
+   shipped frame to `0.526658`/`0.523095`/`0.531066`, `0.001`-`0.013` below the refit and inside the trade, keeping
+   `fourtris`/`blueprint` at `0.638`/`0.657`; cost met, both mechanism claims refused.
 
 ## Next
 
-**Next now:** the input featurisation is the live axis and `src/` is untouched, so the next card cuts the transform's
-price on `blueprint`: keep flat-region contrast, hold the `0.020` trade, and the channel stays the owner's to open.
+**Next now:** the input featurisation is the live axis, so the next card cuts the transform's price on `blueprint` (keep flat-region contrast, hold the `0.020` trade); the real-capture channel is not in the tree.
 
 - **Measured, and what it prices.** The projection reads `0.504390` against the head's `0.862637` ceiling, and
-  EXP-192's `0.606689` now sits above both, so the route to the ceiling runs through the input featurisation, not the
-  read's output: a refit on pixels the shipped head reads worse transfers what the features did not. The release-gate arithmetic of
-  [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) still prices a head that cannot reach `0.026%`
-  per-cell error, and the `166` captures still cannot supervise refusal.
-- **Decision rights:** a research decision below product and release scope is the agent's to take and state, with
-  its reason, in the same pass ([AGENTS.md](../AGENTS.md)); thresholds, bars, populations, corpus declarations and
-  refusal policy are card parameters, pre-registration still binds, and a page that reserves one is stale.
+  EXP-188's `0.512253` and EXP-192's `0.606689` now sit above it, so the route to the ceiling runs through the input
+  featurisation, not the read's output. The release-gate arithmetic of [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md)
+  still prices a head that cannot reach `0.026%` per-cell error, and the `166` captures cannot supervise refusal.
+- **Decision rights:** a research decision below product and release scope is the agent's to take and state, with its
+  reason, in the same pass ([AGENTS.md](../AGENTS.md)); thresholds, bars, populations and refusal policy are card
+  parameters, pre-registration still binds, and a page that reserves one is stale.
 - **Do not** read RMS frame error as the objective, and do not read any pooled frame mean as a
   frame's value: EXP-136 refuses cross-frame monotonicity, the exact frame is the best arm on `65`
   of `120` boards and the worst on the `40` fourwide ones, and the rule is per client.
@@ -381,9 +384,9 @@ price on `blueprint`: keep flat-region contrast, hold the `0.020` trade, and the
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r142-job.json` - the full suite at the commit that carries this page, and it
-carries the EXP-183 to EXP-192 verdicts; `-r141` (`3,983` tests in `477.341` s, clean at `3e1a92b`) is the previous
-green, and every earlier number keeps its own receipt and its own repair.
+**Gate receipt:** `runs/suite-checkpoint-r143-job.json` - the full suite at the commit that carries this page, and it
+carries the EXP-183 to EXP-192 verdicts; `-r142` failed on four page guards alone (V-408, repaired), `-r141` (`3,983`
+tests in `477.341` s, clean at `3e1a92b`) is the previous green, and every earlier number keeps its own receipt.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
