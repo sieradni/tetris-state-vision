@@ -16642,3 +16642,79 @@ manifold moves it `0.186`-class -> `0.329`-class, and neither crosses chance. At
 is clearly worse than its own arm, so the information they use is real and client-specific. The refusal is therefore not
 "the client has no structure to use": it is that **no label-free statistic in this record turns that structure into the
 direction the features support at `0.955133`**.
+
+## EXP-190 - the trunk's objective: a cross-client paired-render consistency term in the encoder's own training step
+
+**Question.** The read-side statistic line is closed (EXP-188 refused, EXP-189 refused). Is the direction a property of
+the **frozen trunk's objective**? This card changes one thing: the encoder is fine-tuned with one auxiliary term added to
+its own training step, so the `64`-dimensional features a cell exposes become the same for the same board under two
+different clients. Every read that follows is unchanged from EXP-143/EXP-144/EXP-188/EXP-189.
+
+**Mechanism.** `scripts/exp190_trunk_objective.py --phase train` takes the shipped checkpoint, freezes nothing, and runs
+`300` AdamW steps at `lr = 3e-4` on paired renders. One step: draw a simulator seed from the training-only block
+`800000 + t`, simulate one world, render it with client `A` and with client `B` (two different training clients, rotated),
+forward both through the model in eval mode with the same preprocessing inference uses, capture each cell's `64`-wide
+occupancy-head input `Fa`, `Fb`, and take
+
+    loss = BCE(occupancy(Fa), truth) + BCE(occupancy(Fb), truth) + 1.0 * mean_cells(1 - cos(Fa, Fb))
+
+The two supervised terms are the trunk's own objective and keep its features from collapsing; the cosine term is the one
+change. No held-out client's render, label or feature enters training: the pairing exists because the corpus is
+procedural, so the same state can be drawn in two clients' styles without any annotation.
+
+**Wrong-mechanism control.** `--phase train --arm control` runs the identical loss, the identical steps, the identical
+pixels, the same cost, and pairs the *wrong* renders: `Fa` from world `t` and `Fb` from world `t + 1`. The term is then
+pushed toward a correspondence that does not exist, so a mechanism that repairs the read lifts only the arm whose pairs
+are the same board.
+
+**Population and protocol (unchanged from EXP-142 to EXP-189).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; the fitter is deterministic Newton from
+zero. Arms: `base` (the shipped head), `truth` (the truth refit, the banked `0.540030` line), `mixed` (EXP-144's union
+refit), `trunk` (the candidate trunk's features, same refit as `truth`), `trunk_control` (the control trunk's features,
+same refit), `composed` (the shipped trunk's features concatenated with the candidate trunk's, `128` dimensions, same
+refit), `composed_control` (shipped concatenated with the control trunk's).
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame
+and `0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207`
+(shipped frame) and `0.470291`/`0.455766`/`0.455776` (granted) at `1e-6`; `mixed` `0.516118`/`0.511457`/`0.516305` and
+`0.536250`/`0.546696`/`0.538257` with its three granted-frame client medians at `1e-6`. A gate that does not reproduce
+stops the card: the cause is found and fixed and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, with their numbers fixed here.**
+
+1. `the_trunk_beats_the_banked_read` - **met** only if, in **all three seeds**, `trunk` pooled at the shipped frame is
+   `>= 0.560030` (the banked `0.540030` plus the `0.020` floor), no held-out client's median is more than `0.020` below
+   its banked median (`0.708277`/`0.401248`/`0.687293` at seed `0`, and each seed's own median), and `fourwide`'s
+   granted-frame AUROC is `>= 0.520`.
+2. `the_control_does_not_lift` - **met** only if `trunk - trunk_control >= 0.020` pooled at the shipped frame in all three
+   seeds.
+3. `composition_is_additive` - **met** only if `composed >= max(0.540030, trunk) + 0.020` in all three seeds, and the
+   composed arm's `fourwide` AUROC is also `>= 0.520`.
+
+**Admission rule, fixed before the run.** Adopt into `src/` only if claim 1 and claim 2 are both met, that is: the worst
+seed beats `0.540030` at `0.560030`, no client is harmed on the pooled or per-client
+read, `fourwide`'s AUROC is above chance, and the candidate beats its wrong-pairing control by `0.020`. Otherwise `src/`
+stays untouched, `0.455638` stays deployed, `0.540030` stays banked, and the mechanism claim is **refused outright** -
+including the case where the trunk lifts the read but not above its own control.
+
+**Kill.** Claim 1 refused in all three seeds **and** `fourwide`'s AUROC below `0.520` in all three: the trunk-objective
+axis is closed, and the next card changes the trunk's **architecture** or opens a real-domain supervision channel, not
+its objective or its mix.
+
+**Shape change, disclosed.** The trunk's shape does not change: feature width stays `64`, the head stays
+`Linear(64, 1)`, the checkpoint layout is unchanged, and the training length is `300` steps of fine-tuning from the
+shipped weights, not a fresh fit. What changes is the weights and, with them, the `64` numbers a cell exposes. The trunk
+is trained once per arm at a declared seed (`20261214`) and the three seeds vary only the read's fit draw, exactly as
+EXP-143 to EXP-189 varied it; that is stated rather than implied.
+
+**Cost, priced before the run.** Training: two arms, `300` steps each, two `512`-px renders and two forwards plus a
+backward a step on the accelerator (`328` ms a step measured for a `12x` larger model), so at most `8` GPU minutes, under
+a `6,144` MiB declaration. Read: three bounded blocks, `2,048` MiB and `2,400` s of wall each, because one block holds
+one seed and carries three feature streams at both frames (`1,200`-`1,500` s measured for one stream at `400` s a seed).
+Total declared: `<= 7,200` s of block wall, `6,144` MiB of accelerator memory and `2,048` MiB of job commit. Disk: two
+`~2.6` MB checkpoints, three part reports and one merged report, under `20` MB against the `1.5` GiB a card may retain.
+
+**Cheapest decisive instrument.** `2` paired steps and a `4`-board read at seed `0`: if the alignment term does not move
+mean cell cosine from its shipped value or the read falls below `0.40`, the declaration is wrong and the block is not
+launched.
