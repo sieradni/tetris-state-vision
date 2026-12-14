@@ -4533,3 +4533,38 @@ shared-calibration ground stays open. The record now reads: global capacity char
 per-region intercepts lose to their own permutation (EXP-198), and per-region slopes under one intercept move
 calibration anyway (EXP-199). The next card on this ground calibrates after the fact rather than by construction.
 `src/` takes nothing; the deployed read is `0.455638` and the banked read is `0.540030`.
+
+
+### 2026-12-14 - addendum one hundred and twenty-six: a pooled calibration is one boundary, and the shift is relative (EXP-200)
+
+EXP-199 failed because its capacity moved one band's decision boundary and no fitted intercept absorbed it. This
+addendum tests the repair the record named: fit the capacity first and freeze it, then fit one pooled calibration
+second. Step 1 is `[1[band=k] * x for k in 0..3]`, `256` columns plus the solver's bias, fitted on all `540` fit
+boards; step 2 is one pooled map `alpha*z + up*relu(z+2) + down*relu(z-2) + beta`, four parameters, fitted on the
+same rows and applied identically to every band and every client. The permuted control receives the identical
+calibration step on its own logits.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| banked truth refit | `0.540030` | `0.534399` | `0.532207` |
+| capacity, frozen (EXP-199's arm) | `0.491723` | `0.490300` | `0.493835` |
+| calibrated | `0.492021` | `0.492853` | `0.494026` |
+| calibrated permuted control | `0.531950` | `0.536621` | `0.519921` |
+| `fourwide` granted AUROC | `0.499110` | `0.522466` | `0.470256` |
+| largest band call-rate drift | `0.025473` | `0.016646` | `0.013619` |
+
+The calibration step lifts the frozen capacity read by `0.000298`/`0.002554`/`0.000191` where the gap to the banked read is
+`-0.048010`/`-0.041546`/`-0.038181`. The reason is structural, not numerical: a pooled map has **one** decision boundary, so it moves
+every band together - band `0`'s call rate goes `0.228991` -> `0.235858` and band `3`'s `0.940554` -> `0.947068` in seed 0 - and cannot
+re-place the *relative* shift between bands that EXP-199 measured. The gate the card declared fails on exactly that:
+band `2` moves `0.666583` -> `0.692055` (`0.025473`, above the `0.020` gate), and the fitted map is not monotone (third interval
+slope `-0.272437`/`-0.243836`/`-0.089011`). `fourwide` pays `-0.071061`-`-0.055056` and the identically calibrated permuted control reads
+`0.531950`/`0.536621`/`0.519921`, `0.025895`-`0.039930` above it.
+
+**The kill does not fire.** `fourwide`'s granted-frame AUROC is above `0.520` in seed `1` (`0.522466`), so the
+post-fit-calibration ground stays open. The record now reads: global capacity charges the solved clients (EXP-197),
+per-region intercepts lose to their own permutation (EXP-198), per-region slopes under one intercept move the
+boundary anyway (EXP-199), and a pooled post-hoc calibration cannot move a relative per-band shift because it is
+one boundary (EXP-200). What the capacity ground needs next is a calibration target defined *between* bands, with
+monotonicity enforced inside the fit. `src/` takes nothing; the deployed read is `0.455638` and the banked read is
+`0.540030`.

@@ -18004,3 +18004,51 @@ the card: the cause is found and fixed and the block re-runs from a clean tree. 
 trained, the fit population unchanged at `540` boards, the inference image unchanged. The read is `256` slopes, one fitted
 intercept, and four pooled calibration parameters (three slopes and one intercept); the control is the same size on the same
 rows with the partition permuted and the same four calibration parameters.
+
+
+### Result: EXP-200 - `calibration-fails`, the band gate fails, and the kill does not fire
+
+Run at `docs/exp200-postfit-calibration.json` (three blocks, `1,850.821` s, `void: false`, all six gates green in every seed,
+including `capacity_arm_reproduces_exp199` at `0.491723`/`0.490300`/`0.493835` and `0.532957`/`0.535732`/`0.520343`). Shipped frame, `120` held-out boards,
+pooled F1:
+
+| seed | base | truth (banked) | capacity | **calibrated** | calibrated control | cal - banked | cal - control |
+|---|---|---|---|---|---|---|---|
+| 0 | `0.455638` | `0.540030` | `0.491723` | **`0.492021`** | `0.531950` | `-0.048010` | `-0.039930` |
+| 1 | `0.455638` | `0.534399` | `0.490300` | **`0.492853`** | `0.536621` | `-0.041546` | `-0.043768` |
+| 2 | `0.455638` | `0.532207` | `0.493835` | **`0.494026`** | `0.519921` | `-0.038181` | `-0.025895` |
+
+The calibration step lifts the frozen capacity read by `0.000298`/`0.002554`/`0.000191` pooled. Board median `0.604567`/`0.563693`/`0.582278` against the banked
+`0.616516`/`0.604826`/`0.614144`. Granted frame `0.474020`/`0.449697`/`0.471510` against the control's `0.477003`/`0.465339`/`0.474973`. Per-client own medians against the banked read: `fourtris`
+`-0.001134`/`0.013611`/`-0.004763`, `fourwide` `-0.071061`/`-0.065941`/`-0.055056`, `blueprint` `-0.002259`/`-0.000759`/`-0.015944`. Granted-frame `fourwide` AUROC `0.499110`/`0.522466`/`0.470256` against the shipped head's `0.5797` and
+the control's `0.500855`/`0.494456`/`0.437021`.
+
+**The band gate, answered from the table: no.** Call rate per band (`s = 0`, `s in {1,2}`, `s in {3,5}`, `s in {6,8}`),
+shipped frame. `capacity`: seed 0 `0.228991/0.343783/0.666583/0.940554`, seed 1 `0.202815/0.362591/0.655485/0.855049`, seed 2 `0.210022/0.315569/0.752837/0.911238`. `calibrated`: seed 0 `0.235858/0.355625/0.692055/0.947068`, seed 1 `0.207778/0.370603/0.672131/0.869300`, seed 2
+`0.214849/0.324626/0.766456/0.921824`. The largest drift is `0.025473`/`0.016646`/`0.013619`, so seed 0 breaches the declared `0.020` (band `2`, `0.666583` -> `0.692055`). The
+pooled drift is `0.010500`/`0.008208`/`0.007375`, inside its `0.020`. The two sparse bands do gain F1 (`0.084396` -> `0.241004` and `0.301262`
+-> `0.635826` in seed 0), but the fitted map is **not monotone**: the third interval slope is `-0.272437`/`-0.243836`/`-0.089011`.
+
+- `the_calibrated_read_beats_the_banked_read` - **refused.** The bar is `0.560030` and the best seed reads `0.494026`,
+  `0.066004` short; every seed is below the banked read (`-0.048010`/`-0.041546`/`-0.038181`). The per-client clause fails in every seed:
+  `fourwide` loses `-0.071061` to `-0.055056`, beyond the `0.020` bound.
+- `the_control_does_not_lift` - **refused.** The gap is `-0.039930`/`-0.043768`/`-0.025895`: the identically calibrated permuted control
+  reads `0.531950`/`0.536621`/`0.519921`, above the structured arm in every seed.
+- `the_calibration_holds` - **refused.** Seed 0 moves band `2`'s call rate `0.666583` -> `0.692055` (`0.025473`, above the `0.020`
+  gate), and the fitted map's third interval slope is negative in every seed, so it is not monotone as the card
+  required.
+
+**The measured cause, named.** The step is real but tiny: one pooled monotone map lifts the frozen capacity read by
+`0.000298`/`0.002554`/`0.000191`, where the gap to the banked read is `-0.048010`/`-0.041546`/`-0.038181`. A pooled map has one decision boundary, so it
+cannot re-place a *relative* per-band shift: it moves every band's call rate in the same direction by nearly the same
+amount (band `0` `0.228991` -> `0.235858`, band `3` `0.940554` -> `0.947068` in seed 0), and the one band that breaches the gate is band `2`
+(`0.666583` -> `0.692055`, drift `0.025473`). The map also leaves the monotone family, because the fit buys log-likelihood by bending the
+top interval downward (slope `-0.272437`). `fourwide` pays `-0.071061`-`-0.055056`.
+
+**The kill does not fire, and the card says so.** The kill needs claim `1` refused in all three seeds **and**
+`fourwide`'s granted-frame AUROC below `0.520` in all three; the first half holds, the second does not
+(`0.499110`/`0.522466`/`0.470256` - above `0.520` in seed `1`). The post-fit-calibration ground is therefore **not** closed. What this
+card settles is that one pooled monotone calibration, fitted after a frozen capacity model, cannot repair a per-band
+boundary shift: the shift is relative between bands and the map is global. A further card on this ground must
+calibrate per band (which is EXP-198's per-region intercept ground) or calibrate against a band-relative target, and
+must keep the monotone constraint enforced in the fit rather than checked after it.

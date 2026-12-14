@@ -4,9 +4,8 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**One intercept is not one calibration, and the capacity ground stays open (EXP-199).** Slopes conditioned on the read's own predicted neighbourhood structure, `256` columns over a single intercept, read `0.491723`/`0.490300`/`0.493835` against the banked
-`0.540030`/`0.534399`/`0.532207`, while the same-size permuted control reads `0.532957`/`0.535732`/`0.520343`, `0.026509`-`0.045433` above it. The card declared no band's call rate would move more than `0.10`; band `0` moves from `0.017949` to `0.228991`, so the account is falsified (`0.211042` largest drift).
-`fourwide` pays `0.067362`-`0.064393` and its AUROC reads `0.502332`/`0.532742`/`0.473886`, above `0.520` in seed 1, so the kill does not fire. The receptive-field axis is closed and the corpus-appearance ground is closed with it; the read's capacity stays open.
+**A pooled calibration is one boundary, and the per-band shift is relative (EXP-200).** Capacity fitted first and frozen, then one four-parameter pooled calibration second, reads `0.492021`/`0.492853`/`0.494026` - a lift of only `0.000298`/`0.002554`/`0.000191` over capacity and `0.038181`-`0.048010` below the banked `0.540030`/`0.534399`/`0.532207` - while the identically calibrated permuted control reads `0.531950`/`0.536621`/`0.519921`.
+Band `2` still moves `0.666583` -> `0.692055` (drift `0.025473`, gate `0.020`) and the map is not monotone (third slope `-0.272437`), so the band gate fails; `fourwide` pays `0.055056`-`0.071061` and its AUROC `0.499110`/`0.522466`/`0.470256` stays above `0.520` in seed 1, so the kill does not fire. The receptive-field axis is closed and the corpus-appearance ground is closed with it; the read's capacity stays open.
 
 **The panel's column is determined, its row is not (EXP-187), and the refusal wall's levers are closed (EXP-155 to
 EXP-160).** The predicted panel column lands within `0.12`-`0.71` cells while its row is `1.99`-`4.67` out on a
@@ -282,7 +281,8 @@ all**, noted boards included, so the notes cannot yet supervise refusal and "unk
 is unimplemented at this checkpoint.
 
 ## The latest checkpoints
-1. **2026-12-14 (eighty-one) - one intercept is not one calibration.** Band-conditioned slopes (`256` columns, one
+1. **2026-12-14 (eighty-two) - a pooled calibration is one boundary, and the shift is relative.** Capacity frozen, then one four-parameter pooled map: `0.492021`/`0.492853`/`0.494026` (`+0.000298`-`+0.002554` over capacity) against the banked `0.540030`/`0.534399`/`0.532207`; the calibrated permuted control reads `0.531950`/`0.536621`/`0.519921`. Band `2` drifts `0.025473`, the map is not monotone, `fourwide` pays `0.055056`-`0.071061`; AUROC `0.499110`/`0.522466`/`0.470256`. Refused; kill unfired (V-416). `docs/exp200-postfit-calibration.json`.
+2. **2026-12-14 (eighty-one) - one intercept is not one calibration.** Band-conditioned slopes (`256` columns, one
    intercept) read `0.491723`/`0.490300`/`0.493835` against the banked `0.540030`/`0.534399`/`0.532207`; the permuted
    control reads `0.532957`/`0.535732`/`0.520343`. Band `0`'s call rate moves `0.017949` -> `0.228991`, beyond the
    declared `0.10`. `fourwide` `-0.067362`-`-0.064393`; AUROC `0.502332`/`0.532742`/`0.473886`. Refused; kill unfired. `docs/exp199-shared-intercepts.json`.
@@ -391,9 +391,9 @@ on `blueprint`) stays outside the tree.
   refuses cross-frame monotonicity, the exact frame is best on `65` of `120` boards and worst on the `40` fourwide ones.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md). Defects go to [BUG_LOG.md](BUG_LOG.md); the full receipt record is below.
 
-**Gate receipt:** `runs/suite-checkpoint-r157-job.json` - the full suite at the commit that carries this page, and it carries
-the EXP-183 to EXP-199 verdicts; `-r156` passed `4,062` tests in `689.394` s at `dde3786`, `-r155` passed `4,049` in
-`698.057` s at `f2595d1`, `-r154` passed `4,037` in `512.938` s at `7e51fbd`, and `-r144` to `-r151` are V-411 to V-415.
+**Gate receipt:** `runs/suite-checkpoint-r158-job.json` - the full suite at the commit that carries this page, and it carries
+the EXP-183 to EXP-200 verdicts; `-r157` passed `4,075` tests in `735.761` s at `38d6c19`, `-r156` passed `4,062` in
+`689.394` s at `dde3786`, `-r155` passed `4,049` in `698.057` s at `f2595d1`, and `-r144` to `-r151` are V-411 to V-416.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was repaired rather than the tests), `-r58` was killed by its own launcher's pipeline (V-387), `-r59` failed only on the two receipt guards because the page still cited `r56`, `-r60` failed on the four receipt names this line had shortened, `-r155a` was refused at admission by a wrong discovery flag so no test ran, `-r155b` failed only on the `EXP-188` phrase this page's lead rewrite dropped and the phrase returned; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false`. Earlier passes, all retained as the record of
 their repair: `runs/suite-checkpoint-r48-job.json` passed `3,770` at `94542be`, `-r47` to `-r44` passed before it, `-r43` failed on one guard alone (a literal cell-map slice in `scripts/exp155_abstention.py`), `-r42` and `-r40` passed, `-r41` was refused at admission by the V-030 path rule so no receipt of that number ran a test, `runs/suite-checkpoint-r39-job.json` failed only on the two receipt guards (because `scripts/exp153_composition.py` moved after `r38`'s head), `runs/suite-checkpoint-r38-job.json` passed `3,675` at `a2a9974`, `runs/suite-checkpoint-r37-job.json` passed at `bb73c6b`, `-r36` failed on eight guard tests (an edit dropped the `r34` entry they pin), `runs/suite-checkpoint-r35-job.json` passed at `62b0921`,

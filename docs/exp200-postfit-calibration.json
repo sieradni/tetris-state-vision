@@ -1,0 +1,1757 @@
+{
+ "experiment": "EXP-200",
+ "git": {
+  "head": "266c68704855af349de3447e88ece80b52d83c2f",
+  "dirty": true
+ },
+ "question": "does fitting capacity first and one pooled two-parameter calibration second beat the banked read without moving any band's call rate?",
+ "shipping_frame": "the shipped frame - the checkpoint's own placement, `lattice=None`; the granted placement is a diagnostic no deployment can compute and is where a client's direction is measured",
+ "bar": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "margin": 0.02,
+  "mechanism": "`postfit-pooled-calibration`: step 1 fits the capacity model - `[1[band=k] * x for k in 0..3]`, `256` columns and the solver's own bias, on the `540` fit boards' visible cells - and freezes it; step 2 fits one pooled calibration `alpha * z + beta` with exactly two parameters on the same rows, where `z` is the frozen model's logit, and applies it identically to every band and every client, so no region carries its own intercept at decision time",
+  "control": "`capacity_control` uses the same `256` columns on the same rows with the band supplied by one seeded random permutation of the fit rows (`200000 + block`), and receives the identical two-parameter pooled calibration fitted on its own logits, so neither arm can win or lose through calibration mismatch",
+  "account": "the card's account is that EXP-199's failure was a post-decision boundary shift that no fitted intercept can absorb, so a distinct pooled calibration step should re-place the decision boundary without moving any one band's call rate. The account is checked as a gate: in every seed no band's call rate may move more than `0.020` absolute between the uncalibrated `capacity` arm and the calibrated arm, the pooled call rate must land within `0.010` of the fit-set occupancy rate, and the two sparse bands must still gain F1 over the shipped head",
+  "drift_tolerance": 0.02,
+  "pooled_tolerance": 0.02,
+  "knots": [
+   -2.0,
+   2.0
+  ],
+  "calibration": {
+   "function": "alpha * z + beta",
+   "parameters": 2,
+   "fitted_on": "the frozen capacity model's logits on the same 540 fit boards' visible cells",
+   "solver": "the line's published Newton solver, imported from scripts/exp139_surface_distillation.py",
+   "order": "capacity first and frozen, calibration second"
+  },
+  "ships_at": "the shipped frame - the checkpoint's own placement, `lattice=None`; the granted placement is a diagnostic no deployment can compute and is where a client's direction is measured",
+  "seed_definition": "fit-data draw: training boards at 600000+20000*s+client_index*1000+index, index < 180, for s in {0,1,2}; the 120 held-out boards at 700000+client_index*1000+index are identical in every seed, and both steps are fitted by deterministic Newton from zero",
+  "aggregation": "a claim is met only if all three seeds clear every component it names; the worst seed decides and no statistic is averaged across seeds or frames",
+  "own": {
+   "base_pooled": 0.4556379977009091,
+   "base_board_median": 0.39801980198019804,
+   "base_client_median": {
+    "realmatch_fourtris": 0.44047619047619047,
+    "realmatch_fourwide": 0.3496131042106321,
+    "realmatch_blueprint": 0.5030120481927711
+   }
+  },
+  "truth": {
+   "base_pooled": 0.5224876680530032
+  },
+  "prior": {
+   "exp143_truth_own": {
+    "0": 0.5400303927057506,
+    "1": 0.5343989453736508,
+    "2": 0.5322066326530612
+   },
+   "exp143_truth_truth": {
+    "0": 0.47029055056277813,
+    "1": 0.4557660474526393,
+    "2": 0.45577617328519854
+   },
+   "exp144_mixed_own": {
+    "0": 0.5161182318066443,
+    "1": 0.5114567468980337,
+    "2": 0.5163052137571388
+   },
+   "exp144_mixed_truth": {
+    "0": 0.5362502459639557,
+    "1": 0.5466961290317365,
+    "2": 0.5382567568226883
+   },
+   "exp144_mixed_exact_fourwide": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0
+   },
+   "exp144_mixed_exact_fourtris": {
+    "0": 0.896741,
+    "1": 0.906297,
+    "2": 0.897255
+   },
+   "exp144_mixed_exact_blueprint": {
+    "0": 0.873993,
+    "1": 0.87537,
+    "2": 0.870006
+   },
+   "exp199_capacity": {
+    "0": 0.491723,
+    "1": 0.4903,
+    "2": 0.493835
+   },
+   "exp199_capacity_control": {
+    "0": 0.532957,
+    "1": 0.535732,
+    "2": 0.520343
+   }
+  },
+  "banked": {
+   "pooled": 0.5400303927057506,
+   "client_median": {
+    "realmatch_fourtris": {
+     "0": 0.708277,
+     "1": 0.702022,
+     "2": 0.701795
+    },
+    "realmatch_fourwide": {
+     "0": 0.401248,
+     "1": 0.40483,
+     "2": 0.390751
+    },
+    "realmatch_blueprint": {
+     "0": 0.687293,
+     "1": 0.692121,
+     "2": 0.691608
+    }
+   }
+  },
+  "auc": {
+   "chance": 0.5,
+   "oriented_above": 0.52
+  },
+  "shape": {
+   "feature_width": 64,
+   "parameters_added": 0,
+   "checkpoint": "unchanged",
+   "training": "none",
+   "bands": 4,
+   "band_edges": [
+    1,
+    3,
+    6
+   ],
+   "design_width": 256,
+   "capacity_intercepts": 1,
+   "calibration_parameters": 2,
+   "lambda": 0.001,
+   "iterations": 25,
+   "tolerance": 1e-09,
+   "inference_image": "unchanged"
+  },
+  "note": "the bar is the banked read plus the programme's `0.020` floor; every other figure is a committed prior the admission gates reproduce per seed at the tolerance the card that published it used",
+  "diagnostics": {
+   "what": "the board median, the shipped read and EXP-199's band-0 call-rate shift the calibration step is answered against, quoted from the committed reports rather than recomputed here",
+   "rows": {
+    "exp193_board_median": 0.633031,
+    "shipped_board_median": 0.39802,
+    "banked_pooled": 0.54003,
+    "exp199_band0_call_rate_before": 0.017949,
+    "exp199_band0_call_rate_after": 0.228991,
+    "exp199_largest_drift": 0.211042
+   },
+   "reproduce": "docs/exp193-input-contrast.json, docs/exp199-shared-intercepts.json"
+  }
+ },
+ "void": false,
+ "verdicts": {
+  "the_calibrated_read_beats_the_banked_read": "refused",
+  "the_control_does_not_lift": "refused",
+  "the_calibration_holds": "refused"
+ },
+ "attribution": "calibration-fails",
+ "aggregation": {
+  "the_calibrated_read_beats_the_banked_read": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  },
+  "the_control_does_not_lift": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  },
+  "the_calibration_holds": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  }
+ },
+ "spread": {
+  "own_base_pooled": {
+   "values": [
+    0.4556379977009091,
+    0.4556379977009091,
+    0.4556379977009091
+   ],
+   "spread": 0.0
+  },
+  "own_truth_pooled": {
+   "values": [
+    0.5400303927057506,
+    0.5343989453736508,
+    0.5322066326530612
+   ],
+   "spread": 0.007823760052689366
+  },
+  "own_mixed_pooled": {
+   "values": [
+    0.5161184748813615,
+    0.5114573785517873,
+    0.5163047964996285
+   ],
+   "spread": 0.004847417947841159
+  },
+  "own_capacity_pooled": {
+   "values": [
+    0.49172296043352376,
+    0.4902995498991153,
+    0.49383454151408707
+   ],
+   "spread": 0.003534991614971783
+  },
+  "own_capacity_control_pooled": {
+   "values": [
+    0.5329572925060436,
+    0.5357322175732218,
+    0.5203434716314903
+   ],
+   "spread": 0.015388745941731452
+  },
+  "own_calibrated_pooled": {
+   "values": [
+    0.492020695183269,
+    0.4928533211037223,
+    0.49402566750258153
+   ],
+   "spread": 0.0020049723193125146
+  },
+  "own_calibrated_control_pooled": {
+   "values": [
+    0.5319502731807744,
+    0.5366214549938347,
+    0.5199211045364892
+   ],
+   "spread": 0.016700350457345525
+  },
+  "truth_base_pooled": {
+   "values": [
+    0.5224876680530032,
+    0.5224876680530032,
+    0.5224876680530032
+   ],
+   "spread": 0.0
+  },
+  "truth_truth_pooled": {
+   "values": [
+    0.47029055056277813,
+    0.4557660474526393,
+    0.45577617328519854
+   ],
+   "spread": 0.014524503110138809
+  },
+  "truth_mixed_pooled": {
+   "values": [
+    0.5362496464598849,
+    0.5466961623545255,
+    0.5382570723371939
+   ],
+   "spread": 0.010446515894640518
+  },
+  "truth_capacity_pooled": {
+   "values": [
+    0.47033898305084754,
+    0.4431857790170791,
+    0.4688995215311005
+   ],
+   "spread": 0.02715320403376842
+  },
+  "truth_capacity_control_pooled": {
+   "values": [
+    0.47509038003703385,
+    0.46772366930917325,
+    0.4765198398252639
+   ],
+   "spread": 0.008796170516090662
+  },
+  "truth_calibrated_pooled": {
+   "values": [
+    0.4740204757139558,
+    0.44969707312910656,
+    0.47151030645034875
+   ],
+   "spread": 0.02432340258484922
+  },
+  "truth_calibrated_control_pooled": {
+   "values": [
+    0.47700258397932815,
+    0.46533923303834807,
+    0.47497337593184247
+   ],
+   "spread": 0.011663350940980088
+  }
+ },
+ "seeds": {
+  "0": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "shipped_board_median_reproduced": true,
+    "capacity_arm_reproduces_exp199": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "base_board_median": 0.39801980198019804,
+     "base_client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "truth": 0.5400303927057506,
+     "truth_board_median": 0.6165158371040723,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.7082765335929893,
+      "realmatch_fourwide": 0.4012478485370052,
+      "realmatch_blueprint": 0.6872933396315541
+     },
+     "mixed": 0.5161184748813615,
+     "mixed_board_median": 0.5445197740112995,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6395304808784552,
+      "realmatch_fourwide": 0.37412635963897245,
+      "realmatch_blueprint": 0.6571428571428571
+     },
+     "capacity": 0.49172296043352376,
+     "capacity_board_median": 0.6038471209454362,
+     "capacity_client_median": {
+      "realmatch_fourtris": 0.7089743589743589,
+      "realmatch_fourwide": 0.33388617318435754,
+      "realmatch_blueprint": 0.6905058043117744
+     },
+     "capacity_control": 0.5329572925060436,
+     "capacity_control_board_median": 0.6059701492537314,
+     "capacity_control_client_median": {
+      "realmatch_fourtris": 0.7098022805732818,
+      "realmatch_fourwide": 0.40039447731755423,
+      "realmatch_blueprint": 0.6881118881118882
+     },
+     "calibrated": 0.492020695183269,
+     "calibrated_board_median": 0.6045673076923077,
+     "calibrated_client_median": {
+      "realmatch_fourtris": 0.7071428571428571,
+      "realmatch_fourwide": 0.330187117072363,
+      "realmatch_blueprint": 0.685033771773907
+     },
+     "calibrated_control": 0.5319502731807744,
+     "calibrated_control_board_median": 0.5962962962962963,
+     "calibrated_control_client_median": {
+      "realmatch_fourtris": 0.6963109354413701,
+      "realmatch_fourwide": 0.39551410170997114,
+      "realmatch_blueprint": 0.6872933396315541
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "base_board_median": 0.5773524720893142,
+     "base_client_median": {
+      "realmatch_fourtris": 0.6764753610645319,
+      "realmatch_fourwide": 0.061072261072261075,
+      "realmatch_blueprint": 0.6709129511677282
+     },
+     "truth": 0.47029055056277813,
+     "truth_board_median": 0.5378151260504203,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.22380129313104152,
+      "realmatch_blueprint": 0.680446465481604
+     },
+     "mixed": 0.5362496464598849,
+     "mixed_board_median": 0.8352713178294573,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.8967407858665853,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.873992673992674
+     },
+     "capacity": 0.47033898305084754,
+     "capacity_board_median": 0.5985167837626854,
+     "capacity_client_median": {
+      "realmatch_fourtris": 0.7126984126984126,
+      "realmatch_fourwide": 0.23399014778325125,
+      "realmatch_blueprint": 0.6996021220159152
+     },
+     "capacity_control": 0.47509038003703385,
+     "capacity_control_board_median": 0.5556750298685783,
+     "capacity_control_client_median": {
+      "realmatch_fourtris": 0.679622641509434,
+      "realmatch_fourwide": 0.22739018087855298,
+      "realmatch_blueprint": 0.6854634146341463
+     },
+     "calibrated": 0.4740204757139558,
+     "calibrated_board_median": 0.5952380952380951,
+     "calibrated_client_median": {
+      "realmatch_fourtris": 0.7290209790209791,
+      "realmatch_fourwide": 0.23698726306288237,
+      "realmatch_blueprint": 0.7123367198838897
+     },
+     "calibrated_control": 0.47700258397932815,
+     "calibrated_control_board_median": 0.5500312695434647,
+     "calibrated_control_client_median": {
+      "realmatch_fourtris": 0.679622641509434,
+      "realmatch_fourwide": 0.22962962962962963,
+      "realmatch_blueprint": 0.6894545454545453
+     }
+    }
+   },
+   "signal": {
+    "own": {
+     "base": {
+      "realmatch_fourtris": 0.8408302510160292,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632305870949176
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.907327865872121,
+      "realmatch_fourwide": 0.6674964520698194,
+      "realmatch_blueprint": 0.9016940592126631
+     },
+     "capacity": {
+      "realmatch_fourtris": 0.9368133896319009,
+      "realmatch_fourwide": 0.6019184775111082,
+      "realmatch_blueprint": 0.9241153692755848
+     },
+     "capacity_control": {
+      "realmatch_fourtris": 0.9301449819288883,
+      "realmatch_fourwide": 0.7044297564460326,
+      "realmatch_blueprint": 0.9225333876892993
+     },
+     "calibrated": {
+      "realmatch_fourtris": 0.935996858762817,
+      "realmatch_fourwide": 0.572656761146101,
+      "realmatch_blueprint": 0.9232778372383803
+     },
+     "calibrated_control": {
+      "realmatch_fourtris": 0.928313316293726,
+      "realmatch_fourwide": 0.6791938082756354,
+      "realmatch_blueprint": 0.9210031536557332
+     }
+    },
+    "truth": {
+     "base": {
+      "realmatch_fourtris": 0.9252956645051148,
+      "realmatch_fourwide": 0.5797336127058016,
+      "realmatch_blueprint": 0.9327605762742098
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9955924461571501,
+      "realmatch_fourwide": 0.18605052197941038,
+      "realmatch_blueprint": 0.9958700825100003
+     },
+     "capacity": {
+      "realmatch_fourtris": 0.9221987662925389,
+      "realmatch_fourwide": 0.5023319360156915,
+      "realmatch_blueprint": 0.9132156728612274
+     },
+     "capacity_control": {
+      "realmatch_fourtris": 0.9188453741824257,
+      "realmatch_fourwide": 0.5002650987934077,
+      "realmatch_blueprint": 0.911944597303069
+     },
+     "calibrated": {
+      "realmatch_fourtris": 0.9242796624731107,
+      "realmatch_fourwide": 0.4991097734378521,
+      "realmatch_blueprint": 0.9159345229380493
+     },
+     "calibrated_control": {
+      "realmatch_fourtris": 0.9174732510796648,
+      "realmatch_fourwide": 0.5008547131127948,
+      "realmatch_blueprint": 0.9105192256883266
+     }
+    }
+   },
+   "bands": {
+    "own": {
+     "base": {
+      "f1": {
+       "0": 0.08439646712463199,
+       "1": 0.3012618296529968,
+       "2": 0.5031753786028335,
+       "3": 0.57465495608532
+      },
+      "call_rate": {
+       "0": 0.017949415284199074,
+       "1": 0.1497735980494601,
+       "2": 0.6474148802017654,
+       "3": 0.873371335504886
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     },
+     "capacity": {
+      "f1": {
+       "0": 0.24351200582100413,
+       "1": 0.6323287671232877,
+       "2": 0.5870503597122302,
+       "3": 0.6018490903668358
+      },
+      "call_rate": {
+       "0": 0.2289910252923579,
+       "1": 0.3437826541274817,
+       "2": 0.6665825977301387,
+       "3": 0.9405537459283387
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     },
+     "calibrated": {
+      "f1": {
+       "0": 0.24100378787878787,
+       "1": 0.6358257127487897,
+       "2": 0.5900257550924842,
+       "3": 0.6031463342238053
+      },
+      "call_rate": {
+       "0": 0.23585803644275224,
+       "1": 0.3556252176941832,
+       "2": 0.6920554854981085,
+       "3": 0.9470684039087948
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     }
+    },
+    "truth": {
+     "base": {
+      "f1": {
+       "0": 0.10945273631840798,
+       "1": 0.11241610738255035,
+       "2": 0.5010172939979655,
+       "3": 0.7572446555819478
+      },
+      "call_rate": {
+       "0": 0.014916684857745761,
+       "1": 0.18645161290322582,
+       "2": 0.6475658047985092,
+       "3": 0.9123603351955307
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     },
+     "capacity": {
+      "f1": {
+       "0": 0.28723135271807837,
+       "1": 0.39017916390179164,
+       "2": 0.4656788630178409,
+       "3": 0.6867924528301886
+      },
+      "call_rate": {
+       "0": 0.22957141817652624,
+       "1": 0.2880645161290323,
+       "2": 0.5019799673887724,
+       "3": 0.8303072625698324
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     },
+     "calibrated": {
+      "f1": {
+       "0": 0.28875154511742895,
+       "1": 0.3947882736156352,
+       "2": 0.4724919093851133,
+       "3": 0.6924227318045861
+      },
+      "call_rate": {
+       "0": 0.23612020665065853,
+       "1": 0.2970967741935484,
+       "2": 0.5234102026554857,
+       "3": 0.8432262569832403
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     }
+    }
+   },
+   "band_counts": [
+    77377,
+    12506,
+    11966,
+    6151
+   ],
+   "calibration": {
+    "call_rate_drift": {
+     "0": 0.006867011150394342,
+     "1": 0.011842563566701492,
+     "2": 0.025472887767969743,
+     "3": 0.006514657980456029
+    },
+    "tolerance": 0.02,
+    "largest": 0.025472887767969743,
+    "every_band_within_tolerance": false,
+    "call_rate_pooled": {
+     "capacity": 0.3878333333333333,
+     "calibrated": 0.3983333333333333,
+     "fit_rate": 0.16775
+    },
+    "pooled_drift": 0.01050000000000001,
+    "pooled_drift_within_tolerance": true,
+    "sparse_bands_gain": true,
+    "parameters": [
+     1.3241994400270776,
+     -0.380405135337336,
+     -1.2162314935863092,
+     0.8457614807881794
+    ],
+    "control_parameters": [
+     1.4035882269603774,
+     -0.47491004455750074,
+     -1.3743308879964191,
+     1.0390365078416897
+    ],
+    "slopes": {
+     "intervals": [
+      1.3241994400270776,
+      0.9437943046897416,
+      -0.27243718889656765
+     ],
+     "monotone": false
+    },
+    "control_slopes": {
+     "intervals": [
+      1.4035882269603774,
+      0.9286781824028767,
+      -0.4456527055935424
+     ],
+     "monotone": false
+    },
+    "steps": {
+     "capacity": 11,
+     "calibration": 11
+    },
+    "clears": false
+   },
+   "claims": {
+    "the_calibrated_read_beats_the_banked_read": {
+     "pooled": 0.492020695183269,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": false,
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": -0.0011341428571429724,
+      "realmatch_fourwide": -0.07106088292763701,
+      "realmatch_blueprint": -0.002259228226093035
+     },
+     "fourwide_auroc": 0.4991097734378521,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": false,
+     "fourwide_above_chance": false,
+     "clears": false
+    },
+    "the_control_does_not_lift": {
+     "calibrated_minus_control": -0.03992957799750535,
+     "margin": 0.02,
+     "clears": false
+    },
+    "the_calibration_holds": {
+     "call_rate_drift": {
+      "0": 0.006867011150394342,
+      "1": 0.011842563566701492,
+      "2": 0.025472887767969743,
+      "3": 0.006514657980456029
+     },
+     "tolerance": 0.02,
+     "largest": 0.025472887767969743,
+     "every_band_within_tolerance": false,
+     "call_rate_pooled": {
+      "capacity": 0.3878333333333333,
+      "calibrated": 0.3983333333333333,
+      "fit_rate": 0.16775
+     },
+     "pooled_drift": 0.01050000000000001,
+     "pooled_drift_within_tolerance": true,
+     "sparse_bands_gain": true,
+     "parameters": [
+      1.3241994400270776,
+      -0.380405135337336,
+      -1.2162314935863092,
+      0.8457614807881794
+     ],
+     "control_parameters": [
+      1.4035882269603774,
+      -0.47491004455750074,
+      -1.3743308879964191,
+      1.0390365078416897
+     ],
+     "slopes": {
+      "intervals": [
+       1.3241994400270776,
+       0.9437943046897416,
+       -0.27243718889656765
+      ],
+      "monotone": false
+     },
+     "control_slopes": {
+      "intervals": [
+       1.4035882269603774,
+       0.9286781824028767,
+       -0.4456527055935424
+      ],
+      "monotone": false
+     },
+     "steps": {
+      "capacity": 11,
+      "calibration": 11
+     },
+     "clears": false
+    }
+   },
+   "fit": {
+    "truth": {
+     "steps": [
+      10
+     ],
+     "design": "linear"
+    },
+    "mixed": {
+     "steps": [
+      10
+     ],
+     "design": "linear"
+    },
+    "capacity": {
+     "steps": [
+      11
+     ],
+     "design": "structured"
+    },
+    "calibrated": {
+     "steps": [
+      11,
+      11
+     ],
+     "design": "structured"
+    },
+    "capacity_control": {
+     "steps": [
+      10
+     ],
+     "design": "structured"
+    },
+    "calibrated_control": {
+     "steps": [
+      10,
+      10
+     ],
+     "design": "structured"
+    }
+   }
+  },
+  "1": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "shipped_board_median_reproduced": true,
+    "capacity_arm_reproduces_exp199": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "base_board_median": 0.39801980198019804,
+     "base_client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "truth": 0.5343989453736508,
+     "truth_board_median": 0.6048256285482563,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.702022231150395,
+      "realmatch_fourwide": 0.40483036227717084,
+      "realmatch_blueprint": 0.6921212121212121
+     },
+     "mixed": 0.5114573785517873,
+     "mixed_board_median": 0.5452380952380953,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6451695786228161,
+      "realmatch_fourwide": 0.36682959555299977,
+      "realmatch_blueprint": 0.649110807113543
+     },
+     "capacity": 0.4902995498991153,
+     "capacity_board_median": 0.5722017752760338,
+     "capacity_client_median": {
+      "realmatch_fourtris": 0.7073317307692308,
+      "realmatch_fourwide": 0.34043727153596803,
+      "realmatch_blueprint": 0.6908771929824562
+     },
+     "capacity_control": 0.5357322175732218,
+     "capacity_control_board_median": 0.6077163247100803,
+     "capacity_control_client_median": {
+      "realmatch_fourtris": 0.6959273527793066,
+      "realmatch_fourwide": 0.4206745635317064,
+      "realmatch_blueprint": 0.6933760683760684
+     },
+     "calibrated": 0.4928533211037223,
+     "calibrated_board_median": 0.5636927480916032,
+     "calibrated_client_median": {
+      "realmatch_fourtris": 0.715633423180593,
+      "realmatch_fourwide": 0.3388888888888889,
+      "realmatch_blueprint": 0.6913622396722431
+     },
+     "calibrated_control": 0.5366214549938347,
+     "calibrated_control_board_median": 0.6069794050343249,
+     "calibrated_control_client_median": {
+      "realmatch_fourtris": 0.6926536731634183,
+      "realmatch_fourwide": 0.41214611872146123,
+      "realmatch_blueprint": 0.6888111888111889
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "base_board_median": 0.5773524720893142,
+     "base_client_median": {
+      "realmatch_fourtris": 0.6764753610645319,
+      "realmatch_fourwide": 0.061072261072261075,
+      "realmatch_blueprint": 0.6709129511677282
+     },
+     "truth": 0.4557660474526393,
+     "truth_board_median": 0.5333333333333333,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6666666666666666,
+      "realmatch_fourwide": 0.14394538268056056,
+      "realmatch_blueprint": 0.6801730920535012
+     },
+     "mixed": 0.5466961623545255,
+     "mixed_board_median": 0.8473193473193472,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.9062966650074663,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.8753698224852071
+     },
+     "capacity": 0.4431857790170791,
+     "capacity_board_median": 0.49770642201834864,
+     "capacity_client_median": {
+      "realmatch_fourtris": 0.6421832884097035,
+      "realmatch_fourwide": 0.2467948717948718,
+      "realmatch_blueprint": 0.6437632135306555
+     },
+     "capacity_control": 0.46772366930917325,
+     "capacity_control_board_median": 0.5603603603603604,
+     "capacity_control_client_median": {
+      "realmatch_fourtris": 0.6722222222222223,
+      "realmatch_fourwide": 0.1586672879776328,
+      "realmatch_blueprint": 0.6904161412358134
+     },
+     "calibrated": 0.44969707312910656,
+     "calibrated_board_median": 0.5120379440119607,
+     "calibrated_client_median": {
+      "realmatch_fourtris": 0.6600660066006601,
+      "realmatch_fourwide": 0.2435997534415451,
+      "realmatch_blueprint": 0.6589147286821705
+     },
+     "calibrated_control": 0.46533923303834807,
+     "calibrated_control_board_median": 0.5768378976935127,
+     "calibrated_control_client_median": {
+      "realmatch_fourtris": 0.6775956284153005,
+      "realmatch_fourwide": 0.15833333333333333,
+      "realmatch_blueprint": 0.6985887096774194
+     }
+    }
+   },
+   "signal": {
+    "own": {
+     "base": {
+      "realmatch_fourtris": 0.8408302510160292,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632305870949176
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9075456580277224,
+      "realmatch_fourwide": 0.6498306736946873,
+      "realmatch_blueprint": 0.899920653752497
+     },
+     "capacity": {
+      "realmatch_fourtris": 0.9360146377142946,
+      "realmatch_fourwide": 0.625670600919434,
+      "realmatch_blueprint": 0.9169847247955761
+     },
+     "capacity_control": {
+      "realmatch_fourtris": 0.9281799741576435,
+      "realmatch_fourwide": 0.7002323399128828,
+      "realmatch_blueprint": 0.9186311804668554
+     },
+     "calibrated": {
+      "realmatch_fourtris": 0.9355645266988357,
+      "realmatch_fourwide": 0.5762126590877323,
+      "realmatch_blueprint": 0.9167317718193766
+     },
+     "calibrated_control": {
+      "realmatch_fourtris": 0.9270224993715033,
+      "realmatch_fourwide": 0.6851261478698077,
+      "realmatch_blueprint": 0.9173547408331103
+     }
+    },
+    "truth": {
+     "base": {
+      "realmatch_fourtris": 0.9252956645051148,
+      "realmatch_fourwide": 0.5797336127058016,
+      "realmatch_blueprint": 0.9327605762742098
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9960200082585398,
+      "realmatch_fourwide": 0.17556460693213424,
+      "realmatch_blueprint": 0.9963339172813266
+     },
+     "capacity": {
+      "realmatch_fourtris": 0.9150119503824155,
+      "realmatch_fourwide": 0.5327415791009725,
+      "realmatch_blueprint": 0.9065564359651381
+     },
+     "capacity_control": {
+      "realmatch_fourtris": 0.9156652184409789,
+      "realmatch_fourwide": 0.495558997628339,
+      "realmatch_blueprint": 0.9097039913770907
+     },
+     "calibrated": {
+      "realmatch_fourtris": 0.9161892638766072,
+      "realmatch_fourwide": 0.5224658991208601,
+      "realmatch_blueprint": 0.9075928595108637
+     },
+     "calibrated_control": {
+      "realmatch_fourtris": 0.9149493988275215,
+      "realmatch_fourwide": 0.49445557654491473,
+      "realmatch_blueprint": 0.9090748168641488
+     }
+    }
+   },
+   "bands": {
+    "own": {
+     "base": {
+      "f1": {
+       "0": 0.08439646712463199,
+       "1": 0.3012618296529968,
+       "2": 0.5031753786028335,
+       "3": 0.57465495608532
+      },
+      "call_rate": {
+       "0": 0.017949415284199074,
+       "1": 0.1497735980494601,
+       "2": 0.6474148802017654,
+       "3": 0.873371335504886
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     },
+     "capacity": {
+      "f1": {
+       "0": 0.27180310326377743,
+       "1": 0.6205428419372007,
+       "2": 0.5656810470189045,
+       "3": 0.5733375755647471
+      },
+      "call_rate": {
+       "0": 0.2028147946695676,
+       "1": 0.3625914315569488,
+       "2": 0.6554854981084489,
+       "3": 0.8550488599348535
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     },
+     "calibrated": {
+      "f1": {
+       "0": 0.2697454736289688,
+       "1": 0.6235541535226078,
+       "2": 0.5706106870229007,
+       "3": 0.5796098174952802
+      },
+      "call_rate": {
+       "0": 0.20777807995648626,
+       "1": 0.3706025774991292,
+       "2": 0.6721311475409836,
+       "3": 0.869299674267101
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     }
+    },
+    "truth": {
+     "base": {
+      "f1": {
+       "0": 0.10945273631840798,
+       "1": 0.11241610738255035,
+       "2": 0.5010172939979655,
+       "3": 0.7572446555819478
+      },
+      "call_rate": {
+       "0": 0.014916684857745761,
+       "1": 0.18645161290322582,
+       "2": 0.6475658047985092,
+       "3": 0.9123603351955307
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     },
+     "capacity": {
+      "f1": {
+       "0": 0.281820519413731,
+       "1": 0.36116768499660556,
+       "2": 0.5182281458251665,
+       "3": 0.5994948077462812
+      },
+      "call_rate": {
+       "0": 0.2247689732954959,
+       "1": 0.2770967741935484,
+       "2": 0.3258793384579548,
+       "3": 0.6864525139664804
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     },
+     "calibrated": {
+      "f1": {
+       "0": 0.28160484481453446,
+       "1": 0.3690872751499001,
+       "2": 0.5252755606233371,
+       "3": 0.6120309050772627
+      },
+      "call_rate": {
+       "0": 0.2301535327075602,
+       "1": 0.2861290322580645,
+       "2": 0.3445143256464011,
+       "3": 0.7077513966480447
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     }
+    }
+   },
+   "band_counts": [
+    77035,
+    12664,
+    11976,
+    6325
+   ],
+   "calibration": {
+    "call_rate_drift": {
+     "0": 0.004963285286918667,
+     "1": 0.008011145942180442,
+     "2": 0.01664564943253466,
+     "3": 0.014250814332247508
+    },
+    "tolerance": 0.02,
+    "largest": 0.01664564943253466,
+    "every_band_within_tolerance": true,
+    "call_rate_pooled": {
+     "capacity": 0.3634583333333333,
+     "calibrated": 0.37166666666666665,
+     "fit_rate": 0.17124074074074075
+    },
+    "pooled_drift": 0.008208333333333317,
+    "pooled_drift_within_tolerance": true,
+    "sparse_bands_gain": true,
+    "parameters": [
+     1.293149193309609,
+     -0.34354128668608225,
+     -1.1934440486069553,
+     0.7621287389219574
+    ],
+    "control_parameters": [
+     1.4411837778109933,
+     -0.5307122116717997,
+     -1.1796583386937196,
+     1.1432747433607433
+    ],
+    "slopes": {
+     "intervals": [
+      1.293149193309609,
+      0.9496079066235268,
+      -0.2438361419834285
+     ],
+     "monotone": false
+    },
+    "control_slopes": {
+     "intervals": [
+      1.4411837778109933,
+      0.9104715661391936,
+      -0.26918677255452605
+     ],
+     "monotone": false
+    },
+    "steps": {
+     "capacity": 11,
+     "calibration": 10
+    },
+    "clears": false
+   },
+   "claims": {
+    "the_calibrated_read_beats_the_banked_read": {
+     "pooled": 0.4928533211037223,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": false,
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": 0.013611423180592941,
+      "realmatch_fourwide": -0.06594111111111112,
+      "realmatch_blueprint": -0.0007587603277569022
+     },
+     "fourwide_auroc": 0.5224658991208601,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": false,
+     "fourwide_above_chance": true,
+     "clears": false
+    },
+    "the_control_does_not_lift": {
+     "calibrated_minus_control": -0.043768133890112415,
+     "margin": 0.02,
+     "clears": false
+    },
+    "the_calibration_holds": {
+     "call_rate_drift": {
+      "0": 0.004963285286918667,
+      "1": 0.008011145942180442,
+      "2": 0.01664564943253466,
+      "3": 0.014250814332247508
+     },
+     "tolerance": 0.02,
+     "largest": 0.01664564943253466,
+     "every_band_within_tolerance": true,
+     "call_rate_pooled": {
+      "capacity": 0.3634583333333333,
+      "calibrated": 0.37166666666666665,
+      "fit_rate": 0.17124074074074075
+     },
+     "pooled_drift": 0.008208333333333317,
+     "pooled_drift_within_tolerance": true,
+     "sparse_bands_gain": true,
+     "parameters": [
+      1.293149193309609,
+      -0.34354128668608225,
+      -1.1934440486069553,
+      0.7621287389219574
+     ],
+     "control_parameters": [
+      1.4411837778109933,
+      -0.5307122116717997,
+      -1.1796583386937196,
+      1.1432747433607433
+     ],
+     "slopes": {
+      "intervals": [
+       1.293149193309609,
+       0.9496079066235268,
+       -0.2438361419834285
+      ],
+      "monotone": false
+     },
+     "control_slopes": {
+      "intervals": [
+       1.4411837778109933,
+       0.9104715661391936,
+       -0.26918677255452605
+      ],
+      "monotone": false
+     },
+     "steps": {
+      "capacity": 11,
+      "calibration": 10
+     },
+     "clears": false
+    }
+   },
+   "fit": {
+    "truth": {
+     "steps": [
+      10
+     ],
+     "design": "linear"
+    },
+    "mixed": {
+     "steps": [
+      10
+     ],
+     "design": "linear"
+    },
+    "capacity": {
+     "steps": [
+      11
+     ],
+     "design": "structured"
+    },
+    "calibrated": {
+     "steps": [
+      11,
+      10
+     ],
+     "design": "structured"
+    },
+    "capacity_control": {
+     "steps": [
+      10
+     ],
+     "design": "structured"
+    },
+    "calibrated_control": {
+     "steps": [
+      10,
+      10
+     ],
+     "design": "structured"
+    }
+   }
+  },
+  "2": {
+   "gates": {
+    "base_reproduced": true,
+    "base_truth_reproduced": true,
+    "truth_arm_reproduces_exp143": true,
+    "mixed_arm_reproduces_exp144": true,
+    "shipped_board_median_reproduced": true,
+    "capacity_arm_reproduces_exp199": true
+   },
+   "totals": {
+    "own": {
+     "base": 0.4556379977009091,
+     "base_board_median": 0.39801980198019804,
+     "base_client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "truth": 0.5322066326530612,
+     "truth_board_median": 0.6141439205955335,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.7017947537965945,
+      "realmatch_fourwide": 0.39075144508670523,
+      "realmatch_blueprint": 0.6916083916083915
+     },
+     "mixed": 0.5163047964996285,
+     "mixed_board_median": 0.5545505935556811,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.6392171976704351,
+      "realmatch_fourwide": 0.37297200927081475,
+      "realmatch_blueprint": 0.6553896726475825
+     },
+     "capacity": 0.49383454151408707,
+     "capacity_board_median": 0.583974358974359,
+     "capacity_client_median": {
+      "realmatch_fourtris": 0.6951530612244898,
+      "realmatch_fourwide": 0.3262265834076717,
+      "realmatch_blueprint": 0.6780281690140846
+     },
+     "capacity_control": 0.5203434716314903,
+     "capacity_control_board_median": 0.594997594997595,
+     "capacity_control_client_median": {
+      "realmatch_fourtris": 0.6932612841703751,
+      "realmatch_fourwide": 0.37260765550239233,
+      "realmatch_blueprint": 0.6713615023474178
+     },
+     "calibrated": 0.49402566750258153,
+     "calibrated_board_median": 0.5822784810126582,
+     "calibrated_client_median": {
+      "realmatch_fourtris": 0.697032436162871,
+      "realmatch_fourwide": 0.3356953837106733,
+      "realmatch_blueprint": 0.6756643356643357
+     },
+     "calibrated_control": 0.5199211045364892,
+     "calibrated_control_board_median": 0.5888780961631859,
+     "calibrated_control_client_median": {
+      "realmatch_fourtris": 0.6939799331103679,
+      "realmatch_fourwide": 0.3678877346455258,
+      "realmatch_blueprint": 0.6736111111111112
+     }
+    },
+    "truth": {
+     "base": 0.5224876680530032,
+     "base_board_median": 0.5773524720893142,
+     "base_client_median": {
+      "realmatch_fourtris": 0.6764753610645319,
+      "realmatch_fourwide": 0.061072261072261075,
+      "realmatch_blueprint": 0.6709129511677282
+     },
+     "truth": 0.45577617328519854,
+     "truth_board_median": 0.5346370143149284,
+     "truth_client_median": {
+      "realmatch_fourtris": 0.6888888888888889,
+      "realmatch_fourwide": 0.15939730372720062,
+      "realmatch_blueprint": 0.6803967488634799
+     },
+     "mixed": 0.5382570723371939,
+     "mixed_board_median": 0.8235294117647058,
+     "mixed_client_median": {
+      "realmatch_fourtris": 0.8972554539057002,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.8700059630292188
+     },
+     "capacity": 0.4688995215311005,
+     "capacity_board_median": 0.5884665792922674,
+     "capacity_client_median": {
+      "realmatch_fourtris": 0.7155555555555556,
+      "realmatch_fourwide": 0.21604938271604937,
+      "realmatch_blueprint": 0.7409948542024014
+     },
+     "capacity_control": 0.4765198398252639,
+     "capacity_control_board_median": 0.5488066095471236,
+     "capacity_control_client_median": {
+      "realmatch_fourtris": 0.7047930283224402,
+      "realmatch_fourwide": 0.1646341463414634,
+      "realmatch_blueprint": 0.7084409991386735
+     },
+     "calibrated": 0.47151030645034875,
+     "calibrated_board_median": 0.6054734460080616,
+     "calibrated_client_median": {
+      "realmatch_fourtris": 0.7218202589489717,
+      "realmatch_fourwide": 0.2188988512188288,
+      "realmatch_blueprint": 0.7386363636363636
+     },
+     "calibrated_control": 0.47497337593184247,
+     "calibrated_control_board_median": 0.550154104791258,
+     "calibrated_control_client_median": {
+      "realmatch_fourtris": 0.7040600176522507,
+      "realmatch_fourwide": 0.16545094713033642,
+      "realmatch_blueprint": 0.7082878953107961
+     }
+    }
+   },
+   "signal": {
+    "own": {
+     "base": {
+      "realmatch_fourtris": 0.8408302510160292,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632305870949176
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9053761923144845,
+      "realmatch_fourwide": 0.6563610506699521,
+      "realmatch_blueprint": 0.899429262357568
+     },
+     "capacity": {
+      "realmatch_fourtris": 0.9359511104852342,
+      "realmatch_fourwide": 0.608730799403192,
+      "realmatch_blueprint": 0.9211774335233268
+     },
+     "capacity_control": {
+      "realmatch_fourtris": 0.9279918858599988,
+      "realmatch_fourwide": 0.6740933029374631,
+      "realmatch_blueprint": 0.918280096460804
+     },
+     "calibrated": {
+      "realmatch_fourtris": 0.9353973611916494,
+      "realmatch_fourwide": 0.5732187159520495,
+      "realmatch_blueprint": 0.9211510338572036
+     },
+     "calibrated_control": {
+      "realmatch_fourtris": 0.9272974226699627,
+      "realmatch_fourwide": 0.6609784820367964,
+      "realmatch_blueprint": 0.9162742477252113
+     }
+    },
+    "truth": {
+     "base": {
+      "realmatch_fourtris": 0.9252956645051148,
+      "realmatch_fourwide": 0.5797336127058016,
+      "realmatch_blueprint": 0.9327605762742098
+     },
+     "mixed": {
+      "realmatch_fourtris": 0.9957364123008229,
+      "realmatch_fourwide": 0.17358006529921674,
+      "realmatch_blueprint": 0.9959201472154768
+     },
+     "capacity": {
+      "realmatch_fourtris": 0.9216825262502424,
+      "realmatch_fourwide": 0.4738862322096969,
+      "realmatch_blueprint": 0.9137359881931437
+     },
+     "capacity_control": {
+      "realmatch_fourtris": 0.9165983965770749,
+      "realmatch_fourwide": 0.4352381518254596,
+      "realmatch_blueprint": 0.9124725906255311
+     },
+     "calibrated": {
+      "realmatch_fourtris": 0.9221355642882008,
+      "realmatch_fourwide": 0.4702557787894558,
+      "realmatch_blueprint": 0.9148194262837179
+     },
+     "calibrated_control": {
+      "realmatch_fourtris": 0.9167588407733367,
+      "realmatch_fourwide": 0.4370206538026026,
+      "realmatch_blueprint": 0.9114913855049636
+     }
+    }
+   },
+   "bands": {
+    "own": {
+     "base": {
+      "f1": {
+       "0": 0.08439646712463199,
+       "1": 0.3012618296529968,
+       "2": 0.5031753786028335,
+       "3": 0.57465495608532
+      },
+      "call_rate": {
+       "0": 0.017949415284199074,
+       "1": 0.1497735980494601,
+       "2": 0.6474148802017654,
+       "3": 0.873371335504886
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     },
+     "capacity": {
+      "f1": {
+       "0": 0.25598335067637873,
+       "1": 0.6192660550458715,
+       "2": 0.5855496453900709,
+       "3": 0.5797013105760439
+      },
+      "call_rate": {
+       "0": 0.21002175686701116,
+       "1": 0.3155694879832811,
+       "2": 0.7528373266078184,
+       "3": 0.9112377850162866
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     },
+     "calibrated": {
+      "f1": {
+       "0": 0.25440613026819925,
+       "1": 0.6225988700564973,
+       "2": 0.5856329391151992,
+       "3": 0.5824009676443906
+      },
+      "call_rate": {
+       "0": 0.21484906173511015,
+       "1": 0.32462556600487635,
+       "2": 0.7664564943253468,
+       "3": 0.9218241042345277
+      },
+      "cells": {
+       "0": 14708,
+       "1": 2871,
+       "2": 3965,
+       "3": 2456
+      }
+     }
+    },
+    "truth": {
+     "base": {
+      "f1": {
+       "0": 0.10945273631840798,
+       "1": 0.11241610738255035,
+       "2": 0.5010172939979655,
+       "3": 0.7572446555819478
+      },
+      "call_rate": {
+       "0": 0.014916684857745761,
+       "1": 0.18645161290322582,
+       "2": 0.6475658047985092,
+       "3": 0.9123603351955307
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     },
+     "capacity": {
+      "f1": {
+       "0": 0.2758430071862908,
+       "1": 0.3713872832369942,
+       "2": 0.46038781163434905,
+       "3": 0.6889002036659877
+      },
+      "call_rate": {
+       "0": 0.2050498435567198,
+       "1": 0.24838709677419354,
+       "2": 0.5725599813650128,
+       "3": 0.8138966480446927
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     },
+     "calibrated": {
+      "f1": {
+       "0": 0.27410617551462624,
+       "1": 0.37695590327169276,
+       "2": 0.46312364425162683,
+       "3": 0.696199345582683
+      },
+      "call_rate": {
+       "0": 0.2104344029687841,
+       "1": 0.25548387096774194,
+       "2": 0.590729093873748,
+       "3": 0.8296089385474861
+      },
+      "cells": {
+       "0": 13743,
+       "1": 3100,
+       "2": 4293,
+       "3": 2864
+      }
+     }
+    }
+   },
+   "band_counts": [
+    76605,
+    12488,
+    12458,
+    6449
+   ],
+   "calibration": {
+    "call_rate_drift": {
+     "0": 0.004827304868098986,
+     "1": 0.009056078021595249,
+     "2": 0.013619167717528358,
+     "3": 0.010586319218241047
+    },
+    "tolerance": 0.02,
+    "largest": 0.013619167717528358,
+    "every_band_within_tolerance": true,
+    "call_rate_pooled": {
+     "capacity": 0.38408333333333333,
+     "calibrated": 0.39145833333333335,
+     "fit_rate": 0.17325925925925925
+    },
+    "pooled_drift": 0.00737500000000002,
+    "pooled_drift_within_tolerance": true,
+    "sparse_bands_gain": true,
+    "parameters": [
+     1.3168586249128764,
+     -0.38335847057962863,
+     -1.0225110055160052,
+     0.8432040844039215
+    ],
+    "control_parameters": [
+     1.4278897721519213,
+     -0.5112051797380651,
+     -1.2319525473186335,
+     1.1077611859284682
+    ],
+    "slopes": {
+     "intervals": [
+      1.3168586249128764,
+      0.9335001543332477,
+      -0.08901085118275742
+     ],
+     "monotone": false
+    },
+    "control_slopes": {
+     "intervals": [
+      1.4278897721519213,
+      0.9166845924138561,
+      -0.3152679549047773
+     ],
+     "monotone": false
+    },
+    "steps": {
+     "capacity": 11,
+     "calibration": 10
+    },
+    "clears": false
+   },
+   "claims": {
+    "the_calibrated_read_beats_the_banked_read": {
+     "pooled": 0.49402566750258153,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": false,
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": -0.004762563837128919,
+      "realmatch_fourwide": -0.0550556162893267,
+      "realmatch_blueprint": -0.015943664335664298
+     },
+     "fourwide_auroc": 0.4702557787894558,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": false,
+     "fourwide_above_chance": false,
+     "clears": false
+    },
+    "the_control_does_not_lift": {
+     "calibrated_minus_control": -0.025895437033907676,
+     "margin": 0.02,
+     "clears": false
+    },
+    "the_calibration_holds": {
+     "call_rate_drift": {
+      "0": 0.004827304868098986,
+      "1": 0.009056078021595249,
+      "2": 0.013619167717528358,
+      "3": 0.010586319218241047
+     },
+     "tolerance": 0.02,
+     "largest": 0.013619167717528358,
+     "every_band_within_tolerance": true,
+     "call_rate_pooled": {
+      "capacity": 0.38408333333333333,
+      "calibrated": 0.39145833333333335,
+      "fit_rate": 0.17325925925925925
+     },
+     "pooled_drift": 0.00737500000000002,
+     "pooled_drift_within_tolerance": true,
+     "sparse_bands_gain": true,
+     "parameters": [
+      1.3168586249128764,
+      -0.38335847057962863,
+      -1.0225110055160052,
+      0.8432040844039215
+     ],
+     "control_parameters": [
+      1.4278897721519213,
+      -0.5112051797380651,
+      -1.2319525473186335,
+      1.1077611859284682
+     ],
+     "slopes": {
+      "intervals": [
+       1.3168586249128764,
+       0.9335001543332477,
+       -0.08901085118275742
+      ],
+      "monotone": false
+     },
+     "control_slopes": {
+      "intervals": [
+       1.4278897721519213,
+       0.9166845924138561,
+       -0.3152679549047773
+      ],
+      "monotone": false
+     },
+     "steps": {
+      "capacity": 11,
+      "calibration": 10
+     },
+     "clears": false
+    }
+   },
+   "fit": {
+    "truth": {
+     "steps": [
+      10
+     ],
+     "design": "linear"
+    },
+    "mixed": {
+     "steps": [
+      10
+     ],
+     "design": "linear"
+    },
+    "capacity": {
+     "steps": [
+      11
+     ],
+     "design": "structured"
+    },
+    "calibrated": {
+     "steps": [
+      11,
+      10
+     ],
+     "design": "structured"
+    },
+    "capacity_control": {
+     "steps": [
+      10
+     ],
+     "design": "structured"
+    },
+    "calibrated_control": {
+     "steps": [
+      10,
+      10
+     ],
+     "design": "structured"
+    }
+   }
+  }
+ },
+ "seconds": 1850.821,
+ "merged_from": [
+  "runs/exp200-read-s0b.json",
+  "runs/exp200-read-s1b.json",
+  "runs/exp200-read-s2b.json"
+ ],
+ "population": {
+  "fit_clients": [
+   "realmatch_tetrio_singleplayer",
+   "realmatch_tetrio_tetra_league",
+   "realmatch_tetrio_quickplay"
+  ],
+  "fit_boards_per_client": 180,
+  "held_out_boards": 120,
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+}
