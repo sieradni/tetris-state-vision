@@ -17796,3 +17796,82 @@ that capacity partitioned by the cell's own neighbourhood structure, fitted per 
 banked read and loses to its own permutation. A further card on this ground must share calibration across the capacity it adds
 (a single intercept or a pooled calibration step over the partitioned maps) so that conditional capacity cannot buy one band's
 fit at the pooled read's expense, and it must show that account in its own per-band table.
+
+## EXP-199 - capacity as structure-conditioned slopes over ONE shared intercept
+
+**Why this ground, from the receipts.** The measured state at the EXP-198 close is board median `0.633031` (EXP-193's
+featurisation, refused), banked read `0.540030`/`0.534399`/`0.532207`, EXP-193's featurisation
+`0.565487`/`0.561734`/`0.570539`, EXP-194's `0.547846`/`0.537023`/`0.537753` (`appearance-fit-fails`), EXP-195's
+`0.536099`/`0.535341`/`0.543115` against its control `0.541402`/`0.528047`/`0.538619` (`depth-support-fails`, `fourwide`
+granted-frame AUROC `0.5657`-`0.5921` surviving), EXP-196's `0.526283`/`0.525620`/`0.526734` against its control
+`0.535449`/`0.536027`/`0.525016` (`board-population-fails`, `fourwide` AUROC falling to `0.4063`-`0.4613`), EXP-197's
+`0.529275`/`0.540923`/`0.542948` against its control `0.514076`/`0.504226`/`0.546127` (`capacity-fails`, bar `0.560030`,
+per-client bound `0.020`, `fourwide` AUROC `0.5426`/`0.5441`/`0.5304`, kill unfired), and EXP-198's
+`0.501685`/`0.493460`/`0.500684` against its permuted control `0.537128`/`0.531346`/`0.536816`, with the two sparse bands
+gaining `+0.169910`-`+0.338267`, band `0` covering `77,377` of `108,000` fit rows, `fourwide` losing `0.044909`-`0.054426`
+and the kill unfired. The trade stays `+0.11`-`+0.15` on `fourwide` against `0.021`-`0.036` on `blueprint`.
+
+Two cards have now spent capacity two ways and both failed for named reasons. EXP-197's single global term charges the solved
+clients. EXP-198's four per-region heads: each head inherits its own band's intercept, four differently calibrated heads are
+mixed at pooled decision time, and the equal-size permuted control - whose maps each see the whole label mix and so recover one
+calibration - beats the structured arm by `0.035443`-`0.037886`. So the next mechanism must add capacity that creates
+structure, while keeping exactly **one** calibration.
+
+**Mechanism, one.** The read's own predicted map at the shipped frame (the shipped head, `logit > 0`, visible cells, label-free)
+gives every cell a neighbour count `s` in `0..8` and one of four declared bands: `s = 0`, `s in {1,2}`, `s in {3,5}`,
+`s in {6,8}`. The design is `[1[band=k] * x for k in 0..3]` - `256` columns, one block of `64` slopes per band - and the fit
+has **one** intercept, the solver's own bias, shared by every band. Every row of the `540` fit boards is fitted at once, so
+there is no per-region intercept anywhere: the capacity is structure-conditioned slopes and the calibration is one term.
+
+**Wrong-mechanism control, same size and same rows, and it cannot average a calibration back.** `sib_control` uses the same
+`256` columns on the same fit rows with the band supplied by one seeded random permutation of the fit rows (`199000 + block`).
+Because both arms carry exactly one intercept, the control cannot win the way EXP-198's control did; the only thing it can do is
+average the slopes, which is the right null for a structure claim.
+
+**The account, and the prediction the run must check.** The account is that EXP-198 lost to its own permutation because four
+per-band intercepts were mixed, so capacity that keeps one intercept should gain the structure bands without moving any band's
+calibration. The prediction, declared here and fixed: in every seed, at the shipped frame, **no band's call rate - the share of
+its visible cells the read calls occupied - moves by more than `0.10` absolute between `base` and `sib`**, while the two sparse
+bands (`s = 0`, `s in {1,2}`) gain F1. The report records each band's call rate, F1 and cell count for `base` and `sib`, so a
+third claim tests the account rather than asserting it. If a band's call rate moves more than `0.10`, the account is falsified
+and the card says so.
+
+**Primary statistic.** The shipped-frame pooled F1 of the `sib` arm on the `120` held-out boards, per seed, with the
+per-client own medians and the per-band table beside it. Nothing is averaged across seeds or frames.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; the read fitted from zero by Newton with the
+line's published solver, imported from `scripts/exp139_surface_distillation.py` (`lambda = 1e-3`, `25` iterations, tolerance
+`1e-9`) and never typed (V-415). Arms: `base`, `truth`, `mixed` (the gates), `sib`, `sib_control`.
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its
+three granted-frame client medians, all at `1e-6`. A gate that does not reproduce stops the card: the cause is found and fixed
+and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, fixed here.**
+
+1. `the_shared_intercept_read_beats_the_banked_read` - **met** only if, in all three seeds, the shipped-frame pooled read is
+   `>= 0.560030`, **no held-out client's own median is more than `0.020` below its banked median**, and `fourwide`'s
+   granted-frame AUROC is `>= 0.520`. The per-client clause is the admission rule.
+2. `the_control_does_not_lift` - **met** only if `sib - sib_control >= 0.020` pooled at the shipped frame in all three seeds.
+3. `the_calibration_holds` - **met** only if, in all three seeds, every band's call rate moves at most `0.10` absolute between
+   `base` and `sib` and both sparse bands gain F1. This claim tests the card's account; claim `1` does not depend on it.
+
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at both
+  placements, seeds `0/1/2`, the read fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched and the mechanism claim is refused
+  outright, with the measured cause named in the same closing work.
+- Kill: claim `1` refused in all three seeds **and** `fourwide`'s granted-frame AUROC below `0.520` in all three closes the
+  shared-calibration capacity ground as a whole.
+- Cost: three blocks at `2,048` MiB and `2,400` s each, one seed a block. A seed renders `660` boards and runs `1,320`
+  forwards, the same as EXP-198's `1,320` at `2,075.108` s for three seeds, so `700`-`900` s a block is expected and `2,400` s
+  is the declared cap; the `256`-column Newton fit is the only added arithmetic. No accelerator.
+- Disk: one merged report and three part reports under `10` MB against the `1.5` GiB a card may retain; no checkpoint.
+
+**Shape change, disclosed.** Feature width `64` unchanged, encoder, head, checkpoint and training length unchanged, nothing
+trained, the fit population unchanged at `540` boards, the inference image unchanged. The read's design grows from `64` to
+`256` columns and its parameter count from `65` to `257` (`256` slopes plus one intercept); the control has the same `256`
+columns and the same one intercept on the same rows with the partition permuted.
