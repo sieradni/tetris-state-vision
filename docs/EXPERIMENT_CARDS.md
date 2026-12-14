@@ -17556,3 +17556,71 @@ three, which is the card's kill condition, so the hole-stratified board populati
 how the boards look, how their cells are weighted, and which boards they are - and none of them moves the read. What is left
 is not the fit's composition but the read's capacity on pixels it already sees, which is the `0.633031` board median EXP-193
 measured and the `0.026%` per-cell error the release gate needs.
+
+## EXP-197 - the read's residual capacity: a declared quadratic term over the pixels it already sees
+
+**Why this ground, from the receipts.** The measured state at the EXP-196 close is board median `0.633031` (EXP-193's
+featurisation, refused), banked read `0.540030`/`0.534399`/`0.532207`, EXP-193's featurisation
+`0.565487`/`0.561734`/`0.570539`, EXP-194's `0.547846`/`0.537023`/`0.537753` (`appearance-fit-fails`), EXP-195's
+`0.536099`/`0.535341`/`0.543115` against its control `0.541402`/`0.528047`/`0.538619` (`depth-support-fails`, `fourwide`
+granted-frame AUROC `0.5657`-`0.5921` surviving), EXP-196's `0.526283`/`0.525620`/`0.526734` against its control
+`0.535449`/`0.536027`/`0.525016` (`board-population-fails`, `fourwide` AUROC falling to `0.4063`-`0.4613`), and the trade
+`+0.11`-`+0.15` on `fourwide` against `0.021`-`0.036` on `blueprint`.
+
+Three cards have now varied the fit population - how the boards look (EXP-194), how their cells are weighted (EXP-195) and
+which boards they are (EXP-196) - and none moved the read: the best of them is `0.547846`, `0.007816` over the banked read,
+and each one's wrong-mechanism control sat level with it. What every one of them held fixed is the **read's own form**: a
+linear map on `64` frozen features. The board median `0.633031` is `0.235011` above the shipped `0.398020` and still far from
+the `0.026%` per-cell error the release gate needs, and EXP-195's band profile puts the residual in the interior
+(`fourwide` `0.3235` against `fourtris` `0.4797` and `blueprint` `0.6067`), where a linear map on per-cell features cannot
+represent "this cell is occupied **and** its context is this". So the card varies how much structure the read can represent
+over the pixels it already consumes, and nothing about the population, the appearance, the cell weights or the field of view.
+
+**Mechanism, one.** The read is fitted on the same `540` native own-frame fit cells with a **declared quadratic term**: the
+`64` standardised features are kept, and the `120` pairwise products of the `16` features with the largest fit-set variance
+are appended, so the design is `184`-dimensional (`64 + 120`). The features, the encoder, the head, the checkpoint, the
+boards, the cells and the inference image are unchanged; the read gains `120` declared interaction terms and nothing else.
+
+**Wrong-mechanism control, same size and same data.** `quadratic_control` appends `120` products of **randomly paired**
+features drawn from all `64` (a fixed pairing seeded by the block), so the design is `184`-dimensional on the same rows with
+the same solver and the same cost, and the interaction structure is destroyed. A gain that survives only the candidate is a
+gain from structure; a gain that survives both is parameter count.
+
+**Primary statistic.** The shipped-frame pooled F1 of the `quadratic` arm on the `120` held-out boards, per seed, with the
+per-client own medians beside it. Nothing is averaged across seeds or frames.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; the read fitted from zero by Newton with the
+line's published solver, imported from `scripts/exp139_surface_distillation.py` (`lambda = 1e-3`, `25` iterations, tolerance
+`1e-9`) and never typed (V-415). Arms: `base`, `truth`, `mixed` (the gates), `quadratic`, `quadratic_control`.
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its
+three granted-frame client medians, all at `1e-6`. A gate that does not reproduce stops the card: the cause is found and
+fixed and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, fixed here.**
+
+1. `the_quadratic_read_beats_the_banked_read` - **met** only if, in all three seeds, the shipped-frame pooled read is
+   `>= 0.560030`, **no held-out client's own median is more than `0.020` below its banked median**, and `fourwide`'s
+   granted-frame AUROC is `>= 0.520`. The per-client clause is the admission rule: a pooled gain that costs one client more
+   than the trade is refused.
+2. `the_control_does_not_lift` - **met** only if `quadratic - quadratic_control >= 0.020` pooled at the shipped frame in all
+   three seeds.
+
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at both
+  placements, seeds `0/1/2`, the read fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched and the mechanism claim is refused
+  outright, with the measured cause named in the same closing work.
+- Kill: claim `1` refused in all three seeds **and** `fourwide`'s granted-frame AUROC below `0.520` in all three closes the
+  quadratic-capacity ground as a whole.
+- Cost: three read blocks at `2,048` MiB and `2,400` s each, one seed a block. A seed renders `660` boards and runs
+  `1,320` forwards, the same as EXP-195's `1,320` at `1,189.985` s for three seeds, so `400`-`600` s a block is expected and
+  `2,400` s is the declared cap. The `184`-dimensional Newton fit is the only added arithmetic. No accelerator.
+- Disk: one merged report and three part reports under `10` MB against the `1.5` GiB a card may retain; no checkpoint.
+
+**Shape change, disclosed.** Feature width `64` unchanged, encoder, head, checkpoint and training length unchanged, nothing
+trained, the fit population unchanged at `540` boards. The read's design grows from `64` to `184` dimensions (`120` declared
+interaction terms); the control grows by the same `120` with the pairings scrambled.
