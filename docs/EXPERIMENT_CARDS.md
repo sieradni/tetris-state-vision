@@ -18052,3 +18052,101 @@ card settles is that one pooled monotone calibration, fitted after a frozen capa
 boundary shift: the shift is relative between bands and the map is global. A further card on this ground must
 calibrate per band (which is EXP-198's per-region intercept ground) or calibrate against a band-relative target, and
 must keep the monotone constraint enforced in the fit rather than checked after it.
+
+## EXP-201 - three experts can point in three directions (`style-routed-experts`)
+
+**Why this ground, from the receipts.** At the EXP-200 close the state is board median `0.633031` (EXP-193's
+featurisation, refused), banked read `0.540030`/`0.534399`/`0.532207`, EXP-193 `0.565487`/`0.561734`/`0.570539`, EXP-194
+`0.547846`/`0.537023`/`0.537753`, EXP-195 `0.536099`/`0.535341`/`0.543115` against `0.541402`/`0.528047`/`0.538619`,
+EXP-196 `0.526283`/`0.525620`/`0.526734` against `0.535449`/`0.536027`/`0.525016`, EXP-197 `0.529275`/`0.540923`/`0.542948`
+against `0.514076`/`0.504226`/`0.546127`, EXP-198 `0.501685`/`0.493460`/`0.500684` against `0.537128`/`0.531346`/`0.536816`,
+EXP-199 `0.491723`/`0.490300`/`0.493835` against `0.532957`/`0.535732`/`0.520343` with band `0` moving `0.017949` ->
+`0.228991`, and EXP-200 `0.492021`/`0.492853`/`0.494026` against `0.531950`/`0.536621`/`0.519921` with drift `0.025473`
+and a non-monotone map. The trade stays `+0.11`-`+0.15` on `fourwide` against `0.021`-`0.036` on `blueprint`.
+
+Four cards failed for one reason, and each names it: a single map must choose **one sign for every feature**, so it cannot
+hold clients whose class order inverts. EXP-145 measured the inversion directly (cross-client AUROC `0.186050`/`0.175564`/
+`0.173580` where the client's own rows read `0.955133`). None of the four could express two directions at once. This card
+can: it fits **one expert per population the read finds**, and each expert is free to point its own way.
+
+**Mechanism, one.** `style-routed-experts`.
+
+1. **Descriptor, label-free.** For every board the read gives a `64`-wide feature vector per visible cell. The board's
+   descriptor is the mean of its own feature vectors over all `200` cells - no label, no client name, no geometry, no
+   hand-designed statistic. Descriptors are standardised by the fit population's mean and deviation.
+2. **Clusters, found by the read.** Deterministic k-means (`k = 3`, k-means++ start, seed `201000 + block`, `25` Lloyd
+   iterations) over the `540` fit boards' descriptors. The card never supplies a client label to the clustering; the
+   contingency of clusters against fit-client names is **reported** so the page shows what the read found, not what it was
+   told.
+3. **One expert per cluster.** For cluster `k`, the design is the same `64` features the incumbent uses, standardised by the
+   whole fit population, and the cells of that cluster's fit boards are fitted by the line's published Newton solver
+   (imported, never typed - V-415). Each expert has its own `64` slopes and one bias, so expert `j` may hold a sign that
+   expert `k` reverses. With `k = 1` the mechanism is **identical** to the banked `truth` refit, which is this card's
+   capability gate.
+4. **Routing at inference, from pixels only.** A decision board's descriptor picks its nearest cluster centre; that
+   cluster's expert decides every visible cell of that board. No label, no client identity and no decision-time label
+   reading enters the route.
+
+**Wrong-mechanism control, same size, same rows, same experts.** `routed_control` uses the **identical** experts (same
+clusters, same fit rows, same solver) and the same descriptor pipeline; only the decision-time route is replaced by one
+seeded random draw from the fit cluster frequencies (`201500 + block`). A gain that survives only the candidate is the
+routing; a gain that survives both is the capacity. An `ensembled` diagnostic (mean probability of the three experts, no
+routing) is reported and claims nothing.
+
+**Primary statistic.** The shipped-frame pooled F1 of the `routed` arm on the `120` held-out boards, per seed, with the
+per-client own medians, the granted-frame `fourwide` AUROC and the cluster contingency beside it. Nothing is averaged
+across seeds or frames.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.20 --bar 0.020` plans `787` cases at `0.8` power, so
+`120` boards resolve `0.051200` on a per-board clustered test and the card does not claim a per-board effect below that.
+The deciding statistic is the pooled read over the `24,000` held-out cells, which is what every card since EXP-143 has
+decided on; the per-board figure is a diagnostic and is never read as the claim.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; every expert fitted from zero by Newton with
+the line's published solver, imported from `scripts/exp139_surface_distillation.py` (`lambda = 1e-3`, `25` iterations,
+tolerance `1e-9`). Arms: `base`, `truth`, `mixed` (gates), `routed`, `routed_control`, `ensembled`.
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257`; and the
+**nesting gate** - the same machinery with `k = 1` must reproduce the `truth` arm at `1e-9` in both frames, so the routed
+arm is measured against an instrument that provably contains the incumbent. A gate that does not reproduce stops the card:
+the cause is found, V-416's rule is followed, and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, fixed here.**
+
+1. `the_routed_read_beats_the_banked_read` - **met** only if, in all three seeds, the shipped-frame pooled read is
+   `>= 0.560030`, **no held-out client's own median is more than `0.020` below its banked median**, and `fourwide`'s
+   granted-frame AUROC is `>= 0.520`. The per-client clause is the admission rule.
+2. `the_router_carries_the_signal` - **met** only if `routed - routed_control >= 0.020` pooled in all three seeds.
+3. `the_experts_hold_two_directions` - **met** only if, in all three seeds, at least one pair of experts has a **negative**
+   cosine between its standardised weight vectors (the design can hold two directions) **and** no client's median falls more
+   than `0.020` below the banked read (holding two directions costs no client). This is the mechanism claim: a single map
+   cannot pass it by construction.
+
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at both
+  placements, seeds `0/1/2`, `k = 3` clusters and three experts fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched and the mechanism claim is refused
+  outright, with the measured cause named in the same closing work.
+- Kill: claim `1` refused in all three seeds **and** `fourwide`'s granted-frame AUROC below `0.520` in all three closes the
+  read's capacity ground as a whole, because the record then holds five independent mechanisms (global capacity, per-region
+  intercepts, per-region slopes, one pooled calibration, style-routed experts) and DIRECTION section 5's wall protocol is met.
+- Cost: three blocks at `2,048` MiB and `2,400` s each, one seed a block. A seed renders `660` boards and runs `1,320`
+  forwards, the same as EXP-200's `1,850.821` s for three, so `700`-`900` s a block is expected and `2,400` s is the
+  declared cap; k-means over `540` descriptors and three `64`-column fits are the only added arithmetic. No accelerator.
+- Disk: one merged report and three part reports under `10` MB against the `1.5` GiB a card may retain; no checkpoint.
+
+**Shape change, disclosed.** Feature width `64`, encoder, head, checkpoint, training length and inference image unchanged,
+nothing trained, the fit population unchanged at `540` boards. The read becomes `3 x (64 slopes + 1 intercept)` plus three
+`64`-wide cluster centres; the control is the same size on the same rows with the route randomised. The `truth` arm is the
+`k = 1` special case and is gated.
+
+**Seven answers (DIRECTION section 2).** *Mechanism*: per-cluster experts with a label-free per-board route, stated above.
+*Information*: the descriptor is the read's own `64` features; EXP-145 measured that the features carry the client's
+direction (`0.955133` within-client) and only the pooled fit destroys it. *Generalization*: decided on three never-fitted
+clients, with the route computed from pixels alone, so it is a held-out-client result. *Population*: `120` held-out boards,
+`540` fit boards, three seeds, unchanged. *Kill*: numeric, above. *Cost*: `700`-`900` s a block, `2,400` s cap, no
+accelerator, under `10` MB. *Learning-path check*: nothing is trained, the checkpoint is unchanged, and the `k = 1` nesting
+gate proves the card's machinery reproduces the banked read exactly before any claim is read.
