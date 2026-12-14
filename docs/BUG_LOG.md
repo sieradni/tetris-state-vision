@@ -8845,3 +8845,21 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **specification transcription** - a value in the card that is a copy of a committed constant was typed
   rather than read. First occurrence, so it needs no standing instrument; the gate triad is the instrument that caught it.
 - Named green runs: `runs/exp195-read-s0b-job.json`, `-s1b-job.json`, `-s2b-job.json`, `runs/suite-checkpoint-r153-job.json`.
+
+## V-416 - the card's control permutation seed was new while its gate named the old control
+
+- Symptom: the first issue of EXP-200's three blocks (`runs/exp200-void-s0-job.json`, `-s1-job.json`, `-s2-job.json`) read the
+  capacity arm at EXP-199's numbers exactly (`0.491723`/`0.490300`/`0.493835`) but its control at
+  `0.536008`/`0.528926`/`0.528910` where the gate expected `0.532957`/`0.535732`/`0.520343`, so
+  `capacity_arm_reproduces_exp199` was false in every seed and the three blocks were void before any decision number was
+  readable.
+- Root cause: the card declared a *new* control permutation (`200000 + block`) in its mechanism sentence and, in the same
+  card, a gate that required the control to reproduce EXP-199's control, which was drawn from `199000 + block`. Two sentences
+  of one card disagreed about the same draw, so the gate could never pass.
+- Repair: the control uses EXP-199's own permutation (`199000 + block`), the card's control sentence now states it, and the
+  three blocks were re-issued as `-s0b`/`-s1b`/`-s2b`. The void issue is retained; no bar, population, claim, kill criterion or
+  tolerance moved.
+- Detection class: **specification transcription** - a card states a draw it does not use. Second occurrence after V-415, so
+  the class now has two; the gate triad is again the instrument that caught it, and the third occurrence will require a
+  standing instrument.
+- Named green runs: `runs/exp200-read-s0b-job.json`, `-s1b-job.json`, `-s2b-job.json`, `runs/suite-checkpoint-r158-job.json`.

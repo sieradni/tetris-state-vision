@@ -9,7 +9,7 @@ fitted intercept can absorb. This card separates the two steps:
    parameters, where `z` is the frozen capacity model's logit. One pooled map, applied identically to every band and every
    client, so no region ever carries its own intercept at decision time.
 
-`--arm control` replaces the band by one seeded permutation of the fit rows (the same `256` columns, the same rows) and receives
+`--arm control` replaces the band by EXP-199's own permutation of the fit rows (`199000 + block`, the same `256` columns, the same rows) and receives
 the identical two-parameter pooled calibration fitted on its own logits.
 """
 from __future__ import annotations
@@ -295,7 +295,7 @@ def main(argv=None):
         mean, deviation = own.mean(0), own.std(0)+1e-9
         standard = (own-mean)/deviation
         counts = [int((own_band == band).sum()) for band in range(BANDS)]
-        generator = np.random.default_rng(200000+block)
+        generator = np.random.default_rng(199000+block)
         shuffled = generator.permutation(len(own_band))
         control_band = np.empty_like(own_band)
         start = 0

@@ -17952,8 +17952,8 @@ calibration is fitted on the same rows and applied identically to every cell.
    positive; the report records them and the gate requires monotonicity.
 
 **Wrong-mechanism control, same size, same rows, same calibration step.** `capacity_control` uses the same `256` columns on the
-same fit rows with the band supplied by one seeded random permutation of the fit rows (`200000 + block`), and receives the
-**identical** four-parameter pooled calibration fitted on its own frozen logits. Neither arm can win or lose through a
+same fit rows with the band supplied by EXP-199's own seeded permutation of the fit rows (`199000 + block`), so the control arm is the
+one the gate below names, and receives the **identical** four-parameter pooled calibration fitted on its own frozen logits. Neither arm can win or lose through a
 calibration mismatch.
 
 **The account, and the gate that checks it.** The account is that the capacity's per-band boundary shift can be re-placed by
