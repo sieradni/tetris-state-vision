@@ -16320,7 +16320,7 @@ fit, `--part 2` `60`, `--part 3` `24`), merged in process, `git_dirty: false`, `
 The mapping's constants are medians over the `56` fitted-layout boards: `pad` `3.02` cells pooled (`2.82` on the `-1` side,
 `4.38` on the `+1` side), `width` `2.33` (`2.30`/`2.83`), `top` `0.52`, `height` `1.17`.
 
-| group | boards | IoU median | IoU share | median abs dx | median dy | naming | deployed naming |
+| group | boards | panel IoU median | panel IoU share | median abs dx | median dy | naming agreement | deployed naming agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 7 fitted layouts | 56 | 0.043 | 0.411 | 0.12 | 0.05 | 0.339 | 0.446 |
 | fitted real-match | 24 | 0.000 | 0.000 | 0.24 | 1.99 | 0.125 | 0.667 |
@@ -16331,14 +16331,45 @@ The mapping's constants are medians over the `56` fitted-layout boards: `pad` `3
 | `fourwide` | 20 | 0.000 | 0.000 | 0.14 | - | 0.300 | 0.000 |
 
 All offsets in cells; the panel is `2.33` cells wide and `1.17` tall, so `1.0` cell of vertical error is already half its
-height. Pooled naming over the three held-out real-match clients `0.200` against the deployed `0.367` and the `0.455638`
-bar; the never-fitted median absolute horizontal offset **`0.71`** cells against EXP-182's `22.7`.
+height. **Each figure above is labeled by the metric it measures, and the three metrics are kept apart** - an earlier
+reading of this block put the deployed path's naming agreement next to the deployed pooled score as if they were one
+number:
 
-**The decision, by the card's rule.** `the_mapping_localizes_the_panel` is refused on all four bar clients: IoU share
-`0.000` and median IoU `0.000` on every one. So are `the_naming_reads_the_predicted_rectangle` (`0.167`-`0.300`),
-`the_naming_beats_the_deployed_read` (`0.200` pooled, and `fourtris` below the deployed `0.650`) and
-`the_fitted_layouts_do_not_regress` (`0.339` against `0.839`). Only `the_offset_shrinks_below_exp182` is met: `0.71` cells.
-The determination is **`rectangle-fails`**.
+- **naming agreement** - the share of boards whose named hold piece equals the declared one. Predicted rectangle: `0.339`
+  on the seven fitted layouts, `0.200` pooled over the three held-out real-match clients, and `0.200`, `0.300`, `0.250`,
+  `0.167` on `fourtris`, `fourwide`, `minimal_light_v4` and `custom_tile_v4`. Deployed path on the same boards and seeds,
+  from EXP-186's per-client accuracy: `0.446`, `0.3667`, and `0.650`, `0.000`, `0.000`, `0.000`.
+- **deployed pooled score** - the frozen head's pooled F1: `0.455638` deployed, `0.540030` banked. This receipt holds
+  **no pooled score of its own** - EXP-187 reads no occupancy - so `0.455638` is the bar the card carried for its naming
+  claim, not a like-for-like score comparison. Naming agreement `0.200` is `0.255638` below it.
+- **panel-rectangle IoU** - the predicted rectangle against the true panel: median `0.043` on the fitted layouts and
+  `0.000` on every other group; the share at `0.5` is `0.411` and `0.000` on the same groups.
+- **offset** - median absolute horizontal error of the predicted centre in cells: `0.12`, `0.24`, `0.14` and `0.71` on the
+  fitted layouts, fitted real-match, held-out real-match and held-out layout groups, and `0.71` on the never-fitted layouts
+  against EXP-182's `22.7`.
+- **hold and queue box accuracy on the fitted layouts** is not in this receipt and this card changes no box read: it stays
+  EXP-186's `0.518` hold and `0.335` queue (`docs/exp186-panel-window.json`), against the `0.839` fitted hold bar that
+  EXP-187 did not re-measure.
+
+**The decision, re-derived in writing from the card's rule and this receipt.** The card pre-registered: "`rectangle-generalizes`
+if all five claims are met; `rectangle-localizes-naming-binds` if claim 1 holds on all four bar clients and claim 4 holds,
+but claim 2 or 3 is refused; `rectangle-fails` otherwise". The receipt's five verdicts, with the metric each one measures:
+
+1. `the_mapping_localizes_the_panel` - **refused**: panel-rectangle IoU share `0.000` against the `0.50` bar on all four bar
+   clients, median IoU `0.000` on each (fitted layouts `0.411` share, `0.043` median).
+2. `the_naming_reads_the_predicted_rectangle` - **refused**: naming agreement `0.200`, `0.300`, `0.250`, `0.167` against the
+   `0.50` bar.
+3. `the_naming_beats_the_deployed_read` - **refused**: pooled naming agreement `0.200` against the `0.455638` deployed pooled
+   score bar, and `fourtris` naming `0.200` against the deployed path's naming agreement `0.650` on the same boards.
+4. `the_fitted_layouts_do_not_regress` - **refused**: naming agreement `0.339` against the card's `0.839` bar. The card's
+   own claim text carries `0.839` from EXP-180's fitted hold-box share, not from a naming measurement, so the bar is
+   mislabeled in the pre-registration; the like-for-like comparison is `0.339` against the deployed path's naming agreement
+   `0.446` on the same `56` boards, which is a regression of `0.107`. The claim fails either way.
+5. `the_offset_shrinks_below_exp182` - **met**: `0.71` cells against `22.7`.
+
+Claim 1 is refused, so `rectangle-generalizes` is false; claim 1 is not met on the four bar clients, so
+`rectangle-localizes-naming-binds` is false as registered; the rule's remaining branch is **`rectangle-fails`**, which is
+the verdict the receipt holds. No branch of the rule yields a different verdict on these numbers.
 
 **What the measurement actually separates, which is the finding.** The mapping's **column** is determined: the median
 absolute horizontal error is `0.12` cells on the fitted layouts, `0.14` on the held-out real-match clients and `0.71` on the
@@ -16348,7 +16379,8 @@ did not see. The panel is `1.17` cells tall, so those rows are one to four panel
 IoU is `0.000` where the column is perfect and why naming from it falls to `0.167`-`0.300`.
 
 **The kill line fires.** The card fixed it before the run: the panel-localization family is exhausted when **either**
-never-fitted layout's IoU share is `0.000`, and both are. The family is therefore closed *as a rectangle prediction*: the
+never-fitted layout's IoU share is `0.000`, and both are (`0.000` on `minimal_light_v4` and on `custom_tile_v4`, receipt
+`kill.never_zero`); the receipt names no dead group, because the second clause fired first. The family is therefore closed *as a rectangle prediction*: the
 frame, the playfield rectangle and the pitch fix the panel's column and do not fix its row. No further rectangle mapping,
 no sixth constant, and no wider band is proposed. **The next binding obstacle, precisely:** the panel's **row**, inside a
 frame whose fitted panels span `11` cells vertically, with a tolerance of about `0.6` cells - a quantity the frame and the

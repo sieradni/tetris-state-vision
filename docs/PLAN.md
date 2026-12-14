@@ -821,8 +821,9 @@ EXP-187 predicted the hold panel from the playfield rectangle, the pitch and the
 fitted layouts, and read the same `164` boards. The column lands within `0.12`, `0.14` and `0.71` cells on the fitted
 layouts, the held-out real-match clients and the two never-fitted layouts, against `22.7` cells for the deployed read; the
 row lands within `0.05` cells on the fitted layouts and `1.99`-`4.67` elsewhere against a panel `1.17` cells tall. The
-predicted rectangle's IoU share is `0.000` on all four bar clients, naming is `0.167`-`0.300` there and `0.339` on the
-fitted layouts, and the determination is **`rectangle-fails`**. The card's kill clause fired: this panel-localization family
+predicted rectangle's IoU share is `0.000` on all four bar clients; its naming agreement is `0.167`-`0.300` there and
+`0.339` on the fitted layouts against the deployed path's `0.446`, pooled `0.200` against the deployed pooled score
+`0.455638`, and the determination is **`rectangle-fails`** by the card's rule. The card's kill clause fired: this panel-localization family
 is closed, and the next binding obstacle is the panel's row, an `11`-cell spread with a `0.6`-cell tolerance that the frame
 and the lattice do not carry (DIRECTION addendum one hundred and thirteen).
 

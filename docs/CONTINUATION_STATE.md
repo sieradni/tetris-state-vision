@@ -7,11 +7,11 @@ the latest three checkpoints and what comes next. Every earlier checkpoint, unch
 **The panel's column is determined and its row is not: the rectangle family is closed.** EXP-187 predicted the hold
 panel's rectangle from the playfield, the pitch and the panel offsets fitted on the seven fitted layouts (`pad` `3.02`
 cells, `width` `2.33`, `top` `0.52`, `height` `1.17`) and read the same `164` boards. The column lands within `0.12`, `0.14`
-and `0.71` cells on the fitted layouts, the held-out real-match clients and the two never-fitted layouts, against `22.7`
-cells for the deployed read; the row lands within `0.05` cells on the fitted layouts and `1.99`-`4.67` elsewhere, against a
-panel `1.17` cells tall. IoU share is `0.000` on all four bar clients, naming `0.167`-`0.300` there and `0.339` on the
-fitted layouts, pooled `0.200` against `0.367` deployed; only the offset claim is met. Verdict **`rectangle-fails`**, the
-family closed by the kill clause (`docs/exp187-panel-rectangle.json`, addendum 113): the next obstacle is the panel's row.
+and `0.71` cells on the fitted layouts, the held-out real-match clients and the never-fitted layouts, against `22.7` cells
+for the deployed read; the row lands within `0.05` cells on the fitted layouts and `1.99`-`4.67` elsewhere against a panel
+`1.17` cells tall. Panel IoU share `0.000` on all four bar clients; naming agreement `0.339` on the fitted layouts
+(`0.446` deployed) and `0.167`-`0.300` on the bar clients, pooled `0.200` against the deployed pooled score `0.455638`. Verdict **`rectangle-fails`** by the card's rule, the family closed by its kill
+clause (`docs/exp187-panel-rectangle.json`, addendum 113): the next obstacle is the panel's row.
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against

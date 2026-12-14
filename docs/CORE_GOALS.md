@@ -616,9 +616,9 @@ untouched, `0.455638` stays deployed and `0.540030` banked.
 the pitch and the panel offsets fitted on the seven fitted layouts put its **column** within `0.12`, `0.14` and `0.71`
 cells on the fitted layouts, the held-out real-match clients and the two never-fitted layouts - against `22.7` cells for
 the deployed read - and its **row** within `0.05` cells on the fitted layouts and `1.99`-`4.67` elsewhere, against a panel
-`1.17` cells tall. The rectangle therefore fails on IoU share `0.000` for all four bar clients and naming `0.167`-`0.300`
-there (`0.339` on the fitted layouts against `0.839`), with pooled `0.200` against `0.367` deployed and the `0.455638`
-bar; only the offset claim is met (`0.71` cells). The determination is **`rectangle-fails`**
+`1.17` cells tall. The rectangle therefore fails on panel IoU share `0.000` for all four bar clients and on **naming
+agreement** `0.167`-`0.300` there (`0.339` on the fitted layouts against the deployed path's `0.446`), pooled `0.200`
+against the deployed **pooled score** `0.455638`; only the offset claim is met (`0.71` cells). The determination is **`rectangle-fails`**
 (`docs/exp187-panel-rectangle.json`) and the card's kill clause closed the panel-localization family. The next binding
 obstacle is the panel's **row**: an `11`-cell spread with a `0.6`-cell tolerance that the frame and the lattice do not
 carry (DIRECTION addendum one hundred and thirteen). `src/` is untouched, `0.455638` deployed, `0.540030` banked.

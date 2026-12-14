@@ -4134,9 +4134,14 @@ that can be widened.
    fitted layouts, `0.14` on the held-out real-match clients and `0.71` on `minimal_light_v4` and `custom_tile_v4`, against
    `22.7` cells for the deployed read; the predicted **row** lands within `0.05` cells on the fitted layouts and `1.99` to
    `4.67` on the rest, against a panel `1.17` cells tall.
-2. **The rectangle therefore fails while its geometry is half solved.** IoU share `0.000` on all four bar clients, naming
-   `0.167`-`0.300` there and `0.339` on the fitted layouts against `0.839`, pooled `0.200` against `0.367` deployed and
-   `0.455638` bar. Determination **`rectangle-fails`**. Only the offset claim is met.
+2. **The rectangle therefore fails while its geometry is half solved.** Panel-rectangle IoU share `0.000` on all four bar
+   clients. **Naming agreement** - the share of boards whose named hold piece equals the declared one - is `0.167`-`0.300`
+   there and `0.339` on the fitted layouts, against the deployed path's `0.446` on the same boards and the card's `0.839`
+   fitted bar, which the card carried from EXP-180's hold-box share and not from a naming measurement; pooled over the
+   three held-out real-match clients it is `0.200` against the deployed path's `0.3667` and against the deployed **pooled
+   score** `0.455638`, the frozen head's pooled F1, which this receipt does not re-measure. Determination
+   **`rectangle-fails`**, by the card's rule: claim 1 refused on all four bar clients rules out both other branches. Only
+   the offset claim is met.
 3. **The panel-localization family is closed.** The card's kill clause fired as written: both never-fitted layouts have an
    IoU share of `0.000`. Do not propose another rectangle map, another constant set, or a wider band. The obstacle is the
    panel's **row**: an `11`-cell spread in the fitted layouts with a `0.6`-cell tolerance, which the frame, the playfield
