@@ -264,7 +264,8 @@ def main(argv=None):
 
         measured = {"candidate": auroc(np.array(candidate), np.array(wrong)),
                     "control": auroc(np.array(control), np.array(wrong)),
-                    "bar": BAR["auc"]["oriented_above"]}
+                    "bar": BAR["auc"]["oriented_above"],
+                    "class_split": {"wrong": int(sum(wrong)), "clean": int(len(wrong)-sum(wrong))}}
 
         per_seed[str(block)] = {
             "gates": gates, "risk": {"population": population, "curves": curves},

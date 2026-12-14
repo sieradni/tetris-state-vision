@@ -4605,3 +4605,36 @@ client's own direction (`0.955133` when fitted on the client's rows), the cross-
 protocol is met. **No further accuracy card is admitted on this read family**; the next ground is coverage and
 abstention, which the release surface already names. `src/` takes nothing; the deployed read is `0.455638`, the
 banked read is `0.540030`, and the routed read reaches `0.539523` in seed 1 without ever holding a client.
+
+
+### 2026-12-14 - addendum one hundred and twenty-eight: agreement is high where the read is hardest (EXP-202)
+
+With the capacity ground closed, this card opened the abstention ground on the second of its two named objects:
+test-time consensus as a confidence, chosen over a fitted risk head because it fits nothing, so no client or
+family label can enter it. Three label-free views of one board - the shipped read, EXP-193's
+contrast-preserving featurisation, and a `0.9` resample - decide each visible cell; a board's confidence is the
+share of its visible cells on which all three agree; boards are ordered by it and the top share is settled.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| population risk | `0.217042` | `0.217042` | `0.217042` |
+| settled risk at coverage `0.75` | `0.221056` | `0.221056` | `0.221056` |
+| control at `0.75` (mismatched views) | `0.231222` | `0.224222` | `0.219611` |
+| ratio to control (bar `0.80`) | `0.956031` | `0.985877` | `1.006577` |
+| settled risk at coverage `0.50` | `0.226167` | `0.226167` | `0.226167` |
+
+Both claims are refused in all three seeds. The cause is one sentence: **agreement is high where the read is
+hardest.** The three views agree on dense boards, where the cell errors concentrate, and disagree on sparse ones,
+so the confidence is anti-correlated with the read's own error and settling by it costs `0.004014` at coverage
+`0.75` and `0.009125` at `0.50` against settling the boards at random. The per-client clause still passes - `fourtris`
+`-0.024106`, `blueprint` `-0.018708`, `fourwide` `0.000000` - because each client's own settled share falls below its
+own population risk, which is the clause admitting the mechanism, not the ratio claim that refuses it.
+
+**The ground is closed on the measurement and the kill is re-priced, not met.** The card's kill needed the
+confidence's AUROC for "board is wrong" below `0.520` in all three seeds; at `0.455638` the shipped read has no
+clean board in `120`, so that label has one class and the AUROC does not exist. The first half of the kill holds
+and the miss is larger than anything this population resolves (`0.956031`-`1.006577` against `0.80`), so the
+view-consensus confidence is closed as a mechanism, the defect is V-419, and any successor must price its kill
+from the per-board error rate split at its median. The abstention ground keeps one named object: a per-board risk
+**fitted** on the fit boards, which must clear `0.80x` where the read's own margin scored `0.881x` (EXP-155).
+`src/` takes nothing; the deployed read stays `0.455638` and `tetris-vision read` still settles every cell.

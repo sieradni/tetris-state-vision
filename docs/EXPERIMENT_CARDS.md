@@ -18290,3 +18290,46 @@ function of the pixels only and is decided on three never-fitted clients, so it 
 `120` held-out boards, fixed block, one block of three pairings. *Kill*: numeric, above, with its consequence. *Cost*:
 `180`-`300` s, `1,200` s cap, under `5` MB. *Learning-path check*: nothing is trained, and `view_zero_is_the_shipped_read`
 proves the card ranks the banked read itself rather than a re-implementation of it.
+
+
+### Result: EXP-202 - the consensus ranks its own errors worse than chance, and the mechanism is refused
+
+Run at `docs/exp202-view-consensus.json` (one block, `266.398` s, `void: false`, all five gates green in every seed,
+including `view_zero_is_the_shipped_read`, `coverage_matched` and `confidence_is_label_free`). Shipped frame, `120`
+held-out boards, the risk-coverage curve of the shipped read:
+
+| seed | population risk | candidate @ `0.75` | control @ `0.75` | candidate/control | candidate @ `0.50` | candidate/population |
+|---|---|---|---|---|---|---|
+| 0 | `0.217042` | **`0.221056`** | `0.231222` | `0.956031` | `0.226167` | `1.042043` |
+| 1 | `0.217042` | **`0.221056`** | `0.224222` | `0.985877` | `0.226167` | `1.042043` |
+| 2 | `0.217042` | **`0.221056`** | `0.219611` | `1.006577` | `0.226167` | `1.042043` |
+The settled sets are `90` boards at coverage `0.75` and `60` at `0.50`, identical in count for the candidate and the
+control in every seed. Per-client settled risk at coverage `0.75`, settled against population: `fourtris` `0.150769`
+against `0.174875` (`-0.024106`), `fourwide` `0.312125` against `0.312125` (`0.000000`), `blueprint` `0.145417` against `0.164125` (`-0.018708`).
+
+- `the_consensus_lowers_the_settled_risk` - **refused.** The ratio to the control is `0.956031`/`0.985877`/`1.006577` against the
+  declared `0.80`, so it fails in all three seeds; the per-client clause is met (`fourtris` `-0.024106`, `fourwide`
+  `0.000000`, `blueprint` `-0.018708` against the `0.020` margin). The candidate settles a set that is **harder** than the
+  population it came from.
+- `the_consensus_beats_chance_at_its_own_coverage` - **refused, and inverted.** At coverage `0.50` the settled risk
+  is `0.226167` against the population's `0.217042`, a ratio of `1.042043` against the declared `0.80`: the confidence ranks the
+  read's own errors **antagonistically**, so settling by it is worse than settling the boards at random.
+
+**The measured cause, named.** Agreement is high exactly where the read is hardest: the three views agree on dense
+boards, where the cell errors concentrate, and disagree on sparse boards, where they do not. So the ranking is
+anti-correlated with the read's own error and the settled risk rises above the population line at both declared
+coverages (`0.221056` and `0.226167` against `0.217042`). The candidate's numbers are identical across the three
+seeds, as the card declared they would be - the mechanism fits nothing - and only the control's pairing moves
+(`0.231222`/`0.224222`/`0.219611` at `0.75`), which is why the ratio to the control crosses `1.0` in seed `2`.
+
+**The kill, evaluated explicitly: its first half holds and its second half is inexpressible.** Both claims are
+refused in all three seeds, which is the first half. The second half requires the confidence's AUROC for "this board
+carries at least one error" below `0.520` in all three seeds, and the report writes `null`: at `0.455638` pooled the
+shipped read has **no clean board** in the `120`, so that label has one class and no AUROC exists. The card's kill
+therefore does **not** fire as written, and the defect is recorded as V-419. The research decision is taken on the
+measurement and stated here: the view-consensus confidence ground is **closed**, because both claims are refused with
+ratios of `0.956031`-`1.006577` against a `0.80` bar and a `1.042043` at the lower coverage, which is a larger miss
+than any noise this population resolves. A later card on abstention must re-price the kill from a statistic this
+population can produce - the per-board error rate split at its median - and must name this card as the one it
+replaces. The abstention ground keeps exactly one named object, the per-board risk **fitted** on the fit boards, which
+must clear EXP-155's `0.80x` bar that the read's own margin failed at `0.881x`.

@@ -612,6 +612,13 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-202 measured three-view agreement as a confidence and refused it.** Three label-free views of each board - the
+shipped read, EXP-193's featurisation and a `0.9` resample - agree on dense boards, where the read's errors concentrate,
+so the confidence ranks its own errors antagonistically: settled risk `0.221056` at coverage `0.75` against the control's
+`0.231222`/`0.224222`/`0.219611` (bar `0.80x`) and `0.226167` at `0.50` against the population's `0.217042`. Both claims are refused and the
+view-consensus confidence ground is closed (V-419). The abstention ground keeps one object: a per-board risk fitted on
+the fit boards, which must clear `0.80x` where the margin scored `0.881x`. `src/` is untouched.
+
 **EXP-201 routed three clustered experts from pixels and closed the capacity ground.** With no client label the read
 clusters boards by depth and shape, fits one expert per cluster, and routes each board by its own descriptor: `0.509645`/`0.539523`/
 `0.514599` against `0.489135`/`0.441354`/`0.488980` with the route randomised, so the route carries information (`+0.020510`-`+0.098169`). It still

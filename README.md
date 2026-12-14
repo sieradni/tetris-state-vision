@@ -385,6 +385,15 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-202 (2026-12-14): three-view agreement ranks the read's errors backwards.** The abstention ground's second
+object was measured: a board's confidence is the share of its visible cells on which three label-free views agree (the
+shipped read, EXP-193's featurisation, a `0.9` resample). Agreement is high on dense boards, where errors concentrate,
+so at coverage `0.75` the settled risk is `0.221056` against the control's `0.231222`/`0.224222`/`0.219611` (bar `0.80x`) and at `0.50` it is
+`0.226167` against the population's `0.217042`. Both claims are refused and the ground is closed; the card's AUROC half of its kill
+is inexpressible because no board is clean at `0.455638` (V-419). The abstention ground keeps one object: a per-board
+risk fitted on the fit boards, which must clear `0.80x` where the read's own margin scored `0.881x`. `src/` takes
+nothing.
+
 **EXP-201 (2026-12-14): three routed experts carry information and the capacity ground closes.** The read clusters its
 own `540` fit boards into three groups with no client label, fits one expert per group, and routes each held-out board by
 its own descriptor: `0.509645`/`0.539523`/`0.514599` against `0.489135`/`0.441354`/`0.488980` for the identical experts under a random route. The route

@@ -8894,3 +8894,21 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **promised report field**. First occurrence, so it needs no standing instrument; the source assertion is the
   instrument for the next occurrence.
 - Named green runs: `runs/suite-checkpoint-r159-job.json`.
+
+## V-419 - the card's kill named an AUROC its population cannot produce
+
+- Symptom: EXP-202's both claims came back refused in all three seeds, which is the first half of its kill, and the second half
+  - the confidence's AUROC for "this board carries at least one error" below `0.520` in all three seeds - came back `null` in
+  `docs/exp202-view-consensus.json`, so the kill could not be evaluated as written.
+- Root cause: at `0.455638` pooled the shipped read has **no clean board** in the `120` held-out boards, so the label "board is
+  wrong" has one class and no AUROC exists. The card priced a rank statistic on a population where the positive and negative
+  classes are not both present; the measurement itself was unaffected, because both claims are ratios on the pooled settled
+  cells.
+- Repair: this card is not edited after its run, so its Result states the kill's first half holds, its second half is
+  inexpressible, and the ground was closed on the measurement with the reason recorded. The writer now records the class split
+  (`signal.class_split.wrong`/`.clean`) beside the AUROC, so a cardinality defect is visible before a card relies on a rank
+  statistic, and the guard test pins that field. Any successor card must price its kill from the per-board error rate split at
+  its median, which both classes always carry.
+- Detection class: **kill criterion names an inexpressible statistic**. First occurrence, so it needs no standing instrument;
+  the class-split field with its source assertion is the instrument for the next occurrence.
+- Named green runs: `runs/suite-checkpoint-r163-job.json`.
