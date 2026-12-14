@@ -385,6 +385,15 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-189 (2026-12-14): the client's own manifold carries real information and not the direction, so the label-free line
+is closed.** Fitting the read's map in a self-tuned nearest-neighbour graph of each held-out client's own unlabelled cells
+beats its wrong-structure control by `+0.048`-`+0.050` and still reads `0.285642`/`0.273936`/`0.283881` pooled against
+`0.455638` shipped and `0.540030` banked; composed with the banked map it reads `0.371222`/`0.369644`/`0.360716`, so it
+displaces the answer instead of completing it. The inverted client's granted-frame AUROC moves `0.186`-class ->
+`0.329`-class and never crosses chance, against a `0.955133` bound, so the direction belongs to the frozen trunk. No
+adoption: `src/` untouched, `0.455638` deployed, `0.540030` banked
+([docs/exp189-graph-map.json](docs/exp189-graph-map.json)).
+
 **EXP-188 (2026-12-14): the cross-client inversion is not a feature-moment shift.** A label-free second-order alignment
 of a held-out client's own unlabelled cell features raises the deployed read from `0.455638` to
 `0.512253`/`0.516568`/`0.515912` pooled at the shipped frame, with a `0.073`-`0.082` separation from a wrong-statistics
