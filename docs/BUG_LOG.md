@@ -8879,3 +8879,18 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   occurrence in this class, so it needs no standing instrument; the instrument that will catch the next one is `decide`,
   pinned by `tests/test_style_routing_verdict.py`.
 - Named green runs: `runs/exp201-read-s0b-job.json`, `-s1b-job.json`, `-s2b-job.json`, `runs/suite-checkpoint-r159-job.json`.
+
+## V-418 - the card promised a cluster contingency the report does not carry
+
+- Symptom: EXP-201's card says "the contingency of clusters against fit-client names is **reported** so the page shows what
+  the read found", and `docs/exp201-style-routed-experts.json` carries the cluster sizes only, because the writer never
+  serialised the contingency it computed.
+- Root cause: the contingency was built in the fitting scope and used in the console line, but it was not added to the
+  `per_seed` record, so nothing in the report can be audited against it. No claim depends on it; claim `3` reads the expert
+  cosines, which are reported.
+- Repair: the writer now serialises `cluster_counts` and `contingency` into every seed, and
+  `tests/test_style_routing_verdict.py` asserts the source writes both keys, so the next card on this machinery cannot omit
+  them silently. This run's report stays as issued; the missing field is stated in the card's Result rather than backfilled.
+- Detection class: **promised report field**. First occurrence, so it needs no standing instrument; the source assertion is the
+  instrument for the next occurrence.
+- Named green runs: `runs/suite-checkpoint-r159-job.json`.

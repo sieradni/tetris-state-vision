@@ -4568,3 +4568,40 @@ boundary anyway (EXP-199), and a pooled post-hoc calibration cannot move a relat
 one boundary (EXP-200). What the capacity ground needs next is a calibration target defined *between* bands, with
 monotonicity enforced inside the fit. `src/` takes nothing; the deployed read is `0.455638` and the banked read is
 `0.540030`.
+
+
+### 2026-12-14 - addendum one hundred and twenty-seven: the routing carries information and the capacity ground closes (EXP-201)
+
+EXP-200 showed that one pooled calibration is one boundary. This card asked whether **several** boundaries
+help: the read's own `64` features were averaged per board into a descriptor, three clusters were found by
+deterministic k-means with no client label, one expert was fitted per cluster on that cluster's cells, and a
+decision board's descriptor picked the expert. Each expert is free to hold its own sign, so the design can
+express the inversion EXP-145 measured.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| banked truth refit | `0.540030` | `0.534399` | `0.532207` |
+| routed | `0.509645` | `0.539523` | `0.514599` |
+| routed, route randomised | `0.489135` | `0.441354` | `0.488980` |
+| routed - control | `0.020510` | `0.098169` | `0.025619` |
+| `fourwide` granted AUROC | `0.373372` | `0.476789` | `0.371585` |
+| cluster sizes | `181/107/252` | `349/92/99` | `98/93/349` |
+
+The route carries information: the same three experts, decided by a random draw, lose `0.020510`/`0.098169`/`0.025619`.
+It is not the lever: the routed read is `0.030385`/`0.017608` below the banked refit in two seeds and its per-client clause
+fails in all three (`fourtris` down `0.053094`-`0.063620`, `blueprint` down `0.083468`-`0.104770`, `fourwide` down
+`0.025941` in seed 0). The cause is structural and it is now measured twice over. With no client label the read
+clusters boards by depth and shape - expert cosines are positive in seeds `0` and `1` (`0.276744`/`0.139291`/`0.465825` and
+`0.409042`/`0.008195`/`0.335033`) - so the three experts point the same way, and the three-way split of `540` boards makes each
+expert weaker than the one-map refit. The card therefore bounds the **fit population**, not the routing.
+
+**The kill fires and the read's capacity ground is closed.** The routed arm is refused in all three seeds and
+`fourwide`'s granted-frame AUROC is `0.373372`/`0.476789`/`0.371585`, below `0.520` in every seed, which is the card's own
+closing condition. The capacity ground now carries five independent mechanisms - global capacity (EXP-197),
+per-region intercepts (EXP-198), per-region slopes (EXP-199), one pooled calibration (EXP-200), and clustered
+experts with a label-free route (EXP-201) - and the measured cause is the same in all five: the pixels carry a
+client's own direction (`0.955133` when fitted on the client's rows), the cross-client map inverts it
+(`0.186050`/`0.175564`/`0.173580`), and no label-free construction recovers it. DIRECTION section 5's wall
+protocol is met. **No further accuracy card is admitted on this read family**; the next ground is coverage and
+abstention, which the release surface already names. `src/` takes nothing; the deployed read is `0.455638`, the
+banked read is `0.540030`, and the routed read reaches `0.539523` in seed 1 without ever holding a client.

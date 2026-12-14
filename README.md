@@ -385,6 +385,14 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-201 (2026-12-14): three routed experts carry information and the capacity ground closes.** The read clusters its
+own `540` fit boards into three groups with no client label, fits one expert per group, and routes each held-out board by
+its own descriptor: `0.509645`/`0.539523`/`0.514599` against `0.489135`/`0.441354`/`0.488980` for the identical experts under a random route. The route
+carries real information (`+0.020510`-`+0.098169`) and the read still loses the banked `0.540030`/`0.534399`/`0.532207`;
+`fourwide`'s granted AUROC `0.373372`/`0.476789`/`0.371585` is below `0.520` in all three seeds, so the card's kill fires and the read's
+capacity ground closes with five independent mechanisms. The next ground is coverage and abstention, not accuracy on this
+read family. `src/` takes nothing.
+
 **EXP-200 (2026-12-14): a pooled calibration is one boundary, and the shift is relative.** Capacity fitted first and frozen, then one four-parameter pooled calibration second: `0.492021`/`0.492853`/`0.494026`, a lift of `0.000298`/`0.002554`/`0.000191` over the frozen capacity read and `0.048010`/`0.041546`/`0.038181` below the banked `0.540030`/`0.534399`/`0.532207`. The identically calibrated permuted control reads `0.531950`/`0.536621`/`0.519921`. Band `2`'s call rate still moves `0.025473` in seed 0 against the `0.020` gate, and the map's third interval slope is `-0.272437`, so it is not monotone. `fourwide` pays `-0.071061`-`-0.055056`; its AUROC `0.499110`/`0.522466`/`0.470256` is above `0.520` in seed 1, so the kill does not fire. `src/` takes nothing.
 
 **EXP-199 (2026-12-14): one intercept is not one calibration.** Slopes conditioned on the read's own predicted neighbourhood structure, over a single intercept, read `0.491723`/`0.490300`/`0.493835` against the banked `0.540030`/`0.534399`/`0.532207`; the same-size permuted control reads `0.532957`/`0.535732`/`0.520343`. The card declared that no band's call rate would move more than `0.10`; band `0` moves from `0.017949` to `0.228991`, so the account is falsified. `fourwide` pays `-0.067362`-`-0.064393`; its AUROC is `0.502332`/`0.532742`/`0.473886`, above `0.520` in seed 1, so the kill does not fire. `src/` takes nothing.

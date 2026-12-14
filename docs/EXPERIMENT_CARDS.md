@@ -18150,3 +18150,57 @@ clients, with the route computed from pixels alone, so it is a held-out-client r
 `540` fit boards, three seeds, unchanged. *Kill*: numeric, above. *Cost*: `700`-`900` s a block, `2,400` s cap, no
 accelerator, under `10` MB. *Learning-path check*: nothing is trained, the checkpoint is unchanged, and the `k = 1` nesting
 gate proves the card's machinery reproduces the banked read exactly before any claim is read.
+
+
+### Result: EXP-201 - the routing carries information, the read still loses, and the kill fires
+
+Run at `docs/exp201-style-routed-experts.json` (three blocks, `1,280.566` s, `void: false`, all six gates green in every seed,
+including `single_cluster_reduces_to_truth`). Shipped frame, `120` held-out boards, pooled F1:
+
+| seed | base | truth (banked) | mixed | **routed** | routed control | routed - control | routed - banked |
+|---|---|---|---|---|---|---|---|
+| 0 | `0.455638` | `0.540030` | `0.516118` | **`0.509645`** | `0.489135` | `0.020510` | `-0.030385` |
+| 1 | `0.455638` | `0.534399` | `0.511457` | **`0.539523`** | `0.441354` | `0.098169` | `0.005124` |
+| 2 | `0.455638` | `0.532207` | `0.516305` | **`0.514599`** | `0.488980` | `0.025619` | `-0.017608` |
+
+The `ensembled` diagnostic (mean probability of the three experts, no routing) reads `0.531312/0.542563/0.513735`; it is reported and
+claims nothing. Board median `0.579545/0.546605/0.571429` against the banked `0.616516/0.604826/0.614144`. Granted frame routed `0.432515/0.390913/0.403525` against the banked
+`0.470291/0.455766/0.455776`. Granted-frame `fourwide` AUROC `0.373372/0.476789/0.371585` for the routed arm and `0.487771/0.454252/0.454379` for its control. Cluster sizes
+seed `0` `181`/`107`/`252`, seed `1` `349`/`92`/`99`, seed `2` `98`/`93`/`349`. The cluster-by-client contingency
+the card promised is absent from this run's report (V-418).
+
+Per-client own medians, routed against the banked read (seed `0`/`1`/`2`): `fourtris` `-0.014046/-0.063620/-0.053094`, `fourwide` `-0.025941/0.040228/-0.009133`,
+`blueprint` `-0.014977/-0.104770/-0.083468`. The shipped head's own medians on the same boards are `0.440476`/`0.349613`/`0.503012`, so the routed
+read is far above the deployed read on every client and still below the banked refit on two of three.
+
+- `the_router_carries_the_signal` - **met.** `routed - routed_control` is `0.020510`/`0.098169`/`0.025619`, above the `0.020` margin in
+  every seed (`0.020510` clears by `0.000510`). The route is not cosmetic: the same three experts, decided by a random
+  draw instead of by the board, lose `0.020510`-`0.098169`.
+- `the_routed_read_beats_the_banked_read` - **refused.** The bar is `0.560030` and the best seed reads `0.539523`, `0.020507` short;
+  two of three seeds are below the banked read (`-0.030385`/`-0.017608`), and the per-client clause fails in every seed -
+  `fourtris` `-0.063620`, `fourwide` `-0.025941`, `blueprint` `-0.104770`. `fourwide`'s granted AUROC `0.373372/0.476789/0.371585` is below `0.520` in all three.
+- `the_experts_hold_two_directions` - **refused.** The cosine between expert pairs is positive in seeds `0` and `1`
+  (`0.276744`/`0.139291`/`0.465825` and `0.409042`/`0.008195`/`0.335033`); only seed `2` finds one reversed pair (`-0.026067`). The read did not cluster by
+  client direction: it clustered by depth and stack shape, so the three experts agree on where to point.
+
+**The measured cause, named.** The mechanism works and it is not the lever. The route carries real information
+(claim `2`, met in all three seeds), the routed read beats the deployed read by `0.054007`-`0.083885` pooled, and it
+still cannot beat a refit on the truth target. Two facts explain it. First, the clusters do not separate client
+direction: with no client label the k-means groups boards by depth and shape, so all three experts point the same way
+(positive cosines in two of three seeds) and claim `3` fails. Second, the route is not free: the three experts share
+`540` boards between them, so each is fitted on a third of the data, and the pooled read lands between the incumbent
+and its own shuffled route. What the card therefore bounds is not the routing but the **fit population**: a read fitted
+on three clients cannot be re-aimed at a fourth by clustering the first three, however the route is computed.
+
+**The kill fires, and the ground closes.** The kill needs claim `1` refused in all three seeds **and** `fourwide`'s
+granted-frame AUROC below `0.520` in all three; both halves hold (`0.373372`/`0.476789`/`0.371585`). The read's capacity ground is
+therefore **closed**: five independent mechanisms now bound it - global capacity (EXP-197), per-region intercepts
+(EXP-198), per-region slopes under one intercept (EXP-199), one pooled post-fit calibration (EXP-200), and per-board
+routing over clustered experts (this card) - and four of the five also show why: the lost term is not capacity on the
+pixels, it is the **direction of the decision boundary per client**, which the record has already measured as present
+within a client (`0.955133`) and inverted across clients (`0.186050`/`0.175564`/`0.173580`), and which no label-free
+construction in the record recovers (EXP-152, EXP-153, EXP-189, EXP-190, EXP-200, and now EXP-201). DIRECTION section
+5's wall protocol is met: two or more independent mechanisms, a measured cause stated as a bound, and the cheap
+decisive instruments run first. The next ground is **not** accuracy on this read family; it is coverage and
+abstention - what the read can say about a board it cannot settle - which is where the release surface already sits.
+One defect is recorded with this card and does not move anything: V-418.

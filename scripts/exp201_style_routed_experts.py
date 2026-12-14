@@ -452,6 +452,7 @@ def main(argv=None):
 
         per_seed[str(block)] = {
             "gates": gates, "totals": totals, "signal": measured, "routes": routes,
+            "cluster_counts": counts, "contingency": contingency,
             "mechanism": mechanism,
             "claims": {"the_routed_read_beats_the_banked_read": candidate,
                        "the_router_carries_the_signal": control,

@@ -612,6 +612,12 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-201 routed three clustered experts from pixels and closed the capacity ground.** With no client label the read
+clusters boards by depth and shape, fits one expert per cluster, and routes each board by its own descriptor: `0.509645`/`0.539523`/
+`0.514599` against `0.489135`/`0.441354`/`0.488980` with the route randomised, so the route carries information (`+0.020510`-`+0.098169`). It still
+loses the banked read (`0.030385`/`0.017608`) and `fourwide`'s granted AUROC `0.373372`/`0.476789`/`0.371585` is below `0.520`, so the kill fires and the
+read's capacity ground closes with five independent mechanisms. `src/` is untouched.
+
 **EXP-200 fitted capacity first and one pooled calibration second, and the pooled map could not move a relative per-band shift.** Four-parameter pooled calibration over the frozen capacity read lifts `0.491723`/`0.490300`/`0.493835` to `0.492021`/`0.492853`/`0.494026`, where the gap to the banked read is `-0.048010`/`-0.041546`/`-0.038181`; the identically calibrated permuted control reads `0.531950`/`0.536621`/`0.519921`. Band `2`'s call rate still moves `0.025473` in seed 0 (gate `0.020`) and the fitted map leaves the monotone family (third slope `-0.272437`). `fourwide` pays `-0.071061`-`-0.055056`; its AUROC `0.499110`/`0.522466`/`0.470256` stays above `0.520` in seed 1, so the kill does not fire. `src/` is untouched.
 
 **EXP-199 kept one intercept and moved calibration anyway.** Structure-conditioned slopes (`[1[band=k] * x]`, `256` columns) over a single intercept read `0.491723`/`0.490300`/`0.493835` against the banked `0.540030`/`0.534399`/`0.532207`, while the same-size permuted partition reads `0.532957`/`0.535732`/`0.520343`. The card declared in advance that no band's call rate would move more than `0.10`; band `0` moves from `0.017949` to `0.228991`-`0.210022`, so the account is falsified - one intercept is not one calibration. `fourwide` pays `-0.067362`-`-0.064393` and its AUROC reads `0.502332`/`0.532742`/`0.473886`, above `0.520` in seed 1, so the kill does not fire. `src/` is untouched.
