@@ -16220,6 +16220,48 @@ sits at `ed2e7c1` with `runs/suite-checkpoint-r129-job.json` green.
   `20,286` candidates a board median, best-pool IoU **`0.730`** met on `4` of `4`. It shows the ceiling moved and says
   nothing about the read.
 
+## Result: EXP-186 - `window-fails`: the panel is in the pool and the score still does not pick it
+
+Merged report `docs/exp186-panel-window.json`: `164` boards over `15` per-client blocks, produced at the clean head
+`161438d`, `git_dirty: false`, `src/` untouched. Seven gates green, not void. **The window claim is met and nothing else
+is**: the pool reaches IoU `0.5` with the true hold slot on `100%` of boards of all four bar clients, and the layout hold
+shares stay `0.000`.
+
+| group | boards | hold | queue | first queue | accept at hold | naming | pool ceiling (met) | best rank | confident box lands on | median abs dx |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 7 fitted layouts | 56 | 0.518 | 0.335 | 0.321 | 2.11 | 0.446 | 0.739 (56/56) | 9.5 | hold `29`, elsewhere `26`, playfield `1` | 0.22 |
+| `fourtris` | 20 | 0.450 | 0.530 | 0.500 | 1.80 | 0.650 | 0.660 (20/20) | 11.5 | hold `10`, elsewhere `10` | 0.13 |
+| `fourwide` | 20 | 0.000 | 0.067 | 0.050 | 4.05 | 0.000 | 0.623 (20/20) | 319 | elsewhere `20` | 0.53 |
+| `minimal_light_v4` | 12 | 0.000 | 0.000 | 0.000 | 3.17 | 0.000 | 0.658 (12/12) | 504.5 | `queue_1` `5`, `queue_2` `4`, `queue_0` `1`, elsewhere `1`, playfield `1` | 27.72 |
+| `custom_tile_v4` | 12 | 0.000 | 0.000 | 0.000 | 2.67 | 0.000 | 0.819 (12/12) | 2392 | `queue_3` `4`, elsewhere `4`, `queue_0` `2`, `queue_1` `1`, `queue_2` `1` | 22.89 |
+
+Pooled naming `0.3667` against the deployed `0.455638` (and below EXP-185's `0.3833`). Pooled offset `25.38` cells,
+**above** EXP-182's `22.7` and EXP-185's `24.09`. Threshold `pool@0.20`, flat again (`0.518` at every value).
+
+**The decision, by the card's rule.** `window-generalizes` is false on every one of its four gates: `fourtris` `0.450` is
+under `0.50`, `fourwide` `0.000`, both never-fitted layouts `0.000`, pooled naming `0.3667` under `0.455638`, and the
+fitted layouts **regressed** `0.679 -> 0.518` against the `0.839` bar. `window-rank-binds` is also false, because it
+requires the fitted hold not to regress. The determination is **`window-fails`**.
+
+**The measured finding, which is the useful one.** Putting the panel inside the pool is necessary and **not sufficient**:
+the true slot's best candidate now exists (ceiling `0.658` on `minimal_light_v4` and `0.819` on `custom_tile_v4`, up from
+`0.000`), and the score ranks it at a median **`504.5`** and **`2392`** of about `20,000` candidates, so the confident box
+still lands on a declared **queue slot** on `18` of `24` boards. On `fourwide` the best candidate sits at rank `319`. The
+wider pool also **dilutes** what worked: the fitted layouts fell `0.679 -> 0.518`, and `fourtris` only exchanged its hold
+share for queue terms (`0.030 -> 0.530`, `0.000 -> 0.500`), which is the same score preferring channel panels when they
+are offered.
+
+**The kill line's second clause fires.** The two never-fitted layouts' hold share stays `0.000`, so the card's own kill
+rule says plainly that this geometry family is exhausted: the window is measured at EXP-185, the panel is in the pool, and
+the score does not select it at any window width. **No sixth variant of this search is proposed.** The reframe is a
+different object: the slot read stops being a search over candidate crops scored by a crop classifier, and becomes a
+whole-frame read of the panel band (or a regression of the slot's own rectangle from the frame and the lattice).
+
+**No host kill this time.** All `15` blocks passed without a `memory_pressure` stop, at peaks of `0.8`-`0.9` GB inside the
+declared `1,280` MiB; `docs/BUG_LOG.md` V-395 carries the earlier kills and the block shape that fixed them.
+
+**Nothing wired in.** `src/` untouched, `0.455638` stays deployed and `0.540030` banked, nothing pushed.
+
 **Run shape, disclosed.** Five single launches of this instrument were killed by the host memory guard (exit `125`,
 `os_commit_pressure`) at `973`, `13`, `336` and `742` s with the job's own peak under `925` MB, so the same population was
 read as `15` short bounded blocks (`runs/exp185-slice-*-job.json`, all `passed`, peaks `808`-`874` MB inside the declared

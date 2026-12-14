@@ -806,3 +806,12 @@ against `22.7`, pooled naming `0.3833` against `0.455638`, every claim refused (
 next card is a **domain** card: declare the hold panel's window from the playfield's rectangle and the layouts' declared
 panel offsets so the panel is inside the pool, then re-ask the score unchanged (DIRECTION addendum one hundred and
 eleven).
+
+**Current step, 2026-12-14 (xiii) - the panel is in the pool, the score does not pick it, and the geometry family is
+closed.** EXP-186 declared the candidate window from the playfield and the frame (columns `0` to the frame edge, rows `-5`
+to the frame bottom, step and icon ladder unchanged) and read the same `164` boards: the two never-fitted layouts' best
+pool IoU rose from `0.000` to `0.658` and `0.819` (met on `24` of `24`), and their hold share stayed **`0.000`** with the
+true slot at a median rank of `504.5` and `2392`. The fitted layouts regressed `0.679 -> 0.518`, pooled naming fell to
+`0.3667` against `0.455638`, the pooled offset rose to `25.38` cells against `22.7`, and the determination is
+**`window-fails`**. The card's kill rule fired: this candidate-crop geometry family is exhausted, and the next card reads
+the panel band as a whole instead of scoring single crop candidates (DIRECTION addendum one hundred and twelve).

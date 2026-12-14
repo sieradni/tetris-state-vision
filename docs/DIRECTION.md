@@ -4125,3 +4125,24 @@ that can be widened.
    threshold, grid, side or extent card is admitted again, and no card searches a dimension the pool cannot express.
 5. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
    **no**, nothing is pushed or shipped.
+
+### 2026-12-14 - addendum one hundred and twelve: the panel is in the pool and the score does not pick it, so the crop-search family is closed (EXP-186)
+
+1. **The pivot was measured, and it is necessary and not sufficient.** EXP-186 declared the candidate window from the
+   playfield rectangle and the frame - columns from `0` to the frame edge on each side, rows `-5` to the frame bottom, step
+   and icon ladder unchanged - and read the same `164` boards, seeds and head (`docs/exp186-panel-window.json`, clean at
+   `161438d`). The panel is now inside the pool: best IoU `0.658` on `minimal_light_v4` and `0.819` on `custom_tile_v4`,
+   met on `24` of `24` boards against EXP-185's `0.000`. Their hold share stayed **`0.000`**.
+2. **The score ranks the true slot far below the channel panels.** The best candidate sits at a median rank of `504.5` and
+   `2392` of about `20,000`, and `319` on `fourwide`, while the confident box lands on a declared queue slot on `18` of
+   `24` layout boards. The wider pool also diluted the fitted layouts (`0.679 -> 0.518`). Determination **`window-fails`**:
+   no generalize gate holds and the fitted hold regressed.
+3. **The geometry family is closed.** The card's kill rule fired as written: a never-fitted hold share that stays `0.000`
+   with the panel in the pool ends this family. Do not propose a sixth variant of the candidate-crop search - not a wider
+   window, not a finer step, not another icon ladder, not another accept rule, side or extent term. Those are measured and
+   refused.
+4. **The reframe.** The slot read must stop being a search over crop candidates scored by a crop classifier and become a
+   read of the panel band as a whole, or a regression of the slot rectangle from the frame and the lattice, so the score
+   sees the channel's structure instead of one `16` by `32` window of it. That object is the next card's question.
+5. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
+   **no**, nothing is pushed or shipped.

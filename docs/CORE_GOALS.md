@@ -612,6 +612,16 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-186 measured that pivot and closes the family.** Declaring the window from the playfield and the frame put the
+panel inside the pool - best IoU `0.658` on `minimal_light_v4` and `0.819` on `custom_tile_v4`, met on `24` of `24`
+boards against `0.000` - and the hold share stayed **`0.000`** because the unchanged score ranks the true slot at a
+median **`504.5`** and **`2392`** of about `20,000` candidates and keeps choosing a channel panel on `18` of `24` boards.
+The fitted layouts regressed `0.679 -> 0.518`, pooled naming fell to `0.3667` against `0.455638`, the pooled offset rose
+to `25.38` cells against `22.7`, and the determination is **`window-fails`** (`docs/exp186-panel-window.json`). The
+candidate-crop search family is closed: no sixth variant of that search is admitted, and the next card reads the panel
+band as a whole or regresses the slot rectangle from the frame and the lattice (DIRECTION addendum one hundred and
+twelve). `src/` is untouched, `0.455638` stays deployed and `0.540030` banked.
+
 **EXP-185 diagnoses instead of searching, and names the pool as the obstacle.** On the whole `164`-board population the
 unmodified head's candidate pool reaches IoU `0.5` with the true hold slot on `56` of `56` fitted boards (best `0.734`) and
 `60` of `60` held-out real-match boards (`0.678`, best rank median `11`), but on **`0` of `24` boards of `minimal_light_v4`
