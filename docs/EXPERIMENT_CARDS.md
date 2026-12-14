@@ -16519,3 +16519,76 @@ refused in the same block; claim (2) is met, so the family stays open. What the 
 `991,105,024` and `993,898,496` B inside the declared `1,536` MiB and `2,700` s; the shape and its cost defect are V-397.
 Two instrument-side defects in the verdict arithmetic are V-398 and are corrected in the merged report's
 `claims_by_the_card_rule` block without touching the three block reports.
+
+## EXP-189 - the direction lives in the map: a label-free graph-manifold read of each client's own unlabelled cells
+
+Status: **pre-registered before its run**, 2026-12-14. Instrument `scripts/exp189_graph_map.py`. Read first: EXP-188's
+report `docs/exp188-feature-alignment.json` and addendum 114, EXP-145's `docs/exp145-fourwide-limit.json`, EXP-143's
+`docs/exp143-seed-block.json`, DIRECTION section 5. Working tree at `67869ff`, `runs/suite-checkpoint-r135-job.json` is
+green (`3,954` tests), `0.455638` deployed and `0.540030` banked.
+
+- Question: EXP-188 established the located cause and excluded the cheap explanations - a label-free moment alignment
+  lifts the shipped read to `0.512253`-class while `realmatch_fourwide` stays anti-ranked at `0.3131`-class, and a
+  first-order per-client constant reproduces that client's sub-chance AUROC exactly, so the defect is **which direction
+  the map points**, not where its cells sit nor the moments of their distribution. EXP-145's bound says that client's
+  information is present and linearly readable (`0.955133` fitted on its own rows). Can the direction be recovered,
+  without a label, from the **geometry of that client's own unlabelled cells** - a self-tuned kNN graph over their
+  features - and does it beat the banked read?
+- **The one change.** The read's map is fitted in a geometry the client itself supplies:
+  `w = (Xs^T Xs/n_s + lambda1 I + lambda2 X^T L X/n_u)^-1 (Xs^T ys/n_s + lambda1 w0)`, with `L = I - D^-1/2 W D^-1/2` the
+  symmetric normalised Laplacian of a self-tuned `k = 10` nearest-neighbour graph over one client's unlabelled cells at
+  one frame (`w_ij = exp(-d_ij^2/sigma_i^2)`, `sigma_i` that cell's own distance to its `k`-th neighbour, symmetrised by
+  the maximum of the two directed weights), `lambda1 = lambda2 = 1.0`, `Xs` a deterministic stride of `8,000` rows of the
+  seed's labelled fit design, and `w0` the `mixed` head (EXP-144). Three arms and their controls:
+  `graph` (candidate, in the `mixed` head's standardised space), `graph_swapped` (**the wrong-mechanism control**: the
+  identical estimator on the next client's graph - same pixels, same forward pass, same cost, wrong structure),
+  `composed` (the banked truth refit as `w0`, source rows dropped, the same manifold term in **that head's own**
+  standardised space, which is the space its `0.540030` was measured in), and `composed_swapped`. No target label, no
+  held-out label, no projection, no per-board term, no tuned constant; the graph is transductive over the client's own
+  `8,000` cells and is stated as such. Inference stays one linear map and plain `logit > 0`.
+- Population: EXP-142 through EXP-188's, unchanged - `120` held-out boards (`40` a client on the three held-out
+  real-match clients at `700000 + client_index*1000 + index`), fit corpus `540` boards a seed (the three training
+  clients, `180` a client, **both** pixel placements), seeds `s` in `{0,1,2}` at
+  `600000 + 20000*s + client_index*1000 + index`.
+- Admission: the frozen shipped checkpoint, the published `Linear(64, 1)` occupancy head, `src/` untouched, no training,
+  and every prior arm reproduced before any graph number is read - the shipped path and its board median at `1e-12`, the
+  truth refit and the `mixed` arm at `1e-6` per seed against EXP-143's and EXP-144's published figures. A block whose
+  gates are not all green is void and no claim is read from it.
+- **Claims, fixed here, all three seeds, worst seed decides:** (1) `the_graph_map_beats_the_banked_read` - pooled F1 at the
+  shipped frame at least `0.560030` (the banked `0.540030` plus the `0.020` floor), no client's median more than `0.020`
+  below its banked median (`0.708277`/`0.401248`/`0.687293`, `0.702022`/`0.404830`/`0.692121` and
+  `0.701795`/`0.390751`/`0.691608` per seed), and `fourwide`'s granted-frame AUROC at least `0.520`; (2)
+  `the_control_does_not_lift` - the candidate beats `graph_swapped` by at least `0.020` pooled; (3)
+  `composition_is_additive` - the composed arm reads at least `max(0.540030, graph) + 0.020` pooled, so the programme
+  learns whether the banked gain and this one are additive or redundant.
+- Kill: fixed here. The axis is dead when claim (1) is refused in all three seeds **and** `fourwide`'s granted-frame AUROC
+  stays below `0.520` in all three - label-free manifold refinement of this feature set is then a measured wall, and the
+  object becomes the frozen trunk itself rather than any read of it.
+- **The adoption rule, fixed here before the run.** `src/` takes the mechanism only if the worst seed meets claim (1) as
+  written - it beats `0.540030` by the `0.020` floor, no client is harmed, and `fourwide` is above chance. Anything less
+  ships nothing: `0.455638` stays deployed, `0.540030` stays banked, and the report states that the mechanism claim is
+  refused. There is no partial adoption, no per-client switch and no re-priced bar after the run.
+- **Resolution.** The unit is the board; `40` boards a client resolve `0.167` at a `0.3` spread, and the programme's
+  claim floor on the deciding population is `0.020`. A pooled `0.020` is a floor on claims, not evidence that this
+  population resolves it.
+- Cost: the same population and forward passes as EXP-188, whose three blocks measured `0.83` s a forward read
+  (`1,320` reads a seed, about `1,100` s) at peaks of `957,726,720`-`993,898,496` B; this card adds four graph builds a
+  client-frame (about `1` s each) and two `64 x 64` solves, so one seed per bounded launch at ceiling `2,048` MiB, wall
+  `2,400` s and `6,000` work items, CPU, `--threads 1`, three launches merged in process by `--parts`.
+- Disk: the merged report `docs/exp189-graph-map.json` (~`1` MB, per-board rows) and the three block reports; no frame,
+  crop, feature array, graph or snapshot retained.
+- Cheapest instrument: **`fourwide`'s granted-frame AUROC under `graph` against the `mixed` arm's committed
+  `0.186050`/`0.175564`/`0.173580`** - one number per seed on the same cells, and it is the number the whole axis rests on.
+
+**Instrument repairs and the pilot, disclosed before the run.** Two elements of the estimator above were made explicit
+after a `4`-board pilot of the instrument, and neither touches a bar, a claim, a population or a kill criterion; both are
+recorded as V-399. (1) **The manifold term is trace-normalised**: it is divided by its own trace and multiplied by the
+labelled data term's trace, so `lambda2 = 1.0` means the same thing on every client instead of meaning "however large this
+client's graph happens to be"; without it the pilot read `0.0106` pooled, because the term's scale is a property of the
+client and not of the design. (2) **The graph arms' intercept is rate-matched**: the bias is set so that the share of the
+client's own unlabelled cells above the crossing equals the source head's own positive share on that seed's labelled rows
+(`0.12`-class) - one scalar, no target label - because a new direction has its own level and a source head's intercept is
+not that level; without it the pilot read `0.0000`, a level artefact and not a direction measurement. After both repairs
+the pilot reads `0.105850`/`0.122563` for the candidate and its control, which is what it reads on `4` boards and `800`
+rows - not a deciding number, and the deciding read is the three-seed block below. The pilot's `fourwide` granted-frame
+AUROC is `0.248244` against the `mixed` arm's `0.199`, so the pilot does not decide the direction question either.
