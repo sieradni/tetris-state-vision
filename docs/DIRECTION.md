@@ -4477,3 +4477,30 @@ capacity-limited on pixels it already sees (EXP-193's `0.633031` board median, `
 declared quadratic term that adds `120` dimensions spends that capacity by taking it from `fourtris` and `blueprint`. The
 next card on this ground has to add capacity the control cannot imitate, and has to explain that transfer. `src/` takes
 nothing; the deployed read is `0.455638` and the banked read is `0.540030`.
+
+### 2026-12-14 - addendum one hundred and twenty-four: conditional capacity fails, and its own permutation beats it (EXP-198)
+
+EXP-197 opened the read's capacity and found that global interaction terms charge the two solved clients. This addendum prices
+the other way to spend capacity: conditionally. The read's own predicted map at the shipped frame labels every cell by its
+neighbour count `s` in `0..8`, four declared bands (`s = 0`, `s in {1,2}`, `s in {3,5}`, `s in {6,8}`) each get their own
+`Linear(64,1)` fitted on that band's own rows, and the control keeps the four band sizes and the same rows with the cells
+assigned by one seeded permutation.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| banked truth refit | `0.540030` | `0.534399` | `0.532207` |
+| banded read | `0.501685` | `0.493460` | `0.500684` |
+| permuted-partition control | `0.537128` | `0.531346` | `0.536816` |
+| `fourwide` granted AUROC | `0.527892` | `0.551991` | `0.492737` |
+
+The partition is not noise: the two sparse bands gain `+0.169910` to `+0.338267` and band `2` `+0.060063` to `+0.090295` in
+every seed, while band `3` loses `0.008495` in seed `1` and `0.000100` in seed `2`. But the pooled read is `0.031522`-`0.040939` below the banked read, and the *permuted* partition of the same four
+maps on the same rows reads level with the banked read and `0.035443`-`0.037886` above the structured one. The cause is
+calibration, not capacity: four maps each fitted on one band inherit that band's prevalence, so the pooled decision mixes four
+differently calibrated intercepts, while a permutation averages over the whole label mix and recovers the global one. `fourwide`
+pays `0.044909`-`0.054426`.
+
+**The kill does not fire.** `fourwide`'s granted-frame AUROC stays above `0.520` in two of three seeds, so conditional capacity
+stays open as a ground. What the record now carries is sharper: the read is capacity-limited on pixels it already sees, global
+capacity charge the solved clients (EXP-197), and per-region capacity must share its calibration or it loses to its own
+permutation (EXP-198). `src/` takes nothing; the deployed read is `0.455638` and the banked read is `0.540030`.

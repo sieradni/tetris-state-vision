@@ -17745,3 +17745,54 @@ and the block re-runs from a clean tree. No gate is adjusted.
 trained, the fit population unchanged at `540` boards, the inference image unchanged. The read's parameter count grows from
 `65` to `260` (`4 x 65`) and the fit rows are partitioned by the read's own predicted neighbourhood structure; the control
 has the same `260` on the same rows with the partition permuted.
+
+### Result: EXP-198 - `capacity-fails`, the control reads level with the banked read, and the kill does not fire
+
+Run at `docs/exp198-banded-read.json` (three blocks, `2,075.108` s, `void: false`, all five gates green in every seed).
+Shipped frame, `120` held-out boards, pooled F1:
+
+| seed | base | truth (banked) | **banded** | banded control | banded - banked | banded - control |
+|---|---|---|---|---|---|---|
+| 0 | `0.455638` | `0.540030` | **`0.501685`** | `0.537128` | `-0.038345` | `-0.035443` |
+| 1 | `0.455638` | `0.534399` | **`0.493460`** | `0.531346` | `-0.040939` | `-0.037886` |
+| 2 | `0.455638` | `0.532207` | **`0.500684`** | `0.536816` | `-0.031522` | `-0.036132` |
+
+Board median `0.610470`/`0.566964`/`0.596483` against the banked `0.616516`/`0.604826`/`0.614144`. Granted frame `0.463362`/
+`0.423485`/`0.448564` against the control's `0.462668`/`0.454586`/`0.468739`. Per-client own medians against the banked read:
+`fourtris` `+0.002040`/`-0.025719`/`-0.000444`, `fourwide` `-0.051942`/`-0.044909`/`-0.054426`, `blueprint`
+`+0.000355`/`-0.012835`/`-0.021540`. Granted-frame `fourwide` AUROC `0.527892`/`0.551991`/`0.492737` against the shipped head's
+`0.5797`, and the control's `0.492914`/`0.419097`/`0.436459`. Band counts per seed `77,377`/`12,506`/`11,966`/`6,151`,
+`77,035`/`12,664`/`11,976`/`6,325` and `76,605`/`12,488`/`12,458`/`6,449`.
+
+**The band profile, which is the card's own account checked.** Per band (`s = 0`, `s in {1,2}`, `s in {3,5}`, `s in {6,8}`),
+shipped frame, seed 0: `base` `0.084396`/`0.301262`/`0.503175`/`0.574655` and `banded`
+`0.254306`/`0.639529`/`0.591168`/`0.604693`; seed 1 `0.281776`/`0.626976`/`0.563238`/`0.566160`; seed 2
+`0.267134`/`0.621545`/`0.593470`/`0.574555`. So the account's first two predictions **hold in part**: the shipped head's residual is
+concentrated in the low-structure bands (`0.084396` and `0.301262` against `0.574655`); the band maps lift the two sparse
+bands in every seed by `+0.169910` to `+0.338267` and band `2` in every seed
+(`+0.087993`/`+0.060063`/`+0.090295`), while band `3` falls `0.008495` in seed `1` and `0.000100` in seed `2`.
+
+- `the_banded_read_beats_the_banked_read` - **refused.** The bar is `0.560030` and the best seed reads `0.501685`,
+  `0.058345` short and `0.038345` *below* the banked read; every seed is below the banked read. The per-client clause fails:
+  `fourwide` loses `0.044909`-`0.054426`, beyond the `0.020` bound in all three seeds, and `fourtris` `-0.025719` and
+  `blueprint` `-0.021540` breach it in seed `1` and seed `2`.
+- `the_control_does_not_lift` - **refused, and inverted.** The gap is `-0.035443`/`-0.037886`/`-0.036132`: the permuted
+  partition reads *higher* than the structured one in every seed, and it sits level with the banked read
+  (`0.537128`/`0.531346`/`0.536816` against `0.540030`/`0.534399`/`0.532207`).
+
+**The measured cause, named.** The partition is real - the band maps lift the two sparse bands by `+0.169910` to `+0.338267` - but the structure
+it names is not the structure that carries the pooled read. Four maps each fitted on one band's own cells inherit that band's
+prevalence: band `0` is `77,377` of `108,000` fit rows and almost all empty, so its map is tuned to a near-empty class, and the
+pooled decision mixes four differently calibrated intercepts. A permuted partition of the same four maps on the same rows
+averages over the whole label mix, recovers the global calibration (`0.531346`-`0.537128`, level with the banked read), and
+therefore beats the structured arm by `0.035443`-`0.037886`. The cost lands on `fourwide`, whose granted-frame direction falls
+from `0.5797` to `0.527892`/`0.551991`/`0.492737`. So the account's third prediction is **falsified**: a solved client does pay
+for a conditional partition, and it pays more than it pays for a global one.
+
+**The kill does not fire, and the card says so.** The kill needs claim `1` refused in all three seeds **and** `fourwide`'s
+granted-frame AUROC below `0.520` in all three; the first half holds, the second does not (`0.527892`/`0.551991`/`0.492737` -
+above `0.520` in two of three seeds). The conditional-capacity ground is therefore **not** closed. What this card settles is
+that capacity partitioned by the cell's own neighbourhood structure, fitted per band on the band's own rows, does not beat the
+banked read and loses to its own permutation. A further card on this ground must share calibration across the capacity it adds
+(a single intercept or a pooled calibration step over the partitioned maps) so that conditional capacity cannot buy one band's
+fit at the pooled read's expense, and it must show that account in its own per-band table.
