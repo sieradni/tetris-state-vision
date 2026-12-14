@@ -260,6 +260,10 @@ def summarise(per_seed, seeds):
     elif aggregation["the_pyramid_beats_the_banked_read"]["met"] and \
             aggregation["the_control_does_not_lift"]["met"]:
         attribution = "pyramid-adopts"
+    elif aggregation["the_control_does_not_lift"]["met"] and all(
+            per_seed[str(block)]["claims"]["the_pyramid_beats_the_banked_read"]["pooled_beats_banked"] for block in seeds):
+        # The read gains, the wrong layout does not share the gain, and the bar is missed on a client's own trade.
+        attribution = "input-pyramid-lifts-but-harms-a-client"
     elif aggregation["the_pyramid_beats_the_banked_read"]["met"]:
         attribution = "pyramid-lifts-but-not-over-its-control"
     else:

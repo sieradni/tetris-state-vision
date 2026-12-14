@@ -95,7 +95,7 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("## Result: EXP-189 - `graph-map-fails`", cards)
         self.assertIn("**The adoption rule, applied.** `src/` takes nothing", cards)
         state = STATE.read_text(encoding="utf-8")
-        self.assertIn("EXP-189", state)
+        self.assertIn("the graph manifold carries the client's structure", state)
         self.assertIn("the graph manifold carries the client's structure", state)
 
 

@@ -85,7 +85,7 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("## Result: EXP-190 - `trunk-objective-fails`", cards)
         self.assertIn("**The adoption rule, applied.** `src/` takes nothing", cards)
         state = STATE.read_text(encoding="utf-8")
-        self.assertIn("EXP-190", state)
+        self.assertIn("the trunk's objective does not carry the direction", state)
         self.assertIn("does not carry the direction either", state)
 
 

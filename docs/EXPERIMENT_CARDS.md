@@ -17003,3 +17003,48 @@ the refusal, if it comes, is attributed to the input axis rather than to a badly
 - Cost: three read blocks of `2,048` MiB and `2,400` s, one seed a block, three feature streams at both placements a seed
   (`3,960` forwards at the `0.30`-`0.33` s a forward the EXP-190 and EXP-191 blocks measured, so `1,150`-`1,300` s a block),
   plus the `6`-row legibility table above at `60` boards a row (`16` minutes measured, `2026-12-14`).
+
+## Result: EXP-192 - `input-pyramid-lifts-but-harms-a-client`: the pixels carry the direction, and its price is refused
+
+Merged report `docs/exp192-input-pyramid.json` from three bounded per-seed blocks (parts `runs/exp192-read-s0.json` to
+`-s2`, receipts `runs/exp192-read-s0-job.json` to `-s2-job.json`, all `passed`, all `git_dirty: false`, admitted at
+`f4baa4f`, `1,514.762` s for seed `0` alone and `4,658.525` s for the three with two in parallel, peaks
+`1,938,370,560` B). `void: false`, `merged_from` three. All five gates reproduced in every seed: `base` `0.455638` and
+`0.522488`, board median `0.398020`, `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`, `mixed` `0.516118`/`0.511457`/`0.516305` at `0.536250`/`0.546696`/`0.538257` with its
+three client medians - the input change is the only difference.
+
+| seed | shipped | banked | candidate | control | composed | `fourwide` AUROC before -> after |
+|---|---|---|---|---|---|---|
+| 0 | 0.455638 | 0.540030 | 0.606689 | 0.584794 | 0.529845 | 0.5797 -> 0.9039 |
+| 1 | 0.455638 | 0.534399 | 0.602261 | 0.581527 | 0.540632 | 0.5797 -> 0.9026 |
+| 2 | 0.455638 | 0.532207 | 0.595558 | 0.573088 | 0.526635 | 0.5797 -> 0.9042 |
+
+Pooled, shipped frame, `120` held-out boards, `540` fit boards a seed. Candidate over banked
+`+0.0667`/`+0.0679`/`+0.0634`, so the `0.560030` bar clears in all three seeds, and the board median moves `0.398020` ->
+`0.622845`/`0.618803`/`0.611111`. The wrong-layout control gains `0.021895`/`0.020734`/`0.022470` less than the candidate
+in the same seeds, so claim `2` is **met**: the gain belongs to the correct spatial arrangement and not to the extra
+contrast alone. `fourwide`'s granted-frame AUROC rises `0.5797` -> `0.9039`/`0.9026`/`0.9042`, the highest the record has
+measured for that client.
+
+**The adoption rule, applied.** `src/` takes nothing, because the third component of claim `1` fails in all three seeds.
+`blueprint` is the strongest client and the pyramid costs it `0.0206`/`0.0355`/`0.0217` of its own median
+(`0.6667`/`0.6566`/`0.6699` against the banked `0.687293`/`0.692121`/`0.691608`), beyond the `0.020` trade, and `fourtris`
+pays `0.0111`/`0.0116`/`0.0078`. `fourwide` is paid `+0.1531`/`+0.1104`/`+0.1105`. The mechanism buys the unsolved client
+with the two solved ones, and the rule the programme fixed forbids that price. Claim `3` is refused as well: the two
+feature sets concatenated read `0.529845`/`0.540632`/`0.526635`, below the banked read and far below their own bar, so
+the input gain and the truth-refit map gain are not additive - the native half of the concatenation dilutes the
+pyramid's, and the pure control concatenation reads higher still
+(`0.551987`/`0.546696`/`0.540347`).
+
+**What this measures.** EXP-191's cause - a cell's own features already carry what its immediate neighbours add - was true
+of post-hoc aggregation and false of the input. The pixels do carry the cross-client direction that no read of the
+features reached. Two facts make it a mechanism and not a strength artefact: the row-reversed control, identical in every
+parameter and cost, gains `0.0207`-`0.0225` less; and the legibility probe shows the shipped head reading the transformed
+image *worse* (`0.2588` against `0.4758`), so the gain is a redistribution the refit finds and not a better image. The
+kernel is refused, not falsified: the axis is open, and what blocks adoption is a product-level per-client trade.
+
+- Kill: does not fire. Its condition was claim `1` refused **and** `fourwide`'s AUROC below `0.520` in all three seeds;
+  the AUROC is `0.90`, so the receptive-field axis stays open and this refusal is a cost claim, not a mechanism one.
+- Instrument: `scripts/exp192_input_pyramid.py` (`--seeds`, `--report`, `--parts`, `--legibility`), the six diagnostics
+  rows in the report, and `tests/test_input_pyramid_verdict.py` pinning the verdict.

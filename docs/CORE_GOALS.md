@@ -612,6 +612,15 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-192 attacked the pixels a cell receives and found the first mechanism that carries the direction.** A
+quarter-scale copy of the image blended into every pixel plus a local contrast normalisation, applied before the unchanged
+`prepare_image`: no parameter, no training, the encoder and checkpoint untouched. The read goes `0.540030` banked ->
+`0.606689`/`0.602261`/`0.595558`, the board median `0.398020` -> `0.622845`/`0.618803`/`0.611111`, and the unsolved
+client's granted-frame AUROC `0.5797` -> `0.9039`/`0.9026`/`0.9042`. The row-reversed control gains `0.0207`-`0.0225`
+less, so the gain is the correct spatial arrangement. `src/` takes nothing: `blueprint` loses `0.0206`-`0.0355` of its
+median, beyond the `0.020` trade, so the adoption rule refuses a mechanism that works. The input featurisation is the live
+axis and the per-client trade is the owner's to set.
+
 **EXP-191 attacked a cell's field of view and refused it.** The last untouched term was the one every earlier card
 held fixed: each cell received its own `64` features plus the means of its four one-cell and eight two-cell
 neighbours, and a learned `192 -> 64` map fitted on the fit boards returned the new feature vector, with a

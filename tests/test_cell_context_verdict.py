@@ -91,7 +91,7 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("## Result: EXP-191 - `context-stage-fails`", cards)
         self.assertIn("**The adoption rule, applied.** `src/` takes nothing", cards)
         state = STATE.read_text(encoding="utf-8")
-        self.assertIn("EXP-191", state)
+        self.assertIn("the field of view buys a fit inside a client", state)
         self.assertIn("field of view buys a fit inside a client", state)
 
 

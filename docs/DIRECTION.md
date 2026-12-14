@@ -4288,3 +4288,32 @@ that can be widened.
 6. **Nothing moves.** `src/` is untouched (`git diff cde123f HEAD -- src/` is empty), `0.455638` stays deployed, `0.540030`
    stays banked, the `166` captures stay **no** and the real-capture supervision channel stays closed because its data is not
    in the tree and its use needs the owner. Nothing is pushed or shipped.
+
+### 2026-12-14 - addendum one hundred and eighteen: the pixels carry the direction, and the trade is the blocker (EXP-192)
+
+EXP-191 closed the aggregation axis on the features. EXP-192 asked the remaining question of that line - whether the input
+the frozen trunk consumes carries enough of the board - with one transform and nothing else: a quarter-scale copy of the
+image blended into every pixel at `0.5`, then a local contrast normalisation with box radius `min(W,H)/40` and epsilon
+`0.05`, rescaled to the image's own per-channel mean and standard deviation. No parameter is added, nothing is trained,
+and the encoder, head and checkpoint are untouched.
+
+It is the strongest mechanism the record has measured. Pooled at the shipped frame on `120` held-out boards the read goes
+`0.455638` shipped and `0.540030` banked -> `0.606689`/`0.602261`/`0.595558`, the board median `0.398020` ->
+`0.622845`/`0.618803`/`0.611111`, and the unsolved client's granted-frame AUROC `0.5797` -> `0.9039`/`0.9026`/`0.9042`.
+The row-reversed control, the same pixels and the same cost with the board's rows in reverse, gains `0.0207`-`0.0225`
+less, so the gain is spatial and not contrast.
+
+`src/` still takes nothing. The rule is per client, and the pyramid pays for the unsolved client with the two solved
+ones: `blueprint` loses `0.0206`/`0.0355`/`0.0217` of its own median against the banked map, beyond the `0.020` trade,
+while `fourwide` gains `0.1105`-`0.1531`. A mechanism that clears the pooled bar by `+0.063` to `+0.068` and misses on
+one client's margin is a product decision, and the trade is the owner's to set. What the programme owns is the
+measurement, and it is now unambiguous: the input featurisation is the live axis.
+
+Two further facts, both measured. The legibility probe (`--legibility`, six variants, `60` held-out boards) shows the
+shipped head reads the transformed image *worse* - `0.2588` against `0.4758` - and that a `0.25` blend with no
+normalisation changes no decision at all, so the gain is something a refit finds in the features and not a better image.
+And the composed read (`128` dimensions, native and pyramid concatenated) is `0.529845`/`0.540632`/`0.526635`: not
+additive, because the native half dilutes the pyramid's. The next card on this axis should test a transform that keeps
+flat-region contrast: the row-reversed control's own legibility (`0.3461`) sits above the declared transform's
+(`0.2588`), which says the blend strength is where the shipped read is lost, and a transform that keeps it may hold
+`blueprint` while keeping `fourwide`.

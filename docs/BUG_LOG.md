@@ -8696,3 +8696,30 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **instrument-shape**, the class V-403 already carries. Its standing instrument - the card's own cheapest
   decisive instrument before the block - caught all three in `27` s, and the block ran `438`-`445` s a seed afterwards.
 - Named green runs: `runs/exp191-read-s0-job.json` to `-s2-job.json` and `runs/suite-checkpoint-r141-job.json`.
+
+## V-406 - a part report written inside `docs/` makes the next block's admission dirty
+
+- Symptom: seed `0` of EXP-192 was admitted clean and passed, but `docs/exp192-input-pyramid-part1.json` then sat untracked
+  in the tree, and the runner's admission samples `git status --porcelain`, so seeds `1` and `2` would have been admitted
+  with `git_dirty: true` if they had launched against it.
+- Root cause: EXP-191 wrote its three part reports into `docs/`, where they stayed untracked until the close-out commit;
+  that worked only because its blocks ran before the first part existed. A parallel or later block reads the same tree.
+- Repair: the parts live in `runs/`, which is gitignored, and only the merged `docs/exp192-input-pyramid.json` is
+  committed. Seed `0`'s part was moved there before the other two launched, so all three receipts record
+  `git_dirty: false`. No bar, population, claim or kill criterion moved.
+- Detection class: **admission-hygiene**, the class V-362 carries for report paths. Its standing instrument - the receipt's
+  own `git_dirty` field, read before the next launch - is what caught it.
+- Named green runs: `runs/exp192-read-s0-job.json` to `-s2-job.json` and `runs/suite-checkpoint-r142-job.json`.
+
+## V-407 - a backgrounded second block lost the shell variable that carried its unpriced reason
+
+- Symptom: seed `2`'s first launch died in under a second with `--unpriced needs a reason; the receipt carries it, so an
+  empty one is an omission`, and wrote no block and no receipt.
+- Root cause: the two blocks were launched from one shell as two `&`-backgrounded command lines, and the reason string was
+  set as a shell variable on the first line only; a backgrounded line runs in a subshell that had no copy of it. The
+  runner was right to refuse: an empty reason would have made the receipt's launch-budget bypass anonymous.
+- Repair: each block's line carries its own reason string, quoted at the call site, and `--unpriced` still refuses an empty
+  one. The block was relaunched and ran `1,500`-class seconds to a pass. No bar, population, claim or kill criterion moved.
+- Detection class: **launch-procedure**. Its standing instrument - the receipt file and the block's own log, read before
+  trusting a launch - caught it in `1` s.
+- Named green runs: `runs/exp192-read-s2-job.json` and `runs/suite-checkpoint-r142-job.json`.
