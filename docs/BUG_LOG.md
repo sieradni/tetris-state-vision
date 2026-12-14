@@ -8768,3 +8768,17 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **page-compression**, the class V-401, V-404 and V-408 carry. Its standing instrument - the focused
   guard set before the suite - caught all three before a suite was spent.
 - Named green runs: `runs/suite-checkpoint-r144-job.json` and the focused guard set at the same commit.
+
+## V-411 - the EXP-193 gate ran on a dirty tree and its receipt was never finalised
+
+- Symptom: `runs/suite-checkpoint-r144-job.json` records `git_dirty: true` and `status: running` with `exit_code: null`,
+  its log stops one minute in, and the launch shell returned `127`. No test failed: the suite never got to its summary.
+- Root cause: two faults in one launch. The readme edit was written but not staged, so the tree the gate sampled was dirty
+  (`M README.md`), and the job was already dead when the receipt was first read - the supervisor never wrote a terminal
+  status, so the receipt kept its `admitted` state.
+- Repair: the readme was committed, the tree verified clean before the next admission, and the gate re-issued as
+  `runs/suite-checkpoint-r145-job.json`, which is the receipt this page cites. `r144` is retained, unmodified, as the
+  interrupted attempt. No bar, population, claim or kill criterion moved.
+- Detection class: **admission-hygiene**, the class V-362, V-406 and V-411 carry. Its standing instrument - the receipt's own
+  `git_dirty` field and terminal status, read before any claim - caught both.
+- Named green runs: `runs/suite-checkpoint-r145-job.json`.

@@ -384,9 +384,9 @@ is unimplemented at this checkpoint.
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r144-job.json` - the full suite at the commit that carries this page, and it
-carries the EXP-183 to EXP-193 verdicts; `-r143` (`3,993` tests in `489.374` s, clean at `bb68eb2`) is the previous green,
-and every earlier number keeps its own receipt and its own repair.
+**Gate receipt:** `runs/suite-checkpoint-r145-job.json` - the full suite at the commit that carries this page, and it
+carries the EXP-183 to EXP-193 verdicts; `-r144` was admitted dirty (an unstaged readme) and left unfinalised (V-411), and
+`-r143` (`3,993` tests in `489.374` s, clean at `bb68eb2`) is the previous green.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
