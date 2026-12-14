@@ -385,6 +385,8 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-194 (2026-12-14): appearance diversity in the fit population lifts the pooled read and destroys the direction.** A photometric-jittered copy of every fit board, fit images only, reads `0.547846`/`0.537023`/`0.537753` against the banked `0.540030`/`0.534399`/`0.532207` (`+0.0026` to `+0.0078`, below the `0.020` floor) with the board median `0.613856`-`0.618037` and no client harmed beyond the trade, while `fourwide`'s granted-frame AUROC falls `0.5797` -> `0.4229`-`0.4740`. The mis-scoped control collapses to `0.186`-`0.208`, so the rows are not dead: they teach the map to ignore the appearance that carries that client's direction. `src/` takes nothing and the corpus-appearance ground is closed.
+
 **EXP-193 (2026-12-14): the contrast that protects a client loses the direction, and the receptive-field axis closes.** The
 mirror of EXP-192 - a low-frequency pass plus a gain-limited high-pass, so a flat region keeps its own level, then the same
 quarter-scale context - restores `blueprint` (`+0.013`-`+0.031` of its median) and drops `fourwide` from `0.401`-class to

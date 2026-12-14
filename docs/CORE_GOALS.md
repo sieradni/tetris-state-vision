@@ -612,6 +612,8 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-194 closed the corpus-appearance ground: the fit population's appearance is the wrong lever.** A photometric-jittered copy of every fit board (`0.85` gain, channel permutation, `0.10` offset), applied to fit images only, reads `0.547846`/`0.537023`/`0.537753` pooled against the banked `0.540030`/`0.534399`/`0.532207` - `+0.0026` to `+0.0078`, a quarter of the `0.020` floor - with the board median `0.613856`-`0.618037` and no client harmed beyond the trade. The mis-scoped control collapses to `0.186`-`0.208`, so the extra rows carry real board signal, and that is the cause: the rows teach the map to ignore appearance, and `fourwide`'s granted-frame AUROC falls `0.5797` -> `0.4229`-`0.4740`, below chance. Refused, and the kill fires. The per-client trade is a property of what the fit is asked to be invariant to, not of the read's capacity. `src/` is untouched.
+
 **EXP-193 closed the receptive-field axis with the mirror image of EXP-192.** Keeping a flat region's own level - a
 low-frequency pass plus a gain-limited high-pass clipped to `+/-2` local standard deviations, then the same quarter-scale
 context - restores `blueprint` (`+0.013` to `+0.031` of its median) and loses the direction: `fourwide` falls

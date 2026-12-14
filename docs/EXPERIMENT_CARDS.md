@@ -17283,3 +17283,44 @@ carry no board and the block is not launched.
 `60` held-out boards at the shipped frame, `35` s: native `0.4758`, jittered `0.4436`. The jitter is a legible board - it
 costs `0.0322` of the shipped read, far above the card's `0.30` stop rule - so the extra fit rows carry a real board and the
 block is launched unchanged. Both rows are carried in the report's `diagnostics` and enter no admission test.
+
+### Result: EXP-194 - `appearance-fit-fails`, and the corpus-appearance ground closes
+
+Run at `docs/exp194-appearance-fit.json` (three blocks, `1,718.152` s, `void: false`, all five gates green in every seed).
+Shipped frame, `120` held-out boards, pooled F1:
+
+| seed | base | truth (banked) | mixed | **jitter** | jitter control | jitter - banked |
+|---|---|---|---|---|---|---|
+| 0 | `0.455638` | `0.540030` | `0.516118` | **`0.547846`** | `0.208191` | `+0.007816` |
+| 1 | `0.455638` | `0.534399` | `0.511457` | **`0.537023`** | `0.191685` | `+0.002624` |
+| 2 | `0.455638` | `0.532207` | `0.516305` | **`0.537753`** | `0.186040` | `+0.005546` |
+
+Board median `0.618037`/`0.615490`/`0.613856` against the banked `0.616516`/`0.604826`/`0.614144` and the shipped
+`0.398020`. Per-client own medians against the banked read: `fourtris` `-0.006330`/`+0.002456`/`-0.000918`, `fourwide`
+`+0.019942`/`-0.007156`/`+0.008312`, `blueprint` `+0.018166`/`+0.002980`/`+0.004190` - **no client is harmed beyond the
+`0.020` trade**. Granted-frame `fourwide` AUROC `0.4740`/`0.4382`/`0.4229` against the shipped head's `0.5797`.
+
+- `the_jittered_fit_beats_the_banked_read` - **refused.** The pooled bar is `0.560030` and the worst seed reads `0.537023`;
+  the gain is `+0.0026` to `+0.0078`, a quarter of the `0.020` floor, and `fourwide`'s granted-frame AUROC is below the
+  `0.520` bar and below the shipped head's own `0.5797` in all three seeds.
+- `the_control_does_not_lift` - **met.** `jitter - jitter_control` is `0.339655`/`0.345338`/`0.351713` pooled, far above
+  `0.020`, so the extra rows do carry board signal and the refusal is not a dead arm.
+
+**The measured cause, named.** Appearance diversity is real and it is the wrong lever. The control collapses to
+`0.186`-`0.208` while the candidate holds `0.537`-`0.548`, so the jittered rows teach the map a genuine occupancy boundary
+that survives a palette change - and that is exactly what costs the unsolved client its direction: `fourwide`'s granted-frame
+AUROC falls from `0.5797` to `0.4229`-`0.4740`, below chance, because the map is now trained to ignore the colour difference
+that carries that client's signal. The pooled gain the same rows buy is `+0.0026` to `+0.0078`, below the floor. So the
+per-client trade is not a property of the read's capacity or of the input transform: it is a property of **what the fit
+population is asked to be invariant to**, and de-correlating appearance from occupancy destroys the one client whose
+direction lives in appearance.
+
+**Kill fires.** Claim `1` is refused in all three seeds and `fourwide`'s granted-frame AUROC is below `0.520` in all three,
+so the corpus-appearance ground is closed as a whole. A further card that varies the fit population's appearance has to say
+which of these three measurements it overturns.
+
+**What this leaves.** `src/` takes nothing and stays byte-identical to the EXP-193 close. The three grounds the pages named
+as open are now priced: decoding at `0.005` (EXP-040), the lattice at `stage-over-learned` (EXP-045), and the corpus's
+appearance at `+0.0078` worst seed with the direction destroyed (this card). What no card has varied is the **fit
+population's spatial support** - which boards the read is fitted on, not how they look - and the record's own best pooled
+number (`0.633031`) comes from a transform that changes what a cell sees, not from anything the fit was given.

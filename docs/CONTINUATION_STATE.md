@@ -4,10 +4,11 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The receptive-field axis is closed: the term that carries the direction is the term that destroys a client's contrast.**
-Removing a flat region's level (EXP-192) lifts `fourwide`'s AUROC `0.5797` -> `0.90` and costs `blueprint` `0.021`-`0.036`;
-keeping the level (EXP-193) restores `blueprint` (`+0.013`-`+0.031`) and drops that AUROC to `0.458`-`0.489`, below chance,
-with its row-reversed control higher in every seed. `src/` takes nothing; the read, lattice, decoding and corpus stay open.
+**The corpus-appearance ground is closed: what the fit is asked to ignore is what carries a client's direction.**
+Giving the read's fit population appearance diversity (EXP-194) lifts the pooled read `+0.0026` to `+0.0078` - a quarter of the
+`0.020` floor - and drops `fourwide`'s granted-frame AUROC `0.5797` -> `0.4229`-`0.4740`, below chance, while its mis-scoped
+control collapses to `0.186`-`0.208`. `src/` takes nothing; the receptive-field axis is closed with it and the fit
+population's spatial support is what no card has varied.
 
 **The panel's column is determined, its row is not (EXP-187), and the refusal wall's levers are closed (EXP-155 to
 EXP-160).** The predicted panel column lands within `0.12`-`0.71` cells while its row is `1.99`-`4.67` out on a
@@ -283,20 +284,21 @@ all**, noted boards included, so the notes cannot yet supervise refusal and "unk
 is unimplemented at this checkpoint.
 
 ## The latest checkpoints
-1. **2026-12-14 (seventy-five) - the contrast that protects a client loses the direction, and the axis closes.** A
+1. **2026-12-14 (seventy-six) - appearance diversity in the fit population lifts the pooled read and destroys the
+   direction.** A photometric-jittered copy of every fit board, fit images only: `0.547846`/`0.537023`/`0.537753` against the
+   banked `0.540030`/`0.534399`/`0.532207`, board median `0.613856`-`0.618037`, no client harmed, but `fourwide`'s granted
+   AUROC `0.5797` -> `0.4229`-`0.4740` while the control collapses to `0.186`-`0.208`. Refused; kill fires.
+2. **2026-12-14 (seventy-five) - the contrast that protects a client loses the direction, and the axis closes.** A
    low-frequency pass plus a gain-limited high-pass clipped to `+/-2` local standard deviations, so flat regions keep their
    level, then the quarter-scale context: `0.565487`/`0.561734`/`0.570539` pooled, `blueprint` `+0.013`-`+0.031`, but
    `fourwide` `-0.037`-`-0.095`, its AUROC `0.458`-`0.489`, and the control above the candidate in all three seeds. Refused.
-2. **2026-12-14 (seventy-four) - the pixels carry the cross-client direction, and the trade refuses them.** A
+3. **2026-12-14 (seventy-four) - the pixels carry the cross-client direction, and the trade refuses them.** A
    quarter-scale copy blended at `0.5` plus a local contrast normalisation, before the unchanged `prepare_image`, with no
    parameter and no training: `0.606689`/`0.602261`/`0.595558` against the banked `0.540030`, board median `0.398020` ->
    `0.611111`-`0.622845`, `fourwide` granted AUROC `0.5797` -> `0.90`, the control `0.0207`-`0.0225` behind, `blueprint` `0.021`-`0.036` down.
-3. **2026-12-14 (seventy-three) - the field of view buys a fit inside a client and no transfer.** Neighbour means through a
+4. **2026-12-14 (seventy-three) - the field of view buys a fit inside a client and no transfer.** Neighbour means through a
    `192 -> 64` map read `0.491655`/`0.494227`/`0.513775`, lose to their column-major control in two of three seeds, and fit
    the rows within `0.004` BCE; `fourwide` AUROC `0.2550`-`0.3726` is still below chance. Kill fires. `docs/exp191-cell-context.json`.
-4. **2026-12-14 (seventy-two) - the trunk's objective does not carry the direction either.** A paired-render consistency
-   term in a `300`-step fine-tune reads `0.473278`/`0.491511`/`0.462503` and loses to its wrong-pairing control by `0.024`;
-   `fourwide` collapses to `0.0143`-`0.0150` a board at AUROC `0.069`-`0.085`, and features agree at cosine `0.9959`. Kill fires.
 5. **2026-12-14 (seventy-one) - the graph manifold carries the client's structure and not its direction.** A self-tuned
    kNN graph on each client's own unlabelled cells beats its wrong-structure control by `+0.048`-`+0.050` and still reads
    `0.285642`/`0.273936`/`0.283881` against `0.455638` shipped, `0.371222`/`0.369644`/`0.360716` composed, `fourwide` below
@@ -368,25 +370,23 @@ is unimplemented at this checkpoint.
 
 ## Next
 
-**Next now:** the input line is closed, so the next card goes to the read (the pooled board median `0.633031` is the record's best while per-cell error still blocks the release gate); the per-client trade - `+0.11`-`+0.15` on `fourwide` for `0.021`-`0.036` on `blueprint` - is the one thing outside the tree, and the real-capture channel is not in the tree.
+**Next now:** the input line and the corpus-appearance ground are closed, so the next card goes to the fit population's
+spatial support - which boards the read is fitted on; the per-client trade (`+0.11`-`+0.15` on `fourwide` for `0.021`-`0.036`
+on `blueprint`) stays outside the tree.
 
 - **Measured, and what it prices.** The projection reads `0.504390` against the head's `0.862637` ceiling, and EXP-188's
-  `0.512253`, EXP-192's `0.606689` and EXP-193's `0.633031` board median sit above it: the read is capacity-limited on pixels
-  it already sees, and the arithmetic of [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) still prices a head that cannot
-  reach `0.026%` per-cell error while the `166` captures cannot supervise refusal.
-- **Decision rights:** a research decision below product and release scope is the agent's to take and state, with its
-  reason, in the same pass ([AGENTS.md](../AGENTS.md)); thresholds, bars, populations and refusal policy are card
-  parameters, pre-registration still binds, and a page that reserves one is stale.
-- **Do not** read RMS frame error as the objective, and do not read any pooled frame mean as a
-  frame's value: EXP-136 refuses cross-frame monotonicity, the exact frame is the best arm on `65`
-  of `120` boards and the worst on the `40` fourwide ones, and the rule is per client.
-- **Defects:** a new defect goes to [BUG_LOG.md](BUG_LOG.md) with symptom, root cause, detection
-  class, instrument and a named green run.
+  `0.512253`, EXP-192's `0.606689` and EXP-193's `0.633031` board median sit above it: the read is capacity-limited on pixels it
+  already sees, and [EXACTNESS_ARITHMETIC.md](EXACTNESS_ARITHMETIC.md) prices a head that cannot reach `0.026%` per-cell error.
+- **Decision rights:** a research decision below product and release scope is the agent's to take and state, with its reason,
+  in the same pass ([AGENTS.md](../AGENTS.md)); thresholds, bars, populations and refusal policy are card parameters.
+- **Do not** read RMS frame error as the objective, and do not read any pooled frame mean as a frame's value: EXP-136
+  refuses cross-frame monotonicity, the exact frame is best on `65` of `120` boards and worst on the `40` fourwide ones.
+- **Defects:** a new defect goes to [BUG_LOG.md](BUG_LOG.md) with symptom, cause, detection class, instrument, green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r150-job.json` - the full suite at the commit that carries this page, and it
-carries the EXP-183 to EXP-193 verdicts; `-r149` passed `4,003` tests in `503.658` s at `3c296ae` with `git_dirty: false`,
-`-r144` to `-r148` are the five interrupted attempts V-411 to V-413 record, and `-r143` is the last green before them.
+**Gate receipt:** `runs/suite-checkpoint-r150-job.json` - the full suite at the commit that carries this page, and it carries
+the EXP-183 to EXP-193 verdicts; `-r149` passed `4,003` tests in `503.658` s at `3c296ae` with `git_dirty: false`, and
+`-r144` to `-r148` are the five interrupted attempts V-411 to V-413 record.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was

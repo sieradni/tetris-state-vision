@@ -4355,3 +4355,37 @@ forbids, and that trade is the owner's to set: `+0.11` to `+0.15` on `fourwide` 
 next card starts from the closed line - the read, the lattice, the decoding and the corpus are open - and from the one
 measurement this family produced that no earlier card had: a fixed, untrained input transform moves the pooled board
 median by `0.235`, which means the read is capacity-limited on pixels it can already see.
+
+### 2026-12-14 - addendum one hundred and twenty: the corpus-appearance ground is closed, and the trade is what the fit is asked to ignore (EXP-194)
+
+The three grounds the last addendum left open are now priced, and this addendum closes the third. Decoding was already
+priced at `0.005` by EXP-040 (the checkpoint's own head reads `0.847703` at its `0.0` crossing and `0.862637` with the
+labels choosing the threshold, so no decoding rule on that logit can clear the `0.020` floor). The lattice was already
+closed by EXP-029, EXP-030 and EXP-045 (the deterministic stage reads `0.756720` against the checkpoint's own `0.675567`,
+`stage-over-learned`). The corpus was the one ground with no measurement on the property that matters, and EXP-194 supplies
+it: the read's fit population carries **one appearance per client**, so the card gave it a photometric-jittered copy of every
+fit board - `J(I) = clip(0.85*I[channels (2,0,1)] + 0.10*255, 0, 255)`, fit images only, the inference image unchanged.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| shipped read | `0.455638` | `0.455638` | `0.455638` |
+| banked truth refit | `0.540030` | `0.534399` | `0.532207` |
+| jittered fit | `0.547846` | `0.537023` | `0.537753` |
+| mis-scoped control | `0.208191` | `0.191685` | `0.186040` |
+| `fourwide` granted AUROC | `0.4740` | `0.4382` | `0.4229` |
+| board median | `0.618037` | `0.615490` | `0.613856` |
+
+The gain is `+0.0026` to `+0.0078` pooled, a quarter of the `0.020` floor, and no client is harmed beyond the trade
+(`fourtris` `-0.0063` to `+0.0025`, `fourwide` `-0.0072` to `+0.0199`, `blueprint` `+0.0030` to `+0.0182`). The control
+collapses to `0.186`-`0.208`, so the extra rows are not dead: they teach a real occupancy boundary that survives a palette
+change. That is the cause of the refusal, and it is the same cause EXP-192 and EXP-193 found from the other side:
+`fourwide`'s direction is carried by appearance, and a fit population that de-correlates appearance from occupancy trains the
+map to ignore it. The unsolved client's AUROC falls from `0.5797` to `0.4229`-`0.4740`, below chance, while the pooled read
+gains less than half the floor.
+
+**The ground is closed as a whole.** Claim `1` is refused in all three seeds and `fourwide`'s granted-frame AUROC is below
+`0.520` in all three, which is the card's kill condition. A further card that varies the fit population's appearance has to
+say which of these measurements it overturns. What remains unmeasured is the fit population's **spatial support** - which
+boards the read is fitted on rather than how they look - and the record's best pooled number (`0.633031`) still comes from
+changing what a cell sees, not from anything the fit was given. `src/` takes nothing; the deployed read is `0.455638` and the
+banked read is `0.540030`.
