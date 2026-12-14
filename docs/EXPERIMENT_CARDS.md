@@ -17920,3 +17920,87 @@ this card settles is that one intercept over band-conditioned slopes neither bea
 calibration. A further card on this ground must calibrate after the fact - one pooled calibration step fitted on the
 same rows and applied to every band - and must show in its own per-band table that no band's call rate moves beyond
 the declared tolerance.
+## EXP-200 - capacity first, one pooled calibration second (`postfit-pooled-calibration`)
+
+**Why this ground, from the receipts.** The measured state at the EXP-199 close is board median `0.633031` (EXP-193's
+featurisation, refused), banked read `0.540030`/`0.534399`/`0.532207`, EXP-193's featurisation
+`0.565487`/`0.561734`/`0.570539`, EXP-194's `0.547846`/`0.537023`/`0.537753` (`appearance-fit-fails`), EXP-195's
+`0.536099`/`0.535341`/`0.543115` against its control `0.541402`/`0.528047`/`0.538619` (`depth-support-fails`), EXP-196's
+`0.526283`/`0.525620`/`0.526734` against its control `0.535449`/`0.536027`/`0.525016` (`board-population-fails`), EXP-197's
+`0.529275`/`0.540923`/`0.542948` against its control `0.514076`/`0.504226`/`0.546127` (`capacity-fails`, bar `0.560030`,
+per-client bound `0.020`, kill unfired), EXP-198's `0.501685`/`0.493460`/`0.500684` against its permuted control
+`0.537128`/`0.531346`/`0.536816` (kill unfired), and EXP-199's `0.491723`/`0.490300`/`0.493835` against its permuted control
+`0.532957`/`0.535732`/`0.520343`, with band `0`'s call rate moving `0.017949` -> `0.228991`, `fourwide` paying
+`0.064393`-`0.067362` and the kill unfired. The trade stays `+0.11`-`+0.15` on `fourwide` against `0.021`-`0.036` on
+`blueprint`.
+
+EXP-199 named the failure precisely: band `0` is nearly all empty, its slopes straighten against the empty class, and its call
+rate moves `0.211042` - and no fitted intercept can absorb that, because it is a **post-decision boundary shift**, not a bias.
+So this card separates the two steps in time: the capacity model is fitted first and frozen, then exactly one pooled
+calibration is fitted on the same rows and applied identically to every cell.
+
+**Mechanism, one, in a fixed order.** `postfit-pooled-calibration`.
+
+1. **Capacity, fitted first and frozen.** The read's own predicted map at the shipped frame gives every visible cell a
+   neighbour count `s` in `0..8` and one of four declared bands (`s = 0`, `s in {1,2}`, `s in {3,5}`, `s in {6,8}`). The design
+   is `[1[band=k] * x for k in 0..3]`, `256` columns, fitted on all `540` fit boards with the solver's own bias. That model is
+   then frozen: no gradient of step 2 reaches a single slope.
+2. **Calibration, fitted second.** One pooled map `g(z) = alpha*z + up*relu(z+2) + down*relu(z-2) + beta` over the frozen
+   logit `z`, with **four** parameters and two declared knots at `z = -2` and `z = +2`. It is fitted by the line's published
+   Newton solver on the same `540` fit boards' visible cells, and it is applied identically to every band and every client, so
+   no region ever carries its own intercept at decision time. The map is monotone only if all three interval slopes are
+   positive; the report records them and the gate requires monotonicity.
+
+**Wrong-mechanism control, same size, same rows, same calibration step.** `capacity_control` uses the same `256` columns on the
+same fit rows with the band supplied by one seeded random permutation of the fit rows (`200000 + block`), and receives the
+**identical** four-parameter pooled calibration fitted on its own frozen logits. Neither arm can win or lose through a
+calibration mismatch.
+
+**The account, and the gate that checks it.** The account is that the capacity's per-band boundary shift can be re-placed by
+one pooled map because the map is monotone and piecewise, so it can move the near-zero scores (band `0`) without touching the
+high scores (band `3`). The gate, fixed before the run, in every seed at the shipped frame: **every band's call rate moves at
+most `0.020` absolute** between the uncalibrated `capacity` arm and the calibrated arm, **the pooled call rate moves at most
+`0.020`**, **both sparse bands gain F1** over the shipped head, and the map is monotone. This is claim `3`, a gate and not a
+narrative.
+
+**Primary statistic.** The shipped-frame pooled F1 of the `calibrated` arm on the `120` held-out boards, per seed, with the
+per-client own medians and the per-band table beside it. Nothing is averaged across seeds or frames.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; both steps fitted from zero by Newton with the
+line's published solver, imported from `scripts/exp139_surface_distillation.py` (`lambda = 1e-3`, `25` iterations, tolerance
+`1e-9`) and never typed (V-415). Arms: `base`, `truth`, `mixed` (the gates), `capacity`, `capacity_control`, `calibrated`,
+`calibrated_control`.
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257`; and the
+`capacity` arm must reproduce EXP-199's `0.491723`/`0.490300`/`0.493835` with its control `0.532957`/`0.535732`/`0.520343` at
+`1e-6`, so the frozen capacity model is the one EXP-199 measured and not a re-tuned one. A gate that does not reproduce stops
+the card: the cause is found and fixed and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, fixed here.**
+
+1. `the_calibrated_read_beats_the_banked_read` - **met** only if, in all three seeds, the shipped-frame pooled read is
+   `>= 0.560030`, **no held-out client's own median is more than `0.020` below its banked median**, and `fourwide`'s
+   granted-frame AUROC is `>= 0.520`. The per-client clause is the admission rule.
+2. `the_control_does_not_lift` - **met** only if `calibrated - calibrated_control >= 0.020` pooled in all three seeds.
+3. `the_calibration_holds` - **met** only if, in all three seeds, every band's call rate moves at most `0.020`, the pooled
+   call rate moves at most `0.020`, both sparse bands gain F1 over the shipped head, and the map is monotone.
+
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at both
+  placements, seeds `0/1/2`, both steps fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched and the mechanism claim is refused
+  outright, with the measured cause named in the same closing work.
+- Kill: claim `1` refused in all three seeds **and** `fourwide`'s granted-frame AUROC below `0.520` in all three closes the
+  post-fit-calibration ground as a whole.
+- Cost: three blocks at `2,048` MiB and `2,400` s each, one seed a block. A seed renders `660` boards and runs `1,320`
+  forwards, the same as EXP-199's `1,320` at `2,063.647` s for three, so `700`-`900` s a block is expected and `2,400` s is the
+  declared cap; two `256`-column fits and two four-parameter fits are the only added arithmetic. No accelerator.
+- Disk: one merged report and three part reports under `10` MB against the `1.5` GiB a card may retain; no checkpoint.
+
+**Shape change, disclosed.** Feature width `64` unchanged, encoder, head, checkpoint and training length unchanged, nothing
+trained, the fit population unchanged at `540` boards, the inference image unchanged. The read is `256` slopes, one fitted
+intercept, and four pooled calibration parameters (three slopes and one intercept); the control is the same size on the same
+rows with the partition permuted and the same four calibration parameters.
