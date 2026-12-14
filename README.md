@@ -385,6 +385,15 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-190 (2026-12-14): the trunk's features are already client-invariant, and its objective carries no
+direction.** Fine-tuning the trunk with a paired-render consistency term - the same board in two clients' styles must
+expose the same per-cell numbers, against a wrong-pairing control at the same cost - reads
+`0.473278`/`0.491511`/`0.462503` pooled against `0.455638` shipped and `0.540030` banked, loses to its control by
+`0.024`-`0.027`, and collapses the one unsolved client `0.401248` -> `0.014337` while the board median rises to
+`0.836932`. The features already agree across clients at cosine `0.9959`, so the term had nothing to move. No
+adoption: `src/` untouched, `0.455638` deployed, `0.540030` banked
+([docs/exp190-trunk-objective.json](docs/exp190-trunk-objective.json)).
+
 **EXP-189 (2026-12-14): the client's own manifold carries real information and not the direction, so the label-free line
 is closed.** Fitting the read's map in a self-tuned nearest-neighbour graph of each held-out client's own unlabelled cells
 beats its wrong-structure control by `+0.048`-`+0.050` and still reads `0.285642`/`0.273936`/`0.283881` pooled against
