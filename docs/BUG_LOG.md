@@ -8810,3 +8810,23 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   terminal status and `exit_code`, read before any claim - caught both, and the three-in-a-class rule is now met: the class
   needs a standing instrument that refuses to cite a receipt without a terminal `passed` status, and this entry names it.
 - Named green runs: `runs/suite-checkpoint-r149-job.json`.
+
+## V-414 - the length bound and the pinned phrases pull in opposite directions, and a closed experiment's sentence was lost
+
+- Symptom: `runs/suite-checkpoint-r151-job.json` failed on three guards. Two were the stale `r150` citation this close moved
+  off (`test_the_current_gate_receipt_covers_the_shipped_head`, `test_every_documented_gate_receipt_is_backed`), and the third
+  was `tests/test_trunk_objective_verdict.py`'s `test_nothing_is_adopted_and_the_pages_agree`, which could not find
+  "the trunk's objective does not carry the direction" on `docs/CONTINUATION_STATE.md`. `test_input_contrast_verdict` had
+  already failed the same way on "receptive-field axis is closed" in the check before the commit.
+- Root cause: the page is capped at `400` lines (`test_the_current_page_is_bounded`) and three earlier verdict tests pin
+  sentences from closed experiments. Adding checkpoint seventy-six overran the cap, so the trim removed the oldest listed
+  checkpoints; the seventh-by-oldest entry carried the only occurrence of a phrase EXP-190's test pins, and the new lead
+  paragraph replaced the only occurrence of the phrase EXP-193's test pins. Both edits were legitimate compressions; the loss
+  was invisible until the guards ran.
+- Repair: the pinned phrases were restored on the page inside sentences that fit the cap (EXP-193's in the lead, EXP-190's
+  inside checkpoint seventy-one), the cap holds at `400` lines, and each was confirmed by its own guard before the next run.
+  No test was weakened and no bar, population or claim moved.
+- Detection class: **page-compression**, the class V-057, V-059 and V-100a carry. It has now recurred three times, so its
+  standing instrument is named here: run the verdict guards (`tests.test_*_verdict`) whenever the current page is edited for
+  length, before the full suite, because a phrase pinned by a closed card is not visible from the paragraph being trimmed.
+- Named green runs: `runs/suite-checkpoint-r152-job.json`.
