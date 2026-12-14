@@ -9,10 +9,9 @@ refit (the cache is checked against EXP-181's counts and loss as a gate) at seve
 refuses all five claims (`threshold-fails`, six gates green): the fitted-layout hold box is `0.536` at **every threshold
 from `0.20` to `0.50`**, `fourtris` `0.200` and `fourwide`, `minimal_light_v4` and `custom_tile_v4` `0.000` at every one,
 while the accept rate already runs at `2.52`-`5.42` boxes a board; the dense grid is worse (`0.482`); queue `0.062`
-fitted and first queue `0.018`; pooled naming `0.0833`. The miss is a **side prior**: the strongest `hold` box is on the
-declared slot on `27` of `56` fitted boards and `0` of `24` never-fitted ones, where it sits `22.7` cells horizontally
-away at probability `0.95`. `0.455638` stays deployed and `0.540030` banked; the next card declares the side as an input
-(DIRECTION 108).
+fitted, first queue `0.018`, pooled naming `0.0833`. The miss is a **side prior**: the strongest `hold` box is on the
+declared slot on `27` of `56` fitted boards and `0` of `24` never-fitted ones, where it sits `22.7` cells away at
+probability `0.95`. `0.455638` stays deployed and `0.540030` banked; the next card declares the side as an input (108).
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against
