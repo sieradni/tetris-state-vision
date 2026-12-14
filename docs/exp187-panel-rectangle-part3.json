@@ -1,0 +1,1563 @@
+{
+ "experiment": "EXP-187",
+ "git": {
+  "head": "b916a1c2e39861dca58f4142b4fadc8df8008021",
+  "dirty": true,
+  "src_dirty": false
+ },
+ "form": {
+  "constants": {
+   "pad": 3.015457259990696,
+   "width": 2.3333574267942936,
+   "top": 0.5201671822873621,
+   "height": 1.1666787133971468,
+   "top_low": -4.19764217060839,
+   "top_high": 5.217176557569081,
+   "pad_side_-1": 2.8185987258019045,
+   "width_side_-1": 2.2976313529515524,
+   "pad_side_1": 4.381183104879789,
+   "width_side_1": 2.832035487684724
+  },
+  "fit": {
+   "pooled": {
+    "pad": 3.015457259990696,
+    "width": 2.3333574267942936,
+    "top": 0.5201671822873621,
+    "height": 1.1666787133971468,
+    "top_low": -4.19764217060839,
+    "top_high": 5.217176557569081
+   },
+   "by_side": {
+    "-1": {
+     "boards": 48,
+     "pad": 2.8185987258019045,
+     "width": 2.2976313529515524
+    },
+    "1": {
+     "boards": 8,
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724
+    }
+   },
+   "boards": 56,
+   "rule": "median per constant; per side when that side has at least 8 fitted boards"
+  },
+  "names": "pad: panel's far edge to the frame edge, cells; width, height, top: panel against the playfield top, cells; top band: fitted 5th-95th percentile, cells",
+  "deployed_report": "C:\\Users\\micha\\Code\\tetris-state-vision\\docs\\exp186-panel-window.json",
+  "comparison": "per client on the same population and seeds; EXP-186's rows carry the aggregate accuracy, not the per-board answer"
+ },
+ "per_group": {
+  "held-out layout": {
+   "boards": 24,
+   "iou_median": 0.0,
+   "iou_share": 0.0,
+   "band_iou_median": 0.11238807763314698,
+   "median_abs_dx_cells": 0.7063183134116704,
+   "median_dy_cells": 3.2875588572163084,
+   "naming": 0.20833333333333334,
+   "band_naming": 0.20833333333333334,
+   "deployed_naming": 0.0
+  }
+ },
+ "per_client": {
+  "custom_tile_v4": {
+   "boards": 12,
+   "iou_median": 0.0,
+   "iou_share": 0.0,
+   "band_iou_median": 0.09019819004022056,
+   "median_abs_dx_cells": 0.8231096513846198,
+   "median_dy_cells": 3.4183503106497293,
+   "naming": 0.16666666666666666,
+   "band_naming": 0.16666666666666666,
+   "deployed_naming": 0.0,
+   "group": "held-out layout"
+  },
+  "minimal_light_v4": {
+   "boards": 12,
+   "iou_median": 0.0,
+   "iou_share": 0.0,
+   "band_iou_median": 0.14483546614774268,
+   "median_abs_dx_cells": 0.4835122210421503,
+   "median_dy_cells": 3.1764726715290843,
+   "naming": 0.25,
+   "band_naming": 0.25,
+   "deployed_naming": 0.0,
+   "group": "held-out layout"
+  }
+ },
+ "claims": {
+  "the_mapping_localizes_the_panel": {
+   "claim": "each bar client's predicted rectangle reaches IoU `0.5` with the true panel on `0.50` of boards",
+   "bar": 0.5,
+   "per_client": {
+    "realmatch_fourtris": null,
+    "realmatch_fourwide": null,
+    "minimal_light_v4": 0.0,
+    "custom_tile_v4": 0.0
+   },
+   "median_iou": {
+    "realmatch_fourtris": null,
+    "realmatch_fourwide": null,
+    "minimal_light_v4": 0.0,
+    "custom_tile_v4": 0.0
+   },
+   "verdict": "refused"
+  },
+  "the_naming_reads_the_predicted_rectangle": {
+   "claim": "naming the predicted rectangle recovers `0.50` of each bar client's declared hold piece",
+   "bar": 0.5,
+   "per_client": {
+    "realmatch_fourtris": null,
+    "realmatch_fourwide": null,
+    "minimal_light_v4": 0.25,
+    "custom_tile_v4": 0.16666666666666666
+   },
+   "verdict": "refused"
+  },
+  "the_naming_beats_the_deployed_read": {
+   "claim": "pooled naming over the held-out real-match clients is `0.455638` and no bar client is below the deployed path on the same boards",
+   "bar": 0.455638,
+   "pooled": null,
+   "pooled_deployed": null,
+   "per_client": {
+    "realmatch_fourtris": [
+     null,
+     null
+    ],
+    "realmatch_fourwide": [
+     null,
+     null
+    ],
+    "minimal_light_v4": [
+     0.25,
+     0.0
+    ],
+    "custom_tile_v4": [
+     0.16666666666666666,
+     0.0
+    ]
+   },
+   "verdict": "refused"
+  },
+  "the_fitted_layouts_do_not_regress": {
+   "claim": "the seven fitted layouts name `0.839` from the predicted rectangle",
+   "bar": 0.839,
+   "measured": null,
+   "verdict": "refused"
+  },
+  "the_offset_shrinks_below_exp182": {
+   "claim": "the never-fitted median absolute horizontal offset of the predicted centre is below `22.7` cells",
+   "bar": 22.7,
+   "measured": 0.7063183134116704,
+   "verdict": "met"
+  }
+ },
+ "gates": {
+  "the_shipped_source_is_untouched": true,
+  "the_mapping_was_fitted_on_the_seven_fitted_layouts": true,
+  "every_board_has_a_declared_hold_and_a_playfield": true,
+  "the_deployed_comparison_is_the_committed_report": true,
+  "population_is_the_declared_block": false
+ },
+ "void": true,
+ "verdict": "rectangle-fails",
+ "family": "no_kill",
+ "pooled_naming_held_out": null,
+ "pooled_naming_deployed": null,
+ "never_fitted_offset_median": 0.7063183134116704,
+ "rows": [
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878000,
+   "cell": 15.613980770111084,
+   "frame_width": 512,
+   "playfield": [
+    104.22660064697266,
+    95.650390625,
+    264.0084285736084,
+    400.6459655761719
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "S",
+   "prediction": {
+    "rectangle": [
+     399.37294360509,
+     103.77227100647774,
+     443.5922912500714,
+     121.98877000235873
+    ],
+    "band": [
+     399.37294360509,
+     30.10848649331325,
+     443.5922912500714,
+     177.111285069158
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.09182770080097913,
+    "dx_cells": -0.8029613227511623,
+    "dy_cells": 3.4854406105663287,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878001,
+   "cell": 15.26189661026001,
+   "frame_width": 512,
+   "playfield": [
+    96.61695098876953,
+    93.25027465820312,
+    249.89168739318848,
+    397.1766662597656
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "empty",
+   "prediction": {
+    "rectangle": [
+     401.9126036130752,
+     101.18901241432312,
+     445.1348364227067,
+     118.99474231558155
+    ],
+    "band": [
+     401.9126036130752,
+     29.18629384351047,
+     445.1348364227067,
+     172.87428387729466
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.1013814541883428,
+    "dx_cells": -0.6877467676732318,
+    "dy_cells": 3.3831286404187835,
+    "localized": false,
+    "guess": "empty",
+    "named": true,
+    "band_guess": "empty",
+    "band_named": true,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878002,
+   "cell": 16.336647033691406,
+   "frame_width": 512,
+   "playfield": [
+    102.27294158935547,
+    91.68577575683594,
+    276.9396514892578,
+    395.8182373046875
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "Z",
+   "prediction": {
+    "rectangle": [
+     394.16019387641325,
+     100.18356341237438,
+     440.4261580256067,
+     119.24318175486479
+    ],
+    "band": [
+     394.16019387641325,
+     23.110377241868434,
+     440.4261580256067,
+     176.9169476902912
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.07461498611081373,
+    "dx_cells": -1.0238859965973537,
+    "dy_cells": 3.137391328970083,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878003,
+   "cell": 14.806189060211182,
+   "frame_width": 512,
+   "playfield": [
+    102.11182403564453,
+    90.83181381225586,
+    246.60149383544922,
+    394.10003662109375
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "T",
+   "prediction": {
+    "rectangle": [
+     405.19972178585937,
+     98.53350745611988,
+     447.1313746417468,
+     115.80757305920197
+    ],
+    "band": [
+     405.19972178585937,
+     28.680730227112804,
+     447.1313746417468,
+     168.07831628412544
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.11508177350313072,
+    "dx_cells": -0.5304870709414824,
+    "dy_cells": 3.2899500488544215,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878004,
+   "cell": 14.979073524475098,
+   "frame_width": 512,
+   "playfield": [
+    99.7197494506836,
+    91.89989471435547,
+    247.2247085571289,
+    396.05291748046875
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "L",
+   "prediction": {
+    "rectangle": [
+     403.95266835386536,
+     99.69151718285691,
+     446.3739361478175,
+     117.16728341027277
+    ],
+    "band": [
+     403.95266835386536,
+     29.02310401137516,
+     446.3739361478175,
+     170.04836596035062
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.10969438176316323,
+    "dx_cells": -0.5912740741172942,
+    "dy_cells": 3.3360195728556974,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878005,
+   "cell": 15.682147026062012,
+   "frame_width": 512,
+   "playfield": [
+    103.75959777832031,
+    96.1352767944336,
+    264.7962417602539,
+    401.3478698730469
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "S",
+   "prediction": {
+    "rectangle": [
+     398.8812455002792,
+     104.29261502519641,
+     443.29364240117627,
+     122.58864214086732
+    ],
+    "band": [
+     398.8812455002792,
+     30.307235112154743,
+     443.29364240117627,
+     177.951806631156
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.09007246359860321,
+    "dx_cells": -0.8246699962664557,
+    "dy_cells": 3.506006585449489,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878006,
+   "cell": 15.801386833190918,
+   "frame_width": 512,
+   "playfield": [
+    105.55860900878906,
+    96.35784912109375,
+    268.9508476257324,
+    401.62884521484375
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "O",
+   "prediction": {
+    "rectangle": [
+     398.02114270652316,
+     104.5772119863473,
+     442.771230972754,
+     123.01235364678509
+    ],
+    "band": [
+     398.02114270652316,
+     30.029281395995397,
+     442.771230972754,
+     178.79647408429815
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.08707169767369834,
+    "dx_cells": -0.8621935140468007,
+    "dy_cells": 3.5019625533539567,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878007,
+   "cell": 15.672311305999756,
+   "frame_width": 512,
+   "playfield": [
+    104.82280731201172,
+    95.28987503051758,
+    265.8033752441406,
+    400.22119140625
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "J",
+   "prediction": {
+    "rectangle": [
+     398.95219269910353,
+     103.44209704248983,
+     443.3367344917374,
+     121.7266490329332
+    ],
+    "band": [
+     398.95219269910353,
+     29.503120181550358,
+     443.3367344917374,
+     177.05509017910435
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.0903239164818379,
+    "dx_cells": -0.8215493065027839,
+    "dy_cells": 3.453571980880675,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878008,
+   "cell": 15.947407245635986,
+   "frame_width": 512,
+   "playfield": [
+    106.55793762207031,
+    93.8743782043457,
+    273.3077583312988,
+    398.2710266113281
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "empty",
+   "prediction": {
+    "rectangle": [
+     396.96786555258046,
+     102.16969609609724,
+     442.1314888087821,
+     120.77519666345617
+    ],
+    "band": [
+     396.96786555258046,
+     26.932869038198305,
+     442.1314888087821,
+     177.07481744028507
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.08351349305571124,
+    "dx_cells": -0.9073802829885621,
+    "dy_cells": 3.3242725746915713,
+    "localized": false,
+    "guess": "empty",
+    "named": true,
+    "band_guess": "empty",
+    "band_named": true,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878009,
+   "cell": 15.57102632522583,
+   "frame_width": 512,
+   "playfield": [
+    103.35521697998047,
+    95.42515182495117,
+    262.21813201904297,
+    400.5403747558594
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "S",
+   "prediction": {
+    "rectangle": [
+     399.6827834055696,
+     103.52468871386623,
+     443.7804825382822,
+     121.69107367325381
+    ],
+    "band": [
+     399.6827834055696,
+     30.063555082529845,
+     443.7804825382822,
+     176.66194534621042
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.09294897429251688,
+    "dx_cells": -0.7891841457057072,
+    "dy_cells": 3.4775461955365583,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878010,
+   "cell": 16.20792865753174,
+   "frame_width": 512,
+   "playfield": [
+    106.7933349609375,
+    94.75843048095703,
+    278.49022674560547,
+    399.6817932128906
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "L",
+   "prediction": {
+    "rectangle": [
+     395.08866766053285,
+     103.18926306145991,
+     440.99009680052495,
+     122.09870841446178
+    ],
+    "band": [
+     395.08866766053285,
+     26.72334564988958,
+     440.99009680052495,
+     179.31805591978372
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.07746708979123171,
+    "dx_cells": -0.9859778005751093,
+    "dy_cells": 3.343121076554714,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "custom_tile_v4",
+   "group": "held-out layout",
+   "seed": 878011,
+   "cell": 15.696585655212402,
+   "frame_width": 512,
+   "playfield": [
+    103.59095764160156,
+    96.32081604003906,
+    264.85486221313477,
+    401.65643310546875
+   ],
+   "declared_hold": [
+    413.49899799599194,
+    48.198396793587165,
+    454.54108216432866,
+    68.71943887775551
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 4,
+   "world": "J",
+   "prediction": {
+    "rectangle": [
+     398.77709651204043,
+     104.48566477184312,
+     443.23038412308495,
+     122.79853712879444
+    ],
+    "band": [
+     398.77709651204043,
+     30.432166159152757,
+     443.23038412308495,
+     178.21267475428832
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.08970443264405065,
+    "dx_cells": -0.8292440183177835,
+    "dy_cells": 3.5156169836414475,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870000,
+   "cell": 13.119986534118652,
+   "frame_width": 512,
+   "playfield": [
+    64.15568542480469,
+    82.29924011230469,
+    179.0659065246582,
+    377.27825927734375
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "empty",
+   "prediction": {
+    "rectangle": [
+     417.3626691978993,
+     89.12382653940531,
+     454.518936660469,
+     104.43063554881876
+    ],
+    "band": [
+     417.3626691978993,
+     27.226231358874024,
+     454.518936660469,
+     150.74852629373055
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.1510258933679615,
+    "dx_cells": -0.42586072355535437,
+    "dy_cells": 3.1345722454749647,
+    "localized": false,
+    "guess": "empty",
+    "named": true,
+    "band_guess": "empty",
+    "band_named": true,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870001,
+   "cell": 13.182951927185059,
+   "frame_width": 512,
+   "playfield": [
+    63.66140365600586,
+    82.79674911499023,
+    179.14687156677246,
+    379.1438903808594
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "O",
+   "prediction": {
+    "rectangle": [
+     416.90848605394456,
+     89.65408807318384,
+     454.24307374417435,
+     105.03435746636853
+    ],
+    "band": [
+     416.90848605394456,
+     27.459434172335094,
+     454.24307374417435,
+     151.57453686906024
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.14824721816222486,
+    "dx_cells": -0.45151571677254926,
+    "dy_cells": 3.1626101351808793,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870002,
+   "cell": 13.519298553466797,
+   "frame_width": 512,
+   "playfield": [
+    64.75361633300781,
+    83.92063522338867,
+    185.7945613861084,
+    382.6106872558594
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "empty",
+   "prediction": {
+    "rectangle": [
+     414.48234431570273,
+     90.9529306584471,
+     452.7694775877255,
+     106.72560850083765
+    ],
+    "band": [
+     414.48234431570273,
+     27.17145749831144,
+     452.7694775877255,
+     154.45320271131322
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.1342360336165177,
+    "dx_cells": -0.5845110162094905,
+    "dy_cells": 3.194513680986002,
+    "localized": false,
+    "guess": "empty",
+    "named": true,
+    "band_guess": "empty",
+    "band_named": true,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870003,
+   "cell": 13.342676639556885,
+   "frame_width": 512,
+   "playfield": [
+    64.67253112792969,
+    83.34335708618164,
+    182.93152236938477,
+    380.5324401855469
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "O",
+   "prediction": {
+    "rectangle": [
+     415.7563567889721,
+     90.28377959795135,
+     453.54329053289916,
+     105.85039641306375
+    ],
+    "band": [
+     415.7563567889721,
+     27.335574955186225,
+     453.54329053289916,
+     152.9544568653024
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.1414237141332605,
+    "dx_cells": -0.5155087253117514,
+    "dy_cells": 3.178927568888288,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870004,
+   "cell": 13.166565895080566,
+   "frame_width": 512,
+   "playfield": [
+    63.56722640991211,
+    82.9132080078125,
+    178.70770263671875,
+    379.2948913574219
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "O",
+   "prediction": {
+    "rectangle": [
+     417.02668208537904,
+     89.76202348985744,
+     454.31486395118657,
+     105.12317564818879
+    ],
+    "band": [
+     417.02668208537904,
+     27.644675764528117,
+     454.31486395118657,
+     151.60550693931538
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.148965396244161,
+    "dx_cells": -0.4448629138404358,
+    "dy_cells": 3.174017774169881,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870005,
+   "cell": 13.45280408859253,
+   "frame_width": 512,
+   "playfield": [
+    64.50318145751953,
+    83.83556365966797,
+    184.25428199768066,
+    382.4455261230469
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "S",
+   "prediction": {
+    "rectangle": [
+     414.96198342603645,
+     90.83327085629504,
+     453.06080201380064,
+     106.52837102195807
+    ],
+    "band": [
+     414.96198342603645,
+     27.365505904459006,
+     453.06080201380064,
+     154.0212177842424
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.13689942812556755,
+    "dx_cells": -0.558745754284477,
+    "dy_cells": 3.198525397567874,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870006,
+   "cell": 12.948297500610352,
+   "frame_width": 512,
+   "playfield": [
+    63.752193450927734,
+    81.82308197021484,
+    175.9905242919922,
+    375.2783203125
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "T",
+   "prediction": {
+    "rectangle": [
+     418.60109972654084,
+     88.55836139652583,
+     455.27113775336875,
+     103.6648644652214
+    ],
+    "band": [
+     418.60109972654084,
+     27.47076234406962,
+     455.27113775336875,
+     149.37663615082948
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.15887082707464187,
+    "dx_cells": -0.3546389899883926,
+    "dy_cells": 3.1247295280099947,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870007,
+   "cell": 12.479101657867432,
+   "frame_width": 512,
+   "playfield": [
+    65.75543212890625,
+    79.47479248046875,
+    173.05047798156738,
+    364.04876708984375
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "empty",
+   "prediction": {
+    "rectangle": [
+     421.985511902968,
+     85.9660116273192,
+     457.32677065247384,
+     100.52511389387217
+    ],
+    "band": [
+     421.985511902968,
+     27.091989110095348,
+     457.32677065247384,
+     144.58046910941619
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.17350367704501118,
+    "dx_cells": -0.15000668006733853,
+    "dy_cells": 3.012546768030875,
+    "localized": false,
+    "guess": "empty",
+    "named": true,
+    "band_guess": "empty",
+    "band_named": true,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870008,
+   "cell": 13.046568393707275,
+   "frame_width": 512,
+   "playfield": [
+    63.999202728271484,
+    82.07559204101562,
+    177.7718334197998,
+    376.39306640625
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "Z",
+   "prediction": {
+    "rectangle": [
+     417.89225029334614,
+     88.86198876088969,
+     454.840594976831,
+     104.08314238870798
+    ],
+    "band": [
+     417.89225029334614,
+     27.31076636986341,
+     454.840594976831,
+     150.14184282138692
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.15433167580462573,
+    "dx_cells": -0.3956340929497968,
+    "dy_cells": 3.1288595552244574,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870009,
+   "cell": 13.893452167510986,
+   "frame_width": 512,
+   "playfield": [
+    65.91261291503906,
+    85.11421966552734,
+    193.28954124450684,
+    386.09844970703125
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "S",
+   "prediction": {
+    "rectangle": [
+     411.783492510404,
+     92.34113753174577,
+     451.13024209524536,
+     108.5503324311823
+    ],
+    "band": [
+     411.783492510404,
+     26.79447895185269,
+     451.13024209524536,
+     157.598812617573
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.12014676472362784,
+    "dx_cells": -0.724889859150109,
+    "dy_cells": 3.224112268724243,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870010,
+   "cell": 13.925424098968506,
+   "frame_width": 512,
+   "playfield": [
+    66.41741180419922,
+    86.03224182128906,
+    194.1184368133545,
+    387.64715576171875
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "S",
+   "prediction": {
+    "rectangle": [
+     411.55287197997444,
+     93.27579043700604,
+     450.9901672093133,
+     109.52228630830024
+    ],
+    "band": [
+     411.55287197997444,
+     27.578294379852522,
+     450.9901672093133,
+     158.68363798463508
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.11900954624765883,
+    "dx_cells": -0.7365355783854585,
+    "dy_cells": 3.2851676655781956,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  },
+  {
+   "client": "minimal_light_v4",
+   "group": "held-out layout",
+   "seed": 870011,
+   "cell": 15.337877750396729,
+   "frame_width": 512,
+   "playfield": [
+    104.35908508300781,
+    91.259765625,
+    259.31343269348145,
+    394.8661804199219
+   ],
+   "declared_hold": [
+    420.434456928839,
+    45.10486891385767,
+    462.62172284644197,
+    66.19850187265918
+   ],
+   "declared_side": 1,
+   "declared_hold_side": "right",
+   "declared_queue_side": "left",
+   "declared_queue_count": 3,
+   "world": "O",
+   "prediction": {
+    "rectangle": [
+     401.3645350403567,
+     99.2380262766919,
+     444.8019491352502,
+     117.13240175676748
+    ],
+    "band": [
+     401.3645350403567,
+     26.87684317229855,
+     444.8019491352502,
+     171.2801818672302
+    ],
+    "used": {
+     "pad": 4.381183104879789,
+     "width": 2.832035487684724,
+     "top": 0.5201671822873621,
+     "height": 1.1666787133971468,
+     "top_band": [
+      -4.19764217060839,
+      5.217176557569081
+     ]
+    },
+    "iou": 0.0,
+    "band_iou": 0.0773117746704779,
+    "dx_cells": -1.2025684452570322,
+    "dy_cells": 3.4250845833030867,
+    "localized": false,
+    "guess": "empty",
+    "named": false,
+    "band_guess": "empty",
+    "band_named": false,
+    "deployed_naming": 0.0
+   }
+  }
+ ],
+ "seconds": 125.184
+}

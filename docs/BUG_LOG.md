@@ -8502,6 +8502,26 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   [exp180-slot-detector.json](exp180-slot-detector.json). The next card declares `1,152` MiB.
 - OPEN, and bounded: the overrun is `1.1%` of the ceiling on one instrument, no number moves, and nothing shipped.
 
+## V-396 - EXP-187's first launch held every board's pixels and died with an access violation over its own ceiling
+
+- Symptom: `scripts/exp187_panel_rectangle.py` was launched bounded at `1,280` MiB and `900` s over the `164` boards and
+  ended at `254.0` s with `exit_code: 3221225477` (`0xC0000005`, access violation) after `40` boards, with
+  `peak_job_commit_bytes: 1,427,046,400` - `145` MB **over** the declared ceiling - and no report written.
+- Root cause: the first version kept a list of every board's prepared pixel tensor (`3 x 512 x 512` floats each) so the
+  fit and the measurement could share one pass. `164` boards of that is about `0.5` GB beside the interpreter and the
+  torch pools, which put the job over its own declared line; the guard reserves `1,280` MiB, so the failure mode was the
+  child's, not the guard's, and it surfaced as a crash rather than a clean stop.
+- Repair: the instrument now streams one board at a time. The fit is one pass over the seven fitted layouts' `56` boards,
+  the measurement a second pass over the population, and no board's pixels outlive its row; the fitted constants are
+  written into the first part's report and reused by the later parts through `--constants`, so the fit is measured once.
+  Blocks: `--part 1` (`136` boards with the fit), `--part 2` (`60`) and `--part 3` (`24`), each bounded at `1,280` MiB and
+  `1,200` s, merged in process by `--merge`.
+- Detection class: **resource-budget** (a retained buffer that is the instrument's own, not the guard's). The standing
+  instrument is the same one V-395 names: the runner's `peak_job_commit_bytes` beside the declared `--memory-mib`, read on
+  every launch. Its named green run is `runs/exp187-part1-job.json` with the peaks recorded there.
+- Rule: an instrument that keeps per-board rasters is priced per board, not per population. `164` boards of prepared
+  pixels is a budget line, and it is `0.5` GB.
+
 ## V-395 - five instrument launches died to the host's commit pressure while the job itself stayed under a gigabyte
 
 - Symptom: `scripts/exp185_pool_diagnostic.py` was killed five times with `status: memory_pressure`, `exit_code: 125` and
