@@ -96,7 +96,7 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("**The adoption rule, applied.** `src/` takes nothing", cards)
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("EXP-189", state)
-        self.assertIn("belongs to the frozen trunk", state)
+        self.assertIn("direction is still the trunk", state)
 
 
 if __name__ == "__main__":

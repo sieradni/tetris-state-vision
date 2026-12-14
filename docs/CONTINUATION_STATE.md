@@ -384,7 +384,7 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r139-job.json` - the full suite at the commit that carries this page, and it
+**Gate receipt:** `runs/suite-checkpoint-r140-job.json` - the full suite at the commit that carries this page, and it
 carries the EXP-183 to EXP-189 verdicts; `-r135` (`3,954` tests in `499.984` s, clean at `e15ba27`) is the previous
 green, and every earlier number keeps its own receipt and its own repair.
 

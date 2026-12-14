@@ -8670,3 +8670,16 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   before its numbers are used.
 - Named green runs: `runs/exp190-train-candidate-job.json`, `-control-job.json`, `runs/exp190-read-s0-job.json` to
   `-s2-job.json` and `runs/suite-checkpoint-r139-job.json`.
+
+## V-404 - The EXP-189 page guard pinned a sentence the EXP-190 page rewrite removed
+
+- Symptom: `runs/suite-checkpoint-r139-job.json` failed one of `3,973` tests in `497.677` s - the EXP-189 verdict test's
+  page assertion, which read `belongs to the frozen trunk`, a phrase the new lead replaced.
+- Root cause: the EXP-190 lead was rewritten for length and no longer carries the EXP-189 wording, while the guard named a
+  sentence rather than the fact. The EXP-189 verdict itself is pinned by the report assertions and did not move.
+- Repair: the guard now names the phrase the page actually carries (`direction is still the trunk`), and the page keeps the
+  substance: EXP-188, EXP-189 and EXP-190 all refused, `src/` untouched, `0.455638` deployed, `0.540030` banked. No number
+  and no verdict changed.
+- Detection class: **documentation-contract**, the class V-401 already carries; the standing instrument named there (the
+  focused guard run before the full suite) would have caught this in under a second, and that run was skipped on this edit.
+- Named green runs: `runs/suite-checkpoint-r139-job.json` (the failure) and `runs/suite-checkpoint-r140-job.json` (the repair).
