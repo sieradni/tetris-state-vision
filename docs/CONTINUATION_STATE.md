@@ -6,9 +6,8 @@ the latest three checkpoints and what comes next. Every earlier checkpoint, unch
 
 **The cross-client inversion is not a feature-moment shift (EXP-188).** A label-free second-order alignment of a
 client's own unlabelled cells lifts the deployed read `0.455638` -> `0.512253`/`0.516568`/`0.515912` at the shipped
-frame and beats its wrong-statistics control by `0.073426`/`0.082028`/`0.075310`, while the inverted client's
-granted-frame AUROC moves only `0.186`-class -> `0.305`-class. Verdict `alignment-fails` on the mechanism, read
-claim and control met, kill not fired (`docs/exp188-feature-alignment.json`, addendum 114); `src/` untouched.
+frame and beats its wrong-statistics control by `0.073`-`0.082`, while the inverted client's granted-frame AUROC only
+moves `0.186`-class -> `0.305`-class: `alignment-fails` on the mechanism, kill not fired (addendum 114).
 
 **The panel's column is determined and its row is not (EXP-187, `rectangle-fails`).** The predicted panel's column
 lands within `0.12`, `0.14` and `0.71` cells on the fitted layouts, the held-out real-match clients and the two
@@ -386,10 +385,9 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**Gate receipt:** `runs/suite-checkpoint-r135-job.json` - `3,954` tests, clean at the commit that carries this page,
-and it carries the EXP-183 to EXP-188 verdicts; `-r134` (`3,954` tests in `508.197` s, peak `1,230,065,664` B, clean at
-`bc41e8e`) failed only on the two gate-citation guards this page repairs, `-r133` on twelve verdict guards whose
-literal receipt names a shortened page had dropped, and each earlier number keeps its own receipt and its own repair.
+**Gate receipt:** `runs/suite-checkpoint-r135-job.json` - `3,954` tests, clean at the commit that carries this page, carrying
+the EXP-183 to EXP-188 verdicts; `-r134` (`508.197` s, peak `1,230,065,664` B, clean at `bc41e8e`) failed only on the two
+gate-citation guards this page repairs, and `-r133` only on twelve verdict guards a shortened page had dropped.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
