@@ -17324,3 +17324,75 @@ as open are now priced: decoding at `0.005` (EXP-040), the lattice at `stage-ove
 appearance at `+0.0078` worst seed with the direction destroyed (this card). What no card has varied is the **fit
 population's spatial support** - which boards the read is fitted on, not how they look - and the record's own best pooled
 number (`0.633031`) comes from a transform that changes what a cell sees, not from anything the fit was given.
+
+## EXP-195 - the fit population's spatial support: depth-balanced fit cells
+
+**Why this ground, from the receipts.** The measured state at the EXP-194 close is board median `0.633031` (EXP-193's
+featurisation, refused), banked read `0.540030`/`0.534399`/`0.532207`, `fourwide`'s granted-frame AUROC `0.5797`, and the
+per-client trade `+0.11`-`+0.15` on `fourwide` against `0.021`-`0.036` on `blueprint`. EXP-194 gave the fit population
+appearance diversity and read `0.547846`/`0.537023`/`0.537753` with `fourwide`'s AUROC `0.4229`-`0.4740`, so appearance is
+not the missing term. The depth split of the shipped head's error says which spatial population is starved. A `60`-board
+probe (twenty a held-out client, `logit > 0`, no refit) reads:
+
+| client | surface band (depth `0`-`2`) | interior (depth `> 2`) | all cells |
+|---|---|---|---|
+| `realmatch_fourtris` | `0.4889` | `0.4797` | `0.4813` |
+| `realmatch_fourwide` | `0.4876` | `0.3235` | `0.3451` |
+| `realmatch_blueprint` | `0.6419` | `0.6067` | `0.6128` |
+
+`fourwide`'s surface band is level with the other two clients' (`0.4876` against `0.4889`); its whole gap sits in the
+interior, `0.3235` against `0.4797` and `0.6067`. The fit population is drawn uniformly over cells, so it is dominated by the
+surface band and by empty space high in the board, and it under-represents the deep interior where this client fails. The
+three other grounds are priced: decoding at `0.005` (EXP-040), the lattice at `stage-over-learned` (EXP-045), and the
+corpus's appearance at EXP-194. So the card varies **which spatial cells the fit sees**, and nothing else.
+
+**Mechanism, one.** The truth-refit read is fitted on the same `540` native own-frame fit cells with a **depth-balanced
+cell weight**: each cell's depth is its distance to its column's surface (`|r - top_c|`, `top_c` the highest filled cell;
+`99` when the column is empty), the cells are bucketed `b = 0` for depth `0`-`2`, `b = 1` for `3`-`6`, `b = 2` for `>= 7`,
+`b = 3` for an empty column, and each cell carries weight `1/n_b` so that every bucket carries total weight `1/4`. The
+weighted fit is the same L2 logistic model, fitted from zero by Newton, with the weights in the gradient and the Hessian.
+Nothing is added, nothing is trained, the encoder, head, checkpoint and the inference image are unchanged, and the deployed
+path is byte-identical to the EXP-194 close.
+
+**Wrong-mechanism control, same cells and same cost.** `depth_control` computes the same four buckets on the **transposed**
+board (rows and columns exchanged, so "depth" becomes distance along the row) and applies the identical weights to the
+identical cells. The control therefore has the same row count, the same cost and the same weight magnitudes, and its
+buckets are spatially wrong.
+
+**Primary statistic.** The shipped-frame pooled F1 of the `depth` arm on the `120` held-out boards, per seed, with the
+per-client own medians beside it. Nothing is averaged across seeds or frames.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; the read fitted from zero by Newton. Arms:
+`base`, `truth`, `mixed` (the gates), `depth`, `depth_control`.
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its
+three granted-frame client medians, all at `1e-6`. A gate that does not reproduce stops the card: the cause is found and
+fixed and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, fixed here.**
+
+1. `the_depth_balanced_fit_beats_the_banked_read` - **met** only if, in all three seeds, the shipped-frame pooled read is
+   `>= 0.560030`, **no held-out client's own median is more than `0.020` below its banked median**, and `fourwide`'s
+   granted-frame AUROC is `>= 0.520`. The per-client clause is the admission rule: a pooled gain that costs one client more
+   than the trade is refused.
+2. `the_control_does_not_lift` - **met** only if `depth - depth_control >= 0.020` pooled at the shipped frame in all three
+   seeds.
+
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched and the mechanism claim is refused
+  outright, with the measured cause named in the same closing work.
+- Kill: claim `1` refused in all three seeds **and** `fourwide`'s granted-frame AUROC below `0.520` in all three closes the
+  depth-support ground as a whole.
+- Cost: three read blocks at `2,048` MiB and `2,400` s each, one seed a block. A seed renders `660` boards and runs
+  `1,320` forwards (`540` fit boards at both placements, `120` decision boards at both placements), against EXP-194's
+  `1,860` at `1,718` s for three seeds, so `450`-`700` s a block is expected and `2,400` s is the declared cap. Plus the
+  `60`-board depth probe above, already run in `40` s. No accelerator.
+- Disk: one merged report and three part reports under `10` MB against the `1.5` GiB a card may retain; no checkpoint.
+
+**Shape change, disclosed.** Feature width `64`, head, encoder, checkpoint and training length unchanged, parameters added
+`0`, nothing trained, the fit population's boards and cells unchanged at `540` boards and theirs cells. Only the per-cell
+weight vector of the fit changes, and it is a declared function of the label grid's own geometry, computed from the fit
+labels and never from a held-out one.
