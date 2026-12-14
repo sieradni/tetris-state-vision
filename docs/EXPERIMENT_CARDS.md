@@ -18204,3 +18204,89 @@ construction in the record recovers (EXP-152, EXP-153, EXP-189, EXP-190, EXP-200
 decisive instruments run first. The next ground is **not** accuracy on this read family; it is coverage and
 abstention - what the read can say about a board it cannot settle - which is where the release surface already sits.
 One defect is recorded with this card and does not move anything: V-418.
+
+## EXP-202 - three views agree where the read is right (`view-consensus-confidence`)
+
+**Why this ground, from the receipts.** EXP-201's kill fired, so the read's capacity ground is closed and no further accuracy
+card is admitted on this read family: the banked read is `0.540030`/`0.534399`/`0.532207` and the deployed read is
+`0.455638`. The record's next ground is coverage and abstention - what the read can say about a board it cannot settle. Two
+objects are named there. This card takes the **second**: test-time consensus as a confidence, not a per-board risk head.
+The reason is two sentences long: consensus fits **nothing**, so no client or family label can enter the confidence
+anywhere, while a risk head fitted on the fit boards re-opens the object EXP-155 refused when it measured the read's own
+margin as a refusal rule at `0.881x` the random control's settled error against a `0.80x` bar. A confidence that is a
+function of three reads of the same pixels, and of nothing else, is information the record has never measured.
+
+**Mechanism, one.** `view-consensus-confidence`.
+
+1. **Three views of the same board**, all at the shipped frame, all label-free:
+   - `v0`, the read on the board's own pixels (`folded(..., None, "native")`), the shipped read;
+   - `v1`, the read on EXP-193's contrast-preserving featurisation of those same pixels (`mode = "contrast"`), a raster
+     nuisance the read was measured to survive at `0.633031` board median;
+   - `v2`, the read on the same pixels resampled to `0.9` of their size and back (a scale nuisance), also at the write frame.
+2. **Consensus, per cell.** A visible cell is *settled* only if all three views call it the same way; the board's
+   confidence is the share of its visible cells on which all three agree. Nothing else is read: no logit, no margin, no
+   colour statistic, no lattice, no client name, no corpus label.
+3. **Coverage.** Boards are ordered by confidence and the top share is settled, at the declared coverages `0.50` and `0.75`.
+
+**Control that holds the read constant and varies only the confidence source.** `consensus_control` uses the **identical
+three reads of the identical `120` boards** and changes one thing: the agreement score pairs each board's `v0` with the `v1`
+and `v2` of a **different** board, drawn by one seeded permutation per seed (`202000 + block`). The number of forwards, the
+read, the pixels and the coverage are all held fixed; only the meaning of the agreement changes. At every coverage the
+control settles exactly the same **number** of boards, by construction, and that is a gate.
+
+**Primary statistic.** The risk-coverage curve: at coverage `c`, the settled risk is the pooled per-cell error of the
+shipped read (`v0`) over the visible cells of the boards that share is settled, which holds the read fixed and varies only
+the ranking. The population risk (coverage `1.0`) is the same number over all `120` boards. Nothing is averaged across
+seeds or frames.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.20 --bar 0.020` plans `787` cases at `0.8` power, so
+`120` boards resolve `0.051200` on a per-board test and the card claims no per-board effect below that. Both claims are
+**ratio** claims on the pooled cell-level risk over the settled cells (`>= 18,000` cells at coverage `0.75` and `>= 12,000`
+at `0.50`), which is the deciding population every card since EXP-143 has used, and a ratio of `0.80` on those cells is far
+above what `24,000` cells resolve.
+
+**Population and protocol.** The `120` held-out boards of the standing block at `700000 + client_index*1000 + index`
+(`40` a held-out client), the shipped frame only, one block, three seeds. Nothing is fitted: the mechanism has no
+parameters, no fit population and no solver, so the three seeds exist for one purpose only - they draw three independent
+control pairings - and the candidate's numbers can differ between seeds only through threshold ties at the coverage
+boundary, which the report records board by board.
+
+**Gates, checked before any claim is read, in every seed.** `base` `0.455638` at the shipped frame at `1e-12` and the shipped
+board median `0.398020` at `1e-9`; a **nesting gate** `view_zero_is_the_shipped_read`, which requires `v0` to be the shipped
+read's own logits to the last bit, so the card cannot score a different read than the one it ranks; `coverage_matched`, which
+requires the candidate and the control to settle the identical number of boards at both coverages; and
+`confidence_is_label_free`, which requires the score function to take the three view masks and nothing else (its signature is
+asserted, and the source is pinned by the guard test). A gate that does not reproduce stops the card: the cause is found,
+the defect is numbered in `docs/BUG_LOG.md`, the failed receipt is kept and the block re-runs from a clean tree.
+
+**Claims, fixed here.**
+
+1. `the_consensus_lowers_the_settled_risk` - **met** only if, in all three seeds, the settled risk at coverage `0.75` is at
+   most `0.80x` the control's settled risk at the same coverage **and** no held-out client's settled risk exceeds its own
+   population risk by more than `0.020`. The per-client clause is the admission rule.
+2. `the_consensus_beats_chance_at_its_own_coverage` - **met** only if, in all three seeds, the settled risk at coverage `0.50`
+   is at most `0.80x` the population risk, which is what a confidence that ranks nothing would deliver.
+
+- Population: `120` held-out boards, shipped frame, `360` forwards a seed (three views a board), one block, seeds `0/1/2`.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched, the mechanism claim is refused,
+  and the measured cause is named in the same closing work.
+- Kill: both claims refused in all three seeds **and** the confidence's AUROC for "this board carries at least one error"
+  below `0.520` in all three closes the view-consensus confidence ground. Its consequence is stated before the run: the
+  abstention ground then keeps exactly one named object - a per-board risk **fitted** on the fit boards, which must first
+  answer EXP-155's `0.80x` bar that the margin failed - and no second label-free confidence is proposed on this family.
+- Cost: one block at `1,024` MiB and `1,200` s, three views a board, three control pairings inside it. `360` forwards is
+  the cost of EXP-200's `660`-forward block halved by the smaller view set, so `180`-`300` s is expected and `1,200` s is
+  the declared cap. No fit, no solver, no accelerator.
+- Disk: one report under `5` MB against the `1.5 GiB` a card may retain; no checkpoint.
+
+**Shape change, disclosed.** None to the model: encoder, head, checkpoint, feature width, inference image and both frames are
+unchanged, and nothing is trained or fitted. The card adds three inference passes a board and a ranking rule, and it writes
+the settled set board by board in its report.
+
+**Seven answers (DIRECTION section 2).** *Mechanism*: agreement of three label-free views of the same pixels, stated above.
+*Information*: EXP-024 to EXP-028 measured registration as the dominant nuisance term and EXP-193's featurisation as a raster
+the read survives, so a view disagreement is the board's own instability, not a new feature. *Generalization*: the score is a
+function of the pixels only and is decided on three never-fitted clients, so it transfers by construction. *Population*:
+`120` held-out boards, fixed block, one block of three pairings. *Kill*: numeric, above, with its consequence. *Cost*:
+`180`-`300` s, `1,200` s cap, under `5` MB. *Learning-path check*: nothing is trained, and `view_zero_is_the_shipped_read`
+proves the card ranks the banked read itself rather than a re-implementation of it.
