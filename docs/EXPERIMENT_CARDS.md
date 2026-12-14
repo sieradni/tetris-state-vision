@@ -16169,6 +16169,57 @@ repair it. The pivot is one **domain** card: declare the hold panel's window fro
 layouts' declared panel offsets) so the panel is inside the pool, then re-ask the score on the same population. Nothing
 is wired into `src/`; `0.455638` stays deployed and `0.540030` banked.
 
+## EXP-186 - the window is declared from the playfield and the frame: does the panel enter the pool, and does the
+score then find it?
+
+Status: **pre-registered before its run**, 2026-12-14. Instrument `scripts/exp186_panel_window.py`. Read first: EXP-185's
+report `docs/exp185-pool-diagnostic.json`, its result block, DIRECTION addendum 111 and PLAN step (xii); the working tree
+sits at `ed2e7c1` with `runs/suite-checkpoint-r129-job.json` green.
+
+- Question: EXP-185 measured that the two never-fitted layouts' hold panel is never in the candidate pool - best IoU
+  `0.000` on `0` of `24` boards - because the window is a fixed `0`-`6` cells outward from the playfield's side while
+  those panels sit `10.5`-`19.8` (`minimal_light_v4`) and `8.3`-`11.3` (`custom_tile_v4`) cells out on the `+1` side, where
+  the fitted layouts' holds sit `0.4`-`5.2` cells out on the `-1` side. Does declaring the window from the playfield
+  rectangle and the frame put the panel in the pool, and does the unchanged score then find it?
+- **The one declaration.** The window becomes: columns from `0` outward to the frame edge on each side, rows from `-5` to
+  the frame's bottom, both in cells of the read's own lattice. Nothing else changes: step `0.5` cell, icon ladder
+  `0.30`-`0.55`, crop, `checkpoints/exp183-side-fit.pt` with no refit, `0.10`-cell refinement, `0.30` suppression, seven
+  thresholds, the naming read and the four-role label scheme are EXP-179 to EXP-185's. No parameter is searched.
+- Population: EXP-185's, unchanged, `164` boards on the same seeds - `20` a held-out real-match client at `700000 +
+  client_index*1000 + index`, `12` each on `minimal_light_v4` and `custom_tile_v4` at `860000 + ...`, `8` a fitted layout
+  at `815000 + ...`, `8` a fitted real-match client at `810000 + ...`.
+- Admission: rendered boards only, the shipped read's own frame and lattice, the renderer's declared layout as truth,
+  `src/` untouched, the head read from the cache, the threshold calibrated on the fitted groups only.
+- **Claims, fixed here, per group** (the seven fitted layouts, `fourtris`, `fourwide`, `minimal_light_v4`,
+  `custom_tile_v4`), hold, queue and first queue apart with the accept rate beside them: (1)
+  `the_window_puts_the_slot_in_the_pool` - on each of the four bar clients at least `0.50` of boards carry a pool
+  candidate at IoU `0.5` with the true hold slot; (2) `the_hold_box_beats_the_deployed_read` - all four bar clients reach
+  `0.50` hold share; (3) `the_hold_does_not_regress_on_the_fitted_layouts` - `0.839`; (4)
+  `the_queue_head_recovers_the_queue_slots` - `0.50` every group; (5) `the_first_queue_slot_is_found` - `0.50` every
+  group; (6) `the_hold_is_named` - each held-out real-match client `0.50` and the pool `0.455638`; (7)
+  `the_offset_shrinks_below_exp182` - the never-fitted median absolute horizontal offset is below `22.7` cells.
+- Kill: per group, fixed here, a group is dead when its hold share is `0.000` and its pool ceiling is below `0.5` on more
+  than half its boards; the change is dead outright if the two never-fitted layouts' hold share stays `0.000` - that is
+  the statement that this geometry family is exhausted and the next pass reframes instead of proposing a sixth variant.
+- **The decision rule, fixed before the run.** `window-generalizes` if the four generalize gates all hold - beat the
+  deployed box on `fourtris` AND `fourwide` AND both never-fitted layouts, pooled naming over `0.455638`, and fitted hold
+  no worse than `0.839`. `window-rank-binds` if the ceiling claim is met on all four bar clients and the fitted hold does
+  not regress but the layout hold shares stay under `0.50` - then the pool is fixed and the score's ranking is the
+  obstacle. `window-fails` otherwise, with the measured ceiling named. Only `window-generalizes` wires anything into
+  `src/`.
+- **Resolution.** The unit is the board; `20` boards resolve `0.167` and `12` boards `0.215` at a `0.3` spread. The pool
+  ceiling is an IoU and its rank an integer.
+- Cost: `164` boards with `~20,000` candidates a board; the pilot measured `6.5` s a board (`26.2` s for `4`), so ~`1,100`
+  s plus overhead; ceiling `1,280` MiB, `2,400` s and `400` work items, read in per-client blocks as EXP-185's host
+  pressure requires (V-395).
+- Disk: the per-client blocks `docs/exp186-panel-window-part*.json` and the merged report `docs/exp186-panel-window.json`
+  (~`1` MB); no frame, crop or array is retained.
+- Cheapest instrument: **the best-pool IoU and its rank on the two never-fitted layouts** - the exact two numbers EXP-185
+  left at `0.000`.
+- Disclosed pilot: `4` boards (`2` `minimal_light_v4`, `2` `custom_tile_v4`) read inside the population, `26.2` s,
+  `20,286` candidates a board median, best-pool IoU **`0.730`** met on `4` of `4`. It shows the ceiling moved and says
+  nothing about the read.
+
 **Run shape, disclosed.** Five single launches of this instrument were killed by the host memory guard (exit `125`,
 `os_commit_pressure`) at `973`, `13`, `336` and `742` s with the job's own peak under `925` MB, so the same population was
 read as `15` short bounded blocks (`runs/exp185-slice-*-job.json`, all `passed`, peaks `808`-`874` MB inside the declared
