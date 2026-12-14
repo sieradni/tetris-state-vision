@@ -156,22 +156,16 @@ def group_summary(rows, group):
                 [abs(row["grids"]["pool"]["hold_best"]["offset"][0]) for row in members]))}
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--pilot", action="store_true")
-    parser.add_argument("--report", type=Path, default=None)
-    arguments = parser.parse_args(argv)
+PART_GROUPS = {1: ("fitted layout", "fitted real-match"),
+               2: ("held-out real-match",),
+               3: ("held-out layout",)}
 
-    started = time.perf_counter()
+
+def collect(part, pilot, started):
+    """Read the declared population's boards for one launch block."""
     read_parser = ImageParser.from_checkpoint(base.ARTIFACT)
     shapes = patterns()
-    torch.manual_seed(0)
-    torch.set_num_threads(4)
-    pilot = bool(arguments.pilot)
-    boards_each = 2 if pilot else 20
-    layouts_each = 2 if pilot else 12
-    fitted_each = 2 if pilot else 8
-
+    torch.set_num_threads(2)
     restored = torch.load(CACHE, weights_only=False)
     detector = previous.SideDetector()
     detector.load_state_dict(restored["state"])
@@ -179,6 +173,9 @@ def main(argv=None):
     counts, losses = list(restored["counts"]), list(restored["losses"])
     print(f"  head restored from {CACHE}: {counts} loss {losses[-1]:.4f}", flush=True)
 
+    boards_each = 2 if pilot else 20
+    layouts_each = 2 if pilot else 12
+    fitted_each = 2 if pilot else 8
     blocks = []
     for index, client in enumerate(REAL_MATCH_CLIENTS_V4):
         if client.held_out:
@@ -193,6 +190,8 @@ def main(argv=None):
         for index, client in enumerate(REAL_MATCH_CLIENTS_V4):
             if not client.held_out:
                 blocks.append((client, index, FIT_SEED_BASE, "fitted real-match", fitted_each))
+    wanted = PART_GROUPS[part]
+    blocks = [block for block in blocks if block[3] in wanted]
 
     rows = []
     for client, index, seed_base, group, boards in blocks:
@@ -208,13 +207,12 @@ def main(argv=None):
                          "world": "empty" if world.hold is None else world.hold,
                          "grids": {"pool": stored}})
         print(f"  read {client.name}: {len(rows)} boards, {time.perf_counter()-started:.1f} s", flush=True)
+    return rows, {"counts": counts, "loss_last": losses[-1]}
 
-    if pilot:
-        summary = {group: group_summary(rows, group) for group in ("held-out real-match", "held-out layout")}
-        print(json.dumps({"boards": len(rows), "groups": summary,
-                          "seconds": round(time.perf_counter()-started, 3)}, indent=1))
-        return 0
 
+def analyse(rows, form, started):
+    """Every summary, gate and claim, from the merged per-board rows."""
+    counts, losses = form["counts"], [form["loss_last"]]
     table = {}
     for threshold in THRESHOLDS:
         per_client, groups = cal.measure(rows, "pool", threshold)
@@ -312,10 +310,7 @@ def main(argv=None):
             claim["verdict"] = "met" if (claim["measured"] or 0.) >= claim["bar"] else "refused"
         elif name == "the_offset_shrinks_below_exp182":
             claim["verdict"] = "met" if (claim["measured"] or 99.) < claim["bar"] else "refused"
-        elif name == "the_hold_box_beats_the_deployed_read":
-            claim["verdict"] = "met" if all((value or 0.) >= claim["bar"]
-                                            for value in claim["per_client"].values()) else "refused"
-        elif name in ("the_pool_can_express_the_slot",):
+        elif name in ("the_hold_box_beats_the_deployed_read", "the_pool_can_express_the_slot"):
             claim["verdict"] = "met" if all((value or 0.) >= claim["bar"]
                                             for value in claim["per_client"].values()) else "refused"
         else:
@@ -361,15 +356,53 @@ def main(argv=None):
                        | {"hold_best": row["grids"]["pool"]["hold_best"],
                           "diagnosis": row["grids"]["pool"]["diagnosis"]} for row in rows],
               "seconds": round(time.perf_counter()-started, 3)}
-    path = arguments.report or (ROOT / "docs" / ("exp185-pool-diagnostic-pilot.json" if pilot
-                                                 else "exp185-pool-diagnostic.json"))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report, indent=1)+"\n", encoding="utf-8", newline="\n")
     print(json.dumps({"gates": gates, "void": void, "binding": binding, "arm": arm,
                       "claims": {name: claim["verdict"] for name, claim in claims.items()},
                       "chosen": chosen_key, "per_group": per_group, "per_held": per_held,
                       "by_group": by_group, "never_offset": never_offset, "pooled_naming": pooled_naming,
                       "seconds": report["seconds"]}, indent=1))
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--part", type=int, choices=(1, 2, 3), default=None)
+    parser.add_argument("--merge", type=Path, nargs="+", default=None)
+    parser.add_argument("--report", type=Path, default=None)
+    arguments = parser.parse_args(argv)
+    started = time.perf_counter()
+    torch.manual_seed(0)
+
+    if arguments.merge:
+        rows, form = [], None
+        for path in arguments.merge:
+            part_report = json.loads(Path(path).read_text(encoding="utf-8"))
+            if form is None:
+                form = {"counts": part_report["form"]["counts"], "loss_last": part_report["form"]["loss_last"]}
+            rows.extend({**row, "grids": {"pool": {"hold_best": row["hold_best"], "diagnosis": row["diagnosis"]}}}
+                        for row in part_report["rows"])
+        report = analyse(rows, form, started)
+        report["merged_from"] = [str(path) for path in arguments.merge]
+    else:
+        part = arguments.part or (2 if arguments.pilot else 1)
+        rows, form = collect(part, bool(arguments.pilot), started)
+        if arguments.pilot:
+            summary = {group: group_summary(rows, group) for group in PART_GROUPS[part]}
+            print(json.dumps({"boards": len(rows), "groups": summary,
+                              "seconds": round(time.perf_counter()-started, 3)}, indent=1))
+            return 0
+        report = analyse(rows, form, started)
+
+    if arguments.report is not None:
+        path = arguments.report
+    elif arguments.merge:
+        path = ROOT / "docs" / "exp185-pool-diagnostic.json"
+    else:
+        path = ROOT / "docs" / ("exp185-pool-diagnostic-part%d.json" % (arguments.part or 1))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=1)+"\n", encoding="utf-8", newline="\n")
+    print(f"  report written to {path}", flush=True)
     return 0
 
 
