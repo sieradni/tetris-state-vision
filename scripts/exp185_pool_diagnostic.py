@@ -392,6 +392,18 @@ def main(argv=None):
             print(json.dumps({"boards": len(rows), "groups": summary,
                               "seconds": round(time.perf_counter()-started, 3)}, indent=1))
             return 0
+        if arguments.part is not None:
+            block = {"part": arguments.part, "form": form,
+                     "rows": [{key: value for key, value in row.items() if key != "grids"}
+                              | {"hold_best": row["grids"]["pool"]["hold_best"],
+                                 "diagnosis": row["grids"]["pool"]["diagnosis"]} for row in rows]}
+            path = arguments.report or (ROOT / "docs" / ("exp185-pool-diagnostic-part%d.json" % arguments.part))
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(block, indent=1)+"
+", encoding="utf-8", newline="
+")
+            print(f"  part {arguments.part} rows written to {path}: {len(rows)} boards", flush=True)
+            return 0
         report = analyse(rows, form, started)
 
     if arguments.report is not None:
