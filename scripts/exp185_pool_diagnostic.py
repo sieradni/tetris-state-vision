@@ -161,7 +161,7 @@ PART_GROUPS = {1: ("fitted layout", "fitted real-match"),
                3: ("held-out layout",)}
 
 
-def collect(part, pilot, started):
+def collect(part, pilot, started, clients=None):
     """Read the declared population's boards for one launch block."""
     read_parser = ImageParser.from_checkpoint(base.ARTIFACT)
     shapes = patterns()
@@ -192,6 +192,9 @@ def collect(part, pilot, started):
                 blocks.append((client, index, FIT_SEED_BASE, "fitted real-match", fitted_each))
     wanted = PART_GROUPS[part]
     blocks = [block for block in blocks if block[3] in wanted]
+    if clients:
+        wanted_names = {name.strip() for name in clients.split(",") if name.strip()}
+        blocks = [block for block in blocks if block[0].name in wanted_names]
 
     rows = []
     for client, index, seed_base, group, boards in blocks:
@@ -368,6 +371,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--part", type=int, choices=(1, 2, 3), default=None)
+    parser.add_argument("--clients", type=str, default=None,
+                        help="comma-separated client names; one short launch block each")
     parser.add_argument("--merge", type=Path, nargs="+", default=None)
     parser.add_argument("--report", type=Path, default=None)
     arguments = parser.parse_args(argv)
@@ -386,7 +391,7 @@ def main(argv=None):
         report["merged_from"] = [str(path) for path in arguments.merge]
     else:
         part = arguments.part or (2 if arguments.pilot else 1)
-        rows, form = collect(part, bool(arguments.pilot), started)
+        rows, form = collect(part, bool(arguments.pilot), started, arguments.clients)
         if arguments.pilot:
             summary = {group: group_summary(rows, group) for group in PART_GROUPS[part]}
             print(json.dumps({"boards": len(rows), "groups": summary,
@@ -398,6 +403,8 @@ def main(argv=None):
                               | {"hold_best": row["grids"]["pool"]["hold_best"],
                                  "diagnosis": row["grids"]["pool"]["diagnosis"]} for row in rows]}
             path = arguments.report or (ROOT / "docs" / ("exp185-pool-diagnostic-part%d.json" % arguments.part))
+            if arguments.clients and arguments.report is None:
+                path = ROOT / "docs" / ("exp185-slice-%s.json" % arguments.clients.split(",")[0])
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(block, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
             print(f"  part {arguments.part} rows written to {path}: {len(rows)} boards", flush=True)
