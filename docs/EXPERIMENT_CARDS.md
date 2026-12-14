@@ -17664,3 +17664,84 @@ representable capacity is exhausted. A further card on this ground has to add ca
 learned second stage with its own parameters fitted on the same rows, or a declared interaction set whose control is a
 matched random projection rather than a scrambled pairing - and has to explain why the `fourtris`/`blueprint` cost is not
 inherent to adding dimensions.
+
+## EXP-198 - capacity allocated by the cell's own neighbourhood structure, not added globally
+
+**Why this ground, from the receipts.** The measured state at the EXP-197 close is board median `0.633031` (EXP-193's
+featurisation, refused), banked read `0.540030`/`0.534399`/`0.532207`, EXP-193's featurisation
+`0.565487`/`0.561734`/`0.570539`, EXP-194's `0.547846`/`0.537023`/`0.537753` (`appearance-fit-fails`), EXP-195's
+`0.536099`/`0.535341`/`0.543115` against its control `0.541402`/`0.528047`/`0.538619` (`depth-support-fails`, `fourwide`
+granted-frame AUROC `0.5657`-`0.5921` surviving), EXP-196's `0.526283`/`0.525620`/`0.526734` against its control
+`0.535449`/`0.536027`/`0.525016` (`board-population-fails`, `fourwide` AUROC falling to `0.4063`-`0.4613`), EXP-197's
+`0.529275`/`0.540923`/`0.542948` against its control `0.514076`/`0.504226`/`0.546127` (`capacity-fails`, bar `0.560030`,
+per-client bound `0.020`, `fourwide` AUROC `0.5426`/`0.5441`/`0.5304`, kill unfired), and the trade `+0.11`-`+0.15` on
+`fourwide` against `0.021`-`0.036` on `blueprint`.
+
+EXP-197 named the term that matters: `120` **global** interaction terms bought pooled points by taking `0.024693`-`0.031194`
+from `fourtris` and `0.020626`-`0.028487` from `blueprint`, its size-matched random-pair control was not reliably behind it
+(seed 2 read `0.546127` against `0.542948`), and `fourwide`'s AUROC stayed above `0.520` (`0.5426`/`0.5441`/`0.5304`). A
+global term spends one budget on every cell, so it must trade a gain on the cells it helps against a loss on the cells it does
+not. So this card keeps the total capacity small and spends it **conditionally**: capacity is allocated by where a cell sits in
+the board's own structure, and the account for the two solved clients' cost is measurable rather than asserted.
+
+**Mechanism, one.** The read's own predicted map at the shipped frame - the shipped head, `logit > 0`, restricted to visible
+cells, label-free and computable at inference - gives every cell a neighbour count `s` in `0..8` among its eight neighbours.
+Four declared bands, fixed here: `s = 0`, `s in {1,2}`, `s in {3,5}`, `s in {6,8}`. Each band gets its own `Linear(64,1)`,
+fitted by the line's published Newton solver on the fit rows that fall in that band, on the same boards and the same cells as
+the banked read. Four maps of `65` parameters instead of one; nothing else changes.
+
+**The account, and how the run checks it rather than asserting it.** A single global map spends shared capacity on cells that
+are already well separated. The account predicts (i) the base read's residual is concentrated in the high-structure bands,
+(ii) the banded read gains there, and (iii) no client loses more than the bound, because a well-separated region is read by a
+map that only ever saw it. The report records per-band pooled F1 for `base` and `banded`, the band cell counts, and every
+client's median, so (i)-(iii) are read off the run. If a solved client still pays beyond the bound, the account is falsified
+and the card says so.
+
+**Wrong-mechanism control, same size and same rows.** `banded_control` keeps the four band sizes and the same fit rows but
+assigns cells to bands by one seeded random permutation of the fit rows (`198000 + block`), so the model has the same four maps
+on the same rows and the neighbourhood structure is destroyed. A gain that survives only the candidate is the structure; a gain
+that survives both is the capacity.
+
+**Primary statistic.** The shipped-frame pooled F1 of the `banded` arm on the `120` held-out boards, per seed, with the
+per-client own medians and the per-band profile beside it. Nothing is averaged across seeds or frames.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.20 --bar 0.020` plans `787` cases at `0.8` power, so `120`
+boards resolve `0.051200` on a per-board clustered test and the card does not claim a per-board effect below that. The deciding
+statistic is the pooled read over the `24,000` held-out cells, which is what every card since EXP-143 has decided on; the
+per-board figure is reported as a diagnostic and is never read as the claim.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; the read fitted from zero by Newton with the
+line's published solver, imported from `scripts/exp139_surface_distillation.py` (`lambda = 1e-3`, `25` iterations, tolerance
+`1e-9`) and never typed (V-415). Arms: `base`, `truth`, `mixed` (the gates), `banded`, `banded_control`.
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its
+three granted-frame client medians, all at `1e-6`. A gate that does not reproduce stops the card: the cause is found and fixed
+and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, fixed here.**
+
+1. `the_banded_read_beats_the_banked_read` - **met** only if, in all three seeds, the shipped-frame pooled read is
+   `>= 0.560030`, **no held-out client's own median is more than `0.020` below its banked median**, and `fourwide`'s
+   granted-frame AUROC is `>= 0.520`. The per-client clause is the admission rule.
+2. `the_control_does_not_lift` - **met** only if `banded - banded_control >= 0.020` pooled at the shipped frame in all three
+   seeds.
+
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at both
+  placements, seeds `0/1/2`, the read fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched and the mechanism claim is refused
+  outright, with the measured cause named in the same closing work.
+- Kill: claim `1` refused in all three seeds **and** `fourwide`'s granted-frame AUROC below `0.520` in all three closes the
+  conditional-capacity ground as a whole.
+- Cost: three read blocks at `2,048` MiB and `2,400` s each, one seed a block. A seed renders `660` boards and runs `1,320`
+  forwards, the same as EXP-197's `1,320` at `2,151.303` s for three seeds, so `700`-`900` s a block is expected and `2,400` s
+  is the declared cap; the eight band fits are the only added arithmetic. No accelerator.
+- Disk: one merged report and three part reports under `10` MB against the `1.5` GiB a card may retain; no checkpoint.
+
+**Shape change, disclosed.** Feature width `64` unchanged, encoder, head, checkpoint and training length unchanged, nothing
+trained, the fit population unchanged at `540` boards, the inference image unchanged. The read's parameter count grows from
+`65` to `260` (`4 x 65`) and the fit rows are partitioned by the read's own predicted neighbourhood structure; the control
+has the same `260` on the same rows with the partition permuted.
