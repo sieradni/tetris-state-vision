@@ -8912,3 +8912,17 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **kill criterion names an inexpressible statistic**. First occurrence, so it needs no standing instrument;
   the class-split field with its source assertion is the instrument for the next occurrence.
 - Named green runs: `runs/suite-checkpoint-r163-job.json`.
+
+## V-420 - a card kill bullet carried its number after the clause the contract reads
+
+- Symptom: `-r163` failed one guard, `test_every_experiment_card_is_complete`, on EXP-202's kill bullet: the contract reads
+  the clause up to its first stop and requires a digit there, and the card's bullet put both claims first and the `0.520`
+  bar third, so the captured clause was `both claims refused in all three seeds **and** the confidence's AUROC for "this
+  board carries at least one error"` and had none.
+- Root cause: the card was written to read well rather than to satisfy the workflow contract's machine-checked shape. The
+  criterion itself was correct and numeric; only its position in the sentence was not.
+- Repair: the bullet now leads with `0.520` and keeps the identical criterion, no bar, claim, population, tolerance or kill
+  condition moved, and the block was re-issued as `-r164`. The failed receipt `runs/suite-checkpoint-r163-job.json` is kept.
+- Detection class: **card format against the workflow contract**. First occurrence, and the existing contract test is the
+  instrument that caught it, so no new instrument is required; the guard test for this card also pins the numeric lead.
+- Named green runs: `runs/suite-checkpoint-r164-job.json`.

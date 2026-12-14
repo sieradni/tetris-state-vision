@@ -18270,8 +18270,8 @@ the defect is numbered in `docs/BUG_LOG.md`, the failed receipt is kept and the 
 - Population: `120` held-out boards, shipped frame, `360` forwards a seed (three views a board), one block, seeds `0/1/2`.
 - Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched, the mechanism claim is refused,
   and the measured cause is named in the same closing work.
-- Kill: both claims refused in all three seeds **and** the confidence's AUROC for "this board carries at least one error"
-  below `0.520` in all three closes the view-consensus confidence ground. Its consequence is stated before the run: the
+- Kill: `0.520` - both claims refused in all three seeds and the confidence's AUROC for "this board carries at least one
+  error" below it in all three closes the view-consensus confidence ground. Its consequence is stated before the run: the
   abstention ground then keeps exactly one named object - a per-board risk **fitted** on the fit boards, which must first
   answer EXP-155's `0.80x` bar that the margin failed - and no second label-free confidence is proposed on this family.
 - Cost: one block at `1,024` MiB and `1,200` s, three views a board, three control pairings inside it. `360` forwards is

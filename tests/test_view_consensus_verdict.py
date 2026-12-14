@@ -106,6 +106,12 @@ class MeasurementTests(unittest.TestCase):
         self.assertEqual(report["verdicts"]["the_consensus_lowers_the_settled_risk"], "refused")
         self.assertEqual(report["verdicts"]["the_consensus_beats_chance_at_its_own_coverage"], "refused")
 
+    def test_the_kill_bullet_keeps_its_number_first(self):
+        card = CARDS.read_text(encoding="utf-8")
+        card = card[card.index("## EXP-202"):]
+        kill = card[card.index("- Kill:"):card.index("- Cost:", card.index("- Kill:"))]
+        self.assertIn("`0.520`", kill[:20], "the workflow contract reads the number before the first stop")
+
     def test_the_kill_is_inexpressible_and_says_so(self):
         report = load()
         card = CARDS.read_text(encoding="utf-8")
