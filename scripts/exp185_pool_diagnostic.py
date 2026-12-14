@@ -399,9 +399,7 @@ def main(argv=None):
                                  "diagnosis": row["grids"]["pool"]["diagnosis"]} for row in rows]}
             path = arguments.report or (ROOT / "docs" / ("exp185-pool-diagnostic-part%d.json" % arguments.part))
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(block, indent=1)+"
-", encoding="utf-8", newline="
-")
+            path.write_text(json.dumps(block, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
             print(f"  part {arguments.part} rows written to {path}: {len(rows)} boards", flush=True)
             return 0
         report = analyse(rows, form, started)
