@@ -16783,3 +16783,72 @@ deployed, `0.540030` stays banked, nothing is pushed.
 not move mean cell cosine from its shipped value. It did not: the disagreement *rose* in both arms. The block was run
 anyway, because the pilot measured the trunk and the card's admission rule needs a measured read rather than a prediction,
 and V-402 records that deviation together with the stopped first launch.
+
+## EXP-191 - what a cell can see: a dilated cell-neighbourhood context stage between the trunk and the read
+
+**Question.** Both closed lines held every cell's field of view fixed: the read-side statistics (EXP-188, EXP-189) and the
+trunk's loss and supervision mix (EXP-190). EXP-190 measured why the last one was empty - the same board's per-cell features
+already agree across clients at cosine `0.9959` - so the question this card asks is the one those refusals say nothing
+about: is a cell's *field of view* the term that carries the cross-client direction?
+
+**Mechanism.** One added module between the frozen trunk and the read, and nothing else. For a cell `(r, c)` the trunk's own
+`64`-wide feature `x(r, c)` is concatenated with two neighbourhood means over the same board's features - the four
+one-cell neighbours and the eight two-cell neighbours (`|dr|, |dc| <= 2`, excluding the centre) - giving `192` inputs, and a
+learned map returns `64`:
+
+    y(r, c) = GELU(W [x(r,c), mean_{|d|=1} x, mean_{|d|=2} x] + b),   W: 192x64, b: 64
+
+`W` and `b` are fitted per seed on that seed's fit boards against the corpus truth, `200` AdamW steps at `lr = 1e-3` on
+minibatches of `4,096` visible cell rows, deterministic order. The encoder is frozen; the stage is the only new parameter
+block. The read that follows is unchanged: standardise, a linear map fitted on the same fit boards, `logit > 0`.
+
+**Wrong-structure control, same pixels and same cost.** `context_control` runs the identical stage, the identical `192`
+inputs, the identical steps and the identical parameter count, and gathers its neighbours from the **transposed** grid -
+`x(c, r)` in place of `x(r, c)` - so the extra context is real, dense and expensive, and it comes from the wrong spatial
+structure. A mechanism that widens a cell's useful view lifts only the arm whose neighbours are the ones the board has.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; a deterministic linear read fit from zero.
+Arms: `base` (the shipped head), `truth` (the truth refit, the banked `0.540030` line), `mixed` (EXP-144's union refit),
+`context` (the candidate stage's `64` outputs), `context_control` (the control stage's), `composed` (the shipped `64` and the
+candidate's `64` concatenated, `128` dimensions, same read), `composed_control` (shipped and control concatenated).
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its
+three granted-frame client medians, all at `1e-6`. A gate that does not reproduce stops the card; the cause is found and
+fixed and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, with their numbers fixed here.**
+
+1. `the_context_stage_beats_the_banked_read` - **met** only if, in all three seeds, `context` pooled at the shipped frame is
+   `>= 0.560030`, no held-out client's median is more than `0.020` below its banked median (`0.708277`/`0.401248`/`0.687293`
+   at seed `0` and each seed's own), and `fourwide`'s granted-frame AUROC is `>= 0.520`.
+2. `the_control_does_not_lift` - **met** only if `context - context_control >= 0.020` pooled at the shipped frame in all
+   three seeds.
+3. `composition_is_additive` - **met** only if `composed >= max(0.540030, context) + 0.020` in all three seeds, with its
+   `fourwide` AUROC also `>= 0.520`.
+
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at both
+  placements, seeds `0/1/2`, read fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds - worst seed `>= 0.560030` pooled, no client median more than
+  `0.020` below its banked median, `fourwide`'s granted-frame AUROC `>= 0.520`, and `>= 0.020` over the wrong-structure
+  control. Otherwise `src/` stays untouched and the claim is refused outright.
+- Kill: claim `1` refused in all three seeds and `fourwide`'s granted-frame AUROC below `0.520` in all three.
+- Cost: three read blocks of `2,048` MiB and `2,400` s, one seed a block, one feature stream at both placements per seed
+  (`1,320` forwards at the `0.43` s a forward the EXP-190 blocks measured, so `500`-`900` s a block); the stage fit is
+  `200` steps on cached features, under `60` s a seed on one CPU thread. Peak declared `2,048` MiB of job commit, no
+  accelerator is needed and none is declared.
+- Disk: one part report a seed and one merged report, under `10` MB against the `1.5` GiB a card may retain; the stage weights
+  are `12,352` parameters (`~50` KB) written into the report, not a checkpoint.
+
+**Shape change, disclosed.** Feature width per cell stays `64` at the read's input, and the encoder, its weights, the head
+shape and the checkpoint layout do not change - the shipped artifact stays exactly as it is. The new block is `12,352`
+parameters (`192 x 64` weights and `64` biases) held in the instrument, trained for `200` steps on the same `540` boards a
+seed the read already fits on, on the same pixels and with no new data touched. No held-out client's label, feature or
+render enters any fit.
+
+**Cheapest decisive instrument.** A `4`-board read at seed `0` with a `20`-step stage: if the stage's own fit cannot beat a
+shuffled label on those boards, or the whole read falls below `0.40`, the declaration is wrong and the block is not
+launched.
