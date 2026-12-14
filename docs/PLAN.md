@@ -796,3 +796,13 @@ the five claims met. Fitted hold `0.679 -> 0.464`, `fourtris` hold `0.450 -> 0.2
 (`docs/exp184-scale-search.json`). The next card puts the extent into the **fit** itself - boxes at several scale factors
 with the slot's own size as the label - because a post-hoc search over an unlearned dimension is measurably worse than
 leaving it fixed (DIRECTION addendum one hundred and ten).
+
+**Current step, 2026-12-14 (xii) - the pool's window is the obstacle, and the next card is a domain card.** EXP-185 read
+the unmodified head on all `164` boards and measured the candidate pool rather than searching it: best IoU with the true
+hold slot `0.734` on the fitted layouts, `0.678` on the held-out real-match clients, and **`0.000` on
+`minimal_light_v4` and `custom_tile_v4`** (`0` of `24` boards), where the confident box lands on a declared queue slot on
+`18` of `24` boards `22.9`-`27.7` cells away. Verdict **`pool-ceiling`**, the arm **none**, pooled offset `24.09` cells
+against `22.7`, pooled naming `0.3833` against `0.455638`, every claim refused (`docs/exp185-pool-diagnostic.json`). The
+next card is a **domain** card: declare the hold panel's window from the playfield's rectangle and the layouts' declared
+panel offsets so the panel is inside the pool, then re-ask the score unchanged (DIRECTION addendum one hundred and
+eleven).

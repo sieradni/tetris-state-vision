@@ -1,8 +1,8 @@
 {
  "experiment": "EXP-185",
  "git": {
-  "head": "603a51b93b41ab3df9aaa8bc5d70065d9bed27bf",
-  "dirty": true,
+  "head": "4626f317f28d754703cb387983b2757789ee8d82",
+  "dirty": false,
   "src_dirty": false
  },
  "form": {
@@ -12882,7 +12882,7 @@
    }
   }
  ],
- "seconds": 0.76,
+ "seconds": 0.694,
  "merged_from": [
   "docs\\exp185-pool-diagnostic-part10.json",
   "docs\\exp185-pool-diagnostic-part11.json",

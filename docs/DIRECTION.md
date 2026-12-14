@@ -4102,3 +4102,26 @@ that can be widened.
 4. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, nothing is pushed or
    shipped. No scale-search card and no side card is admitted again; the two layouts' panel left of the playfield
    remains the second named obstacle.
+
+### 2026-12-14 - addendum one hundred and eleven: the pool's window is the obstacle, not the score (EXP-185)
+
+1. **Four search terms were spent, so the fifth card diagnoses instead of searching.** EXP-185 read the unmodified head on
+   the whole `164`-board population and recorded, a board, where the confident `hold` box lands and what the search's own
+   candidate pool can reach (`docs/exp185-pool-diagnostic.json`, `164` boards over `15` short blocks, clean at `4626f31`).
+   Determination **`pool-ceiling`**: the card's fixed rule fires branch (a), the arm is **none**, and this is a measured
+   no-go rather than a fix.
+2. **The pool never touches the two layouts' hold panel.** Best candidate IoU against the true hold slot: `0.734` on the
+   fitted layouts (met on `56` of `56`), `0.678` on the held-out real-match clients (met on `60` of `60`, best rank median
+   `11`), and **`0.000` on `minimal_light_v4` and `custom_tile_v4` (met on `0` of `24`)** - no candidate box overlaps the
+   slot at all. The window is `0`-`6` cells from the playfield's side at a `0.5`-cell step, and those panels lie outside
+   it: the confident box lands on a **declared queue slot** on `18` of `24` boards, `22.9`-`27.7` cells from the hold.
+   This is the V-393 class of defect, now measured on the detector's own grid.
+3. **Nothing shortened the offset, and nothing else binds.** Pooled median offset on the never-fitted layouts `24.09`
+   cells against EXP-182's `22.7`; pooled naming `0.3833` against `0.455638`; the fitted layouts at `0.679` under `0.839`;
+   `fourwide` `0.000`; all seven claims refused. `fourwide` is a score term, not a pool term - its pool reaches `0.623` at
+   a median rank of `274` - and branch (a) fired first, so that arm stays unrun.
+4. **The pivot is one domain card.** Declare the hold panel's window from the playfield's own rectangle and the layouts'
+   declared panel offsets, so the panel is inside the pool, then re-ask the score unchanged on the same population. No
+   threshold, grid, side or extent card is admitted again, and no card searches a dimension the pool cannot express.
+5. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
+   **no**, nothing is pushed or shipped.

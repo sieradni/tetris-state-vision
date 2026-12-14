@@ -8501,3 +8501,23 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   `1,085,665,280` B, `work_items 400`, `git_dirty: false`, clean at `05f87a7`), report
   [exp180-slot-detector.json](exp180-slot-detector.json). The next card declares `1,152` MiB.
 - OPEN, and bounded: the overrun is `1.1%` of the ceiling on one instrument, no number moves, and nothing shipped.
+
+## V-395 - five instrument launches died to the host's commit pressure while the job itself stayed under a gigabyte
+
+- Symptom: `scripts/exp185_pool_diagnostic.py` was killed five times with `status: memory_pressure`, `exit_code: 125` and
+  `system_pressure.reason: os_commit_pressure`, at `973.3`, `13.3`, `336.4` and `742.4` s and once more in a relaunch, on
+  a host whose commit limit is `38,347,673,600` B and whose declared stop threshold is `34,512,906,240` B. The job's own
+  `peak_job_commit_bytes` never passed `924,794,880` B against a declared `1,280` MiB ceiling, so the kills were not the
+  instrument's own allocation.
+- Root cause: the guard stops on **system-wide** commit, and the host carried `24`-`32` GB of commit from other work; the
+  instrument's `164`-board pass needed `740`-`1,000` s, long enough for an unrelated commit swing to cross the threshold
+  mid-run. The card's ceiling was correct and the run was unbounded in time per launch, not in memory.
+- Repair: the same population is read as `15` short bounded per-client blocks (`--clients`, each `57`-`185` s, `600` s wall
+  cap, `1280` MiB, `120` work items, `--threads 2`) and merged in process by `--merge`. All `15` blocks passed at peaks of
+  `808`-`874` MB; the merged report is `docs/exp185-pool-diagnostic.json`, `164` boards, clean at `4626f31`.
+- Detection class: **resource-budget** (a declared ceiling that is the job's while the guard's is the host's). The
+  existing instrument is the runner's `peak_job_commit_bytes` beside `system_at_admission.commit_bytes`, read in the pass
+  that quotes the receipt; the repair is a shorter launch block, never a bigger job ceiling. No number changed and no
+  evidence was deleted: the killed receipts stay as history (`runs/exp185-pool-diagnostic-job*.json`).
+- Named green runs: the `15` slice receipts `runs/exp185-slice-*-job.json` and the milestone suite
+  `runs/suite-checkpoint-r129-job.json`.

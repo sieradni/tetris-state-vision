@@ -611,3 +611,14 @@ third of its kind: a dimension the head was not fitted to score cannot be recove
 EXP-182's flat threshold and EXP-183's side input already showed. The next card puts the extent into the **fit** - boxes
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
+
+**EXP-185 diagnoses instead of searching, and names the pool as the obstacle.** On the whole `164`-board population the
+unmodified head's candidate pool reaches IoU `0.5` with the true hold slot on `56` of `56` fitted boards (best `0.734`) and
+`60` of `60` held-out real-match boards (`0.678`, best rank median `11`), but on **`0` of `24` boards of `minimal_light_v4`
+and `custom_tile_v4`** (best IoU **`0.000`**), where the confident box lands on a declared **queue slot** on `18` of `24`
+boards `22.9`-`27.7` cells away. The determination is **`pool-ceiling`** and the arm is none: a measured no-go, since no
+score can admit a box its pool never contains. Pooled offset `24.09` cells against EXP-182's `22.7`, pooled naming
+`0.3833` against `0.455638`, the fitted layouts `0.679` under `0.839`, `fourwide` `0.000`, all seven claims refused
+(`docs/exp185-pool-diagnostic.json`). The pivot is one **domain** card that declares the hold panel's window from the
+playfield's own rectangle (DIRECTION addendum one hundred and eleven). `src/` is untouched, `0.455638` stays deployed and
+`0.540030` banked.

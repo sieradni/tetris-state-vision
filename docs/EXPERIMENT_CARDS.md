@@ -16103,7 +16103,7 @@ refinement, the suppression or the label scheme.
   real-match client `0.50` and the pool `0.455638`; (6) `the_pool_can_express_the_slot` - on every bar client at least
   `0.50` of boards carry a candidate at IoU `0.5` with the true hold slot; (7) `the_offset_shrinks_below_exp182` - the
   never-fitted median absolute horizontal offset is below `22.7` cells.
-- **Kill line per group, fixed here:** a group is dead for this head when its hold share is `0.000` and its pool ceiling
+- Kill: per group, fixed here, a group is dead for this head when its hold share is `0.000` and its pool ceiling
   is below `0.5` on more than half its boards, and it is dead for the *bar* when its pool ceiling is below `0.5` on more
   than half its boards whatever the head does.
 - **The arm is chosen by the measurement, by this rule, fixed before the run:** (a) if any bar client's pool reaches IoU
@@ -16128,3 +16128,49 @@ refinement, the suppression or the label scheme.
   median `0.668` and a median best rank of `14.5` - so on that pair the pool can express the slot and the selection is
   the term. It times the instrument; the full run decides, and the four bar clients include two the pilot did not read
   with layouts.
+
+## Result: EXP-185 - `pool-ceiling`: the candidate pool never touches the two layouts' hold panel, so no head can
+
+Merged report `docs/exp185-pool-diagnostic.json`: `164` boards over `15` per-client blocks, produced at the clean head
+`4626f31`, `git_dirty: false`, `src/` untouched. Seven gates green, not void. The card's fixed rule fires **branch (a)**:
+`minimal_light_v4` and `custom_tile_v4` reach IoU `0.5` with the true hold slot on `0` of `12` boards each, so the pool is
+binding and **the arm is none** - a measured no-go, not a fix. The read at `pool@0.20` (the sweep is flat again: fitted
+hold `0.679` at every threshold from `0.20` to `0.50`):
+
+| group | boards | hold | queue | first queue | accept at hold | naming | regions of the confident box | median abs dx |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 7 fitted layouts | 56 | 0.679 | 0.179 | 0.232 | 1.80 | 0.607 | hold `38`, elsewhere `17`, `queue_1` `1` | 0.16 |
+| `fourtris` | 20 | 0.450 | 0.030 | 0.000 | 1.65 | 0.700 | hold `8`, elsewhere `12` | 0.13 |
+| `fourwide` | 20 | 0.000 | 0.000 | 0.000 | 3.55 | 0.000 | elsewhere `20` | 0.44 |
+| `minimal_light_v4` | 12 | 0.000 | 0.000 | 0.000 | 3.17 | 0.000 | `queue_1` `5`, `queue_2` `4`, `queue_0` `1`, elsewhere `1`, playfield `1` | 27.72 |
+| `custom_tile_v4` | 12 | 0.000 | 0.000 | 0.000 | 2.50 | 0.000 | `queue_3` `4`, elsewhere `4`, `queue_0` `2`, `queue_1` `1`, `queue_2` `1` | 22.89 |
+
+Pooled naming `0.3833` against the deployed `0.455638`. Pooled offset over the `24` never-fitted boards `24.09` cells,
+**not** below EXP-182's `22.7`. No generalize gate is met: not `fourtris` (`0.450`), not `fourwide` (`0.000`), neither
+never-fitted layout, pooled naming under `0.455638`, and the fitted layouts at `0.679` under `0.839`. All seven claims are
+refused, including `the_pool_can_express_the_slot` (`fourtris` `1.00`, `fourwide` `1.00`, `minimal_light_v4` `0.00`,
+`custom_tile_v4` `0.00`).
+
+**The pool ceiling, measured.** Fitted layouts: best IoU `0.734`, met on `56` of `56`. Held-out real-match: `0.678`, met
+on `60` of `60`, best candidate at a median rank of `11` (`fourtris` `7`, `fourwide` **`274`**). Never-fitted layouts: best
+IoU **`0.000`**, met on **`0` of `24`** - no candidate box in the search's own pool overlaps the true hold slot at all.
+
+**The named obstacle.** `minimal_light_v4` and `custom_tile_v4`, their **hold panel**: the slot is `3.18` by `1.59` and
+`2.62` by `1.31` cells and the largest candidate is `2.80` and `2.71` cells, but the miss is not size - it is that the
+pool's window (`0`-`6` cells from the playfield's side, `0.5`-cell step) never reaches the panel, so the best overlap is
+`0.000` and the confident box lands on a **declared queue slot** on `18` of `24` boards, `22.9`-`27.7` cells from the
+hold. That is the V-393 class of defect, now measured on the detector's own grid rather than the shipped search's.
+`fourwide` is a different term: its pool reaches `0.623` but at a median rank of `274`, so the score, not the pool, would
+bind there - branch (a) fired first and the arm stays unrun.
+
+**What is spent, and the pivot.** The side feature, the accept threshold, the candidate grid and the box extent are all
+measured and refused; the **pool's window** is now the binding obstacle, and no threshold, grid, side or extent card can
+repair it. The pivot is one **domain** card: declare the hold panel's window from the playfield's own rectangle (and the
+layouts' declared panel offsets) so the panel is inside the pool, then re-ask the score on the same population. Nothing
+is wired into `src/`; `0.455638` stays deployed and `0.540030` banked.
+
+**Run shape, disclosed.** Five single launches of this instrument were killed by the host memory guard (exit `125`,
+`os_commit_pressure`) at `973`, `13`, `336` and `742` s with the job's own peak under `925` MB, so the same population was
+read as `15` short bounded blocks (`runs/exp185-slice-*-job.json`, all `passed`, peaks `808`-`874` MB inside the declared
+`1,280` MiB) and merged by the same instrument (`--merge`). The boards, seeds, head, thresholds and bars do not change;
+only the launch shape does, and `docs/BUG_LOG.md` records the kills (V-395).

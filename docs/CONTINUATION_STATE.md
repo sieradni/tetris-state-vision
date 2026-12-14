@@ -4,14 +4,14 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**An unlearned dimension cannot be searched afterwards: the side and the extent are both spent.** EXP-183 fed the
-head the candidate's own side and read `side-fails` (fitted hold `0.536 -> 0.679`, `fourtris` `0.200 -> 0.450` with its
-median offset `22.7 -> 0.10` cells, but the two never-fitted layouts unmoved at a pooled offset of `24.09` and pooled
-naming `0.3833`). EXP-184 then priced the extent EXP-183 named - the accepted `fourwide` box keeps the slot's aspect and
-is short by a median linear `2.00` - and swept a scale set on the same head with no refit: **`scale-fails`**, fitted
-hold `0.679 -> 0.464`, `fourtris` `0.450 -> 0.200`, pooled naming `0.3833 -> 0.1833`, accept rate up, `fourwide` at IoU
-`0.5` on `0` of `20` boards at every threshold. Nothing wires in; `0.455638` stays deployed and `0.540030` banked. The
-next card puts the extent into the fit itself (DIRECTION 109 and 110).
+**The pool's window is the obstacle, and the next card is a domain card.** EXP-185 stopped searching and measured the
+search itself on all `164` boards: the candidate pool reaches IoU `0.5` with the true hold slot on `56` of `56` fitted
+boards (best `0.734`) and `60` of `60` held-out real-match boards (`0.678`, best rank median `11`), and on **`0` of `24`**
+boards of `minimal_light_v4` and `custom_tile_v4`, where the best overlap is **`0.000`** and the confident box lands on a
+**declared queue slot** on `18` of `24` boards, `22.9`-`27.7` cells away. The card's fixed rule fires branch (a):
+`pool-ceiling`, the arm none, a measured no-go. Pooled offset `24.09` against `22.7`, pooled naming `0.3833` against
+`0.455638`, fitted layouts `0.679` under `0.839`, all seven claims refused. `0.455638` stays deployed and `0.540030`
+banked; the next card declares the panel's window from the playfield's rectangle (DIRECTION 111).
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against
@@ -292,11 +292,11 @@ is unimplemented at this checkpoint.
    outside the domain `align_hold` scans (`0` of `120` reachable, `0` of `120` sizes expressible) and a whole-frame
    scan over the same classifier recovered `2` of `120` boxes (`box-widening-fails`). Report
    `docs/exp175-panel-box.json`; V-393.
-4. **2026-12-14 (sixty-six) - the side and the extent are both spent as searches.** EXP-183's side input lifted the
-   fitted and real-match figures (`0.679` fitted hold, `0.450` `fourtris`) and was refused for the two never-fitted
-   layouts; EXP-184's scale sweep then fell back on every one of them (fitted `0.464`, `fourtris` `0.200`, pooled naming
-   `0.1833`) while it shrank the extent error itself (`2.00 -> 1.50`). Reports `docs/exp183-side-channel.json` and
-   `docs/exp184-scale-search.json`; addenda 109 and 110. The next card puts the extent into the fit.
+4. **2026-12-14 (sixty-seven) - the pool never touches the two layouts' hold panel.** EXP-185's pool ceiling is
+   `0.734` fitted, `0.678` held-out real-match (`fourwide` at a median rank of `274`), and `0.000` on
+   `minimal_light_v4` and `custom_tile_v4` (`0` of `24`), where the confident box lands on a declared queue slot on `18`
+   of `24` boards. Verdict `pool-ceiling`, arm none, pooled offset `24.09` against `22.7`; `15` short blocks under host
+   memory pressure (V-395). Report `docs/exp185-pool-diagnostic.json`; addendum 111. Next: the panel's window as domain.
 
 5. **2026-12-09 (fifty-three) - the fork is taken, and the released read is scored.** The synthetic line closes
    on the readable read (DIRECTION addendum eighty-one): the per-client column-`4` refit is not funded, because
@@ -386,7 +386,7 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The delivery channel (2026-12-13).** `tetris-vision update` reads the wheel feed (folder, `file://`, `http(s)://`), reports or applies the newest release, remembers the feed per user, and finishes a Windows install through a helper because a running launcher cannot be replaced. `scripts/verify_update.py` proves publish -> install -> discover -> apply -> version `0.5.3` -> read again with the user's configuration, image and earlier document byte-identical ([update-proof-r1.json](update-proof-r1.json), receipt `runs/update-proof-r1-job.json`, clean at `c2116a1`), and `scripts/verify_update_url.py` proves the same cycle over a real TLS server with verification on, where the successor's new `about` command answers exit `0` after the update and `9` before it ([update-url-proof-r1.json](update-url-proof-r1.json), `runs/update-url-proof-r1-job.json`). [RELEASES.md](RELEASES.md) section 9 makes a GitHub release the channel - `.../releases/latest/download` is the feed and the wheel is installed by its URL - with `scripts/github_release.py` attaching the assets after a size and digest check and the trust rules for a private CA. `0.5.3` is the first published release, and `scripts/verify_release_feed.py` reads it from the real address over the public certificate: feed and served wheel digest equal, the documented install, and `update --check` reporting `up-to-date` ([release-feed-check-r1.json](release-feed-check-r1.json), `runs/release-feed-check-r1-job.json`, clean at `6d469db`).
 
-**Gate receipt:** `runs/suite-checkpoint-r128-job.json` - **passed**, exit `0`, `3,945` tests in `608.241` s at a peak of `1,226,690,560` B, at the clean head `41b618c` that carries this page and the EXP-183 and EXP-184 verdicts. It replaces `runs/suite-checkpoint-r127-job.json` (`3,945` tests in `609.705` s at a peak of `1,179,430,912` B, clean at `d8f52aa`) only because `scripts/exp184_scale_search.py` did not exist when that pass ran; `-r124` and `-r125` failed on this page's own length cap alone (`3,945` tests in `538.528` s), which the page then met. `-r119` failed only on the EXP-178 kill's missing numeral, and `-r118` on the three guards this pass then repaired. The instrument's own gate is `runs/exp175-panel-box-r3-job.json` (`passed`, `184.49` s, clean at `a9c861b`), which reproduces EXP-171's `7`/`13`/`3` exactly. `-r110` passed `3,945` tests before the cardinality rule. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `3,890` tests at `e2f1d05`, the head that carried the panel read before it admitted. `-r87` passed `3,877` tests in `546.028` s at `1be8936` before the panel reader existed, and `-r88` was lost when the host restarted mid-run, leaving its receipt unfinalised.
+**Gate receipt:** `runs/suite-checkpoint-r129-job.json` - the pass this page is committed with, at the clean head that carries the EXP-183 to EXP-185 verdicts. It replaces `runs/suite-checkpoint-r128-job.json` (`3,945` tests in `608.241` s at a peak of `1,226,690,560` B, clean at `41b618c`) only because `scripts/exp185_pool_diagnostic.py` did not exist when that pass ran; `-r124` and `-r125` failed on this page's own length cap alone (`3,945` tests in `538.528` s), which the page then met. `-r119` failed only on the EXP-178 kill's missing numeral, and `-r118` on the three guards this pass then repaired. The instrument's own gate is `runs/exp175-panel-box-r3-job.json` (`passed`, `184.49` s, clean at `a9c861b`), which reproduces EXP-171's `7`/`13`/`3` exactly. `-r110` passed `3,945` tests before the cardinality rule. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `3,890` tests at `e2f1d05`, the head that carried the panel read before it admitted. `-r87` passed `3,877` tests in `546.028` s at `1be8936` before the panel reader existed, and `-r88` was lost when the host restarted mid-run, leaving its receipt unfinalised.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
