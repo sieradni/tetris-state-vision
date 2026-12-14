@@ -16903,3 +16903,103 @@ is pushed.
 **Process, stated plainly.** The card's cheapest instrument (a `4`-board read at seed `0`) put the read at `0.485800` and
 the stage fit above chance, so it did not fire and the block ran as pre-registered; the three read-phase crashes it caught
 before the run are V-405.
+
+## EXP-192 - the pixels a cell receives: a multi-scale input pyramid with local contrast normalisation
+
+**Question.** EXP-191 refused an additive neighbour-mean map on the *features*, and its measured cause - a cell's own
+features already carry what its immediate neighbours add - speaks only to post-hoc aggregation. The last unmeasured term
+is the input featurisation itself: does the encoder see enough of the board at all? This card changes the pixels the frozen
+trunk consumes and nothing else.
+
+**Mechanism, one transform.** For a rendered image `I` (`W x H` RGB), before the unchanged `prepare_image`:
+
+1. **Pyramid.** `D = I.resize((W//4, H//4), BILINEAR)` and `U = D.resize((W, H), BILINEAR)`, then
+   `B = 0.5*I + 0.5*U` (`Image.blend`, factor `0.5`). Every pixel now carries a quarter-scale copy of the board blended
+   into it, so a cell's own receptive field also sees long-range structure.
+2. **Local contrast normalisation.** With `R = max(3, round(min(W, H)/40))` and a separable box mean of radius `R` over
+   each channel, `C = (B - mu(B)) / (sd(B) + 0.05)`, rescaled back to `B`'s own per-channel mean and standard deviation and
+   clipped to `0..255`. A cell's local ink contrast is normalised against its own surround, so a client's palette and
+   brightness can no longer stand in for occupancy.
+
+The encoder, its weights, the head, the checkpoint and the read behind it are unchanged: this is a function of the input
+image only, `W` and `H` unchanged, no parameter added, nothing trained.
+
+**Wrong-structure control, same pixels and same cost.** `pyramid_control` applies the identical two steps, in the identical
+order, with the identical parameters, to `I.transpose(FLIP_TOP_BOTTOM)` - the board's rows in reverse. The extra
+long-range context and the contrast normalisation are then real, dense and just as expensive, and they belong to the wrong
+spatial arrangement: a cell's pyramid context describes a row that is not its own.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; a deterministic linear read fitted from zero.
+Arms: `base` (the shipped head on the untouched image), `truth` (the truth refit, the banked `0.540030` line), `mixed`
+(EXP-144's union refit), `pyramid` (the same truth refit on the transformed input's features), `pyramid_control` (the
+control transform's), `composed` (the untouched and the pyramid features concatenated, `128` dimensions, same read),
+`composed_control` (untouched and control concatenated).
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its
+three granted-frame client medians, all at `1e-6`. A gate that does not reproduce stops the card: the cause is found and
+fixed and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, with their numbers fixed here.**
+
+1. `the_pyramid_beats_the_banked_read` - **met** only if, in all three seeds, `pyramid` pooled at the shipped frame is
+   `>= 0.560030`, no held-out client's median is more than `0.020` below its banked median (`0.708277`/`0.401248`/`0.687293`
+   at seed `0` and each seed's own), and `fourwide`'s granted-frame AUROC is `>= 0.520`.
+2. `the_control_does_not_lift` - **met** only if `pyramid - pyramid_control >= 0.020` pooled at the shipped frame in all
+   three seeds.
+3. `composition_is_additive` - **met** only if `composed >= max(0.540030, pyramid) + 0.020` in all three seeds, with its
+   `fourwide` AUROC also `>= 0.520`.
+
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at both
+  placements, seeds `0/1/2`, the read fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds - worst seed `>= 0.560030` pooled, no client median more than
+  `0.020` below its banked median, `fourwide`'s granted-frame AUROC `>= 0.520`, and `>= 0.020` over the wrong-structure
+  control. Otherwise `src/` stays untouched and the mechanism claim is refused outright.
+- Kill: claim `1` refused in all three seeds and `fourwide`'s granted-frame AUROC below `0.520` in all three. With EXP-191's
+  closed aggregation axis inside the same receptive-field line, that kill closes the architecture line as a whole.
+- Cost: three read blocks of `2,048` MiB and `2,400` s, one seed a block, three feature streams at both placements a seed
+  (`3,960` forwards at the `0.30`-`0.33` s a forward the EXP-190 and EXP-191 blocks measured, so `1,150`-`1,300` s a block),
+  plus a `4`-board clean smoke at seed `0`. Peak declared `2,048` MiB of job commit; no accelerator is used and none is
+  declared, because the transform is `PIL` plus `numpy` and the forward pass is the same one.
+- Disk: three part reports and one merged report, under `10` MB against the `1.5` GiB a card may retain; no checkpoint is
+  written.
+
+**Shape change, disclosed.** Feature width stays `64`, the head, the encoder, the checkpoint layout and the number of
+parameters are unchanged, and the training length is unchanged - **nothing is trained**, because the mechanism is a fixed
+function of the input image. What changes is the pixels: `W` and `H` are the same, the channel count is the same, and the
+board content each pixel carries now includes a quarter-scale copy of itself and a contrast normalisation around it. No new
+data is touched: the same `540` boards a seed at the same placements, and no held-out client's label enters any fit.
+
+**Cheapest decisive instrument.** A `4`-board read at seed `0`: if the transformed image does not parse at all (the shipp
+head's own read on it falls below `0.20`), the transform has broken the frame and the block is not launched.
+
+**Pre-block legibility probe (run before the blocks, disclosed in full).** A transform can be "different" and useless in
+two ways: too weak to change any decision, or strong enough to destroy information the encoder uses. Both ends were
+measured before the blocks, with the **shipped head's own read** (`logit > 0`, no refit) on the `120` held-out boards at
+the shipped frame, and no truth-refit number was read:
+
+| input | shipped read F1 | boards |
+|---|---|---|
+| native | `0.4758` | `60` |
+| the declared transform (`0.5` blend of a `/4` copy, then per-channel LCN, `R = min(W,H)/40`, eps `0.05`) | `0.2588` | `60` |
+| the same on the row-reversed image | `0.3461` | `60` |
+| pyramid at `0.25` blend, **no** LCN | `0.4758` | `60` |
+| per-channel LCN alone, no pyramid | `0.2557` | `60` |
+| luminance LCN with a variance floor (`kappa = 1`) and a gain clip `0.25..4` | `0.2850` | `60` |
+
+The finding is in the first and fourth rows together. At `0.25` the pyramid changes **no** cell decision on `60` boards; at
+the declared `0.5` with LCN it removes `46%` of the read's F1, and the LCN alone removes `46%` too. The encoder consumes
+calibrated pixels: the contrast normalisation that would make a client's palette irrelevant also removes the flat-region
+contrast that the block interiors are, and the coarse blend at a useful strength averages the cell ink away. So the card
+runs its **declared** mechanism unchanged - the three-seed numbers are the deliverable whatever they are - and records
+these six rows as `diagnostics` in the report. They are not claims and they do not enter any admission test; they exist so
+the refusal, if it comes, is attributed to the input axis rather than to a badly chosen strength.
+
+- Kill: claim `1` refused in all three seeds and `fourwide`'s granted-frame AUROC below `0.520` in all three. With EXP-191's
+  closed aggregation axis inside the same receptive-field line, that kill closes the architecture line as a whole.
+- Cost: three read blocks of `2,048` MiB and `2,400` s, one seed a block, three feature streams at both placements a seed
+  (`3,960` forwards at the `0.30`-`0.33` s a forward the EXP-190 and EXP-191 blocks measured, so `1,150`-`1,300` s a block),
+  plus the `6`-row legibility table above at `60` boards a row (`16` minutes measured, `2026-12-14`).
