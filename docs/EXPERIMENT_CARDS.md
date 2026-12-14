@@ -15940,3 +15940,53 @@ seeds are theirs, unchanged.
   repository's ignored `checkpoints/` folder, no optimizer state); no frame, crop or array is retained.
 - Cheapest instrument: **the horizontal offset of the strongest `hold` box on the never-fitted layouts** - one argmax a
   board, and the exact figure EXP-182 named.
+
+## Result: EXP-183 - the side input fixes the horizontal prior on the real-match clients, not on the two unseen layouts
+
+Run `runs/exp183-side-channel-job-r1.json`: **passed**, exit `0`, `1,549.119` s at a peak of `1,088,782,336` B against
+the declared `1,280` MiB, clean at `84e0eee`; report `docs/exp183-side-channel.json`, fit cache
+`checkpoints/exp183-side-fit.pt`. Determination **`side-fails`**: seven gates green, not void, and **none of the five
+claims met**. Two earlier launches are history: the first crashed on a shadowed loop name (`2.6` s), the second could
+not open the receipt it had already written.
+
+The fit is the declared one: `29,028` crops `[27000, 1010, 218, 800]`, loss `0.2462 -> 0.0366` in `79.1` s,
+`14,184` parameters (`Linear(33, 4)`). The sweep picks `side@0.20` on the fitted layouts only; the fitted hold share is
+`0.679` at **every** threshold from `0.20` to `0.50`, and `fourwide`, `minimal_light_v4` and `custom_tile_v4` are
+`0.000` at every one, so the threshold is flat for the second time and cannot be the term.
+
+| group | boards | hold | queue | first queue | accept at hold | naming |
+| --- | --- | --- | --- | --- | --- | --- |
+| 7 fitted layouts | 56 | 0.679 | 0.179 | 0.232 | 1.80 | 0.607 |
+| `fourtris` | 20 | 0.450 | 0.030 | 0.000 | 1.65 | 0.700 |
+| `fourwide` | 20 | 0.000 | 0.000 | 0.000 | 3.55 | 0.000 |
+| `minimal_light_v4` | 12 | 0.000 | 0.000 | 0.000 | 3.17 | 0.000 |
+| `custom_tile_v4` | 12 | 0.000 | 0.000 | 0.000 | 2.50 | 0.000 |
+
+Pooled naming `0.3833` over the three held-out real-match clients (`fourtris` `0.700`, `fourwide` `0.000`, `blueprint`
+`0.450`) against the deployed `0.455638`. `0.455638` stays deployed, `0.540030` banked, `src/` untouched (gate).
+
+**What the side input moved, and what it did not.** Every fitted and real-match figure improved against the crop-only
+head: fitted hold `0.536 -> 0.679`, fitted queue `0.062 -> 0.179`, fitted first queue `0.018 -> 0.232`, fitted naming
+`0.375 -> 0.607`, `fourtris` hold `0.200 -> 0.450` and naming `0.700`, pooled naming `0.0833 -> 0.3833`. The two
+never-fitted layouts did not move: `minimal_light_v4` and `custom_tile_v4` are `0.000` on every slot at every threshold,
+exactly as with the crop-only head.
+
+**Geometry against EXP-182's `22.7` cells.** The pooled median absolute horizontal offset over the `24` never-fitted
+boards is **`24.09` cells**, not smaller: `minimal_light_v4` a median `-27.72` cells on all `12` boards (range `-30.2`
+to `-24.6`) at a mean probability of `0.999`, `custom_tile_v4` `-22.89` (`-23.6` to `-22.0`) at `1.000`, and `0` of `24`
+reaches IoU `0.5`. The fitted layouts sit at `0.16` cells and the held-out **real-match** clients at `0.10`
+(`fourtris`), `0.11` (`fourwide`) and `-0.04` (`blueprint`).
+
+**The named obstacle, in two regions, with different terms.** (a) `realmatch_fourwide`, the hold slot of
+`74.3` by `37.1` px: the strongest `hold` box is **on** it - median `dx` `0.11`, `dy` `0.66` cells, `19` of `20` boards
+within `2` cells horizontally - but its **extent** is wrong at IoU `0.16`-`0.31`, so `0` of `20` admits. The binding term
+here is the box's **size**: the refinement jitters position only (scale fixed at `1.0`), so no candidate carries the
+right extent and no threshold can accept one. (b) `minimal_light_v4` and `custom_tile_v4`, the panel **left of the
+playfield**: the strongest `hold` box sits `27.72` and `22.89` cells to the left at probability `0.999`-`1.000`, IoU `0.0`
+on all `24` boards. The side is now an input the score reads, and the head still puts the hold on the left panel, so that
+is a **renderer-appearance** term, not a side term.
+
+**What the next mechanism must carry.** A **scale search** on the accepted box - the extent is the only degree of
+freedom the refinement does not have, and it is measured on `fourwide` - and, separately, the layouts' left panel as a
+declared negative region, because their static panel area scores as hold at probability `1.0`. No accept-threshold or
+candidate-grid card is admitted again on any head, and no side card: the side is spent as a feature.

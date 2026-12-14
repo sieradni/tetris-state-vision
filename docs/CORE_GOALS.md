@@ -586,3 +586,17 @@ sits a median `22.7` cells horizontally away at a mean probability of `0.95` - t
 of the board. The next card declares that side as an input the score can read; no accept-rule or grid card is admitted
 again on this head. `src/` is untouched, `0.455638` stays deployed and `0.540030` banked
 (`docs/exp182-accept-calibration.json`, `runs/exp182-accept-calibration-job.json`).
+
+**EXP-183 declares that side, measures it, and spends it.** The candidate's own side went in as one extra input to the
+four-outcome head (`Linear(33, 4)`, `14,184` parameters) with the crop, domain, refinement, suppression, label scheme,
+populations, seeds and measurement otherwise unchanged, and the determination is **`side-fails`**: none of the five claims
+met (`docs/exp183-side-channel.json`, `runs/exp183-side-channel-job-r1.json`). It lifted every figure where the renderer
+is the fit's - fitted hold `0.536 -> 0.679`, queue `0.062 -> 0.179`, first queue `0.018 -> 0.232`, naming
+`0.375 -> 0.607`, `fourtris` hold `0.200 -> 0.450` with its median horizontal offset `22.7 -> 0.10` cells, `fourwide`
+`0.11` - and moved the two never-fitted layouts not at all: the pooled median offset is `24.09` cells, not smaller than
+`22.7`, with `minimal_light_v4` `27.72` and `custom_tile_v4` `22.89` cells left of the slot at probability
+`0.999`-`1.000`. Pooled naming `0.3833` stays below `0.455638`, so nothing wires in. Two obstacles are named: `fourwide`'s
+hold slot, `74.3` by `37.1` px, where the box is on the slot (median `dx` `0.11`, `dy` `0.66` cells) and its **extent** is
+wrong at IoU `0.16`-`0.31` because the refinement jitters position only, and the two layouts' panel **left of the
+playfield**, a renderer-appearance term. The next card is a scale search on the accepted box (DIRECTION addendum one
+hundred and nine).

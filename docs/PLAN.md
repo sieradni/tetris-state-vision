@@ -773,3 +773,17 @@ instrument names what is left: the strongest `hold` box is on the declared slot 
 the head carries the fit population's **side of the board** rather than the crop's role. The next card declares that side
 as an input the score can read; no accept-rule or grid card is admitted again on this head (DIRECTION addendum one
 hundred and eight, `docs/exp182-accept-calibration.json`).
+
+**Current step, 2026-12-14 (x) - the side is spent as a feature; the box's extent is the next term.** EXP-183 gave the
+four-outcome head the candidate's own side as one extra input (`Linear(33, 4)`, `14,184` parameters) on EXP-181's crop,
+domain, refinement, suppression, label scheme, populations and seeds, with EXP-182's measurement unchanged, and reads
+**`side-fails`**: seven gates green, not void, none of the five claims met. It worked where the renderer is the fit's -
+fitted hold `0.536 -> 0.679`, queue `0.062 -> 0.179`, first queue `0.018 -> 0.232`, naming `0.375 -> 0.607`, `fourtris`
+hold `0.200 -> 0.450` with its median horizontal offset `22.7 -> 0.10` cells and `fourwide` `0.11` - and not where it is
+not: the pooled median offset over the two never-fitted layouts is `24.09` cells, not smaller than `22.7`, with
+`minimal_light_v4` `27.72` and `custom_tile_v4` `22.89` cells to the left of the slot at probability `0.999`-`1.000` and
+`0` of `24` boards reaching IoU `0.5`. Pooled naming `0.3833` stays below `0.455638`, so nothing wires in. The named
+obstacles are two: `fourwide`'s hold slot, where the box is on the slot (median `dx` `0.11`) and its **extent** is wrong
+at IoU `0.16`-`0.31`, and the two layouts' panel **left of the playfield**, a renderer-appearance term. The next card is a
+**scale search** on the accepted box, priced against `fourwide`'s measured extent error; no threshold, grid or side card
+is admitted again (DIRECTION addendum one hundred and nine, `docs/exp183-side-channel.json`).

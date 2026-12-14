@@ -4056,3 +4056,30 @@ that can be widened.
    applies the side after the score is the structure rule EXP-180 already refused. That is a new card; it names this one.
 6. **Nothing moves.** `src/` is untouched, `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
    **no**, nothing is pushed or shipped, and the head stays at `checkpoints/exp181-role-fit.pt`.
+
+### 2026-12-14 - addendum one hundred and nine: the side is spent as a feature, and the box's extent is the next term (EXP-183)
+
+1. **The mechanism addendum one hundred and eight named is measured, and it is refused.** EXP-183 fed the candidate's own
+   board side to the four-outcome head as one extra input (`Linear(33, 4)`, `14,184` parameters), re-used the crop, the
+   domain, the refinement, the suppression, the label scheme, the populations, the seeds and EXP-182's measurement
+   unchanged, and read `side-fails`: seven gates green, not void, **none of the five claims met**. Run
+   `runs/exp183-side-channel-job-r1.json` (`passed`, `1,549.119` s, peak `1,088,782,336` B), report
+   `docs/exp183-side-channel.json`.
+2. **It did work where the renderer is the fit's.** Fitted hold `0.536 -> 0.679`, fitted queue `0.062 -> 0.179`, fitted
+   first queue `0.018 -> 0.232`, fitted naming `0.375 -> 0.607`; `fourtris` hold `0.200 -> 0.450` with its median
+   horizontal offset `22.7 -> 0.10` cells, `fourwide` `0.11` and `blueprint` `-0.04`, and pooled naming
+   `0.0833 -> 0.3833` against `0.455638`. Pooled naming stays **below** the deployed figure, so nothing wires in.
+3. **It did not work where the renderer is not.** On the two never-fitted layouts the pooled median horizontal offset is
+   `24.09` cells, **not** smaller than EXP-182's `22.7`: `minimal_light_v4` `-27.72` cells on all `12` boards at
+   probability `0.999` and `custom_tile_v4` `-22.89` at `1.000`, `0` of `24` reaching IoU `0.5`. A side input cannot
+   repair an appearance mismatch, so the side is spent as a feature and no further side card is admitted.
+4. **Two obstacles are named, in two regions, with two different terms.** `realmatch_fourwide`, its `74.3` by `37.1` px
+   hold slot: the box is **on** the slot (median `dx` `0.11`, `dy` `0.66`, `19` of `20` within `2` cells) and its extent
+   is wrong at IoU `0.16`-`0.31`, so the binding term is the box's **size** - the refinement jitters position only, scale
+   fixed at `1.0`. `minimal_light_v4` and `custom_tile_v4`, the panel **left of the playfield**: `27.72` and `22.89`
+   cells left at probability `0.999`-`1.000`, a **renderer-appearance** term.
+5. **What the next mechanism must carry.** A **scale search** on the accepted box, priced against `fourwide`'s measured
+   extent error, and the layouts' left panel as a declared negative region, priced against their `1.0`-probability hold
+   score. No accept-threshold card, no candidate-grid card and no side card is admitted again.
+6. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
+   **no**, nothing is pushed or shipped.
