@@ -4,19 +4,16 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The cross-client inversion is not a feature-moment shift (EXP-188).** Aligning each held-out client's own unlabelled
-cells to the fit corpus's first and second moments - `40` boards a client, no fit, no label, no parameter - lifts the
-deployed read `0.455638` -> `0.512253`/`0.516568`/`0.515912` pooled at the shipped frame (board median `0.398020` ->
-`0.517224`/`0.525926`/`0.502874`) and beats its wrong-statistics control by `0.073426`/`0.082028`/`0.075310`, but moves
-the inverted client's granted-frame AUROC only `0.186`-class -> `0.305`-class: the anti-ranking is in the feature map,
-not in the features' moments, and the first-order arm reproduces that AUROC exactly. Verdict `alignment-fails` on the
-mechanism, the read claim and the control met, kill not fired (`docs/exp188-feature-alignment.json`, addendum 114).
-Nothing is adopted: `src/` is untouched, `0.455638` deployed, `0.540030` banked.
+**The cross-client inversion is not a feature-moment shift (EXP-188).** A label-free second-order alignment of a
+client's own unlabelled cells lifts the deployed read `0.455638` -> `0.512253`/`0.516568`/`0.515912` at the shipped
+frame and beats its wrong-statistics control by `0.073426`/`0.082028`/`0.075310`, while the inverted client's
+granted-frame AUROC moves only `0.186`-class -> `0.305`-class. Verdict `alignment-fails` on the mechanism, read
+claim and control met, kill not fired (`docs/exp188-feature-alignment.json`, addendum 114); `src/` untouched.
 
-**The panel's column is determined and its row is not: the rectangle family is closed (EXP-187).** The predicted
-panel's column lands within `0.12`, `0.14` and `0.71` cells on the fitted layouts, the held-out real-match clients and
-the two never-fitted layouts against the deployed `22.7`, while its row is `1.99`-`4.67` cells out on a panel `1.17`
-cells tall, so panel IoU share is `0.000` and naming is `0.167`-`0.300` (`rectangle-fails`, addendum 113).
+**The panel's column is determined and its row is not (EXP-187, `rectangle-fails`).** The predicted panel's column
+lands within `0.12`, `0.14` and `0.71` cells on the fitted layouts, the held-out real-match clients and the two
+never-fitted layouts against the deployed `22.7`, while its row is `1.99`-`4.67` cells out on a `1.17`-cell-tall
+panel, so IoU share is `0.000` and naming `0.167`-`0.300` (addendum 113).
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against
@@ -286,10 +283,9 @@ is unimplemented at this checkpoint.
 
 ## The latest checkpoints
 1. **2026-12-14 (seventy) - the cross-client inversion is not a feature-moment shift.** A label-free second-order
-   alignment of each held-out client's own unlabelled cells lifts the shipped read `0.455638` ->
-   `0.512253`/`0.516568`/`0.515912` and beats its wrong-statistics control by `0.073426`/`0.082028`/`0.075310`,
-   while the inverted client's granted-frame AUROC stays below chance (`0.186`-class -> `0.305`-class). Report
-   `docs/exp188-feature-alignment.json`; V-397, V-398.
+   alignment lifts the shipped read `0.455638` -> `0.512253`/`0.516568`/`0.515912` and beats its wrong-statistics
+   control by `0.073`-`0.082`, while the inverted client's granted-frame AUROC stays below chance and the
+   first-order arm reproduces it exactly. Report `docs/exp188-feature-alignment.json`; V-397, V-398.
 2. **2026-12-13 (sixty-one) - the shipped ranking saturates even when its domain contains the truth.** EXP-178 gave
    `align_hold`'s own ranking a domain in cells of the read's lattice: the truth is inside the candidate set on
    `120` of `120` boards, is the search's first choice on `0` of `120`, and sits at a median rank of `9,560` of
@@ -390,11 +386,15 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
   class, instrument and a named green run.
 - **History:** [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The milestone suite (2026-12-09).** When the host's commit guard refuses a single launch the suite runs as eight module shards in sequence: all eight `passed` at `38d00a6` over `3,723` tests (`runs/suite-decision-rights-s1c-job.json` to `s8c`), with the `r1`-`r3` refusals kept.
-
-**The delivery channel (2026-12-13).** `tetris-vision update` reads the wheel feed (folder, `file://`, `http(s)://`), reports or applies the newest release, remembers the feed per user, and finishes a Windows install through a helper because a running launcher cannot be replaced. `scripts/verify_update.py` proves publish -> install -> discover -> apply -> version `0.5.3` -> read again with the user's configuration, image and earlier document byte-identical ([update-proof-r1.json](update-proof-r1.json), receipt `runs/update-proof-r1-job.json`, clean at `c2116a1`), and `scripts/verify_update_url.py` proves the same cycle over a real TLS server with verification on, where the successor's new `about` command answers exit `0` after the update and `9` before it ([update-url-proof-r1.json](update-url-proof-r1.json), `runs/update-url-proof-r1-job.json`). [RELEASES.md](RELEASES.md) section 9 makes a GitHub release the channel - `.../releases/latest/download` is the feed and the wheel is installed by its URL - with `scripts/github_release.py` attaching the assets after a size and digest check and the trust rules for a private CA. `0.5.3` is the first published release, and `scripts/verify_release_feed.py` reads it from the real address over the public certificate: feed and served wheel digest equal, the documented install, and `update --check` reporting `up-to-date` ([release-feed-check-r1.json](release-feed-check-r1.json), `runs/release-feed-check-r1-job.json`, clean at `6d469db`).
-
 **Gate receipt:** `runs/suite-checkpoint-r132-job.json` - `3,945` tests in `516.320` s, peak `1,230,872,576` B, clean at `8710eba`, carries the EXP-183 to EXP-187 verdicts. It replaces `runs/suite-checkpoint-r131-job.json` (`3,945` tests in `513.450` s, clean at `dd6bfeb`), which itself replaced `runs/suite-checkpoint-r130-job.json` (`3,945` tests in `515.150` s, clean at `0347e69`), only because each pass ran before a later documentation edit; `-r124` and `-r125` failed on this page's own length cap alone (`3,945` tests in `538.528` s), which the page then met. `-r119` failed only on the EXP-178 kill's missing numeral, and `-r118` on the three guards this pass then repaired. The instrument's own gate is `runs/exp175-panel-box-r3-job.json` (`passed`, `184.49` s, clean at `a9c861b`), which reproduces EXP-171's `7`/`13`/`3` exactly. `-r110` passed `3,945` tests before the cardinality rule. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `-r87` `3,877` tests at `1be8936` before the panel reader existed.
 
-History, every receipt retained: `-r114` to `-r116`, `-r100a` and `-r76` were repair-and-return passes; `-r50`, `-r41` and `-r5` were refused at admission; `-r51`, `-r52`, `-r58` and `-r6`/`-r7` were cut short by their runner; `-r54`, `-r57`, `-r59`, `-r60`, `-r36`, `-r39`, `-r43` and `-r119` failed only on guards a later pass repaired; and `-r44` to `-r49`, `-r23`, `-r34` to `-r38`, `-r42`, `-r99`, `-r110` and every number from `-r120` to `-r132` passed and are retained under their own names, each recording its repair in [BUG_LOG.md](BUG_LOG.md).
+History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
+three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was
+repaired rather than the tests), `-r58` was killed by its own launcher's pipeline (V-387), `-r59` failed only on the two receipt guards because the page still cited `r56`, and `-r60` failed on the
+four receipt names this line had shortened; `runs/suite-checkpoint-r49-job.json` passed `3,781` tests in `373.207` s at `d6d50ae` with `git_dirty: false`. Earlier passes, all retained as the record of
+their repair: `runs/suite-checkpoint-r48-job.json` passed `3,770` at `94542be`, `-r47` to `-r44` passed before it, `-r43` failed on one guard alone (a literal cell-map slice in
+`scripts/exp155_abstention.py`), `-r42` and `-r40` passed, `-r41` was refused at admission by the V-030 path rule so no receipt of that number ran a test, `runs/suite-checkpoint-r39-job.json` failed
+only on the two receipt guards (because `scripts/exp153_composition.py` moved after `r38`'s head), `runs/suite-checkpoint-r38-job.json` passed `3,675` at `a2a9974`,
+`runs/suite-checkpoint-r37-job.json` passed at `bb73c6b`, `-r36` failed on eight guard tests (an edit dropped the `r34` entry they pin), `runs/suite-checkpoint-r35-job.json` passed at `62b0921`,
+`runs/suite-checkpoint-r34-job.json` passed at `a0487a6`, `runs/suite-checkpoint-r23-job.json` passed at `183a579`, and `-r33` down to `-r8` are all retained under the same name and each records its
 own repair in [BUG_LOG.md](BUG_LOG.md); `-r5` was refused by the host guard (`memory_pressure`, exit `125`) and `-r6`/`-r7` were stopped by a runner restart.
