@@ -15990,3 +15990,52 @@ is a **renderer-appearance** term, not a side term.
 freedom the refinement does not have, and it is measured on `fourwide` - and, separately, the layouts' left panel as a
 declared negative region, because their static panel area scores as hold at probability `1.0`. No accept-threshold or
 candidate-grid card is admitted again on any head, and no side card: the side is spent as a feature.
+
+## EXP-184 - a scale search on the accepted box: does the extent restore the hold box on `fourwide`?
+
+Status: **pre-registered before its gated run**, 2026-12-14. Instrument `scripts/exp184_scale_search.py`; the probe that
+prices it is `scripts/exp184_extent_probe.py`.
+
+- Question: EXP-183's side-aware head puts its strongest `hold` box **on** `realmatch_fourwide`'s slot (median `dx`
+  `0.11`, `dy` `0.66` cells) and reaches IoU `0.16`-`0.31`, so the miss is the box's **extent**, and the refinement from
+  EXP-179 to EXP-183 jitters position only (scale fixed at `1.0`). Does adding a scale set restore the box?
+- **The probe, disclosed and priced.** `runs/exp184-extent-probe-job-r1.json` (`passed`, `39.7` s) read `8` boards of
+  `realmatch_fourwide` and `8` of `realmatch_fourtris` with the EXP-183 head, no fit: the accepted box keeps the slot's
+  aspect (about `2:1`) and its size is short by a median linear ratio of `2.00` on `fourwide` (`1.49`-`2.07`) and
+  `1.35` on `fourtris` (`0.81`-`1.20`), with `IoU = 1/4` where the ratio is `2.0`. Those `16` boards sit **inside** the
+  arm's own population, so the scale set is chosen on a subset the bar is scored on and the extent figure is descriptive
+  evidence, not a claim. The five bar claims below are EXP-183's, unchanged, and were fixed before both.
+- **The one change.** `SCALES = (1.0, 1.35, 1.65, 2.0)`, isotropic about the box centre, beside the unchanged `0.10`-cell
+  position jitter: `36` refined samples a candidate against EXP-183's `9`. The head is `checkpoints/exp183-side-fit.pt`
+  with **no refit** (a gate checks its crop counts `[27000, 1010, 218, 800]` and loss `0.03662628597634182`), and the
+  candidate grid, the `0.30` suppression, the naming read, the label scheme, the populations and the seeds are unchanged.
+- **Pilot, disclosed.** Six boards of the three held-out real-match clients: `36.8` s (`6.1` s a board), median slot/box
+  width `0.87` and median best-box IoU `0.345` at `0.20`, so the searched box overshoots slightly rather than
+  undershooting. It times the instrument and is not evidence; it reads boards inside the arm's population.
+- Population: EXP-183's, unchanged, `164` boards: `20` a held-out real-match client, `12` each on `minimal_light_v4` and
+  `custom_tile_v4`, `8` a fitted layout, `8` a fitted real-match client, at EXP-179's seeds.
+- Admission: rendered boards only, the shipped read's frame and pitch, the renderer's declared layout as truth, `src/`
+  untouched, the head read from the cache with no refit, the calibration on the fitted groups only.
+- **Claims, fixed here, each per layout group** - the seven fitted layouts, `fourtris`, `fourwide`, `minimal_light_v4`,
+  `custom_tile_v4` - with hold, queue and first-queue apart and the accept rate beside them: (1)
+  `the_hold_box_beats_the_deployed_read` - `fourtris`, `fourwide`, `minimal_light_v4` and `custom_tile_v4` each reach
+  `0.50`; (2) `the_hold_does_not_regress_on_the_fitted_layouts` - the fitted layouts keep `0.839`; (3)
+  `the_queue_head_recovers_the_queue_slots` - `0.50` every group; (4) `the_first_queue_slot_is_found` - `0.50` every
+  group; (5) `the_hold_is_named` - each held-out real-match client `0.50` and the pool `0.455638`. Threshold from the
+  seven thresholds on the fitted groups only, by EXP-182's rule, applied unchanged everywhere.
+- **Reported beside them, not counted:** the median absolute horizontal offset of the strongest `hold` box on the
+  never-fitted layouts against EXP-182's `22.7` and EXP-183's `24.09` cells, and the median slot/box width on
+  `fourwide` against the probe's `2.00`.
+- **Resolution.** The unit is the board; `20` boards resolve `0.167` and `12` boards `0.215` at a `0.3` spread, so a
+  `0.50` share is a count.
+- **Artifact determination:** `scale-generalizes` (all five), `scale-partial` (three or four), `scale-fails` (two or
+  fewer), `void` (a gate failed). `scale-generalizes` wires the detector into the state read path in a following card.
+- Kill: the scale set, the one head, the seven thresholds, the calibration rule, the `0.10` refine, the `0.30`
+  suppression, the `0.50`/`0.839`/`0.50`/`0.455638` bars and the population are fixed before this run; a re-issue is a
+  new card naming this one.
+- Cost: `164` boards at the pilot's `6.1` s a board (~`1,000` s), no fit; ceiling `1,280` MiB, `2,400` s and `400` work
+  items.
+- Disk: the report `docs/exp184-scale-search.json` only; the head is read from the cache, no frame, crop or array is
+  retained.
+- Cheapest instrument: **the median slot/box width ratio on `fourwide`** - one argmax a board, and the exact figure the
+  probe named.
