@@ -17624,3 +17624,43 @@ fixed and the block re-runs from a clean tree. No gate is adjusted.
 **Shape change, disclosed.** Feature width `64` unchanged, encoder, head, checkpoint and training length unchanged, nothing
 trained, the fit population unchanged at `540` boards. The read's design grows from `64` to `184` dimensions (`120` declared
 interaction terms); the control grows by the same `120` with the pairings scrambled.
+
+### Result: EXP-197 - `capacity-fails`, and the kill does not fire
+
+Run at `docs/exp197-quadratic-read.json` (three blocks, `2,151.303` s, `void: false`, all five gates green in every seed).
+Shipped frame, `120` held-out boards, pooled F1:
+
+| seed | base | truth (banked) | mixed | **quadratic** | quadratic control | quad - banked | quad - control |
+|---|---|---|---|---|---|---|---|
+| 0 | `0.455638` | `0.540030` | `0.516118` | **`0.529275`** | `0.514076` | `-0.010755` | `+0.015199` |
+| 1 | `0.455638` | `0.534399` | `0.511457` | **`0.540923`** | `0.504226` | `+0.006524` | `+0.036698` |
+| 2 | `0.455638` | `0.532207` | `0.516305` | **`0.542948`** | `0.546127` | `+0.010741` | `-0.003179` |
+
+Board median `0.584119`/`0.578181`/`0.579660` against the banked `0.616516`/`0.604826`/`0.614144`. Per-client own medians
+against the banked read: `fourtris` `-0.031194`/`-0.024693`/`-0.026998`, `fourwide`
+`-0.015373`/`+0.015813`/`-0.009306`, `blueprint` `-0.020626`/`-0.025454`/`-0.028487`. Granted-frame `fourwide` AUROC
+`0.5426`/`0.5441`/`0.5304` against the shipped head's `0.5797`, and the control's `0.4902`/`0.4031`/`0.6481`. The
+candidate's top-`16` feature indices are stable across seeds (`2, 22, 30, 25` in the first four places of all three).
+
+- `the_quadratic_read_beats_the_banked_read` - **refused.** The bar is `0.560030` and the best seed reads `0.542948`,
+  `0.017082` short; the worst reads `0.529275`, `0.010755` *below* the banked read. The per-client clause fails in all three
+  seeds: `fourtris` is `-0.024693` to `-0.031194` and `blueprint` `-0.020626` to `-0.028487`, both beyond the `0.020` bound.
+- `the_control_does_not_lift` - **refused.** The gap is `+0.015199`/`+0.036698`/`-0.003179`, below the `0.020` margin in
+  two of three seeds, and in seed `2` the control reads *higher* than the candidate (`0.546127` against `0.542948`).
+
+**The measured cause, named.** The interaction terms buy `fourwide` and charge both solved clients. The pooled read gains at
+most `+0.010741` (seed `2`) and loses `0.010755` (seed `0`), while `fourtris` loses `0.024693`-`0.031194` and `blueprint`
+`0.020626`-`0.028487` of their own medians - both beyond the card's bound in every seed - and the board median falls
+`0.024397`-`0.034476` below the banked read. The size-matched scrambled-pair control is not reliably behind the candidate
+(`+0.015199`/`+0.036698`/`-0.003179`, with a `0.103744` spread at the granted frame), so the gain that does appear is not
+attributable to the interaction structure: `120` extra parameters on the same rows do under this solver what `120` declared
+products do.
+
+**The kill does not fire, and the card says so.** The kill needs claim `1` refused in all three seeds **and** `fourwide`'s
+granted-frame AUROC below `0.520` in all three; the first half holds, the second does not (`0.5426`/`0.5441`/`0.5304`, all
+above `0.520`, against the shipped head's `0.5797`). So the quadratic-capacity ground is **not** closed: what this card
+settles is that this declared interaction set at this solver does not beat the banked read, not that the read's
+representable capacity is exhausted. A further card on this ground has to add capacity the control cannot imitate - a
+learned second stage with its own parameters fitted on the same rows, or a declared interaction set whose control is a
+matched random projection rather than a scrambled pairing - and has to explain why the `fourtris`/`blueprint` cost is not
+inherent to adding dimensions.

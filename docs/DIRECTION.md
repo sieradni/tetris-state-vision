@@ -4448,3 +4448,32 @@ the boards look, how their cells are weighted, and which boards they are - and n
 term is the read's capacity on pixels it already sees: the `0.633031` board median EXP-193 measured and the `0.026%`
 per-cell error the release gate needs. `src/` takes nothing; the deployed read is `0.455638` and the banked read is
 `0.540030`.
+
+### 2026-12-14 - addendum one hundred and twenty-three: the declared quadratic read buys one client and charges two (EXP-197)
+
+Three addenda priced the fit population. This one opens the read's own form: a linear map on `64` frozen features, which every
+card since EXP-143 has held fixed. EXP-197 appended the `120` pairwise products of the `16` highest-variance features to that
+map, so the design is `184`-dimensional, and gave the same `120` extra dimensions to a control built from randomly paired
+features - same rows, same solver, same size, no structure.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| banked truth refit | `0.540030` | `0.534399` | `0.532207` |
+| quadratic read | `0.529275` | `0.540923` | `0.542948` |
+| scrambled-pair control | `0.514076` | `0.504226` | `0.546127` |
+| `fourwide` granted AUROC | `0.5426` | `0.5441` | `0.5304` |
+| control's `fourwide` AUROC | `0.4902` | `0.4031` | `0.6481` |
+
+The bar was `0.560030` and the best seed is `0.017082` short; the worst is `0.010755` below the banked read. The per-client
+clause fails in all three seeds - `fourtris` `-0.024693` to `-0.031194`, `blueprint` `-0.020626` to `-0.028487` - so the
+interaction terms buy `fourwide` (`+0.015813` in one seed) and charge both clients the programme already reads well. The
+scrambled-pair control is not reliably behind the candidate (`+0.015199`/`+0.036698`/`-0.003179`, spread `0.103744` at the
+granted frame), so the effect is not attributable to the structure those products encode.
+
+**The kill does not fire.** `fourwide`'s granted-frame AUROC stays `0.5304`-`0.5441`, above `0.520` in all three seeds, so
+the quadratic-capacity ground stays open: what is settled is that this declared interaction set at this solver does not beat
+the banked read. What the record now says about capacity is narrower and more useful than before - the read is
+capacity-limited on pixels it already sees (EXP-193's `0.633031` board median, `0.235011` above the shipped read), and a
+declared quadratic term that adds `120` dimensions spends that capacity by taking it from `fourtris` and `blueprint`. The
+next card on this ground has to add capacity the control cannot imitate, and has to explain that transfer. `src/` takes
+nothing; the deployed read is `0.455638` and the banked read is `0.540030`.
