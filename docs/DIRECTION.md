@@ -4262,3 +4262,29 @@ that can be widened.
 5. **Nothing moves.** `src/` is untouched (gate: `git diff` on it is empty), `0.455638` stays deployed and `0.540030`
    banked, the `166` captures stay **no**, nothing is pushed or shipped. The two fine-tuned trunks are evidence artifacts
    under `runs/` and are cited by digest in the report, not adopted.
+
+### 2026-12-14 - addendum one hundred and seventeen: the field of view buys a better fit inside a client and no transfer across clients (EXP-191)
+
+1. **The last untouched term was attacked and is refused.** EXP-188 and EXP-189 held the receptive field fixed on the read
+   side and EXP-190 held it fixed while changing the trunk's objective, so this card changed the one thing none of them
+   touched: each cell received its own `64` features plus the means of its four one-cell and eight two-cell neighbours, and a
+   learned `192 -> 64` map fitted on the fit boards returned the cell's new feature vector. The encoder, its weights, the
+   head shape and the checkpoint layout were untouched.
+2. **The refusal.** Pooled `0.491655`/`0.494227`/`0.513775` against `0.455638` shipped and `0.540030` banked; composed with
+   the banked read `0.490412`/`0.480130`/`0.479976`, which is *below* its own wrong-layout control; and the candidate loses
+   to that control in two of three seeds (`-0.008886`, `-0.012031`, `+0.016830`).
+3. **The measured cause is redundancy, not mis-scoping.** The correct neighbourhood and the column-major one fit the same
+   training rows to within `0.004` BCE and `0.008` accuracy, so the neighbours carry almost nothing a cell's own features do
+   not already carry on the population that fits the read. What the extra context does change is the board median, which
+   rises `0.398020` -> `0.571429`-`0.617216`: it buys a better fit inside a client and no transfer across clients.
+4. **One number does move the right way, and it does not clear.** `realmatch_fourwide`'s granted-frame AUROC reaches
+   `0.315494`/`0.254965`/`0.372610` - the highest this record has measured for that client, above the moment alignment's
+   `0.313`-class and the manifold's `0.329`-class - and it is still below chance against a `0.520` bar and a `0.955133`
+   information bound. Four mechanisms, each with a control that separates, none crossing chance.
+5. **The kill fires.** Claim (1) refused in three seeds and `fourwide` below `0.520` in three, so the architecture axis is
+   closed as declared: no further context width, dilation, neighbourhood or mixing stage is admitted on these features. What
+   the record now bounds is sharper than a wall: the `64` features already contain the local spatial information that a
+   three-times-wider field can supply, and the client difference is not local geometry.
+6. **Nothing moves.** `src/` is untouched (`git diff cde123f HEAD -- src/` is empty), `0.455638` stays deployed, `0.540030`
+   stays banked, the `166` captures stay **no** and the real-capture supervision channel stays closed because its data is not
+   in the tree and its use needs the owner. Nothing is pushed or shipped.

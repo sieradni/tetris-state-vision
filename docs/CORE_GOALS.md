@@ -612,6 +612,20 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-191 attacked a cell's field of view and refused it.** The last untouched term was the one every earlier card
+held fixed: each cell received its own `64` features plus the means of its four one-cell and eight two-cell
+neighbours, and a learned `192 -> 64` map fitted on the fit boards returned the new feature vector, with a
+column-major-control at the same pixels and cost. The candidate reads `0.491655`/`0.494227`/`0.513775` pooled against
+`0.455638` shipped and `0.540030` banked, loses to its wrong-layout control in two of three seeds, and composed with
+the banked read reads `0.490412`/`0.480130`/`0.479976`. Its board median rises `0.398020` -> `0.571429`-`0.617216`
+while `fourwide` stays at `0.310`-`0.331`. The measured cause: the correct neighbourhood and the column-major one fit
+the training rows within `0.004` BCE, so a cell's own features already carry what its neighbours add - widening the
+field buys a better fit inside a client and no transfer across clients. `fourwide`'s granted-frame AUROC reaches
+`0.315494`/`0.254965`/`0.372610`, the highest in this record, and still below chance. Determination
+**`context-stage-fails`**, kill fires, the architecture axis is closed as declared
+(`docs/exp191-cell-context.json`, DIRECTION addendum one hundred and seventeen). `src/` is untouched, `0.455638`
+deployed and `0.540030` banked.
+
 **EXP-190 attacked the trunk's objective and refused it.** The read side was closed, so the trunk itself was
 fine-tuned with one auxiliary term added to its own training step: the same simulated board rendered in two training
 clients' styles must expose the same `64` numbers per cell, with a wrong-pairing control at the same cost. The

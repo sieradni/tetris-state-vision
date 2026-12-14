@@ -8683,3 +8683,16 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **documentation-contract**, the class V-401 already carries; the standing instrument named there (the
   focused guard run before the full suite) would have caught this in under a second, and that run was skipped on this edit.
 - Named green runs: `runs/suite-checkpoint-r139-job.json` (the failure) and `runs/suite-checkpoint-r140-job.json` (the repair).
+
+## V-405 - EXP-191's stage needed a scalar head, and its fit rows reused a frame key again
+
+- Symptom: three crashes in the card's `4`-board smoke, none of which reached a block: the stage's output is a `64`-wide
+  feature vector with no scalar to put into the loss, the fit rows stored the truth label under `truth`, which the
+  granted-frame record also needs, and the stage read a row's frame as if it were the board array rather than the record.
+- Root cause: the same shape-from-prose mistake V-403 records for EXP-190, in a new instrument: the stage was written as if
+  its `192 -> 64` map ended in a logit, and one dictionary reused a frame name for a label a second time.
+- Repair: the stage trains through a discardable `Linear(64, 1)` head that the read replaces, the label is stored as
+  `label` and the board as `row[frame]["board"]`. No bar, population, claim or kill criterion moved.
+- Detection class: **instrument-shape**, the class V-403 already carries. Its standing instrument - the card's own cheapest
+  decisive instrument before the block - caught all three in `27` s, and the block ran `438`-`445` s a seed afterwards.
+- Named green runs: `runs/exp191-read-s0-job.json` to `-s2-job.json` and `runs/suite-checkpoint-r141-job.json`.

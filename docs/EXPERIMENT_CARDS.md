@@ -16852,3 +16852,54 @@ render enters any fit.
 **Cheapest decisive instrument.** A `4`-board read at seed `0` with a `20`-step stage: if the stage's own fit cannot beat a
 shuffled label on those boards, or the whole read falls below `0.40`, the declaration is wrong and the block is not
 launched.
+
+## Result: EXP-191 - `context-stage-fails`: the wider field of view lifts the board median and not the transfer
+
+Merged report `docs/exp191-cell-context.json` from three bounded per-seed blocks (`docs/exp191-cell-context-part1.json`
+to `part3`, receipts `runs/exp191-read-s0-job.json` to `s2`, all `passed`, `git_dirty: false`, peaks `1,389,600,768`-
+`1,469,808,640` B, `1,316.660` s of block time, `438`-`445` s a block), merged in process by `--parts`. `120` held-out
+boards, `540` fit boards a seed at both placements, `src/` untouched, five admission gates green in every seed, not void.
+
+**The gates reproduce the record exactly.** Shipped `0.455638` at both frames and `0.522488` at the granted one, board
+median `0.398020`; truth refit `0.540030`/`0.534399`/`0.532207` and `0.470291`/`0.455766`/`0.455776`; `mixed` arm
+`0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its three granted-frame client medians - so the
+context stage is the only difference from EXP-143 to EXP-190.
+
+| seed | shipped | banked | `context` (candidate) | `context_control` | `composed` | `fourwide` AUROC: `mixed` -> `context` -> `composed` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0.455638 | 0.540030 | 0.491655 | 0.500541 | 0.490412 | 0.186100 -> 0.315494 -> 0.305646 |
+| 1 | 0.455638 | 0.534399 | 0.494227 | 0.506259 | 0.480130 | 0.175564 -> 0.254965 -> 0.258595 |
+| 2 | 0.455638 | 0.532207 | 0.513775 | 0.496945 | 0.479976 | 0.173580 -> 0.372610 -> 0.295624 |
+
+The candidate's board median is `0.571429`/`0.617216`/`0.592593` against the shipped `0.398020`, and its per-client medians
+are `0.702022`/`0.330769`/`0.695776`, `0.730303`/`0.310001`/`0.733286` and `0.695551`/`0.330508`/`0.711573` for `fourtris`,
+`fourwide` and `blueprint`.
+
+**The decision, re-derived from the card's rule and this receipt.**
+
+1. `the_context_stage_beats_the_banked_read` - **refused in all three seeds**: `0.491655`/`0.494227`/`0.513775` against the
+   `0.560030` bar, and `fourwide`'s median is `0.070479`/`0.094829`/`0.060243` below its banked median, so a client is
+   harmed. Its granted-frame AUROC `0.315494`/`0.254965`/`0.372610` is the highest any mechanism in this record has reached
+   for that client - above EXP-188's `0.313`-class and EXP-189's `0.329`-class - and it is still below chance.
+2. `the_control_does_not_lift` - **refused**: `context - context_control` is `-0.008886`/`-0.012031`/`+0.016830`, so the
+   wrong spatial layout is as good or better in two of three seeds. The extra context is not what moved the read.
+3. `composition_is_additive` - **refused**: `0.490412`/`0.480130`/`0.479976`, below the banked read and below its own
+   control (`0.517936`/`0.513142`/`0.495269`), with `fourwide`'s AUROC at `0.305646`/`0.258595`/`0.295624`.
+
+Not all three claims are met, so the determination is **`context-stage-fails`**, and the kill clause fires as written
+(claim 1 refused in three seeds, `fourwide` below `0.520` in three).
+
+**What the numbers say.** The wider field of view is real and it is *within-client*: the board median rises by about
+`0.17`-`0.22` (`0.398020` -> `0.571429`-`0.617216`) and the client it never solved stays unsolved. The stage's own fit
+numbers give the cause in one line: the correct neighbourhood and the column-major one fit the training rows almost the
+same (`fit_accuracy` `0.911250`/`0.906296`/`0.907315` against `0.910417`/`0.903704`/`0.906315`, final BCE within `0.004`),
+so a cell's own `64` features already carry what its neighbours add, and the extra `128` inputs are redundant on the
+population that fits the read. Widening the field buys a better fit inside a client and no transfer across clients.
+
+**The adoption rule, applied.** `src/` takes nothing: the worst seed does not beat `0.540030`, `fourwide` is harmed, its
+AUROC is below chance, and the candidate loses to its control. `0.455638` stays deployed, `0.540030` stays banked, nothing
+is pushed.
+
+**Process, stated plainly.** The card's cheapest instrument (a `4`-board read at seed `0`) put the read at `0.485800` and
+the stage fit above chance, so it did not fire and the block ran as pre-registered; the three read-phase crashes it caught
+before the run are V-405.
