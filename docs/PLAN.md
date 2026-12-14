@@ -815,3 +815,14 @@ true slot at a median rank of `504.5` and `2392`. The fitted layouts regressed `
 `0.3667` against `0.455638`, the pooled offset rose to `25.38` cells against `22.7`, and the determination is
 **`window-fails`**. The card's kill rule fired: this candidate-crop geometry family is exhausted, and the next card reads
 the panel band as a whole instead of scoring single crop candidates (DIRECTION addendum one hundred and twelve).
+
+**Current step, 2026-12-14 (xiv) - the panel's column is determined and its row is not, so the rectangle family closes.**
+EXP-187 predicted the hold panel from the playfield rectangle, the pitch and the declared panel offsets fitted on the seven
+fitted layouts, and read the same `164` boards. The column lands within `0.12`, `0.14` and `0.71` cells on the fitted
+layouts, the held-out real-match clients and the two never-fitted layouts, against `22.7` cells for the deployed read; the
+row lands within `0.05` cells on the fitted layouts and `1.99`-`4.67` elsewhere against a panel `1.17` cells tall. The
+predicted rectangle's IoU share is `0.000` on all four bar clients, naming is `0.167`-`0.300` there and `0.339` on the
+fitted layouts, and the determination is **`rectangle-fails`**. The card's kill clause fired: this panel-localization family
+is closed, and the next binding obstacle is the panel's row, an `11`-cell spread with a `0.6`-cell tolerance that the frame
+and the lattice do not carry (DIRECTION addendum one hundred and thirteen).
+

@@ -4,14 +4,14 @@ Status: **2026-12-11**, at the commit that carries this page. This page is the e
 the latest three checkpoints and what comes next. Every earlier checkpoint, unchanged, is in
 [CHECKPOINT_LOG.md](CHECKPOINT_LOG.md).
 
-**The crop-search geometry family is closed: the panel is in the pool and the score does not pick it.** EXP-186
-declared the candidate window from the playfield rectangle and the frame (columns `0` to the frame edge, rows `-5` to the
-frame bottom, step and icon ladder unchanged) on the same `164` boards, seeds and head. The two never-fitted layouts' best
-pool IoU rose from `0.000` to **`0.658`** and **`0.819`**, met on `24` of `24` boards, and their hold share stayed
-**`0.000`**: the true slot sits at a median rank of `504.5` and `2392` of about `20,000` candidates and the confident box
-still lands on a declared queue slot on `18` of `24` boards. The fitted layouts regressed `0.679 -> 0.518`, pooled naming
-fell to `0.3667` against `0.455638`, the pooled offset rose to `25.38` against `22.7`, and the determination is
-**`window-fails`**: the crop-search family is closed, and the next card reads the panel band as a whole (addendum 112).
+**The panel's column is determined and its row is not: the rectangle family is closed.** EXP-187 predicted the hold
+panel's rectangle from the playfield, the pitch and the panel offsets fitted on the seven fitted layouts (`pad` `3.02`
+cells, `width` `2.33`, `top` `0.52`, `height` `1.17`) and read the same `164` boards. The column lands within `0.12`, `0.14`
+and `0.71` cells on the fitted layouts, the held-out real-match clients and the two never-fitted layouts, against `22.7`
+cells for the deployed read; the row lands within `0.05` cells on the fitted layouts and `1.99`-`4.67` elsewhere, against a
+panel `1.17` cells tall. IoU share is `0.000` on all four bar clients, naming `0.167`-`0.300` there and `0.339` on the
+fitted layouts, pooled `0.200` against `0.367` deployed; only the offset claim is met. Verdict **`rectangle-fails`**, the
+family closed by the kill clause (`docs/exp187-panel-rectangle.json`, addendum 113): the next obstacle is the panel's row.
 
 **The client unit is decided, and it is a trade: no weight read holds all three held-out clients (EXP-161).** On
 `1,440` boards (`480` per client) at `w = 8`, with all seven gates green, the union reads pooled `0.578746` against
@@ -292,11 +292,11 @@ is unimplemented at this checkpoint.
    outside the domain `align_hold` scans (`0` of `120` reachable, `0` of `120` sizes expressible) and a whole-frame
    scan over the same classifier recovered `2` of `120` boxes (`box-widening-fails`). Report
    `docs/exp175-panel-box.json`; V-393.
-4. **2026-12-14 (sixty-eight) - the frame-declared window puts the panel in the pool and the score ignores it.**
-   EXP-186 raised the layouts' best pool IoU from `0.000` to `0.658` and `0.819` and their hold share stayed `0.000`, the
-   true slot at median rank `504.5` and `2392`; the fitted layouts fell `0.679 -> 0.518` and pooled naming to `0.3667`.
-   Verdict `window-fails`, the crop-search family closed. Report `docs/exp186-panel-window.json`; addendum 112. Next: read
-   the panel band whole.
+4. **2026-12-14 (sixty-nine) - the panel's column is determined, its row is not.** EXP-187's mapping puts the
+   predicted panel's column within `0.71` cells on the two never-fitted layouts against the deployed `22.7`, and its row
+   `3.29` cells out on the same boards against a `1.17`-cell-tall panel; IoU share `0.000` on all four bar clients.
+   Verdict `rectangle-fails`, the rectangle family closed. Report `docs/exp187-panel-rectangle.json`; addendum 113. Next:
+   a vertical anchor for the panel's row.
 
 5. **2026-12-09 (fifty-three) - the fork is taken, and the released read is scored.** The synthetic line closes
    on the readable read (DIRECTION addendum eighty-one): the per-client column-`4` refit is not funded, because
@@ -386,7 +386,7 @@ Retired with the labels-free line: its answered next-questions (EXP-147, EXP-148
 
 **The delivery channel (2026-12-13).** `tetris-vision update` reads the wheel feed (folder, `file://`, `http(s)://`), reports or applies the newest release, remembers the feed per user, and finishes a Windows install through a helper because a running launcher cannot be replaced. `scripts/verify_update.py` proves publish -> install -> discover -> apply -> version `0.5.3` -> read again with the user's configuration, image and earlier document byte-identical ([update-proof-r1.json](update-proof-r1.json), receipt `runs/update-proof-r1-job.json`, clean at `c2116a1`), and `scripts/verify_update_url.py` proves the same cycle over a real TLS server with verification on, where the successor's new `about` command answers exit `0` after the update and `9` before it ([update-url-proof-r1.json](update-url-proof-r1.json), `runs/update-url-proof-r1-job.json`). [RELEASES.md](RELEASES.md) section 9 makes a GitHub release the channel - `.../releases/latest/download` is the feed and the wheel is installed by its URL - with `scripts/github_release.py` attaching the assets after a size and digest check and the trust rules for a private CA. `0.5.3` is the first published release, and `scripts/verify_release_feed.py` reads it from the real address over the public certificate: feed and served wheel digest equal, the documented install, and `update --check` reporting `up-to-date` ([release-feed-check-r1.json](release-feed-check-r1.json), `runs/release-feed-check-r1-job.json`, clean at `6d469db`).
 
-**Gate receipt:** `runs/suite-checkpoint-r130-job.json` - the pass this page is committed with, at the clean head that carries the EXP-183 to EXP-186 verdicts. It replaces `runs/suite-checkpoint-r129-job.json` (`3,945` tests in `520.508` s at a peak of `1,214,504,960` B, clean at `5533a26`) only because `scripts/exp186_panel_window.py` did not exist when that pass ran; `-r124` and `-r125` failed on this page's own length cap alone (`3,945` tests in `538.528` s), which the page then met. `-r119` failed only on the EXP-178 kill's missing numeral, and `-r118` on the three guards this pass then repaired. The instrument's own gate is `runs/exp175-panel-box-r3-job.json` (`passed`, `184.49` s, clean at `a9c861b`), which reproduces EXP-171's `7`/`13`/`3` exactly. `-r110` passed `3,945` tests before the cardinality rule. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `3,890` tests at `e2f1d05`, the head that carried the panel read before it admitted. `-r87` passed `3,877` tests in `546.028` s at `1be8936` before the panel reader existed, and `-r88` was lost when the host restarted mid-run, leaving its receipt unfinalised.
+**Gate receipt:** `runs/suite-checkpoint-r131-job.json` - the pass this page is committed with, at the clean head that carries the EXP-183 to EXP-187 verdicts. It replaces `runs/suite-checkpoint-r130-job.json` (`3,945` tests in `515.150` s at a peak of `1,215,557,632` B, clean at `0347e69`) only because `scripts/exp187_panel_rectangle.py` did not exist when that pass ran; `-r124` and `-r125` failed on this page's own length cap alone (`3,945` tests in `538.528` s), which the page then met. `-r119` failed only on the EXP-178 kill's missing numeral, and `-r118` on the three guards this pass then repaired. The instrument's own gate is `runs/exp175-panel-box-r3-job.json` (`passed`, `184.49` s, clean at `a9c861b`), which reproduces EXP-171's `7`/`13`/`3` exactly. `-r110` passed `3,945` tests before the cardinality rule. `-r99` passed `3,898` tests at `fcc5615`. `-r89` passed `3,890` tests at `e2f1d05` before the panel read admitted, and `-r87` passed `3,877` tests in `546.028` s at `1be8936` before the panel reader existed.
 
 History, every receipt retained: `-r114` was lost when the runner restarted mid-run and left its receipt unfinalised, `-r115` failed only on the phrase `(forty-three)` this page had moved, `-r116` failed only on `(forty-five)`, and both items returned; `-r100a` failed only on this page's own length guard (the new paragraph took it to `414` lines against `400`, and the paragraph was cut), `-r76` was cut short by the host going offline and `-r77` failed only on this page's old `r76` citation, `-r50` was refused at admission (V-030, a relative child executable with forward slashes), `-r51` and `-r52` were cut short by runner restarts, `-r64` failed on the three guards EXP-164's recording then repaired, `-r66` failed on the two archived-verdict phrases the shortened checkpoint list then restored, `-r67` and `-r68` are the EXP-165 checkpoints, `-r69` closes the final head, `-r53` failed on the
 three guards this pass then repaired, `-r54` failed only because the page still cited `r53`, `-r57` failed on twelve guard tests (an edit replaced the checkpoint list they pin, and the page was

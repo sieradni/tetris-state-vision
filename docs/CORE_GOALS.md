@@ -612,6 +612,17 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-187 separated the panel's column from its row.** Predicting the hold panel's rectangle from the playfield,
+the pitch and the panel offsets fitted on the seven fitted layouts put its **column** within `0.12`, `0.14` and `0.71`
+cells on the fitted layouts, the held-out real-match clients and the two never-fitted layouts - against `22.7` cells for
+the deployed read - and its **row** within `0.05` cells on the fitted layouts and `1.99`-`4.67` elsewhere, against a panel
+`1.17` cells tall. The rectangle therefore fails on IoU share `0.000` for all four bar clients and naming `0.167`-`0.300`
+there (`0.339` on the fitted layouts against `0.839`), with pooled `0.200` against `0.367` deployed and the `0.455638`
+bar; only the offset claim is met (`0.71` cells). The determination is **`rectangle-fails`**
+(`docs/exp187-panel-rectangle.json`) and the card's kill clause closed the panel-localization family. The next binding
+obstacle is the panel's **row**: an `11`-cell spread with a `0.6`-cell tolerance that the frame and the lattice do not
+carry (DIRECTION addendum one hundred and thirteen). `src/` is untouched, `0.455638` deployed, `0.540030` banked.
+
 **EXP-186 measured that pivot and closes the family.** Declaring the window from the playfield and the frame put the
 panel inside the pool - best IoU `0.658` on `minimal_light_v4` and `0.819` on `custom_tile_v4`, met on `24` of `24`
 boards against `0.000` - and the hold share stayed **`0.000`** because the unchanged score ranks the true slot at a

@@ -16313,6 +16313,50 @@ is banked.
   sample only (`IoU 0.888`, naming `0.75`, band naming `0.125`). It checked that the instrument runs; it says nothing
   about any bar client, and the card's bars are above.
 
+## Result: EXP-187 - `rectangle-fails`: the column is determined, the row is not
+
+Merged report `docs/exp187-panel-rectangle.json`: `164` boards over `3` bounded blocks (`--part 1` `136` boards with the
+fit, `--part 2` `60`, `--part 3` `24`), merged in process, `git_dirty: false`, `src/` untouched, five gates green, not void.
+The mapping's constants are medians over the `56` fitted-layout boards: `pad` `3.02` cells pooled (`2.82` on the `-1` side,
+`4.38` on the `+1` side), `width` `2.33` (`2.30`/`2.83`), `top` `0.52`, `height` `1.17`.
+
+| group | boards | IoU median | IoU share | median abs dx | median dy | naming | deployed naming |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 7 fitted layouts | 56 | 0.043 | 0.411 | 0.12 | 0.05 | 0.339 | 0.446 |
+| fitted real-match | 24 | 0.000 | 0.000 | 0.24 | 1.99 | 0.125 | 0.667 |
+| held-out real-match | 60 | 0.000 | 0.000 | 0.14 | 4.67 | 0.200 | 0.367 |
+| `minimal_light_v4` | 12 | 0.000 | 0.000 | 0.71 | 3.29 | 0.250 | 0.000 |
+| `custom_tile_v4` | 12 | 0.000 | 0.000 | 0.71 | 3.29 | 0.167 | 0.000 |
+| `fourtris` | 20 | 0.000 | 0.000 | 0.14 | - | 0.200 | 0.650 |
+| `fourwide` | 20 | 0.000 | 0.000 | 0.14 | - | 0.300 | 0.000 |
+
+All offsets in cells; the panel is `2.33` cells wide and `1.17` tall, so `1.0` cell of vertical error is already half its
+height. Pooled naming over the three held-out real-match clients `0.200` against the deployed `0.367` and the `0.455638`
+bar; the never-fitted median absolute horizontal offset **`0.71`** cells against EXP-182's `22.7`.
+
+**The decision, by the card's rule.** `the_mapping_localizes_the_panel` is refused on all four bar clients: IoU share
+`0.000` and median IoU `0.000` on every one. So are `the_naming_reads_the_predicted_rectangle` (`0.167`-`0.300`),
+`the_naming_beats_the_deployed_read` (`0.200` pooled, and `fourtris` below the deployed `0.650`) and
+`the_fitted_layouts_do_not_regress` (`0.339` against `0.839`). Only `the_offset_shrinks_below_exp182` is met: `0.71` cells.
+The determination is **`rectangle-fails`**.
+
+**What the measurement actually separates, which is the finding.** The mapping's **column** is determined: the median
+absolute horizontal error is `0.12` cells on the fitted layouts, `0.14` on the held-out real-match clients and `0.71` on the
+two never-fitted layouts, against `22.7` cells for the deployed read - a factor of `32` on the population that has never
+been fitted. Its **row** is not: `0.05` cells on the fitted layouts, then `1.99`, `4.67` and `3.29` on the groups the fit
+did not see. The panel is `1.17` cells tall, so those rows are one to four panel heights out, and that is why the rectangle's
+IoU is `0.000` where the column is perfect and why naming from it falls to `0.167`-`0.300`.
+
+**The kill line fires.** The card fixed it before the run: the panel-localization family is exhausted when **either**
+never-fitted layout's IoU share is `0.000`, and both are. The family is therefore closed *as a rectangle prediction*: the
+frame, the playfield rectangle and the pitch fix the panel's column and do not fix its row. No further rectangle mapping,
+no sixth constant, and no wider band is proposed. **The next binding obstacle, precisely:** the panel's **row**, inside a
+frame whose fitted panels span `11` cells vertically, with a tolerance of about `0.6` cells - a quantity the frame and the
+lattice do not carry. A card that addresses it must name a vertical anchor that is measured on the pixels and validated on
+a held-out layout split, or a row regression admitted on more fitted layouts than seven.
+
+**Nothing wired in.** `src/` untouched, `0.455638` stays deployed and `0.540030` banked, nothing pushed.
+
 
 **Run shape, disclosed.** Five single launches of this instrument were killed by the host memory guard (exit `125`,
 `os_commit_pressure`) at `973`, `13`, `336` and `742` s with the job's own peak under `925` MB, so the same population was

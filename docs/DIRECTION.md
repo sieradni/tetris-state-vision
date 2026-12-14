@@ -4126,6 +4126,29 @@ that can be widened.
 5. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
    **no**, nothing is pushed or shipped.
 
+### 2026-12-14 - addendum one hundred and thirteen: the panel's column is determined and its row is not, so the rectangle family closes (EXP-187)
+
+1. **The reframe was half right, and the measurement says which half.** EXP-187 predicted the hold panel's rectangle from
+   the playfield rectangle, the cell pitch and the panel offsets fitted on the seven fitted layouts (`pad` `3.02` cells,
+   `width` `2.33`, `top` `0.52`, `height` `1.17`). On `164` boards the predicted **column** lands within `0.12` cells on the
+   fitted layouts, `0.14` on the held-out real-match clients and `0.71` on `minimal_light_v4` and `custom_tile_v4`, against
+   `22.7` cells for the deployed read; the predicted **row** lands within `0.05` cells on the fitted layouts and `1.99` to
+   `4.67` on the rest, against a panel `1.17` cells tall.
+2. **The rectangle therefore fails while its geometry is half solved.** IoU share `0.000` on all four bar clients, naming
+   `0.167`-`0.300` there and `0.339` on the fitted layouts against `0.839`, pooled `0.200` against `0.367` deployed and
+   `0.455638` bar. Determination **`rectangle-fails`**. Only the offset claim is met.
+3. **The panel-localization family is closed.** The card's kill clause fired as written: both never-fitted layouts have an
+   IoU share of `0.000`. Do not propose another rectangle map, another constant set, or a wider band. The obstacle is the
+   panel's **row**: an `11`-cell spread in the fitted layouts with a `0.6`-cell tolerance, which the frame, the playfield
+   and the pitch do not carry.
+4. **What the next card must answer.** A vertical anchor: either a pixel-measured term admitted as an instrument and
+   validated on a held-out layout split, or a row regression admitted on more than seven fitted layouts, and in both cases
+   a measured row error before any naming claim. The horizontal result stands and is the asset: `0.71` cells on layouts the
+   fit never saw is where a real panel read starts.
+5. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
+   **no**, nothing is pushed or shipped.
+
+
 ### 2026-12-14 - addendum one hundred and twelve: the panel is in the pool and the score does not pick it, so the crop-search family is closed (EXP-186)
 
 1. **The pivot was measured, and it is necessary and not sufficient.** EXP-186 declared the candidate window from the
