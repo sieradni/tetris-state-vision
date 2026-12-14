@@ -612,6 +612,18 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-190 attacked the trunk's objective and refused it.** The read side was closed, so the trunk itself was
+fine-tuned with one auxiliary term added to its own training step: the same simulated board rendered in two training
+clients' styles must expose the same `64` numbers per cell, with a wrong-pairing control at the same cost. The
+candidate reads `0.473278`/`0.491511`/`0.462503` pooled against `0.455638` shipped and `0.540030` banked, loses to its
+own control by `0.024`-`0.027`, and composed with the banked read reads `0.495524`/`0.528111`/`0.488186`. It lifts the
+board median `0.398020` -> `0.836932` and collapses `realmatch_fourwide` `0.401248` -> `0.014337`, its granted-frame
+AUROC at `0.068760`-`0.085217`. The measured cause: the features already agree across clients at cosine `0.9959`
+before training, so the term had almost nothing to move, and supervised steps at this budget fit appearance instead
+of transfer. Determination **`trunk-objective-fails`**, kill fires, the objective axis is closed and the next object is
+the trunk's architecture (`docs/exp190-trunk-objective.json`, DIRECTION addendum one hundred and sixteen). `src/` is
+untouched, `0.455638` deployed and `0.540030` banked.
+
 **EXP-189 attacked the located cause at the map and refused it.** EXP-188 left one object: `realmatch_fourwide`'s direction
 is wrong while its features separate it at `0.955133` fitted on its own rows. The read's map was therefore fitted in a
 geometry the client itself supplies - a self-tuned `k = 10` nearest-neighbour graph over that client's own unlabelled cells

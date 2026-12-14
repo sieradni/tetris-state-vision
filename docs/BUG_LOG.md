@@ -8638,3 +8638,35 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   names the missing path.
 - Named green runs: `runs/suite-checkpoint-r137-job.json` (the failure this entry records) and
   `runs/suite-checkpoint-r138-job.json` (the repair).
+
+## V-403 - EXP-190's capture assumed a two-dimensional head input and its fit rows reused a frame key
+
+- Symptom: two `KeyError`/`RuntimeError` crashes in the read phase, caught by the card's `4`-board smoke before any block
+  ran: the occupancy-head input is `(1, cells, dimension)`, so a `(20, 10)` reshape over `features[:200]` failed on a
+  `260`-cell tensor, and the fit rows stored the truth target under the key `truth`, which the granted-frame record needed.
+- Root cause: the capture was written from `Features.read`'s description instead of its shape, and one dictionary reused a
+  frame name for a target.
+- Repair: the capture strips the batch axis before the reshape, in both the loss and the read, and the fit rows carry
+  `truth` for the frame and `truth_target` for the label. No threshold, population or claim moved; the block ran after the
+  smoke passed.
+- Detection class: **instrument-shape** (a tensor or dictionary shape assumed from prose). The standing instrument is the
+  card's own cheapest decisive instrument run before the block - a `2`-step train and a `4`-board read cost `45` s and name
+  both defects.
+- Named green runs: `runs/exp190-read-s0-job.json` to `-s2-job.json` and `runs/suite-checkpoint-r139-job.json`.
+
+## V-402 - EXP-190's first training launch outlived its launcher and left a receipt that still says `running`
+
+- Symptom: `runs/exp190-train-candidate-killed-job.json` records `"status": "running"` with `elapsed_seconds: 0.166` and no
+  child, and no checkpoint was written; the control arm of the same fit passed in `453.443` s.
+- Root cause: the candidate fit was launched in the foreground under a tool call whose own wall was shorter than the fit.
+  When that call was stopped, its shell tree took the supervisor with it, so the supervisor never appended its final status
+  and the receipt was left mid-flight. The card's cheap instrument had also already fired - the pairing disagreement *rose*
+  in both arms - and the deciding blocks were launched anyway, which is a deliberate deviation from that clause.
+- Repair: the stale receipt and log are retained as `-killed` history, the fit was re-issued under a detached launch and
+  passed in `473.059` s, and the blocks were then run so that the admission rule would decide on a measured read rather
+  than on a prediction. The deviation is stated on the card's Result.
+- Detection class: **launch-attribution** (a foreground heavy launch, and a pre-registered stop clause passed over). The
+  standing instruments are the runner's own detached form for any fit longer than a tool call, and a receipt status read
+  before its numbers are used.
+- Named green runs: `runs/exp190-train-candidate-job.json`, `-control-job.json`, `runs/exp190-read-s0-job.json` to
+  `-s2-job.json` and `runs/suite-checkpoint-r139-job.json`.

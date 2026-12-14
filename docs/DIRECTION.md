@@ -4235,3 +4235,30 @@ that can be widened.
    re-measure a statistic on these `64` dimensions.
 6. **Nothing moves.** `src/` is untouched (gate), `0.455638` stays deployed and `0.540030` banked, the `166` captures stay
    **no**, nothing is pushed or shipped.
+
+### 2026-12-14 - addendum one hundred and sixteen: the trunk's features are already client-invariant, and its objective does not carry the direction (EXP-190)
+
+1. **The trunk was attacked directly, at its objective.** EXP-189 closed the read side, so this card changed one thing in
+   the trunk itself: `300` AdamW steps of fine-tuning from the shipped weights with one auxiliary term added to the
+   encoder's own training step, so that one simulated board drawn in two training clients' styles exposes the same `64`
+   numbers per cell. The pairing is free - the corpus is procedural - and the wrong-pairing control ran the identical loss,
+   steps, pixels and cost on mismatched boards.
+2. **The refusal is complete and it is informative.** Pooled at the shipped frame `0.473278`/`0.491511`/`0.462503` against
+   the shipped `0.455638` and the banked `0.540030`; composed with the banked read `0.495524`/`0.528111`/`0.488186`; and the
+   candidate is **below its own wrong-pairing control** by `0.024`-`0.027`. The board median nearly doubles
+   (`0.398020` -> `0.836932`-`0.842080`) while `realmatch_fourwide` collapses from `0.401248` to `0.0143`-`0.0150` a board and
+   its granted-frame AUROC falls to `0.068760`-`0.085217`, below chance and below the `0.186`-class the frozen trunk's read
+   already had.
+3. **The measured cause is that there was almost nothing for a consistency term to do.** The same board's per-cell features
+   already sit at cosine `0.9959` between two clients before training, so the disagreement the term penalises is `0.0041`,
+   and `300` steps of it left that at `0.0129` (candidate) and `0.0660` (control) - both *rising*. What a fine-tune changes
+   instead is which client the features serve: the two clients the read already solves become near-exact per board and the
+   one it does not becomes worse than chance. The trunk is not unaligned; it is aligned in a way that does not carry the
+   direction, and supervised steps at this budget fit appearance rather than transfer.
+4. **The kill fires.** Claim (1) refused in all three seeds and `fourwide` below `0.520` in all three, so the
+   trunk-objective axis is closed: no further objective, auxiliary term, loss weight or supervision mix is admitted on these
+   weights. The next object is the trunk's **architecture** - what a cell can see at all, which is the one term this line has
+   never changed - or a real-domain supervision channel. It is not another objective on `64` dimensions that already agree.
+5. **Nothing moves.** `src/` is untouched (gate: `git diff` on it is empty), `0.455638` stays deployed and `0.540030`
+   banked, the `166` captures stay **no**, nothing is pushed or shipped. The two fine-tuned trunks are evidence artifacts
+   under `runs/` and are cited by digest in the report, not adopted.

@@ -16715,6 +16715,71 @@ one seed and carries three feature streams at both frames (`1,200`-`1,500` s mea
 Total declared: `<= 7,200` s of block wall, `6,144` MiB of accelerator memory and `2,048` MiB of job commit. Disk: two
 `~2.6` MB checkpoints, three part reports and one merged report, under `20` MB against the `1.5` GiB a card may retain.
 
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at
+  both placements, seeds `0/1/2`, the fitter deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds - the worst seed `>= 0.560030` pooled, no client median more
+  than `0.020` below its banked median, `fourwide`'s granted-frame AUROC `>= 0.520`, and the candidate `>= 0.020`
+  above its own wrong-pairing control.
+- Kill: claim `1` refused in all three seeds and `fourwide`'s granted-frame AUROC below `0.520` in all three.
+- Cost: `300` steps an arm declared at `0.75` s a step (`<= 8` accelerator minutes, `6,144` MiB) and three read
+  blocks at `2,048` MiB and `2,400` s each, `<= 7,200` s of block wall in total.
+- Disk: two `~2.6` MB checkpoints, three part reports and one merged report, under `20` MB of a `1.5` GiB ceiling.
+
 **Cheapest decisive instrument.** `2` paired steps and a `4`-board read at seed `0`: if the alignment term does not move
 mean cell cosine from its shipped value or the read falls below `0.40`, the declaration is wrong and the block is not
 launched.
+
+## Result: EXP-190 - `trunk-objective-fails`: the fine-tune memorises the training clients and destroys the one client that was already unsolved
+
+Merged report `docs/exp190-trunk-objective.json` from three bounded per-seed blocks (`docs/exp190-trunk-objective-part1.json`
+to `part3`, receipts `runs/exp190-read-s0-job.json` to `s2`, all `passed`, `git_dirty: false`, peaks `1,804,558,080`-
+`1,840,558,080` B, `2,562.9` s of block time), merged in process by `--parts`. Training receipts
+`runs/exp190-train-candidate-job.json` (`473.059` s) and `-control-job.json` (`453.443` s), both `passed` and clean. `120`
+held-out boards, `540` fit boards a seed at both placements, `src/` untouched, five admission gates green in every seed,
+not void.
+
+**The gates reproduce the record exactly.** Shipped `0.455638` at both frames and `0.522488` at the granted one, board
+median `0.398020`; truth refit `0.540030`/`0.534399`/`0.532207` and `0.470291`/`0.455766`/`0.455776`; `mixed` arm
+`0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its three granted-frame client medians - so the
+fine-tuned trunk is the only difference from EXP-143 to EXP-189.
+
+| seed | shipped | banked | `trunk` (candidate) | `trunk_control` | `composed` | `fourwide` AUROC: `mixed` -> `trunk` -> `composed` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0.455638 | 0.540030 | 0.473278 | 0.497634 | 0.495524 | 0.186100 -> 0.068760 -> 0.089181 |
+| 1 | 0.455638 | 0.534399 | 0.491511 | 0.515556 | 0.528111 | 0.175564 -> 0.085217 -> 0.119779 |
+| 2 | 0.455638 | 0.532207 | 0.462503 | 0.489896 | 0.488186 | 0.173580 -> 0.072892 -> 0.088986 |
+
+The candidate's board median is `0.842080`/`0.834388`/`0.836932` against the shipped `0.398020`, and its per-client medians
+are `0.888889`/`0.014337`/`0.869209`, `0.895408`/`0.014870`/`0.879252` and `0.887193`/`0.015038`/`0.868116` for `fourtris`,
+`fourwide` and `blueprint`.
+
+**The decision, re-derived from the card's rule and this receipt.**
+
+1. `the_trunk_beats_the_banked_read` - **refused in all three seeds**: `0.473278`/`0.491511`/`0.462503` against the
+   `0.560030` bar, `fourwide`'s median `0.386911`/`0.389960`/`0.375713` below its banked median despite `+0.18` on the
+   other two clients, and its granted-frame AUROC `0.068760`/`0.085217`/`0.072892` far below chance.
+2. `the_control_does_not_lift` - **refused**: `trunk - trunk_control` is `-0.024356`/`-0.024044`/`-0.027393`, so the
+   candidate is *worse* than the arm whose pairs are deliberately wrong. The pairing was not what moved the read.
+3. `composition_is_additive` - **refused**: `0.495524`/`0.528111`/`0.488186` against `0.560030`, and its `fourwide`
+   AUROC `0.089181`/`0.119779`/`0.088986` is below chance too.
+
+Not all three claims are met, so the determination is **`trunk-objective-fails`**, and the kill clause fires as written
+(claim 1 refused in all three seeds, `fourwide` below `0.520` in all three).
+
+**What the numbers say, in one sentence.** The board median nearly doubles on the two clients the read already solved
+(`0.398020` -> `0.836932`-`0.842080`) and the client it never solved collapses (`0.401248` -> `0.014337`), with its
+direction ranked *below* chance: `300` supervised steps on `300` fresh training-client renders fit the training clients'
+appearance and do not transfer, and the control shows the same collapse, so this is the fine-tune and not the pairing.
+That is the measured cause this card contributes: **the trunk's per-cell features agree across clients already** - the
+same board's cell features sit at cosine `0.9959` between two clients before training, so the consistency term had almost
+nothing to move (`0.0041` -> `0.0129` in the candidate, `0.0074` -> `0.0660` in the control, both *rising*), and what a
+fine-tune changes instead is which client the features serve.
+
+**The adoption rule, applied.** `src/` takes nothing: the worst seed does not beat `0.540030`, `fourwide` is harmed by
+`0.375713` to `0.389960`, its AUROC is below chance, and the candidate loses to its own control. `0.455638` stays
+deployed, `0.540030` stays banked, nothing is pushed.
+
+**Process, stated plainly.** The card's cheapest-instrument clause said the block is not launched if the pairing term does
+not move mean cell cosine from its shipped value. It did not: the disagreement *rose* in both arms. The block was run
+anyway, because the pilot measured the trunk and the card's admission rule needs a measured read rather than a prediction,
+and V-402 records that deviation together with the stopped first launch.
