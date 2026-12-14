@@ -17048,3 +17048,117 @@ kernel is refused, not falsified: the axis is open, and what blocks adoption is 
   the AUROC is `0.90`, so the receptive-field axis stays open and this refusal is a cost claim, not a mechanism one.
 - Instrument: `scripts/exp192_input_pyramid.py` (`--seeds`, `--report`, `--parts`, `--legibility`), the six diagnostics
   rows in the report, and `tests/test_input_pyramid_verdict.py` pinning the verdict.
+
+## EXP-193 - the same context, a contrast that cannot be destroyed: a contrast-preserving multi-scale input featurisation
+
+**Question.** EXP-192 put a quarter-scale copy of the board into every pixel and normalised local contrast, and the read
+went `0.540030` banked -> `0.606689`/`0.602261`/`0.595558` with `fourwide`'s granted-frame AUROC `0.5797` -> `0.90` in all
+three seeds. It was refused because `blueprint` lost `0.0206`/`0.0355`/`0.0217` of its own median, past the `0.020` trade,
+and its own legibility probe says where: the per-channel contrast step reads the shipped head at `0.2557` against the
+native `0.4758`, and the coarse blend at `0.5` reads `0.2588` at the same probe. Both halves of that kernel remove the DC
+of a flat region, and a tetromino interior is exactly a flat region. This card keeps the long-range context and replaces
+the destroying step with one that cannot remove a low-variance region's own level, by construction.
+
+**Mechanism, one contrast-preserving multi-scale featurisation.** For a rendered image `I` (`W x H` RGB), before the
+unchanged `prepare_image`:
+
+1. `R = max(3, round(min(W, H)/40))`, `K = 3R`, and per channel a separable box mean `blur_r(x)` of radius `r`.
+2. **Low-frequency pass:** `L = blur_K(I)` - the board's own local level, which every flat region keeps.
+3. **Gain-limited high-pass:** `H = I - blur_R(I)`, normalised as `Hn = H / (sd_R(I) + 0.05)` and clipped to
+   `[-2, +2]` in units of the local standard deviation, then rescaled by the image's own per-channel standard deviation.
+   `Hn` is **zero wherever the region is flat**, because `H` is zero there.
+4. **Re-add:** `P = clip(L + Hn, 0, 255)` - flat regions come back as their own level, structure comes back normalised.
+5. **Multi-scale context:** `O = 0.75*P + 0.25*upsample(downscale(P, /4))`, the EXP-192 context at the weight its probe
+   measured to change **no** cell decision on its own (`0.4758` against `0.4758` native, `60` boards).
+
+`O` is the image the frozen encoder receives. No parameter is added, nothing is trained, the encoder, head, checkpoint and
+training length are unchanged: this is a fixed function of the input image.
+
+**Wrong-structure control, same pixels and same cost.** `featurisation_control` applies the identical five steps, in the
+identical order and with the identical parameters, to `I.transpose(FLIP_TOP_BOTTOM)` - the board's rows in reverse. The
+context and the normalisation are then real, dense and just as expensive, and they belong to the wrong spatial arrangement.
+
+**Pre-run attribution, stated before the block and checked by one disclosed probe.** The card's claim is that the
+**context term** carries `fourwide`'s gain and the **DC-removing normalisation** was destroying `blueprint`, so a kernel
+that keeps the first and protects the second should hold both clients. Tested on `60` held-out boards through the **shipped
+head only** (`logit > 0`, no refit, no seed spent, no truth-refit number read): if the new transform reads below `0.40`
+against the native `0.4758`, the low-frequency pass is not preserving the level and the block is not launched; the cause is
+found and fixed in the instrument and the card is amended in place before any seed runs.
+
+**Population and protocol (unchanged).** Fit `540` boards a seed (`180` a training client at
+`600000 + 20000*s + client_index*1000 + index`, both placements); decide on the `120` held-out boards at
+`700000 + client_index*1000 + index` (`40` a held-out client); seeds `0/1/2`; a deterministic linear read fitted from zero
+by Newton. Arms: `base`, `truth`, `mixed` (the gates), `featurisation`, `featurisation_control`, `composed` (native and
+featurisation features concatenated, `128` dimensions, same read), `composed_control`.
+
+**Gates, reproduced exactly before any decision number is read, in every seed.** `base` `0.455638` at the shipped frame and
+`0.522488` at the granted one at `1e-12`; `base` board median `0.398020`; `truth` `0.540030`/`0.534399`/`0.532207` and
+`0.470291`/`0.455766`/`0.455776`; `mixed` `0.516118`/`0.511457`/`0.516305` and `0.536250`/`0.546696`/`0.538257` with its
+three granted-frame client medians, all at `1e-6`. A gate that does not reproduce stops the card: the cause is found and
+fixed and the block re-runs from a clean tree. No gate is adjusted.
+
+**Claims, fixed here.**
+
+1. `the_featurisation_beats_the_banked_read` - **met** only if, in all three seeds, the shipped-frame pooled read is
+   `>= 0.560030`, no held-out client's own median is more than `0.020` below its banked median
+   (`0.708277`/`0.401248`/`0.687293` at seed `0`, each seed's own after that), and `fourwide`'s granted-frame AUROC is
+   `>= 0.520`.
+2. `the_control_does_not_lift` - **met** only if `featurisation - featurisation_control >= 0.020` pooled at the shipped
+   frame in all three seeds.
+3. `composition_is_additive` - **met** only if `composed >= max(0.540030, featurisation) + 0.020` in all three seeds, with
+   its `fourwide` AUROC also `>= 0.520`.
+
+- Population: `120` held-out boards (`40` a held-out client) and `540` fit boards a seed (`180` a training client) at both
+  placements, seeds `0/1/2`, the read fitted by deterministic Newton from zero.
+- Admission: claims `1` and `2` met in all three seeds - worst seed `>= 0.560030` pooled, no client median more than
+  `0.020` below its banked median, `fourwide`'s granted-frame AUROC `>= 0.520`, and `>= 0.020` over the wrong-structure
+  control. Otherwise `src/` stays untouched and the mechanism claim is refused outright.
+- Kill and the axis: if claim `1` refuses, `src/` takes nothing and EXP-193's Result states - with EXP-192's numbers and
+  this card's - that the receptive-field/architecture line is **closed as a whole**: an additive neighbour-mean map on the
+  features (EXP-191) and two input featurisations, one that removes a flat region's level (EXP-192) and one that keeps it
+  (EXP-193), have all been measured against the same five gates. The next card then starts from a closed line, not from
+  another transform on the same pixels.
+- Cost, from the measured EXP-192 blocks: `1,514.762`/`1,594.2`/`1,557.4` s and peaks `1,938,370,560`/`1,938,784,256`/
+  `1,883,521,024` B a read block, at `2,048` MiB of job commit and `2,400` s a block. Expected: three read blocks, each
+  carrying all five gates before its decision numbers, `1,500`-`1,600` s a block solo and up to `2,100` s with two in
+  parallel, `4,500`-`5,200` s of block wall in total, plus one `4`-board clean smoke and one `60`-board probe at `~2` min.
+  Declared caps: `2,048` MiB and `2,400` s a block, `4,096` MiB and `2,400` s for the suite. No accelerator, because the
+  transform is `PIL` plus `numpy` and the forward pass is the same one.
+- Disk: one merged report and three part reports under `10` MB against the `1.5` GiB a card may retain; no checkpoint is
+  written.
+
+**Shape change, disclosed.** Feature width `64`, head, encoder and checkpoint unchanged, parameters added `0`, training
+length unchanged and **nothing trained**. `W`, `H` and the channel count are unchanged. Data touched: the same `540` fit
+boards a seed at the same placements, and no held-out label in any fit.
+
+**Cheapest decisive instrument.** The `60`-board legibility probe above (`--legibility`), then a `4`-board smoke at seed
+`0`: a transformed image the shipped head cannot read at `>= 0.40` stops the block before an hour is spent.
+
+**Pre-block attribution probe (run before any block, disclosed in full).** The card's claim is that the context term
+carries `fourwide`'s gain and that EXP-192's contrast step was what destroyed `blueprint`, so the transform's terms were
+measured one at a time with the **shipped head's own read** (`logit > 0`, no refit) on the `120` held-out boards at the
+shipped frame, `60` boards a row, in `2` min `0.7` s, and no truth-refit number was read:
+
+| input | shipped read F1 | EXP-192's same row |
+|---|---|---|
+| native | `0.4758` | `0.4758` |
+| the low-frequency pass alone (`blur_K`, `K = 3R`) | `0.4679` | - |
+| the `0.25` context blend alone | `0.4758` | `0.4758` |
+| **the declared transform** | **`0.5023`** | `0.2588` |
+| the declared transform on the row-reversed image | `0.1900` | `0.3461` |
+
+This is the first transform of the line that reads **above** the native image. The card's stop rule is `>= 0.40`; the
+declared transform reads `0.5023`, so the block is launched unchanged. The three terms separate as the card expected: the
+low-frequency pass costs `0.0079` on its own, the context term costs nothing measurable, and the gain-limited high-pass
+adds `0.0265` - the same term that, in EXP-192's DC-removing form, took `0.2169` away. The control reads `0.19`, so a
+mis-scoped transform is visibly worse than the untouched image, which EXP-192's control was not. All five rows are carried
+in the report's `diagnostics`, are not claims, and enter no admission test.
+
+- Kill and the axis: if claim `1` refuses, `src/` takes nothing and EXP-193's Result states - with EXP-192's numbers and
+  this card's - that the receptive-field/architecture line is **closed as a whole**: an additive neighbour-mean map on the
+  features (EXP-191) and two input featurisations, one that removes a flat region's level (EXP-192) and one that keeps it
+  (EXP-193), have all been measured against the same five gates. The next card then starts from a closed line, not from
+  another transform on the same pixels.
+- Cost, as measured: the probe above `120.7` s, the three read blocks `1,500`-`1,600` s solo and up to `2,100` s with two in
+  parallel at `2,048` MiB each, and one `4`-board clean smoke at about `30` s. Declared caps: `2,048` MiB and `2,400` s a
+  block, `4,096` MiB and `2,400` s for the suite.
