@@ -16395,3 +16395,56 @@ a held-out layout split, or a row regression admitted on more fitted layouts tha
 read as `15` short bounded blocks (`runs/exp185-slice-*-job.json`, all `passed`, peaks `808`-`874` MB inside the declared
 `1,280` MiB) and merged by the same instrument (`--merge`). The boards, seeds, head, thresholds and bars do not change;
 only the launch shape does, and `docs/BUG_LOG.md` records the kills (V-395).
+
+## EXP-188 - is the cross-client anti-ranking a feature-distribution shift? A label-free moment alignment against its own control
+
+Status: **pre-registered before its run**, 2026-12-14. Instrument `scripts/exp188_feature_alignment.py`. Read first:
+EXP-145's report `docs/exp145-fourwide-limit.json`, EXP-146's `docs/exp146-unlabelled-adaptation.json`, EXP-144's
+`docs/exp144-frame-calibration.json`, DIRECTION section 4's closed-axis list and section 5's wall protocol; the working
+tree sits at `e738902`, `runs/suite-checkpoint-r132-job.json` is green (`3,945` tests), `0.455638` is deployed and
+`0.540030` is banked.
+
+- Question: the record's largest measured deficit is cross-client. The same `64` frozen trunk features carry a held-out
+  client's occupancy at `0.955133` pooled when the map is fitted on that client's own rows (EXP-145), and the map fitted
+  on the three training clients is **anti-ranked** for `realmatch_fourwide` (AUROC `0.186050`/`0.175564`/`0.173580`).
+  Every repair in the record acts on the output - self-labelling (EXP-146), a soft anchored map (EXP-147), a choice rule
+  (EXP-148, EXP-149), a soft partition (EXP-150), entropy (EXP-152). None asks whether the anti-ranking is what a
+  **label-free transform of the client's own feature distribution** removes. Does aligning a client's own cell features to
+  the fit corpus's mean and covariance reorient that client, and does it lift the shipped read?
+- **The one change.** The `mixed` head of EXP-144 is applied to a client's features after a declared label-free transform,
+  computed from that client's own `40` unlabelled boards at that frame: `mean` (`z - mu_T + mu_S`, first order only);
+  `coral` (`(z - mu_T) C_T^-1/2 C_S^1/2 + mu_S`, first and second order, symmetric roots from an eigendecomposition with a
+  `1e-6` diagonal ridge and eigenvalues floored at `1e-6` times that covariance's own mean eigenvalue); and the declared
+  **control arm** `coral_swapped`, the same transform with another client's `mu_T`/`C_T`. No fit, no parameter, no label,
+  no projection, no exact-constraint term; inference stays plain `logit > 0`. `mu_S`/`C_S` are the mean and covariance
+  of that seed's labelled fit rows in the `mixed` design's own standardised space.
+- Population: EXP-142 through EXP-153's, unchanged - `120` held-out boards (`40` a client on the three held-out real-match
+  clients at `700000 + client_index*1000 + index`), fit corpus `540` boards a seed (the three training clients, `180` a
+  client, **both** pixel placements), three seeds `s` in `{0,1,2}` at `600000 + 20000*s + client_index*1000 + index`.
+- Admission: the frozen shipped checkpoint, the published `Linear(64, 1)` occupancy head, `src/` untouched, no training,
+  and every prior arm reproduced before any alignment number is read - the shipped path at `1e-12`, the truth refit and
+  the `mixed` arm at `1e-6` per seed against EXP-143's and EXP-144's published figures.
+- **Claims, fixed here, all three seeds, worst seed decides** (bars are the committed figures plus the programme's `0.020`
+  floor): (1) `realignment_recovers_the_inverted_client` - the `coral` arm's granted-frame `realmatch_fourwide` AUROC is
+  at least `0.520` against the `mixed` arm's `0.186050`/`0.175564`/`0.173580`; (2) `realignment_lifts_the_shipped_read` -
+  at the shipped frame the `coral` arm's pooled F1 is at least `0.475638` and its board median at least `0.418020`, and no
+  client's median falls more than `0.020` below the shipped path's own; (3) `the_control_does_not_lift` - the `coral` arm
+  beats `coral_swapped` by at least `0.020` pooled at the shipped frame.
+- Kill: fixed here. The axis is dead when claim (1) is refused **and** claim (2) is refused in the same seed block - that is
+  the statement that a label-free first- or second-order transform of the cell features does not carry the cross-client
+  defect, and the object becomes the feature map itself rather than its moments. A claim missed only on the control arm is
+  not a wall: it says the transform is a convention artefact.
+- **The decision rule, fixed before the run.** `alignment-generalizes` if all three claims are met; then, and only then, the
+  minimal wiring into `src/` is priced as its own card. `orientation-only` if claim (1) is met and (2) refused: the moments
+  carry the direction and not the read. `alignment-fails` otherwise, with the three pooled figures and the four
+  `fourwide` AUROCs named.
+- **Resolution.** The unit is the board; `40` boards a client resolve `0.167` at a `0.3` spread, and the paired
+  three-seed block is what the standing rule requires for a direction claim. A pooled `0.020` is the floor on claims, not
+  evidence that this population resolves it.
+- Cost: the same population and forward passes as EXP-146, whose own receipt measured `1,043.407` s and a `998,428,672` B
+  peak for `5` fitted heads; this card fits `2` and scores `6` arms, so one bounded launch at ceiling `1,536` MiB, wall
+  `2,700` s and `6,000` work items, CPU, `--threads 1`.
+- Disk: the merged report `docs/exp188-feature-alignment.json` (~`1` MB, per-board rows); no frame, crop, feature array or
+  snapshot retained.
+- Cheapest instrument: **the `fourwide` granted-frame AUROC under `coral` against the `mixed` arm's committed
+  `0.186050`** - one number, one seed, no fit of any kind, and it is the number the whole axis rests on.
