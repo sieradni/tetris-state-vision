@@ -1,8 +1,8 @@
 {
  "experiment": "EXP-189",
  "git": {
-  "head": "6d075414f2a7d03f1e44f5bf1ebe66ca1dcd66d7",
-  "dirty": true
+  "head": "764e7ad44c59f7b184a6c46535634b2f2ddf326a",
+  "dirty": false
  },
  "question": "is the direction a held-out client needs recoverable, without labels, from the geometry of its own unlabelled cells - a self-tuned graph on their features - and does that beat the banked read?",
  "shipping_frame": "the shipped frame - the checkpoint's own placement, `lattice=None`; the granted placement is a diagnostic no deployment can compute and is where a client's direction is measured",
@@ -480,7 +480,7 @@
    }
   }
  },
- "seconds": 398.199,
+ "seconds": 411.248,
  "population": {
   "fit_clients": [
    "realmatch_tetrio_singleplayer",
