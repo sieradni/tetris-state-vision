@@ -294,6 +294,8 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("(ninety-six)", state)
         self.assertIn("EXP-214", state)
         self.assertIn("runs/suite-checkpoint-r179-job.json", state)
+        self.assertIn("passed `4,231` tests in `466.897` s at `6f024ce` with `git_dirty: false`", state)
+        self.assertIn("`4,225` tests in `467.016` s at `8b5b01b` with `git_dirty: false`", state)
         for path in (README, GOALS, CARDS):
             self.assertIn("EXP-214", path.read_text(encoding="utf-8"))
 
