@@ -612,6 +612,14 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-203 measured the read's own occupancy share as a confidence and refused it.** Density ranks the pooled error well
+at coverage `0.50` (`0.732194` of the population) and the balanced error backwards (`1.073939`), because a sparse board is mostly
+empty cells; at `0.75` it loses to the margin rule the record already refused (`0.195111` against `0.182833`, ratios `1.067153` pooled
+and `1.093239` balanced). Its AUROC for the median split is `0.325833` against the margin's `0.558056`, so both claims are refused and the
+kill fires on every clause. No label-free confidence remains; the abstention ground keeps one object, a per-board risk
+fitted on the fit boards, and the margin is the only label-free statistic that ranks better than chance (`0.842x`).
+`src/` is untouched.
+
 **EXP-202 measured three-view agreement as a confidence and refused it.** Three label-free views of each board - the
 shipped read, EXP-193's featurisation and a `0.9` resample - agree on dense boards, where the read's errors concentrate,
 so the confidence ranks its own errors antagonistically: settled risk `0.221056` at coverage `0.75` against the control's

@@ -18421,3 +18421,47 @@ never-fitted clients, so it transfers by construction. *Population*: `120` held-
 bootstrap resamples. *Kill*: numeric, priced on the median split, with its consequence. *Cost*: `60`-`120` s, `900` s cap,
 under `5` MB. *Learning-path check*: nothing is trained, and `density_is_the_reads_own_output` proves the score is the read's
 own output rather than a re-implementation of it.
+
+
+### Result: EXP-203 - density buys the pooled currency and loses the balanced one, and the kill fires
+
+Run at `docs/exp203-density-confidence.json` (one block, `68.860` s, `void: false`, all six gates green in every seed,
+including `density_is_the_reads_own_output`, `coverage_matched`, `median_split_has_two_classes` and
+`confidence_is_label_free`). Shipped frame, `120` held-out boards, the risk-coverage curve of the shipped read:
+
+| seed | population | candidate @ `0.75` | margin control @ `0.75` | ratio (bar `0.80`) | candidate @ `0.50` | ratio to population |
+|---|---|---|---|---|---|---|
+| 0 | `0.217042` | **`0.195111`** | `0.182833` | `1.067153` | `0.158917` | `0.732194` |
+| 1 | `0.217042` | **`0.195111`** | `0.182833` | `1.067153` | `0.158917` | `0.732194` |
+| 2 | `0.217042` | **`0.195111`** | `0.182833` | `1.067153` | `0.158917` | `0.732194` |
+The balanced currency, which cannot be bought by class balance: population `0.316701`; candidate `0.332837` at `0.75` against the
+control's `0.304450` (ratio `1.093239`), and `0.340118` at `0.50` against the population's `0.316701` (ratio `1.073939`). The settled sets are `90`
+boards at `0.75` and `60` at `0.50`, identical in count for both arms in every seed. Per-client settled risk at `0.75`
+against population: `fourtris` `0.163382` against `0.174875` (`-0.011493`), `fourwide` `0.291600` against `0.312125` (`-0.020525`), `blueprint` `0.152097`
+against `0.164125` (`-0.012028`). The bootstrap over `200` resamples: candidate `0.194990` (`0.012054` spread), control `0.182688` (`0.011713`), ratio
+`1.067654` (`0.018517`).
+
+- `the_density_ranks_the_reads_errors` - **refused.** At coverage `0.75` the pooled ratio to the margin control is
+  `1.067153` and the balanced ratio is `1.093239`, both against the declared `0.80`; the per-client clause is met (`fourtris`
+  `-0.011493`, `fourwide` `-0.020525`, `blueprint` `-0.012028` against the `0.020` margin). The margin rule the record refused is a
+  **better** confidence than density at this coverage.
+- `the_density_beats_chance_at_its_own_coverage` - **refused, on the balanced clause.** At coverage `0.50` the pooled
+  ratio is `0.732194`, which clears the `0.80` bar, and the balanced ratio is `1.073939`, which does not. That is exactly the
+  artifact the second currency was declared to catch: settling sparse boards lowers the pooled error because a sparse
+  board is mostly empty cells, while the balanced error **rises** above the population's.
+
+**The measured cause, named.** The read's error is not a function of how full the board is in the direction EXP-202's
+pooled numbers suggested. Density ranks the pooled error well enough at `0.50` (`0.732194` of the population) and
+ranks the balanced error backwards (`1.073939`), and its AUROC for "this board's error rate is below the median" is
+`0.325833`, below chance, while the margin control's is `0.558056`. So the residual evidence points the other way: the read's own
+**margin** is the only label-free confidence in this record that ranks better than chance, and it still misses the
+`0.80` bar at `0.842388` of the population (`0.842x`), which is between the bar and the `0.881x` EXP-155 measured against a
+random control.
+
+**The kill fires, and the ground closes.** Both claims are refused in all three seeds and the confidence's AUROC for
+the median split is `0.325833` in every seed, below the declared `0.520`, so every clause of the kill is measurable and every
+clause holds. The density-confidence ground is **closed**. Its consequence, stated in the card before the run, now
+binds: no label-free confidence remains on this read family, and the abstention ground keeps exactly one object - a
+per-board risk **fitted** on the fit boards, which must clear `0.80x` where the margin scored `0.881x`. The median
+split carried `60` boards below and `60` at or above its `0.337444` median, so the V-419 pricing rule is exercised here for
+the first time and every clause of this kill was evaluable.

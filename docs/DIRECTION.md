@@ -4638,3 +4638,36 @@ view-consensus confidence is closed as a mechanism, the defect is V-419, and any
 from the per-board error rate split at its median. The abstention ground keeps one named object: a per-board risk
 **fitted** on the fit boards, which must clear `0.80x` where the read's own margin scored `0.881x` (EXP-155).
 `src/` takes nothing; the deployed read stays `0.455638` and `tetris-vision read` still settles every cell.
+
+
+### 2026-12-14 - addendum one hundred and twenty-nine: density buys the pooled currency and loses the balanced one (EXP-203)
+
+EXP-202 closed the view-consensus confidence and named its cause: agreement is highest on dense boards, where the
+errors concentrate. This card took the statistic that cause points at - the read's own predicted occupancy share,
+inverted, so the emptier the board the more it is trusted - and ranked the same `120` boards by it against the
+margin rule EXP-155 refused, in two currencies so a class-balance artifact could not pass.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| population risk (pooled / balanced) | `0.217042` / `0.316701` | same | same |
+| density at coverage `0.75` | `0.195111` | `0.195111` | `0.195111` |
+| margin control at `0.75` | `0.182833` | `0.182833` | `0.182833` |
+| ratio to control (bar `0.80`) | `1.067153` | `1.067153` | `1.067153` |
+| balanced ratio to control | `1.093239` | `1.093239` | `1.093239` |
+| density at `0.50` (pooled / balanced ratio) | `0.732194` / `1.073939` | same | same |
+| AUROC, density / margin | `0.325833` / `0.558056` | same | same |
+
+Both claims are refused and the kill fires on every clause. The cause is one sentence: **density buys the pooled
+currency and loses the balanced one.** At coverage `0.50` density reads `0.732194` of the population's pooled error and
+`1.073939` of its balanced error, because a sparse board is mostly empty cells - the pooled number improves while the
+balanced number gets worse. Its AUROC for the median split is `0.325833`, below chance, where the margin's is `0.558056`.
+
+**The ground closes and the record names what is left.** The density-confidence ground is closed with every clause
+of its kill measurable, which is the V-419 pricing rule working: the kill was priced on the per-board error rate at
+its median (`60` boards below, `60` at or above), so no clause could be inexpressible. Two facts survive for the
+next card. First, no label-free confidence remains on this read family. Second, the read's own **margin** is the
+only label-free statistic in the record that ranks better than chance (`0.558056`), and it settles at `0.842388` of the
+population at coverage `0.75` - `0.842x`, between the `0.80` bar it missed and the `0.881x` EXP-155 measured
+against a random control. A successor that wants the margin must re-price that bar as a new card naming EXP-155,
+and the abstention ground's other object - a per-board risk fitted on the fit boards - must still clear `0.80x`.
+`src/` takes nothing; the deployed read stays `0.455638` and `tetris-vision read` still settles every cell.

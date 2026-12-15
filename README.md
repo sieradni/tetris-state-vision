@@ -385,6 +385,14 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-203 (2026-12-14): board density buys the pooled currency and loses the balanced one.** The read's own predicted
+occupancy share, inverted, ranks the settled boards at `0.732194` of the population's pooled error at coverage `0.50` and
+`1.073939` of its balanced error, because a sparse board is mostly empty cells. At `0.75` it loses to the margin rule the
+record already refused (`0.195111` against `0.182833`, ratio `1.067153`), and its AUROC for the median split is `0.325833` against the margin's
+`0.558056`. Both claims are refused, the kill fires on every clause, and the density-confidence ground closes. No label-free
+confidence remains; the abstention ground keeps one object, a per-board risk fitted on the fit boards. `src/` takes
+nothing.
+
 **EXP-202 (2026-12-14): three-view agreement ranks the read's errors backwards.** The abstention ground's second
 object was measured: a board's confidence is the share of its visible cells on which three label-free views agree (the
 shipped read, EXP-193's featurisation, a `0.9` resample). Agreement is high on dense boards, where errors concentrate,

@@ -8911,6 +8911,11 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   its median, which both classes always carry.
 - Detection class: **kill criterion names an inexpressible statistic**. First occurrence, so it needs no standing instrument;
   the class-split field with its source assertion is the instrument for the next occurrence.
+- Pricing rule, now binding and inherited: a kill that names a rank statistic is priced on the per-board error rate at its
+  **median**, which always carries both classes, and the report records that split's counts. The rule is written into the
+  preamble of `docs/EXPERIMENT_CARDS.md` ("Kill pricing rule (V-419)") and pinned by
+  `tests/test_density_confidence_verdict.py`; EXP-203 is the first card to use it, with `60` boards below and `60` at or
+  above its `0.337444` median, so every clause of its kill was measurable.
 - Named green runs: `runs/suite-checkpoint-r163-job.json`.
 
 ## V-420 - a card kill bullet carried its number after the clause the contract reads
