@@ -19339,3 +19339,33 @@ Claim `1` is refused overall although the requested targets are met: the learned
 - Disk: report under `2` MiB; no model weights retained (the fits are deterministic from the seeds and the script, so no artifact is stored).
 - Cheapest instrument: `scripts/exp213_frame_jitter.py` (frame error, pooled/per-client F1, truth-frame diagnostic, control, calibration diagnostic).
 
+**Result (run 2026-12-15, clean `8159847`, receipt `runs/exp213-frame-jitter-job.json` passed, elapsed `1255.769` s, peak `1,521,680,384` B under `3,072` MiB; report `docs/exp213-frame-jitter.json`).** All seven gates are met in all three seeds, `void` is `false` and the attribution is `frame-jitter-reader-adopts`.
+
+| quantity | seed 0 | seed 1 | seed 2 |
+| --- | --- | --- | --- |
+| reader pooled F1 at `0.0` | `0.971853` | `0.959602` | `0.978930` |
+| truth-frame reader pooled F1 | `0.966345` | `0.963068` | `0.959666` |
+| control pooled F1 | `0.000915` | `0.004183` | `0.079372` |
+| reader median `fourtris` | `1.000000` | `1.000000` | `1.000000` |
+| reader median `fourwide` | `0.958261` | `0.958325` | `0.947368` |
+| reader median `blueprint` | `0.983103` | `0.956439` | `1.000000` |
+| `fourtris` median change vs banked | `+0.291723` | `+0.297978` | `+0.298205` |
+| `fourwide` median change vs banked | `+0.557013` | `+0.553495` | `+0.556617` |
+| `fourwide` AUROC | `0.998038` | `0.997219` | `0.997864` |
+| overall learned-frame median error (cells) | `0.225122` | `0.261093` | `0.234896` |
+| `fourwide` learned-frame median error (cells) | `0.219478` | `0.180815` | `0.442744` |
+| learned best-swept F1 (threshold) | `0.972497` (`-0.326399`) | `0.964742` (`-0.640873`) | `0.979971` (`+0.492876`) |
+| learned occupied mean logit | `+3.093428` | `+3.132934` | `+3.787130` |
+| learned empty mean logit | `-10.251376` | `-10.685443` | `-10.362683` |
+| learned occupied frac positive | `0.974538` | `0.950036` | `0.993274` |
+| board occupied mean logit shift median | `-0.911525` | `-1.001535` | `-0.366404` |
+
+- Claim `1` `the_jittered_reader_clears_the_banked_bar` is **met** in every seed: pooled F1 `0.971853`/`0.959602`/`0.978930` clears the `0.560030` bar (`+0.431823`/`+0.419572`/`+0.438900` over banked `0.540030`); `fourtris` median is `1.000000` in every seed against banked `0.708277`/`0.702022`/`0.701795`; `fourwide` median is `0.958261`/`0.958325`/`0.947368` against banked `0.401248`/`0.404830`/`0.390751`; `blueprint` median is `0.983103`/`0.956439`/`1.000000`; every client median is above its banked median (`fourtris` `+0.291723`/`+0.297978`/`+0.298205`, `fourwide` `+0.557013`/`+0.553495`/`+0.556617`, `blueprint` `+0.295810`/`+0.264318`/`+0.308392`); `fourwide` AUROC is `0.998038`/`0.997219`/`0.997864`.
+- Claim `2` `the_truth_frame_read_is_kept` is **met** in every seed: truth-frame pooled F1 `0.966345`/`0.963068`/`0.959666` clears `0.950000`, and every client's truth-frame median clears `0.900000` (`fourtris` `0.970109`/`0.982973`/`0.954451`, `fourwide` `0.952381`/`0.946657`/`0.948684`, `blueprint` `0.974560`/`0.968407`/`0.964901`).
+- Claim `3` `the_control_does_not_lift` is **met** in every seed: reader minus control pooled is `0.970938`/`0.955419`/`0.899558`, far above `0.020`.
+- The kill does not close the ground, and the ground becomes an adopted mechanism: the attribution is `frame-jitter-reader-adopts`.
+
+**The diagnostic cause is removed.** In the seed-1 diagnostic (`runs/exp213-diag-job.json`) the `fourtris` occupied-cell mean logit at the learned frame was `-7.508449` against `+12.9136` at the truth frame, only `0.1389` of occupied cells were positive, the median board occupied-logit shift was `-22.825`, and best swept F1 was only `0.642467` at `-8.685` while learned-frame F1 was `0.242652`. With the `+/-0.5` cell, `+/-0.03` pitch-jittered reader those numbers become, in seed `1`, occupied mean logit `+3.132934` (truth-frame `+4.046764`), empty mean `-10.685443`, occupied positive fraction `0.950036`, board occupied-logit shift median `-1.001535` (p10 `-2.236244`, p90 `-0.298632`), best swept F1 `0.964742` against learned-frame F1 `0.959602` at the shipped `0.0` threshold. The learned frame now costs pooled F1 `-0.005508`/`+0.003466`/`-0.019264` (`frame_component_pooled`, against EXP-212's `0.153224`/`0.321402`/`0.188246`), and per client `fourtris` the frame component is `-0.011402`/`-0.005457`/`-0.031839` (against `0.240721`/`0.757348`/`0.405619`). The calibration diagnostic shows the shipped `0.0` threshold is within `0.000644`/`0.005140`/`0.001041` of best-swept F1 in the three seeds, and the best swept thresholds (`-0.326399`/`-0.640873`/`+0.492876`) fluctuate around `0`, so no calibrated threshold is adopted: the fixed threshold stays, as pre-registered.
+
+**What this night's read-side result says.** `read_component_vs_banked_pooled` is `0.426315`/`0.423038`/`0.419636` and `oracle_minus_exp210_oracle_pooled` is `0.271056`/`0.333260`/`0.363652`: the truth-frame reader is still well above the EXP-210 diagnostic, and the learned-frame reader reaches `0.971853`/`0.959602`/`0.978930` with `fourwide` and `blueprint` near `0.95`-`1.00` and `fourtris` at `0.988571`/`0.987069`/`0.997141` pooled. `src/` is untouched; `0.455638` stays deployed and `0.540030` banked. Report `docs/exp213-frame-jitter.json`.
+

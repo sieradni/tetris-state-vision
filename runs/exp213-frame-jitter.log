@@ -1,0 +1,134 @@
+{"supervisor_pid": 24480, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "C:/Users/micha/Code/tetris-state-vision/scripts/exp213_frame_jitter.py", "--report", "C:/Users/micha/Code/tetris-state-vision/docs/exp213-frame-jitter.json"], "git_head": "81598476a71a77d7798a68006974433d548edda7", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 3221225472, "wall_seconds": 3600.0, "work_items": 10000, "cpu_library_threads": {"OMP_NUM_THREADS": "8", "MKL_NUM_THREADS": "8", "OPENBLAS_NUM_THREADS": "8", "OPENBLAS_DEFAULT_NUM_THREADS": "8", "GOTO_NUM_THREADS": "8"}, "thread_policy": {"threads": 8, "mode": "multi"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "C:/Users/micha/Code/tetris-state-vision/scripts/exp213_frame_jitter.py", "--report", "C:/Users/micha/Code/tetris-state-vision/docs/exp213-frame-jitter.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-9320d2e3ea394da0a420dd2fe3220f09", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 19690266624, "commit_limit_bytes": 38884544512, "physical_bytes": 33515835392, "available_physical_bytes": 19051831296, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 34996090060, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 3221225472}, "status": "admitted", "exit_code": null, "elapsed_seconds": 0.173}
+  decision realmatch_fourtris done
+  decision realmatch_fourwide done
+  decision realmatch_blueprint done
+  decision rows ready: base 0.455637998 median 0.398019802 frozen frame 4.009 cells
+  seed 0 fit frame corpus web_clean_v4 (6.0 s)
+  seed 0 fit frame corpus web_glass_v4 (14.1 s)
+  seed 0 fit frame corpus web_flat_v4 (18.7 s)
+  seed 0 fit frame corpus minimal_dark_v4 (23.3 s)
+  seed 0 fit frame corpus minimal_light_v4 (27.7 s)
+  seed 0 fit frame corpus handheld_dmg_v4 (32.1 s)
+  seed 0 fit frame corpus handheld_pocket_v4 (36.4 s)
+  seed 0 fit frame corpus arcade_neon_v4 (45.2 s)
+  seed 0 fit frame corpus arcade_cga_v4 (52.3 s)
+  seed 0 fit frame corpus access_hc_v4 (57.6 s)
+  seed 0 fit frame corpus access_large_v4 (63.6 s)
+  seed 0 fit frame corpus custom_glass_v4 (69.2 s)
+  seed 0 fit frame corpus custom_tile_v4 (74.9 s)
+  seed 0 fit frame corpus battle_v4 (80.7 s)
+  seed 0 frame heads trained (241.1 s)
+  seed 0 fit crop corpus web_clean_v4 (247.3 s)
+  seed 0 fit crop corpus web_glass_v4 (255.6 s)
+  seed 0 fit crop corpus web_flat_v4 (260.4 s)
+  seed 0 fit crop corpus minimal_dark_v4 (265.1 s)
+  seed 0 fit crop corpus minimal_light_v4 (269.8 s)
+  seed 0 fit crop corpus handheld_dmg_v4 (274.5 s)
+  seed 0 fit crop corpus handheld_pocket_v4 (278.8 s)
+  seed 0 fit crop corpus arcade_neon_v4 (288.1 s)
+  seed 0 fit crop corpus arcade_cga_v4 (295.6 s)
+  seed 0 fit crop corpus access_hc_v4 (301.2 s)
+  seed 0 fit crop corpus access_large_v4 (307.4 s)
+  seed 0 fit crop corpus custom_glass_v4 (313.1 s)
+  seed 0 fit crop corpus custom_tile_v4 (319.0 s)
+  seed 0 fit crop corpus battle_v4 (325.0 s)
+  seed 0 read heads trained (386.5 s)
+  seed 0: base 0.455638 reader 0.971853 control 0.000915 oracle 0.966345 | frame learned 0.225 fourwide 0.219 frozen 4.009 control 1.117 cells | reader client medians {'realmatch_fourtris': 1.0, 'realmatch_fourwide': 0.9582608695652175, 'realmatch_blueprint': 0.9831033511686849} | best-swept learned 0.972497 at -0.326
+  seed 1 fit frame corpus web_clean_v4 (6.0 s)
+  seed 1 fit frame corpus web_glass_v4 (14.3 s)
+  seed 1 fit frame corpus web_flat_v4 (18.9 s)
+  seed 1 fit frame corpus minimal_dark_v4 (23.5 s)
+  seed 1 fit frame corpus minimal_light_v4 (28.0 s)
+  seed 1 fit frame corpus handheld_dmg_v4 (32.5 s)
+  seed 1 fit frame corpus handheld_pocket_v4 (36.7 s)
+  seed 1 fit frame corpus arcade_neon_v4 (45.6 s)
+  seed 1 fit frame corpus arcade_cga_v4 (52.9 s)
+  seed 1 fit frame corpus access_hc_v4 (58.3 s)
+  seed 1 fit frame corpus access_large_v4 (64.4 s)
+  seed 1 fit frame corpus custom_glass_v4 (70.0 s)
+  seed 1 fit frame corpus custom_tile_v4 (75.8 s)
+  seed 1 fit frame corpus battle_v4 (81.7 s)
+  seed 1 frame heads trained (247.2 s)
+  seed 1 fit crop corpus web_clean_v4 (253.4 s)
+  seed 1 fit crop corpus web_glass_v4 (261.7 s)
+  seed 1 fit crop corpus web_flat_v4 (266.6 s)
+  seed 1 fit crop corpus minimal_dark_v4 (271.3 s)
+  seed 1 fit crop corpus minimal_light_v4 (276.0 s)
+  seed 1 fit crop corpus handheld_dmg_v4 (280.6 s)
+  seed 1 fit crop corpus handheld_pocket_v4 (285.0 s)
+  seed 1 fit crop corpus arcade_neon_v4 (294.1 s)
+  seed 1 fit crop corpus arcade_cga_v4 (301.5 s)
+  seed 1 fit crop corpus access_hc_v4 (307.1 s)
+  seed 1 fit crop corpus access_large_v4 (313.3 s)
+  seed 1 fit crop corpus custom_glass_v4 (319.1 s)
+  seed 1 fit crop corpus custom_tile_v4 (325.0 s)
+  seed 1 fit crop corpus battle_v4 (331.1 s)
+  seed 1 read heads trained (392.5 s)
+  seed 1: base 0.455638 reader 0.959602 control 0.004183 oracle 0.963068 | frame learned 0.261 fourwide 0.181 frozen 4.009 control 0.886 cells | reader client medians {'realmatch_fourtris': 1.0, 'realmatch_fourwide': 0.9583252942311402, 'realmatch_blueprint': 0.956439393939394} | best-swept learned 0.964742 at -0.641
+  seed 2 fit frame corpus web_clean_v4 (6.0 s)
+  seed 2 fit frame corpus web_glass_v4 (14.2 s)
+  seed 2 fit frame corpus web_flat_v4 (18.9 s)
+  seed 2 fit frame corpus minimal_dark_v4 (23.4 s)
+  seed 2 fit frame corpus minimal_light_v4 (27.9 s)
+  seed 2 fit frame corpus handheld_dmg_v4 (32.3 s)
+  seed 2 fit frame corpus handheld_pocket_v4 (36.6 s)
+  seed 2 fit frame corpus arcade_neon_v4 (45.5 s)
+  seed 2 fit frame corpus arcade_cga_v4 (52.7 s)
+  seed 2 fit frame corpus access_hc_v4 (58.0 s)
+  seed 2 fit frame corpus access_large_v4 (64.1 s)
+  seed 2 fit frame corpus custom_glass_v4 (69.6 s)
+  seed 2 fit frame corpus custom_tile_v4 (75.4 s)
+  seed 2 fit frame corpus battle_v4 (81.3 s)
+  seed 2 frame heads trained (245.0 s)
+  seed 2 fit crop corpus web_clean_v4 (251.3 s)
+  seed 2 fit crop corpus web_glass_v4 (259.5 s)
+  seed 2 fit crop corpus web_flat_v4 (264.3 s)
+  seed 2 fit crop corpus minimal_dark_v4 (269.0 s)
+  seed 2 fit crop corpus minimal_light_v4 (273.7 s)
+  seed 2 fit crop corpus handheld_dmg_v4 (278.3 s)
+  seed 2 fit crop corpus handheld_pocket_v4 (282.7 s)
+  seed 2 fit crop corpus arcade_neon_v4 (292.0 s)
+  seed 2 fit crop corpus arcade_cga_v4 (299.5 s)
+  seed 2 fit crop corpus access_hc_v4 (305.0 s)
+  seed 2 fit crop corpus access_large_v4 (311.3 s)
+  seed 2 fit crop corpus custom_glass_v4 (317.0 s)
+  seed 2 fit crop corpus custom_tile_v4 (322.9 s)
+  seed 2 fit crop corpus battle_v4 (329.0 s)
+  seed 2 read heads trained (392.8 s)
+  seed 2: base 0.455638 reader 0.978930 control 0.079372 oracle 0.959666 | frame learned 0.235 fourwide 0.443 frozen 4.009 control 0.997 cells | reader client medians {'realmatch_fourtris': 1.0, 'realmatch_fourwide': 0.9473684210526316, 'realmatch_blueprint': 1.0} | best-swept learned 0.979971 at 0.493
+{
+ "void": false,
+ "attribution": "frame-jitter-reader-adopts",
+ "verdicts": {
+  "the_jittered_reader_clears_the_banked_bar": "met",
+  "the_truth_frame_read_is_kept": "met",
+  "the_control_does_not_lift": "met"
+ },
+ "aggregation": {
+  "the_jittered_reader_clears_the_banked_bar": {
+   "per_seed": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "met": true
+  },
+  "the_truth_frame_read_is_kept": {
+   "per_seed": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "met": true
+  },
+  "the_control_does_not_lift": {
+   "per_seed": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "met": true
+  }
+ }
+}
+{"supervisor_pid": 24480, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "C:/Users/micha/Code/tetris-state-vision/scripts/exp213_frame_jitter.py", "--report", "C:/Users/micha/Code/tetris-state-vision/docs/exp213-frame-jitter.json"], "git_head": "81598476a71a77d7798a68006974433d548edda7", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 3221225472, "wall_seconds": 3600.0, "work_items": 10000, "cpu_library_threads": {"OMP_NUM_THREADS": "8", "MKL_NUM_THREADS": "8", "OPENBLAS_NUM_THREADS": "8", "OPENBLAS_DEFAULT_NUM_THREADS": "8", "GOTO_NUM_THREADS": "8"}, "thread_policy": {"threads": 8, "mode": "multi"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "C:/Users/micha/Code/tetris-state-vision/scripts/exp213_frame_jitter.py", "--report", "C:/Users/micha/Code/tetris-state-vision/docs/exp213-frame-jitter.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-9320d2e3ea394da0a420dd2fe3220f09", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 19690266624, "commit_limit_bytes": 38884544512, "physical_bytes": 33515835392, "available_physical_bytes": 19051831296, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 34996090060, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 0}, "status": "passed", "exit_code": 0, "elapsed_seconds": 1255.769, "child_pid": 15484, "last_system_memory": {"commit_bytes": 21260070912, "commit_limit_bytes": 38884544512, "physical_bytes": 33515835392, "available_physical_bytes": 17725657088, "counter_source": "GetPerformanceInfo"}, "peak_job_commit_bytes": 1521680384}
