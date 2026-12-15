@@ -18831,3 +18831,24 @@ or family label anywhere. *Population*: `120` held-out boards, three seeds, `200
 priced on the median split, with its consequence. *Cost*: `110` s expected, `1,200` s cap, under `5` MB. *Learning-path
 check*: nothing is trained, the checkpoint is unchanged, and the two banked nesting gates prove the margin and density arms
 reproduce EXP-203's and EXP-205's own numbers before any claim is read.
+
+
+### Result: EXP-206 - the read's stability under a gain ranks the errors backwards; the kill fires
+
+Run at `docs/exp206-input-stability.json` (one block, `94.839000` s, `void: false`, all nine gates green in every seed, including `margin_control_reproduces_exp203` at `0.182833`, `margin_control_reproduces_exp205` at `0.182833`, `density_arm_reproduces_exp203` at `0.195111` and `perturbation_is_deterministic`). The new source is the mean absolute probability change over visible cells under a `1.02` gain on the board pixels (range `0.000119917`-`0.005733020`; the thresholded flip rate is `0.000792`). Shipped frame, `120` held-out boards, the risk-coverage curve of the shipped read:
+
+| seed | population | stability @ `0.75` | margin control @ `0.75` | pooled ratio (bar `0.80`) | balanced ratio | stability @ `0.50` | pooled ratio to pop. | balanced ratio to pop. | AUROC |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | `0.217042` | **`0.190000`** | `0.182833` | `1.039198` | `1.041026` | `0.171917` | `0.792091` | `0.987305` | `0.480000` |
+| 1 | `0.217042` | **`0.190000`** | `0.182833` | `1.039198` | `1.041026` | `0.171917` | `0.792091` | `0.987305` | `0.480000` |
+| 2 | `0.217042` | **`0.190000`** | `0.182833` | `1.039198` | `1.041026` | `0.171917` | `0.792091` | `0.987305` | `0.480000` |
+Balanced currency: population `0.316701`; stability `0.316940` at `0.75` against the control's `0.304450` (ratios `1.041026`/`1.041026`/`1.041026`). Per-client change at `0.75` against population: `fourtris` `-0.010022`, `fourwide` `-0.028375`, `blueprint` `-0.002458` (identical in every seed) - the per-client bound is met. AUROC for the median split: stability `0.480000`/`0.480000`/`0.480000` against the margin control's `0.558056`. Bootstrap ratio at `0.75`: `1.047976`±`0.022197`, `1.049695`±`0.021714`, `1.048664`±`0.021525`. The thresholded flip arm reads `0.222778` at `0.75` and `0.234167` at `0.50`, worse than the probability-change arm.
+
+- `input_stability_ranks_the_reads_errors` - **refused on both ratio clauses.** The pooled ratio to the margin control is `1.039198`/`1.039198`/`1.039198` and the balanced ratio is `1.041026`/`1.041026`/`1.041026`, both above `0.80`. The per-client clause is met: `fourwide` improves by `0.028375`.
+- `input_stability_beats_chance_at_its_own_coverage` - **refused on the balanced clause.** At coverage `0.50` the pooled ratio to the population is `0.792091`/`0.792091`/`0.792091`, which clears `0.80`, but the balanced ratio is `0.987305`/`0.987305`/`0.987305`, above `0.80`.
+
+**The measured cause, named.** The read is almost insensitive to a `1.02` gain: the mean absolute probability change over visible cells spans only `0.000119917`-`0.005733020` and the thresholded flip rate is `0.000792`, so the source is close to noise. Its AUROC for the median split is `0.480000`/`0.480000`/`0.480000`, below chance (`0.500000`) against the margin's `0.558056`, so boards the read moves more under the gain are slightly the errors it gets right, and the settled risk at `0.75` is `0.190000` against the control's `0.182833`.
+
+**The kill fires on every clause.** Both claims refused in all three seeds and the stability confidence's AUROC `0.480000`/`0.480000`/`0.480000` is below `0.520` in all three, so the input-stability ground closes and its stated consequence binds: the abstention ground closes **as a whole**, because this is its last named object, and the release surface is "settle every cell, refuse nothing" with no abstention instrument claimed. `src/` is untouched - the perturbation lives only in the experiment script - and `tetris-vision read` still settles every cell. The median split carried `60` boards below and `60` at or above its `0.337444` median, so every clause of the kill was measurable under V-419. The first block (`runs/exp206-read-job.json`) was void on one gate, `density_arm_reproduces_exp203` (`0.192944`
+against `0.195111`): the diagnostic arm read softmax density instead of EXP-203's thresholded occupancy share. That is
+V-423, repaired in the script and re-run from the clean tree as the report above; the failed receipt is retained.

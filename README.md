@@ -385,6 +385,8 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-206 (2026-12-14): input stability is noise and the kill fires; the abstention ground closes.** The read's mean absolute probability change under a fixed `1.02` gain settles `0.190000` at `0.75` against the margin control's `0.182833` (`1.039198` pooled, `1.041026` balanced) and `0.171917` at `0.50` (`0.792091` pooled, `0.987305` balanced); AUROC `0.480000` against the margin's `0.558056`. Both claims are refused, the kill fires on every clause, and `src/` takes nothing: `tetris-vision read` still settles every cell. V-423 (density arm definition) was repaired.
+
 **EXP-205 (2026-12-14): the pooled target collapses to the margin rule.** The same three label-free features fitted to
 the board's pooled per-cell error rate settle `0.180611`/`0.181167`/`0.182833` at `0.75` against the margin control's `0.182833` (pooled ratios
 `0.987846`/`0.990884`/`1.000000`, balanced `0.999279`/`1.001746`/`1.000000`), clear the pooled `0.80x` bar at `0.50` (`0.696487`/`0.696487`/`0.681129`) and fail the balanced

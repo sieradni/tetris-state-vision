@@ -612,6 +612,9 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-206 measured the read's stability under a fixed input gain and the kill fired: the abstention ground closes.**
+The mean absolute probability change over visible cells under a `1.02` gain spans only `0.000119917`-`0.005733020` (flip rate `0.000792`) and settles `0.190000` at coverage `0.75` against the margin control's `0.182833` (pooled ratio `1.039198`, balanced `1.041026`, bar `0.80`) and `0.171917` at `0.50` (`0.792091` pooled, `0.987305` balanced). The per-client bound is met (`fourwide` improves by `0.028375`), the AUROC is `0.480000` - below chance - so both claims are refused and the kill fires on every clause. **No abstention instrument is claimed and `src/` is untouched.** V-423 (density arm definition) was recorded and repaired.
+
 **EXP-205 fitted the same risk to the pooled per-cell rate and refused it: the fit collapses to the margin rule.**
 The pooled target puts most weight on the margin (`1.285510`/`0.906824`/`1.626741` against density `-1.385625`/`-1.022600`/`-0.141332`), reads a pooled ratio to
 the control of `0.987846`/`0.990884`/`1.000000` and a balanced ratio of `0.999279`/`1.001746`/`1.000000`, clears the pooled bar at `0.50`
