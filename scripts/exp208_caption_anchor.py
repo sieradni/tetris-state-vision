@@ -173,7 +173,8 @@ def bootstrap_spread(rows, seed):
         control = float(np.mean([row["control"]["localized"] for row in draw]))
         shares.append(candidate)
         deltas.append(candidate - control)
-        medians.append(float(np.median([row["candidate"]["abs_dy"] for row in draw])))
+        anchored = [row["candidate"]["abs_dy"] for row in draw if row["candidate"]["abs_dy"] is not None]
+        medians.append(float(np.median(anchored)) if anchored else 99.0)
     def block(values):
         return {"mean": float(np.mean(values)), "sd": float(np.std(values, ddof=1)),
                 "low": float(np.percentile(values, 2.5)), "high": float(np.percentile(values, 97.5))}
@@ -288,7 +289,8 @@ def main(argv=None):
             localize_group[group] = {"iou_share": block["candidate"]["iou_share"],
                                      "share_bar_met": block["candidate"]["iou_share"] >= SHARE_BAR,
                                      "median_abs_dy": block["candidate"]["median_abs_dy"],
-                                     "dy_bar_met": block["candidate"]["median_abs_dy"] <= DY_TOL,
+                                     "dy_bar_met": bool(block["candidate"]["median_abs_dy"] is not None
+                                                        and block["candidate"]["median_abs_dy"] <= DY_TOL),
                                      "control_share": block["control"]["iou_share"],
                                      "share_delta_to_control": block["candidate"]["iou_share"]
                                                                - block["control"]["iou_share"]}

@@ -8993,3 +8993,16 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   passes; the failed receipt is retained and the suite re-runs from the clean tree as
   `runs/suite-checkpoint-r171-job.json`.
 - Detection class: **writer bug** (state-page rewrite). The existing guard test detected it; no new instrument is needed.
+
+## V-425 - the bootstrap writer read a missing anchor as a number
+
+- Symptom: EXP-208's first block (`runs/exp208-read-job.json`, `status: failed`, exit `1`, `28.409` s at `3c52dc6`) died
+  in `bootstrap_spread` with `TypeError: '<' not supported between instances of 'NoneType' and 'NoneType'`: a board whose
+  caption run was not found carries `abs_dy: None`, and the bootstrap median sorted that `None` against numbers.
+- Root cause: the writer treated "no caption found" as a row error of `99.0` in one place and as `None` in another; the
+  per-group summary and the pooled median were guarded, the bootstrap resample was not. A missing anchor is a miss, not a
+  row error, so it must be excluded from the row-error median and counted in the share clause.
+- Repair: the bootstrap resample now takes the median over the anchored boards of its draw and records `99.0` only when
+  the draw has no anchored board; the per-group `dy_bar_met` clause is false when the group has no anchored board. The
+  failed receipt is retained and the block re-runs from the clean tree as `runs/exp208-read2-job.json`.
+- Detection class: **writer bug** (missing-anchor handling). The card was not edited; its claims, gates and kill stand.
