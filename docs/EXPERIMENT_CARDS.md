@@ -18967,3 +18967,86 @@ The reference arm reproduces EXP-187 exactly (gate `reference_row_reproduces_exp
 - `the_pixel_read_names_the_held_piece` - **refused.** Naming the anchored box recovers `0.250`/`0.167`/`0.217` on the held-out real-match group and `0.208`/`0.208`/`0.208` on the never-fitted layouts against the `0.50` bar.
 
 **The kill fires on every clause.** Both claims are refused in all three seeds and the pooled held-out median absolute row error is `2.383601`/`2.488879`/`2.497192` cells, above the `0.60`-cell kill threshold in all three, so the fitted linear pixel-read family on the ten fitted layouts closes. The median split carried `42` boards below and `42` at or above its median every seed, so every clause of the kill was measurable under V-419. `src/` is untouched - the read lives in `scripts/exp207_panel_row.py` only - and `tetris-vision read` still settles every cell. The measured cause: a linear read of the determined column band has enough parameters (`80` fit boards against `3,840` features) to memorise its ten layouts' pixel templates to `0.006` cells and carries no feature that identifies an unseen layout's hold panel; the permuted-target control reads `0.000`-`0.167` share, so the read's `0.70`-`0.96` fitted share is memorisation, not row signal. The panel-row obstacle stays open for a mechanism that reads the hold panel's caption (`HOLD`) or box without a fitted-layout row label. The first full suite after this record (`runs/suite-checkpoint-r170-job.json`, `4,168` tests at `bd017ba`) failed only on the guard phrase `a per-board risk **fitted** on the fit boards` that this record's `Next now` rewrite dropped: that is V-424, logged in `docs/BUG_LOG.md`, the previous `Next now` text was restored intact, and the suite re-ran from the clean tree as `runs/suite-checkpoint-r171-job.json`, which passed `4,168` tests in `737.785` s at `756e937` with `git_dirty: false`.
+## EXP-208 - the hold panel's row from its caption: a label-free text-line anchor (`caption-anchor`)
+
+**Why this is the new thing under test, not a repetition.** EXP-207 fitted a ridge read of the determined column band on
+ten fitted layouts and its V-419 kill fired: the read memorised its layouts to `0.006`-`0.010` cells and read `0.000`
+IoU share on all `84` held-out boards (median absolute row error `2.383601`/`2.488879`/`2.497192` cells against a
+`0.60`-cell tolerance, pooled margin to its permuted control `-0.047619`/`-0.023810`/`-0.059524`). Its Result names the
+residual obstacle: "the panel-row obstacle stays open for a mechanism that reads the hold panel's caption (`HOLD`) or
+box without a fitted-layout row label." This card prices the caption route with a detector that has no fitted-layout row
+label and no per-layout memory: the caption is measured on the pixels, and the slot is placed at a fixed multiple of the
+caption's own ink height, one number fitted on the ten fitted layouts' `80` boards.
+
+**Mechanism, one (`caption-anchor`).**
+
+1. **Detector, label-free.** In EXP-187's predicted column band of the prepared grayscale frame, ink is
+   `|I - median(band)| > max(0.02, 0.35 * (p95 - p5))`; a text run is a row run with ink fraction `>= 0.06`, height
+   `0.15`-`0.60` cells and fill below `0.60`; the caption is the widest text run whose left edge is within `0.75` cells
+   of the band's left edge (the renderer draws `HOLD` at `x0 + pad`), else the widest text run. `caption_run(band, cell)`
+   takes the band and the cell only - no client, group, world or piece label.
+2. **Anchor.** `slot_top = caption_top + k * caption_height`, `k` the median over the fitted boards; the slot box is
+   `(x0, slot_top, x1, slot_top + 1.1666787 * cell)` with EXP-187's column and the banked fitted slot height. The
+   renderer draws the slot at `panel_top + pad + font + pad + 2` with `font = 0.42 * cell`, so the ratio is a renderer
+   constant, not a per-layout row.
+3. **Control, matched on the same boards and count.** The same detector with the caption run replaced by the next text
+   run below it (the same machinery anchored on the wrong line). **Reference arm:** EXP-187's constant-row rectangle
+   recomputed from its banked constants, whose per-group IoU share, median signed row error and naming must reproduce
+   EXP-187's report before any claim is read.
+
+**Three seeds, genuinely varying.** `208101`, `208102`, `208103`: each draws its own `80`-board bootstrap of the fitted
+population and takes its own `k` (median of the draw); per-seed `k` and its repeat are recorded. Each seed also carries
+a `1,000`-draw bootstrap of the `84` decision boards within each decision group (`seed 208300 + seed % 1000`).
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.50 --bar 0.20` plans `52` cases at `0.8` power; at
+`n` boards the resolution is `0.20*sqrt(52/n)`: the pooled `84` decision boards resolve `0.157378`, the `60` held-out
+real-match boards `0.186333` and the `24` held-out-layout boards `0.294392`. The `0.20` margin-over-control clause is
+therefore read on the pooled `84` decision boards only.
+
+**Population and protocol.** EXP-187's `164`-board population and seeds, one block, streamed one board at a time:
+`56` fitted-layout and `24` fitted real-match boards (the `80`-board fit); `60` held-out real-match boards of three
+never-fitted clients and `24` boards of two never-fitted layouts (the `84` decision boards).
+
+**Gates, checked before any claim is read.** `population_is_the_declared_block` (`164` boards, `56`/`24`/`60`/`24`);
+`column_reproduces_exp187` (predicted `x0, x1` equal the banked rectangle edges at `1e-6`);
+`reference_row_reproduces_exp187` (the constant-row arm's per-group IoU share, median signed row error and naming equal
+EXP-187's report at `5e-4`); `fit_uses_fitted_boards_only` (`80` boards, `10` layouts, fit and decision indices
+disjoint); `detector_is_pixels_and_column_only` and `anchor_is_label_free` (signatures of `caption_run` and
+`anchored_box`); `every_board_has_a_declared_hold_and_a_playfield`; `control_is_matched` (a control run on every board
+that has a caption); `read_is_deterministic` (a seed's `k` refit is bitwise identical); `median_split_has_two_classes`;
+`kill_is_measurable`. A gate that does not reproduce stops the card: the cause is found, the defect is numbered in
+`docs/BUG_LOG.md`, the failed receipt is kept and the block re-runs from a clean tree.
+
+**Claims, fixed here.**
+
+1. `the_caption_anchor_localizes_the_hold_panel` - **met** only if, in all three seeds, on **each** decision group the
+   anchored box reaches IoU `>= 0.50` on `>= 0.50` of boards **and** its median absolute row error is `<= 0.60` cells
+   **and** on the pooled `84` decision boards its IoU share exceeds the next-run control's by `>= 0.20`.
+2. `the_caption_anchor_names_the_held_piece` - **met** only if, in all three seeds, on each decision group naming the
+   anchored box recovers `>= 0.50` of the declared hold (`world`), EXP-187's `NAMING_BAR`.
+
+- Population: `164` boards of EXP-187's block (`80` fitted for `k`, `84` deciding), three bootstrap seeds, one block.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched - the detector and the anchor
+  live in the experiment script only - and the family's consequence binds as stated under Kill.
+- Kill: `0.60` cells - both claims refused in all three seeds **and** the pooled held-out median absolute row error
+  above `0.60` cells in all three seeds closes the caption-anchored vertical read on the ten fitted layouts. Priced
+  under V-419: the clause is read on the per-board absolute row error split at its median, whose class counts
+  (`below` / `at_or_above`) carry both classes by construction and are recorded every seed. Consequence: the panel-row
+  obstacle stays open for a box-derived anchor or a mechanism that reads the panel's own rectangle without a
+  fitted-layout row label.
+- Cost: one block at `2,048` MiB and `1,800` s. `164` board renders at EXP-187's measured `~0.12` s are about `22` s;
+  three seeds of a median and `164` box measurements are seconds; `492` naming calls are the only uncertain term. No
+  optimiser, no accelerator.
+- Disk: one report under `8` MB against the `1.5 GiB` a card may retain; no checkpoint.
+
+**Shape change, disclosed.** None to the model or to `src/`: encoder, head, checkpoint, inference image and both frames
+are untouched; nothing is trained. The only addition is `scripts/exp208_caption_anchor.py`.
+
+**Seven answers (DIRECTION section 2).** *Mechanism*: a caption-anchored vertical read of the determined column band.
+*Information*: EXP-207 measured that a fitted pixel read carries no row to unseen layouts; the new information is the
+caption's own ink height as a scale for the renderer's fixed caption-to-slot distance. *Generalization*: fitted on ten
+fitted layouts' `80` boards, decided on `60` boards of three never-fitted clients and `24` boards of two never-fitted
+layouts. *Population*: EXP-187's `164` boards, three bootstrap seeds, `1,000` resamples a seed. *Kill*: numeric, priced
+on the median split, with its consequence. *Cost*: about `22` s of renders plus `492` naming calls, `1,800` s cap,
+under `8` MB. *Learning-path check*: no optimiser, the checkpoint is unchanged, and the banked column and constant-row
+arms must reproduce EXP-187 before any claim is read.
