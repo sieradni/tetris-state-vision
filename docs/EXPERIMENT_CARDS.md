@@ -9,6 +9,12 @@ new card also states the smallest effect its population can resolve, measured by
 [`tools/power_check.py`](../tools/power_check.py) before the run (AGENTS.md); a card whose bar sits
 below that number is refused before its receipt exists, because the population cannot decide it.
 
+**Kill pricing rule (V-419, binding from 2026-12-14).** A kill that names a rank statistic must price it on a split the
+population always carries: the per-board error rate at its **median**, which puts half the boards on each side by
+construction, and the report must record that split's class counts. A kill priced on a label that can be empty - "this board
+is clean" at a read with no clean board - cannot be evaluated and is refused before its run.
+`tests/test_density_confidence_verdict.py` fails if this rule or the class-count field disappears.
+
 ## EXP-001 - learned corner probe on held-out clients
 
 - Population: P1, the 328 affine cases the committed sampler actually labels held out: 288 development + 40 audit-held-out, all from the 3 development clients (`heldout_handheld_1bit`, `heldout_custom_same`, `heldout_mobile_dark`), seed 20261026, three views per group. The 5 review configs are audit-only and unadmitted; they are not model-claim cases. The corner metric is scored on the 326 cases with all four corners in frame; the 2 cropped `heldout_custom_same` cases are coverage failures and are never dropped silently ([CORNER_AUDIT.md](CORNER_AUDIT.md)). Population amended 2026-11-17 before any EXP-001 run; P0 is a diagnostic only.
@@ -18333,3 +18339,85 @@ than any noise this population resolves. A later card on abstention must re-pric
 population can produce - the per-board error rate split at its median - and must name this card as the one it
 replaces. The abstention ground keeps exactly one named object, the per-board risk **fitted** on the fit boards, which
 must clear EXP-155's `0.80x` bar that the read's own margin failed at `0.881x`.
+## EXP-203 - the read is more reliable where the board is emptier (`density-confidence`)
+
+**Why this ground, from the receipts.** EXP-202 closed the view-consensus confidence and named its cause: the three views
+agree most on **dense** boards, which is exactly where the read's errors concentrate, so agreement ranked the settled boards
+wrongly (`0.221056` at coverage `0.75` against the control's `0.231222`/`0.224222`/`0.219611`, and `0.226167` at `0.50`
+against the population's `0.217042`). The residual evidence therefore points at **density itself**, read the other way round.
+This card takes that, and not a fitted risk head, for two reasons: the read's own predicted occupancy share is the one
+label-free per-board statistic EXP-202's measurement says carries the error signal, and it needs no fit, no second view and no
+label of any kind.
+
+**Mechanism, one.** `density-confidence`.
+
+1. **One forward, one number.** The shipped read decides the board at the shipped frame. Its predicted occupancy share is
+   `d = occupied visible cells / visible cells`, and the board's confidence is `1 - d`: the emptier the board, the more the
+   read is trusted. Nothing else is read - no logit, no margin, no colour statistic, no lattice, no client name, no corpus
+   label.
+2. **Coverage.** Boards are ordered by confidence and the top share is settled, at the declared coverages `0.50` and `0.75`.
+3. **Two currencies, both declared.** The settled **pooled error** is the read's per-cell error over the settled boards'
+   visible cells, the currency every card since EXP-143 has used. The settled **balanced error** is the unweighted mean over
+   settled boards of `(FPR + FNR)/2`, which cannot be bought by class balance: a sparse board is mostly empty cells, so a
+   confidence that only picks sparse boards would lower the pooled error without lowering the balanced one. Both must move.
+
+**Control that holds capacity constant and varies only the confidence source.** `margin_control` uses the **identical read,
+the identical forward pass and the identical boards**, and ranks them by the mean `|logit|` over visible cells - EXP-155's
+refusal rule, the one the record already measured at `0.881x` the random control against a `0.80x` bar. So the card asks one
+question: does the density the measurement points at beat the rule the record already refused? Coverage is matched by count
+and that is a gate.
+
+**Primary statistic.** The risk-coverage curve of the shipped read at coverages `0.50` and `0.75`, in both currencies, with
+the per-client settled risk beside it. Nothing is averaged across seeds or frames.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.20 --bar 0.020` plans `787` cases at `0.8` power, so
+`120` boards resolve `0.051200` on a per-board test and the card claims no per-board effect below that. Both claims are
+**ratio** claims on the pooled cell-level error over the settled cells (`>= 18,000` cells at coverage `0.75`, `>= 12,000` at
+`0.50`), which is the deciding population every card since EXP-143 has used, and a ratio of `0.80` on those cells is far above
+what `24,000` cells resolve.
+
+**Population and protocol.** The `120` held-out boards of the standing block at `700000 + client_index*1000 + index`
+(`40` a held-out client), the shipped frame only, one block, three seeds. Nothing is fitted: both arms are deterministic
+functions of one forward pass, so the three seeds are three seeded **bootstrap resamples** of the `120` boards
+(`203000 + block`) that report the settled risk and its ratio with a spread; the claims are decided on the full population in
+every seed and are therefore identical across seeds by construction, which this card states rather than hides.
+
+**Gates, checked before any claim is read, in every seed.** `base` `0.455638` at the shipped frame at `1e-12` and the shipped
+board median `0.398020` at `1e-9`; `density_is_the_reads_own_output`, which recomputes the confidence from the stored logits
+and visible mask and requires it to match the stored score exactly; `coverage_matched`, which requires the candidate and the
+control to settle the identical number of boards at both coverages; `median_split_has_two_classes`, which requires the kill's
+median split to hold both classes with its counts recorded; and `confidence_is_label_free`, which requires the score function
+to take the read's own occupancy and visible masks and nothing else. A gate that does not reproduce stops the card: the cause
+is found, the defect is numbered in `docs/BUG_LOG.md`, the failed receipt is kept and the block re-runs from a clean tree.
+
+**Claims, fixed here.**
+
+1. `the_density_ranks_the_reads_errors` - **met** only if, in all three seeds, at coverage `0.75` the settled pooled error is
+   at most `0.80x` the control's **and** the settled balanced error is at most `0.80x` the control's **and** no held-out
+   client's settled risk exceeds its own population risk by more than `0.020`. The per-client clause is the admission rule.
+2. `the_density_beats_chance_at_its_own_coverage` - **met** only if, in all three seeds, at coverage `0.50` the settled pooled
+   error is at most `0.80x` the population's **and** the settled balanced error is at most `0.80x` the population's.
+
+- Population: `120` held-out boards, shipped frame, one forward a board, one block, seeds `0/1/2` as bootstrap resamples.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched, the mechanism claim is refused, and
+  the measured cause is named in the same closing work.
+- Kill: `0.520` - both claims refused in all three seeds and the confidence's AUROC for "this board's error rate is below the
+  population median" below it in all three closes the density-confidence ground. Its consequence is stated before the run: no
+  label-free confidence remains on this read family, and the abstention ground keeps exactly one object, a per-board risk
+  **fitted** on the fit boards, which must clear `0.80x` where the margin scored `0.881x`.
+- Cost: one block at `1,024` MiB and `900` s, `120` forwards and three bootstrap resamples. `120` forwards is a sixth of
+  EXP-200's `660`-forward block, so `60`-`120` s is expected and `900` s is the declared cap. No fit, no solver, no
+  accelerator.
+- Disk: one report under `5` MB against the `1.5 GiB` a card may retain; no checkpoint.
+
+**Shape change, disclosed.** None to the model: encoder, head, checkpoint, feature width, inference image and both frames are
+unchanged, and nothing is trained or fitted. The card adds one ranking rule over the read's own output and writes the settled
+set board by board in its report.
+
+**Seven answers (DIRECTION section 2).** *Mechanism*: the read's own predicted occupancy share, inverted, stated above.
+*Information*: EXP-202 measured the error concentration on dense boards, so density is the statistic the record says carries
+the signal. *Generalization*: the score is a function of the read's own output on the pixels and is decided on three
+never-fitted clients, so it transfers by construction. *Population*: `120` held-out boards, fixed block, one block of three
+bootstrap resamples. *Kill*: numeric, priced on the median split, with its consequence. *Cost*: `60`-`120` s, `900` s cap,
+under `5` MB. *Learning-path check*: nothing is trained, and `density_is_the_reads_own_output` proves the score is the read's
+own output rather than a re-implementation of it.
