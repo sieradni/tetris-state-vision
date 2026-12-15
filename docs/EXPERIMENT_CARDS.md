@@ -19125,3 +19125,69 @@ The reference arm reproduces EXP-187 exactly (gate `reference_row_reproduces_exp
 - `the_box_anchor_names_the_held_piece` - **refused.** Naming is `0.116667`/`0.216667`/`0.100000` on the held-out real-match group and `0.000000`/`0.125000`/`0.125000` on the never-fitted layouts against `0.50`.
 
 **The kill fires on every clause.** Both claims are refused in all three seeds and the pooled held-out median absolute row error over the anchored boards is `1.193247`/`2.995333`/`1.436897` cells, above the `0.60`-cell kill threshold in all three, so the box-geometry vertical read closes on the ten fitted layouts. The median split carried `36` boards below and `36` at or above its median every seed (`72` anchored decision boards; the other `12` are misses counted in the share clause), so every clause of the kill was measurable under V-419. `src/` is untouched - the detector and the anchor live in `scripts/exp209_box_anchor.py` only - and `tetris-vision read` still settles every cell. The measured cause: the flat-line edge detector does not isolate the hold panel's own rectangle - it returns `152` boxes on `164` boards, its best pair is another flat-lined region on many boards (the fitted layout error is `4.59`/`2.97`/`4.09` cells on the boards it was fitted to), and `alpha` changes sign and size between bootstrap draws because the box top is not the panel's top. The panel-row obstacle stays open for a mechanism that does not anchor on the panel's own rectangle or its text - a learned detector, a template bank or an external source. The full suite `runs/suite-checkpoint-r173-job.json` passed `4,194` tests in `549.930` s at `eba076a` with `git_dirty: false`.
+
+## EXP-210 - a learned whole-board reader trained on the synthetic v4 roster at the shipped frame (`trained-reader`)
+
+**Why this is the new thing under test, not a repetition.** Every read since EXP-141 is a linear or
+nonlinear map on the frozen checkpoint's `64`-dimensional per-cell features. That read family is
+closed on measurement (EXP-197 to EXP-201): the pixels carry a client's own direction (`0.955133`
+fitted on that client's rows), the cross-client map inverts it on `realmatch_fourwide`, and no read
+of the frozen features - quadratic, banded, calibrated, routed or aligned - recovers it. The input
+featurisation axis is closed too (EXP-192, EXP-193). What the record has never trained is a **new
+reader** that has no frozen phase: this card builds a convolutional model that reads the rectified
+board pixels directly, trained from scratch on the v4 synthetic training roster. The roster is the
+generalisation argument: `TRAIN_CLIENTS_V4` spans the palettes and piece styles the three held-out
+real-match clients use (`gameboy`, `two_tone`, `distinct`), so the model is not confined to the
+three real-match training clients the frozen read was refitted on.
+
+**Mechanism, one (`trained-reader`).**
+
+1. **Frame, held fixed.** One forward pass of the unchanged frozen checkpoint at `lattice=None` gives
+   its own predicted lattice; the prepared image is resampled through that lattice onto a canonical
+   `10 x 20` board at `16` px a cell, sampling cell centres `(i + 0.5) / 16`. No geometry is fitted
+   and no granted frame enters the claim, so the candidate and the frozen read see the same frame.
+2. **Model.** Four stride-2 `3 x 3` convolutions (`3 -> 16 -> 32 -> 64 -> 64`), ReLU, then a `1 x 1`
+   convolution to one logit per cell (`160 x 320` in, `20 x 10` out). Each crop is standardised per
+   channel over its own spatial extent (`(x - mean) / (std + 1e-3)`). No hand-designed feature.
+3. **Training.** `Adam(lr=1e-3, weight_decay=1e-4)`, batch `16`, `16` epochs, binary cross-entropy
+   against the corpus truth grid on `TRAIN_CLIENTS_V4` (14 clients, `60` boards each = `840` boards a
+   seed). Model initialisation (`20261215`) and shuffle seed (`210000`) are fixed; the three seeds
+   vary only the fit-data draw.
+4. **Control.** The identical architecture, crops, steps, initialisation and cost trained with the
+   truth grid's rows reversed (`truth[::-1]`), so the same pixels and the same label population are
+   paired in the wrong spatial arrangement.
+5. **Diagnostic, not a claim.** `reader_granted` evaluates the trained reader on crops rectified at
+   the renderer's own lattice, so the frame term is priced.
+
+**Population and protocol.** The `120` held-out real-match decision boards every prior card fixed
+(`700000 + client_index*1000 + index`, `index < 40`, over the three held-out real-match clients),
+identical in every seed. Fit boards at `600000 + 20000*s + client_index*1000 + index`, `index < 60`,
+over the 14 v4 training clients. One block, three seeds.
+
+**Gates, checked before any claim is read.** `base_pooled_reproduced` (`0.4556379977009091` at
+`1e-12`); `base_board_median_reproduced` (`0.39801980198019804` at `1e-9`); `base_client_median_reproduced`
+(the three shipped client medians at `1e-9`); `decision_population_is_120_boards`;
+`fit_population_is_840_boards`; `reader_is_deterministic` (a second prediction of the same crops is
+bitwise identical). A gate that fails stops the card: the cause is found, the defect is numbered in
+`docs/BUG_LOG.md`, the failed receipt is kept and the block re-runs from a clean tree.
+
+**Claims, fixed here.**
+
+1. `the_trained_reader_beats_the_banked_read` - **met** only if, in all three seeds, the pooled F1 at
+   `0.0` on the `120` held-out boards is `>= 0.560030` (the banked truth-refit read's `0.540030` plus
+   the `0.020` floor), no client's board median is more than `0.020` below the banked client median,
+   and `realmatch_fourwide`'s shipped-frame AUROC is `>= 0.520`.
+2. `the_control_does_not_lift` - **met** only if, in all three seeds, the reader's pooled F1 exceeds
+   the row-reversed-label control's by `>= 0.020`.
+
+- Population: `120` held-out real-match boards, three seeds; `840` v4 training-roster fit boards a seed; one block.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched - the reader
+  lives in the experiment script only - and each claim is reported as met or refused on its own clauses.
+- Kill: `0.560030` pooled at `0.0` - the read is refused in all three seeds **and** `realmatch_fourwide`'s
+  banked-median gap exceeds `0.020` in all three seeds, and then the trained-reader-at-shipped-frame
+  ground closes; a pooled read below the bar that keeps `fourwide` above chance stays open with its
+  measured cause.
+- Cost: one block at `2,048` MiB and `2,400` s cap, `8` threads; `840` v4 renders plus `120` decision
+  renders a seed at `~0.28` s each, and `2` models a seed at `~16` epochs over `840` crops.
+- Disk: report under `2` MiB; no model weights retained (the fit is deterministic from the seed and
+  the script, so no artifact is stored).
