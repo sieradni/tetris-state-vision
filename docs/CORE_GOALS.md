@@ -612,6 +612,14 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-204 fitted a three-feature risk score on the fit boards' correctness and refused it.** Softmax density, the
+`|logit|` margin and three-view disagreement were fitted to the balanced-error median on the fit boards only, with no
+client or family label. The score ranks the median split far above chance (AUROC `0.863611`/`0.853889`/`0.863889` against the margin's
+`0.558056`) and lifts the balanced currency (`0.959430`-`0.969269` of the control), but the pooled currency the `0.80x` bar reads rises to
+`1.041629`-`1.178669` of the control and `fourwide` is harmed by `0.025701`-`0.037161`. Both claims are refused; the kill's AUROC clause fails so
+the kill does not fire and the ground stays open. `src/` is untouched, so the deployed read does not abstain. The guard
+gap V-421 is recorded.
+
 **EXP-203 measured the read's own occupancy share as a confidence and refused it.** Density ranks the pooled error well
 at coverage `0.50` (`0.732194` of the population) and the balanced error backwards (`1.073939`), because a sparse board is mostly
 empty cells; at `0.75` it loses to the margin rule the record already refused (`0.195111` against `0.182833`, ratios `1.067153` pooled

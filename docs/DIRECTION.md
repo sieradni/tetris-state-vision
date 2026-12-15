@@ -4671,3 +4671,38 @@ population at coverage `0.75` - `0.842x`, between the `0.80` bar it missed and t
 against a random control. A successor that wants the margin must re-price that bar as a new card naming EXP-155,
 and the abstention ground's other object - a per-board risk fitted on the fit boards - must still clear `0.80x`.
 `src/` takes nothing; the deployed read stays `0.455638` and `tetris-vision read` still settles every cell.
+
+
+### 2026-12-14 - addendum one hundred and thirty: the fitted risk ranks the balanced currency and the bar reads the pooled one (EXP-204)
+
+The abstention ground's last object was a per-board risk fitted on the fit boards' own correctness. Three
+features of the read's own output - the mean predicted occupancy probability, the mean `|logit|` margin, and the
+three-view disagreement EXP-202 measured - were fitted to "this board's error rate is below the fit median" and
+ranked the `120` held-out boards against the margin rule EXP-155 refused.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| population risk (pooled / balanced) | `0.217042` / `0.316701` | same | same |
+| fitted at coverage `0.75` | `0.213111` | `0.190444` | `0.215500` |
+| margin control at `0.75` | `0.182833` | `0.182833` | `0.182833` |
+| pooled ratio (bar `0.80`) | `1.165603` | `1.041629` | `1.178669` |
+| balanced ratio to control | `0.965185` | `0.969269` | `0.959430` |
+| fitted at `0.50` (pooled / balanced ratio) | `0.997120` / `0.848887` | `0.827414` / `0.858014` | `1.005951` / `0.847734` |
+| AUROC, fitted / margin | `0.863611` / `0.558056` | `0.853889` / `0.558056` | `0.863889` / `0.558056` |
+
+Both claims are refused: the pooled ratio to the margin is `1.165603`/`1.041629`/`1.178669`, the balanced ratio
+is `0.965185`/`0.969269`/`0.959430`, `fourwide` is harmed by `0.025701`-`0.037161`, and at `0.50` both ratios sit above `0.80`.
+The cause is the target: the fit was asked to rank the **balanced** error median, so it ranks that currency well
+(AUROC `0.853889`-`0.863889`) and spends the pooled currency to do it, putting `3.811883`-`4.759331` of its weight on softmax density - the
+statistic EXP-203 measured as the pooled-currency trap. The kill does **not** fire, because its second clause needs an
+AUROC below `0.520` and the fitted score reads `0.853889`-`0.863889`; the fitted-risk ground therefore stays open, the abstention
+ground does not close, and `src/` takes nothing: `tetris-vision read` still settles every cell.
+
+**What the record now points at.** The fitted combination is not dead - it is the first confidence in the whole
+abstention line whose AUROC for the median split is far above chance (`0.853889`-`0.863889` against the margin's `0.558056`), and its
+balanced settled error is below the margin's in every seed. What it missed is the currency the bar reads, because its
+label was the balanced median. The next and only abstention object named here is a per-board risk fitted to the
+**pooled** per-cell error rate instead, on the same three features, against the same `0.80x` bar; it must keep its
+kill priced on the median split (V-419) and must report both currencies. The guard gap V-421 was recorded with this
+card: the workspace guard enforces label-freedom only for the rules it names, so this card enforced it itself and
+the guard test now pins the exclusion.

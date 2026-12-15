@@ -18565,3 +18565,45 @@ client or family label anywhere. *Population*: `120` held-out boards, `180` fit 
 priced on the median split, with its consequence. *Cost*: `1,100` s expected, `2,400` s cap, under `5` MB. *Learning-path
 check*: nothing is trained, the checkpoint is unchanged, and the two banked nesting gates prove the margin and density arms
 reproduce EXP-203's own numbers before any claim is read.
+
+
+### Result: EXP-204 - the fitted risk ranks the balanced currency and loses the pooled one; the kill does not fire
+
+Run at `docs/exp204-fitted-board-risk.json` (one block, `879.557000` s, `void: false`, all seven gates green in every seed,
+including `margin_control_reproduces_exp203` at `0.182833` and `density_arm_reproduces_exp203` at `0.195111`). Shipped frame,
+`120` held-out boards, the risk-coverage curve of the shipped read:
+
+| seed | population | fitted @ `0.75` | margin control @ `0.75` | ratio (bar `0.80`) | fitted @ `0.50` | ratio to population |
+|---|---|---|---|---|---|---|
+| 0 | `0.217042` | **`0.213111`** | `0.182833` | `1.165603` | `0.216417` | `0.997120` |
+| 1 | `0.217042` | **`0.190444`** | `0.182833` | `1.041629` | `0.179583` | `0.827414` |
+| 2 | `0.217042` | **`0.215500`** | `0.182833` | `1.178669` | `0.218333` | `1.005951` |
+The balanced currency: population `0.316701`; fitted `0.293851`/`0.295094`/`0.292098` at `0.75` against the control's `0.304450` (ratios
+`0.965185`/`0.969269`/`0.959430`), and `0.268844`/`0.271734`/`0.268478` at `0.50` against the population's `0.316701` (ratios `0.848887`/`0.858014`/`0.847734`). Per-client
+settled risk at `0.75` against population: `fourtris` `0.000566/-0.008822/0.000566`, `fourwide` `0.027420/0.037161/0.025701`, `blueprint` `0.004846/-0.007809/0.007390` (seed `0`/`1`/`2`
+changes). AUROC for the median split: fitted `0.863611`/`0.853889`/`0.863889`, margin control `0.558056`. Fitted weights seed `0`
+`[3.811883, 1.758928, -0.534816]`, seed `1` `[4.759331, 2.598433, -0.370415]`, seed `2` `[4.283552, 1.985428, -0.420750]` (density, margin, disagreement); `180` fit boards
+a seed, target share `0.500000`. The bootstrap ratio: `1.162589` (`0.053176` spread), `1.033022` (`0.018210`), `1.187720` (`0.055479`).
+
+- `the_fitted_risk_ranks_the_reads_errors` - **refused on all three clauses.** The pooled ratio to the margin control
+  is `1.165603`/`1.041629`/`1.178669` against `0.80`; the balanced ratio is `0.965185`/`0.969269`/`0.959430`, better than the control but not at the bar;
+  and the per-client clause fails - `fourwide` is harmed by `0.027420`/`0.037161`/`0.025701`, beyond the `0.020` bound. The bounded
+  clause fails in every seed, not by a hair in one.
+- `the_fitted_risk_beats_chance_at_its_own_coverage` - **refused on both clauses.** At coverage `0.50` the pooled
+  ratio to the population is `0.997120`/`0.827414`/`1.005951` and the balanced ratio is `0.848887`/`0.858014`/`0.847734`, all above `0.80`.
+
+**The measured cause, named.** The fit did what it was asked and the card asked the wrong question. Its target was
+"this board's error rate is below the fit median" on the **balanced** error, so the score ranks that currency well -
+AUROC `0.863611`/`0.853889`/`0.863889` against the margin's `0.558056`, and balanced settled error `0.959430`-`0.969269` of the control - while
+the pooled currency the bar reads rises to `1.041629`-`1.178669` of the control. The weights say why: the fit puts
+`3.811883`-`4.759331` on softmax density, the very statistic EXP-203 measured as buying the pooled currency and losing the balanced
+one, and it spends the balanced currency to recover the pooled. `fourwide`, the hardest client, pays `0.025701`-
+`0.037161`. A fitted score that targets the pooled error rate directly is the untested object this card leaves.
+
+**The kill does not fire, and the card says so.** The kill needs both claims refused in all three seeds **and** the
+fitted score's AUROC for the median split below `0.520` in all three. The first half holds; the second does not -
+the AUROC is `0.863611`/`0.853889`/`0.863889`, well above the bar, because the score does rank the median split. So the fitted-risk
+ground stays open and is not closed by this card, and its stated consequence (the abstention ground closing as a
+whole) does not bind. `src/` is untouched and `tetris-vision read` still settles every cell: the verdict is refused
+and the deployed read does not abstain. The median split carried `60` boards below and `60` at or above its `0.337444`
+median, so every clause of the kill was measurable under the V-419 rule.

@@ -385,6 +385,13 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-204 (2026-12-14): a fitted risk score ranks the balanced currency and loses the pooled one.** Three features of
+the read's own output - softmax density, mean `|logit|` margin, three-view disagreement - were fitted on the fit boards'
+correctness to the balanced-error median and ranked the held-out boards against the margin rule. The score ranks the
+median split at AUROC `0.863611`/`0.853889`/`0.863889` and lifts the balanced error to `0.959430`-`0.969269` of the control, but the pooled ratio is
+`1.041629`-`1.178669` against a `0.80` bar and `fourwide` is harmed by `0.025701`-`0.037161`. Both claims are refused; the kill does not fire;
+`src/` takes nothing and the deployed read settles every cell.
+
 **EXP-203 (2026-12-14): board density buys the pooled currency and loses the balanced one.** The read's own predicted
 occupancy share, inverted, ranks the settled boards at `0.732194` of the population's pooled error at coverage `0.50` and
 `1.073939` of its balanced error, because a sparse board is mostly empty cells. At `0.75` it loses to the margin rule the
