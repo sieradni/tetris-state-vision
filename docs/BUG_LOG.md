@@ -8978,3 +8978,18 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Repair: the density arm now uses EXP-203's rule, `1 - mean((logit > 0)[visible])`. The failed receipt and report are
   retained, the fix is committed, and the block was re-run from the clean tree as `runs/exp206-read2-job.json`.
 - Detection class: **writer/definition bug** (diagnostic arm). The card was not edited; its claims, gates and kill stand.
+
+## V-424 - the Next rewrite dropped a guard phrase the state page had pinned
+
+- Symptom: the full suite `runs/suite-checkpoint-r170-job.json` (at `bd017ba`, `git_dirty: false`) ran `4,168` tests and
+  failed one guard only: `test_view_consensus_verdict.VerdictTests.test_the_entry_points_name_the_newest_ground` looked
+  for the phrase `a per-board risk **fitted** on the fit boards` on `docs/CONTINUATION_STATE.md`, which the EXP-207
+  record's rewrite of the `Next now` paragraph had replaced.
+- Root cause: the record edit replaced the whole `Next now` line instead of appending the new paragraph to the old text,
+  dropping the pinned sentences the older guard tests rely on (the same class as V-422). The report, claims, kill and
+  propagation numbers were unaffected; `tests/test_panel_row_verdict.py` passed.
+- Repair: the `Next now` paragraph now carries the EXP-207 sentence first and the previous `Next now` text restored
+  intact, including `a per-board risk **fitted** on the fit boards`; the focused guard `tests.test_view_consensus_verdict`
+  passes; the failed receipt is retained and the suite re-runs from the clean tree as
+  `runs/suite-checkpoint-r171-job.json`.
+- Detection class: **writer bug** (state-page rewrite). The existing guard test detected it; no new instrument is needed.
