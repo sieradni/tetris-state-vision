@@ -18742,3 +18742,92 @@ the AUROC is `0.521389`/`0.521944`/`0.556111`, above `0.520` in every seed, thou
 ground stays open, its stated consequence (the abstention ground closing as a whole) does not bind, and `src/` is
 untouched: the verdict is refused and the deployed read still settles every cell. The median split carried `60`
 boards below and `60` at or above its `0.337444` median, so every clause of the kill was measurable under V-419.
+## EXP-206 - the read's own stability under a small fixed input perturbation (`input-stability`)
+
+**Why this source is the new thing being tested.** Every statistic the read already exposes is refused as an abstention
+confidence: the margin at `0.881x` (EXP-155), three-view agreement at `0.221056` (EXP-202), density at `1.067153` (EXP-203),
+and the fitted combination under both targets (EXP-204 pooled ratio `1.165603`/`1.041629`/`1.178669`; EXP-205 `0.987846`/
+`0.990884`/`1.000000`, collapsing to the margin rule). None of them clears `0.80x` in both currencies, and all of them are
+functions of one forward pass. The new source is the read's own **sensitivity to its input**: how much its predicted
+occupancy probability moves when the same board image is given a small, fixed, deterministic gain of `1.02`; the read still
+predicts from the unperturbed image, and the perturbed pass is only the confidence.
+
+**What the workspace guard enforces, and what this card must enforce itself.** The guard enforces the workflow contract
+(`tests/test_workflow_contract.py`: Population, Admission, Kill, Cost and Disk on every card, a numeric kill, the entry-page
+bound and a gate receipt covering the head) and enforces label-freedom only inside the reports of the two rules it names -
+EXP-155's `the_rule_is_label_free` and M16's crossing rule. It does not scan a new script for a client or family field
+(V-421). So this card enforces the exclusion itself: a `confidence_is_label_free` gate whose signature proves the stability
+takes the read's own arrays and nothing else, the source-level guard test, and a recorded `supervision` field that states
+there is no supervision at all - no correctness label, no client or family name, no fit.
+
+**Mechanism, one.** `input-stability`.
+
+1. **The new source, deterministic and label-free.** For each decision board the shipped read runs on the board image
+   (`v0`) and on the same image with a fixed `1.02` gain on its RGB pixels, both at the shipped frame (`lattice=None`). The
+   board's confidence is `1 - mean(|p_base - p_gain|)` over the visible cells of the base pass: a board whose predicted
+   occupancy probability barely moves under the gain is settled first. The perturbation is fixed before the run and is
+   checked by `perturbation_is_deterministic` (the gain applied twice gives identical pixels).
+2. **Score and coverage.** The boards are ordered by that confidence and the top share is settled, at coverages `0.75` and
+   `0.50`. Nothing is fitted, so nothing can take a client or family label, and the read's own prediction is unchanged.
+
+**Control that varies only the confidence source.** `margin_control` uses the **identical read, forward pass, boards and
+settled count** and ranks them by the `|logit|` margin over visible cells - EXP-155's refused rule. So the card asks one
+question: does input stability beat the single statistic the record already refused, where both fitted targets did not?
+
+**Two currencies, both declared.** The settled **pooled error** is the read's per-cell error over the settled boards' visible
+cells; the settled **balanced error** is the unweighted mean over settled boards of `(FPR + FNR)/2`. Both are read at both
+coverages, so a sparse-board or class-balance artifact cannot pass.
+
+**Primary statistic.** The risk-coverage curve of the shipped read at coverages `0.75` and `0.50`, in both currencies, with the
+per-client settled risk beside it. Nothing is averaged across seeds or frames.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.20 --bar 0.020` plans `787` cases at `0.8` power, so `120`
+boards resolve `0.051200` on a per-board test and the card claims no per-board effect below that. Both claims are **ratio**
+claims on the pooled cell-level error over the settled cells (`>= 18,000` cells at coverage `0.75`, `>= 12,000` at `0.50`),
+the deciding population every card since EXP-143 has used.
+
+**Population and protocol.** The `120` held-out boards of the standing block at `700000 + client_index*1000 + index` (`40` a
+held-out client), shipped frame only, one block, three seeds. The candidate and the control are deterministic given the
+boards, so a seed draws its own `200` bootstrap resamples (`206000 + block`) of the `120` decision boards for the spread of the
+settled risk and its ratio. The claims are identical across seeds by construction, and the card says so.
+
+**Gates, checked before any claim is read, in every seed.** `base` `0.455638` at `1e-12` and the shipped board median
+`0.398020` at `1e-9`; `margin_control_reproduces_exp203`, the margin arm's settled risk at coverage `0.75` equal to EXP-203's
+`0.182833` at `1e-6`; `margin_control_reproduces_exp205`, the same arm equal to EXP-205's control `0.182833` at `1e-6`;
+`density_arm_reproduces_exp203`, the density arm's settled risk at `0.75` equal to EXP-203's `0.195111` at `1e-6`;
+`perturbation_is_deterministic`; `coverage_matched`; `median_split_has_two_classes` with its counts; and
+`confidence_is_label_free`. A gate that does not reproduce stops the card: the cause is found, the defect is numbered in
+`docs/BUG_LOG.md`, the failed receipt is kept and the block re-runs from a clean tree.
+
+**Claims, fixed here.**
+
+1. `input_stability_ranks_the_reads_errors` - **met** only if, in all three seeds, at coverage `0.75` the settled pooled error
+   is at most `0.80x` the margin control's **and** the settled balanced error is at most `0.80x` the control's **and** no
+   held-out client's settled risk exceeds its own population risk by more than `0.020`. The `0.80x` bar is the one EXP-155
+   refused the margin at `0.881x`, and it is not softened here.
+2. `input_stability_beats_chance_at_its_own_coverage` - **met** only if, in all three seeds, at coverage `0.50` the settled
+   pooled error is at most `0.80x` the population's **and** the settled balanced error is at most `0.80x` the population's.
+
+- Population: `120` held-out boards, shipped frame, two forwards a board (base and `1.02`-gain), three seeds, one block.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched - this card adds no signal to `src/`,
+  the perturbation is computed in the experiment script only - the mechanism claim is refused, and the measured cause is
+  named in the same closing work.
+- Kill: `0.520` - both claims refused in all three seeds and the stability confidence's AUROC for "this board's error rate is
+  below the population median" below it in all three closes the input-stability ground. Its consequence is stated before the
+  run: the abstention ground then closes **as a whole**, because this is the last named object, and the release surface stays
+  "settle every cell, refuse nothing" with no abstention instrument claimed.
+- Cost: one block at `2,048` MiB and `1,200` s. `120` decision boards at two forwards each: `240` forwards, which at EXP-204's
+  measured `0.44` s a forward is about `110` s, so `1,200` s is the declared cap. No fit, no accelerator.
+- Disk: one report under `5` MB against the `1.5 GiB` a card may retain; no checkpoint.
+
+**Shape change, disclosed.** None to the model: encoder, head, checkpoint, feature width, inference image and both frames are
+unchanged, nothing is trained, and nothing is added to `src/`. The card runs the shipped read twice a board and writes the
+settled set board by board in its report.
+
+**Seven answers (DIRECTION section 2).** *Mechanism*: the read's stability under a fixed `1.02`-gain input perturbation.
+*Information*: the record shows every statistic the read already exposes fails one or both currencies, so the new information
+is the read's sensitivity to its own input. *Generalization*: computed on three never-fitted held-out clients, with no client
+or family label anywhere. *Population*: `120` held-out boards, three seeds, `200` bootstrap resamples a seed. *Kill*: numeric,
+priced on the median split, with its consequence. *Cost*: `110` s expected, `1,200` s cap, under `5` MB. *Learning-path
+check*: nothing is trained, the checkpoint is unchanged, and the two banked nesting gates prove the margin and density arms
+reproduce EXP-203's and EXP-205's own numbers before any claim is read.
