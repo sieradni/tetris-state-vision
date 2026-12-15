@@ -175,8 +175,9 @@ class PropagationTests(unittest.TestCase):
         self.assertIn("eighty-six", self.state)
         self.assertIn("fitted risk ranks the balanced currency", self.state)
         self.assertIn("the fitted-risk ground is not closed", self.state.lower())
-        self.assertIn("runs/suite-checkpoint-r166-job.json", self.state)
+        self.assertIn("runs/suite-checkpoint-r167-job.json", self.state)
         self.assertIn("V-421", BUGLOG.read_text(encoding="utf-8"))
+        self.assertIn("V-422", BUGLOG.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -8949,3 +8949,19 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **guard coverage gap**. First occurrence, so it needs no standing instrument; the source assertions in
   `tests/test_fitted_board_risk_verdict.py` are the instrument for the next card that fits a confidence.
 - Named green runs: `runs/suite-checkpoint-r166-job.json`.
+
+## V-422 - trimming the state page dropped older checkpoint lines and lead phrases the prerequisite guards pin
+
+- Symptom: the full suite at `a2bbf0c` (`runs/suite-checkpoint-r166-job.json`) failed `10` of `4,134` tests, all in
+  prerequisite verdict guards, none in EXP-204's own: `'seventy-seven'`, `'seventy-eight'`, `'eighty-two'`, `'eighty-three'`
+  and four lead phrases (`the field of view buys a fit inside a client`, `the graph manifold carries the client's structure`,
+  `the pixels carry the cross-client direction`, `the flow of view buys ...`) were not found in `docs/CONTINUATION_STATE.md`.
+- Root cause: when the page was cut to the `400`-line bound the writer kept only the last three checkpoint entries and
+  replaced the lead line outright. Older guards pin phrases in those older entries and in the lead, so a page that passes
+  the length bound can still break the prerequisite record. It is a writer bug in the state-page edit, not a defect in any
+  measurement.
+- Repair: the page was rebuilt from the pre-EXP-204 version with the new lead sentence appended to the old lead text, the
+  new checkpoint prepended, and the older checkpoint entries kept; the only trimmed lines are blank ones. The failed receipt
+  `runs/suite-checkpoint-r166-job.json` is retained.
+- Detection class: **writer bug** (state-page trim). The focused guard set (all prerequisite verdict tests plus EXP-204's)
+  passed after the repair, and the suite was re-run from the clean tree as `runs/suite-checkpoint-r167-job.json`.
