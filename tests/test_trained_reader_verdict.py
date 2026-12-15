@@ -1,4 +1,4 @@
-"""EXP-210's verdict, pinned: a trained whole-board reader fails at the shipped frame, and the kill fires.
+"""EXP-210's verdict, pinned: a trained whole-board reader fails at the shipped frame, and the ground stays open.
 
 The card's read is a `3 -> 16 -> 32 -> 64 -> 64` stride-2 convolutional reader over `160 x 320` crops resampled at
 the frozen checkpoint's predicted lattice, per-crop per-channel standardised, trained from scratch by binary
@@ -7,7 +7,7 @@ F1 `0.429892`/`0.420970`/`0.434490` at `0.0` against the `0.560030` bar (banked 
 `fourtris` `0.532722`/`0.537712`/`0.516402`, `fourwide` `0.160028`/`0.290000`/`0.268468`, `blueprint`
 `0.523864`/`0.524027`/`0.549323`; the row-reversed-truth control reads `0.002810`/`0.004376`/`0.003309`. Claim `1` is
 refused and claim `2` is met; `fourwide`'s shipped AUROC `0.704789`/`0.713418`/`0.687199` clears `0.520` but its
-banked-median gap `0.241220`/`0.114830`/`0.122283` exceeds `0.020` in every seed, so the kill fires. The granted-frame
+banked-median gap `0.241220`/`0.114830`/`0.122283` exceeds `0.020` in every seed, the numeric kill clauses hold but the stay-open clause applies (`fourwide` stays above chance). The granted-frame
 diagnostic (`0.695289`/`0.629808`/`0.596014` pooled, `fourwide` `0.323980`/`0.060124`/`0.039779`) is reported and not
 claimed. `src/` takes nothing.
 """
@@ -122,7 +122,8 @@ class MeasurementTests(unittest.TestCase):
         self.assertTrue(all(READER[seed] < 0.560030 for seed in SEEDS))
         card = CARDS.read_text(encoding="utf-8")
         self.assertIn("## EXP-210", card)
-        self.assertIn("both kill clauses hold", card.lower())
+        self.assertIn("stay-open clause also applies", card.lower())
+        self.assertIn("stays open with its measured cause", card.lower())
 
     def test_the_granted_diagnostic_is_reported_and_above_the_banked_read(self):
         report = load()
