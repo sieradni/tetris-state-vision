@@ -61,9 +61,12 @@ words, so a person sees exactly what the document claims.
 
 `scripts/verify_panels.py` does the whole round trip: generate a demo whose `latent.json`
 holds the scene's own queue and hold, read each render, compare the document slot by slot,
-and draw each document. On the packaged example artifact it reports `0/15` queue slots and
-`0/15` holds, because that artifact has no head: every slot is `unknown`
-([queue-hold-proof-r1.json](queue-hold-proof-r1.json)).
+and draw each document. Before the admitted panel reader was packaged it reported `0/15` queue slots and
+`0/15` holds on the example artifact, because that artifact then had no head: every
+slot was `unknown` ([queue-hold-proof-r1.json](queue-hold-proof-r1.json)). The shipped
+artifact now carries the admitted panel reader measured in section 5; on the documented
+dense demo the read returns four `observed` queue slots `T S L J` and the hold as
+`absent` (measured 2026-12-15).
 
 `runs/panels-probe.py` fits the committed component head on the shipped generator's own
 corpus and reads 15 held-out demo scenes, every appearance family

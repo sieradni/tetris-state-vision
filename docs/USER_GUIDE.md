@@ -53,10 +53,12 @@ lists that command's flags.
 
 ## 3. What it cannot do
 
-- It does not read the **queue** or the **hold** with the packaged model. The document
-  can carry them, and it marks each slot `observed`, `untyped`, `empty`, `absent`,
-  `cropped` or `unknown`. The packaged model has no queue/hold reader, so you see
-  `unknown` - a refusal, not an empty panel
+- It reads the **queue** and the **hold** with the packaged model's admitted panel
+  reader. The document marks each slot `observed`, `untyped`, `empty`, `absent`,
+  `cropped` or `unknown`; a slot the read cannot name stays untyped or unknown, never
+  an empty panel. On the documented dense demo it reads four `observed` queue slots
+  (`T S L J`, `visibility: visible`, `start_observed` and `end_observed` true) and the
+  hold as `absent`. No accuracy is claimed on any population
   ([QUEUE_HOLD_READ.md](QUEUE_HOLD_READ.md)).
 - It cannot refuse a single board cell. It writes a value for every cell, so a
   wrong cell looks like a read cell.
@@ -488,9 +490,10 @@ section 8 records this run. The steps that cut a release are in
   exact boards, per-cell F1 `0.455638`, a piece type named on `40` of `1,004`
   occupied cells, and no queue slot or hold settled
   ([READ_TOOL.md](READ_TOOL.md) section 12).
-- **The queue and hold stay unknown with the packaged model.** Their slots are in the
-  document with their own states, and the packaged model refuses them. A read never
-  guesses them.
+- **The queue and hold are read, with no accuracy claim.** Their slots are in the
+  document with their own states; a refused slot stays `untyped` or `unknown`, and a
+  read never invents an empty panel. On the documented dense demo the packaged model
+  reads `T S L J` as observed queue slots and the hold as absent.
 - **No cell-level refusal.** A cell the read is unsure about is written as a
   value. The refusal worklist covers layers and slots, not single cells.
 - **One host, one model.** The speed figures come from one machine and one

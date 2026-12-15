@@ -125,8 +125,11 @@ the hold are drawn slot by slot, an unnamed piece as a grey block with `?`
 install draws. Where the tool is still weak against this use - host platforms, the
 undecoded queue and hold, per-cell confidence - is
 [docs/IMPROVEMENT_ANALYSIS.md](docs/IMPROVEMENT_ANALYSIS.md). The queue and the hold now have
-their own six slot states in the document; the packaged model still refuses them, and
-[docs/QUEUE_HOLD_READ.md](docs/QUEUE_HOLD_READ.md) states why and what would close it.
+their own six slot states in the document, and the packaged model carries an admitted
+panel reader: on the documented dense demo it reads four `observed` queue slots
+(`T S L J`, `visibility: visible`, `start_observed` and `end_observed` true) and the
+hold as `absent`. No accuracy is claimed on any population
+([docs/QUEUE_HOLD_READ.md](docs/QUEUE_HOLD_READ.md)).
 
 The `[train]` extra is what `read` needs; the base install still generates, validates and
 evaluates, and it can import `api` and read the versions. From `0.5.3` the installed copy

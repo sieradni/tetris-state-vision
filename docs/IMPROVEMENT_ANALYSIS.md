@@ -1,6 +1,6 @@
 # Where to improve: platforms, integration and the reverse direction
 
-Status: **review of the core loop, 2026-12-12.** This page states where the tool is
+Status: **review of the core loop, 2026-12-12; queue/hold correction 2026-12-15.** This page states where the tool is
 weak against the way it is meant to be used: a program or an LLM on any host calls
 it to parse a board image into a standard document, and a person looks at a picture
 of that document. It changes no measurement and makes no accuracy claim.
@@ -68,7 +68,7 @@ Ordered by what a caller cannot do today. Each is a real limit, not a bug.
 
 | # | gap | evidence | why it matters |
 |---|---|---|---|
-| 1 | the queue and the hold are carried but not decoded by the packaged model | the document has six slot states and `runtime.decode_components` reads a head when the artifact has one; the packaged artifact has none, and a head fitted on the shipped generator names `0/15` queues and `6/15` holds at `3,000` steps (`QUEUE_HOLD_READ.md`) | a solver or an LLM needs the next pieces; without them the document cannot plan |
+| 1 | closed: the queue and the hold are carried and read by the packaged model | measured 2026-12-15 with `tetris-vision read runs/integration-demo/state-20261204-dense-diverse-clean/image.png --checkpoint example`: `queue.visibility: visible`, `start_observed: true`, `end_observed: true`, 4 `observed` slots `T S L J`, and `hold.status: absent`; `decision: needs_review`, `model_id 4fbe9115...` (`QUEUE_HOLD_READ.md` section 5) | the panel read is a learned read on a synthetic population with no accuracy claim; a solver still needs calibrated occupancy and single-cell refusals |
 | 2 | no per-cell confidence in the document | `runtime.cell_read` exposes logits for a measurement, but the document has only `abstentions` counts | a caller cannot tell a sure cell from a guess, so it must treat all 200 cells the same |
 | 3 | no cell-level refusal | a visible cell is written `occupied` when its logit passes `0`; only hidden or cropped cells can be `None` | one wrong cell looks exactly like a read cell, and `review` cannot list it |
 | 4 | no JSON Schema for the document | the format is described in prose (`READ_TOOL.md` section 6) and code | an LLM tool definition has to be written by hand, and can drift from the tool |
@@ -79,20 +79,19 @@ Ordered by what a caller cannot do today. Each is a real limit, not a bug.
 
 ## 5. Recommended order
 
-1. **Decode the queue and the hold** (gap 1). It is the only gap that blocks the core
-   purpose: a document without the next pieces cannot drive a solver, however good the
-   board is. The M3 heads already exist behind `component_capacity`; the work is
-   calibration and a declared refusal, not a new model.
-2. **Per-cell confidence and refusal** (gaps 2 and 3). One additive document field, one
+Gap 1 is closed by the shipped panel read measured in section 4: the packaged artifact
+names the queue and the hold from the image. The remaining order is:
+
+1. **Per-cell confidence and refusal** (gaps 2 and 3). One additive document field, one
    new abstention target, and the `review` worklist gains cells. This is what makes the
    read safe to hand to an LLM: the model can ask for a human instead of guessing.
-3. **A host matrix** (gaps 5 and 6). Import, `version`, `generate`, `read`, `draw` and
+2. **A host matrix** (gaps 5 and 6). Import, `version`, `generate`, `read`, `draw` and
    one batch on macOS and Linux, recorded as a receipt. Until then the platform claim
    stays "Windows tested, others unverified". Device selection follows from the same
    receipt.
-4. **A JSON Schema file** (gap 4), generated from the code and checked by a test, so an
+3. **A JSON Schema file** (gap 4), generated from the code and checked by a test, so an
    LLM tool definition cannot drift.
-5. **Smaller items**: more input formats (gap 7) and a draw-specific reason (gap 8)
+4. **Smaller items**: more input formats (gap 7) and a draw-specific reason (gap 8)
    only when a caller asks for them.
 
 ## 6. What this pass changed, and how it was checked
@@ -113,9 +112,11 @@ Run on Windows with the checkout's `.venv`:
 | `python -m unittest tests.test_draw_contract` | `7` tests, `OK` | `0` |
 | `tetris-vision generate --count 3 --seed 20261202` | `3` groups, `15` images | `0` |
 | `tetris-vision read .../state-20261204-dense-diverse-clean/image.png --checkpoint example` | `needs_review`, `61` untyped cells, active piece `observed` | `0` |
+| the same read's queue/hold blocks (2026-12-15) | queue `visible`, `4` `observed` slots `T S L J`, `start_observed`/`end_observed` `true`; hold `absent` | `0` |
 | `tetris-vision draw --input read.json --out examples/state-draw.png` | `{"out": "...", "size": [496, 708], "cell": 28}` | `0` |
 | `tetris-vision draw` on a missing input, and with `--cell 3` | `input-invalid` | `2` |
 
-Not run for this page: anything on macOS or Linux, an accelerator device, a decoded
-queue or hold, and the `[train]`-free install of `draw` (it imports Pillow only, and
-that was checked by reading the imports, not by a base install on a second host).
+Not run for this page: anything on macOS or Linux, an accelerator device, and the
+`[train]`-free install of `draw` (it imports Pillow only, and that was checked by
+reading the imports, not by a base install on a second host). The queue and hold were
+measured on 2026-12-15 as listed in section 6.
