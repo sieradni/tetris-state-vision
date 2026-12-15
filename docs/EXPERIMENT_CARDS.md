@@ -18852,3 +18852,100 @@ Balanced currency: population `0.316701`; stability `0.316940` at `0.75` against
 **The kill fires on every clause.** Both claims refused in all three seeds and the stability confidence's AUROC `0.480000`/`0.480000`/`0.480000` is below `0.520` in all three, so the input-stability ground closes and its stated consequence binds: the abstention ground closes **as a whole**, because this is its last named object, and the release surface is "settle every cell, refuse nothing" with no abstention instrument claimed. `src/` is untouched - the perturbation lives only in the experiment script - and `tetris-vision read` still settles every cell. The median split carried `60` boards below and `60` at or above its `0.337444` median, so every clause of the kill was measurable under V-419. The first block (`runs/exp206-read-job.json`) was void on one gate, `density_arm_reproduces_exp203` (`0.192944`
 against `0.195111`): the diagnostic arm read softmax density instead of EXP-203's thresholded occupancy share. That is
 V-423, repaired in the script and re-run from the clean tree as the report above; the failed receipt is retained.
+## EXP-207 - the hold panel's row from the pixels: a fitted read of the determined column band (`panel-row`)
+
+**Why this is the new thing under test, not a repetition.** EXP-187 fixed the hold panel's **column** from the
+playfield's rectangle, the cell pitch and the declared panel offsets (`0.12`/`0.14`/`0.71` cells median absolute error
+on the fitted layouts, held-out real-match clients and never-fitted layouts against `22.7` for the deployed read) and
+failed its **row**: the constant row lands within `0.05` cells on the fitted layouts and `1.99`-`4.67` cells elsewhere
+against a panel `1.17` cells tall, because the fitted panels span `11` cells vertically - a quantity the frame and the
+lattice do not carry. EXP-187 named the successor object and its admissible forms: "a vertical anchor that is measured
+on the pixels and validated on a held-out layout split, or a row regression admitted on more fitted layouts than
+seven." The candidate-crop family (EXP-186) and the rectangle family (EXP-187) are closed and the abstention ground is
+closed as a whole (EXP-206's kill fired on a new source: stability AUROC `0.480000` against `0.558056`); nothing else
+the record names is open on the hold panel. This card takes EXP-187's own admission - **ten fitted layouts, `80`
+boards** instead of seven/`56` - and its own validation condition together: a pixel read of the determined column band
+predicting the hold slot's row, fitted on the fitted boards only and decided on the held-out layout split.
+
+**Mechanism, one (`panel-row`).**
+
+1. **Features - pixels and the determined column only.** The prepared grayscale frame is cropped to `+-48` px around
+   the centre of EXP-187's predicted column (`predict(row, constants)` from the banked `exp187` constants) and
+   resampled bilinearly to `24 x 160` (`3,840` numbers in `[0, 1]`). No client name, group, world, piece label or
+   row label enters the features (`read_features(image, column, half)` takes the image tensor and the column pair).
+2. **Read.** Ridge regression on standardised features (`lambda = 1.0`, dual form, closed form, no optimiser noise)
+   predicting the fitted board's slot **centre row as a fraction of frame height** (`(hold[1]+hold[3])/(2*H)`). Fit
+   population: the `80` boards of the ten fitted layouts (`56` fitted-layout + `24` fitted real-match), admitted on
+   EXP-187's "more fitted layouts than seven". Nothing from the `84` decision boards enters the fit.
+3. **Anchored box.** `(x0, c*H - h/2, x1, c*H + h/2)`: `x0, x1` EXP-187's predicted column, `H` the frame height,
+   `c` the read's predicted centre fraction and `h = 1.1666787` cells the banked fitted slot height
+   (`constants["height"]`). Naming is the unchanged `exp175_panel_box.silhouette_guess` on that box.
+
+**Control arm, matched on the same boards and count.** `permuted_target` refits the **identical** read (same `80`
+boards on the same bootstrap draw, same features, same `lambda`) against its target rows permuted across boards by
+`PERMUTE_SEED = 207207`: what the same feature map returns without board-to-row correspondence. The **reference arm**
+is EXP-187's constant-row rectangle recomputed from its banked constants on the same `164` boards - the row the record
+already prices - whose per-group IoU share, median signed row error and naming must reproduce EXP-187's report before
+any claim is read.
+
+**Three seeds, genuinely varying.** `207101`, `207102`, `207103`: each seed draws its own `80`-board bootstrap of the
+fitted population (with replacement) and fits its own read and its own permuted-target control; per-seed read hashes
+are recorded. Each seed also carries a `1,000`-draw bootstrap of the `84` decision boards within each decision group
+(`seed 207300 + seed % 1000`) reporting the mean, sd and 2.5-97.5 percentile of the share, the share's margin over
+the control and the median absolute row error.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.50 --bar 0.20` plans `52` cases at `0.8` power;
+at `n` boards the resolution is `0.20*sqrt(52/n)`: the pooled `84` decision boards resolve `0.157378`, the `60`
+held-out real-match boards `0.186333` and the `24` held-out-layout boards `0.294392`. The card therefore claims no
+per-group share margin on the `24`-board held-out-layout group and reads the `0.20` margin-over-control clause on the
+pooled `84` decision boards only, where it resolves.
+
+**Population and protocol.** EXP-187's `164`-board population and seeds, one block, streamed one board at a time:
+`56` fitted-layout, `24` fitted real-match (the `80`-board fit); `60` held-out real-match (three never-fitted
+clients) and `24` held-out layout (two never-fitted layouts) - the `84` decision boards.
+
+**Gates, checked before any claim is read.** `population_is_the_declared_block` (`164` boards, `56`/`24`/`60`/`24`);
+`column_reproduces_exp187` (the predicted `x0, x1` equal the banked `prediction.rectangle` edges at `1e-6`);
+`reference_row_reproduces_exp187` (the recomputed constant-row arm's per-group IoU share, median signed row error and
+naming equal EXP-187's report at `5e-4`); `fit_uses_fitted_boards_only` (`80` boards, `10` layouts, fit and decision
+indices disjoint); `features_are_pixels_and_column_only` and `anchor_is_label_free` (signature of `read_features`,
+and `predict_centre(read, feature)` takes the read and one feature vector); `every_board_has_a_declared_hold_and_a_playfield`;
+`control_is_matched` (same boards, feature count and `lambda`); `read_is_deterministic` (a seed's refit gives a
+bitwise-identical weight hash); `median_split_has_two_classes`; `kill_is_measurable`. A gate that does not reproduce
+stops the card: the cause is found, the defect is numbered in `docs/BUG_LOG.md`, the failed receipt is kept and the
+block re-runs from a clean tree.
+
+**Claims, fixed here.**
+
+1. `the_pixel_read_localizes_the_hold_panel` - **met** only if, in all three seeds, on **each** decision group
+   (`held-out real-match`, `held-out layout`) the anchored box reaches IoU `>= 0.50` on `>= 0.50` of boards **and** its
+   median absolute row error is `<= 0.60` cells **and** on the pooled `84` decision boards its IoU share exceeds the
+   permuted-target control's by `>= 0.20`. The `0.50` share bar and `0.60`-cell tolerance are EXP-187's own.
+2. `the_pixel_read_names_the_held_piece` - **met** only if, in all three seeds, on each decision group naming the
+   anchored box recovers `>= 0.50` of the declared hold (`world`), EXP-187's `NAMING_BAR`.
+
+- Population: `164` boards of EXP-187's block (`80` fitted for the read, `84` deciding), three bootstrap seeds, one block.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched - the card adds no signal to
+  `src/`, the read lives in the experiment script only - and the family's consequence binds as stated under Kill.
+- Kill: `0.60` cells - both claims refused in all three seeds **and** the pooled held-out median absolute row error
+  above `0.60` cells in all three seeds closes this fitted linear pixel-read family on the ten fitted layouts. Priced
+  under V-419: the clause is read on the per-board absolute row error split at its median, whose class counts
+  (`below` / `at_or_above`) carry both classes by construction and are recorded every seed. Consequence: the panel-row
+  obstacle stays open for a mechanism that reads the hold panel's caption or box without a fitted-layout row label.
+- Cost: one block at `2,048` MiB and `1,800` s. `164` board renders at EXP-187's measured `~0.12` s are about `22` s;
+  three seeds of a closed-form `80 x 80` solve and `164` predictions are seconds; `984` naming calls are the only
+  uncertain term. No optimiser, no accelerator.
+- Disk: one report under `8` MB against the `1.5 GiB` a card may retain; no checkpoint.
+
+**Shape change, disclosed.** None to the model or to `src/`: encoder, head, checkpoint, inference image and both
+frames are untouched; nothing is trained by an optimiser. The only addition is `scripts/exp207_panel_row.py`.
+
+**Seven answers (DIRECTION section 2).** *Mechanism*: a fitted ridge read of the determined column band's pixels
+predicting the hold slot's centre row. *Information*: EXP-187 measured the column within `0.12`-`0.71` cells and the
+row `1.99`-`4.67` cells out against a `1.17`-cell panel; the new information is the pixels inside the determined
+column at the slot's own scale. *Generalization*: fitted on ten fitted layouts' `80` boards, decided on `60` boards of
+three never-fitted clients and `24` boards of two never-fitted layouts. *Population*: EXP-187's `164` boards, three
+bootstrap seeds, `1,000` resamples a seed. *Kill*: numeric, priced on the median split, with its consequence.
+*Cost*: about `22` s of renders plus `984` naming calls, `1,800` s cap, under `8` MB. *Learning-path check*: no
+optimiser, the checkpoint is unchanged, and the banked column and constant-row arms must reproduce EXP-187 before any
+claim is read.
