@@ -9024,3 +9024,19 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   clean tree as `runs/exp208-read3-job.json`.
 - Detection class: **writer/gate bug** (gate stricter than the declared arm). The card was not edited; its claims, bar
   and kill stand.
+
+## V-427 - EXP-210's first block exceeded its declared 2048 MiB ceiling while stacking the fit crops
+
+- Symptom: `runs/exp210-trained-reader-attempt1-job.json` failed with exit `1` at `228.706` s, `peak_job_commit_bytes`
+  `2,181,033,984` against the declared `2,048` MiB ceiling, with `RuntimeError: DefaultCPUAllocator: not enough memory`
+  inside `torch.stack([standardise(crop) for crop in crops])` while training the reader on `840` fit crops.
+- Root cause: the script kept every fit crop as `float32` (`840 x 3 x 320 x 160 x 4` B, about `516` MB) and then
+  materialised a second full `float32` stack of all of them before the first epoch, while the frozen checkpoint and
+  the decision crops were also resident. The card's declared memory was not enough for the retained-crop copy.
+- Repair: `resize_rectify` stores each crop as `float16` (`~258` MB for `840`), the standardisation is computed per
+  mini-batch instead of over the whole fit population, and prediction is chunked. No card field changed - the
+  mechanism, population, bar, control and kill are identical.
+- Detection class: **resource-budget** (a declared memory ceiling bound by a retained copy, not by the mechanism).
+  Instrument: the bounded runner's Windows Job commitment ceiling and its receipt; the failed receipt is retained as
+  `runs/exp210-trained-reader-attempt1-job.json` and the block re-runs from the clean tree as
+  `runs/exp210-trained-reader-job.json`. A named green run is required before this entry closes.

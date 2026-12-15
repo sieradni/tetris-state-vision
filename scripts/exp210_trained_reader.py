@@ -149,13 +149,14 @@ def resize_rectify(prepared, geometry):
     grid = (2*points-1).reshape(1, HEIGHT, WIDTH, 2)
     crop = F.grid_sample(prepared.pixels[None].float(), grid, align_corners=False,
                          mode="bilinear", padding_mode="border")
-    return crop[0]
+    return crop[0].half()
 
 
-def standardise(crop):
-    mean = crop.mean(dim=(1, 2), keepdim=True)
-    deviation = crop.std(dim=(1, 2), keepdim=True)+1e-3
-    return (crop-mean)/deviation
+def standardise_batch(crops):
+    x = torch.stack([crop.float() for crop in crops])
+    mean = x.mean(dim=(2, 3), keepdim=True)
+    deviation = x.std(dim=(2, 3), keepdim=True)+1e-3
+    return (x-mean)/deviation
 
 
 def granted_lattice(state):
@@ -218,18 +219,18 @@ def train_reader(crops, labels, arm):
     torch.manual_seed(INIT_SEED)
     net = Reader()
     optimiser = torch.optim.Adam(net.parameters(), lr=1e-3, weight_decay=1e-4)
-    x = torch.stack([standardise(crop) for crop in crops])
     y = torch.from_numpy(np.stack(labels).astype(np.float32))
     if arm == "control":
         y = torch.flip(y, dims=(1,))
-    n = x.shape[0]
+    n = len(crops)
     for _ in range(EPOCHS):
         generator = torch.Generator().manual_seed(SHUFFLE_SEED)
         order = torch.randperm(n, generator=generator)
         for start in range(0, n, BATCH):
-            index = order[start:start+BATCH]
+            index = order[start:start+BATCH].tolist()
             optimiser.zero_grad()
-            loss = F.binary_cross_entropy_with_logits(net(x[index]), y[index])
+            logits = net(standardise_batch([crops[i] for i in index]))
+            loss = F.binary_cross_entropy_with_logits(logits, y[index])
             loss.backward()
             optimiser.step()
     net.eval()
@@ -237,8 +238,11 @@ def train_reader(crops, labels, arm):
 
 
 def predict(net, crops):
+    outputs = []
     with torch.no_grad():
-        return net(torch.stack([standardise(crop) for crop in crops])).numpy()
+        for start in range(0, len(crops), BATCH):
+            outputs.append(net(standardise_batch(crops[start:start+BATCH])).numpy())
+    return np.concatenate(outputs, axis=0)
 
 
 def main(argv=None):
