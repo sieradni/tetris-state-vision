@@ -4706,3 +4706,38 @@ label was the balanced median. The next and only abstention object named here is
 kill priced on the median split (V-419) and must report both currencies. The guard gap V-421 was recorded with this
 card: the workspace guard enforces label-freedom only for the rules it names, so this card enforced it itself and
 the guard test now pins the exclusion.
+
+
+### 2026-12-14 - addendum one hundred and thirty-one: the pooled target collapses to the margin rule and the kill stays unfired (EXP-205)
+
+EXP-204's only open object was the same three label-free features fitted to the board's **pooled** per-cell error
+rate against the fit median. It ran on the same `120` held-out boards, the same `180` fit boards a seed and the
+same margin control, and it closes the label question: the pooled target recovers the margin rule.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| fitted at coverage `0.75` | `0.180611` | `0.181167` | `0.182833` |
+| margin control at `0.75` | `0.182833` | `0.182833` | `0.182833` |
+| pooled ratio (bar `0.80`) | `0.987846` | `0.990884` | `1.000000` |
+| balanced ratio to control | `0.999279` | `1.001746` | `1.000000` |
+| pooled / balanced ratio to population at `0.50` | `0.696487` / `1.003637` | `0.696487` / `1.003637` | `0.681129` / `0.950765` |
+| AUROC, fitted / margin | `0.521389` / `0.558056` | `0.521944` / `0.558056` | `0.556111` / `0.558056` |
+
+Both claims are refused: the pooled ratio to the margin is `0.987846`/`0.990884`/`1.000000` against `0.80`, the
+balanced ratio is `0.999279`/`1.001746`/`1.000000`, `fourwide` improves by `0.022625`-`0.042625` (bound met), and at
+`0.50` the pooled ratio clears `0.80` (`0.696487`/`0.696487`/`0.681129`) on the balanced currency's refusal
+(`1.003637`/`1.003637`/`0.950765`). The fit puts most weight on the margin (`1.285510`/`0.906824`/`1.626741` against density
+`-1.385625`/`-1.022600`/`-0.141332`) and seed `2` settles the identical set. So the label was not the whole fault: pooled and balanced
+error trade against each other on these three features, and no label on them clears both currencies at `0.80x`.
+The kill does **not** fire: its AUROC clause needs below `0.520` and the fitted score reads `0.521389`/`0.521944`/`0.556111`. The
+fitted-risk ground stays open, the abstention ground does not close, and `src/` takes nothing - `tetris-vision
+read` still settles every cell.
+
+**What the record now bounds.** Both targets on these three features are refused (balanced target EXP-204: pooled
+ratio `1.041629`-`1.178669`; pooled target EXP-205: ratio `0.987846`-`1.000000` and balanced ratio
+`0.999279`-`1.001746`), and so is every single statistic of the read's own output (EXP-155 margin, EXP-202
+agreement, EXP-203 density). The abstention ground therefore has no named object left over the read's three
+statistics: a further abstention card must first name an information source the read does not already expose,
+and the capacity, view, appearance and receptive-field grounds are closed. It is not declared a wall here: no
+second independent mechanism has been measured on the new information path, and the V-419 kill on this card
+stayed unfired.

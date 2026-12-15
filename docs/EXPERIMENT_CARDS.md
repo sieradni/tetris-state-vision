@@ -18701,3 +18701,44 @@ three never-fitted clients, with no client or family label anywhere. *Population
 seed, three seeds. *Kill*: numeric, priced on the median split, with its consequence. *Cost*: `1,100` s expected, `2,400` s cap,
 under `5` MB. *Learning-path check*: nothing is trained, the checkpoint is unchanged, and the banked nesting gates prove the
 margin and density arms reproduce EXP-203's own numbers before any claim is read.
+
+
+### Result: EXP-205 - the pooled target collapses to the margin rule; the kill does not fire
+
+Run at `docs/exp205-pooled-board-risk.json` (one block, `1057.994000` s, `void: false`, all eight gates green in every seed,
+including `margin_control_reproduces_exp203` at `0.182833`, `density_arm_reproduces_exp203` at `0.195111` and
+`fit_target_is_the_pooled_rate`). Shipped frame, `120` held-out boards, the risk-coverage curve of the shipped read:
+
+| seed | population | fitted @ `0.75` | margin control @ `0.75` | pooled ratio (bar `0.80`) | balanced ratio | fitted @ `0.50` | pooled ratio to pop. | balanced ratio to pop. | AUROC |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | `0.217042` | **`0.180611`** | `0.182833` | `0.987846` | `0.999279` | `0.151167` | `0.696487` | `1.003637` | `0.521389` |
+| 1 | `0.217042` | **`0.181167`** | `0.182833` | `0.990884` | `1.001746` | `0.151167` | `0.696487` | `1.003637` | `0.521944` |
+| 2 | `0.217042` | **`0.182833`** | `0.182833` | `1.000000` | `1.000000` | `0.147833` | `0.681129` | `0.950765` | `0.556111` |
+Balanced currency: population `0.316701`; fitted `0.304230`/`0.304981`/`0.304450` at `0.75` against the control's `0.304450` (ratios `0.999279`/`1.001746`/`1.000000`).
+Per-client change at `0.75` against population: `fourtris` `0.000000/0.000000/0.000000`, `fourwide` `-0.042625/-0.037625/-0.022625`, `blueprint` `0.000000/0.000000/0.000000` - the bound is
+met (`fourwide` improves), the ratio clause is not. AUROC for the median split: fitted
+`0.521389`/`0.521944`/`0.556111` against the margin control's `0.558056`. Fitted weights seed `0` `[-1.385625, 1.285510, -0.079013]`, seed `1` `[-1.022600, 0.906824, -0.176028]`,
+seed `2` `[-0.141332, 1.626741, -0.645411]` (density, margin, disagreement); fit medians `0.150000`/`0.162500`/`0.165000`, target shares `0.477778`/`0.500000`/`0.483333`.
+Bootstrap ratio at `0.75`: `0.991412`±`0.010413`, `0.992662`±`0.007755`, `1.002372`±`0.005842`.
+
+- `the_pooled_target_ranks_the_reads_errors` - **refused on both ratio clauses.** The pooled ratio to the margin
+  control is `0.987846`/`0.990884`/`1.000000` against `0.80` and the balanced ratio is `0.999279`/`1.001746`/`1.000000`, so the fit recovers the margin
+  rule rather than beating it (seed `2` settles the identical set, ratio `1.000000`); the per-client bound is met
+  (`fourwide` improves by `0.042625`/`0.037625`/`0.022625`).
+- `the_pooled_target_beats_chance_at_its_own_coverage` - **refused on the balanced clause.** At coverage `0.50` the
+  pooled ratio to the population is `0.696487`/`0.696487`/`0.681129`, which clears `0.80`, but the balanced ratio is `1.003637`/`1.003637`/`0.950765`,
+  above `0.80` in the first two seeds. The pooled target buys pooled error and gives the balanced currency back, which
+  is EXP-203's trap showing the other way round.
+
+**The measured cause, named.** With the target on the pooled rate the fit puts most of its weight on the margin
+feature - `1.285510`/`0.906824`/`1.626741` against density `-1.385625`/`-1.022600`/`-0.141332` - and its score nearly equals the margin rule: pooled ratio
+`0.987846`-`1.000000`, balanced ratio `0.999279`-`1.001746`, AUROC `0.521389`-`0.556111` against the margin's `0.558056`. Pooled and
+balanced error trade against each other on these three features, so no single label on this feature set clears both
+currencies at `0.80x`; the fit cannot add information the three statistics do not carry.
+
+**The kill does not fire, and the card says so.** The kill needs both claims refused in all three seeds **and** the
+fitted score's AUROC for the median split below `0.520` in all three. The first half holds; the second does not -
+the AUROC is `0.521389`/`0.521944`/`0.556111`, above `0.520` in every seed, though only just in the first two. So the fitted-risk
+ground stays open, its stated consequence (the abstention ground closing as a whole) does not bind, and `src/` is
+untouched: the verdict is refused and the deployed read still settles every cell. The median split carried `60`
+boards below and `60` at or above its `0.337444` median, so every clause of the kill was measurable under V-419.

@@ -612,6 +612,13 @@ EXP-182's flat threshold and EXP-183's side input already showed. The next card 
 at several scale factors with the slot's own size as the label (DIRECTION addendum one hundred and ten). `src/` is
 untouched, `0.455638` stays deployed and `0.540030` banked.
 
+**EXP-205 fitted the same risk to the pooled per-cell rate and refused it: the fit collapses to the margin rule.**
+The pooled target puts most weight on the margin (`1.285510`/`0.906824`/`1.626741` against density `-1.385625`/`-1.022600`/`-0.141332`), reads a pooled ratio to
+the control of `0.987846`/`0.990884`/`1.000000` and a balanced ratio of `0.999279`/`1.001746`/`1.000000`, clears the pooled bar at `0.50`
+(`0.696487`/`0.696487`/`0.681129`) and fails the balanced one (`1.003637`/`1.003637`/`0.950765`). The per-client bound is met, `fourwide` improving by
+`0.022625`-`0.042625`. The AUROC (`0.521389`/`0.521944`/`0.556111`) is above `0.520`, so the kill does not fire; the ground stays open and `src/` is
+untouched. No abstention object remains over the read's three statistics.
+
 **EXP-204 fitted a three-feature risk score on the fit boards' correctness and refused it.** Softmax density, the
 `|logit|` margin and three-view disagreement were fitted to the balanced-error median on the fit boards only, with no
 client or family label. The score ranks the median split far above chance (AUROC `0.863611`/`0.853889`/`0.863889` against the margin's

@@ -385,6 +385,12 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-205 (2026-12-14): the pooled target collapses to the margin rule.** The same three label-free features fitted to
+the board's pooled per-cell error rate settle `0.180611`/`0.181167`/`0.182833` at `0.75` against the margin control's `0.182833` (pooled ratios
+`0.987846`/`0.990884`/`1.000000`, balanced `0.999279`/`1.001746`/`1.000000`), clear the pooled `0.80x` bar at `0.50` (`0.696487`/`0.696487`/`0.681129`) and fail the balanced
+one (`1.003637`/`1.003637`/`0.950765`); `fourwide` improves by `0.022625`-`0.042625`. Both claims are refused, the AUROC `0.521389`/`0.521944`/`0.556111` keeps the kill
+unfired, and `src/` takes nothing: the deployed read settles every cell.
+
 **EXP-204 (2026-12-14): a fitted risk score ranks the balanced currency and loses the pooled one.** Three features of
 the read's own output - softmax density, mean `|logit|` margin, three-view disagreement - were fitted on the fit boards'
 correctness to the balanced-error median and ranked the held-out boards against the margin rule. The score ranks the
