@@ -18465,3 +18465,103 @@ binds: no label-free confidence remains on this read family, and the abstention 
 per-board risk **fitted** on the fit boards, which must clear `0.80x` where the margin scored `0.881x`. The median
 split carried `60` boards below and `60` at or above its `0.337444` median, so the V-419 pricing rule is exercised here for
 the first time and every clause of this kill was evaluable.
+## EXP-204 - a fitted combination of the read's own statistics (`fitted-board-risk`)
+
+**Why this ground, from the receipts.** The abstention ground has one object left. EXP-155 refused the read's own margin as
+a refusal rule at `0.881x` the random control's settled error against a `0.80x` bar; EXP-201 closed the read's capacity;
+EXP-202 refused three-view agreement because it ranks dense boards - where the errors are - highest (`0.221056` at coverage
+`0.75` against its control's `0.231222`/`0.224222`/`0.219611`); and EXP-203 refused density because it buys the pooled
+currency and loses the balanced one (`0.195111` against the margin's `0.182833`, ratio `1.067153`, balanced `1.093239`, and
+`1.073939` balanced at `0.50`). The record therefore points at a **fitted combination** and not one more single statistic:
+each of the three statistics is individually refused, the margin is the only one that ranks better than chance
+(`0.558056` against density's `0.325833`), and the three carry different information - the margin is a per-cell confidence,
+density is a per-board class balance, and disagreement is a per-board instability - so a fit on the fit boards is the only
+remaining way to combine them without a client or family label.
+
+**What the workspace guard enforces, and what this card must enforce itself.** The guard enforces the workflow contract
+(`tests/test_workflow_contract.py`: every card carries Population, Admission, Kill, Cost and Disk, the kill is numeric, the
+entry page stays bounded and its gate receipt covers the head) and it enforces label-freedom only for the rules it names -
+EXP-155's `the_rule_is_label_free` and M16's crossing rule, each inside its own report. It does **not** scan a new script for
+client or family label use. So this card enforces that itself, three ways: a `confidence_is_label_free` gate whose signature
+check proves the score takes the read's own arrays and nothing else; a source-level guard test that the fitting path reads no
+client, family or held-out field and that the only supervision is the per-board correctness label on fit boards; and a
+recorded `supervision` field naming that label. The gap in the guard is recorded as V-421.
+
+**Mechanism, one.** `fitted-board-risk`.
+
+1. **Features, the read's own outputs only.** For every board, at the shipped frame: `softmax density`, the mean predicted
+   occupancy probability over visible cells; `margin`, the mean `|logit|` over visible cells (EXP-155's statistic); and
+   `disagreement`, the share of visible cells on which three label-free views disagree (EXP-202's statistic: the shipped read,
+   EXP-193's contrast-preserving featurisation, and a `0.9` resample).
+2. **Fit, on the fit boards only.** The three features are standardised by the fit population's mean and deviation and fitted
+   by the line's published Newton solver (imported from `scripts/exp139_surface_distillation.py`, never typed - V-415) to the
+   label "this board's error rate is below the fit population's median". That label is the only supervision, it comes from the
+   fit boards' own truth, and no client name, family name or held-out board enters the fit.
+3. **Score and coverage.** A decision board's score is the fitted probability that its error rate is below the median; boards
+   are ordered by it and the top share is settled, at the declared coverages `0.75` and `0.50`.
+
+**Control that varies only the confidence source.** `margin_control` uses the **identical read, forward pass, boards and
+settled count**, and ranks them by the `margin` feature alone - EXP-155's refused rule. So the card asks one question: does
+the fitted combination beat the single statistic the record already refused? Coverage is matched by count and that is a gate.
+
+**Two currencies, both declared.** The settled **pooled error** is the read's per-cell error over the settled boards' visible
+cells. The settled **balanced error** is the unweighted mean over settled boards of `(FPR + FNR)/2`, which cannot be bought by
+class balance - EXP-203's lesson, where density cleared the pooled bar and failed the balanced one.
+
+**Primary statistic.** The risk-coverage curve of the shipped read at coverages `0.75` and `0.50`, in both currencies, with the
+per-client settled risk beside it. Nothing is averaged across seeds or frames.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.20 --bar 0.020` plans `787` cases at `0.8` power, so
+`120` boards resolve `0.051200` on a per-board test and the card claims no per-board effect below that. Both claims are
+**ratio** claims on the pooled cell-level error over the settled cells (`>= 18,000` cells at coverage `0.75`, `>= 12,000` at
+`0.50`), which is the deciding population every card since EXP-143 has used, and a ratio of `0.80` on those cells is far above
+what `24,000` cells resolve.
+
+**Population and protocol.** The `120` held-out boards of the standing block at `700000 + client_index*1000 + index`
+(`40` a held-out client), the shipped frame only, one block, three seeds. A seed draws its own fit population - `180` boards,
+`60` a training client, at `600000 + 20000*s + client_index*1000 + index` - so the fit, its standardisation and its median
+label all move with the seed, and each seed also reports `200` seeded bootstrap resamples (`204000 + block`) of the `120`
+decision boards for the spread of the settled risk and its ratio.
+
+**Gates, checked before any claim is read, in every seed.** `base` `0.455638` at the shipped frame at `1e-12` and the shipped
+board median `0.398020` at `1e-9`; `margin_control_reproduces_exp203`, which requires the margin arm's settled risk at
+coverage `0.75` to equal EXP-203's `0.182833` at `1e-6`; `density_arm_reproduces_exp203`, which requires the density arm's
+settled risk at `0.75` to equal EXP-203's `0.195111` at `1e-6`; `confidence_is_label_free`, which requires the score function
+to take the read's own arrays and nothing else; `coverage_matched`, which requires the candidate and the control to settle the
+identical number of boards at both coverages; and `median_split_has_two_classes`, which requires the kill's median split to
+hold both classes with its counts recorded. A gate that does not reproduce stops the card: the cause is found, the defect is
+numbered in `docs/BUG_LOG.md`, the failed receipt is kept and the block re-runs from a clean tree.
+
+**Claims, fixed here.**
+
+1. `the_fitted_risk_ranks_the_reads_errors` - **met** only if, in all three seeds, at coverage `0.75` the settled pooled error
+   is at most `0.80x` the margin control's **and** the settled balanced error is at most `0.80x` the control's **and** no
+   held-out client's settled risk exceeds its own population risk by more than `0.020`. The `0.80x` bar is the one EXP-155
+   refused the margin at `0.881x`, and it is not softened here.
+2. `the_fitted_risk_beats_chance_at_its_own_coverage` - **met** only if, in all three seeds, at coverage `0.50` the settled
+   pooled error is at most `0.80x` the population's **and** the settled balanced error is at most `0.80x` the population's.
+
+- Population: `120` held-out boards, shipped frame, `180` fit boards a seed, three seeds, one block.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched, the mechanism claim is refused, and
+  the measured cause is named in the same closing work.
+- Kill: `0.520` - both claims refused in all three seeds and the fitted score's AUROC for "this board's error rate is below
+  the population median" below it in all three closes the fitted-risk ground. Its consequence is stated before the run: the
+  abstention ground then closes **as a whole**, because this is its last object, and the release surface stays "settle every
+  cell, refuse nothing" with no abstention instrument claimed.
+- Cost: one block at `2,048` MiB and `2,400` s. A seed renders `180` fit boards and the block renders the `120` decision
+  boards once, each at three views: `1,980` forwards, which at EXP-202's measured `0.55` s a forward is `1,100` s, so `2,400` s
+  is the declared cap. One three-parameter Newton fit a seed. No accelerator.
+- Disk: one report under `5` MB against the `1.5 GiB` a card may retain; no checkpoint.
+
+**Shape change, disclosed.** None to the model: encoder, head, checkpoint, feature width, inference image and both frames are
+unchanged, and nothing is trained. The card adds three inference passes a board, one three-parameter fit on the fit boards, and
+a ranking rule; it writes the settled set board by board in its report.
+
+**Seven answers (DIRECTION section 2).** *Mechanism*: a three-feature logistic risk score fitted on the fit boards' own
+correctness, stated above. *Information*: the three features are the read's own outputs, and the record measured each of them
+separately - margin `0.558056` AUROC, density `0.325833`, disagreement anti-ranked - so a combination is the only untested
+object left. *Generalization*: the score is fitted on the training clients and decided on three never-fitted clients, with no
+client or family label anywhere. *Population*: `120` held-out boards, `180` fit boards a seed, three seeds. *Kill*: numeric,
+priced on the median split, with its consequence. *Cost*: `1,100` s expected, `2,400` s cap, under `5` MB. *Learning-path
+check*: nothing is trained, the checkpoint is unchanged, and the two banked nesting gates prove the margin and density arms
+reproduce EXP-203's own numbers before any claim is read.

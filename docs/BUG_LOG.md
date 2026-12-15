@@ -8931,3 +8931,21 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **card format against the workflow contract**. First occurrence, and the existing contract test is the
   instrument that caught it, so no new instrument is required; the guard test for this card also pins the numeric lead.
 - Named green runs: `runs/suite-checkpoint-r164-job.json`.
+
+## V-421 - the workspace guard enforces label-freedom only for the rules it names
+
+- Symptom: EXP-204's card must guarantee that no client or family label enters its fitted risk score. Reading the guard first
+  showed that `tests/test_workflow_contract.py` enforces the card fields, the page bound and the gate receipt, and that
+  label-freedom is enforced only inside the reports of the two rules the guard names - EXP-155's `the_rule_is_label_free` and
+  M16's crossing rule. Nothing scans a new script for a client or family field, so a new card could read one and no test would
+  fail.
+- Root cause: the guard grew around the rules that needed it, one report field at a time, and never became a general check on
+  a new confidence path. The gap is in the guard, not in any measurement.
+- Repair: EXP-204 enforces the exclusion itself, three ways - a `confidence_is_label_free` gate that asserts the signatures of
+  `features(probability, logit, visible, masks)` and `score(weights, bias, mean, deviation, row)`, a source-level guard test
+  that the fitting path reads no client, family or held-out field and that the only supervision is the per-board correctness
+  label on fit boards, and a recorded `supervision` field naming that label. The card states plainly what the guard enforces
+  and what it must enforce itself.
+- Detection class: **guard coverage gap**. First occurrence, so it needs no standing instrument; the source assertions in
+  `tests/test_fitted_board_risk_verdict.py` are the instrument for the next card that fits a confidence.
+- Named green runs: `runs/suite-checkpoint-r166-job.json`.
