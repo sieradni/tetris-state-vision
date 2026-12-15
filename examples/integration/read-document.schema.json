@@ -1,0 +1,614 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tetris-state-vision:read-document:1.4",
+  "title": "tetris-vision read document",
+  "description": "One single-image read document from tetris-vision read; every read is a review request, never an accepted state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool",
+    "tool_version",
+    "schema_version",
+    "model_id",
+    "decision",
+    "reason",
+    "detail",
+    "abstentions",
+    "solver",
+    "runtime",
+    "state",
+    "review"
+  ],
+  "properties": {
+    "tool": {
+      "const": "tetris-state-vision"
+    },
+    "tool_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "schema_version": {
+      "const": "1.4"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "needs_review",
+        "unsupported"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "checkpoint-invalid",
+        "checkpoint-missing",
+        "decode-failed",
+        "input-invalid",
+        "internal-failure",
+        "needs-review",
+        "no-board-pixels",
+        "read-unavailable",
+        "solver-refused",
+        "usage-invalid"
+      ]
+    },
+    "detail": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "abstentions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "board_cells",
+        "unknown_board_cells",
+        "hidden_board_cells",
+        "untyped_occupied_cells",
+        "active_unknown",
+        "ghost_unknown",
+        "queue_visibility",
+        "queue_reported_slots",
+        "queue_unknown_slots",
+        "queue_untyped_slots",
+        "hold_status"
+      ],
+      "properties": {
+        "board_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown_board_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hidden_board_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "untyped_occupied_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_unknown": {
+          "type": "boolean"
+        },
+        "ghost_unknown": {
+          "type": "boolean"
+        },
+        "queue_visibility": {
+          "type": "string",
+          "enum": [
+            "visible",
+            "absent",
+            "cropped",
+            "unknown"
+          ]
+        },
+        "queue_reported_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "queue_unknown_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "queue_untyped_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hold_status": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "untyped",
+            "empty",
+            "absent",
+            "unknown",
+            "cropped"
+          ]
+        }
+      }
+    },
+    "solver": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "const": "not_requested"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "reasons"
+          ],
+          "properties": {
+            "status": {
+              "const": "refused"
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "hold_available"
+          ],
+          "properties": {
+            "status": {
+              "const": "ready"
+            },
+            "hold_available": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device",
+        "threads",
+        "latency_ms",
+        "peak_rss_bytes",
+        "image_size"
+      ],
+      "properties": {
+        "device": {
+          "const": "cpu"
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "latency_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_rss_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_size": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "state": {
+      "$ref": "#/$defs/VisionState"
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "unresolved",
+        "rule"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "required",
+            "unavailable"
+          ]
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "abstention",
+              "value",
+              "write",
+              "slot",
+              "rule"
+            ],
+            "properties": {
+              "abstention": {
+                "type": "string",
+                "enum": [
+                  "active_unknown",
+                  "ghost_unknown",
+                  "hidden_board_cells",
+                  "hold_status",
+                  "queue_unknown_slots",
+                  "queue_untyped_slots",
+                  "queue_visibility",
+                  "unknown_board_cells",
+                  "untyped_occupied_cells"
+                ]
+              },
+              "value": {
+                "type": [
+                  "boolean",
+                  "integer",
+                  "string"
+                ]
+              },
+              "write": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "board",
+                  "ghost",
+                  "hold",
+                  "queue"
+                ]
+              },
+              "slot": {
+                "type": "string"
+              },
+              "rule": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rule": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "occupied",
+        "semantic",
+        "visibility"
+      ],
+      "properties": {
+        "occupied": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "semantic": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "G",
+            "I",
+            "J",
+            "L",
+            "O",
+            "S",
+            "T",
+            "Z"
+          ]
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "visible",
+            "cropped",
+            "hidden"
+          ]
+        }
+      }
+    },
+    "Lattice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin",
+        "u",
+        "v"
+      ],
+      "properties": {
+        "origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "u": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "v": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "Board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rows",
+        "lattice"
+      ],
+      "properties": {
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "$ref": "#/$defs/Cell"
+            }
+          }
+        },
+        "lattice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lattice"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "FallingPiece": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "piece",
+        "cells"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "absent",
+            "unknown",
+            "cropped"
+          ]
+        },
+        "piece": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "I",
+            "J",
+            "L",
+            "O",
+            "S",
+            "T",
+            "Z"
+          ]
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "Icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "piece"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "untyped",
+            "empty",
+            "absent",
+            "unknown",
+            "cropped"
+          ]
+        },
+        "piece": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "I",
+            "J",
+            "L",
+            "O",
+            "S",
+            "T",
+            "Z"
+          ]
+        }
+      }
+    },
+    "Queue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "visibility",
+        "end_observed",
+        "start_observed"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/Icon"
+          }
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "visible",
+            "absent",
+            "cropped",
+            "unknown"
+          ]
+        },
+        "end_observed": {
+          "type": "boolean"
+        },
+        "start_observed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "VisionState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "board",
+        "active",
+        "ghost",
+        "queue",
+        "hold",
+        "decision",
+        "schema_version",
+        "producer",
+        "model_id",
+        "player"
+      ],
+      "properties": {
+        "board": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Board"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active": {
+          "$ref": "#/$defs/FallingPiece"
+        },
+        "ghost": {
+          "$ref": "#/$defs/FallingPiece"
+        },
+        "queue": {
+          "$ref": "#/$defs/Queue"
+        },
+        "hold": {
+          "$ref": "#/$defs/Icon"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "needs_review",
+            "no_board",
+            "unsupported"
+          ]
+        },
+        "schema_version": {
+          "const": "1.1"
+        },
+        "producer": {
+          "type": "string"
+        },
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "player": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
