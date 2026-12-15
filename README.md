@@ -385,6 +385,8 @@ selection rule and that the reviewer is a simulation with zero real captures.
 
 ## Current state (2026-11-27)
 
+**EXP-207 (2026-12-15): a fitted pixel read of the hold panel's row fits its ten layouts and transfers none; the kill fires.** A ridge read of the determined column band (`24 x 160` features around EXP-187's predicted column, fitted on ten fitted layouts' `80` boards) reads `0.000` IoU share on all `84` held-out boards in all three seeds, held-out median abs dy `2.383601`/`2.488879`/`2.497192` cells against EXP-187's `4.668` and a `0.60`-cell tolerance, naming `0.167`-`0.250` against `0.50`, and a pooled share margin to its permuted-target control of `-0.047619`/`-0.023810`/`-0.059524`; both claims are refused and the kill fires (`42`/`42` median split), closing this fitted linear pixel-read family on ten fitted layouts. The panel-row obstacle stays open for a caption or box mechanism without a fitted-layout row label. `src/` takes nothing: `0.455638` stays deployed and `0.540030` banked.
+
 **EXP-206 (2026-12-14): input stability is noise and the kill fires; the abstention ground closes.** The read's mean absolute probability change under a fixed `1.02` gain settles `0.190000` at `0.75` against the margin control's `0.182833` (`1.039198` pooled, `1.041026` balanced) and `0.171917` at `0.50` (`0.792091` pooled, `0.987305` balanced); AUROC `0.480000` against the margin's `0.558056`. Both claims are refused, the kill fires on every clause, and `src/` takes nothing: `tetris-vision read` still settles every cell. V-423 (density arm definition) was repaired.
 
 **EXP-205 (2026-12-14): the pooled target collapses to the margin rule.** The same three label-free features fitted to

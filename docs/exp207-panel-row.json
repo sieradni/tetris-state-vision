@@ -1,0 +1,2190 @@
+{
+ "experiment": "EXP-207",
+ "git": {
+  "head": "d80e4407e8c4021df27966aa99e23a26ec827b35",
+  "dirty": false,
+  "src_dirty": false
+ },
+ "question": "does a pixel read of the determined column band, fitted on ten fitted layouts (80 boards) and validated on the held-out layout split (60 held-out real-match + 24 never-fitted-layout boards), place the hold panel's row where EXP-187's constant row did not?",
+ "bar": {
+  "iou": 0.5,
+  "share": 0.5,
+  "dy_cells": 0.6,
+  "control_margin": 0.2,
+  "naming": 0.5,
+  "kill_dy_cells": 0.6,
+  "seeds": [
+   207101,
+   207102,
+   207103
+  ],
+  "permute_seed": 207207,
+  "bootstrap_seed": 207300,
+  "lambda": 1.0,
+  "half": 48,
+  "resample": [
+   24,
+   160
+  ],
+  "bootstrap": 1000,
+  "fit_groups": [
+   "fitted layout",
+   "fitted real-match"
+  ],
+  "decision_groups": [
+   "held-out real-match",
+   "held-out layout"
+  ],
+  "features": "prepared grayscale frame, +-48 px around the EXP-187 predicted column centre, bilinearly resampled to 24 x 160, /255; no client, group, world or piece label",
+  "target": "fitted board's slot centre row as a fraction of frame height",
+  "control": "the same ridge read on the same bootstrap draw with its target rows permuted across boards",
+  "reference": "EXP-187's constant-row rectangle from its banked constants",
+  "resolution": {
+   "tool": "tools/power_check.py --sd 0.50 --bar 0.20",
+   "cases": 52,
+   "deciding": "the IoU share on `>= 0.50` of boards, the median absolute row error at `<= 0.60` cells and the naming agreement",
+   "per_board": {
+    "pooled_84": 0.157378,
+    "held_out_real_match_60": 0.186333,
+    "held_out_layout_24": 0.294392
+   }
+  },
+  "formula": "resolution at n boards = bar * sqrt(required_cases / n), power_check `--sd 0.50 --bar 0.20` -> 52 cases: 84 pooled decision boards resolve `0.157378`, 60 held-out real-match boards `0.186333`, 24 held-out-layout boards `0.294392`; the `0.20` share margin is claimed on the pooled decision boards only"
+ },
+ "gates": {
+  "population_is_the_declared_block": true,
+  "column_reproduces_exp187": true,
+  "reference_row_reproduces_exp187": true,
+  "fit_uses_fitted_boards_only": true,
+  "features_are_pixels_and_column_only": true,
+  "every_board_has_a_declared_hold_and_a_playfield": true,
+  "control_is_matched": true,
+  "kill_is_measurable": true,
+  "anchor_is_label_free": true
+ },
+ "void": false,
+ "verdicts": {
+  "the_pixel_read_localizes_the_hold_panel": "refused",
+  "the_pixel_read_names_the_held_piece": "refused"
+ },
+ "attribution": "pixel-read-fails",
+ "kill_fires": true,
+ "totals": {
+  "boards": 164,
+  "fit_boards": 80,
+  "decision_boards": 84,
+  "fit_layouts": 10
+ },
+ "kill": {
+  "fires": true,
+  "threshold_dy_cells": 0.6,
+  "rule": "both claims refused in all three seeds and the pooled held-out median absolute row error above `0.60` cells in all three seeds; priced on the per-board row error split at its median (V-419), whose counts carry both classes by construction",
+  "consequence": "closes this fitted linear pixel-read family on the ten fitted layouts; the panel-row obstacle stays open for a mechanism that reads the hold panel's caption or box without a fitted-layout row label"
+ },
+ "seeds": {
+  "207101": {
+   "seed": 207101,
+   "draw": [
+    53,
+    1,
+    12,
+    47,
+    23,
+    72,
+    39,
+    10,
+    52,
+    49,
+    53,
+    79,
+    60,
+    63,
+    44,
+    13,
+    42,
+    16,
+    62,
+    25,
+    26,
+    23,
+    15,
+    14,
+    36,
+    79,
+    79,
+    20,
+    42,
+    65,
+    42,
+    21,
+    6,
+    39,
+    58,
+    13,
+    5,
+    30,
+    36,
+    58,
+    28,
+    69,
+    16,
+    49,
+    17,
+    65,
+    66,
+    71,
+    16,
+    53,
+    16,
+    52,
+    34,
+    71,
+    14,
+    20,
+    45,
+    29,
+    28,
+    29,
+    26,
+    32,
+    56,
+    29,
+    31,
+    78,
+    21,
+    10,
+    31,
+    74,
+    37,
+    58,
+    44,
+    41,
+    20,
+    46,
+    5,
+    18,
+    7,
+    69
+   ],
+   "candidate_weight_sha256": "9be2b7c9e20bce4354f431d028fac1863ba1fa658d39f4ed3573dd86adc4470e",
+   "control_weight_sha256": "a5bdab258939b7859296d7b41f55a1f0cf1116fbad179176f7a58afb01054080",
+   "read_is_deterministic": true,
+   "read": {
+    "boards": 80,
+    "lambda": 1.0,
+    "features": 3840,
+    "target": "slot centre row / frame height"
+   },
+   "per_group": {
+    "fitted layout": {
+     "candidate": {
+      "boards": 56,
+      "iou_share": 0.6964285714285714,
+      "iou_median": 0.7265304447526815,
+      "median_abs_dy": 0.009227211860484426,
+      "median_dy": -0.0019807614383653216,
+      "naming": 0.5535714285714286
+     },
+     "control": {
+      "boards": 56,
+      "iou_share": 0.10714285714285714,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.2838112757434277,
+      "median_dy": -0.4196632757947389,
+      "naming": null
+     },
+     "reference": {
+      "boards": 56,
+      "iou_share": 0.4107142857142857,
+      "iou_median": 0.04263050063855366,
+      "median_abs_dy": 0.293321305499159,
+      "median_dy": 0.04460216643173718,
+      "naming": 0.3392857142857143
+     }
+    },
+    "fitted real-match": {
+     "candidate": {
+      "boards": 24,
+      "iou_share": 0.9583333333333334,
+      "iou_median": 0.779484912550009,
+      "median_abs_dy": 0.009681289575989824,
+      "median_dy": 0.0009283022050356044,
+      "naming": 0.8333333333333334
+     },
+     "control": {
+      "boards": 24,
+      "iou_share": 0.041666666666666664,
+      "iou_median": 0.10223164996058248,
+      "median_abs_dy": 0.7972702059625733,
+      "median_dy": -0.17417726652010235,
+      "naming": null
+     },
+     "reference": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.9854381283931084,
+      "median_dy": 1.9854381283931084,
+      "naming": 0.125
+     }
+    },
+    "held-out real-match": {
+     "candidate": {
+      "boards": 60,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.383600890389308,
+      "median_dy": 2.383600890389308,
+      "naming": 0.25
+     },
+     "control": {
+      "boards": 60,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.6472565495856113,
+      "median_dy": 3.2960647079429686,
+      "naming": null
+     },
+     "reference": {
+      "boards": 60,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.668424664377071,
+      "median_dy": 4.668424664377071,
+      "naming": 0.2
+     }
+    },
+    "held-out layout": {
+     "candidate": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.7724770304270536,
+      "median_dy": 2.7724770304270536,
+      "naming": 0.20833333333333334
+     },
+     "control": {
+      "boards": 24,
+      "iou_share": 0.16666666666666666,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.495210914933465,
+      "median_dy": 3.495210914933465,
+      "naming": null
+     },
+     "reference": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.2875588572163084,
+      "median_dy": 3.2875588572163084,
+      "naming": 0.20833333333333334
+     }
+    }
+   },
+   "per_client": {
+    "access_mono_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.7661068447649864,
+      "median_abs_dy": 0.002989458046351568,
+      "median_dy": -0.00020187276379888083,
+      "naming": 0.875
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.375,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.7096102255671193,
+      "median_dy": 2.7096102255671193,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.569912025302601,
+      "median_dy": 4.569912025302601,
+      "naming": 0.125
+     }
+    },
+    "arcade_tile_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.046499445530055285,
+      "median_abs_dy": 0.004466918753662163,
+      "median_dy": -0.0017792864117946517,
+      "naming": 0.25
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.00015304503027814927,
+      "median_abs_dy": 1.1930026428877079,
+      "median_dy": -1.1930026428877079,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.04263050063855366,
+      "median_abs_dy": 0.1927459182191757,
+      "median_dy": 0.1927459182191757,
+      "naming": 0.25
+     }
+    },
+    "battle_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.9028976945402815,
+      "median_abs_dy": 0.011303456382811326,
+      "median_dy": 0.001283405142457889,
+      "naming": 0.625
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.11842741053791803,
+      "median_abs_dy": 0.9327234450205248,
+      "median_dy": -0.5295668576832017,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.7070367213470254,
+      "median_abs_dy": 0.15834987471715986,
+      "median_dy": -0.15834987471715986,
+      "naming": 0.75
+     }
+    },
+    "custom_glass_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.8704857489741398,
+      "median_abs_dy": 0.009284569675873416,
+      "median_dy": 0.0002690979047785514,
+      "naming": 0.125
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.125,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.650275802784863,
+      "median_dy": -2.650275802784863,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.6853614765283822,
+      "median_abs_dy": 0.18198343593936547,
+      "median_dy": 0.10087259837123669,
+      "naming": 0.25
+     }
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "candidate": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0006620193403027708,
+      "median_abs_dy": 1.2428845919205131,
+      "median_dy": 1.2428845919205131,
+      "naming": 0.16666666666666666
+     },
+     "control": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.80962873463834,
+      "median_dy": 4.80962873463834,
+      "naming": null
+     },
+     "reference": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.4183503106497293,
+      "median_dy": 3.4183503106497293,
+      "naming": 0.16666666666666666
+     }
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "candidate": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.5208844296663635,
+      "median_dy": 4.5208844296663635,
+      "naming": 0.25
+     },
+     "control": {
+      "boards": 12,
+      "iou_share": 0.3333333333333333,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.9558725376664285,
+      "median_dy": 0.09975315304629581,
+      "naming": null
+     },
+     "reference": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.1764726715290843,
+      "median_dy": 3.1764726715290843,
+      "naming": 0.25
+     }
+    },
+    "minimal_pixel_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.625,
+      "iou_median": 0.6349745707566748,
+      "median_abs_dy": 0.26548718113832553,
+      "median_dy": -0.1757186620019336,
+      "naming": 0.875
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.125,
+      "iou_median": 0.0,
+      "median_abs_dy": 5.936179296180463,
+      "median_dy": -5.936179296180463,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.51600979603217,
+      "median_dy": -4.51600979603217,
+      "naming": 0.125
+     }
+    },
+    "realmatch_blueprint": {
+     "group": "held-out real-match",
+     "candidate": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.383600890389308,
+      "median_dy": 2.383600890389308,
+      "naming": 0.1
+     },
+     "control": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.336709626208702,
+      "median_dy": 4.336709626208702,
+      "naming": null
+     },
+     "reference": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.697391021389079,
+      "median_dy": 4.697391021389079,
+      "naming": 0.1
+     }
+    },
+    "realmatch_fourtris": {
+     "group": "held-out real-match",
+     "candidate": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.8036536378191474,
+      "median_dy": 2.8036536378191474,
+      "naming": 0.2
+     },
+     "control": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.746368537319732,
+      "median_dy": 3.746368537319732,
+      "naming": null
+     },
+     "reference": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.8060825250112575,
+      "median_dy": 4.8060825250112575,
+      "naming": 0.2
+     }
+    },
+    "realmatch_fourwide": {
+     "group": "held-out real-match",
+     "candidate": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.23680717217770886,
+      "median_abs_dy": 0.48289521484479003,
+      "median_dy": -0.48289521484479003,
+      "naming": 0.45
+     },
+     "control": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.4937643080727705,
+      "median_dy": -3.4937643080727705,
+      "naming": null
+     },
+     "reference": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.7882598179044287,
+      "median_dy": 3.7882598179044287,
+      "naming": 0.3
+     }
+    },
+    "realmatch_tetrio_quickplay": {
+     "group": "fitted real-match",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.875,
+      "iou_median": 0.7810044005491161,
+      "median_abs_dy": 0.0125189666215375,
+      "median_dy": 0.001359509096491165,
+      "naming": 0.5
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.13690080425965623,
+      "median_abs_dy": 1.503905236008033,
+      "median_dy": 1.0009539747757277,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.3073618632800876,
+      "median_dy": 3.3073618632800876,
+      "naming": 0.0
+     }
+    },
+    "realmatch_tetrio_singleplayer": {
+     "group": "fitted real-match",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.5313153077696463,
+      "median_abs_dy": 0.01330443585142145,
+      "median_dy": -0.004622986831724135,
+      "naming": 1.0
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.125,
+      "iou_median": 0.2085579971408965,
+      "median_abs_dy": 0.601150644735909,
+      "median_dy": 0.40796722161492216,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.9854381283931084,
+      "median_dy": 1.9854381283931084,
+      "naming": 0.25
+     }
+    },
+    "realmatch_tetrio_tetra_league": {
+     "group": "fitted real-match",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.8310652086190718,
+      "median_abs_dy": 0.0048391102200258,
+      "median_dy": 0.001514059565899204,
+      "naming": 1.0
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.715600525295297,
+      "median_dy": -1.715600525295297,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.022077860496100703,
+      "median_abs_dy": 1.117115501165349,
+      "median_dy": 1.117115501165349,
+      "naming": 0.125
+     }
+    },
+    "web_grid_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.8511843630899335,
+      "median_abs_dy": 0.04797861439339672,
+      "median_dy": -0.0005535447071764157,
+      "naming": 0.625
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.125,
+      "iou_median": 0.02310090884458304,
+      "median_abs_dy": 1.245212749639615,
+      "median_dy": -0.7442492768698744,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.875,
+      "iou_median": 0.5998974758845801,
+      "median_abs_dy": 0.27093076584991654,
+      "median_dy": -0.27093076584991654,
+      "naming": 0.75
+     }
+    },
+    "web_sticker_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.25,
+      "iou_median": 0.48811797847255123,
+      "median_abs_dy": 0.008074546066620142,
+      "median_dy": 0.0072072421320383785,
+      "naming": 0.5
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.2964270113501044,
+      "median_dy": 3.2964270113501044,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.178098249330157,
+      "median_dy": 4.178098249330157,
+      "naming": 0.125
+     }
+    }
+   },
+   "claims": {
+    "the_pixel_read_localizes_the_hold_panel": {
+     "claim": "in each decision group the pixel read's anchored box reaches IoU `0.50` on `>= 0.50` of boards and a median absolute row error `<= 0.60` cells, and its pooled share beats the permuted-target control's by `>= 0.20`",
+     "per_group": {
+      "held-out real-match": {
+       "iou_share": 0.0,
+       "share_bar_met": false,
+       "median_abs_dy": 2.383600890389308,
+       "dy_bar_met": false,
+       "control_share": 0.0,
+       "share_delta_to_control": 0.0
+      },
+      "held-out layout": {
+       "iou_share": 0.0,
+       "share_bar_met": false,
+       "median_abs_dy": 2.7724770304270536,
+       "dy_bar_met": false,
+       "control_share": 0.16666666666666666,
+       "share_delta_to_control": -0.16666666666666666
+      }
+     },
+     "pooled_share": 0.0,
+     "pooled_control_share": 0.047619047619047616,
+     "pooled_share_delta_to_control": -0.047619047619047616,
+     "pooled_margin_bar": 0.2,
+     "pooled_margin_met": false,
+     "clauses_met": false,
+     "clears": false
+    },
+    "the_pixel_read_names_the_held_piece": {
+     "claim": "in each decision group naming the anchored box recovers `>= 0.50` of the declared hold",
+     "per_group": {
+      "held-out real-match": {
+       "naming": 0.25,
+       "bar_met": false
+      },
+      "held-out layout": {
+       "naming": 0.20833333333333334,
+       "bar_met": false
+      }
+     },
+     "bar": 0.5,
+     "clears": false
+    }
+   },
+   "signal": {
+    "pooled_median_abs_dy": 2.383600890389308,
+    "median_split": {
+     "below": 42,
+     "at_or_above": 42,
+     "boards": 84,
+     "median": 2.383600890389308
+    }
+   },
+   "kill": {
+    "fires": true,
+    "rule": "both claims refused and the pooled held-out median absolute row error above `0.60` cells; priced on the per-board row error split at its median (V-419)"
+   },
+   "bootstrap": {
+    "draws": 1000,
+    "seed": 207401,
+    "share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "share_delta_to_control": {
+     "mean": -0.04771428571428571,
+     "sd": 0.021412597125107753,
+     "low": -0.09523809523809523,
+     "high": -0.011904761904761904
+    },
+    "median_abs_dy": {
+     "mean": 2.3879970185173525,
+     "sd": 0.14086539383568508,
+     "low": 2.0870881570911433,
+     "high": 2.6428112764211233
+    }
+   },
+   "gates": {
+    "median_split_has_two_classes": true,
+    "read_is_deterministic": true,
+    "control_is_matched": true,
+    "population_is_the_declared_block": true,
+    "column_reproduces_exp187": true,
+    "reference_row_reproduces_exp187": true,
+    "fit_uses_fitted_boards_only": true,
+    "features_are_pixels_and_column_only": true,
+    "every_board_has_a_declared_hold_and_a_playfield": true,
+    "kill_is_measurable": true,
+    "anchor_is_label_free": true
+   },
+   "seconds": 37.158
+  },
+  "207102": {
+   "seed": 207102,
+   "draw": [
+    10,
+    71,
+    52,
+    0,
+    76,
+    8,
+    67,
+    22,
+    77,
+    24,
+    41,
+    59,
+    4,
+    3,
+    5,
+    5,
+    78,
+    10,
+    14,
+    4,
+    13,
+    44,
+    53,
+    20,
+    50,
+    29,
+    66,
+    8,
+    61,
+    2,
+    71,
+    14,
+    35,
+    31,
+    72,
+    27,
+    35,
+    66,
+    60,
+    57,
+    44,
+    37,
+    44,
+    51,
+    33,
+    24,
+    13,
+    25,
+    7,
+    25,
+    60,
+    8,
+    26,
+    53,
+    43,
+    35,
+    63,
+    45,
+    29,
+    59,
+    71,
+    79,
+    54,
+    38,
+    24,
+    60,
+    45,
+    57,
+    70,
+    44,
+    52,
+    17,
+    58,
+    2,
+    37,
+    15,
+    54,
+    74,
+    45,
+    63
+   ],
+   "candidate_weight_sha256": "80bb23ae6faf3c70457d1f295d12f2b67a2a875905b8b4e2e91dee3efb0ef4ce",
+   "control_weight_sha256": "7265616da1c0a8ae02da8fb8f78c46d42f0521dffebb4b7e70bb779bcb0d4736",
+   "read_is_deterministic": true,
+   "read": {
+    "boards": 80,
+    "lambda": 1.0,
+    "features": 3840,
+    "target": "slot centre row / frame height"
+   },
+   "per_group": {
+    "fitted layout": {
+     "candidate": {
+      "boards": 56,
+      "iou_share": 0.7321428571428571,
+      "iou_median": 0.6741439061993655,
+      "median_abs_dy": 0.005769919161314004,
+      "median_dy": -0.00037468697271935916,
+      "naming": 0.5714285714285714
+     },
+     "control": {
+      "boards": 56,
+      "iou_share": 0.14285714285714285,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.453609390560275,
+      "median_dy": -0.14701144962860635,
+      "naming": null
+     },
+     "reference": {
+      "boards": 56,
+      "iou_share": 0.4107142857142857,
+      "iou_median": 0.04263050063855366,
+      "median_abs_dy": 0.293321305499159,
+      "median_dy": 0.04460216643173718,
+      "naming": 0.3392857142857143
+     }
+    },
+    "fitted real-match": {
+     "candidate": {
+      "boards": 24,
+      "iou_share": 0.9583333333333334,
+      "iou_median": 0.7366955509303127,
+      "median_abs_dy": 0.0036271081486531397,
+      "median_dy": 0.0015922433306054208,
+      "naming": 0.875
+     },
+     "control": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.5218269665081983,
+      "median_dy": 1.2182631280201077,
+      "naming": null
+     },
+     "reference": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.9854381283931084,
+      "median_dy": 1.9854381283931084,
+      "naming": 0.125
+     }
+    },
+    "held-out real-match": {
+     "candidate": {
+      "boards": 60,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.4888786988557396,
+      "median_dy": 2.4888786988557396,
+      "naming": 0.16666666666666666
+     },
+     "control": {
+      "boards": 60,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.883292647134686,
+      "median_dy": 4.883292647134686,
+      "naming": null
+     },
+     "reference": {
+      "boards": 60,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.668424664377071,
+      "median_dy": 4.668424664377071,
+      "naming": 0.2
+     }
+    },
+    "held-out layout": {
+     "candidate": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.8738897950595255,
+      "median_dy": 2.8738897950595255,
+      "naming": 0.20833333333333334
+     },
+     "control": {
+      "boards": 24,
+      "iou_share": 0.08333333333333333,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.4457504825890508,
+      "median_dy": 1.3955534666325033,
+      "naming": null
+     },
+     "reference": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.2875588572163084,
+      "median_dy": 3.2875588572163084,
+      "naming": 0.20833333333333334
+     }
+    }
+   },
+   "per_client": {
+    "access_mono_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.6852921829678928,
+      "median_abs_dy": 0.0024481146568959486,
+      "median_dy": 0.0008649386976592745,
+      "naming": 0.875
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.25,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.8464360243792775,
+      "median_dy": 2.8464360243792775,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.569912025302601,
+      "median_dy": 4.569912025302601,
+      "naming": 0.125
+     }
+    },
+    "arcade_tile_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.04317612209250757,
+      "median_abs_dy": 0.17360135986037184,
+      "median_dy": -0.08713453695095479,
+      "naming": 0.25
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.017419004429471262,
+      "median_abs_dy": 0.6824338147378315,
+      "median_dy": 0.3335709953755773,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.04263050063855366,
+      "median_abs_dy": 0.1927459182191757,
+      "median_dy": 0.1927459182191757,
+      "naming": 0.25
+     }
+    },
+    "battle_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.8876768488865248,
+      "median_abs_dy": 0.004368104919537338,
+      "median_dy": -0.004368104919537338,
+      "naming": 0.625
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.25,
+      "iou_median": 0.007642983733905957,
+      "median_abs_dy": 2.2328249603034793,
+      "median_dy": -0.6849234567992507,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.7070367213470254,
+      "median_abs_dy": 0.15834987471715986,
+      "median_dy": -0.15834987471715986,
+      "naming": 0.75
+     }
+    },
+    "custom_glass_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.875,
+      "iou_median": 0.7748556153293289,
+      "median_abs_dy": 0.07946453986946828,
+      "median_dy": 0.07946453986946828,
+      "naming": 0.25
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.25,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.655029703195726,
+      "median_dy": -1.655029703195726,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.6853614765283822,
+      "median_abs_dy": 0.18198343593936547,
+      "median_dy": 0.10087259837123669,
+      "naming": 0.25
+     }
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "candidate": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.3204659956359848,
+      "median_dy": 1.3204659956359848,
+      "naming": 0.16666666666666666
+     },
+     "control": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.58106000170176,
+      "median_dy": 1.58106000170176,
+      "naming": null
+     },
+     "reference": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.4183503106497293,
+      "median_dy": 3.4183503106497293,
+      "naming": 0.16666666666666666
+     }
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "candidate": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.882756148709467,
+      "median_dy": 4.882756148709467,
+      "naming": 0.25
+     },
+     "control": {
+      "boards": 12,
+      "iou_share": 0.16666666666666666,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.3826823527203147,
+      "median_dy": 1.3674906595767906,
+      "naming": null
+     },
+     "reference": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.1764726715290843,
+      "median_dy": 3.1764726715290843,
+      "naming": 0.25
+     }
+    },
+    "minimal_pixel_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.7730145392073229,
+      "median_abs_dy": 0.011726105325486843,
+      "median_dy": 0.0008328078550001182,
+      "naming": 0.75
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.25,
+      "iou_median": 0.0,
+      "median_abs_dy": 8.289250984759795,
+      "median_dy": -8.289250984759795,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.51600979603217,
+      "median_dy": -4.51600979603217,
+      "naming": 0.125
+     }
+    },
+    "realmatch_blueprint": {
+     "group": "held-out real-match",
+     "candidate": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.4888786988557396,
+      "median_dy": 2.4888786988557396,
+      "naming": 0.1
+     },
+     "control": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 5.052277290223585,
+      "median_dy": 5.052277290223585,
+      "naming": null
+     },
+     "reference": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.697391021389079,
+      "median_dy": 4.697391021389079,
+      "naming": 0.1
+     }
+    },
+    "realmatch_fourtris": {
+     "group": "held-out real-match",
+     "candidate": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.8887101691965484,
+      "median_dy": 2.8887101691965484,
+      "naming": 0.2
+     },
+     "control": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 5.838609255189578,
+      "median_dy": 5.838609255189578,
+      "naming": null
+     },
+     "reference": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.8060825250112575,
+      "median_dy": 4.8060825250112575,
+      "naming": 0.2
+     }
+    },
+    "realmatch_fourwide": {
+     "group": "held-out real-match",
+     "candidate": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.11095920500089648,
+      "median_abs_dy": 0.89621187633032,
+      "median_dy": -0.89621187633032,
+      "naming": 0.2
+     },
+     "control": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.444145262329055,
+      "median_dy": -3.444145262329055,
+      "naming": null
+     },
+     "reference": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.7882598179044287,
+      "median_dy": 3.7882598179044287,
+      "naming": 0.3
+     }
+    },
+    "realmatch_tetrio_quickplay": {
+     "group": "fitted real-match",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.875,
+      "iou_median": 0.7810044005491161,
+      "median_abs_dy": 0.0036271081486531397,
+      "median_dy": 0.002714934131047596,
+      "naming": 0.625
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.918398938246598,
+      "median_dy": 1.918398938246598,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.3073618632800876,
+      "median_dy": 3.3073618632800876,
+      "naming": 0.0
+     }
+    },
+    "realmatch_tetrio_singleplayer": {
+     "group": "fitted real-match",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.5313153077696463,
+      "median_abs_dy": 0.004322904983295061,
+      "median_dy": 0.0004074464363459619,
+      "naming": 1.0
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.6344467388865114,
+      "median_dy": 1.4268105324005924,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.9854381283931084,
+      "median_dy": 1.9854381283931084,
+      "naming": 0.25
+     }
+    },
+    "realmatch_tetrio_tetra_league": {
+     "group": "fitted real-match",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.8245836427388922,
+      "median_abs_dy": 0.004129929327540504,
+      "median_dy": 0.001436546839110861,
+      "naming": 1.0
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.03135372395919658,
+      "median_abs_dy": 1.0898581808524752,
+      "median_dy": -0.5656141315935201,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.022077860496100703,
+      "median_abs_dy": 1.117115501165349,
+      "median_dy": 1.117115501165349,
+      "naming": 0.125
+     }
+    },
+    "web_grid_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.9279067245116785,
+      "median_abs_dy": 0.007269565376636396,
+      "median_dy": 0.0008983316096432561,
+      "naming": 0.75
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.168716872642731,
+      "median_dy": -2.168716872642731,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.875,
+      "iou_median": 0.5998974758845801,
+      "median_abs_dy": 0.27093076584991654,
+      "median_dy": -0.27093076584991654,
+      "naming": 0.75
+     }
+    },
+    "web_sticker_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.25,
+      "iou_median": 0.48811797847255106,
+      "median_abs_dy": 0.00618260113004877,
+      "median_dy": 0.005477030397109426,
+      "naming": 0.5
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.6706702207674735,
+      "median_dy": 3.6706702207674735,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.178098249330157,
+      "median_dy": 4.178098249330157,
+      "naming": 0.125
+     }
+    }
+   },
+   "claims": {
+    "the_pixel_read_localizes_the_hold_panel": {
+     "claim": "in each decision group the pixel read's anchored box reaches IoU `0.50` on `>= 0.50` of boards and a median absolute row error `<= 0.60` cells, and its pooled share beats the permuted-target control's by `>= 0.20`",
+     "per_group": {
+      "held-out real-match": {
+       "iou_share": 0.0,
+       "share_bar_met": false,
+       "median_abs_dy": 2.4888786988557396,
+       "dy_bar_met": false,
+       "control_share": 0.0,
+       "share_delta_to_control": 0.0
+      },
+      "held-out layout": {
+       "iou_share": 0.0,
+       "share_bar_met": false,
+       "median_abs_dy": 2.8738897950595255,
+       "dy_bar_met": false,
+       "control_share": 0.08333333333333333,
+       "share_delta_to_control": -0.08333333333333333
+      }
+     },
+     "pooled_share": 0.0,
+     "pooled_control_share": 0.023809523809523808,
+     "pooled_share_delta_to_control": -0.023809523809523808,
+     "pooled_margin_bar": 0.2,
+     "pooled_margin_met": false,
+     "clauses_met": false,
+     "clears": false
+    },
+    "the_pixel_read_names_the_held_piece": {
+     "claim": "in each decision group naming the anchored box recovers `>= 0.50` of the declared hold",
+     "per_group": {
+      "held-out real-match": {
+       "naming": 0.16666666666666666,
+       "bar_met": false
+      },
+      "held-out layout": {
+       "naming": 0.20833333333333334,
+       "bar_met": false
+      }
+     },
+     "bar": 0.5,
+     "clears": false
+    }
+   },
+   "signal": {
+    "pooled_median_abs_dy": 2.4888786988557396,
+    "median_split": {
+     "below": 42,
+     "at_or_above": 42,
+     "boards": 84,
+     "median": 2.4888786988557396
+    }
+   },
+   "kill": {
+    "fires": true,
+    "rule": "both claims refused and the pooled held-out median absolute row error above `0.60` cells; priced on the per-board row error split at its median (V-419)"
+   },
+   "bootstrap": {
+    "draws": 1000,
+    "seed": 207402,
+    "share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "share_delta_to_control": {
+     "mean": -0.023345238095238096,
+     "sd": 0.01615419745092563,
+     "low": -0.05952380952380952,
+     "high": 0.0
+    },
+    "median_abs_dy": {
+     "mean": 2.4817426060267773,
+     "sd": 0.1304392781446606,
+     "low": 2.3033969201318114,
+     "high": 2.6792767511673494
+    }
+   },
+   "gates": {
+    "median_split_has_two_classes": true,
+    "read_is_deterministic": true,
+    "control_is_matched": true,
+    "population_is_the_declared_block": true,
+    "column_reproduces_exp187": true,
+    "reference_row_reproduces_exp187": true,
+    "fit_uses_fitted_boards_only": true,
+    "features_are_pixels_and_column_only": true,
+    "every_board_has_a_declared_hold_and_a_playfield": true,
+    "kill_is_measurable": true,
+    "anchor_is_label_free": true
+   },
+   "seconds": 51.786
+  },
+  "207103": {
+   "seed": 207103,
+   "draw": [
+    22,
+    51,
+    55,
+    47,
+    67,
+    28,
+    32,
+    25,
+    24,
+    41,
+    59,
+    2,
+    32,
+    53,
+    19,
+    62,
+    55,
+    70,
+    19,
+    15,
+    69,
+    41,
+    24,
+    29,
+    20,
+    27,
+    60,
+    21,
+    29,
+    4,
+    71,
+    67,
+    21,
+    6,
+    56,
+    70,
+    35,
+    14,
+    48,
+    19,
+    4,
+    37,
+    27,
+    25,
+    39,
+    3,
+    1,
+    7,
+    49,
+    48,
+    50,
+    20,
+    29,
+    69,
+    43,
+    69,
+    64,
+    62,
+    49,
+    57,
+    38,
+    1,
+    24,
+    62,
+    78,
+    2,
+    16,
+    0,
+    66,
+    46,
+    65,
+    37,
+    9,
+    5,
+    36,
+    41,
+    11,
+    31,
+    43,
+    70
+   ],
+   "candidate_weight_sha256": "25365d69ffc0c5e7db9db45289ecaec99c5635bb4975f51a54fea0e4abf5df2c",
+   "control_weight_sha256": "ce90b59bdb23d05a57ac5553d3337c1527425128cb22d423c374c66a5ecfdfe1",
+   "read_is_deterministic": true,
+   "read": {
+    "boards": 80,
+    "lambda": 1.0,
+    "features": 3840,
+    "target": "slot centre row / frame height"
+   },
+   "per_group": {
+    "fitted layout": {
+     "candidate": {
+      "boards": 56,
+      "iou_share": 0.7321428571428571,
+      "iou_median": 0.810876702936821,
+      "median_abs_dy": 0.006377590527583309,
+      "median_dy": 0.00040577310659277525,
+      "naming": 0.5357142857142857
+     },
+     "control": {
+      "boards": 56,
+      "iou_share": 0.16071428571428573,
+      "iou_median": 0.021318339945447788,
+      "median_abs_dy": 0.8521898076111543,
+      "median_dy": 0.010897388150645372,
+      "naming": null
+     },
+     "reference": {
+      "boards": 56,
+      "iou_share": 0.4107142857142857,
+      "iou_median": 0.04263050063855366,
+      "median_abs_dy": 0.293321305499159,
+      "median_dy": 0.04460216643173718,
+      "naming": 0.3392857142857143
+     }
+    },
+    "fitted real-match": {
+     "candidate": {
+      "boards": 24,
+      "iou_share": 0.7083333333333334,
+      "iou_median": 0.5246507306713089,
+      "median_abs_dy": 0.00475615820136187,
+      "median_dy": 0.0012743438096863074,
+      "naming": 0.7083333333333334
+     },
+     "control": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.2392277762750528,
+      "median_dy": 1.938789046339004,
+      "naming": null
+     },
+     "reference": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.9854381283931084,
+      "median_dy": 1.9854381283931084,
+      "naming": 0.125
+     }
+    },
+    "held-out real-match": {
+     "candidate": {
+      "boards": 60,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.497191996539163,
+      "median_dy": 2.497191996539163,
+      "naming": 0.21666666666666667
+     },
+     "control": {
+      "boards": 60,
+      "iou_share": 0.08333333333333333,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.502617788893259,
+      "median_dy": 2.2772958122469307,
+      "naming": null
+     },
+     "reference": {
+      "boards": 60,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.668424664377071,
+      "median_dy": 4.668424664377071,
+      "naming": 0.2
+     }
+    },
+    "held-out layout": {
+     "candidate": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.7863424328890667,
+      "median_dy": 2.7863424328890667,
+      "naming": 0.20833333333333334
+     },
+     "control": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.505431572255141,
+      "median_dy": 4.505431572255141,
+      "naming": null
+     },
+     "reference": {
+      "boards": 24,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.2875588572163084,
+      "median_dy": 3.2875588572163084,
+      "naming": 0.20833333333333334
+     }
+    }
+   },
+   "per_client": {
+    "access_mono_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.7486543337884213,
+      "median_abs_dy": 0.001231732225664656,
+      "median_dy": 0.0011950952890108688,
+      "naming": 0.875
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.125,
+      "iou_median": 0.1567471616749468,
+      "median_abs_dy": 0.8041937166431543,
+      "median_dy": 0.31618541154614654,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.569912025302601,
+      "median_dy": 4.569912025302601,
+      "naming": 0.125
+     }
+    },
+    "arcade_tile_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.046499445530055285,
+      "median_abs_dy": 0.006436298059430732,
+      "median_dy": -0.001463742821139352,
+      "naming": 0.25
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.031594875592844136,
+      "median_abs_dy": 0.37199862975809894,
+      "median_dy": 0.20276776337688923,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.04263050063855366,
+      "median_abs_dy": 0.1927459182191757,
+      "median_dy": 0.1927459182191757,
+      "naming": 0.25
+     }
+    },
+    "battle_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.8962418374432439,
+      "median_abs_dy": 0.009247890771786386,
+      "median_dy": 0.008346384691233052,
+      "naming": 0.625
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.07497407784178418,
+      "median_abs_dy": 1.2456253686004088,
+      "median_dy": -0.6019414044455421,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.7070367213470254,
+      "median_abs_dy": 0.15834987471715986,
+      "median_dy": -0.15834987471715986,
+      "naming": 0.75
+     }
+    },
+    "custom_glass_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.872507731119653,
+      "median_abs_dy": 0.013278922624649935,
+      "median_dy": -0.001772252356478249,
+      "naming": 0.125
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.125,
+      "iou_median": 0.0,
+      "median_abs_dy": 5.378228527538525,
+      "median_dy": 2.8654275670175133,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.6853614765283822,
+      "median_abs_dy": 0.18198343593936547,
+      "median_dy": 0.10087259837123669,
+      "naming": 0.25
+     }
+    },
+    "custom_tile_v4": {
+     "group": "held-out layout",
+     "candidate": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.2455773477550558,
+      "median_dy": 1.2455773477550558,
+      "naming": 0.16666666666666666
+     },
+     "control": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.3471469175521826,
+      "median_dy": 3.3471469175521826,
+      "naming": null
+     },
+     "reference": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.4183503106497293,
+      "median_dy": 3.4183503106497293,
+      "naming": 0.16666666666666666
+     }
+    },
+    "minimal_light_v4": {
+     "group": "held-out layout",
+     "candidate": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.508091653181764,
+      "median_dy": 4.508091653181764,
+      "naming": 0.25
+     },
+     "control": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 11.321022417345233,
+      "median_dy": 11.321022417345233,
+      "naming": null
+     },
+     "reference": {
+      "boards": 12,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.1764726715290843,
+      "median_dy": 3.1764726715290843,
+      "naming": 0.25
+     }
+    },
+    "minimal_pixel_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.875,
+      "iou_median": 0.7569675585121217,
+      "median_abs_dy": 0.004688462138631647,
+      "median_dy": -0.003138563107012253,
+      "naming": 0.625
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.375,
+      "iou_median": 0.0,
+      "median_abs_dy": 6.45535137983088,
+      "median_dy": -6.45535137983088,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.51600979603217,
+      "median_dy": -4.51600979603217,
+      "naming": 0.125
+     }
+    },
+    "realmatch_blueprint": {
+     "group": "held-out real-match",
+     "candidate": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.497191996539163,
+      "median_dy": 2.497191996539163,
+      "naming": 0.1
+     },
+     "control": {
+      "boards": 20,
+      "iou_share": 0.1,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.601195788110783,
+      "median_dy": 3.601195788110783,
+      "naming": null
+     },
+     "reference": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.697391021389079,
+      "median_dy": 4.697391021389079,
+      "naming": 0.1
+     }
+    },
+    "realmatch_fourtris": {
+     "group": "held-out real-match",
+     "candidate": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.896538170108189,
+      "median_dy": 2.896538170108189,
+      "naming": 0.2
+     },
+     "control": {
+      "boards": 20,
+      "iou_share": 0.15,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.821250241437387,
+      "median_dy": 1.162592263209841,
+      "naming": null
+     },
+     "reference": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.8060825250112575,
+      "median_dy": 4.8060825250112575,
+      "naming": 0.2
+     }
+    },
+    "realmatch_fourwide": {
+     "group": "held-out real-match",
+     "candidate": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.16619199915255461,
+      "median_abs_dy": 0.6901201086040554,
+      "median_dy": -0.6901201086040554,
+      "naming": 0.35
+     },
+     "control": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.875811912059034,
+      "median_dy": 3.875811912059034,
+      "naming": null
+     },
+     "reference": {
+      "boards": 20,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.7882598179044287,
+      "median_dy": 3.7882598179044287,
+      "naming": 0.3
+     }
+    },
+    "realmatch_tetrio_quickplay": {
+     "group": "fitted real-match",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.25,
+      "iou_median": 0.47898963618380797,
+      "median_abs_dy": 0.3163787783391751,
+      "median_dy": 0.3163787783391751,
+      "naming": 0.125
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.553706754230072,
+      "median_dy": 3.553706754230072,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 3.3073618632800876,
+      "median_dy": 3.3073618632800876,
+      "naming": 0.0
+     }
+    },
+    "realmatch_tetrio_singleplayer": {
+     "group": "fitted real-match",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.875,
+      "iou_median": 0.5178262175574646,
+      "median_abs_dy": 0.005236009932593816,
+      "median_dy": -0.0010572685549713428,
+      "naming": 1.0
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.842454886563935,
+      "median_dy": -0.9498941798801155,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.9854381283931084,
+      "median_dy": 1.9854381283931084,
+      "naming": 0.25
+     }
+    },
+    "realmatch_tetrio_tetra_league": {
+     "group": "fitted real-match",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.8449716300125892,
+      "median_abs_dy": 0.001035523658709894,
+      "median_dy": -8.977371596752008e-05,
+      "naming": 1.0
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 1.6426510996878805,
+      "median_dy": 1.1447951226609776,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.022077860496100703,
+      "median_abs_dy": 1.117115501165349,
+      "median_dy": 1.117115501165349,
+      "naming": 0.125
+     }
+    },
+    "web_grid_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 1.0,
+      "iou_median": 0.9378713695167182,
+      "median_abs_dy": 0.0028204576770816114,
+      "median_dy": 9.2284945616146e-05,
+      "naming": 0.75
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.5,
+      "iou_median": 0.41556078405994706,
+      "median_abs_dy": 0.4747470042030203,
+      "median_dy": -0.4747470042030203,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.875,
+      "iou_median": 0.5998974758845801,
+      "median_abs_dy": 0.27093076584991654,
+      "median_dy": -0.27093076584991654,
+      "naming": 0.75
+     }
+    },
+    "web_sticker_v4": {
+     "group": "fitted layout",
+     "candidate": {
+      "boards": 8,
+      "iou_share": 0.25,
+      "iou_median": 0.4881179784725512,
+      "median_abs_dy": 0.020322927910251226,
+      "median_dy": 0.017017684377313567,
+      "naming": 0.5
+     },
+     "control": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 2.426094508749422,
+      "median_dy": 2.426094508749422,
+      "naming": null
+     },
+     "reference": {
+      "boards": 8,
+      "iou_share": 0.0,
+      "iou_median": 0.0,
+      "median_abs_dy": 4.178098249330157,
+      "median_dy": 4.178098249330157,
+      "naming": 0.125
+     }
+    }
+   },
+   "claims": {
+    "the_pixel_read_localizes_the_hold_panel": {
+     "claim": "in each decision group the pixel read's anchored box reaches IoU `0.50` on `>= 0.50` of boards and a median absolute row error `<= 0.60` cells, and its pooled share beats the permuted-target control's by `>= 0.20`",
+     "per_group": {
+      "held-out real-match": {
+       "iou_share": 0.0,
+       "share_bar_met": false,
+       "median_abs_dy": 2.497191996539163,
+       "dy_bar_met": false,
+       "control_share": 0.08333333333333333,
+       "share_delta_to_control": -0.08333333333333333
+      },
+      "held-out layout": {
+       "iou_share": 0.0,
+       "share_bar_met": false,
+       "median_abs_dy": 2.7863424328890667,
+       "dy_bar_met": false,
+       "control_share": 0.0,
+       "share_delta_to_control": 0.0
+      }
+     },
+     "pooled_share": 0.0,
+     "pooled_control_share": 0.05952380952380952,
+     "pooled_share_delta_to_control": -0.05952380952380952,
+     "pooled_margin_bar": 0.2,
+     "pooled_margin_met": false,
+     "clauses_met": false,
+     "clears": false
+    },
+    "the_pixel_read_names_the_held_piece": {
+     "claim": "in each decision group naming the anchored box recovers `>= 0.50` of the declared hold",
+     "per_group": {
+      "held-out real-match": {
+       "naming": 0.21666666666666667,
+       "bar_met": false
+      },
+      "held-out layout": {
+       "naming": 0.20833333333333334,
+       "bar_met": false
+      }
+     },
+     "bar": 0.5,
+     "clears": false
+    }
+   },
+   "signal": {
+    "pooled_median_abs_dy": 2.497191996539163,
+    "median_split": {
+     "below": 42,
+     "at_or_above": 42,
+     "boards": 84,
+     "median": 2.497191996539163
+    }
+   },
+   "kill": {
+    "fires": true,
+    "rule": "both claims refused and the pooled held-out median absolute row error above `0.60` cells; priced on the per-board row error split at its median (V-419)"
+   },
+   "bootstrap": {
+    "draws": 1000,
+    "seed": 207403,
+    "share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "share_delta_to_control": {
+     "mean": -0.05992857142857142,
+     "sd": 0.0255701911153582,
+     "low": -0.11904761904761904,
+     "high": -0.011904761904761904
+    },
+    "median_abs_dy": {
+     "mean": 2.5019281239625983,
+     "sd": 0.13629732282204265,
+     "low": 2.336713442136928,
+     "high": 2.8161323329761148
+    }
+   },
+   "gates": {
+    "median_split_has_two_classes": true,
+    "read_is_deterministic": true,
+    "control_is_matched": true,
+    "population_is_the_declared_block": true,
+    "column_reproduces_exp187": true,
+    "reference_row_reproduces_exp187": true,
+    "fit_uses_fitted_boards_only": true,
+    "features_are_pixels_and_column_only": true,
+    "every_board_has_a_declared_hold_and_a_playfield": true,
+    "kill_is_measurable": true,
+    "anchor_is_label_free": true
+   },
+   "seconds": 64.484
+  }
+ },
+ "seconds": 64.742
+}
