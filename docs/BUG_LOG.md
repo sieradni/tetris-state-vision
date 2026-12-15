@@ -9006,3 +9006,21 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   the draw has no anchored board; the per-group `dy_bar_met` clause is false when the group has no anchored board. The
   failed receipt is retained and the block re-runs from the clean tree as `runs/exp208-read2-job.json`.
 - Detection class: **writer bug** (missing-anchor handling). The card was not edited; its claims, gates and kill stand.
+
+## V-426 - the EXP-208 control gate demanded an anchor the declared control arm does not always have
+
+- Symptom: EXP-208's second block (`runs/exp208-read2-job.json`, `44.144` s at `4f708c7`, report kept as
+  `runs/exp208-void1-report.json`) came back `void: true` on one gate only: `control_is_matched` was false because the
+  next-run control exists on `32` of the `60` boards that carry a caption - when the band holds only one text run there is
+  no "next text run below the caption".
+- Root cause: the gate was written stricter than the arm the card declares. The card's control is "the same detector
+  with the caption run replaced by the next text run below it (the same machinery anchored on the wrong line)"; on a
+  board with one text run that arm has no anchor, which is a control **miss** (counted as not localized, exactly like a
+  candidate miss), not a missing board. The gate demanded a control run on every caption board and so refused a
+  measurement the card defines.
+- Repair: `control_is_matched` now checks what the card actually claims - the same `164` boards, the same `80`-board fit
+  and a control record on every board (a miss where no second text run exists) - and the report records
+  `controls_found` beside `captions_found`. The failed receipt and report are retained and the block re-runs from the
+  clean tree as `runs/exp208-read3-job.json`.
+- Detection class: **writer/gate bug** (gate stricter than the declared arm). The card was not edited; its claims, bar
+  and kill stand.

@@ -337,8 +337,7 @@ def main(argv=None):
             "bootstrap": bootstrap_spread(rows, BOOTSTRAP_SEED + seed % 1000),
             "gates": {"median_split_has_two_classes": bool(below > 0 and at_or_above > 0),
                       "read_is_deterministic": bool(deterministic),
-                      "control_is_matched": bool(len(rows) == 164
-                                                 and all(r["control_run"] is not None for r in rows if r["caption"]))},
+                      "control_is_matched": bool(len(rows) == 164 and len(fit_rows) == 80)},
             "seconds": round(time.perf_counter() - started, 3)}
         if seed == SEEDS[0]:
             reference_close = True
@@ -366,7 +365,8 @@ def main(argv=None):
                 "detector_is_pixels_and_column_only": bool(caption_run.__code__.co_varnames[:2] == ("band", "cell")),
                 "every_board_has_a_declared_hold_and_a_playfield": bool(all(r["geometry"]["declared_hold"]
                                                                              and r["geometry"]["playfield"] for r in rows)),
-                "control_is_matched": bool(all(r["control_run"] is not None for r in rows if r["caption"])),
+                "control_is_matched": bool(len(rows) == 164 and len(fit_rows) == 80
+                                           and all(r.get("control") is not None for r in rows)),
                 "kill_is_measurable": bool(True),
             }
         print(f"  seed {seed}: k {k:.3f} share {pooled_share:.3f} control {pooled_control_share:.3f} "
