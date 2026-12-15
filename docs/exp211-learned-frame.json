@@ -1,0 +1,645 @@
+{
+ "experiment": "EXP-211",
+ "git": {
+  "head": "8f6cd5579105a907ffd5fb54b17bb2843159e241",
+  "dirty": false
+ },
+ "question": "can a frame head trained on the synthetic v4 roster predict the board lattice from the prepared image well enough for a trained whole-board reader at its own learned frame to clear the banked `0.540030` pooled bar on the `120` held-out real-match boards?",
+ "shipping_frame": "the learned frame predicted from the prepared image; the frozen checkpoint's predicted lattice is not an input to the candidate; `reader_oracle` at the renderer's truth lattice is a diagnostic no deployment can compute",
+ "bar": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "margin": 0.02,
+  "mechanism": "a learned frame head (`3 -> 16` `5 x 5` stride 2, `16 -> 32 -> 64 -> 64 -> 64` `3 x 3`, ReLU, `64*12*14 -> 128 -> 6` GELU) over the prepared padded image resized to `192 x 216`, outputting the `(origin, u, v)` lattice in padded normalized coordinates, trained with Adam(`lr=1e-3`, `weight_decay=1e-4`, batch `16`, `30` epochs, cosine) by the mean cell-unit Euclidean lattice error on `TRAIN_CLIENTS_V4` (`14` clients, `60` boards each), feeding the EXP-210 whole-board reader (`3 -> 16 -> 32 -> 64 -> 64` stride-2 `3 x 3`, `1 x 1` output, per-crop per-channel standardised) on crops rectified at the predicted frame and trained `16` epochs by binary cross-entropy against the truth grid",
+  "control": "the identical frame and read heads trained with the frame targets permuted across the fit boards (fixed permutation seed `211999`), the crops rectified at the control frame and the read head fitted to the same truth grids",
+  "ships_at": "the learned frame predicted from the prepared image; the frozen checkpoint's predicted lattice is not an input to the candidate; `reader_oracle` at the renderer's truth lattice is a diagnostic no deployment can compute",
+  "seed_definition": "fit-data draw: one v4 training-roster board at `600000 + 20000*s + client_index*1000 + index`, `index < 60`, for `s in {0,1,2}`; the `120` held-out real-match decision boards at `700000 + client_index*1000 + index`, `index < 40` over the three held-out real-match clients, are identical in every seed; model initialisation (seed `20261215`), the frame shuffle seeds (`211000 + epoch`), the read shuffle seed (`210000`) and the control permutation seed (`211999`) are fixed",
+  "aggregation": "a claim is met only if all three seeds clear every component it names; the worst seed decides and no statistic is averaged across seeds or frames",
+  "resolution": {
+   "tool": "tools/power_check.py --sd 0.20 --bar 0.020",
+   "cases_at_bar": 787,
+   "mde_at_120": 0.0512
+  },
+  "own": {
+   "base_pooled": 0.4556379977009091,
+   "base_board_median": 0.39801980198019804,
+   "base_client_median": {
+    "realmatch_fourtris": 0.44047619047619047,
+    "realmatch_fourwide": 0.3496131042106321,
+    "realmatch_blueprint": 0.5030120481927711
+   }
+  },
+  "banked": {
+   "pooled": 0.5400303927057506,
+   "bar": 0.5600303927057506,
+   "client_median": {
+    "realmatch_fourtris": [
+     0.708277,
+     0.702022,
+     0.701795
+    ],
+    "realmatch_fourwide": [
+     0.401248,
+     0.40483,
+     0.390751
+    ],
+    "realmatch_blueprint": [
+     0.687293,
+     0.692121,
+     0.691608
+    ]
+   }
+  },
+  "oracle_prior": {
+   "source": "EXP-210 granted-frame diagnostic (read head trained at the predicted frame, read at the renderer's truth lattice)",
+   "pooled": {
+    "0": 0.695289206917114,
+    "1": 0.6298083192071977,
+    "2": 0.5960138441341449
+   }
+  },
+  "diagnostics": {
+   "what": "`reader_oracle` evaluates this card's trained read head on crops rectified at the renderer's own lattice; it is a diagnostic and enters no admission test",
+   "claimed": false
+  }
+ },
+ "void": false,
+ "verdicts": {
+  "the_learned_frame_reader_clears_the_banked_bar": "refused",
+  "the_learned_frame_beats_the_frozen_lattice": "met",
+  "the_control_does_not_lift": "met"
+ },
+ "attribution": "learned-frame-lifts-but-harms-a-client",
+ "aggregation": {
+  "the_learned_frame_reader_clears_the_banked_bar": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": true
+   },
+   "met": false
+  },
+  "the_learned_frame_beats_the_frozen_lattice": {
+   "per_seed": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "met": true
+  },
+  "the_control_does_not_lift": {
+   "per_seed": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "met": true
+  }
+ },
+ "spread": {
+  "base_pooled": {
+   "values": [
+    0.4556379977009091,
+    0.4556379977009091,
+    0.4556379977009091
+   ],
+   "spread": 0.0
+  },
+  "reader_pooled": {
+   "values": [
+    0.7738666666666668,
+    0.7774512423189953,
+    0.7127282638321067
+   ],
+   "spread": 0.06472297848688857
+  },
+  "control_pooled": {
+   "values": [
+    0.12186843381283335,
+    0.06819739547635367,
+    0.0668639053254438
+   ],
+   "spread": 0.055004528487389556
+  },
+  "oracle_pooled": {
+   "values": [
+    0.9853254437869823,
+    0.9904829883416607,
+    0.9839281493736706
+   ],
+   "spread": 0.00655483896799014
+  }
+ },
+ "seeds": {
+  "0": {
+   "gates": {
+    "base_pooled_reproduced": true,
+    "base_board_median_reproduced": true,
+    "base_client_median_reproduced": true,
+    "decision_population_is_120_boards": true,
+    "fit_population_is_840_boards": true,
+    "frame_is_deterministic": true,
+    "reader_is_deterministic": true
+   },
+   "seconds": 400.08,
+   "totals": {
+    "base": 0.4556379977009091,
+    "reader": 0.7738666666666668,
+    "control": 0.12186843381283335,
+    "oracle": 0.9853254437869823
+   },
+   "detail": {
+    "base": {
+     "pooled": 0.4556379977009091,
+     "board_median": 0.39801980198019804,
+     "client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 0.8408305762407513,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632309026287757
+     }
+    },
+    "reader": {
+     "pooled": 0.7738666666666668,
+     "board_median": 0.9157701390711099,
+     "client_median": {
+      "realmatch_fourtris": 0.9576719576719577,
+      "realmatch_fourwide": 0.20730397422126745,
+      "realmatch_blueprint": 1.0
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 0.998605653207892,
+      "realmatch_fourwide": 0.7087061676389612,
+      "realmatch_blueprint": 0.99978585768834
+     }
+    },
+    "control": {
+     "pooled": 0.12186843381283335,
+     "board_median": 0.0,
+     "client_median": {
+      "realmatch_fourtris": 0.0,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.09397546897546896
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 0.5080248658149898,
+      "realmatch_fourwide": 0.19980492644390627,
+      "realmatch_blueprint": 0.4868220439526043
+     }
+    },
+    "oracle": {
+     "pooled": 0.9853254437869823,
+     "board_median": 1.0,
+     "client_median": {
+      "realmatch_fourtris": 1.0,
+      "realmatch_fourwide": 0.9523809523809523,
+      "realmatch_blueprint": 1.0
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 1.0,
+      "realmatch_fourwide": 0.9994385004946842,
+      "realmatch_blueprint": 1.0
+     }
+    }
+   },
+   "localisation": {
+    "learned_median_cells": 0.24949315935373306,
+    "control_median_cells": 1.2814947962760925,
+    "frozen_median_cells": 4.008604526519775,
+    "reduction_cells": 3.7591113671660423,
+    "bar_cells": 0.5,
+    "per_client_median_cells": {
+     "realmatch_fourtris": 0.24650124460458755,
+     "realmatch_fourwide": 3.679502487182617,
+     "realmatch_blueprint": 0.10675083473324776
+    },
+    "control_per_client_median_cells": {
+     "realmatch_fourtris": 1.2459156513214111,
+     "realmatch_fourwide": 1.2814947962760925,
+     "realmatch_blueprint": 1.2937220335006714
+    },
+    "frozen_per_client_median_cells": {
+     "realmatch_fourtris": 3.8056347370147705,
+     "realmatch_fourwide": 6.599661111831665,
+     "realmatch_blueprint": 3.90513277053833
+    },
+    "clears": true
+   },
+   "decomposition": {
+    "frame_component_pooled": 0.21145877712031547,
+    "read_component_vs_banked_pooled": 0.4452950510812317,
+    "reader_vs_banked_pooled": 0.23383627396091622,
+    "oracle_minus_exp210_oracle_pooled": 0.29003623686986824,
+    "note": "`frame_component_pooled` is the pooled F1 this card's read head gains when the frame is the renderer's truth lattice instead of its own learned frame; `read_component_vs_banked_pooled` is its truth-frame read against the banked `0.540030`; `oracle_minus_exp210_oracle_pooled` compares this card's truth-frame diagnostic with EXP-210's granted-frame diagnostic"
+   },
+   "claims": {
+    "the_learned_frame_reader_clears_the_banked_bar": {
+     "pooled": 0.7738666666666668,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": true,
+     "client_median": {
+      "realmatch_fourtris": 0.9576719576719577,
+      "realmatch_fourwide": 0.20730397422126745,
+      "realmatch_blueprint": 1.0
+     },
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": 0.24939495767195763,
+      "realmatch_fourwide": -0.19394402577873254,
+      "realmatch_blueprint": 0.31270699999999996
+     },
+     "fourwide_auroc": 0.7087061676389612,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": false,
+     "fourwide_above_chance": true,
+     "clears": false
+    },
+    "the_learned_frame_beats_the_frozen_lattice": {
+     "learned_median_cells": 0.24949315935373306,
+     "control_median_cells": 1.2814947962760925,
+     "frozen_median_cells": 4.008604526519775,
+     "reduction_cells": 3.7591113671660423,
+     "bar_cells": 0.5,
+     "per_client_median_cells": {
+      "realmatch_fourtris": 0.24650124460458755,
+      "realmatch_fourwide": 3.679502487182617,
+      "realmatch_blueprint": 0.10675083473324776
+     },
+     "control_per_client_median_cells": {
+      "realmatch_fourtris": 1.2459156513214111,
+      "realmatch_fourwide": 1.2814947962760925,
+      "realmatch_blueprint": 1.2937220335006714
+     },
+     "frozen_per_client_median_cells": {
+      "realmatch_fourtris": 3.8056347370147705,
+      "realmatch_fourwide": 6.599661111831665,
+      "realmatch_blueprint": 3.90513277053833
+     },
+     "clears": true
+    },
+    "the_control_does_not_lift": {
+     "pooled": 0.12186843381283335,
+     "reader_minus_control": 0.6519982328538334,
+     "margin": 0.02,
+     "clears": true
+    }
+   }
+  },
+  "1": {
+   "gates": {
+    "base_pooled_reproduced": true,
+    "base_board_median_reproduced": true,
+    "base_client_median_reproduced": true,
+    "decision_population_is_120_boards": true,
+    "fit_population_is_840_boards": true,
+    "frame_is_deterministic": true,
+    "reader_is_deterministic": true
+   },
+   "seconds": 681.063,
+   "totals": {
+    "base": 0.4556379977009091,
+    "reader": 0.7774512423189953,
+    "control": 0.06819739547635367,
+    "oracle": 0.9904829883416607
+   },
+   "detail": {
+    "base": {
+     "pooled": 0.4556379977009091,
+     "board_median": 0.39801980198019804,
+     "client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 0.8408305762407513,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632309026287757
+     }
+    },
+    "reader": {
+     "pooled": 0.7774512423189953,
+     "board_median": 0.957427536231884,
+     "client_median": {
+      "realmatch_fourtris": 0.9746106251333475,
+      "realmatch_fourwide": 0.13146551724137934,
+      "realmatch_blueprint": 1.0
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 0.99795108425044,
+      "realmatch_fourwide": 0.6717623913481953,
+      "realmatch_blueprint": 0.9993127672571778
+     }
+    },
+    "control": {
+     "pooled": 0.06819739547635367,
+     "board_median": 0.0,
+     "client_median": {
+      "realmatch_fourtris": 0.0,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.0
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 0.4818711609254204,
+      "realmatch_fourwide": 0.12751320258009763,
+      "realmatch_blueprint": 0.28739044664448676
+     }
+    },
+    "oracle": {
+     "pooled": 0.9904829883416607,
+     "board_median": 1.0,
+     "client_median": {
+      "realmatch_fourtris": 1.0,
+      "realmatch_fourwide": 0.972972972972973,
+      "realmatch_blueprint": 1.0
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 1.0,
+      "realmatch_fourwide": 0.9992900724884137,
+      "realmatch_blueprint": 1.0
+     }
+    }
+   },
+   "localisation": {
+    "learned_median_cells": 0.10352454707026482,
+    "control_median_cells": 1.2745133638381958,
+    "frozen_median_cells": 4.008604526519775,
+    "reduction_cells": 3.9050799794495106,
+    "bar_cells": 0.5,
+    "per_client_median_cells": {
+     "realmatch_fourtris": 0.09622824192047119,
+     "realmatch_fourwide": 4.359236001968384,
+     "realmatch_blueprint": 0.07522046938538551
+    },
+    "control_per_client_median_cells": {
+     "realmatch_fourtris": 1.2299785017967224,
+     "realmatch_fourwide": 1.3313554525375366,
+     "realmatch_blueprint": 1.2745133638381958
+    },
+    "frozen_per_client_median_cells": {
+     "realmatch_fourtris": 3.8056347370147705,
+     "realmatch_fourwide": 6.599661111831665,
+     "realmatch_blueprint": 3.90513277053833
+    },
+    "clears": true
+   },
+   "decomposition": {
+    "frame_component_pooled": 0.2130317460226654,
+    "read_component_vs_banked_pooled": 0.4504525956359101,
+    "reader_vs_banked_pooled": 0.23742084961324472,
+    "oracle_minus_exp210_oracle_pooled": 0.360674669134463,
+    "note": "`frame_component_pooled` is the pooled F1 this card's read head gains when the frame is the renderer's truth lattice instead of its own learned frame; `read_component_vs_banked_pooled` is its truth-frame read against the banked `0.540030`; `oracle_minus_exp210_oracle_pooled` compares this card's truth-frame diagnostic with EXP-210's granted-frame diagnostic"
+   },
+   "claims": {
+    "the_learned_frame_reader_clears_the_banked_bar": {
+     "pooled": 0.7774512423189953,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": true,
+     "client_median": {
+      "realmatch_fourtris": 0.9746106251333475,
+      "realmatch_fourwide": 0.13146551724137934,
+      "realmatch_blueprint": 1.0
+     },
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": 0.2725886251333475,
+      "realmatch_fourwide": -0.2733644827586207,
+      "realmatch_blueprint": 0.307879
+     },
+     "fourwide_auroc": 0.6717623913481953,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": false,
+     "fourwide_above_chance": true,
+     "clears": false
+    },
+    "the_learned_frame_beats_the_frozen_lattice": {
+     "learned_median_cells": 0.10352454707026482,
+     "control_median_cells": 1.2745133638381958,
+     "frozen_median_cells": 4.008604526519775,
+     "reduction_cells": 3.9050799794495106,
+     "bar_cells": 0.5,
+     "per_client_median_cells": {
+      "realmatch_fourtris": 0.09622824192047119,
+      "realmatch_fourwide": 4.359236001968384,
+      "realmatch_blueprint": 0.07522046938538551
+     },
+     "control_per_client_median_cells": {
+      "realmatch_fourtris": 1.2299785017967224,
+      "realmatch_fourwide": 1.3313554525375366,
+      "realmatch_blueprint": 1.2745133638381958
+     },
+     "frozen_per_client_median_cells": {
+      "realmatch_fourtris": 3.8056347370147705,
+      "realmatch_fourwide": 6.599661111831665,
+      "realmatch_blueprint": 3.90513277053833
+     },
+     "clears": true
+    },
+    "the_control_does_not_lift": {
+     "pooled": 0.06819739547635367,
+     "reader_minus_control": 0.7092538468426417,
+     "margin": 0.02,
+     "clears": true
+    }
+   }
+  },
+  "2": {
+   "gates": {
+    "base_pooled_reproduced": true,
+    "base_board_median_reproduced": true,
+    "base_client_median_reproduced": true,
+    "decision_population_is_120_boards": true,
+    "fit_population_is_840_boards": true,
+    "frame_is_deterministic": true,
+    "reader_is_deterministic": true
+   },
+   "seconds": 693.965,
+   "totals": {
+    "base": 0.4556379977009091,
+    "reader": 0.7127282638321067,
+    "control": 0.0668639053254438,
+    "oracle": 0.9839281493736706
+   },
+   "detail": {
+    "base": {
+     "pooled": 0.4556379977009091,
+     "board_median": 0.39801980198019804,
+     "client_median": {
+      "realmatch_fourtris": 0.44047619047619047,
+      "realmatch_fourwide": 0.3496131042106321,
+      "realmatch_blueprint": 0.5030120481927711
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 0.8408305762407513,
+      "realmatch_fourwide": 0.6871657808792857,
+      "realmatch_blueprint": 0.8632309026287757
+     }
+    },
+    "reader": {
+     "pooled": 0.7127282638321067,
+     "board_median": 0.7675456389452333,
+     "client_median": {
+      "realmatch_fourtris": 0.820855614973262,
+      "realmatch_fourwide": 0.3865576102418208,
+      "realmatch_blueprint": 0.963225371120108
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 0.9869980576495511,
+      "realmatch_fourwide": 0.7613731821553112,
+      "realmatch_blueprint": 0.9930007227828909
+     }
+    },
+    "control": {
+     "pooled": 0.0668639053254438,
+     "board_median": 0.0,
+     "client_median": {
+      "realmatch_fourtris": 0.0,
+      "realmatch_fourwide": 0.0,
+      "realmatch_blueprint": 0.014835164835164835
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 0.5716287395016104,
+      "realmatch_fourwide": 0.33985881582679633,
+      "realmatch_blueprint": 0.3176080724499395
+     }
+    },
+    "oracle": {
+     "pooled": 0.9839281493736706,
+     "board_median": 1.0,
+     "client_median": {
+      "realmatch_fourtris": 1.0,
+      "realmatch_fourwide": 0.9466571834992888,
+      "realmatch_blueprint": 1.0
+     },
+     "client_auroc": {
+      "realmatch_fourtris": 1.0,
+      "realmatch_fourwide": 0.9989106932361904,
+      "realmatch_blueprint": 1.0
+     }
+    }
+   },
+   "localisation": {
+    "learned_median_cells": 0.5693212747573853,
+    "control_median_cells": 1.2661328315734863,
+    "frozen_median_cells": 4.008604526519775,
+    "reduction_cells": 3.43928325176239,
+    "bar_cells": 0.5,
+    "per_client_median_cells": {
+     "realmatch_fourtris": 0.5573762655258179,
+     "realmatch_fourwide": 2.899232268333435,
+     "realmatch_blueprint": 0.4922441691160202
+    },
+    "control_per_client_median_cells": {
+     "realmatch_fourtris": 1.2191660404205322,
+     "realmatch_fourwide": 1.4750707745552063,
+     "realmatch_blueprint": 1.2661328315734863
+    },
+    "frozen_per_client_median_cells": {
+     "realmatch_fourtris": 3.8056347370147705,
+     "realmatch_fourwide": 6.599661111831665,
+     "realmatch_blueprint": 3.90513277053833
+    },
+    "clears": true
+   },
+   "decomposition": {
+    "frame_component_pooled": 0.2711998855415638,
+    "read_component_vs_banked_pooled": 0.44389775666792,
+    "reader_vs_banked_pooled": 0.17269787112635615,
+    "oracle_minus_exp210_oracle_pooled": 0.38791430523952564,
+    "note": "`frame_component_pooled` is the pooled F1 this card's read head gains when the frame is the renderer's truth lattice instead of its own learned frame; `read_component_vs_banked_pooled` is its truth-frame read against the banked `0.540030`; `oracle_minus_exp210_oracle_pooled` compares this card's truth-frame diagnostic with EXP-210's granted-frame diagnostic"
+   },
+   "claims": {
+    "the_learned_frame_reader_clears_the_banked_bar": {
+     "pooled": 0.7127282638321067,
+     "banked": 0.5400303927057506,
+     "bar": 0.5600303927057506,
+     "pooled_beats_banked": true,
+     "client_median": {
+      "realmatch_fourtris": 0.820855614973262,
+      "realmatch_fourwide": 0.3865576102418208,
+      "realmatch_blueprint": 0.963225371120108
+     },
+     "client_median_change_vs_banked": {
+      "realmatch_fourtris": 0.11906061497326204,
+      "realmatch_fourwide": -0.004193389758179233,
+      "realmatch_blueprint": 0.271617371120108
+     },
+     "fourwide_auroc": 0.7613731821553112,
+     "fourwide_bar": 0.52,
+     "no_client_harmed": true,
+     "fourwide_above_chance": true,
+     "clears": true
+    },
+    "the_learned_frame_beats_the_frozen_lattice": {
+     "learned_median_cells": 0.5693212747573853,
+     "control_median_cells": 1.2661328315734863,
+     "frozen_median_cells": 4.008604526519775,
+     "reduction_cells": 3.43928325176239,
+     "bar_cells": 0.5,
+     "per_client_median_cells": {
+      "realmatch_fourtris": 0.5573762655258179,
+      "realmatch_fourwide": 2.899232268333435,
+      "realmatch_blueprint": 0.4922441691160202
+     },
+     "control_per_client_median_cells": {
+      "realmatch_fourtris": 1.2191660404205322,
+      "realmatch_fourwide": 1.4750707745552063,
+      "realmatch_blueprint": 1.2661328315734863
+     },
+     "frozen_per_client_median_cells": {
+      "realmatch_fourtris": 3.8056347370147705,
+      "realmatch_fourwide": 6.599661111831665,
+      "realmatch_blueprint": 3.90513277053833
+     },
+     "clears": true
+    },
+    "the_control_does_not_lift": {
+     "pooled": 0.0668639053254438,
+     "reader_minus_control": 0.6458643585066629,
+     "margin": 0.02,
+     "clears": true
+    }
+   }
+  }
+ },
+ "seconds": 1806.964,
+ "decision_seconds": 31.484,
+ "population": {
+  "fit_clients": [
+   "web_clean_v4",
+   "web_glass_v4",
+   "web_flat_v4",
+   "minimal_dark_v4",
+   "minimal_light_v4",
+   "handheld_dmg_v4",
+   "handheld_pocket_v4",
+   "arcade_neon_v4",
+   "arcade_cga_v4",
+   "access_hc_v4",
+   "access_large_v4",
+   "custom_glass_v4",
+   "custom_tile_v4",
+   "battle_v4"
+  ],
+  "fit_boards_per_client": 60,
+  "fit_boards": 840,
+  "decision_clients": [
+   "realmatch_fourtris",
+   "realmatch_fourwide",
+   "realmatch_blueprint"
+  ],
+  "decision_boards": 120,
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+}

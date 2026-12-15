@@ -19241,3 +19241,27 @@ Claim `1` is refused in all three seeds: the pooled F1 `0.420970`-`0.434490` sit
 - Cost: one block at `3,072` MiB and `3,600` s cap, `8` threads; `840` v4 renders twice plus `120` decision renders a seed, two frame fits (`30` epochs over `840`) and two read fits (`16` epochs over `840`).
 - Disk: report under `2` MiB; no model weights retained (the fits are deterministic from the seeds and the script, so no artifact is stored).
 - Cheapest instrument: `scripts/exp211_learned_frame.py` (frame error, pooled/per-client F1, truth-frame diagnostic).
+
+
+**Result (one bounded block, `runs/exp211-learned-frame-job.json`, passed at `8f6cd55`, `1,812.657` s, peak commit `1,483,472,896` B under the `3,072` MiB cap).** All seven gates are green in every seed (`void: false`): the base reproduces `0.455638` pooled, board median `0.398020` and the three shipped client medians, the population is `120` decision boards and `840` fit boards a seed, and the frame and the read are both deterministic.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| learned-frame reader pooled F1 (bar `0.560030`) | `0.773867` | `0.777451` | `0.712728` |
+| `reader_oracle` pooled (truth-frame diagnostic, not a claim) | `0.985325` | `0.990483` | `0.983928` |
+| control pooled F1 (permuted frame targets) | `0.121868` | `0.068197` | `0.066864` |
+| reader board median (base `0.398020`) | `0.915770` | `0.957428` | `0.767546` |
+| reader `fourtris` median | `0.957672` | `0.974611` | `0.820856` |
+| reader `fourwide` median | `0.207304` | `0.131466` | `0.386558` |
+| reader `blueprint` median | `1.000000` | `1.000000` | `0.963225` |
+| `fourwide` AUROC (bar `0.520`) | `0.708706` | `0.671762` | `0.761373` |
+| learned frame error median (cells) | `0.249493` | `0.103525` | `0.569321` |
+| frozen lattice frame error median (cells) | `4.008605` | `4.008605` | `4.008605` |
+| control frame error median (cells) | `1.281495` | `1.274513` | `1.266133` |
+| frame-error reduction (cells, bar `0.50`) | `3.759111` | `3.905080` | `3.439283` |
+| learned frame error `fourtris` / `fourwide` / `blueprint` | `0.246501` / `3.679502` / `0.106751` | `0.096228` / `4.359236` / `0.075220` | `0.557376` / `2.899232` / `0.492244` |
+| `reader_oracle` `fourwide` median | `0.952381` | `0.972973` | `0.946657` |
+
+Claim `1` is refused overall, although not on the pooled number: the learned-frame reader clears the `0.560030` bar in every seed (`0.712728`-`0.777451`, `+0.233836`/`+0.237421`/`+0.172698` above the banked `0.540030`) and `fourwide` AUROC stays above `0.520` in every seed, but `no_client_harmed` fails in seeds `0` and `1`: `fourwide` median `0.207304` and `0.131466` sit `0.193944` and `0.273364` below the banked `0.401248` and `0.404830`; seed `2` alone clears all three clauses (`fourwide` median `0.386558`, gap `0.004193`). Claim `2` is met in every seed: median learned-frame error `0.249493`/`0.103525`/`0.569321` cells against the frozen lattice's `4.008605`, reductions `3.759111`/`3.905080`/`3.439283` cells above the `0.50`-cell bar. Claim `3` is met in every seed: the reader exceeds the permuted-frame control by `0.651998`/`0.709254`/`0.645864`. The kill does not close the ground: claim `1` is refused in all three seeds but claim `2` is met, so the joint learned-frame ground stays open with its measured cause.
+
+**Attribution and the oracle diagnostic.** At the renderer's own lattice the same trained read head reads `0.985325`/`0.990483`/`0.983928` pooled, with client medians `fourtris` `1.000000`/`1.000000`/`1.000000`, `blueprint` `1.000000`/`1.000000`/`1.000000` and `fourwide` `0.952381`/`0.972973`/`0.946657`. It is `0.290036`/`0.360675`/`0.387914` above EXP-210's granted-frame diagnostic (`0.695289`/`0.629808`/`0.596014`), because that read head was fitted on the frozen checkpoint's misregistered crops while this one is fitted at a near-truth learned frame. The decomposition: the truth-frame read exceeds the banked `0.540030` by `0.445295`/`0.450453`/`0.443898` pooled (`read_component_vs_banked_pooled`), the learned frame loses `0.211459`/`0.213032`/`0.271200` pooled against the truth frame (`frame_component_pooled`), and the learned-frame read ends `0.233836`/`0.237421`/`0.172698` above the banked read. The measured cause of the refusal is localisation transfer to `fourwide`: the frame head reads the other two clients at `0.096`-`0.559` cells but `fourwide` at `3.679502`/`4.359236`/`2.899232` cells, and at the truth frame the same read head reads `fourwide` at a `0.95`-`0.97` median. The ground stays open for a frame head that transfers to `fourwide`'s layout family. `src/` takes nothing: `0.455638` stays deployed and `0.540030` banked.
