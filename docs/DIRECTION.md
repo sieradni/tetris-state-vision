@@ -4780,3 +4780,21 @@ EXP-207 closed the fitted linear pixel-read family and named the residual obstac
 | pooled median abs dy over anchored boards (kill `0.60`) | `3.012393` | `2.978586` | `2.978586` |
 
 Both claims are refused on every clause and the kill fires in all three seeds (`10`/`10` median split, V-419), closing the caption-anchored vertical read on the ten fitted layouts. The measured cause is in `k`: it is **negative**, so the run the detector calls the caption sits below the slot top - it is the slot content, not the `HOLD` caption - and the detector finds a text run on only `60` of `164` boards and an anchor on `20` of the `84` decision boards. The panel-row obstacle stays open for a **box-derived** anchor: the hold panel's own rectangle, not its text (DIRECTION addendum one hundred and thirty-four). `src/` is untouched, `0.455638` stays deployed and `0.540030` banked.
+
+
+### 2026-12-15 - addendum one hundred and thirty-five: the box-geometry row finds other rectangles, not the panel's rectangle, and the kill fires (EXP-209)
+
+EXP-208 closed the caption-anchored vertical read and named the residual obstacle: the hold panel's own rectangle. EXP-209 priced the box route: in EXP-187's determined column band, an edge row is a flat row (`std < 0.015`) whose mean exceeds both neighbours' average by more than `0.012`, candidate boxes are edge pairs `1.4`-`3.4` cells apart scored on both edge strengths, interior flatness and ink, the best pair is the panel's box, and the slot is placed at `top + alpha * (bottom - top)` with `alpha` the median over the ten fitted layouts' `80` boards. The control is the runner-up box under the identical score on the same band (both arms anchored on exactly the boards with two or more candidate boxes); the reference is EXP-187's constant row.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| `alpha` | `-0.181384` | `1.027745` | `0.065803` |
+| fitted-layout IoU share | `0.000000` | `0.017857` | `0.000000` |
+| held-out real-match share / median abs dy (anchored) | `0.066667` / `1.174888` (60) | `0.000000` / `2.926774` (60) | `0.000000` / `1.293155` (60) |
+| held-out layout share / median abs dy (anchored) | `0.000000` / `1.220553` (12) | `0.000000` / `3.682147` (12) | `0.000000` / `1.723787` (12) |
+| naming, held-out real-match / layout (bar `0.50`) | `0.116667` / `0.000000` | `0.216667` / `0.125000` | `0.100000` / `0.125000` |
+| pooled share margin to the runner-up-box control (bar `+0.20`) | `0.000000` | `0.000000` | `0.000000` |
+| pooled median abs dy over anchored boards (kill `0.60`) | `1.193247` | `2.995333` | `1.436897` |
+| anchored decision boards | `72` | `72` | `72` |
+
+Both claims are refused on every clause and the kill fires in all three seeds (`36`/`36` median split, V-419), closing the box-geometry vertical read on the ten fitted layouts. The measured cause: the detector returns boxes on `152` of `164` boards but its best pair is another flat-lined region on many boards - fitted-layout median absolute row error `4.59`/`2.97`/`4.09` cells on the boards it was fitted to - and `alpha` changes sign and size across bootstrap draws (`-0.181384`/`1.027745`/`0.065803`), so the box top is not the panel's top. `alpha` is deterministic per seed (gate `read_is_deterministic`). Three vertical anchors on the same band are now closed: the fitted pixel read (EXP-207), the caption (EXP-208) and the box geometry (EXP-209). The panel-row obstacle stays open for a mechanism that does not anchor on the panel's own rectangle or its text (DIRECTION addendum one hundred and thirty-five). `src/` is untouched, `0.455638` stays deployed and `0.540030` banked.
