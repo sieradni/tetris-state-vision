@@ -19291,3 +19291,26 @@ Claim `1` is refused overall, although not on the pooled number: the learned-fra
 - Disk: report under `2` MiB; no model weights retained (the fits are deterministic from the seeds and the script, so no artifact is stored).
 - Cheapest instrument: `scripts/exp212_frame_norm.py` (frame error, pooled/per-client F1, truth-frame diagnostic).
 
+**Result (one bounded block, `runs/exp212-frame-norm-job.json`, passed at `8ce9e4d`, `1,657.940` s, peak commit `1,488,302,080` B under the `3,072` MiB cap).** All seven gates are green in every seed (`void: false`): the base reproduces `0.455638` pooled, board median `0.398020` and the three shipped client medians, the population is `120` decision boards and `840` fit boards a seed, and the frame and the read are both deterministic.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| learned-frame reader pooled F1 (bar `0.560030`) | `0.833269` | `0.667787` | `0.797546` |
+| `reader_oracle` pooled (truth-frame diagnostic, not a claim) | `0.986493` | `0.989189` | `0.985792` |
+| control pooled F1 (permuted frame targets) | `0.003152` | `0.006506` | `0.050458` |
+| reader `fourtris` median | `0.857143` | `0.229391` | `0.641711` |
+| reader `fourwide` median | `0.891813` | `0.935065` | `0.931818` |
+| reader `blueprint` median | `0.857143` | `0.748703` | `0.871381` |
+| `fourwide` AUROC (bar `0.520`) | `0.981916` | `0.989311` | `0.988366` |
+| learned frame error median (cells) | `0.225122` | `0.261093` | `0.234896` |
+| frozen lattice frame error median (cells) | `4.008605` | `4.008605` | `4.008605` |
+| control frame error median (cells) | `1.117136` | `0.885761` | `0.997402` |
+| frame-error reduction (cells, bar `0.50`) | `3.783482` | `3.747511` | `3.773708` |
+| learned frame error `fourtris` / `fourwide` / `blueprint` | `0.205794` / `0.219478` / `0.284066` | `0.258809` / `0.180815` / `0.405035` | `0.191340` / `0.442744` / `0.228810` |
+| `fourwide` learned-frame reduction vs frozen (cells) | `6.380183` | `6.418846` | `6.156917` |
+| `reader_oracle` `fourwide` median | `0.960000` | `0.966275` | `0.953463` |
+
+Claim `1` is refused overall although the requested targets are met: the learned-frame reader clears the `0.560030` bar in every seed (`0.833269`/`0.667787`/`0.797546`), `fourwide` median meets or beats its banked value in every seed (`0.891813`/`0.935065`/`0.931818` against `0.401248`/`0.404830`/`0.390751`, gaps `+0.490565`/`+0.530235`/`+0.541067`; AUROC `0.981916`/`0.989311`/`0.988366` above `0.520`), and `no_client_harmed` clears seed `0` (`fourtris` `+0.148866`, `blueprint` `+0.169850`); it fails seeds `1` and `2` on `fourtris` (`0.229391`/`0.641711` against the banked `0.708277`/`0.701795`, gaps `-0.472631`/`-0.060084`). Claim `2` is met in every seed: `fourwide` learned-frame error is `0.219478`/`0.180815`/`0.442744` cells (all `<= 0.50`, reductions against the frozen lattice's `6.599661` of `6.380183`/`6.418846`/`6.156917`), and the overall median falls from `4.008605` cells to `0.225122`/`0.261093`/`0.234896` (reductions `3.783482`/`3.747511`/`3.773708` cells above the `0.50` bar). Claim `3` is met in every seed: the reader exceeds the permuted-frame control by `0.830117`/`0.661281`/`0.747088`. The kill does not close the ground: claim `1` is not refused in all three seeds (seed `0` clears) and claim `2` is met, so the ground stays open with its measured cause; the attribution is `frame-norm-lifts-fourwide-read-short`.
+
+**Attribution and the oracle diagnostic.** The `fourwide` localisation failure is removed. At the renderer's own lattice the read head reads `0.986493`/`0.989189`/`0.985792` pooled, `0.291204`/`0.359380`/`0.389778` above EXP-210's granted-frame diagnostic (`0.695289`/`0.629808`/`0.596014`), with `fourwide` median `0.960000`/`0.966275`/`0.953463` and pooled `0.959124`/`0.966532`/`0.957377`. The decomposition is `frame_component_pooled` `0.153224`/`0.321402`/`0.188246`, `read_component_vs_banked_pooled` `0.446462`/`0.449158`/`0.445762`, and `reader_vs_banked_pooled` `0.293239`/`0.127756`/`0.257516`. Per client, the frame component is `fourtris` `0.240721`/`0.757348`/`0.405619`, `fourwide` `0.064782`/`0.041362`/`0.027496` and `blueprint` `0.169644`/`0.350348`/`0.183919`. The remaining shortfall is the `fourtris` read at the learned frame: at the truth frame `fourtris` reads `1.000000` pooled in every seed, while at the learned frame its median is `0.857143`/`0.229391`/`0.641711` and its pooled read is `0.758921`/`0.242652`/`0.594381` although its learned-frame error is only `0.205794`/`0.258809`/`0.191340` cells and its AUROC stays `0.978588`/`0.789802`/`0.973166`. So the failing term is the read head's logit-thresholded F1 on `fourtris` under a sub-cell learned-frame offset of about `0.19`-`0.26` cells, not `fourwide` localisation (whose frame error reaches `0.442744` cells in seed `2` with a frame component of only `0.027496`). The ground stays open for a read head that tolerates sub-cell frame error, or a calibrated read threshold, on `fourtris`. `src/` takes nothing: `0.455638` stays deployed and `0.540030` banked.
+
