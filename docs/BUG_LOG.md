@@ -9039,4 +9039,4 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Detection class: **resource-budget** (a declared memory ceiling bound by a retained copy, not by the mechanism).
   Instrument: the bounded runner's Windows Job commitment ceiling and its receipt; the failed receipt is retained as
   `runs/exp210-trained-reader-attempt1-job.json` and the block re-runs from the clean tree as
-  `runs/exp210-trained-reader-job.json`. A named green run is required before this entry closes.
+  `runs/exp210-trained-reader-job.json`. Named green run: `runs/exp210-trained-reader-job.json` passed at `c9364b8` in `1,182.762` s with `git_dirty: false` and peak commit `1,171,345,408` B under the `2,048` MiB cap.

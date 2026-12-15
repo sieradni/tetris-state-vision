@@ -1,0 +1,34 @@
+{
+  "status": "underpriced",
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/exp210_trained_reader.py",
+    "--report",
+    "docs/exp210-trained-reader.json"
+  ],
+  "exit_code": 126,
+  "launch_budget": {
+    "verdict": "launch-budget-refused",
+    "declaration": {
+      "memory_mib": 2048.0,
+      "memory_bytes": 2147483648,
+      "wall_seconds": 2400.0
+    },
+    "memory": {
+      "verdict": "launch-budget-refused",
+      "reason": "no measured cost in the record: a declaration cannot be priced against nothing, and an unpriced declaration is what V-317 and V-318 record as the defect"
+    },
+    "wall": {
+      "verdict": "launch-budget-refused",
+      "reason": "no measured cost in the record: a declaration cannot be priced against nothing, and an unpriced declaration is what V-317 and V-318 record as the defect"
+    },
+    "reasons": [
+      "no measured cost in the record: a declaration cannot be priced against nothing, and an unpriced declaration is what V-317 and V-318 record as the defect"
+    ]
+  },
+  "git_head": "c9364b8781b460d6f11952b5de511123b93d7bb1",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision"
+}

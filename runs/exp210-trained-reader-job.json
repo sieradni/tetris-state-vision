@@ -1,0 +1,73 @@
+{
+  "supervisor_pid": 21908,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/exp210_trained_reader.py",
+    "--report",
+    "docs/exp210-trained-reader.json"
+  ],
+  "git_head": "c9364b8781b460d6f11952b5de511123b93d7bb1",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 2147483648,
+  "wall_seconds": 2400.0,
+  "work_items": 10000,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "8",
+    "MKL_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "8",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "8",
+    "GOTO_NUM_THREADS": "8"
+  },
+  "thread_policy": {
+    "threads": 8,
+    "mode": "multi"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-bypassed",
+    "command": [
+      "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "scripts/exp210_trained_reader.py",
+      "--report",
+      "docs/exp210-trained-reader.json"
+    ],
+    "reason": "the only record for this argv is the failed attempt1 (V-427, 2080 MiB at the memory ceiling); the repair stores crops as float16 and standardises per batch (about 258 MB retained, no full-crop stack), so the 2048 MiB declaration prices the repaired mechanism and no passed record exists yet"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-0dbf1a157cc8400b90f0294f7b330281",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 16552419328,
+    "commit_limit_bytes": 38884544512,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 21350715392,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 34996090060,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 1182.762,
+  "child_pid": 25284,
+  "last_system_memory": {
+    "commit_bytes": 18848129024,
+    "commit_limit_bytes": 38884544512,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 19514306560,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 1171345408
+}

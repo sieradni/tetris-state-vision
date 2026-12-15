@@ -19191,3 +19191,22 @@ bitwise identical). A gate that fails stops the card: the cause is found, the de
   renders a seed at `~0.28` s each, and `2` models a seed at `~16` epochs over `840` crops.
 - Disk: report under `2` MiB; no model weights retained (the fit is deterministic from the seed and
   the script, so no artifact is stored).
+
+
+**Result (one bounded block, `runs/exp210-trained-reader-job.json`, passed at `c9364b8`, `1,182.762` s, peak commit `1,171,345,408` B under the `2,048` MiB cap).** All six gates are green in every seed (`void: false`): the base reproduces `0.455638` pooled, board median `0.398020` and the three shipped client medians, the population is `120` decision boards and `840` fit boards a seed, and the reader is deterministic. The first block failed on the memory ceiling before any seed finished (`runs/exp210-trained-reader-attempt1-job.json`, retained); the repair (V-427) stores crops as `float16` and standardises per mini-batch, and no card field changed.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| reader pooled F1 (bar `0.560030`) | `0.429892` | `0.420970` | `0.434490` |
+| control pooled F1 (row-reversed truth) | `0.002810` | `0.004376` | `0.003309` |
+| reader board median (base `0.398020`) | `0.413025` | `0.423660` | `0.453079` |
+| reader `fourtris` median | `0.532722` | `0.537712` | `0.516402` |
+| reader `fourwide` median | `0.160028` | `0.290000` | `0.268468` |
+| reader `blueprint` median | `0.523864` | `0.524027` | `0.549323` |
+| `fourwide` shipped AUROC (bar `0.520`) | `0.704789` | `0.713418` | `0.687199` |
+| `reader_granted` pooled (diagnostic, not a claim) | `0.695289` | `0.629808` | `0.596014` |
+| `reader_granted` `fourwide` median | `0.323980` | `0.060124` | `0.039779` |
+
+Claim `1` is refused in all three seeds: the pooled F1 `0.420970`-`0.434490` sits below the `0.560030` bar (and below the shipped base's `0.455638`), and every client median is below its banked median (change `-0.185393`-`-0.142285` on `fourtris` and `blueprint`, `-0.241220`/`-0.114830`/`-0.122283` on `fourwide`), although the reader's own board median (`0.413025`-`0.453079`) is above the shipped base's `0.398020` and `fourwide`'s shipped AUROC stays above `0.520`. Claim `2` is met in all three seeds: the reader exceeds the row-reversed-label control by `0.416593`-`0.431181`, so the network reads spatial arrangement rather than label marginals. Both kill clauses hold in every seed (refused in all three seeds and `fourwide`'s banked-median gap exceeds `0.020`), so the kill fires and the trained-reader-at-shipped-frame ground closes.
+
+**The diagnostic is the informative number.** At the renderer's own lattice the same reader reads `0.695289`/`0.629808`/`0.596014` pooled, above the banked `0.540030` in every seed, with `fourtris` `0.763174`/`0.760263`/`0.758098`, `blueprint` `0.793617`/`0.787198`/`0.755311` and `fourwide` `0.323980`/`0.060124`/`0.039779`: the predicted frame costs the reader `0.161524`-`0.265397` pooled, and `fourwide` fails even at the true frame. The card is closed; `src/` takes nothing, `0.455638` stays deployed and `0.540030` banked.
