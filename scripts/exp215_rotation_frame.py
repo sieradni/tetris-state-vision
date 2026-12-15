@@ -511,10 +511,16 @@ def main(argv=None):
                        "candidate_quantiles": g.quantiles(verrors),
                        "control_median_cells": e.median(vctrl_errors),
                    }, "learned": {}, "truth": {}}
-            for mode, geos in (("learned", (vbase, vpred, vctrl)), ("truth", (vgeo, vgeo, vgeo))):
-                crops = [e.resize_rectify(vprepared[k], geos[0][k]) for k in range(len(vprepared))]
+            for mode in ("learned", "truth"):
+                arm_geos = {
+                    "baseline": vbase if mode == "learned" else vgeo,
+                    "candidate": vpred if mode == "learned" else vgeo,
+                    "control": vctrl if mode == "learned" else vgeo,
+                }
                 for arm, reader in (("baseline", baseline_reader), ("candidate", candidate_reader),
                                     ("control", control_reader)):
+                    crops = [e.resize_rectify(vprepared[k], arm_geos[arm][k])
+                             for k in range(len(vprepared))]
                     scored = g.score_detail(vrows, e.predict_reader(reader, crops))
                     vres[mode][arm] = {
                         "pooled": scored["pooled"], "client_pooled": scored["client_pooled"],
@@ -522,7 +528,7 @@ def main(argv=None):
                         "client_f1_quantiles": scored["client_f1_quantiles"],
                         "client_accuracy_quantiles": scored["client_accuracy_quantiles"],
                     }
-                del crops
+                    del crops
             variant_results[vname] = vres
             del vinputs, vrows, vprepared, vgeo, vfactors, vpitch, vbase, vpred, vctrl
             print(f"  seed {block} variant {vname} ({time.perf_counter()-seed_started:.1f} s)", flush=True)
