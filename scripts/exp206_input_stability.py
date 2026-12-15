@@ -202,7 +202,7 @@ def main(argv=None):
         return {"errors": errors, "cells": cells, "rate": 0.5*(fpr+fnr),
                 "confidence": stability(base_probability, perturbed_probability, visible),
                 "margin": float(np.mean(np.abs(logit[visible]))) if visible.any() else 0.0,
-                "density": 1.0-float(np.mean(base_probability[visible])) if visible.any() else 0.0,
+                "density": 1.0-float(np.mean(occupancy[visible])) if visible.any() else 0.0,
                 "flip": float(np.mean(((logit > 0) != (perturbed_logit > 0))[visible])) if visible.any() else 0.0,
                 "truth": truth, "occupancy": occupancy, "visible": visible}
 

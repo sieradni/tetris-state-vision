@@ -8965,3 +8965,16 @@ fails if the rule cannot find it - the case the real frames alone would not dist
   `runs/suite-checkpoint-r166-job.json` is retained.
 - Detection class: **writer bug** (state-page trim). The focused guard set (all prerequisite verdict tests plus EXP-204's)
   passed after the repair, and the suite was re-run from the clean tree as `runs/suite-checkpoint-r167-job.json`.
+
+## V-423 - the density nesting arm read softmax density instead of EXP-203's thresholded occupancy share
+
+- Symptom: EXP-206's first block (`runs/exp206-read-job.json`, `void: true`) failed exactly one gate in every seed,
+  `density_arm_reproduces_exp203`: the arm labelled `density` settled `0.192944` at coverage `0.75` against EXP-203's
+  `0.195111`. The candidate and control arms were unaffected, and the other eight gates were green.
+- Root cause: the diagnostic arm in `scripts/exp206_input_stability.py` computed `1 - mean(p_visible)`, the softmax
+  probability density, while EXP-203's confidence is `1 - share of visible cells predicted occupied` (the thresholded
+  occupancy share). Two different statistics shared one name, so the banked nesting gate was comparing like with unlike. It is
+  a definition bug in the diagnostic arm, not in the candidate confidence or its measurement.
+- Repair: the density arm now uses EXP-203's rule, `1 - mean((logit > 0)[visible])`. The failed receipt and report are
+  retained, the fix is committed, and the block was re-run from the clean tree as `runs/exp206-read2-job.json`.
+- Detection class: **writer/definition bug** (diagnostic arm). The card was not edited; its claims, gates and kill stand.
