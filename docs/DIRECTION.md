@@ -4763,3 +4763,20 @@ The record's named obstacle after the abstention ground closed was the hold pane
 | pooled held-out median abs dy (kill `0.60`) | `2.383601` | `2.488879` | `2.497192` |
 
 Both claims are refused on every clause: held-out IoU share `0.000` on all `84` held-out boards every seed, median absolute row error `2.384`-`2.497` cells on the held-out real-match group and `2.772`-`2.874` on the never-fitted layouts against the `0.60`-cell tolerance, naming `0.167`-`0.250` against `0.50`, and a pooled margin to the permuted-target control of `-0.048`/`-0.024`/`-0.060` - the candidate sits at or below the control. The kill fires in all three seeds (`42`/`42` median split, V-419), closing this fitted linear pixel-read family on ten fitted layouts: the read memorises its layouts to `0.006`-`0.010` cells (IoU share `0.696`-`0.958`) and carries nothing that names an unseen layout's hold panel. It beats EXP-187's constant row numerically (`2.38`-`2.50` against `4.67` cells on the held-out real-match) but not the panel's own `0.60`-cell tolerance. The panel-row obstacle stays open for a mechanism that reads the hold caption or box without a fitted-layout row label (DIRECTION addendum one hundred and thirty-three). `src/` is untouched, `0.455638` stays deployed and `0.540030` banked.
+
+
+### 2026-12-15 - addendum one hundred and thirty-four: the caption detector finds the slot content, not the caption, and the kill fires (EXP-208)
+
+EXP-207 closed the fitted linear pixel-read family and named the residual obstacle: the hold panel's row without a fitted-layout row label, with a caption- or box-derived anchor as the candidate. EXP-208 priced the caption route: in EXP-187's determined column band, a text run is a row run with ink fraction `>= 0.06`, height `0.15`-`0.60` cells and fill below `0.60`, the caption is the widest text run left-aligned within `0.75` cells of the band's left edge, and the slot is placed at `caption_top + k * caption_height` with `k` the median over the ten fitted layouts' `80` boards. The control is the same detector anchored on the next text run below the caption; the reference is EXP-187's constant row.
+
+| | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| `k` | `-0.755473` | `-0.679926` | `-0.679926` |
+| fitted-layout IoU share | `0.089286` | `0.125000` | `0.125000` |
+| held-out real-match share / median abs dy (anchored) | `0.000000` / `0.104029` (6) | `0.000000` / `0.075798` (6) | `0.000000` / `0.075798` (6) |
+| held-out layout share / median abs dy (anchored) | `0.000000` / `6.409275` (14) | `0.000000` / `6.424763` (14) | `0.000000` / `6.424763` (14) |
+| naming, held-out real-match / layout (bar `0.50`) | `0.100000` / `0.125000` | `0.100000` / `0.125000` | `0.100000` / `0.125000` |
+| pooled share margin to the next-run control (bar `+0.20`) | `0.000000` | `0.000000` | `0.000000` |
+| pooled median abs dy over anchored boards (kill `0.60`) | `3.012393` | `2.978586` | `2.978586` |
+
+Both claims are refused on every clause and the kill fires in all three seeds (`10`/`10` median split, V-419), closing the caption-anchored vertical read on the ten fitted layouts. The measured cause is in `k`: it is **negative**, so the run the detector calls the caption sits below the slot top - it is the slot content, not the `HOLD` caption - and the detector finds a text run on only `60` of `164` boards and an anchor on `20` of the `84` decision boards. The panel-row obstacle stays open for a **box-derived** anchor: the hold panel's own rectangle, not its text (DIRECTION addendum one hundred and thirty-four). `src/` is untouched, `0.455638` stays deployed and `0.540030` banked.
