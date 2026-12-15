@@ -18607,3 +18607,97 @@ ground stays open and is not closed by this card, and its stated consequence (th
 whole) does not bind. `src/` is untouched and `tetris-vision read` still settles every cell: the verdict is refused
 and the deployed read does not abstain. The median split carried `60` boards below and `60` at or above its `0.337444`
 median, so every clause of the kill was measurable under the V-419 rule.
+## EXP-205 - the same fitted risk, targeted at the pooled rate (`pooled-board-risk`)
+
+**Why the label and nothing else.** EXP-204 fitted the three features to "this board's error rate is below the fit median" on
+the **balanced** error and its score ranked that currency well - AUROC `0.863611`/`0.853889`/`0.863889` against the margin
+rule's `0.558056`, balanced settled error `0.965185`/`0.969269`/`0.959430` of the control's - yet the pooled ratio the bar reads
+rose to `1.165603`/`1.041629`/`1.178669` against `0.80`, and its weights put `3.811883`-`4.759331` on softmax density, the
+pooled-currency trap EXP-203 measured. So the change this card tests is one term only: **the target becomes the board's pooled
+per-cell error rate against the fit median**, with the features, the read, the control, the bar, the seeds, the gates and the
+kill all exactly as EXP-204 fixed them.
+
+**What the workspace guard enforces, and what this card must enforce itself.** The guard enforces the workflow contract
+(`tests/test_workflow_contract.py`: Population, Admission, Kill, Cost and Disk on every card, a numeric kill, the entry-page
+bound and a gate receipt that covers the head) and it enforces label-freedom only inside the reports of the two rules it names -
+EXP-155's `the_rule_is_label_free` and M16's crossing rule. It does not scan a new script for a client or family field (V-421).
+So this card enforces the exclusion itself: a `confidence_is_label_free` gate whose signatures prove the score takes the read's
+own arrays and nothing else, the source-level guard test added with EXP-204, and a recorded `supervision` field naming the only
+label used - the per-cell correctness on fit boards, reduced to the board's pooled rate.
+
+**Mechanism, one.** `pooled-board-risk`.
+
+1. **Features, the read's own outputs only, unchanged from EXP-204.** At the shipped frame: `softmax density`, the mean
+   predicted occupancy probability over visible cells; `margin`, the mean `|logit|` over visible cells (EXP-155's statistic); and
+   `disagreement`, the share of visible cells on which three label-free views disagree (EXP-202's statistic: the shipped read,
+   EXP-193's contrast-preserving featurisation, and a `0.9` resample).
+2. **Fit, on the fit boards only.** The three features are standardised by the fit population's mean and deviation and fitted by
+   the line's published Newton solver (imported, never typed - V-415) to the label "this board's **pooled per-cell error rate**
+   is below the fit population's median of that rate". That label is the only supervision. No client name, family name or
+   held-out board enters the fit or the score.
+3. **Score and coverage.** A decision board's score is the fitted probability that its pooled rate is below the fit median;
+   boards are ordered by it and the top share is settled, at coverages `0.75` and `0.50`.
+
+**Control that varies only the confidence source.** `margin_control` uses the **identical read, forward pass, boards and
+settled count** and ranks them by the `margin` feature alone - EXP-155's refused rule - so the card asks one question: does the
+pooled target beat the single statistic the record already refused, where EXP-204's balanced target did not?
+
+**Two currencies, both declared.** The settled **pooled error** is the read's per-cell error over the settled boards' visible
+cells; the settled **balanced error** is the unweighted mean over settled boards of `(FPR + FNR)/2`, which a class-balance
+artifact cannot buy. A target on the pooled rate must move the pooled currency without losing the balanced one, and both are
+read at both coverages.
+
+**Primary statistic.** The risk-coverage curve of the shipped read at coverages `0.75` and `0.50`, in both currencies, with the
+per-client settled risk beside it. Nothing is averaged across seeds or frames.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.20 --bar 0.020` plans `787` cases at `0.8` power, so `120`
+boards resolve `0.051200` on a per-board test and the card claims no per-board effect below that. Both claims are **ratio**
+claims on the pooled cell-level error over the settled cells (`>= 18,000` cells at coverage `0.75`, `>= 12,000` at `0.50`), the
+deciding population every card since EXP-143 has used; a ratio of `0.80` on those cells is far above what `24,000` cells
+resolve.
+
+**Population and protocol.** The `120` held-out boards of the standing block at `700000 + client_index*1000 + index` (`40` a
+held-out client), shipped frame only, one block, three seeds. A seed draws its own fit population - `180` boards, `60` a training
+client, at `600000 + 20000*s + client_index*1000 + index` - so the fit, its standardisation and its median label all move with
+the seed, and each seed reports `200` seeded bootstrap resamples (`205000 + block`) of the `120` decision boards for the spread.
+
+**Gates, checked before any claim is read, in every seed.** `base` `0.455638` at `1e-12` and the shipped board median `0.398020`
+at `1e-9`; `margin_control_reproduces_exp203`, the margin arm's settled risk at coverage `0.75` equal to EXP-203's `0.182833` at
+`1e-6`; `density_arm_reproduces_exp203`, the density arm's settled risk at `0.75` equal to EXP-203's `0.195111` at `1e-6`;
+`fit_target_is_the_pooled_rate`, the fit's median equal to the median of the fit boards' pooled rates at `1e-12`, which is the
+one gate this card adds because the target is the change; `coverage_matched`; `median_split_has_two_classes` with its counts;
+and `confidence_is_label_free`. A gate that does not reproduce stops the card: the cause is found, the defect is numbered in
+`docs/BUG_LOG.md`, the failed receipt is kept and the block re-runs from a clean tree.
+
+**Claims, fixed here.**
+
+1. `the_pooled_target_ranks_the_reads_errors` - **met** only if, in all three seeds, at coverage `0.75` the settled pooled error
+   is at most `0.80x` the margin control's **and** the settled balanced error is at most `0.80x` the control's **and** no
+   held-out client's settled risk exceeds its own population risk by more than `0.020`. The `0.80x` bar is the one EXP-155
+   refused the margin at `0.881x`, and it is not softened here.
+2. `the_pooled_target_beats_chance_at_its_own_coverage` - **met** only if, in all three seeds, at coverage `0.50` the settled
+   pooled error is at most `0.80x` the population's **and** the settled balanced error is at most `0.80x` the population's.
+
+- Population: `120` held-out boards, shipped frame, `180` fit boards a seed, three seeds, one block.
+- Admission: claims `1` and `2` met in all three seeds. Otherwise `src/` stays untouched, the mechanism claim is refused, and
+  the measured cause is named in the same closing work.
+- Kill: `0.520` - both claims refused in all three seeds and the fitted score's AUROC for "this board's error rate is below the
+  population median" below it in all three closes the fitted-risk ground. Its consequence is stated before the run: the
+  abstention ground then closes **as a whole**, because this is its last object, and the release surface stays "settle every
+  cell, refuse nothing" with no abstention instrument claimed.
+- Cost: one block at `2,048` MiB and `2,400` s. A seed renders `180` fit boards and the block renders the `120` decision boards
+  once, each at three views: `1,980` forwards, which at EXP-204's measured `879.557` s a block is `2,400` s to spare. One
+  three-parameter Newton fit a seed. No accelerator.
+- Disk: one report under `5` MB against the `1.5 GiB` a card may retain; no checkpoint.
+
+**Shape change, disclosed.** None to the model: encoder, head, checkpoint, feature width, inference image and both frames are
+unchanged, and nothing is trained. The card re-runs EXP-204's inference and fit with one changed label, and writes the settled
+set board by board in its report.
+
+**Seven answers (DIRECTION section 2).** *Mechanism*: a three-feature logistic risk score fitted on the fit boards' pooled rate.
+*Information*: EXP-204 measured that its features carry the ranking (AUROC `0.860463` in aggregate over its seeds) and that its
+label was the mismatch, so the label is the only untested term. *Generalization*: fitted on the training clients, decided on
+three never-fitted clients, with no client or family label anywhere. *Population*: `120` held-out boards, `180` fit boards a
+seed, three seeds. *Kill*: numeric, priced on the median split, with its consequence. *Cost*: `1,100` s expected, `2,400` s cap,
+under `5` MB. *Learning-path check*: nothing is trained, the checkpoint is unchanged, and the banked nesting gates prove the
+margin and density arms reproduce EXP-203's own numbers before any claim is read.
