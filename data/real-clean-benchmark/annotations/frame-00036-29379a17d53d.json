@@ -1,0 +1,1085 @@
+{
+  "board": {
+    "rows": [
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ],
+      [
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        },
+        {
+          "occupied": null,
+          "semantic": null,
+          "visibility": "visible"
+        }
+      ]
+    ],
+    "lattice": {
+      "origin": [
+        263.16939890710375,
+        1093.4790528233152
+      ],
+      "u": [
+        46.717668488160314,
+        0.0
+      ],
+      "v": [
+        0.0,
+        -46.92167577413479
+      ]
+    }
+  },
+  "active": {
+    "status": "unknown",
+    "piece": null,
+    "cells": []
+  },
+  "ghost": {
+    "status": "unknown",
+    "piece": null,
+    "cells": []
+  },
+  "queue": {
+    "items": [],
+    "visibility": "unknown",
+    "end_observed": false,
+    "start_observed": false
+  },
+  "hold": {
+    "status": "unknown",
+    "piece": null
+  },
+  "decision": "needs_review",
+  "schema_version": "1.1",
+  "producer": "human-annotation",
+  "model_id": null,
+  "player": 0
+}

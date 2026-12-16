@@ -1,4 +1,5 @@
 """M2 checkpoint inspection. Every result requires review; this is not release parsing."""
+from dataclasses import replace
 from pathlib import Path
 
 import torch
@@ -197,6 +198,7 @@ class ImageParser:
         self.model = model.cpu().eval()
         self.record = record
         self.max_side = record.get("metadata", {}).get("arguments", {}).get("max_side", 960)
+        self.clean_read = True
         # A read the artifact does not declare as measured may not name a panel slot.
         # `admitted` is set only with the fit's own measurement behind it, so the default
         # keeps every existing artifact reporting the panels `unknown`. The optional
@@ -231,6 +233,15 @@ class ImageParser:
         the only difference: the weights, the threshold and the document are unchanged, and the
         returned document carries the granted lattice, so what was sampled is verifiable.
         """
+        if lattice is None and getattr(self, "clean_read", True):
+            # A clean, unrotated screenshot has an exact structural read: detect the playfield
+            # rectangle, classify cells and match tetromino shapes beside and above it. It is
+            # used only when the structural read also finds the queue panel; otherwise the
+            # learned read runs unchanged (blurry, rotated, synthetic or unclear images).
+            from .clean import read_clean
+            clean_state, clean_info = read_clean(image)
+            if clean_state is not None and clean_info.get("queue"):
+                return replace(clean_state, model_id=self.record["weights_sha256"])
         prepared = prepare_image(image, max_side=self.max_side)
         if not bool(prepared.valid.any()):
             return VisionState(None, FallingPiece("unknown"), FallingPiece("unknown"),
