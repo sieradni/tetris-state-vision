@@ -19866,4 +19866,76 @@ per-board row scoring, whereas the rotation line is exhausted across seven mecha
 - Claim `2` `the_learned_detector_names_the_held_piece`: **refused** in all three seeds; naming is `0.200000`/`0.200000`/`0.200000` on held-out real-match and `0.166667`/`0.125000`/`0.208333` on held-out layout against `0.50`.
 - Kill: fires in all three seeds; the pooled held-out median absolute row error is `2.659734`/`2.347647`/`2.607835` cells against `0.60`, with the V-419 per-board median split at `42`/`42` of `84` boards in each seed. The control is matched (`14,081` parameters, `480` boards, same initialisation, order, optimiser and epochs, target permutation of all `480` boards) and the repeat detector is deterministic by weight and prediction hash; control held-out share is `0.000000` and its fitted-layout share is `0.000000`, while its held-out medians are `2.826730`/`2.768916`/`2.628971` cells on held-out real-match and `3.605000`/`5.056008`/`2.974359` on held-out layout.
 - Diagnosis is recorded in `docs/exp223-learned-panel-row.json` under `diagnosis`: the learned vertical detector memorises the appearance and vertical position of the ten fitted layouts (`0.048`-`0.208` cells on fitted layouts, `0.417`-`0.958` fitted real-match share) and carries no layout-invariant panel-row cue to the three never-fitted real-match clients or the two never-fitted layouts; it improves held-out real-match row error over the permuted control but both arms have zero held-out IoU share.
-- Next direction: the panel-row ground now has four closed routes on the ten fitted layouts (fitted linear pixel read EXP-207, caption anchor EXP-208, box-geometry anchor EXP-209, learned vertical detector EXP-223). A successor card must name a layout-invariant vertical cue measured on new layouts (a user decision) or move to another open state target with a held-out split.
+- Next direction: the panel-row ground now has four closed routes on the ten fitted layouts (fitted linear pixel read EXP-207, caption anchor EXP-208, box-geometry anchor EXP-209, learned vertical detector EXP-223). A successor card must name a layout-invariant vertical cue measured on new layouts (a user decision) or move to another open state target with a held-out split.## EXP-224 - a wider-context residual whole-board reader on the calibrated-mixture pipeline
+
+Pre-registered 2026-12-16 before the run. EXP-214's calibrated-mixture reader is the best clean
+pipeline (`0.956647`/`0.946244`/`0.969402` pooled F1) and its truth-frame residual is
+scoring-dominated (false-positive loss share about `0.69`-`0.93`), but the EXP-210/214 whole-board
+reader has only four stride-2 `3 x 3` convolutions, a `31 x 31` px receptive field
+(about `1.94 x 1.94` cells per cell). This card extends the EXP-210 reader family with a genuinely
+wider context branch on the now-fixed learned-frame pipeline; it does not reopen the closed
+frozen-frame cause or the rotation/panel-row routes.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.20 --bar 0.020` plans `787`
+cases at `0.8` power, so `120` boards resolve `0.051200` on a per-board clustered test; the primary
+clean `0.975000` and truth `0.980000` bars are absolute level bars above every EXP-214 baseline
+seed, not paired-effect claims, and no paired effect below `0.051200` is claimed on the `120`-board
+deciding population.
+
+- Mechanism (`wider-context`): baseline = the unchanged EXP-214 calibrated-mixture reader,
+  reproduced exactly by its own gate. Candidate = the same `3 -> 16 -> 32 -> 64 -> 64` stride-2
+  `3 x 3` trunk and `1 x 1` base logits plus a parallel context branch of `64 -> 64` `3 x 3`
+  convolutions with dilations `2`, `4`, `8` (padding equal to dilation) and ReLU followed by a
+  `1 x 1` convolution whose weight and bias are zero-initialised, added to the base logits; `171426`
+  parameters. Control = the same `171426`-parameter wider architecture and trainer on crops
+  rectified at the permuted-frame control head (frame targets permuted, seed `211999`) with the
+  truth label rows flipped vertically. Exact input mapping: each board is rendered with
+  `render_case_v4`, prepared with `prepare_image(max_side=read_parser.max_side)`; the unchanged
+  EXP-213/214 frame head reads the per-image per-channel standardised `192 x 216` frame input
+  (`3 -> 16` `5 x 5` stride 2, `16 -> 32 -> 64 -> 64 -> 64` `3 x 3`, ReLU, `64*12*14 -> 128 -> 6`
+  GELU, Adam `lr=1e-3`, `weight_decay=1e-4`, batch `16`, `60` epochs cosine); the reader reads
+  `160 x 320` crops rectified at the predicted frame (or truth frame diagnostic, or permuted control
+  frame), per-crop per-channel standardised, under the EXP-214 calibrated-mixture jitter (half
+  batches `0.5` cell translation/`0.03` pitch scale, half `0.75` cell/`0.05` pitch scale, seed
+  `216000 + epoch`, read shuffle seed `210000` each epoch, batch `16`, `24` epochs, Adam `lr=1e-3`,
+  `weight_decay=1e-4`, binary cross-entropy with logits); output is a `20 x 10` logit grid,
+  threshold `logit > 0`, no inference jitter.
+- Scoring: primary candidate-vs-baseline pooled F1 over visible cells of the `120` held-out
+  real-match boards (true positives/negatives at `logit > 0` against the truth grid); secondary
+  learned-vs-truth frame pooled F1, per-client board-F1 medians and quantiles, 13 controlled
+  truth-frame stress conditions (`offset_x` `+/-0.75`, `+/-1.0`, `+1.5`, diagonal `(1,1)`, pitch
+  scale `0.90/0.95/1.05/1.10`, rotation `1/2/5` degrees), five s4 client-geometry variants
+  (`aspect 0.92/1.08`, client rotate `+/-2`, `+5` degrees), and the exact truth-frame residual
+  decomposition (`gap_total`, `gap_threshold`, `gap_scoring`, TP/FN/FP/TN, per-client margins).
+- Claims: `1. the_wider_context_reader_clears_the_higher_clean_bar` - **met** only if in all three
+  seeds candidate learned-frame pooled F1 is `>= 0.975000` and `>=` the EXP-214 baseline pooled F1;
+  `2. the_wider_context_reader_holds_the_client_and_sweep_populations` - **met** only if in all
+  three seeds every client median is within `0.020000` of baseline and clears the banked client
+  median, every one of the 13 stress conditions is `>= baseline - 0.020000` with the seven mild
+  gates clear, and every one of the four geometry gate variants is `>= 0.850000` and within
+  `0.030000` of baseline; `3. the_wider_context_reader_beats_its_control` - **met** only if in all
+  three seeds candidate pooled F1 minus control pooled F1 is `>= 0.020000`; `4.
+  the_truth_frame_residual_is_attributed` - **met** only if both baseline and candidate truth-frame
+  pooled F1 are `>= 0.950000` and both exact decomposition identities hold. Claims `1`-`2` are
+  reported and met or refused on their own clauses; `src/` stays untouched.
+- Population: `120` held-out real-match boards (three `REAL_MATCH_CLIENTS_V4` held-out clients x
+  `40`, seeds `700000 + client_index*1000 + index`, `index < 40`), three seeds `0,1,2`; `840` v4
+  training-roster fit boards a seed (14 `TRAIN_CLIENTS_V4` clients x `60`, seeds
+  `600000 + 20000*s + client_index*1000 + index`, `index < 60`), one block. The fit draw excludes
+  every held-out client and its seed range is disjoint from the decision split; all stress and
+  client-geometry variants re-render the same `120` held-out boards and are never fit.
+- Admission: all nine gates pass in every seed (base reproduction, decision population `120`, fit
+  population `840`, frame deterministic on repeat, baseline/candidate/control reader deterministic on
+  repeat, baseline reproduces the EXP-214 candidate learned pooled F1 to `1e-12` and truth pooled F1
+  to `1e-9`, control matched at `171426` parameters to the `60577`-parameter baseline); claims
+  `1`-`4` are reported and met or refused on their own clauses.
+- Kill: if in every seed the candidate learned-frame pooled F1 is below `0.975000` and the candidate truth-frame pooled F1 is below `0.980000`, the wider-context-reader ground on the calibrated-mixture pipeline is **void/closed**; if any seed clears either bar, the kill does not fire and the report states the measured cause of the remaining shortfall.
+- Cost: one block at `5,632` MiB and `6,000` s cap, `8` threads, `15,000` work items; per seed
+  `840` v4 fit renders plus `120` decision renders and the stress/client-variant harness, two frame
+  fits (`60` epochs each) and three reader fits (`24` epochs over the `840` fit crops: baseline,
+  wider candidate, wider control) plus prediction passes.
+- Disk: report under `8` MiB; no model weights retained (the fits are deterministic from the seeds
+  and the script, so no artifact is stored).
+- Cheapest instrument: `scripts/exp224_wider_context.py` (per-seed pooled and per-client scores,
+  truth decomposition, stress and client variants, determinism and baseline reproduction gates).
+
