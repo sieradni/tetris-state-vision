@@ -9586,3 +9586,12 @@ One item moved unchanged out of the entry point when its length guard reached `4
    while the cross-client map's logit is anti-ranked there (`0.186050`/`0.175564`/`0.173580`). The margin-restricted
    repair buys `0.183234`/`0.276779`/`0.212177` of exact-frame F1 at `0.070`-`0.121` of shipped-frame cost and is
    refused.
+
+## Archived from the entry point, 2026-12-16
+
+One item moved unchanged out of the entry point when its length guard reached `400` lines in the EXP-227 pass.
+
+21. **2026-12-06 (forty-six) - the soft rule keeps the clients and cannot reorient.** A KL-anchored self-training rule
+   reads `fourwide` at `0.002099`-class at the granted placement (AUROC `0.194816`-class, unadapted) while holding the shipped
+   frame to `0.526658`/`0.523095`/`0.531066`, `0.001`-`0.013` below the refit, keeping `fourtris`/`blueprint` at
+   `0.638`/`0.657`; cost met, both mechanism claims refused.
