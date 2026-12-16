@@ -1,0 +1,62 @@
+{
+  "supervisor_pid": 26436,
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-q"
+  ],
+  "git_head": "c6311010287e3fbf1cb2dacb2748486c7de11b50",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 4294967296,
+  "wall_seconds": 3600.0,
+  "work_items": 8000,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-admitted",
+    "declaration": {
+      "memory_mib": 4096.0,
+      "memory_bytes": 4294967296,
+      "wall_seconds": 3600.0
+    },
+    "memory": {
+      "verdict": "launch-budget-admitted",
+      "declared_bytes": 4294967296,
+      "required_bytes": 1740876800,
+      "headroom_bytes": 2554090496,
+      "reason": "memory: 4,096.0 MiB (4,294,967,296 B) clears the 1,660.2 MiB this record requires, with 2,554,090,496 B spare over the 1,328.2 MiB peak (1,392,701,440 B at runs/suite-checkpoint-r181-job.json); the pass that was admitted peaked at 1,360,498,688 B (1,297.5 MiB, runs/suite-checkpoint-r175-job.json)."
+    },
+    "wall": {
+      "verdict": "launch-budget-admitted",
+      "required_seconds": 1519.6525,
+      "headroom_seconds": 2080.3475,
+      "reason": "wall: 3,600.000 s clears the 1,519.652 s this record requires - 1.25x the 1,215.722 s the passing pass took (runs/suite-checkpoint-r175-job.json) - with 2,080.347 s spare."
+    },
+    "reasons": [
+      "memory: 4,096.0 MiB (4,294,967,296 B) clears the 1,660.2 MiB this record requires, with 2,554,090,496 B spare over the 1,328.2 MiB peak (1,392,701,440 B at runs/suite-checkpoint-r181-job.json); the pass that was admitted peaked at 1,360,498,688 B (1,297.5 MiB, runs/suite-checkpoint-r175-job.json).",
+      "wall: 3,600.000 s clears the 1,519.652 s this record requires - 1.25x the 1,215.722 s the passing pass took (runs/suite-checkpoint-r175-job.json) - with 2,080.347 s spare."
+    ]
+  },
+  "launch_refused": true,
+  "error": "ValueError(\"relative child executable '.venv/Scripts/python.exe' uses forward slashes; use an absolute path or backslash separators (V-030)\")",
+  "status": "failed",
+  "exit_code": 1,
+  "elapsed_seconds": 0.153
+}

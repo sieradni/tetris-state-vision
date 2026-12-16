@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\micha\Code\tetris-state-vision\scripts\run_bounded.py", line 388, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\micha\Code\tetris-state-vision\scripts\run_bounded.py", line 326, in main
+    state["child_executable"] = resolve_child_executable(command)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\micha\Code\tetris-state-vision\scripts\run_bounded.py", line 173, in resolve_child_executable
+    raise ValueError(f"relative child executable {executable!r} uses forward slashes; "
+                     "use an absolute path or backslash separators (V-030)")
+ValueError: relative child executable '.venv/Scripts/python.exe' uses forward slashes; use an absolute path or backslash separators (V-030)
