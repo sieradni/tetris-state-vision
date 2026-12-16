@@ -19844,8 +19844,8 @@ per-board row scoring, whereas the rotation line is exhausted across seven mecha
   pixels and column only; every board has a declared hold and playfield; candidate and permuted-target control are
   matched and the target permutation is a permutation; the candidate detector is deterministic on repeat; the median
   split has two classes); claims `1`-`2` are reported and met or refused on their own clauses; `src/` stays untouched.
-- Kill: if in all three seeds both claims are refused and the pooled held-out median absolute row error is above
-  `0.60` cells, the learned vertical-detector cue is **void/closed** on the fitted-layout split. The kill is priced on
+- Kill: if in all three seeds both claims are refused and the pooled held-out median absolute row error is above `0.60`
+  cells, the learned vertical-detector cue is **void/closed** on the fitted-layout split. The kill is priced on
   the per-board row error split at its median (V-419), and the report records that split's class counts. If both claims
   are refused but the pooled median is `<= 0.60` cells, or if either claim is met, the kill does not fire and the
   ground stays open for this cue.
