@@ -19794,3 +19794,65 @@ handling to inference.
 - Diagnosis is recorded in `docs/exp222-canonical-clean-head.json` under `diagnosis`: reader confidence is not an orientation selector, because the reader stays confident on mislocated rotated crops and the chosen angles are spread over wrong directions; the affine mapping and clean near-identity selection are sound.
 - Next direction: rotation handling on the single clean frame head is exhausted across augmentation, orientation head, learned gate, teacher anchor, dual selection, warm start and test-time canonicalisation; the next open parser ground is the panel-row read.
 
+## EXP-223 - the hold panel's row from a learned vertical detector on the fitted layouts
+
+Pre-registered 2026-12-16 before the run. EXP-222 closed the rotation-handling line on the clean frame head. The open
+parser ground in the record is the hold panel's **row**: EXP-207 closed a fitted linear pixel read of the determined
+column band, EXP-208 closed a caption anchor and EXP-209 closed a box-geometry anchor. EXP-209 named the successor cue:
+a learned detector on pixels, validated on the held-out layout split. This card prices that cue on the unchanged
+EXP-207 benchmark and its gates, and records why the panel-row read is chosen over another rotation or capacity variant:
+the panel-row ground is named open in the state and the current benchmark already declares its decision split and
+per-board row scoring, whereas the rotation line is exhausted across seven mechanisms.
+
+- Mechanism (`learned-detector`): baseline/reference = EXP-187's constant-row rectangle from its banked constants,
+  reproduced before any claim. Candidate = `RowDetector`, a small fully convolutional vertical detector trained from
+  scratch. Input mapping: `prepare_image(drawn.image, max_side=read_parser.max_side)` -> RGB frame -> channel-mean
+  grayscale -> crop `+-96` px around the EXP-187 predicted column centre -> bilinear resample to `48 x 160` -> divide
+  by `255` -> map `2x - 1` to `[-1, 1]`. Architecture: `Conv2d(1,16,3,pad=1)-ReLU-MaxPool2d(2,2)` ->
+  `Conv2d(16,32,3,pad=1)-ReLU-MaxPool2d(2,2)` -> `Conv2d(32,32,3,pad=1)-ReLU` -> mean over width ->
+  `Conv1d(32,1,1)` -> linear interpolation to `160` vertical bins -> softmax -> expectation of bin centres in `[0,1]`.
+  Target = rendered hold slot centre row as a fraction of prepared frame height. Fit: fixed synthetic corpus of `480`
+  boards (`48` slots x the `10` fitted clients of `blocks_of(1)`: the seven fitted layouts and three fitted real-match
+  clients), seeds beginning at `923000` and disjoint from every benchmark seed; Adam (`lr = 1e-3`,
+  `weight_decay = 1e-4`), batch `16`, `L1` loss on the centre-row fraction, `40` epochs, deterministic initialisation
+  and batch order per seed. Three seeds (`223101`, `223102`, `223103`) reuse the fixed corpus and vary model
+  initialisation and batch order. The predicted centre fraction is placed in the EXP-207 anchored box with the EXP-187
+  column and the banked slot height (`1.1666787` cells). Inference reads the prepared pixels and the EXP-187 column
+  only; no client, group, world or piece label enters the inference path.
+- Control, matched on the same corpus, architecture, initialisation, batch order, optimiser and epochs: the identical
+  training run with the corpus target rows permuted across boards (`PERMUTE_SEED = 223207`). Reference arm: EXP-187's
+  constant-row rectangle. Naming: unchanged `exp175_panel_box.silhouette_guess` on the anchored box.
+- Angle/variant grid: the single learned-detector cue over the fixed `480`-board fitted-client corpus, three
+  independent seeds (`223101`, `223102`, `223103`), and the two declared decision groups (held-out real-match `60`
+  boards, held-out layout `24` boards); the permuted-target control at the identical settings and the EXP-187
+  constant-row reference. No variant is selected after results.
+- Scoring function (label-free at inference): per board, so the detector's row read uses pixels and the predicted
+  column only; `union_iou(box, declared_hold)` against bar `0.50`, absolute row-centre error
+  `|(top+bottom)/2 - (hold_top+hold_bottom)/2| / cell` against median bar `0.60` cells, and unchanged
+  `silhouette_guess` naming agreement against bar `0.50`; pooled decision share margin to the permuted-target control
+  against `+0.20`.
+- Claims: `1. the_learned_detector_localizes_the_hold_panel` - **met** only if, in all three seeds, in each decision
+  group the candidate's anchored box reaches IoU `>= 0.50` on `>= 0.50` of boards and a median absolute row error
+  `<= 0.60` cells, and its pooled decision IoU share beats the permuted-target control's by `>= 0.20`.
+  `2. the_learned_detector_names_the_held_piece` - **met** only if, in all three seeds, naming the anchored box recovers
+  `>= 0.50` of the declared hold in each decision group.
+- Population: the declared `164`-board EXP-187/207 population (`56` fitted layout, `24` fitted real-match, `60`
+  held-out real-match, `24` held-out layout); decision groups = `84` held-out boards (`60` + `24`); one fixed
+  synthetic fit corpus of `480` boards from the ten fitted clients, disjoint from every benchmark seed; three seeds.
+- Admission: all nine gates pass in every seed (population counts `164`/`56`/`24`/`60`/`24`; column and reference row
+  reproduce EXP-187 to `5e-4`; fit corpus uses only the ten fitted clients and disjoint seeds; inference input takes
+  pixels and column only; every board has a declared hold and playfield; candidate and permuted-target control are
+  matched and the target permutation is a permutation; the candidate detector is deterministic on repeat; the median
+  split has two classes); claims `1`-`2` are reported and met or refused on their own clauses; `src/` stays untouched.
+- Kill: if in all three seeds both claims are refused and the pooled held-out median absolute row error is above
+  `0.60` cells, the learned vertical-detector cue is **void/closed** on the fitted-layout split. The kill is priced on
+  the per-board row error split at its median (V-419), and the report records that split's class counts. If both claims
+  are refused but the pooled median is `<= 0.60` cells, or if either claim is met, the kill does not fire and the
+  ground stays open for this cue.
+- Cost: one block at `5,632` MiB and `6,000` s cap, `8` threads, `15,000` work items; one `480`-board fitted-client
+  v4 render corpus plus `164` benchmark renders; per seed three deterministic `40`-epoch fits (`candidate`, `control`
+  and a repeat for determinism) on the fixed corpus, plus one naming pass over the `164` boards.
+- Disk: report under `4` MiB; no model weights retained (the fits are deterministic from the seeds and the script, so
+  no artifact is stored).
+- Cheapest instrument: `scripts/exp223_learned_panel_row.py` (per-seed per-group and per-client IoU/row/naming
+  summaries, pooled decision share and median split, bootstrap spread, and the reference reproduction).
