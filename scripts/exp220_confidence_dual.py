@@ -433,8 +433,8 @@ def main(argv=None):
             "clean_decision_boards": len(decision),
             "clean_baseline_confidence_median": e.median(selection["baseline_score"]),
             "clean_rotated_confidence_median": e.median(selection["rotated_score"]),
-            "clean_median_abs_logit_gap": e.median(np.asarray(selection["rotated_score"])
-                                                   - np.asarray(selection["baseline_score"])),
+            "clean_median_abs_logit_gap": float(np.median(np.asarray(selection["rotated_score"])
+                                                           - np.asarray(selection["baseline_score"]))),
             "oracle_selection_pooled": oracle_selector_score["pooled"],
             "variant_rotated_selected_share": {},
         }
