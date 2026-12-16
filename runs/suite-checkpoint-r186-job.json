@@ -1,0 +1,87 @@
+{
+  "supervisor_pid": 17044,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-q"
+  ],
+  "git_head": "2fb946e12818a705c14bfe893ce747292d6379cf",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 4294967296,
+  "wall_seconds": 3600.0,
+  "work_items": 8000,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-admitted",
+    "declaration": {
+      "memory_mib": 4096.0,
+      "memory_bytes": 4294967296,
+      "wall_seconds": 3600.0
+    },
+    "memory": {
+      "verdict": "launch-budget-admitted",
+      "declared_bytes": 4294967296,
+      "required_bytes": 1740876800,
+      "headroom_bytes": 2554090496,
+      "reason": "memory: 4,096.0 MiB (4,294,967,296 B) clears the 1,660.2 MiB this record requires, with 2,554,090,496 B spare over the 1,328.2 MiB peak (1,392,701,440 B at runs/suite-checkpoint-r181-job.json); the pass that was admitted peaked at 1,360,498,688 B (1,297.5 MiB, runs/suite-checkpoint-r175-job.json)."
+    },
+    "wall": {
+      "verdict": "launch-budget-admitted",
+      "required_seconds": 1519.6525,
+      "headroom_seconds": 2080.3475,
+      "reason": "wall: 3,600.000 s clears the 1,519.652 s this record requires - 1.25x the 1,215.722 s the passing pass took (runs/suite-checkpoint-r175-job.json) - with 2,080.347 s spare."
+    },
+    "reasons": [
+      "memory: 4,096.0 MiB (4,294,967,296 B) clears the 1,660.2 MiB this record requires, with 2,554,090,496 B spare over the 1,328.2 MiB peak (1,392,701,440 B at runs/suite-checkpoint-r181-job.json); the pass that was admitted peaked at 1,360,498,688 B (1,297.5 MiB, runs/suite-checkpoint-r175-job.json).",
+      "wall: 3,600.000 s clears the 1,519.652 s this record requires - 1.25x the 1,215.722 s the passing pass took (runs/suite-checkpoint-r175-job.json) - with 2,080.347 s spare."
+    ]
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-21de1bdc5a384641af2a1110491c1f82",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 22224752640,
+    "commit_limit_bytes": 38884544512,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 18239832064,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 34996090060,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 473.942,
+  "child_pid": 6996,
+  "last_system_memory": {
+    "commit_bytes": 24580030464,
+    "commit_limit_bytes": 38884544512,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 17274331136,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 1357602816
+}
