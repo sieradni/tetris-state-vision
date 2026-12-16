@@ -229,8 +229,13 @@ class HandoffCurrentPageTests(unittest.TestCase):
                               capture_output=True, text=True).stdout.strip()
         if not head:
             self.skipTest("not a git checkout")
-        ancestor = subprocess.run(["git", "merge-base", "--is-ancestor", recorded, head], cwd=ROOT)
-        self.assertEqual(ancestor.returncode, 0, "the gate head is not reachable from HEAD")
+        self.assertEqual(recorded, head,
+                         "the cited gate receipt must record this exact HEAD commit")
+        tracked = subprocess.run(["git", "ls-files", "--error-unmatch",
+                                  citations[0].group("receipt")],
+                                 cwd=ROOT, capture_output=True, text=True)
+        self.assertNotEqual(tracked.returncode, 0,
+                            "gate receipts are ignored artifacts and must not be tracked")
         changed = subprocess.run(["git", "diff", "--name-only", recorded, head], cwd=ROOT,
                                  capture_output=True, text=True).stdout.splitlines()
         moved = [name for name in changed if name.startswith(("src/", "scripts/"))]

@@ -305,6 +305,7 @@ class VerdictTests(unittest.TestCase):
         state = STATE.read_text(encoding="utf-8")
         self.assertIn("(ninety-seven)", state)
         self.assertIn("EXP-215", state)
+        self.assertIn("runs/suite-checkpoint-r187-job.json", state)
         self.assertIn("runs/suite-checkpoint-r185-job.json", state)
         self.assertIn("runs/suite-checkpoint-r184-job.json", state)
         for path in (README, GOALS, CARDS, CHANGELOG, BUG_LOG):
