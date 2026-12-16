@@ -1,0 +1,213 @@
+{"supervisor_pid": 9828, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "C:/Users/micha/Code/tetris-state-vision/scripts/exp215_rotation_frame.py", "--report", "C:/Users/micha/Code/tetris-state-vision/docs/exp215-rotation-frame.json"], "git_head": "23ffb20315622a89259b1cdfb53106df94dbb7af", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 4294967296, "wall_seconds": 5400.0, "work_items": 12000, "cpu_library_threads": {"OMP_NUM_THREADS": "8", "MKL_NUM_THREADS": "8", "OPENBLAS_NUM_THREADS": "8", "OPENBLAS_DEFAULT_NUM_THREADS": "8", "GOTO_NUM_THREADS": "8"}, "thread_policy": {"threads": 8, "mode": "multi"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "C:/Users/micha/Code/tetris-state-vision/scripts/exp215_rotation_frame.py", "--report", "C:/Users/micha/Code/tetris-state-vision/docs/exp215-rotation-frame.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-029caea9d38540ad968353dcc927243d", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 20749680640, "commit_limit_bytes": 38884544512, "physical_bytes": 33515835392, "available_physical_bytes": 17782263808, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 34996090060, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 4294967296}, "status": "admitted", "exit_code": null, "elapsed_seconds": 0.394}
+  decision realmatch_fourtris done
+  decision realmatch_fourwide done
+  decision realmatch_blueprint done
+  decision rows ready: base 0.455637998 median 0.398019802 frozen frame 4.009 cells
+  seed 0 fit frame corpus web_clean_v4 (15.4 s)
+  seed 0 fit frame corpus web_glass_v4 (34.5 s)
+  seed 0 fit frame corpus web_flat_v4 (45.7 s)
+  seed 0 fit frame corpus minimal_dark_v4 (56.8 s)
+  seed 0 fit frame corpus minimal_light_v4 (67.8 s)
+  seed 0 fit frame corpus handheld_dmg_v4 (78.5 s)
+  seed 0 fit frame corpus handheld_pocket_v4 (89.0 s)
+  seed 0 fit frame corpus arcade_neon_v4 (108.6 s)
+  seed 0 fit frame corpus arcade_cga_v4 (124.6 s)
+  seed 0 fit frame corpus access_hc_v4 (137.2 s)
+  seed 0 fit frame corpus access_large_v4 (151.1 s)
+  seed 0 fit frame corpus custom_glass_v4 (164.2 s)
+  seed 0 fit frame corpus custom_tile_v4 (177.9 s)
+  seed 0 fit frame corpus battle_v4 (191.7 s)
+  seed 0 frame heads trained (620.9 s)
+  seed 0 fit crop corpus web_clean_v4 (636.4 s)
+  seed 0 fit crop corpus web_glass_v4 (657.0 s)
+  seed 0 fit crop corpus web_flat_v4 (669.6 s)
+  seed 0 fit crop corpus minimal_dark_v4 (681.8 s)
+  seed 0 fit crop corpus minimal_light_v4 (693.8 s)
+  seed 0 fit crop corpus handheld_dmg_v4 (705.8 s)
+  seed 0 fit crop corpus handheld_pocket_v4 (717.5 s)
+  seed 0 fit crop corpus arcade_neon_v4 (738.8 s)
+  seed 0 fit crop corpus arcade_cga_v4 (756.6 s)
+  seed 0 fit crop corpus access_hc_v4 (770.7 s)
+  seed 0 fit crop corpus access_large_v4 (786.1 s)
+  seed 0 fit crop corpus custom_glass_v4 (800.6 s)
+  seed 0 fit crop corpus custom_tile_v4 (815.9 s)
+  seed 0 fit crop corpus battle_v4 (831.5 s)
+  seed 0 read heads trained (1082.2 s)
+  seed 0 stress offset_x_+0.75 (1107.4 s)
+  seed 0 stress offset_x_-0.75 (1108.4 s)
+  seed 0 stress offset_x_+1.0 (1109.2 s)
+  seed 0 stress offset_x_-1.0 (1109.9 s)
+  seed 0 stress offset_x_+1.5 (1110.6 s)
+  seed 0 stress offset_xy_1.0 (1111.4 s)
+  seed 0 stress scale_0.95 (1112.1 s)
+  seed 0 stress scale_0.90 (1112.9 s)
+  seed 0 stress scale_1.05 (1113.7 s)
+  seed 0 stress scale_1.10 (1114.5 s)
+  seed 0 stress rotate_1 (1115.7 s)
+  seed 0 stress rotate_2 (1116.9 s)
+  seed 0 stress rotate_5 (1118.3 s)
+  seed 0 variant aspect_0.92 (1157.4 s)
+  seed 0 variant aspect_1.08 (1191.8 s)
+  seed 0 variant client_rotate_+2 (1233.2 s)
+  seed 0 variant client_rotate_-2 (1275.1 s)
+  seed 0 variant client_rotate_+5 (1317.0 s)
+  seed 0 variant client_rotate_-5 (1359.0 s)
+  seed 0 variant client_rotate_+8 (1401.0 s)
+  seed 0: base 0.455638 baseline 0.956647 candidate 0.915730 control 0.010820 baseline oracle 0.958018 candidate oracle 0.964733 | frame 0.225 -> 0.256 cells | rotate+5 0.722689 -> 0.746319 | claims ['the_geometry_variants_hold', 'the_control_does_not_lift', 'the_frame_error_is_kept_on_clean_boards']
+  seed 1 fit frame corpus web_clean_v4 (7.7 s)
+  seed 1 fit frame corpus web_glass_v4 (17.8 s)
+  seed 1 fit frame corpus web_flat_v4 (23.0 s)
+  seed 1 fit frame corpus minimal_dark_v4 (28.9 s)
+  seed 1 fit frame corpus minimal_light_v4 (34.4 s)
+  seed 1 fit frame corpus handheld_dmg_v4 (39.8 s)
+  seed 1 fit frame corpus handheld_pocket_v4 (45.4 s)
+  seed 1 fit frame corpus arcade_neon_v4 (56.2 s)
+  seed 1 fit frame corpus arcade_cga_v4 (64.9 s)
+  seed 1 fit frame corpus access_hc_v4 (71.2 s)
+  seed 1 fit frame corpus access_large_v4 (78.6 s)
+  seed 1 fit frame corpus custom_glass_v4 (85.9 s)
+  seed 1 fit frame corpus custom_tile_v4 (92.6 s)
+  seed 1 fit frame corpus battle_v4 (99.6 s)
+  seed 1 frame heads trained (482.2 s)
+  seed 1 fit crop corpus web_clean_v4 (490.6 s)
+  seed 1 fit crop corpus web_glass_v4 (502.2 s)
+  seed 1 fit crop corpus web_flat_v4 (508.6 s)
+  seed 1 fit crop corpus minimal_dark_v4 (515.5 s)
+  seed 1 fit crop corpus minimal_light_v4 (521.8 s)
+  seed 1 fit crop corpus handheld_dmg_v4 (528.0 s)
+  seed 1 fit crop corpus handheld_pocket_v4 (534.5 s)
+  seed 1 fit crop corpus arcade_neon_v4 (546.2 s)
+  seed 1 fit crop corpus arcade_cga_v4 (556.2 s)
+  seed 1 fit crop corpus access_hc_v4 (563.7 s)
+  seed 1 fit crop corpus access_large_v4 (572.1 s)
+  seed 1 fit crop corpus custom_glass_v4 (579.9 s)
+  seed 1 fit crop corpus custom_tile_v4 (588.2 s)
+  seed 1 fit crop corpus battle_v4 (596.8 s)
+  seed 1 read heads trained (797.7 s)
+  seed 1 stress offset_x_+0.75 (822.0 s)
+  seed 1 stress offset_x_-0.75 (822.7 s)
+  seed 1 stress offset_x_+1.0 (823.5 s)
+  seed 1 stress offset_x_-1.0 (824.5 s)
+  seed 1 stress offset_x_+1.5 (825.6 s)
+  seed 1 stress offset_xy_1.0 (826.6 s)
+  seed 1 stress scale_0.95 (827.7 s)
+  seed 1 stress scale_0.90 (828.7 s)
+  seed 1 stress scale_1.05 (829.5 s)
+  seed 1 stress scale_1.10 (830.2 s)
+  seed 1 stress rotate_1 (831.0 s)
+  seed 1 stress rotate_2 (831.9 s)
+  seed 1 stress rotate_5 (832.9 s)
+  seed 1 variant aspect_0.92 (876.2 s)
+  seed 1 variant aspect_1.08 (913.4 s)
+  seed 1 variant client_rotate_+2 (959.6 s)
+  seed 1 variant client_rotate_-2 (1004.7 s)
+  seed 1 variant client_rotate_+5 (1050.1 s)
+  seed 1 variant client_rotate_-5 (1111.3 s)
+  seed 1 variant client_rotate_+8 (1187.4 s)
+  seed 1: base 0.455638 baseline 0.946244 candidate 0.914941 control 0.002033 baseline oracle 0.960227 candidate oracle 0.960395 | frame 0.261 -> 0.325 cells | rotate+5 0.727723 -> 0.753377 | claims ['the_geometry_variants_hold', 'the_control_does_not_lift', 'the_frame_error_is_kept_on_clean_boards']
+  seed 2 fit frame corpus web_clean_v4 (13.6 s)
+  seed 2 fit frame corpus web_glass_v4 (32.2 s)
+  seed 2 fit frame corpus web_flat_v4 (43.1 s)
+  seed 2 fit frame corpus minimal_dark_v4 (53.9 s)
+  seed 2 fit frame corpus minimal_light_v4 (64.6 s)
+  seed 2 fit frame corpus handheld_dmg_v4 (75.0 s)
+  seed 2 fit frame corpus handheld_pocket_v4 (85.0 s)
+  seed 2 fit frame corpus arcade_neon_v4 (104.9 s)
+  seed 2 fit frame corpus arcade_cga_v4 (120.7 s)
+  seed 2 fit frame corpus access_hc_v4 (133.0 s)
+  seed 2 fit frame corpus access_large_v4 (146.4 s)
+  seed 2 fit frame corpus custom_glass_v4 (159.3 s)
+  seed 2 fit frame corpus custom_tile_v4 (172.7 s)
+  seed 2 fit frame corpus battle_v4 (186.4 s)
+  seed 2 frame heads trained (774.3 s)
+  seed 2 fit crop corpus web_clean_v4 (788.8 s)
+  seed 2 fit crop corpus web_glass_v4 (808.3 s)
+  seed 2 fit crop corpus web_flat_v4 (819.8 s)
+  seed 2 fit crop corpus minimal_dark_v4 (831.3 s)
+  seed 2 fit crop corpus minimal_light_v4 (842.6 s)
+  seed 2 fit crop corpus handheld_dmg_v4 (853.7 s)
+  seed 2 fit crop corpus handheld_pocket_v4 (864.6 s)
+  seed 2 fit crop corpus arcade_neon_v4 (885.0 s)
+  seed 2 fit crop corpus arcade_cga_v4 (901.4 s)
+  seed 2 fit crop corpus access_hc_v4 (914.6 s)
+  seed 2 fit crop corpus access_large_v4 (929.0 s)
+  seed 2 fit crop corpus custom_glass_v4 (942.3 s)
+  seed 2 fit crop corpus custom_tile_v4 (956.6 s)
+  seed 2 fit crop corpus battle_v4 (970.9 s)
+  seed 2 read heads trained (1230.2 s)
+  seed 2 stress offset_x_+0.75 (1272.0 s)
+  seed 2 stress offset_x_-0.75 (1273.3 s)
+  seed 2 stress offset_x_+1.0 (1274.7 s)
+  seed 2 stress offset_x_-1.0 (1276.1 s)
+  seed 2 stress offset_x_+1.5 (1277.4 s)
+  seed 2 stress offset_xy_1.0 (1278.8 s)
+  seed 2 stress scale_0.95 (1280.2 s)
+  seed 2 stress scale_0.90 (1281.5 s)
+  seed 2 stress scale_1.05 (1282.8 s)
+  seed 2 stress scale_1.10 (1284.2 s)
+  seed 2 stress rotate_1 (1285.7 s)
+  seed 2 stress rotate_2 (1287.2 s)
+  seed 2 stress rotate_5 (1288.8 s)
+  seed 2 variant aspect_0.92 (1354.2 s)
+  seed 2 variant aspect_1.08 (1412.3 s)
+  seed 2 variant client_rotate_+2 (1485.3 s)
+  seed 2 variant client_rotate_-2 (1558.5 s)
+  seed 2 variant client_rotate_+5 (1632.2 s)
+  seed 2 variant client_rotate_-5 (1705.8 s)
+  seed 2 variant client_rotate_+8 (1780.0 s)
+  seed 2: base 0.455638 baseline 0.969402 candidate 0.921413 control 0.017047 baseline oracle 0.970327 candidate oracle 0.969247 | frame 0.235 -> 0.280 cells | rotate+5 0.731937 -> 0.728720 | claims ['the_control_does_not_lift', 'the_frame_error_is_kept_on_clean_boards']
+{
+ "void": false,
+ "attribution": "rotation-augmented-frame-fails",
+ "verdicts": {
+  "the_rotation_augmented_frame_closes_the_rotation_gap": "refused",
+  "the_clean_population_is_kept": "refused",
+  "the_geometry_variants_hold": "refused",
+  "the_control_does_not_lift": "met",
+  "the_frame_error_is_kept_on_clean_boards": "met"
+ },
+ "aggregation": {
+  "the_rotation_augmented_frame_closes_the_rotation_gap": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  },
+  "the_clean_population_is_kept": {
+   "per_seed": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "met": false
+  },
+  "the_geometry_variants_hold": {
+   "per_seed": {
+    "0": true,
+    "1": true,
+    "2": false
+   },
+   "met": false
+  },
+  "the_control_does_not_lift": {
+   "per_seed": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "met": true
+  },
+  "the_frame_error_is_kept_on_clean_boards": {
+   "per_seed": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "met": true
+  }
+ },
+ "kill_fired": true
+}
+{"supervisor_pid": 9828, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "C:/Users/micha/Code/tetris-state-vision/scripts/exp215_rotation_frame.py", "--report", "C:/Users/micha/Code/tetris-state-vision/docs/exp215-rotation-frame.json"], "git_head": "23ffb20315622a89259b1cdfb53106df94dbb7af", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 4294967296, "wall_seconds": 5400.0, "work_items": 12000, "cpu_library_threads": {"OMP_NUM_THREADS": "8", "MKL_NUM_THREADS": "8", "OPENBLAS_NUM_THREADS": "8", "OPENBLAS_DEFAULT_NUM_THREADS": "8", "GOTO_NUM_THREADS": "8"}, "thread_policy": {"threads": 8, "mode": "multi"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "C:/Users/micha/Code/tetris-state-vision/scripts/exp215_rotation_frame.py", "--report", "C:/Users/micha/Code/tetris-state-vision/docs/exp215-rotation-frame.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-029caea9d38540ad968353dcc927243d", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 20749680640, "commit_limit_bytes": 38884544512, "physical_bytes": 33515835392, "available_physical_bytes": 17782263808, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 34996090060, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 0}, "status": "passed", "exit_code": 0, "elapsed_seconds": 4437.035, "child_pid": 932, "last_system_memory": {"commit_bytes": 23246217216, "commit_limit_bytes": 38884544512, "physical_bytes": 33515835392, "available_physical_bytes": 17349632000, "counter_source": "GetPerformanceInfo"}, "peak_job_commit_bytes": 4143247360}

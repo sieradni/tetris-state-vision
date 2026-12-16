@@ -10,6 +10,10 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+### Research record
+
+- EXP-215 (2026-12-15): the repaired 3-seed report records that rotation augmentation of the frame head closes the rotated localisation gap (`client_rotate_+5` candidate pooled `0.910922`/`0.930153`/`0.957892` against baseline `0.722689`/`0.727723`/`0.731937`) while the clean-population claim (`0.915730`/`0.914941`/`0.921413` against baseline `0.956647`/`0.946244`/`0.969402`) and the geometry-variant claim are refused; defect V-428 records that attempt 1 scored every variant arm in the baseline frame, and its evidence is retained under `runs/exp215-rotation-frame-attempt1*`.
+
 ## [0.5.3] - 2026-12-13
 
 ### Added
