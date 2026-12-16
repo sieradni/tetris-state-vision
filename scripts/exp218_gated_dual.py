@@ -347,8 +347,8 @@ def main(argv=None):
         fit_control = e.predict_frames(control_frame, inputs_t)
         fit_gate = predict_gate(gate_net, inputs_t)
         fit_control_gate = predict_gate(control_gate, inputs_t)
-        fit_predicted = torch.where(fit_gate > 0, fit_rotated, fit_baseline)
-        fit_control_routed = torch.where(fit_control_gate > 0, fit_control, fit_baseline)
+        fit_predicted = torch.where((fit_gate > 0)[:, None, None], fit_rotated, fit_baseline)
+        fit_control_routed = torch.where((fit_control_gate > 0)[:, None, None], fit_control, fit_baseline)
         fit_routed_share = float((fit_gate > 0).float().mean())
         print(f"  seed {block} frame, control and gate heads trained ({time.perf_counter()-seed_started:.1f} s)", flush=True)
         del inputs_t, targets_t, factors_t, pitches_t, padded_t, fit_gate, fit_control_gate
@@ -394,8 +394,8 @@ def main(argv=None):
         raw_control_frames = e.predict_frames(control_frame, decision_inputs)
         gate_logits = predict_gate(gate_net, decision_inputs)
         control_gate_logits = predict_gate(control_gate, decision_inputs)
-        learned_frames = torch.where(gate_logits > 0, rotated_frames, baseline_frames)
-        control_frames = torch.where(control_gate_logits > 0, raw_control_frames, baseline_frames)
+        learned_frames = torch.where((gate_logits > 0)[:, None, None], rotated_frames, baseline_frames)
+        control_frames = torch.where((control_gate_logits > 0)[:, None, None], raw_control_frames, baseline_frames)
         routing = {"fit_routed_rotated_share": fit_routed_share,
                    "clean_routed_rotated_share": float((gate_logits > 0).float().mean()),
                    "clean_gate_median_logit": e.median(gate_logits.tolist()),
@@ -425,7 +425,7 @@ def main(argv=None):
         baseline_frame_repeat = e.predict_frames(baseline_frame, decision_inputs)
         rotated_frame_repeat = e.predict_frames(frame_net, decision_inputs)
         gate_repeat = predict_gate(gate_net, decision_inputs)
-        frame_repeat = torch.where(gate_repeat > 0, rotated_frame_repeat, baseline_frame_repeat)
+        frame_repeat = torch.where((gate_repeat > 0)[:, None, None], rotated_frame_repeat, baseline_frame_repeat)
         del baseline_crops, learned_crops, control_crops, oracle_crops
 
         baseline_score = g.score_detail(decision_rows, baseline_learned_logits)
@@ -583,8 +583,8 @@ def main(argv=None):
             vctrl_raw = e.predict_frames(control_frame, vin)
             vgate = predict_gate(gate_net, vin)
             vctrl_gate = predict_gate(control_gate, vin)
-            vpred = torch.where(vgate > 0, vrot, vbase)
-            vctrl = torch.where(vctrl_gate > 0, vctrl_raw, vbase)
+            vpred = torch.where((vgate > 0)[:, None, None], vrot, vbase)
+            vctrl = torch.where((vctrl_gate > 0)[:, None, None], vctrl_raw, vbase)
             routing["per_variant"][vname] = {
                 "routed_rotated_share": float((vgate > 0).float().mean()),
                 "gate_median_logit": e.median(vgate.tolist()),
