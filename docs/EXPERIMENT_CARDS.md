@@ -19520,3 +19520,47 @@ Claim `1` is refused overall although the requested targets are met: the learned
 - Disk: report under `4` MiB; no model weights retained (the fits are deterministic from the seeds and the script, so no artifact is stored).
 - Cheapest instrument: `scripts/exp216_mixture_frame.py` (frame error, pooled and per-client F1/cell-accuracy quantiles, stress sweep, client-geometry variants including `client_rotate_+/-5` and `+8`).
 
+### Result: EXP-216 - mixture augmentation closes the rotation gap but still fails the clean-population, geometry-variant and clean-frame-error claims
+
+**Result (run 2026-12-16, clean `6aeedce`, receipt `runs/exp216-mixture-frame-job.json` passed, elapsed `2,934.006` s, peak `4,168,454,144` B under `5,632` MiB; report `docs/exp216-mixture-frame.json`).** All eight gates are met in all three seeds, `void` is `false`, the kill does not fire and the attribution is `mixture-augmented-frame-gap-closed-clean-short`. The rotation-gap and control claims are met; the clean-population, geometry-variant and clean-frame-error claims are refused.
+
+**EXP-216 (2026-12-16): a mixture-augmented frame head keeps the rotated localisation gain but still fails the clean-population, geometry-variant and clean-frame-error claims.** The candidate trains the EXP-212 frame head with a `0.5` probability mixture of unrotated samples and samples rotated uniform in `[-8, 8]` degrees (seed `216000 + epoch`) feeding the EXP-214 calibrated-mixture reader, with the card fixed before the run. All eight gates pass in all three seeds; the 3-seed report is at clean `6aeedce` (receipt `runs/exp216-mixture-frame-job.json`, `2,934.01` s, peak `4,168,454,144` B under `5,632` MiB); `void` is `false`, the kill does not fire, and attribution is `mixture-augmented-frame-gap-closed-clean-short`. Candidate clean pooled F1 is `0.885189`/`0.904880`/`0.896139` against baseline `0.956647`/`0.946244`/`0.969402` and the `0.560030` bar over banked `0.540030`, with control pooled `0.025952`/`0.024122`/`0.010193` and candidate minus control `0.859237`/`0.880758`/`0.885947`; truth-frame pooled is baseline `0.958018`/`0.960227`/`0.970327` and candidate `0.955810`/`0.957838`/`0.959453`. The rotation-gap claim is **met**: at `client_rotate_+5` candidate learned pooled is `0.925717`/`0.940752`/`0.919052` against baseline `0.722689`/`0.727723`/`0.731937` (improvement `0.203028`/`0.213029`/`0.187115`), with frame error `0.263072`/`0.238315`/`0.245785` cells against baseline `0.601968`/`0.665269`/`0.609275`; at `client_rotate_-5` candidate is `0.929394`/`0.947153`/`0.900912` against `0.676053`/`0.641478`/`0.704080` (improvement `0.253342`/`0.305675`/`0.196832`), with frame error `0.319325`/`0.306186`/`0.349001` against `0.658984`/`0.672929`/`0.641386`; diagnostic `client_rotate_+8` candidate is `0.949201`/`0.933747`/`0.901796` against baseline `0.553186`/`0.565559`/`0.573238`, frame error `0.294675`/`0.421973`/`0.435711` against `1.067650`/`1.032519`/`1.055537`, and truth-frame pooled `0.958952`/`0.961633`/`0.965396` against baseline `0.963075`/`0.963733`/`0.972057`. The clean-population claim is **refused** in every seed: candidate pooled is more than `0.020` below baseline in all three seeds (shortfalls `0.071459`/`0.041365`/`0.073263`), all three seeds have `fourwide` cell accuracy p50 `0.935000`/`0.940000`/`0.935000` below `0.950000`, and all three have `fourwide` p95 `0.859240`/`0.887079`/`0.869318` below `0.900000`, though every client median beats its banked median and every p99 clause clears. The geometry-variant claim is **refused**: `aspect_0.92` candidate is `0.888306`/`0.886401`/`0.881652` against baseline `0.961098`/`0.944240`/`0.970456` and `aspect_1.08` candidate is `0.884919`/`0.913059`/`0.856817` against baseline `0.960000`/`0.938890`/`0.964658`, so the `0.030` no-harm margin fails on `aspect_0.92` in every seed (shortfalls `0.072792`/`0.057839`/`0.088804`) and on `aspect_1.08` in seeds `0` and `2` (shortfalls `0.075081` and `0.107841`; seed 1 shortfall `0.025831` stays within margin), while `client_rotate_+2` candidate `0.948641`/`0.957257`/`0.939762` against baseline `0.942431`/`0.925862`/`0.951971` and `client_rotate_-2` candidate `0.927384`/`0.950638`/`0.929431` against baseline `0.933673`/`0.901299`/`0.953986` hold. The control claim is **met**; the frame-error-kept claim is **refused** in seeds `0` and `2`: clean learned-frame median is `0.334088`/`0.330325`/`0.310038` cells against baseline `0.225122`/`0.261093`/`0.234896`, with candidate `p95` `0.652388`/`0.496013`/`0.680512` and `p99` `0.749042`/`0.530009`/`0.711346`. Report `docs/exp216-mixture-frame.json`; DIRECTION addendum one hundred and forty-two.
+
+| quantity | seed 0 | seed 1 | seed 2 |
+| --- | --- | --- | --- |
+| candidate clean pooled F1 | `0.885189` | `0.904880` | `0.896139` |
+| baseline clean pooled F1 | `0.956647` | `0.946244` | `0.969402` |
+| control pooled F1 | `0.025952` | `0.024122` | `0.010193` |
+| candidate minus control | `0.859237` | `0.880758` | `0.885947` |
+| baseline truth-frame pooled | `0.958018` | `0.960227` | `0.970327` |
+| candidate truth-frame pooled | `0.955810` | `0.957838` | `0.959453` |
+| clean frame median, baseline (cells) | `0.225122` | `0.261093` | `0.234896` |
+| clean frame median, candidate (cells) | `0.334088` | `0.330325` | `0.310038` |
+| candidate clean frame p95 (cells) | `0.652388` | `0.496013` | `0.680512` |
+| candidate clean frame p99 (cells) | `0.749042` | `0.530009` | `0.711346` |
+| `client_rotate_+5` candidate / baseline learned pooled | `0.925717` / `0.722689` | `0.940752` / `0.727723` | `0.919052` / `0.731937` |
+| `client_rotate_+5` improvement | `0.203028` | `0.213029` | `0.187115` |
+| `client_rotate_+5` frame median candidate / baseline | `0.263072` / `0.601968` | `0.238315` / `0.665269` | `0.245785` / `0.609275` |
+| `client_rotate_-5` candidate / baseline learned pooled | `0.929394` / `0.676053` | `0.947153` / `0.641478` | `0.900912` / `0.704080` |
+| `client_rotate_-5` improvement | `0.253342` | `0.305675` | `0.196832` |
+| `client_rotate_-5` frame median candidate / baseline | `0.319325` / `0.658984` | `0.306186` / `0.672929` | `0.349001` / `0.641386` |
+| `client_rotate_+8` candidate / baseline learned pooled | `0.949201` / `0.553186` | `0.933747` / `0.565559` | `0.901796` / `0.573238` |
+| `client_rotate_+8` frame median candidate / baseline | `0.294675` / `1.067650` | `0.421973` / `1.032519` | `0.435711` / `1.055537` |
+| `client_rotate_+8` truth candidate / baseline | `0.958952` / `0.963075` | `0.961633` / `0.963733` | `0.965396` / `0.972057` |
+| `aspect_0.92` candidate / baseline | `0.888306` / `0.961098` | `0.886401` / `0.944240` | `0.881652` / `0.970456` |
+| `aspect_0.92` difference | `-0.072792` | `-0.057839` | `-0.088804` |
+| `aspect_1.08` candidate / baseline | `0.884919` / `0.960000` | `0.913059` / `0.938890` | `0.856817` / `0.964658` |
+| `aspect_1.08` difference | `-0.075081` | `-0.025831` | `-0.107841` |
+| `client_rotate_+2` candidate / baseline | `0.948641` / `0.942431` | `0.957257` / `0.925862` | `0.939762` / `0.951971` |
+| `client_rotate_-2` candidate / baseline | `0.927384` / `0.933673` | `0.950638` / `0.901299` | `0.929431` / `0.953986` |
+| `fourwide` cell accuracy p50 (clean claim) | `0.935000` | `0.940000` | `0.935000` |
+| `fourwide` p95 (clean claim) | `0.859240` | `0.887079` | `0.869318` |
+
+- Claim `1` `the_mixture_frame_closes_the_rotation_gap`: **met** in all three seeds (`client_rotate_+5` and `client_rotate_-5` clear `0.850000`, improve baseline by at least `0.060000`, and keep frame error at or below `0.350000` cells).
+- Claim `2` `the_clean_population_is_kept`: **refused** in all three seeds (pooled is more than `0.020` below baseline; every seed also fails `fourwide` cell accuracy p50 below `0.950000` and `fourwide` p95 below `0.900000`).
+- Claim `3` `the_geometry_variants_hold`: **refused** in all three seeds (`aspect_0.92` loses more than `0.030` to baseline in every seed; `aspect_1.08` also loses more than `0.030` in seeds 0 and 2; `client_rotate_+2` and `-2` hold).
+- Claim `4` `the_control_does_not_lift`: **met** in all three seeds (candidate minus control `0.859237`/`0.880758`/`0.885947`, far above `0.020`).
+- Claim `5` `the_frame_error_is_kept_on_clean_boards`: **refused** in seeds `0` and `2` (seed 0 fails the within-`+0.100000` harm clause and p95, seed 2 fails p95; seed 1 meets every clause).
+- The kill does not fire: no seed has clean pooled below `0.560030`, `client_rotate_+5` pooled below `0.800000`, clean frame median above `0.500000` cells, or candidate minus control below `0.020`.
+- Next open direction: decouple orientation from frame localisation with a separate orientation head trained on synthetic rotations and leave the EXP-212 clean frame head unchanged; not yet designed or committed.
+
