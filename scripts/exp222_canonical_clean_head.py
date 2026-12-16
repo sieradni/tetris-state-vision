@@ -343,7 +343,7 @@ def main(argv=None):
                                   "visible": row["visible"], "truth_geo": row["truth_geo"],
                                   "prepared": prepared_rows[-1]})
         decision_padded = torch.stack([
-            torch.tensor([row["padded_size"][0], row["padded_size"][1]], dtype=torch.float32)
+            torch.tensor([row.padded_size[0], row.padded_size[1]], dtype=torch.float32)
             for row in prepared_rows])
         baseline_frames = e.predict_frames(baseline_frame, decision_inputs)
         candidate_frames, candidate_angles, candidate_scores = select_frames(
@@ -530,7 +530,7 @@ def main(argv=None):
                                   "visible": cells["visible"].numpy()})
             vin = torch.stack(vinputs)
             vpadded = torch.stack([
-                torch.tensor([row["padded_size"][0], row["padded_size"][1]], dtype=torch.float32)
+                torch.tensor([row.padded_size[0], row.padded_size[1]], dtype=torch.float32)
                 for row in vprepared])
             vbase = e.predict_frames(baseline_frame, vin)
             vpred, vangles, vscores = select_frames(
