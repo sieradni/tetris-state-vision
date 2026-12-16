@@ -9598,15 +9598,8 @@ One item moved unchanged out of the entry point when its length guard reached `4
 
 ## Archived from the entry point, 2026-12-16 (priority amendment)
 
-Three items moved unchanged out of the entry point when the owner's 2026-12-16 priority amendment needed room under the `400`-line guard.
+One item moved unchanged out of the entry point when the owner's 2026-12-16 priority amendment needed room under the `400`-line guard.
 
 18. **2026-12-06 (forty-seven) - the label-free choice never fires.** All `18` cosines are positive, so every
    client took the soft map: `0.526658`-class shipped with `fourtris`/`blueprint` at `0.638`/`0.657`, and
    `fourwide` still `0.002099`-class (AUROC `0.194816`-class). Claims (1) and (3) met, (2) refused; V-369.
-19. **2026-12-06 (forty-five) - the inverted orientation is recoverable without labels, at a cost above the trade.**
-   Two-cluster self-labelling oriented by the source means takes `fourwide`'s exact AUROC `0.186050`-class ->
-   `0.850461`/`0.850061`/`0.851143` and its read `0.0` -> `0.493983`/`0.494081`/`0.493983` pooled (`0.519566` median, no
-   target label); the shipped frame reads `0.495264`-class, `0.037`-`0.045` below the refit, so the cost claim is refused.
-20. **2026-12-06 (forty-three) - the frame split is a measured two-part mechanism.** EXP-144's four arms on EXP-143's
-   instrument exclude the install convention and lift the pooled exact frame `0.470`-class -> `0.536250`/`0.546696`/`0.538257`
-   at board median `0.8353`/`0.8473`/`0.8235`, reading `fourwide` at `0.0` and paying `0.015902`-`0.023912`.
