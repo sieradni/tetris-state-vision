@@ -10,6 +10,14 @@ page is current. Where it disagreed about *direction*, DIRECTION would win - non
 below changes the direction. A step is finished when its exit condition is measured; a claim that a
 step is done without that measurement is not a plan, it is a wish.
 
+**Owner direction (2026-12-16): the top priority is accuracy on real screenshots.**
+Real screenshots are almost always clean, perfect-quality images with no rotation.
+Clean, unrotated accuracy comes first, and core accuracy covers the locked board
+(including floating cells and garbage), the queue, the hold, the active piece and
+the ghost. Real screenshots may be used for testing, and an agent that can view an
+image may read the expected output directly from the screenshot. Addendum one
+hundred and fifty-four of [DIRECTION.md](DIRECTION.md) states the amendment.
+
 ## 1. The question the programme is settling
 
 **Can a learned reader recover exact image-supported state on held-out generator clients at the

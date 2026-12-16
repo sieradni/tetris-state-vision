@@ -243,5 +243,24 @@ class HandoffCurrentPageTests(unittest.TestCase):
 
 
 
+class RealScreenshotPriorityTests(unittest.TestCase):
+    """The owner's 2026-12-16 direction: real-screenshot accuracy is the top priority and real screenshots are test inputs."""
+
+    def test_agents_states_the_top_priority_and_test_policy(self):
+        text = " ".join(read("AGENTS.md").split())
+        for phrase in ("The top priority is accuracy on real screenshots",
+                       "Real screenshots may be used for testing",
+                       "occupied cells, floating cells, queue, hold",
+                       "2026-12-16"):
+            self.assertIn(phrase, text, phrase)
+
+    def test_the_entry_points_agree_on_the_priority(self):
+        for name in ("README.md", "docs/CORE_GOALS.md", "docs/DIRECTION.md",
+                     "docs/CONTINUATION_STATE.md", "docs/PLAN.md"):
+            text = " ".join(read(name).split())
+            self.assertIn("top priority is accuracy on real screenshots", text, name)
+            self.assertIn("Real screenshots may be used for testing", text, name)
+
+
 if __name__ == "__main__":
     unittest.main()

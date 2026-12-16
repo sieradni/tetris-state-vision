@@ -8,6 +8,15 @@ historical record. Model design is in [MODEL_DESIGN.md](MODEL_DESIGN.md); the co
 disagree about *direction*, this document wins. Where they disagree about a *measured number*,
 the frozen receipt wins.
 
+**Owner direction (2026-12-16): the top priority is accuracy on real screenshots.**
+Real Tetris screenshots are almost always clean, perfect-quality images with no
+rotation. Clean, unrotated accuracy comes first; rotation, blur, low resolution and
+heavy distortion are secondary. Core accuracy covers the locked board, including
+floating cells and garbage, the queue, the hold, the active piece and the ghost.
+Real screenshots may be used for testing, and an agent that can view an image may
+read the expected output directly from the real screenshot. Addendum one hundred and
+fifty-four states the amendment and what it supersedes.
+
 ## 0. The verdict in one page
 
 1. The task is not information-limited. On the same 2,986 cells, thirty deterministic colour
@@ -4990,3 +4999,11 @@ The truth-frame residual is attributed, not closed. Baseline truth pooled is `0.
 ### 2026-12-16 - addendum one hundred and fifty-three: a sparse diagonal-offset mixture clears the clean and truth bars in every seed but refuses claim `2` on seed `1`'s diagonal stress (EXP-227)
 
 **EXP-227 (2026-12-16): a sparse diagonal-offset jitter mixture clears the clean `0.975000` and truth `0.980000` bars in every seed and beats its control, while claim `2` is refused in seed `1` on the diagonal `(1.0, 1.0)` stress condition by `0.025633` and no kill fires.** With one sixteenth of batches drawing a diagonal offset of uniform magnitude in `[0.75, 1.0]` cells on both axes (half batches `0.5` cell/`0.03` pitch scale, `0.4375` `0.75` cell/`0.05` pitch scale), the EXP-224 `171,426`-parameter wider-context reader reads learned-frame pooled F1 `0.982489`/`0.982260`/`0.983599` against the reproduced baseline `0.956647`/`0.946244`/`0.969402` (deltas `+0.025842`/`+0.036015`/`+0.014196`, bar `0.975000`) and truth-frame pooled F1 `0.984379`/`0.989986`/`0.990104` against `0.958018`/`0.960227`/`0.970327` (deltas `+0.026360`/`+0.029758`/`+0.019777`, truth bar `0.980000`), with control pooled `0.053310`/`0.056707`/`0.042886` and candidate-minus-control `+0.929179`/`+0.925553`/`+0.940712`. Claim `1` is met in all three seeds, every client median clears in every seed, the seven mild gates and four geometry variants clear in every seed, and claim `3` is met; claim `4` is met (truth false positives `128`/`73`/`72` against `317`/`229`/`244`, `gap_scoring` `0.006476`/`0.007331`/`0.006719` against `0.040253`/`0.038100`/`0.026746`). Claim `2` is refused in seed `1` only: the diagonal `(1.0, 1.0)` stress condition reads `0.655887`/`0.643923`/`0.654930` against baseline `0.663170`/`0.669556`/`0.654781` (differences `-0.007284`/`-0.025633`/`+0.000149`; seed `1` is `0.005633` below the `-0.020000` margin). All nine gates pass at clean `d278782` (receipt `runs/exp227-sparse-diagonal-mixture-job.json`, `2,350.863` s, peak `2,853,376,000` B under `5,632` MiB); `void` is `false`, attribution is `sparse-diagonal-mixture-lifts-but-ood-short`, and no kill fires because every seed clears both bars. Next: EXP-227 is the leading pipeline for the clean and truth bars, not for the full claim `2`; bracket the diagonal exposure between EXP-226 (one eighth, full claim `2` in every seed, clean short by `0.001861` and `0.000234` in seeds `1` and `2`) and EXP-227 (one sixteenth, clean and truth bars in every seed, seed-`1` diagonal stress short by `0.005633` beyond the margin) with EXP-228 at three thirty-seconds (`0.09375`) diagonal `[0.75, 1.0]`-cell exposure on the same wider reader, before any adoption.
+
+### 2026-12-16 - addendum one hundred and fifty-four: the top priority is accuracy on real screenshots, and real screenshots may be used for testing (owner direction)
+
+The owner set the priority and the test policy on 2026-12-16. The top priority of the programme is accuracy on real screenshots. Real screenshots are almost always perfect-quality images with no rotation, so clean, unrotated accuracy comes before work on rotation, blur, low resolution or heavy distortion. Core accuracy includes the locked board (including floating cells and garbage), the queue, the hold, the active piece and the ghost.
+
+Real screenshots may be used for testing. If needed, an agent that can view an image may look at the screenshot itself to get the expected output - occupied cells, floating cells, queue, hold and the other visible state - and compare the parser's output to it. The agent records which screenshot was used, what was read from the image, and that the expected output came from the agent's own reading of the image.
+
+This supersedes the 2026-12-02 refusal of the 166 captures for testing and the earlier sentence that real captures are never a labelled benchmark. It does not change the product claim or release text, which stays reserved to the owner. It does not make a capture box a label by itself: a box the owner recorded is still lattice supervision only. A held-out synthetic claim remains the basis for a generalization claim; a real-screenshot test is a direct accuracy check on the test images.

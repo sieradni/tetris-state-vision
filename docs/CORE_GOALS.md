@@ -14,6 +14,16 @@ parser at inference time. Scratch training is a first-class candidate.
 screenshot parser or release-quality model yet.** Existing working code and
 green integrity/resource tests are foundations, not proof of model accuracy.
 
+**Owner direction (2026-12-16): the top priority is accuracy on real screenshots.**
+Real Tetris screenshots are almost always clean, perfect-quality images with no
+rotation. Clean, unrotated accuracy comes before work on rotation, blur, low
+resolution or heavy distortion. Core accuracy covers the locked board, including
+floating cells and garbage, the queue, the hold, the active piece and the ghost.
+Real screenshots may be used for testing. An agent that can view an image may read
+the expected output (occupied cells, floating cells, queue, hold, active piece,
+ghost) directly from the real screenshot and record that the expected output was
+read from the image.
+
 ## Requirements and acceptance
 
 | Goal | What must be true before it is considered met |
@@ -23,7 +33,7 @@ green integrity/resource tests are foundations, not proof of model accuracy.
 | 3. A learned image-to-state model | Model inputs are pixels and validity masks. Labels or oracle geometry never enter ordinary inference. Train/evaluate the complete joint task. Compare scratch, compatible pretrained initialization and a direct decoder using controlled data/splits/budgets; do not select an architecture from a short or underfit pilot. |
 | 4. Credible data | Expand layouts, scales, skins, backgrounds, densities, positions, crops, occlusion and transitions. Re-observe synthetic labels at the final rendered/captured scale. Real labels require permission, independent review and honest session/ancestry/family grouping; related frames must not leak across splits. |
 | 5. Demonstrated learning | Meet declared joint training-fit diagnostics and show performance on independent development populations. Report exact boards and complete component states, misses, false positives and type/pose errors. Low loss or high average empty-cell accuracy is insufficient. Diagnose failures before extending runs. |
-| 6. Real-image release gate | At least **95% exact complete state on the readable real population**, with abstentions counted as failures. That population has no per-cell labels and none will be commissioned, so [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) splits the claim: certify 95% on the 328 held-out synthetic cases and record real plausibility/coverage on the 166 captures; never assert the real 95% number. Report population definitions, sample/group counts, uncertainty intervals appropriate to dependencies, calibration and risk/coverage. Separate ambiguous, unsupported and no-board populations. A synthetic fit does not meet this gate. **Readable** is defined per client by an identifiability audit ([DIRECTION.md](DIRECTION.md) section 1): entries the pixels do not determine are `unknown` and are scored as failures, and the audit may not be redefined after a measurement. |
+| 6. Real-image release gate | At least **95% exact complete state on the readable real population**, with abstentions counted as failures. That population has no per-cell labels and none will be commissioned, so [DIRECTION_REVIEW.md](DIRECTION_REVIEW.md) splits the claim: certify 95% on the 328 held-out synthetic cases and record real plausibility/coverage on the 166 captures; never assert the real 95% number. Report population definitions, sample/group counts, uncertainty intervals appropriate to dependencies, calibration and risk/coverage. Separate ambiguous, unsupported and no-board populations. A synthetic fit does not meet this gate. **Readable** is defined per client by an identifiability audit ([DIRECTION.md](DIRECTION.md) section 1): entries the pixels do not determine are `unknown` and are scored as failures, and the audit may not be redefined after a measurement. **Owner direction (2026-12-16):** real screenshots can be used for testing, and an agent that can view an image may read the expected output directly from it. |
 | 7. Usable, bounded runtime | Verify exported-artifact prediction parity and measure CPU latency and peak memory on named hardware. Declare deployment latency/memory budgets before judging them; product budgets remain to be agreed. Retain review/unsupported decisions until quality is validated. Add thin solver/bot adapters without a parser dependency. |
 | 8. Reproducible delivery | Pin source/configuration/weights/data identity, retain honest complete/partial statuses and raw receipts, verify recovery and resource limits, and keep tests/docs current. A contributor must be able to reproduce each claimed result from its named artifacts. |
 
@@ -31,6 +41,13 @@ green integrity/resource tests are foundations, not proof of model accuracy.
 closed rather than deferred: Step 3a, M3's real-image items 4-5 and P4's real-capture measurement are
 closed, and no real-domain or `95%` real-population number will be claimed. The release surface is the
 readable read with abstentions counted ([READ_TOOL.md](READ_TOOL.md)).
+
+**2026-12-16 (supersedes the 2026-12-02 refusal for testing):** the owner set the top
+priority to accuracy on clean, unrotated real screenshots and reopened the real
+screenshots for testing. An agent that can view an image may read the expected output
+from a real screenshot (occupied cells, floating cells, queue, hold, active piece,
+ghost) and compare the parser's output to it. The goal-6 gate text and the rule that a
+synthetic fit alone does not meet the gate are unchanged.
 
 **2026-12-04:** EXP-125 declares the read wall in the gate's currency (best granted point
 `0.000833333` against the `0.000780200` admission; frame requirement `0.064041` cells against the

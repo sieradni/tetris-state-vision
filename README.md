@@ -9,6 +9,16 @@ exact-state scoring, synthetic scenes and a scratch lattice-query model with
 optional joint queue/hold heads.
 **There is no released complete screenshot parser or validated model yet.**
 
+**Owner direction (2026-12-16): the top priority is accuracy on real screenshots.**
+Real Tetris screenshots are almost always clean, perfect-quality images with no
+rotation. Clean, unrotated accuracy comes before work on rotation, blur, low
+resolution or heavy distortion. Core accuracy covers the locked board, including
+floating cells and garbage, the queue, the hold, the active piece and the ghost.
+Real screenshots may be used for testing. An agent that can view an image may read
+the expected output (occupied cells, floating cells, queue, hold, active piece,
+ghost) directly from the real screenshot and record that the expected output was
+read from the image.
+
 **Direction (2026-11-17):** the reader is being rebuilt as an inverse-graphics model (learned
 canonicalization, dense 10x20 cell queries, a learned re-renderer) trained on a play-simulated,
 multi-client synthetic corpus. Hand-designed read-outs are teachers and instruments only, never
@@ -16,7 +26,9 @@ the shipped reader. The direction ranking, numeric kill criteria and the honest 
 verdict are in [docs/DIRECTION_REVIEW.md](docs/DIRECTION_REVIEW.md); the 95% real-population
 gate is unmeasurable without labels and is not claimed. **2026-12-02:** the owner answered the `166`
 captures **no**, so the real-capture path is closed rather than deferred and the release surface is the
-readable read, `tetris-vision read` ([docs/READ_TOOL.md](docs/READ_TOOL.md)). **2026-12-04:** the owner's
+readable read, `tetris-vision read` ([docs/READ_TOOL.md](docs/READ_TOOL.md)). **2026-12-16:** the owner
+reopened real screenshots for testing and set accuracy on clean, unrotated real
+screenshots as the top priority (see the note above). **2026-12-04:** the owner's
 decision makes a person's recorded correction in `tools/viewer` the only human supervision (rule 1),
 admissible only through a `training_admissible: true` record bound to its read and fitted only on the
 cell it names (`scripts/review_labels.py`, [EXP-126](docs/EXPERIMENT_CARDS.md)); its label-efficiency
