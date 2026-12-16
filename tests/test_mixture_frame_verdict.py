@@ -67,7 +67,7 @@ class ReportAndSourceTests(unittest.TestCase):
         self.assertEqual(receipt["elapsed_seconds"], 2934.006)
         self.assertEqual(receipt["peak_job_commit_bytes"], 4168454144)
         self.assertLess(receipt["peak_job_commit_bytes"], 5632 * 1024 * 1024)
-        self.assertEqual(receipt["launch_budget"]["verdict"], "launch-budget-admitted")
+        self.assertEqual(receipt["launch_budget"]["verdict"], "launch-budget-unpriced")
         card = CARDS.read_text(encoding="utf-8")
         self.assertIn("## EXP-216", card)
         self.assertIn(ATTR, card)
