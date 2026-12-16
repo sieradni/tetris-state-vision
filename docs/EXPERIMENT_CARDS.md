@@ -20047,3 +20047,84 @@ deciding population.
 - Kill: no kill clause fires because seed `1` clears the truth `0.980000` bar (`0.983454`); seeds `0` and `2` miss both bars (`0.977976` and `0.966061` truth against the `0.980000` bar; `0.966795` and `0.956418` clean against the `0.975000` bar), so the stay-open clause applies.
 - Diagnosis is recorded in `docs/exp225-diagonal-mixture.json` under `diagnosis`: the diagonal component covers the previously uncovered `(1.0, 1.0)`-cell corner and closes EXP-224's seed-1 diagonal shortfall in every seed, but the quarter-weight `[0.75, 1.25]`-cell component costs clean accuracy (`0.966795`/`0.972627`/`0.956418` against EXP-224's `0.980776`/`0.982154`/`0.986272`).
 - Next direction: test a lighter diagonal mixture (one eighth of batches, magnitude `[0.75, 1.0]` cells) on the same wider reader as EXP-226 to keep the diagonal stress gain while recovering the `0.975000` clean bar and the seed-2 client median.
+## EXP-226 - a lighter diagonal-offset mixture trainer on the wider-context whole-board reader
+
+Pre-registered 2026-12-16 before the run. EXP-225's quarter-weight diagonal `[0.75, 1.25]`-cell
+mixture closed the EXP-224 diagonal `(1.0, 1.0)`-cell stress shortfall in every seed
+(`0.664091`/`0.667300`/`0.666940` against baseline `0.663170`/`0.669556`/`0.654781`, differences
+`+0.000920`/`-0.002255`/`+0.012160`, all inside the `-0.020000` margin) and cleared the 13-condition
+sweep, the seven mild gates and the four geometry variants in every seed, but it fell below the
+`0.975000` clean bar in every seed (`0.966795`/`0.972627`/`0.956418` against baseline
+`0.956647`/`0.946244`/`0.969402`) and refused claim `2` in seed `2` on the `fourtris` median
+(`0.973913` against `1.000000`, `-0.026087`). This card keeps the EXP-224/225 reader, frame heads,
+crops, split, loss, `24` epochs and `logit > 0` threshold, and lightens the diagonal component to
+recover the clean bar while keeping the diagonal stress gain; it does not reopen the closed
+frozen-frame cause or the rotation/panel-row routes.
+
+**Resolution, stated before the run.** `tools/power_check.py --sd 0.20 --bar 0.020` plans `787`
+cases at `0.8` power, so `120` boards resolve `0.051200` on a per-board clustered test; the primary
+clean `0.975000` and truth `0.980000` bars are absolute level bars above every EXP-214 baseline
+seed, not paired-effect claims, and no paired effect below `0.051200` is claimed on the `120`-board
+deciding population.
+
+- Mechanism (`light-diagonal-offset-mixture`): baseline = the unchanged EXP-214 calibrated-mixture
+  reader, reproduced exactly by its own gate. Candidate = the EXP-224 `171426`-parameter wider-context
+  `WiderReader` (the same `3 -> 16 -> 32 -> 64 -> 64` stride-2 `3 x 3` trunk and `1 x 1` base logits
+  plus the parallel `64 -> 64` `3 x 3` context branch with dilations `2`, `4`, `8` and a
+  zero-initialised `1 x 1` output added to the base logits) trained under a lighter three-component
+  jitter mixture: half the batches keep the EXP-214 `0.5` cell (`[-0.5, 0.5]` per axis) / `0.03`
+  pitch-scale component, `0.375` keep the `0.75` cell / `0.05` pitch-scale component, and one eighth
+  (`0.125`) draw a diagonal offset of uniform magnitude in `[0.75, 1.0]` cells applied to both axes
+  with independent random signs and independent x/y pitch scale uniform in `[0.95, 1.05]`; the
+  magnitude is capped at the measured `(1.0, 1.0)`-cell diagonal stress offset. Control = the same
+  `171426`-parameter wider reader and light diagonal-offset trainer on crops rectified at the
+  permuted-frame control head (frame targets permuted, seed `211999`) with the truth label rows
+  flipped vertically. Exact input mapping: each board is rendered with `render_case_v4`, prepared with
+  `prepare_image(max_side=read_parser.max_side)`; the unchanged EXP-213/214 frame head reads the
+  per-image per-channel standardised `192 x 216` frame input (`3 -> 16` `5 x 5` stride 2,
+  `16 -> 32 -> 64 -> 64 -> 64` `3 x 3`, ReLU, `64*12*14 -> 128 -> 6` GELU, Adam `lr=1e-3`,
+  `weight_decay=1e-4`, batch `16`, `60` epochs cosine); the reader reads `160 x 320` crops rectified
+  at the predicted frame (or truth frame diagnostic, or permuted control frame), per-crop per-channel
+  standardised, under the mixture jitter (read shuffle seed `210000` each epoch, jitter seed
+  `216000 + epoch`, batch `16`, `24` epochs, Adam `lr=1e-3`, `weight_decay=1e-4`, binary
+  cross-entropy with logits); output is a `20 x 10` logit grid, threshold `logit > 0`, no inference
+  jitter.
+- Scoring: primary candidate-vs-baseline pooled F1 over visible cells of the `120` held-out
+  real-match boards (true positives/negatives at `logit > 0` against the truth grid); secondary
+  learned-vs-truth frame pooled F1, per-client board-F1 medians and quantiles, 13 controlled
+  truth-frame stress conditions (`offset_x` `+/-0.75`, `+/-1.0`, `+1.5`, diagonal `(1,1)`, pitch
+  scale `0.90/0.95/1.05/1.10`, rotation `1/2/5` degrees), five s4 client-geometry variants
+  (`aspect 0.92/1.08`, client rotate `+/-2`, `+5` degrees), and the exact truth-frame residual
+  decomposition (`gap_total`, `gap_threshold`, `gap_scoring`, TP/FN/FP/TN, per-client margins).
+- Claims: `1. the_light_diagonal_mixture_reader_clears_the_higher_clean_bar` - **met** only if in
+  all three seeds candidate learned-frame pooled F1 is `>= 0.975000` and `>=` the EXP-214 baseline
+  pooled F1; `2. the_light_diagonal_mixture_reader_holds_the_client_and_sweep_populations` - **met**
+  only if in all three seeds every client median is within `0.020000` of baseline and clears the
+  banked client median, every one of the 13 stress conditions is `>= baseline - 0.020000` with the
+  seven mild gates clear, and every one of the four geometry gate variants is `>= 0.850000` and
+  within `0.030000` of baseline; `3. the_light_diagonal_mixture_reader_beats_its_control` - **met**
+  only if in all three seeds candidate pooled F1 minus control pooled F1 is `>= 0.020000`;
+  `4. the_truth_frame_residual_is_attributed` - **met** only if both baseline and candidate
+  truth-frame pooled F1 are `>= 0.950000` and both exact decomposition identities hold. Claims `1`-`4`
+  are reported and met or refused on their own clauses; `src/` stays untouched.
+- Population: `120` held-out real-match boards (three `REAL_MATCH_CLIENTS_V4` held-out clients x `40`,
+  seeds `700000 + client_index*1000 + index`, `index < 40`), three seeds `0,1,2`; `840` v4
+  training-roster fit boards a seed (14 `TRAIN_CLIENTS_V4` clients x `60`, seeds
+  `600000 + 20000*s + client_index*1000 + index`, `index < 60`), one block. The fit draw excludes
+  every held-out client and its seed range is disjoint from the decision split; all stress and
+  client-geometry variants re-render the same `120` held-out boards and are never fit.
+- Admission: all nine gates pass in every seed (base reproduction, decision population `120`, fit
+  population `840`, frame deterministic on repeat, baseline/candidate/control reader deterministic on
+  repeat, baseline reproduces the EXP-214 candidate learned pooled F1 to `1e-12` and truth pooled F1
+  to `1e-9`, control matched at `171426` parameters to the `60577`-parameter baseline); claims `1`-`4`
+  are reported and met or refused on their own clauses.
+- Kill: if in every seed the candidate learned-frame pooled F1 is below `0.975000` and the candidate truth-frame pooled F1 is below `0.980000`, the light diagonal-offset wider-context reader ground on the calibrated-mixture pipeline is **void/closed**; if any seed clears either bar, the kill does not fire and the report states the measured cause of the remaining shortfall.
+- Cost: one block at `5,632` MiB and `6,000` s cap, `8` threads, `15,000` work items; per seed `840`
+  v4 fit renders plus `120` decision renders and the stress/client-variant harness, two frame fits
+  (`60` epochs each) and three reader fits (`24` epochs over the `840` fit crops: baseline, light
+  diagonal-mixture wider candidate, light diagonal-mixture wider control) plus prediction passes.
+- Disk: report under `8` MiB; no model weights retained (the fits are deterministic from the seeds and
+  the script, so no artifact is stored).
+- Cheapest instrument: `scripts/exp226_light_diagonal_mixture.py` (per-seed nine gates, arms, client
+  medians and quantiles, 13-condition stress sweep, five s4 client-geometry variants, residual
+  decomposition and reference reproductions).
