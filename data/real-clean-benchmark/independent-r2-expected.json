@@ -2,669 +2,43 @@
  "format": "real-clean-independent-2",
  "image_root": "data/real-clean-benchmark/independent-r2",
  "frozen_parser": {
-  "head": "53c84fab863bed816183c32deec885a61da66011",
+  "head": "38eae1a7aee3a0c1d59bad1f1e9eef45720ac34c",
   "clean_py_sha256": "802064d948e16df20b5255a8c73a42656d0bb46413064ba55be9099b59878241",
   "checkpoint": "src/tetris_vision/example-checkpoint",
-  "note": "Parser frozen before the first run on these 30 frames; labels were read from pixels and frozen before any parser prediction was seen."
+  "note": "Parser frozen before the first run on these 30 frames; labels read from pixels and frozen before any parser prediction was seen."
  },
  "provenance": {
-  "reader": "Freebuff coding agent (image-capable), reading enlarged board overlays and queue/hold crops, with independent pixel-colour checks",
-  "source": "C:/Users/micha/Code/tetrguide/data/regions/review (30 PNG screenshots from the 76-file review folder, copied with cleaned names)",
-  "selection": "Deterministic selection from the sorted 76-file review list before any parser run: all 3 40L frames at sorted indices 0,1,2; all 6 rare-family frames at sorted indices 70,71 (TETR.IO spectator/overlays) and 72,73,74,75 (bright flat Jstris-like skin); and 21 evenly spaced main-neon TETR.IO frames at sorted indices 3,6,10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,63,66,69. Total 30 frames: 3 40L, 21 main solo, 2 spectator, 4 flat.",
-  "method": "Labels were read from the raw images using metadata board rects only as reading rulers, not from parser output. Locked occupancy was checked against per-cell pixel-colour fractions (solid colored cells, gray garbage cells, and honestly handled faint watermarks/text and hollow ghost outlines). Active and ghost cells and pieces were checked from their solid/hollow pixel shape and colour. Queue and hold were read from enlarged panel crops and checked with colour-component extraction. Rows are bottom-first; row 0 is the bottom row. Garbage cells are listed in garbage_cells and marked 'G' in the rows. Frames 20260713_231359 and 20260714_000913 show no visible active piece or ghost, so both are null/empty. In 20260629_030520 the screenshot is cropped at the top and the active piece is outside the visible image, so active is null/empty; its visible ghost is O.",
-  "independence": "The 30 source PNG hashes were checked not to exist in this repository's committed data, including the 166-frame corpus manifest, the flywheel images, and the earlier 9-frame independent fixture. They are independent screenshot pixels from the neighboring tetrguide review folder, not generated from this repository's annotations or rules. No clean-parser rule was fitted on them.",
-  "limits": "Small n=30. Most frames are one player's TETR.IO default neon skin at varied resolutions and animation phases; only 2 spectator-overlay frames and 4 bright flat-skin frames cover non-main layouts. All images are clean, unrotated screenshots; there is no blur, low resolution or distortion coverage. Source is a single review folder from one capture collection. Labels are one agent reading of pixels, not independent person-consensus annotation. The 4 flat frames have no gray garbage; only the 2 spectator frames contain gray garbage.",
-  "blindness": "The parser was not run on any of these 30 images before this fixture was committed. The first parser run is the baseline reading; labels are not changed after predictions are seen."
+  "reader": "Freebuff coding agent (image-capable), reading enlarged cell-grid overlays, board crops, queue/hold panel crops, and independent pixel-colour checks; no clean-parser prediction was consulted before fixture freeze.",
+  "source": "30 PNG screenshots from C:/Users/micha/Pictures/Screenshots (outside this repository), copied with cleaned names into data/real-clean-benchmark/independent-r2; each frame source_image and source_image_sha256 is recorded above.",
+  "selection": "Chosen before parser use from the 2026 real screenshot archive after excluding every image whose pixels or names overlap the repository 166-frame corpus manifest/raw_screenshots or the 9-frame flywheel set. Selected 6 yellow GOAL frames and 24 dark/flat/replay/NICHIPE frames covering TETR.IO beveled dark, TETR.IO 40L landscape, flat dark client, replay-orange, replay-viewer, replay-rock, NICHIPE replay and flat practice cheese layouts. Every frame has a different board/queue/active/ghost state.",
+  "independence": "The 30 source hashes/names were checked against the 166-frame corpus manifest/raw_screenshots and the flywheel 9 frames; none match. A nearest-image pixel audit at 64x64 against all 166 raw screenshots plus the 9 flywheel images gave a minimum mean absolute difference of 17.16 (re-encoded copies of the same frame are near 1), so these are independent screenshot pixels, not copies of corpus/flywheel material. The clean parser and its hand-written rules were not fitted on these frames; all labels were read from the raw pixels with an independent cell-feature script and visual inspection.",
+  "method": "Board rectangles were produced by an independent gradient lattice detector and each grid was checked on a cell-grid overlay. Locked cells were read from solid colour/gray fills, with faint watermark/logo/timer graphics and B2B starburst spikes ignored; gray garbage cells are marked G and listed in garbage_cells, except yellow GOAL gray locked minos which follow the prior GOAL convention (marked # and garbage_cells empty). Active and ghost cells are separate from locked rows and were checked against their solid/hollow shapes and colours. Queue and hold were read from panel crops; yellow GOAL has no hold panel so hold is empty and the queue lists visible upcoming entries starting at 2. Rows are bottom-first; row 0 is the bottom row.",
+  "limits": "Small n=30. All frames are clean, unrotated, full-quality desktop screenshots from one user archive, mostly TETR.IO layouts; there is no blur, low resolution, rotation, perspective, camera photograph or video coverage. Yellow GOAL frames are single-player GOAL screens with a cropped right panel and no hold panel; flat dark frames 230432 and 232601 have no visible hold panel. Labels are one agent reading of pixels with independent pixel-feature checks, not independent person consensus annotation. Several frames contain translucent game watermarks/timers or B2B starburst overlays; those are documented per frame and were not treated as locked cells. No held-out frame has been used for threshold or per-frame rule fitting.",
+  "blindness": "The clean parser was not run on these 30 images before this fixture was committed. The first parser run is the blind baseline reading; labels are not changed after predictions are seen."
  },
  "frames": [
   {
-   "sample_id": "20260629_030459",
-   "image": "20260629_030459.png",
-   "client_family": "tetrio-40l",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-06-29 030459.png",
-   "source_image_sha256": "9a484a397292a2f59dfa269f697d2755e51f031669eb649a8f30d98461569483",
+   "sample_id": "20260910_165427",
+   "image": "20260910_165427.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165427.png",
+   "source_image_sha256": "0f517318f279258c141bf2f3822568a54ba428edbf8d26a5f9a5ceacab5aa12a",
+   "image_sha256": "0f517318f279258c141bf2f3822568a54ba428edbf8d26a5f9a5ceacab5aa12a",
    "image_shape": [
-    1074,
-    1430
+    1152,
+    742
    ],
    "board_rect": [
-    315.0,
-    70.0,
-    471.5,
-    937.0
+    46.7,
+    38.0,
+    342.5,
+    690.0
    ],
    "board_rows_bottom_first": [
-    "####.#####",
-    "####.#####",
-    "####.#####",
-    "####.#####",
-    "##....###.",
-    "##.....#..",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "T",
-    "I",
-    "O",
-    "J",
-    "T"
-   ],
-   "hold": "J",
-   "active": {
-    "piece": "L",
-    "cells": [
-     [
-      3,
-      19
-     ],
-     [
-      4,
-      19
-     ],
-     [
-      5,
-      19
-     ],
-     [
-      5,
-      20
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "L",
-    "cells": [
-     [
-      3,
-      4
-     ],
-     [
-      4,
-      4
-     ],
-     [
-      5,
-      4
-     ],
-     [
-      5,
-      5
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260629_030520",
-   "image": "20260629_030520.png",
-   "client_family": "tetrio-40l",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-06-29 030520.png",
-   "source_image_sha256": "f279fb90811d72377763e95b97cbe0a3080d637e8280635c90f70b6eac4bc858",
-   "image_shape": [
-    1348,
-    1372
-   ],
-   "board_rect": [
-    317.0,
-    -37.0,
-    681.0,
-    1352.0
-   ],
-   "board_rows_bottom_first": [
-    "######.###",
-    "######.###",
-    ".#####.###",
-    "...###.###",
-    "...###...#",
-    "....#....#",
-    ".........#",
-    ".........#",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "T",
-    "L",
-    "L",
-    "S",
-    "Z"
-   ],
-   "hold": "Z",
-   "active": {
-    "piece": null,
-    "cells": []
-   },
-   "ghost": {
-    "piece": "O",
-    "cells": [
-     [
-      8,
-      8
-     ],
-     [
-      9,
-      8
-     ],
-     [
-      8,
-      9
-     ],
-     [
-      9,
-      9
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. The top of this screenshot is cropped; the active piece is outside the visible image, so active is null/empty. The white hollow O cells at rows 8-9 are the ghost; the faint timer text is not occupancy."
-  },
-  {
-   "sample_id": "20260629_030622",
-   "image": "20260629_030622.png",
-   "client_family": "tetrio-40l",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-06-29 030622.png",
-   "source_image_sha256": "9d03708842e41111c7207a646f5e7761e811014438be33294b2beec764cb11d8",
-   "image_shape": [
-    1168,
-    1202
-   ],
-   "board_rect": [
-    297.0,
-    75.0,
-    472.5,
-    938.0
-   ],
-   "board_rows_bottom_first": [
-    "#######.##",
-    "#######.##",
-    "#######.##",
-    "#######.##",
-    "#######.##",
-    "#######.##",
-    "..##....##",
-    "........##",
-    "........##",
-    "........##",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "Z",
-    "O",
-    "S",
-    "O",
-    "Z"
-   ],
-   "hold": "T",
-   "active": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      19
-     ],
-     [
-      4,
-      19
-     ],
-     [
-      5,
-      19
-     ],
-     [
-      3,
-      20
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      7
-     ],
-     [
-      4,
-      7
-     ],
-     [
-      5,
-      7
-     ],
-     [
-      3,
-      8
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260713_005941",
-   "image": "20260713_005941.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 005941.png",
-   "source_image_sha256": "ce4cee1dd74990111082ac8d39b87a01de579c0e64cdecd3fd9abb13073e853b",
-   "image_shape": [
-    1086,
-    1304
-   ],
-   "board_rect": [
-    381.0,
-    58.0,
-    472.5,
-    938.0
-   ],
-   "board_rows_bottom_first": [
-    "######...#",
-    "#.########",
-    "#.###.....",
-    ".####.....",
-    "..#.......",
-    "..#.......",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "I",
-    "L",
-    "Z",
-    "T",
-    "T"
-   ],
-   "hold": "S",
-   "active": {
-    "piece": "O",
-    "cells": [
-     [
-      4,
-      11
-     ],
-     [
-      5,
-      11
-     ],
-     [
-      4,
-      12
-     ],
-     [
-      5,
-      12
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "O",
-    "cells": [
-     [
-      4,
-      4
-     ],
-     [
-      5,
-      4
-     ],
-     [
-      4,
-      5
-     ],
-     [
-      5,
-      5
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260713_152340",
-   "image": "20260713_152340.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 152340.png",
-   "source_image_sha256": "5e027af37854c61b72850c8ad0194c9ffe947a8e8807597f7ae917c3864e9072",
-   "image_shape": [
-    1162,
-    1146
-   ],
-   "board_rect": [
-    272.0,
-    157.0,
-    471.5,
-    937.0
-   ],
-   "board_rows_bottom_first": [
-    "###...####",
-    "#######.##",
-    "###......#",
-    "#.......##",
-    "........#.",
-    "......####",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "L",
-    "J",
-    "Z",
-    "T",
-    "O"
-   ],
-   "hold": "S",
-   "active": {
-    "piece": "T",
-    "cells": [
-     [
-      8,
-      18
-     ],
-     [
-      7,
-      19
-     ],
-     [
-      8,
-      19
-     ],
-     [
-      9,
-      19
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "T",
-    "cells": [
-     [
-      8,
-      6
-     ],
-     [
-      7,
-      7
-     ],
-     [
-      8,
-      7
-     ],
-     [
-      9,
-      7
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260713_190755",
-   "image": "20260713_190755.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 190755.png",
-   "source_image_sha256": "e582eaf37a78174f86ad113965289493991532145ecac3dcee77d88220dd5e6d",
-   "image_shape": [
-    1162,
-    1126
-   ],
-   "board_rect": [
-    297.0,
-    131.0,
-    472.5,
-    938.0
-   ],
-   "board_rows_bottom_first": [
-    "###...####",
-    "#######.##",
-    "###.....#.",
-    "#.......##",
-    "........#.",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "O",
-    "L",
-    "J",
-    "S",
-    "I"
-   ],
-   "hold": "Z",
-   "active": {
-    "piece": "S",
-    "cells": [
-     [
-      9,
-      18
-     ],
-     [
-      8,
-      19
-     ],
-     [
-      9,
-      19
-     ],
-     [
-      8,
-      20
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "S",
-    "cells": [
-     [
-      9,
-      4
-     ],
-     [
-      8,
-      5
-     ],
-     [
-      9,
-      5
-     ],
-     [
-      8,
-      6
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260713_194420",
-   "image": "20260713_194420.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 194420.png",
-   "source_image_sha256": "b468a097961cb3ba208bd5c193ebce098b4e54fe8c15e6a40dc18e24581779ee",
-   "image_shape": [
-    1226,
-    1488
-   ],
-   "board_rect": [
-    526.0,
-    214.0,
-    472.5,
-    937.0
-   ],
-   "board_rows_bottom_first": [
-    "###...####",
-    "###...####",
-    "####....##",
-    ".#......#.",
-    ".......##.",
-    ".......##.",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "Z",
-    "L",
-    "S",
-    "I",
-    "L"
-   ],
-   "hold": "I",
-   "active": {
-    "piece": "T",
-    "cells": [
-     [
-      0,
-      14
-     ],
-     [
-      1,
-      14
-     ],
-     [
-      2,
-      14
-     ],
-     [
-      1,
-      15
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "T",
-    "cells": [
-     [
-      0,
-      4
-     ],
-     [
-      1,
-      4
-     ],
-     [
-      2,
-      4
-     ],
-     [
-      1,
-      5
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260713_230831",
-   "image": "20260713_230831.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 230831.png",
-   "source_image_sha256": "c6e6a2adfc2fe36bed2aea514ee7454f725ef8ebffd617ffd523245470b58385",
-   "image_shape": [
-    1092,
-    1278
-   ],
-   "board_rect": [
-    446.0,
-    85.0,
-    472.5,
-    937.0
-   ],
-   "board_rows_bottom_first": [
-    "###..#####",
-    "##...#####",
-    "##...#####",
-    "..........",
+    "#####.#...",
+    "####......",
+    "##........",
+    "#.........",
     "..........",
     "..........",
     "..........",
@@ -686,251 +60,6 @@
    "garbage_cells": [],
    "queue": [
     "Z",
-    "O",
-    "Z",
-    "J",
-    "S"
-   ],
-   "hold": "S",
-   "active": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      18
-     ],
-     [
-      4,
-      18
-     ],
-     [
-      5,
-      18
-     ],
-     [
-      3,
-      19
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      3
-     ],
-     [
-      4,
-      3
-     ],
-     [
-      5,
-      3
-     ],
-     [
-      3,
-      4
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260713_231359",
-   "image": "20260713_231359.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 231359.png",
-   "source_image_sha256": "44e6469afe2d460948c2655ffda9e4e52e21d31eb5ec827cbab408a94c4ce83f",
-   "image_shape": [
-    1072,
-    1184
-   ],
-   "board_rect": [
-    292.0,
-    88.0,
-    472.5,
-    938.0
-   ],
-   "board_rows_bottom_first": [
-    "...##.....",
-    "..####....",
-    "....##....",
-    "...###....",
-    "...#......",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "L",
-    "T",
-    "I",
-    "L",
-    "Z"
-   ],
-   "hold": "S",
-   "active": {
-    "piece": null,
-    "cells": []
-   },
-   "ghost": {
-    "piece": null,
-    "cells": []
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. No active piece or ghost is visible in this frame; faint timer text is not occupancy."
-  },
-  {
-   "sample_id": "20260713_232245",
-   "image": "20260713_232245.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 232245.png",
-   "source_image_sha256": "bca0ba776e29b5645cf8cada8b01149a7822aaeccf265813bdace6e31c17aec3",
-   "image_shape": [
-    1044,
-    1214
-   ],
-   "board_rect": [
-    332.0,
-    84.0,
-    471.5,
-    938.0
-   ],
-   "board_rows_bottom_first": [
-    "..##.....#",
-    "...##....#",
-    "........##",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "J",
-    "O",
-    "Z",
-    "S",
-    "Z"
-   ],
-   "hold": "T",
-   "active": {
-    "piece": "I",
-    "cells": [
-     [
-      9,
-      15
-     ],
-     [
-      9,
-      16
-     ],
-     [
-      9,
-      17
-     ],
-     [
-      9,
-      18
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "I",
-    "cells": [
-     [
-      9,
-      3
-     ],
-     [
-      9,
-      4
-     ],
-     [
-      9,
-      5
-     ],
-     [
-      9,
-      6
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260713_234024",
-   "image": "20260713_234024.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 234024.png",
-   "source_image_sha256": "3268c4d222c636365c371a038c982aeaecb4032a0fb7b2da975a2c56bcf0287b",
-   "image_shape": [
-    1092,
-    1094
-   ],
-   "board_rect": [
-    298.0,
-    102.0,
-    472.5,
-    937.0
-   ],
-   "board_rows_bottom_first": [
-    "###...####",
-    "#######.##",
-    "###...#..#",
-    "#....#####",
-    "........#.",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "Z",
-    "I",
-    "O",
-    "J",
     "T"
    ],
    "hold": "empty",
@@ -939,19 +68,19 @@
     "cells": [
      [
       3,
-      19
+      18
      ],
      [
       4,
-      19
+      18
+     ],
+     [
+      5,
+      18
      ],
      [
       5,
       19
-     ],
-     [
-      5,
-      20
      ]
     ]
    },
@@ -960,45 +89,46 @@
     "cells": [
      [
       3,
-      4
+      2
      ],
      [
       4,
-      4
+      2
      ],
      [
       5,
-      4
+      2
      ],
      [
       5,
-      5
+      3
      ]
     ]
    },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+   "reading_notes": "Yellow GOAL frame; gray cells are locked minos; no hold panel; visible queue starts at 2; orange L active and translucent orange L ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
   },
   {
-   "sample_id": "20260713_234843",
-   "image": "20260713_234843.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 234843.png",
-   "source_image_sha256": "638edc40dbf7a551a0b11f468da62002a0618d06abe24e5a6fdc8056dee0ba36",
+   "sample_id": "20260910_165540",
+   "image": "20260910_165540.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165540.png",
+   "source_image_sha256": "f1d81127134c347153853dd3f2964e81039aeece44ecd324ae9ac45b2d12f5d9",
+   "image_sha256": "f1d81127134c347153853dd3f2964e81039aeece44ecd324ae9ac45b2d12f5d9",
    "image_shape": [
-    1024,
-    1184
+    1330,
+    1192
    ],
    "board_rect": [
-    331.0,
-    63.0,
-    472.5,
-    937.0
+    15.63636363636366,
+    14.774891774891863,
+    579.9999999999999,
+    1161.6883116883118
    ],
    "board_rows_bottom_first": [
-    "#######.##",
     "####...###",
-    "###.......",
-    "#####.....",
+    "###.....##",
+    "##.......#",
+    "..........",
     "..........",
     "..........",
     "..........",
@@ -1020,452 +150,114 @@
    "garbage_cells": [],
    "queue": [
     "Z",
-    "T",
-    "O",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Yellow GOAL frame; gray cells are locked minos; no hold panel; visible queue starts at 2; green S active and pale ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_172708",
+   "image": "20260910_172708.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 172708.png",
+   "source_image_sha256": "4ce765a2ebea3d37f8aea9d52e1b92c616d7d284d23d68c8d02a56ca19a75979",
+   "image_sha256": "4ce765a2ebea3d37f8aea9d52e1b92c616d7d284d23d68c8d02a56ca19a75979",
+   "image_shape": [
+    1222,
+    1212
+   ],
+   "board_rect": [
+    32.727272727272755,
+    6.90476190476201,
+    581.0909090909091,
+    1162.8571428571431
+   ],
+   "board_rows_bottom_first": [
+    "#####.####",
+    "#####.####",
+    "#####.####",
+    "#####.####",
+    "#####.####",
+    "####..####",
+    "###..#####",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
     "Z",
-    "T"
+    "S",
+    "I"
    ],
-   "hold": "L",
+   "hold": "empty",
    "active": {
-    "piece": "S",
+    "piece": "T",
     "cells": [
      [
-      4,
-      12
-     ],
-     [
-      5,
-      12
-     ],
-     [
-      5,
-      13
-     ],
-     [
-      6,
-      13
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "S",
-    "cells": [
-     [
-      4,
-      4
-     ],
-     [
-      5,
-      4
-     ],
-     [
-      5,
-      5
-     ],
-     [
-      6,
-      5
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260713_235326",
-   "image": "20260713_235326.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 235326.png",
-   "source_image_sha256": "795ac49e8eef4420a95447961653027f0eb1258a67a35c900eb9798d0bef54fd",
-   "image_shape": [
-    1176,
-    1266
-   ],
-   "board_rect": [
-    398.0,
-    194.0,
-    471.5,
-    938.0
-   ],
-   "board_rows_bottom_first": [
-    "###.##..#.",
-    "#####...##",
-    "#........#",
-    "#.........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "L",
-    "J",
-    "I",
-    "L",
-    "T"
-   ],
-   "hold": "T",
-   "active": {
-    "piece": "S",
-    "cells": [
-     [
-      0,
-      17
-     ],
-     [
-      1,
-      17
-     ],
-     [
-      1,
+      3,
       18
      ],
      [
-      2,
+      4,
       18
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "S",
-    "cells": [
-     [
-      0,
-      4
-     ],
-     [
-      1,
-      4
-     ],
-     [
-      1,
-      5
-     ],
-     [
-      2,
-      5
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260714_000913",
-   "image": "20260714_000913.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 000913.png",
-   "source_image_sha256": "d79869cefb78d258df2b932a0bffb069defe44626bf69ed13011d31046768867",
-   "image_shape": [
-    1142,
-    1314
-   ],
-   "board_rect": [
-    371.0,
-    141.0,
-    472.5,
-    937.0
-   ],
-   "board_rows_bottom_first": [
-    ".#.#.#####",
-    "##.###.###",
-    "##.##...##",
-    ".#.#....##",
-    "####...##.",
-    "..###.....",
-    "....##....",
-    "....##....",
-    "...##.....",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "J",
-    "I",
-    "T",
-    "O",
-    "S"
-   ],
-   "hold": "T",
-   "active": {
-    "piece": null,
-    "cells": []
-   },
-   "ghost": {
-    "piece": null,
-    "cells": []
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. No active piece or ghost is visible in this frame; faint timer text is not occupancy."
-  },
-  {
-   "sample_id": "20260714_002407",
-   "image": "20260714_002407.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 002407.png",
-   "source_image_sha256": "b76f82a2a716cd0d20673de1c43b247bbad06743e1a350b82549027582b79433",
-   "image_shape": [
-    1112,
-    1150
-   ],
-   "board_rect": [
-    299.0,
-    180.0,
-    472.5,
-    931.0
-   ],
-   "board_rows_bottom_first": [
-    "##.#######",
-    "##.####..#",
-    "#...###...",
-    "...####...",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "O",
-    "L",
-    "J",
-    "S",
-    "Z"
-   ],
-   "hold": "T",
-   "active": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      15
      ],
      [
       4,
-      15
-     ],
-     [
-      5,
-      15
-     ],
-     [
-      3,
-      16
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      4
-     ],
-     [
-      4,
-      4
-     ],
-     [
-      5,
-      4
-     ],
-     [
-      3,
-      5
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260714_003412",
-   "image": "20260714_003412.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 003412.png",
-   "source_image_sha256": "4851364282b0143932df65a2ce17df8e4742c22542170f4c2d25f9177528ebbc",
-   "image_shape": [
-    1040,
-    1064
-   ],
-   "board_rect": [
-    254.0,
-    86.0,
-    471.5,
-    937.0
-   ],
-   "board_rows_bottom_first": [
-    "####.#####",
-    "####...###",
-    "####....##",
-    "####....##",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "I",
-    "S",
-    "J",
-    "L",
-    "O"
-   ],
-   "hold": "Z",
-   "active": {
-    "piece": "L",
-    "cells": [
-     [
-      4,
-      15
-     ],
-     [
-      4,
-      16
-     ],
-     [
-      5,
-      16
-     ],
-     [
-      6,
-      16
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "L",
-    "cells": [
-     [
-      4,
-      0
-     ],
-     [
-      4,
-      1
-     ],
-     [
-      5,
-      1
-     ],
-     [
-      6,
-      1
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260714_004023",
-   "image": "20260714_004023.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 004023.png",
-   "source_image_sha256": "fb3d58c54de3cb6e9a9cf07d9ee056a97ef611633f0760937dcf170e25a1f92c",
-   "image_shape": [
-    1090,
-    1202
-   ],
-   "board_rect": [
-    341.0,
-    112.0,
-    472.5,
-    937.0
-   ],
-   "board_rows_bottom_first": [
-    "###..###..",
-    "####..##..",
-    ".....##...",
-    ".....##...",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "L",
-    "S",
-    "J",
-    "Z",
-    "T"
-   ],
-   "hold": "S",
-   "active": {
-    "piece": "I",
-    "cells": [
-     [
-      5,
-      15
-     ],
-     [
-      5,
-      16
-     ],
-     [
-      5,
-      17
+      19
      ],
      [
       5,
@@ -1474,19 +266,19 @@
     ]
    },
    "ghost": {
-    "piece": "I",
+    "piece": "T",
     "cells": [
      [
-      5,
-      4
+      3,
+      7
      ],
      [
-      5,
-      5
+      4,
+      7
      ],
      [
-      5,
-      6
+      4,
+      8
      ],
      [
       5,
@@ -1494,34 +286,408 @@
      ]
     ]
    },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+   "reading_notes": "Yellow GOAL frame; gray cells are locked minos; no hold panel; visible queue starts at 2; pale purple T ghost above the stack. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
   },
   {
-   "sample_id": "20260714_141539",
-   "image": "20260714_141539.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 141539.png",
-   "source_image_sha256": "01ac7b56c51e30c576ff42426796ac5d8398ae55d774cf6fef2115bca735840e",
+   "sample_id": "20260910_232614",
+   "image": "20260910_232614.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 232614.png",
+   "source_image_sha256": "e572227fee7a0ccc092f2c1dfc364cd8b89904f81ee3631d4df5ea2b69e789dd",
+   "image_sha256": "e572227fee7a0ccc092f2c1dfc364cd8b89904f81ee3631d4df5ea2b69e789dd",
    "image_shape": [
-    1120,
-    1280
+    1432,
+    1212
    ],
    "board_rect": [
-    393.0,
-    110.0,
-    472.5,
+    21.227272727272716,
+    14.363636363636402,
+    579.5454545454545,
+    1161.5584415584417
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "#####...##",
+    "#####...##",
+    "........##",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "Z",
+    "T",
+    "J",
+    "O",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Yellow GOAL frame; gray cells are locked minos; no hold panel; visible queue starts at 2; pale orange L ghost at rows 3-5 col 4 plus (5,3). Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_232802",
+   "image": "20260910_232802.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 232802.png",
+   "source_image_sha256": "f99adaf6fb198635527b5a7e39df6e83171737f986e3cc07e35e984ea4712fc9",
+   "image_sha256": "f99adaf6fb198635527b5a7e39df6e83171737f986e3cc07e35e984ea4712fc9",
+   "image_shape": [
+    1372,
+    1216
+   ],
+   "board_rect": [
+    76.63636363636371,
+    40.71428571428578,
+    579.9999999999999,
+    1161.7142857142858
+   ],
+   "board_rows_bottom_first": [
+    "########.#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "S",
+    "Z",
+    "Z",
+    "Z",
+    "J",
+    "J"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Yellow GOAL frame; gray cells are locked minos; no hold panel; visible queue starts at 2; green S active and pale ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260919_001841",
+   "image": "20260919_001841.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-19 001841.png",
+   "source_image_sha256": "20aa1fa29ad2f140a1d176e363c4b2161fa1374f56f7be1daa9baba439f334e5",
+   "image_sha256": "20aa1fa29ad2f140a1d176e363c4b2161fa1374f56f7be1daa9baba439f334e5",
+   "image_shape": [
+    1220,
+    724
+   ],
+   "board_rect": [
+    32.73,
+    12.88,
+    343.64,
+    686.52
+   ],
+   "board_rows_bottom_first": [
+    "##..######",
+    "#....#####",
+    "#....#####",
+    "#.......##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "J",
+    "L"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Yellow GOAL frame; gray cells are locked minos; no hold panel; visible queue starts at 2; blue J active and pale ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260526_230510",
+   "image": "20260526_230510.png",
+   "client_family": "tetrio-landscape-40l",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-05-26 230510.png",
+   "source_image_sha256": "69157a040e0ca86302eee95f7f8ec20c4fdae9fe3fd712c56be1dd83114f53b9",
+   "image_sha256": "69157a040e0ca86302eee95f7f8ec20c4fdae9fe3fd712c56be1dd83114f53b9",
+   "image_shape": [
+    1682,
+    1330
+   ],
+   "board_rect": [
+    501.3181818181818,
+    186.4285714285714,
+    468.6363636363636,
+    934.8571428571428
+   ],
+   "board_rows_bottom_first": [
+    "#####.####",
+    "######..##",
+    "#####..###",
+    "####...###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J",
+    "Z",
+    "T",
+    "O",
+    "I"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      5,
+      14
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      6,
+      14
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "40L landscape frame; faint gray TETR.IO logo blocks at rows 13-14 are not locked cells; orange L active floats at rows 12-14; gray outline L ghost near floor. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260625_012144",
+   "image": "20260625_012144.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-06-25 012144.png",
+   "source_image_sha256": "ecf1d1391b875cc2fed58c94610656586e5e939c484505c3bf30f406b6e96c07",
+   "image_sha256": "ecf1d1391b875cc2fed58c94610656586e5e939c484505c3bf30f406b6e96c07",
+   "image_shape": [
+    1374,
+    1228
+   ],
+   "board_rect": [
+    431.5,
+    156.0,
+    469.0,
     938.0
    ],
    "board_rows_bottom_first": [
     "######.###",
-    "####.#####",
-    "###...####",
-    "####..#.##",
-    "####..####",
-    "#######.##",
-    "#...#.#.##",
-    "..........",
-    "..........",
+    "######.###",
+    "#####...##",
+    "#####..###",
+    "##.....###",
+    "##......##",
+    "##.....###",
+    "##.....###",
+    "##........",
     "..........",
     "..........",
     "..........",
@@ -1537,176 +703,85 @@
    "floating_cells": [],
    "garbage_cells": [],
    "queue": [
-    "L",
-    "Z",
+    "T",
+    "O",
+    "O",
     "J",
-    "L",
     "T"
    ],
-   "hold": "T",
+   "hold": "I",
    "active": {
-    "piece": "S",
+    "piece": "Z",
     "cells": [
      [
       3,
-      17
+      22
      ],
      [
       4,
-      17
+      21
      ],
      [
       4,
-      18
+      22
      ],
      [
       5,
-      18
+      21
      ]
     ]
    },
    "ghost": {
-    "piece": "S",
+    "piece": "Z",
     "cells": [
      [
       3,
-      7
-     ],
-     [
-      4,
-      7
-     ],
-     [
-      4,
-      8
-     ],
-     [
-      5,
-      8
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260714_141939",
-   "image": "20260714_141939.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 141939.png",
-   "source_image_sha256": "fac4b4c7678cd61f661e6993c63959bb4f783226871107db7ca18fba4974bf05",
-   "image_shape": [
-    1040,
-    1258
-   ],
-   "board_rect": [
-    412.0,
-    77.0,
-    471.5,
-    938.0
-   ],
-   "board_rows_bottom_first": [
-    ".###.#####",
-    ".#.....###",
-    "##.....#..",
-    "#.........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "Z",
-    "O",
-    "T",
-    "I",
-    "Z"
-   ],
-   "hold": "J",
-   "active": {
-    "piece": "L",
-    "cells": [
-     [
-      0,
-      17
-     ],
-     [
-      1,
-      17
-     ],
-     [
-      2,
-      17
-     ],
-     [
-      2,
-      18
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "L",
-    "cells": [
-     [
-      0,
-      4
-     ],
-     [
-      1,
-      4
-     ],
-     [
-      2,
-      4
-     ],
-     [
-      2,
       5
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
      ]
     ]
    },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+   "reading_notes": "Beveled dark frame; B2B x160 starburst overlaps the left board edge; its spike at row 12 col 0 is an overlay, not a locked cell; red Z active and red Z outline ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
   },
   {
-   "sample_id": "20260714_144645",
-   "image": "20260714_144645.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 144645.png",
-   "source_image_sha256": "8b702d567a895f14972f8201303cc5de920cf7dfb98f0892021bd4405e5d9b48",
+   "sample_id": "20260629_031520",
+   "image": "20260629_031520.png",
+   "client_family": "tetrio-orange-panel",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-06-29 031520.png",
+   "source_image_sha256": "ea8f7e2a8177d8f5220557bd86de12b9cf2251b226df786d7d89c78a3f297831",
+   "image_sha256": "ea8f7e2a8177d8f5220557bd86de12b9cf2251b226df786d7d89c78a3f297831",
    "image_shape": [
-    1018,
-    1254
+    862,
+    974
    ],
    "board_rect": [
-    349.0,
-    45.0,
-    472.5,
-    938.0
+    238.90909090909093,
+    142.7575757575758,
+    380.18181818181824,
+    758.961038961039
    ],
    "board_rows_bottom_first": [
-    ".#.##.....",
-    ".##.##....",
-    "..####....",
-    "....#.....",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "###...####",
+    "###..#####",
+    "##...#####",
+    "##......##",
+    "##.......#",
+    ".........#",
     "..........",
     "..........",
     "..........",
@@ -1721,88 +796,89 @@
    "floating_cells": [],
    "garbage_cells": [],
    "queue": [
-    "J",
+    "S",
     "O",
     "Z",
     "I",
-    "S"
+    "J"
    ],
-   "hold": "L",
+   "hold": "S",
    "active": {
-    "piece": "I",
+    "piece": "T",
     "cells": [
      [
       3,
-      19
+      21
      ],
      [
       4,
-      19
+      21
+     ],
+     [
+      4,
+      22
      ],
      [
       5,
-      19
-     ],
-     [
-      6,
-      19
+      21
      ]
     ]
    },
    "ghost": {
-    "piece": "I",
+    "piece": "T",
     "cells": [
      [
       3,
-      4
+      7
      ],
      [
       4,
-      4
+      7
+     ],
+     [
+      4,
+      8
      ],
      [
       5,
-      4
-     ],
-     [
-      6,
-      4
+      7
      ]
     ]
    },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+   "reading_notes": "Orange-panel frame; active T and outline T ghost; no garbage. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
   },
   {
-   "sample_id": "20260715_155232",
-   "image": "20260715_155232.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-15 155232.png",
-   "source_image_sha256": "7eea7a1ebddb6da1ca3d73c0804a52432d4b3eb34cefad99558404b9288f7337",
+   "sample_id": "20260818_164258",
+   "image": "20260818_164258.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-08-18 164258.png",
+   "source_image_sha256": "0255f7895a58b8ce3df9951a183377407eb5056f1e18d8e45d84419c8445176e",
+   "image_sha256": "0255f7895a58b8ce3df9951a183377407eb5056f1e18d8e45d84419c8445176e",
    "image_shape": [
-    1090,
-    1150
+    1269,
+    1249
    ],
    "board_rect": [
-    288.0,
-    101.0,
-    472.5,
-    937.0
+    376.409090909091,
+    224.31168831168839,
+    503.7272727272728,
+    1007.3766233766232
    ],
    "board_rows_bottom_first": [
-    "########.#",
-    "#..#####..",
-    "##.#######",
-    "##.....##.",
-    ".......###",
-    ".......#..",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
+    "######.###",
+    "######.###",
+    "######.###",
+    "######.###",
+    "######.###",
+    "######.###",
+    "#.####..##",
+    "..#####.##",
+    ".####...##",
+    "..###..###",
+    "....#..###",
+    "........##",
+    ".........#",
+    ".........#",
     "..........",
     "..........",
     "..........",
@@ -1815,168 +891,77 @@
    "queue": [
     "Z",
     "S",
+    "O",
     "T",
-    "J",
     "I"
    ],
-   "hold": "T",
+   "hold": "I",
    "active": {
-    "piece": "I",
+    "piece": "T",
     "cells": [
      [
       3,
-      20
+      21
      ],
      [
       4,
-      20
+      21
+     ],
+     [
+      4,
+      22
      ],
      [
       5,
-      20
-     ],
-     [
-      6,
-      20
+      21
      ]
     ]
    },
    "ghost": {
-    "piece": "I",
+    "piece": "T",
     "cells": [
      [
       3,
-      3
+      11
      ],
      [
       4,
-      3
+      11
+     ],
+     [
+      4,
+      12
      ],
      [
       5,
-      3
-     ],
-     [
-      6,
-      3
+      11
      ]
     ]
    },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+   "reading_notes": "Beveled dark frame; active T above board and outline T ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
   },
   {
-   "sample_id": "20260716_014207",
-   "image": "20260716_014207.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-16 014207.png",
-   "source_image_sha256": "62b85ff000e66b1fe4edae888e92069779c006c6f2f7560ce6220ffc7cd2c157",
+   "sample_id": "20260821_021509",
+   "image": "20260821_021509.png",
+   "client_family": "replay-viewer",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-08-21 021509.png",
+   "source_image_sha256": "5d627cd344b334c0254d31c852ce62fe3f6b3837c3a6e1f5a4737d8686e45224",
+   "image_sha256": "5d627cd344b334c0254d31c852ce62fe3f6b3837c3a6e1f5a4737d8686e45224",
    "image_shape": [
-    1206,
-    1274
+    2558,
+    1598
    ],
    "board_rect": [
-    407.0,
-    202.0,
-    472.5,
-    938.0
-   ],
-   "board_rows_bottom_first": [
-    "#####.####",
-    "#####...##",
-    "###.#..###",
-    "##.....###",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "T",
-    "I",
-    "L",
-    "Z",
-    "S"
-   ],
-   "hold": "S",
-   "active": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      14
-     ],
-     [
-      4,
-      14
-     ],
-     [
-      5,
-      14
-     ],
-     [
-      3,
-      15
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      3
-     ],
-     [
-      4,
-      3
-     ],
-     [
-      5,
-      3
-     ],
-     [
-      3,
-      4
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
-  },
-  {
-   "sample_id": "20260718_001426",
-   "image": "20260718_001426.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-18 001426.png",
-   "source_image_sha256": "b5ee6ad4fc4eaceb20ef680685649834f1d5972d268c89eecd13f260f200a45b",
-   "image_shape": [
-    1222,
-    1300
-   ],
-   "board_rect": [
-    341.0,
-    194.0,
-    471.5,
-    937.0
+    1028.3181818181815,
+    232.98701298701312,
+    499.18181818181864,
+    996.883116883117
    ],
    "board_rows_bottom_first": [
     "###...####",
-    "###...####",
-    "#....##.##",
-    "#.....####",
+    "###.######",
+    "####.##.##",
+    "##......##",
     "###....###",
     ".......###",
     ".........#",
@@ -1997,11 +982,1784 @@
    "floating_cells": [],
    "garbage_cells": [],
    "queue": [
+    "O",
+    "T",
+    "S",
+    "I",
+    "Z"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      7,
+      20
+     ],
+     [
+      8,
+      19
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      9,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Replay-viewer frame; red Z active above right edge and Z outline ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260829_021151",
+   "image": "20260829_021151.png",
+   "client_family": "flat-dark-client",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-08-29 021151.png",
+   "source_image_sha256": "1d14c02c3e559a7d8635fe600f5a13da37f6a61419fdd05f43b9fdb78eb0d043",
+   "image_sha256": "1d14c02c3e559a7d8635fe600f5a13da37f6a61419fdd05f43b9fdb78eb0d043",
+   "image_shape": [
+    956,
+    1140
+   ],
+   "board_rect": [
+    200.36363636363637,
+    15.757575757575879,
+    545.6363636363636,
+    1091.5324675324673
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGG.G.GGG",
+    "GG.GGG.GGG",
+    ".G.G...GGG",
+    "........GG",
+    "........G.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "queue": [
+    "L",
+    "Z",
+    "S",
+    "O",
+    "T"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "reading_notes": "Flat dark client frame with bright gray garbage stack marked G; hold panel is absent; no ghost is visible in this frame. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260904_230432",
+   "image": "20260904_230432.png",
+   "client_family": "flat-dark-client",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-04 230432.png",
+   "source_image_sha256": "7b836a75e052527287173a57992e6c59f30fd93ed39baab9956e795d90ca63ea",
+   "image_sha256": "7b836a75e052527287173a57992e6c59f30fd93ed39baab9956e795d90ca63ea",
+   "image_shape": [
+    822,
+    1166
+   ],
+   "board_rect": [
+    39.136363636363726,
+    51.268398268398336,
+    549.0,
+    1091.5584415584415
+   ],
+   "board_rows_bottom_first": [
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "G##.GGG.GG",
+    "##...GG.GG",
+    "###......G",
+    "###.......",
+    "##........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "queue": [
+    "O",
+    "S",
+    "Z",
+    "J",
+    "T",
+    "J",
+    "J",
+    "I"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Flat dark client frame with gray garbage marked G; hold panel is absent; purple T active and outline T ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260904_232601",
+   "image": "20260904_232601.png",
+   "client_family": "flat-dark-client",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-04 232601.png",
+   "source_image_sha256": "9b89cebac39332a1696414187830137193a434161cfadf576028139068cdc12b",
+   "image_sha256": "9b89cebac39332a1696414187830137193a434161cfadf576028139068cdc12b",
+   "image_shape": [
+    790,
+    1158
+   ],
+   "board_rect": [
+    33.77272727272738,
+    39.835497835497904,
+    548.6363636363636,
+    1093.3766233766232
+   ],
+   "board_rows_bottom_first": [
+    "GGG.GGGGGG",
+    "GG.....GGG",
+    "#......GGG",
+    "#.........",
+    "#.........",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "queue": [
+    "T",
+    "J",
+    "O",
+    "J",
+    "Z",
+    "J",
+    "Z",
+    "S",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Flat dark client frame with gray garbage marked G; hold panel is absent; green S active and outline S ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260909_215858",
+   "image": "20260909_215858.png",
+   "client_family": "replay-orange",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-09 215858.png",
+   "source_image_sha256": "e462192527e175d01e1fe8c99ee7db328c61afe0a98127f8a21e8318c3550aef",
+   "image_sha256": "e462192527e175d01e1fe8c99ee7db328c61afe0a98127f8a21e8318c3550aef",
+   "image_shape": [
+    934,
+    978
+   ],
+   "board_rect": [
+    298.77,
+    146.32,
+    362.09,
+    721.51
+   ],
+   "board_rows_bottom_first": [
+    "##########",
+    "######.###",
+    "######.###",
+    "######.###",
+    "#####...##",
+    "#####..###",
+    "#####..###",
+    "#####.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "T",
+    "O",
+    "T",
+    "I"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      5,
+      9
+     ]
+    ]
+   },
+   "reading_notes": "Replay-orange frame; green S active above board and outline S ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_201529",
+   "image": "20260910_201529.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 201529.png",
+   "source_image_sha256": "8fc7f99aeb723f03fc81c06a49f3416f183375dcddd7dc3a2234a56f46840939",
+   "image_sha256": "8fc7f99aeb723f03fc81c06a49f3416f183375dcddd7dc3a2234a56f46840939",
+   "image_shape": [
+    1184,
+    1180
+   ],
+   "board_rect": [
+    374.00000000000006,
+    57.95670995671011,
+    501.8181818181819,
+    1003.0389610389609
+   ],
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "L",
+    "I",
+    "Z",
+    "S"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      9,
+      15
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      8,
+      0
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Beveled dark frame; faint gray 40L watermark blocks ignored; board locked stack is empty; blue J active and outline J ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_202229",
+   "image": "20260910_202229.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 202229.png",
+   "source_image_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "image_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "image_shape": [
+    1088,
+    1122
+   ],
+   "board_rect": [
+    304.27272727272737,
+    80.29437229437241,
+    504.909090909091,
+    1006.9350649350649
+   ],
+   "board_rows_bottom_first": [
+    "#....##...",
+    ".....#....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "L",
+    "Z",
+    "O",
+    "S"
+   ],
+   "hold": "O",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Beveled dark frame; faint gray watermark blocks ignored; blue J active and outline J ghost; small locked stack at bottom. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_203154",
+   "image": "20260910_203154.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203154.png",
+   "source_image_sha256": "e2419248525019b8cea4c2d5f2064d0f02c41dbc030de06cd7d8aa1b5424ad68",
+   "image_sha256": "e2419248525019b8cea4c2d5f2064d0f02c41dbc030de06cd7d8aa1b5424ad68",
+   "image_shape": [
+    1186,
+    1348
+   ],
+   "board_rect": [
+    295.0,
+    166.0,
+    502.5,
+    1005.0
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "####...###",
+    "#####..###",
+    "#####...##",
+    "###.#..###",
+    "##.....###",
+    ".#......##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
     "Z",
     "L",
+    "J",
+    "I"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "reading_notes": "Beveled dark frame; active T above board and outline T ghost; no garbage. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_203401",
+   "image": "20260910_203401.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203401.png",
+   "source_image_sha256": "0491ac59e6f58eaac040ac24c7d13b90eb5e7f74b8b7378df09ad83689d59d06",
+   "image_sha256": "0491ac59e6f58eaac040ac24c7d13b90eb5e7f74b8b7378df09ad83689d59d06",
+   "image_shape": [
+    1268,
+    1358
+   ],
+   "board_rect": [
+    324.00000000000006,
+    200.09956709956717,
+    504.18181818181813,
+    1008.1818181818181
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "#####.....",
+    "###.##....",
+    "#.........",
+    "#.........",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "L",
+    "Z",
+    "T",
+    "O"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      7,
+      20
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      8,
+      21
+     ],
+     [
+      8,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Beveled dark frame; active J above board and outline J ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_203547",
+   "image": "20260910_203547.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203547.png",
+   "source_image_sha256": "f7af557a28bb61d701b4d8741d8f43ffd7c0ed8ce9a5137d5e1f03fb6fdc6720",
+   "image_sha256": "f7af557a28bb61d701b4d8741d8f43ffd7c0ed8ce9a5137d5e1f03fb6fdc6720",
+   "image_shape": [
+    1214,
+    1304
+   ],
+   "board_rect": [
+    303.227272727273,
+    99.69264069264082,
+    501.5454545454544,
+    1003.6623376623377
+   ],
+   "board_rows_bottom_first": [
+    "####.##..#",
+    "..#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "O",
+    "Z",
+    "J",
+    "T"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ]
+   },
+   "reading_notes": "Beveled dark frame; cyan I active above board and outline I ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_203721",
+   "image": "20260910_203721.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203721.png",
+   "source_image_sha256": "99f56ba66249b35ffa5377579805d0b30c76490eb1bcc606def7cd4b21b94736",
+   "image_sha256": "99f56ba66249b35ffa5377579805d0b30c76490eb1bcc606def7cd4b21b94736",
+   "image_shape": [
+    1280,
+    1364
+   ],
+   "board_rect": [
+    325.13636363636374,
+    167.92207792207793,
+    505.18181818181824,
+    1005.012987012987
+   ],
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "S",
+    "I",
+    "J",
+    "O"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "reading_notes": "Beveled dark frame; empty locked board; purple T active above board and outline T ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_204535",
+   "image": "20260910_204535.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 204535.png",
+   "source_image_sha256": "4c2c5a3fa6f5314c22891b4d2547810f21dbe84775252887c20892c0ee3d27c8",
+   "image_sha256": "4c2c5a3fa6f5314c22891b4d2547810f21dbe84775252887c20892c0ee3d27c8",
+   "image_shape": [
+    1368,
+    1356
+   ],
+   "board_rect": [
+    386.86363636363654,
+    172.05194805194807,
+    504.81818181818176,
+    1008.181818181818
+   ],
+   "board_rows_bottom_first": [
+    "#.########",
+    "########.#",
+    "..##......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "T",
+    "S",
+    "L",
+    "O"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Beveled dark frame; active J above board and outline J ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260926_223710",
+   "image": "20260926_223710.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-26 223710.png",
+   "source_image_sha256": "6b6534ead95627bcdf2b00497c4f95080cf09bdd82562cbd25ee5d0c609accda",
+   "image_sha256": "6b6534ead95627bcdf2b00497c4f95080cf09bdd82562cbd25ee5d0c609accda",
+   "image_shape": [
+    1408,
+    1248
+   ],
+   "board_rect": [
+    369.4,
+    78.5,
+    501.6,
+    1000.4
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "#####...##",
+    "#####.####",
+    "#####.####",
+    "#......###",
+    ".......##.",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
     "T",
     "I",
-    "S"
+    "I",
+    "S",
+    "Z"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "reading_notes": "Beveled dark frame; faint timer watermark ignored; no active piece or ghost is visible in this frame. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260928_233801",
+   "image": "20260928_233801.png",
+   "client_family": "replay-orange",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-28 233801.png",
+   "source_image_sha256": "90f41649e6d3b1cd91448c5b82ffc8c3717ea8097b3326adce6828beaba8d62c",
+   "image_sha256": "90f41649e6d3b1cd91448c5b82ffc8c3717ea8097b3326adce6828beaba8d62c",
+   "image_shape": [
+    902,
+    878
+   ],
+   "board_rect": [
+    277.77,
+    40.58,
+    362.09,
+    725.12
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "####.#####",
+    "###..#####",
+    "#....#####",
+    "#....#####",
+    ".......###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "queue": [
+    "O",
+    "Z",
+    "I",
+    "L",
+    "Z"
    ],
    "hold": "T",
    "active": {
@@ -2009,18 +2767,18 @@
     "cells": [
      [
       3,
-      15
-     ],
-     [
-      4,
-      15
-     ],
-     [
-      5,
-      15
+      16
      ],
      [
       3,
+      17
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
       16
      ]
     ]
@@ -2030,46 +2788,233 @@
     "cells": [
      [
       3,
-      3
-     ],
-     [
-      4,
-      3
-     ],
-     [
-      5,
-      3
+      10
      ],
      [
       3,
-      4
+      11
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
      ]
     ]
    },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+   "reading_notes": "Replay-orange frame with gray garbage rows marked G; blue J active and outline J ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
   },
   {
-   "sample_id": "20260718_002307",
-   "image": "20260718_002307.png",
-   "client_family": "tetrio-solo-neon",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-18 002307.png",
-   "source_image_sha256": "f19cdccdd200cac29701291fd9649ecc263e6d82993caaf52f02a481e62666ee",
+   "sample_id": "20261013_211305",
+   "image": "20261013_211305.png",
+   "client_family": "nichipe-replay",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-10-13 211305.png",
+   "source_image_sha256": "fd8fc95519c0c2e168bc24c3cfb040aa5cd22d8d83d226b1645abcff4b774c29",
+   "image_sha256": "fd8fc95519c0c2e168bc24c3cfb040aa5cd22d8d83d226b1645abcff4b774c29",
    "image_shape": [
-    1012,
-    1156
+    788,
+    892
    ],
    "board_rect": [
-    302.0,
-    42.0,
-    471.5,
-    938.0
+    261.86363636363643,
+    90.42857142857152,
+    367.1818181818182,
+    729.7142857142858
    ],
    "board_rows_bottom_first": [
+    "#####.####",
+    "######.###",
+    "#####..###",
+    "######.###",
     "####...###",
-    "####...###",
-    "##.#.....#",
-    ".#.##.....",
-    "....#.....",
+    "..##..####",
+    "........##",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J",
+    "Z",
+    "O",
+    "S",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "reading_notes": "NICHIPE replay frame; hold panel empty; purple T active above board and dark outline T ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20261025_203620",
+   "image": "20261025_203620.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-10-25 203620.png",
+   "source_image_sha256": "14836bacd8a73e40ff06f72fee7db3e49ece2a3e2ae561eec1d43621dfe27a6f",
+   "image_sha256": "14836bacd8a73e40ff06f72fee7db3e49ece2a3e2ae561eec1d43621dfe27a6f",
+   "image_shape": [
+    1302,
+    1340
+   ],
+   "board_rect": [
+    403.68181818181836,
+    234.58008658008666,
+    537.7272727272729,
+    1078.6493506493505
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "######.###",
+    "###..#.###",
+    "#.##...###",
+    "#......###",
+    "##....##..",
+    "##.....##.",
+    "##........",
+    ".#........",
+    ".####.....",
+    "..##......",
+    "###.......",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "I",
+    "L",
+    "Z",
+    "S"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      5,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      10
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "reading_notes": "Beveled dark frame; yellow O active above board and outline O ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20261029_193736",
+   "image": "20261029_193736.png",
+   "client_family": "flat-dark-client",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-10-29 193736.png",
+   "source_image_sha256": "1479e22317b57466a383c203683a0695970cfb783c6171cea084496c4b8a3680",
+   "image_sha256": "1479e22317b57466a383c203683a0695970cfb783c6171cea084496c4b8a3680",
+   "image_shape": [
+    1034,
+    1342
+   ],
+   "board_rect": [
+    196.41,
+    46.84,
+    438.09,
+    875.17
+   ],
+   "board_rows_bottom_first": [
+    "GGG..GGGGG",
+    ".G.....G..",
+    "..........",
+    "..........",
+    "..........",
     "..........",
     "..........",
     "..........",
@@ -2087,92 +3032,100 @@
     ".........."
    ],
    "floating_cells": [],
-   "garbage_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
    "queue": [
-    "L",
-    "S",
     "I",
+    "Z",
+    "O",
     "J",
     "L"
    ],
    "hold": "O",
    "active": {
-    "piece": "T",
-    "cells": [
-     [
-      3,
-      8
-     ],
-     [
-      4,
-      8
-     ],
-     [
-      5,
-      8
-     ],
-     [
-      4,
-      9
-     ]
-    ]
+    "piece": null,
+    "cells": []
    },
    "ghost": {
-    "piece": "T",
-    "cells": [
-     [
-      3,
-      5
-     ],
-     [
-      4,
-      5
-     ],
-     [
-      5,
-      5
-     ],
-     [
-      4,
-      6
-     ]
-    ]
+    "piece": null,
+    "cells": []
    },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+   "reading_notes": "Flat dark practice cheese frame; gray triangular garbage stack marked G; hold O; no active piece or ghost is visible. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
   },
   {
-   "sample_id": "20260720_001503",
-   "image": "20260720_001503.png",
-   "client_family": "tetrio-spectator",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-20 001503.png",
-   "source_image_sha256": "10e43375e99270cfd0e70a43b61541b210e98452663d1f651360cdafa251adab",
+   "sample_id": "20261211_050612",
+   "image": "20261211_050612.png",
+   "client_family": "replay-rock",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050612.png",
+   "source_image_sha256": "0012dbc5374e3372e75a587841d0c2969fbb3770bceef4c79953f04a3bd1b4fd",
+   "image_sha256": "0012dbc5374e3372e75a587841d0c2969fbb3770bceef4c79953f04a3bd1b4fd",
    "image_shape": [
-    1300,
-    1878
+    944,
+    912
    ],
    "board_rect": [
-    484.0,
-    204.0,
-    467.0,
-    935.0
+    290.59,
+    36.86,
+    384.64,
+    766.0
    ],
    "board_rows_bottom_first": [
-    "GGGG.GGGGG",
-    "GGGG.GGGGG",
-    "GGGG.GGGGG",
-    "GGGG.GGGGG",
-    "GGGG.GGGGG",
-    "GG.GGGGGGG",
-    "GGGGGG.GGG",
-    "GGGGGGG.GG",
-    "GGGGGGG.GG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
     "######.###",
-    "######.###",
-    "######.###",
-    "######.###",
-    "######.###",
-    "#.##.#####",
-    "#......###",
+    "##.##..###",
+    "##..##.###",
+    "#..###.###",
+    "##.##..###",
+    "##..##.###",
+    "##.....###",
+    "#.....##..",
+    "#.........",
+    "..........",
+    "..........",
     "..........",
     "..........",
     "..........",
@@ -2185,71 +3138,7 @@
      0
     ],
     [
-     1,
-     0
-    ],
-    [
-     2,
-     0
-    ],
-    [
-     3,
-     0
-    ],
-    [
-     5,
-     0
-    ],
-    [
-     6,
-     0
-    ],
-    [
-     7,
-     0
-    ],
-    [
-     8,
-     0
-    ],
-    [
-     9,
-     0
-    ],
-    [
      0,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     3,
-     1
-    ],
-    [
-     5,
-     1
-    ],
-    [
-     6,
-     1
-    ],
-    [
-     7,
-     1
-    ],
-    [
-     8,
-     1
-    ],
-    [
-     9,
      1
     ],
     [
@@ -2257,71 +3146,7 @@
      2
     ],
     [
-     1,
-     2
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     5,
-     2
-    ],
-    [
-     6,
-     2
-    ],
-    [
-     7,
-     2
-    ],
-    [
-     8,
-     2
-    ],
-    [
-     9,
-     2
-    ],
-    [
      0,
-     3
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     6,
-     3
-    ],
-    [
-     7,
-     3
-    ],
-    [
-     8,
-     3
-    ],
-    [
-     9,
      3
     ],
     [
@@ -2330,7 +3155,39 @@
     ],
     [
      1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
      4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
     ],
     [
      2,
@@ -2338,198 +3195,517 @@
     ],
     [
      3,
-     4
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     7,
-     4
-    ],
-    [
-     8,
-     4
-    ],
-    [
-     9,
-     4
-    ],
-    [
-     0,
-     5
-    ],
-    [
-     1,
-     5
+     0
     ],
     [
      3,
-     5
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
     ],
     [
      4,
-     5
+     0
     ],
     [
-     5,
-     5
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
     ],
     [
      6,
-     5
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
     ],
     [
      7,
-     5
-    ],
-    [
-     8,
-     5
-    ],
-    [
-     9,
-     5
-    ],
-    [
-     0,
-     6
-    ],
-    [
-     1,
-     6
-    ],
-    [
-     2,
-     6
-    ],
-    [
-     3,
-     6
-    ],
-    [
-     4,
-     6
-    ],
-    [
-     5,
-     6
+     0
     ],
     [
      7,
-     6
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
     ],
     [
      8,
-     6
-    ],
-    [
-     9,
-     6
-    ],
-    [
-     0,
-     7
-    ],
-    [
-     1,
-     7
-    ],
-    [
-     2,
-     7
-    ],
-    [
-     3,
-     7
-    ],
-    [
-     4,
-     7
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     6,
-     7
+     0
     ],
     [
      8,
-     7
-    ],
-    [
-     9,
-     7
-    ],
-    [
-     0,
-     8
-    ],
-    [
-     1,
-     8
-    ],
-    [
-     2,
-     8
-    ],
-    [
-     3,
-     8
-    ],
-    [
-     4,
-     8
-    ],
-    [
-     5,
-     8
-    ],
-    [
-     6,
-     8
+     1
     ],
     [
      8,
-     8
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
     ],
     [
      9,
-     8
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
     ]
    ],
    "queue": [
+    "O",
+    "T",
     "Z",
-    "J",
-    "S",
-    "L",
-    "T"
+    "I",
+    "Z"
    ],
-   "hold": "I",
+   "hold": "J",
    "active": {
     "piece": "L",
     "cells": [
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "reading_notes": "Replay-rock frame with gray garbage rows marked G; orange L active and outline L ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20261211_050646",
+   "image": "20261211_050646.png",
+   "client_family": "replay-rock",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050646.png",
+   "source_image_sha256": "6d91501bd954ee85f4de59a0a8ff4681a44c632602df575897c1bcc77d8bf025",
+   "image_sha256": "6d91501bd954ee85f4de59a0a8ff4681a44c632602df575897c1bcc77d8bf025",
+   "image_shape": [
+    862,
+    870
+   ],
+   "board_rect": [
+    244.5,
+    47.0,
+    381.5,
+    766.0
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "##.##..###",
+    "##..#..###",
+    "#......###",
+    "##.....###",
+    "##......##",
+    "##......##",
+    "#.........",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "J",
+    "L",
+    "O",
+    "T"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Replay-rock frame; orange L hold; blue J active and outline J ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20261211_050722",
+   "image": "20261211_050722.png",
+   "client_family": "replay-rock",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050722.png",
+   "source_image_sha256": "2b2881c0a7450cb681b06e38ad1fdd5dc12aaec1e4b684603a383f1e14c25eeb",
+   "image_sha256": "2b2881c0a7450cb681b06e38ad1fdd5dc12aaec1e4b684603a383f1e14c25eeb",
+   "image_shape": [
+    932,
+    860
+   ],
+   "board_rect": [
+    265.5,
+    21.147186147186208,
+    384.6363636363637,
+    768.4675324675325
+   ],
+   "board_rows_bottom_first": [
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "######.###",
+    "##.##..###",
+    "##..##.###",
+    "#..###.###",
+    "##.##..###",
+    "##..##.###",
+    "##.....###",
+    "#.....##..",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "queue": [
+    "O",
+    "T",
+    "Z",
+    "I",
+    "Z"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      17
+     ],
      [
       4,
       17
      ],
      [
-      4,
-      18
+      5,
+      17
      ],
      [
       5,
-      18
-     ],
-     [
-      6,
       18
      ]
     ]
@@ -2538,423 +3714,6 @@
     "piece": "L",
     "cells": [
      [
-      4,
-      14
-     ],
-     [
-      4,
-      15
-     ],
-     [
-      5,
-      15
-     ],
-     [
-      6,
-      15
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged spectator board overlay and panel crops, with independent pixel-colour checks. Gray locked cells are garbage; each garbage row has one hole. Holes under the white score text were checked on non-white pixel fractions. The ghost is a hollow tetromino and is not locked occupancy."
-  },
-  {
-   "sample_id": "20260720_001508",
-   "image": "20260720_001508.png",
-   "client_family": "tetrio-spectator",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-20 001508.png",
-   "source_image_sha256": "c383727bbe48c44302859023331fb1aa69ae9a861d271040e0b7831e719f64d6",
-   "image_shape": [
-    1486,
-    2426
-   ],
-   "board_rect": [
-    914.0,
-    332.0,
-    467.0,
-    934.0
-   ],
-   "board_rows_bottom_first": [
-    "G.GGGGGGGG",
-    "G.GGGGGGGG",
-    "G.GGGGGGGG",
-    "G.GGGGGGGG",
-    "GGGG.GGGGG",
-    "GGGG.GGGGG",
-    "GGGG.GGGGG",
-    "GGGG.GGGGG",
-    "GGGG.GGGGG",
-    "######.###",
-    "#####...##",
-    "........##",
-    ".........#",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [
-    [
-     0,
-     0
-    ],
-    [
-     2,
-     0
-    ],
-    [
-     3,
-     0
-    ],
-    [
-     4,
-     0
-    ],
-    [
-     5,
-     0
-    ],
-    [
-     6,
-     0
-    ],
-    [
-     7,
-     0
-    ],
-    [
-     8,
-     0
-    ],
-    [
-     9,
-     0
-    ],
-    [
-     0,
-     1
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     3,
-     1
-    ],
-    [
-     4,
-     1
-    ],
-    [
-     5,
-     1
-    ],
-    [
-     6,
-     1
-    ],
-    [
-     7,
-     1
-    ],
-    [
-     8,
-     1
-    ],
-    [
-     9,
-     1
-    ],
-    [
-     0,
-     2
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     4,
-     2
-    ],
-    [
-     5,
-     2
-    ],
-    [
-     6,
-     2
-    ],
-    [
-     7,
-     2
-    ],
-    [
-     8,
-     2
-    ],
-    [
-     9,
-     2
-    ],
-    [
-     0,
-     3
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     6,
-     3
-    ],
-    [
-     7,
-     3
-    ],
-    [
-     8,
-     3
-    ],
-    [
-     9,
-     3
-    ],
-    [
-     0,
-     4
-    ],
-    [
-     1,
-     4
-    ],
-    [
-     2,
-     4
-    ],
-    [
-     3,
-     4
-    ],
-    [
-     5,
-     4
-    ],
-    [
-     6,
-     4
-    ],
-    [
-     7,
-     4
-    ],
-    [
-     8,
-     4
-    ],
-    [
-     9,
-     4
-    ],
-    [
-     0,
-     5
-    ],
-    [
-     1,
-     5
-    ],
-    [
-     2,
-     5
-    ],
-    [
-     3,
-     5
-    ],
-    [
-     5,
-     5
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     8,
-     5
-    ],
-    [
-     9,
-     5
-    ],
-    [
-     0,
-     6
-    ],
-    [
-     1,
-     6
-    ],
-    [
-     2,
-     6
-    ],
-    [
-     3,
-     6
-    ],
-    [
-     5,
-     6
-    ],
-    [
-     6,
-     6
-    ],
-    [
-     7,
-     6
-    ],
-    [
-     8,
-     6
-    ],
-    [
-     9,
-     6
-    ],
-    [
-     0,
-     7
-    ],
-    [
-     1,
-     7
-    ],
-    [
-     2,
-     7
-    ],
-    [
-     3,
-     7
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     7,
-     7
-    ],
-    [
-     8,
-     7
-    ],
-    [
-     9,
-     7
-    ],
-    [
-     0,
-     8
-    ],
-    [
-     1,
-     8
-    ],
-    [
-     2,
-     8
-    ],
-    [
-     3,
-     8
-    ],
-    [
-     5,
-     8
-    ],
-    [
-     6,
-     8
-    ],
-    [
-     7,
-     8
-    ],
-    [
-     8,
-     8
-    ],
-    [
-     9,
-     8
-    ]
-   ],
-   "queue": [
-    "O",
-    "Z",
-    "L",
-    "I",
-    "T"
-   ],
-   "hold": "T",
-   "active": {
-    "piece": "I",
-    "cells": [
-     [
-      3,
-      20
-     ],
-     [
-      4,
-      20
-     ],
-     [
-      5,
-      20
-     ],
-     [
-      6,
-      20
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "I",
-    "cells": [
-     [
       3,
       11
      ],
@@ -2967,380 +3726,12 @@
       11
      ],
      [
-      6,
-      11
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged spectator board overlay and panel crops, with independent pixel-colour checks. Gray locked cells are garbage; each garbage row has one hole. Holes under the white score text were checked on non-white pixel fractions. The ghost is a hollow tetromino and is not locked occupancy."
-  },
-  {
-   "sample_id": "20260827_155603",
-   "image": "20260827_155603.png",
-   "client_family": "jstris-flat-bright",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-08-27 155603.png",
-   "source_image_sha256": "b44b3ac258b5812f40d04b850e43bb1fcb23635b30b9a6a192b392cb2c25ee9c",
-   "image_shape": [
-    1250,
-    872
-   ],
-   "board_rect": [
-    160.0,
-    127.0,
-    555.0,
-    1110.0
-   ],
-   "board_rows_bottom_first": [
-    "######.###",
-    "######.###",
-    "######.###",
-    "######.###",
-    "######.###",
-    ".#...#.###",
-    "........##",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "L",
-    "S",
-    "T",
-    "J",
-    "Z"
-   ],
-   "hold": "T",
-   "active": {
-    "piece": "O",
-    "cells": [
-     [
-      3,
-      20
-     ],
-     [
-      4,
-      20
-     ],
-     [
-      3,
-      21
-     ],
-     [
-      4,
-      21
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "O",
-    "cells": [
-     [
-      3,
-      5
-     ],
-     [
-      4,
-      5
-     ],
-     [
-      3,
-      6
-     ],
-     [
-      4,
-      6
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue/hold crops, with independent pixel-colour checks. The active piece sits above the board top rows and the ghost is a white hollow tetromino; neither is locked occupancy."
-  },
-  {
-   "sample_id": "20260828_033620",
-   "image": "20260828_033620.png",
-   "client_family": "jstris-flat-bright",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-08-28 033620.png",
-   "source_image_sha256": "0950a8465679ae5fa12ceaf76f3c87f4e7ab22354054a013d807d425feacfc45",
-   "image_shape": [
-    1256,
-    868
-   ],
-   "board_rect": [
-    155.0,
-    134.0,
-    555.0,
-    1110.0
-   ],
-   "board_rows_bottom_first": [
-    "#######.##",
-    "#######.##",
-    "######..##",
-    "#####...#.",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "O",
-    "L",
-    "Z",
-    "Z",
-    "T"
-   ],
-   "hold": "I",
-   "active": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      20
-     ],
-     [
-      4,
-      20
-     ],
-     [
       5,
-      20
-     ],
-     [
-      3,
-      21
+      12
      ]
     ]
    },
-   "ghost": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      4
-     ],
-     [
-      4,
-      4
-     ],
-     [
-      5,
-      4
-     ],
-     [
-      3,
-      5
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue/hold crops, with independent pixel-colour checks. The active piece sits above the board top rows and the ghost is a white hollow tetromino; neither is locked occupancy."
-  },
-  {
-   "sample_id": "20260828_033903",
-   "image": "20260828_033903.png",
-   "client_family": "jstris-flat-bright",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-08-28 033903.png",
-   "source_image_sha256": "9f8d654bb3f74116f688dd78acb1bd2ea0617ff4a94322c8dd5c695c3710d7f3",
-   "image_shape": [
-    1240,
-    884
-   ],
-   "board_rect": [
-    153.0,
-    117.0,
-    554.0,
-    1108.0
-   ],
-   "board_rows_bottom_first": [
-    "#######.##",
-    "#######.##",
-    "#######.##",
-    "######..##",
-    "##..##..#.",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "O",
-    "I",
-    "L",
-    "Z",
-    "J"
-   ],
-   "hold": "I",
-   "active": {
-    "piece": "S",
-    "cells": [
-     [
-      3,
-      20
-     ],
-     [
-      4,
-      20
-     ],
-     [
-      4,
-      21
-     ],
-     [
-      5,
-      21
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "S",
-    "cells": [
-     [
-      3,
-      5
-     ],
-     [
-      4,
-      5
-     ],
-     [
-      4,
-      6
-     ],
-     [
-      5,
-      6
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue/hold crops, with independent pixel-colour checks. The active piece sits above the board top rows and the ghost is a white hollow tetromino; neither is locked occupancy."
-  },
-  {
-   "sample_id": "20260828_033914",
-   "image": "20260828_033914.png",
-   "client_family": "jstris-flat-bright",
-   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-08-28 033914.png",
-   "source_image_sha256": "78fd1b095caddfed9f16614e4ebeca024f11cb682002bd60e09702376b50b120",
-   "image_shape": [
-    1260,
-    882
-   ],
-   "board_rect": [
-    156.0,
-    121.0,
-    554.0,
-    1108.0
-   ],
-   "board_rows_bottom_first": [
-    "#######.##",
-    "#######.##",
-    "#######.##",
-    "##.####.##",
-    "##.##.....",
-    "....#.....",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    "..........",
-    ".........."
-   ],
-   "floating_cells": [],
-   "garbage_cells": [],
-   "queue": [
-    "O",
-    "S",
-    "L",
-    "T",
-    "S"
-   ],
-   "hold": "I",
-   "active": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      20
-     ],
-     [
-      4,
-      20
-     ],
-     [
-      5,
-      20
-     ],
-     [
-      3,
-      21
-     ]
-    ]
-   },
-   "ghost": {
-    "piece": "J",
-    "cells": [
-     [
-      3,
-      6
-     ],
-     [
-      4,
-      6
-     ],
-     [
-      5,
-      6
-     ],
-     [
-      3,
-      7
-     ]
-    ]
-   },
-   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue/hold crops, with independent pixel-colour checks. The active piece sits above the board top rows and the ghost is a white hollow tetromino; neither is locked occupancy."
+   "reading_notes": "Replay-rock frame with gray garbage rows marked G; orange L active and outline L ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
   }
  ]
 }
