@@ -489,6 +489,82 @@ class CleanReadTests(unittest.TestCase):
         shipped = parser.parse_image(image)
         self.assertEqual(shipped.producer, "clean-structure")
 
+    def test_downscaled_ghosts_bright_panel_overlays_and_dim_overlaid_cells_classify(self):
+        # A downscaled/compressed pale ghost cell has a wider centre spread than a crisp panel.
+        pale = _features(center=206.0, fill=1.0, strong=0.93, neutral=0.0, colored=0.371,
+                         edge_bright=1.0, center_std=14.0)
+        self.assertEqual(_classify(pale), "ghost")
+        # A cream/yellow background cell with anti-aliased grid pixels stays empty.
+        self.assertEqual(_classify(_features(center=241.0, fill=1.0, strong=0.933,
+                                            neutral=0.20, colored=0.0, grayish=0.0,
+                                            edge_bright=1.0, center_std=1.38)), "empty")
+        # A bright neutral-gray garbage cell under a score overlay stays occupied.
+        self.assertEqual(_classify(_features(center=233.4, fill=1.0, strong=1.0,
+                                            neutral=0.381, colored=0.0, grayish=1.0,
+                                            edge_bright=0.204, center_std=46.3)), "garbage")
+        # A dim cell fully covered by a saturated overlay keeps its mixed fill as occupied.
+        self.assertEqual(_classify(_features(center=42.0, fill=1.0, strong=0.322,
+                                            neutral=0.321, colored=0.679, grayish=0.0,
+                                            edge_bright=0.035, center_std=14.1)), "garbage")
+
+    def test_a_weak_frame_tail_uses_the_visible_top_frame_for_row_pitch(self):
+        image = Image.new("RGB", (400, 380), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        # Strong vertical frame lines plus a faint compression-like 3 px tail past the floor.
+        draw.rectangle((100, 2, 102, 362), fill=(255, 255, 255))
+        draw.rectangle((280, 2, 282, 362), fill=(255, 255, 255))
+        draw.rectangle((100, 363, 102, 365), fill=(20, 20, 20))
+        draw.rectangle((280, 363, 282, 365), fill=(20, 20, 20))
+        draw.rectangle((100, 2, 282, 4), fill=(255, 255, 255))  # visible top frame
+        pitch = _row_pitch(_rgb(image), 100, 280, 362, 18.0)
+        self.assertLessEqual(abs(pitch - 18.0), 0.1,
+                             "the weak tail does not overstate the row pitch")
+
+    def test_highlighted_slot_cells_do_not_merge_with_the_slot_background(self):
+        image = Image.new("RGB", (640, 640), (250, 246, 228))
+        draw = ImageDraw.Draw(image)
+        # Yellow highlighted NEXT slot.  Dark anti-aliased outline pixels are saturated but dark;
+        # they must not join the cyan cells to each other or to the slot background.
+        draw.rectangle((505, 145, 630, 190), fill=(252, 215, 80))
+        draw.rectangle((516, 158, 558, 171), fill=(72, 41, 54))
+        for x in (519, 528, 537, 546):
+            draw.rectangle((x, 161, x + 6, 167), fill=(48, 171, 186))
+        lattice = Lattice((LEFT, BOTTOM), (CELL, 0), (0, -CELL))
+        queue, hold = _panel_read(_rgb(image), lattice)
+        self.assertEqual(queue, ["I"])
+
+    def test_a_slightly_rotated_clean_frame_is_deskewed_and_mapped_back(self):
+        plain = clean_scene()
+        draw = ImageDraw.Draw(plain)
+        # Cell borders keep every block visibly inset from its cell edge, as in real skins.
+        for column in range(11):
+            x = LEFT + column * CELL
+            draw.line((x, TOP - 2 * CELL, x, BOTTOM), fill=(20, 20, 20), width=2)
+        for row in range(23):
+            y = BOTTOM - row * CELL
+            draw.line((LEFT, y, RIGHT, y), fill=(20, 20, 20), width=2)
+        plain_state, _ = read_clean(plain)
+        rotated = plain.rotate(2.0, resample=Image.BICUBIC, expand=False, fillcolor=(0, 0, 0))
+        state, info = read_clean(rotated)
+        self.assertIsNotNone(state)
+        lattice = state.board.lattice
+        self.assertGreater(abs(lattice.u[1]), 0.2, "horizontal axis carries the rotation")
+        self.assertLess(abs(lattice.u[0] * lattice.v[0] + lattice.u[1] * lattice.v[1]), 2.0,
+                        "axes stay orthogonal")
+        self.assertAlmostEqual((lattice.u[0] ** 2 + lattice.u[1] ** 2) ** 0.5,
+                               (lattice.v[0] ** 2 + lattice.v[1] ** 2) ** 0.5, delta=0.8)
+        plain_rows = [[cell.occupied for cell in row] for row in plain_state.board.rows]
+        rows = [[cell.occupied for cell in row] for row in state.board.rows]
+        self.assertEqual(rows, plain_rows)
+        self.assertEqual([item.piece for item in state.queue.items],
+                         [item.piece for item in plain_state.queue.items])
+        self.assertEqual((state.hold.status, state.hold.piece),
+                         (plain_state.hold.status, plain_state.hold.piece))
+        self.assertEqual((state.active.piece, set(state.active.cells)),
+                         (plain_state.active.piece, set(plain_state.active.cells)))
+        self.assertEqual((state.ghost.piece, set(state.ghost.cells)),
+                         (plain_state.ghost.piece, set(plain_state.ghost.cells)))
+
     def test_the_learned_read_stays_the_fallback_without_a_queue(self):
         image = Image.new("RGB", (160, 192), (10, 20, 30))
         parser = ImageParser.from_checkpoint(example.example_checkpoint())

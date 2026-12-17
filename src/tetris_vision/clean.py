@@ -11,7 +11,10 @@ tetromino shape matching (`tetris_vision.shapes`).  There are no per-image const
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
+from PIL import Image
 
 from .shapes import SHAPES, normalize, rotated_shape
 from .state import Board, Cell, FallingPiece, Icon, Lattice, Queue, VisionState
@@ -35,11 +38,100 @@ GARBAGE_TOP_FILL = 0.05
 GHOST_CENTRE = 25.0
 GHOST_STRONG = 0.25
 EDGE_BRIGHT = 0.08
+# Panel piece cells are bright saturated fills.  Dark outline and anti-aliased edge pixels also
+# have saturation, so a brightness floor is needed to keep them from joining adjacent cells or a
+# highlighted panel slot into one large component.
+PANEL_COLOR_VALUE = 110.0
+PANEL_NEUTRAL_FLOOR = 18.0
+SKEW_LIMIT = 5.0
+SKEW_MIN = 0.35
 
 
 def _rgb(image):
     array = np.asarray(image.convert("RGB")).astype(np.float32)
     return array
+
+
+def _fill_color(array):
+    border = np.concatenate((array[0], array[-1], array[:, 0], array[:, -1]), axis=0)
+    median = np.median(border, axis=0)
+    return tuple(int(round(float(v))) for v in median)
+
+
+def _rotate_array(array, angle, fill=None):
+    if fill is None:
+        fill = _fill_color(array)
+    image = Image.fromarray(np.clip(array, 0, 255).astype(np.uint8), mode="RGB")
+    rotated = image.rotate(float(angle), resample=Image.BICUBIC, expand=False, fillcolor=fill)
+    return np.asarray(rotated).astype(np.float32)
+
+
+def _skew_angle(array):
+    """Estimate the rotation angle that makes the dominant grid lines axis-aligned.
+
+    A small downscaled grayscale copy is rotated through candidate angles; the angle that
+    maximises the peakiness of the horizontal/vertical edge projections has the sharpest
+    axis-aligned lines.  Rotation of the full image is done only when the angle is outside the
+    unrotated tolerance, so unrotated frames take the unchanged path.
+    """
+    gray = np.clip(array.mean(2), 0, 255).astype(np.uint8)
+    height, width = gray.shape
+    scale = min(1.0, 520.0 / max(1, height, width))
+    image = Image.fromarray(gray, mode="L")
+    if scale < 1.0:
+        image = image.resize((max(8, int(round(width * scale))), max(8, int(round(height * scale)))),
+                             Image.BILINEAR)
+    arr = np.asarray(image).astype(np.float32)
+    fill = int(np.median(np.concatenate((arr[0], arr[-1], arr[:, 0], arr[:, -1]))))
+
+    def sharpness(angle):
+        rotated = image.rotate(float(angle), resample=Image.BILINEAR, expand=False, fillcolor=fill)
+        values = np.asarray(rotated).astype(np.float32)
+        dx = np.abs(np.diff(values, axis=1)).sum(0)
+        dy = np.abs(np.diff(values, axis=0)).sum(1)
+        top_x = np.sort(dx)[-12:].astype(np.float64)
+        top_y = np.sort(dy)[-12:].astype(np.float64)
+        return float(top_x.dot(top_x) + top_y.dot(top_y))
+
+    best_angle = 0.0
+    best_score = sharpness(0.0)
+    for angle in np.arange(-SKEW_LIMIT, SKEW_LIMIT + 0.01, 0.5):
+        score = sharpness(angle)
+        if score > best_score:
+            best_score, best_angle = score, float(angle)
+    coarse = best_angle
+    for angle in np.arange(coarse - 0.5, coarse + 0.51, 0.1):
+        score = sharpness(angle)
+        if score > best_score:
+            best_score, best_angle = score, float(angle)
+    if abs(best_angle) < SKEW_MIN:
+        return 0.0
+    return best_angle
+
+
+def _map_lattice_back(lattice, skew, width, height):
+    """Map a lattice detected on the deskewed image back to the original image coordinates."""
+    theta = math.radians(skew)
+    cos, sin = math.cos(theta), math.sin(theta)
+    cx, cy = width / 2.0, height / 2.0
+    ox, oy = lattice.origin
+    ux, uy = lattice.u
+    vx, vy = lattice.v
+
+    def back(x, y, is_vector=False):
+        dx, dy = x, y
+        if not is_vector:
+            dx, dy = x - cx, y - cy
+        rx = dx * cos - dy * sin
+        ry = dx * sin + dy * cos
+        if not is_vector:
+            rx, ry = rx + cx, ry + cy
+        return rx, ry
+
+    origin = back(ox, oy)
+    u = back(ux, uy, True)
+    v = back(vx, vy, True)
+    return Lattice(origin, u, v)
 
 
 def _line_profiles(array):
@@ -148,7 +240,8 @@ def _row_pitch(array, xl, xr, yb, step):
 
     def border_extent(xc):
         lo, hi = max(0, xc - 5), min(width - 1, xc + 6)
-        strip = gx_raw[:, lo:hi].max(1) > EDGE_THRESHOLD
+        strength = gx_raw[:, lo:hi].max(1)
+        strip = strength > EDGE_THRESHOLD
         anchor = None
         for distance in range(0, int(round(0.50 * step)) + 1):
             for yy in (yb - distance, yb + distance):
@@ -187,7 +280,26 @@ def _row_pitch(array, xl, xr, yb, step):
         value = (extent[1] - extent[0]) / 20.0
         if 0.92 * step <= value <= 1.07 * step:
             estimates.append(value)
-    return min(estimates) if estimates else step
+    pitch = min(estimates) if estimates else step
+    # Compression ringing can extend the vertical frame run a few pixels past the real frame,
+    # overstating the row pitch until the predicted top of the board lies above the image even
+    # though the top frame is visible.  When that happens, measure the visible top frame line
+    # instead and derive the pitch from it.
+    if yb - 20.0 * pitch < -0.5:
+        predicted_top = yb - 20.0 * pitch
+        low = max(0, int(math.floor(predicted_top - 0.5 * step)))
+        high = min(height - 2, int(math.ceil(predicted_top + 0.5 * step)))
+        x0, x1 = max(0, int(math.ceil(xl))), min(width, int(math.ceil(xr)))
+        if high >= low and x1 - x0 >= 4:
+            edge_rows = np.abs(np.diff(gray, axis=0))[:, x0:x1]
+            support = (edge_rows > EDGE_THRESHOLD).mean(1)
+            candidate = support[low:high + 1]
+            if len(candidate) and float(candidate.max()) > 0.60:
+                y_top = low + int(np.argmax(candidate))
+                adjusted = (yb - y_top) / 20.0
+                if 0.92 * step <= adjusted <= 1.07 * step:
+                    pitch = adjusted
+    return pitch
 
 
 def detect_lattice(image):
@@ -199,9 +311,21 @@ def detect_lattice(image):
     is measured only inside the candidate span, so a panel border or text cannot win a rectangle
     of its own.  Frames without a top border (empty boards) are handled because the top line is
     optional, and a candidate whose vertical borders continue well below its bottom line is
-    rejected: that line is an interior stack edge, not the floor.
+    rejected: that line is an interior stack edge, not the floor.  A slightly rotated frame is
+    deskewed first and the detected lattice is mapped back to the original image coordinates.
     """
     array = _rgb(image)
+    skew = _skew_angle(array)
+    if skew != 0.0:
+        work = _rotate_array(array, skew)
+        lattice, confidence = _detect_lattice_array(work)
+        if lattice is None:
+            return None, 0.0
+        return _map_lattice_back(lattice, skew, array.shape[1], array.shape[0]), confidence
+    return _detect_lattice_array(array)
+
+
+def _detect_lattice_array(array):
     height, width, _ = array.shape
     vertical, horizontal = _edge_support(array)
     vx, hy = _line_profiles(array)
@@ -408,15 +532,19 @@ def _is_garbage(features):
         return False
     # A bright, unsaturated panel background is not garbage: garbage has neutral grey
     # fill (or a dim glyph-covered fill), never a bright background with no neutral pixels.
-    if features.get("neutral", 0.0) < 0.20 and features["center"] > 150.0:
+    if features.get("neutral", 0.0) < 0.50 and features["center"] > 150.0:
         # A bright neutral-gray garbage fill has no warm/cream tint; a bright panel background does.
-        if (features.get("grayish", 0.0) < 0.80 or features["colored"] > 0.05
-                or features["center_std"] > 8.0 or features["center"] > 220.0):
+        if features.get("grayish", 0.0) < 0.80 or features["colored"] > 0.05:
             return False
     if features["fill"] > GARBAGE_FILL:
         if features["strong"] > 0.50:
             return True
-        return (features.get("grayish", 0.0) > 0.80 and features["center_std"] < 12.0)
+        if features.get("grayish", 0.0) > 0.80 and features["center_std"] < 12.0:
+            return True
+        # A dim cell fully covered by a saturated score/popup mark over a neutral fill keeps
+        # both a coloured and a neutral fraction and has no bright centre; it is still occupied.
+        return (features.get("colored", 0.0) >= 0.45 and features.get("neutral", 0.0) >= 0.20
+                and features["center"] < 100.0 and features["center_std"] < 18.0)
     return (features["strong"] > GARBAGE_STRONG
             and features["fill"] > GARBAGE_STRONG_FILL
             and features.get("top_fill", 1.0) > GARBAGE_TOP_FILL
@@ -438,7 +566,7 @@ def _is_bright_ghost(features):
             and features.get("neutral", 0.0) < 0.15
             and 0.05 < features["colored"] < 0.45
             and features["edge_bright"] > 0.50
-            and features["center_std"] < 10.0)
+            and features["center_std"] < 18.0)
 
 
 def _is_ghost(features):
@@ -777,7 +905,7 @@ def _panel_piece(array, box, pitch):
     mx = patch.max(2)
     mn = patch.min(2)
     sat = (mx - mn) / np.maximum(mx, 1.0)
-    mask = ((sat > COLOR_SAT) & (mx > 60.0)) | ((sat < 0.20) & (lum > 18.0) & (lum < 170.0))
+    mask = ((sat > COLOR_SAT) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < 170.0))
     cells = []
     for gy in range(rows):
         for gx in range(columns):
@@ -807,7 +935,7 @@ def _panel_read(array, lattice):
     mx = array.max(2)
     mn = array.min(2)
     sat = (mx - mn) / np.maximum(mx, 1.0)
-    mask = ((sat > 0.30) & (mx > 60.0)) | ((sat < 0.20) & (lum > 18.0) & (lum < 170.0))
+    mask = ((sat > 0.30) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < 170.0))
     outside = np.ones((height, width), dtype=bool)
     x0, x1 = int(max(0, np.floor(left))), int(min(width, np.ceil(right)))
     y0, y1 = int(max(0, np.floor(top - 0.02 * pitch))), int(min(height, np.ceil(oy)))
@@ -1025,15 +1153,27 @@ def _find_embedded_ghost(active_piece, active_full, solid, kinds, features):
 def read_clean(image):
     """Return `(VisionState, info)` for a clean screenshot, or `(None, info)` when unclear."""
     array = _rgb(image)
-    lattice, confidence = detect_lattice(image)
-    if lattice is None:
-        return None, {"reason": "no-lattice"}
+    skew = _skew_angle(array)
+    if skew != 0.0:
+        work = _rotate_array(array, skew)
+        work_lattice, confidence = _detect_lattice_array(work)
+        if work_lattice is None:
+            return None, {"reason": "no-lattice"}
+        lattice = _map_lattice_back(work_lattice, skew, array.shape[1], array.shape[0])
+    else:
+        work = array
+        work_lattice, confidence = _detect_lattice_array(array)
+        if work_lattice is None:
+            return None, {"reason": "no-lattice"}
+        lattice = work_lattice
+    # Geometry checks below use the working (deskewed) lattice and image; the returned state
+    # carries the lattice mapped back to the original image coordinates.
     kinds = {}
     features = {}
     colors = {}
     for row in range(ROWS + ABOVE_ROWS):
         for column in range(COLUMNS):
-            feature = _features(array, lattice, column, row)
+            feature = _features(work, work_lattice, column, row)
             if feature is None:
                 kinds[(column, row)] = "out"
                 continue
@@ -1086,9 +1226,9 @@ def read_clean(image):
                 occupied = False
             line.append(Cell(occupied, semantic=None))
         board_rows.append(tuple(line))
-    queue_pieces, hold_piece = _panel_read(array, lattice)
-    pitch = abs(lattice.u[0])
-    right_margin = array.shape[1] - (lattice.origin[0] + COLUMNS * lattice.u[0])
+    queue_pieces, hold_piece = _panel_read(work, work_lattice)
+    pitch = abs(work_lattice.u[0])
+    right_margin = work.shape[1] - (work_lattice.origin[0] + COLUMNS * work_lattice.u[0])
     # A tightly cropped board-only frame has no room beside the playfield for a queue panel.
     board_only = right_margin < 1.2 * pitch
     if board_only:
