@@ -182,13 +182,26 @@ def console_flow(scratch: pathlib.Path, python: pathlib.Path, image: pathlib.Pat
         check(payload["review"]["status"] == "none", "a new session already carries a record")
         rows = payload["worklist"]["rows"]
         check(rows, "the console's worklist is empty")
-        hold = next((row for row in rows if row["abstention"] == "hold_status"), None)
-        check(hold is not None, "the worklist does not name the refused hold")
+        work = rows[0]
+        entry = {"abstention": work["abstention"], "write": work["write"],
+                 "slot": work["slot"], "coordinates": None, "value": None,
+                 "source": "reviewer"}
+        if work["abstention"] == "untyped_occupied_cells":
+            board_rows = payload["document"]["state"]["board"]["rows"]
+            found = next(((row, column) for row, cells in enumerate(board_rows)
+                          for column, cell in enumerate(cells)
+                          if cell.get("occupied") is True
+                          and cell.get("semantic") is None), None)
+            check(found is not None, "the worklist names no untyped occupied cell")
+            entry["coordinates"] = {"row": found[0], "column": found[1]}
+            entry["value"] = "I"
+        elif work["abstention"] == "hold_status":
+            entry["value"] = {"status": "empty", "piece": None}
+        else:
+            raise SystemExit("artifact check failed: the console worklist names an "
+                             f"abstention this check cannot record: {work['abstention']}")
         record = payload["skeleton"]
-        record["entries"] = [{"abstention": "hold_status", "write": hold["write"],
-                               "slot": hold["slot"], "coordinates": None,
-                               "value": {"status": "empty", "piece": None},
-                               "source": "reviewer"}]
+        record["entries"] = [entry]
         saved, _ = http_json(f"{console_url}/api/session/{session}/review", record,
                               method="PUT")
         check(saved.get("ok") is True, "the console refused the review record")
