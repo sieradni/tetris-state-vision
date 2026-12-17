@@ -600,18 +600,50 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(state.hold.status, "empty")
 
     def test_the_confidence_verdict_is_calibrated_and_refuses_an_unvalidated_fallback(self):
-        from tetris_vision.clean_confidence import FEATURES, MEAN, evaluate
-        inside = evaluate({name: MEAN[name] for name in FEATURES})
+        from tetris_vision.clean_confidence import FEATURES, evaluate
+        clean_features = {
+            "pitch_px": 41.9, "rotation_abs_deg": 0.0, "rotation_peak_ratio": 0.0,
+            "rotation_clamped": 0.0, "lattice_confidence": 1.0, "grid_support": 0.8591,
+            "frame_support_min": 1.0, "opposing_edge_ratio": 1.0,
+            "perspective_residual_median": 0.0, "perspective_residual_p90": 0.0,
+            "rectilinearity": 0.9643, "blockiness": 0.7378, "board_sharpness": 3.028,
+            "cell_margin_p10": 0.04, "mean_cell_margin": 0.0473,
+            "occupied_texture_p10": 0.0, "color_separation": 0.0,
+            "fill_separation": 1.0, "partial_fraction": 0.0,
+            "offgrid_edge_fraction": 0.0001, "offgrid_edge_density": 0.0,
+            "offgrid_run_max_cells": 0.0239, "offgrid_long_runs": 0.0,
+            "crop_margin_cells": 0.7876, "right_room_cells": 3.6277, "queue_len": 5.0,
+            "hold_present": 0.0, "board_only": 0.0, "active_present": 1.0,
+            "ghost_present": 1.0, "ghost_without_active": 0.0, "queue_missing": 0.0,
+            "left_panel_ink_fraction": 0.117, "right_panel_ink_fraction": 0.239,
+            "right_panel_contrast": 135.0, "left_panel_contrast": 85.6667,
+        }
+        self.assertEqual(set(clean_features), set(FEATURES))
+        inside = evaluate(clean_features)
         self.assertTrue(inside["in_envelope"])
         self.assertEqual(inside["verdict"], "in_envelope")
         self.assertTrue(0.0 <= inside["confidence"] <= 1.0)
-        low = dict({name: MEAN[name] for name in FEATURES})
-        low.update({"active_present": 0.0, "ghost_without_active": 1.0,
-                    "partial_fraction": 0.5, "offgrid_edge_fraction": 0.6})
+        low = dict(clean_features)
+        low.update({"ghost_without_active": 1.0, "partial_fraction": 0.5,
+                    "offgrid_edge_fraction": 0.6})
         uncertain = evaluate(low)
         self.assertFalse(uncertain["in_envelope"])
         self.assertEqual(uncertain["verdict"], "uncertain")
         self.assertEqual(uncertain["reasons"], ["failure-probability-at-or-above-threshold"])
+        gate_cases = {
+            "rotation_abs_deg": 3.5, "perspective_residual_median": 0.15,
+            "offgrid_run_max_cells": 2.0, "pitch_px": 15.0,
+            "active_present": 0.0, "ghost_present": 0.0, "queue_len": 3.0,
+        }
+        for name, value in gate_cases.items():
+            gated = dict(clean_features)
+            gated[name] = value
+            result = evaluate(gated)
+            self.assertEqual(result["verdict"], "refused", name)
+            self.assertTrue(result["reasons"][0].startswith("envelope-gate:"), name)
+        blurred = dict(clean_features)
+        blurred.update({"grid_support": 0.05, "board_sharpness": 1.2})
+        self.assertEqual(evaluate(blurred)["reasons"], ["envelope-gate:blur-support"])
         refused = evaluate(None, "no-clean-lattice")
         self.assertFalse(refused["in_envelope"])
         self.assertEqual(refused["verdict"], "refused")

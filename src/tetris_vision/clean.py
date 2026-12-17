@@ -1219,8 +1219,9 @@ def _grid_diagnostics(array, lattice):
     internal_horizontal = [hline(bottom - k * step_y, left, right) for k in range(1, ROWS)]
     grid_support = float(np.mean(internal_vertical + internal_horizontal)) if internal_vertical else 0.0
     side_support = [vline(left, top, bottom), vline(right, top, bottom),
-                    hline(bottom, left, right)]
+                    hline(bottom, left, right), hline(top, left, right)]
     frame_support_min = float(min(side_support))
+    opposing_edge_ratio = float(min(side_support) / max(1e-6, max(side_support)))
     # Block-boundary discontinuity ratio: JPEG quantisation creates 8x8 block steps.
     if height > 16 and width > 16:
         boundary_x = dx[:, 7::8].mean()
@@ -1238,8 +1239,81 @@ def _grid_diagnostics(array, lattice):
     return {
         "grid_support": grid_support,
         "frame_support_min": frame_support_min,
+        "opposing_edge_ratio": opposing_edge_ratio,
         "blockiness": blockiness,
         "board_sharpness": sharpness,
+    }
+
+
+def _perspective_diagnostics(work, lattice):
+    """Line-slope residual and rectilinearity around a lattice (perspective detector)."""
+    height, width, _ = work.shape
+    gray = work.mean(2)
+    ox, oy = lattice.origin
+    ux, uy = lattice.u
+    vx, vy = lattice.v
+    step_x = max(1.0, abs(ux))
+    step_y = max(1.0, abs(vy))
+    dy = np.zeros((height, width), dtype=np.float32)
+    dx = np.zeros((height, width), dtype=np.float32)
+    dy[:-1, :] = np.abs(np.diff(gray, axis=0))
+    dx[:, :-1] = np.abs(np.diff(gray, axis=1))
+
+    def h_offset(xa, xb, y):
+        lo, hi = int(max(0, round(min(xa, xb)))), int(min(width, round(max(xa, xb))))
+        if hi <= lo or not (0 <= y < height):
+            return None
+        r = max(2, int(round(0.35 * step_y)))
+        best, best_off = -1.0, 0
+        for off in range(-r, r + 1):
+            yy = int(round(y + off))
+            ya, yb = max(0, yy - 1), min(height, yy + 2)
+            if ya >= yb:
+                continue
+            score = float(dy[ya:yb, lo:hi].mean())
+            if score > best:
+                best, best_off = score, off
+        return best_off, best
+
+    def v_offset(x, ya, yb):
+        lo, hi = int(max(0, round(min(ya, yb)))), int(min(height, round(max(ya, yb))))
+        if hi <= lo or not (0 <= x < width):
+            return None
+        r = max(2, int(round(0.35 * step_x)))
+        best, best_off = -1.0, 0
+        for off in range(-r, r + 1):
+            xx = int(round(x + off))
+            xa, xb = max(0, xx - 1), min(width, xx + 2)
+            if xa >= xb:
+                continue
+            score = float(dx[lo:hi, xa:xb].mean())
+            if score > best:
+                best, best_off = score, off
+        return best_off, best
+
+    left, right = ox, ox + COLUMNS * ux
+    top, bottom = oy + ROWS * vy, oy
+    residuals = []
+    for k in range(1, ROWS):
+        y = oy + k * vy
+        a = h_offset(left, left + 0.30 * (right - left), y)
+        b = h_offset(left + 0.70 * (right - left), right, y)
+        if a is not None and b is not None:
+            residuals.append(abs(b[0] - a[0]) / step_y)
+    for j in range(1, COLUMNS):
+        x = ox + j * ux
+        a = v_offset(x, top, top + 0.30 * (bottom - top))
+        b = v_offset(x, top + 0.70 * (bottom - top), bottom)
+        if a is not None and b is not None:
+            residuals.append(abs(b[0] - a[0]) / step_x)
+    if not residuals:
+        return {"perspective_residual_median": 0.0, "perspective_residual_p90": 0.0,
+                "rectilinearity": 1.0}
+    values = np.asarray(residuals, dtype=float)
+    return {
+        "perspective_residual_median": float(np.median(values)),
+        "perspective_residual_p90": float(np.percentile(values, 90)),
+        "rectilinearity": float((values <= 0.06).mean()),
     }
 
 
@@ -1262,25 +1336,89 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
     corners = [(ox, oy), (right, oy), (ox, top), (right, top)]
     outside = sum(1 for x, y in corners if x < -0.5 or x > width + 0.5 or y < -0.5 or y > height + 0.5)
     diag = _grid_diagnostics(work, lattice)
-    # Panel-side texture: a uniform border/padding has a low luminance spread.
-    def side_std(xa, xb):
+    perspective = _perspective_diagnostics(work, lattice)
+    # Panel-side texture and style margins: a uniform border/padding has a low spread.
+    def side_metrics(xa, xb):
         xa, xb = int(max(0, round(xa))), int(min(width, round(xb)))
         ya, yb = int(max(0, round(min(top, oy)))), int(min(height, round(max(top, oy))))
         if xb <= xa or yb <= ya:
-            return 0.0
-        return float(work[ya:yb, xa:xb].mean(2).std())
-    side_right_std = side_std(right + 0.5 * pitch_x, width)
-    side_left_std = side_std(0, ox - 0.5 * pitch_x)
-    visible = [f for cell, f in features.items() if cell[1] < ROWS]
+            return 0.0, 0.0, 0.0, 0.0
+        region = work[ya:yb, xa:xb].astype(np.float32)
+        gray = region.mean(2)
+        med = float(np.median(gray))
+        p10, p90 = np.percentile(gray, (10, 90))
+        ink = float((np.abs(gray - med) > 25.0).mean())
+        saturation = float((region.max(2) - region.min(2)).mean())
+        return float(gray.std()), ink, float(p90 - p10), saturation
+    side_left_std, left_panel_ink, left_panel_contrast, left_panel_sat = side_metrics(0, ox - 0.5 * pitch_x)
+    side_right_std, right_panel_ink, right_panel_contrast, right_panel_sat = side_metrics(right + 0.5 * pitch_x, width)
+    visible_cells = [(cell, f) for cell, f in features.items() if cell[1] < ROWS]
+    visible = [f for cell, f in visible_cells]
     cell_margin = min((_class_margin(f) for f in visible), default=0.0)
     margins = [_class_margin(f) for f in visible]
     mean_cell_margin = float(np.mean(margins)) if margins else 0.0
+    cell_margin_p10 = float(np.percentile(margins, 10)) if margins else 0.0
+    empty_colored = [f["colored"] for cell, f in visible_cells if _classify(f) == "empty"]
+    occupied_colored = [f["colored"] for cell, f in visible_cells if _classify(f) in ("colored", "garbage", "ghost")]
+    empty_fill = [f["fill"] for cell, f in visible_cells if _classify(f) == "empty"]
+    occupied_fill = [f["fill"] for cell, f in visible_cells if _classify(f) in ("colored", "garbage", "ghost")]
+    color_separation = ((float(np.percentile(occupied_colored, 10)) - float(np.percentile(empty_colored, 90)))
+                        if empty_colored and occupied_colored else 0.0)
+    fill_separation = ((float(np.percentile(occupied_fill, 10)) - float(np.percentile(empty_fill, 90)))
+                       if empty_fill and occupied_fill else 0.0)
     occupied = [f for cell, f in features.items()
                 if cell[1] < ROWS and (_classify(f) in ("colored", "garbage", "ghost")
                                        or f["fill"] > 0.35 or f["colored"] > 0.12)]
     occupied_margin = min((_class_margin(f) for f in occupied), default=1.0)
     cell_texture = float(np.median([f["center_std"] for f in visible])) if visible else 0.0
     occupied_texture = (float(np.median([f["center_std"] for f in occupied])) if occupied else 0.0)
+    occupied_texture_p10 = (float(np.percentile([f["center_std"] for f in occupied], 10)) if occupied else 0.0)
+    occupied_flat_fraction = (float(np.mean([f["center_std"] < 2.5 for f in occupied])) if occupied else 0.0)
+    flat_cells = {cell for cell, f in visible_cells if f["center_std"] < 3.0 and f["fill"] > 0.45}
+    def largest_component(cells):
+        remaining = set(cells); largest = 0
+        while remaining:
+            seed = remaining.pop(); stack = [seed]; size = 0
+            while stack:
+                c, r = stack.pop(); size += 1
+                for nb in ((c - 1, r), (c + 1, r), (c, r - 1), (c, r + 1)):
+                    if nb in remaining:
+                        remaining.remove(nb); stack.append(nb)
+            largest = max(largest, size)
+        return largest
+    largest_flat = largest_component(flat_cells)
+    uniform_patch_fraction = float(largest_flat) / max(1, len(visible_cells))
+    background_features = [f for cell, f in visible_cells if _classify(f) == "empty"]
+    background_color = (np.median(np.asarray([f["color"] for f in background_features], dtype=float), axis=0)
+                        if background_features else np.median(np.asarray([f["color"] for f in features.values()], dtype=float), axis=0))
+    contrast_cells = set()
+    for cell, f in visible_cells:
+        if f["center_std"] < 6.0 and f["fill"] > 0.35:
+            if float(np.linalg.norm(np.asarray(f["color"], dtype=float) - background_color)) > 25.0:
+                contrast_cells.add(cell)
+    contrast_patch_fraction = float(largest_component(contrast_cells)) / max(1, len(visible_cells))
+    contrast_cell_fraction = float(len(contrast_cells)) / max(1, len(visible_cells))
+    occupied_cells = {cell: np.asarray(f["color"], dtype=float) for cell, f in visible_cells
+                      if _classify(f) in ("colored", "garbage", "ghost")}
+    dominant_fraction, dominant_patch = 0.0, 0
+    if occupied_cells:
+        cells_for_patch = set(occupied_cells)
+        while cells_for_patch:
+            seed_cell = cells_for_patch.pop()
+            seed_color = occupied_cells[seed_cell]
+            stack = [seed_cell]
+            size = 1
+            while stack:
+                c, r = stack.pop()
+                for nb in ((c - 1, r), (c + 1, r), (c, r - 1), (c, r + 1)):
+                    if nb in cells_for_patch and float(np.linalg.norm(occupied_cells[nb] - seed_color)) <= 35.0:
+                        cells_for_patch.remove(nb); stack.append(nb); size += 1
+            dominant_patch = max(dominant_patch, size)
+        for seed_color in occupied_cells.values():
+            count = sum(1 for color in occupied_cells.values()
+                        if float(np.linalg.norm(color - seed_color)) <= 35.0)
+            dominant_fraction = max(dominant_fraction, count / max(1, len(visible_cells)))
+    dominant_patch_fraction = float(dominant_patch) / max(1, len(visible_cells))
     solid = [f for cell, f in features.items()
              if cell[1] < ROWS and _classify(f) == "colored"]
     solid_color_margin = (float(np.percentile([min(f["fill"] - SOLID_FILL,
@@ -1298,6 +1436,8 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
     bx0, bx1 = sorted((max(0, int(round(min(ox, right)))), min(work.shape[1] - 1, int(round(max(ox, right))))))
     by0, by1 = sorted((max(0, int(round(min(oy, top)))), min(work.shape[0] - 1, int(round(max(oy, top))))))
     offgrid = total = 0
+    offgrid_run_max = 0.0
+    offgrid_long_runs = 0
     if bx1 > bx0 and by1 > by0:
         strong_x = np.abs(np.diff(gray[by0:by1 + 1, bx0:bx1 + 1], axis=1)) > EDGE_THRESHOLD
         strong_y = np.abs(np.diff(gray[by0:by1 + 1, bx0:bx1 + 1], axis=0)) > EDGE_THRESHOLD
@@ -1309,8 +1449,20 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
             grid_y = oy + np.arange(ROWS + 1) * vy
             dist_x = np.min(np.abs(xs[:, None] - grid_x[None, :]), axis=1)
             dist_y = np.min(np.abs(ys[:, None] - grid_y[None, :]), axis=1)
-            offgrid = int(strong_x[:, dist_x > 0.22 * pitch_x].sum()
-                          + strong_y[dist_y > 0.22 * pitch_y, :].sum())
+            mask_x = strong_x & (dist_x > 0.22 * pitch_x)[None, :]
+            mask_y = strong_y & (dist_y > 0.22 * pitch_y)[:, None]
+            offgrid = int(mask_x.sum() + mask_y.sum())
+            for mask, step in ((mask_x.T, pitch_y), (mask_y, pitch_x)):
+                for line in mask:
+                    if not line.any():
+                        continue
+                    pads = np.r_[False, line, False]
+                    edges = np.flatnonzero(pads[1:] != pads[:-1])
+                    for start, stop in zip(edges[0::2], edges[1::2]):
+                        cells = float(stop - start) / step
+                        offgrid_run_max = max(offgrid_run_max, cells)
+                        if cells >= 0.8:
+                            offgrid_long_runs += 1
     offgrid_fraction = float(offgrid) / max(1, total)
     offgrid_density = float(offgrid) / max(1, (bx1 - bx0 + 1) * (by1 - by0 + 1))
     queue_missing = float((not board_only) and right_margin >= 1.2 and len(queue_pieces) == 0)
@@ -1322,16 +1474,32 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
         "lattice_confidence": float(lattice_confidence),
         "grid_support": float(diag["grid_support"]),
         "frame_support_min": float(diag["frame_support_min"]),
+        "opposing_edge_ratio": float(diag["opposing_edge_ratio"]),
+        "perspective_residual_median": float(perspective["perspective_residual_median"]),
+        "perspective_residual_p90": float(perspective["perspective_residual_p90"]),
+        "rectilinearity": float(perspective["rectilinearity"]),
         "blockiness": float(diag["blockiness"]),
         "board_sharpness": float(diag["board_sharpness"]),
         "cell_texture": float(cell_texture),
         "occupied_texture": float(occupied_texture),
+        "occupied_texture_p10": float(occupied_texture_p10),
+        "occupied_flat_fraction": float(occupied_flat_fraction),
+        "uniform_patch_fraction": float(uniform_patch_fraction),
+        "contrast_patch_fraction": float(contrast_patch_fraction),
+        "contrast_cell_fraction": float(contrast_cell_fraction),
+        "dominant_patch_fraction": float(dominant_patch_fraction),
+        "dominant_color_fraction": float(dominant_fraction),
         "min_cell_margin": float(cell_margin),
         "mean_cell_margin": float(mean_cell_margin),
+        "cell_margin_p10": float(cell_margin_p10),
         "occupied_margin": float(occupied_margin),
+        "color_separation": float(color_separation),
+        "fill_separation": float(fill_separation),
         "partial_fraction": float(partial_fraction),
         "offgrid_edge_fraction": float(offgrid_fraction),
         "offgrid_edge_density": float(offgrid_density),
+        "offgrid_run_max_cells": float(offgrid_run_max),
+        "offgrid_long_runs": float(offgrid_long_runs),
         "solid_color_margin": float(solid_color_margin),
         "ghost_center_spread": float(ghost_margin),
         "crop_margin_cells": float(min(left_margin, right_margin, top_margin, bottom_margin)),
@@ -1340,6 +1508,12 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
         "board_outside_corners": float(outside),
         "right_side_std": float(side_right_std),
         "left_side_std": float(side_left_std),
+        "left_panel_ink_fraction": float(left_panel_ink),
+        "right_panel_ink_fraction": float(right_panel_ink),
+        "left_panel_contrast": float(left_panel_contrast),
+        "right_panel_contrast": float(right_panel_contrast),
+        "left_panel_saturation": float(left_panel_sat),
+        "right_panel_saturation": float(right_panel_sat),
         "queue_len": float(len(queue_pieces)),
         "hold_present": float(hold_piece != "empty"),
         "board_only": float(bool(board_only)),

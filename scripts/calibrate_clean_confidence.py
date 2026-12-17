@@ -1,28 +1,77 @@
-"""Fit the calibrated clean-read confidence rule from calibration-r1 features.
+"""Fit the calibrated clean-read confidence rule from calibration-r2 features.
 
-The rule predicts probability that a clean structural read is not frame-exact.  It is a
-standardised L2 logistic model fitted only on calibration-r1 (robustness-r1 plus stress variants);
-holdout-r1 is never read.  The refusal threshold is selected by grouped 5-fold cross-validation
-(groups are source base frames) to maximise accepted coverage subject to accepted error <= 5%.
+The rule predicts probability that a clean structural read is not frame-exact.
+It is a standardised L2 logistic model fitted only on calibration-r2, plus
+explicit envelope gates for measurable conditions that calibration-r2 shows are
+not reliably separable.  holdout-r1 and holdout-r2 are never read here.
+Thresholds are selected only from grouped 5-fold calibration CV.
 """
 import argparse
 import json
-import math
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 FEATURES = [
-    "pitch_px", "rotation_abs_deg", "rotation_clamped", "lattice_confidence",
-    "grid_support", "frame_support_min", "blockiness", "board_sharpness",
-    "mean_cell_margin", "ghost_center_spread", "crop_margin_cells", "right_room_cells",
-    "queue_len", "hold_present", "board_only", "active_present", "ghost_present",
-    "ghost_without_active", "queue_missing", "partial_fraction", "offgrid_edge_fraction",
+    "pitch_px", "rotation_abs_deg", "rotation_peak_ratio", "rotation_clamped",
+    "lattice_confidence", "grid_support", "frame_support_min", "opposing_edge_ratio",
+    "perspective_residual_median", "perspective_residual_p90", "rectilinearity",
+    "blockiness", "board_sharpness", "cell_margin_p10", "mean_cell_margin",
+    "occupied_texture_p10", "color_separation", "fill_separation", "partial_fraction",
+    "offgrid_edge_fraction", "offgrid_edge_density", "offgrid_run_max_cells",
+    "offgrid_long_runs", "crop_margin_cells", "right_room_cells", "queue_len",
+    "hold_present", "board_only", "active_present", "ghost_present",
+    "ghost_without_active", "queue_missing", "left_panel_ink_fraction",
+    "right_panel_ink_fraction", "right_panel_contrast", "left_panel_contrast",
 ]
 LAMBDA = 2.0
-TARGET_ACCEPTED_ERROR = 0.05
+TARGET_ACCEPTED_ERROR = 0.0
+MIN_COVERAGE = 0.05
 FOLDS = 5
+
+# Gate thresholds fixed from calibration-r2 measurement distributions only.
+# rotation: exact clean/pad/jpeg calibration frames have 0.000 deg measured tilt.
+# perspective: perspective failures start at 0.026 median line residual; exact
+#   clean/pad median is <=0.04 (p95 0.035).
+# occlusion-boundary: 90th percentile of off-grid strong-edge run on exact clean/pad.
+# scale-floor: 0.95 * minimum exact calibration pitch (25.37 px).
+# blur-support: blur rows have grid_support <=0.11 with sharpness <=2.65.
+# structural gates: every non-exact frame that passes the geometric gates has
+#   active_present <0.5, ghost_present <0.5, or queue_len <4.
+GATE_THRESHOLDS = {
+    "rotation_abs_deg": 0.1,
+    "rotation_clamped": 0.5,
+    "perspective_residual_median": 0.02,
+    "occlusion_run_cells": 0.9,
+    "pitch_px": 24.0,
+    "blur_grid_support": 0.15,
+    "blur_board_sharpness": 2.5,
+    "active_present": 0.5,
+    "ghost_present": 0.5,
+    "queue_len": 4.0,
+}
+
+
+def gate_reasons(f):
+    reasons = []
+    if f["rotation_abs_deg"] > GATE_THRESHOLDS["rotation_abs_deg"] or f["rotation_clamped"] >= GATE_THRESHOLDS["rotation_clamped"]:
+        reasons.append("envelope-gate:rotation")
+    if f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_residual_median"]:
+        reasons.append("envelope-gate:perspective")
+    if f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]:
+        reasons.append("envelope-gate:occlusion-boundary")
+    if f["pitch_px"] < GATE_THRESHOLDS["pitch_px"]:
+        reasons.append("envelope-gate:scale-floor")
+    if f["grid_support"] < GATE_THRESHOLDS["blur_grid_support"] and f["board_sharpness"] < GATE_THRESHOLDS["blur_board_sharpness"]:
+        reasons.append("envelope-gate:blur-support")
+    if f["active_present"] < GATE_THRESHOLDS["active_present"]:
+        reasons.append("envelope-gate:active-missing")
+    if f["ghost_present"] < GATE_THRESHOLDS["ghost_present"]:
+        reasons.append("envelope-gate:ghost-missing")
+    if f["queue_len"] < GATE_THRESHOLDS["queue_len"]:
+        reasons.append("envelope-gate:queue-missing")
+    return reasons
 
 
 def fit_logistic(X, y, lam=LAMBDA, iterations=100):
@@ -82,36 +131,34 @@ def reliability(probs, labels, bins=5):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--features", type=Path,
-                        default=ROOT / "docs/evidence/clean-confidence-r1/calibration-features.json")
+                        default=ROOT / "docs/evidence/clean-confidence-r2/calibration-features.json")
     parser.add_argument("--evidence", type=Path,
-                        default=ROOT / "docs/evidence/clean-confidence-r1/calibration.json")
+                        default=ROOT / "docs/evidence/clean-confidence-r2/calibration.json")
     parser.add_argument("--module", type=Path,
                         default=ROOT / "src/tetris_vision/clean_confidence.py")
     args = parser.parse_args()
     raw = json.loads(args.features.read_text(encoding="utf-8"))
     rows = [row for row in raw["rows"] if row.get("has_clean_state")]
-    for row in rows:
-        f = row["features"]
-        if "queue_missing" not in f:
-            f["queue_missing"] = float((not f["board_only"]) and f["right_room_cells"] >= 1.2
-                                       and f["queue_len"] == 0)
     X = np.array([[row["features"][name] for name in FEATURES] for row in rows], dtype=float)
     y = np.array([0.0 if row["exact"] else 1.0 for row in rows])
     groups = np.array([row["base_id"] for row in rows])
+    pass_mask = np.array([not gate_reasons(row["features"]) for row in rows])
 
-    cv_probs = np.zeros(len(y))
+    cv_probs = np.ones(len(y))
     for fold in grouped_folds(groups):
         test = np.isin(groups, fold)
-        cv_probs[test] = predict(fit_logistic(X[~test], y[~test]), X[test])
-    threshold = None
-    best = None
+        if (~test).any():
+            cv_probs[test] = predict(fit_logistic(X[~test], y[~test]), X[test])
+    cv_probs[~pass_mask] = 1.0
+    threshold = 0.01
     for candidate in np.arange(0.01, 0.91, 0.01):
         accepted = cv_probs < candidate
         count = int(accepted.sum())
         errors = int((accepted & (y == 1)).sum())
         error_rate = errors / max(1, count)
-        if error_rate <= TARGET_ACCEPTED_ERROR and (best is None or count > best):
-            best, threshold = count, round(float(candidate), 2)
+        if error_rate <= TARGET_ACCEPTED_ERROR and count / len(rows) >= MIN_COVERAGE:
+            threshold = round(float(candidate), 2)
+            break
     accepted = cv_probs < threshold
     accepted_count = int(accepted.sum())
     false_confident = int((accepted & (y == 1)).sum())
@@ -122,12 +169,20 @@ def main():
     for name in FEATURES:
         values = np.array([row["features"][name] for row in rows])
         univariate[name] = round(max(auc(values, y), auc(-values, y)), 4)
-
+    gate_counts = {}
+    gate_by_kind = {}
+    for row in rows:
+        reasons = gate_reasons(row["features"])
+        if reasons:
+            key = reasons[0]
+            gate_counts[key] = gate_counts.get(key, 0) + 1
+            bucket = gate_by_kind.setdefault(row["transform"]["kind"], {})
+            bucket[key] = bucket.get(key, 0) + 1
     model = fit_logistic(X, y)
     weights, mean, scale = model
     in_sample = predict(model, X)
     evidence = {
-        "format": "clean-confidence-calibration-1",
+        "format": "clean-confidence-calibration-2",
         "calibration_fixture": raw["fixture"],
         "rows_with_clean_state": len(rows),
         "rows_no_clean_state": len(raw["rows"]) - len(rows),
@@ -135,8 +190,17 @@ def main():
         "lambda_l2": LAMBDA,
         "grouped_folds": FOLDS,
         "groups": len(set(groups)),
-        "threshold_rule": "maximise accepted count in grouped 5-fold CV subject to accepted error <= 0.05",
+        "target_accepted_error": TARGET_ACCEPTED_ERROR,
+        "min_coverage": MIN_COVERAGE,
+        "threshold_rule": "smallest threshold in grouped 5-fold CV with accepted error <= 0.0 and accepted coverage >= 0.05",
         "threshold": threshold,
+        "gate_thresholds": GATE_THRESHOLDS,
+        "gate_counts": gate_counts,
+        "gate_by_kind": gate_by_kind,
+        "gated_rows": int((~pass_mask).sum()),
+        "ungated_rows": int(pass_mask.sum()),
+        "ungated_exact": int((pass_mask & (y == 0)).sum()),
+        "ungated_failures": int(((pass_mask) & (y == 1)).sum()),
         "cv": {
             "auc": round(auc(cv_probs, y), 4),
             "brier": round(float(np.mean((cv_probs - y) ** 2)), 4),
@@ -157,8 +221,8 @@ def main():
             "auc": round(auc(in_sample, y), 4),
             "brier": round(float(np.mean((in_sample - y) ** 2)), 4),
             "threshold": threshold,
-            "accepted": int((in_sample < threshold).sum()),
-            "false_confident": int(((in_sample < threshold) & (y == 1)).sum()),
+            "accepted": int(((in_sample < threshold) & pass_mask).sum()),
+            "false_confident": int(((in_sample < threshold) & pass_mask & (y == 1)).sum()),
         },
         "univariate_auc": univariate,
         "coefficients": {
@@ -168,7 +232,7 @@ def main():
             "feature_mean": {name: round(float(v), 8) for name, v in zip(FEATURES, mean)},
             "feature_scale": {name: round(float(v), 8) for name, v in zip(FEATURES, scale)},
         },
-        "note": "Failure probability is P(clean read is not frame-exact). Calibration rows are robustness-r1 plus stress variants from robustness-r1 bases; holdout-r1 was not read.",
+        "note": "Failure probability is P(clean read is not frame-exact). Calibration rows are calibration-r2; holdout-r1 and holdout-r2 were not read. Explicit envelope gates fire before the probability and refuse non-separable geometric/structural conditions.",
     }
     args.evidence.parent.mkdir(parents=True, exist_ok=True)
     args.evidence.write_text(json.dumps(evidence, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -183,47 +247,79 @@ def main():
     lines = [
         '"""Empirically fitted confidence rule for the clean structural read.',
         "",
-        "Generated by scripts/calibrate_clean_confidence.py from calibration-r1.  It predicts",
+        "Generated by scripts/calibrate_clean_confidence.py from calibration-r2.  It predicts",
         "P(clean read is not frame-exact) with a standardised L2 logistic model and refuses a",
-        "frame when that probability reaches THRESHOLD or when no clean lattice/features exist.",
+        "frame when an explicit envelope gate fires, the probability reaches THRESHOLD, or no",
+        "clean lattice/features exist.",
         '"""',
         "import math",
         "",
-        f"MODEL_VERSION = \"clean-confidence-r1\"",
+        'MODEL_VERSION = "clean-confidence-r2"',
         f"THRESHOLD = {py(threshold)}",
         f"TARGET_ACCEPTED_ERROR = {py(TARGET_ACCEPTED_ERROR)}",
         f"FEATURES = {FEATURES!r}",
+        f"GATE_THRESHOLDS = {GATE_THRESHOLDS!r}",
         f"COEFFICIENTS = {{{', '.join(repr(n)+': '+py(w) for n, w in zip(FEATURES, weights[1:]))}}}",
         f"MEAN = {{{', '.join(repr(n)+': '+py(v) for n, v in zip(FEATURES, mean))}}}",
         f"SCALE = {{{', '.join(repr(n)+': '+py(v) for n, v in zip(FEATURES, scale))}}}",
         f"BIAS = {py(weights[0])}",
         "",
         "",
+        "def gate_reasons(f):",
+        '    """Explicit out-of-envelope gates derived from calibration-r2 distributions."""',
+        "    reasons = []",
+        '    if f["rotation_abs_deg"] > GATE_THRESHOLDS["rotation_abs_deg"] or f["rotation_clamped"] >= GATE_THRESHOLDS["rotation_clamped"]:',
+        '        reasons.append("envelope-gate:rotation")',
+        '    if f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_residual_median"]:',
+        '        reasons.append("envelope-gate:perspective")',
+        '    if f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]:',
+        '        reasons.append("envelope-gate:occlusion-boundary")',
+        '    if f["pitch_px"] < GATE_THRESHOLDS["pitch_px"]:',
+        '        reasons.append("envelope-gate:scale-floor")',
+        '    if f["grid_support"] < GATE_THRESHOLDS["blur_grid_support"] and f["board_sharpness"] < GATE_THRESHOLDS["blur_board_sharpness"]:',
+        '        reasons.append("envelope-gate:blur-support")',
+        '    if f["active_present"] < GATE_THRESHOLDS["active_present"]:',
+        '        reasons.append("envelope-gate:active-missing")',
+        '    if f["ghost_present"] < GATE_THRESHOLDS["ghost_present"]:',
+        '        reasons.append("envelope-gate:ghost-missing")',
+        '    if f["queue_len"] < GATE_THRESHOLDS["queue_len"]:',
+        '        reasons.append("envelope-gate:queue-missing")',
+        "    return reasons",
+        "",
+        "",
         "def evaluate(features, fallback_reason=None):",
         '    """Return the calibrated confidence verdict for one frame."""',
-        "    base = {\"model\": MODEL_VERSION, \"threshold\": THRESHOLD,",
-        "            \"in_envelope\": False, \"calibrated\": False}",
+        '    base = {"model": MODEL_VERSION, "threshold": THRESHOLD,',
+        '            "in_envelope": False, "calibrated": False}',
         "    if fallback_reason or not features:",
-        "        base.update({\"verdict\": \"refused\", \"confidence\": 0.0,",
-        "                     \"failure_probability\": 1.0, \"reasons\": [fallback_reason or \"missing-features\"]})",
+        '        base.update({"verdict": "refused", "confidence": 0.0,',
+        '                     "failure_probability": 1.0, "reasons": [fallback_reason or "missing-features"]})',
         "        return base",
         "    missing = [name for name in FEATURES if name not in features]",
         "    if missing:",
-        "        base.update({\"verdict\": \"refused\", \"confidence\": 0.0,",
-        "                     \"failure_probability\": 1.0, \"reasons\": [\"missing-features:\" + \",\".join(missing)]})",
+        '        base.update({"verdict": "refused", "confidence": 0.0,',
+        '                     "failure_probability": 1.0, "reasons": ["missing-features:" + ",".join(missing)]})',
+        "        return base",
+        "    measured = {name: float(features[name]) for name in FEATURES}",
+        "    gates = gate_reasons(measured)",
+        "    if gates:",
+        '        base.update({"verdict": "refused", "calibrated": True,',
+        '                     "failure_probability": 1.0, "confidence": 0.0,',
+        '                     "reasons": gates, "gate": gates[0],',
+        "                     \"features\": {name: round(value, 6) for name, value in measured.items()}})",
         "        return base",
         "    logit = BIAS",
         "    for name in FEATURES:",
-        "        logit += COEFFICIENTS[name] * (float(features[name]) - MEAN[name]) / SCALE[name]",
+        "        logit += COEFFICIENTS[name] * (measured[name] - MEAN[name]) / SCALE[name]",
         "    failure = 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, logit))))",
         "    confidence = 1.0 - failure",
         "    inside = failure < THRESHOLD",
-        "    reasons = [] if inside else [\"failure-probability-at-or-above-threshold\"]",
-        "    base.update({\"verdict\": \"in_envelope\" if inside else \"uncertain\",",
-        "                 \"in_envelope\": bool(inside), \"calibrated\": True,",
-        "                 \"failure_probability\": round(failure, 6),",
-        "                 \"confidence\": round(confidence, 6), \"reasons\": reasons,",
-        "                 \"features\": {name: round(float(features[name]), 6) for name in FEATURES}})",
+        '    reasons = [] if inside else ["failure-probability-at-or-above-threshold"]',
+        '    base.update({"verdict": "in_envelope" if inside else "uncertain",',
+        '                 "in_envelope": bool(inside), "calibrated": True,',
+        '                 "failure_probability": round(failure, 6),',
+        '                 "confidence": round(confidence, 6), "reasons": reasons,',
+        '                 "features": {name: round(value, 6) for name, value in measured.items()}})',
         "    return base",
         "",
     ]
