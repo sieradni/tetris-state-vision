@@ -1,5 +1,9 @@
 # Independent held-out clean-read evaluation (2026-12-17)
 
+See also [REAL_CLEAN_INDEPENDENT_R2.md](REAL_CLEAN_INDEPENDENT_R2.md) for the newer blind
+30-frame independent-r2 held-out evaluation, its baseline and post-fix readings, and its open
+fixture errata.
+
 This report records a blind held-out evaluation of the shipped clean structural read on
 screenshots that did not shape its rules, the failure taxonomy it exposed, the generic fixes,
 and a separate second reading of the same frozen fixture.

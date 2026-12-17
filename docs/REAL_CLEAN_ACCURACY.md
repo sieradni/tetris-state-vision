@@ -4,6 +4,15 @@ See also [REAL_CLEAN_INDEPENDENT.md](REAL_CLEAN_INDEPENDENT.md) (2026-12-17): th
 nine-frame independent flywheel held-out set moved from `0/9` exact (board F1 `0.3015`) before
 the generic fixes to `9/9` exact (board F1 `1.0000`) in a separate second reading.
 
+See also [REAL_CLEAN_INDEPENDENT_R2.md](REAL_CLEAN_INDEPENDENT_R2.md) (2026-12-17): the newer
+blind 30-frame independent archive set moved from `18/30` exact at baseline (`545f280`, board
+precision/recall/F1 `0.8780`/`0.9419`/`0.9088`, queue exact `26/30`, hold `26/30`, active
+`26/30`, ghost `25/30`) to `27/30` exact after generic fixes at `cf654ca` (board F1 `0.9996`,
+queue `30/30`, hold `28/30`, active `30/30`, ghost `30/30`, mean corner error `0.0711` cells).
+The three scored residuals are one open hold-badge conflict with the original 166-frame labels
+and two frozen-label transcription errors documented in that report; the original 166-frame
+fixture stays `166/166` exact.
+
 The owner's top priority is accuracy on real screenshots. This report scores the shipped read
 on clean, unrotated real captures against expected output that the agent read directly from each
 image. It records the baseline, the concrete failures, the generic fixes, and the re-measured

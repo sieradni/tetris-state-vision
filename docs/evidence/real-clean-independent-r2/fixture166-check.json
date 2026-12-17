@@ -1,14 +1,14 @@
 {
  "format": "real-clean-accuracy-1",
  "git": {
-  "head": "545f280c4076ff8795e212bfd78e7e083c8659c7",
-  "dirty": true
+  "head": "cf654cac2fa30fc7f21fce6f86f3e8a9dbf2a50a",
+  "dirty": false
  },
  "fixture": "data\\real-clean-benchmark\\corpus-expected.json",
  "fixture_sha256": "1ae184133ca3d33ae6531dcddaade7fd33cf65d54de6b930d904ec2b907fe7fe",
  "checkpoint": "src\\tetris_vision\\example-checkpoint",
  "image_root": "C:\\Users\\micha\\Code\\tetrguide\\data\\raw_screenshots",
- "seconds": 105.26,
+ "seconds": 105.863,
  "summary": {
   "frames": 166,
   "board": {
