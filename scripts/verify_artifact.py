@@ -76,6 +76,8 @@ def wheel_facts(wheel: pathlib.Path) -> dict:
                             .decode()) if example else {}
     check(scripts == ["tetris-vision"], f"the console script is tetris-vision, got {scripts}")
     check(data == ["tetris_vision/example-checkpoint/manifest.json",
+                   "tetris_vision/example-checkpoint/panel-reader/manifest.json",
+                   "tetris_vision/example-checkpoint/panel-reader/weights.pt",
                    "tetris_vision/example-checkpoint/weights.pt"],
           f"the wheel carries files the code does not read: {data}")
     metadata = record.get("metadata", {})
